@@ -1,751 +1,747 @@
-392 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-492 screenshot popup_VersionCheckWarningScreen
-492 press gui.proceed
-493 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-594 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-654 press selectWorld.create
-655 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-755 screenshot popup_ConfirmScreen
-755 press gui.yes
-756 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-790 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-790 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-790 chat: [JEG] Commands
-790 chat: ------------------------------
-790 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-790 chat: ------------------------------
-790 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-790 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-790 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-790 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-790 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-790 chat: OrorTester has made the advancement [Suit Up]
-791 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-791 chat: OrorTester has made the advancement [Ice and Fire]
-850 chat: Battle dimension backup completed.
-1002 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1102 screenshot popup_
-1103 screen none in LOADING
-1106 chat: Your game mode has been updated to Creative Mode
-1133 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1151 stage at 640 87 -608
-1303 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air]
-1363 screenshot 10_royals
-1373 swing row 0: 8
-1376 screenshot 11_royals_swing
-1381 screenshot 11b_royals_swing_mid
-1387 screenshot 11c_royals_swing_late
-1392 swing row 0: 8
-1397 screenshot 11d_royals_combo2
-1463 screenshot 12_villagers
-1474 swing row 10: 6
-1476 screenshot 13_villagers_swing
-1483 swing row 10: 6
-1485 screenshot 13b_villagers_swing_early
-1491 screenshot 13c_villagers_combo2_mid
-1563 screenshot 14_king_close
-1633 screenshot 15_general_close
-1703 screenshot 16_imperial_close
-1773 screenshot 17_royals_back
-1843 screenshot 18_trader_close
-1904 arms on show
-1963 screenshot 19_arms
-1965 creatures on show
-2083 screenshot 19b_creatures
-2094 gear on show
-2203 screenshot 32_gear
-2243 screenshot 33_gear_worn
-2245 gear at work
-2255 screenshot 34_gear_at_work
-2305 screenshot 35_gear_recharging
-2307 gear worn: 5 of 5
-2319 screenshot 36_gear_worn_front
-2329 screenshot 37_gear_worn_back
-2337 screenshot 38_gear_worn_hand
-2339 gear taken off: 5 of 5
-2343 duel: valeria
-2351 engage: valeria holds valeria_weapon dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2359 engage: valeria holds valeria_weapon dist 2.4 move spin_slash parries 0/0 blocks 0/0 cast 0
-2375 engage: valeria holds valeria_weapon dist 2.7 move spin_slash parries 1/0 blocks 0/0 cast 0
-2380 engage: valeria holds valeria_weapon dist 2.5 move spin_slash parries 1/0 blocks 0/0 cast 0
-2383 screenshot 19c_valeria_00
-2389 screenshot 19c_valeria_01
-2389 engage: valeria holds valeria_weapon dist 2.7 move  parries 1/0 blocks 0/0 cast 0
-2395 screenshot 19c_valeria_02
-2401 screenshot 19c_valeria_03
-2401 engage: valeria holds valeria_weapon dist 3.6 move  parries 1/0 blocks 0/0 cast 0
-2407 screenshot 19c_valeria_04
-2409 engage: valeria holds valeria_weapon dist 2.5 move  parries 1/0 blocks 0/0 cast 0
-2413 screenshot 19c_valeria_05
-2419 engage: valeria holds valeria_weapon dist 4.5 move  parries 2/0 blocks 0/0 cast 0
-2419 screenshot 19c_valeria_06
-2425 screenshot 19c_valeria_07
-2431 screenshot 19c_valeria_08
-2431 engage: valeria holds valeria_weapon dist 3.5 move  parries 2/0 blocks 0/0 cast 0
-2437 screenshot 19c_valeria_09
-2443 screenshot 19c_valeria_10
-2443 engage: valeria holds valeria_weapon dist 4.6 move  parries 2/0 blocks 0/0 cast 0
-2449 screenshot 19c_valeria_11
-2451 engage: valeria holds valeria_weapon dist 3.5 move  parries 2/0 blocks 0/0 cast 1
-2455 screenshot 19c_valeria_12
-2459 engage: valeria holds valeria_weapon dist 3.9 move ground_spikes parries 2/0 blocks 0/0 cast 2
-2461 screenshot 19c_valeria_13
-2467 screenshot 19c_valeria_14
-2469 engage: valeria holds valeria_weapon dist 3.4 move ground_spikes parries 2/0 blocks 0/0 cast 3
-2473 screenshot 19c_valeria_15
-2479 screenshot 19c_valeria_16
-2482 engage: valeria holds valeria_weapon dist 6.0 move ground_spikes parries 2/0 blocks 0/0 cast 4
-2485 screenshot 19c_valeria_17
-2489 engage: valeria holds valeria_weapon dist 4.4 move ground_spikes parries 2/0 blocks 0/0 cast 5
-2491 screenshot 19c_valeria_18
-2497 screenshot 19c_valeria_19
-2499 engage: valeria holds valeria_weapon dist 3.6 move  parries 2/0 blocks 0/0 cast 5
-2503 screenshot 19c_valeria_20
-2509 screenshot 19c_valeria_21
-2509 engage: valeria holds valeria_weapon dist 2.5 move  parries 2/0 blocks 0/0 cast 5
-2515 screenshot 19c_valeria_22
-2519 engage: valeria holds valeria_weapon dist 3.3 move  parries 2/0 blocks 0/0 cast 5
-2521 screenshot 19c_valeria_23
-2530 engage: valeria holds valeria_weapon dist 3.1 move  parries 2/0 blocks 0/0 cast 5
-2544 duel: kokuhaku
-2549 engage: kokuhaku holds kokuhaku_weapon dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2559 engage: kokuhaku holds kokuhaku_weapon dist 4.7 move  parries 0/0 blocks 0/0 cast 0
-2569 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2581 engage: kokuhaku holds kokuhaku_weapon dist 7.4 move  parries 0/0 blocks 0/0 cast 0
-2583 screenshot 19c_kokuhaku_00
-2589 screenshot 19c_kokuhaku_01
-2589 engage: kokuhaku holds kokuhaku_weapon dist 6.1 move  parries 0/0 blocks 0/0 cast 0
-2594 bar: 剣神 炬珀　◆ Sword Truth: Nothingness Flash ◆ (Awakened)
-2595 screenshot 19c_kokuhaku_02
-2599 engage: kokuhaku holds kokuhaku_legend dist 2.5 move  parries 0/0 blocks 0/0 cast 0
-2601 screenshot 19c_kokuhaku_03
-2607 screenshot 19c_kokuhaku_04
-2610 engage: kokuhaku holds kokuhaku_weapon dist 2.8 move  parries 0/0 blocks 0/0 cast 0
-2613 screenshot 19c_kokuhaku_05
-2619 screenshot 19c_kokuhaku_06
-2619 engage: kokuhaku holds kokuhaku_weapon dist 3.8 move  parries 0/0 blocks 0/0 cast 0
-2625 screenshot 19c_kokuhaku_07
-2629 engage: kokuhaku holds kokuhaku_weapon dist 5.6 move  parries 0/0 blocks 0/0 cast 0
-2631 screenshot 19c_kokuhaku_08
-2637 screenshot 19c_kokuhaku_09
-2643 screenshot 19c_kokuhaku_10
-2649 screenshot 19c_kokuhaku_11
-2655 screenshot 19c_kokuhaku_12
-2661 screenshot 19c_kokuhaku_13
-2667 screenshot 19c_kokuhaku_14
-2673 screenshot 19c_kokuhaku_15
-2679 screenshot 19c_kokuhaku_16
-2685 screenshot 19c_kokuhaku_17
-2691 screenshot 19c_kokuhaku_18
-2697 screenshot 19c_kokuhaku_19
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2700 chat: 【柳の里】村が「村」に発展しました（村人12人）
-2703 screenshot 19c_kokuhaku_20
-2709 screenshot 19c_kokuhaku_21
-2709 engage: kokuhaku holds kokuhaku_weapon dist 7.2 move  parries 0/0 blocks 0/0 cast 0
-2715 screenshot 19c_kokuhaku_22
-2719 engage: kokuhaku holds kokuhaku_weapon dist 2.3 move  parries 0/0 blocks 0/0 cast 0
-2721 screenshot 19c_kokuhaku_23
-2729 engage: kokuhaku holds kokuhaku_weapon dist 4.8 move  parries 0/0 blocks 0/0 cast 0
-2743 duel: elseria
-2750 engage: elseria holds elseria_weapon dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2759 engage: elseria holds elseria_weapon dist 4.0 move nova parries 0/0 blocks 0/0 cast 0
-2769 engage: elseria holds elseria_weapon dist 3.1 move nova parries 0/0 blocks 0/0 cast 0
-2779 engage: elseria holds elseria_weapon dist 3.8 move nova parries 0/0 blocks 0/0 cast 0
-2783 screenshot 19c_elseria_00
-2789 screenshot 19c_elseria_01
-2789 engage: elseria holds elseria_weapon dist 5.6 move  parries 0/0 blocks 0/0 cast 0
-2795 screenshot 19c_elseria_02
-2799 engage: elseria holds elseria_weapon dist 6.5 move  parries 0/0 blocks 0/0 cast 0
-2801 screenshot 19c_elseria_03
-2807 screenshot 19c_elseria_04
-2811 engage: elseria holds elseria_weapon dist 3.2 move  parries 0/0 blocks 0/0 cast 0
-2813 screenshot 19c_elseria_05
-2819 screenshot 19c_elseria_06
-2819 engage: elseria holds elseria_weapon dist 2.7 move  parries 0/0 blocks 0/0 cast 0
-2825 screenshot 19c_elseria_07
-2829 engage: elseria holds elseria_weapon dist 1.7 move  parries 0/0 blocks 0/0 cast 0
-2831 screenshot 19c_elseria_08
-2837 screenshot 19c_elseria_09
-2840 engage: elseria holds elseria_weapon dist 3.0 move  parries 0/0 blocks 0/0 cast 0
-2843 screenshot 19c_elseria_10
-2849 screenshot 19c_elseria_11
-2849 engage: elseria holds elseria_weapon dist 2.7 move  parries 0/0 blocks 0/0 cast 0
-2855 screenshot 19c_elseria_12
-2861 screenshot 19c_elseria_13
-2862 engage: elseria holds elseria_weapon dist 3.9 move  parries 0/0 blocks 0/0 cast 1
-2867 screenshot 19c_elseria_14
-2869 engage: elseria holds elseria_weapon dist 8.4 move beam parries 0/0 blocks 0/0 cast 2
-2873 screenshot 19c_elseria_15
-2879 screenshot 19c_elseria_16
-2879 engage: elseria holds elseria_weapon dist 8.8 move beam parries 0/0 blocks 0/0 cast 4
-2885 screenshot 19c_elseria_17
-2889 engage: elseria holds elseria_weapon dist 6.3 move beam parries 0/0 blocks 0/0 cast 5
-2891 screenshot 19c_elseria_18
-2897 screenshot 19c_elseria_19
-2899 engage: elseria holds elseria_weapon dist 4.6 move beam parries 0/0 blocks 0/0 cast 7
-2903 screenshot 19c_elseria_20
-2909 screenshot 19c_elseria_21
-2911 engage: elseria holds elseria_weapon dist 6.4 move beam parries 0/0 blocks 0/0 cast 8
-2915 screenshot 19c_elseria_22
-2920 engage: elseria holds elseria_weapon dist 4.8 move  parries 0/0 blocks 0/0 cast 9
-2921 screenshot 19c_elseria_23
-2929 engage: elseria holds elseria_weapon dist 4.3 move  parries 0/0 blocks 0/0 cast 9
-2945 duel: kingdom_guard
-2949 engage: kingdom_guard holds glock_17 dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2959 engage: kingdom_guard holds glock_17 dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2969 engage: kingdom_guard holds glock_17 dist 2.2 move  parries 0/0 blocks 0/0 cast 0
-2979 engage: kingdom_guard holds glock_17 dist 2.4 move  parries 0/0 blocks 0/0 cast 0
-2983 screenshot 19c_kingdom_guard_00
-2989 screenshot 19c_kingdom_guard_01
-2989 engage: kingdom_guard holds glock_17 dist 2.5 move  parries 0/0 blocks 0/0 cast 0
-2995 screenshot 19c_kingdom_guard_02
-2999 engage: kingdom_guard holds glock_17 dist 2.0 move  parries 0/0 blocks 0/0 cast 0
-3001 screenshot 19c_kingdom_guard_03
-3007 screenshot 19c_kingdom_guard_04
-3009 engage: kingdom_guard holds glock_17 dist 2.0 move  parries 0/0 blocks 0/0 cast 0
-3013 screenshot 19c_kingdom_guard_05
-3019 screenshot 19c_kingdom_guard_06
-3019 engage: kingdom_guard holds glock_17 dist 1.4 move  parries 0/0 blocks 0/0 cast 0
-3025 screenshot 19c_kingdom_guard_07
-3029 engage: kingdom_guard holds glock_17 dist 1.2 move  parries 0/0 blocks 0/0 cast 0
-3031 screenshot 19c_kingdom_guard_08
-3037 screenshot 19c_kingdom_guard_09
-3039 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3043 screenshot 19c_kingdom_guard_10
-3049 screenshot 19c_kingdom_guard_11
-3049 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3055 screenshot 19c_kingdom_guard_12
-3059 engage: kingdom_guard holds glock_17 dist 2.7 move  parries 0/0 blocks 0/0 cast 0
-3061 screenshot 19c_kingdom_guard_13
-3067 screenshot 19c_kingdom_guard_14
-3069 engage: kingdom_guard holds glock_17 dist 4.6 move  parries 0/0 blocks 0/0 cast 0
-3073 screenshot 19c_kingdom_guard_15
-3079 screenshot 19c_kingdom_guard_16
-3080 engage: kingdom_guard holds glock_17 dist 3.8 move  parries 0/0 blocks 0/0 cast 0
-3085 screenshot 19c_kingdom_guard_17
-3089 engage: kingdom_guard holds glock_17 dist 3.2 move  parries 0/0 blocks 0/0 cast 0
-3091 screenshot 19c_kingdom_guard_18
-3097 screenshot 19c_kingdom_guard_19
-3099 engage: kingdom_guard holds glock_17 dist 2.2 move  parries 0/0 blocks 0/0 cast 0
-3103 screenshot 19c_kingdom_guard_20
-3109 screenshot 19c_kingdom_guard_21
-3110 engage: kingdom_guard holds glock_17 dist 2.2 move  parries 0/0 blocks 0/0 cast 0
-3115 screenshot 19c_kingdom_guard_22
-3119 engage: kingdom_guard holds glock_17 dist 2.5 move  parries 0/0 blocks 0/0 cast 0
-3121 screenshot 19c_kingdom_guard_23
-3129 engage: kingdom_guard holds glock_17 dist 2.0 move  parries 0/0 blocks 0/0 cast 0
-3153 throne -240, 82, 820
-3258 chat: Your game mode has been updated to Spectator Mode
-4953 screenshot 20_throne_room
-4993 king at -239.6 82.0 820.5 (throne -240, 82, 820, 0.09 blocks)
-4993 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
-6793 screenshot 21_throne_room_later
-6813 king at -239.7 82.0 820.3 (throne -240, 82, 820, 0.30 blocks)
-6813 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
-6814 over the capital at -240 848
-6817 chat: 【カローネ王国】この地は村人の王国です
-6827 chat: 【カローネ王国】この地は村人の王国です
-6827 chat: 【カローネ王国】遠征隊（3名・戦力348）が「aviary」（dungeons_arise）への遠征の準備を始めました
-6889 chat: 【ベルニカ王国】この地は村人の王国です
-6889 chat: 【ベルニカ王国】村の中心近くに銃工房（改造台）を設けました
-7489 chat: 【ベルニカ王国】遠征隊（5名・戦力580）が「marble chateau」（ati_structures）への遠征の準備を始めました
-7826 chat: §6[王都] §f王都の御用商人が【月野】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-8083 chat: 【カローネ王国】遠征隊が集まらず、遠征を見送りました
-8593 screenshot 22_capital_aerial
-8702 over the capital at -505 609
-8888 chat: 【ベルニカ王国】この地は村人の王国です
-8888 chat: 【ベルニカ王国】遠征隊（2名・戦力232）が「tavern」（ati_structures）への遠征の準備を始めました
-9370 chat: 【イシュタリア王国】この地は村人の王国です
-9408 chat: 【ヨルムガ王国】この地は村人の王国です
-9408 chat: 【ヨルムガ王国】遠征隊（3名・戦力348）が「jungle tree house」（dungeons_arise）への遠征の準備を始めました
-9481 chat: 【ルクセリア王国】この地は村人の王国です
-9481 chat: 【ルクセリア王国】遠征隊（3名・戦力348）が「burning arena」（cataclysm）への遠征の準備を始めました
-10089 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
-10193 screenshot 23_helipad
-10203 over the capital at -490 471
-11793 screenshot 24_airbase
-11803 at the capital -505 78 598
-11816 chat: 【ルクセリア王国】遠征隊が集まらず、遠征を見送りました
-11828 chat: 【ヨルムガ王国】この地は村人の王国です
-13393 screenshot 25_helipad_supply
-13491 at the capital -645 73 844
-14993 screenshot 26_hangar_supply
-15003 at the capital -170 183 958
-15198 chat: 【ミルディン王国】この地は村人の王国です
-15198 chat: 【ミルディン王国】遠征隊（2名・戦力232）が「ati stoneworks」（ati_structures）への遠征の準備を始めました
-15200 chat: 【アルデア王国】この地は村人の王国です
-15362 chat: 【カローネ王国】この地は村人の王国です
-15364 chat: 【ベルニカ王国】この地は村人の王国です
-15374 chat: 【カローネ王国】遠征隊（2名・戦力232）が「old residence」（ati_structures）への遠征の準備を始めました
-15407 chat: 【アルデア王国】この地は村人の王国です
-15407 chat: 【アルデア王国】遠征隊（2名・戦力232）が「dungeon」（dungeoncrawl）への遠征の準備を始めました
-16593 screenshot 27_palace_roofs
-16692 over the capital at 121 570
-17060 chat: 【ルクセリア王国】この地は村人の王国です
-18193 screenshot 28_airbase_east
-18204 at the capital -240 75 644
-18210 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
-18292 chat: 【アルデア王国】この地は村人の王国です
-18293 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-18308 chat: 【カローネ王国】遠征隊（2名・戦力232）が「obsidilith arena」（bosses_of_mass_destruction）への遠征の準備を始めました
-18313 chat: 【エルセン王国】この地は村人の王国です
-18331 chat: 【エルセン王国】遠征隊（2名・戦力232）が「mechanical nest」（dungeons_arise）への遠征の準備を始めました
-18374 chat: 【フィオレ王国】この地は村人の王国です
-18374 chat: 【フィオレ王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-19013 chat: 【カローネ王国】【カローネ王国】の行商隊（4人）が【灯谷】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-19793 screenshot 29_road_fountain
-19805 at the capital 143 90 635
-21393 screenshot 30_ranch_barn
-21489 at the capital 265 108 903
-22993 screenshot 31_fortress_east
-23063 king form 0: scale 1.00, health 1024/10000, holding 0 minecraft:air
-23063 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23063 king form 2: scale 1.80, health 5500/10000, holding 1 minecraft:netherite_sword
-23063 king form 2: scale 1.80, health 1500/10000, holding 1 minecraft:netherite_sword
-23063 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
-23063 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
-23063 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
-23063 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
-23084 chat: 【苔台】Unemployedが【フィオレ王国】から移り住みました
-23098 chat: 【エルセン王国】この地は村人の王国です
-23163 screenshot 40_king_forms
-23213 screenshot 41_king_regal
-23263 screenshot 42_king_hero
-23313 screenshot 43_king_broken_55
-23343 screenshot 43b_king_broken_15
-23378 screenshot 44_king_divine_spear
-23413 screenshot 45_king_divine_bow
-23463 screenshot 46_king_divine_back
-23475 king form 1 (film): scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23503 screenshot 47_film_hero_kneel
-23523 screenshot 48_film_hero_pillar
-23533 chat: 英雄王アルブ：我が剣は民のために。我が盾は王国のために。
-23560 screenshot 49_film_hero_flash
-23584 king form 2 (film): scale 1.80, health 10000/10000, holding 1 minecraft:netherite_sword
-23584 king form 2 (film): scale 1.80, health 1024/10000, holding 1 minecraft:netherite_sword
-23613 screenshot 50_film_glitch_a
-23653 screenshot 51_film_glitch_b
-23717 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
-23717 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
-23717 king form 3 (film): scale 2.20, health 1024/10000, holding 1 minecraft:mace
-23753 screenshot 52_film_divine_peel
-23793 screenshot 53_film_divine_rise
-23811 chat: ――我が真名を知れ。
-23811 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23811 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23811 chat: ――我が真名を知れ。
-23811 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23811 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23811 chat: ――我が真名を知れ。
-23811 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23811 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23828 screenshot 54_film_divine_name
-23848 screenshot 55_film_divine_climax
-23903 waza scenes planned to tick 29102
-23903 relic scenes planned to tick 31325
-23903 king moves planned to tick 31330
-23915 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23963 screenshot 56_0_sword_hold
-23975 screenshot 56_0_sword_hold_side
-23999 screenshot 57_0_00_sword_sweep_w
-24003 screenshot 57_0_00_sword_sweep_s
-24029 screenshot 57_0_01_sword_return_w
-24033 screenshot 57_0_01_sword_return_s
-24065 screenshot 57_0_02_sword_cleave_w
-24069 screenshot 57_0_02_sword_cleave_s
-24095 screenshot 57_0_03_sword_rising_w
-24099 screenshot 57_0_03_sword_rising_s
-24129 screenshot 57_0_04_sword_thrust_w
-24133 screenshot 57_0_04_sword_thrust_s
-24157 screenshot 57_0_05_sword_bash_w
-24161 screenshot 57_0_05_sword_bash_s
-24195 screenshot 57_0_06_sword_spin_w
-24199 screenshot 57_0_06_sword_spin_s
-24227 screenshot 57_0_07_sword_leap_w
-24231 screenshot 57_0_07_sword_leap_s
-24257 screenshot 57_0_08_sword_dash_w
-24261 screenshot 57_0_08_sword_dash_s
-24293 screenshot 57_0_09_sword_wave_w
-24297 screenshot 57_0_09_sword_wave_s
-24334 king form 2: scale 1.80, health 6000/10000, holding 1 minecraft:netherite_sword
-24383 screenshot 56_1_broken_hold
-24395 screenshot 56_1_broken_hold_side
-24417 screenshot 57_1_00_broken_shard_w
-24421 screenshot 57_1_00_broken_shard_s
-24451 screenshot 57_1_01_broken_lag_w
-24455 screenshot 57_1_01_broken_lag_s
-24481 screenshot 57_1_02_broken_blink_w
-24485 screenshot 57_1_02_broken_blink_s
-24513 screenshot 57_1_03_broken_multi_w
-24517 screenshot 57_1_03_broken_multi_s
-24549 screenshot 57_1_04_broken_rewind_w
-24553 screenshot 57_1_04_broken_rewind_s
-24581 screenshot 57_1_05_broken_blocks_w
-24585 screenshot 57_1_05_broken_blocks_s
-24611 screenshot 57_1_06_broken_grab_w
-24615 screenshot 57_1_06_broken_grab_s
-24643 screenshot 57_1_07_broken_echo_w
-24647 screenshot 57_1_07_broken_echo_s
-24677 screenshot 57_1_08_broken_hitbox_w
-24681 screenshot 57_1_08_broken_hitbox_s
-24707 screenshot 57_1_09_broken_nan_w
-24711 screenshot 57_1_09_broken_nan_s
-24755 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:mace
-24755 chat: バアル＝ゼブル：雷霆よ、我が手に還れ。――神器、解放。
-24803 screenshot 56_2_clubs_hold
-24815 screenshot 56_2_clubs_hold_side
-24839 screenshot 57_2_00_clubs_smite_w
-24843 screenshot 57_2_00_clubs_smite_s
-24869 screenshot 57_2_01_clubs_flurry_w
-24873 screenshot 57_2_01_clubs_flurry_s
-24903 screenshot 57_2_02_clubs_rise_w
-24907 screenshot 57_2_02_clubs_rise_s
-24939 screenshot 57_2_03_clubs_quake_w
-24943 screenshot 57_2_03_clubs_quake_s
-24969 screenshot 57_2_04_clubs_spin_w
-24973 screenshot 57_2_04_clubs_spin_s
-25001 screenshot 57_2_05_clubs_throw_w
-25005 screenshot 57_2_05_clubs_throw_s
-25031 screenshot 57_2_06_clubs_cross_w
-25035 screenshot 57_2_06_clubs_cross_s
-25067 screenshot 57_2_07_clubs_leap_w
-25071 screenshot 57_2_07_clubs_leap_s
-25097 screenshot 57_2_08_clubs_chain_w
-25101 screenshot 57_2_08_clubs_chain_s
-25131 screenshot 57_2_09_clubs_shock_w
-25135 screenshot 57_2_09_clubs_shock_s
-25174 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_hoe
-25174 chat: バアル＝ゼブル：蝿どもよ、我が手に来れ。――魔器、解放。
-25223 screenshot 56_3_scythe_hold
-25235 screenshot 56_3_scythe_hold_side
-25261 screenshot 57_3_00_scythe_reap_w
-25265 screenshot 57_3_00_scythe_reap_s
-25291 screenshot 57_3_01_scythe_return_w
-25295 screenshot 57_3_01_scythe_return_s
-25327 screenshot 57_3_02_scythe_neck_w
-25331 screenshot 57_3_02_scythe_neck_s
-25357 screenshot 57_3_03_scythe_hook_w
-25361 screenshot 57_3_03_scythe_hook_s
-25391 screenshot 57_3_04_scythe_spin_w
-25395 screenshot 57_3_04_scythe_spin_s
-25423 screenshot 57_3_05_scythe_throw_w
-25427 screenshot 57_3_05_scythe_throw_s
-25455 screenshot 57_3_06_scythe_wave_w
-25459 screenshot 57_3_06_scythe_wave_s
-25485 screenshot 57_3_07_scythe_soul_w
-25489 screenshot 57_3_07_scythe_soul_s
-25515 screenshot 57_3_08_scythe_low_w
-25519 screenshot 57_3_08_scythe_low_s
-25553 screenshot 57_3_09_scythe_leap_w
-25557 screenshot 57_3_09_scythe_leap_s
-25593 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
-25595 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
-25643 screenshot 56_4_twin_hold
-25655 screenshot 56_4_twin_hold_side
-25676 screenshot 57_4_00_twin_double_w
-25680 screenshot 57_4_00_twin_double_s
-25710 screenshot 57_4_01_twin_cross_w
-25714 screenshot 57_4_01_twin_cross_s
-25741 screenshot 57_4_02_twin_stabs_w
-25745 screenshot 57_4_02_twin_stabs_s
-25775 screenshot 57_4_03_twin_whirl_w
-25779 screenshot 57_4_03_twin_whirl_s
-25809 screenshot 57_4_04_twin_leap_w
-25813 screenshot 57_4_04_twin_leap_s
-25839 screenshot 57_4_05_twin_slide_w
-25843 screenshot 57_4_05_twin_slide_s
-25869 screenshot 57_4_06_twin_rise_w
-25873 screenshot 57_4_06_twin_rise_s
-25907 screenshot 57_4_07_twin_xwave_w
-25911 screenshot 57_4_07_twin_xwave_s
-25933 screenshot 57_4_08_twin_behind_w
-25937 screenshot 57_4_08_twin_behind_s
-25967 screenshot 57_4_09_twin_hundred_w
-25971 screenshot 57_4_09_twin_hundred_s
-26013 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
-26014 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
-26063 screenshot 56_5_spear_hold
-26075 screenshot 56_5_spear_hold_side
-26099 screenshot 57_5_00_spear_thrust_w
-26103 screenshot 57_5_00_spear_thrust_s
-26129 screenshot 57_5_01_spear_double_w
-26133 screenshot 57_5_01_spear_double_s
-26165 screenshot 57_5_02_spear_sweep_w
-26169 screenshot 57_5_02_spear_sweep_s
-26193 screenshot 57_5_03_spear_butt_w
-26197 screenshot 57_5_03_spear_butt_s
-26229 screenshot 57_5_04_spear_twirl_w
-26233 screenshot 57_5_04_spear_twirl_s
-26263 screenshot 57_5_05_spear_dive_w
-26267 screenshot 57_5_05_spear_dive_s
-26293 screenshot 57_5_06_spear_rush_w
-26297 screenshot 57_5_06_spear_rush_s
-26327 screenshot 57_5_07_spear_throw_w
-26331 screenshot 57_5_07_spear_throw_s
-26359 screenshot 57_5_08_spear_bristle_w
-26363 screenshot 57_5_08_spear_bristle_s
-26389 screenshot 57_5_09_spear_heaven_w
-26393 screenshot 57_5_09_spear_heaven_s
-26436 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
-26436 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
-26483 screenshot 56_6_bow_hold
-26495 screenshot 56_6_bow_hold_side
-26519 screenshot 57_6_00_bow_quick_w
-26523 screenshot 57_6_00_bow_quick_s
-26551 screenshot 57_6_01_bow_double_w
-26555 screenshot 57_6_01_bow_double_s
-26585 screenshot 57_6_02_bow_fan_w
-26589 screenshot 57_6_02_bow_fan_s
-26617 screenshot 57_6_03_bow_lob_w
-26621 screenshot 57_6_03_bow_lob_s
-26653 screenshot 57_6_04_bow_pierce_w
-26657 screenshot 57_6_04_bow_pierce_s
-26675 screenshot 57_6_05_bow_retreat_w
-26679 screenshot 57_6_05_bow_retreat_s
-26713 screenshot 57_6_06_bow_rainbow_w
-26717 screenshot 57_6_06_bow_rainbow_s
-26743 screenshot 57_6_07_bow_pin_w
-26747 screenshot 57_6_07_bow_pin_s
-26779 screenshot 57_6_08_bow_burst_w
-26783 screenshot 57_6_08_bow_burst_s
-26805 screenshot 57_6_09_bow_strike_w
-26809 screenshot 57_6_09_bow_strike_s
-26853 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
-26853 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
-26884 veil of flies cast
-26943 screenshot 58_veil_above
-26993 screenshot 58_veil_ground
-27013 azazel on the stage: scale 1.45, name Lv.5 アザゼル［神に叛きし者］
-27059 azazel seen: [Lv.5 アザゼル［神に叛きし者］ at 0.0 0.0 10.0 alive true -> jp.oror.reborn.royal.AzazelRenderer$Evokers]
-27063 screenshot 59_azazel_front
-27075 screenshot 59_azazel_side
-27087 screenshot 59_azazel_back
-27109 screenshot 60_00_azazel_rend_w
-27113 screenshot 60_00_azazel_rend_s
-27149 screenshot 60_01_azazel_forge_w
-27153 screenshot 60_01_azazel_forge_s
-27181 screenshot 60_02_azazel_fangs_w
-27185 screenshot 60_02_azazel_fangs_s
-27213 screenshot 60_03_azazel_gust_w
-27217 screenshot 60_03_azazel_gust_s
-27247 screenshot 60_04_azazel_scapegoat_w
-27251 screenshot 60_04_azazel_scapegoat_s
-27287 screenshot 60_05_azazel_dudael_w
-27291 screenshot 60_05_azazel_dudael_s
-27315 screenshot 60_06_azazel_disarm_w
-27319 screenshot 60_06_azazel_disarm_s
-27351 screenshot 60_07_azazel_dive_w
-27355 screenshot 60_07_azazel_dive_s
-27387 screenshot 60_08_azazel_chains_w
-27391 screenshot 60_08_azazel_chains_s
-27423 screenshot 60_09_azazel_rally_w
-27427 screenshot 60_09_azazel_rally_s
-27513 waza start kokuhaku_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27516 screenshot 62_00_kokuhaku_01_w
-27519 screenshot 62_00_kokuhaku_01_s
-27525 screenshot 62_00_kokuhaku_01_a
-27597 waza start riha_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27603 screenshot 62_01_riha_01_w
-27608 screenshot 62_01_riha_01_s
-27610 screenshot 62_01_riha_01_a
-27682 waza start tenki_19: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27718 screenshot 62_02_tenki_19_w
-27721 screenshot 62_02_tenki_19_s
-27735 screenshot 62_02_tenki_19_a
-27807 waza start nortia_02: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27816 screenshot 62_03_nortia_02_w
-27820 screenshot 62_03_nortia_02_s
-27822 screenshot 62_03_nortia_02_a
-27891 waza start berit_05: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27893 screenshot 62_04_berit_05_w
-27897 screenshot 62_04_berit_05_s
-27899 screenshot 62_04_berit_05_a
-27969 waza start elseria_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27983 screenshot 62_05_elseria_12_w
-27987 screenshot 62_05_elseria_12_s
-27990 screenshot 62_05_elseria_12_a
-28062 waza start huang_linghua_17: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28075 screenshot 62_06_huang_linghua_17_w
-28080 screenshot 62_06_huang_linghua_17_s
-28082 screenshot 62_06_huang_linghua_17_a
-28152 waza start valeria_10: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28172 screenshot 62_07_valeria_10_w
-28178 screenshot 62_07_valeria_10_s
-28180 screenshot 62_07_valeria_10_a
-28252 waza start ferdinand_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28256 screenshot 62_08_ferdinand_01_w
-28260 screenshot 62_08_ferdinand_01_s
-28262 screenshot 62_08_ferdinand_01_a
-28333 waza start savior_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28342 screenshot 62_09_savior_01_w
-28347 screenshot 62_09_savior_01_s
-28349 screenshot 62_09_savior_01_a
-28423 waza start lucifara_13: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28439 screenshot 62_10_lucifara_13_w
-28444 screenshot 62_10_lucifara_13_s
-28446 screenshot 62_10_lucifara_13_a
-28516 waza start taika_23: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28578 screenshot 62_11_taika_23_w
-28588 screenshot 62_11_taika_23_s
-28602 screenshot 62_11_taika_23_a
-28674 waza start mary_sue_03: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28678 screenshot 62_12_mary_sue_03_w
-28682 screenshot 62_12_mary_sue_03_s
-28684 screenshot 62_12_mary_sue_03_a
-28754 waza start gokuka_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28756 screenshot 62_13_gokuka_01_w
-28761 screenshot 62_13_gokuka_01_s
-28763 screenshot 62_13_gokuka_01_a
-28833 waza start merlinus_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28849 screenshot 62_14_merlinus_12_w
-28855 screenshot 62_14_merlinus_12_s
-28857 screenshot 62_14_merlinus_12_a
-28928 waza start cursed_love_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28946 screenshot 62_15_cursed_love_12_w
-28950 screenshot 62_15_cursed_love_12_s
-28952 screenshot 62_15_cursed_love_12_a
-29022 waza start elseria_11: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29039 screenshot 62_16_elseria_11_w
-29044 screenshot 62_16_elseria_11_s
-29049 screenshot 62_16_elseria_11_a
-29123 waza start kurma_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29188 screenshot 62_17_kurma_24_w
-29201 screenshot 62_17_kurma_24_s
-29210 screenshot 62_17_kurma_24_a
-29282 waza start teia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29348 screenshot 62_18_teia_24_w
-29358 screenshot 62_18_teia_24_s
-29373 screenshot 62_18_teia_24_a
-29445 waza start bahamut_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29511 screenshot 62_19_bahamut_24_w
-29527 screenshot 62_19_bahamut_24_s
-29538 screenshot 62_19_bahamut_24_a
-29610 waza start demiurgos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29670 screenshot 62_20_demiurgos_24_w
-29683 screenshot 62_20_demiurgos_24_s
-29692 screenshot 62_20_demiurgos_24_a
-29765 waza start yggdrasil_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29829 screenshot 62_21_yggdrasil_24_w
-29842 screenshot 62_21_yggdrasil_24_s
-29850 screenshot 62_21_yggdrasil_24_a
-29923 waza start mels_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29985 screenshot 62_22_mels_24_w
-30000 screenshot 62_22_mels_24_s
-30011 screenshot 62_22_mels_24_a
-30083 waza start chaos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-30150 screenshot 62_23_chaos_24_w
-30164 screenshot 62_23_chaos_24_s
-30173 screenshot 62_23_chaos_24_a
-30215 chat: Your game mode has been updated to Creative Mode
-30241 relic technique 0 started: true
-30241 bar: 特殊技Ⅰ「断装・水鏡」
-30257 screenshot 70_00_kokuhaku_0_ready
-30264 screenshot 70_00_kokuhaku_0_release
-30274 screenshot 70_00_kokuhaku_0_later
-30336 relic technique 2 started: true
-30336 bar: 必殺技「終ノ太刀・無我」
-30400 screenshot 70_01_kokuhaku_2_ready
-30407 screenshot 70_01_kokuhaku_2_release
-30417 screenshot 70_01_kokuhaku_2_later
-30451 screenshot 70_01_kokuhaku_2_finish
-30516 relic technique 0 started: true
-30516 bar: 特殊技Ⅰ「「とまれ」」
-30533 screenshot 70_02_riha_0_ready
-30540 screenshot 70_02_riha_0_release
-30550 screenshot 70_02_riha_0_later
-30611 relic technique 1 started: true
-30611 bar: 特殊技Ⅱ「九霆雷雲」
-30642 screenshot 70_03_elseria_1_ready
-30643 chat: OrorTester has made the advancement [Monster Hunter]
-30649 screenshot 70_03_elseria_1_release
-30659 screenshot 70_03_elseria_1_later
-30695 bar: Nightfall：受け取れる任務報酬 5件 /oror quest list
-30720 relic technique 0 started: true
-30720 bar: 特殊技Ⅰ「磁軌斉射」
-30737 screenshot 70_04_valeria_0_ready
-30744 screenshot 70_04_valeria_0_release
-30754 screenshot 70_04_valeria_0_later
-30818 relic technique 0 started: true
-30818 bar: 特殊技Ⅰ「色鬼」
-30832 screenshot 70_05_nortia_0_ready
-30838 bar: 色鬼――黄だけが安全
-30839 screenshot 70_05_nortia_0_release
-30849 screenshot 70_05_nortia_0_later
-30877 bar: Boing!!
-30910 relic technique 2 started: true
-30910 bar: 必殺技「万象救済」
-30975 screenshot 70_06_savior_2_ready
-30982 screenshot 70_06_savior_2_release
-30992 screenshot 70_06_savior_2_later
-31012 screenshot 70_06_savior_2_finish
-31079 relic technique 0 started: true
-31079 bar: 特殊技Ⅰ「地脈破砕」
-31094 screenshot 70_07_kurma_0_ready
-31101 screenshot 70_07_kurma_0_release
-31111 screenshot 70_07_kurma_0_later
-31173 relic technique 2 started: true
-31173 bar: 必殺技「無限次元天航」
-31237 screenshot 70_08_teia_2_ready
-31244 screenshot 70_08_teia_2_release
-31254 screenshot 70_08_teia_2_later
-31288 screenshot 70_08_teia_2_finish
-31353 relic technique 0 started: true
-31353 bar: 特殊技Ⅰ「潮声波」
-31370 screenshot 70_09_bahamut_0_ready
-31377 screenshot 70_09_bahamut_0_release
-31387 screenshot 70_09_bahamut_0_later
-31448 relic technique 2 started: true
-31448 bar: 必殺技「始終同一」
-31513 screenshot 70_10_ouroboros_2_ready
-31520 screenshot 70_10_ouroboros_2_release
-31530 screenshot 70_10_ouroboros_2_later
-31564 screenshot 70_10_ouroboros_2_finish
-31629 relic technique 2 started: true
-31630 bar: 必殺技「世界生命の大樹冠」
-31694 screenshot 70_11_yggdrasil_2_ready
-31701 screenshot 70_11_yggdrasil_2_release
-31711 screenshot 70_11_yggdrasil_2_later
-31726 screenshot 70_11_yggdrasil_2_finish
-31791 relic technique 2 started: true
-31791 bar: 必殺技「無限世界原典」
-31856 screenshot 70_12_demiurgos_2_ready
-31863 screenshot 70_12_demiurgos_2_release
-31873 screenshot 70_12_demiurgos_2_later
-31907 screenshot 70_12_demiurgos_2_finish
-31972 relic technique 2 started: true
-31972 bar: 必殺技「万象を殴り砕く拳」
-32037 screenshot 70_13_brutality_2_ready
-32044 screenshot 70_13_brutality_2_release
-32054 screenshot 70_13_brutality_2_later
-32090 screenshot 70_13_brutality_2_finish
-32155 relic technique 1 started: true
-32155 bar: 特殊技Ⅱ「黒翼円舞」
-32186 screenshot 70_14_lucifara_1_ready
-32193 screenshot 70_14_lucifara_1_release
-32203 screenshot 70_14_lucifara_1_later
-32264 relic technique 1 started: true
-32265 bar: 特殊技Ⅱ「混沌胞子」
-32295 screenshot 70_15_chaos_1_ready
-32302 screenshot 70_15_chaos_1_release
-32312 screenshot 70_15_chaos_1_later
-32368 screenshot 71_relic_gauge
-32379 screen jp.oror.look.Look$RelicTip in PLAY
-32405 screenshot 72_tooltip_weapon
-32418 screen none in PLAY
-32420 screen jp.oror.look.Look$RelicTip in PLAY
-32442 screenshot 73_tooltip_legend
-32456 screen none in PLAY
-32458 screen jp.oror.look.Look$RelicTip in PLAY
-32474 screenshot 74_tooltip_charm
-32486 screen none in PLAY
-32488 screen jp.oror.look.Look$RelicTip in PLAY
-32502 screenshot 75_tooltip_focus
-32514 screen none in PLAY
-32562 finished: complete
+554 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+654 screenshot popup_VersionCheckWarningScreen
+654 press gui.proceed
+655 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+756 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+816 press selectWorld.create
+817 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+917 screenshot popup_ConfirmScreen
+917 press gui.yes
+918 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+951 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+951 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+951 chat: [JEG] Commands
+951 chat: ------------------------------
+951 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+951 chat: ------------------------------
+951 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+951 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+951 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+951 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+951 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+951 chat: OrorTester has made the advancement [Suit Up]
+952 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+961 chat: OrorTester has made the advancement [Ice and Fire]
+1010 chat: Battle dimension backup completed.
+1011 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1111 screenshot popup_
+1112 screen none in LOADING
+1121 chat: Your game mode has been updated to Creative Mode
+1142 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1237 stage at 224 100 -192
+1312 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air]
+1372 screenshot 10_royals
+1383 swing row 0: 8
+1385 screenshot 11_royals_swing
+1390 screenshot 11b_royals_swing_mid
+1396 screenshot 11c_royals_swing_late
+1400 swing row 0: 8
+1406 screenshot 11d_royals_combo2
+1472 screenshot 12_villagers
+1482 swing row 10: 6
+1485 screenshot 13_villagers_swing
+1493 swing row 10: 6
+1494 screenshot 13b_villagers_swing_early
+1500 screenshot 13c_villagers_combo2_mid
+1572 screenshot 14_king_close
+1642 screenshot 15_general_close
+1712 screenshot 16_imperial_close
+1782 screenshot 17_royals_back
+1852 screenshot 18_trader_close
+1856 arms on show
+1972 screenshot 19_arms
+1975 creatures on show
+2092 screenshot 19b_creatures
+2107 gear on show
+2212 screenshot 32_gear
+2252 screenshot 33_gear_worn
+2256 gear at work
+2264 screenshot 34_gear_at_work
+2314 screenshot 35_gear_recharging
+2316 gear worn: 5 of 5
+2328 screenshot 36_gear_worn_front
+2338 screenshot 37_gear_worn_back
+2346 screenshot 38_gear_worn_hand
+2350 gear taken off: 5 of 5
+2352 duel: valeria
+2358 engage: valeria holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+2368 engage: valeria holds valeria_weapon dist 1.4 move ground_spikes parries 0/0 blocks 0/0 cast 0
+2379 engage: valeria holds valeria_legend dist 3.1 move ground_spikes parries 0/0 blocks 0/0 cast 0
+2382 bar: 万機創匠 ヴァレリア・フォルジェ　◆ Endless Workshop ◆ (Awakened)
+2388 engage: valeria holds valeria_legend dist 2.1 move ground_spikes parries 0/0 blocks 0/0 cast 1
+2392 screenshot 19c_valeria_00
+2398 screenshot 19c_valeria_01
+2398 engage: valeria holds valeria_legend dist 6.3 move  parries 0/0 blocks 0/0 cast 2
+2404 screenshot 19c_valeria_02
+2408 engage: hero true foe false
+2410 screenshot 19c_valeria_03
+2416 screenshot 19c_valeria_04
+2419 engage: hero true foe false
+2422 screenshot 19c_valeria_05
+2428 screenshot 19c_valeria_06
+2429 engage: hero true foe false
+2434 screenshot 19c_valeria_07
+2440 screenshot 19c_valeria_08
+2440 engage: hero true foe false
+2446 screenshot 19c_valeria_09
+2448 engage: hero false foe false
+2452 screenshot 19c_valeria_10
+2458 screenshot 19c_valeria_11
+2458 engage: hero false foe false
+2464 screenshot 19c_valeria_12
+2469 engage: hero false foe false
+2470 screenshot 19c_valeria_13
+2476 screenshot 19c_valeria_14
+2478 engage: hero false foe false
+2482 screenshot 19c_valeria_15
+2488 screenshot 19c_valeria_16
+2489 engage: hero false foe false
+2494 screenshot 19c_valeria_17
+2498 engage: hero false foe false
+2500 screenshot 19c_valeria_18
+2506 screenshot 19c_valeria_19
+2508 engage: hero false foe false
+2512 screenshot 19c_valeria_20
+2518 screenshot 19c_valeria_21
+2520 engage: hero false foe false
+2524 screenshot 19c_valeria_22
+2530 screenshot 19c_valeria_23
+2530 engage: hero false foe false
+2538 engage: hero false foe false
+2552 duel: kokuhaku
+2558 engage: kokuhaku holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+2568 engage: kokuhaku holds kokuhaku_weapon dist 4.6 move  parries 0/0 blocks 0/0 cast 0
+2578 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
+2590 engage: kokuhaku holds kokuhaku_weapon dist 7.4 move  parries 0/0 blocks 0/0 cast 0
+2592 screenshot 19c_kokuhaku_00
+2598 engage: kokuhaku holds kokuhaku_weapon dist 9.5 move  parries 0/0 blocks 0/0 cast 0
+2598 screenshot 19c_kokuhaku_01
+2604 screenshot 19c_kokuhaku_02
+2609 engage: kokuhaku holds kokuhaku_weapon dist 4.8 move  parries 0/0 blocks 0/0 cast 0
+2610 screenshot 19c_kokuhaku_03
+2616 screenshot 19c_kokuhaku_04
+2618 engage: kokuhaku holds kokuhaku_weapon dist 4.8 move  parries 0/0 blocks 0/0 cast 0
+2622 screenshot 19c_kokuhaku_05
+2628 screenshot 19c_kokuhaku_06
+2629 engage: kokuhaku holds kokuhaku_weapon dist 5.2 move  parries 0/0 blocks 0/0 cast 0
+2634 screenshot 19c_kokuhaku_07
+2638 engage: kokuhaku holds kokuhaku_weapon dist 1.7 move  parries 0/0 blocks 0/0 cast 0
+2640 screenshot 19c_kokuhaku_08
+2646 screenshot 19c_kokuhaku_09
+2648 engage: kokuhaku holds kokuhaku_weapon dist 6.3 move  parries 0/0 blocks 0/0 cast 0
+2652 screenshot 19c_kokuhaku_10
+2658 screenshot 19c_kokuhaku_11
+2658 engage: kokuhaku holds kokuhaku_weapon dist 7.9 move  parries 0/0 blocks 0/0 cast 0
+2664 screenshot 19c_kokuhaku_12
+2670 screenshot 19c_kokuhaku_13
+2673 engage: kokuhaku holds kokuhaku_weapon dist 2.8 move  parries 0/0 blocks 0/0 cast 0
+2676 screenshot 19c_kokuhaku_14
+2678 engage: kokuhaku holds kokuhaku_weapon dist 3.4 move  parries 0/0 blocks 0/0 cast 0
+2682 screenshot 19c_kokuhaku_15
+2688 screenshot 19c_kokuhaku_16
+2688 engage: kokuhaku holds kokuhaku_weapon dist 2.1 move  parries 0/0 blocks 0/0 cast 0
+2694 screenshot 19c_kokuhaku_17
+2698 engage: kokuhaku holds kokuhaku_weapon dist 5.7 move  parries 0/0 blocks 0/0 cast 0
+2700 screenshot 19c_kokuhaku_18
+2706 screenshot 19c_kokuhaku_19
+2708 engage: kokuhaku holds kokuhaku_weapon dist 3.9 move  parries 0/0 blocks 0/0 cast 0
+2712 screenshot 19c_kokuhaku_20
+2718 screenshot 19c_kokuhaku_21
+2718 engage: kokuhaku holds kokuhaku_weapon dist 8.4 move  parries 0/0 blocks 0/0 cast 0
+2724 screenshot 19c_kokuhaku_22
+2729 engage: kokuhaku holds kokuhaku_weapon dist 0.4 move  parries 0/0 blocks 0/0 cast 0
+2730 screenshot 19c_kokuhaku_23
+2738 engage: kokuhaku holds kokuhaku_weapon dist 4.0 move  parries 0/0 blocks 0/0 cast 0
+2752 duel: elseria
+2758 engage: elseria holds elseria_weapon dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+2768 engage: elseria holds elseria_weapon dist 1.6 move nova parries 0/0 blocks 0/0 cast 0
+2778 engage: elseria holds elseria_weapon dist 7.5 move nova parries 0/0 blocks 0/0 cast 0
+2788 engage: elseria holds elseria_weapon dist 5.2 move nova parries 0/0 blocks 0/0 cast 0
+2792 screenshot 19c_elseria_00
+2794 bar: 星脈魔祖 エルセリア・アークノア　◆ Primordial Codex ◆ (Awakened)
+2798 screenshot 19c_elseria_01
+2799 engage: elseria holds elseria_legend dist 3.8 move  parries 0/0 blocks 0/0 cast 1
+2804 screenshot 19c_elseria_02
+2808 engage: elseria holds elseria_legend dist 2.8 move  parries 0/0 blocks 0/0 cast 1
+2810 screenshot 19c_elseria_03
+2816 screenshot 19c_elseria_04
+2819 engage: elseria holds elseria_legend dist 2.9 move  parries 0/0 blocks 0/0 cast 1
+2822 screenshot 19c_elseria_05
+2828 screenshot 19c_elseria_06
+2829 engage: elseria holds elseria_legend dist 3.2 move  parries 1/0 blocks 0/0 cast 1
+2834 screenshot 19c_elseria_07
+2838 engage: elseria holds elseria_legend dist 3.2 move  parries 1/0 blocks 0/0 cast 1
+2840 screenshot 19c_elseria_08
+2846 screenshot 19c_elseria_09
+2848 engage: elseria holds elseria_legend dist 1.2 move  parries 1/0 blocks 0/0 cast 1
+2852 screenshot 19c_elseria_10
+2858 screenshot 19c_elseria_11
+2858 engage: elseria holds elseria_legend dist 0.7 move  parries 1/0 blocks 0/0 cast 1
+2864 screenshot 19c_elseria_12
+2868 engage: elseria holds elseria_legend dist 1.8 move  parries 1/0 blocks 0/0 cast 1
+2870 screenshot 19c_elseria_13
+2876 screenshot 19c_elseria_14
+2878 engage: elseria holds elseria_legend dist 2.4 move  parries 1/0 blocks 1/0 cast 1
+2882 screenshot 19c_elseria_15
+2888 screenshot 19c_elseria_16
+2889 engage: elseria holds elseria_legend dist 3.8 move  parries 1/0 blocks 1/0 cast 1
+2894 screenshot 19c_elseria_17
+2898 engage: elseria holds elseria_legend dist 1.8 move  parries 1/0 blocks 1/0 cast 2
+2900 screenshot 19c_elseria_18
+2906 screenshot 19c_elseria_19
+2909 engage: elseria holds elseria_legend dist 8.1 move nova parries 1/0 blocks 1/0 cast 4
+2912 screenshot 19c_elseria_20
+2918 screenshot 19c_elseria_21
+2918 engage: elseria holds elseria_legend dist 10.9 move nova parries 1/0 blocks 1/0 cast 5
+2924 screenshot 19c_elseria_22
+2928 engage: elseria holds elseria_legend dist 2.6 move nova parries 1/0 blocks 1/0 cast 6
+2930 screenshot 19c_elseria_23
+2938 engage: elseria holds elseria_legend dist 4.6 move nova parries 1/0 blocks 1/0 cast 7
+2952 duel: kingdom_guard
+2958 engage: kingdom_guard holds glock_17 dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+2968 engage: kingdom_guard holds glock_17 dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+2978 engage: kingdom_guard holds glock_17 dist 2.7 move  parries 0/0 blocks 0/0 cast 0
+2988 engage: kingdom_guard holds glock_17 dist 1.5 move  parries 0/0 blocks 0/0 cast 0
+2992 screenshot 19c_kingdom_guard_00
+2998 screenshot 19c_kingdom_guard_01
+2998 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
+3004 screenshot 19c_kingdom_guard_02
+3009 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
+3010 screenshot 19c_kingdom_guard_03
+3016 screenshot 19c_kingdom_guard_04
+3018 engage: kingdom_guard holds glock_17 dist 1.8 move  parries 0/0 blocks 0/0 cast 0
+3022 screenshot 19c_kingdom_guard_05
+3028 screenshot 19c_kingdom_guard_06
+3029 engage: kingdom_guard holds glock_17 dist 1.7 move  parries 0/0 blocks 0/0 cast 0
+3034 screenshot 19c_kingdom_guard_07
+3038 engage: kingdom_guard holds glock_17 dist 0.7 move  parries 0/0 blocks 0/0 cast 0
+3040 screenshot 19c_kingdom_guard_08
+3046 screenshot 19c_kingdom_guard_09
+3048 engage: kingdom_guard holds glock_17 dist 1.3 move  parries 0/0 blocks 0/0 cast 0
+3052 screenshot 19c_kingdom_guard_10
+3058 engage: kingdom_guard holds glock_17 dist 0.9 move  parries 0/0 blocks 0/0 cast 0
+3058 screenshot 19c_kingdom_guard_11
+3064 screenshot 19c_kingdom_guard_12
+3069 engage: kingdom_guard holds glock_17 dist 0.9 move  parries 0/0 blocks 0/0 cast 0
+3070 screenshot 19c_kingdom_guard_13
+3076 screenshot 19c_kingdom_guard_14
+3079 engage: kingdom_guard holds glock_17 dist 1.0 move  parries 0/0 blocks 0/0 cast 0
+3082 screenshot 19c_kingdom_guard_15
+3088 screenshot 19c_kingdom_guard_16
+3088 engage: kingdom_guard holds glock_17 dist 1.0 move  parries 0/0 blocks 0/0 cast 0
+3094 screenshot 19c_kingdom_guard_17
+3100 screenshot 19c_kingdom_guard_18
+3103 engage: kingdom_guard holds glock_17 dist 1.2 move  parries 0/0 blocks 0/0 cast 0
+3106 screenshot 19c_kingdom_guard_19
+3109 engage: kingdom_guard holds glock_17 dist 2.0 move  parries 0/0 blocks 0/0 cast 0
+3112 screenshot 19c_kingdom_guard_20
+3118 screenshot 19c_kingdom_guard_21
+3123 engage: kingdom_guard holds glock_17 dist 2.0 move  parries 0/0 blocks 0/0 cast 0
+3124 screenshot 19c_kingdom_guard_22
+3130 screenshot 19c_kingdom_guard_23
+3130 engage: kingdom_guard holds glock_17 dist 0.6 move  parries 0/0 blocks 0/0 cast 0
+3138 engage: kingdom_guard holds glock_17 dist 1.5 move  parries 0/0 blocks 0/0 cast 0
+3162 throne -896, 81, -396
+3659 chat: Your game mode has been updated to Spectator Mode
+4962 screenshot 20_throne_room
+5002 king at -895.3 81.0 -395.4 (throne -896, 81, -396, 0.20 blocks)
+5002 capital census {imperial_guard=18, kingdom_guard=35, royal_archmage=1, royal_bodyguard=6, royal_mage=3, royal_sage=1, villager=26, villager_general=4, villager_king=1}
+6802 screenshot 21_throne_room_later
+6822 king at -895.5 81.0 -395.7 (throne -896, 81, -396, 0.20 blocks)
+6823 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
+6823 over the capital at -896 -368
+6826 chat: 【ミルディン王国】この地は村人の王国です
+6830 chat: 【ミルディン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+6835 chat: 【フィオレ王国】この地は村人の王国です
+6947 chat: 【エルセン王国】この地は村人の王国です
+6947 chat: 【エルセン王国】遠征隊（2名・戦力232）が「mossy temple」（legendary_monsters）への遠征の準備を始めました
+8147 chat: 【ミルディン王国】遠征隊が集まらず、遠征を見送りました
+8159 chat: 【エルセン王国】遠征隊が集まらず、遠征を見送りました
+8602 screenshot 22_capital_aerial
+8737 over the capital at -1161 -607
+8998 chat: 【ドラヴィア王国】この地は村人の王国です
+9803 chat: 【ミルディン王国】この地は村人の王国です
+9803 chat: 【ミルディン王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+9815 chat: 【ドラヴィア王国】この地は村人の王国です
+9845 chat: 【ドラヴィア王国】遠征隊（2名・戦力232）が「foundry」（dungeons_arise）への遠征の準備を始めました
+9882 chat: 【イシュタリア王国】この地は村人の王国です
+10202 screenshot 23_helipad
+10214 over the capital at -1146 -745
+11802 screenshot 24_airbase
+11813 at the capital -1161 77 -618
+11863 chat: 【ミルディン王国】遠征隊が集まらず、遠征を見送りました
+12016 chat: 【ドラヴィア王国】この地は村人の王国です
+13402 screenshot 25_helipad_supply
+13508 at the capital -1301 72 -372
+13935 chat: §6[王都] §f王都の御用商人が【石沢】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+15002 screenshot 26_hangar_supply
+15012 at the capital -826 182 -258
+15274 chat: 【ミルディン王国】この地は村人の王国です
+15276 chat: 【ミルディン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+15290 chat: 【ハイデン王国】この地は村人の王国です
+15541 chat: 【イシュタリア王国】この地は村人の王国です
+15599 chat: 【カローネ王国】この地は村人の王国です
+15716 chat: 【ルクセリア王国】この地は村人の王国です
+15716 chat: 【ルクセリア王国】遠征隊（3名・戦力348）が「bronze dungeon」（aether）への遠征の準備を始めました
+15780 chat: 【ベルニカ王国】この地は村人の王国です
+15816 chat: 【ベルニカ王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+16602 screenshot 27_palace_roofs
+16731 over the capital at -535 -646
+17253 chat: 【カローネ王国】この地は村人の王国です
+18202 screenshot 28_airbase_east
+18212 at the capital -896 74 -572
+18226 chat: 【ミルディン王国】遠征隊（3名・戦力348）が「tower spruce」（apotheosis）への遠征の準備を始めました
+18240 chat: 【エルセン王国】遠征隊（2名・戦力232）が「merchant campsite」（dungeons_arise）への遠征の準備を始めました
+18404 chat: 【ドラヴィア王国】この地は村人の王国です
+18404 chat: 【ドラヴィア王国】遠征隊（2名・戦力232）が「ruined citadel」（cataclysm）への遠征の準備を始めました
+18416 chat: 【ベルニカ王国】この地は村人の王国です
+18600 chat: 【ミルディン王国】【ミルディン王国】の行商隊（6人）が【フィオレ王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
+18873 chat: 【アルデア王国】この地は村人の王国です
+18912 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+19436 chat: 【フィオレ王国】【フィオレ王国】の行商隊（3人）が【カローネ王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
+19802 screenshot 29_road_fountain
+19813 at the capital -513 89 -581
+20114 chat: 【石沢】王都の御用商人が到着し、王国の品を納めました：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+21402 screenshot 30_ranch_barn
+21490 at the capital -391 107 -313
+23002 screenshot 31_fortress_east
+23072 king form 0: scale 1.00, health 1024/10000, holding 0 minecraft:air
+23072 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+23072 king form 2: scale 1.80, health 5500/10000, holding 1 minecraft:netherite_sword
+23072 king form 2: scale 1.80, health 1500/10000, holding 1 minecraft:netherite_sword
+23072 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
+23072 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
+23072 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
+23072 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
+23172 screenshot 40_king_forms
+23222 screenshot 41_king_regal
+23272 screenshot 42_king_hero
+23322 screenshot 43_king_broken_55
+23352 screenshot 43b_king_broken_15
+23387 screenshot 44_king_divine_spear
+23422 screenshot 45_king_divine_bow
+23472 screenshot 46_king_divine_back
+23484 king form 1 (film): scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+23512 screenshot 47_film_hero_kneel
+23532 screenshot 48_film_hero_pillar
+23557 chat: 英雄王アルブ：我が剣は民のために。我が盾は王国のために。
+23569 screenshot 49_film_hero_flash
+23595 king form 2 (film): scale 1.80, health 10000/10000, holding 1 minecraft:netherite_sword
+23595 king form 2 (film): scale 1.80, health 1024/10000, holding 1 minecraft:netherite_sword
+23622 screenshot 50_film_glitch_a
+23662 screenshot 51_film_glitch_b
+23725 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
+23725 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
+23725 king form 3 (film): scale 2.20, health 1024/10000, holding 1 minecraft:mace
+23762 screenshot 52_film_divine_peel
+23802 screenshot 53_film_divine_rise
+23837 screenshot 54_film_divine_name
+23857 screenshot 55_film_divine_climax
+23874 chat: ――我が真名を知れ。
+23874 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
+23874 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
+23874 chat: ――我が真名を知れ。
+23874 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
+23874 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
+23874 chat: ――我が真名を知れ。
+23874 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
+23874 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
+23912 waza scenes planned to tick 29102
+23912 relic scenes planned to tick 31325
+23912 king moves planned to tick 31330
+23924 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+23972 screenshot 56_0_sword_hold
+23984 screenshot 56_0_sword_hold_side
+24008 screenshot 57_0_00_sword_sweep_w
+24012 screenshot 57_0_00_sword_sweep_s
+24038 screenshot 57_0_01_sword_return_w
+24042 screenshot 57_0_01_sword_return_s
+24074 screenshot 57_0_02_sword_cleave_w
+24078 screenshot 57_0_02_sword_cleave_s
+24104 screenshot 57_0_03_sword_rising_w
+24108 screenshot 57_0_03_sword_rising_s
+24138 screenshot 57_0_04_sword_thrust_w
+24142 screenshot 57_0_04_sword_thrust_s
+24166 screenshot 57_0_05_sword_bash_w
+24170 screenshot 57_0_05_sword_bash_s
+24204 screenshot 57_0_06_sword_spin_w
+24208 screenshot 57_0_06_sword_spin_s
+24236 screenshot 57_0_07_sword_leap_w
+24240 screenshot 57_0_07_sword_leap_s
+24266 screenshot 57_0_08_sword_dash_w
+24270 screenshot 57_0_08_sword_dash_s
+24302 screenshot 57_0_09_sword_wave_w
+24306 screenshot 57_0_09_sword_wave_s
+24343 king form 2: scale 1.80, health 6000/10000, holding 1 minecraft:netherite_sword
+24392 screenshot 56_1_broken_hold
+24404 screenshot 56_1_broken_hold_side
+24426 screenshot 57_1_00_broken_shard_w
+24430 screenshot 57_1_00_broken_shard_s
+24460 screenshot 57_1_01_broken_lag_w
+24464 screenshot 57_1_01_broken_lag_s
+24490 screenshot 57_1_02_broken_blink_w
+24494 screenshot 57_1_02_broken_blink_s
+24522 screenshot 57_1_03_broken_multi_w
+24526 screenshot 57_1_03_broken_multi_s
+24558 screenshot 57_1_04_broken_rewind_w
+24562 screenshot 57_1_04_broken_rewind_s
+24590 screenshot 57_1_05_broken_blocks_w
+24594 screenshot 57_1_05_broken_blocks_s
+24620 screenshot 57_1_06_broken_grab_w
+24624 screenshot 57_1_06_broken_grab_s
+24652 screenshot 57_1_07_broken_echo_w
+24656 screenshot 57_1_07_broken_echo_s
+24686 screenshot 57_1_08_broken_hitbox_w
+24690 screenshot 57_1_08_broken_hitbox_s
+24716 screenshot 57_1_09_broken_nan_w
+24720 screenshot 57_1_09_broken_nan_s
+24764 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:mace
+24764 chat: バアル＝ゼブル：雷霆よ、我が手に還れ。――神器、解放。
+24812 screenshot 56_2_clubs_hold
+24824 screenshot 56_2_clubs_hold_side
+24848 screenshot 57_2_00_clubs_smite_w
+24852 screenshot 57_2_00_clubs_smite_s
+24878 screenshot 57_2_01_clubs_flurry_w
+24882 screenshot 57_2_01_clubs_flurry_s
+24912 screenshot 57_2_02_clubs_rise_w
+24916 screenshot 57_2_02_clubs_rise_s
+24948 screenshot 57_2_03_clubs_quake_w
+24952 screenshot 57_2_03_clubs_quake_s
+24978 screenshot 57_2_04_clubs_spin_w
+24982 screenshot 57_2_04_clubs_spin_s
+25010 screenshot 57_2_05_clubs_throw_w
+25014 screenshot 57_2_05_clubs_throw_s
+25040 screenshot 57_2_06_clubs_cross_w
+25044 screenshot 57_2_06_clubs_cross_s
+25076 screenshot 57_2_07_clubs_leap_w
+25080 screenshot 57_2_07_clubs_leap_s
+25106 screenshot 57_2_08_clubs_chain_w
+25110 screenshot 57_2_08_clubs_chain_s
+25140 screenshot 57_2_09_clubs_shock_w
+25144 screenshot 57_2_09_clubs_shock_s
+25184 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_hoe
+25184 chat: バアル＝ゼブル：蝿どもよ、我が手に来れ。――魔器、解放。
+25232 screenshot 56_3_scythe_hold
+25244 screenshot 56_3_scythe_hold_side
+25270 screenshot 57_3_00_scythe_reap_w
+25274 screenshot 57_3_00_scythe_reap_s
+25300 screenshot 57_3_01_scythe_return_w
+25304 screenshot 57_3_01_scythe_return_s
+25336 screenshot 57_3_02_scythe_neck_w
+25340 screenshot 57_3_02_scythe_neck_s
+25366 screenshot 57_3_03_scythe_hook_w
+25370 screenshot 57_3_03_scythe_hook_s
+25400 screenshot 57_3_04_scythe_spin_w
+25404 screenshot 57_3_04_scythe_spin_s
+25432 screenshot 57_3_05_scythe_throw_w
+25436 screenshot 57_3_05_scythe_throw_s
+25464 screenshot 57_3_06_scythe_wave_w
+25468 screenshot 57_3_06_scythe_wave_s
+25494 screenshot 57_3_07_scythe_soul_w
+25498 screenshot 57_3_07_scythe_soul_s
+25524 screenshot 57_3_08_scythe_low_w
+25528 screenshot 57_3_08_scythe_low_s
+25562 screenshot 57_3_09_scythe_leap_w
+25566 screenshot 57_3_09_scythe_leap_s
+25604 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
+25604 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
+25652 screenshot 56_4_twin_hold
+25664 screenshot 56_4_twin_hold_side
+25685 screenshot 57_4_00_twin_double_w
+25689 screenshot 57_4_00_twin_double_s
+25719 screenshot 57_4_01_twin_cross_w
+25723 screenshot 57_4_01_twin_cross_s
+25750 screenshot 57_4_02_twin_stabs_w
+25754 screenshot 57_4_02_twin_stabs_s
+25784 screenshot 57_4_03_twin_whirl_w
+25788 screenshot 57_4_03_twin_whirl_s
+25818 screenshot 57_4_04_twin_leap_w
+25822 screenshot 57_4_04_twin_leap_s
+25848 screenshot 57_4_05_twin_slide_w
+25852 screenshot 57_4_05_twin_slide_s
+25878 screenshot 57_4_06_twin_rise_w
+25882 screenshot 57_4_06_twin_rise_s
+25916 screenshot 57_4_07_twin_xwave_w
+25920 screenshot 57_4_07_twin_xwave_s
+25942 screenshot 57_4_08_twin_behind_w
+25946 screenshot 57_4_08_twin_behind_s
+25976 screenshot 57_4_09_twin_hundred_w
+25980 screenshot 57_4_09_twin_hundred_s
+26023 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
+26023 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
+26072 screenshot 56_5_spear_hold
+26084 screenshot 56_5_spear_hold_side
+26108 screenshot 57_5_00_spear_thrust_w
+26112 screenshot 57_5_00_spear_thrust_s
+26138 screenshot 57_5_01_spear_double_w
+26142 screenshot 57_5_01_spear_double_s
+26174 screenshot 57_5_02_spear_sweep_w
+26178 screenshot 57_5_02_spear_sweep_s
+26202 screenshot 57_5_03_spear_butt_w
+26206 screenshot 57_5_03_spear_butt_s
+26238 screenshot 57_5_04_spear_twirl_w
+26242 screenshot 57_5_04_spear_twirl_s
+26272 screenshot 57_5_05_spear_dive_w
+26276 screenshot 57_5_05_spear_dive_s
+26302 screenshot 57_5_06_spear_rush_w
+26306 screenshot 57_5_06_spear_rush_s
+26336 screenshot 57_5_07_spear_throw_w
+26340 screenshot 57_5_07_spear_throw_s
+26368 screenshot 57_5_08_spear_bristle_w
+26372 screenshot 57_5_08_spear_bristle_s
+26398 screenshot 57_5_09_spear_heaven_w
+26402 screenshot 57_5_09_spear_heaven_s
+26443 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
+26443 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
+26492 screenshot 56_6_bow_hold
+26504 screenshot 56_6_bow_hold_side
+26528 screenshot 57_6_00_bow_quick_w
+26532 screenshot 57_6_00_bow_quick_s
+26560 screenshot 57_6_01_bow_double_w
+26564 screenshot 57_6_01_bow_double_s
+26594 screenshot 57_6_02_bow_fan_w
+26598 screenshot 57_6_02_bow_fan_s
+26626 screenshot 57_6_03_bow_lob_w
+26630 screenshot 57_6_03_bow_lob_s
+26662 screenshot 57_6_04_bow_pierce_w
+26666 screenshot 57_6_04_bow_pierce_s
+26684 screenshot 57_6_05_bow_retreat_w
+26688 screenshot 57_6_05_bow_retreat_s
+26722 screenshot 57_6_06_bow_rainbow_w
+26726 screenshot 57_6_06_bow_rainbow_s
+26752 screenshot 57_6_07_bow_pin_w
+26756 screenshot 57_6_07_bow_pin_s
+26788 screenshot 57_6_08_bow_burst_w
+26792 screenshot 57_6_08_bow_burst_s
+26814 screenshot 57_6_09_bow_strike_w
+26818 screenshot 57_6_09_bow_strike_s
+26864 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
+26864 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
+26892 veil of flies cast
+26952 screenshot 58_veil_above
+27002 screenshot 58_veil_ground
+27022 azazel on the stage: scale 1.45, name Lv.5 アザゼル［神に叛きし者］
+27068 azazel seen: [Lv.5 アザゼル［神に叛きし者］ at 0.0 0.0 10.0 alive true -> jp.oror.reborn.royal.AzazelRenderer$Evokers]
+27072 screenshot 59_azazel_front
+27084 screenshot 59_azazel_side
+27096 screenshot 59_azazel_back
+27118 screenshot 60_00_azazel_rend_w
+27122 screenshot 60_00_azazel_rend_s
+27158 screenshot 60_01_azazel_forge_w
+27162 screenshot 60_01_azazel_forge_s
+27190 screenshot 60_02_azazel_fangs_w
+27194 screenshot 60_02_azazel_fangs_s
+27222 screenshot 60_03_azazel_gust_w
+27226 screenshot 60_03_azazel_gust_s
+27256 screenshot 60_04_azazel_scapegoat_w
+27260 screenshot 60_04_azazel_scapegoat_s
+27296 screenshot 60_05_azazel_dudael_w
+27300 screenshot 60_05_azazel_dudael_s
+27324 screenshot 60_06_azazel_disarm_w
+27328 screenshot 60_06_azazel_disarm_s
+27360 screenshot 60_07_azazel_dive_w
+27364 screenshot 60_07_azazel_dive_s
+27396 screenshot 60_08_azazel_chains_w
+27400 screenshot 60_08_azazel_chains_s
+27432 screenshot 60_09_azazel_rally_w
+27436 screenshot 60_09_azazel_rally_s
+27524 waza start kokuhaku_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27525 screenshot 62_00_kokuhaku_01_w
+27528 screenshot 62_00_kokuhaku_01_s
+27534 screenshot 62_00_kokuhaku_01_a
+27607 waza start riha_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27612 screenshot 62_01_riha_01_w
+27617 screenshot 62_01_riha_01_s
+27619 screenshot 62_01_riha_01_a
+27691 waza start tenki_19: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27727 screenshot 62_02_tenki_19_w
+27730 screenshot 62_02_tenki_19_s
+27744 screenshot 62_02_tenki_19_a
+27818 waza start nortia_02: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27825 screenshot 62_03_nortia_02_w
+27829 screenshot 62_03_nortia_02_s
+27831 screenshot 62_03_nortia_02_a
+27900 waza start berit_05: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27902 screenshot 62_04_berit_05_w
+27906 screenshot 62_04_berit_05_s
+27908 screenshot 62_04_berit_05_a
+27979 waza start elseria_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+27992 screenshot 62_05_elseria_12_w
+27996 screenshot 62_05_elseria_12_s
+27999 screenshot 62_05_elseria_12_a
+28074 waza start huang_linghua_17: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28084 screenshot 62_06_huang_linghua_17_w
+28089 screenshot 62_06_huang_linghua_17_s
+28091 screenshot 62_06_huang_linghua_17_a
+28166 waza start valeria_10: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28181 screenshot 62_07_valeria_10_w
+28187 screenshot 62_07_valeria_10_s
+28189 screenshot 62_07_valeria_10_a
+28263 waza start ferdinand_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28265 screenshot 62_08_ferdinand_01_w
+28269 screenshot 62_08_ferdinand_01_s
+28271 screenshot 62_08_ferdinand_01_a
+28343 waza start savior_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28351 screenshot 62_09_savior_01_w
+28356 screenshot 62_09_savior_01_s
+28358 screenshot 62_09_savior_01_a
+28432 waza start lucifara_13: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28448 screenshot 62_10_lucifara_13_w
+28453 screenshot 62_10_lucifara_13_s
+28455 screenshot 62_10_lucifara_13_a
+28525 waza start taika_23: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28587 screenshot 62_11_taika_23_w
+28597 screenshot 62_11_taika_23_s
+28611 screenshot 62_11_taika_23_a
+28683 waza start mary_sue_03: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28687 screenshot 62_12_mary_sue_03_w
+28691 screenshot 62_12_mary_sue_03_s
+28693 screenshot 62_12_mary_sue_03_a
+28765 screenshot 62_13_gokuka_01_w
+28765 waza start gokuka_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28770 screenshot 62_13_gokuka_01_s
+28772 screenshot 62_13_gokuka_01_a
+28843 waza start merlinus_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28858 screenshot 62_14_merlinus_12_w
+28864 screenshot 62_14_merlinus_12_s
+28866 screenshot 62_14_merlinus_12_a
+28940 waza start cursed_love_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+28955 screenshot 62_15_cursed_love_12_w
+28959 screenshot 62_15_cursed_love_12_s
+28961 screenshot 62_15_cursed_love_12_a
+29033 waza start elseria_11: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29048 screenshot 62_16_elseria_11_w
+29053 screenshot 62_16_elseria_11_s
+29058 screenshot 62_16_elseria_11_a
+29130 waza start kurma_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29197 screenshot 62_17_kurma_24_w
+29210 screenshot 62_17_kurma_24_s
+29219 screenshot 62_17_kurma_24_a
+29292 waza start teia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29357 screenshot 62_18_teia_24_w
+29367 screenshot 62_18_teia_24_s
+29382 screenshot 62_18_teia_24_a
+29458 waza start bahamut_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29520 screenshot 62_19_bahamut_24_w
+29536 screenshot 62_19_bahamut_24_s
+29547 screenshot 62_19_bahamut_24_a
+29619 waza start demiurgos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29679 screenshot 62_20_demiurgos_24_w
+29692 screenshot 62_20_demiurgos_24_s
+29701 screenshot 62_20_demiurgos_24_a
+29773 waza start yggdrasil_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29838 screenshot 62_21_yggdrasil_24_w
+29851 screenshot 62_21_yggdrasil_24_s
+29859 screenshot 62_21_yggdrasil_24_a
+29932 waza start mels_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+29994 screenshot 62_22_mels_24_w
+30009 screenshot 62_22_mels_24_s
+30020 screenshot 62_22_mels_24_a
+30093 waza start chaos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+30159 screenshot 62_23_chaos_24_w
+30173 screenshot 62_23_chaos_24_s
+30182 screenshot 62_23_chaos_24_a
+30227 chat: Your game mode has been updated to Creative Mode
+30250 relic technique 0 started: true
+30252 bar: 特殊技Ⅰ「断装・水鏡」
+30266 screenshot 70_00_kokuhaku_0_ready
+30273 screenshot 70_00_kokuhaku_0_release
+30283 screenshot 70_00_kokuhaku_0_later
+30346 relic technique 2 started: true
+30346 bar: 必殺技「終ノ太刀・無我」
+30409 screenshot 70_01_kokuhaku_2_ready
+30416 screenshot 70_01_kokuhaku_2_release
+30426 screenshot 70_01_kokuhaku_2_later
+30460 screenshot 70_01_kokuhaku_2_finish
+30526 relic technique 0 started: true
+30526 bar: 特殊技Ⅰ「「とまれ」」
+30542 screenshot 70_02_riha_0_ready
+30549 screenshot 70_02_riha_0_release
+30559 screenshot 70_02_riha_0_later
+30621 relic technique 1 started: true
+30621 bar: 特殊技Ⅱ「九霆雷雲」
+30651 screenshot 70_03_elseria_1_ready
+30652 chat: OrorTester has made the advancement [Monster Hunter]
+30658 screenshot 70_03_elseria_1_release
+30668 screenshot 70_03_elseria_1_later
+30729 relic technique 0 started: true
+30729 bar: 特殊技Ⅰ「磁軌斉射」
+30746 screenshot 70_04_valeria_0_ready
+30753 screenshot 70_04_valeria_0_release
+30763 screenshot 70_04_valeria_0_later
+30799 bar: Nightfall：受け取れる任務報酬 5件 /oror quest list
+30825 relic technique 0 started: true
+30827 bar: 特殊技Ⅰ「色鬼」
+30841 screenshot 70_05_nortia_0_ready
+30847 bar: 色鬼――赤だけが安全
+30848 screenshot 70_05_nortia_0_release
+30858 screenshot 70_05_nortia_0_later
+30920 relic technique 2 started: true
+30920 bar: 必殺技「万象救済」
+30984 screenshot 70_06_savior_2_ready
+30991 screenshot 70_06_savior_2_release
+31001 screenshot 70_06_savior_2_later
+31021 screenshot 70_06_savior_2_finish
+31086 relic technique 0 started: true
+31086 bar: 特殊技Ⅰ「地脈破砕」
+31103 screenshot 70_07_kurma_0_ready
+31110 screenshot 70_07_kurma_0_release
+31120 screenshot 70_07_kurma_0_later
+31182 relic technique 2 started: true
+31182 bar: 必殺技「無限次元天航」
+31246 screenshot 70_08_teia_2_ready
+31253 screenshot 70_08_teia_2_release
+31263 screenshot 70_08_teia_2_later
+31297 screenshot 70_08_teia_2_finish
+31362 relic technique 0 started: true
+31362 bar: 特殊技Ⅰ「潮声波」
+31379 screenshot 70_09_bahamut_0_ready
+31386 screenshot 70_09_bahamut_0_release
+31396 screenshot 70_09_bahamut_0_later
+31458 relic technique 2 started: true
+31458 bar: 必殺技「始終同一」
+31522 screenshot 70_10_ouroboros_2_ready
+31529 screenshot 70_10_ouroboros_2_release
+31539 screenshot 70_10_ouroboros_2_later
+31573 screenshot 70_10_ouroboros_2_finish
+31638 relic technique 2 started: false
+31703 screenshot 70_11_yggdrasil_2_ready
+31710 screenshot 70_11_yggdrasil_2_release
+31720 screenshot 70_11_yggdrasil_2_later
+31735 screenshot 70_11_yggdrasil_2_finish
+31800 relic technique 2 started: true
+31800 bar: 必殺技「無限世界原典」
+31865 screenshot 70_12_demiurgos_2_ready
+31872 screenshot 70_12_demiurgos_2_release
+31882 screenshot 70_12_demiurgos_2_later
+31916 screenshot 70_12_demiurgos_2_finish
+31981 relic technique 2 started: true
+31981 bar: 必殺技「万象を殴り砕く拳」
+32046 screenshot 70_13_brutality_2_ready
+32053 screenshot 70_13_brutality_2_release
+32063 screenshot 70_13_brutality_2_later
+32099 screenshot 70_13_brutality_2_finish
+32165 relic technique 1 started: true
+32165 bar: 特殊技Ⅱ「黒翼円舞」
+32195 screenshot 70_14_lucifara_1_ready
+32202 screenshot 70_14_lucifara_1_release
+32212 screenshot 70_14_lucifara_1_later
+32273 relic technique 1 started: true
+32273 bar: 特殊技Ⅱ「混沌胞子」
+32304 screenshot 70_15_chaos_1_ready
+32311 screenshot 70_15_chaos_1_release
+32321 screenshot 70_15_chaos_1_later
+32377 screenshot 71_relic_gauge
+32388 screen jp.oror.look.Look$RelicTip in PLAY
+32419 screenshot 72_tooltip_weapon
+32436 screen none in PLAY
+32438 screen jp.oror.look.Look$RelicTip in PLAY
+32473 screenshot 73_tooltip_legend
+32493 screen none in PLAY
+32495 screen jp.oror.look.Look$RelicTip in PLAY
+32517 screenshot 74_tooltip_charm
+32533 screen none in PLAY
+32535 screen jp.oror.look.Look$RelicTip in PLAY
+32556 screenshot 75_tooltip_focus
+32575 screen none in PLAY
+32623 finished: complete
