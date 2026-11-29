@@ -81,6 +81,8 @@ public final class DodgeTest {
         BlockPos origin;
         final List<ChunkPos> forced = new ArrayList<>();
         final List<Entity> made = new ArrayList<>();
+        /** (r80, CI: fourteen arrows, the skeleton dealt 3, none seen coming) what each arrow came down on */
+        final java.util.Map<String, Integer> arrowHits = new java.util.TreeMap<>();
         final List<Lane> lanes = new ArrayList<>();
         String phase = "load";
         long phaseAt;
@@ -256,9 +258,11 @@ public final class DodgeTest {
                             // blocks off, else nearer (down to four); those with no open line are counted
                             Vec3 chest = m.position().add(0, m.getBbHeight() * 0.55, 0);
                             double from = 9.0;
-                            while (from >= 4.0 && r.level.clip(new net.minecraft.world.level.ClipContext(chest.add(0, 0, from), chest,
+                            // (r80) nor one standing in the line (an arrow that hits it is no shot at the skeleton)
+                            while (from >= 4.0 && (r.level.clip(new net.minecraft.world.level.ClipContext(chest.add(0, 0, from), chest,
                                 net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, m)).getType()
-                                != net.minecraft.world.phys.HitResult.Type.MISS) {
+                                != net.minecraft.world.phys.HitResult.Type.MISS || !r.level.getEntities(m, new net.minecraft.world.phys.AABB(chest.add(0, 0, from), chest).inflate(0.4),
+                                    x -> x.isPickable() && !(x instanceof net.minecraft.world.entity.projectile.Projectile) && x != l.tester).isEmpty())) {
                                 from -= 1.0;
                             }
                             if (from < 4.0) {
@@ -317,6 +321,29 @@ public final class DodgeTest {
         return new BlockPos(at.getX(), y, at.getZ());
     }
 
+    /** What a test's arrow came down on. */
+    @SubscribeEvent
+    public static void arrowHit(net.neoforged.neoforge.event.entity.ProjectileImpactEvent e) {
+        Run r = run;
+        if (r == null || e.getProjectile().level().isClientSide || !r.made.contains(e.getProjectile())) {
+            return;
+        }
+        String what;
+        if (e.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult eh) {
+            Entity x = eh.getEntity();
+            boolean target = false;
+            for (Lane l : r.lanes) {
+                target |= l.archery && l.mob == x;
+            }
+            what = target ? "target" : x.getType().toShortString();
+        } else if (e.getRayTraceResult() instanceof net.minecraft.world.phys.BlockHitResult bh) {
+            what = "block:" + BuiltInRegistries.BLOCK.getKey(e.getProjectile().level().getBlockState(bh.getBlockPos()).getBlock()).getPath();
+        } else {
+            what = "other";
+        }
+        r.arrowHits.merge(what, 1, Integer::sum);
+    }
+
     private static void finish(Run r, String error) {
         StringBuilder out = new StringBuilder("DODGE-RESULT {\"present\":true,\"lanes\":[");
         int dodgingMelee = 0, twice = 0, meleeLanes = 0, seen = 0, winded = 0;
@@ -365,6 +392,7 @@ public final class DodgeTest {
         out.append(String.format(Locale.ROOT, "],\"dodgingMelee\":%d,\"twice\":%d,\"avgCarry\":%.2f,\"arrowsPassed\":%d,\"minStamina\":%.2f,\"winded\":%d,"
             + "\"veteran\":{\"prowess\":%.2f,\"stamina\":%.0f},\"fresh\":{\"prowess\":%.2f,\"stamina\":%.0f},\"seasoned\":%b,"
             + "\"emptied\":{\"winded\":%b,\"dodgesWinded\":%d,\"windBackAt\":%d},"
+            + "\"arrowHits\":\"" + r.arrowHits.toString().replace('"', '\'') + "\","
             + "\"error\":\"%s\",\"pass\":%b}", dodgingMelee, twice, avgCarry, seen, minStamina, winded, vetP, vetMax, freshP, freshMax, seasoned,
             r.forcedWinded, r.windedDodges, r.recoveredAt, error.replace('"', '\''), pass));
         LOG.info(out.toString());
