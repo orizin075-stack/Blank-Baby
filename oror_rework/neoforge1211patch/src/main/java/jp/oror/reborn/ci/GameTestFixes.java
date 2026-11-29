@@ -144,6 +144,29 @@ public final class GameTestFixes {
     }
 
     /** (053) a miner digs only where no sky is over it: the tests' ore is put under a roof, as ore lies underground. */
+    /**
+     * (r80) The world's own ore round a miner's station (x, z), as far and as deep as a master miner looks, turned to stone,
+     * all but the test's own ore (kx, ky, kz): the arena stands on the world's ground, and ore under it drew the miner away.
+     */
+    public static void bareOre(GameTestHelper h, int x, int z, int kx, int ky, int kz) {
+        net.minecraft.core.BlockPos c = h.absolutePos(new net.minecraft.core.BlockPos(x, 1, z)), keep = h.absolutePos(new net.minecraft.core.BlockPos(kx, ky, kz));
+        net.minecraft.server.level.ServerLevel sl = h.getLevel();
+        int r = jp.oror.reborn.RebornConfig.MINER_RANGE.get() + 14, depth = jp.oror.reborn.RebornConfig.MINER_DEPTH.get() + 6, n = 0;
+        net.minecraft.core.BlockPos.MutableBlockPos q = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                for (int y = Math.max(sl.getMinBuildHeight(), c.getY() - depth); y <= c.getY() + 8; y++) {
+                    q.set(c.getX() + dx, y, c.getZ() + dz);
+                    if (!q.equals(keep) && jp.oror.reborn.VillagerIndustry.ore(sl.getBlockState(q))) {
+                        sl.setBlock(q, Blocks.STONE.defaultBlockState(), 2);
+                        n++;
+                    }
+                }
+            }
+        }
+        LOG.info("BURIED-ORE world ore turned to stone round the miner: {} (range {}, depth {})", n, r, depth);
+    }
+
     public static void roof(GameTestHelper h, int x0, int x1, int z0, int z1) {
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
@@ -176,6 +199,7 @@ public final class GameTestFixes {
         net.minecraft.nbt.CompoundTag d = MobMind.data(v);
         int strikes = d.getInt("Strikes");
         float[] last = MASTER.computeIfAbsent(v, k -> new float[]{0, p.getHealth()});
+        jp.oror.reborn.ci.Trace.watchTarget(v);
         // (the failures: the whole five seconds out, in the full runs only, where the world has long gone on and night
         // falls on the arena) another foe taken in the player's place is told and the duel set back on the player
         if (p.isAlive() && v.getTarget() != p) {

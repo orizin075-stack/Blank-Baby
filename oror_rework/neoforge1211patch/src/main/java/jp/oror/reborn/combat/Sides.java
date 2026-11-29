@@ -38,6 +38,11 @@ public final class Sides {
     }
 
     /** Why the two are on one side (for the log), or null. */
+    /** For the traces: why the two are one side, or null. */
+    public static String reason(LivingEntity a, LivingEntity b) {
+        return why(a, b);
+    }
+
     static String why(LivingEntity a, LivingEntity b) {
         if (a == null || b == null) {
             return null;

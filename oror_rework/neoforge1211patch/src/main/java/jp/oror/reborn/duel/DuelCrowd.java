@@ -134,9 +134,14 @@ public final class DuelCrowd {
         if (r.finale >= 0 && r.finale-- == 0) {
             return false;
         }
-        if (r.finale < 0 && (!r.a.isAlive() && !r.b.isAlive() || r.a.isRemoved() && r.b.isRemoved() || r.age > 20 * 60 * 10
-            || r.a.level() != r.level)) {
+        if (r.finale < 0 && (r.age > 20 * 60 * 10 || gone(r, r.a) && gone(r, r.b))) {
             return false;
+        }
+        // (r80) one duellist gone (dead, removed, elsewhere, a player who has logged out) and the duel is over: the last cheer.
+        // The ring stood on for ten minutes while the other lived on, and took every mob within 20 blocks as an onlooker,
+        // clearing its target each tick (CI: the master villager next door never struck the player it was set on)
+        if (r.finale < 0 && (gone(r, r.a) || gone(r, r.b))) {
+            r.finale = FINALE;
         }
         Vec3 c = r.centre();
         double radius = Math.max(7.0, Math.min(13.0, r.a.distanceTo(r.b) / 2 + 5.5));
@@ -193,13 +198,20 @@ public final class DuelCrowd {
         return true;
     }
 
+    private static boolean gone(Ring r, LivingEntity e) {
+        return !e.isAlive() || e.isRemoved() || e.level() != r.level
+            || e instanceof net.minecraft.server.level.ServerPlayer p && p.hasDisconnected();
+    }
+
     private static void recruit(Ring r, Vec3 c) {
         if (r.crowd.size() >= MOST) {
             return;
         }
         List<PathfinderMob> near = r.level.getEntitiesOfClass(PathfinderMob.class, new AABB(c, c).inflate(REACH, 6, REACH), m -> m.isAlive() && m != r.a && m != r.b
             && !m.isNoAi() && !m.isPassenger() && !m.isVehicle() && m.getNavigation() instanceof GroundPathNavigation
-            && !m.getType().is(Tags.EntityTypes.BOSSES) && !(m instanceof jp.oror.reborn.SupremeEntity) && !m.getTags().contains(HECKLE) && !r.crowd.contains(m));
+            && !m.getType().is(Tags.EntityTypes.BOSSES) && !(m instanceof jp.oror.reborn.SupremeEntity) && !m.getTags().contains(HECKLE) && !r.crowd.contains(m)
+            // (r80) one fighting a fight of its own is no onlooker: it keeps to it (only a mob idle, or set on a duellist, watches)
+            && (m.getTarget() == null || !m.getTarget().isAlive() || m.getTarget() == r.a || m.getTarget() == r.b));
         near.sort(Comparator.comparingDouble(m -> m.distanceToSqr(c)));
         for (PathfinderMob m : near) {
             if (r.crowd.size() >= MOST) {

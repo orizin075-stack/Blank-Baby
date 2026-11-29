@@ -65,6 +65,9 @@ public abstract class GameTestFixesProgressionMixin {
     @Inject(method = "buried_ore_is_excavated_smelted_and_collected", at = @At("RETURN"), remap = false)
     private static void oror$buried(GameTestHelper h, CallbackInfo ci) {
         GameTestFixes.roof(h, 3, 17, 3, 13);
+        // (r80: failed in 2 of the last 12 full runs, "鉱脈へ移動しています / 採掘=1 / 回収=0") the world's own ore in the ground under
+        // the arena, within the master miner's search, drew him off from the test's ore with his cargo
+        GameTestFixes.bareOre(h, 8, 8, 11, 2, 8);
     }
 
     /**

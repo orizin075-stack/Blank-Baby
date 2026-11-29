@@ -55,6 +55,40 @@ public final class Trace {
         System.out.println(sb);
     }
 
+    /** The mobs whose target, let go, is told with who let it go (the master villager's duel). */
+    private static final java.util.Map<Mob, Boolean> WATCH = new java.util.WeakHashMap<>();
+    private static int dropped;
+
+    public static void watchTarget(Mob m) {
+        WATCH.put(m, Boolean.TRUE);
+    }
+
+    /** From MobSetTargetTraceMixin: a watched mob's target about to be let go. */
+    public static void target(Mob m, net.minecraft.world.entity.LivingEntity to) {
+        if (to != null || dropped >= 8 || m.getTarget() == null || !WATCH.containsKey(m)) {
+            return;
+        }
+        dropped++;
+        net.minecraft.world.entity.LivingEntity t = m.getTarget();
+        StringBuilder sb = new StringBuilder("[OROR_TRACE] target-dropped id=" + m.getId() + " t=" + m.level().getGameTime() + " was=" + t.getType().toShortString()
+            + " alliedTo=" + m.isAlliedTo(t) + "/" + t.isAlliedTo(m) + " teams=" + (m.getTeam() == null ? "-" : m.getTeam().getName()) + "/" + (t.getTeam() == null ? "-" : t.getTeam().getName())
+            + " sides=" + jp.oror.reborn.combat.Sides.reason(m, t) + " alive=" + t.isAlive() + " spectator=" + t.isSpectator()
+            + " creative=" + (t instanceof net.minecraft.world.entity.player.Player p && p.isCreative()) + " sameLevel=" + (t.level() == m.level())
+            + " relicOwner=" + m.getPersistentData().hasUUID("ororRelicOwner") + "/" + t.getPersistentData().hasUUID("ororRelicOwner") + " at:");
+        int n = 0;
+        for (StackTraceElement f : Thread.currentThread().getStackTrace()) {
+            String c = f.getClassName();
+            if (c.startsWith("java.") || c.contains("Trace") || c.startsWith("jdk.")) {
+                continue;
+            }
+            sb.append(' ').append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(f.getMethodName()).append(':').append(f.getLineNumber());
+            if (++n >= 12) {
+                break;
+            }
+        }
+        System.out.println(sb);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void blowSeen(LivingIncomingDamageEvent e) {
         if (blows >= 120 || !(e.getEntity() instanceof Player p) || !(e.getSource().getEntity() instanceof AbstractVillager v) || p.level().isClientSide) {
