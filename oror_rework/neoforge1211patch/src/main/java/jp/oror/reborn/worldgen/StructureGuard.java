@@ -29,7 +29,13 @@ import org.slf4j.LoggerFactory;
 @net.neoforged.fml.common.EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class StructureGuard {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
-    private static final ConcurrentHashMap<Long, BoundingBox[]> BOXES = new ConcurrentHashMap<>();
+    /** (r80) A piece's box and the structure it is of (its dimension told by the structure's biomes). */
+    record Box(BoundingBox box, net.minecraft.world.level.levelgen.structure.Structure structure) {
+    }
+
+    private static final ConcurrentHashMap<Long, Box[]> BOXES = new ConcurrentHashMap<>();
+    /** (r80) per dimension: whether a structure's biomes can be there */
+    private static final ConcurrentHashMap<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, Boolean>> HERE = new ConcurrentHashMap<>();
     private static final ThreadLocal<int[]> PLACING = ThreadLocal.withInitial(() -> new int[1]);
     public static final AtomicLong REFUSED = new AtomicLong(), STARTS = new AtomicLong();
     private static Field templateField;
@@ -42,6 +48,7 @@ public final class StructureGuard {
     @net.neoforged.bus.api.SubscribeEvent
     public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
         BOXES.clear();
+        HERE.clear();
     }
 
     /** The template a pool element places, if it is one of OROR's. */
@@ -78,19 +85,20 @@ public final class StructureGuard {
                 continue;
             }
             any = true;
-            BoundingBox b = piece.getBoundingBox();
-            for (int cx = b.minX() >> 4; cx <= b.maxX() >> 4; cx++) {
-                for (int cz = b.minZ() >> 4; cz <= b.maxZ() >> 4; cz++) {
+            BoundingBox bb = piece.getBoundingBox();
+            Box b = new Box(bb, start.getStructure());
+            for (int cx = bb.minX() >> 4; cx <= bb.maxX() >> 4; cx++) {
+                for (int cz = bb.minZ() >> 4; cz <= bb.maxZ() >> 4; cz++) {
                     BOXES.compute(ChunkPos.asLong(cx, cz), (k, old) -> {
                         if (old == null) {
-                            return new BoundingBox[] {b};
+                            return new Box[] {b};
                         }
-                        for (BoundingBox o : old) {
-                            if (o.equals(b)) {
+                        for (Box o : old) {
+                            if (o.box().equals(bb) && o.structure() == b.structure()) {
                                 return old;
                             }
                         }
-                        BoundingBox[] n = Arrays.copyOf(old, old.length + 1);
+                        Box[] n = Arrays.copyOf(old, old.length + 1);
                         n[old.length] = b;
                         return n;
                     });
@@ -119,12 +127,41 @@ public final class StructureGuard {
         }
     }
 
-    /** (r66) Whether the place lies in one of OROR's pieces (any dimension's: the boxes are kept by place only). */
+    /**
+     * (r80, the r78 audit: "構造物の保護キーにディメンション情報がない", "異なるディメンションの同一座標で保護情報が混在") Whether a
+     * structure can stand in this level: its biomes are among those the level's generator makes. With no level known
+     * (an older caller), any level's.
+     */
+    static boolean here(net.minecraft.world.level.Level level, net.minecraft.world.level.levelgen.structure.Structure st) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel sl) || st == null) {
+            return true;
+        }
+        return HERE.computeIfAbsent(sl.dimension(), k -> new ConcurrentHashMap<>()).computeIfAbsent(st, x -> {
+            try {
+                java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> possible = sl.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+                for (net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> b : x.biomes()) {
+                    if (possible.contains(b)) {
+                        return true;
+                    }
+                }
+                return x.biomes().size() == 0;
+            } catch (RuntimeException ex) {
+                return true;
+            }
+        });
+    }
+
+    /** (r66) Whether the place lies in one of OROR's pieces, of any dimension's (the older callers'). */
     public static boolean inside(BlockPos pos) {
-        BoundingBox[] boxes = BOXES.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+        return inside(null, pos);
+    }
+
+    /** (r80) Whether the place lies in one of OROR's pieces in this level. */
+    public static boolean inside(net.minecraft.world.level.Level level, BlockPos pos) {
+        Box[] boxes = BOXES.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
         if (boxes != null) {
-            for (BoundingBox b : boxes) {
-                if (b.isInside(pos)) {
+            for (Box b : boxes) {
+                if (b.box().isInside(pos) && here(level, b.structure())) {
                     return true;
                 }
             }
@@ -134,8 +171,12 @@ public final class StructureGuard {
 
     /** (r66) In one of OROR's pieces, or in the four blocks under one (its footing, under the floor). */
     public static boolean insideOrUnder(BlockPos pos) {
+        return insideOrUnder(null, pos);
+    }
+
+    public static boolean insideOrUnder(net.minecraft.world.level.Level level, BlockPos pos) {
         for (int d = 0; d <= 4; d++) {
-            if (inside(pos.above(d))) {
+            if (inside(level, pos.above(d))) {
                 return true;
             }
         }
@@ -144,15 +185,19 @@ public final class StructureGuard {
 
     /** Whether a world-generation write at the place is to be refused. */
     public static boolean refuse(BlockPos pos) {
+        return refuse(null, pos);
+    }
+
+    public static boolean refuse(net.minecraft.world.level.Level level, BlockPos pos) {
         if (BOXES.isEmpty() || PLACING.get()[0] > 0) {
             return false;
         }
-        BoundingBox[] boxes = BOXES.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+        Box[] boxes = BOXES.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
         if (boxes == null) {
             return false;
         }
-        for (BoundingBox b : boxes) {
-            if (b.isInside(pos)) {
+        for (Box b : boxes) {
+            if (b.box().isInside(pos) && here(level, b.structure())) {
                 REFUSED.incrementAndGet();
                 return true;
             }

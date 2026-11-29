@@ -38,7 +38,8 @@ public final class GunFlank {
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel sl)
             || (m.tickCount + m.getId()) % EVERY != 0 || m instanceof RoyalMob || m.isNoGravity() || m.isNoAi()
-            || m.isPassenger() || !Guns.held(m.getMainHandItem())) {
+            || m.isPassenger() || !Guns.held(m.getMainHandItem()) || MobDown.isDown(m)) {
+            // (r80, the r78 audit: no flank orders to a mob that is down)
             return;
         }
         LivingEntity t = m.getTarget();

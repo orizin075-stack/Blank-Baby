@@ -104,7 +104,7 @@ public final class BuildingGuard {
         if (e.canGrief() && who != null && !who.level().isClientSide && !(who instanceof Player) && who.level() instanceof ServerLevel
             // villagers farm and build in their own houses, and the capital has its own rule (above and CAPITAL-SHIELD)
             && !(who instanceof net.minecraft.world.entity.npc.AbstractVillager) && !inCapital(who.blockPosition(), 64)
-            && (jp.oror.reborn.worldgen.StructureGuard.inside(who.blockPosition()) || jp.oror.reborn.worldgen.StructureGuard.inside(who.blockPosition().below(2)))) {
+            && (jp.oror.reborn.worldgen.StructureGuard.inside(who.level(), who.blockPosition()) || jp.oror.reborn.worldgen.StructureGuard.inside(who.level(), who.blockPosition().below(2)))) {
             e.setCanGrief(false);
             griefStopped++;
             if (GRIEF_SEEN.add(who.getType()) && stageGriefLogged++ < 20) {
@@ -149,7 +149,7 @@ public final class BuildingGuard {
             int had = e.getAffectedBlocks().size();
             java.util.Map<Long, java.util.List<net.minecraft.world.level.levelgen.structure.StructureStart>> stages = new java.util.HashMap<>();
             e.getAffectedBlocks().removeIf(p -> stage(sl, p, stages));
-            if ((e.getAffectedBlocks().size() < had || jp.oror.reborn.worldgen.StructureGuard.inside(at)) && stageBlastsLogged++ < 20) {
+            if ((e.getAffectedBlocks().size() < had || jp.oror.reborn.worldgen.StructureGuard.inside(sl, at)) && stageBlastsLogged++ < 20) {
                 LOG.info("STAGE-BLAST {\"at\":\"{}\",\"by\":\"{}\",\"spared\":{}}", at.toShortString(),
                     direct == null ? (indirect == null ? "-" : indirect.getType().toShortString()) : direct.getType().toShortString(), had - e.getAffectedBlocks().size());
             }
@@ -279,7 +279,7 @@ public final class BuildingGuard {
             });
         });
         // the pieces the world knows of here, or (a stage set out by hand, as the gods' check does) whose boxes StructureGuard holds
-        if (jp.oror.reborn.worldgen.StructureGuard.inside(p) && !inCapital(p, 64)) {
+        if (jp.oror.reborn.worldgen.StructureGuard.inside(sl, p) && !inCapital(p, 64)) {
             return true;
         }
         for (net.minecraft.world.level.levelgen.structure.StructureStart start : starts) {

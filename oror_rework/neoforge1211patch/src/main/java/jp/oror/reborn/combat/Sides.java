@@ -63,7 +63,7 @@ public final class Sides {
             return "kingdom";
         }
         boolean ra = a.getPersistentData().getBoolean(RebelPact.ALLY), rb = b.getPersistentData().getBoolean(RebelPact.ALLY);
-        if (ra && rb) {
+        if (ra && rb && !feuding(a, b)) {
             return "rebels";
         }
         return ra && serves(a, b) || rb && serves(b, a) ? "serves" : null;
@@ -78,6 +78,24 @@ public final class Sides {
                 + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()) + ": " + why(m, t) + " ids " + m.getId() + "/" + t.getId()
                 + " t=" + m.level().getGameTime());
         }
+    }
+
+    /**
+     * (r80, the r78 audit: "異なる契約者の反乱軍を一律に味方扱い") Two players' hired allies stand together against the king, as
+     * their friends do, unless those two players are at each other (one struck the other in the last thirty seconds):
+     * then each band fights for its own.
+     */
+    static boolean feuding(LivingEntity a, LivingEntity b) {
+        UUID oa = RebelPact.ownerOf(a), ob = RebelPact.ownerOf(b);
+        if (oa == null || ob == null || oa.equals(ob)) {
+            return false;
+        }
+        Player pa = a.level().getPlayerByUUID(oa), pb = a.level().getPlayerByUUID(ob);
+        return pa != null && pb != null && (struck(pa, pb) || struck(pb, pa));
+    }
+
+    private static boolean struck(Player victim, Player by) {
+        return victim.getLastHurtByMob() == by && victim.tickCount - victim.getLastHurtByMobTimestamp() < 600;
     }
 
     private static boolean village(LivingEntity e) {

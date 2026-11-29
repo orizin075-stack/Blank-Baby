@@ -111,6 +111,10 @@ public final class SiegeGunners {
     }
 
     private static void fire(ServerLevel level, Raider rider, Mob mount, ItemStack held) {
+        // (r80, the r78 audit) a downed gunner fires nothing
+        if (jp.oror.reborn.combat.MobDown.isDown(rider)) {
+            return;
+        }
         GunData gun = GunData.from(held);
         gun.tick(rider, true);
         if (gun.virtualAmmo.get() < 100) {
@@ -151,16 +155,18 @@ public final class SiegeGunners {
     /** The mount's or the rider's target; else the nearest of the kingdom's people in range that the rider can see. */
     static LivingEntity target(ServerLevel level, Raider rider, Mob mount) {
         LivingEntity t = SiegeMounts.target(mount);
-        if (t == null && rider.getTarget() != null && rider.getTarget().isAlive()) {
+        if (t == null && SiegeMounts.valid(rider, rider.getTarget())) {
             t = rider.getTarget();
         }
-        if (t != null && t.isAlive() && t.distanceTo(rider) <= RANGE && rider.hasLineOfSight(t)) {
+        // (r80, the r78 audit) one of its own side (the rider's or the mount's) is never fired at
+        if (t != null && t.isAlive() && t.distanceTo(rider) <= RANGE && rider.hasLineOfSight(t) && !jp.oror.reborn.combat.Sides.friends(rider, t)) {
             return t;
         }
         LivingEntity best = null;
         double bd = RANGE * RANGE;
         for (LivingEntity c : level.getEntitiesOfClass(LivingEntity.class, new AABB(rider.blockPosition()).inflate(RANGE),
-            x -> x.isAlive() && (x instanceof jp.oror.reborn.royal.RoyalMob || x instanceof net.minecraft.world.entity.animal.IronGolem))) {
+            x -> x.isAlive() && (x instanceof jp.oror.reborn.royal.RoyalMob || x instanceof net.minecraft.world.entity.animal.IronGolem)
+                && !jp.oror.reborn.combat.Sides.friends(rider, x) && !jp.oror.reborn.combat.Sides.friends(mount, x))) {
             double d = c.distanceToSqr(rider);
             if (d < bd && rider.hasLineOfSight(c)) {
                 best = c;

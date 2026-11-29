@@ -72,6 +72,8 @@ public class PlacedGear extends Entity {
     private static Field progressField, totalField;
     private static boolean looked;
     private BlockPos litAt;
+    /** (r80) the light level it set there (-1: a save from before r80, whose light is taken as its own) */
+    private int litLevel = -1;
 
     public PlacedGear(EntityType<? extends PlacedGear> type, Level level) {
         super(type, level);
@@ -119,6 +121,7 @@ public class PlacedGear extends Entity {
         }
         if (t.contains("LitAt")) {
             this.litAt = BlockPos.of(t.getLong("LitAt"));
+            this.litLevel = t.contains("LitLevel") ? t.getInt("LitLevel") : -1;
         }
     }
 
@@ -129,6 +132,7 @@ public class PlacedGear extends Entity {
         }
         if (this.litAt != null) {
             t.putLong("LitAt", this.litAt.asLong());
+            t.putInt("LitLevel", this.litLevel);
         }
     }
 
@@ -147,15 +151,19 @@ public class PlacedGear extends Entity {
         }
         if (src.getEntity() instanceof Player p) {
             ItemStack back = this.item().copy();
-            if (!p.getAbilities().instabuild && !p.getInventory().add(back)) {
-                this.spawnAtLocation(back);
+            // (r80, the r78 audit: "回収用ドロップの生成に失敗しても設置物を削除") it is taken up only once the item is in the
+            // player's pack or lies on the ground
+            if (!p.getAbilities().instabuild && !p.getInventory().add(back) && this.spawnAtLocation(back) == null) {
+                return false;
             }
             this.level().playSound(null, this.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6F, 1.0F);
             this.discard();
             return true;
         }
         if (src.is(DamageTypeTags.IS_EXPLOSION) || src.is(DamageTypeTags.IS_FIRE) && !this.kind().equals("dragon_core")) {
-            this.spawnAtLocation(this.item().copy());
+            if (this.spawnAtLocation(this.item().copy()) == null) {
+                return false;
+            }
             this.discard();
             return true;
         }
@@ -263,25 +271,41 @@ public class PlacedGear extends Entity {
         }
     }
 
+    /**
+     * (r80, the r78 audit: "光源の所有権管理", "撤去時にプレイヤーが置き換えた光源まで消す") Its light is a light block it set
+     * itself in empty air, and only that: a light someone else put there (a player's, another piece's) is never taken
+     * over, nor taken away with it; and one replaced since (another block, a light of another level) is no longer its own.
+     */
     private void light(int level) {
         BlockPos at = this.blockPosition();
+        if (this.litAt != null && !this.litAt.equals(at)) {
+            this.unlight();
+        }
         BlockState s = this.level().getBlockState(at);
-        if (s.isAir() || s.is(Blocks.LIGHT)) {
-            if (!s.is(Blocks.LIGHT) || s.getValue(LightBlock.LEVEL) != level) {
-                this.level().setBlock(at, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, level), 3);
+        if (this.litAt != null) {
+            if (!this.ours(s)) {
+                // replaced since: not its own any more
+                this.litAt = null;
             }
-            if (this.litAt != null && !this.litAt.equals(at)) {
-                this.unlight();
-            }
+            return;
+        }
+        if (s.isAir()) {
+            this.level().setBlock(at, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, level), 3);
             this.litAt = at.immutable();
+            this.litLevel = level;
         }
     }
 
+    private boolean ours(BlockState s) {
+        return s.is(Blocks.LIGHT) && (this.litLevel < 0 || s.getValue(LightBlock.LEVEL) == this.litLevel);
+    }
+
     private void unlight() {
-        if (this.litAt != null && !this.level().isClientSide && this.level().getBlockState(this.litAt).is(Blocks.LIGHT)) {
+        if (this.litAt != null && !this.level().isClientSide && this.ours(this.level().getBlockState(this.litAt))) {
             this.level().setBlock(this.litAt, Blocks.AIR.defaultBlockState(), 3);
         }
         this.litAt = null;
+        this.litLevel = -1;
     }
 
     private InteractionResult repair(Player p, InteractionHand hand) {
@@ -333,7 +357,18 @@ public class PlacedGear extends Entity {
         PlacedGear g = new PlacedGear(TYPE, level);
         g.setItem(s);
         g.moveTo(at.x, at.y, at.z, p.getYRot() + 180F, 0F);
-        level.addFreshEntity(g);
+        // (r80, the r78 audit: "壁やブロックとの衝突確認不足", "生成に失敗してもアイテムを消費", "設置失敗時の通知") it is set down only
+        // where it has room and on firm ground, and the item is spent only once it stands; if not, the player is told why
+        BlockPos floor = e.getPos();
+        String why = !level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) ? "床がしっかりしていないので置けません"
+            : !level.noCollision(g, g.getBoundingBox()) ? "ここには置く場所がありません"
+            : !level.getEntities(g, g.getBoundingBox().deflate(0.05), x -> x instanceof LivingEntity || x instanceof PlacedGear).isEmpty() ? "ほかのものと重なるので置けません"
+            : !level.mayInteract(p, floor) || !p.mayUseItemAt(floor.above(), Direction.UP, s) ? "ここには置けません（保護された場所）"
+            : null;
+        if (why != null || !level.addFreshEntity(g)) {
+            p.displayClientMessage(Component.literal(why != null ? why : "置けませんでした").withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
         level.playSound(null, BlockPos.containing(at), SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS, 0.8F, 1.0F);
         if (!p.getAbilities().instabuild) {
             s.shrink(1);

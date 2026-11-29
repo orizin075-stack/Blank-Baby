@@ -155,17 +155,24 @@ public final class SiegeMounts {
 
     static LivingEntity target(Mob m) {
         LivingEntity t = m.getTarget();
-        if (t == null || !t.isAlive() || t.level() != m.level() || t.distanceToSqr(m) > 256 * 256) {
+        if (!valid(m, t)) {
             t = null;
             for (Entity r : m.getPassengers()) {
-                if (r instanceof Mob rm && rm.getTarget() != null && rm.getTarget().isAlive() && rm.getTarget().level() == m.level()
-                    && rm.getTarget().distanceToSqr(m) < 256 * 256) {
+                // (r80, the r78 audit: "航空騎兵の騎手と騎乗先の敵対判定が不一致", "無効なターゲットを引き継ぐ") a rider's target is
+                // taken up only when it is one for the mount and the rider both
+                if (r instanceof Mob rm && valid(m, rm.getTarget()) && !jp.oror.reborn.combat.Sides.friends(rm, rm.getTarget())) {
                     t = rm.getTarget();
                     break;
                 }
             }
         }
         return t;
+    }
+
+    /** A target for the siege's mounts and their guns: alive, here, within 256 blocks, not a spectator, not of its own side. */
+    static boolean valid(Mob m, LivingEntity t) {
+        return t != null && t.isAlive() && !t.isSpectator() && t.level() == m.level() && t.distanceToSqr(m) <= 256 * 256
+            && !jp.oror.reborn.combat.Sides.friends(m, t);
     }
 
     private static void fly(ServerLevel level, Mob m) {

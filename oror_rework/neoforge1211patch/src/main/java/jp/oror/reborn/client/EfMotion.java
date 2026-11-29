@@ -435,6 +435,29 @@ public final class EfMotion {
 
     static final Map<Integer, Active> ACTIVE = new ConcurrentHashMap<>();
     private static final Map<Integer, int[]> SEEN = new ConcurrentHashMap<>();
+    private static int sincePrune;
+    private static Object prunedLevel;
+
+    /**
+     * (r80, the r78 audit: "モーション履歴をエンティティIDで管理", "SEENの削除処理が確認できない", "ワールド切り替え時のモーション
+     * 情報初期化") What is kept by entity id is let go of: all of it when the client's world changes, and every few hundred
+     * frames that of any entity no longer in it (an id is given anew to another entity after).
+     */
+    private static void prune() {
+        net.minecraft.client.multiplayer.ClientLevel lv = net.minecraft.client.Minecraft.getInstance().level;
+        if (lv != prunedLevel) {
+            prunedLevel = lv;
+            ACTIVE.clear();
+            SEEN.clear();
+            return;
+        }
+        if (++sincePrune < 400 || lv == null) {
+            return;
+        }
+        sincePrune = 0;
+        SEEN.keySet().removeIf(id -> lv.getEntity(id) == null);
+        ACTIVE.keySet().removeIf(id -> lv.getEntity(id) == null);
+    }
 
     static String kind(ItemStack s) {
         if (s.isEmpty()) {
@@ -465,19 +488,45 @@ public final class EfMotion {
         return null;
     }
 
+    /**
+     * A weapon's plain combo: its auto attacks only (r80, the r78 audit: "通常攻撃の候補にダッシュ攻撃が混在", "通常コンボに特殊技
+     * flashblock1が混在": the dash attacks and the skills are not a plain swing's). Nightfall's where it is installed, else
+     * Epic Fight's own (FALLBACK; the audit: "剣のコンボ6種類がすべてNightfall依存", "大剣・槍・短剣などの代替モーションが不十分").
+     */
     private static final Map<String, String[]> COMBOS = Map.of(
         "sword", new String[]{"efn:biped/nf_sword/nf_sword_auto1", "efn:biped/nf_sword/nf_sword_auto2", "efn:biped/nf_sword/nf_sword_auto3",
-            "efn:biped/nf_sword/nf_sword_auto4", "efn:biped/nf_sword/nf_sword_dash", "efn:biped/nf_skill/biped_flashblock1"},
+            "efn:biped/nf_sword/nf_sword_auto4"},
         "axe", new String[]{"epicfight:biped/combat/axe_auto1", "epicfight:biped/combat/axe_auto2"},
         "longsword", new String[]{"epicfight:biped/combat/longsword_auto1", "epicfight:biped/combat/longsword_auto2", "epicfight:biped/combat/longsword_auto3"},
-        "tachi", new String[]{"epicfight:biped/combat/tachi_auto1", "epicfight:biped/combat/tachi_auto2", "epicfight:biped/combat/tachi_auto3",
-            "epicfightx:biped/combat/tachi_dash", "epicfightx:biped/skill/rushing_tempo1"},
-        "greatsword", new String[]{"epicfightx:biped/combat/greatsword_auto1", "epicfightx:biped/combat/greatsword_auto2", "epicfightx:biped/combat/greatsword_dash",
-            "efn:biped/ng_greatsword/ng_great_dash"},
-        "spear", new String[]{"epicfightx:biped/combat/spear_twohand_auto1", "epicfightx:biped/combat/spear_twohand_auto2", "epicfightx:biped/skill/grasping_spire_second"},
-        "dagger", new String[]{"epicfightx:biped/combat/dagger_auto1", "epicfightx:biped/combat/dagger_auto2", "epicfightx:biped/combat/dagger_auto3",
-            "epicfightx:biped/combat/dagger_dash"},
+        "tachi", new String[]{"epicfight:biped/combat/tachi_auto1", "epicfight:biped/combat/tachi_auto2", "epicfight:biped/combat/tachi_auto3"},
+        "greatsword", new String[]{"epicfightx:biped/combat/greatsword_auto1", "epicfightx:biped/combat/greatsword_auto2"},
+        "spear", new String[]{"epicfightx:biped/combat/spear_twohand_auto1", "epicfightx:biped/combat/spear_twohand_auto2"},
+        "dagger", new String[]{"epicfightx:biped/combat/dagger_auto1", "epicfightx:biped/combat/dagger_auto2", "epicfightx:biped/combat/dagger_auto3"},
         "fist", new String[]{"epicfightx:biped/combat/fist_auto1", "epicfightx:biped/combat/fist_auto2", "epicfight:biped/combat/fist_auto1"});
+
+    /** (r80) Epic Fight's own autos, where a combo's own are not installed (Nightfall's, Epic Fight's extras). */
+    private static final Map<String, String[]> FALLBACK = Map.of(
+        "sword", new String[]{"epicfight:biped/combat/sword_auto1", "epicfight:biped/combat/sword_auto2", "epicfight:biped/combat/sword_auto3"},
+        "axe", new String[]{"epicfight:biped/combat/sword_auto1", "epicfight:biped/combat/sword_auto2"},
+        "longsword", new String[]{"epicfight:biped/combat/sword_auto1", "epicfight:biped/combat/sword_auto2", "epicfight:biped/combat/sword_auto3"},
+        "tachi", new String[]{"epicfight:biped/combat/longsword_auto1", "epicfight:biped/combat/longsword_auto2", "epicfight:biped/combat/sword_auto1"},
+        "greatsword", new String[]{"epicfight:biped/combat/greatsword_auto1", "epicfight:biped/combat/greatsword_auto2", "epicfight:biped/combat/longsword_auto1",
+            "epicfight:biped/combat/longsword_auto2"},
+        "spear", new String[]{"epicfight:biped/combat/spear_twohand_auto1", "epicfight:biped/combat/spear_twohand_auto2", "epicfight:biped/combat/spear_onehand_auto",
+            "epicfight:biped/combat/longsword_auto1"},
+        "dagger", new String[]{"epicfight:biped/combat/dagger_auto1", "epicfight:biped/combat/dagger_auto2", "epicfight:biped/combat/dagger_auto3",
+            "epicfight:biped/combat/sword_auto1", "epicfight:biped/combat/sword_auto2"},
+        "fist", new String[]{"epicfight:biped/combat/fist_auto1", "epicfight:biped/combat/fist_auto2", "epicfight:biped/combat/fist_auto3"});
+
+    /** The next of a weapon's combo: its own autos where installed, Epic Fight's own otherwise. */
+    private static ResourceLocation combo(String kind, int index) {
+        String[] own = COMBOS.get(kind);
+        ResourceLocation r = own == null ? null : pick(own, index);
+        if (r == null && FALLBACK.containsKey(kind)) {
+            r = pick(FALLBACK.get(kind), index);
+        }
+        return r;
+    }
 
     private static ResourceLocation pick(String[] ids, int index) {
         List<ResourceLocation> have = new ArrayList<>();
@@ -571,6 +620,7 @@ public final class EfMotion {
 
     /** What the mob does now, decided from what the client sees of it; then its pose. Returns false if nothing plays. */
     public static boolean update(LivingEntity mob, float age) {
+        prune();
         int id = mob.getId();
         int[] seen = SEEN.computeIfAbsent(id, k -> new int[]{0, 0, -1000});
         float now = age;
@@ -612,11 +662,15 @@ public final class EfMotion {
         boolean swinging = mob.swinging;
         if (want == null && swinging && seen[0] == 0) {
             String k = kind(mob.getMainHandItem());
-            String[] combo = k == null ? null : COMBOS.get(k);
-            if (combo != null) {
-                seen[1] = now - seen[2] < 40 ? seen[1] + 1 : 0;
+            if (k != null) {
+                // (r80, the audit: "攻撃間隔40tickを基準にコンボ番号を決定") the combo goes on while the last swing's motion is
+                // still playing out or just over (its length and half a second), and starts again after
+                Active last = ACTIVE.get(id);
+                Clip lc = last == null ? null : clip(last.id());
+                float window = lc == null ? 40F : Math.max(20F, lc.length() * 20F + 10F);
+                seen[1] = now - seen[2] < window ? seen[1] + 1 : 0;
                 seen[2] = (int) now;
-                want = pick(combo, seen[1]);
+                want = combo(k, seen[1]);
             }
         }
         seen[0] = swinging ? 1 : 0;

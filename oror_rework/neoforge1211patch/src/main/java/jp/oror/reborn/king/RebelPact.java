@@ -167,23 +167,41 @@ public final class RebelPact {
             m.discard();
             return;
         }
+        // (r80, the r78 audit) a downed ally takes no orders: it kneels where it fell
+        if (jp.oror.reborn.combat.MobDown.isDown(m)) {
+            return;
+        }
         UUID owner = ownerOf(m);
         Player p = owner == null ? null : sl.getPlayerByUUID(owner);
         LivingEntity t = m.getTarget();
-        if (t == null || !t.isAlive() || t == p) {
+        // (r80, the r78 audit: "護衛対象が攻撃されても以前の敵を優先", "プレイヤーを新たに攻撃した敵への反応が遅れる") the one who
+        // has just struck its friend (in the last five seconds) is answered first, whatever it was fighting
+        if (p != null) {
+            LivingEntity hurt = p.getLastHurtByMob();
+            if (hurt != null && hurt != t && p.tickCount - p.getLastHurtByMobTimestamp() < 100 && foeFor(m, hurt, p)) {
+                m.setTarget(hurt);
+                return;
+            }
+        }
+        // a target gone bad (dead, elsewhere, one of its own side now, run off beyond 32 blocks) is let go
+        if (t != null && (!t.isAlive() || t.level() != m.level() || jp.oror.reborn.combat.Sides.friends(m, t) || m.distanceToSqr(t) > 32 * 32)) {
+            m.setTarget(null);
+            t = null;
+        }
+        if (t == null || t == p) {
             LivingEntity pick = null;
             if (p != null) {
                 LivingEntity hurt = p.getLastHurtByMob();
                 LivingEntity hit = p.getLastHurtMob();
-                if (hurt != null && hurt.isAlive() && !hurt.getPersistentData().getBoolean(ALLY) && !member(hurt) && hurt.distanceTo(p) < 24) {
+                if (foeFor(m, hurt, p)) {
                     pick = hurt;
-                } else if (hit != null && hit.isAlive() && !hit.getPersistentData().getBoolean(ALLY) && !member(hit) && hit.distanceTo(p) < 24) {
+                } else if (foeFor(m, hit, p)) {
                     pick = hit;
                 }
             }
             if (pick == null) {
                 List<LivingEntity> foes = sl.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(20),
-                    x -> x.isAlive() && (x instanceof RoyalMob || expeditioner(x)));
+                    x -> x.isAlive() && (x instanceof RoyalMob || expeditioner(x)) && !jp.oror.reborn.combat.Sides.friends(m, x));
                 pick = foes.stream().min((a, b) -> Double.compare(a.distanceToSqr(m), b.distanceToSqr(m))).orElse(null);
             }
             if (pick != null) {
@@ -191,12 +209,49 @@ public final class RebelPact {
             } else if (p != null) {
                 double dd = m.distanceToSqr(p);
                 if (dd > 32 * 32) {
-                    m.teleportTo(p.getX() + sl.random.nextGaussian(), p.getY(), p.getZ() + sl.random.nextGaussian());
+                    // (r80, the r78 audit: "反乱軍の援軍が安全確認なしで瞬間移動する") only to firm, open ground by its friend
+                    net.minecraft.world.phys.Vec3 spot = safeBeside(sl, m, p);
+                    if (spot != null) {
+                        m.teleportTo(spot.x, spot.y, spot.z);
+                        m.getNavigation().stop();
+                    } else {
+                        m.getNavigation().moveTo(p, 1.3);
+                    }
                 } else if (dd > 36) {
                     m.getNavigation().moveTo(p, 1.2);
                 }
             }
         }
+    }
+
+    /** Whether x is one for the ally to fight for its friend p: alive, here, within 24 blocks of p, not of its own side. */
+    static boolean foeFor(Mob m, LivingEntity x, Player p) {
+        return x != null && x != m && x != p && x.isAlive() && !x.isSpectator() && x.level() == m.level() && x.distanceTo(p) < 24
+            && !x.getPersistentData().getBoolean(ALLY) && !member(x) && !jp.oror.reborn.combat.Sides.friends(m, x);
+    }
+
+    /** A spot within three blocks of p where the ally stands on firm ground, out of fire, lava and water, with room; or null. */
+    static net.minecraft.world.phys.Vec3 safeBeside(ServerLevel sl, Mob m, Player p) {
+        for (int i = 0; i < 10; i++) {
+            double x = p.getX() + (i == 0 ? 0 : sl.random.nextGaussian() * 1.5), z = p.getZ() + (i == 0 ? 0 : sl.random.nextGaussian() * 1.5);
+            net.minecraft.core.BlockPos feet = net.minecraft.core.BlockPos.containing(x, p.getY(), z);
+            for (int dy = 1; dy >= -2; dy--) {
+                net.minecraft.core.BlockPos at = feet.above(dy);
+                net.minecraft.world.level.block.state.BlockState below = sl.getBlockState(at.below());
+                if (!below.isFaceSturdy(sl, at.below(), net.minecraft.core.Direction.UP) || below.is(net.minecraft.tags.BlockTags.FIRE)
+                    || below.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK) || below.is(net.minecraft.world.level.block.Blocks.CAMPFIRE)) {
+                    continue;
+                }
+                if (!sl.getFluidState(at).isEmpty() || !sl.getFluidState(at.above()).isEmpty()) {
+                    continue;
+                }
+                net.minecraft.world.phys.Vec3 v = new net.minecraft.world.phys.Vec3(x, at.getY(), z);
+                if (sl.noCollision(m, m.getDimensions(m.getPose()).makeBoundingBox(v))) {
+                    return v;
+                }
+            }
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------------------------------------- favour

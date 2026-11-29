@@ -61,7 +61,8 @@ public final class BrainTargets {
     @SubscribeEvent
     public static void close(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || !(m instanceof AbstractPiglin || m instanceof Hoglin) || m.level().isClientSide
-            || (m.tickCount + m.getId()) % 10 != 0 || m.isNoAi() || m.isPassenger()) {
+            || (m.tickCount + m.getId()) % 10 != 0 || m.isNoAi() || m.isPassenger() || MobDown.isDown(m)) {
+            // (r80, the r78 audit) a downed piglin starts no chase
             return;
         }
         LivingEntity t = m.getTarget();
@@ -76,7 +77,10 @@ public final class BrainTargets {
             return;
         }
         double d = m.distanceToSqr(t);
-        if (d < 2.5 * 2.5 || d > 32 * 32) {
+        // (r80, the r78 audit: "追跡補助が32ブロックを超えると働かない") as far as it can follow a foe (its follow range, a siege's
+        // army's raised), at least 32 blocks, at most 96
+        double reach = Math.max(32, Math.min(96, m.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE)));
+        if (d < 2.5 * 2.5 || d > reach * reach) {
             why(m, d < 6.25 ? "near" : "far");
             return;
         }
@@ -90,11 +94,22 @@ public final class BrainTargets {
             return;
         }
         java.util.Optional<WalkTarget> w = b.getMemory(MemoryModuleType.WALK_TARGET);
-        // walking elsewhere (a hoglin backing off from warped fungus, a piglin to its gold): its brain's choice stands
+        net.minecraft.nbt.CompoundTag pd = m.getPersistentData();
+        // walking elsewhere (a hoglin backing off from warped fungus, a piglin to its gold): its brain's choice stands, for
+        // three seconds. (r80, the r78 audit: "別のBrain移動目標があると追跡補助を中断する") A walk somewhere else held longer than
+        // that, with a foe it is set on in reach, is a stale one (a march's waypoint, a spot it no longer cares for): it goes
+        // to its foe instead
         if (w.isPresent() && !(w.get().getTarget() instanceof net.minecraft.world.entity.ai.behavior.EntityTracker et && et.getEntity() == t)) {
-            why(m, "walk elsewhere " + w.get().getTarget().currentBlockPosition().toShortString());
-            return;
+            int held = pd.getInt("OrorBrainElsewhere") + 1;
+            pd.putInt("OrorBrainElsewhere", held);
+            if (held < 6) {
+                why(m, "walk elsewhere " + w.get().getTarget().currentBlockPosition().toShortString());
+                return;
+            }
+            b.eraseMemory(MemoryModuleType.WALK_TARGET);
+            w = java.util.Optional.empty();
         }
+        pd.remove("OrorBrainElsewhere");
         if (w.isEmpty()) {
             b.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(t, 1.0F, 1));
         }
