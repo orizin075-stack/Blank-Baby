@@ -74,6 +74,9 @@ public final class DodgeTest {
         double carried;
         int carriedCount;
         float lastHealth;
+        /** (r80) where the archers' lane began, and the farthest its skeleton strayed from it */
+        Vec3 home;
+        double strayed;
     }
 
     static final class Run {
@@ -192,6 +195,7 @@ public final class DodgeTest {
                     }
                     l.mob = m;
                     l.archery = who[i][0].equals("minecraft:skeleton");
+                    l.home = m.position();
                     if (l.archery) {
                         // a helmet: in the sun it would burn and go to the shade, off the line of the shots
                         m.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
@@ -246,6 +250,16 @@ public final class DodgeTest {
                         }
                     }
                     if (l.archery) {
+                        // (r80, CI: two runs, fourteen arrows and none came down on anything) it chased the striker kept ten
+                        // blocks before it, out of the lane's loaded chunks, where an arrow set before it stands still: it is
+                        // brought back to where the lane began when it strays more than three blocks (a dodge carries less)
+                        double off = m.position().subtract(l.home).horizontalDistance();
+                        l.strayed = Math.max(l.strayed, off);
+                        if (off > 3.0 && l.dodgeAt < 0) {
+                            m.getNavigation().stop();
+                            m.moveTo(l.home.x, l.home.y, l.home.z, m.getYRot(), m.getXRot());
+                            m.setDeltaMovement(Vec3.ZERO);
+                        }
                         // shot at from ten blocks every second: an arrow on course for its chest
                         l.tester.moveTo(m.getX(), m.getY(), m.getZ() + 10.0, 180F, 0F);
                         if (t > 20 && t % 20 == (i * 3L) % 20) {
@@ -393,6 +407,7 @@ public final class DodgeTest {
             + "\"veteran\":{\"prowess\":%.2f,\"stamina\":%.0f},\"fresh\":{\"prowess\":%.2f,\"stamina\":%.0f},\"seasoned\":%b,"
             + "\"emptied\":{\"winded\":%b,\"dodgesWinded\":%d,\"windBackAt\":%d},"
             + "\"arrowHits\":\"" + r.arrowHits.toString().replace('"', '\'') + "\","
+            + "\"strayed\":" + String.format(Locale.ROOT, "%.1f", r.lanes.stream().filter(x -> x.archery).mapToDouble(x -> x.strayed).max().orElse(-1)) + ","
             + "\"error\":\"%s\",\"pass\":%b}", dodgingMelee, twice, avgCarry, seen, minStamina, winded, vetP, vetMax, freshP, freshMax, seasoned,
             r.forcedWinded, r.windedDodges, r.recoveredAt, error.replace('"', '\''), pass));
         LOG.info(out.toString());
