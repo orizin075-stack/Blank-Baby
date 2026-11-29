@@ -435,7 +435,7 @@ public final class CitadelUpdate {
         }
         if (j.patch.containers().contains(x | z << 4 | saveY << 8) && level.getBlockEntity(p) instanceof Container c) {
             // (r80, the r78 audit: "王都修復時に既存収納物をclearContent()で消去") what was in it is put back into the container
-            // that stands there after, or dropped where it stood (CitadelKeep)
+            // that stands there after, or the nearest of the kingdom's round it (CitadelKeep)
             if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.BlockEntity be) {
                 CitadelKeep.keep(be, c);
             }

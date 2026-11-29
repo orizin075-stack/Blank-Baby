@@ -24,13 +24,15 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class Trace {
     private static int gunLost, blows, dumped;
+    /** Only on the CI's server (its checks named by -Doror.ci): a player's game prints none of it. */
+    private static final boolean ON = !System.getProperty("oror.ci", "").isBlank();
 
     private Trace() {
     }
 
     /** From MobSetItemTraceMixin: a villager's main hand about to change. */
     public static void slot(Mob m, EquipmentSlot slot, ItemStack to) {
-        if (gunLost >= 30 || slot != EquipmentSlot.MAINHAND || !(m instanceof AbstractVillager) || m.level().isClientSide) {
+        if (!ON || gunLost >= 30 || slot != EquipmentSlot.MAINHAND || !(m instanceof AbstractVillager) || m.level().isClientSide) {
             return;
         }
         ItemStack from = m.getMainHandItem();
@@ -60,12 +62,14 @@ public final class Trace {
     private static int dropped;
 
     public static void watchTarget(Mob m) {
-        WATCH.put(m, Boolean.TRUE);
+        if (ON) {
+            WATCH.put(m, Boolean.TRUE);
+        }
     }
 
     /** From MobSetTargetTraceMixin: a watched mob's target about to be let go. */
     public static void target(Mob m, net.minecraft.world.entity.LivingEntity to) {
-        if (to != null || dropped >= 8 || m.getTarget() == null || !WATCH.containsKey(m)) {
+        if (!ON || to != null || dropped >= 8 || m.getTarget() == null || !WATCH.containsKey(m)) {
             return;
         }
         dropped++;
@@ -91,7 +95,7 @@ public final class Trace {
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void blowSeen(LivingIncomingDamageEvent e) {
-        if (blows >= 120 || !(e.getEntity() instanceof Player p) || !(e.getSource().getEntity() instanceof AbstractVillager v) || p.level().isClientSide) {
+        if (!ON || blows >= 120 || !(e.getEntity() instanceof Player p) || !(e.getSource().getEntity() instanceof AbstractVillager v) || p.level().isClientSide) {
             return;
         }
         blows++;
@@ -104,7 +108,7 @@ public final class Trace {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void blowDealt(LivingDamageEvent.Post e) {
-        if (blows >= 120 || !(e.getEntity() instanceof Player p) || !(e.getSource().getEntity() instanceof AbstractVillager v) || p.level().isClientSide) {
+        if (!ON || blows >= 120 || !(e.getEntity() instanceof Player p) || !(e.getSource().getEntity() instanceof AbstractVillager v) || p.level().isClientSide) {
             return;
         }
         blows++;

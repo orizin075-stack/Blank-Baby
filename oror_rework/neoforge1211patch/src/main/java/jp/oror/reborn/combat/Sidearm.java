@@ -52,7 +52,10 @@ public final class Sidearm {
         LivingEntity t = m.getTarget();
         boolean fighting = t != null && t.isAlive();
         double dist = fighting ? m.distanceTo(t) : 99;
-        if (gun && !holstered && dist < 3.5 && Math.abs(t.getY() - m.getY()) < 3) {
+        // (r80) only a foe who comes at him: a player, or a mob set on him. A beast that stands there, a foe busy with another,
+        // he goes on shooting (the JEG rifle check's villager walked up to a still cow and took up his sword)
+        boolean coming = fighting && (t instanceof net.minecraft.world.entity.player.Player || t instanceof Mob tm && tm.getTarget() == m);
+        if (gun && !holstered && coming && dist < 3.5 && Math.abs(t.getY() - m.getY()) < 3) {
             d.put(HOLSTER, main.save(m.registryAccess()));
             ItemStack blade = MobLevels.weapon(m, t.isBlocking() ? "axe" : "sword");
             if (blade.isEmpty()) {

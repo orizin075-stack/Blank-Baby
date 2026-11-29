@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,31 +52,58 @@ public final class CitadelKeep {
         }
         for (Kept k : now) {
             Container into = k.level().getBlockEntity(k.pos()) instanceof Container c ? c : null;
+            List<Container> near = null;
             for (ItemStack s : k.items()) {
-                ItemStack left = s;
-                if (into != null) {
-                    for (int i = 0; i < into.getContainerSize() && !left.isEmpty(); i++) {
-                        ItemStack there = into.getItem(i);
-                        if (there.isEmpty() && into.canPlaceItem(i, left)) {
-                            into.setItem(i, left);
-                            left = ItemStack.EMPTY;
-                        } else if (ItemStack.isSameItemSameComponents(there, left) && there.getCount() < there.getMaxStackSize()) {
-                            int move = Math.min(left.getCount(), there.getMaxStackSize() - there.getCount());
-                            there.grow(move);
-                            left.shrink(move);
-                        }
+                ItemStack left = put(into, s);
+                if (!left.isEmpty()) {
+                    // (r80) no room where it stood: the nearest of the kingdom's containers round it (the same chunk, 12
+                    // blocks), never over the streets (every updated chunk of a capital would spill its stock: the CI's
+                    // CITADEL-UPDATE). What finds no room was the kingdom's stock, and goes as the update's old way did.
+                    if (near == null) {
+                        near = near(k);
+                    }
+                    for (int n = 0; n < near.size() && !left.isEmpty(); n++) {
+                        left = put(near.get(n), left);
                     }
                 }
                 if (!left.isEmpty()) {
-                    Containers.dropItemStack(k.level(), k.pos().getX() + 0.5, k.pos().getY() + 1.0, k.pos().getZ() + 0.5, left);
                     dropped += left.getCount();
                 } else {
                     returned++;
                 }
             }
-            if (into != null) {
-                into.setChanged();
+        }
+    }
+
+    /** What of s does not go into c (null: none). */
+    private static ItemStack put(Container c, ItemStack s) {
+        ItemStack left = s;
+        if (c == null) {
+            return left;
+        }
+        for (int i = 0; i < c.getContainerSize() && !left.isEmpty(); i++) {
+            ItemStack there = c.getItem(i);
+            if (there.isEmpty() && c.canPlaceItem(i, left)) {
+                c.setItem(i, left);
+                left = ItemStack.EMPTY;
+            } else if (ItemStack.isSameItemSameComponents(there, left) && there.getCount() < there.getMaxStackSize()) {
+                int move = Math.min(left.getCount(), there.getMaxStackSize() - there.getCount());
+                there.grow(move);
+                left.shrink(move);
             }
         }
+        c.setChanged();
+        return left;
+    }
+
+    private static List<Container> near(Kept k) {
+        List<Container> out = new ArrayList<>();
+        for (BlockEntity be : k.level().getChunkAt(k.pos()).getBlockEntities().values()) {
+            if (be instanceof Container c && !be.getBlockPos().equals(k.pos()) && be.getBlockPos().distSqr(k.pos()) <= 144) {
+                out.add(c);
+            }
+        }
+        out.sort(java.util.Comparator.comparingDouble(c -> ((BlockEntity) c).getBlockPos().distSqr(k.pos())));
+        return out;
     }
 }
