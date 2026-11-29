@@ -1,9 +1,6 @@
 package jp.oror.reborn.mixin;
 
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,54 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(targets = "jp.oror.reborn.CombatBudget", remap = false)
 public abstract class CombatBudgetFairMixin {
-    private static final class Frame {
-        long time = -1, counted = -100;
-        int used, groups = 1;
-        final java.util.Set<Integer> waiting = new java.util.HashSet<>(), next = new java.util.HashSet<>();
-    }
-
-    private static final Map<ServerLevel, Frame> FAIR = new WeakHashMap<>();
-
     @Inject(method = "take", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$fair(Mob m, ServerLevel level, CallbackInfoReturnable<Boolean> cir) {
-        if (m instanceof jp.oror.reborn.SupremeEntity) {
-            cir.setReturnValue(true);
-            return;
-        }
-        int budget = Math.max(1, jp.oror.reborn.RebornConfig.COMBAT_BUDGET.get());
-        Frame f = FAIR.computeIfAbsent(level, k -> new Frame());
-        long now = level.getGameTime();
-        if (f.time != now) {
-            f.time = now;
-            f.used = 0;
-            f.waiting.clear();
-            f.waiting.addAll(f.next);
-            f.next.clear();
-        }
-        if (now - f.counted >= 20) {
-            int fighting = 0;
-            for (Entity e : level.getAllEntities()) {
-                if (e instanceof Mob x && x.isAlive() && x.getTarget() != null) {
-                    fighting++;
-                }
-            }
-            f.groups = Math.max(1, (fighting + budget - 1) / budget);
-            f.counted = now;
-        }
-        boolean owed = f.waiting.remove(m.getId());
-        if (!owed && Math.floorMod(m.getId(), f.groups) != Math.floorMod(now / 4, f.groups)) {
-            cir.setReturnValue(false);
-            return;
-        }
-        if (f.used >= budget) {
-            // its turn is kept for it: first in the next tick
-            if (f.next.size() < budget) {
-                f.next.add(m.getId());
-            }
-            cir.setReturnValue(false);
-            return;
-        }
-        f.used++;
-        cir.setReturnValue(true);
+        // (the logic outside the mixin package: a class nested in a mixin cannot be loaded, CI crashed at the first tick)
+        cir.setReturnValue(jp.oror.reborn.combat.BudgetFair.take(m, level));
     }
 }
