@@ -60,6 +60,21 @@ public final class MobTraceTest {
         List<String> brain = new ArrayList<>();
         /** (r69) a lane whose mob has not stirred by tick 100 (the blaze, once, in a full run): where and how it stood */
         String stuck;
+        /** (r80) the gun a mod gave it at spawn, taken back for its vanilla weapon */
+        String regeared;
+    }
+
+    /** A vanilla mob's own weapon, as vanilla spawns it. */
+    private static net.minecraft.world.item.ItemStack vanilla(String type) {
+        return new net.minecraft.world.item.ItemStack(switch (type) {
+            case "wither_skeleton" -> net.minecraft.world.item.Items.STONE_SWORD;
+            case "skeleton" -> net.minecraft.world.item.Items.BOW;
+            case "piglin_brute" -> net.minecraft.world.item.Items.GOLDEN_AXE;
+            case "vindicator" -> net.minecraft.world.item.Items.IRON_AXE;
+            case "pillager" -> net.minecraft.world.item.Items.CROSSBOW;
+            case "zombified_piglin" -> net.minecraft.world.item.Items.GOLDEN_SWORD;
+            default -> net.minecraft.world.item.Items.AIR;
+        });
     }
 
     private static final class Run {
@@ -124,6 +139,14 @@ public final class MobTraceTest {
             mob.moveTo(r.at.getX() + i * 12 + 0.5, r.at.getY(), r.at.getZ() + 0.5, 0F, 0F);
             mob.finalizeSpawn(r.level, r.level.getCurrentDifficultyAt(mob.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null);
             mob.setPersistenceRequired();
+            // (r80, CI: the brute spawned with a gun of the pack's gun mod, two of its gun goals running, and stood 30 blocks
+            // off) a gun one of the pack's mods gave it at spawn goes back to its vanilla weapon: this check is of vanilla
+            // mobs' own fighting; mobs with guns are GUN-MOBS' own check
+            net.minecraft.world.item.ItemStack held = mob.getMainHandItem();
+            if (!held.isEmpty() && "gun".equals(jp.oror.reborn.MobEquipmentUse.kind(held))) {
+                l.regeared = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+                mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, vanilla(TYPES[i]));
+            }
             r.level.addFreshEntity(mob);
             l.golem = EntityType.IRON_GOLEM.create(r.level);
             l.golem.moveTo(r.at.getX() + i * 12 + 0.5, r.at.getY(), r.at.getZ() + 8.5, 180F, 0F);
@@ -253,7 +276,8 @@ public final class MobTraceTest {
             out.put(l.type, String.format(Locale.ROOT, "{\"hits\":%d,\"minDist\":%.1f,\"moved\":%.1f,\"stillTicks\":%d,\"alive\":%b,\"ok\":%b,\"goals\":%s%s}",
                 l.hits, l.minDist, l.moved, l.still, l.mob.isAlive(), ok, l.goals.stream().map(s -> "\"" + s + "\"").toList(),
                 (l.brain.isEmpty() ? "" : ",\"brain\":\"" + String.join(" | ", l.brain).replace('"', '\'') + "\"")
-                    + (l.stuck == null ? "" : ",\"stuck\":\"" + l.stuck.replace('"', '\'') + "\"")));
+                    + (l.stuck == null ? "" : ",\"stuck\":\"" + l.stuck.replace('"', '\'') + "\"")
+                    + (l.regeared == null ? "" : ",\"regeared\":\"" + l.regeared + "\"")));
         }
         StringBuilder b = new StringBuilder("{");
         out.forEach((k, v) -> b.append(b.length() > 1 ? "," : "").append('"').append(k).append("\":").append(v));

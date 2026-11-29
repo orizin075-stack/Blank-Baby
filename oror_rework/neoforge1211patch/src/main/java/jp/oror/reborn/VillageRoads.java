@@ -740,8 +740,10 @@ public final class VillageRoads {
         if (along > j.stuckFrom + 3) {
             j.stuckFrom = along;
             j.stuckAt = now;
-        } else if (now - j.stuckAt > 300) {
-            // a wall, a ravine, water: the party goes round it (a dozen blocks on along the road)
+        } else if (now - j.stuckAt > (blocked(lead, now) ? 100 : 300)) {
+            // a wall, a ravine, water: the party goes round it (a dozen blocks on along the road); (r80, CI: the lead
+            // stood eight seconds below a rise five blocks high, every point on beyond his reach) one that finds no way
+            // on goes round after five seconds, not fifteen
             Vec3 on = j.at(Math.min(j.length(), along + 12));
             BlockPos top = surface(level, on);
             if (top != null) {
@@ -760,6 +762,17 @@ public final class VillageRoads {
             }
         }
         realmCheck(level, j, lead.blockPosition(), true);
+    }
+
+    /** The lead finds no way on: his path to the next point not found just now, or ended with him standing. */
+    private static boolean blocked(Entity lead, long now) {
+        if (!(lead instanceof Mob m)) {
+            return false;
+        }
+        java.util.Optional<Long> lost = m.getBrain().checkMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
+            net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED) ? m.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE)
+            : java.util.Optional.empty();
+        return lost.isPresent() && now - lost.get() < 100 || m.getNavigation().isDone() && m.getDeltaMovement().horizontalDistanceSqr() < 1.0E-4;
     }
 
     /** Out of sight: on along the road; in the world again where the road is in loaded ground; arrived at its end. */
