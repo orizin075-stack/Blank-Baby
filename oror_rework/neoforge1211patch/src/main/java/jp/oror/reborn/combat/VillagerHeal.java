@@ -23,17 +23,55 @@ public final class VillagerHeal {
     private VillagerHeal() {
     }
 
+    private static boolean weapon(net.minecraft.world.item.ItemStack h) {
+        if (h.isEmpty()) {
+            return false;
+        }
+        net.minecraft.world.item.Item i = h.getItem();
+        if (i instanceof net.minecraft.world.item.SwordItem || i instanceof net.minecraft.world.item.AxeItem
+            || i instanceof net.minecraft.world.item.ProjectileWeaponItem || i instanceof net.minecraft.world.item.TridentItem
+            || i instanceof net.minecraft.world.item.MaceItem) {
+            return true;
+        }
+        String kind = jp.oror.reborn.MobEquipmentUse.kind(h);
+        return kind != null && !kind.isEmpty();
+    }
+
+    private static final boolean CI = !System.getProperty("oror.ci", "").isBlank();
+    private static int told;
+
+    /** On the CI's server: why a villager low on health was not healed (three times each at most). */
+    private static void why(Villager v, String reason) {
+        int mine = MobMind.data(v).getInt("OrorNoHealTold");
+        if (CI && told < 300 && mine < 3 && v.getHealth() < v.getMaxHealth() * 0.35F) {
+            told++;
+            MobMind.data(v).putInt("OrorNoHealTold", mine + 1);
+            System.out.println("[OROR_TRACE] no-heal id=" + v.getId() + " t=" + v.level().getGameTime() + " " + reason + " hand=" + v.getMainHandItem().getItem()
+                + " target=" + (v.getTarget() == null ? "-" : v.getTarget().getType().toShortString()));
+        }
+    }
+
     private static final java.util.Map<Villager, LivingEntity> FOE = new java.util.WeakHashMap<>();
     private static final java.util.Map<Villager, Long> FOE_AT = new java.util.WeakHashMap<>();
 
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Villager v) || !(v.level() instanceof ServerLevel sl) || (v.tickCount + v.getId()) % 5 != 0
-            || !v.isAlive() || v.isBaby() || !jp.oror.reborn.RebornConfig.SMART_MOBS.get()
-            // a fighter: armed now, or one of the village's fighters, or armed once (its weapon put away as it backs off)
-            || v.getMainHandItem().isEmpty() && !jp.oror.reborn.VillageAI.strong(v) && !MobMind.data(v).getBoolean("VillageGeared")
+            || !v.isAlive() || v.isBaby() || !jp.oror.reborn.RebornConfig.SMART_MOBS.get()) {
+            return;
+        }
+        // (r80) one seen with a weapon in hand is armed once, whoever armed it (the village's gear marks only its own: the
+        // GameTest's villager, armed by AdaptiveCombat, put its weapon away as it backed off before it was ever seen low and
+        // in a fight, and never healed: 12.0 of 45.3 all through)
+        if (weapon(v.getMainHandItem())) {
+            MobMind.data(v).putBoolean("OrorArmedOnce", true);
+        }
+        if (// a fighter: armed now, or one of the village's fighters, or armed once (its weapon put away as it backs off)
+            v.getMainHandItem().isEmpty() && !jp.oror.reborn.VillageAI.strong(v) && !MobMind.data(v).getBoolean("VillageGeared")
+                && !MobMind.data(v).getBoolean("OrorArmedOnce")
             // (r80, the r78 audit) no healing and backing off while it is down: it kneels where it fell
             || MobDown.isDown(v)) {
+            why(v, MobDown.isDown(v) ? "down" : "unarmed");
             return;
         }
         // its foe: the one it fights, or the one that just struck it, or the hostile its senses hold (an armed villager
@@ -55,12 +93,16 @@ public final class VillagerHeal {
             t = FOE.get(v);
         }
         if (t == null || !t.isAlive() || t.level() != sl || v.distanceToSqr(t) > 32 * 32) {
+            why(v, t == null ? "no foe" : "foe gone or far");
             return;
         }
         CompoundTag n = MobMind.data(v);
         long now = sl.getGameTime();
         double share = MobMind.stance(v).equals("defensive") ? 0.6 : 0.35;
         if (n.getLong("NextHeal") > now || v.getHealth() >= v.getMaxHealth() * share) {
+            if (n.getLong("NextHeal") <= now) {
+                why(v, "health " + v.getHealth() + " over " + share);
+            }
             return;
         }
         v.heal((float) Math.min(v.getMaxHealth() * 0.2, 12.0 * MobMind.strength(v)));
