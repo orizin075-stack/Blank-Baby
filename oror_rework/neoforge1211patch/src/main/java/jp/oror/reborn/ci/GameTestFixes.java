@@ -238,8 +238,18 @@ public final class GameTestFixes {
         t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1024.0);
         t.setHealth(1024.0F);
         v.setTarget(t);
-        h.succeedWhen(() -> h.assertTrue(MobMind.data(v).getInt("CriticalHits") > 0 && t.getHealth() < 1024.0F,
-            String.format(Locale.ROOT, "A real jump descends before a critical strike is counted: criticals %d, husk %.0f, %.2f apart, target %s",
-                MobMind.data(v).getInt("CriticalHits"), t.getHealth(), v.distanceTo(t), v.getTarget() == null ? "none" : v.getTarget().getType().toShortString())));
+        // (r80, CI: the husk was dead in nine seconds, "criticals 0, husk 0", its stamina broken and the downed blows on it
+        // three times and a tenth of its health, before a jump came) each blow on it is told and its health given back, so
+        // that it stands until the jump's critical comes
+        float[] taken = {0F};
+        h.succeedWhen(() -> {
+            if (t.isAlive() && t.getHealth() < 1024.0F) {
+                taken[0] += 1024.0F - t.getHealth();
+                t.setHealth(1024.0F);
+            }
+            h.assertTrue(MobMind.data(v).getInt("CriticalHits") > 0 && taken[0] > 0F,
+                String.format(Locale.ROOT, "A real jump descends before a critical strike is counted: criticals %d, husk took %.0f, alive %b, %.2f apart, target %s",
+                    MobMind.data(v).getInt("CriticalHits"), taken[0], t.isAlive(), v.distanceTo(t), v.getTarget() == null ? "none" : v.getTarget().getType().toShortString()));
+        });
     }
 }
