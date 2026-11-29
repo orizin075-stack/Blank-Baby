@@ -875,8 +875,12 @@ public final class KingStoryTest {
         if (h.getInt(r.lastId) == 0) {
             double moved = r.king.position().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(r.at));
             double zd = r.lastDummy != null ? r.lastDummy.distanceTo(r.king) : -1;
-            r.notes.append(String.format(java.util.Locale.ROOT, "%s(k%.1f,z%.1f,%s) ", r.lastId, moved, zd,
-                r.lastDummy == null ? "-" : r.lastDummy.isAlive() ? "a" : "d"));
+            net.minecraft.world.entity.LivingEntity kt = r.king.getTarget();
+            r.notes.append(String.format(java.util.Locale.ROOT, "%s(k%.1f,z%.1f,%s,t=%s,v=%s,down=%s,y%.0f) ", r.lastId, moved, zd,
+                r.lastDummy == null ? "-" : r.lastDummy.isAlive() ? "a" : "d",
+                kt == null ? "-" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(kt.getType()).getPath() + "@" + String.format(java.util.Locale.ROOT, "%.0f", kt.distanceTo(r.king)),
+                r.king.getVehicle() == null ? "-" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(r.king.getVehicle().getType()).getPath(),
+                jp.oror.reborn.combat.MobDown.isDown(r.king), r.king.getY() - r.at.getY()));
         }
         r.lastId = null;
     }
