@@ -1,754 +1,1327 @@
-420 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-520 screenshot popup_VersionCheckWarningScreen
-520 press gui.proceed
-521 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-622 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-682 press selectWorld.create
-683 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-783 screenshot popup_ConfirmScreen
-783 press gui.yes
-784 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-810 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-810 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-810 chat: [JEG] Commands
-810 chat: ------------------------------
-810 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-810 chat: ------------------------------
-810 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-810 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-810 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-810 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-810 chat: OrorTester has made the advancement [Suit Up]
-811 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-811 chat: OrorTester has made the advancement [Ice and Fire]
-811 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-941 chat: Battle dimension backup completed.
-971 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1071 screenshot popup_
-1072 screen none in LOADING
-1076 chat: Your game mode has been updated to Creative Mode
-1102 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1113 stage at -320 87 224
-1272 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:pillager -> net.minecraft.client.renderer.entity.PillagerRenderer holding 1 tacz:modern_kinetic_gun, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
-1332 screenshot 10_royals
-1343 swing row 0: 8
-1345 screenshot 11_royals_swing
-1350 screenshot 11b_royals_swing_mid
-1356 screenshot 11c_royals_swing_late
-1362 swing row 0: 8
-1366 screenshot 11d_royals_combo2
-1432 screenshot 12_villagers
-1442 swing row 10: 6
-1445 screenshot 13_villagers_swing
-1453 swing row 10: 6
-1454 screenshot 13b_villagers_swing_early
-1460 screenshot 13c_villagers_combo2_mid
-1532 screenshot 14_king_close
-1602 screenshot 15_general_close
-1672 screenshot 16_imperial_close
-1742 screenshot 17_royals_back
-1812 screenshot 18_trader_close
-1817 arms on show
-1932 screenshot 19_arms
-1934 creatures on show
-2052 screenshot 19b_creatures
-2065 gear on show
-2172 screenshot 32_gear
-2212 screenshot 33_gear_worn
-2215 gear at work
-2224 screenshot 34_gear_at_work
-2274 screenshot 35_gear_recharging
-2276 gear worn: 5 of 5
-2288 screenshot 36_gear_worn_front
-2298 screenshot 37_gear_worn_back
-2306 screenshot 38_gear_worn_hand
-2312 gear taken off: 5 of 5
-2313 duel: valeria
-2318 engage: valeria holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2329 engage: valeria holds valeria_weapon dist 1.4 move spin_slash parries 0/0 blocks 0/0 cast 0
-2338 engage: valeria holds valeria_legend dist 2.8 move spin_slash parries 1/0 blocks 0/0 cast 0
-2339 bar: 万機創匠 ヴァレリア・フォルジェ　◆ Endless Workshop ◆ (Awakened)
-2348 engage: valeria holds valeria_legend dist 2.8 move spin_slash parries 1/0 blocks 0/0 cast 1
-2352 screenshot 19c_valeria_00
-2358 screenshot 19c_valeria_01
-2361 engage: valeria holds valeria_legend dist 4.6 move  parries 1/0 blocks 0/0 cast 2
-2361 chat: §6楓の村の遠征隊と楓沢の遠征隊が鉢合わせし、争い始めた！
-2364 screenshot 19c_valeria_02
-2369 engage: valeria holds valeria_legend dist 6.2 move  parries 1/0 blocks 0/0 cast 2
-2370 screenshot 19c_valeria_03
-2376 screenshot 19c_valeria_04
-2377 chat: §6楓沢の遠征隊と楓の村の遠征隊が鉢合わせし、争い始めた！
-2382 screenshot 19c_valeria_05
-2382 engage: valeria holds valeria_legend dist 4.2 move  parries 1/0 blocks 0/0 cast 2
-2388 screenshot 19c_valeria_06
-2392 engage: valeria holds valeria_legend dist 2.4 move  parries 1/0 blocks 0/0 cast 2
-2394 screenshot 19c_valeria_07
-2400 screenshot 19c_valeria_08
-2403 engage: valeria holds valeria_legend dist 4.2 move  parries 2/0 blocks 0/0 cast 2
-2406 screenshot 19c_valeria_09
-2409 engage: valeria holds valeria_legend dist 4.1 move  parries 2/0 blocks 0/0 cast 2
-2412 screenshot 19c_valeria_10
-2418 screenshot 19c_valeria_11
-2418 engage: valeria holds valeria_legend dist 2.9 move  parries 2/0 blocks 0/0 cast 2
-2424 screenshot 19c_valeria_12
-2428 engage: valeria holds valeria_legend dist 2.2 move  parries 2/0 blocks 0/0 cast 2
-2430 screenshot 19c_valeria_13
-2436 screenshot 19c_valeria_14
-2439 engage: valeria holds valeria_legend dist 3.3 move  parries 2/0 blocks 0/0 cast 3
-2442 screenshot 19c_valeria_15
-2448 screenshot 19c_valeria_16
-2448 engage: valeria holds valeria_legend dist 1.5 move spin_slash parries 2/0 blocks 0/0 cast 4
-2454 screenshot 19c_valeria_17
-2459 engage: valeria holds valeria_legend dist 0.5 move spin_slash parries 2/0 blocks 0/0 cast 6
-2460 screenshot 19c_valeria_18
-2466 screenshot 19c_valeria_19
-2468 engage: valeria holds valeria_legend dist 2.7 move  parries 2/0 blocks 0/0 cast 7
-2472 screenshot 19c_valeria_20
-2478 screenshot 19c_valeria_21
-2478 engage: valeria holds valeria_legend dist 3.9 move  parries 2/0 blocks 0/0 cast 7
-2484 screenshot 19c_valeria_22
-2489 engage: valeria holds valeria_legend dist 2.4 move  parries 2/0 blocks 0/0 cast 7
-2490 screenshot 19c_valeria_23
-2498 engage: valeria holds valeria_legend dist 3.6 move  parries 2/0 blocks 0/0 cast 7
-2512 duel: kokuhaku
-2518 engage: kokuhaku holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2528 engage: kokuhaku holds kokuhaku_weapon dist 4.6 move  parries 0/0 blocks 0/0 cast 0
-2538 engage: kokuhaku holds kokuhaku_weapon dist 6.4 move  parries 0/0 blocks 0/0 cast 0
-2548 engage: kokuhaku holds kokuhaku_weapon dist 7.4 move  parries 0/0 blocks 0/0 cast 0
-2552 screenshot 19c_kokuhaku_00
-2558 screenshot 19c_kokuhaku_01
-2559 engage: kokuhaku holds kokuhaku_weapon dist 8.3 move  parries 0/0 blocks 0/0 cast 0
-2564 screenshot 19c_kokuhaku_02
-2570 screenshot 19c_kokuhaku_03
-2570 engage: kokuhaku holds kokuhaku_weapon dist 1.8 move  parries 0/0 blocks 0/0 cast 0
-2576 screenshot 19c_kokuhaku_04
-2578 engage: kokuhaku holds kokuhaku_weapon dist 2.3 move  parries 0/0 blocks 0/0 cast 0
-2582 screenshot 19c_kokuhaku_05
-2588 screenshot 19c_kokuhaku_06
-2588 engage: kokuhaku holds kokuhaku_weapon dist 3.1 move  parries 0/0 blocks 0/0 cast 0
-2594 screenshot 19c_kokuhaku_07
-2598 engage: kokuhaku holds kokuhaku_weapon dist 4.5 move  parries 0/0 blocks 0/0 cast 0
-2600 screenshot 19c_kokuhaku_08
-2606 screenshot 19c_kokuhaku_09
-2608 engage: kokuhaku holds kokuhaku_weapon dist 4.3 move  parries 0/0 blocks 0/0 cast 0
-2612 screenshot 19c_kokuhaku_10
-2618 screenshot 19c_kokuhaku_11
-2618 engage: kokuhaku holds kokuhaku_weapon dist 5.6 move  parries 0/0 blocks 0/0 cast 0
-2624 screenshot 19c_kokuhaku_12
-2628 engage: kokuhaku holds kokuhaku_weapon dist 1.9 move  parries 0/0 blocks 0/0 cast 0
-2630 screenshot 19c_kokuhaku_13
-2636 screenshot 19c_kokuhaku_14
-2638 engage: kokuhaku holds kokuhaku_weapon dist 4.2 move  parries 0/0 blocks 0/0 cast 0
-2642 screenshot 19c_kokuhaku_15
-2648 screenshot 19c_kokuhaku_16
-2648 engage: kokuhaku holds kokuhaku_weapon dist 1.5 move  parries 0/0 blocks 0/0 cast 0
-2654 screenshot 19c_kokuhaku_17
-2658 engage: kokuhaku holds kokuhaku_weapon dist 2.1 move  parries 0/0 blocks 0/0 cast 0
-2660 screenshot 19c_kokuhaku_18
-2666 screenshot 19c_kokuhaku_19
-2670 engage: kokuhaku holds kokuhaku_weapon dist 2.7 move  parries 0/0 blocks 0/0 cast 0
-2672 screenshot 19c_kokuhaku_20
-2678 screenshot 19c_kokuhaku_21
-2678 engage: kokuhaku holds kokuhaku_weapon dist 1.7 move  parries 0/0 blocks 0/0 cast 0
-2684 screenshot 19c_kokuhaku_22
-2688 engage: kokuhaku holds kokuhaku_weapon dist 2.0 move  parries 0/0 blocks 0/0 cast 0
-2690 screenshot 19c_kokuhaku_23
-2698 engage: kokuhaku holds kokuhaku_weapon dist 4.2 move  parries 0/0 blocks 0/0 cast 0
-2712 duel: elseria
-2718 engage: elseria holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
-2728 engage: elseria holds elseria_weapon dist 3.8 move nova parries 0/0 blocks 0/0 cast 0
-2738 engage: elseria holds elseria_weapon dist 2.3 move nova parries 0/0 blocks 0/0 cast 0
-2748 engage: elseria holds elseria_weapon dist 3.6 move nova parries 1/0 blocks 0/0 cast 0
-2752 screenshot 19c_elseria_00
-2758 screenshot 19c_elseria_01
-2758 engage: elseria holds elseria_weapon dist 2.2 move  parries 1/0 blocks 0/0 cast 0
-2764 screenshot 19c_elseria_02
-2768 engage: elseria holds elseria_weapon dist 2.5 move  parries 1/0 blocks 0/0 cast 0
-2770 screenshot 19c_elseria_03
-2776 screenshot 19c_elseria_04
-2779 engage: elseria holds elseria_weapon dist 3.0 move  parries 1/0 blocks 0/0 cast 0
-2782 screenshot 19c_elseria_05
-2788 screenshot 19c_elseria_06
-2788 engage: elseria holds elseria_weapon dist 4.9 move  parries 2/0 blocks 0/0 cast 0
-2790 bar: 星脈魔祖 エルセリア・アークノア　◆ Primordial Codex ◆ (Awakened)
-2794 screenshot 19c_elseria_07
-2798 engage: elseria holds elseria_legend dist 3.7 move  parries 2/0 blocks 0/0 cast 1
-2800 screenshot 19c_elseria_08
-2806 screenshot 19c_elseria_09
-2808 engage: elseria holds elseria_legend dist 8.9 move  parries 2/0 blocks 0/0 cast 1
-2812 screenshot 19c_elseria_10
-2818 screenshot 19c_elseria_11
-2818 engage: elseria holds elseria_legend dist 8.5 move  parries 2/0 blocks 0/0 cast 2
-2824 screenshot 19c_elseria_12
-2828 engage: elseria holds elseria_legend dist 7.7 move homing_orbs parries 2/0 blocks 0/0 cast 3
-2830 screenshot 19c_elseria_13
-2836 screenshot 19c_elseria_14
-2838 engage: elseria holds elseria_legend dist 6.3 move homing_orbs parries 2/0 blocks 0/0 cast 5
-2842 screenshot 19c_elseria_15
-2848 screenshot 19c_elseria_16
-2848 engage: elseria holds elseria_legend dist 10.2 move homing_orbs parries 2/0 blocks 0/0 cast 6
-2854 screenshot 19c_elseria_17
-2860 screenshot 19c_elseria_18
-2860 engage: elseria holds elseria_legend dist 4.6 move homing_orbs parries 2/0 blocks 0/0 cast 8
-2866 screenshot 19c_elseria_19
-2868 engage: elseria holds elseria_legend dist 5.0 move homing_orbs parries 2/0 blocks 0/0 cast 9
-2872 screenshot 19c_elseria_20
-2878 screenshot 19c_elseria_21
-2878 engage: elseria holds elseria_legend dist 7.9 move homing_orbs parries 2/0 blocks 0/0 cast 10
-2884 screenshot 19c_elseria_22
-2888 engage: elseria holds elseria_legend dist 7.8 move homing_orbs parries 2/0 blocks 0/0 cast 12
-2890 screenshot 19c_elseria_23
-2898 engage: elseria holds elseria_legend dist 3.7 move  parries 2/0 blocks 0/0 cast 13
-2912 duel: kingdom_guard
-2918 engage: kingdom_guard holds glock_17 dist 3.7 move  parries 0/0 blocks 0/0 cast 0
-2929 engage: kingdom_guard holds glock_17 dist 3.8 move  parries 0/0 blocks 0/0 cast 0
-2938 engage: kingdom_guard holds glock_17 dist 2.5 move  parries 0/0 blocks 0/0 cast 0
-2948 engage: kingdom_guard holds glock_17 dist 1.3 move  parries 0/0 blocks 0/0 cast 0
-2952 screenshot 19c_kingdom_guard_00
-2958 screenshot 19c_kingdom_guard_01
-2959 engage: kingdom_guard holds glock_17 dist 1.3 move  parries 0/0 blocks 0/0 cast 0
-2964 screenshot 19c_kingdom_guard_02
-2968 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-2970 screenshot 19c_kingdom_guard_03
-2976 screenshot 19c_kingdom_guard_04
-2978 engage: kingdom_guard holds glock_17 dist 1.2 move  parries 0/0 blocks 0/0 cast 0
-2982 screenshot 19c_kingdom_guard_05
-2988 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-2988 screenshot 19c_kingdom_guard_06
-2994 screenshot 19c_kingdom_guard_07
-2998 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3000 screenshot 19c_kingdom_guard_08
-3006 screenshot 19c_kingdom_guard_09
-3008 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3012 screenshot 19c_kingdom_guard_10
-3018 screenshot 19c_kingdom_guard_11
-3018 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3024 screenshot 19c_kingdom_guard_12
-3028 engage: kingdom_guard holds glock_17 dist 2.8 move  parries 0/0 blocks 0/0 cast 0
-3030 screenshot 19c_kingdom_guard_13
-3036 screenshot 19c_kingdom_guard_14
-3038 engage: kingdom_guard holds glock_17 dist 4.8 move  parries 0/0 blocks 0/0 cast 0
-3042 screenshot 19c_kingdom_guard_15
-3048 screenshot 19c_kingdom_guard_16
-3048 engage: kingdom_guard holds glock_17 dist 3.3 move  parries 0/0 blocks 0/0 cast 0
-3054 screenshot 19c_kingdom_guard_17
-3058 engage: kingdom_guard holds glock_17 dist 2.8 move  parries 0/0 blocks 0/0 cast 0
-3060 screenshot 19c_kingdom_guard_18
-3066 screenshot 19c_kingdom_guard_19
-3068 engage: kingdom_guard holds glock_17 dist 2.1 move  parries 0/0 blocks 0/0 cast 0
-3072 screenshot 19c_kingdom_guard_20
-3078 screenshot 19c_kingdom_guard_21
-3078 engage: kingdom_guard holds glock_17 dist 1.2 move  parries 0/0 blocks 0/0 cast 0
-3084 screenshot 19c_kingdom_guard_22
-3088 engage: kingdom_guard holds glock_17 dist 1.2 move  parries 0/0 blocks 0/0 cast 0
-3090 screenshot 19c_kingdom_guard_23
-3098 engage: kingdom_guard holds glock_17 dist 1.1 move  parries 0/0 blocks 0/0 cast 0
-3122 throne -448, 81, -700
-3237 chat: Your game mode has been updated to Spectator Mode
-4922 screenshot 20_throne_room
-4962 king at -447.7 81.0 -699.5 (throne -448, 81, -700, 0.24 blocks)
-4962 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
-6762 screenshot 21_throne_room_later
-6782 king at -447.1 81.0 -699.2 (throne -448, 81, -700, 0.46 blocks)
-6782 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
-6782 over the capital at -448 -672
-6785 chat: 【ベルニカ王国】この地は村人の王国です
-6785 chat: 【ベルニカ王国】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
-6785 chat: 【イシュタリア王国】この地は村人の王国です
-6789 chat: 【グラナート王国】この地は村人の王国です
-7392 chat: 【グラナート王国】遠征隊（2名・戦力272）がダンジョンへの遠征の準備を始めました
-7985 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
-8562 screenshot 22_capital_aerial
-8669 over the capital at -713 -911
-8807 chat: 【ヨルムガ王国】この地は村人の王国です
-9331 chat: 【イシュタリア王国】この地は村人の王国です
-9331 chat: 【イシュタリア王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-9403 chat: 【フィオレ王国】この地は村人の王国です
-9416 chat: 【ハイデン王国】この地は村人の王国です
-9416 chat: 【ハイデン王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-9821 chat: §6[王都] §f王都の御用商人が【グラナート王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-10162 screenshot 23_helipad
-10172 over the capital at -698 -1049
-11762 screenshot 24_airbase
-11772 at the capital -713 77 -922
-11782 chat: 【グラナート王国】この地は村人の王国です
-11782 chat: 【イシュタリア王国】遠征隊が集まらず、遠征を見送りました
-11815 chat: 【ハイデン王国】遠征隊が集まらず、遠征を見送りました
-13362 screenshot 25_helipad_supply
-13433 at the capital -853 72 -676
-14962 screenshot 26_hangar_supply
-14972 at the capital -378 182 -562
-15159 chat: 【ヨルムガ王国】この地は村人の王国です
-15178 chat: 【ハイデン王国】この地は村人の王国です
-15178 chat: 【ハイデン王国】遠征隊（2名・戦力232）が「catalonian castle」（ati_structures）への遠征の準備を始めました
-15371 chat: 【フィオレ王国】この地は村人の王国です
-15404 chat: 【ミルディン王国】この地は村人の王国です
-15507 chat: 【フィオレ王国】この地は村人の王国です
-15532 chat: 【フィオレ王国】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-15547 chat: 【フィオレ王国】この地は村人の王国です
-15606 chat: 【ベルニカ王国】この地は村人の王国です
-15606 chat: 【ベルニカ王国】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
-16250 chat: 【ミルディン王国】遠征隊（6名・戦力696）が「abandoned temple」（dungeons_arise）への遠征の準備を始めました
-16562 screenshot 27_palace_roofs
-16652 over the capital at -87 -950
-16993 chat: 【カローネ王国】この地は村人の王国です
-18162 screenshot 28_airbase_east
-18174 at the capital -448 74 -876
-18238 chat: 【ヨルムガ王国】この地は村人の王国です
-18240 chat: 【グラナート王国】遠征隊が集まらず、遠征を見送りました
-18240 chat: 【ルクセリア王国】この地は村人の王国です
-18466 chat: 【ベルニカ王国】【ベルニカ王国】の行商隊（5人）が【ヨルムガ王国】へ出発しました　Unemployedは向こうに移り住みます
-18466 chat: 【イシュタリア王国】【イシュタリア王国】の行商隊（3人）が【風ヶ原】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-18466 chat: 【グラナート王国】【グラナート王国】の行商隊（3人）が【カローネ王国】へ出発しました　荷：Bread×27、Steak×26　Lv.1 Villagerは向こうに移り住みます
-18539 chat: 【ミルディン王国】この地は村人の王国です
-18963 chat: 【ベルニカ王国】遠征隊（2名・戦力232）が「overgrown outpost」（ati_structures）への遠征の準備を始めました
-18965 chat: 【グラナート王国】村の中心近くに銃工房（改造台）を設けました
-19079 chat: 【ハイデン王国】遠征隊（6名・戦力696）が「silverfish nest」（ati_structures）への遠征の準備を始めました
-19287 chat: 【ミルディン王国】遠征隊（4名・戦力464）が「ice spider den」（irons_spellbooks）への遠征の準備を始めました
-19762 screenshot 29_road_fountain
-19772 at the capital -65 89 -885
-21362 screenshot 30_ranch_barn
-21442 at the capital 57 107 -617
-22962 screenshot 31_fortress_east
-23032 king form 0: scale 1.00, health 1024/10000, holding 0 minecraft:air
-23032 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23032 king form 2: scale 1.80, health 5500/10000, holding 1 minecraft:netherite_sword
-23032 king form 2: scale 1.80, health 1500/10000, holding 1 minecraft:netherite_sword
-23032 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
-23032 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
-23032 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
-23032 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
-23132 screenshot 40_king_forms
-23182 screenshot 41_king_regal
-23232 screenshot 42_king_hero
-23282 screenshot 43_king_broken_55
-23312 screenshot 43b_king_broken_15
-23347 screenshot 44_king_divine_spear
-23382 screenshot 45_king_divine_bow
-23432 screenshot 46_king_divine_back
-23442 king form 1 (film): scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23472 screenshot 47_film_hero_kneel
-23492 screenshot 48_film_hero_pillar
-23499 chat: 英雄王アルブ：我が剣は民のために。我が盾は王国のために。
-23529 screenshot 49_film_hero_flash
-23553 king form 2 (film): scale 1.80, health 10000/10000, holding 1 minecraft:netherite_sword
-23553 king form 2 (film): scale 1.80, health 1024/10000, holding 1 minecraft:netherite_sword
-23582 screenshot 50_film_glitch_a
-23622 screenshot 51_film_glitch_b
-23685 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
-23685 king form 3 (film): scale 2.20, health 10000/10000, holding 1 minecraft:mace
-23685 king form 3 (film): scale 2.20, health 1024/10000, holding 1 minecraft:mace
-23722 screenshot 52_film_divine_peel
-23762 screenshot 53_film_divine_rise
-23791 chat: ――我が真名を知れ。
-23791 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23791 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23791 chat: ――我が真名を知れ。
-23791 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23791 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23791 chat: ――我が真名を知れ。
-23791 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
-23791 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
-23797 screenshot 54_film_divine_name
-23817 screenshot 55_film_divine_climax
-23872 waza scenes planned to tick 29102
-23872 relic scenes planned to tick 31325
-23872 king moves planned to tick 31330
-23884 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
-23932 screenshot 56_0_sword_hold
-23944 screenshot 56_0_sword_hold_side
-23968 screenshot 57_0_00_sword_sweep_w
-23972 screenshot 57_0_00_sword_sweep_s
-23998 screenshot 57_0_01_sword_return_w
-24002 screenshot 57_0_01_sword_return_s
-24034 screenshot 57_0_02_sword_cleave_w
-24038 screenshot 57_0_02_sword_cleave_s
-24064 screenshot 57_0_03_sword_rising_w
-24068 screenshot 57_0_03_sword_rising_s
-24098 screenshot 57_0_04_sword_thrust_w
-24102 screenshot 57_0_04_sword_thrust_s
-24126 screenshot 57_0_05_sword_bash_w
-24130 screenshot 57_0_05_sword_bash_s
-24164 screenshot 57_0_06_sword_spin_w
-24168 screenshot 57_0_06_sword_spin_s
-24196 screenshot 57_0_07_sword_leap_w
-24200 screenshot 57_0_07_sword_leap_s
-24226 screenshot 57_0_08_sword_dash_w
-24230 screenshot 57_0_08_sword_dash_s
-24262 screenshot 57_0_09_sword_wave_w
-24266 screenshot 57_0_09_sword_wave_s
-24302 king form 2: scale 1.80, health 6000/10000, holding 1 minecraft:netherite_sword
-24352 screenshot 56_1_broken_hold
-24364 screenshot 56_1_broken_hold_side
-24386 screenshot 57_1_00_broken_shard_w
-24390 screenshot 57_1_00_broken_shard_s
-24420 screenshot 57_1_01_broken_lag_w
-24424 screenshot 57_1_01_broken_lag_s
-24450 screenshot 57_1_02_broken_blink_w
-24454 screenshot 57_1_02_broken_blink_s
-24482 screenshot 57_1_03_broken_multi_w
-24486 screenshot 57_1_03_broken_multi_s
-24518 screenshot 57_1_04_broken_rewind_w
-24522 screenshot 57_1_04_broken_rewind_s
-24550 screenshot 57_1_05_broken_blocks_w
-24554 screenshot 57_1_05_broken_blocks_s
-24580 screenshot 57_1_06_broken_grab_w
-24584 screenshot 57_1_06_broken_grab_s
-24612 screenshot 57_1_07_broken_echo_w
-24616 screenshot 57_1_07_broken_echo_s
-24646 screenshot 57_1_08_broken_hitbox_w
-24650 screenshot 57_1_08_broken_hitbox_s
-24676 screenshot 57_1_09_broken_nan_w
-24680 screenshot 57_1_09_broken_nan_s
-24722 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:mace
-24722 chat: バアル＝ゼブル：雷霆よ、我が手に還れ。――神器、解放。
-24772 screenshot 56_2_clubs_hold
-24784 screenshot 56_2_clubs_hold_side
-24808 screenshot 57_2_00_clubs_smite_w
-24812 screenshot 57_2_00_clubs_smite_s
-24838 screenshot 57_2_01_clubs_flurry_w
-24842 screenshot 57_2_01_clubs_flurry_s
-24872 screenshot 57_2_02_clubs_rise_w
-24876 screenshot 57_2_02_clubs_rise_s
-24908 screenshot 57_2_03_clubs_quake_w
-24912 screenshot 57_2_03_clubs_quake_s
-24938 screenshot 57_2_04_clubs_spin_w
-24942 screenshot 57_2_04_clubs_spin_s
-24970 screenshot 57_2_05_clubs_throw_w
-24974 screenshot 57_2_05_clubs_throw_s
-25000 screenshot 57_2_06_clubs_cross_w
-25004 screenshot 57_2_06_clubs_cross_s
-25036 screenshot 57_2_07_clubs_leap_w
-25040 screenshot 57_2_07_clubs_leap_s
-25066 screenshot 57_2_08_clubs_chain_w
-25070 screenshot 57_2_08_clubs_chain_s
-25100 screenshot 57_2_09_clubs_shock_w
-25104 screenshot 57_2_09_clubs_shock_s
-25142 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_hoe
-25143 chat: バアル＝ゼブル：蝿どもよ、我が手に来れ。――魔器、解放。
-25192 screenshot 56_3_scythe_hold
-25204 screenshot 56_3_scythe_hold_side
-25230 screenshot 57_3_00_scythe_reap_w
-25234 screenshot 57_3_00_scythe_reap_s
-25260 screenshot 57_3_01_scythe_return_w
-25264 screenshot 57_3_01_scythe_return_s
-25296 screenshot 57_3_02_scythe_neck_w
-25300 screenshot 57_3_02_scythe_neck_s
-25326 screenshot 57_3_03_scythe_hook_w
-25330 screenshot 57_3_03_scythe_hook_s
-25360 screenshot 57_3_04_scythe_spin_w
-25364 screenshot 57_3_04_scythe_spin_s
-25392 screenshot 57_3_05_scythe_throw_w
-25396 screenshot 57_3_05_scythe_throw_s
-25424 screenshot 57_3_06_scythe_wave_w
-25428 screenshot 57_3_06_scythe_wave_s
-25454 screenshot 57_3_07_scythe_soul_w
-25458 screenshot 57_3_07_scythe_soul_s
-25484 screenshot 57_3_08_scythe_low_w
-25488 screenshot 57_3_08_scythe_low_s
-25522 screenshot 57_3_09_scythe_leap_w
-25526 screenshot 57_3_09_scythe_leap_s
-25562 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
-25562 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
-25612 screenshot 56_4_twin_hold
-25624 screenshot 56_4_twin_hold_side
-25645 screenshot 57_4_00_twin_double_w
-25649 screenshot 57_4_00_twin_double_s
-25679 screenshot 57_4_01_twin_cross_w
-25683 screenshot 57_4_01_twin_cross_s
-25710 screenshot 57_4_02_twin_stabs_w
-25714 screenshot 57_4_02_twin_stabs_s
-25744 screenshot 57_4_03_twin_whirl_w
-25748 screenshot 57_4_03_twin_whirl_s
-25778 screenshot 57_4_04_twin_leap_w
-25782 screenshot 57_4_04_twin_leap_s
-25808 screenshot 57_4_05_twin_slide_w
-25812 screenshot 57_4_05_twin_slide_s
-25838 screenshot 57_4_06_twin_rise_w
-25842 screenshot 57_4_06_twin_rise_s
-25876 screenshot 57_4_07_twin_xwave_w
-25880 screenshot 57_4_07_twin_xwave_s
-25902 screenshot 57_4_08_twin_behind_w
-25906 screenshot 57_4_08_twin_behind_s
-25936 screenshot 57_4_09_twin_hundred_w
-25940 screenshot 57_4_09_twin_hundred_s
-25982 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
-25982 chat: バアル＝ゼブル：天の雷を、ひと振りの槍に。――雷槍、解放。
-26032 screenshot 56_5_spear_hold
-26044 screenshot 56_5_spear_hold_side
-26068 screenshot 57_5_00_spear_thrust_w
-26072 screenshot 57_5_00_spear_thrust_s
-26098 screenshot 57_5_01_spear_double_w
-26102 screenshot 57_5_01_spear_double_s
-26134 screenshot 57_5_02_spear_sweep_w
-26138 screenshot 57_5_02_spear_sweep_s
-26162 screenshot 57_5_03_spear_butt_w
-26166 screenshot 57_5_03_spear_butt_s
-26198 screenshot 57_5_04_spear_twirl_w
-26202 screenshot 57_5_04_spear_twirl_s
-26232 screenshot 57_5_05_spear_dive_w
-26236 screenshot 57_5_05_spear_dive_s
-26262 screenshot 57_5_06_spear_rush_w
-26266 screenshot 57_5_06_spear_rush_s
-26296 screenshot 57_5_07_spear_throw_w
-26300 screenshot 57_5_07_spear_throw_s
-26328 screenshot 57_5_08_spear_bristle_w
-26332 screenshot 57_5_08_spear_bristle_s
-26358 screenshot 57_5_09_spear_heaven_w
-26362 screenshot 57_5_09_spear_heaven_s
-26403 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
-26403 chat: バアル＝ゼブル：雲間に掛けし我が弓よ。――虹弓、解放。
-26452 screenshot 56_6_bow_hold
-26464 screenshot 56_6_bow_hold_side
-26488 screenshot 57_6_00_bow_quick_w
-26492 screenshot 57_6_00_bow_quick_s
-26520 screenshot 57_6_01_bow_double_w
-26524 screenshot 57_6_01_bow_double_s
-26554 screenshot 57_6_02_bow_fan_w
-26558 screenshot 57_6_02_bow_fan_s
-26586 screenshot 57_6_03_bow_lob_w
-26590 screenshot 57_6_03_bow_lob_s
-26622 screenshot 57_6_04_bow_pierce_w
-26626 screenshot 57_6_04_bow_pierce_s
-26644 screenshot 57_6_05_bow_retreat_w
-26648 screenshot 57_6_05_bow_retreat_s
-26682 screenshot 57_6_06_bow_rainbow_w
-26686 screenshot 57_6_06_bow_rainbow_s
-26712 screenshot 57_6_07_bow_pin_w
-26716 screenshot 57_6_07_bow_pin_s
-26748 screenshot 57_6_08_bow_burst_w
-26752 screenshot 57_6_08_bow_burst_s
-26774 screenshot 57_6_09_bow_strike_w
-26778 screenshot 57_6_09_bow_strike_s
-26823 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
-26823 chat: バアル＝ゼブル：光と蝿、ふたつの刃にて汝を刻まん。――双剣、解放。
-26852 veil of flies cast
-26912 screenshot 58_veil_above
-26962 screenshot 58_veil_ground
-26982 azazel on the stage: scale 1.45, name Lv.5 アザゼル［神に叛きし者］
-27028 azazel seen: [Lv.5 アザゼル［神に叛きし者］ at 0.0 0.0 10.0 alive true -> jp.oror.reborn.royal.AzazelRenderer$Evokers]
-27032 screenshot 59_azazel_front
-27044 screenshot 59_azazel_side
-27056 screenshot 59_azazel_back
-27078 screenshot 60_00_azazel_rend_w
-27082 screenshot 60_00_azazel_rend_s
-27118 screenshot 60_01_azazel_forge_w
-27122 screenshot 60_01_azazel_forge_s
-27150 screenshot 60_02_azazel_fangs_w
-27154 screenshot 60_02_azazel_fangs_s
-27182 screenshot 60_03_azazel_gust_w
-27186 screenshot 60_03_azazel_gust_s
-27216 screenshot 60_04_azazel_scapegoat_w
-27220 screenshot 60_04_azazel_scapegoat_s
-27256 screenshot 60_05_azazel_dudael_w
-27260 screenshot 60_05_azazel_dudael_s
-27284 screenshot 60_06_azazel_disarm_w
-27288 screenshot 60_06_azazel_disarm_s
-27320 screenshot 60_07_azazel_dive_w
-27324 screenshot 60_07_azazel_dive_s
-27356 screenshot 60_08_azazel_chains_w
-27360 screenshot 60_08_azazel_chains_s
-27392 screenshot 60_09_azazel_rally_w
-27396 screenshot 60_09_azazel_rally_s
-27482 waza start kokuhaku_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27485 screenshot 62_00_kokuhaku_01_w
-27488 screenshot 62_00_kokuhaku_01_s
-27494 screenshot 62_00_kokuhaku_01_a
-27566 waza start riha_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27572 screenshot 62_01_riha_01_w
-27577 screenshot 62_01_riha_01_s
-27579 screenshot 62_01_riha_01_a
-27651 waza start tenki_19: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27687 screenshot 62_02_tenki_19_w
-27690 screenshot 62_02_tenki_19_s
-27704 screenshot 62_02_tenki_19_a
-27776 waza start nortia_02: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27785 screenshot 62_03_nortia_02_w
-27789 screenshot 62_03_nortia_02_s
-27791 screenshot 62_03_nortia_02_a
-27860 waza start berit_05: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27862 screenshot 62_04_berit_05_w
-27866 screenshot 62_04_berit_05_s
-27868 screenshot 62_04_berit_05_a
-27938 waza start elseria_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-27952 screenshot 62_05_elseria_12_w
-27956 screenshot 62_05_elseria_12_s
-27959 screenshot 62_05_elseria_12_a
-28032 waza start huang_linghua_17: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28044 screenshot 62_06_huang_linghua_17_w
-28049 screenshot 62_06_huang_linghua_17_s
-28051 screenshot 62_06_huang_linghua_17_a
-28121 waza start valeria_10: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28141 screenshot 62_07_valeria_10_w
-28147 screenshot 62_07_valeria_10_s
-28149 screenshot 62_07_valeria_10_a
-28221 waza start ferdinand_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28225 screenshot 62_08_ferdinand_01_w
-28229 screenshot 62_08_ferdinand_01_s
-28231 screenshot 62_08_ferdinand_01_a
-28302 waza start savior_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28311 screenshot 62_09_savior_01_w
-28316 screenshot 62_09_savior_01_s
-28318 screenshot 62_09_savior_01_a
-28390 waza start lucifara_13: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28408 screenshot 62_10_lucifara_13_w
-28413 screenshot 62_10_lucifara_13_s
-28415 screenshot 62_10_lucifara_13_a
-28485 waza start taika_23: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28547 screenshot 62_11_taika_23_w
-28557 screenshot 62_11_taika_23_s
-28571 screenshot 62_11_taika_23_a
-28644 waza start mary_sue_03: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28647 screenshot 62_12_mary_sue_03_w
-28651 screenshot 62_12_mary_sue_03_s
-28653 screenshot 62_12_mary_sue_03_a
-28725 screenshot 62_13_gokuka_01_w
-28725 waza start gokuka_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28730 screenshot 62_13_gokuka_01_s
-28732 screenshot 62_13_gokuka_01_a
-28802 waza start merlinus_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28818 screenshot 62_14_merlinus_12_w
-28824 screenshot 62_14_merlinus_12_s
-28826 screenshot 62_14_merlinus_12_a
-28898 waza start cursed_love_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-28915 screenshot 62_15_cursed_love_12_w
-28919 screenshot 62_15_cursed_love_12_s
-28921 screenshot 62_15_cursed_love_12_a
-28991 waza start elseria_11: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29008 screenshot 62_16_elseria_11_w
-29013 screenshot 62_16_elseria_11_s
-29018 screenshot 62_16_elseria_11_a
-29090 waza start kurma_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29157 screenshot 62_17_kurma_24_w
-29170 screenshot 62_17_kurma_24_s
-29179 screenshot 62_17_kurma_24_a
-29251 waza start teia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29317 screenshot 62_18_teia_24_w
-29327 screenshot 62_18_teia_24_s
-29342 screenshot 62_18_teia_24_a
-29415 waza start bahamut_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29480 screenshot 62_19_bahamut_24_w
-29496 screenshot 62_19_bahamut_24_s
-29507 screenshot 62_19_bahamut_24_a
-29580 waza start demiurgos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29639 screenshot 62_20_demiurgos_24_w
-29652 screenshot 62_20_demiurgos_24_s
-29661 screenshot 62_20_demiurgos_24_a
-29733 waza start yggdrasil_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29798 screenshot 62_21_yggdrasil_24_w
-29811 screenshot 62_21_yggdrasil_24_s
-29819 screenshot 62_21_yggdrasil_24_a
-29891 waza start mels_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-29954 screenshot 62_22_mels_24_w
-29969 screenshot 62_22_mels_24_s
-29980 screenshot 62_22_mels_24_a
-30052 waza start chaos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-30119 screenshot 62_23_chaos_24_w
-30133 screenshot 62_23_chaos_24_s
-30142 screenshot 62_23_chaos_24_a
-30185 chat: Your game mode has been updated to Creative Mode
-30209 relic technique 0 started: true
-30209 bar: 特殊技Ⅰ「断装・水鏡」
-30226 screenshot 70_00_kokuhaku_0_ready
-30233 screenshot 70_00_kokuhaku_0_release
-30243 screenshot 70_00_kokuhaku_0_later
-30305 relic technique 2 started: true
-30305 bar: 必殺技「終ノ太刀・無我」
-30369 screenshot 70_01_kokuhaku_2_ready
-30376 screenshot 70_01_kokuhaku_2_release
-30386 screenshot 70_01_kokuhaku_2_later
-30420 screenshot 70_01_kokuhaku_2_finish
-30485 relic technique 0 started: true
-30486 bar: 特殊技Ⅰ「「とまれ」」
-30502 screenshot 70_02_riha_0_ready
-30509 screenshot 70_02_riha_0_release
-30519 screenshot 70_02_riha_0_later
-30580 relic technique 1 started: true
-30582 bar: 特殊技Ⅱ「九霆雷雲」
-30611 screenshot 70_03_elseria_1_ready
-30616 chat: OrorTester has made the advancement [Monster Hunter]
-30618 screenshot 70_03_elseria_1_release
-30628 screenshot 70_03_elseria_1_later
-30659 bar: Nightfall：受け取れる任務報酬 5件 /oror quest list
-30689 relic technique 0 started: true
-30689 bar: 特殊技Ⅰ「磁軌斉射」
-30706 screenshot 70_04_valeria_0_ready
-30713 screenshot 70_04_valeria_0_release
-30723 screenshot 70_04_valeria_0_later
-30785 relic technique 0 started: true
-30785 bar: 特殊技Ⅰ「色鬼」
-30801 screenshot 70_05_nortia_0_ready
-30802 bar: 色鬼――黄だけが安全
-30808 screenshot 70_05_nortia_0_release
-30818 screenshot 70_05_nortia_0_later
-30845 bar: Boing!!
-30879 relic technique 2 started: true
-30879 bar: 必殺技「万象救済」
-30944 screenshot 70_06_savior_2_ready
-30951 screenshot 70_06_savior_2_release
-30961 screenshot 70_06_savior_2_later
-30981 screenshot 70_06_savior_2_finish
-31046 relic technique 0 started: true
-31047 bar: 特殊技Ⅰ「地脈破砕」
-31063 screenshot 70_07_kurma_0_ready
-31070 screenshot 70_07_kurma_0_release
-31080 screenshot 70_07_kurma_0_later
-31142 relic technique 2 started: true
-31142 bar: 必殺技「無限次元天航」
-31206 screenshot 70_08_teia_2_ready
-31213 screenshot 70_08_teia_2_release
-31223 screenshot 70_08_teia_2_later
-31257 screenshot 70_08_teia_2_finish
-31322 relic technique 0 started: true
-31322 bar: 特殊技Ⅰ「潮声波」
-31339 screenshot 70_09_bahamut_0_ready
-31346 screenshot 70_09_bahamut_0_release
-31356 screenshot 70_09_bahamut_0_later
-31417 relic technique 2 started: true
-31417 bar: 必殺技「始終同一」
-31482 screenshot 70_10_ouroboros_2_ready
-31489 screenshot 70_10_ouroboros_2_release
-31499 screenshot 70_10_ouroboros_2_later
-31533 screenshot 70_10_ouroboros_2_finish
-31599 relic technique 2 started: true
-31599 bar: 必殺技「世界生命の大樹冠」
-31663 screenshot 70_11_yggdrasil_2_ready
-31670 screenshot 70_11_yggdrasil_2_release
-31680 screenshot 70_11_yggdrasil_2_later
-31695 screenshot 70_11_yggdrasil_2_finish
-31760 relic technique 2 started: true
-31762 bar: 必殺技「無限世界原典」
-31825 screenshot 70_12_demiurgos_2_ready
-31832 screenshot 70_12_demiurgos_2_release
-31842 screenshot 70_12_demiurgos_2_later
-31876 screenshot 70_12_demiurgos_2_finish
-31942 relic technique 2 started: true
-31942 bar: 必殺技「万象を殴り砕く拳」
-32006 screenshot 70_13_brutality_2_ready
-32013 screenshot 70_13_brutality_2_release
-32023 screenshot 70_13_brutality_2_later
-32059 screenshot 70_13_brutality_2_finish
-32124 relic technique 1 started: true
-32124 bar: 特殊技Ⅱ「黒翼円舞」
-32155 screenshot 70_14_lucifara_1_ready
-32162 screenshot 70_14_lucifara_1_release
-32172 screenshot 70_14_lucifara_1_later
-32234 relic technique 1 started: true
-32234 bar: 特殊技Ⅱ「混沌胞子」
-32264 screenshot 70_15_chaos_1_ready
-32271 screenshot 70_15_chaos_1_release
-32281 screenshot 70_15_chaos_1_later
-32337 screenshot 71_relic_gauge
-32348 screen jp.oror.look.Look$RelicTip in PLAY
-32377 screenshot 72_tooltip_weapon
-32396 screen none in PLAY
-32398 screen jp.oror.look.Look$RelicTip in PLAY
-32424 screenshot 73_tooltip_legend
-32440 screen none in PLAY
-32442 screen jp.oror.look.Look$RelicTip in PLAY
-32468 screenshot 74_tooltip_charm
-32485 screen none in PLAY
-32487 screen jp.oror.look.Look$RelicTip in PLAY
-32507 screenshot 75_tooltip_focus
-32524 screen none in PLAY
-32572 finished: complete
+586 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+686 screenshot popup_VersionCheckWarningScreen
+686 press gui.proceed
+687 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+788 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+848 press selectWorld.create
+849 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+949 screenshot popup_ConfirmScreen
+949 press gui.yes
+950 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+984 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+1060 screen none in LOADING
+1090 inventory after joining:
+1168 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+1168 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+1168 chat: [JEG] Commands
+1168 chat: ------------------------------
+1168 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+1168 chat: ------------------------------
+1169 screen ttv.migami.jeg.client.MagazineModeClient$1 in PLAY
+1193 stage at -47 -165 -22
+1193 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+1193 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+1193 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+1193 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+1193 chat: Your game mode has been updated to Creative Mode
+1199 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+1199 chat: OrorTester has made the advancement [Suit Up]
+1207 chat: OrorTester has made the advancement [Ice and Fire]
+1269 screenshot popup_
+1270 screen none in PLAY
+1300 chat: Battle dimension backup completed.
+1361 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air]
+1399 chat: OrorTester has made the advancement [Awakened]
+1399 chat: OrorTester fell out of the world
+1400 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+1420 death: YOU DIED
+1420 screenshot death_1420
+1421 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1459 chat: Your power has awakened
+1459 chat: Press [R] to use your active ability
+1459 chat: Press [V] to switch between abilities
+1459 chat: Press [K] to view your powers and mastery
+1521 screenshot popup_ReceivingLevelScreen
+1522 screen none in PLAY
+1543 screenshot 10_royals
+1556 screenshot 11_royals_swing
+1556 swing row 0: 7
+1561 screenshot 11b_royals_swing_mid
+1567 screenshot 11c_royals_swing_late
+1571 swing row 0: 7
+1577 screenshot 11d_royals_combo2
+1594 chat: OrorTester fell out of the world
+1595 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+1615 death: YOU DIED
+1615 screenshot death_1615
+1616 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+1617 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1717 screenshot popup_ReceivingLevelScreen
+1718 screen none in PLAY
+1766 screenshot 12_villagers
+1779 screenshot 13_villagers_swing
+1779 swing row 10: 0
+1787 swing row 10: 0
+1788 screenshot 13b_villagers_swing_early
+1794 screenshot 13c_villagers_combo2_mid
+1818 chat: OrorTester fell out of the world
+1819 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+1839 death: YOU DIED
+1839 screenshot death_1839
+1840 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+1843 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1943 screenshot popup_ReceivingLevelScreen
+1944 screen none in PLAY
+1991 screenshot 14_king_close
+2012 chat: OrorTester fell out of the world
+2013 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+2033 death: YOU DIED
+2033 screenshot death_2033
+2034 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+2048 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+2114 screen none in PLAY
+2162 screenshot 15_general_close
+2211 chat: OrorTester fell out of the world
+2212 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+2232 death: YOU DIED
+2232 screenshot death_2232
+2233 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+2234 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+2334 screenshot popup_ReceivingLevelScreen
+2335 screen none in PLAY
+2355 screenshot 16_imperial_close
+2374 chat: OrorTester fell out of the world
+2375 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+2395 death: YOU DIED
+2395 screenshot death_2395
+2396 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+2496 screenshot popup_ReceivingLevelScreen
+2497 screen none in PLAY
+2547 screenshot 17_royals_back
+2568 chat: OrorTester fell out of the world
+2569 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+2589 death: YOU DIED
+2589 screenshot death_2589
+2590 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+2591 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+2691 screenshot popup_ReceivingLevelScreen
+2692 screen none in PLAY
+2740 screenshot 18_trader_close
+2742 arms on show
+2755 chat: OrorTester fell out of the world
+2756 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+2776 death: YOU DIED
+2776 screenshot death_2776
+2777 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+2797 death: null
+2797 death: Score: -7
+2797 screenshot death_2797
+2798 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+2815 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+2915 screenshot popup_ReceivingLevelScreen
+2916 screen none in PLAY
+3020 screenshot 19_arms
+3022 creatures on show
+3034 chat: OrorTester fell out of the world
+3035 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+3055 death: YOU DIED
+3055 screenshot death_3055
+3056 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+3156 screenshot popup_ReceivingLevelScreen
+3157 screen none in PLAY
+3262 screenshot 19b_creatures
+3273 gear on show
+3283 chat: OrorTester fell out of the world
+3284 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+3304 death: YOU DIED
+3304 screenshot death_3304
+3305 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+3405 screenshot popup_ReceivingLevelScreen
+3406 screen none in PLAY
+3504 screenshot 32_gear
+3517 chat: OrorTester fell out of the world
+3518 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+3538 death: YOU DIED
+3538 screenshot death_3538
+3539 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+3639 screenshot popup_ReceivingLevelScreen
+3640 screen none in PLAY
+3666 screenshot 33_gear_worn
+3668 gear at work
+3678 screenshot 34_gear_at_work
+3681 chat: OrorTester fell out of the world
+3682 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+3702 death: YOU DIED
+3702 screenshot death_3702
+3703 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+3803 screenshot popup_ReceivingLevelScreen
+3804 screen none in PLAY
+3850 screenshot 35_gear_recharging
+3852 gear worn: 5 of 5
+3864 screenshot 36_gear_worn_front
+3864 chat: OrorTester fell out of the world
+3865 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+3885 death: YOU DIED
+3885 screenshot death_3885
+3886 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+3986 screenshot popup_ReceivingLevelScreen
+3987 screen none in PLAY
+3996 screenshot 37_gear_worn_back
+4004 screenshot 38_gear_worn_hand
+4009 gear taken off: 5 of 5
+4009 chat: OrorTester fell out of the world
+4010 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+4030 death: YOU DIED
+4030 screenshot death_4030
+4031 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+4057 screen none in PLAY
+4058 duel: valeria
+4063 engage: valeria holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+4073 engage: valeria holds valeria_weapon dist 3.6 move ground_spikes parries 0/0 blocks 0/0 cast 0
+4083 engage: hero false foe false
+4093 engage: hero false foe false
+4097 screenshot 19c_valeria_00
+4102 chat: OrorTester fell out of the world
+4103 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+4123 death: YOU DIED
+4123 screenshot death_4123
+4124 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4144 death: null
+4144 death: Score: -7
+4144 screenshot death_4144
+4145 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4165 death: null
+4165 death: Score: -7
+4165 screenshot death_4165
+4166 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4186 death: null
+4186 death: Score: -7
+4186 screenshot death_4186
+4187 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4207 death: null
+4207 death: Score: -7
+4207 screenshot death_4207
+4208 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4228 death: null
+4228 death: Score: -7
+4228 screenshot death_4228
+4229 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4249 death: null
+4249 death: Score: -7
+4249 screenshot death_4249
+4250 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4270 death: null
+4270 death: Score: -7
+4270 screenshot death_4270
+4271 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4291 death: null
+4291 death: Score: -7
+4291 screenshot death_4291
+4292 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4312 death: null
+4312 death: Score: -7
+4312 screenshot death_4312
+4313 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4333 death: null
+4333 death: Score: -7
+4333 screenshot death_4333
+4334 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4354 death: null
+4354 death: Score: -7
+4354 screenshot death_4354
+4355 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4375 death: null
+4375 death: Score: -7
+4375 screenshot death_4375
+4376 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4378 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+4444 screen none in PLAY
+4444 screenshot 19c_valeria_01
+4450 screenshot 19c_valeria_02
+4456 screenshot 19c_valeria_03
+4462 screenshot 19c_valeria_04
+4468 screenshot 19c_valeria_05
+4474 screenshot 19c_valeria_06
+4480 screenshot 19c_valeria_07
+4486 screenshot 19c_valeria_08
+4492 screenshot 19c_valeria_09
+4498 screenshot 19c_valeria_10
+4501 engage: hero false foe false
+4501 engage: hero false foe false
+4501 engage: hero false foe false
+4501 engage: hero false foe false
+4501 engage: hero false foe false
+4501 engage: hero false foe false
+4504 screenshot 19c_valeria_11
+4504 engage: hero false foe false
+4510 screenshot 19c_valeria_12
+4514 engage: hero false foe false
+4516 screenshot 19c_valeria_13
+4522 screenshot 19c_valeria_14
+4525 engage: hero false foe false
+4528 screenshot 19c_valeria_15
+4534 screenshot 19c_valeria_16
+4534 engage: hero false foe false
+4540 screenshot 19c_valeria_17
+4544 engage: hero false foe false
+4546 screenshot 19c_valeria_18
+4552 screenshot 19c_valeria_19
+4554 engage: hero false foe false
+4558 screenshot 19c_valeria_20
+4564 engage: hero false foe false
+4564 screenshot 19c_valeria_21
+4570 screenshot 19c_valeria_22
+4574 engage: hero false foe false
+4576 screenshot 19c_valeria_23
+4584 engage: hero false foe false
+4598 duel: kokuhaku
+4604 engage: kokuhaku holds air dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+4610 chat: OrorTester fell out of the world
+4611 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+4631 death: YOU DIED
+4631 screenshot death_4631
+4632 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+4633 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+4733 screenshot popup_ReceivingLevelScreen
+4734 screen none in PLAY
+4737 engage: hero false foe false
+4747 engage: hero false foe false
+4757 engage: hero false foe false
+4761 screenshot 19c_kokuhaku_00
+4767 screenshot 19c_kokuhaku_01
+4767 engage: hero false foe false
+4773 screenshot 19c_kokuhaku_02
+4777 engage: hero false foe false
+4779 screenshot 19c_kokuhaku_03
+4785 screenshot 19c_kokuhaku_04
+4787 engage: hero false foe false
+4791 screenshot 19c_kokuhaku_05
+4797 screenshot 19c_kokuhaku_06
+4797 engage: hero false foe false
+4803 screenshot 19c_kokuhaku_07
+4807 engage: hero false foe false
+4809 screenshot 19c_kokuhaku_08
+4815 screenshot 19c_kokuhaku_09
+4817 engage: hero false foe false
+4821 screenshot 19c_kokuhaku_10
+4827 screenshot 19c_kokuhaku_11
+4827 engage: hero false foe false
+4833 screenshot 19c_kokuhaku_12
+4837 engage: hero false foe false
+4839 screenshot 19c_kokuhaku_13
+4845 screenshot 19c_kokuhaku_14
+4847 engage: hero false foe false
+4851 screenshot 19c_kokuhaku_15
+4857 engage: hero false foe false
+4857 screenshot 19c_kokuhaku_16
+4863 screenshot 19c_kokuhaku_17
+4868 engage: hero false foe false
+4869 screenshot 19c_kokuhaku_18
+4875 screenshot 19c_kokuhaku_19
+4877 engage: hero false foe false
+4881 screenshot 19c_kokuhaku_20
+4887 screenshot 19c_kokuhaku_21
+4887 engage: hero false foe false
+4893 screenshot 19c_kokuhaku_22
+4897 engage: hero false foe false
+4899 screenshot 19c_kokuhaku_23
+4907 engage: hero false foe false
+4921 duel: elseria
+4927 engage: elseria holds elseria_weapon dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+4932 chat: OrorTester fell out of the world
+4933 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+4953 death: YOU DIED
+4953 screenshot death_4953
+4954 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+5023 screen none in PLAY
+5028 engage: hero false foe false
+5037 engage: hero false foe false
+5047 engage: hero false foe false
+5051 screenshot 19c_elseria_00
+5057 screenshot 19c_elseria_01
+5057 engage: hero false foe false
+5063 screenshot 19c_elseria_02
+5069 screenshot 19c_elseria_03
+5069 engage: hero false foe false
+5075 screenshot 19c_elseria_04
+5077 engage: hero false foe false
+5081 screenshot 19c_elseria_05
+5087 screenshot 19c_elseria_06
+5087 engage: hero false foe false
+5093 screenshot 19c_elseria_07
+5098 engage: hero false foe false
+5099 screenshot 19c_elseria_08
+5105 screenshot 19c_elseria_09
+5107 engage: hero false foe false
+5111 screenshot 19c_elseria_10
+5117 screenshot 19c_elseria_11
+5118 engage: hero false foe false
+5123 screenshot 19c_elseria_12
+5127 engage: hero false foe false
+5129 screenshot 19c_elseria_13
+5135 screenshot 19c_elseria_14
+5137 engage: hero false foe false
+5141 screenshot 19c_elseria_15
+5147 screenshot 19c_elseria_16
+5147 engage: hero false foe false
+5153 screenshot 19c_elseria_17
+5157 engage: hero false foe false
+5159 screenshot 19c_elseria_18
+5165 screenshot 19c_elseria_19
+5167 engage: hero false foe false
+5171 screenshot 19c_elseria_20
+5177 engage: hero false foe false
+5177 screenshot 19c_elseria_21
+5183 screenshot 19c_elseria_22
+5187 engage: hero false foe false
+5189 screenshot 19c_elseria_23
+5197 engage: hero false foe false
+5211 duel: kingdom_guard
+5217 engage: kingdom_guard holds glock_17 dist 3.6 move  parries 0/0 blocks 0/0 cast 0
+5224 chat: OrorTester fell out of the world
+5225 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+5245 death: YOU DIED
+5245 screenshot death_5245
+5246 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+5248 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+5348 screenshot popup_ReceivingLevelScreen
+5349 screen none in PLAY
+5367 engage: hero false foe false
+5367 engage: hero false foe false
+5371 engage: hero false foe false
+5375 screenshot 19c_kingdom_guard_00
+5381 screenshot 19c_kingdom_guard_01
+5381 engage: hero false foe false
+5387 screenshot 19c_kingdom_guard_02
+5391 engage: hero false foe false
+5393 screenshot 19c_kingdom_guard_03
+5399 screenshot 19c_kingdom_guard_04
+5401 engage: hero false foe false
+5405 screenshot 19c_kingdom_guard_05
+5411 screenshot 19c_kingdom_guard_06
+5411 engage: hero false foe false
+5417 screenshot 19c_kingdom_guard_07
+5421 engage: hero false foe false
+5423 screenshot 19c_kingdom_guard_08
+5429 screenshot 19c_kingdom_guard_09
+5431 engage: hero false foe false
+5435 screenshot 19c_kingdom_guard_10
+5441 screenshot 19c_kingdom_guard_11
+5441 engage: hero false foe false
+5447 screenshot 19c_kingdom_guard_12
+5451 engage: hero false foe false
+5453 screenshot 19c_kingdom_guard_13
+5459 screenshot 19c_kingdom_guard_14
+5461 engage: hero false foe false
+5465 screenshot 19c_kingdom_guard_15
+5471 engage: hero false foe false
+5471 screenshot 19c_kingdom_guard_16
+5477 screenshot 19c_kingdom_guard_17
+5481 engage: hero false foe false
+5483 screenshot 19c_kingdom_guard_18
+5489 screenshot 19c_kingdom_guard_19
+5492 engage: hero false foe false
+5495 screenshot 19c_kingdom_guard_20
+5501 screenshot 19c_kingdom_guard_21
+5501 engage: hero false foe false
+5507 screenshot 19c_kingdom_guard_22
+5511 engage: hero false foe false
+5513 screenshot 19c_kingdom_guard_23
+5521 engage: hero false foe false
+5545 throne -384, 79, -876
+5812 chat: Your game mode has been updated to Spectator Mode
+7345 screenshot 20_throne_room
+7385 king at -383.6 79.0 -875.7 (throne -384, 79, -876, 0.21 blocks)
+7385 capital census {imperial_guard=18, kingdom_guard=41, royal_archmage=1, royal_bodyguard=6, royal_mage=3, royal_sage=1, villager=32, villager_general=4, villager_king=1}
+9185 screenshot 21_throne_room_later
+9205 king at -383.3 79.0 -875.4 (throne -384, 79, -876, 0.25 blocks)
+9205 capital census {imperial_guard=18, kingdom_guard=56, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=159, villager_general=4, villager_king=1}
+9205 over the capital at -384 -848
+9207 chat: 【アルデア王国】この地は村人の王国です
+9297 chat: 【アルデア王国】遠征隊（2名・戦力232）が「tower leaf」（apotheosis）への遠征の準備を始めました
+9297 chat: 【アルデア王国】この地は村人の王国です
+9297 chat: 【アルデア王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+9300 chat: 【アルデア王国】この地は村人の王国です
+10493 chat: 【アルデア王国】遠征隊が集まらず、遠征を見送りました
+10502 chat: 【アルデア王国】遠征隊が集まらず、遠征を見送りました
+10985 screenshot 22_capital_aerial
+11105 over the capital at -649 -1087
+11315 chat: 【アルデア王国】この地は村人の王国です
+12058 chat: 【イシュタリア王国】この地は村人の王国です
+12058 chat: 【イシュタリア王国】遠征隊（3名・戦力348）が「rotten log」（ati_structures）への遠征の準備を始めました
+12197 chat: 【カローネ王国】この地は村人の王国です
+12197 chat: 【カローネ王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+12239 chat: 【エルセン王国】この地は村人の王国です
+12585 screenshot 23_helipad
+12595 over the capital at -634 -1225
+13635 chat: §6[王都] §f王都の御用商人が【アルデア王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+14185 screenshot 24_airbase
+14195 at the capital -649 75 -1098
+14298 chat: 【カローネ王国】遠征隊が集まらず、遠征を見送りました
+14318 chat: 【イシュタリア王国】遠征隊が集まらず、遠征を見送りました
+14332 chat: 【カローネ王国】この地は村人の王国です
+15785 screenshot 25_helipad_supply
+15907 at the capital -789 70 -852
+17385 screenshot 26_hangar_supply
+17395 at the capital -314 180 -738
+17606 chat: 【ミルディン王国】この地は村人の王国です
+17609 chat: 【エルセン王国】この地は村人の王国です
+17630 chat: 【エルセン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+17856 chat: 【エルセン王国】この地は村人の王国です
+17992 chat: 【ミルディン王国】この地は村人の王国です
+17992 chat: 【ミルディン王国】遠征隊（2名・戦力232）が「wither keep」（ati_structures）への遠征の準備を始めました
+18066 chat: 【ドラヴィア王国】この地は村人の王国です
+18069 chat: 【ドラヴィア王国】遠征隊（3名・戦力348）が「mushroom village」（dungeons_arise）への遠征の準備を始めました
+18108 chat: 【グラナート王国】この地は村人の王国です
+18161 chat: 【グラナート王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+18209 chat: 【グラナート王国】この地は村人の王国です
+18209 chat: 【グラナート王国】遠征隊（3名・戦力348）が「desert temple」（cataclysm）への遠征の準備を始めました
+18985 screenshot 27_palace_roofs
+19111 over the capital at -23 -1126
+19588 chat: 【カローネ王国】この地は村人の王国です
+20585 screenshot 28_airbase_east
+20596 at the capital -384 72 -1052
+20605 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+20685 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+20732 chat: 【エルセン王国】この地は村人の王国です
+20764 chat: 【アルデア王国】【アルデア王国】の行商隊（5人）が【グラナート王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
+20853 chat: 【ミルディン王国】この地は村人の王国です
+21445 chat: 【アルデア王国】【アルデア王国】の行商隊（1人）が【アルデア王国】へ出発しました　荷：Bread×32、Steak×26
+21762 chat: 【アルデア王国】村の中心近くに銃工房（改造台）を設けました
+21889 chat: 【ミルディン王国】遠征隊（6名・戦力696）が「stray ruins」（ati_structures）への遠征の準備を始めました
+22065 chat: 【アルデア王国】【アルデア王国】の行商隊が到着し、取引しました　納品：Bread×32、Steak×26　支払い：エメラルド×2、Bread×4、Wheat×6、Hay Bale×6、Leather×2 ほか
+22185 screenshot 29_road_fountain
+22197 at the capital -1 87 -1061
+23785 screenshot 30_ranch_barn
+23887 at the capital 121 105 -793
+25385 screenshot 31_fortress_east
+25428 chat: OrorTester fell out of the world
+25429 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+25449 death: YOU DIED
+25449 screenshot death_25449
+25450 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25467 screen none in PLAY
+25493 king form 0: scale 1.00, health 1024/10000, holding 0 minecraft:air
+25493 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+25493 king form 2: scale 1.80, health 5500/10000, holding 1 minecraft:netherite_sword
+25493 king form 2: scale 1.80, health 1500/10000, holding 1 minecraft:netherite_sword
+25493 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
+25493 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
+25593 screenshot 40_king_forms
+25636 chat: OrorTester fell out of the world
+25637 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+25657 death: YOU DIED
+25657 screenshot death_25657
+25658 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25659 screen none in PLAY
+25665 screenshot 41_king_regal
+25715 screenshot 42_king_hero
+25763 chat: OrorTester fell out of the world
+25764 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+25784 death: YOU DIED
+25784 screenshot death_25784
+25785 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25805 death: null
+25805 death: Score: -7
+25805 screenshot death_25805
+25806 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25826 death: null
+25826 death: Score: -7
+25826 screenshot death_25826
+25827 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25847 death: null
+25847 death: Score: -7
+25847 screenshot death_25847
+25848 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25868 death: null
+25868 death: Score: -7
+25868 screenshot death_25868
+25869 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+25888 screen none in PLAY
+25889 screenshot 43_king_broken_55
+25919 screenshot 43b_king_broken_15
+25954 screenshot 44_king_divine_spear
+25989 screenshot 45_king_divine_bow
+26039 screenshot 46_king_divine_back
+26049 king form 1 (film): scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+26049 chat: OrorTester fell out of the world
+26050 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+26070 death: YOU DIED
+26070 screenshot death_26070
+26071 screen none in PLAY
+26100 screenshot 47_film_hero_kneel
+26120 screenshot 48_film_hero_pillar
+26157 screenshot 49_film_hero_flash
+26180 king form 2 (film): scale 1.80, health 1024/10000, holding 1 minecraft:netherite_sword
+26210 screenshot 50_film_glitch_a
+26210 chat: OrorTester fell out of the world
+26211 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+26231 death: YOU DIED
+26231 screenshot death_26231
+26232 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+26233 screen none in PLAY
+26272 screenshot 51_film_glitch_b
+26332 king form 3 (film): scale 2.20, health 1024/10000, holding 1 minecraft:mace
+26372 screenshot 52_film_divine_peel
+26412 screenshot 53_film_divine_rise
+26422 chat: OrorTester fell out of the world
+26423 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+26441 chat: ――我が真名を知れ。
+26441 chat: バアル＝ゼブル：我はバアル＝ゼブル。堕ちたる天の王にして蝿の王なり。
+26441 chat: バアル＝ゼブル：雷よ、ヤグルシよ、アイムールよ。蝿どもよ。この者らを喰らえ。
+26443 death: YOU DIED
+26443 screenshot death_26443
+26444 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+26445 screen none in PLAY
+26469 screenshot 54_film_divine_name
+26489 screenshot 55_film_divine_climax
+26544 waza scenes planned to tick 29102
+26544 relic scenes planned to tick 31325
+26544 king moves planned to tick 31330
+26590 king form 1: scale 1.50, health 1024/10000, holding 1 minecraft:netherite_sword
+26604 screenshot 56_0_sword_hold
+26616 screenshot 56_0_sword_hold_side
+26640 screenshot 57_0_00_sword_sweep_w
+26644 screenshot 57_0_00_sword_sweep_s
+26670 screenshot 57_0_01_sword_return_w
+26674 screenshot 57_0_01_sword_return_s
+26686 chat: OrorTester fell out of the world
+26687 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+26707 death: YOU DIED
+26707 screenshot death_26707
+26708 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+26709 screen none in PLAY
+26728 screenshot 57_0_02_sword_cleave_w
+26732 screenshot 57_0_02_sword_cleave_s
+26758 screenshot 57_0_03_sword_rising_w
+26762 screenshot 57_0_03_sword_rising_s
+26792 screenshot 57_0_04_sword_thrust_w
+26796 screenshot 57_0_04_sword_thrust_s
+26820 screenshot 57_0_05_sword_bash_w
+26824 screenshot 57_0_05_sword_bash_s
+26858 screenshot 57_0_06_sword_spin_w
+26862 screenshot 57_0_06_sword_spin_s
+26890 screenshot 57_0_07_sword_leap_w
+26894 screenshot 57_0_07_sword_leap_s
+26920 screenshot 57_0_08_sword_dash_w
+26924 screenshot 57_0_08_sword_dash_s
+26956 screenshot 57_0_09_sword_wave_w
+26960 screenshot 57_0_09_sword_wave_s
+26996 king form 2: scale 1.80, health 6000/10000, holding 1 minecraft:netherite_sword
+27046 screenshot 56_1_broken_hold
+27058 screenshot 56_1_broken_hold_side
+27069 chat: OrorTester fell out of the world
+27070 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+27090 death: YOU DIED
+27090 screenshot death_27090
+27091 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27111 death: null
+27111 death: Score: -7
+27111 screenshot death_27111
+27112 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27132 death: null
+27132 death: Score: -7
+27132 screenshot death_27132
+27133 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27153 death: null
+27153 death: Score: -7
+27153 screenshot death_27153
+27154 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27174 death: null
+27174 death: Score: -7
+27174 screenshot death_27174
+27175 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27195 death: null
+27195 death: Score: -7
+27195 screenshot death_27195
+27196 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27216 death: null
+27216 death: Score: -7
+27216 screenshot death_27216
+27217 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27237 death: null
+27237 death: Score: -7
+27237 screenshot death_27237
+27238 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27249 screen none in PLAY
+27259 screenshot 57_1_00_broken_shard_w
+27263 screenshot 57_1_00_broken_shard_s
+27293 screenshot 57_1_01_broken_lag_w
+27297 screenshot 57_1_01_broken_lag_s
+27323 screenshot 57_1_02_broken_blink_w
+27327 screenshot 57_1_02_broken_blink_s
+27355 screenshot 57_1_03_broken_multi_w
+27359 screenshot 57_1_03_broken_multi_s
+27391 screenshot 57_1_04_broken_rewind_w
+27395 screenshot 57_1_04_broken_rewind_s
+27423 screenshot 57_1_05_broken_blocks_w
+27427 screenshot 57_1_05_broken_blocks_s
+27453 screenshot 57_1_06_broken_grab_w
+27457 screenshot 57_1_06_broken_grab_s
+27485 screenshot 57_1_07_broken_echo_w
+27489 screenshot 57_1_07_broken_echo_s
+27519 screenshot 57_1_08_broken_hitbox_w
+27523 screenshot 57_1_08_broken_hitbox_s
+27549 screenshot 57_1_09_broken_nan_w
+27553 screenshot 57_1_09_broken_nan_s
+27596 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:mace
+27645 screenshot 56_2_clubs_hold
+27657 screenshot 56_2_clubs_hold_side
+27675 chat: OrorTester fell out of the world
+27676 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+27696 death: YOU DIED
+27696 screenshot death_27696
+27697 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+27699 screen none in PLAY
+27704 screenshot 57_2_00_clubs_smite_w
+27708 screenshot 57_2_00_clubs_smite_s
+27734 screenshot 57_2_01_clubs_flurry_w
+27738 screenshot 57_2_01_clubs_flurry_s
+27768 screenshot 57_2_02_clubs_rise_w
+27772 screenshot 57_2_02_clubs_rise_s
+27804 screenshot 57_2_03_clubs_quake_w
+27808 screenshot 57_2_03_clubs_quake_s
+27834 screenshot 57_2_04_clubs_spin_w
+27838 screenshot 57_2_04_clubs_spin_s
+27866 screenshot 57_2_05_clubs_throw_w
+27870 screenshot 57_2_05_clubs_throw_s
+27896 screenshot 57_2_06_clubs_cross_w
+27900 screenshot 57_2_06_clubs_cross_s
+27932 screenshot 57_2_07_clubs_leap_w
+27936 screenshot 57_2_07_clubs_leap_s
+27962 screenshot 57_2_08_clubs_chain_w
+27966 screenshot 57_2_08_clubs_chain_s
+27996 screenshot 57_2_09_clubs_shock_w
+28000 screenshot 57_2_09_clubs_shock_s
+28038 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_hoe
+28088 screenshot 56_3_scythe_hold
+28100 screenshot 56_3_scythe_hold_side
+28116 chat: OrorTester fell out of the world
+28117 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+28137 death: YOU DIED
+28137 screenshot death_28137
+28138 screen none in PLAY
+28147 screenshot 57_3_00_scythe_reap_w
+28151 screenshot 57_3_00_scythe_reap_s
+28177 screenshot 57_3_01_scythe_return_w
+28181 screenshot 57_3_01_scythe_return_s
+28213 screenshot 57_3_02_scythe_neck_w
+28217 screenshot 57_3_02_scythe_neck_s
+28243 screenshot 57_3_03_scythe_hook_w
+28247 screenshot 57_3_03_scythe_hook_s
+28277 screenshot 57_3_04_scythe_spin_w
+28281 screenshot 57_3_04_scythe_spin_s
+28309 screenshot 57_3_05_scythe_throw_w
+28313 screenshot 57_3_05_scythe_throw_s
+28341 screenshot 57_3_06_scythe_wave_w
+28345 screenshot 57_3_06_scythe_wave_s
+28371 screenshot 57_3_07_scythe_soul_w
+28375 screenshot 57_3_07_scythe_soul_s
+28401 screenshot 57_3_08_scythe_low_w
+28405 screenshot 57_3_08_scythe_low_s
+28439 screenshot 57_3_09_scythe_leap_w
+28443 screenshot 57_3_09_scythe_leap_s
+28479 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
+28529 screenshot 56_4_twin_hold
+28541 screenshot 56_4_twin_hold_side
+28550 chat: OrorTester fell out of the world
+28551 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+28571 death: YOU DIED
+28571 screenshot death_28571
+28572 screen none in PLAY
+28583 screenshot 57_4_00_twin_double_w
+28587 screenshot 57_4_00_twin_double_s
+28617 screenshot 57_4_01_twin_cross_w
+28621 screenshot 57_4_01_twin_cross_s
+28648 screenshot 57_4_02_twin_stabs_w
+28652 screenshot 57_4_02_twin_stabs_s
+28682 screenshot 57_4_03_twin_whirl_w
+28686 screenshot 57_4_03_twin_whirl_s
+28716 screenshot 57_4_04_twin_leap_w
+28720 screenshot 57_4_04_twin_leap_s
+28746 screenshot 57_4_05_twin_slide_w
+28750 screenshot 57_4_05_twin_slide_s
+28776 screenshot 57_4_06_twin_rise_w
+28780 screenshot 57_4_06_twin_rise_s
+28814 screenshot 57_4_07_twin_xwave_w
+28818 screenshot 57_4_07_twin_xwave_s
+28840 screenshot 57_4_08_twin_behind_w
+28844 screenshot 57_4_08_twin_behind_s
+28874 screenshot 57_4_09_twin_hundred_w
+28878 screenshot 57_4_09_twin_hundred_s
+28920 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:trident
+28970 screenshot 56_5_spear_hold
+28982 screenshot 56_5_spear_hold_side
+28998 chat: OrorTester fell out of the world
+28999 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+29019 death: YOU DIED
+29019 screenshot death_29019
+29020 screen none in PLAY
+29027 screenshot 57_5_00_spear_thrust_w
+29031 screenshot 57_5_00_spear_thrust_s
+29057 screenshot 57_5_01_spear_double_w
+29061 screenshot 57_5_01_spear_double_s
+29093 screenshot 57_5_02_spear_sweep_w
+29097 screenshot 57_5_02_spear_sweep_s
+29121 screenshot 57_5_03_spear_butt_w
+29125 screenshot 57_5_03_spear_butt_s
+29157 screenshot 57_5_04_spear_twirl_w
+29161 screenshot 57_5_04_spear_twirl_s
+29191 screenshot 57_5_05_spear_dive_w
+29195 screenshot 57_5_05_spear_dive_s
+29221 screenshot 57_5_06_spear_rush_w
+29225 screenshot 57_5_06_spear_rush_s
+29255 screenshot 57_5_07_spear_throw_w
+29259 screenshot 57_5_07_spear_throw_s
+29287 screenshot 57_5_08_spear_bristle_w
+29291 screenshot 57_5_08_spear_bristle_s
+29317 screenshot 57_5_09_spear_heaven_w
+29321 screenshot 57_5_09_spear_heaven_s
+29361 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:bow
+29411 screenshot 56_6_bow_hold
+29423 screenshot 56_6_bow_hold_side
+29436 chat: OrorTester fell out of the world
+29437 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+29457 death: YOU DIED
+29457 screenshot death_29457
+29458 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+29459 screen none in PLAY
+29469 screenshot 57_6_00_bow_quick_w
+29473 screenshot 57_6_00_bow_quick_s
+29501 screenshot 57_6_01_bow_double_w
+29505 screenshot 57_6_01_bow_double_s
+29535 screenshot 57_6_02_bow_fan_w
+29539 screenshot 57_6_02_bow_fan_s
+29567 screenshot 57_6_03_bow_lob_w
+29571 screenshot 57_6_03_bow_lob_s
+29603 screenshot 57_6_04_bow_pierce_w
+29607 screenshot 57_6_04_bow_pierce_s
+29625 screenshot 57_6_05_bow_retreat_w
+29629 screenshot 57_6_05_bow_retreat_s
+29663 screenshot 57_6_06_bow_rainbow_w
+29667 screenshot 57_6_06_bow_rainbow_s
+29693 screenshot 57_6_07_bow_pin_w
+29697 screenshot 57_6_07_bow_pin_s
+29729 screenshot 57_6_08_bow_burst_w
+29733 screenshot 57_6_08_bow_burst_s
+29755 screenshot 57_6_09_bow_strike_w
+29759 screenshot 57_6_09_bow_strike_s
+29804 king form 3 (scythe): scale 2.20, health 1024/10000, holding 1 minecraft:netherite_sword
+29870 chat: OrorTester fell out of the world
+29871 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+29891 death: YOU DIED
+29891 screenshot death_29891
+29892 screen none in PLAY
+29914 screenshot 58_veil_above
+29964 screenshot 58_veil_ground
+29984 azazel on the stage: scale 1.45, name Lv.5 アザゼル［神に叛きし者］
+29988 chat: OrorTester fell out of the world
+29989 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+30009 death: YOU DIED
+30009 screenshot death_30009
+30010 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30011 screen none in PLAY
+30052 azazel seen: [Lv.5 アザゼル［神に叛きし者］ at 0.0 -0.4 10.0 alive true -> jp.oror.reborn.royal.AzazelRenderer$Evokers]
+30056 screenshot 59_azazel_front
+30068 screenshot 59_azazel_side
+30080 screenshot 59_azazel_back
+30102 screenshot 60_00_azazel_rend_w
+30106 screenshot 60_00_azazel_rend_s
+30140 chat: OrorTester fell out of the world
+30141 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+30161 death: YOU DIED
+30161 screenshot death_30161
+30162 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30164 screen none in PLAY
+30165 screenshot 60_01_azazel_forge_w
+30169 screenshot 60_01_azazel_forge_s
+30197 screenshot 60_02_azazel_fangs_w
+30201 screenshot 60_02_azazel_fangs_s
+30229 screenshot 60_03_azazel_gust_w
+30233 screenshot 60_03_azazel_gust_s
+30263 screenshot 60_04_azazel_scapegoat_w
+30267 screenshot 60_04_azazel_scapegoat_s
+30303 screenshot 60_05_azazel_dudael_w
+30307 screenshot 60_05_azazel_dudael_s
+30331 screenshot 60_06_azazel_disarm_w
+30335 screenshot 60_06_azazel_disarm_s
+30367 screenshot 60_07_azazel_dive_w
+30371 screenshot 60_07_azazel_dive_s
+30403 screenshot 60_08_azazel_chains_w
+30407 screenshot 60_08_azazel_chains_s
+30439 screenshot 60_09_azazel_rally_w
+30443 screenshot 60_09_azazel_rally_s
+30530 waza start kokuhaku_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+30532 screenshot 62_00_kokuhaku_01_w
+30535 screenshot 62_00_kokuhaku_01_s
+30541 screenshot 62_00_kokuhaku_01_a
+30609 chat: OrorTester fell out of the world
+30610 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+30630 death: YOU DIED
+30630 screenshot death_30630
+30631 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30651 death: null
+30651 death: Score: -7
+30651 screenshot death_30651
+30652 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30672 death: null
+30672 death: Score: -7
+30672 screenshot death_30672
+30673 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30693 death: null
+30693 death: Score: -7
+30693 screenshot death_30693
+30694 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30714 death: null
+30714 death: Score: -7
+30714 screenshot death_30714
+30715 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30735 screen none in PLAY
+30738 waza start riha_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+30744 screenshot 62_01_riha_01_w
+30749 screenshot 62_01_riha_01_s
+30751 screenshot 62_01_riha_01_a
+30823 waza start tenki_19: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+30844 chat: OrorTester fell out of the world
+30845 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+30865 death: YOU DIED
+30865 screenshot death_30865
+30866 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+30867 screen none in PLAY
+30881 screenshot 62_02_tenki_19_w
+30884 screenshot 62_02_tenki_19_s
+30898 screenshot 62_02_tenki_19_a
+30970 waza start nortia_02: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+30979 screenshot 62_03_nortia_02_w
+30983 screenshot 62_03_nortia_02_s
+30985 screenshot 62_03_nortia_02_a
+31051 chat: OrorTester fell out of the world
+31052 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+31072 death: YOU DIED
+31072 screenshot death_31072
+31073 screen none in PLAY
+31075 waza start berit_05: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31077 screenshot 62_04_berit_05_w
+31081 screenshot 62_04_berit_05_s
+31083 screenshot 62_04_berit_05_a
+31155 waza start elseria_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31167 screenshot 62_05_elseria_12_w
+31171 screenshot 62_05_elseria_12_s
+31174 screenshot 62_05_elseria_12_a
+31240 chat: OrorTester fell out of the world
+31241 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+31261 death: YOU DIED
+31261 screenshot death_31261
+31262 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31282 death: null
+31282 death: Score: -7
+31282 screenshot death_31282
+31283 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31303 death: null
+31303 death: Score: -7
+31303 screenshot death_31303
+31304 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31324 death: null
+31324 death: Score: -7
+31324 screenshot death_31324
+31325 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31345 death: null
+31345 death: Score: -7
+31345 screenshot death_31345
+31346 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31365 screen none in PLAY
+31370 waza start huang_linghua_17: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31383 screenshot 62_06_huang_linghua_17_w
+31388 screenshot 62_06_huang_linghua_17_s
+31390 screenshot 62_06_huang_linghua_17_a
+31460 waza start valeria_10: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31480 screenshot 62_07_valeria_10_w
+31483 chat: OrorTester fell out of the world
+31484 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+31504 death: YOU DIED
+31504 screenshot death_31504
+31505 screen none in PLAY
+31507 screenshot 62_07_valeria_10_s
+31509 screenshot 62_07_valeria_10_a
+31580 waza start ferdinand_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31585 screenshot 62_08_ferdinand_01_w
+31589 screenshot 62_08_ferdinand_01_s
+31591 screenshot 62_08_ferdinand_01_a
+31662 waza start savior_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31662 chat: OrorTester fell out of the world
+31663 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+31683 death: YOU DIED
+31683 screenshot death_31683
+31684 screen none in PLAY
+31692 screenshot 62_09_savior_01_w
+31697 screenshot 62_09_savior_01_s
+31699 screenshot 62_09_savior_01_a
+31771 waza start lucifara_13: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+31789 screenshot 62_10_lucifara_13_w
+31794 screenshot 62_10_lucifara_13_s
+31796 screenshot 62_10_lucifara_13_a
+31852 chat: OrorTester fell out of the world
+31853 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+31873 death: YOU DIED
+31873 screenshot death_31873
+31874 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31894 death: null
+31894 death: Score: -7
+31894 screenshot death_31894
+31895 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31915 death: null
+31915 death: Score: -7
+31915 screenshot death_31915
+31916 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31936 death: null
+31936 death: Score: -7
+31936 screenshot death_31936
+31937 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31957 death: null
+31957 death: Score: -7
+31957 screenshot death_31957
+31958 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31978 death: null
+31978 death: Score: -7
+31978 screenshot death_31978
+31979 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+31999 death: null
+31999 death: Score: -7
+31999 screenshot death_31999
+32000 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32004 screen none in PLAY
+32018 waza start taika_23: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32079 screenshot 62_11_taika_23_w
+32089 screenshot 62_11_taika_23_s
+32100 chat: OrorTester fell out of the world
+32101 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32121 death: YOU DIED
+32121 screenshot death_32121
+32122 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32123 screen none in PLAY
+32125 screenshot 62_11_taika_23_a
+32197 waza start mary_sue_03: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32201 screenshot 62_12_mary_sue_03_w
+32205 screenshot 62_12_mary_sue_03_s
+32207 screenshot 62_12_mary_sue_03_a
+32276 chat: OrorTester fell out of the world
+32277 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32297 death: YOU DIED
+32297 screenshot death_32297
+32298 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32300 screen none in PLAY
+32300 waza start gokuka_01: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32302 screenshot 62_13_gokuka_01_w
+32307 screenshot 62_13_gokuka_01_s
+32309 screenshot 62_13_gokuka_01_a
+32379 waza start merlinus_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32395 screenshot 62_14_merlinus_12_w
+32401 screenshot 62_14_merlinus_12_s
+32403 screenshot 62_14_merlinus_12_a
+32460 chat: OrorTester fell out of the world
+32461 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32481 death: YOU DIED
+32481 screenshot death_32481
+32482 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32502 death: null
+32502 death: Score: -7
+32502 screenshot death_32502
+32503 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32523 death: null
+32523 death: Score: -7
+32523 screenshot death_32523
+32524 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32544 death: null
+32544 death: Score: -7
+32544 screenshot death_32544
+32545 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32565 death: null
+32565 death: Score: -7
+32565 screenshot death_32565
+32566 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32586 death: null
+32586 death: Score: -7
+32586 screenshot death_32586
+32587 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32604 screen none in PLAY
+32617 waza start cursed_love_12: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32635 screenshot 62_15_cursed_love_12_w
+32639 screenshot 62_15_cursed_love_12_s
+32641 screenshot 62_15_cursed_love_12_a
+32698 chat: OrorTester fell out of the world
+32699 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32719 death: YOU DIED
+32719 screenshot death_32719
+32720 screen none in PLAY
+32732 waza start elseria_11: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32749 screenshot 62_16_elseria_11_w
+32754 screenshot 62_16_elseria_11_s
+32759 screenshot 62_16_elseria_11_a
+32815 chat: OrorTester fell out of the world
+32816 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32836 death: YOU DIED
+32836 screenshot death_32836
+32837 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+32838 screen none in PLAY
+32853 waza start kurma_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+32920 screenshot 62_17_kurma_24_w
+32933 screenshot 62_17_kurma_24_s
+32942 screenshot 62_17_kurma_24_a
+32962 chat: OrorTester fell out of the world
+32963 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+32983 death: YOU DIED
+32983 screenshot death_32983
+32984 screen none in PLAY
+33036 waza start teia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33077 chat: OrorTester fell out of the world
+33078 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+33098 death: YOU DIED
+33098 screenshot death_33098
+33099 screen none in PLAY
+33122 screenshot 62_18_teia_24_w
+33132 screenshot 62_18_teia_24_s
+33147 screenshot 62_18_teia_24_a
+33219 waza start bahamut_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33240 chat: OrorTester fell out of the world
+33241 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+33261 death: YOU DIED
+33261 screenshot death_33261
+33262 screen none in PLAY
+33306 screenshot 62_19_bahamut_24_w
+33322 screenshot 62_19_bahamut_24_s
+33333 screenshot 62_19_bahamut_24_a
+33405 waza start demiurgos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33430 chat: OrorTester fell out of the world
+33431 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+33451 death: YOU DIED
+33451 screenshot death_33451
+33452 screen none in PLAY
+33486 screenshot 62_20_demiurgos_24_w
+33499 screenshot 62_20_demiurgos_24_s
+33508 screenshot 62_20_demiurgos_24_a
+33581 waza start yggdrasil_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33638 chat: OrorTester fell out of the world
+33639 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+33659 death: YOU DIED
+33659 screenshot death_33659
+33660 screen none in PLAY
+33666 screenshot 62_21_yggdrasil_24_w
+33679 screenshot 62_21_yggdrasil_24_s
+33687 screenshot 62_21_yggdrasil_24_a
+33760 waza start mels_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33784 chat: OrorTester fell out of the world
+33785 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+33805 death: YOU DIED
+33805 screenshot death_33805
+33806 screen none in PLAY
+33843 screenshot 62_22_mels_24_w
+33858 screenshot 62_22_mels_24_s
+33869 screenshot 62_22_mels_24_a
+33941 waza start chaos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
+33982 chat: OrorTester fell out of the world
+33983 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34003 death: YOU DIED
+34003 screenshot death_34003
+34004 screen none in PLAY
+34029 screenshot 62_23_chaos_24_w
+34043 screenshot 62_23_chaos_24_s
+34052 screenshot 62_23_chaos_24_a
+34096 chat: Your game mode has been updated to Creative Mode
+34109 chat: OrorTester fell out of the world
+34110 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34130 death: YOU DIED
+34130 screenshot death_34130
+34131 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+34132 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+34176 screen none in PLAY
+34186 relic technique 0 started: true
+34186 bar: 特殊技Ⅰ「断装・水鏡」
+34202 screenshot 70_00_kokuhaku_0_ready
+34209 screenshot 70_00_kokuhaku_0_release
+34219 screenshot 70_00_kokuhaku_0_later
+34268 chat: OrorTester fell out of the world
+34269 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34289 death: YOU DIED
+34289 screenshot death_34289
+34290 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+34339 screen none in PLAY
+34351 relic technique 2 started: true
+34351 bar: 必殺技「終ノ太刀・無我」
+34415 screenshot 70_01_kokuhaku_2_ready
+34422 screenshot 70_01_kokuhaku_2_release
+34432 screenshot 70_01_kokuhaku_2_later
+34466 screenshot 70_01_kokuhaku_2_finish
+34518 chat: OrorTester fell out of the world
+34519 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34539 death: YOU DIED
+34539 screenshot death_34539
+34540 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+34590 screen none in PLAY
+34603 relic technique 0 started: true
+34603 bar: 特殊技Ⅰ「「とまれ」」
+34619 screenshot 70_02_riha_0_ready
+34626 screenshot 70_02_riha_0_release
+34636 screenshot 70_02_riha_0_later
+34697 relic technique 1 started: false
+34697 chat: OrorTester fell out of the world
+34698 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34718 death: YOU DIED
+34718 screenshot death_34718
+34719 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+34720 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+34820 screenshot popup_ReceivingLevelScreen
+34821 screen none in PLAY
+34851 screenshot 70_03_elseria_1_ready
+34858 screenshot 70_03_elseria_1_release
+34868 screenshot 70_03_elseria_1_later
+34918 chat: OrorTester fell out of the world
+34919 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+34939 death: YOU DIED
+34939 screenshot death_34939
+34940 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+34944 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+35006 screen none in PLAY
+35017 relic technique 0 started: true
+35017 bar: 特殊技Ⅰ「磁軌斉射」
+35033 screenshot 70_04_valeria_0_ready
+35040 screenshot 70_04_valeria_0_release
+35050 screenshot 70_04_valeria_0_later
+35101 chat: OrorTester fell out of the world
+35102 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+35122 death: YOU DIED
+35122 screenshot death_35122
+35123 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+35124 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+35168 screen none in PLAY
+35178 relic technique 0 started: true
+35178 bar: 特殊技Ⅰ「色鬼」
+35194 screenshot 70_05_nortia_0_ready
+35201 screenshot 70_05_nortia_0_release
+35203 bar: 色鬼――緑だけが安全
+35211 screenshot 70_05_nortia_0_later
+35269 chat: OrorTester fell out of the world
+35270 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+35290 death: YOU DIED
+35290 screenshot death_35290
+35291 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+35308 screen none in PLAY
+35313 relic technique 2 started: true
+35313 bar: 必殺技「万象救済」
+35375 screenshot 70_06_savior_2_ready
+35382 screenshot 70_06_savior_2_release
+35392 screenshot 70_06_savior_2_later
+35412 screenshot 70_06_savior_2_finish
+35477 relic technique 0 started: false
+35494 screenshot 70_07_kurma_0_ready
+35501 screenshot 70_07_kurma_0_release
+35511 screenshot 70_07_kurma_0_later
+35560 chat: OrorTester fell out of the world
+35561 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+35581 death: YOU DIED
+35581 screenshot death_35581
+35582 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+35583 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+35683 screenshot popup_ReceivingLevelScreen
+35684 screen none in PLAY
+35695 relic technique 2 started: true
+35695 bar: 必殺技「無限次元天航」
+35760 screenshot 70_08_teia_2_ready
+35767 screenshot 70_08_teia_2_release
+35777 screenshot 70_08_teia_2_later
+35811 screenshot 70_08_teia_2_finish
+35875 chat: OrorTester fell out of the world
+35876 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+35896 death: YOU DIED
+35896 screenshot death_35896
+35897 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+35911 screen none in PLAY
+35914 relic technique 0 started: true
+35914 bar: 特殊技Ⅰ「潮声波」
+35928 screenshot 70_09_bahamut_0_ready
+35935 screenshot 70_09_bahamut_0_release
+35945 screenshot 70_09_bahamut_0_later
+35996 chat: OrorTester fell out of the world
+35997 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+36017 death: YOU DIED
+36017 screenshot death_36017
+36018 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+36058 screen none in PLAY
+36069 relic technique 2 started: true
+36069 bar: 必殺技「始終同一」
+36132 screenshot 70_10_ouroboros_2_ready
+36139 screenshot 70_10_ouroboros_2_release
+36149 screenshot 70_10_ouroboros_2_later
+36183 screenshot 70_10_ouroboros_2_finish
+36246 chat: OrorTester fell out of the world
+36247 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+36267 death: YOU DIED
+36267 screenshot death_36267
+36268 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+36278 screen none in PLAY
+36282 relic technique 2 started: true
+36282 bar: 必殺技「世界生命の大樹冠」
+36344 screenshot 70_11_yggdrasil_2_ready
+36351 screenshot 70_11_yggdrasil_2_release
+36361 screenshot 70_11_yggdrasil_2_later
+36376 screenshot 70_11_yggdrasil_2_finish
+36443 relic technique 2 started: false
+36506 screenshot 70_12_demiurgos_2_ready
+36513 screenshot 70_12_demiurgos_2_release
+36523 screenshot 70_12_demiurgos_2_later
+36557 screenshot 70_12_demiurgos_2_finish
+36623 relic technique 2 started: true
+36624 bar: 必殺技「万象を殴り砕く拳」
+36636 chat: OrorTester fell out of the world
+36637 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+36657 death: YOU DIED
+36657 screenshot death_36657
+36658 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+36723 screen none in PLAY
+36773 screenshot 70_13_brutality_2_ready
+36780 screenshot 70_13_brutality_2_release
+36790 screenshot 70_13_brutality_2_later
+36826 screenshot 70_13_brutality_2_finish
+36887 chat: OrorTester fell out of the world
+36888 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+36908 death: YOU DIED
+36908 screenshot death_36908
+36909 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+36924 screen none in PLAY
+36928 relic technique 1 started: true
+36933 bar: 特殊技Ⅱ「黒翼円舞」
+36958 screenshot 70_14_lucifara_1_ready
+36965 screenshot 70_14_lucifara_1_release
+36975 screenshot 70_14_lucifara_1_later
+37038 relic technique 1 started: true
+37038 bar: 特殊技Ⅱ「混沌胞子」
+37044 chat: OrorTester fell out of the world
+37045 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+37065 death: YOU DIED
+37065 screenshot death_37065
+37066 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+37067 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+37101 screen none in PLAY
+37123 screenshot 70_15_chaos_1_ready
+37130 screenshot 70_15_chaos_1_release
+37140 screenshot 70_15_chaos_1_later
+37188 chat: OrorTester fell out of the world
+37189 screen se.gory_moon.you_died.client.DeathSplashScreen in PLAY
+37209 death: YOU DIED
+37209 screenshot death_37209
+37210 screen net.minecraft.client.gui.screens.DeathScreen in PLAY
+37211 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+37294 screen none in PLAY
+37301 screenshot 71_relic_gauge
+37312 screen jp.oror.look.Look$RelicTip in PLAY
+37338 screenshot 72_tooltip_weapon
+37358 screen none in PLAY
+37360 screen jp.oror.look.Look$RelicTip in PLAY
+37394 screenshot 73_tooltip_legend
+37412 screen none in PLAY
+37414 screen jp.oror.look.Look$RelicTip in PLAY
+37439 screenshot 74_tooltip_charm
+37459 screen none in PLAY
+37461 screen jp.oror.look.Look$RelicTip in PLAY
+37477 screenshot 75_tooltip_focus
+37494 screen none in PLAY
+37542 finished: complete
