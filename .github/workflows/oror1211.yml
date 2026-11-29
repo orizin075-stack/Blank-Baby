@@ -299,6 +299,8 @@ jobs:
           grep -E 'STRUCT-AUDIT|OROR Structures|STAGE-BLAST|STAGE-GRIEF|STAGE-DRAGON|OROR Buildings' "$RUNNER_TEMP/server/console.log" > out/structure_audit.txt || true
           # (r63) Azazel's siege of the capital and its air wing (SiegeTest)
           grep -E 'SIEGE-|OROR Siege|AzazelCapitalSiege|AzazelSiegeArmies|SiegeAir' "$RUNNER_TEMP/server/console.log" > out/siege_log.txt || true
+          # (r80) the traces of the unsteady checks, and the same-side rule's refusals
+          grep -aE 'OROR_TRACE|OROR_SIDES|OROR_BUSY|GAMETEST-ARENA' "$RUNNER_TEMP/server/console.log" | head -6000 > out/trace_log.txt || true
           grep -E 'EFP|OROR EF Probe' "$RUNNER_TEMP/server/console.log" > out/efprobe.txt || true
           # every line of the pilots' flights (the console's tail keeps only the end of the run)
           grep -E 'PLANE-TRACK|PLANE-HURT|HELI-TRACK|VEHICLE-|SUPPLY-|FLIGHT-|LANDING-|AA-|GUNPOST-|TURRET-CREW' "$RUNNER_TEMP/server/console.log" > out/flight_log.txt || true
