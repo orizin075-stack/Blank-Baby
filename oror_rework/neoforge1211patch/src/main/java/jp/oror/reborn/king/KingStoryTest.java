@@ -272,6 +272,8 @@ public final class KingStoryTest {
             kingState(r, "k0");
             PROBE = new StringBuilder();
             if (!lord.isEmpty()) {
+                jp.oror.reborn.ci.Trace.dump();
+                out.put("lordKingBlocking", r.king.isBlocking());
                 out.put("lordHit", r.king.hurt(r.king.damageSources().mobAttack(lord.get(0)), 10F));
             }
             out.put("probeLord", PROBE.toString().trim());
