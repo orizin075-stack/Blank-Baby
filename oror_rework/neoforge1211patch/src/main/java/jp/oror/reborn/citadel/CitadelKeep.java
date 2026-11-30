@@ -67,7 +67,14 @@ public final class CitadelKeep {
                     }
                 }
                 if (!left.isEmpty()) {
+                    // (r80 debug) what finds no room anywhere is set down where its container stood, inside the building,
+                    // not lost: a player's own things kept in a kingdom chest were deleted with it
                     dropped += left.getCount();
+                    net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(k.level(),
+                        k.pos().getX() + 0.5, k.pos().getY() + 0.5, k.pos().getZ() + 0.5, left);
+                    drop.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    drop.setUnlimitedLifetime();
+                    k.level().addFreshEntity(drop);
                 } else {
                     returned++;
                 }

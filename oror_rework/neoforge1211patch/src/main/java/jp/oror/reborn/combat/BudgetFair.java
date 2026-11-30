@@ -54,7 +54,9 @@ public final class BudgetFair {
         if (!owed && Math.floorMod(m.getId(), f.groups) != Math.floorMod(now / 4, f.groups)) {
             return false;
         }
-        if (f.used >= budget) {
+        // (r80 debug) the places of those owed from the last tick are kept for them: without it a mob late in the tick's
+        // order found the budget spent again by those before it, tick after tick, owed or not
+        if (f.used >= budget || !owed && f.used + f.waiting.size() >= budget) {
             // its turn is kept for it: first in the next tick
             if (f.next.size() < budget) {
                 f.next.add(m.getId());

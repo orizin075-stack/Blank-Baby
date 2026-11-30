@@ -34,7 +34,9 @@ public abstract class TeamplayReachMixin {
         }
         Vec3 look = t.getLookAngle();
         Vec3 to = m.position().subtract(t.position());
-        // its side of the foe's facing: even for the left, odd for the right
-        return look.x * to.z - look.z * to.x >= 0 ? 0 : 1;
+        // Teamplay.formation sets it beside the foe at (-d.z, d.x) times +1 for an even id, -1 for an odd (d: from the mob
+        // to the foe). (r80 debug: worked through, the r80 choice was the wrong way round: a mob on the foe's right was sent
+        // to its left, across its face) +1 lies on the mob's own side when look x to is below zero
+        return look.x * to.z - look.z * to.x < 0 ? 0 : 1;
     }
 }

@@ -179,6 +179,11 @@ public final class Supply {
 
     /** The battery's charge, 0 to 1 (1 for a machine without one). */
     static double charge(Entity v) {
+        // (r80 debug: 170 warnings from Superb Warfare in one CI run) a machine without a battery (the bl_132 and
+        // mle_1934 guns of the capital's posts) is not asked for its charge: SBW logs each such call
+        if (!Boolean.TRUE.equals(Sbw.call(v, "hasEnergyStorage"))) {
+            return 1.0;
+        }
         Object e = Sbw.call(v, "getEnergy"), m = Sbw.call(v, "getMaxEnergy");
         return e instanceof Number en && m instanceof Number max && max.intValue() > 0 ? en.doubleValue() / max.doubleValue() : 1.0;
     }
@@ -591,7 +596,7 @@ public final class Supply {
 
     /** Empties a vehicle's battery to the given share and its hold of ammunition (the supply test). */
     static void drain(Entity v, double share) {
-        if (Sbw.call(v, "getMaxEnergy") instanceof Number max && max.intValue() > 0) {
+        if (Boolean.TRUE.equals(Sbw.call(v, "hasEnergyStorage")) && Sbw.call(v, "getMaxEnergy") instanceof Number max && max.intValue() > 0) {
             Sbw.call(v, "setEnergy", (int) (max.intValue() * share));
         }
         Hold c = hold(v);
