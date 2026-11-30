@@ -817,16 +817,21 @@ final class WazaActs {
     private static void heal(WazaEngine.Cast c) {
         Mob b = c.b;
         Waza w = c.w;
+        // (r81) the healer first when it is hurt, then the most hurt; only those healed are counted (one skipped, the
+        // foe or a stranger, used a place before: three of its own familiars more hurt took every place in a full run)
+        boolean hurt = b.getHealth() < b.getMaxHealth();
         List<LivingEntity> friends = friendsNear(b, Math.max(4, w.range())).stream()
-            .sorted(Comparator.comparingDouble(e -> e.getHealth() / Math.max(1, e.getMaxHealth()))).toList();
+            .sorted(Comparator.comparingInt((LivingEntity e) -> e == b && hurt ? 0 : 1)
+                .thenComparingDouble(e -> e.getHealth() / Math.max(1, e.getMaxHealth()))).toList();
         int n = w.tier() >= 3 ? 8 : 3;
         for (LivingEntity f : friends) {
-            if (n-- <= 0) {
+            if (n <= 0) {
                 break;
             }
             if (!(f == b || Casters.ally(b, f)) || f == b.getTarget()) {
                 continue;
             }
+            n--;
             float amount = f.getMaxHealth() * HEAL_SHARE[w.tier()];
             float room = f.getMaxHealth() - f.getHealth();
             f.heal(Math.min(amount, room));

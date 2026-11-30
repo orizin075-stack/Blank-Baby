@@ -50,13 +50,16 @@ public final class BudgetFair {
             f.groups = Math.max(1, (fighting + budget - 1) / budget);
             f.counted = now;
         }
-        boolean owed = f.waiting.remove(m.getId());
-        if (!owed && Math.floorMod(m.getId(), f.groups) != Math.floorMod(now / 4, f.groups)) {
+        // (r81) one refused for the tick's budget being spent decides first thing in the next tick, outside that tick's
+        // budget (those kept are never more than one budget): r80 debug's places kept for them out of the next tick's
+        // budget starved the mobs late in the tick's order (a villager never got to heal in the GameTests, tick after tick)
+        if (f.waiting.remove(m.getId())) {
+            return true;
+        }
+        if (Math.floorMod(m.getId(), f.groups) != Math.floorMod(now / 4, f.groups)) {
             return false;
         }
-        // (r80 debug) the places of those owed from the last tick are kept for them: without it a mob late in the tick's
-        // order found the budget spent again by those before it, tick after tick, owed or not
-        if (f.used >= budget || !owed && f.used + f.waiting.size() >= budget) {
+        if (f.used >= budget) {
             // its turn is kept for it: first in the next tick
             if (f.next.size() < budget) {
                 f.next.add(m.getId());
