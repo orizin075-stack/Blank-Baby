@@ -103,6 +103,28 @@ public final class SummoningChamber {
         arrive(p, overworld, circle);
     }
 
+    /**
+     * (r80 debug: the look's new world, no Nightfall) The chamber of a new world is dug as the world opens, before anyone
+     * joins. Dug at the first player's joining it held the server 33 seconds (the forest searched for, its chunks made);
+     * the game's "loading terrain" gives up after 30, and the new player fell from where they stood at spawn, under a world
+     * not yet sent, before the summons came. A world that has run before (an older one, its players come before 054)
+     * is left as it was: its chamber, if it is wanted, is dug at a new player's joining as before.
+     */
+    @SubscribeEvent
+    public static void opened(net.neoforged.neoforge.event.server.ServerStartedEvent e) {
+        ServerLevel overworld = e.getServer().overworld();
+        if (overworld == null || Site.of(overworld).circle != null || overworld.getGameTime() > 1200) {
+            return;
+        }
+        long t0 = System.currentTimeMillis();
+        try {
+            build(overworld, overworld.getSharedSpawnPos());
+            LOG.info("SUMMON-CHAMBER-EARLY {\"ms\":{}}", System.currentTimeMillis() - t0);
+        } catch (RuntimeException ex) {
+            LOG.warn("SUMMON-CHAMBER-EARLY not dug: {}", ex.toString());
+        }
+    }
+
     /** The player wakes on the circle. */
     public static void arrive(ServerPlayer p, ServerLevel sl, BlockPos circle) {
         try {
