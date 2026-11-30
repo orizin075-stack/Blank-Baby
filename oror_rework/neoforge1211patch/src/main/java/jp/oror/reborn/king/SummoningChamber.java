@@ -113,7 +113,28 @@ public final class SummoningChamber {
     @SubscribeEvent
     public static void opened(net.neoforged.neoforge.event.server.ServerStartedEvent e) {
         ServerLevel overworld = e.getServer().overworld();
-        if (overworld == null || Site.of(overworld).circle != null || overworld.getGameTime() > 1200) {
+        if (overworld == null) {
+            return;
+        }
+        Site site = Site.of(overworld);
+        if (site.circle != null && !site.supplied) {
+            // (r82) a chamber dug before r82 had no supply chests: they are set in it now, once, where there is room
+            try {
+                BlockPos o = site.circle.below();
+                for (int cx = (o.getX() - HALF - 1) >> 4; cx <= (o.getX() + HALF + 1) >> 4; cx++) {
+                    for (int cz = (o.getZ() - HALF - 1) >> 4; cz <= (o.getZ() + HALF + 1) >> 4; cz++) {
+                        overworld.getChunk(cx, cz);
+                    }
+                }
+                supply(overworld, o, true);
+                site.supplied = true;
+                site.setDirty();
+            } catch (RuntimeException ex) {
+                LOG.warn("SUMMON-SUPPLY not set: {}", ex.toString());
+            }
+            return;
+        }
+        if (site.circle != null || overworld.getGameTime() > 1200) {
             return;
         }
         long t0 = System.currentTimeMillis();
@@ -173,11 +194,13 @@ public final class SummoningChamber {
         circle(sl, o);
         workshops(sl, o);
         stores(sl, o);
+        supply(sl, o, false);
         lying(sl, o);
         exit(sl, o, ground);
         BlockPos stand = o.above();
         Site s = Site.of(sl);
         s.circle = stand;
+        s.supplied = true;
         s.setDirty();
         LOG.info("SUMMON-CHAMBER-BUILT {\"at\":[{},{},{}],\"ground\":{},\"forest\":{}}", stand.getX(), stand.getY(), stand.getZ(), ground, forest != near);
         return stand;
@@ -363,6 +386,105 @@ public final class SummoningChamber {
         }
     }
 
+    // ---------------------------------------------------------------------------------------------- the supply chests
+
+    /**
+     * (r82, the user: the ammunition and the rest asked for at the start were not in the summoning chamber) The start's
+     * supply, as the handover asked it of the start's chest (r43-r59: it was only ever in the bundled Grand_Citadel world's
+     * two chests at 3/5,75,65, never in a world made new): a waystone and warp stone, gunpowder, Superb Warfare's rounds of
+     * every kind (the rounds themselves, never its ammunition boxes: the user's correction), launcher rounds and grenades,
+     * the rare guns' blueprints with the sniper rifles' among them, cemented carbide (超硬合金) 32, steel 64 and the rare
+     * material packs. Two double chests against the south wall, east of the ladder out.
+     */
+    static List<ItemStack> supplies(List<String> missing, List<String> chosen) {
+        List<ItemStack> out = new ArrayList<>();
+        String[][] wanted = {
+            {"waystones:waystone", "3"}, {"waystones:warp_stone", "2"}, {"minecraft:gunpowder", "64"},
+            {"superbwarfare:cemented_carbide_ingot", "32"}, {"superbwarfare:steel_ingot", "64"},
+            {"superbwarfare:rare_material_pack", "8"},
+            {"superbwarfare:handgun_ammo", "128"}, {"superbwarfare:rifle_ammo", "128"}, {"superbwarfare:sniper_ammo", "128"},
+            {"superbwarfare:shotgun_ammo", "128"}, {"superbwarfare:heavy_ammo", "128"},
+            {"superbwarfare:rpg_rocket_standard", "16"}, {"superbwarfare:grenade_40mm", "32"}, {"superbwarfare:mortar_shell", "16"},
+            {"superbwarfare:hand_grenade", "16"}, {"superbwarfare:m18_smoke_grenade", "8"},
+            {"superbwarfare:ak_12_blueprint", "1"}, {"superbwarfare:hk_416_blueprint", "1"}, {"superbwarfare:m_4_blueprint", "1"},
+            {"superbwarfare:k_98_blueprint", "1"}, {"superbwarfare:mosin_nagant_blueprint", "1"}};
+        java.util.Set<Item> have = new java.util.HashSet<>();
+        for (String[] w : wanted) {
+            ResourceLocation rl = ResourceLocation.parse(w[0]);
+            if (!BuiltInRegistries.ITEM.containsKey(rl)) {
+                missing.add(w[0]);
+                continue;
+            }
+            Item it = BuiltInRegistries.ITEM.get(rl);
+            have.add(it);
+            chosen.add(w[0]);
+            int n = Integer.parseInt(w[1]), max = Math.max(1, it.getDefaultMaxStackSize());
+            while (n > 0) {
+                out.add(new ItemStack(it, Math.min(n, max)));
+                n -= max;
+            }
+        }
+        // every other rounds item Superb Warfare has (its own names end in _ammo; its boxes are left out), and every gun
+        // blueprint of the rare class, whatever this version of Superb Warfare names them
+        for (ResourceLocation rl : BuiltInRegistries.ITEM.keySet().stream().sorted().toList()) {
+            if (!rl.getNamespace().equals("superbwarfare")) {
+                continue;
+            }
+            Item it = BuiltInRegistries.ITEM.get(rl);
+            String path = rl.getPath();
+            if (have.contains(it) || path.contains("box") || path.contains("creative")) {
+                continue;
+            }
+            if (path.endsWith("_ammo")) {
+                out.add(new ItemStack(it, Math.min(64, it.getDefaultMaxStackSize())));
+                chosen.add(rl.toString());
+            } else if (path.endsWith("_blueprint") && new ItemStack(it).getRarity() == net.minecraft.world.item.Rarity.RARE) {
+                out.add(new ItemStack(it));
+                chosen.add(rl.toString());
+            }
+        }
+        return out;
+    }
+
+    static void supply(ServerLevel sl, BlockPos o, boolean older) {
+        List<String> missing = new ArrayList<>(), chosen = new ArrayList<>();
+        List<ItemStack> things = supplies(missing, chosen);
+        int z = HALF - 1, placed = 0, put = 0;
+        List<Container> chests = new ArrayList<>();
+        for (int x = 2; x + 1 <= HALF - 2 && chests.size() < 2; x += 3) {
+            BlockPos left = o.offset(x, 1, z), right = o.offset(x + 1, 1, z);
+            if (!sl.getBlockState(left).isAir() || !sl.getBlockState(right).isAir()) {
+                continue;
+            }
+            BlockState c = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH);
+            set(sl, left, c.setValue(ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.LEFT));
+            set(sl, right, c.setValue(ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.RIGHT));
+            for (BlockPos at : new BlockPos[]{left, right}) {
+                if (sl.getBlockEntity(at) instanceof Container ct) {
+                    chests.add(ct);
+                }
+            }
+            placed++;
+        }
+        int slot = 0, chest = 0;
+        for (ItemStack s : things) {
+            while (chest < chests.size() && slot >= chests.get(chest).getContainerSize()) {
+                chest++;
+                slot = 0;
+            }
+            if (chest >= chests.size()) {
+                break;
+            }
+            chests.get(chest).setItem(slot++, s.copy());
+            put++;
+        }
+        for (Container ct : chests) {
+            ct.setChanged();
+        }
+        LOG.info("SUMMON-SUPPLY {\"older\":{},\"chests\":{},\"stacks\":{},\"of\":{},\"missing\":\"{}\",\"items\":\"{}\"}", older,
+            placed, put, things.size(), String.join(" ", missing), String.join(" ", chosen));
+    }
+
     /** Things left lying about the floor (they do not vanish). */
     static void lying(ServerLevel sl, BlockPos o) {
         String[][] about = {{"irons_spellbooks:arcane_essence", "8"}, {"minecraft:amethyst_shard", "6"}, {"minecraft:diamond", "2"},
@@ -408,6 +530,7 @@ public final class SummoningChamber {
     /** Where the chamber is, once dug. */
     static final class Site extends SavedData {
         BlockPos circle;
+        boolean supplied;
 
         static Site of(ServerLevel sl) {
             return sl.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Site::new, Site::load, null), "oror_summoning_chamber");
@@ -418,6 +541,7 @@ public final class SummoningChamber {
             if (tag.contains("Circle")) {
                 s.circle = BlockPos.of(tag.getLong("Circle"));
             }
+            s.supplied = tag.getBoolean("Supplied");
             return s;
         }
 
@@ -426,6 +550,7 @@ public final class SummoningChamber {
             if (this.circle != null) {
                 tag.putLong("Circle", this.circle.asLong());
             }
+            tag.putBoolean("Supplied", this.supplied);
             return tag;
         }
     }
