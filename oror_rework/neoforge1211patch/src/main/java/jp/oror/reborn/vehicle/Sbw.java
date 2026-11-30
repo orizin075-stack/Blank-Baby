@@ -94,7 +94,7 @@ public final class Sbw {
     }
 
     public static void charge(Entity v) {
-        if (call(v, "getMaxEnergy") instanceof Number max && max.intValue() > 0) {
+        if (Boolean.TRUE.equals(call(v, "hasEnergyStorage")) && call(v, "getMaxEnergy") instanceof Number max && max.intValue() > 0) {
             call(v, "setEnergy", max.intValue());
         }
     }

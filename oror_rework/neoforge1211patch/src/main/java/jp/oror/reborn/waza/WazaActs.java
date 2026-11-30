@@ -404,6 +404,14 @@ final class WazaActs {
                 if (ok != null) {
                     c.b.teleportTo(ok.x, ok.y, ok.z);
                     c.note("move:arrived");
+                } else {
+                    // (r80 debug) why a move that fell short was not finished: chaos_05 once, both tries, in a full run
+                    ServerLevel sl = (ServerLevel) c.b.level();
+                    BlockPos p = BlockPos.containing(c.dest);
+                    c.note("move:short to=" + Math.round(c.b.position().distanceTo(c.dest) * 10) / 10.0 + " loaded=" + sl.hasChunkAt(p)
+                        + " floor=" + !sl.getBlockState(p.below()).getCollisionShape(sl, p.below()).isEmpty()
+                        + " room=" + sl.noCollision(c.b, c.b.getBoundingBox().move(c.dest.subtract(c.b.position())))
+                        + " ai=" + !c.b.isNoAi() + " v=" + Math.round(c.b.getDeltaMovement().horizontalDistance() * 100) / 100.0);
                 }
             }
         }
