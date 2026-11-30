@@ -53,14 +53,20 @@ public final class SaneMoves {
 
     private static int motions;
 
-    /** A living thing given a motion of more than 64 blocks a tick: the first few are told, with who gave it. */
-    public static void motion(Entity e, Vec3 v) {
-        if (!(e instanceof net.minecraft.world.entity.LivingEntity) || e.level().isClientSide || ++motions > 5) {
-            return;
+    /** A living thing given a motion of more than 64 blocks a tick is stopped; the first few are told, with who gave it. */
+    public static Vec3 motion(Entity e, Vec3 v) {
+        if (!(e instanceof net.minecraft.world.entity.LivingEntity)) {
+            return v;
         }
-        LOG.warn("SANE-MOTION: {} at {} given ({}, {}, {}) by{}", EntityType.getKey(e.getType()), e.blockPosition().toShortString(),
-            Math.round(v.x), Math.round(v.y), Math.round(v.z), caller());
+        stopped++;
+        if (!e.level().isClientSide && ++motions <= 8) {
+            LOG.warn("SANE-MOTION: {} at {} given ({}, {}, {}): stopped, by{}", EntityType.getKey(e.getType()), e.blockPosition().toShortString(),
+                Math.round(v.x), Math.round(v.y), Math.round(v.z), caller());
+        }
+        return Vec3.ZERO;
     }
+
+    public static int stopped;
 
     private static String caller() {
         StringBuilder at = new StringBuilder();
@@ -80,6 +86,6 @@ public final class SaneMoves {
     }
 
     public static String report() {
-        return "capped=" + capped + " invalid=" + invalid;
+        return "capped=" + capped + " invalid=" + invalid + " motionStopped=" + stopped;
     }
 }

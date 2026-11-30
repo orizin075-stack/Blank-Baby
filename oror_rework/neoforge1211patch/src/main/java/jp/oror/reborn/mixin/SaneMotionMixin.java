@@ -5,16 +5,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** (r80 debug) Who gives a living thing a motion of more than 64 blocks a tick is told (see {@link SaneMoves#motion}). */
+/**
+ * (r80 debug) A living thing is never given a motion of more than 64 blocks a tick: it is stopped instead, and who gave it
+ * is told (see {@link SaneMoves#motion}). In the r81 look a villager kept a motion of 64 blocks a tick toward -x, tick
+ * after tick (vanilla's own load drops a saved motion over 10).
+ */
 @Mixin(Entity.class)
 public abstract class SaneMotionMixin {
-    @Inject(method = "setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"), require = 0)
-    private void oror$saneMotion(Vec3 v, CallbackInfo ci) {
-        if (v.lengthSqr() > 4096.0) {
-            SaneMoves.motion((Entity) (Object) this, v);
-        }
+    @ModifyVariable(method = "setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"), argsOnly = true, require = 0)
+    private Vec3 oror$saneMotion(Vec3 v) {
+        return v.lengthSqr() > 4096.0 ? SaneMoves.motion((Entity) (Object) this, v) : v;
     }
 }
