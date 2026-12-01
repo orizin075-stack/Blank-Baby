@@ -524,3 +524,29 @@ public class com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHold
       21: putstatic     #13                 // Field initialized:Z
       24: return
 }
+== com/github/alexmodguy/alexscaves/mixin/ServerChunkCacheMixin.class
+  private void ac_getChunk(int, int, net.minecraft.world.level.chunk.status.ChunkStatus, boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.world.level.chunk.ChunkAccess>);
+    Code:
+       0: aload_0
+       1: invokevirtual #10                 // Method getGenerator:()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+       4: invokevirtual #16                 // Method net/minecraft/world/level/chunk/ChunkGenerator.getBiomeSource:()Lnet/minecraft/world/level/biome/BiomeSource;
+       7: astore        6
+       9: aload         6
+      11: instanceof    #22                 // class com/github/alexmodguy/alexscaves/server/level/biome/MultiNoiseBiomeSourceAccessor
+      14: ifeq          52
+      17: aload         6
+      19: checkcast     #22                 // class com/github/alexmodguy/alexscaves/server/level/biome/MultiNoiseBiomeSourceAccessor
+      22: astore        7
+      24: aload         7
+      26: aload_0
+      27: getfield      #24                 // Field level:Lnet/minecraft/server/level/ServerLevel;
+      30: invokevirtual #28                 // Method net/minecraft/server/level/ServerLevel.getSeed:()J
+      33: invokeinterface #34,  3           // InterfaceMethod com/github/alexmodguy/alexscaves/server/level/biome/MultiNoiseBiomeSourceAccessor.setLastSampledSeed:(J)V
+      38: aload         7
+      40: aload_0
+      41: getfield      #24                 // Field level:Lnet/minecraft/server/level/ServerLevel;
+      44: invokevirtual #38                 // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+      47: invokeinterface #42,  2           // InterfaceMethod com/github/alexmodguy/alexscaves/server/level/biome/MultiNoiseBiomeSourceAccessor.setLastSampledDimension:(Lnet/minecraft/resources/ResourceKey;)V
+      52: return
+}
+== com/github/alexmodguy/alexscaves/mixin/client/ClientChunkCacheStorageMixin.class
