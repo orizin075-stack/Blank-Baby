@@ -230,6 +230,10 @@ jobs:
             unzip -l "$JJ" | awk '{print $4}' | grep -E 'entity/ai/|GunMobs|MobGun|event/.*Spawn' | head -n 60
             javap -c -p -cp "$JJ" ttv.migami.jeg.entity.ai.GunAttackGoal 2>&1 | grep -E 'Method|setDeltaMovement|teleport|moveTo|strafe|jumpFromGround|setPos|getNavigation|invoke.*Tactic|private|public|static|ldc' | head -n 400
             for c in $(unzip -l "$JJ" | awk '{print $4}' | grep -E 'ttv/migami/jeg/entity/ai/.*\.class$' | sed 's/\.class$//;s#/#.#g'); do echo "-- $c"; javap -c -p -cp "$JJ" "$c" 2>&1 | grep -E 'setDeltaMovement|teleportTo|moveTo|setPos|push\(' | head -n 20; done
+            echo "== constructor"; javap -c -p -cp "$JJ" ttv.migami.jeg.entity.ai.GunAttackGoal | sed -n '/public ttv.migami.jeg.entity.ai.GunAttackGoal(/,/return$/p' | head -n 120
+            echo "== the fields the constructor's parameters go to, and where they are read"; javap -c -p -cp "$JJ" ttv.migami.jeg.entity.ai.GunAttackGoal | grep -E 'Method .*moveTo|getfield .*(Speed|speed|Radius|radius|Modifier)' | sort | uniq -c | head -n 40
+            echo "== who makes one"; mkdir -p "$RUNNER_TEMP/jegc" && unzip -q -o "$JJ" 'ttv/*' -d "$RUNNER_TEMP/jegc"
+            for f in $(grep -rl --include=*.class 'ttv/migami/jeg/entity/ai/GunAttackGoal' "$RUNNER_TEMP/jegc"); do c=$(echo "${f#$RUNNER_TEMP/jegc/}" | sed 's/\.class$//;s#/#.#g'); javap -c -p -cp "$JJ" "$c" | grep -B14 'GunAttackGoal."<init>"' | grep -E 'ldc|dconst|fconst|bipush|getstatic|init|Method' | sed "s#^#$c: #" | head -n 40; done
           } > out/jeg_ai.txt 2>&1 || true
           # (r64) every animation the Epic Fight mob patches name, against what the pack's 1.21.1 jars hold
           python3 -I tools/ef_anim_check.py out/ef_anim_check.txt "$RUNNER_TEMP"/pack053/*.jar out/oror_supreme_bosses-0.17.39-059-preview.jar 2>&1 | tail -n 40 || true
