@@ -56,7 +56,8 @@ public final class BehaveTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Behave");
     public static volatile boolean resultLogged;
     static final String[] TYPES = {"zombie", "husk", "skeleton", "stray", "spider", "witch", "vindicator", "pillager", "piglin_brute",
-        "wither_skeleton", "zombified_piglin", "enderman", "drowned", "villager", "evoker", "piglin"};
+        "wither_skeleton", "zombified_piglin", "enderman", "drowned", "villager", "evoker", "piglin", "zombie@jeg:revolver", "skeleton@jeg:custom_smg",
+        "husk@jeg:revolver", "piglin@jeg:custom_smg"};
     static final java.util.Set<String> RANGED = java.util.Set.of("skeleton", "stray", "witch", "pillager", "evoker");
     static final int FIGHT = 300, IDLE = 200, WORLD = 400, LANE = 16;
 
@@ -157,7 +158,8 @@ public final class BehaveTest {
             }
         }
         for (int i = 0; i < TYPES.length; i++) {
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace(TYPES[i]));
+            String[] spec = TYPES[i].split("@");
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace(spec[0]));
             Entity ent = type.create(r.level);
             if (!(ent instanceof Mob mob)) {
                 continue;
@@ -172,6 +174,10 @@ public final class BehaveTest {
             mob.setPersistenceRequired();
             if (mob instanceof net.minecraft.world.entity.npc.Villager v) {
                 v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.ARMORER).setLevel(3));
+            }
+            if (spec.length > 1) {
+                net.minecraft.world.item.Item gun = BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec[1]));
+                mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(gun));
             }
             r.level.addFreshEntity(mob);
             l.gear = BuiltInRegistries.ITEM.getKey(mob.getMainHandItem().getItem()).getPath();
@@ -226,6 +232,37 @@ public final class BehaveTest {
             || m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
     }
 
+    /** Its movement speed: the value, the base, each modifier (id amount operation), its effects. */
+    static String speed(Mob m) {
+        net.minecraft.world.entity.ai.attributes.AttributeInstance a = m.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (a == null) {
+            return "-";
+        }
+        StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%.3f base %.3f", a.getValue(), a.getBaseValue()));
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier mod : a.getModifiers()) {
+            b.append(String.format(Locale.ROOT, " [%s %.3f %s]", mod.id(), mod.amount(), mod.operation()));
+        }
+        net.minecraft.world.entity.ai.attributes.AttributeInstance f = m.getAttribute(Attributes.MOVEMENT_EFFICIENCY);
+        b.append(" eff ").append(f == null ? "-" : String.format(Locale.ROOT, "%.2f", f.getValue()));
+        b.append(" effects ").append(m.getActiveEffects().stream().map(x -> x.getEffect().getRegisteredName() + "/" + x.getAmplifier()).toList());
+        return b.toString();
+    }
+
+    /** Its move control's wanted speed and operation, its path. */
+    static String navInfo(Mob m) {
+        net.minecraft.world.entity.ai.control.MoveControl mc = m.getMoveControl();
+        String op = "?";
+        try {
+            java.lang.reflect.Field f = net.minecraft.world.entity.ai.control.MoveControl.class.getDeclaredField("operation");
+            f.setAccessible(true);
+            op = String.valueOf(f.get(mc));
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            op = "?" + ex.getClass().getSimpleName();
+        }
+        return String.format(Locale.ROOT, "%s want %.2f op %s path %s zza %.2f xxa %.2f spd %.3f", mc.getClass().getSimpleName(), mc.getSpeedModifier(), op,
+            m.getNavigation().isDone() ? "done" : "on", m.zza, m.xxa, m.getSpeed());
+    }
+
     /** One tick of one mob: what it did since the last. */
     static void observe(Mob m, Seen s, Tally t, LivingEntity target, long age) {
         double x = m.getX(), z = m.getZ();
@@ -259,9 +296,9 @@ public final class BehaveTest {
                 t.bigSteps++;
                 if (t.big.size() < 6) {
                     net.minecraft.world.phys.Vec3 v = m.getDeltaMovement();
-                    t.big.add(String.format(Locale.ROOT, "%d step %.2f from %.1f,%.1f to %.1f,%.1f y %.1f dm %.2f,%.2f,%.2f ground %b held %s %s",
+                    t.big.add(String.format(Locale.ROOT, "%d step %.2f from %.1f,%.1f to %.1f,%.1f y %.1f dm %.2f,%.2f,%.2f ground %b held %s %s speed %s nav %s",
                         age, step, s.x, s.z, x, z, m.getY(), v.x, v.y, v.z, m.onGround(),
-                        BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()), goals));
+                        BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()), goals, speed(m), navInfo(m)));
                 }
             }
             double prev = Math.hypot(s.sx, s.sz);
