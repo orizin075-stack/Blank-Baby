@@ -72,10 +72,43 @@ public final class BuildingGuard {
                         || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || workstation(st)) {
                         return false;
                     }
+                    // (r84) a road's stones (gravel, cobbles, bricks) where the house would stand, or a block over it
+                    if (x >= -1 && x <= 5 && z >= -1 && z <= 5 && y <= 0 && road(st)) {
+                        jp.oror.reborn.village.HutKeeper.refused++;
+                        return false;
+                    }
+                }
+            }
+        }
+        // (r84) nor across another building or street the world generated (a village's own streets and houses, any
+        // mod's structure): the houses were going up in their yards and on their roads
+        net.minecraft.world.level.levelgen.structure.BoundingBox plot = new net.minecraft.world.level.levelgen.structure.BoundingBox(
+            corner.getX() - 2, corner.getY() - 2, corner.getZ() - 2, corner.getX() + 6, corner.getY() + 5, corner.getZ() + 6);
+        for (int cx = (corner.getX() - 2) >> 4; cx <= (corner.getX() + 6) >> 4; cx++) {
+            for (int cz = (corner.getZ() - 2) >> 4; cz <= (corner.getZ() + 6) >> 4; cz++) {
+                if (sl.getChunkSource().getChunkNow(cx, cz) == null) {
+                    return false;
+                }
+                for (var start : sl.structureManager().startsForStructure(new ChunkPos(cx, cz), s -> true)) {
+                    for (var piece : start.getPieces()) {
+                        if (piece.getBoundingBox().intersects(plot)) {
+                            jp.oror.reborn.village.HutKeeper.refused++;
+                            return false;
+                        }
+                    }
                 }
             }
         }
         return true;
+    }
+
+    /** What roads are laid with (a village's, a mod's, a player's). */
+    private static boolean road(net.minecraft.world.level.block.state.BlockState st) {
+        return st.is(net.minecraft.world.level.block.Blocks.GRAVEL) || st.is(net.minecraft.world.level.block.Blocks.COBBLESTONE)
+            || st.is(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE) || st.is(net.minecraft.tags.BlockTags.STONE_BRICKS)
+            || st.is(net.minecraft.world.level.block.Blocks.SMOOTH_SANDSTONE) || st.is(net.minecraft.world.level.block.Blocks.PACKED_MUD)
+            || st.is(net.minecraft.world.level.block.Blocks.COARSE_DIRT) || st.is(net.minecraft.tags.BlockTags.SLABS)
+            || st.is(net.minecraft.tags.BlockTags.STAIRS) || st.is(net.minecraft.world.level.block.Blocks.POLISHED_ANDESITE);
     }
 
     private static boolean workstation(net.minecraft.world.level.block.state.BlockState st) {

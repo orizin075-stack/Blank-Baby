@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** (053) No villager huts in the capital, nor before doors and on paths in villages (BuildingGuard). */
+/** (053) No villager huts in the capital, nor before doors and on paths in villages (BuildingGuard); (r84) a house under way kept with its builder's last step (HutKeeper). */
 @Mixin(value = VillagerLife.class, remap = false)
 public abstract class VillagerBuildMixin {
     @Inject(method = "startBuild", at = @At("HEAD"), cancellable = true, remap = false)
@@ -30,5 +30,11 @@ public abstract class VillagerBuildMixin {
             life.remove("BuildStep");
             cir.setReturnValue(false);
         }
+    }
+
+    /** (r84) The house its builder is on, kept with the time of this step (HutKeeper: one left a day is taken down). */
+    @Inject(method = "build", at = @At("RETURN"), remap = false)
+    private static void oror$worked(Villager v, ServerLevel sl, CallbackInfoReturnable<Boolean> cir) {
+        jp.oror.reborn.village.HutKeeper.worked(sl, v);
     }
 }

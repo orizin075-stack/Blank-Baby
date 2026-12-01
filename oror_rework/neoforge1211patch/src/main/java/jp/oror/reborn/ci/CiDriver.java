@@ -86,6 +86,7 @@ public final class CiDriver {
                 case "raid" -> "oror raid test";
                 case "duel" -> "oror duel test";
                 case "compass" -> "oror compass test";
+                case "huts" -> "oror huts test";
                 case "shield" -> "oror shield test";
                 case "structures" -> "oror structures audit";
                 case "siege" -> "oror siege test";
@@ -145,6 +146,7 @@ public final class CiDriver {
             case "raid" -> jp.oror.reborn.raid.RaidTest.resultLogged;
             case "duel" -> jp.oror.reborn.duel.DuelTest.resultLogged;
             case "compass" -> jp.oror.reborn.citadel.CapitalCompass.testLogged;
+            case "huts" -> jp.oror.reborn.ci.HutTest.resultLogged;
             case "shield" -> jp.oror.reborn.village.BuildingGuard.shieldLogged;
             case "structures" -> StructureAudit.resultLogged;
             case "siege" -> SiegeTest.resultLogged;
