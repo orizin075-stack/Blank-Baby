@@ -286,6 +286,10 @@ jobs:
                 | awk -v m="$m" 'index($0, " " m "(") && /static/ {on=1} on {print} on && /^$/ {on=0}' | head -n 160
             done
             echo "== ACWorldSeedHolder"; javap -c -p -cp "$AC" com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder | head -n 120
+            # (r84) its hook on every chunk lookup of the server (the tour's profile: setSeed, synchronized, 4% of the server thread)
+            for c in $(unzip -l "$AC" | grep -o -E 'com/github/alexmodguy/alexscaves/mixin/[A-Za-z/]*ChunkCache[A-Za-z]*\.class' | sort -u); do
+              echo "== $c"; javap -c -p -cp "$AC" "${c%.class}" | awk '/ac_getChunk/ {on=1} on {print} on && /^$/ {on=0}' | head -n 80
+            done
           } > out/ac_magnet_bytecode.txt 2>&1 || true
       - name: Dedicated server - Grand Citadel with its court and garrison, the hundred-man battle, tanks and aircraft
         env:
