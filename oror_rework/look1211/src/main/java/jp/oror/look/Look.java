@@ -2825,7 +2825,14 @@ public final class Look {
     private static void tourAudit(Minecraft mc, String label) {
         note("fps " + mc.getFps() + " at " + label);
         try {
-            note("villager brain ticks passed over so far " + Class.forName("jp.oror.reborn.perf.VillagerThrottle").getField("skipped").get(null));
+            Class<?> vt = Class.forName("jp.oror.reborn.perf.VillagerThrottle");
+            Object said;
+            try {
+                said = vt.getMethod("summary").invoke(null);
+            } catch (NoSuchMethodException older) {
+                said = vt.getField("skipped").get(null);
+            }
+            note("villager brain ticks passed over so far " + said);
         } catch (Throwable none) {
             note("villager brain ticks: no throttle in this jar");
         }
