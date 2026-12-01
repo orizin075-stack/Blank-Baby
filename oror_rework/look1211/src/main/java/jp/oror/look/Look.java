@@ -2824,6 +2824,11 @@ public final class Look {
     /** The server's tick time and entities (audit) and this client's frame rate. */
     private static void tourAudit(Minecraft mc, String label) {
         note("fps " + mc.getFps() + " at " + label);
+        try {
+            note("villager brain ticks passed over so far " + Class.forName("jp.oror.reborn.perf.VillagerThrottle").getField("skipped").get(null));
+        } catch (Throwable none) {
+            note("villager brain ticks: no throttle in this jar");
+        }
         audit(mc, "tour " + label);
         IntegratedServer server = mc.getSingleplayerServer();
         server.execute(() -> {
@@ -2902,7 +2907,23 @@ public final class Look {
                     java.util.Map<String, Integer> foreign = new java.util.TreeMap<>();
                     for (var piece : village.getPieces()) {
                         if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe) {
-                            String el = String.valueOf(pe.getElement());
+                            Object element = pe.getElement();
+                            // (r84) Lithostitched's wrapper hides the piece it places: unwrapped by its fields
+                            for (int depth = 0; depth < 3 && element.getClass().getName().contains("Delegating"); depth++) {
+                                Object inner = null;
+                                for (java.lang.reflect.Field f : element.getClass().getDeclaredFields()) {
+                                    if (net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.class.isAssignableFrom(f.getType())) {
+                                        f.setAccessible(true);
+                                        inner = f.get(element);
+                                        break;
+                                    }
+                                }
+                                if (inner == null) {
+                                    break;
+                                }
+                                element = inner;
+                            }
+                            String el = String.valueOf(element);
                             java.util.regex.Matcher mm = java.util.regex.Pattern.compile("([a-z0-9_.-]+:[a-z0-9_/.-]+)").matcher(el);
                             String id = mm.find() ? mm.group(1) : el;
                             if (!id.startsWith("minecraft:")) {
