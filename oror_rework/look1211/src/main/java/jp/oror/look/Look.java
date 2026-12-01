@@ -2843,7 +2843,8 @@ public final class Look {
                 ServerLevel level = server.overworld();
                 ServerPlayer pl = server.getPlayerList().getPlayers().get(0);
                 java.util.Map<String, Integer> items = new java.util.TreeMap<>(), falling = new java.util.TreeMap<>();
-                List<String> where = new ArrayList<>();
+                List<String> where = new ArrayList<>(), fallAt = new ArrayList<>(), shotAt = new ArrayList<>();
+                java.util.Map<String, Integer> shots = new java.util.TreeMap<>();
                 for (Entity e : level.getEntities((Entity) null, pl.getBoundingBox().inflate(160), x -> true)) {
                     if (e instanceof net.minecraft.world.entity.item.ItemEntity it) {
                         items.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).toString() + " age<" + (it.getAge() / 1200 + 1) + "m", it.getItem().getCount(), Integer::sum);
@@ -2853,9 +2854,24 @@ public final class Look {
                     } else if (e instanceof net.minecraft.world.entity.item.FallingBlockEntity fb) {
                         falling.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(fb.getBlockState().getBlock()).toString()
                             + (fb.onGround() ? " grounded" : "") + " t" + (fb.time / 100) + "00", 1, Integer::sum);
+                        if (fallAt.size() < 6) {
+                            fallAt.add(e.blockPosition().toShortString());
+                        }
+                    } else if (e instanceof net.minecraft.world.entity.projectile.Projectile pr) {
+                        // whose shots fly about (the capital's stop: 153 cannon shells), how old, moving or not
+                        Entity owner = pr.getOwner();
+                        Entity ride = owner == null ? null : owner.getVehicle();
+                        shots.merge(net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath() + " by "
+                            + (owner == null ? "none" : net.minecraft.world.entity.EntityType.getKey(owner.getType()).getPath())
+                            + (ride == null ? "" : " on " + net.minecraft.world.entity.EntityType.getKey(ride.getType()).getPath())
+                            + " age<" + (e.tickCount / 200 + 1) * 10 + "s" + (e.getDeltaMovement().lengthSqr() < 1.0E-4 ? " still" : ""), 1, Integer::sum);
+                        if (shotAt.size() < 6) {
+                            shotAt.add(e.blockPosition().toShortString());
+                        }
                     }
                 }
-                note("loose at " + label + ": items " + items + " at " + where + " falling " + falling);
+                note("loose at " + label + ": items " + items + " at " + where + " falling " + falling + " at " + fallAt);
+                note("shots at " + label + ": " + shots + " at " + shotAt);
             } catch (Throwable error) {
                 note("loose failed: " + error);
             }
