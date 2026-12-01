@@ -225,6 +225,10 @@ jobs:
             > out/pack_fetch.txt 2>&1 || true
           tail -3 out/pack_fetch.txt
           ls "$RUNNER_TEMP/pack053" | grep -i -E 'indestructible|falchion|nightfall|efn' || true
+          # (r83) Epic Fight's chase goal: when it paths to its target (BEHAVE: melee mobs stood with no path, their target 11 blocks off in sight)
+          { EFJ=$(ls "$RUNNER_TEMP"/pack053/*.jar | grep -F 'epic-fight-' | head -n 1); echo "== $EFJ"
+            javap -c -p -cp "$EFJ" yesman.epicfight.world.entity.ai.goal.TargetChasingGoal 2>&1 | head -n 400
+          } > out/ef_chase.txt 2>&1 || true
           # (r83) JEG's own gun AI, which skeletons and vindicators ran while zipping across their lanes (BEHAVE)
           { JJ=$(ls "$RUNNER_TEMP"/pack053/*.jar | grep -i jegn | head -n 1); echo "== $JJ"
             unzip -l "$JJ" | awk '{print $4}' | grep -E 'entity/ai/|GunMobs|MobGun|event/.*Spawn' | head -n 60
