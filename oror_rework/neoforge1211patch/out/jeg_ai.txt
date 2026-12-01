@@ -494,3 +494,173 @@ grep: write error: Broken pipe
      110: invokevirtual #102                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
 -- ttv.migami.jeg.entity.ai.goal.ZombifiedPiglinMeleeAttackGoal
       54: invokevirtual #90                 // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
+== constructor
+  public ttv.migami.jeg.entity.ai.GunAttackGoal(T, double, float, ttv.migami.jeg.entity.ai.AIType, int);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method net/minecraft/world/entity/ai/goal/Goal."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #7                  // Field reloadTick:I
+       9: aload_0
+      10: iconst_0
+      11: putfield      #13                 // Field isReloading:Z
+      14: aload_0
+      15: iconst_0
+      16: putfield      #17                 // Field isPanicked:Z
+      19: aload_0
+      20: iconst_0
+      21: putfield      #20                 // Field panickTimer:I
+      24: aload_0
+      25: getstatic     #23                 // Field ttv/migami/jeg/entity/ai/AIType.TACTICAL:Lttv/migami/jeg/entity/ai/AIType;
+      28: putfield      #29                 // Field aiType:Lttv/migami/jeg/entity/ai/AIType;
+      31: aload_0
+      32: ldc           #32                 // float 10.0f
+      34: putfield      #33                 // Field spreadModifier:F
+      37: aload_0
+      38: iconst_3
+      39: putfield      #37                 // Field burstAmount:I
+      42: aload_0
+      43: bipush        20
+      45: putfield      #40                 // Field burstTimer:I
+      48: aload_0
+      49: iconst_m1
+      50: putfield      #43                 // Field terrainLastBreakStage:I
+      53: aload_0
+      54: iconst_0
+      55: putfield      #46                 // Field terrainPathRecheckCooldown:I
+      58: aload_0
+      59: iconst_1
+      60: putfield      #49                 // Field terrainPathAvailable:Z
+      63: aload_0
+      64: iconst_0
+      65: putfield      #52                 // Field terrainPlaceCooldown:I
+      68: aload_0
+      69: iconst_0
+      70: putfield      #55                 // Field terrainBreakoutCooldown:I
+      73: aload_0
+      74: getstatic     #58                 // Field ttv/migami/jeg/entity/ai/GunAttackGoal$TerrainPathState.PATHABLE:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainPathState;
+      77: putfield      #64                 // Field terrainPathState:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainPathState;
+      80: aload_0
+      81: getstatic     #67                 // Field ttv/migami/jeg/entity/ai/GunAttackGoal$StuckReason.NONE:Lttv/migami/jeg/entity/ai/GunAttackGoal$StuckReason;
+      84: putfield      #73                 // Field terrainStuckReason:Lttv/migami/jeg/entity/ai/GunAttackGoal$StuckReason;
+      87: aload_0
+      88: getstatic     #76                 // Field ttv/migami/jeg/entity/ai/GunAttackGoal$TerrainAction.NONE:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainAction;
+      91: putfield      #81                 // Field terrainLastAction:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainAction;
+      94: aload_0
+      95: ldc2_w        #86                 // double 1.7976931348623157E308d
+      98: putfield      #88                 // Field terrainLastSampleDistanceToTarget:D
+     101: aload_0
+     102: iconst_0
+     103: putfield      #92                 // Field terrainSampleCooldown:I
+     106: aload_0
+     107: iconst_0
+     108: putfield      #95                 // Field terrainNoProgressTicks:I
+     111: aload_0
+     112: iconst_0
+     113: putfield      #98                 // Field terrainEditWindowTicks:I
+     116: aload_0
+     117: iconst_0
+     118: putfield      #101                // Field terrainEditsInWindow:I
+     121: aload_0
+     122: iconst_0
+     123: putfield      #104                // Field terrainConsecutiveActionsWithoutProgress:I
+     126: aload_0
+     127: getstatic     #107                // Field ttv/migami/jeg/entity/ai/GunAttackGoal$TerrainRoutePhase.NONE:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainRoutePhase;
+     130: putfield      #112                // Field terrainRoutePhase:Lttv/migami/jeg/entity/ai/GunAttackGoal$TerrainRoutePhase;
+     133: aload_0
+     134: new           #115                // class java/util/ArrayDeque
+     137: dup
+     138: invokespecial #117                // Method java/util/ArrayDeque."<init>":()V
+     141: putfield      #118                // Field terrainPlannedActions:Ljava/util/Deque;
+     144: aload_0
+     145: iconst_0
+     146: putfield      #122                // Field terrainRouteCommitTicks:I
+     149: aload_0
+     150: iconst_0
+     151: putfield      #125                // Field terrainCommittedStepsRemaining:I
+     154: aload_0
+     155: iconst_0
+     156: putfield      #128                // Field terrainRouteStallTicks:I
+     159: aload_0
+     160: iconst_0
+     161: putfield      #131                // Field failedRouteRetryCooldown:I
+     164: aload_0
+     165: getstatic     #134                // Field ttv/migami/jeg/entity/ai/GunAttackGoal$AttackMode.NORMAL:Lttv/migami/jeg/entity/ai/GunAttackGoal$AttackMode;
+     168: putfield      #140                // Field attackMode:Lttv/migami/jeg/entity/ai/GunAttackGoal$AttackMode;
+     171: aload_0
+     172: ldc2_w        #145                // long -9223372036854775808l
+     175: putfield      #147                // Field lastPlacedSupportGameTime:J
+     178: aload_0
+     179: iconst_0
+     180: putfield      #151                // Field breakBuildLockTicks:I
+     183: aload_0
+     184: iconst_0
+     185: putfield      #154                // Field stableNormalPathTicks:I
+     188: aload_0
+     189: iconst_0
+     190: putfield      #157                // Field supportFreezeTicks:I
+     193: aload_0
+     194: iconst_0
+     195: putfield      #160                // Field terrainReplanCooldown:I
+     198: aload_0
+     199: iconst_0
+     200: putfield      #163                // Field targetPersistenceTicks:I
+     203: aload_0
+     204: ldc2_w        #145                // long -9223372036854775808l
+     207: putfield      #166                // Field zbbBreakCooldownUntil:J
+     210: aload_0
+     211: ldc2_w        #145                // long -9223372036854775808l
+     214: putfield      #169                // Field zbbBuildCooldownUntil:J
+     217: aload_0
+     218: ldc2_w        #145                // long -9223372036854775808l
+     221: putfield      #172                // Field zbbDangerousCooldownUntil:J
+sed: couldn't write 13 items to stdout: Broken pipe
+== the fields the constructor's parameters go to, and where they are read
+      3        2: getfield      #246                // Field attackRadiusSqr:F
+      1        3: getfield      #246                // Field attackRadiusSqr:F
+      1        9: getfield      #240                // Field speedModifier:D
+      1       10: getfield      #246                // Field attackRadiusSqr:F
+      1       12: invokevirtual #505                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
+      1       19: getfield      #246                // Field attackRadiusSqr:F
+      1       27: getfield      #246                // Field attackRadiusSqr:F
+      1       36: getfield      #240                // Field speedModifier:D
+      1       36: getfield      #246                // Field attackRadiusSqr:F
+      1       41: getfield      #240                // Field speedModifier:D
+      1       44: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1       57: getfield      #246                // Field attackRadiusSqr:F
+      1       68: getfield      #240                // Field speedModifier:D
+      1      108: getfield      #240                // Field speedModifier:D
+      1      111: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1      128: getfield      #246                // Field attackRadiusSqr:F
+      1      138: getfield      #240                // Field speedModifier:D
+      1      156: getfield      #246                // Field attackRadiusSqr:F
+      1      157: getfield      #246                // Field attackRadiusSqr:F
+      1      177: getfield      #246                // Field attackRadiusSqr:F
+      1      223: getfield      #240                // Field speedModifier:D
+      1      226: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1      404: getfield      #240                // Field speedModifier:D
+      1      407: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1      422: getfield      #33                 // Field spreadModifier:F
+      1      531: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1      643: getfield      #246                // Field attackRadiusSqr:F
+      1      672: getfield      #240                // Field speedModifier:D
+      1      675: invokevirtual #505                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
+      1      809: getfield      #240                // Field speedModifier:D
+      1      812: invokevirtual #394                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(DDDD)Z
+      1      833: getfield      #246                // Field attackRadiusSqr:F
+      1      892: getfield      #240                // Field speedModifier:D
+      1      895: invokevirtual #505                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
+      1      916: invokevirtual #505                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.moveTo:(Lnet/minecraft/world/entity/Entity;D)Z
+      1     1022: getfield      #246                // Field attackRadiusSqr:F
+      1     1045: getfield      #246                // Field attackRadiusSqr:F
+== who makes one
+ttv.migami.jeg.entity.monster.phantom.TerrorRaidManager:      234: invokestatic  #523                // Method hasGunAttackGoal:(Lnet/minecraft/world/entity/PathfinderMob;)Z
+ttv.migami.jeg.entity.monster.phantom.TerrorRaidManager:      253: ldc_w         #533                // float 1.2f
+ttv.migami.jeg.entity.monster.phantom.TerrorRaidManager:      260: invokespecial #534                // Method ttv/migami/jeg/entity/ai/GunAttackGoal."<init>":(Lnet/minecraft/world/entity/PathfinderMob;DFLttv/migami/jeg/entity/ai/AIType;I)V
+ttv.migami.jeg.faction.GunnerMobSpawner:      750: invokespecial #292                // Method net/minecraft/world/entity/ai/goal/target/NearestAttackableTargetGoal."<init>":(Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;Z)V
+ttv.migami.jeg.faction.GunnerMobSpawner:      753: invokevirtual #295                // Method net/minecraft/world/entity/ai/goal/GoalSelector.addGoal:(ILnet/minecraft/world/entity/ai/goal/Goal;)V
+ttv.migami.jeg.faction.GunnerMobSpawner:      769: ldc_w         #358                // float 1.2f
+ttv.migami.jeg.faction.GunnerMobSpawner:      776: invokespecial #359                // Method ttv/migami/jeg/entity/ai/GunAttackGoal."<init>":(Lnet/minecraft/world/entity/PathfinderMob;DFLttv/migami/jeg/entity/ai/AIType;I)V
+ttv.migami.jeg.faction.GunnerMobSpawner:      100: ldc_w         #358                // float 1.2f
+ttv.migami.jeg.faction.GunnerMobSpawner:      106: invokespecial #359                // Method ttv/migami/jeg/entity/ai/GunAttackGoal."<init>":(Lnet/minecraft/world/entity/PathfinderMob;DFLttv/migami/jeg/entity/ai/AIType;I)V

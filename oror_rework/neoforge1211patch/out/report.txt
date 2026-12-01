@@ -64,45 +64,45 @@ Loaded 131 artifacts from /home/runner/work/Blank-Baby/Blank-Baby/oror_rework/ne
 [1m*** Started working on [4mdownloadJson[23;0m[23;0m
   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
   ↓ https://piston-meta.mojang.com/v1/packages/dfd8a7b2515a97eeea2c32af7645bc7794911eec/1.21.1.json
- [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.41s
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.45s
 [1m*** Started working on [4mdownloadServer[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
-[1m*** Started working on [4mdownloadClient[23;0m[23;0m
-  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
 [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
- [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.39s
+  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.37s
 [1m*** Started working on [4mmergeMappings[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.78s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.80s
 [1m*** Started working on [4mstripClient[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.14s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.07s
 [1m*** Started working on [4mextractServer[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.57s
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.69s
 [1m*** Started working on [4mstripServer[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.76s
- [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.86s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.97s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.49s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.07s
 [1m*** Started working on [4mmerge[23;0m[23;0m
  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
- [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.30s
- [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.94s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.73s
 [1m*** Started working on [4mrename[23;0m[23;0m
  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
- [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.29s
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 5.05s
 [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
- [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.96s
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 5.18s
 [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.57s
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.36s
 [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
- [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.83s
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.80s
 [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
- [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.54s
-Total runtime: 24.10s
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.24s
+Total runtime: 26.63s
 
 
 > Task :compileJava
@@ -269,11 +269,11 @@ Note: Recompile with -Xlint:deprecation for details.
 Note: /home/runner/work/Blank-Baby/Blank-Baby/oror_rework/neoforge1211patch/src/main/java/jp/oror/reborn/RelicArts.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 53 warnings
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796113353838.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796113789510.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Blank-Baby/Blank-Baby/oror_rework/neoforge1211patch/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 3s
+BUILD SUCCESSFUL in 1m 1s
 2 actionable tasks: 2 executed
 == ComboAttacks.executeOnServer (Epic Fight)
   public void executeOnServer(yesman.epicfight.skill.SkillContainer, net.minecraft.nbt.CompoundTag);
@@ -852,7 +852,6 @@ public class yesman.epicfight.api.utils.math.OpenMatrix4f {
   public static yesman.epicfight.api.utils.math.OpenMatrix4f ofScale(float, float, float, yesman.epicfight.api.utils.math.OpenMatrix4f);
   public yesman.epicfight.api.utils.math.OpenMatrix4f rotateDeg(float, yesman.epicfight.api.utils.math.Vec3f);
   public yesman.epicfight.api.utils.math.OpenMatrix4f rotate(float, yesman.epicfight.api.utils.math.Vec3f);
-grep: write error: Broken pipe
 == yesman.epicfight.api.model.Armature
 public class yesman.epicfight.api.model.Armature {
   public final yesman.epicfight.api.animation.Joint rootJoint;
@@ -1053,7 +1052,7 @@ public class net.neoforged.neoforge.client.event.ClientChatReceivedEvent$System 
   public void addMessage(net.minecraft.network.chat.Component);
   public void addMessage(net.minecraft.network.chat.Component, net.minecraft.network.chat.MessageSignature, net.minecraft.client.GuiMessageTag);
 replaced 143 old class files; added 513 compiled; overlaid 1029 files; merged ['assets/oror_supreme_bosses/lang/en_us.json', 'assets/oror_supreme_bosses/lang/ja_jp.json'] ; dropped ['data/oror_supreme_bosses/structure/royal034/kingdom_0_0.nbt', 'data/oror_supreme_bosses/structure/royal034/kingdom_0_1.nbt', 'data/oror_supreme_bosses/structure/royal034/kingdom_1_0.nbt', 'data/oror_supreme_bosses/structure/royal034/kingdom_1_1.nbt']
-4e0efc7b02e9ea6c9247fa70ff701ef385ec4256572a919f0399cbc9c4601651  out/oror_supreme_bosses-0.17.39-059-preview.jar
+ecefe787e5d5bcfde01b388ff6e5d48b16589c7dc29d5997ceba3b284e34edcf  out/oror_supreme_bosses-0.17.39-059-preview.jar
 == /home/runner/work/_temp/pack053/alexscaves-2.0.10.jar
   private static java.util.stream.Stream<net.minecraft.core.BlockPos> getNearbyAttractingMagnets(net.minecraft.core.BlockPos, net.minecraft.server.level.ServerLevel, int);
   private static java.util.stream.Stream<net.minecraft.core.BlockPos> getNearbyRepellingMagnets(net.minecraft.core.BlockPos, net.minecraft.server.level.ServerLevel, int);
