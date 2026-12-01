@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "oror_supreme_bosses:villager_kingdom",
+      "weight": 2
+    },
+    {
+      "structure": "oror_supreme_bosses:villager_fortress",
+      "weight": 3
+    },
+    {
+      "structure": "oror_supreme_bosses:illager_fortress",
+      "weight": 3
+    },
+    {
+      "structure": "oror_supreme_bosses:illager_city",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 3301733,
+    "spacing": 40,
+    "separation": 24,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    }
+  }
+}
