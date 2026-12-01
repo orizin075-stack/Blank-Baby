@@ -260,14 +260,15 @@ public final class HutKeeper {
                 }
             }
             List<Map.Entry<Long, Integer>> best = new ArrayList<>(votes.entrySet());
-            best.removeIf(en -> en.getValue() < 12);
+            // a corner whose floor would lie on another house's walls (its roof read as a floor) is no house
+            best.removeIf(en -> en.getValue() < 12 || stacked(v, BlockPos.of(en.getKey())));
             best.sort((a, b) -> b.getValue() - a.getValue());
             List<BlockPos> taken = new ArrayList<>();
             for (Map.Entry<Long, Integer> en : best) {
                 BlockPos at = BlockPos.of(en.getKey());
                 boolean near = false;
                 for (BlockPos o : taken) {
-                    near |= Math.abs(o.getX() - at.getX()) < 5 && Math.abs(o.getZ() - at.getZ()) < 5 && Math.abs(o.getY() - at.getY()) < 4;
+                    near |= Math.abs(o.getX() - at.getX()) < 5 && Math.abs(o.getZ() - at.getZ()) < 5 && Math.abs(o.getY() - at.getY()) < 6;
                 }
                 if (near) {
                     continue;
@@ -278,6 +279,17 @@ public final class HutKeeper {
             }
         }
         LOG.info("VILLAGE-HOUSES-SEEDED {\"houses\":{}}", seeded);
+    }
+
+    /** The floor this corner would have stands over the builders' blocks (another house's walls under its roof). */
+    private static boolean stacked(VillageLedger.Village v, BlockPos at) {
+        int under = 0;
+        for (int[] part : PLAN) {
+            if (part[3] == 'F' && v.communal.contains(at.offset(part[0], -2, part[2]).asLong())) {
+                under++;
+            }
+        }
+        return under >= 6;
     }
 
     /** For the checks. */

@@ -140,7 +140,7 @@ public final class HutTest {
         boolean playersStays = lv.getBlockState(players).is(Blocks.OAK_PLANKS);
         boolean floorGround = lv.getBlockState(left.offset(2, -1, 2)).is(Blocks.DIRT);
         HutKeeper.sweep(lv, now + 6001L);
-        int oldAfter = standing(lv, old);
+        int oldAfter = standing(lv, old), doneLater = standing(lv, done);
         // a plot on a road's gravel
         BlockPos road = c.offset(16, 0, 16);
         for (int x = -1; x <= 5; x++) {
@@ -148,17 +148,17 @@ public final class HutTest {
         }
         boolean onRoad = BuildingGuard.hutMay(lv, road);
         boolean clear = BuildingGuard.hutMay(lv, c.offset(-16, 0, 16));
-        boolean pass = leftAfter == 1 && playersStays && floorGround && doneAfter == doneBefore && busyAfter == busyBefore
-            && oldFound && oldAfter == 0 && !onRoad && !houses.containsKey(left.asLong()) && !houses.containsKey(done.asLong())
+        boolean pass = leftAfter == 1 && playersStays && floorGround && doneAfter == doneBefore && doneLater == doneBefore && busyAfter == busyBefore
+            && oldFound && oldAfter == 0 && !onRoad && HutKeeper.seeded - seededBefore >= 1 && !houses.containsKey(left.asLong()) && !houses.containsKey(done.asLong())
             && houses.containsKey(busy.asLong());
         List<String> why = new ArrayList<>();
         if (!clear) {
             why.add("clearPlotRefused");
         }
-        LOG.info("HUTS-RESULT {\"left\":[{},{}],\"playersPlank\":{},\"floorGround\":{},\"done\":[{},{}],\"busy\":[{},{}],\"old\":[{},{},{}],"
-            + "\"seeded\":{},\"onRoad\":{},\"clearPlot\":{},\"dismantled\":{},\"blocks\":{},\"note\":\"{}\",\"pass\":{}}",
-            leftBefore, leftAfter, playersStays, floorGround, doneBefore, doneAfter, busyBefore, busyAfter, oldBefore, oldFound, oldAfter,
-            HutKeeper.seeded - seededBefore, onRoad, clear, HutKeeper.dismantled, HutKeeper.blocksTaken, String.join(",", why), pass);
+        LOG.info("HUTS-RESULT {\"left\":[{},{}],\"playersPlank\":{},\"floorGround\":{},\"done\":[{},{},{}],\"busy\":[{},{}],\"old\":[{},{},{}],"
+            + "\"seeded\":{},\"roadRefused\":{},\"clearPlot\":{},\"dismantled\":{},\"blocks\":{},\"note\":\"{}\",\"pass\":{}}",
+            leftBefore, leftAfter, playersStays, floorGround, doneBefore, doneAfter, doneLater, busyBefore, busyAfter, oldBefore, oldFound, oldAfter,
+            HutKeeper.seeded - seededBefore, !onRoad, clear, HutKeeper.dismantled, HutKeeper.blocksTaken, String.join(",", why), pass);
         houses.remove(busy.asLong());
         houses.remove(old.asLong());
         if (fresh) {
