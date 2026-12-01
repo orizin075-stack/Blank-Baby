@@ -197,6 +197,12 @@ public final class Look {
             shot(mc, pendingShot);
             pendingShot = null;
         }
+        if (ONLY.equals("tour") && t >= 3) {
+            // (r84, the user: "全体的に動作が変なのと重いのと建物の作りが変なのと旧建物の残骸が道にある") no stage: the world as a
+            // player meets it - the summoning chamber, the villages about, the capital - its tick time, entities and frames
+            tourScene(mc, t);
+            return;
+        }
         if (ONLY.equals("palace") && t >= 240) {
             // (059) the rebuilt palace: its stairs from the town, the audience hall and the throne with the court, the
             // rooms and floors over it (template coordinates less the ground: the capital's centre is at y 65)
@@ -2677,6 +2683,228 @@ public final class Look {
      * those of them the capital was never built in (no Royal Capital biome at their middle), the server's mean tick time
      * and the entities within 160 blocks by kind.
      */
+    // ------------------------------------------------------------------------------------------------------ (r84) tour
+
+    private static final List<BlockPos> TOUR_VILLAGES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final List<String> TOUR_NAMES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final int[] TOUR_GROUND = new int[16];
+    private static volatile boolean tourSearched;
+
+    private static void tourScene(Minecraft mc, int t) {
+        if (t != 3) {
+            return;
+        }
+        mc.options.hideGui = true;
+        IntegratedServer server = mc.getSingleplayerServer();
+        String name = mc.player.getGameProfile().getName();
+        server.execute(() -> {
+            command(server, "gamemode creative " + name);
+            command(server, "effect give " + name + " minecraft:resistance infinite 4 true");
+        });
+        PLAN.put(20, () -> where(mc, "spawn"));
+        PLAN.put(60, () -> shotWhenDrawn("t01_spawn", 60, 460));
+        PLAN.put(660, () -> tourAudit(mc, "spawn (the summoning chamber, standing still)"));
+        PLAN.put(670, () -> server.execute(() -> {
+            ServerPlayer pl = server.getPlayerList().getPlayers().get(0);
+            BlockPos at = pl.blockPosition();
+            int y = server.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+            command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 35", name, at.getX(), y + 25, at.getZ() - 30));
+        }));
+        PLAN.put(700, () -> shotWhenDrawn("t02_spawn_above", 700, 1100));
+        PLAN.put(1110, () -> findVillages(mc));
+        PLAN.put(1400, () -> planVillages(mc, 1400, 0));
+    }
+
+    private static void where(Minecraft mc, String label) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            ServerPlayer pl = server.getPlayerList().getPlayers().get(0);
+            BlockPos at = pl.blockPosition();
+            note("where " + label + " " + at.toShortString() + " biome "
+                + server.overworld().getBiome(at).unwrapKey().map(k -> k.location().toString()).orElse("?"));
+        });
+    }
+
+    /** The nearest villages of each kind about the spawn (vanilla's tag and any other mod's structure named a village). */
+    private static void findVillages(Minecraft mc) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            try {
+                ServerLevel level = server.overworld();
+                BlockPos spawn = level.getSharedSpawnPos();
+                var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                var gen = level.getChunkSource().getGenerator();
+                List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.structure.Structure>> wanted = new ArrayList<>();
+                reg.getTag(net.minecraft.tags.StructureTags.VILLAGE).ifPresent(wanted::add);
+                for (var e : reg.entrySet()) {
+                    String id = e.getKey().location().toString();
+                    if (!e.getKey().location().getNamespace().equals("minecraft") && (id.contains("village") || id.contains("town"))) {
+                        wanted.add(net.minecraft.core.HolderSet.direct(reg.wrapAsHolder(e.getValue())));
+                    }
+                }
+                BlockPos[] from = {spawn, spawn.offset(1500, 0, 0), spawn.offset(0, 0, 1500), spawn.offset(-1500, 0, 0)};
+                for (int i = 0; i < wanted.size() && TOUR_VILLAGES.size() < 6; i++) {
+                    for (BlockPos f : (i == 0 ? from : new BlockPos[]{spawn})) {
+                        if (TOUR_VILLAGES.size() >= 6) {
+                            break;
+                        }
+                        var found = gen.findNearestMapStructure(level, wanted.get(i), f, 64, false);
+                        if (found == null) {
+                            continue;
+                        }
+                        BlockPos p = found.getFirst();
+                        boolean seen = false;
+                        for (BlockPos q : TOUR_VILLAGES) {
+                            seen |= q.distManhattan(p) < 64;
+                        }
+                        if (!seen) {
+                            TOUR_VILLAGES.add(p);
+                            TOUR_NAMES.add(found.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?"));
+                        }
+                    }
+                }
+                note("tour villages " + TOUR_NAMES + " at " + TOUR_VILLAGES.stream().map(BlockPos::toShortString).toList());
+            } catch (Throwable error) {
+                note("tour villages failed: " + error);
+            } finally {
+                tourSearched = true;
+            }
+        });
+    }
+
+    private static void planVillages(Minecraft mc, int at, int tries) {
+        if (!tourSearched && tries < 20) {
+            PLAN.put(at + 200, () -> planVillages(mc, at + 200, tries + 1));
+            return;
+        }
+        IntegratedServer server = mc.getSingleplayerServer();
+        String name = mc.player.getGameProfile().getName();
+        int t = at + 10;
+        for (int i = 0; i < TOUR_VILLAGES.size(); i++) {
+            int k = i;
+            BlockPos c = TOUR_VILLAGES.get(i);
+            String tag = String.format(java.util.Locale.ROOT, "t1%d_%s", i, TOUR_NAMES.get(i).replaceAll("^.*[:/]", ""));
+            int b = t;
+            PLAN.put(b, () -> command(server, String.format(java.util.Locale.ROOT, "tp %s %d 200 %d 0 90", name, c.getX(), c.getZ())));
+            PLAN.put(b + 120, () -> server.execute(() -> {
+                ServerLevel level = server.overworld();
+                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+                TOUR_GROUND[k] = y;
+                command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 55", name, c.getX(), y + 48, c.getZ() - 34));
+                note("village " + k + " " + TOUR_NAMES.get(k) + " ground " + y);
+            }));
+            PLAN.put(b + 160, () -> shotWhenDrawn(tag + "_aerial", b + 160, b + 600));
+            PLAN.put(b + 610, () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d -45 12", name,
+                c.getX() - 26, TOUR_GROUND[k] + 9, c.getZ() - 26))));
+            PLAN.put(b + 650, () -> shotWhenDrawn(tag + "_sw", b + 650, b + 1000));
+            PLAN.put(b + 1010, () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 135 12", name,
+                c.getX() + 26, TOUR_GROUND[k] + 9, c.getZ() + 26))));
+            PLAN.put(b + 1050, () -> shotWhenDrawn(tag + "_ne", b + 1050, b + 1400));
+            PLAN.put(b + 1410, () -> villageScan(mc, k));
+            PLAN.put(b + 1650, () -> tourAudit(mc, "village " + k + " " + TOUR_NAMES.get(k)));
+            t += 1670;
+        }
+        int c0 = t;
+        PLAN.put(c0, () -> overCapital(mc, 0, 0, 120));
+        PLAN.put(c0 + 40, () -> shotWhenDrawn("t30_capital_above", c0 + 40, c0 + 600));
+        PLAN.put(c0 + 610, () -> atCapital(mc, 0, 7, -204, 180F, 20F));
+        PLAN.put(c0 + 650, () -> shotWhenDrawn("t31_capital_road", c0 + 650, c0 + 1100));
+        PLAN.put(c0 + 1400, () -> tourAudit(mc, "capital (a high road)"));
+        PLAN.put(c0 + 1420, () -> finish(mc, "complete (tour)"));
+        note("tour planned to tick " + (c0 + 1420));
+    }
+
+    /** The server's tick time and entities (audit) and this client's frame rate. */
+    private static void tourAudit(Minecraft mc, String label) {
+        note("fps " + mc.getFps() + " at " + label);
+        audit(mc, "tour " + label);
+    }
+
+    /**
+     * What stands in and over a village: the other structures whose pieces cross its own, and blocks sitting on its paths
+     * (a path block with something solid on it: a road blocked).
+     */
+    private static void villageScan(Minecraft mc, int k) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            StringBuilder b = new StringBuilder("village scan " + k + " " + TOUR_NAMES.get(k));
+            try {
+                ServerLevel level = server.overworld();
+                BlockPos c = TOUR_VILLAGES.get(k);
+                var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                java.util.Set<net.minecraft.world.level.levelgen.structure.StructureStart> starts = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                net.minecraft.world.level.ChunkPos cc = new net.minecraft.world.level.ChunkPos(c);
+                for (int dx = -6; dx <= 6; dx++) {
+                    for (int dz = -6; dz <= 6; dz++) {
+                        if (level.getChunkSource().getChunkNow(cc.x + dx, cc.z + dz) != null) {
+                            starts.addAll(level.structureManager().startsForStructure(new net.minecraft.world.level.ChunkPos(cc.x + dx, cc.z + dz), s -> true));
+                        }
+                    }
+                }
+                net.minecraft.world.level.levelgen.structure.StructureStart village = null;
+                for (var s : starts) {
+                    String id = String.valueOf(reg.getKey(s.getStructure()));
+                    if (id.equals(TOUR_NAMES.get(k)) && (village == null || s.getBoundingBox().isInside(c.atY(s.getBoundingBox().minY() + 1)))) {
+                        village = s;
+                    }
+                }
+                List<String> others = new ArrayList<>();
+                for (var s : starts) {
+                    String id = String.valueOf(reg.getKey(s.getStructure()));
+                    if (s == village) {
+                        continue;
+                    }
+                    int crossing = 0;
+                    if (village != null) {
+                        for (var p : s.getPieces()) {
+                            for (var q : village.getPieces()) {
+                                if (p.getBoundingBox().intersects(q.getBoundingBox())) {
+                                    crossing++;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    others.add(id + (crossing > 0 ? " CROSSES " + crossing + " pieces" : ""));
+                }
+                b.append(" pieces ").append(village == null ? "?" : village.getPieces().size()).append(" others ").append(others);
+                java.util.Map<String, Integer> onPaths = new java.util.TreeMap<>();
+                List<String> samples = new ArrayList<>();
+                int paths = 0;
+                if (village != null) {
+                    BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+                    java.util.Set<Long> seen = new java.util.HashSet<>();
+                    for (var piece : village.getPieces()) {
+                        var box = piece.getBoundingBox();
+                        for (int x = box.minX(); x <= box.maxX(); x++) {
+                            for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                                for (int y = box.minY() - 2; y <= box.maxY() + 2; y++) {
+                                    q.set(x, y, z);
+                                    if (!level.isLoaded(q) || !level.getBlockState(q).is(net.minecraft.world.level.block.Blocks.DIRT_PATH) || !seen.add(q.asLong())) {
+                                        continue;
+                                    }
+                                    paths++;
+                                    var up = level.getBlockState(q.above());
+                                    if (!up.isAir() && !up.canBeReplaced()) {
+                                        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(up.getBlock()).toString();
+                                        onPaths.merge(id, 1, Integer::sum);
+                                        if (samples.size() < 12) {
+                                            samples.add(id + "@" + q.above().toShortString());
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                b.append(" pathBlocks ").append(paths).append(" onPaths ").append(onPaths).append(" e.g. ").append(samples);
+            } catch (Throwable error) {
+                b.append(" failed: ").append(error);
+            }
+            note(b.toString());
+        });
+    }
+
     private static void audit(Minecraft mc, String label) {
         IntegratedServer server = mc.getSingleplayerServer();
         server.execute(() -> {
