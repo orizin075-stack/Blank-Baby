@@ -2698,10 +2698,11 @@ public final class Look {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
         server.execute(() -> {
-            command(server, "gamemode creative " + name);
             command(server, "effect give " + name + " minecraft:resistance infinite 4 true");
         });
         PLAN.put(20, () -> where(mc, "spawn"));
+        // a camera that stays where it is put (a creative player fell from each view to the ground)
+        PLAN.put(662, () -> server.execute(() -> command(server, "gamemode spectator " + name)));
         PLAN.put(60, () -> shotWhenDrawn("t01_spawn", 60, 460));
         PLAN.put(660, () -> tourAudit(mc, "spawn (the summoning chamber, standing still)"));
         PLAN.put(670, () -> server.execute(() -> {
@@ -2810,14 +2811,43 @@ public final class Look {
         PLAN.put(c0 + 610, () -> atCapital(mc, 0, 7, -204, 180F, 20F));
         PLAN.put(c0 + 650, () -> shotWhenDrawn("t31_capital_road", c0 + 650, c0 + 1100));
         PLAN.put(c0 + 1400, () -> tourAudit(mc, "capital (a high road)"));
-        PLAN.put(c0 + 1420, () -> finish(mc, "complete (tour)"));
-        note("tour planned to tick " + (c0 + 1420));
+        // the spawn again, its chunks made long since: what it costs to stand there once the world has settled
+        PLAN.put(c0 + 1500, () -> server.execute(() -> {
+            BlockPos sp = server.overworld().getSharedSpawnPos();
+            command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 30", name, sp.getX(), sp.getY() + 1, sp.getZ()));
+        }));
+        PLAN.put(c0 + 2700, () -> tourAudit(mc, "spawn again (after the tour)"));
+        PLAN.put(c0 + 2800, () -> finish(mc, "complete (tour)"));
+        note("tour planned to tick " + (c0 + 2800));
     }
 
     /** The server's tick time and entities (audit) and this client's frame rate. */
     private static void tourAudit(Minecraft mc, String label) {
         note("fps " + mc.getFps() + " at " + label);
         audit(mc, "tour " + label);
+        IntegratedServer server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            try {
+                ServerLevel level = server.overworld();
+                ServerPlayer pl = server.getPlayerList().getPlayers().get(0);
+                java.util.Map<String, Integer> items = new java.util.TreeMap<>(), falling = new java.util.TreeMap<>();
+                List<String> where = new ArrayList<>();
+                for (Entity e : level.getEntities((Entity) null, pl.getBoundingBox().inflate(160), x -> true)) {
+                    if (e instanceof net.minecraft.world.entity.item.ItemEntity it) {
+                        items.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).toString() + " age<" + (it.getAge() / 1200 + 1) + "m", it.getItem().getCount(), Integer::sum);
+                        if (where.size() < 6) {
+                            where.add(e.blockPosition().toShortString());
+                        }
+                    } else if (e instanceof net.minecraft.world.entity.item.FallingBlockEntity fb) {
+                        falling.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(fb.getBlockState().getBlock()).toString()
+                            + (fb.onGround() ? " grounded" : "") + " t" + (fb.time / 100) + "00", 1, Integer::sum);
+                    }
+                }
+                note("loose at " + label + ": items " + items + " at " + where + " falling " + falling);
+            } catch (Throwable error) {
+                note("loose failed: " + error);
+            }
+        });
     }
 
     /**
@@ -2868,6 +2898,20 @@ public final class Look {
                     others.add(id + (crossing > 0 ? " CROSSES " + crossing + " pieces" : ""));
                 }
                 b.append(" pieces ").append(village == null ? "?" : village.getPieces().size()).append(" others ").append(others);
+                if (village != null) {
+                    java.util.Map<String, Integer> foreign = new java.util.TreeMap<>();
+                    for (var piece : village.getPieces()) {
+                        if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe) {
+                            String el = String.valueOf(pe.getElement());
+                            java.util.regex.Matcher mm = java.util.regex.Pattern.compile("([a-z0-9_.-]+:[a-z0-9_/.-]+)").matcher(el);
+                            String id = mm.find() ? mm.group(1) : el;
+                            if (!id.startsWith("minecraft:")) {
+                                foreign.merge(id + " @" + piece.getBoundingBox().getCenter().toShortString(), 1, Integer::sum);
+                            }
+                        }
+                    }
+                    b.append(" foreignPieces ").append(foreign);
+                }
                 java.util.Map<String, Integer> onPaths = new java.util.TreeMap<>();
                 List<String> samples = new ArrayList<>();
                 int paths = 0;
