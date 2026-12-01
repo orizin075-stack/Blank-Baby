@@ -54,6 +54,23 @@ public final class VillagerHeal {
     private static final java.util.Map<Villager, LivingEntity> FOE = new java.util.WeakHashMap<>();
     private static final java.util.Map<Villager, Long> FOE_AT = new java.util.WeakHashMap<>();
 
+    /**
+     * (r84) Its foe is kept on every tick it has one, before its tick: an armed villager low on health gives its target
+     * up to its brain's panic in the first tick it has it, before the look on every fifth tick ever saw it, and backs
+     * off past its senses' reach (the GameTest's villager, 10 to 12 blocks off within a second: "no foe", never healed;
+     * passing or not as the look's tick fell).
+     */
+    @SubscribeEvent
+    public static void foe(EntityTickEvent.Pre e) {
+        if (e.getEntity() instanceof Villager v && v.level() instanceof ServerLevel sl) {
+            LivingEntity held = v.getTarget();
+            if (held != null && held.isAlive()) {
+                FOE.put(v, held);
+                FOE_AT.put(v, sl.getGameTime());
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Villager v) || !(v.level() instanceof ServerLevel sl) || (v.tickCount + v.getId()) % 5 != 0
