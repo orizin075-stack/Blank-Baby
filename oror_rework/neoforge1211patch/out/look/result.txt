@@ -1,161 +1,153 @@
-515 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-615 screenshot popup_VersionCheckWarningScreen
-615 press gui.proceed
-616 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-717 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-777 press selectWorld.create
-778 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-878 screenshot popup_ConfirmScreen
-878 press gui.yes
-879 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-912 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-912 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-912 chat: [JEG] Commands
-912 chat: ------------------------------
-912 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-912 chat: ------------------------------
-912 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-912 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-912 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-912 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-912 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-912 chat: OrorTester has made the advancement [Suit Up]
-912 chat: 【ドラヴィア王国】この地は村人の王国です
-912 chat: OrorTester has made the advancement [Ice and Fire]
-912 chat: 【ドラヴィア王国】この地は村人の王国です
-912 chat: 【ドラヴィア王国】遠征隊（6名・戦力756）がダンジョンへの遠征の準備を始めました
-913 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-922 chat: 【イシュタリア王国】この地は村人の王国です
-922 chat: 【ルクセリア王国】この地は村人の王国です
-933 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1033 screenshot popup_
-1034 screen none in LOADING
-1042 chat: Your game mode has been updated to Creative Mode
-1058 where spawn -32, 73, 64 biome minecraft:forest
-1223 chat: Battle dimension backup completed.
-1340 chat: 【アルデア王国】この地は村人の王国です
-1418 chat: 【グラナート王国】この地は村人の王国です
-1494 frame t01_spawn after 440 ticks (not all drawn)
-1494 screenshot t01_spawn
-1694 fps 6 at spawn (the summoning chamber, standing still)
-1694 villager brain ticks passed over so far skipped 4432 kept turn=6311 trading=0 riding=0 target=8 hurt=0 health=7319 hostile=0 fleeing=0 player=850
-1696 audit tour spawn (the summoning chamber, standing still) at -32, 73, 64 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 152.6 max 356.8 entities 502 near 487 [minecraft:villager=127, oror_supreme_bosses:kingdom_guard=47, minecraft:item=47, oror_supreme_bosses:royal_bodyguard=28, oror_supreme_bosses:imperial_guard=24, iceandfire:pixie=24, minecraft:falling_block=23, minecraft:skeleton=22, minecraft:zombie=22, minecraft:phantom=11]
-1696 loose at spawn (the summoning chamber, standing still): items {irons_spellbooks:arcane_essence age<-26m=8, irons_spellbooks:common_ink age<-26m=2, jeg:pistol_ammo age<1m=9, minecraft:amethyst_shard age<-26m=6, minecraft:apple age<1m=2, minecraft:arrow age<1m=1, minecraft:birch_sapling age<1m=1, minecraft:bone_meal age<1m=2, minecraft:book age<-26m=3, minecraft:diamond age<-26m=2, minecraft:emerald age<-26m=4, minecraft:glowstone_dust age<-26m=8, minecraft:gold_nugget age<-26m=16, minecraft:lapis_lazuli age<-26m=12, minecraft:moss_block age<2m=1, minecraft:mossy_cobblestone_slab age<2m=1, minecraft:mossy_stone_bricks age<2m=1, minecraft:oak_sapling age<1m=5, minecraft:pointed_dripstone age<1m=1, minecraft:pufferfish age<1m=9, minecraft:redstone age<-26m=12, minecraft:rotten_flesh age<1m=14, minecraft:stick age<1m=3, minecraft:torch age<1m=2, quark:glow_shroom age<1m=1, supplementaries:ash age<1m=2} at [-58, 107, 49, -59, 108, 50, -57, 105, 53, -59, 110, 63, -57, 105, 55, -60, 110, 64] falling {minecraft:gravel t000=23} at [-36, 1, -43, -37, 1, -43, -37, 1, -44, -37, 2, -43, -38, 1, -44, -37, 1, -45]
-1696 shots at spawn (the summoning chamber, standing still): {} at []
-1698 chat: Your game mode has been updated to Spectator Mode
-2134 frame t02_spawn_above after 440 ticks (not all drawn)
-2134 screenshot t02_spawn_above
-2523 tour villages [minecraft:village_desert, minecraft:village_desert, minecraft:village_savanna, minecraft:village_savanna, cataclysm:desert_occupied_village, lios_outlandish_villages:spiral_tower_village] at [32, 0, 352, 1280, 0, 288, 320, 0, 896, -1456, 0, 224, 0, 0, 560, 784, 0, -640]
-2634 tour planned to tick 14430
-2839 village 0 minecraft:village_desert ground 65
-2846 chat: 【風の里】村が「村」に発展しました（村人4人）
-3244 frame t10_village_desert_aerial after 480 ticks (not all drawn)
-3244 screenshot t10_village_desert_aerial
-3644 frame t10_village_desert_sw after 390 ticks (not all drawn)
-3644 screenshot t10_village_desert_sw
-4044 frame t10_village_desert_ne after 390 ticks (not all drawn)
-4044 screenshot t10_village_desert_ne
-4054 village scan 0 minecraft:village_desert pieces 159 others [alexscaves:underground_cabin, mowziesmobs:wrought_chamber, minecraft:mineshaft, minecraft:mineshaft, apotheosis:tower_sand, minecraft:mineshaft_mesa, minecraft:trial_chambers] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@20d4b9e2 @54, 66, 360=1, waystones:village/desert/waystone @25, 75, 321=1, waystones:village/desert/waystone @58, 68, 379=1} pathBlocks 0 onPaths {} e.g. []
-4294 fps 6 at village 0 minecraft:village_desert
-4294 villager brain ticks passed over so far skipped 26064 kept turn=24437 trading=0 riding=0 target=9 hurt=6 health=21948 hostile=0 fleeing=0 player=850
-4295 audit tour village 0 minecraft:village_desert at 58, 74, 378 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 30.9 max 97.8 entities 264 near 92 [minecraft:villager=24, minecraft:drowned=8, minecraft:rabbit=7, guardvillagers:guard=6, friendsandfoes:penguin=6, friendsandfoes:mauler=5, artifacts:mimic=5, lootr:item_frame=4, minecraft:cat=4, friendsandfoes:copper_golem=4]
-4295 loose at village 0 minecraft:village_desert: items {minecraft:wheat age<1m=1, quark:glow_lichen_growth age<1m=1} at [33, 63, 413, 62, -53, 473] falling {minecraft:gravel t000=1} at [-57, -34, 284]
-4295 shots at village 0 minecraft:village_desert: {} at []
-4470 village 1 minecraft:village_desert ground 63
-4700 chat: 【北野】村が「村」に発展しました（村人11人）
-4914 frame t11_village_desert_aerial after 480 ticks (not all drawn)
-4914 screenshot t11_village_desert_aerial
-5314 frame t11_village_desert_sw after 390 ticks (not all drawn)
-5314 screenshot t11_village_desert_sw
-5714 frame t11_village_desert_ne after 390 ticks (not all drawn)
-5714 screenshot t11_village_desert_ne
-5725 village scan 1 minecraft:village_desert pieces 63 others [alexscaves:underground_cabin, alexscaves:underground_cabin, minecraft:mineshaft, minecraft:mineshaft, minecraft:trial_chambers, minecraft:mineshaft, alexscaves:underground_cabin, irons_spellbooks:catacombs, apotheosis:tower_sand] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@20d4b9e2 @1257, 66, 280=1} pathBlocks 0 onPaths {} e.g. []
-5964 fps 10 at village 1 minecraft:village_desert
-5964 villager brain ticks passed over so far skipped 33886 kept turn=31687 trading=0 riding=0 target=9 hurt=6 health=28616 hostile=0 fleeing=0 player=850
-5966 audit tour village 1 minecraft:village_desert at 1306, 72, 314 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 22.8 max 58.8 entities 246 near 75 [friendsandfoes:mauler=17, minecraft:villager=11, lootr:lootr_minecart=8, guardvillagers:guard=6, iceandfire:deathworm=6, minecraft:rabbit=6, artifacts:mimic=6, lootr:item_frame=4, minecraft:cat=2, iceandfire:fire_dragon=2]
-5966 loose at village 1 minecraft:village_desert: items {minecraft:rabbit_hide age<1m=1, minecraft:rabbit_hide age<2m=1, minecraft:string age<1m=1} at [1186, 46, 167, 1256, 64, 275, 1266, 64, 268] falling {} at []
-5966 shots at village 1 minecraft:village_desert: {} at []
-6374 village 2 minecraft:village_savanna ground 63
-6532 chat: 【北谷】村が「村」に発展しました（村人10人）
-6584 frame t12_village_savanna_aerial after 480 ticks (not all drawn)
-6584 screenshot t12_village_savanna_aerial
-6984 frame t12_village_savanna_sw after 390 ticks (not all drawn)
-6984 screenshot t12_village_savanna_sw
-7384 frame t12_village_savanna_ne after 390 ticks (not all drawn)
-7384 screenshot t12_village_savanna_ne
-7396 village scan 2 minecraft:village_savanna pieces 129 others [alexscaves:underground_cabin, minecraft:trial_chambers, apotheosis:tower_sand, minecraft:mineshaft, minecraft:shipwreck] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@20d4b9e2 @321, 65, 879=1, friendsandfoes:village/savanna/houses/savanna_copper_golem_area @323, 66, 837=1, friendsandfoes:village/savanna/houses/savanna_copper_golem_area @351, 73, 887=1} pathBlocks 953 onPaths {minecraft:acacia_fence=1, minecraft:acacia_wood=16, minecraft:hay_block=10, supplementaries:barnacles=3} e.g. [minecraft:acacia_wood@314, 63, 891, minecraft:acacia_wood@314, 63, 892, minecraft:acacia_wood@314, 63, 893, minecraft:acacia_wood@315, 63, 890, minecraft:acacia_wood@315, 63, 891, minecraft:acacia_wood@315, 63, 893, minecraft:acacia_wood@315, 63, 894, minecraft:acacia_wood@316, 63, 890, minecraft:acacia_wood@316, 63, 894, minecraft:acacia_wood@317, 63, 890, minecraft:acacia_wood@317, 63, 891, minecraft:acacia_wood@317, 63, 893]
-7634 fps 6 at village 2 minecraft:village_savanna
-7634 villager brain ticks passed over so far skipped 39928 kept turn=37584 trading=0 riding=0 target=9 hurt=6 health=34368 hostile=0 fleeing=0 player=850
-7634 audit tour village 2 minecraft:village_savanna at 346, 72, 922 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 23.5 max 67.1 entities 269 near 85 [minecraft:cow=13, minecraft:villager=10, minecraft:sheep=7, minecraft:item=7, guardvillagers:guard=6, friendsandfoes:mauler=5, artifacts:mimic=5, lootr:item_frame=4, minecraft:pig=4, friendsandfoes:copper_golem=4]
-7634 loose at village 2 minecraft:village_savanna: items {minecraft:chicken age<1m=2, minecraft:dead_bush age<1m=1, minecraft:feather age<1m=2, minecraft:flower_pot age<1m=1, minecraft:wheat age<1m=2, minecraft:wheat_seeds age<1m=9} at [241, 25, 775, 241, 25, 775, 374, 73, 897, 374, 73, 899, 376, 72, 898, 376, 72, 897] falling {minecraft:gravel t000=1, minecraft:sand t000=1} at [229, 56, 998, 265, 54, 1031]
-7634 shots at village 2 minecraft:village_savanna: {} at []
-7872 village 3 minecraft:village_savanna ground 72
-7891 chat: 【桜沢】村が「村」に発展しました（村人4人）
-8254 frame t13_village_savanna_aerial after 480 ticks (not all drawn)
-8254 screenshot t13_village_savanna_aerial
-8654 frame t13_village_savanna_sw after 390 ticks (not all drawn)
-8654 screenshot t13_village_savanna_sw
-9054 frame t13_village_savanna_ne after 390 ticks (not all drawn)
-9054 screenshot t13_village_savanna_ne
-9064 village scan 3 minecraft:village_savanna pieces 167 others [alexscaves:underground_cabin, minecraft:trial_chambers, minecraft:mineshaft, minecraft:mineshaft, alexscaves:underground_cabin] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@20d4b9e2 @-1442, 78, 220=1, waystones:village/common/waystone @-1433, 71, 246=1} pathBlocks 1560 onPaths {minecraft:acacia_fence=2, minecraft:acacia_wood=16, minecraft:grass_block=1, minecraft:hay_block=5, minecraft:melon_stem=5, minecraft:polished_andesite=1, minecraft:stone_brick_stairs=2, minecraft:wheat=8} e.g. [minecraft:acacia_wood@-1464, 72, 227, minecraft:acacia_wood@-1464, 72, 228, minecraft:acacia_wood@-1464, 72, 229, minecraft:acacia_wood@-1463, 72, 227, minecraft:acacia_wood@-1463, 72, 229, minecraft:acacia_wood@-1462, 72, 227, minecraft:acacia_wood@-1462, 72, 228, minecraft:acacia_wood@-1462, 72, 229, minecraft:acacia_wood@-1460, 72, 227, minecraft:acacia_wood@-1460, 72, 228, minecraft:acacia_wood@-1460, 72, 229, minecraft:acacia_wood@-1459, 72, 227]
-9304 fps 6 at village 3 minecraft:village_savanna
-9304 villager brain ticks passed over so far skipped 44604 kept turn=43259 trading=0 riding=0 target=9 hurt=12 health=41032 hostile=0 fleeing=0 player=850
-9304 audit tour village 3 minecraft:village_savanna at -1430, 81, 250 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 25.3 max 86.4 entities 258 near 92 [guardvillagers:guard=10, lootr:lootr_minecart=8, minecraft:chicken=8, minecraft:villager=7, minecraft:item=7, minecraft:cat=6, minecraft:wandering_trader=6, minecraft:trader_llama=6, minecraft:sheep=5, friendsandfoes:mauler=5]
-9304 loose at village 3 minecraft:village_savanna: items {minecraft:rail age<1m=1, minecraft:stone_button age<1m=1, minecraft:string age<1m=7, minecraft:wheat_seeds age<1m=3} at [-1498, 4, 246, -1491, 0, 251, -1493, -1, 249, -1491, -1, 252, -1429, 77, 216, -1427, 80, 209] falling {minecraft:gravel t000=5} at [-1382, 54, 352, -1382, 55, 352, -1382, 55, 353, -1381, 55, 353, -1381, 55, 354]
-9304 shots at village 3 minecraft:village_savanna: {} at []
-9456 village 4 cataclysm:desert_occupied_village ground 68
-9484 chat: 【苔台】村が「村」に発展しました（村人5人）
-9924 frame t14_desert_occupied_village_aerial after 480 ticks (not all drawn)
-9924 screenshot t14_desert_occupied_village_aerial
-10324 frame t14_desert_occupied_village_sw after 390 ticks (not all drawn)
-10324 screenshot t14_desert_occupied_village_sw
-10724 frame t14_desert_occupied_village_ne after 390 ticks (not all drawn)
-10724 screenshot t14_desert_occupied_village_ne
-10735 village scan 4 cataclysm:desert_occupied_village pieces 28 others [minecraft:mineshaft_mesa, legendary_monsters:ruined_pyramid, apotheosis:tower_sand, minecraft:mineshaft, mowziesmobs:wrought_chamber, minecraft:mineshaft, alexscaves:underground_cabin, minecraft:mineshaft, ati_structures:underwater_dungeon] foreignPieces {cataclysm:camel_spawn @30, 69, 564=1, cataclysm:chicken @31, 77, 563=1, cataclysm:chicken @6, 75, 564=1, cataclysm:desert_occupied_village @24, 89, 584=1, cataclysm:koboleton @10, 70, 576=1, cataclysm:koboleton @10, 70, 590=1, cataclysm:koboleton @14, 75, 604=1, cataclysm:koboleton @16, 79, 565=1, cataclysm:koboleton @20, 70, 571=1, cataclysm:koboleton @25, 70, 592=1, cataclysm:koboleton @25, 70, 605=1, cataclysm:koboleton @28, 78, 565=1, cataclysm:koboleton @34, 95, 594=1, cataclysm:koboleton @36, 79, 603=1, cataclysm:koboleton @41, 70, 590=1, cataclysm:koboleton @41, 72, 582=1, cataclysm:koboleton @41, 76, 595=1, cataclysm:koboleton @42, 82, 583=1, cataclysm:koboleton @44, 75, 567=1, cataclysm:koboleton @5, 70, 592=1, cataclysm:koboleton @5, 76, 594=1, cataclysm:koboleton @7, 76, 568=1, cataclysm:wadjet @33, 70, 581=1} pathBlocks 0 onPaths {} e.g. []
-10974 fps 12 at village 4 cataclysm:desert_occupied_village
-10974 villager brain ticks passed over so far skipped 48451 kept turn=49072 trading=0 riding=0 target=9 hurt=12 health=48580 hostile=0 fleeing=229 player=850
-10974 audit tour village 4 cataclysm:desert_occupied_village at 26, 77, 586 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 19.7 max 44.9 entities 278 near 70 [cataclysm:koboleton=18, minecraft:drowned=8, lootr:item_frame=6, minecraft:villager=5, artifacts:mimic=5, friendsandfoes:mauler=4, minecraft:falling_block=3, minecraft:skeleton=2, guardvillagers:guard=2, minecraft:armor_stand=2]
-10974 loose at village 4 cataclysm:desert_occupied_village: items {quark:glow_lichen_growth age<1m=3, quark:glow_lichen_growth age<2m=1} at [-66, -42, 517, -65, -42, 517, -63, -39, 510, 62, -53, 473] falling {minecraft:gravel t000=3} at [143, 6, 550, 142, 6, 552, 142, 6, 555]
-10974 shots at village 4 cataclysm:desert_occupied_village: {} at []
-11168 village 5 lios_outlandish_villages:spiral_tower_village ground 92
-11169 chat: 【桜の里】村が「村」に発展しました（村人5人）
-11594 frame t15_spiral_tower_village_aerial after 480 ticks (not all drawn)
-11594 screenshot t15_spiral_tower_village_aerial
-11994 frame t15_spiral_tower_village_sw after 390 ticks (not all drawn)
-11994 screenshot t15_spiral_tower_village_sw
-12004 chat: 【苔の里】村が「村」に発展しました（村人4人）
-12394 frame t15_spiral_tower_village_ne after 390 ticks (not all drawn)
-12394 screenshot t15_spiral_tower_village_ne
-12406 village scan 5 lios_outlandish_villages:spiral_tower_village pieces 16 others [iceandfire:pixie_village, ati_structures:rotting_temple_underground, minecraft:mineshaft, alexscaves:underground_cabin, alexscaves:underground_cabin, dungeons_arise:jungle_tree_house CROSSES 4 pieces, iceandfire:pixie_village, minecraft:mineshaft] foreignPieces {lios_outlandish_villages:spiral_tower_village/base/a2b @791, 78, -668=1, lios_outlandish_villages:spiral_tower_village/base/a2b @852, 78, -655=1, lios_outlandish_villages:spiral_tower_village/base/a6b @825, 78, -606=1, lios_outlandish_villages:spiral_tower_village/base/b2b @830, 78, -578=1, lios_outlandish_villages:spiral_tower_village/base/b6b @819, 78, -677=1, lios_outlandish_villages:spiral_tower_village/base/c2b @803, 78, -573=1, lios_outlandish_villages:spiral_tower_village/base/c2b @817, 78, -635=1, lios_outlandish_villages:spiral_tower_village/base/c2b @847, 78, -682=1, lios_outlandish_villages:spiral_tower_village/bridge/a3 @784, 78, -636=1, lios_outlandish_villages:spiral_tower_village/extras/base/base1 @829, 76, -653=1, lios_outlandish_villages:spiral_tower_village/extras/base/base1 @848, 76, -579=1, lios_outlandish_villages:spiral_tower_village/extras/base/base6 @810, 65, -653=1, lios_outlandish_villages:spiral_tower_village/extras/base/base6 @834, 65, -629=1, lios_outlandish_villages:spiral_tower_village/extras/base/base6 @840, 65, -700=1, lios_outlandish_villages:spiral_tower_village/extras/base/base6 @865, 65, -678=1, lios_outlandish_villages:spiral_tower_village/extras/base/base7 @827, 65, -705=1} pathBlocks 46 onPaths {iceandfire:pixie_house_mushroom_brown=1, iceandfire:pixie_house_mushroom_red=1} e.g. [iceandfire:pixie_house_mushroom_brown@766, 41, -638, iceandfire:pixie_house_mushroom_red@769, 41, -618]
-12644 fps 3 at village 5 lios_outlandish_villages:spiral_tower_village
-12644 villager brain ticks passed over so far skipped 65907 kept turn=62036 trading=0 riding=0 target=9 hurt=24 health=56777 hostile=0 fleeing=492 player=850
-12645 audit tour village 5 lios_outlandish_villages:spiral_tower_village at 810, 101, -614 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 42.4 max 131.1 entities 380 near 174 [iceandfire:pixie=32, minecraft:villager=28, minecraft:item=25, minecraft:falling_block=9, minecraft:sheep=8, minecraft:chicken=8, minecraft:zombie=7, minecraft:husk=6, minecraft:armor_stand=6, lootr:item_frame=5]
-12645 loose at village 5 lios_outlandish_villages:spiral_tower_village: items {minecraft:azalea age<1m=8, minecraft:flowering_azalea age<1m=5, minecraft:moss_carpet age<1m=34, minecraft:redstone_torch age<1m=1, minecraft:wheat_seeds age<1m=8, minecraft:wheat_seeds age<2m=2} at [714, 2, -707, 712, 2, -706, 712, 2, -706, 712, 2, -706, 712, 2, -702, 713, 2, -701] falling {minecraft:gravel t000=4, minecraft:sand t000=7} at [769, 61, -762, 882, 62, -721, 883, 62, -721, 881, 62, -721, 882, 62, -722, 881, 62, -722]
-12645 shots at village 5 lios_outlandish_villages:spiral_tower_village: {} at []
-12858 over the capital at -368 -896
-13264 frame t30_capital_above after 600 ticks (not all drawn)
-13264 screenshot t30_capital_above
-13389 at the capital -368 76 -1100
-13516 chat: 【エルセン王国】この地は村人の王国です
-13516 chat: 【エルセン王国】遠征隊（5名・戦力580）が「kisegi sanctuary」（dungeons_arise）への遠征の準備を始めました
-13564 chat: 【エルセン王国】この地は村人の王国です
-13594 chat: 【ハイデン王国】この地は村人の王国です
-13594 chat: 【ハイデン王国】遠征隊（2名・戦力232）が「citadel」（irons_spellbooks）への遠征の準備を始めました
-13764 frame t31_capital_road after 490 ticks (not all drawn)
-13764 screenshot t31_capital_road
-13876 chat: 【ミルディン王国】この地は村人の王国です
-14064 fps 6 at capital (a high road)
-14064 villager brain ticks passed over so far skipped 83512 kept turn=74604 trading=0 riding=0 target=9 hurt=24 health=64312 hostile=0 fleeing=492 player=850
-14107 audit tour capital (a high road) at -368, 76, -1100 chunks 81 unbuilt 0 integrity {"compared":2719752,"differ":103,"nearPalace":0,"pairs":{"chest->lootr_chest":[94,[-53,66,-241],[-61,70,-246],[-55,66,-228],[-53,66,-202]],"beetroots->air":[5,[-38,65,-224],[-36,65,-224],[-38,65,-223],[-37,65,-223]],"potatoes->air":[4,[-36,65,-221],[-38,65,-220],[-37,65,-220],[-36,65,-220]]},"worstChunks":{"1,-10":10,"-3,-14":9,"1,-12":6,"4,-10":6,"2,-12":5,"-4,-12":5,"1,-13":4,"4,-13":4,"4,-14":4,"1,-14":3,"-2,-15":3,"-2,-12":3,"4,-15":3,"3,-14":3,"2,-13":2}} mspt 77.8 max 188.9 entities 397 near 236 [minecraft:villager=152, oror_supreme_bosses:kingdom_guard=31, minecraft:falling_block=19, minecraft:chicken=13, artifacts:mimic=5, minecraft:horse=4, minecraft:cow=3, oror_supreme_bosses:royal_mage=2, superbwarfare:hpj_11=2, minecraft:player=1]
-14109 loose at capital (a high road): items {} at [] falling {minecraft:sand t000=19} at [-401, 60, -964, -402, 60, -964, -401, 60, -965, -403, 60, -964, -402, 60, -965, -402, 61, -964]
-14109 shots at capital (a high road): {} at []
-14142 chat: 【イシュタリア王国】この地は村人の王国です
-14526 chat: 【ミルディン王国】この地は村人の王国です
-14526 chat: 【ミルディン王国】遠征隊（3名・戦力378）がダンジョンへの遠征の準備を始めました
-14590 chat: §e【ドラヴィア王国】の行商隊が国境を越えて【イシュタリア王国】に入りました
-15364 fps 5 at spawn again (after the tour)
-15364 villager brain ticks passed over so far skipped 101757 kept turn=93945 trading=0 riding=0 target=12 hurt=24 health=84757 hostile=0 fleeing=492 player=850
-15367 audit tour spawn again (after the tour) at 0, 79, 0 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 87.1 max 594.6 entities 775 near 529 [minecraft:villager=146, minecraft:item=57, oror_supreme_bosses:kingdom_guard=52, iceandfire:pixie=30, oror_supreme_bosses:royal_bodyguard=28, oror_supreme_bosses:imperial_guard=24, minecraft:skeleton=22, minecraft:falling_block=19, minecraft:zombie=19, minecraft:chicken=9]
-15367 loose at spawn again (after the tour): items {irons_spellbooks:arcane_essence age<-26m=8, irons_spellbooks:common_ink age<-26m=2, minecraft:amethyst_shard age<-26m=6, minecraft:apple age<1m=2, minecraft:arrow age<1m=2, minecraft:birch_sapling age<1m=1, minecraft:bone age<1m=2, minecraft:bone_meal age<1m=2, minecraft:book age<-26m=3, minecraft:diamond age<-26m=2, minecraft:egg age<2m=1, minecraft:emerald age<-26m=4, minecraft:glowstone_dust age<-26m=8, minecraft:gold_nugget age<-26m=16, minecraft:gravel age<1m=6, minecraft:lapis_lazuli age<-26m=12, minecraft:moss_block age<2m=1, minecraft:mossy_cobblestone_slab age<2m=1, minecraft:mossy_stone_bricks age<2m=1, minecraft:oak_sapling age<1m=5, minecraft:pointed_dripstone age<1m=2, minecraft:pufferfish age<1m=9, minecraft:redstone age<-26m=12, minecraft:rotten_flesh age<1m=16, minecraft:stick age<1m=3, minecraft:torch age<1m=3, quark:glow_lichen_growth age<1m=3, quark:glow_shroom age<1m=5, supplementaries:ash age<1m=5} at [-134, -40, -24, -137, -40, -31, -139, -42, -20, -140, -42, -20, -140, -42, -19, -125, -40, -23] falling {minecraft:gravel t000=19} at [120, -3, -47, 119, -3, -47, 120, -3, -46, 120, -2, -47, 119, -3, -46, 119, -2, -47]
-15367 shots at spawn again (after the tour): {arrow by skeleton age<10s=2, ball_lightning by royal_sage age<10s=1, dragon_breath_pool by royal_sage age<20s still=2} at [61, 92, 31, 61, 92, 31, 63, 92, 34, 66, 92, 24, 69, 93, 24]
-15464 finished: complete (tour)
+382 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+482 screenshot popup_VersionCheckWarningScreen
+482 press gui.proceed
+483 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+584 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+644 press selectWorld.create
+645 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+745 screenshot popup_ConfirmScreen
+745 press gui.yes
+746 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+771 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+771 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+771 chat: [JEG] Commands
+771 chat: ------------------------------
+771 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+771 chat: ------------------------------
+771 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+771 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+771 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+771 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+771 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+771 chat: OrorTester has made the advancement [Suit Up]
+771 chat: OrorTester has made the advancement [Ice and Fire]
+772 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+821 chat: Battle dimension backup completed.
+915 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1015 screenshot popup_
+1016 screen none in LOADING
+1022 chat: Your game mode has been updated to Creative Mode
+1038 where spawn -192, 48, 192 biome minecraft:forest
+1476 frame t01_spawn after 440 ticks (not all drawn)
+1476 screenshot t01_spawn
+1676 fps 3 at spawn (the summoning chamber, standing still)
+1676 villager brain ticks passed over so far skipped 0 kept turn=0 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
+1676 audit tour spawn (the summoning chamber, standing still) at -192, 48, 192 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 43.3 max 290.7 entities 269 near 246 [minecraft:falling_block=46, minecraft:skeleton=31, minecraft:salmon=20, minecraft:chicken=20, minecraft:zombie=17, minecraft:item=16, minecraft:pig=15, minecraft:spider=10, friendsandfoes:crab=7, artifacts:mimic=7]
+1676 loose at spawn (the summoning chamber, standing still): items {irons_spellbooks:arcane_essence age<-26m=8, irons_spellbooks:common_ink age<-26m=2, minecraft:amethyst_shard age<-26m=6, minecraft:azalea age<1m=2, minecraft:book age<-26m=3, minecraft:diamond age<-26m=2, minecraft:emerald age<-26m=4, minecraft:glowstone_dust age<-26m=8, minecraft:gold_nugget age<-26m=16, minecraft:lapis_lazuli age<-26m=12, minecraft:moss_carpet age<1m=5, minecraft:redstone age<-26m=12, minecraft:wheat_seeds age<1m=2} at [-258, -19, 127, -258, -19, 127, -258, -19, 127, -266, -18, 132, -262, -19, 129, -217, -21, 81] falling {minecraft:gravel t000=32, minecraft:sand t000=14} at [-97, 5, 87, -98, 5, 86, -98, 6, 87, -98, 5, 85, -98, 6, 86, -99, 5, 85]
+1676 shots at spawn (the summoning chamber, standing still): {} at []
+1681 chat: Your game mode has been updated to Spectator Mode
+2116 frame t02_spawn_above after 440 ticks (not all drawn)
+2116 screenshot t02_spawn_above
+2170 tour villages [minecraft:village_desert, minecraft:village_plains, minecraft:village_desert, minecraft:village_plains, oror_supreme_bosses:villager_fortress, iceandfire:pixie_village] at [112, 0, 336, 1984, 0, 640, 96, 0, 1248, -1776, 0, 256, -1152, 0, 784, -384, 0, 272]
+2416 tour planned to tick 14230
+2552 village 0 minecraft:village_desert ground 63
+2567 chat: 【桜谷】村が「村」に発展しました（村人6人）
+3026 frame t10_village_desert_aerial after 480 ticks (not all drawn)
+3026 screenshot t10_village_desert_aerial
+3426 frame t10_village_desert_sw after 390 ticks (not all drawn)
+3426 screenshot t10_village_desert_sw
+3826 frame t10_village_desert_ne after 390 ticks (not all drawn)
+3826 screenshot t10_village_desert_ne
+3836 village scan 0 minecraft:village_desert pieces 106 others [alexscaves:underground_cabin, minecraft:mineshaft, minecraft:mineshaft_mesa CROSSES 69 pieces] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@3f14c05e @111, 65, 345=1} pathBlocks 0 onPaths {} e.g. []
+4076 fps 13 at village 0 minecraft:village_desert
+4076 villager brain ticks passed over so far skipped 7694 kept turn=3847 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
+4076 audit tour village 0 minecraft:village_desert at 138, 72, 362 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 9.3 max 30.3 entities 102 near 43 [minecraft:villager=8, guardvillagers:guard=6, friendsandfoes:mauler=6, artifacts:mimic=5, minecraft:cat=4, minecraft:horse=4, oror_supreme_bosses:kingdom_guard=2, minecraft:falling_block=2, minecraft:player=1, minecraft:iron_golem=1]
+4076 loose at village 0 minecraft:village_desert: items {minecraft:stick age<1m=2} at [195, 57, 203] falling {minecraft:sand t000=2} at [20, 61, 455, 21, 61, 455]
+4076 shots at village 0 minecraft:village_desert: {} at []
+4216 village 1 minecraft:village_plains ground 63
+4221 chat: 【杉沢】村が「村」に発展しました（村人6人）
+4696 frame t11_village_plains_aerial after 480 ticks (not all drawn)
+4696 screenshot t11_village_plains_aerial
+4936 chat: 【ミルディン王国】この地は村人の王国です
+5096 frame t11_village_plains_sw after 390 ticks (not all drawn)
+5096 screenshot t11_village_plains_sw
+5496 frame t11_village_plains_ne after 390 ticks (not all drawn)
+5496 screenshot t11_village_plains_ne
+5506 village scan 1 minecraft:village_plains pieces 133 others [alexscaves:forlorn_bridge CROSSES 4 pieces, oror_supreme_bosses:villager_kingdom CROSSES 1 pieces, minecraft:buried_treasure, minecraft:mineshaft] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@3f14c05e @1998, 65, 652=1, friendsandfoes:village/plains/houses/plains_copper_golem_area @2027, 66, 617=1, waystones:village/common/waystone @2005, 66, 623=1} pathBlocks 1300 onPaths {minecraft:dandelion=4, minecraft:hay_block=9, minecraft:oxeye_daisy=2, supplementaries:barnacles=5} e.g. [supplementaries:barnacles@1977, 63, 640, minecraft:oxeye_daisy@2000, 63, 630, minecraft:oxeye_daisy@2001, 63, 628, minecraft:dandelion@2009, 63, 623, minecraft:dandelion@2010, 63, 621, minecraft:dandelion@2013, 63, 621, minecraft:dandelion@2015, 63, 623, supplementaries:barnacles@1972, 63, 626, minecraft:hay_block@1957, 63, 644, supplementaries:barnacles@1973, 63, 640, supplementaries:barnacles@1945, 63, 640, supplementaries:barnacles@1946, 63, 639]
+5746 fps 12 at village 1 minecraft:village_plains
+5746 villager brain ticks passed over so far skipped 24548 kept turn=12272 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
+5746 audit tour village 1 minecraft:village_plains at 2010, 72, 666 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 15.9 max 44.6 entities 251 near 148 [minecraft:villager=55, minecraft:item=35, oror_supreme_bosses:royal_bodyguard=9, oror_supreme_bosses:imperial_guard=9, guardvillagers:guard=6, friendsandfoes:crab=5, iceandfire:hippocampus=4, minecraft:horse=4, minecraft:turtle=3, oror_supreme_bosses:royal_sage=3]
+5746 loose at village 1 minecraft:village_plains: items {minecraft:brown_mushroom age<1m=29, minecraft:brown_mushroom age<2m=8, minecraft:red_carpet age<1m=15} at [2046, -17, 635, 2042, -29, 630, 2046, -29, 627, 2045, -29, 627, 2047, -28, 631, 2047, -15, 636] falling {} at []
+5746 shots at village 1 minecraft:village_plains: {} at []
+5916 village 2 minecraft:village_desert ground 66
+5942 chat: 【西の村】村が「村」に発展しました（村人5人）
+6366 frame t12_village_desert_aerial after 480 ticks (not all drawn)
+6366 screenshot t12_village_desert_aerial
+6766 frame t12_village_desert_sw after 390 ticks (not all drawn)
+6766 screenshot t12_village_desert_sw
+7166 frame t12_village_desert_ne after 390 ticks (not all drawn)
+7166 screenshot t12_village_desert_ne
+7177 village scan 2 minecraft:village_desert pieces 61 others [alexscaves:underground_cabin, apotheosis:tower_sand, minecraft:mineshaft, mowziesmobs:wrought_chamber CROSSES 1 pieces, minecraft:mineshaft_mesa, minecraft:mineshaft, alexscaves:underground_cabin, legendary_monsters:ruined_pyramid, minecraft:trial_chambers, cataclysm:amethyst_nest] foreignPieces {} pathBlocks 0 onPaths {} e.g. []
+7416 fps 15 at village 2 minecraft:village_desert
+7416 villager brain ticks passed over so far skipped 29006 kept turn=14501 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
+7416 audit tour village 2 minecraft:village_desert at 122, 75, 1274 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 11.8 max 24.6 entities 191 near 130 [minecraft:item=49, minecraft:falling_block=21, minecraft:rabbit=10, friendsandfoes:mauler=8, guardvillagers:guard=6, iceandfire:deathworm=6, minecraft:villager=5, lootr:item_frame=4, minecraft:cat=4, lootr:lootr_minecart=4]
+7416 loose at village 2 minecraft:village_desert: items {iceandfire:deathworm_chitin_red age<1m=3, minecraft:azalea age<1m=4, minecraft:flowering_azalea age<1m=7, minecraft:glow_berries age<1m=1, minecraft:moss_carpet age<1m=36, minecraft:rabbit_hide age<1m=1, minecraft:rotten_flesh age<1m=2, minecraft:stick age<1m=2, minecraft:string age<1m=5, minecraft:wheat_seeds age<1m=16, minecraft:wheat_seeds age<2m=2} at [-1, 7, 1194, -3, 8, 1196, -3, 14, 1198, -1, -21, 1201, -5, -28, 1201, 0, -22, 1196] falling {minecraft:gravel t000=4, minecraft:sand t000=17} at [176, 60, 1130, 176, 60, 1131, 176, 60, 1129, 176, 60, 1128, 176, 60, 1127, 187, 54, 1153]
+7416 shots at village 2 minecraft:village_desert: {} at []
+7595 village 3 minecraft:village_plains ground 75
+7600 chat: 【桜の里】村が「村」に発展しました（村人6人）
+8036 frame t13_village_plains_aerial after 480 ticks (not all drawn)
+8036 screenshot t13_village_plains_aerial
+8436 frame t13_village_plains_sw after 390 ticks (not all drawn)
+8436 screenshot t13_village_plains_sw
+8836 frame t13_village_plains_ne after 390 ticks (not all drawn)
+8836 screenshot t13_village_plains_ne
+8847 village scan 3 minecraft:village_plains pieces 160 others [alexscaves:cake_cave, iceandfire:hydra_cave CROSSES 1 pieces, ati_structures:underwater_dungeon, alexscaves:soda_bottle, ati_structures:nomadic_camp CROSSES 1 pieces, alexscaves:gingerbread_town, alexscaves:cake_cave, alexscaves:cake_cave, minecraft:shipwreck, mowziesmobs:wrought_chamber, alexscaves:cake_cave, alexscaves:cake_cave] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@3f14c05e @-1758, 75, 244=1, friendsandfoes:village/plains/houses/plains_beekeeper_area @-1748, 76, 253=1, waystones:village/common/waystone @-1774, 74, 189=1} pathBlocks 1871 onPaths {minecraft:cobblestone=2, minecraft:dandelion=3, minecraft:dirt=1, minecraft:hay_block=2, minecraft:mossy_cobblestone=2, minecraft:oak_log=1, minecraft:oak_planks=5, minecraft:oxeye_daisy=1, minecraft:poppy=1} e.g. [minecraft:oxeye_daisy@-1765, 71, 277, minecraft:poppy@-1764, 70, 277, minecraft:dandelion@-1763, 70, 277, minecraft:dandelion@-1760, 69, 278, minecraft:mossy_cobblestone@-1793, 74, 243, minecraft:cobblestone@-1793, 74, 244, minecraft:cobblestone@-1792, 74, 241, minecraft:oak_planks@-1792, 74, 243, minecraft:oak_planks@-1792, 74, 244, minecraft:oak_planks@-1791, 74, 242, minecraft:oak_planks@-1791, 74, 243, minecraft:oak_planks@-1791, 74, 244]
+9086 fps 12 at village 3 minecraft:village_plains
+9086 villager brain ticks passed over so far skipped 39679 kept turn=20380 trading=0 riding=0 target=4 hurt=0 health=0 hostile=63 fleeing=1019 player=0
+9086 audit tour village 3 minecraft:village_plains at -1750, 84, 282 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 18.5 max 41.4 entities 237 near 175 [minecraft:arrow=39, minecraft:sheep=21, minecraft:cow=20, minecraft:frog=15, minecraft:item=13, minecraft:villager=12, minecraft:pig=9, minecraft:chicken=8, minecraft:drowned=8, guardvillagers:guard=6]
+9086 loose at village 3 minecraft:village_plains: items {minecraft:apple age<1m=1, minecraft:kelp age<1m=6, minecraft:oak_sapling age<1m=4, minecraft:rotten_flesh age<1m=4, minecraft:stick age<1m=9} at [-1899, 56, 173, -1899, 57, 173, -1899, 58, 173, -1899, 59, 173, -1899, 60, 173, -1899, 61, 173] falling {minecraft:sand t000=5} at [-1899, 54, 171, -1899, 54, 172, -1898, 54, 172, -1899, 54, 173, -1899, 55, 173]
+9086 shots at village 3 minecraft:village_plains: {arrow by guard age<20s=8, arrow by guard age<30s=15, arrow by guard age<40s=7, arrow by guard age<50s=2, arrow by guard age<60s=7} at [-1820, 53, 182, -1809, 69, 191, -1820, 69, 239, -1808, 69, 196, -1804, 69, 192, -1800, 69, 221]
+9249 village 4 oror_supreme_bosses:villager_fortress ground 104
+9330 chat: 【樺谷】遠征隊（4名・戦力504）がダンジョンへの遠征の準備を始めました
+9706 frame t14_villager_fortress_aerial after 480 ticks (not all drawn)
+9706 screenshot t14_villager_fortress_aerial
+10106 frame t14_villager_fortress_sw after 390 ticks (not all drawn)
+10106 screenshot t14_villager_fortress_sw
+10506 frame t14_villager_fortress_ne after 390 ticks (not all drawn)
+10506 screenshot t14_villager_fortress_ne
+10519 village scan 4 oror_supreme_bosses:villager_fortress pieces 1 others [minecraft:mineshaft, iceandfire:pixie_village, iceandfire:fire_dragon_roost CROSSES 1 pieces, minecraft:ruined_portal, ati_structures:mud_tower, alexscaves:underground_cabin] foreignPieces {oror_supreme_bosses:royal033/villager_fortress @-1151, 98, 784=1} pathBlocks 0 onPaths {} e.g. []
+10523 chat: 【樺谷】遠征隊がダンジョンへ出発しました
+10756 fps 13 at village 4 oror_supreme_bosses:villager_fortress
+10756 villager brain ticks passed over so far skipped 69120 kept turn=35100 trading=0 riding=0 target=4 hurt=0 health=0 hostile=63 fleeing=1019 player=0
+10756 audit tour village 4 oror_supreme_bosses:villager_fortress at -1126, 113, 810 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 16.5 max 43.0 entities 209 near 160 [minecraft:falling_block=42, minecraft:villager=31, iceandfire:pixie=15, minecraft:pig=15, oror_supreme_bosses:kingdom_guard=12, lootr:lootr_minecart=5, minecraft:chicken=5, minecraft:horse=5, minecraft:pillager=4, oror_supreme_bosses:royal_mage=4]
+10756 loose at village 4 oror_supreme_bosses:villager_fortress: items {iceandfire:pixie_dust age<1m=2} at [-1128, 66, 695] falling {minecraft:gravel t000=42} at [-1102, 22, 915, -1102, 23, 915, -1102, 23, 916, -1102, 24, 916, -1102, 23, 917, -1102, 24, 917]
+10756 shots at village 4 oror_supreme_bosses:villager_fortress: {} at []
+10896 village 5 iceandfire:pixie_village ground 71
+11376 frame t15_pixie_village_aerial after 480 ticks (not all drawn)
+11376 screenshot t15_pixie_village_aerial
+11776 frame t15_pixie_village_sw after 390 ticks (not all drawn)
+11776 screenshot t15_pixie_village_sw
+12176 frame t15_pixie_village_ne after 390 ticks (not all drawn)
+12176 screenshot t15_pixie_village_ne
+12186 village scan 5 iceandfire:pixie_village pieces 1 others [alexscaves:underground_cabin, iceandfire:pixie_village, minecraft:mineshaft, minecraft:mineshaft, oror_supreme_bosses:magna_mater_citadel, alexscaves:underground_cabin, minecraft:trial_chambers, ati_structures:silverfish_nest, ati_structures:spider_nest, ati_structures:haunted_ruin, mowziesmobs:wrought_chamber, dungeoncrawl:dungeon] foreignPieces {} pathBlocks 47 onPaths {minecraft:oak_log=1} e.g. [minecraft:oak_log@-400, 75, 279]
+12426 fps 10 at village 5 iceandfire:pixie_village
+12426 villager brain ticks passed over so far skipped 69606 kept turn=35343 trading=0 riding=0 target=4 hurt=0 health=0 hostile=63 fleeing=1019 player=0
+12426 audit tour village 5 iceandfire:pixie_village at -358, 80, 298 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 15.1 max 116.5 entities 247 near 123 [iceandfire:pixie=20, minecraft:pig=16, minecraft:chicken=13, minecraft:cow=11, minecraft:item=9, minecraft:sheep=7, friendsandfoes:mauler=6, minecraft:bee=6, artifacts:mimic=5, lootr:lootr_minecart=4]
+12426 loose at village 5 iceandfire:pixie_village: items {minecraft:gold_nugget age<-26m=16, minecraft:moss_carpet age<1m=3, minecraft:redstone age<-26m=12, minecraft:stone_button age<1m=1, minecraft:string age<1m=2, minecraft:wheat_seeds age<1m=2, quark:glow_lichen_growth age<1m=2, quark:glow_shroom age<1m=2, quark:glow_shroom age<2m=1} at [-502, -1, 220, -450, 15, 374, -455, 15, 371, -428, -47, 336, -403, -16, 171, -401, -16, 172] falling {minecraft:gravel t000=12} at [-517, -3, 147, -515, -3, 148, -513, -3, 151, -496, 6, 352, -495, 6, 352, -496, 7, 352]
+12426 shots at village 5 iceandfire:pixie_village: {} at []
+12532 over the capital at 880 352
+13046 frame t30_capital_above after 600 ticks (not all drawn)
+13046 screenshot t30_capital_above
+13094 at the capital 880 78 148
+13125 chat: 【ルクセリア王国】この地は村人の王国です
+13156 chat: 【エルセン王国】この地は村人の王国です
+13156 chat: 【エルセン王国】村の中心近くに銃工房（改造台）を設けました
+13156 chat: 【エルセン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+13158 chat: 【イシュタリア王国】この地は村人の王国です
+13218 chat: 【グラナート王国】この地は村人の王国です
+13218 chat: 【グラナート王国】遠征隊（3名・戦力348）が「ancient stronghold」（legendary_monsters）への遠征の準備を始めました
+13261 chat: 【ミルディン王国】この地は村人の王国です
+13484 chat: 【フィオレ王国】この地は村人の王国です
+13546 frame t31_capital_road after 490 ticks (not all drawn)
+13546 screenshot t31_capital_road
+13846 fps 8 at capital (a high road)
+13846 villager brain ticks passed over so far skipped 126309 kept turn=63694 trading=0 riding=0 target=4 hurt=0 health=0 hostile=63 fleeing=1019 player=0
+13865 audit tour capital (a high road) at 880, 78, 148 chunks 81 unbuilt 0 integrity {"compared":2719752,"differ":105,"nearPalace":0,"pairs":{"chest->lootr_chest":[93,[-53,66,-241],[-61,70,-246],[-55,66,-228],[-53,66,-202]],"air->pointed_dripstone":[9,[-17,45,-160],[-17,46,-160],[12,33,-150],[14,33,-150]],"cobblestone->mossy_stone_bricks":[2,[15,30,-151],[15,30,-150]],"air->reforging_table":[1,[21,65,-176]]},"worstChunks":{"1,-10":10,"0,-10":8,"4,-10":6,"4,-13":5,"-4,-12":5,"2,-12":4,"4,-14":4,"3,-13":4,"1,-14":3,"1,-13":3,"-2,-15":3,"-2,-12":3,"-2,-10":3,"4,-15":3,"-3,-10":3}} mspt 36.2 max 66.3 entities 392 near 306 [minecraft:villager=206, oror_supreme_bosses:kingdom_guard=36, minecraft:falling_block=16, minecraft:chicken=13, minecraft:sheep=12, minecraft:cow=5, iceandfire:fire_dragon=3, oror_supreme_bosses:royal_mage=2, minecraft:zombie=2, artifacts:mimic=2]
+13865 loose at capital (a high road): items {} at [] falling {minecraft:gravel t000=15, minecraft:sand t000=1} at [770, 62, 48, 770, 62, 49, 771, 62, 48, 770, 63, 48, 771, 62, 49, 770, 63, 49]
+13865 shots at capital (a high road): {} at []
+15146 fps 19 at spawn again (after the tour)
+15146 villager brain ticks passed over so far skipped 137708 kept turn=69391 trading=0 riding=0 target=4 hurt=0 health=0 hostile=63 fleeing=1019 player=0
+15146 audit tour spawn again (after the tour) at 0, 65, 0 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 8.8 max 24.3 entities 379 near 249 [minecraft:falling_block=210, friendsandfoes:mauler=9, minecraft:rabbit=7, lootr:item_frame=4, minecraft:silverfish=3, artifacts:mimic=3, friendsandfoes:crab=2, iceandfire:fire_dragon=2, minecraft:zombie=2, minecraft:skeleton=1]
+15146 loose at spawn again (after the tour): items {} at [] falling {minecraft:gravel t000=11, minecraft:sand t000=204} at [24, -8, 115, 25, -8, 115, 24, -8, 114, 24, -8, 116, 25, -8, 116, 24, -7, 116]
+15146 shots at spawn again (after the tour): {} at []
+15246 finished: complete (tour)
