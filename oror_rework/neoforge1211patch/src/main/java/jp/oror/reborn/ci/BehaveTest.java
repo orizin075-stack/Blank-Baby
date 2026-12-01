@@ -67,7 +67,8 @@ public final class BehaveTest {
             windedTicks, downTicks, goalChanges, inWall;
         double moved, maxStep, turned;
         final TreeMap<String, Integer> goalTicks = new TreeMap<>();
-        final List<String> flips = new ArrayList<>(), big = new ArrayList<>();
+        final List<String> flips = new ArrayList<>(), big = new ArrayList<>(), stills = new ArrayList<>();
+        int efBusy;
         final TreeSet<String> classes = new TreeSet<>();
 
         String json() {
@@ -78,10 +79,10 @@ public final class BehaveTest {
             return String.format(Locale.ROOT, "{\"ticks\":%d,\"moved\":%.1f,\"reversalsPerSec\":%.2f,\"maxStep\":%.2f,\"bigSteps\":%d,"
                     + "\"turnDegPerSec\":%.0f,\"sharpTurns\":%d,\"hover\":%d,\"jumps\":%d,\"stillChase\":%d,\"backwards\":%d,\"sideways\":%d,"
                     + "\"facingOff\":%d,\"hits\":%d,\"dodges\":%d,\"guard\":%d,\"winded\":%d,\"down\":%d,\"goalChanges\":%d,\"inWall\":%d,"
-                    + "\"goals\":\"%s\",\"flips\":\"%s\",\"big\":\"%s\",\"classes\":\"%s\"}",
+                    + "\"goals\":\"%s\",\"flips\":\"%s\",\"big\":\"%s\",\"classes\":\"%s\",\"efBusy\":%d,\"stills\":\"%s\"}",
                 ticks, moved, reversals / secs, maxStep, bigSteps, turned / secs, sharpTurns, hover, jumps, stillChase, backwards, sideways,
                 facingOff, hits, dodges, guardTicks, windedTicks, downTicks, goalChanges, inWall, g, String.join(" ", flips), String.join(" | ", big),
-                String.join(" ", classes));
+                String.join(" ", classes), efBusy, String.join(" | ", stills));
         }
     }
 
@@ -331,10 +332,19 @@ public final class BehaveTest {
                 double d = m.distanceTo(target);
                 if (step < 0.01 && d > 3.5 && !RANGED.contains(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath())) {
                     t.stillChase++;
+                    if (t.stillChase % 15 == 1 && t.stills.size() < 8) {
+                        t.stills.add(String.format(Locale.ROOT, "%d d %.1f efBusy %b nav %s guard %b down %b winded %b swing %b using %b sees %b %s",
+                            age, d, jp.oror.reborn.EpicFightBridge.busy(m), navInfo(m), jp.oror.reborn.combat.MobGuard.raised(m),
+                            jp.oror.reborn.combat.MobDown.isDown(m), jp.oror.reborn.combat.MobStamina.winded(m), m.swinging, m.isUsingItem(),
+                            m.getSensing().hasLineOfSight(target), goals));
+                    }
                 }
                 if (d < 3.0 && Math.abs(Mth.wrapDegrees(yawTo(target.getX() - x, target.getZ() - z) - m.getYHeadRot())) > 60F) {
                     t.facingOff++;
                 }
+            }
+            if (target != null && jp.oror.reborn.EpicFightBridge.busy(m)) {
+                t.efBusy++;
             }
             if (dodgeAt != s.dodgeAt && dodgeAt > 0) {
                 t.dodges++;
