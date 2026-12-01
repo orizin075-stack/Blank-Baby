@@ -66,7 +66,8 @@ public final class BehaveTest {
             windedTicks, downTicks, goalChanges, inWall;
         double moved, maxStep, turned;
         final TreeMap<String, Integer> goalTicks = new TreeMap<>();
-        final List<String> flips = new ArrayList<>();
+        final List<String> flips = new ArrayList<>(), big = new ArrayList<>();
+        final TreeSet<String> classes = new TreeSet<>();
 
         String json() {
             double secs = Math.max(1, ticks) / 20.0;
@@ -76,9 +77,10 @@ public final class BehaveTest {
             return String.format(Locale.ROOT, "{\"ticks\":%d,\"moved\":%.1f,\"reversalsPerSec\":%.2f,\"maxStep\":%.2f,\"bigSteps\":%d,"
                     + "\"turnDegPerSec\":%.0f,\"sharpTurns\":%d,\"hover\":%d,\"jumps\":%d,\"stillChase\":%d,\"backwards\":%d,\"sideways\":%d,"
                     + "\"facingOff\":%d,\"hits\":%d,\"dodges\":%d,\"guard\":%d,\"winded\":%d,\"down\":%d,\"goalChanges\":%d,\"inWall\":%d,"
-                    + "\"goals\":\"%s\",\"flips\":\"%s\"}",
+                    + "\"goals\":\"%s\",\"flips\":\"%s\",\"big\":\"%s\",\"classes\":\"%s\"}",
                 ticks, moved, reversals / secs, maxStep, bigSteps, turned / secs, sharpTurns, hover, jumps, stillChase, backwards, sideways,
-                facingOff, hits, dodges, guardTicks, windedTicks, downTicks, goalChanges, inWall, g, String.join(" ", flips));
+                facingOff, hits, dodges, guardTicks, windedTicks, downTicks, goalChanges, inWall, g, String.join(" ", flips), String.join(" | ", big),
+                String.join(" ", classes));
         }
     }
 
@@ -235,6 +237,9 @@ public final class BehaveTest {
             for (WrappedGoal w : a.oror$getGoals().getAvailableGoals()) {
                 if (w.isRunning() && w.getFlags().contains(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE)) {
                     running.add(w.getGoal().getClass().getName().replaceAll("^.*\\.", ""));
+                    if (t.classes.size() < 8) {
+                        t.classes.add(w.getGoal().getClass().getName());
+                    }
                 }
             }
             gs.append(String.join("+", running));
@@ -252,6 +257,12 @@ public final class BehaveTest {
             t.maxStep = Math.max(t.maxStep, step);
             if (step > 0.9) {
                 t.bigSteps++;
+                if (t.big.size() < 6) {
+                    net.minecraft.world.phys.Vec3 v = m.getDeltaMovement();
+                    t.big.add(String.format(Locale.ROOT, "%d step %.2f from %.1f,%.1f to %.1f,%.1f y %.1f dm %.2f,%.2f,%.2f ground %b held %s %s",
+                        age, step, s.x, s.z, x, z, m.getY(), v.x, v.y, v.z, m.onGround(),
+                        BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()), goals));
+                }
             }
             double prev = Math.hypot(s.sx, s.sz);
             if (step > 0.03 && prev > 0.03 && (sx * s.sx + sz * s.sz) < -0.3 * step * prev) {

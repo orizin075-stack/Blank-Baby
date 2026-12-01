@@ -225,6 +225,12 @@ jobs:
             > out/pack_fetch.txt 2>&1 || true
           tail -3 out/pack_fetch.txt
           ls "$RUNNER_TEMP/pack053" | grep -i -E 'indestructible|falchion|nightfall|efn' || true
+          # (r83) JEG's own gun AI, which skeletons and vindicators ran while zipping across their lanes (BEHAVE)
+          { JJ=$(ls "$RUNNER_TEMP"/pack053/*.jar | grep -i jegn | head -n 1); echo "== $JJ"
+            unzip -l "$JJ" | awk '{print $4}' | grep -E 'entity/ai/|GunMobs|MobGun|event/.*Spawn' | head -n 60
+            javap -c -p -cp "$JJ" ttv.migami.jeg.entity.ai.GunAttackGoal 2>&1 | grep -E 'Method|setDeltaMovement|teleport|moveTo|strafe|jumpFromGround|setPos|getNavigation|invoke.*Tactic|private|public|static|ldc' | head -n 400
+            for c in $(unzip -l "$JJ" | awk '{print $4}' | grep -E 'ttv/migami/jeg/entity/ai/.*\.class$' | sed 's/\.class$//;s#/#.#g'); do echo "-- $c"; javap -c -p -cp "$JJ" "$c" 2>&1 | grep -E 'setDeltaMovement|teleportTo|moveTo|setPos|push\(' | head -n 20; done
+          } > out/jeg_ai.txt 2>&1 || true
           # (r64) every animation the Epic Fight mob patches name, against what the pack's 1.21.1 jars hold
           python3 -I tools/ef_anim_check.py out/ef_anim_check.txt "$RUNNER_TEMP"/pack053/*.jar out/oror_supreme_bosses-0.17.39-059-preview.jar 2>&1 | tail -n 40 || true
           # Alex's Caves' per-entity magnetism and seed holder (a tenth of the battle's server thread by the profile)
