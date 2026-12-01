@@ -184,6 +184,12 @@ public final class MobGuard {
         return m.getOffhandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK) || m.getMainHandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK);
     }
 
+    /** (r83) Its guard up now (BehaveTest). */
+    public static boolean raised(LivingEntity e) {
+        Guard g = GUARDS.get(e);
+        return g != null && g.remaining > 0;
+    }
+
     /** (059h) Staggered (a broken guard, parried): it can neither guard nor dodge. */
     static boolean staggered(Mob m) {
         Guard g = GUARDS.get(m);

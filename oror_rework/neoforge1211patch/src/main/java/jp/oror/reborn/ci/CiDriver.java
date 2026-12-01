@@ -66,6 +66,7 @@ public final class CiDriver {
                 case "worn" -> "oror worn test";
                 case "spells" -> "oror spells test";
                 case "mobs" -> "oror mobs test";
+                case "behave" -> "oror behave test";
                 case "gunmobs" -> "oror gunmobs test";
                 case "story" -> "oror story test";
                 case "waza" -> "oror waza test";
@@ -124,6 +125,7 @@ public final class CiDriver {
             case "worn" -> WornTest.resultLogged;
             case "spells" -> SpellSweep.resultLogged;
             case "mobs" -> MobTraceTest.resultLogged;
+            case "behave" -> BehaveTest.resultLogged;
             case "gunmobs" -> GunMobTest.resultLogged;
             case "story" -> jp.oror.reborn.king.KingStoryTest.resultLogged;
             case "waza" -> jp.oror.reborn.waza.WazaTest.resultLogged;
