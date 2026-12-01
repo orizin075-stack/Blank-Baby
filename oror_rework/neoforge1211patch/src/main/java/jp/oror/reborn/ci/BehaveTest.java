@@ -461,7 +461,7 @@ public final class BehaveTest {
                 LOG.info("BEHAVE-WORLD {\"kind\":\"{}\",\"count\":{},\"t\":{}}", k.getKey(), r.counts.getOrDefault(k.getKey(), 0), k.getValue().json());
             }
         }
-        LOG.info("BEHAVE-RESULT {\"lanes\":{},\"kinds\":{},\"pass\":true}", r.lanes.size(), r.kinds.size());
+        LOG.info("BEHAVE-RESULT {\"lanes\":{},\"kinds\":{},\"nudged\":{},\"pass\":true}", r.lanes.size(), r.kinds.size(), jp.oror.reborn.combat.ChaseNudge.nudged);
         resultLogged = true;
     }
 }

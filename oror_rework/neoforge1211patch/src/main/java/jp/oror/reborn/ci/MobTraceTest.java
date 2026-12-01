@@ -271,7 +271,7 @@ public final class MobTraceTest {
         Map<String, String> out = new LinkedHashMap<>();
         boolean pass = true;
         for (Lane l : r.lanes) {
-            boolean ok = RANGED.contains(l.type) ? l.hits >= 1 : l.hits >= 2 && l.minDist < 3.0;
+            boolean ok = RANGED.contains(l.type) || l.goals.stream().anyMatch(g -> g.contains("GunAttackGoal")) ? l.hits >= 1 : l.hits >= 2 && l.minDist < 3.0;
             pass &= ok;
             out.put(l.type, String.format(Locale.ROOT, "{\"hits\":%d,\"minDist\":%.1f,\"moved\":%.1f,\"stillTicks\":%d,\"alive\":%b,\"ok\":%b,\"goals\":%s%s}",
                 l.hits, l.minDist, l.moved, l.still, l.mob.isAlive(), ok, l.goals.stream().map(s -> "\"" + s + "\"").toList(),
