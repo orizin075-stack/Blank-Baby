@@ -27,7 +27,8 @@ public abstract class VillageParkingMixin {
         VillageParkingHooks.leaving(sl, s, kind);
     }
 
-    @Inject(method = "review", at = @At("TAIL"), remap = false)
+    // at every return: the review leaves early (a tank just built, no threat, a sortie under way), and TAIL is only its last
+    @Inject(method = "review", at = @At("RETURN"), remap = false)
     private static void oror$review(ServerLevel sl, @Coerce Object s, @Coerce Object r, CallbackInfo ci) {
         VillageParkingHooks.review(sl, s, r);
     }
