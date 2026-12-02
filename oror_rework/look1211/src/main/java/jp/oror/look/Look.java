@@ -2764,6 +2764,23 @@ public final class Look {
                         }
                     }
                 }
+                // (r85) and two of OROR's citadels, how the land round them is shaped (TerrainFit: no mountain hollowed over them)
+                List<net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure>> citadels = new ArrayList<>();
+                for (var e : reg.entrySet()) {
+                    if (e.getKey().location().getNamespace().equals("oror_supreme_bosses") && e.getKey().location().getPath().endsWith("_citadel")) {
+                        citadels.add(reg.wrapAsHolder(e.getValue()));
+                    }
+                }
+                if (!citadels.isEmpty()) {
+                    var set = net.minecraft.core.HolderSet.direct(citadels);
+                    for (BlockPos f : new BlockPos[]{spawn, spawn.offset(-1500, 0, 1500)}) {
+                        var found = gen.findNearestMapStructure(level, set, f, 100, false);
+                        if (found != null && TOUR_VILLAGES.stream().noneMatch(q -> q.distManhattan(found.getFirst()) < 64)) {
+                            TOUR_VILLAGES.add(found.getFirst());
+                            TOUR_NAMES.add(found.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?"));
+                        }
+                    }
+                }
                 note("tour villages " + TOUR_NAMES + " at " + TOUR_VILLAGES.stream().map(BlockPos::toShortString).toList());
             } catch (Throwable error) {
                 note("tour villages failed: " + error);
