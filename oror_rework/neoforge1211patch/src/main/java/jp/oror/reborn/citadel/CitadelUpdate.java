@@ -504,7 +504,14 @@ public final class CitadelUpdate {
                 return false;
             }
         }
-        return !postAt(site, home);
+        if (!postAt(site, home)) {
+            return true;
+        }
+        // (r85) a post that now has another gun (aasky.py: the anti-aircraft guns moved out from under roofs, the
+        // cannons there in their place): the old one goes, and the muster brings the post's own
+        CitadelData.Post post = postFor(home);
+        String kind = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath();
+        return post != null && !post.vehicle().isEmpty() && post.still() && !post.vehicle().equals(kind);
     }
 
     private static void retire(ServerLevel level) {

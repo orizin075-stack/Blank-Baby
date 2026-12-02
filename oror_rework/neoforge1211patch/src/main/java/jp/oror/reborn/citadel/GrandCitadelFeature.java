@@ -183,6 +183,11 @@ public final class GrandCitadelFeature extends Feature<NoneFeatureConfiguration>
                 double t = 1 - d / reach;
                 t = t * t * (3 - 2 * t);
                 int natural = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+                // (r85) the ground, not the tree on it: graded from a treetop, the slope's grass was laid in the leaves
+                // and the fill under it made dirt pillars in the shape of the trees
+                while (natural > minY && vegetation(chunk.getBlockState(p.set(wx, natural, wz)))) {
+                    natural--;
+                }
                 int g = (int) Math.round(natural + (site.ground() - natural) * t);
                 if (g == natural) {
                     continue;
@@ -203,9 +208,24 @@ public final class GrandCitadelFeature extends Feature<NoneFeatureConfiguration>
                     for (int y = Math.max(minY, natural); y < g; y++) {
                         put(chunk, p.set(wx, y, wz), y >= g - 3 ? DIRT : STONE);
                     }
+                    // a tree standing where the land is raised: buried to its crown, the crown left hanging (r85)
+                    for (int y = g + 1; y <= Math.min(maxY, g + 24); y++) {
+                        if (vegetation(chunk.getBlockState(p.set(wx, y, wz)))) {
+                            put(chunk, p, AIR);
+                        }
+                    }
                 }
                 if (g >= minY && g <= maxY) {
                     put(chunk, p.set(wx, g, wz), top);
+                }
+                // (r85, the user: "途中で山が空洞になってたり変") the graded slope solid under its grass: cutting a hill down laid
+                // the grass over the caves inside it (a crust over a hollow, or the cave open in the slope), and the fill
+                // stopped on an overhang's underside
+                for (int y = g - 1; y >= Math.max(minY, g - 8); y--) {
+                    BlockState here = chunk.getBlockState(p.set(wx, y, wz));
+                    if (here.isAir() || !here.getFluidState().isEmpty() || vegetation(here)) {
+                        put(chunk, p, y >= g - 3 ? DIRT : STONE);
+                    }
                 }
             }
         }

@@ -82,7 +82,7 @@ public final class StructureAudit {
         int done;
         long startedAt;
         long startedMs;
-        int found, missingTotal, intrudingTotal, floatingTotal, darkTotal, indoorTotal;
+        int found, missingTotal, intrudingTotal, floatingTotal, darkTotal, indoorTotal, roofedTotal;
         List<String> notFound = new ArrayList<>();
         // (r63, run 203) the End's and the Nether's citadels were searched for in the overworld, and the forbidden vault,
         // which no structure set places (the kingdom's builder does), was counted as not found
@@ -151,12 +151,12 @@ public final class StructureAudit {
             r.index++;
         }
         if (r.index >= r.keys.size() && r.start == null) {
-            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingLaid\":{},\"guardStarts\":{},\"guardRefused\":{},\"ticks\":{}}",
+            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingLaid\":{},\"guardStarts\":{},\"guardRefused\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"ticks\":{}}",
                 r.keys.size(), r.found, r.missingTotal, r.intrudingTotal, r.floatingTotal, r.indoorTotal, r.darkTotal,
                 String.join(" ", r.notFound), String.join(" ", r.byCode), jp.oror.reborn.worldgen.StructureFooting.PIECES.get(),
                 jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
                 jp.oror.reborn.worldgen.StructureGuard.STARTS.get(), jp.oror.reborn.worldgen.StructureGuard.REFUSED.get(),
-                r.level.getGameTime() - r.startedAt);
+                r.roofedTotal, jp.oror.reborn.worldgen.TerrainFit.CHUNKS.get(), r.level.getGameTime() - r.startedAt);
             resultLogged = true;
             run = null;
         }
@@ -284,7 +284,8 @@ public final class StructureAudit {
     static void audit(Run r) {
         ServerLevel level = r.level;
         StructureTemplateManager manager = level.getStructureManager();
-        long missing = 0, intruding = 0, floating = 0, columns = 0, indoor = 0, dark = 0, cells = 0;
+        long missing = 0, intruding = 0, floating = 0, columns = 0, indoor = 0, dark = 0, cells = 0, roofed = 0, built = 0;
+        List<String> roofSamples = new ArrayList<>();
         int maxGap = 0, pieces = 0, templatePieces = 0;
         StringBuilder grounds = new StringBuilder();
         long gapSum = 0;
@@ -394,6 +395,29 @@ public final class StructureAudit {
                         continue;
                     }
                     BlockPos base = StructureTemplate.calculateRelativePosition(settings, new BlockPos(x, low, z)).offset(origin);
+                    // (r85, the user: "途中で山が空洞になってたり") natural ground hanging over the building: the land not opened
+                    // above it, the building in a cave under a mountain
+                    if (level.hasChunkAt(base)) {
+                        built++;
+                        int roof = 0;
+                        boolean open = false;
+                        for (int up = 1; up <= 64; up++) {
+                            BlockState above = level.getBlockState(w.set(base.getX(), origin.getY() + high + up, base.getZ()));
+                            if (!above.isSolid()) {
+                                open = true;
+                            } else if (open && natural(above) && !above.is(BlockTags.LEAVES) && !above.is(BlockTags.LOGS)) {
+                                roof = up;
+                                break;
+                            }
+                        }
+                        if (roof > 0) {
+                            roofed++;
+                            if (roofSamples.size() < 6) {
+                                roofSamples.add(base.getX() + " " + (origin.getY() + high + roof) + " " + base.getZ() + " "
+                                    + BuiltInRegistries.BLOCK.getKey(level.getBlockState(w).getBlock()).getPath());
+                            }
+                        }
+                    }
                     if (low <= ground + 1 && level.hasChunkAt(base)) {
                         columns++;
                         int gap = 0;
@@ -454,6 +478,7 @@ public final class StructureAudit {
         r.missingTotal += (int) missing;
         r.intrudingTotal += (int) intruding;
         r.floatingTotal += (int) floating;
+        r.roofedTotal += (int) roofed;
         r.indoorTotal += (int) indoor;
         r.darkTotal += (int) dark;
         BoundingBox bb = r.start.getBoundingBox();
@@ -461,11 +486,12 @@ public final class StructureAudit {
             "STRUCT-AUDIT {\"id\":\"%s\",\"found\":true,\"ground\":\"%s\",\"box\":[%d,%d,%d,%d,%d,%d],\"pieces\":%d,\"templatePieces\":%d,\"cells\":%d,"
                 + "\"missing\":%d,\"missingPct\":%.2f,\"missingTop\":\"%s\",\"missingAt\":\"%s\",\"intruding\":%d,\"intrudingTop\":\"%s\",\"intrudingAt\":\"%s\","
                 + "\"columns\":%d,\"floatingColumns\":%d,\"floatingPct\":%.2f,\"maxGap\":%d,\"meanGap\":%.1f,\"floatingAt\":\"%s\","
-                + "\"indoor\":%d,\"dark\":%d,\"darkPct\":%.1f,\"darkAt\":\"%s\"}",
+                + "\"indoor\":%d,\"dark\":%d,\"darkPct\":%.1f,\"darkAt\":\"%s\",\"builtColumns\":%d,\"roofedColumns\":%d,\"roofedAt\":\"%s\"}",
             r.current.location(), grounds, bb.minX(), bb.minY(), bb.minZ(), bb.maxX(), bb.maxY(), bb.maxZ(), pieces, templatePieces, cells,
             missing, cells == 0 ? 0 : 100.0 * missing / cells, top(missPairs), String.join("; ", missSamples), intruding, top(intrudeKinds), String.join("; ", intrudeSamples),
             columns, floating, columns == 0 ? 0 : 100.0 * floating / columns, maxGap, floating == 0 ? 0 : (double) gapSum / floating,
-            String.join("; ", floatSamples), indoor, dark, indoor == 0 ? 0 : 100.0 * dark / indoor, String.join("; ", darkSamples)));
+            String.join("; ", floatSamples), indoor, dark, indoor == 0 ? 0 : 100.0 * dark / indoor, String.join("; ", darkSamples),
+            built, roofed, String.join("; ", roofSamples)));
         if (holes > 0) {
             LOG.info("STRUCT-HOLE {\"id\":\"{}\",\"holes\":{},\"structuresThere\":\"{}\",\"columns\":\"{}\"}", r.current.location(), holes,
                 String.join(", ", holeWho), String.join("; ", holeCols));
