@@ -66,6 +66,10 @@ public final class VillageArmsTest {
         Mob guard;
         Ravager threat;
         UUID tank;
+        // (r86) the tank standing at its pool before the sortie, what it stands on, and whether it was still there once out
+        boolean parkedBefore, parkedNatural, parkedDuring;
+        String parkedOn = "";
+        double parkedFromCenter = -1;
         String tankType = "", why = "";
         long unlockedAt = -1, tableAt = -1, builtAt = -1, outAt = -1, boardedAt = -1, firstHitAt = -1;
         int maxAboard, tankHits, otherHits, ironBefore, ironAfter;
@@ -319,6 +323,14 @@ public final class VillageArmsTest {
             }
             case "tank" -> {
                 if (r.builtAt >= 0) {
+                    Entity standing = VillageParking.standing(r.level, r.home, "tank");
+                    r.parkedBefore = standing != null;
+                    if (standing != null) {
+                        net.minecraft.world.level.block.state.BlockState under = r.level.getBlockState(standing.blockPosition().below());
+                        r.parkedOn = BuiltInRegistries.BLOCK.getKey(under.getBlock()).getPath();
+                        r.parkedNatural = VillageParking.natural(under);
+                        r.parkedFromCenter = Math.sqrt(standing.blockPosition().distSqr(r.center));
+                    }
                     Ravager rv = EntityType.RAVAGER.create(r.level);
                     if (rv != null) {
                         rv.moveTo(r.center.getX() + 30.5, r.center.getY(), r.center.getZ() + 0.5, 90F, 0F);
@@ -345,6 +357,9 @@ public final class VillageArmsTest {
                 }
             }
             case "sortie" -> {
+                if (r.rec.sortie != null && r.rec.sortie.hasUUID("Vehicle") && r.tank == null) {
+                    r.parkedDuring = VillageParking.standing(r.level, r.home, "tank") != null;
+                }
                 if (r.rec.sortie != null && r.rec.sortie.hasUUID("Vehicle")) {
                     r.tank = r.rec.sortie.getUUID("Vehicle");
                     Entity tank = r.level.getEntity(r.tank);
@@ -397,16 +412,19 @@ public final class VillageArmsTest {
 
     private static void finish(Run r, long t, String note) {
         boolean pass = r.unlockedAt >= 0 && r.tableAt >= 0 && r.rec.gunsMade >= 2 && (r.guard == null || r.guardArmed) && r.villagersArmed >= 1
-            && r.builtAt >= 0 && r.outAt >= 0 && r.maxAboard >= 2 && r.tankHits > 0;
+            && r.builtAt >= 0 && r.outAt >= 0 && r.maxAboard >= 2 && r.tankHits > 0 && r.parkedBefore && r.parkedNatural && !r.parkedDuring;
         LOG.info(String.format(Locale.ROOT, "VILLAGE-ARMS-RESULT {\"present\":true,\"seconds\":%.1f,\"phases\":[%s],\"unlocked\":%.1f,\"table\":%.1f,"
                 + "\"gunsMade\":%d,\"gunsAt\":\"%s\",\"guard\":%b,\"guardArmed\":%b,\"villagersArmed\":%d,\"stage\":%d,\"vehicles\":\"%s\",\"built\":%.1f,"
                 + "\"ironBefore\":%d,\"ironAfter\":%d,\"tank\":\"%s\",\"out\":%.1f,\"boarded\":%.1f,\"maxAboard\":%d,\"moved\":%.1f,\"closest\":%.1f,"
-                + "\"tankHits\":%d,\"tankDamage\":%.0f,\"firstHit\":%.1f,\"otherHits\":%d,\"otherBy\":\"%s\",\"crewBoarding\":\"%s\",\"note\":\"%s\",\"pass\":%b}",
+                + "\"tankHits\":%d,\"tankDamage\":%.0f,\"firstHit\":%.1f,\"otherHits\":%d,\"otherBy\":\"%s\",\"crewBoarding\":\"%s\",\"parked\":%b,\"parkedOn\":\"%s\",\"parkedNatural\":%b,\"parkedFromCenter\":%.1f,\"parkedDuringSortie\":%b,\"note\":\"%s\",\"pass\":%b}",
             t / 20.0, String.join(",", r.phases), sec(r.unlockedAt), sec(r.tableAt), r.rec.gunsMade, String.join(" ", r.guns), r.guard != null,
             r.guardArmed, r.villagersArmed, r.rec.stage, r.rec.vehicles == null ? "" : r.rec.vehicles, sec(r.builtAt), r.ironBefore, r.ironAfter,
             r.tankType, sec(r.outAt), sec(r.boardedAt), r.maxAboard, r.moved, r.closest, r.tankHits, r.tankDamage, sec(r.firstHitAt), r.otherHits,
-            String.join(" ", r.otherBy), r.crewSeen.replace('"', '\''),
+            String.join(" ", r.otherBy), r.crewSeen.replace('"', '\''), r.parkedBefore, r.parkedOn, r.parkedNatural, r.parkedFromCenter, r.parkedDuring,
             note.replace('"', '\''), pass));
+        for (Entity e : VillageParking.standingAll(r.level, r.home)) {
+            e.discard();
+        }
         Entity tank = r.tank == null ? null : r.level.getEntity(r.tank);
         if (tank != null) {
             for (Entity p : List.copyOf(tank.getPassengers())) {

@@ -2827,15 +2827,20 @@ public final class Look {
         PLAN.put(c0 + 40, () -> shotWhenDrawn("t30_capital_above", c0 + 40, c0 + 600));
         PLAN.put(c0 + 610, () -> atCapital(mc, 0, 7, -204, 180F, 20F));
         PLAN.put(c0 + 650, () -> shotWhenDrawn("t31_capital_road", c0 + 650, c0 + 1100));
-        PLAN.put(c0 + 1400, () -> tourAudit(mc, "capital (a high road)"));
+        // (r86) the capital's weapons on the land: a field gun's emplacement and a tank's hardstand out in the east belt
+        PLAN.put(c0 + 1110, () -> atCapital(mc, 548, 6, -418, -135F, 22F));
+        PLAN.put(c0 + 1150, () -> shotWhenDrawn("t32_capital_field_gun", c0 + 1150, c0 + 1500));
+        PLAN.put(c0 + 1510, () -> atCapital(mc, 546, 7, -136, -135F, 22F));
+        PLAN.put(c0 + 1550, () -> shotWhenDrawn("t33_capital_field_tank", c0 + 1550, c0 + 1900));
+        PLAN.put(c0 + 1950, () -> tourAudit(mc, "capital (the east belt's field positions)"));
         // the spawn again, its chunks made long since: what it costs to stand there once the world has settled
-        PLAN.put(c0 + 1500, () -> server.execute(() -> {
+        PLAN.put(c0 + 2050, () -> server.execute(() -> {
             BlockPos sp = server.overworld().getSharedSpawnPos();
             command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 30", name, sp.getX(), sp.getY() + 1, sp.getZ()));
         }));
-        PLAN.put(c0 + 2700, () -> tourAudit(mc, "spawn again (after the tour)"));
-        PLAN.put(c0 + 2800, () -> finish(mc, "complete (tour)"));
-        note("tour planned to tick " + (c0 + 2800));
+        PLAN.put(c0 + 3250, () -> tourAudit(mc, "spawn again (after the tour)"));
+        PLAN.put(c0 + 3350, () -> finish(mc, "complete (tour)"));
+        note("tour planned to tick " + (c0 + 3350));
     }
 
     /** The server's tick time and entities (audit) and this client's frame rate. */
