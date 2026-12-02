@@ -1,6 +1,7 @@
 package jp.oror.reborn.mixin;
 
 import jp.oror.reborn.worldgen.TerrainFit;
+import jp.oror.reborn.worldgen.TerrainFitBeard;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.Beardifier;
