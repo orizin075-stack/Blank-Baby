@@ -151,12 +151,13 @@ public final class StructureAudit {
             r.index++;
         }
         if (r.index >= r.keys.size() && r.start == null) {
-            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingLaid\":{},\"guardStarts\":{},\"guardRefused\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"ticks\":{}}",
+            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingLaid\":{},\"guardStarts\":{},\"guardRefused\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"terrainFitCalls\":{},\"terrainFitMs\":{},\"terrainFitMissed\":{},\"ticks\":{}}",
                 r.keys.size(), r.found, r.missingTotal, r.intrudingTotal, r.floatingTotal, r.indoorTotal, r.darkTotal,
                 String.join(" ", r.notFound), String.join(" ", r.byCode), jp.oror.reborn.worldgen.StructureFooting.PIECES.get(),
                 jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
                 jp.oror.reborn.worldgen.StructureGuard.STARTS.get(), jp.oror.reborn.worldgen.StructureGuard.REFUSED.get(),
-                r.roofedTotal, jp.oror.reborn.worldgen.TerrainFit.CHUNKS.get(), r.level.getGameTime() - r.startedAt);
+                r.roofedTotal, jp.oror.reborn.worldgen.TerrainFit.CHUNKS.get(), jp.oror.reborn.worldgen.TerrainFit.CALLS.get(),
+                jp.oror.reborn.worldgen.TerrainFit.NANOS.get() / 1000000, jp.oror.reborn.worldgen.TerrainFit.MISSED.get(), r.level.getGameTime() - r.startedAt);
             resultLogged = true;
             run = null;
         }

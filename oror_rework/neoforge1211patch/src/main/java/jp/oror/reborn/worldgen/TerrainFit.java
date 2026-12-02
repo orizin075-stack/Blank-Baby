@@ -58,7 +58,10 @@ public final class TerrainFit {
     private static final int RANGE = 8;
     private static Field projection;
     private static volatile boolean failed, said;
-    public static final java.util.concurrent.atomic.AtomicLong CHUNKS = new java.util.concurrent.atomic.AtomicLong();
+    /** For CI: chunks shaped, chunks looked at, the time spent gathering (ns), neighbours the region did not have. */
+    public static final java.util.concurrent.atomic.AtomicLong CHUNKS = new java.util.concurrent.atomic.AtomicLong(),
+        CALLS = new java.util.concurrent.atomic.AtomicLong(), NANOS = new java.util.concurrent.atomic.AtomicLong(),
+        MISSED = new java.util.concurrent.atomic.AtomicLong();
 
     private TerrainFit() {
     }
@@ -72,6 +75,8 @@ public final class TerrainFit {
         if (failed || level == null) {
             return null;
         }
+        long t0 = System.nanoTime();
+        CALLS.incrementAndGet();
         try {
             List<Cut> out = null;
             var registry = structures.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -82,6 +87,7 @@ public final class TerrainFit {
                         chunk = level.getChunk(cx, cz, ChunkStatus.STRUCTURE_STARTS, false);
                     } catch (RuntimeException e) {
                         chunk = null;
+                        MISSED.incrementAndGet();
                     }
                     if (chunk == null) {
                         continue;
@@ -129,6 +135,8 @@ public final class TerrainFit {
             failed = true;
             LOG.error("TERRAIN-FIT off", e);
             return null;
+        } finally {
+            NANOS.addAndGet(System.nanoTime() - t0);
         }
     }
 
