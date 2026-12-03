@@ -399,6 +399,8 @@ public final class PilotTest {
             for (Entity x : new Entity[]{r.tank, r.heli}) {
                 if (x != null && x.isAlive()) {
                     Supply.drain(x, 0.2);
+                    // (r87) the emptied hold is no rounds fired: the count starts again from it
+                    x.getPersistentData().getCompound(RoyalPilots.KEY).remove("RoundsLast");
                     b.append(b.length() > 0 ? "," : "").append(Supply.report(r.level, x));
                 }
             }
@@ -426,12 +428,18 @@ public final class PilotTest {
                 }
             }
             LOG.info("SUPPLY-TEST {\"before\":[{}{}{}],\"after\":[{}]}", r.supplyBefore, r.planeBefore.isEmpty() ? "" : ",", r.planeBefore, after);
+            // (r87) the verdict, the helicopter's too: it took off, fired, came back and settled on its pad, never hanging
+            // stuck for five seconds; the aircraft took off and landed
+            net.minecraft.nbt.CompoundTag hp = r.heli == null ? new net.minecraft.nbt.CompoundTag() : r.heli.getPersistentData().getCompound(RoyalPilots.KEY);
+            net.minecraft.nbt.CompoundTag pp = r.plane == null ? new net.minecraft.nbt.CompoundTag() : r.plane.getPersistentData().getCompound(RoyalPilots.KEY);
+            boolean heliOk = r.heli == null || hp.getBoolean("TookOff") && hp.getInt("Landings") > 0 && hp.getInt("Spent") > 0 && hp.getInt("StuckMax") < 100;
+            boolean planeOk = r.plane == null || pp.getBoolean("TookOff") && pp.getBoolean("Landed");
             String line = String.format(Locale.ROOT, "{\"seconds\":%.1f,\"plane\":%s,\"modes\":[%s],\"tank\":%s,\"tankClosest\":%.1f,"
-                    + "\"tankTargetHealth\":%.1f,\"planeTarget\":\"%s\"}",
+                    + "\"tankTargetHealth\":%.1f,\"planeTarget\":\"%s\",\"heliOk\":%b,\"planeOk\":%b,\"pass\":%b}",
                 t / 20.0, r.plane == null ? "null" : RoyalPilots.report(r.plane), String.join(",", r.modes),
                 r.tank == null ? "null" : RoyalPilots.report(r.tank) + ",\"heli\":" + (r.heli == null ? "null" : RoyalPilots.report(r.heli)), r.tankClosest,
                 r.tankTarget == null ? -1F : r.tankTarget.isAlive() ? r.tankTarget.getHealth() : 0F,
-                r.planeTarget == null ? "none" : r.planeTarget.isAlive() ? "alive" : "gone");
+                r.planeTarget == null ? "none" : r.planeTarget.isAlive() ? "alive" : "gone", heliOk, planeOk, heliOk && planeOk);
             LOG.info("FLIGHT-RESULT {}", line);
             resultLogged = true;
             for (Entity x : new Entity[]{r.plane, r.tank, r.heli, r.planeTarget, r.tankTarget, r.cow, r.cowFoe}) {

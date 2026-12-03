@@ -319,11 +319,17 @@ public final class SiegeTest {
             mountsMoved += t.path > 100 ? 1 : 0;
             maxAlt = Math.max(maxAlt, t.maxAlt);
         }
-        boolean pass = mounts > 0 && mountsFlew * 2 >= mounts && mountsRidden * 2 >= mounts && mountsCame * 2 >= mounts && mountsMoved * 2 >= mounts;
+        // (r87) the capital's helicopter: the rounds it fired, its longest hang (ticks pressed against a roof or a tower,
+        // going nowhere) and how often it was set free; hanging five seconds or more fails the check
+        net.minecraft.nbt.CompoundTag hq = r.heli == null ? new net.minecraft.nbt.CompoundTag()
+            : r.heli.getPersistentData().getCompound(jp.oror.reborn.vehicle.RoyalPilots.KEY);
+        boolean pass = mounts > 0 && mountsFlew * 2 >= mounts && mountsRidden * 2 >= mounts && mountsCame * 2 >= mounts && mountsMoved * 2 >= mounts
+            && hq.getInt("StuckMax") < 100;
         LOG.info(String.format(java.util.Locale.ROOT,
             "SIEGE-RESULT {\"present\":true,\"began\":\"%s\",\"mounts\":%d,\"ridden\":%d,\"ridersShot\":%d,\"flew\":%d,\"cameToCapital\":%d,\"maxAlt\":%.1f,"
-                + "\"moved\":%d,\"helis\":%d,\"helisFlew\":%d,\"gunMounts\":%d,\"airShots\":%d,\"kinds\":\"%s\",\"pass\":%s}",
-            r.began, mounts, mountsRidden, (int) r.tracks.values().stream().filter(x -> x.riderShot).count(), mountsFlew, mountsCame, maxAlt, mountsMoved, helis, helisFlew, gunMounts, shots, kinds, pass));
+                + "\"moved\":%d,\"helis\":%d,\"helisFlew\":%d,\"heliSpent\":%d,\"heliStuckMax\":%d,\"heliFreed\":%d,\"gunMounts\":%d,\"airShots\":%d,\"kinds\":\"%s\",\"pass\":%s}",
+            r.began, mounts, mountsRidden, (int) r.tracks.values().stream().filter(x -> x.riderShot).count(), mountsFlew, mountsCame, maxAlt, mountsMoved, helis, helisFlew,
+            hq.getInt("Spent"), hq.getInt("StuckMax"), hq.getInt("Freed"), gunMounts, shots, kinds, pass));
         // the ground: how many of each kind came, how many from the portals, how near the capital they got; the bosses one by one
         Map<String, int[]> groups = new java.util.TreeMap<>();
         Map<String, Integer> types = new java.util.TreeMap<>();

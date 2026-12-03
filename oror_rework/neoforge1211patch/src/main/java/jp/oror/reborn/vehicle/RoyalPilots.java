@@ -840,6 +840,18 @@ public final class RoyalPilots {
             p.putDouble("LiftClimbed", climbed);
         }
         double ground = groundAt(v, pos);
+        if (pos.y - ground > 4) {
+            p.putBoolean("TookOff", true);
+        }
+        if (now % 20 == 0) {
+            // (r87) the rounds its crew fire (its hold's count going down; a reload only raises it), for the checks: the CI
+            // logs showed where the helicopter flew but never whether it fought
+            int have = Supply.rounds(v)[0];
+            if (p.contains("RoundsLast") && have < p.getInt("RoundsLast")) {
+                p.putInt("Spent", p.getInt("Spent") + p.getInt("RoundsLast") - have);
+            }
+            p.putInt("RoundsLast", have);
+        }
         Vec3 goal;
         double altitude;
         Vec3 face;
@@ -863,6 +875,11 @@ public final class RoyalPilots {
             p.putString("Mode", over ? "settle" : "return");
             if (onPad) {
                 p.remove("HeliStart");          // down: the engine is shut off on the next tick
+                if (p.getBoolean("TookOff")) {
+                    // (r87) back on its pad after a flight: the check counts it as landed
+                    p.putBoolean("Landed", true);
+                    p.putInt("Landings", p.getInt("Landings") + 1);
+                }
             }
         }
         // keep clear of the ground ahead too, except when settling onto the pad (the CI helicopter hovered twelve blocks
@@ -887,21 +904,45 @@ public final class RoyalPilots {
         double along = v.getDeltaMovement().multiply(1, 0, 1).dot(heading);
         Vec3 toGoal = dist > 0.01 ? flat.scale(1 / dist) : heading;
         double wantSpeed = pos.y > ground + 6 && dist > 2 ? Math.min(0.9, dist * 0.04) * Math.max(0, toGoal.dot(heading)) : 0;
+        // (r87) a tower or a hill in the way: it climbs over it first, never flying on into its side (the siege check's
+        // AH-6 flew into the palace's towers and hung against them, at full collective, for two minutes)
+        Vec3 hm = v.getDeltaMovement().multiply(1, 0, 1);
+        Vec3 way = hm.lengthSqr() > 0.01 ? hm.normalize() : toGoal;
+        int aheadTop = Math.max(groundAt(v, pos.add(way.scale(4))), Math.max(groundAt(v, pos.add(way.scale(8))), groundAt(v, pos.add(heading.scale(6)))));
+        boolean walled = !settling && (v.horizontalCollision || pos.y < aheadTop + 2);
+        if (walled) {
+            altitude = Math.max(altitude, aheadTop + 6);
+            wantVy = Mth.clamp((altitude - pos.y) * 0.06, -0.1, 0.3);
+            up = vy < wantVy - 0.02;
+            down = false;
+            wantSpeed = v.horizontalCollision ? -0.15 : 0;
+        }
         float pitch = (float) Mth.clamp((wantSpeed - along) * 30, -14, 16);
         v.setXRot(pitch);
         Sbw.call(v, "setZRot", 0F);
         Sbw.heliKeys(v, up, false, false, false, false, down);
         Sbw.mouse(v, 0, 0);
         // (r67) held up at full collective and not rising at all (caught in a canopy or under a beam: the siege check's
-        // AH-6 pressed up for five minutes at 0.8 over the ground): lifted clear, at most five times a flight
-        if (up && Math.abs(vy) < 0.01 && pos.y - ground < 3) {
+        // AH-6 pressed up for five minutes at 0.8 over the ground): lifted clear. (r87) At any height, not only near the
+        // ground: wanting to climb or to fly and going nowhere for two seconds (the siege check's AH-6 hung under the
+        // palace's roofs and against its towers at 145 and 110 up for minutes), it is set in the nearest open air with the
+        // sky over it, at most twenty times a flight
+        boolean going = (up && vy < 0.05) || wantSpeed > 0.15;
+        if (!settling && going && Math.abs(vy) < 0.02 && v.getDeltaMovement().horizontalDistance() < 0.1) {
             int stuck = p.getInt("HeliStuck") + 1;
             p.putInt("HeliStuck", stuck);
-            if (stuck >= 60 && p.getInt("HeliFreed") < 5) {
-                v.setPos(pos.x, pos.y + 1.5, pos.z);
+            p.putInt("StuckMax", Math.max(p.getInt("StuckMax"), stuck));
+            if (stuck >= 40 && p.getInt("HeliFreed") < 20) {
+                Vec3 open = openAir(v);
+                if (open != null) {
+                    v.setPos(open.x, open.y, open.z);
+                    v.setDeltaMovement(Vec3.ZERO);
+                }
                 p.putInt("HeliFreed", p.getInt("HeliFreed") + 1);
+                p.putInt("Freed", p.getInt("Freed") + 1);
                 p.putInt("HeliStuck", 0);
-                LOG.info("HELI-FREED {\"at\":\"{}\",\"times\":{}}", v.blockPosition().toShortString(), p.getInt("HeliFreed"));
+                LOG.info("HELI-FREED {\"at\":\"{}\",\"to\":\"{}\",\"times\":{}}", BlockPos.containing(pos).toShortString(),
+                    open == null ? "-" : BlockPos.containing(open).toShortString(), p.getInt("HeliFreed"));
             }
         } else {
             p.putInt("HeliStuck", 0);
@@ -949,6 +990,31 @@ public final class RoyalPilots {
         }
         net.minecraft.world.level.chunk.LevelChunk c = sl.getChunkSource().getChunkNow(t.getBlockX() >> 4, t.getBlockZ() >> 4);
         return c != null && t.getY() < c.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, t.getBlockX() & 15, t.getBlockZ() & 15) - 12;
+    }
+
+    /**
+     * (r87) The nearest place the vehicle fits with nothing over it: straight up first (a few blocks), then round it in
+     * rings out to sixteen blocks, two blocks over the top of each column (and no lower than it is); null if none.
+     */
+    private static Vec3 openAir(Entity v) {
+        Vec3 pos = v.position();
+        net.minecraft.world.phys.AABB box = v.getBoundingBox();
+        for (int r = 0; r <= 16; r += 4) {
+            int steps = r == 0 ? 1 : 12;
+            for (int i = 0; i < steps; i++) {
+                double a = Math.PI * 2 * i / steps;
+                Vec3 col = pos.add(Math.cos(a) * r, 0, Math.sin(a) * r);
+                double y = Math.max(pos.y, groundAt(v, col) + 2);
+                if (y > v.level().getMaxBuildHeight() - 6) {
+                    continue;
+                }
+                Vec3 to = new Vec3(col.x, y, col.z);
+                if (v.level().noCollision(v, box.move(to.subtract(pos)).inflate(0.5))) {
+                    return to;
+                }
+            }
+        }
+        return null;
     }
 
     private static int groundAt(Entity v, Vec3 at) {
@@ -1226,12 +1292,13 @@ public final class RoyalPilots {
             "{\"id\":\"%s\",\"engine\":\"%s\",\"alive\":%b,\"health\":%.2f,\"mode\":\"%s\",\"odometer\":%.1f,\"airborne\":%d,\"maxAlt\":%.1f,"
                 + "\"tookOff\":%b,\"landed\":%b,\"runs\":%d,\"unsticks\":%d,\"goArounds\":%d,\"terrainSaves\":%d,\"crew\":%d,"
                 + "\"power\":%.2f,\"energy\":%s,\"target\":%b,\"y\":%.1f,\"ground\":%d,\"vy\":%.2f,\"speed\":%.2f,\"pitch\":%.1f,"
-                + "\"steerSign\":%d,\"steerFlips\":%d,\"noseBack\":%b,\"facingFlips\":%d}",
+                + "\"steerSign\":%d,\"steerFlips\":%d,\"noseBack\":%b,\"facingFlips\":%d,\"spent\":%d,\"stuckMax\":%d,\"freed\":%d,\"landings\":%d}",
             id, Sbw.engine(v), v.isAlive() && !Sbw.wreck(v), Sbw.health(v), p.getString("Mode"), p.getDouble("Odometer"), p.getInt("Airborne"),
             p.getDouble("MaxAlt"), p.getBoolean("TookOff"), p.getBoolean("Landed"), p.getInt("Runs"), p.getInt("Unsticks"), p.getInt("GoArounds"),
             p.getInt("TerrainSaves"), v.getPassengers().size(), Sbw.power(v), Sbw.call(v, "getEnergy"), p.hasUUID("Target"),
             v.getY(), groundAt(v, v.position()), v.getDeltaMovement().y, v.getDeltaMovement().length(), v.getXRot(),
-            p.contains("SteerSign") ? p.getInt("SteerSign") : 1, p.getInt("SteerFlips"), p.getBoolean("NoseBack"), p.getInt("FacingFlips"));
+            p.contains("SteerSign") ? p.getInt("SteerSign") : 1, p.getInt("SteerFlips"), p.getBoolean("NoseBack"), p.getInt("FacingFlips"),
+            p.getInt("Spent"), p.getInt("StuckMax"), p.getInt("Freed"), p.getInt("Landings"));
     }
 
     /** Royal soldiers posted to a vehicle (OrorMotor in their data) bring it out and board it the first time they act. */
