@@ -240,7 +240,11 @@ public final class Look {
                     // (059f) the outer gate's casemate gun taken up onto the walk (its port at the gate tower closed), an
                     // anti-aircraft gun's stone pad in what was a carrot field, a battery's opened parapet from outside
                     {"c34_capital_gate_battery_n", -29, 109, -463, 180.0F, 25.0F}, {"c35_capital_gate_outside_n", -29, 80, -520, 0.0F, 12.0F},
-                    {"c36_capital_aa_pad_field", -166, 82, -333, 180.0F, 48.0F}, {"c37_capital_battery_outside_w", -505, 108, -38, -90.0F, 8.0F}};
+                    {"c36_capital_aa_pad_field", -166, 82, -333, 180.0F, 48.0F}, {"c37_capital_battery_outside_w", -505, 108, -38, -90.0F, 8.0F},
+                    // (r88) roofs that showed the sky in stripes (rows of blocks touching only at an edge), closed: the
+                    // north-west corner fortress's and a hall's by the east third wall, from above and from under the eaves
+                    {"c38_capital_fortress_roof_nw", -405, 150, -405, 135.0F, 32.0F}, {"c39_capital_hall_roof_e", 398, 122, -336, -135.0F, 28.0F},
+                    {"c40_capital_hall_eaves_e", 404, 92, -350, -135.0F, -20.0F}};
                 for (Object[] v : audit) {
                     int dx = (Integer) v[1], y = (Integer) v[2], dz = (Integer) v[3];
                     float yaw = (Float) v[4], pitch = (Float) v[5];
