@@ -244,7 +244,11 @@ public final class Look {
                     // (r88) roofs that showed the sky in stripes (rows of blocks touching only at an edge), closed: the
                     // north-west corner fortress's and a hall's by the east third wall, from above and from under the eaves
                     {"c38_capital_fortress_roof_nw", -405, 150, -405, 135.0F, 32.0F}, {"c39_capital_hall_roof_e", 398, 122, -336, -135.0F, 28.0F},
-                    {"c40_capital_hall_eaves_e", 404, 92, -350, -135.0F, -20.0F}};
+                    {"c40_capital_hall_eaves_e", 404, 92, -350, -135.0F, -20.0F},
+                    // (r89) the gable ends walled up: the east hall's end from outside, a double-roofed house's front, an
+                    // outer gate's hall from its end (its eaves slit closed)
+                    {"c41_capital_hall_gable_e", 416, 84, -334, 180.0F, -12.0F}, {"c42_capital_house_gables_w", -412, 82, -160, 0.0F, -8.0F},
+                    {"c43_capital_outer_hall_n", 32, 84, -570, 90.0F, -6.0F}};
                 for (Object[] v : audit) {
                     int dx = (Integer) v[1], y = (Integer) v[2], dz = (Integer) v[3];
                     float yaw = (Float) v[4], pitch = (Float) v[5];
