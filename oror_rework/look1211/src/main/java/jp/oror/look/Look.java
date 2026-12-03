@@ -248,7 +248,9 @@ public final class Look {
                     // (r89) the gable ends walled up: the east hall's end from outside, a double-roofed house's front, an
                     // outer gate's hall from its end (its eaves slit closed)
                     {"c41_capital_hall_gable_e", 416, 84, -334, 180.0F, -12.0F}, {"c42_capital_house_gables_w", -412, 82, -160, 0.0F, -8.0F},
-                    {"c43_capital_outer_hall_n", 32, 84, -570, 90.0F, -6.0F}};
+                    {"c43_capital_outer_hall_n", 32, 84, -570, 90.0F, -6.0F},
+                    {"c44_capital_camp_tents_e", 574, 75, 233, 90.0F, 18.0F}, {"c45_capital_camp_tents_top", 568, 84, 218, 35.0F, 38.0F},
+                    {"c46_capital_moat_awning", 65, 70, -118, 180.0F, 4.0F}, {"c47_capital_wall_battery_e", 470, 112, 290, -90.0F, 25.0F}};
                 for (Object[] v : audit) {
                     int dx = (Integer) v[1], y = (Integer) v[2], dz = (Integer) v[3];
                     float yaw = (Float) v[4], pitch = (Float) v[5];

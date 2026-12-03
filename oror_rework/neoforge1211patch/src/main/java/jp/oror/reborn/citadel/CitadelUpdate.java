@@ -72,7 +72,7 @@ import org.slf4j.LoggerFactory;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class CitadelUpdate {
     /** The template's revision: worlds updated to an earlier one are updated again. */
-    public static final int REVISION = 63;   // r89: gable ends walled up, the outer halls' eaves slits closed (gables.py)
+    public static final int REVISION = 64;   // r90: the camp tents closed and capped, hanging crenels and studs taken down, loose fixtures set right (loose.py)
     private static final Logger LOG = LoggerFactory.getLogger("OROR Citadel");
     private static final String FILE = "/data/oror_supreme_bosses/citadel/v12/update.bin";
     /** Blocks looked at a tick. */
