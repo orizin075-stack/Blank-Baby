@@ -147,6 +147,12 @@ class Template:
     def set_be(self, x, y, z, data):
         cx, cz = x >> 4, z >> 4
         d = dict(data)
+        # (r91) the template is at the game's own data version (3955, 1.21.1) and is read without the data fixer: an item
+        # in 1.20.1's form ('Count', 'tag') would not be read. Write items as 1.21.1 has them ('count', 'components').
+        if anvil.val(self.chunk(cx, cz).get('DataVersion', 0)) >= 3955:
+            for it in d.get('Items', []):
+                if 'Count' in it or 'tag' in it:
+                    raise ValueError('set_be at %d %d %d: an item in 1.20.1 form (Count/tag) in a 1.21.1 template' % (x, y, z))
         d['x'], d['y'], d['z'] = x, y, z
         self.new_bes.setdefault((cx, cz), {})[(x, y, z)] = d
         self.edited.setdefault((cx, cz), set()).add((x, y, z))
