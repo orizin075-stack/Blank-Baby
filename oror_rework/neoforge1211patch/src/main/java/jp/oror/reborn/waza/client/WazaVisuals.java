@@ -75,6 +75,61 @@ public final class WazaVisuals {
         // (059) drawn as the magenta and black of a missing texture in the pack (Legendary Monsters' soul strike)
         "soul_strike", "soul_shoot");
     private static Map<Theme, List<SimpleParticleType>> themes;
+    private static final List<String> SKIPPED = new ArrayList<>();
+    private static Map<?, ?> spriteSets;
+    private static java.lang.reflect.Field spritesField;
+    private static boolean spriteLooked;
+
+    /**
+     * (r93) Whether the particle's sprite set (the particle engine's, as its provider registered it) is empty or holds the
+     * missing texture: such a particle draws a magenta and black square. A particle without a sprite set (its own
+     * renderer) is let be.
+     */
+    static boolean missingSprite(ResourceLocation id) {
+        try {
+            if (!spriteLooked) {
+                spriteLooked = true;
+                Object engine = net.minecraft.client.Minecraft.getInstance().particleEngine;
+                for (java.lang.reflect.Field f : engine.getClass().getDeclaredFields()) {
+                    if (Map.class.isAssignableFrom(f.getType()) && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                        f.setAccessible(true);
+                        Map<?, ?> m = (Map<?, ?>) f.get(engine);
+                        Object any = m.isEmpty() ? null : m.values().iterator().next();
+                        if (any != null && any.getClass().getName().contains("SpriteSet")) {
+                            spriteSets = m;
+                            for (java.lang.reflect.Field g : any.getClass().getDeclaredFields()) {
+                                if (List.class.isAssignableFrom(g.getType())) {
+                                    g.setAccessible(true);
+                                    spritesField = g;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            if (spriteSets == null || spritesField == null) {
+                return false;
+            }
+            Object set = spriteSets.get(id);
+            if (set == null) {
+                return false;
+            }
+            List<?> sprites = (List<?>) spritesField.get(set);
+            if (sprites == null || sprites.isEmpty()) {
+                return true;
+            }
+            ResourceLocation missing = net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation();
+            for (Object o : sprites) {
+                if (o instanceof net.minecraft.client.renderer.texture.TextureAtlasSprite sp && missing.equals(sp.contents().name())) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            return false;
+        }
+    }
     private static final Set<ParticleType<?>> FAILED = new HashSet<>();
 
     private static synchronized void sort() {
@@ -93,6 +148,12 @@ public final class WazaVisuals {
             ResourceLocation id = e.getKey().location();
             String path = id.getPath().toLowerCase(Locale.ROOT);
             if (NEVER.stream().anyMatch(path::contains)) {
+                continue;
+            }
+            if (missingSprite(id)) {
+                // (r93, the gods' look: six gods' techniques drew big magenta and black squares) a particle whose own
+                // sprites are the missing texture in this pack is never chosen
+                SKIPPED.add(id.toString());
                 continue;
             }
             for (Theme t : Theme.values()) {
@@ -115,6 +176,7 @@ public final class WazaVisuals {
         }
         themes = out;
         org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger("OROR Waza");
+        log.info("OROR WAZA-PARTICLES skipped (missing texture) {}: {}", SKIPPED.size(), SKIPPED);
         out.forEach((t, l) -> log.info("OROR WAZA-PARTICLES {} {}: {}", t, l.size(), l.stream().limit(16)
             .map(x -> String.valueOf(BuiltInRegistries.PARTICLE_TYPE.getKey(x))).toList()));
     }
