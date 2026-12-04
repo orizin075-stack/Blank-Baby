@@ -342,6 +342,15 @@ public final class Look {
             guardScene(mc, t);
             return;
         }
+        if (ONLY.equals("gods") && t >= 240) {
+            // (r93) every god's strongest technique, caught readied, at its blow and later
+            if (t == 240) {
+                int end = wazaScenes(mc, 260, godsWaza(), "g");
+                PLAN.put(end, () -> finish(mc, "complete (gods only)"));
+                note("gods only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("relics") && t >= 240) {
             // the stage stands and the player has joined (ticks 2 to 200): the capital's tour and the rest are left out
             if (t == 240) {
@@ -657,6 +666,45 @@ public final class Look {
         "elseria_11", "kurma_24", "teia_24", "bahamut_24", "demiurgos_24", "yggdrasil_24", "mels_24", "chaos_24"};
 
     private static int wazaScenes(Minecraft mc, int from) {
+        return wazaScenes(mc, from, WAZA, "62");
+    }
+
+    /**
+     * (r93, the user: "神関係のデバッグとエフェクトチェックもお願い") Every god's (character's) strongest technique: its highest
+     * tier, the latest of those; one each, in the order of their names.
+     */
+    private static String[] godsWaza() {
+        java.util.TreeMap<String, Object[]> best = new java.util.TreeMap<>();
+        try {
+            java.util.Map<?, ?> book = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.waza.Waza").getField("BY_ID").get(null);
+            for (java.util.Map.Entry<?, ?> e : book.entrySet()) {
+                Object w = e.getValue();
+                String id = String.valueOf(e.getKey());
+                String character = (String) w.getClass().getMethod("character").invoke(w);
+                int tier = 0;
+                try {
+                    tier = ((Number) w.getClass().getMethod("tier").invoke(w)).intValue();
+                } catch (ReflectiveOperationException ex) {
+                    // no tier: by its number
+                }
+                Object[] cur = best.get(character);
+                if (cur == null || tier > (int) cur[1] || tier == (int) cur[1] && id.compareTo((String) cur[0]) > 0) {
+                    best.put(character, new Object[]{id, tier});
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            note("gods waza: " + ex);
+        }
+        String[] out = new String[best.size()];
+        int i = 0;
+        for (Object[] v : best.values()) {
+            out[i++] = (String) v[0];
+        }
+        note("gods waza: " + best.size() + " " + java.util.Arrays.toString(out));
+        return out;
+    }
+
+    private static int wazaScenes(Minecraft mc, int from, String[] list, String prefix) {
         int at = from;
         java.util.Map<?, ?> book;
         try {
@@ -666,7 +714,7 @@ public final class Look {
             return at;
         }
         int k = 0;
-        for (String id : WAZA) {
+        for (String id : list) {
             Object w = book.get(id);
             if (w == null) {
                 note("waza: no " + id);
@@ -689,9 +737,9 @@ public final class Look {
             PLAN.put(t0, () -> wazaStage(mc, character));
             PLAN.put(t0 + 30, () -> wazaView(mc));
             PLAN.put(t0 + 40, () -> wazaStart(mc, id));
-            PLAN.put(t0 + 40 + Math.max(1, windup - 1), () -> shot(mc, String.format(java.util.Locale.ROOT, "62_%02d_%s_w", kk, id)));
-            PLAN.put(t0 + 40 + windup + first + 1, () -> shot(mc, String.format(java.util.Locale.ROOT, "62_%02d_%s_s", kk, id)));
-            PLAN.put(t0 + 40 + windup + Math.max(first + 3, active - 2), () -> shot(mc, String.format(java.util.Locale.ROOT, "62_%02d_%s_a", kk, id)));
+            PLAN.put(t0 + 40 + Math.max(1, windup - 1), () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_w", prefix, kk, id)));
+            PLAN.put(t0 + 40 + windup + first + 1, () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_s", prefix, kk, id)));
+            PLAN.put(t0 + 40 + windup + Math.max(first + 3, active - 2), () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_a", prefix, kk, id)));
             at = t0 + 40 + windup + active + 30;
         }
         note("waza scenes planned to tick " + at);
