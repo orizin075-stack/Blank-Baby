@@ -64,6 +64,43 @@ jobs:
           curl -sSfL -o "$RUNNER_TEMP/indestructible.jar" https://mediafilez.forgecdn.net/files/7932/288/indestructible-21.16.3-1.21.1.jar
           cp "$RUNNER_TEMP/indestructible.jar" libs/
           sha256sum libs/nightfall.jar "$RUNNER_TEMP/indestructible.jar" | tee -a out/report.txt
+      - name: Nightfall's whole inventory (r93 - its animations, parries, particles, sounds, for OROR's motions and effects)
+        run: |
+          {
+            python3 -I - libs/nightfall.jar <<'PY'
+          import json, re, sys, zipfile, collections
+          z = zipfile.ZipFile(sys.argv[1])
+          names = z.namelist()
+          anims = sorted(m.group(1) + ':' + m.group(2) for n in names for m in [re.match(r'assets/([^/]+)/animmodels/animations/(.+)\.json$', n)] if m)
+          print('== animations', len(anims))
+          for a in anims:
+              print('ANIM', a)
+          print('== particles')
+          for n in sorted(names):
+              if re.match(r'assets/[^/]+/particles/[^/]+\.json$', n):
+                  print('PARTICLE', n.split('/')[1] + ':' + n.split('/')[-1][:-5], z.read(n).decode('utf-8', 'replace')[:160].replace('\n', ' '))
+          for n in names:
+              if n.endswith('sounds.json'):
+                  t = json.loads(z.read(n).decode('utf-8'))
+                  print('== sounds', n, len(t))
+                  for k, v in sorted(t.items()):
+                      print('SOUND', n.split('/')[1] + ':' + k, json.dumps(v.get('sounds', []))[:140])
+          cls = [n for n in names if n.endswith('.class') and re.search(r'(?i)parry|guard|counter|block', n.split('/')[-1])]
+          print('== parry/guard classes', len(cls))
+          for c in sorted(cls):
+              print('CLASS', c)
+          PY
+            for c in $(unzip -l libs/nightfall.jar | awk '{print $4}' | grep -E '\.class$' | grep -i -E 'parry' | sed 's/\.class$//;s#/#.#g' | head -20); do
+              echo "== javap $c"
+              javap -p -c -cp libs/nightfall.jar "$c" 2>/dev/null | grep -E 'ldc|getstatic .*(Particle|Sound|EFN)|Method .*(addParticle|sendParticles|playSound|spawnParticle)' | sort -u | head -60
+            done
+            for c in com.hm.efn.gameasset.EFNSkills com.hm.efn.gameasset.EFNSounds com.hm.efn.gameasset.EFNParticles com.hm.efn.registry.EFNParticles com.hm.efn.registry.EFNSounds; do
+              echo "== fields $c"; javap -p -cp libs/nightfall.jar "$c" 2>/dev/null | grep -E 'static' | head -120
+            done
+            echo "== classes under gameasset/registry/particle"
+            unzip -l libs/nightfall.jar | awk '{print $4}' | grep -E '\.class$' | grep -E '/(gameasset|registry|particle|client/particle)/' | head -200
+          } > out/nf_inventory.txt 2>&1 || true
+          wc -l out/nf_inventory.txt
       - name: Nightfall's names of the weapons the alias weapons copy
         run: |
           python3 -I - libs/nightfall.jar <<'PY' 2>&1 | tee -a out/report.txt
@@ -240,7 +277,7 @@ jobs:
             for f in $(grep -rl --include=*.class 'ttv/migami/jeg/entity/ai/GunAttackGoal' "$RUNNER_TEMP/jegc"); do c=$(echo "${f#$RUNNER_TEMP/jegc/}" | sed 's/\.class$//;s#/#.#g'); javap -c -p -cp "$JJ" "$c" | grep -B14 'GunAttackGoal."<init>"' | grep -E 'ldc|dconst|fconst|bipush|getstatic|init|Method' | sed "s#^#$c: #" | head -n 40; done
           } > out/jeg_ai.txt 2>&1 || true
           # (r64) every animation the Epic Fight mob patches name, against what the pack's 1.21.1 jars hold
-          python3 -I tools/ef_anim_check.py out/ef_anim_check.txt "$RUNNER_TEMP"/pack053/*.jar out/oror_supreme_bosses-0.17.39-059-preview.jar 2>&1 | tail -n 40 || true
+          python3 -I tools/ef_anim_check.py out/ef_anim_check.txt "$RUNNER_TEMP"/pack053/*.jar libs/nightfall.jar "$RUNNER_TEMP/indestructible.jar" out/oror_supreme_bosses-0.17.39-059-preview.jar 2>&1 | tail -n 40 || true
           # Alex's Caves' per-entity magnetism and seed holder (a tenth of the battle's server thread by the profile)
           AC=$(ls "$RUNNER_TEMP"/pack053/*.jar | grep -i alexscaves | head -n 1)
           { echo "== $AC"; javap -p -cp "$AC" com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil | grep -E 'static'
