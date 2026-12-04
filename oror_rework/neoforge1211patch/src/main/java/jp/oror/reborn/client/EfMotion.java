@@ -673,7 +673,9 @@ public final class EfMotion {
                         big ? "epicfight:biped/skill/guard_longsword_hit" : "epicfight:biped/skill/guard_sword_hit", "epicfight:biped/skill/guard_sword_hit");
                     case "BROKEN" -> want = first("efn:biped/yamato/biped_hitdown_0", "epicfightx:biped/skill/guard_break1", "epicfight:biped/skill/guard_break",
                         "epicfight:biped/combat/hit_long");
-                    case "PARRIED" -> want = first("efn:biped/yamato/biped_hitback_1", "epicfight:biped/combat/hit_long", "epicfight:biped/combat/hit_short");
+                    // (the guard look) Nightfall's hitback is a launch, heels over head: a parried blow staggers on the ground
+                    case "PARRIED" -> want = first((show.start() & 1) == 0 ? "efn:biped/yamato/biped_hit_ground_l0" : "efn:biped/yamato/biped_hit_ground_r0",
+                        "epicfight:biped/combat/hit_long", "epicfight:biped/combat/hit_short");
                     // (r65) OROR's dodge: Epic Fight Nightfall's step to that side
                     case "DODGE_L" -> want = show.seq() == 1 ? first("efn:biped/dodge_mob/dodge_b", "efn:biped/dodge/dodge_b", "epicfight:biped/skill/roll_backward")
                         : first("efn:biped/dodge_mob/step_l", "efn:biped/dodge/step_l", "epicfight:biped/skill/step_left");

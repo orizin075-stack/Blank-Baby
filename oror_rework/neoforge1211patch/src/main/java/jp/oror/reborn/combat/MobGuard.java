@@ -429,26 +429,19 @@ public final class MobGuard {
         // parry flash, its sparks and its parry ring, its guard's sparks, its sparks thrown wide on a broken guard; the
         // vanilla ones below stay under them (and alone without Nightfall)
         boolean nf = switch (kind) {
+            // (r93, the guard look) Nightfall's flash and its block and wide sparks take their size and way from the
+            // speed they are given, as Nightfall gives it: thrown about like vanilla's they whitened the screen and stood
+            // as great pale shapes over the field. Only its parry flash and its small sparks, still, and its parry sound
             case "parry" -> {
                 boolean any = nfParticle(sl, "efn_parry_flash_main_render", contact, 1, 0, 0);
-                any |= nfParticle(sl, "flash", contact, 1, 0, 0);
-                any |= nfParticle(sl, "spark_expansive", contact, 6, 0.1, 0.2);
-                any |= nfParticle(sl, "weapon_edge_spark", contact, 4, 0.15, 0.1);
+                any |= nfParticle(sl, "spark_normal", contact, 4, 0.12, 0);
                 if (sound) {
                     any |= nfSound(sl, m, "parry", 0.9F, 1.0F);
                 }
                 yield any;
             }
-            case "block" -> {
-                boolean any = nfParticle(sl, "spark_normal", contact, 5, 0.15, 0.12);
-                any |= nfParticle(sl, "block", contact, 1, 0, 0);
-                yield any;
-            }
-            case "break" -> {
-                boolean any = nfParticle(sl, "spark_expansive_zandatsu", contact, 8, 0.25, 0.25);
-                any |= nfParticle(sl, "spark_contractive", contact, 4, 0.2, 0.15);
-                yield any;
-            }
+            case "block" -> nfParticle(sl, "spark_normal", contact, 3, 0.12, 0);
+            case "break" -> nfParticle(sl, "spark_normal", contact, 6, 0.25, 0);
             default -> false;
         };
         if (nf) {
