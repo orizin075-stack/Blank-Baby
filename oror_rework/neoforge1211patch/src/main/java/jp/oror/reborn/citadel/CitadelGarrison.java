@@ -54,7 +54,7 @@ public final class CitadelGarrison {
      * fourth 058 run the capital's royals were spawned and none were there a moment later) */
     private static int refused;
     /** (059) people's chunks waited for (announced before they were whole) and given up on (gone for a minute) */
-    private static int waited, dropped, limbo, retried;
+    private static int waited, dropped, limbo, retried, notReady;
     /** (059) the first people spawned and every one of the throne's, held to see where they are later (CI) */
     private static final java.util.List<Object[]> TRACE = new java.util.ArrayList<>();
     private static final Map<String, Integer> LEFT = new TreeMap<>();
@@ -122,7 +122,23 @@ public final class CitadelGarrison {
             // (059) a chunk's load is announced before the chunk is whole: its people wait their turn again (a chunk
             // that went away comes back with its own load)
             int cx = (int) q[1], cz = (int) q[2];
-            if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+            boolean whole = level.getChunkSource().getChunkNow(cx, cz) != null;
+            // (r91) and its entities must be in the world's lists (loaded from the save, the chunk seen by the world's
+            // entity manager): the full CI runs' capital had every chunk whole and held for the test while the manager
+            // still had them hidden, its entities not loaded; the people put there were never in the world's lists,
+            // were taken out and put back twenty times over, and the king was never on his throne. They wait for it
+            // as long as the chunk is there (the minute's wait is for a chunk gone, which comes back with its own load)
+            if (whole && !level.areEntitiesLoaded(ChunkPos.asLong(cx, cz))) {
+                q[6] = -1L;
+                notReady++;
+                requeue(q);
+                if (++waits >= 8) {
+                    return;
+                }
+                n--;
+                continue;
+            }
+            if (!whole) {
                 if (q[6] < 0) {
                     q[6] = now;
                 }
@@ -325,7 +341,7 @@ public final class CitadelGarrison {
     }
 
     public static String waits() {
-        return "{\"waited\":" + waited + ",\"dropped\":" + dropped + ",\"untracked\":" + limbo + ",\"retried\":" + retried + "}";
+        return "{\"waited\":" + waited + ",\"dropped\":" + dropped + ",\"untracked\":" + limbo + ",\"retried\":" + retried + ",\"entitiesNotLoaded\":" + notReady + "}";
     }
 
     public static String left() {
