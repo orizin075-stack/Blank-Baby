@@ -24,8 +24,9 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class ChaseNudge {
     private static final Map<Mob, int[]> STILL = new WeakHashMap<>();
-    /** For the checks: mobs sent after their foe again. */
-    public static int nudged;
+    private static final Map<Mob, Long> CLOSING = new WeakHashMap<>();
+    /** For the checks: mobs sent after their foe again, and those walked in to it (r92). */
+    public static int nudged, closings;
 
     private ChaseNudge() {
     }
@@ -56,7 +57,38 @@ public final class ChaseNudge {
             if (m.getNavigation().moveTo(t, 1.0)) {
                 nudged++;
             }
+            // (r92) Epic Fight's chase (TargetChasingGoal) stops the path every tick once the foe is inside its own
+            // radius and leaves the blow to its combat behaviour, which strikes from nearer: between the two the mob
+            // stood (a vindicator 116 of 300 ticks at 4.2 blocks, a wither skeleton at 3.6) and the path just given was
+            // taken away the next tick. Near (eight blocks, in sight) it is walked in by its move control instead, which
+            // the chase does not stop, for at most a second, until it is within reach
+            if (d < 8.0) {
+                CLOSING.put(m, m.level().getGameTime() + 20);
+                closings++;
+            }
         }
+    }
+
+    /** (r92) A mob being walked in to its foe's reach: steered each tick before its AI runs. */
+    @SubscribeEvent
+    public static void closeIn(EntityTickEvent.Pre e) {
+        if (!(e.getEntity() instanceof PathfinderMob m) || m.level().isClientSide) {
+            return;
+        }
+        Long until = CLOSING.get(m);
+        if (until == null) {
+            return;
+        }
+        LivingEntity t = m.getTarget();
+        if (until < m.level().getGameTime() || t == null || !t.isAlive() || m.isNoAi() || m.isPassenger() || !meleeChasing(m)
+            || m.distanceTo(t) <= 1.2 + m.getBbWidth() || Busy.busy(m) || MobStamina.winded(m) || MobGuard.raised(m) || MobDown.isDown(m)
+            || jp.oror.reborn.EpicFightBridge.busy(m) || jp.oror.reborn.MobMind.data(m).getLong("RetreatUntil") > m.level().getGameTime()
+            || !m.getSensing().hasLineOfSight(t)) {
+            CLOSING.remove(m);
+            return;
+        }
+        m.getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), 1.0);
+        m.getLookControl().setLookAt(t, 30F, 30F);
     }
 
     private static boolean meleeChasing(Mob m) {
