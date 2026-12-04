@@ -251,6 +251,7 @@ public final class CitadelEvents {
                     }
                 }
             }
+            b.append(" light=").append(lightState(level));
             b.append(" chunkTasks=").append(level.getChunkSource().getPendingTasksCount())
                 .append(" serverTasks=").append(level.getServer().getPendingTasksCount());
         } catch (Throwable error) {
@@ -315,6 +316,35 @@ public final class CitadelEvents {
         CANARY[lane] = c;
         CitadelChunkLoading.force(level, c.x, c.z, true);
         return last;
+    }
+
+    /** (r91, CI) The light engine's queue: its tasks waiting, whether a batch is scheduled (a batch that threw leaves it
+     * scheduled for ever, and no chunk is lit again), whether it has light work. */
+    static String lightState(ServerLevel level) {
+        StringBuilder b = new StringBuilder();
+        try {
+            Object le = level.getChunkSource().getLightEngine();
+            for (Class<?> k = le.getClass(); k != null; k = k.getSuperclass()) {
+                for (java.lang.reflect.Field f : k.getDeclaredFields()) {
+                    if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                        continue;
+                    }
+                    String n = f.getName();
+                    if (n.equals("scheduled") || n.equals("lightTasks") || n.equals("taskPerBatch")) {
+                        f.setAccessible(true);
+                        Object v = f.get(le);
+                        if (v instanceof java.util.Collection<?> c) {
+                            v = c.size();
+                        }
+                        b.append(n).append(':').append(v).append(',');
+                    }
+                }
+            }
+            b.append("work:").append(le.getClass().getMethod("hasLightWork").invoke(le));
+        } catch (Throwable error) {
+            b.append("?").append(error.getClass().getSimpleName());
+        }
+        return b.toString();
     }
 
     /** (r91, CI) The chunks within two of p whose holder is missing or whose full chunk is not done, with their state. */
