@@ -1,203 +1,81 @@
-360 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-460 screenshot popup_VersionCheckWarningScreen
-460 press gui.proceed
-461 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-562 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-622 press selectWorld.create
-623 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-723 screenshot popup_ConfirmScreen
-723 press gui.yes
-724 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-750 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-750 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-750 chat: [JEG] Commands
-750 chat: ------------------------------
-750 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-750 chat: ------------------------------
-750 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-750 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-750 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-750 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-750 chat: OrorTester has made the advancement [Suit Up]
-751 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-751 chat: OrorTester has made the advancement [Ice and Fire]
-761 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-782 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-882 screenshot popup_
-883 screen none in LOADING
-886 chat: Your game mode has been updated to Creative Mode
-913 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-927 stage at -192 96 -176
-927 chat: Battle dimension backup completed.
-1083 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-1123 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1123 waza scenes planned to tick 6800
-1123 gods only: planned to tick 6810
-1184 waza ain_sof_aur_24 started on Ain Sof Aur
-1246 screenshot g_00_ain_sof_aur_24_w
-1260 screenshot g_00_ain_sof_aur_24_s
-1269 screenshot g_00_ain_sof_aur_24_a
-1342 waza angra_mainyu_24 started on Angra Mainyu
-1401 screenshot g_01_angra_mainyu_24_w
-1415 screenshot g_01_angra_mainyu_24_s
-1425 screenshot g_01_angra_mainyu_24_a
-1472 bar: 運命流転 アルカナ　◆ Fate Rewritten ◆ (Awakened)
-1497 waza arcana_24 started on Lv.5 Arcana
-1557 screenshot g_02_arcana_24_w
-1566 screenshot g_02_arcana_24_s
-1578 screenshot g_02_arcana_24_a
-1650 waza bahamut_24 started on Bahamut
-1716 screenshot g_03_bahamut_24_w
-1732 screenshot g_03_bahamut_24_s
-1743 screenshot g_03_bahamut_24_a
-1815 waza berit_24 started on Lv.5 Berit
-1882 screenshot g_04_berit_24_w
-1892 screenshot g_04_berit_24_s
-1907 screenshot g_04_berit_24_a
-1960 bar: 凄惨たる暴虐　◆ Absolute Violence ◆ (Awakened)
-1979 waza brutality_24 started on Lv.5 Brutality
-2043 screenshot g_05_brutality_24_w
-2059 screenshot g_05_brutality_24_s
-2070 screenshot g_05_brutality_24_a
-2142 waza chaos_24 started on Chaos
-2209 screenshot g_06_chaos_24_w
-2223 screenshot g_06_chaos_24_s
-2232 screenshot g_06_chaos_24_a
-2304 waza cursed_love_24 started on Cursed Love
-2372 screenshot g_07_cursed_love_24_w
-2386 screenshot g_07_cursed_love_24_s
-2395 screenshot g_07_cursed_love_24_a
-2467 waza demiurgos_24 started on Demiurgos
-2527 screenshot g_08_demiurgos_24_w
-2540 screenshot g_08_demiurgos_24_s
-2549 screenshot g_08_demiurgos_24_a
-2622 waza elseria_24 started on Elseria
-2682 screenshot g_09_elseria_24_w
-2697 screenshot g_09_elseria_24_s
-2707 screenshot g_09_elseria_24_a
-2779 waza enkou_24 started on Enkou
-2847 screenshot g_10_enkou_24_w
-2860 screenshot g_10_enkou_24_s
-2869 screenshot g_10_enkou_24_a
-2941 waza eomaia_24 started on Eomaia
-3008 screenshot g_11_eomaia_24_w
-3023 screenshot g_11_eomaia_24_s
-3033 screenshot g_11_eomaia_24_a
-3105 waza fallen_savior_24 started on Lv.5 Fallen Savior
-3167 screenshot g_12_fallen_savior_24_w
-3181 screenshot g_12_fallen_savior_24_s
-3191 screenshot g_12_fallen_savior_24_a
-3263 waza ferdinand_24 started on Ferdinand
-3331 screenshot g_13_ferdinand_24_w
-3345 screenshot g_13_ferdinand_24_s
-3355 screenshot g_13_ferdinand_24_a
-3427 waza forbidden_arcana_24 started on Forbidden Arcana
-3489 screenshot g_14_forbidden_arcana_24_w
-3503 screenshot g_14_forbidden_arcana_24_s
-3513 screenshot g_14_forbidden_arcana_24_a
-3585 waza gokuka_24 started on Gokuka
-3650 screenshot g_15_gokuka_24_w
-3665 screenshot g_15_gokuka_24_s
-3675 screenshot g_15_gokuka_24_a
-3747 waza hakyoku_24 started on Hakyoku
-3812 screenshot g_16_hakyoku_24_w
-3821 screenshot g_16_hakyoku_24_s
-3835 screenshot g_16_hakyoku_24_a
-3907 waza hephaistos_24 started on Hephaistos
-3967 screenshot g_17_hephaistos_24_w
-3976 screenshot g_17_hephaistos_24_s
-3990 screenshot g_17_hephaistos_24_a
-4062 waza huang_linghua_24 started on Huang Linghua
-4123 screenshot g_18_huang_linghua_24_w
-4139 screenshot g_18_huang_linghua_24_s
-4150 screenshot g_18_huang_linghua_24_a
-4222 waza innocence_24 started on Innocence
-4286 screenshot g_19_innocence_24_w
-4301 screenshot g_19_innocence_24_s
-4311 screenshot g_19_innocence_24_a
-4383 waza kokuhaku_24 started on Kokuhaku
-4450 screenshot g_20_kokuhaku_24_w
-4453 screenshot g_20_kokuhaku_24_s
-4476 screenshot g_20_kokuhaku_24_a
-4529 bar: 嶺脈地龍 クールマ　◆ Heart of the Continent ◆ (Awakened)
-4548 waza kurma_24 started on Lv.5 Kurma
-4615 screenshot g_21_kurma_24_w
-4628 screenshot g_21_kurma_24_s
-4637 screenshot g_21_kurma_24_a
-4709 waza lucifara_24 started on Lv.5 Lucifara
-4771 screenshot g_22_lucifara_24_w
-4781 screenshot g_22_lucifara_24_s
-4795 screenshot g_22_lucifara_24_a
-4867 waza magna_mater_24 started on Lv.5 Magna Mater
-4932 screenshot g_23_magna_mater_24_w
-4946 screenshot g_23_magna_mater_24_s
-4956 screenshot g_23_magna_mater_24_a
-5028 waza mary_sue_24 started on Lv.5 Mary Sue
-5091 screenshot g_24_mary_sue_24_w
-5106 screenshot g_24_mary_sue_24_s
-5117 screenshot g_24_mary_sue_24_a
-5189 waza mels_24 started on Lv.5 Mels
-5252 screenshot g_25_mels_24_w
-5267 screenshot g_25_mels_24_s
-5278 screenshot g_25_mels_24_a
-5350 waza merlinus_24 started on Lv.5 Merlinus
-5410 screenshot g_26_merlinus_24_w
-5424 screenshot g_26_merlinus_24_s
-5434 screenshot g_26_merlinus_24_a
-5506 waza miyohime_24 started on Miyohime
-5570 screenshot g_27_miyohime_24_w
-5585 screenshot g_27_miyohime_24_s
-5595 screenshot g_27_miyohime_24_a
-5667 waza nortia_24 started on Nortia
-5728 screenshot g_28_nortia_24_w
-5741 screenshot g_28_nortia_24_s
-5749 screenshot g_28_nortia_24_a
-5821 waza nun_24 started on Nun
-5882 screenshot g_29_nun_24_w
-5897 screenshot g_29_nun_24_s
-5907 screenshot g_29_nun_24_a
-5979 waza ouroboros_24 started on Ouroboros
-6042 screenshot g_30_ouroboros_24_w
-6057 screenshot g_30_ouroboros_24_s
-6067 screenshot g_30_ouroboros_24_a
-6139 waza relentless_research_24 started on Relentless Research
-6203 screenshot g_31_relentless_research_24_w
-6212 screenshot g_31_relentless_research_24_s
-6224 screenshot g_31_relentless_research_24_a
-6296 waza riha_24 started on Riha
-6357 screenshot g_32_riha_24_w
-6371 screenshot g_32_riha_24_s
-6380 screenshot g_32_riha_24_a
-6452 waza savior_24 started on Savior
-6512 screenshot g_33_savior_24_w
-6522 screenshot g_33_savior_24_s
-6539 screenshot g_33_savior_24_a
-6611 waza shinra_24 started on Shinra
-6677 screenshot g_34_shinra_24_w
-6687 screenshot g_34_shinra_24_s
-6701 screenshot g_34_shinra_24_a
-6773 waza sweet_pact_24 started on Sweet Pact
-6836 screenshot g_35_sweet_pact_24_w
-6845 screenshot g_35_sweet_pact_24_s
-6857 screenshot g_35_sweet_pact_24_a
-6929 waza taika_24 started on Taika
-6993 screenshot g_36_taika_24_w
-7006 screenshot g_36_taika_24_s
-7014 screenshot g_36_taika_24_a
-7086 waza teia_24 started on Lv.5 Teia
-7152 screenshot g_37_teia_24_w
-7162 screenshot g_37_teia_24_s
-7177 screenshot g_37_teia_24_a
-7249 waza tenki_24 started on Lv.5 Tenki
-7309 screenshot g_38_tenki_24_w
-7323 screenshot g_38_tenki_24_s
-7332 screenshot g_38_tenki_24_a
-7404 waza valeria_24 started on Lv.5 Valeria
-7466 screenshot g_39_valeria_24_w
-7476 screenshot g_39_valeria_24_s
-7493 screenshot g_39_valeria_24_a
-7565 waza yggdrasil_24 started on Lv.5 Yggdrasil
-7630 screenshot g_40_yggdrasil_24_w
-7643 screenshot g_40_yggdrasil_24_s
-7651 screenshot g_40_yggdrasil_24_a
-7693 finished: complete (gods only)
+435 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+535 screenshot popup_VersionCheckWarningScreen
+535 press gui.proceed
+536 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+637 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+697 press selectWorld.create
+698 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+798 screenshot popup_ConfirmScreen
+798 press gui.yes
+799 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+832 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+832 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+832 chat: [JEG] Commands
+832 chat: ------------------------------
+832 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+832 chat: ------------------------------
+832 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+832 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+832 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+832 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+832 chat: OrorTester has made the advancement [Suit Up]
+833 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+833 chat: OrorTester has made the advancement [Ice and Fire]
+833 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+876 chat: Battle dimension backup completed.
+1040 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1140 screenshot popup_
+1141 screen none in LOADING
+1145 chat: Your game mode has been updated to Creative Mode
+1171 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1184 stage at -192 128 320
+1341 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1382 guard scene: 10 mobs
+1439 screenshot g01_none_a
+1467 screenshot g01_none_b
+1487 guard guard: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1499 screenshot g02_guard_a
+1527 screenshot g02_guard_b
+1547 guard parry: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1549 screenshot g03_parry_fx_a
+1559 screenshot g03_parry_a
+1577 screenshot g03_parry_fx_b
+1587 screenshot g03_parry_b
+1608 guard block: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1609 screenshot g04_block_fx_a
+1619 screenshot g04_block_a
+1637 screenshot g04_block_fx_b
+1647 screenshot g04_block_b
+1669 guard break: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] ef vindicator=none [AdvancedCustomHumanoidMobPatch] ef pillager=none [AdvancedCustomHumanoidMobPatch] ef villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1669 screenshot g05_break_fx_a
+1679 screenshot g05_break_a
+1697 screenshot g05_break_fx_b
+1707 screenshot g05_break_b
+1728 guard parried: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1739 screenshot g06_parried_a
+1767 screenshot g06_parried_b
+1771 guard scene: 10 OROR mobs
+1799 screenshot o01_none_a
+1827 screenshot o01_none_b
+1848 guard guard: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1859 screenshot o02_guard_a
+1887 screenshot o02_guard_b
+1907 guard parry: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1909 screenshot o03_parry_fx_a
+1919 screenshot o03_parry_a
+1937 screenshot o03_parry_fx_b
+1947 screenshot o03_parry_b
+1967 guard block: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1969 screenshot o04_block_fx_a
+1979 screenshot o04_block_a
+1997 screenshot o04_block_fx_b
+2007 screenshot o04_block_b
+2027 guard break: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+2029 screenshot o05_break_fx_a
+2039 screenshot o05_break_a
+2057 screenshot o05_break_fx_b
+2067 screenshot o05_break_b
+2087 guard parried: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+2099 screenshot o06_parried_a
+2127 screenshot o06_parried_b
+2141 finished: complete (guard only)
