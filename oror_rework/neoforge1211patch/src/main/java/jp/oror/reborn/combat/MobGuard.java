@@ -425,6 +425,35 @@ public final class MobGuard {
      * </ul>
      */
     static void effects(ServerLevel sl, LivingEntity m, String kind, Vec3 contact, boolean sound) {
+        // (r93, the user: "パリイもエフェクトまでもってきて") Nightfall's own parry and guard effects where it is installed: its
+        // parry flash, its sparks and its parry ring, its guard's sparks, its sparks thrown wide on a broken guard; the
+        // vanilla ones below stay under them (and alone without Nightfall)
+        boolean nf = switch (kind) {
+            case "parry" -> {
+                boolean any = nfParticle(sl, "efn_parry_flash_main_render", contact, 1, 0, 0);
+                any |= nfParticle(sl, "flash", contact, 1, 0, 0);
+                any |= nfParticle(sl, "spark_expansive", contact, 6, 0.1, 0.2);
+                any |= nfParticle(sl, "weapon_edge_spark", contact, 4, 0.15, 0.1);
+                if (sound) {
+                    any |= nfSound(sl, m, "parry", 0.9F, 1.0F);
+                }
+                yield any;
+            }
+            case "block" -> {
+                boolean any = nfParticle(sl, "spark_normal", contact, 5, 0.15, 0.12);
+                any |= nfParticle(sl, "block", contact, 1, 0, 0);
+                yield any;
+            }
+            case "break" -> {
+                boolean any = nfParticle(sl, "spark_expansive_zandatsu", contact, 8, 0.25, 0.25);
+                any |= nfParticle(sl, "spark_contractive", contact, 4, 0.2, 0.15);
+                yield any;
+            }
+            default -> false;
+        };
+        if (nf) {
+            NF_EFFECTS.incrementAndGet();
+        }
         switch (kind) {
             case "parry" -> {
                 if (sound) {
@@ -454,6 +483,36 @@ public final class MobGuard {
             default -> {
             }
         }
+    }
+
+    /** (r93, CI) Guard moments shown with Nightfall's effects. */
+    public static final java.util.concurrent.atomic.AtomicInteger NF_EFFECTS = new java.util.concurrent.atomic.AtomicInteger();
+    private static final java.util.Map<String, java.util.Optional<net.minecraft.core.particles.SimpleParticleType>> NF_PARTICLES =
+        new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** One of Nightfall's particles (efn:name) at p, if Nightfall has it as a plain particle; whether it was sent. */
+    static boolean nfParticle(ServerLevel sl, String name, Vec3 p, int count, double spread, double speed) {
+        java.util.Optional<net.minecraft.core.particles.SimpleParticleType> t = NF_PARTICLES.computeIfAbsent(name, n -> {
+            net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("efn", n);
+            return net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getOptional(id)
+                .filter(x -> x instanceof net.minecraft.core.particles.SimpleParticleType).map(x -> (net.minecraft.core.particles.SimpleParticleType) x);
+        });
+        if (t.isEmpty()) {
+            return false;
+        }
+        sl.sendParticles(t.get(), p.x, p.y, p.z, count, spread, spread, spread, speed);
+        return true;
+    }
+
+    /** Nightfall's sound efn:name at m, if it has it; whether it was played. */
+    static boolean nfSound(ServerLevel sl, LivingEntity m, String name, float volume, float pitch) {
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("efn", name);
+        java.util.Optional<net.minecraft.sounds.SoundEvent> s = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getOptional(id);
+        if (s.isEmpty()) {
+            return false;
+        }
+        sl.playSound(null, m.blockPosition(), s.get(), SoundSource.HOSTILE, volume, pitch);
+        return true;
     }
 
     /** Where a blow met a mob's guard: between its eyes and its foe's chest, or a little before its face. */

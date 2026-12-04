@@ -473,7 +473,10 @@ public final class EfMotion {
         if (id.contains("longsword") || id.contains("long_sword")) {
             return "longsword";
         }
-        if (id.contains("dagger") || id.contains("knife")) {
+        if (id.contains("scythe") || id.contains("sickle")) {
+            return "scythe";
+        }
+        if (id.contains("dagger") || id.contains("knife") || id.contains("shortsword") || id.contains("short_sword")) {
             return "dagger";
         }
         if (id.contains("spear") || id.contains("halberd") || id.contains("glaive") || s.getItem() instanceof TridentItem) {
@@ -494,15 +497,26 @@ public final class EfMotion {
      * Epic Fight's own (FALLBACK; the audit: "剣のコンボ6種類がすべてNightfall依存", "大剣・槍・短剣などの代替モーションが不十分").
      */
     private static final Map<String, String[]> COMBOS = Map.of(
+        // (r93, the user: "ナイトフォールのモーション持ってきて全部適用") every weapon's plain combo Nightfall's own: the sword's,
+        // the broadblade's for the axe, Sekiro's Kusabimaru for the longsword, the tachi's, the great sword's, the Meen
+        // spear's, the shortsword's for the dagger, the claw's for bare hands, the scythe's
         "sword", new String[]{"efn:biped/nf_sword/nf_sword_auto1", "efn:biped/nf_sword/nf_sword_auto2", "efn:biped/nf_sword/nf_sword_auto3",
             "efn:biped/nf_sword/nf_sword_auto4"},
-        "axe", new String[]{"epicfight:biped/combat/axe_auto1", "epicfight:biped/combat/axe_auto2"},
-        "longsword", new String[]{"epicfight:biped/combat/longsword_auto1", "epicfight:biped/combat/longsword_auto2", "epicfight:biped/combat/longsword_auto3"},
-        "tachi", new String[]{"epicfight:biped/combat/tachi_auto1", "epicfight:biped/combat/tachi_auto2", "epicfight:biped/combat/tachi_auto3"},
-        "greatsword", new String[]{"epicfightx:biped/combat/greatsword_auto1", "epicfightx:biped/combat/greatsword_auto2"},
-        "spear", new String[]{"epicfightx:biped/combat/spear_twohand_auto1", "epicfightx:biped/combat/spear_twohand_auto2"},
-        "dagger", new String[]{"epicfightx:biped/combat/dagger_auto1", "epicfightx:biped/combat/dagger_auto2", "epicfightx:biped/combat/dagger_auto3"},
-        "fist", new String[]{"epicfightx:biped/combat/fist_auto1", "epicfightx:biped/combat/fist_auto2", "epicfight:biped/combat/fist_auto1"});
+        "axe", new String[]{"efn:biped/broadblade/broadblade_auto1", "efn:biped/broadblade/broadblade_auto2", "efn:biped/broadblade/broadblade_auto3",
+            "efn:biped/broadblade/broadblade_auto4"},
+        "longsword", new String[]{"efn:biped/sekiro/kusabimaru/kusabimaru_auto1", "efn:biped/sekiro/kusabimaru/kusabimaru_auto2",
+            "efn:biped/sekiro/kusabimaru/kusabimaru_auto3", "efn:biped/sekiro/kusabimaru/kusabimaru_auto4", "efn:biped/sekiro/kusabimaru/kusabimaru_auto5"},
+        "tachi", new String[]{"efn:biped/nf_tachi/nf_tachi_auto1", "efn:biped/nf_tachi/nf_tachi_auto2", "efn:biped/nf_tachi/nf_tachi_auto3",
+            "efn:biped/nf_tachi/nf_tachi_auto4", "efn:biped/nf_tachi/nf_tachi_auto5"},
+        "greatsword", new String[]{"efn:biped/ng_greatsword/ng_great_auto1", "efn:biped/ng_greatsword/ng_great_auto2", "efn:biped/ng_greatsword/ng_great_auto3"},
+        "spear", new String[]{"efn:biped/nf_meen/nf_meen_auto1", "efn:biped/nf_meen/nf_meen_auto2", "efn:biped/nf_meen/nf_meen_auto3",
+            "efn:biped/nf_meen/nf_meen_auto4"},
+        "dagger", new String[]{"efn:biped/nf_shortsword/nf_shortsword_auto1", "efn:biped/nf_shortsword/nf_shortsword_auto2",
+            "efn:biped/nf_shortsword/nf_shortsword_auto3", "efn:biped/nf_shortsword/nf_shortsword_auto4", "efn:biped/nf_shortsword/nf_shortsword_auto5",
+            "efn:biped/nf_shortsword/nf_shortsword_auto6"},
+        "fist", new String[]{"efn:biped/nf_claw/nf_claw_auto1", "efn:biped/nf_claw/nf_claw_auto2", "efn:biped/nf_claw/nf_claw_auto3"},
+        "scythe", new String[]{"efn:biped/scythe/combat/scythe_auto1", "efn:biped/scythe/combat/scythe_auto2", "efn:biped/scythe/combat/scythe_auto3",
+            "efn:biped/scythe/combat/scythe_auto4", "efn:biped/scythe/combat/scythe_auto5"});
 
     /** (r80) Epic Fight's own autos, where a combo's own are not installed (Nightfall's, Epic Fight's extras). */
     private static final Map<String, String[]> FALLBACK = Map.of(
@@ -516,7 +530,8 @@ public final class EfMotion {
             "epicfight:biped/combat/longsword_auto1"},
         "dagger", new String[]{"epicfight:biped/combat/dagger_auto1", "epicfight:biped/combat/dagger_auto2", "epicfight:biped/combat/dagger_auto3",
             "epicfight:biped/combat/sword_auto1", "epicfight:biped/combat/sword_auto2"},
-        "fist", new String[]{"epicfight:biped/combat/fist_auto1", "epicfight:biped/combat/fist_auto2", "epicfight:biped/combat/fist_auto3"});
+        "fist", new String[]{"epicfight:biped/combat/fist_auto1", "epicfight:biped/combat/fist_auto2", "epicfight:biped/combat/fist_auto3"},
+        "scythe", new String[]{"epicfight:biped/combat/spear_twohand_auto1", "epicfight:biped/combat/spear_twohand_auto2", "epicfight:biped/combat/longsword_auto1"});
 
     /** The next of a weapon's combo: its own autos where installed, Epic Fight's own otherwise. */
     private static ResourceLocation combo(String kind, int index) {
@@ -636,22 +651,34 @@ public final class EfMotion {
             boolean dodge = show.mechanic().startsWith("DODGE");
             if (into >= 0 && into <= show.length() && (armedEf || dodge || "PARRIED".equals(show.mechanic()) || "BROKEN".equals(show.mechanic()))) {
                 String k = k0;
-                boolean big = "greatsword".equals(k) || "spear".equals(k) || "longsword".equals(k) || "tachi".equals(k);
+                boolean big = "greatsword".equals(k) || "spear".equals(k) || "longsword".equals(k) || "tachi".equals(k) || "axe".equals(k) || "scythe".equals(k);
                 switch (show.mechanic()) {
+                    // (r93) Nightfall's own guard, parry (its Flash Block), guarded blow, broken guard and parried stagger,
+                    // Epic Fight's where Nightfall is not installed
                     case "GUARD" -> {
-                        want = big ? first("epicfight:biped/skill/guard_longsword", "epicfight:biped/skill/guard_sword") : first("epicfight:biped/skill/guard_sword");
+                        want = big ? first("efn:biped/broadblade/broadblade_guard", "efn:biped/nf_sword/nf_sword_guard", "epicfight:biped/skill/guard_longsword",
+                            "epicfight:biped/skill/guard_sword")
+                            : first("efn:biped/nf_sword/nf_sword_guard", "efn:biped/falchion/falchion_guard", "epicfight:biped/skill/guard_sword");
                         hold = true;
                     }
-                    case "PARRY" -> want = pick(new String[]{big ? "epicfight:biped/skill/guard_longsword_hit_active1" : "epicfight:biped/skill/guard_sword_hit_active1",
-                        big ? "epicfight:biped/skill/guard_longsword_hit_active2" : "epicfight:biped/skill/guard_sword_hit_active2"}, (int) (show.start() & 1));
-                    case "BLOCK" -> want = first(big ? "epicfight:biped/skill/guard_longsword_hit" : "epicfight:biped/skill/guard_sword_hit", "epicfight:biped/skill/guard_sword_hit");
-                    case "BROKEN" -> want = first("epicfightx:biped/skill/guard_break1", "epicfight:biped/skill/guard_break", "epicfight:biped/combat/hit_long");
-                    case "PARRIED" -> want = first("epicfight:biped/combat/hit_long", "epicfight:biped/combat/hit_short");
+                    case "PARRY" -> {
+                        want = pick(new String[]{"efn:biped/nf_skill/biped_flashblock1", "efn:biped/nf_skill/biped_flashblock2",
+                            "efn:biped/nf_skill/biped_flashblock3"}, (int) (show.start() % 3));
+                        if (want == null) {
+                            want = pick(new String[]{big ? "epicfight:biped/skill/guard_longsword_hit_active1" : "epicfight:biped/skill/guard_sword_hit_active1",
+                                big ? "epicfight:biped/skill/guard_longsword_hit_active2" : "epicfight:biped/skill/guard_sword_hit_active2"}, (int) (show.start() & 1));
+                        }
+                    }
+                    case "BLOCK" -> want = first(big ? "efn:biped/broadblade/broadblade_guard_hit" : "efn:biped/nf_skill/biped_flashblock1",
+                        big ? "epicfight:biped/skill/guard_longsword_hit" : "epicfight:biped/skill/guard_sword_hit", "epicfight:biped/skill/guard_sword_hit");
+                    case "BROKEN" -> want = first("efn:biped/yamato/biped_hitdown_0", "epicfightx:biped/skill/guard_break1", "epicfight:biped/skill/guard_break",
+                        "epicfight:biped/combat/hit_long");
+                    case "PARRIED" -> want = first("efn:biped/yamato/biped_hitback_1", "epicfight:biped/combat/hit_long", "epicfight:biped/combat/hit_short");
                     // (r65) OROR's dodge: Epic Fight Nightfall's step to that side
-                    case "DODGE_L" -> want = show.seq() == 1 ? first("efn:biped/dodge/dodge_b", "epicfight:biped/skill/roll_backward")
-                        : first("efn:biped/dodge/step_l", "epicfight:biped/skill/step_left");
-                    case "DODGE_R" -> want = show.seq() == 1 ? first("efn:biped/dodge/dodge_b", "epicfight:biped/skill/roll_backward")
-                        : first("efn:biped/dodge/step_r", "epicfight:biped/skill/step_right");
+                    case "DODGE_L" -> want = show.seq() == 1 ? first("efn:biped/dodge_mob/dodge_b", "efn:biped/dodge/dodge_b", "epicfight:biped/skill/roll_backward")
+                        : first("efn:biped/dodge_mob/step_l", "efn:biped/dodge/step_l", "epicfight:biped/skill/step_left");
+                    case "DODGE_R" -> want = show.seq() == 1 ? first("efn:biped/dodge_mob/dodge_b", "efn:biped/dodge/dodge_b", "epicfight:biped/skill/roll_backward")
+                        : first("efn:biped/dodge_mob/step_r", "efn:biped/dodge/step_r", "epicfight:biped/skill/step_right");
                     default -> {
                     }
                 }
@@ -675,7 +702,9 @@ public final class EfMotion {
         }
         seen[0] = swinging ? 1 : 0;
         if (want == null && mob.hurtTime == mob.hurtDuration - 1 && mob.hurtTime > 0) {
-            want = first("epicfight:biped/combat/hit_short");
+            // (r93) Nightfall's stagger to the side the blow came from, Epic Fight's short one otherwise
+            want = (mob.getId() & 1) == 0 ? first("efn:biped/yamato/biped_hit_ground_l0", "epicfight:biped/combat/hit_short")
+                : first("efn:biped/yamato/biped_hit_ground_r0", "epicfight:biped/combat/hit_short");
         }
         Active cur = ACTIVE.get(id);
         if (want != null && (cur == null || !cur.id().equals(want) || !cur.hold())) {
