@@ -193,6 +193,10 @@ public final class KingStoryTest {
     private static void step(Run r, long age) {
         ServerLevel sl = r.level;
         Map<String, Object> out = r.r;
+        if (age % 100 == 0 && !System.getProperty("oror.ci", "").isEmpty()) {
+            // (r91, CI) after the story test the world's entity manager took no new chunk: when, step by step
+            LOG.info("KING-STORY-AGE {} {}", age, jp.oror.reborn.citadel.CitadelEvents.canaryStep(sl, 1));
+        }
         if (age == 40) {
             // peace: no target, the trades, the blessing, the grace as favour grows
             out.put("peaceTarget", r.king.getTarget() == null);

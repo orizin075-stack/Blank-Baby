@@ -294,9 +294,72 @@ public final class CitadelEvents {
         if (level.getGameTime() % 600 != 0) {
             return;
         }
-        LOG.info("CHUNK-HEALTH {\"t\":{},\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\"}", level.getGameTime(),
+        String last = canaryStep(level, 0);
+        LOG.info("CHUNK-HEALTH {\"t\":{},\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\",\"canary\":\"{}\"}", level.getGameTime(),
             level.getForcedChunks().size(), level.getChunkSource().getLoadedChunksCount(),
-            managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())));
+            managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())), last);
+    }
+
+    private static final net.minecraft.world.level.ChunkPos[] CANARY = new net.minecraft.world.level.ChunkPos[2];
+    private static int canaries;
+
+    /** (r91, CI) A canary: a fresh chunk far off forced each call; the last one's promotions told, then it is let go. */
+    public static String canaryStep(ServerLevel level, int lane) {
+        String last = "-";
+        net.minecraft.world.level.ChunkPos c = CANARY[lane];
+        if (c != null) {
+            last = c + " " + managerState(level, c.toLong()) + " near: " + neighbours(level, c);
+            CitadelChunkLoading.force(level, c.x, c.z, false);
+        }
+        c = new net.minecraft.world.level.ChunkPos(12500 + canaries++ * 8, 12500 + lane * 400);
+        CANARY[lane] = c;
+        CitadelChunkLoading.force(level, c.x, c.z, true);
+        return last;
+    }
+
+    /** (r91, CI) The chunks within two of p whose holder is missing or whose full chunk is not done, with their state. */
+    static String neighbours(ServerLevel level, net.minecraft.world.level.ChunkPos p) {
+        StringBuilder b = new StringBuilder();
+        int ok = 0;
+        try {
+            Object map = level.getChunkSource().chunkMap;
+            java.lang.reflect.Method v = map.getClass().getDeclaredMethod("getVisibleChunkIfPresent", long.class);
+            v.setAccessible(true);
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    Object h = v.invoke(map, net.minecraft.world.level.ChunkPos.asLong(p.x + dx, p.z + dz));
+                    if (h == null) {
+                        b.append(dx).append(',').append(dz).append(":none ");
+                        continue;
+                    }
+                    StringBuilder s = new StringBuilder();
+                    for (String fn : new String[]{"getPersistedStatus", "getLatestStatus", "getTicketLevel"}) {
+                        try {
+                            java.lang.reflect.Method m = null;
+                            for (Class<?> k = h.getClass(); k != null && m == null; k = k.getSuperclass()) {
+                                try {
+                                    m = k.getDeclaredMethod(fn);
+                                } catch (NoSuchMethodException ignored) {
+                                }
+                            }
+                            if (m != null) {
+                                m.setAccessible(true);
+                                s.append(m.invoke(h)).append('/');
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (level.getChunkSource().getChunkNow(p.x + dx, p.z + dz) != null) {
+                        ok++;
+                    } else {
+                        b.append(dx).append(',').append(dz).append(':').append(s).append(' ');
+                    }
+                }
+            }
+        } catch (Throwable error) {
+            b.append("? ").append(error);
+        }
+        return "whole " + ok + "/25 " + b.toString().trim();
     }
 
     @SubscribeEvent
@@ -371,7 +434,7 @@ public final class CitadelEvents {
                 LOG.info("CITADEL-READY {\"throneChunkEntitiesLoaded\":{},\"throneEntityTicking\":{},\"throneBlockTicking\":{},\"whole\":{},\"manager\":\"{}\"}",
                     level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(th)), level.isPositionEntityTicking(th),
                     level.shouldTickBlocksAt(th), level.getChunkSource().getChunkNow(th.getX() >> 4, th.getZ() >> 4) != null,
-                    managerState(level, net.minecraft.world.level.ChunkPos.asLong(th)));
+                    managerState(level, net.minecraft.world.level.ChunkPos.asLong(th)) + " near: " + neighbours(level, new net.minecraft.world.level.ChunkPos(th)));
                 LOG.info("CITADEL-TRACE {\"box\":\"{}\",\"allTagged\":{},\"boxRoyals\":{},\"traced\":{}}", box0,
                     CitadelGarrison.allTagged(level, box0), level.getEntitiesOfClass(RoyalMob.class, box0, RoyalMob::isAlive).size(),
                     CitadelGarrison.traced(level));
