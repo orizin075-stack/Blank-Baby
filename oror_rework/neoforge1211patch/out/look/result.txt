@@ -1,383 +1,395 @@
-579 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-679 screenshot popup_VersionCheckWarningScreen
-679 press gui.proceed
-680 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-781 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-841 press selectWorld.create
-842 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-942 screenshot popup_ConfirmScreen
-942 press gui.yes
-943 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-976 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-976 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-976 chat: [JEG] Commands
-976 chat: ------------------------------
-976 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-976 chat: ------------------------------
-976 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-976 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-976 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-976 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-976 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-976 chat: OrorTester has made the advancement [Suit Up]
-977 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-977 chat: OrorTester has made the advancement [Ice and Fire]
-988 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1087 chat: Battle dimension backup completed.
-1088 screenshot popup_
-1089 screen none in LOADING
-1097 chat: Your game mode has been updated to Creative Mode
-1119 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1135 stage at -80 158 -112
-1289 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air]
-1329 mob sweep: 51 kinds [ain_sof_aur, angra_mainyu, arcana, bahamut, berit, brutality, chaos, cursed_love, demiurgos, dungeon_minion, elseria, enkou, eomaia, fallen_savior, familiar, ferdinand, forbidden_arcana, gokuka, hakyoku, hephaistos, huang_linghua, imperial_guard, innocence, kingdom_guard, kokuhaku, kurma, lucifara, magna_mater, mary_sue, mels, merlinus, miyohime, nortia, nun, ouroboros, relentless_research, riha, royal_archmage, royal_bodyguard, royal_mage, royal_sage, savior, shinra, sweet_pact, taika, teia, tenki, valeria, villager_general, villager_king, yggdrasil]
-1329 palace only: planned to tick 35900
-1339 throne 384, 107, -956
-1541 chat: Your game mode has been updated to Spectator Mode
-3305 at the capital 384 133 -1438
-3619 frame c01_capital_outer_wall_gate_n after 480 ticks (not all drawn)
-3619 screenshot c01_capital_outer_wall_gate_n
-3627 audit c01_capital_outer_wall_gate_n at 384, 133, -1438 chunks 59 unbuilt 0 integrity {"compared":2008685,"differ":19,"nearPalace":0,"pairs":{"deepslate_bricks->stone_bricks":[9,[31,1,-452],[30,2,-454],[30,2,-453],[30,3,-454]],"deepslate_bricks->mossy_stone_bricks":[6,[30,1,-454],[30,1,-453],[31,1,-453],[30,2,-452]],"deepslate_bricks->cracked_stone_bricks":[3,[31,1,-454],[30,1,-452],[30,5,-454]],"air->brown_mushroom":[1,[-1,68,-559]]},"worstChunks":{"1,-29":18,"-1,-35":1}} mspt 22.1 max 102.7 entities 119 near 18 [oror_supreme_bosses:kingdom_guard=12, minecraft:skeleton=1, minecraft:player=1, superbwarfare:tow=1, superbwarfare:bl_132=1, minecraft:iron_golem=1, oror_supreme_bosses:royal_mage=1]
-3824 at the capital 894 133 -928
-4119 frame c02_capital_outer_wall_gate_e after 480 ticks (not all drawn)
-4119 screenshot c02_capital_outer_wall_gate_e
-4127 audit c02_capital_outer_wall_gate_e at 894, 133, -928 chunks 65 unbuilt 0 integrity {"compared":2217805,"differ":4,"nearPalace":0,"pairs":{"air->brown_mushroom":[4,[458,65,1],[463,65,1],[466,65,-8],[467,65,-1]]},"worstChunks":{"29,-1":2,"28,0":2}} mspt 18.1 max 78.1 entities 163 near 35 [oror_supreme_bosses:kingdom_guard=14, minecraft:sheep=6, minecraft:chicken=5, minecraft:horse=4, minecraft:cow=2, minecraft:player=1, superbwarfare:tow=1, minecraft:iron_golem=1, oror_supreme_bosses:royal_mage=1]
-4259 at the capital 384 133 -418
-4619 frame c03_capital_outer_wall_gate_s after 480 ticks (not all drawn)
-4619 screenshot c03_capital_outer_wall_gate_s
-4626 audit c03_capital_outer_wall_gate_s at 384, 133, -418 chunks 80 unbuilt 0 integrity {"compared":2718880,"differ":197,"nearPalace":0,"pairs":{"grass_block->moss_block":[90,[63,64,530],[63,64,531],[63,64,532],[63,64,533]],"grass_block->clay":[76,[78,64,511],[79,64,511],[75,64,512],[76,64,512]],"air->big_dripleaf_stem":[13,[79,65,520],[77,65,521],[75,65,525],[79,66,520]],"air->big_dripleaf":[9,[78,65,514],[76,65,518],[77,65,524],[75,66,525]],"grass_block->big_dripleaf_stem":[3,[77,64,530],[76,64,538],[78,64,539]],"grass_block->small_dripleaf":[2,[74,64,531],[77,64,538]],"air->small_dripleaf":[2,[74,65,531],[77,65,538]],"grass_block->big_dripleaf":[2,[76,64,537],[76,64,539]]},"worstChunks":{"4,32":87,"3,33":44,"4,33":25,"3,35":24,"4,34":8,"4,31":5,"3,34":4}} mspt 20.3 max 63.3 entities 161 near 35 [oror_supreme_bosses:kingdom_guard=18, minecraft:chicken=4, minecraft:cow=3, superbwarfare:tow=2, minecraft:horse=2, oror_supreme_bosses:royal_mage=2, oror_supreme_bosses:villager_general=1, minecraft:player=1, superbwarfare:mle_1934=1, minecraft:iron_golem=1]
-4801 at the capital -126 133 -928
-5119 frame c04_capital_outer_wall_gate_w after 480 ticks (not all drawn)
-5119 screenshot c04_capital_outer_wall_gate_w
-5126 audit c04_capital_outer_wall_gate_w at -126, 133, -928 chunks 71 unbuilt 0 integrity {"compared":2414458,"differ":62,"nearPalace":0,"pairs":{"grass_block->podzol":[40,[-576,64,-50],[-576,64,-49],[-575,64,-49],[-576,64,-48]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"air->brown_mushroom":[10,[-562,65,-64],[-561,65,-63],[-563,65,-62],[-561,65,-62]],"air->sugar_cane":[2,[-509,65,63],[-509,66,63]]},"worstChunks":{"-36,-3":37,"-29,-4":13,"-36,-4":7,"-35,-4":3,"-32,3":2}} mspt 20.5 max 113.1 entities 186 near 26 [oror_supreme_bosses:kingdom_guard=15, minecraft:cow=5, oror_supreme_bosses:royal_mage=2, minecraft:vindicator=1, minecraft:player=1, superbwarfare:tow=1, minecraft:iron_golem=1]
-5319 at the capital 894 139 -1438
-5619 frame c05_capital_outer_wall_corner_ne after 480 ticks (not all drawn)
-5619 screenshot c05_capital_outer_wall_corner_ne
-5624 audit c05_capital_outer_wall_corner_ne at 894, 139, -1438 chunks 76 unbuilt 0 integrity {"compared":2545974,"differ":12,"nearPalace":0,"pairs":{"grass_block->stone":[6,[543,64,-543],[543,64,-542],[542,64,-541],[540,64,-540]],"grass_block->cave_air":[6,[543,64,-541],[541,64,-540],[542,64,-540],[543,64,-540]]},"worstChunks":{"33,-34":12}} mspt 19.7 max 46.4 entities 204 near 17 [minecraft:chicken=5, minecraft:sheep=5, minecraft:cow=4, minecraft:player=1, oror_supreme_bosses:kingdom_guard=1, artifacts:mimic=1]
-5801 at the capital -126 139 -418
-6119 frame c06_capital_outer_wall_corner_sw after 480 ticks (not all drawn)
-6119 screenshot c06_capital_outer_wall_corner_sw
-6124 audit c06_capital_outer_wall_corner_sw at -126, 139, -418 chunks 49 unbuilt 0 integrity {"compared":1637814,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 19.5 max 65.5 entities 196 near 13 [minecraft:cow=8, iceandfire:ice_dragon=2, minecraft:horse=2, minecraft:player=1]
-6212 at the capital 384 127 -1340
-6619 frame c07_capital_third_wall_gate_n after 480 ticks (not all drawn)
-6619 screenshot c07_capital_third_wall_gate_n
-6625 audit c07_capital_third_wall_gate_n at 384, 127, -1340 chunks 81 unbuilt 0 integrity {"compared":2770597,"differ":30,"nearPalace":0,"pairs":{"deepslate_bricks->stone_bricks":[9,[31,1,-452],[30,2,-454],[30,2,-453],[30,3,-454]],"deepslate_bricks->mossy_stone_bricks":[6,[30,1,-454],[30,1,-453],[31,1,-453],[30,2,-452]],"beetroots->air":[4,[67,65,-385],[68,65,-385],[69,65,-385],[70,65,-385]],"deepslate_bricks->cracked_stone_bricks":[3,[31,1,-454],[30,1,-452],[30,5,-454]],"water->seagrass":[3,[-32,64,-360],[-32,64,-351],[-32,64,-345]],"potatoes->air":[2,[63,65,-407],[63,65,-406]],"stone->gravel":[2,[32,63,-407],[32,63,-406]],"wheat->air":[1,[23,65,-385]]},"worstChunks":{"1,-29":18,"4,-25":4,"2,-26":2,"-2,-22":2,"3,-26":2,"1,-25":1,"-2,-23":1}} mspt 41.7 max 137.6 entities 204 near 44 [oror_supreme_bosses:kingdom_guard=17, minecraft:chicken=6, minecraft:sheep=3, minecraft:falling_block=3, oror_supreme_bosses:imperial_guard=2, superbwarfare:m_1a_2=2, artifacts:mimic=2, superbwarfare:hpj_11=2, minecraft:player=1, superbwarfare:t_90a=1]
-6742 at the capital 796 127 -928
-7119 frame c08_capital_third_wall_gate_e after 480 ticks (not all drawn)
-7119 screenshot c08_capital_third_wall_gate_e
-7133 audit c08_capital_third_wall_gate_e at 796, 127, -928 chunks 81 unbuilt 0 integrity {"compared":2769189,"differ":17,"nearPalace":0,"pairs":{"cobblestone->cracked_stone_bricks":[7,[348,30,-48],[347,30,-47],[348,30,-47],[349,30,-45]],"cobblestone->stone_bricks":[5,[349,30,-48],[347,30,-46],[348,30,-46],[347,30,-45]],"cobblestone->mossy_stone_bricks":[3,[347,30,-48],[349,30,-47],[349,30,-46]],"air->brown_mushroom":[2,[466,65,-8],[467,65,-1]]},"worstChunks":{"21,-3":15,"29,-1":2}} mspt 32.0 max 123.6 entities 247 near 48 [oror_supreme_bosses:kingdom_guard=16, minecraft:cow=6, minecraft:chicken=4, minecraft:falling_block=4, minecraft:horse=4, minecraft:sheep=3, oror_supreme_bosses:imperial_guard=2, superbwarfare:m_1a_2=2, minecraft:player=1, superbwarfare:t_90a=1]
-7236 at the capital 384 127 -516
-7619 frame c09_capital_third_wall_gate_s after 480 ticks (not all drawn)
-7619 screenshot c09_capital_third_wall_gate_s
-7628 audit c09_capital_third_wall_gate_s at 384, 127, -516 chunks 81 unbuilt 0 integrity {"compared":2771175,"differ":146,"nearPalace":0,"pairs":{"grass_block->cave_air":[80,[56,64,352],[57,64,352],[58,64,352],[59,64,352]],"spruce_planks->cave_air":[42,[58,65,352],[59,65,352],[60,65,352],[61,65,352]],"stone_bricks->cave_air":[10,[59,66,352],[58,66,353],[59,66,353],[57,66,354]],"grass_block->stone":[8,[54,64,352],[62,64,352],[53,64,356],[59,64,358]],"air->pointed_dripstone":[4,[-53,22,417],[-17,34,416],[42,33,417],[42,34,417]],"potatoes->air":[1,[-55,65,384]],"torch->cave_air":[1,[63,66,355]]},"worstChunks":{"3,22":136,"4,22":5,"2,26":2,"-4,24":1,"-2,26":1,"-4,26":1}} mspt 34.2 max 107.9 entities 274 near 69 [oror_supreme_bosses:kingdom_guard=22, minecraft:chicken=13, minecraft:sheep=11, minecraft:cow=6, oror_supreme_bosses:imperial_guard=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2, minecraft:horse=2, superbwarfare:hpj_11=2, minecraft:player=1]
-7750 at the capital -28 127 -928
-8119 frame c10_capital_third_wall_gate_w after 480 ticks (not all drawn)
-8119 screenshot c10_capital_third_wall_gate_w
-8127 audit c10_capital_third_wall_gate_w at -28, 127, -928 chunks 81 unbuilt 0 integrity {"compared":2773304,"differ":32,"nearPalace":0,"pairs":{"air->pointed_dripstone":[19,[-417,55,-5],[-353,22,69],[-347,52,-32],[-347,52,-18]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"cobblestone->cracked_stone_bricks":[2,[-414,18,-17],[-413,18,-17]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-22,-2":17,"-29,-4":10,"-26,-2":2,"-23,4":1,"-27,-1":1,"-28,-3":1}} mspt 37.7 max 113.4 entities 283 near 44 [oror_supreme_bosses:kingdom_guard=18, minecraft:sheep=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, minecraft:cow=2, superbwarfare:m_1a_2=2, minecraft:chicken=2, minecraft:horse=2, superbwarfare:hpj_11=2, minecraft:player=1]
-8292 at the capital 796 133 -1340
-8619 frame c11_capital_third_wall_corner_ne after 480 ticks (not all drawn)
-8619 screenshot c11_capital_third_wall_corner_ne
-8632 audit c11_capital_third_wall_corner_ne at 796, 133, -1340 chunks 81 unbuilt 0 integrity {"compared":3057491,"differ":35,"nearPalace":0,"pairs":{"stone->andesite":[29,[352,63,-397],[353,63,-397],[352,63,-396],[353,63,-396]],"cobblestone->stone_bricks":[3,[394,18,-417],[397,18,-417],[399,18,-417]],"cobblestone->cracked_stone_bricks":[2,[396,18,-417],[398,18,-417]],"cobblestone->mossy_stone_bricks":[1,[395,18,-417]]},"worstChunks":{"22,-25":29,"24,-27":6}} mspt 39.0 max 86.2 entities 311 near 30 [minecraft:cow=6, oror_supreme_bosses:kingdom_guard=6, minecraft:horse=5, minecraft:pillager=3, minecraft:cave_spider=3, minecraft:skeleton=2, minecraft:witch=2, minecraft:zombie=2, minecraft:player=1]
-8743 at the capital -28 133 -516
-9119 frame c12_capital_third_wall_corner_sw after 480 ticks (not all drawn)
-9119 screenshot c12_capital_third_wall_corner_sw
-9124 audit c12_capital_third_wall_corner_sw at -28, 133, -516 chunks 61 unbuilt 0 integrity {"compared":2298782,"differ":86,"nearPalace":0,"pairs":{"deepslate_bricks->stone_bricks":[22,[-403,49,390],[-403,49,396],[-403,49,397],[-403,49,399]],"deepslate_bricks->mossy_stone_bricks":[13,[-403,49,393],[-403,49,395],[-403,49,398],[-403,50,393]],"polished_deepslate->mossy_stone_bricks":[12,[-403,48,390],[-402,48,390],[-401,48,391],[-402,48,392]],"polished_deepslate->stone_bricks":[12,[-402,48,389],[-401,48,389],[-401,48,390],[-403,48,391]],"deepslate_bricks->cracked_stone_bricks":[9,[-403,49,389],[-403,49,391],[-403,49,392],[-403,49,394]],"polished_deepslate->cracked_stone_bricks":[9,[-403,48,389],[-402,48,391],[-403,48,392],[-401,48,392]],"air->pointed_dripstone":[7,[-416,32,415],[-412,33,414],[-416,33,415],[-412,34,414]],"air->glow_lichen":[2,[-417,34,402],[-377,46,415]]},"worstChunks":{"-26,24":77,"-26,25":7,"-24,25":1,"-27,25":1}} mspt 33.5 max 95.3 entities 281 near 4 [minecraft:cow=2, minecraft:player=1, artifacts:mimic=1]
-9240 at the capital 384 123 -1170
-9368 chat: 【ルクセリア王国】この地は村人の王国です
-9368 chat: 【ルクセリア王国】遠征隊（2名・戦力232）が「cake cave」（alexscaves）への遠征の準備を始めました
-9509 chat: 【アルデア王国】この地は村人の王国です
-9509 chat: 【アルデア王国】遠征隊（4名・戦力464）が「pufferfish cave」（ati_structures）への遠征の準備を始めました
-9616 chat: 【イシュタリア王国】この地は村人の王国です
-9619 frame c13_capital_second_wall_gate_n after 480 ticks (not all drawn)
-9619 screenshot c13_capital_second_wall_gate_n
-9641 audit c13_capital_second_wall_gate_n at 384, 123, -1170 chunks 81 unbuilt 0 integrity {"compared":2800779,"differ":85,"nearPalace":0,"pairs":{"air->water":[45,[34,31,-256],[35,31,-256],[36,31,-256],[37,31,-256]],"chest->lootr_chest":[40,[-53,66,-241],[-61,70,-246],[-55,66,-228],[-37,65,-230]]},"worstChunks":{"2,-16":45,"1,-12":6,"2,-12":5,"1,-13":4,"3,-14":3,"-2,-15":3,"-2,-12":3,"2,-13":2,"-3,-13":2,"-3,-12":2,"-4,-16":2,"2,-15":1,"-3,-15":1,"1,-16":1,"1,-15":1}} mspt 68.6 max 215.9 entities 429 near 215 [minecraft:villager=132, oror_supreme_bosses:kingdom_guard=28, minecraft:falling_block=24, minecraft:chicken=10, minecraft:sheep=6, minecraft:horse=3, oror_supreme_bosses:royal_mage=2, minecraft:cow=2, superbwarfare:mk_42=1, minecraft:player=1]
-9758 at the capital 384 123 -686
-9997 chat: 【エルセン王国】この地は村人の王国です
-10119 frame c14_capital_second_wall_gate_s after 480 ticks (not all drawn)
-10119 screenshot c14_capital_second_wall_gate_s
-10127 audit c14_capital_second_wall_gate_s at 384, 123, -686 chunks 81 unbuilt 0 integrity {"compared":2842188,"differ":22,"nearPalace":0,"pairs":{"air->pointed_dripstone":[15,[-16,34,239],[-15,34,239],[-16,31,240],[-11,31,241]],"stone->andesite":[4,[14,63,246],[15,63,246],[14,63,247],[15,63,247]],"air->urn":[2,[-49,5,192],[-53,5,193]],"chest->lootr_chest":[1,[39,65,220]]},"worstChunks":{"-1,15":12,"0,15":4,"-4,12":2,"-1,14":2,"2,13":1,"3,12":1}} mspt 43.1 max 157.0 entities 442 near 98 [minecraft:villager=51, oror_supreme_bosses:kingdom_guard=13, minecraft:sheep=9, minecraft:chicken=8, minecraft:cow=6, minecraft:horse=5, superbwarfare:hpj_11=2, minecraft:player=1, iceandfire:fire_dragon=1, artifacts:mimic=1]
-10139 at the capital 384 119 -982
-10465 chat: 【ハイデン王国】この地は村人の王国です
-10619 frame c15_capital_inner_wall_gate_n after 480 ticks (not all drawn)
-10619 screenshot c15_capital_inner_wall_gate_n
-10660 audit c15_capital_inner_wall_gate_n at 384, 119, -982 chunks 81 unbuilt 0 integrity {"compared":2792961,"differ":6,"nearPalace":1,"pairs":{"air->sand":[4,[69,31,-12],[70,31,-11],[71,31,-11],[70,32,-11]],"water->tall_seagrass":[2,[45,60,-123],[45,61,-123]]},"worstChunks":{"4,-1":4,"2,-8":2}} mspt 58.3 max 178.1 entities 527 near 152 [minecraft:villager=73, oror_supreme_bosses:kingdom_guard=38, oror_supreme_bosses:imperial_guard=18, oror_supreme_bosses:royal_bodyguard=6, oror_supreme_bosses:villager_general=4, oror_supreme_bosses:royal_mage=3, superbwarfare:mk_42=1, minecraft:player=1, oror_supreme_bosses:royal_archmage=1, oror_supreme_bosses:royal_sage=1]
-10660 at the capital 384 119 -874
-10691 chat: 【エルセン王国】遠征隊（2名・戦力232）が「evoker fort」（irons_spellbooks）への遠征の準備を始めました
-10942 chat: 【エルセン王国】この地は村人の王国です
-10942 chat: 【エルセン王国】遠征隊（4名・戦力464）が「pixie village」（iceandfire）への遠征の準備を始めました
-10955 chat: 【フィオレ王国】この地は村人の王国です
-10955 chat: 【フィオレ王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-10994 chat: 【ハイデン王国】この地は村人の王国です
-10998 chat: 【アルデア王国】この地は村人の王国です
-11119 frame c16_capital_inner_wall_gate_s after 480 ticks (not all drawn)
-11119 screenshot c16_capital_inner_wall_gate_s
-11146 audit c16_capital_inner_wall_gate_s at 384, 119, -874 chunks 81 unbuilt 0 integrity {"compared":2793918,"differ":7,"nearPalace":1,"pairs":{"air->sand":[4,[69,31,-12],[70,31,-11],[71,31,-11],[70,32,-11]],"air->pointed_dripstone":[3,[47,22,71],[71,21,95],[71,22,95]]},"worstChunks":{"4,-1":4,"4,5":2,"2,4":1}} mspt 57.2 max 153.5 entities 625 near 207 [minecraft:villager=94, oror_supreme_bosses:kingdom_guard=40, oror_supreme_bosses:imperial_guard=18, minecraft:chicken=14, minecraft:sheep=7, minecraft:cow=7, oror_supreme_bosses:royal_bodyguard=6, minecraft:horse=6, oror_supreme_bosses:villager_general=4, oror_supreme_bosses:royal_mage=3]
-11146 at the capital -81 137 -966
-11619 frame c17_capital_turret_battery_w after 480 ticks (not all drawn)
-11619 screenshot c17_capital_turret_battery_w
-11628 audit c17_capital_turret_battery_w at -81, 137, -966 chunks 81 unbuilt 0 integrity {"compared":2767462,"differ":18,"nearPalace":0,"pairs":{"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"cobblestone->cracked_stone_bricks":[2,[-414,18,-17],[-413,18,-17]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"grass_block->mossy_cobblestone":[1,[-530,64,-112]],"air->pointed_dripstone":[1,[-417,55,-5]],"water->air":[1,[-488,61,-80]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-29,-4":10,"-26,-2":2,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-27,-1":1,"-28,-3":1}} mspt 45.9 max 121.6 entities 498 near 82 [oror_supreme_bosses:kingdom_guard=29, minecraft:sheep=9, minecraft:cow=7, minecraft:item=5, minecraft:chicken=4, superbwarfare:hpj_11=4, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2]
-11739 at the capital 707 137 -1393
-12119 frame c18_capital_turret_battery_n after 480 ticks (not all drawn)
-12119 screenshot c18_capital_turret_battery_n
-12127 audit c18_capital_turret_battery_n at 707, 137, -1393 chunks 81 unbuilt 0 integrity {"compared":2796821,"differ":68,"nearPalace":0,"pairs":{"grass_block->cave_air":[35,[256,64,-473],[257,64,-473],[259,64,-473],[260,64,-473]],"polished_blackstone_bricks->cave_air":[16,[259,65,-473],[260,65,-473],[258,65,-472],[259,65,-472]],"grass_block->stone":[10,[256,64,-475],[256,64,-474],[260,64,-474],[261,64,-471]],"cobblestone->stone_bricks":[3,[394,18,-417],[397,18,-417],[399,18,-417]],"cobblestone->cracked_stone_bricks":[2,[396,18,-417],[398,18,-417]],"cobblestone->mossy_stone_bricks":[1,[395,18,-417]],"air->glow_lichen":[1,[286,45,-417]]},"worstChunks":{"16,-30":59,"24,-27":6,"16,-29":2,"17,-27":1}} mspt 45.2 max 144.5 entities 544 near 59 [minecraft:cow=13, oror_supreme_bosses:kingdom_guard=11, minecraft:chicken=9, minecraft:sheep=8, minecraft:villager=7, minecraft:cave_spider=2, minecraft:pillager=1, minecraft:skeleton=1, superbwarfare:mk_42=1, minecraft:player=1]
-12282 at the capital 689 137 -463
-12619 frame c19_capital_turret_battery_s after 480 ticks (not all drawn)
-12619 screenshot c19_capital_turret_battery_s
-12626 audit c19_capital_turret_battery_s at 689, 137, -463 chunks 80 unbuilt 0 integrity {"compared":2766563,"differ":9,"nearPalace":0,"pairs":{"air->pointed_dripstone":[9,[240,23,455],[295,22,417],[312,21,416],[312,22,416]]},"worstChunks":{"20,26":4,"19,26":3,"18,26":1,"15,28":1}} mspt 42.7 max 187.7 entities 534 near 24 [oror_supreme_bosses:kingdom_guard=7, minecraft:horse=7, minecraft:sheep=6, minecraft:player=1, minecraft:chicken=1, superbwarfare:mle_1934=1, superbwarfare:hpj_11=1]
-12639 at the capital -94 132 -966
-13119 frame c33_capital_battery_gun_view_w after 480 ticks (not all drawn)
-13119 screenshot c33_capital_battery_gun_view_w
-13131 audit c33_capital_battery_gun_view_w at -94, 132, -966 chunks 81 unbuilt 0 integrity {"compared":2767462,"differ":18,"nearPalace":0,"pairs":{"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"cobblestone->cracked_stone_bricks":[2,[-414,18,-17],[-413,18,-17]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"grass_block->mossy_cobblestone":[1,[-530,64,-112]],"air->pointed_dripstone":[1,[-417,55,-5]],"water->air":[1,[-488,61,-80]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-29,-4":10,"-26,-2":2,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-27,-1":1,"-28,-3":1}} mspt 57.1 max 155.9 entities 546 near 95 [oror_supreme_bosses:kingdom_guard=32, minecraft:sheep=12, minecraft:item=8, minecraft:cow=7, minecraft:chicken=7, superbwarfare:hpj_11=4, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2]
-13141 at the capital -129 113 -1028
-13193 chat: §6[王都] §f王都の御用商人が【アルデア王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-13619 frame c20_capital_turret_redoubt_w after 480 ticks (not all drawn)
-13619 screenshot c20_capital_turret_redoubt_w
-13625 audit c20_capital_turret_redoubt_w at -129, 113, -1028 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":220,"nearPalace":0,"pairs":{"grass_block->podzol":[205,[-592,64,-160],[-591,64,-160],[-590,64,-160],[-589,64,-160]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"grass_block->mossy_cobblestone":[2,[-561,64,-175],[-530,64,-112]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"water->air":[1,[-488,61,-80]]},"worstChunks":{"-36,-3":37,"-33,-11":34,"-37,-9":32,"-37,-8":25,"-33,-10":24,"-36,-7":20,"-37,-10":14,"-32,-11":11,"-29,-4":10,"-37,-5":5,"-36,-4":3,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-36,-11":1}} mspt 57.0 max 108.1 entities 587 near 119 [oror_supreme_bosses:kingdom_guard=34, minecraft:sheep=22, minecraft:item=14, minecraft:cow=9, minecraft:chicken=7, superbwarfare:hpj_11=5, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3, superbwarfare:m_1a_2=3, artifacts:mimic=3]
-13771 at the capital 897 113 -828
-14119 frame c21_capital_turret_redoubt_e after 480 ticks (not all drawn)
-14119 screenshot c21_capital_turret_redoubt_e
-14129 audit c21_capital_turret_redoubt_e at 897, 113, -828 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":45,"nearPalace":0,"pairs":{"water->tall_seagrass":[32,[498,60,108],[504,60,108],[502,60,109],[503,60,109]],"water->seagrass":[13,[486,60,95],[499,60,109],[500,60,109],[505,60,123]]},"worstChunks":{"31,6":24,"31,7":12,"31,8":8,"30,5":1}} mspt 51.4 max 133.6 entities 592 near 81 [oror_supreme_bosses:kingdom_guard=24, minecraft:sheep=16, minecraft:cow=8, minecraft:chicken=7, minecraft:horse=6, superbwarfare:hpj_11=4, oror_supreme_bosses:imperial_guard=3, superbwarfare:t_90a=2, superbwarfare:m_1a_2=2, superbwarfare:mle_1934=2]
-14139 at the capital -122 96 -1028
-14619 frame c31_capital_redoubt_door_w after 480 ticks (not all drawn)
-14619 screenshot c31_capital_redoubt_door_w
-14627 audit c31_capital_redoubt_door_w at -122, 96, -1028 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":145,"nearPalace":0,"pairs":{"grass_block->podzol":[129,[-576,64,-112],[-576,64,-111],[-576,64,-110],[-576,64,-108]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"grass_block->mossy_cobblestone":[2,[-561,64,-175],[-530,64,-112]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"water->air":[1,[-488,61,-80]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-36,-3":37,"-33,-11":34,"-33,-10":24,"-36,-7":20,"-32,-11":11,"-29,-4":10,"-36,-4":3,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-28,-3":1,"-36,-11":1}} mspt 42.7 max 72.8 entities 668 near 119 [oror_supreme_bosses:kingdom_guard=33, minecraft:sheep=22, minecraft:item=14, minecraft:cow=9, minecraft:chicken=7, superbwarfare:hpj_11=5, artifacts:mimic=4, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3, superbwarfare:m_1a_2=3]
-14639 at the capital -141 94 -1029
-15119 frame c32_capital_redoubt_room_w after 480 ticks (not all drawn)
-15119 screenshot c32_capital_redoubt_room_w
-15127 audit c32_capital_redoubt_room_w at -141, 94, -1029 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":220,"nearPalace":0,"pairs":{"grass_block->podzol":[205,[-592,64,-160],[-591,64,-160],[-590,64,-160],[-589,64,-160]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"grass_block->mossy_cobblestone":[2,[-561,64,-175],[-530,64,-112]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"water->air":[1,[-488,61,-80]]},"worstChunks":{"-36,-3":37,"-33,-11":34,"-37,-9":32,"-37,-8":25,"-33,-10":24,"-36,-7":20,"-37,-10":14,"-32,-11":11,"-29,-4":10,"-37,-5":5,"-36,-4":3,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-36,-11":1}} mspt 44.5 max 72.5 entities 669 near 119 [oror_supreme_bosses:kingdom_guard=34, minecraft:sheep=22, minecraft:item=14, minecraft:cow=9, minecraft:chicken=7, superbwarfare:hpj_11=5, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3, superbwarfare:m_1a_2=3, artifacts:mimic=3]
-15139 at the capital -21 105 -970
-15619 frame c22_capital_turret_aa_w after 480 ticks (not all drawn)
-15619 screenshot c22_capital_turret_aa_w
-15625 audit c22_capital_turret_aa_w at -21, 105, -970 chunks 81 unbuilt 0 integrity {"compared":2771540,"differ":31,"nearPalace":0,"pairs":{"air->pointed_dripstone":[18,[-417,55,-5],[-347,52,-32],[-347,52,-18],[-347,53,-32]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"cobblestone->cracked_stone_bricks":[2,[-414,18,-17],[-413,18,-17]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-22,-2":17,"-29,-4":10,"-26,-2":2,"-27,-1":1,"-28,-3":1}} mspt 55.4 max 124.3 entities 633 near 78 [oror_supreme_bosses:kingdom_guard=34, minecraft:sheep=7, minecraft:item=5, superbwarfare:hpj_11=5, superbwarfare:mle_1934=4, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2, minecraft:chicken=2]
-15771 at the capital 757 105 -1113
-16119 frame c23_capital_turret_aa_ne after 480 ticks (not all drawn)
-16119 screenshot c23_capital_turret_aa_ne
-16126 audit c23_capital_turret_aa_ne at 757, 105, -1113 chunks 81 unbuilt 0 integrity {"compared":2752138,"differ":20,"nearPalace":0,"pairs":{"wheat->air":[12,[385,65,-162],[386,65,-162],[387,65,-162],[385,65,-161]],"air->oak_leaves":[6,[413,54,-208],[414,54,-208],[413,54,-207],[413,55,-208]],"stone->dirt":[2,[343,63,-193],[344,63,-193]]},"worstChunks":{"25,-13":9,"24,-11":7,"21,-13":2,"25,-12":1,"26,-13":1}} mspt 73.1 max 235.2 entities 640 near 25 [minecraft:sheep=7, minecraft:cow=5, artifacts:mimic=3, superbwarfare:a_10a=2, oror_supreme_bosses:kingdom_guard=2, minecraft:horse=2, minecraft:skeleton=1, minecraft:player=1, minecraft:chicken=1, superbwarfare:hpj_11=1]
-16139 at the capital -217 106 -951
-16619 frame c24_capital_turret_crossfire_w after 480 ticks (not all drawn)
-16619 screenshot c24_capital_turret_crossfire_w
-16626 audit c24_capital_turret_crossfire_w at -217, 106, -951 chunks 63 unbuilt 0 integrity {"compared":2064384,"differ":45,"nearPalace":0,"pairs":{"grass_block->podzol":[45,[-582,64,-80],[-581,64,-80],[-580,64,-80],[-579,64,-80]]},"worstChunks":{"-36,-3":37,"-37,-5":5,"-36,-4":3}} mspt 60.9 max 166.0 entities 674 near 89 [oror_supreme_bosses:kingdom_guard=29, minecraft:sheep=12, minecraft:cow=9, minecraft:item=8, superbwarfare:tow=4, minecraft:chicken=4, iceandfire:hippocampus=3, superbwarfare:hpj_11=3, oror_supreme_bosses:royal_mage=2, superbwarfare:bl_132=2]
-16639 at the capital 985 106 -905
-17119 frame c25_capital_turret_crossfire_e after 480 ticks (not all drawn)
-17119 screenshot c25_capital_turret_crossfire_e
-17124 audit c25_capital_turret_crossfire_e at 985, 106, -905 chunks 63 unbuilt 0 integrity {"compared":2064384,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 71.8 max 183.6 entities 686 near 109 [oror_supreme_bosses:kingdom_guard=26, minecraft:sheep=21, minecraft:falling_block=15, minecraft:chicken=14, minecraft:horse=7, minecraft:pig=5, superbwarfare:tow=4, minecraft:cow=4, superbwarfare:hpj_11=3, oror_supreme_bosses:royal_mage=2]
-17140 at the capital 272 98 -956
-17364 chat: 【アルデア王国】この地は村人の王国です
-17471 chat: 【エルセン王国】この地は村人の王国です
-17471 chat: 【エルセン王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-17619 frame c26_capital_turret_casemate_w after 480 ticks (not all drawn)
-17619 screenshot c26_capital_turret_casemate_w
-17641 audit c26_capital_turret_casemate_w at 272, 98, -956 chunks 81 unbuilt 0 integrity {"compared":2788284,"differ":66,"nearPalace":0,"pairs":{"obsidian->stone_bricks":[20,[-110,18,-70],[-109,18,-67],[-111,19,-70],[-109,19,-70]],"chest->lootr_chest":[15,[-161,66,-70],[-161,70,-70],[-161,70,-57],[-159,66,-91]],"obsidian->cracked_stone_bricks":[14,[-111,18,-69],[-110,18,-69],[-109,18,-69],[-111,18,-67]],"obsidian->mossy_stone_bricks":[11,[-111,18,-70],[-109,18,-70],[-111,18,-68],[-110,18,-68]],"cobblestone->mossy_stone_bricks":[2,[-112,18,-69],[-108,18,-69]],"cobblestone->stone_bricks":[2,[-112,18,-70],[-108,18,-70]],"air->lootr_chest":[1,[-161,43,8]],"air->glow_lichen":[1,[-176,54,-54]]},"worstChunks":{"-7,-5":34,"-7,-4":15,"-10,-3":5,"-10,1":3,"-11,-5":2,"-11,-4":2,"-11,0":1,"-9,-4":1,"-10,-4":1,"-10,-2":1,"-10,-6":1}} mspt 85.0 max 307.0 entities 790 near 179 [minecraft:villager=102, oror_supreme_bosses:kingdom_guard=31, oror_supreme_bosses:imperial_guard=14, oror_supreme_bosses:royal_bodyguard=6, minecraft:cow=5, oror_supreme_bosses:villager_general=4, minecraft:chicken=4, artifacts:mimic=2, superbwarfare:mk_42=1, minecraft:player=1]
-17729 at the capital 184 203 -1128
-17736 chat: 【ミルディン王国】この地は村人の王国です
-17736 chat: 【ミルディン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-17895 chat: 【西谷】村が「村」に発展しました（村人14人）
-17906 chat: 【ヨルムガ王国】この地は村人の王国です
-17954 chat: 【ハイデン王国】この地は村人の王国です
-17954 chat: 【ハイデン王国】遠征隊（2名・戦力232）が「arachnid dwelling」（ati_structures）への遠征の準備を始めました
-18011 chat: 【グラナート王国】この地は村人の王国です
-18028 chat: 【アルデア王国】この地は村人の王国です
-18119 frame c27_capital_roads_nw after 480 ticks (not all drawn)
-18119 screenshot c27_capital_roads_nw
-18137 audit c27_capital_roads_nw at 184, 203, -1128 chunks 81 unbuilt 0 integrity {"compared":2735084,"differ":69,"nearPalace":0,"pairs":{"chest->lootr_chest":[66,[-246,70,-225],[-244,66,-222],[-245,66,-205],[-241,70,-205]],"cobblestone->cracked_stone_bricks":[2,[-211,42,-235],[-210,42,-235]],"cobblestone->mossy_stone_bricks":[1,[-209,42,-235]]},"worstChunks":{"-10,-16":6,"-16,-13":5,"-10,-10":5,"-15,-10":4,"-14,-15":4,"-16,-10":3,"-12,-16":3,"-10,-12":3,"-10,-13":3,"-10,-15":3,"-13,-16":2,"-13,-10":2,"-10,-9":2,"-11,-15":2,"-11,-9":2}} mspt 91.3 max 264.4 entities 895 near 179 [minecraft:villager=133, minecraft:cow=11, minecraft:sheep=11, minecraft:chicken=10, oror_supreme_bosses:kingdom_guard=7, minecraft:horse=3, iceandfire:cyclops=1, minecraft:player=1, minecraft:husk=1, superbwarfare:hpj_11=1]
-18142 at the capital 764 203 -928
-18619 frame c28_capital_roads_e after 480 ticks (not all drawn)
-18619 screenshot c28_capital_roads_e
-18629 audit c28_capital_roads_e at 764, 203, -928 chunks 81 unbuilt 0 integrity {"compared":2738508,"differ":22,"nearPalace":0,"pairs":{"cobblestone->cracked_stone_bricks":[7,[348,30,-48],[347,30,-47],[348,30,-47],[349,30,-45]],"cobblestone->stone_bricks":[6,[305,18,69],[349,30,-48],[347,30,-46],[348,30,-46]],"cobblestone->mossy_stone_bricks":[4,[304,18,69],[347,30,-48],[349,30,-47],[349,30,-46]],"water->tall_seagrass":[4,[323,60,63],[324,60,63],[323,61,63],[324,61,63]],"water->seagrass":[1,[320,60,62]]},"worstChunks":{"21,-3":15,"20,3":5,"19,4":2}} mspt 81.9 max 174.1 entities 780 near 61 [oror_supreme_bosses:kingdom_guard=25, minecraft:cow=7, minecraft:sheep=5, minecraft:chicken=5, minecraft:falling_block=4, superbwarfare:hpj_11=3, oror_supreme_bosses:royal_mage=2, oror_supreme_bosses:imperial_guard=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2]
-18641 at the capital 384 203 -548
-19119 frame c29_capital_roads_s after 480 ticks (not all drawn)
-19119 screenshot c29_capital_roads_s
-19131 audit c29_capital_roads_s at 384, 203, -548 chunks 81 unbuilt 0 integrity {"compared":2739808,"differ":146,"nearPalace":0,"pairs":{"grass_block->cave_air":[80,[56,64,352],[57,64,352],[58,64,352],[59,64,352]],"spruce_planks->cave_air":[42,[58,65,352],[59,65,352],[60,65,352],[61,65,352]],"stone_bricks->cave_air":[10,[59,66,352],[58,66,353],[59,66,353],[57,66,354]],"grass_block->stone":[8,[54,64,352],[62,64,352],[53,64,356],[59,64,358]],"air->pointed_dripstone":[4,[-53,22,417],[-17,34,416],[42,33,417],[42,34,417]],"potatoes->air":[1,[-55,65,384]],"torch->cave_air":[1,[63,66,355]]},"worstChunks":{"3,22":136,"4,22":5,"2,26":2,"-4,24":1,"-2,26":1,"-4,26":1}} mspt 75.5 max 219.2 entities 809 near 71 [oror_supreme_bosses:kingdom_guard=26, minecraft:sheep=14, minecraft:chicken=11, superbwarfare:mle_1934=3, superbwarfare:hpj_11=3, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, minecraft:cow=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2]
-19286 at the capital 684 203 -1228
-19615 chat: 【ミルディン王国】この地は村人の王国です
-19619 frame c30_capital_roads_ne after 480 ticks (not all drawn)
-19619 screenshot c30_capital_roads_ne
-19643 audit c30_capital_roads_ne at 684, 203, -1228 chunks 81 unbuilt 0 integrity {"compared":3190719,"differ":69,"nearPalace":0,"pairs":{"air->water":[45,[319,31,-255],[318,31,-254],[319,31,-254],[317,31,-253]],"stone->andesite":[5,[358,63,-290],[359,63,-290],[357,63,-289],[358,63,-289]],"water->tall_seagrass":[4,[300,60,-320],[302,60,-320],[300,61,-320],[302,61,-320]],"water->seagrass":[3,[300,60,-322],[302,60,-319],[302,60,-317]],"chest->lootr_chest":[3,[224,66,-242],[226,70,-245],[228,70,-245]],"pointed_dripstone->air":[2,[351,30,-340],[340,30,-318]],"cobblestone->mossy_stone_bricks":[2,[256,30,-349],[256,30,-348]],"stone->gravel":[2,[352,63,-264],[352,63,-263]],"sweet_berry_bush->air":[2,[286,33,-307],[352,33,-340]],"cobblestone->cracked_stone_bricks":[1,[256,30,-347]]},"worstChunks":{"19,-16":44,"18,-20":6,"22,-19":5,"14,-16":3,"16,-22":3,"22,-17":2,"18,-21":1,"22,-22":1,"21,-20":1,"19,-15":1,"21,-22":1,"17,-20":1}} mspt 69.8 max 157.1 entities 831 near 34 [minecraft:villager=11, minecraft:cow=10, minecraft:sheep=5, oror_supreme_bosses:kingdom_guard=3, minecraft:player=1, superbwarfare:mi_28=1, minecraft:item=1, oror_supreme_bosses:imperial_guard=1, superbwarfare:hpj_11=1]
-19643 at the capital 355 137 -1391
-20119 frame c34_capital_gate_battery_n after 480 ticks (not all drawn)
-20119 screenshot c34_capital_gate_battery_n
-20131 audit c34_capital_gate_battery_n at 355, 137, -1391 chunks 81 unbuilt 0 integrity {"compared":2770782,"differ":27,"nearPalace":0,"pairs":{"deepslate_bricks->stone_bricks":[9,[31,1,-452],[30,2,-454],[30,2,-453],[30,3,-454]],"deepslate_bricks->mossy_stone_bricks":[6,[30,1,-454],[30,1,-453],[31,1,-453],[30,2,-452]],"wheat->air":[4,[-95,65,-408],[-95,65,-407],[-95,65,-406],[23,65,-385]],"carrots->air":[3,[-95,65,-389],[-95,65,-388],[-95,65,-387]],"deepslate_bricks->cracked_stone_bricks":[3,[31,1,-454],[30,1,-452],[30,5,-454]],"stone->gravel":[2,[32,63,-407],[32,63,-406]]},"worstChunks":{"1,-29":18,"-6,-26":3,"-6,-25":3,"2,-26":2,"1,-25":1}} mspt 71.6 max 162.1 entities 853 near 62 [oror_supreme_bosses:kingdom_guard=23, minecraft:sheep=7, minecraft:chicken=7, minecraft:cow=3, minecraft:falling_block=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2, superbwarfare:hpj_11=2]
-20139 at the capital 355 108 -1448
-20619 frame c35_capital_gate_outside_n after 480 ticks (not all drawn)
-20619 screenshot c35_capital_gate_outside_n
-20626 audit c35_capital_gate_outside_n at 355, 108, -1448 chunks 81 unbuilt 0 integrity {"compared":2750925,"differ":19,"nearPalace":0,"pairs":{"deepslate_bricks->stone_bricks":[9,[31,1,-452],[30,2,-454],[30,2,-453],[30,3,-454]],"deepslate_bricks->mossy_stone_bricks":[6,[30,1,-454],[30,1,-453],[31,1,-453],[30,2,-452]],"deepslate_bricks->cracked_stone_bricks":[3,[31,1,-454],[30,1,-452],[30,5,-454]],"air->brown_mushroom":[1,[-1,68,-559]]},"worstChunks":{"1,-29":18,"-1,-35":1}} mspt 77.3 max 181.1 entities 899 near 98 [oror_supreme_bosses:kingdom_guard=33, minecraft:chicken=20, minecraft:sheep=10, artifacts:mimic=4, superbwarfare:hpj_11=4, superbwarfare:tow=3, minecraft:rabbit=3, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, minecraft:cow=2]
-20687 at the capital 218 110 -1261
-21088 chat: 【グラナート王国】遠征隊（2名・戦力232）が「mud tower」（ati_structures）への遠征の準備を始めました
-21096 chat: 【アルデア王国】この地は村人の王国です
-21119 frame c36_capital_aa_pad_field after 480 ticks (not all drawn)
-21119 screenshot c36_capital_aa_pad_field
-21129 audit c36_capital_aa_pad_field at 218, 110, -1261 chunks 81 unbuilt 0 integrity {"compared":2803658,"differ":21,"nearPalace":0,"pairs":{"wheat->air":[8,[-233,65,-352],[-231,65,-352],[-230,65,-352],[-229,65,-352]],"stone->dirt":[6,[-144,63,-382],[-144,63,-381],[-144,63,-380],[-144,63,-379]],"air->sugar_cane":[4,[-176,65,-312],[-176,66,-312],[-176,67,-312],[-176,68,-312]],"cobblestone->cracked_stone_bricks":[2,[-240,18,-347],[-239,18,-347]],"cobblestone->stone_bricks":[1,[-238,18,-347]]},"worstChunks":{"-15,-22":9,"-9,-24":6,"-11,-20":4,"-14,-23":2}} mspt 93.5 max 234.3 entities 962 near 163 [minecraft:villager=62, minecraft:chicken=30, oror_supreme_bosses:kingdom_guard=10, minecraft:sheep=8, minecraft:falling_block=7, superbwarfare:small_cannon_shell=6, minecraft:cave_spider=5, minecraft:cow=5, minecraft:pillager=4, minecraft:skeleton=4]
-21142 at the capital -121 136 -966
-21619 frame c37_capital_battery_outside_w after 480 ticks (not all drawn)
-21619 screenshot c37_capital_battery_outside_w
-21639 audit c37_capital_battery_outside_w at -121, 136, -966 chunks 81 unbuilt 0 integrity {"compared":2750925,"differ":75,"nearPalace":0,"pairs":{"grass_block->podzol":[60,[-576,64,-112],[-576,64,-111],[-576,64,-110],[-576,64,-108]],"deepslate_bricks->smooth_basalt":[10,[-454,1,-54],[-454,2,-54],[-453,2,-54],[-454,3,-54]],"air->brown_mushroom":[2,[-523,65,-93],[-527,66,-96]],"grass_block->mossy_cobblestone":[1,[-530,64,-112]],"water->air":[1,[-488,61,-80]],"wheat->air":[1,[-438,65,-43]]},"worstChunks":{"-36,-3":37,"-36,-7":20,"-29,-4":10,"-36,-4":3,"-33,-6":2,"-31,-5":1,"-34,-7":1,"-28,-3":1}} mspt 225.2 max 3726.9 entities 891 near 83 [oror_supreme_bosses:kingdom_guard=30, minecraft:item=8, minecraft:sheep=7, minecraft:cow=5, minecraft:chicken=5, superbwarfare:hpj_11=5, oror_supreme_bosses:imperial_guard=3, superbwarfare:m_1a_2=3, superbwarfare:tow=2, oror_supreme_bosses:royal_mage=2]
-21643 at the capital -21 178 -1333
-22119 frame c38_capital_fortress_roof_nw after 480 ticks (not all drawn)
-22119 screenshot c38_capital_fortress_roof_nw
-22189 audit c38_capital_fortress_roof_nw at -21, 178, -1333 chunks 61 unbuilt 0 integrity {"compared":2334021,"differ":19,"nearPalace":0,"pairs":{"air->brown_mushroom":[13,[-423,65,-353],[-416,65,-347],[-416,65,-346],[-415,65,-340]],"air->sugar_cane":[5,[-352,65,-378],[-352,66,-378],[-352,67,-378],[-352,65,-341]],"air->sweet_berry_bush":[1,[-420,65,-353]]},"worstChunks":{"-22,-27":4,"-22,-24":3,"-22,-28":3,"-26,-22":3,"-27,-23":2,"-22,-22":2,"-23,-29":1,"-23,-26":1}} mspt 318.0 max 6682.3 entities 895 near 6 [minecraft:cow=3, minecraft:player=1, minecraft:chicken=1, minecraft:shulker=1]
-22312 at the capital 782 150 -1264
-22619 frame c39_capital_hall_roof_e after 480 ticks (not all drawn)
-22619 screenshot c39_capital_hall_roof_e
-22645 audit c39_capital_hall_roof_e at 782, 150, -1264 chunks 41 unbuilt 0 integrity {"compared":1699387,"differ":8,"nearPalace":0,"pairs":{"stone->andesite":[5,[358,63,-290],[359,63,-290],[357,63,-289],[358,63,-289]],"pointed_dripstone->air":[2,[351,30,-340],[340,30,-318]],"sweet_berry_bush->air":[1,[352,33,-340]]},"worstChunks":{"22,-19":5,"22,-22":1,"21,-20":1,"21,-22":1}} mspt 310.0 max 6682.3 entities 896 near 41 [minecraft:sheep=13, oror_supreme_bosses:kingdom_guard=5, minecraft:cow=4, minecraft:pillager=3, minecraft:cave_spider=3, minecraft:skeleton=3, minecraft:witch=3, minecraft:zombie=2, superbwarfare:hpj_11=2, minecraft:player=1]
-22646 at the capital 788 120 -1278
-23119 frame c40_capital_hall_eaves_e after 480 ticks (not all drawn)
-23119 screenshot c40_capital_hall_eaves_e
-23144 audit c40_capital_hall_eaves_e at 788, 120, -1278 chunks 81 unbuilt 0 integrity {"compared":3208704,"differ":37,"nearPalace":0,"pairs":{"stone->andesite":[34,[352,63,-397],[353,63,-397],[352,63,-396],[353,63,-396]],"pointed_dripstone->air":[2,[351,30,-340],[340,30,-318]],"sweet_berry_bush->air":[1,[352,33,-340]]},"worstChunks":{"22,-25":29,"22,-19":5,"22,-22":1,"21,-20":1,"21,-22":1}} mspt 91.9 max 159.5 entities 945 near 77 [minecraft:sheep=15, oror_supreme_bosses:kingdom_guard=13, minecraft:cow=11, minecraft:horse=5, minecraft:pillager=4, minecraft:skeleton=4, minecraft:witch=4, minecraft:cave_spider=4, superbwarfare:hpj_11=4, minecraft:villager=3]
-23145 at the capital 800 112 -1262
-23426 chat: 【ハイデン王国】この地は村人の王国です
-23619 frame c41_capital_hall_gable_e after 480 ticks (not all drawn)
-23619 screenshot c41_capital_hall_gable_e
-23639 audit c41_capital_hall_gable_e at 800, 112, -1262 chunks 81 unbuilt 0 integrity {"compared":3091912,"differ":52,"nearPalace":0,"pairs":{"stone->andesite":[34,[352,63,-397],[353,63,-397],[352,63,-396],[353,63,-396]],"water->tall_seagrass":[10,[487,60,-275],[489,60,-275],[495,60,-275],[488,60,-274]],"water->seagrass":[4,[494,60,-276],[487,60,-274],[495,60,-274],[488,60,-273]],"stone->gravel":[2,[352,63,-264],[352,63,-263]],"chest->lootr_chest":[1,[430,65,-265]],"sweet_berry_bush->air":[1,[352,33,-340]]},"worstChunks":{"22,-25":29,"30,-18":14,"22,-19":5,"22,-17":2,"26,-17":1,"22,-22":1}} mspt 101.1 max 297.1 entities 998 near 103 [minecraft:sheep=22, oror_supreme_bosses:kingdom_guard=21, minecraft:cow=12, minecraft:horse=9, minecraft:cave_spider=5, superbwarfare:hpj_11=5, minecraft:pillager=4, minecraft:skeleton=4, minecraft:witch=4, minecraft:zombie=4]
-23642 at the capital -28 110 -1088
-24061 chat: 【ハイデン王国】この地は村人の王国です
-24119 frame c42_capital_house_gables_w after 480 ticks (not all drawn)
-24119 screenshot c42_capital_house_gables_w
-24127 audit c42_capital_house_gables_w at -28, 110, -1088 chunks 81 unbuilt 0 integrity {"compared":2775395,"differ":18,"nearPalace":0,"pairs":{"air->dripstone_block":[8,[-349,31,-208],[-348,31,-208],[-347,31,-208],[-349,31,-207]],"beetroots->air":[5,[-353,65,-200],[-348,65,-192],[-347,65,-192],[-346,65,-192]],"wheat->air":[4,[-441,65,-192],[-439,65,-192],[-428,65,-192],[-428,65,-191]],"air->brown_mushroom":[1,[-401,88,-122]]},"worstChunks":{"-22,-13":8,"-22,-12":4,"-28,-12":2,"-27,-12":2,"-26,-8":1,"-23,-13":1}} mspt 101.9 max 884.5 entities 1006 near 107 [oror_supreme_bosses:kingdom_guard=22, minecraft:sheep=17, minecraft:falling_block=11, minecraft:cow=10, minecraft:chicken=8, minecraft:villager=6, minecraft:item=6, superbwarfare:hpj_11=6, minecraft:horse=4, artifacts:mimic=4]
-24141 at the capital 416 112 -1498
-24619 frame c43_capital_outer_hall_n after 480 ticks (not all drawn)
-24619 screenshot c43_capital_outer_hall_n
-24624 audit c43_capital_outer_hall_n at 416, 112, -1498 chunks 81 unbuilt 0 integrity {"compared":2662935,"differ":1,"nearPalace":0,"pairs":{"air->brown_mushroom":[1,[-1,68,-559]]},"worstChunks":{"-1,-35":1}} mspt 94.9 max 248.4 entities 1203 near 248 [superbwarfare:small_cannon_shell=174, oror_supreme_bosses:kingdom_guard=31, minecraft:chicken=8, minecraft:sheep=6, superbwarfare:tow=4, superbwarfare:hpj_11=4, minecraft:rabbit=3, oror_supreme_bosses:royal_mage=2, superbwarfare:mle_1934=2, superbwarfare:bl_132=2]
-24711 at the capital 958 103 -695
-25119 frame c44_capital_camp_tents_e after 480 ticks (not all drawn)
-25119 screenshot c44_capital_camp_tents_e
-25125 audit c44_capital_camp_tents_e at 958, 103, -695 chunks 81 unbuilt 0 integrity {"compared":2663568,"differ":22,"nearPalace":0,"pairs":{"water->tall_seagrass":[14,[497,60,219],[499,60,220],[506,60,220],[500,60,221]],"water->seagrass":[8,[500,60,219],[496,60,220],[501,60,220],[505,60,221]]},"worstChunks":{"31,13":22}} mspt 117.6 max 294.9 entities 1300 near 64 [minecraft:sheep=15, oror_supreme_bosses:kingdom_guard=11, minecraft:chicken=9, minecraft:falling_block=9, minecraft:cow=6, artifacts:mimic=4, minecraft:horse=3, superbwarfare:mk_42=1, minecraft:player=1, superbwarfare:t_90a=1]
-25139 at the capital 952 112 -710
-25619 frame c45_capital_camp_tents_top after 480 ticks (not all drawn)
-25619 screenshot c45_capital_camp_tents_top
-25625 audit c45_capital_camp_tents_top at 952, 112, -710 chunks 81 unbuilt 0 integrity {"compared":2663568,"differ":22,"nearPalace":0,"pairs":{"water->tall_seagrass":[14,[497,60,219],[499,60,220],[506,60,220],[500,60,221]],"water->seagrass":[8,[500,60,219],[496,60,220],[501,60,220],[505,60,221]]},"worstChunks":{"31,13":22}} mspt 103.0 max 271.5 entities 1441 near 73 [minecraft:sheep=18, oror_supreme_bosses:kingdom_guard=16, minecraft:cow=13, minecraft:chicken=9, minecraft:horse=3, artifacts:mimic=3, superbwarfare:mk_42=2, superbwarfare:bl_132=2, superbwarfare:hpj_11=2, minecraft:player=1]
-25640 at the capital 449 98 -1046
-25948 chat: 【エルセン王国】この地は村人の王国です
-25979 chat: 【フィオレ王国】この地は村人の王国です
-25988 chat: 【フィオレ王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-26119 frame c46_capital_moat_awning after 480 ticks (not all drawn)
-26119 screenshot c46_capital_moat_awning
-26142 audit c46_capital_moat_awning at 449, 98, -1046 chunks 81 unbuilt 0 integrity {"compared":2811957,"differ":69,"nearPalace":0,"pairs":{"water->seagrass":[26,[16,60,-134],[18,60,-133],[19,60,-132],[18,60,-131]],"water->tall_seagrass":[22,[16,60,-133],[16,61,-133],[45,60,-123],[45,61,-123]],"chest->lootr_chest":[21,[17,66,-186],[20,66,-184],[17,70,-186],[25,70,-186]]},"worstChunks":{"7,-6":14,"8,-6":12,"7,-5":9,"1,-9":7,"1,-12":6,"1,-10":6,"2,-12":5,"6,-9":3,"2,-8":2,"7,-4":1,"8,-5":1,"8,-12":1,"1,-11":1,"6,-8":1}} mspt 123.1 max 266.3 entities 1576 near 238 [minecraft:villager=164, oror_supreme_bosses:kingdom_guard=29, oror_supreme_bosses:imperial_guard=11, oror_supreme_bosses:royal_bodyguard=6, minecraft:sheep=6, minecraft:chicken=4, oror_supreme_bosses:villager_general=3, minecraft:cow=3, minecraft:horse=3, superbwarfare:mk_42=1]
-26146 at the capital 854 140 -638
-26484 chat: 【ベルニカ王国】この地は村人の王国です
-26619 frame c47_capital_wall_battery_e after 480 ticks (not all drawn)
-26619 screenshot c47_capital_wall_battery_e
-26627 audit c47_capital_wall_battery_e at 854, 140, -638 chunks 81 unbuilt 0 integrity {"compared":2793523,"differ":108,"nearPalace":0,"pairs":{"oak_planks->cave_air":[15,[419,65,308],[420,65,308],[421,65,308],[422,65,308]],"grass_block->stone":[14,[422,64,301],[422,64,302],[421,64,303],[416,64,304]],"mossy_cobblestone->cave_air":[13,[418,65,307],[419,65,307],[420,65,307],[421,65,307]],"coarse_dirt->stone":[7,[417,64,299],[418,64,299],[419,64,299],[420,64,299]],"oak_leaves->cave_air":[7,[416,65,301],[417,65,301],[418,65,301],[419,65,301]],"gravel->lava":[6,[416,64,305],[418,64,305],[419,64,305],[420,64,305]],"coarse_dirt->lava":[5,[417,64,300],[418,64,300],[419,64,300],[420,64,300]],"gravel->stone":[5,[423,64,305],[425,64,305],[416,64,307],[416,64,308]],"andesite->cave_air":[5,[422,66,307],[418,66,308],[418,66,309],[418,66,310]],"lime_carpet->cave_air":[5,[420,66,309],[421,66,309],[422,66,309],[420,66,310]],"chest->lootr_chest":[3,[429,65,243],[429,65,317],[423,66,316]],"stone->cave_air":[3,[419,66,307],[420,66,307],[424,66,308]],"oak_log->cave_air":[2,[418,66,307],[424,66,307]],"cobblestone->cave_air":[2,[423,66,307],[424,66,309]],"oak_stairs->cave_air":[2,[419,66,308],[423,66,308]],"stone_bricks->cave_air":[2,[421,65,306],[421,66,306]],"blue_orchid->cave_air":[2,[422,65,304],[417,65,310]],"bookshelf->cave_air":[1,[422,66,308]],"azalea->cave_air":[1,[417,65,309]],"azalea_leaves->cave_air":[1,[417,65,305]],"fern->cave_air":[1,[419,65,302]],"composter->cave_air":[1,[419,66,310]],"green_carpet->air":[1,[421,66,310]],"pink_tulip->cave_air":[1,[417,65,307]],"furnac mspt 88.1 max 256.8 entities 1466 near 87 [oror_supreme_bosses:kingdom_guard=14, minecraft:cow=13, minecraft:sheep=12, minecraft:chicken=8, minecraft:pig=7, artifacts:mimic=4, minecraft:witch=3, minecraft:zombie=3, minecraft:horse=3, superbwarfare:hpj_11=3]
-26639 at the capital 384 108 -890
-26959 frame 80_palace_hall after 300 ticks (not all drawn)
-26959 screenshot 80_palace_hall
-26971 at the capital 384 109 -943
-27289 frame 81_palace_throne after 300 ticks (not all drawn)
-27289 screenshot 81_palace_throne
-27300 at the capital 384 108 -949
-27619 frame 82_palace_throne_close after 300 ticks (not all drawn)
-27619 screenshot 82_palace_throne_close
-27632 at the capital 384 98 -814
-27700 chat: 【エルセン王国】遠征隊が集まらず、遠征を見送りました
-27703 chat: 【フィオレ王国】遠征隊が集まらず、遠征を見送りました
-27899 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-27917 chat: 【ハイデン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-27949 frame 83_palace_south_stair after 300 ticks (not all drawn)
-27949 screenshot 83_palace_south_stair
-27959 at the capital 384 106 -858
-28279 frame 84_palace_front after 300 ticks (not all drawn)
-28279 screenshot 84_palace_front
-28289 at the capital 352 103 -896
-28609 frame 85_palace_corner_stair after 300 ticks (not all drawn)
-28609 screenshot 85_palace_corner_stair
-28619 at the capital 360 105 -940
-28939 frame 86_palace_library after 300 ticks (not all drawn)
-28939 screenshot 86_palace_library
-28951 at the capital 408 105 -940
-29269 frame 87_palace_war_room after 300 ticks (not all drawn)
-29269 screenshot 87_palace_war_room
-29280 at the capital 382 105 -961
-29599 frame 88_palace_treasury after 300 ticks (not all drawn)
-29599 screenshot 88_palace_treasury
-29609 at the capital 384 130 -946
-29817 chat: 【アルデア王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-29929 frame 89_palace_chapel after 300 ticks (not all drawn)
-29929 screenshot 89_palace_chapel
-29940 at the capital 384 140 -948
-30259 frame 90_palace_bedchamber after 300 ticks (not all drawn)
-30259 screenshot 90_palace_bedchamber
-30272 at the capital 384 152 -894
-30589 frame 91_palace_ballroom after 300 ticks (not all drawn)
-30589 screenshot 91_palace_ballroom
-30600 at the capital 384 98 -1034
-30919 frame 92_palace_north_stair after 300 ticks (not all drawn)
-30919 screenshot 92_palace_north_stair
-30930 at the capital 360 101 -1024
-30982 chat: 【グラナート王国】遠征隊が集まらず、遠征を見送りました
-31138 chat: 【イシュタリア王国】【イシュタリア王国】の行商隊（3人）が【ベルニカ王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-31249 frame 70_palace_north_stair_side after 300 ticks (not all drawn)
-31249 screenshot 70_palace_north_stair_side
-31260 at the capital 384 112 -1034
-31579 frame 71_palace_north_stair_above after 300 ticks (not all drawn)
-31579 screenshot 71_palace_north_stair_above
-31591 at the capital 364 94 -1010
-31909 frame 72_palace_guard_hall_door after 300 ticks (not all drawn)
-31909 screenshot 72_palace_guard_hall_door
-31920 at the capital 384 106 -856
-32081 chat: 【ハイデン王国】遠征隊が集まらず、遠征を見送りました
-32120 chat: 【アルデア王国】村の中心近くに銃工房（改造台）を設けました
-32120 chat: 【アルデア王国】遠征隊が集まらず、遠征を見送りました
-32239 frame 73_palace_south_stair_down after 300 ticks (not all drawn)
-32239 screenshot 73_palace_south_stair_down
-32251 at the capital 403 105 -912
-32569 frame 93_palace_gallery after 300 ticks (not all drawn)
-32569 screenshot 93_palace_gallery
-32582 at the capital 358 149 -928
-32899 frame 94_palace_ballroom_west after 300 ticks (not all drawn)
-32899 screenshot 94_palace_ballroom_west
-32911 at the capital 344 113 -968
-33229 frame 95_palace_tower_passage after 300 ticks (not all drawn)
-33229 screenshot 95_palace_tower_passage
-33239 at the capital 337 116 -975
-33559 frame 96_palace_tower_stair after 300 ticks (not all drawn)
-33559 screenshot 96_palace_tower_stair
-33569 at the capital 342 169 -978
-33889 frame 97_palace_tower_top after 300 ticks (not all drawn)
-33889 screenshot 97_palace_tower_top
-33900 at the capital 289 206 -922
-33906 chat: 【アルデア王国】遠征隊（2名・戦力232）が「gorgon temple」（iceandfire）への遠征の準備を始めました
-33906 chat: 【エルセン王国】遠征隊が集まらず、遠征を見送りました
-33963 chat: 【ドラヴィア王国】この地は村人の王国です
-34048 chat: 【ミルディン王国】遠征隊が集まらず、遠征を見送りました
-34219 frame 98_palace_roof_west after 300 ticks (not all drawn)
-34219 screenshot 98_palace_roof_west
-34231 at the capital 384 108 -949
-34379 field: struck 14395 field=10000.0 breached=false dist=7
-34381 screenshot 99_palace_at_field_struck
-34389 screenshot 79_palace_at_field_ring
-34404 king at 384.5 107.0 -955.5 (throne 384, 107, -956, 0.04 blocks)
-34404 capital census {imperial_guard=18, kingdom_guard=68, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=285, villager_general=4, villager_king=1}
-34441 audit throne at 384, 108, -949 chunks 81 unbuilt 0 integrity {"compared":2717794,"differ":4,"nearPalace":1,"pairs":{"air->sand":[4,[69,31,-12],[70,31,-11],[71,31,-11],[70,32,-11]]},"worstChunks":{"4,-1":4}} mspt 118.9 max 251.6 entities 1658 near 120 [oror_supreme_bosses:kingdom_guard=40, minecraft:villager=27, oror_supreme_bosses:imperial_guard=18, oror_supreme_bosses:royal_bodyguard=6, oror_supreme_bosses:royal_mage=4, oror_supreme_bosses:villager_general=4, superbwarfare:mk_42=3, minecraft:chicken=3, superbwarfare:bl_132=3, minecraft:cow=2]
-34443 mob batch [ain_sof_aur, angra_mainyu, arcana, bahamut, berit, brutality, chaos]
-34569 screenshot m01_mobs_a
-34709 screenshot m01_mobs_b
-34721 audit mobs 1 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 84.4 max 268.4 entities 1605 near 99 [minecraft:item=21, iceandfire:pixie=20, minecraft:skeleton=11, minecraft:rabbit=7, minecraft:villager=4, minecraft:creeper=3, minecraft:bee=3, minecraft:zombie=3, minecraft:pillager=2, quark:shiba=2]
-34739 mob batch [cursed_love, demiurgos, dungeon_minion, elseria, enkou, eomaia, fallen_savior]
-34889 screenshot m02_mobs_a
-35029 screenshot m02_mobs_b
-35039 audit mobs 2 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 108.4 max 322.2 entities 1638 near 126 [minecraft:item=47, iceandfire:pixie=20, minecraft:skeleton=11, minecraft:rabbit=10, minecraft:bee=6, minecraft:fox=4, friendsandfoes:moobloom=4, quark:shiba=4, minecraft:zombie=3, minecraft:creeper=3]
-35061 mob batch [familiar, ferdinand, forbidden_arcana, gokuka, hakyoku, hephaistos, huang_linghua]
-35209 screenshot m03_mobs_a
-35349 screenshot m03_mobs_b
-35359 audit mobs 3 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 136.1 max 2810.9 entities 1652 near 142 [minecraft:item=63, iceandfire:pixie=18, minecraft:skeleton=11, minecraft:rabbit=10, minecraft:bee=7, minecraft:fox=4, friendsandfoes:moobloom=4, quark:shiba=4, minecraft:zombie=3, minecraft:creeper=3]
-35394 mob batch [imperial_guard, innocence, kingdom_guard, kokuhaku, kurma, lucifara, magna_mater]
-35529 screenshot m04_mobs_a
-35669 screenshot m04_mobs_b
-35681 audit mobs 4 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 112.9 max 766.4 entities 1665 near 149 [minecraft:item=66, iceandfire:pixie=19, minecraft:skeleton=11, minecraft:rabbit=10, minecraft:bee=7, friendsandfoes:moobloom=4, quark:shiba=4, minecraft:fox=4, minecraft:creeper=3, minecraft:zombie=3]
-35699 mob batch [mary_sue, mels, merlinus, miyohime, nortia, nun, ouroboros]
-35849 screenshot m05_mobs_a
-35989 screenshot m05_mobs_b
-36001 audit mobs 5 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 116.3 max 222.0 entities 1696 near 157 [minecraft:item=64, iceandfire:pixie=22, minecraft:skeleton=11, minecraft:rabbit=10, friendsandfoes:moobloom=7, minecraft:bee=7, quark:shiba=6, minecraft:fox=5, minecraft:creeper=3, minecraft:zombie=3]
-36020 mob batch [relentless_research, riha, royal_archmage, royal_bodyguard, royal_mage, royal_sage, savior]
-36169 screenshot m06_mobs_a
-36309 screenshot m06_mobs_b
-36319 audit mobs 6 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 100.1 max 184.5 entities 1681 near 155 [minecraft:item=67, iceandfire:pixie=22, minecraft:skeleton=11, minecraft:rabbit=10, friendsandfoes:moobloom=7, quark:shiba=6, minecraft:fox=5, minecraft:bee=4, minecraft:zombie=3, minecraft:creeper=3]
-36341 mob batch [shinra, sweet_pact, taika, teia, tenki, valeria, villager_general]
-36489 screenshot m07_mobs_a
-36629 screenshot m07_mobs_b
-36639 audit mobs 7 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 137.0 max 581.9 entities 1694 near 157 [minecraft:item=65, iceandfire:pixie=21, minecraft:skeleton=11, minecraft:rabbit=10, friendsandfoes:moobloom=7, quark:shiba=6, minecraft:pillager=4, minecraft:bee=4, minecraft:fox=4, minecraft:vindicator=3]
-36659 mob batch [villager_king, yggdrasil]
-36659 chat: 王都警報：王国総力戦！ 親衛隊・近衛兵・賢者、出撃！
-36809 screenshot m08_mobs_a
-36949 screenshot m08_mobs_b
-36961 audit mobs 8 at -80, 164, -118 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 103.9 max 227.0 entities 1724 near 177 [minecraft:item=64, superbwarfare:projectile=22, iceandfire:pixie=21, minecraft:skeleton=11, minecraft:rabbit=10, friendsandfoes:moobloom=7, quark:shiba=6, minecraft:pillager=4, minecraft:fox=4, minecraft:vindicator=3]
-36989 finished: complete (palace only)
+381 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+481 screenshot popup_VersionCheckWarningScreen
+481 press gui.proceed
+482 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+583 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+643 press selectWorld.create
+644 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+744 screenshot popup_ConfirmScreen
+744 press gui.yes
+745 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+770 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+770 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+770 chat: [JEG] Commands
+770 chat: ------------------------------
+770 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+770 chat: ------------------------------
+770 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+770 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+770 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+770 chat: Nightfall / Sword Soaring is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+770 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+770 chat: OrorTester has made the advancement [Suit Up]
+770 chat: OrorTester has made the advancement [Ice and Fire]
+771 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+810 chat: Battle dimension backup completed.
+919 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1019 screenshot popup_
+1020 screen none in LOADING
+1024 chat: Your game mode has been updated to Creative Mode
+1050 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1061 stage at -128 88 -432
+1220 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1260 mob sweep: 51 kinds [ain_sof_aur, angra_mainyu, arcana, bahamut, berit, brutality, chaos, cursed_love, demiurgos, dungeon_minion, elseria, enkou, eomaia, fallen_savior, familiar, ferdinand, forbidden_arcana, gokuka, hakyoku, hephaistos, huang_linghua, imperial_guard, innocence, kingdom_guard, kokuhaku, kurma, lucifara, magna_mater, mary_sue, mels, merlinus, miyohime, nortia, nun, ouroboros, relentless_research, riha, royal_archmage, royal_bodyguard, royal_mage, royal_sage, savior, shinra, sweet_pact, taika, teia, tenki, valeria, villager_general, villager_king, yggdrasil]
+1260 palace only: planned to tick 35900
+1271 throne 384, 78, -1052
+1350 chat: Your game mode has been updated to Spectator Mode
+3126 at the capital 384 104 -1534
+3550 frame c01_capital_outer_wall_gate_n after 480 ticks (not all drawn)
+3550 screenshot c01_capital_outer_wall_gate_n
+3557 audit c01_capital_outer_wall_gate_n at 384, 104, -1534 chunks 81 unbuilt 0 integrity {"compared":2750970,"differ":176,"nearPalace":0,"pairs":{"air->brown_mushroom":[100,[-52,65,-576],[-64,65,-564],[-59,65,-563],[-63,65,-561]],"grass_block->sand":[28,[-64,64,-434],[45,64,-436],[42,64,-435],[43,64,-435]],"water->tall_seagrass":[18,[-41,60,-494],[-37,60,-494],[-41,60,-493],[-41,61,-494]],"grass_block->gravel":[8,[-61,64,-464],[-60,64,-464],[-59,64,-464],[-58,64,-464]],"water->seagrass":[8,[-46,60,-496],[-45,60,-496],[-42,60,-496],[-41,60,-496]],"carrots->air":[5,[62,65,-443],[63,65,-443],[62,65,-442],[63,65,-442]],"air->lily_pad":[5,[37,65,-499],[46,65,-491],[44,65,-487],[62,65,-507]],"lever->air":[2,[-2,42,-461],[2,42,-465]],"deepslate_bricks->bone_block":[2,[47,44,-475],[47,45,-475]]},"worstChunks":{"2,-28":21,"-4,-35":20,"-3,-31":12,"-4,-34":12,"3,-28":11,"-4,-33":9,"3,-36":9,"-4,-29":8,"-3,-36":8,"1,-32":7,"4,-36":7,"0,-28":6,"-1,-36":6,"4,-35":6,"1,-30":4}} mspt 13.9 max 53.9 entities 135 near 52 [oror_supreme_bosses:kingdom_guard=19, minecraft:falling_block=12, minecraft:cow=4, minecraft:chicken=4, superbwarfare:tow=2, oror_supreme_bosses:royal_mage=2, superbwarfare:bl_132=2, minecraft:player=1, oror_supreme_bosses:royal_archmage=1, minecraft:iron_golem=1]
+3667 at the capital 894 104 -1024
+4050 frame c02_capital_outer_wall_gate_e after 480 ticks (not all drawn)
+4050 screenshot c02_capital_outer_wall_gate_e
+4160 audit c02_capital_outer_wall_gate_e at 894, 104, -1024 chunks 81 unbuilt 0 integrity {"compared":2750970,"differ":158,"nearPalace":0,"pairs":{"grass_block->podzol":[73,[511,64,-55],[510,64,-54],[511,64,-54],[510,64,-53]],"air->brown_mushroom":[29,[448,66,-38],[448,66,-36],[448,66,-32],[449,65,-3]],"water->tall_seagrass":[24,[498,60,39],[500,60,40],[496,60,41],[500,60,42]],"water->seagrass":[7,[499,60,40],[496,60,42],[500,60,43],[500,60,44]],"air->lily_pad":[7,[494,65,43],[490,65,45],[492,65,79],[508,65,30]],"air->bone_block":[5,[464,41,0],[464,42,0],[464,43,1],[464,43,2]],"grass_block->sand":[5,[521,64,-16],[522,64,-16],[521,64,-15],[522,64,-15]],"obsidian->bone_block":[3,[464,41,4],[464,42,4],[464,43,3]],"air->sugar_cane":[2,[485,65,-48],[485,66,-48]],"water->mossy_cobblestone":[1,[495,64,-46]],"lever->air":[1,[465,42,-2]],"obsidian->coal_ore":[1,[464,40,3]]},"worstChunks":{"32,-3":45,"31,2":25,"31,-4":16,"29,0":14,"29,-1":11,"31,-3":7,"28,0":6,"31,4":5,"32,-1":5,"31,3":4,"30,-3":3,"31,-2":3,"28,-1":2,"30,2":2,"28,-3":2}} mspt 88.5 max 6744.8 entities 214 near 90 [minecraft:item=39, oror_supreme_bosses:kingdom_guard=21, minecraft:sheep=8, minecraft:cow=4, minecraft:chicken=4, superbwarfare:tow=2, oror_supreme_bosses:royal_mage=2, superbwarfare:mk_42=1, minecraft:player=1, oror_supreme_bosses:royal_archmage=1]
+4287 at the capital 384 104 -514
+4550 frame c03_capital_outer_wall_gate_s after 480 ticks (not all drawn)
+4550 screenshot c03_capital_outer_wall_gate_s
+4555 audit c03_capital_outer_wall_gate_s at 384, 104, -514 chunks 81 unbuilt 0 integrity {"compared":2751648,"differ":68,"nearPalace":0,"pairs":{"water->barnacles":[54,[-58,60,495],[-57,60,495],[-63,60,503],[-62,60,503]],"water->tall_seagrass":[8,[-28,60,508],[-28,61,508],[79,60,492],[77,60,494]],"water->seagrass":[6,[-32,60,507],[30,60,506],[72,60,491],[71,60,494]]},"worstChunks":{"-3,30":18,"4,30":17,"-4,31":10,"2,30":7,"1,31":6,"-1,31":4,"-2,31":3,"-4,30":2,"2,31":1}} mspt 19.1 max 43.5 entities 222 near 37 [oror_supreme_bosses:kingdom_guard=18, minecraft:sheep=5, minecraft:chicken=2, superbwarfare:tow=2, minecraft:falling_block=2, oror_supreme_bosses:royal_mage=2, oror_supreme_bosses:villager_general=1, minecraft:player=1, superbwarfare:bl_132=1, superbwarfare:mle_1934=1]
+4639 at the capital -126 104 -1024
+5050 frame c04_capital_outer_wall_gate_w after 480 ticks (not all drawn)
+5050 screenshot c04_capital_outer_wall_gate_w
+5055 audit c04_capital_outer_wall_gate_w at -126, 104, -1024 chunks 81 unbuilt 0 integrity {"compared":2750970,"differ":52,"nearPalace":0,"pairs":{"water->barnacles":[33,[-508,62,12],[-507,62,12],[-508,62,13],[-507,62,13]],"water->seagrass":[13,[-497,60,-64],[-508,60,-54],[-497,60,-46],[-497,60,57]],"water->tall_seagrass":[6,[-497,60,-43],[-497,61,-43],[-499,60,67],[-499,61,67]]},"worstChunks":{"-31,-4":11,"-31,3":9,"-31,-3":9,"-32,0":6,"-31,2":4,"-32,3":3,"-32,-3":3,"-32,4":2,"-32,-4":2,"-31,-2":2,"-31,0":1}} mspt 23.4 max 51.2 entities 330 near 110 [minecraft:falling_block=38, oror_supreme_bosses:kingdom_guard=27, minecraft:sheep=9, minecraft:chicken=7, minecraft:horse=6, minecraft:cow=4, superbwarfare:tow=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2]
+5116 at the capital 894 110 -1534
+5550 frame c05_capital_outer_wall_corner_ne after 480 ticks (not all drawn)
+5550 screenshot c05_capital_outer_wall_corner_ne
+5555 audit c05_capital_outer_wall_corner_ne at 894, 110, -1534 chunks 81 unbuilt 0 integrity {"compared":2710658,"differ":96,"nearPalace":0,"pairs":{"grass_block->sand":[57,[448,64,-568],[448,64,-567],[449,64,-567],[448,64,-566]],"grass_block->gravel":[21,[478,64,-439],[479,64,-439],[477,64,-438],[478,64,-438]],"water->seagrass":[10,[448,60,-507],[450,60,-506],[453,60,-506],[450,60,-504]],"water->tall_seagrass":[8,[449,60,-507],[449,60,-506],[449,60,-505],[448,60,-504]]},"worstChunks":{"29,-28":20,"28,-32":18,"34,-29":16,"28,-36":15,"29,-35":14,"31,-34":11,"31,-30":1,"28,-35":1}} mspt 26.0 max 104.5 entities 379 near 42 [minecraft:cow=8, oror_supreme_bosses:kingdom_guard=8, minecraft:horse=7, minecraft:sheep=7, minecraft:chicken=5, artifacts:mimic=3, minecraft:player=1, superbwarfare:bl_132=1, minecraft:husk=1, superbwarfare:hpj_11=1]
+5609 at the capital -126 110 -514
+6050 frame c06_capital_outer_wall_corner_sw after 480 ticks (not all drawn)
+6050 screenshot c06_capital_outer_wall_corner_sw
+6056 audit c06_capital_outer_wall_corner_sw at -126, 110, -514 chunks 81 unbuilt 0 integrity {"compared":2710618,"differ":51,"nearPalace":0,"pairs":{"water->tall_seagrass":[20,[-507,60,432],[-503,60,432],[-500,60,432],[-499,60,432]],"water->seagrass":[20,[-508,60,432],[-506,60,432],[-502,60,432],[-506,60,433]],"air->pumpkin":[11,[-560,65,496],[-556,65,496],[-555,65,496],[-554,65,496]]},"worstChunks":{"-32,27":39,"-35,31":11,"-31,27":1}} mspt 30.7 max 74.3 entities 476 near 89 [oror_supreme_bosses:kingdom_guard=15, minecraft:horse=15, minecraft:chicken=11, minecraft:item=10, minecraft:cow=8, minecraft:sheep=6, minecraft:villager=4, artifacts:mimic=4, minecraft:wandering_trader=2, superbwarfare:mle_1934=2]
+6095 at the capital 384 98 -1436
+6550 frame c07_capital_third_wall_gate_n after 480 ticks (not all drawn)
+6550 screenshot c07_capital_third_wall_gate_n
+6556 audit c07_capital_third_wall_gate_n at 384, 98, -1436 chunks 81 unbuilt 0 integrity {"compared":2770597,"differ":96,"nearPalace":0,"pairs":{"air->sand":[36,[-13,52,-417],[-12,52,-417],[-11,52,-417],[-10,52,-417]],"grass_block->sand":[33,[-64,64,-434],[-19,64,-418],[-18,64,-418],[-19,64,-417]],"grass_block->gravel":[8,[-61,64,-464],[-60,64,-464],[-59,64,-464],[-58,64,-464]],"air->brown_mushroom":[7,[-9,65,-465],[14,65,-446],[27,66,-469],[23,66,-467]],"carrots->air":[6,[62,65,-443],[63,65,-443],[62,65,-442],[63,65,-442]],"lever->air":[2,[-2,42,-461],[2,42,-465]],"deepslate_bricks->bone_block":[2,[47,44,-475],[47,45,-475]],"beetroots->air":[1,[74,65,-385]],"water->seagrass":[1,[32,64,-354]]},"worstChunks":{"2,-28":21,"-1,-27":19,"0,-22":17,"3,-28":11,"-4,-29":8,"-2,-27":5,"1,-30":4,"2,-30":2,"2,-23":1,"4,-25":1,"4,-28":1,"0,-28":1,"-1,-30":1,"-4,-28":1,"0,-30":1}} mspt 28.4 max 99.5 entities 497 near 111 [oror_supreme_bosses:kingdom_guard=38, minecraft:falling_block=26, minecraft:sheep=6, minecraft:chicken=6, minecraft:horse=5, superbwarfare:hpj_11=5, minecraft:cow=4, superbwarfare:bl_132=3, artifacts:mimic=3, superbwarfare:tow=2]
+6570 at the capital 796 98 -1024
+7050 frame c08_capital_third_wall_gate_e after 480 ticks (not all drawn)
+7050 screenshot c08_capital_third_wall_gate_e
+7055 audit c08_capital_third_wall_gate_e at 796, 98, -1024 chunks 81 unbuilt 0 integrity {"compared":2769189,"differ":244,"nearPalace":0,"pairs":{"coarse_dirt->podzol":[84,[368,64,-64],[369,64,-64],[370,64,-64],[371,64,-64]],"air->brown_mushroom":[50,[369,65,-63],[368,65,-57],[370,65,-56],[370,65,-54]],"grass_block->podzol":[27,[416,64,-51],[417,64,-51],[418,64,-51],[419,64,-51]],"wheat->air":[27,[346,65,-64],[347,65,-64],[348,65,-64],[349,65,-64]],"beetroots->air":[14,[372,65,-64],[372,65,-63],[373,65,-63],[372,65,-62]],"water->seagrass":[6,[352,64,26],[352,64,36],[352,64,37],[352,64,38]],"air->bone_block":[5,[464,41,0],[464,42,0],[464,43,1],[464,43,2]],"stone->gravel":[5,[405,63,29],[405,63,30],[406,63,30],[405,63,31]],"stone->coal_ore":[4,[400,63,21],[400,63,22],[401,63,22],[400,63,23]],"cobblestone->cracked_stone_bricks":[4,[413,30,-3],[414,30,-2],[414,30,-1],[415,30,-1]],"obsidian->bone_block":[3,[464,41,4],[464,42,4],[464,43,3]],"cobblestone->mossy_stone_bricks":[3,[414,30,-3],[415,30,-2],[413,30,-1]],"carrots->air":[3,[426,65,30],[425,65,31],[426,65,31]],"cobblestone->stone_bricks":[2,[415,30,-3],[413,30,-2]],"air->urn":[2,[416,31,-18],[416,31,-17]],"air->lily_pad":[2,[384,65,37],[416,65,39]],"grass_block->mossy_cobblestone":[1,[422,64,-49]],"obsidian->coal_ore":[1,[464,40,3]],"lever->air":[1,[465,42,-2]]},"worstChunks":{"23,-4":80,"26,-4":28,"26,-3":24,"25,1":21,"21,-4":17,"29,0":14,"29,-1":11,"25,-1":9,"26,1":7,"24,2":7,"28,0":6,"25,-3":4,"22,2":3,"28,-1":2,"26,-2":2}} mspt 39.9 max 124.0 entities 585 near 143 [minecraft:item=43, oror_supreme_bosses:kingdom_guard=37, minecraft:cow=12, minecraft:sheep=10, minecraft:chicken=10, superbwarfare:hpj_11=6, iceandfire:stymphalian_bird=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2]
+7153 at the capital 384 98 -612
+7550 frame c09_capital_third_wall_gate_s after 480 ticks (not all drawn)
+7550 screenshot c09_capital_third_wall_gate_s
+7557 audit c09_capital_third_wall_gate_s at 384, 98, -612 chunks 81 unbuilt 0 integrity {"compared":2771175,"differ":17,"nearPalace":0,"pairs":{"water->seagrass":[7,[-64,64,343],[-64,64,355],[-64,64,388],[-64,64,390]],"air->urn":[4,[-17,19,416],[-12,31,417],[25,19,416],[24,19,417]],"air->gravel":[4,[-39,52,416],[-37,52,416],[-36,52,416],[70,43,418]],"stone->diorite":[2,[-33,63,417],[-33,63,418]]},"worstChunks":{"-3,26":5,"-4,24":2,"1,26":2,"2,22":2,"4,26":1,"-4,21":1,"-2,21":1,"-4,22":1,"-2,26":1,"-1,26":1}} mspt 40.8 max 119.1 entities 558 near 70 [oror_supreme_bosses:kingdom_guard=33, minecraft:chicken=7, minecraft:sheep=5, superbwarfare:hpj_11=4, artifacts:mimic=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2, superbwarfare:bl_132=2]
+7571 at the capital -28 98 -1024
+8050 frame c10_capital_third_wall_gate_w after 480 ticks (not all drawn)
+8050 screenshot c10_capital_third_wall_gate_w
+8058 audit c10_capital_third_wall_gate_w at -28, 98, -1024 chunks 81 unbuilt 0 integrity {"compared":2773304,"differ":107,"nearPalace":0,"pairs":{"air->sand":[67,[-417,52,47],[-417,52,48],[-417,52,49],[-417,52,50]],"grass_block->sand":[30,[-401,64,54],[-402,64,55],[-401,64,55],[-401,64,56]],"air->gravel":[5,[-417,52,-1],[-416,52,-1],[-347,52,56],[-348,52,57]],"water->seagrass":[4,[-376,64,-29],[-384,64,30],[-384,64,62],[-384,64,63]],"air->glow_lichen":[1,[-347,19,-64]]},"worstChunks":{"-26,2":31,"-26,3":29,"-26,4":14,"-23,-2":8,"-22,1":5,"-27,3":5,"-25,3":4,"-22,3":3,"-24,3":2,"-24,-2":1,"-22,-4":1,"-24,1":1,"-27,2":1,"-27,-1":1,"-26,-1":1}} mspt 33.3 max 88.3 entities 596 near 136 [minecraft:falling_block=45, oror_supreme_bosses:kingdom_guard=33, minecraft:cow=13, minecraft:sheep=9, minecraft:chicken=6, superbwarfare:hpj_11=4, superbwarfare:mle_1934=3, minecraft:horse=3, minecraft:item=3, superbwarfare:tow=2]
+8070 at the capital 796 104 -1436
+8536 chat: 【ルクセリア王国】この地は村人の王国です
+8550 frame c11_capital_third_wall_corner_ne after 480 ticks (not all drawn)
+8550 screenshot c11_capital_third_wall_corner_ne
+8558 audit c11_capital_third_wall_corner_ne at 796, 104, -1436 chunks 81 unbuilt 0 integrity {"compared":3057491,"differ":541,"nearPalace":0,"pairs":{"grass_block->sand":[193,[394,64,-402],[391,64,-401],[392,64,-401],[393,64,-401]],"grass_block->cave_air":[62,[350,64,-448],[351,64,-448],[350,64,-447],[351,64,-447]],"grass_block->podzol":[52,[383,64,-339],[383,64,-338],[383,64,-337],[399,64,-341]],"air->water":[48,[408,43,-417],[409,43,-417],[410,43,-417],[411,43,-417]],"coarse_dirt->podzol":[39,[384,64,-373],[385,64,-373],[386,64,-373],[384,64,-372]],"grass_block->gravel":[20,[478,64,-439],[479,64,-439],[477,64,-438],[478,64,-438]],"obsidian->stone":[16,[410,7,-464],[410,7,-462],[411,8,-464],[412,8,-464]],"gravel->cave_air":[16,[351,64,-443],[351,64,-442],[352,64,-443],[353,64,-443]],"beetroots->air":[14,[350,65,-443],[350,65,-442],[351,65,-442],[351,65,-441]],"beetroots->cave_air":[11,[351,65,-443],[353,65,-443],[354,65,-443],[355,65,-443]],"obsidian->cave_air":[9,[410,9,-464],[411,9,-464],[412,9,-464],[410,9,-463]],"air->sand":[9,[391,52,-417],[392,52,-417],[391,52,-416],[390,52,-415]],"grass_block->stone":[9,[349,64,-448],[349,64,-447],[349,64,-445],[357,64,-453]],"gravel->stone":[8,[350,64,-443],[350,64,-442],[351,64,-441],[357,64,-442]],"grass_block->air":[7,[444,64,-403],[445,64,-403],[444,64,-402],[445,64,-402]],"gravel->air":[7,[441,64,-404],[442,64,-404],[443,64,-404],[442,64,-403]],"polished_blackstone_bricks->cave_air":[6,[356,65,-451],[357,65,-451],[358,65,-451],[356,66,-451]],"air->urn":[6,[336,17,-350],[354,33,-354],[385,19,-415],[384,31,-414]],"obsidia mspt 46.3 max 131.9 entities 613 near 105 [oror_supreme_bosses:kingdom_guard=18, minecraft:sheep=13, minecraft:cow=13, minecraft:chicken=11, minecraft:item=9, minecraft:horse=8, superbwarfare:hpj_11=5, minecraft:pillager=4, minecraft:witch=4, minecraft:cave_spider=4]
+8571 at the capital -28 104 -612
+8996 chat: 【カローネ王国】この地は村人の王国です
+9050 frame c12_capital_third_wall_corner_sw after 480 ticks (not all drawn)
+9050 screenshot c12_capital_third_wall_corner_sw
+9058 audit c12_capital_third_wall_corner_sw at -28, 104, -612 chunks 81 unbuilt 0 integrity {"compared":3056195,"differ":176,"nearPalace":0,"pairs":{"grass_block->sand":[85,[-465,64,388],[-465,64,404],[-465,64,405],[-465,64,406]],"air->smooth_basalt":[24,[-417,19,374],[-417,20,373],[-417,20,374],[-417,21,371]],"air->calcite":[21,[-417,19,368],[-417,19,371],[-417,19,372],[-417,19,373]],"grass_block->gravel":[18,[-459,64,400],[-458,64,400],[-457,64,400],[-456,64,400]],"air->sand":[13,[-417,52,387],[-417,52,388],[-417,52,389],[-414,52,372]],"air->amethyst_block":[6,[-417,19,369],[-417,19,370],[-417,20,400],[-417,21,400]],"carrots->air":[4,[-439,65,352],[-438,65,352],[-439,65,353],[-438,65,353]],"wheat->air":[4,[-385,65,437],[-386,65,438],[-385,65,438],[-385,65,439]],"air->urn":[1,[-337,9,359]]},"worstChunks":{"-26,22":30,"-27,23":23,"-26,21":14,"-26,23":14,"-26,25":10,"-28,22":10,"-25,22":10,"-30,25":9,"-24,27":7,"-27,25":7,"-24,21":7,"-26,24":7,"-29,25":6,"-29,24":6,"-24,28":5}} mspt 39.9 max 119.1 entities 787 near 125 [minecraft:falling_block=25, minecraft:item=23, oror_supreme_bosses:kingdom_guard=22, minecraft:sheep=9, minecraft:chicken=9, minecraft:cow=8, minecraft:villager=6, minecraft:horse=5, superbwarfare:hpj_11=5, superbwarfare:mle_1934=4]
+9130 at the capital 384 94 -1266
+9167 chat: 【アルデア王国】この地は村人の王国です
+9167 chat: 【アルデア王国】遠征隊（2名・戦力232）が「ati stoneworks」（ati_structures）への遠征の準備を始めました
+9224 chat: 【ルクセリア王国】この地は村人の王国です
+9224 chat: 【ルクセリア王国】遠征隊（5名・戦力580）が「shiraz palace」（dungeons_arise）への遠征の準備を始めました
+9274 chat: 【ベルニカ王国】この地は村人の王国です
+9302 chat: 【ベルニカ王国】この地は村人の王国です
+9302 chat: 【ベルニカ王国】遠征隊（2名・戦力232）が「acid pit」（alexscaves）への遠征の準備を始めました
+9334 chat: 【グラナート王国】この地は村人の王国です
+9417 chat: 【イシュタリア王国】この地は村人の王国です
+9417 chat: 【イシュタリア王国】遠征隊（4名・戦力464）が「mushroom mines」（dungeons_arise）への遠征の準備を始めました
+9550 frame c13_capital_second_wall_gate_n after 480 ticks (not all drawn)
+9550 screenshot c13_capital_second_wall_gate_n
+9555 audit c13_capital_second_wall_gate_n at 384, 94, -1266 chunks 81 unbuilt 0 integrity {"compared":2800779,"differ":250,"nearPalace":0,"pairs":{"grass_block->sand":[114,[-60,64,-274],[-62,64,-273],[-61,64,-273],[-60,64,-273]],"chest->lootr_chest":[68,[-53,66,-241],[-61,70,-246],[-55,66,-228],[-56,66,-182]],"grass_block->gravel":[21,[-13,64,-192],[10,64,-243],[10,64,-242],[11,64,-242]],"cobblestone->mossy_stone_bricks":[16,[46,51,-217],[47,51,-217],[45,51,-216],[44,51,-215]],"cobblestone->stone_bricks":[16,[-32,30,-281],[45,51,-217],[44,51,-216],[46,51,-216]],"cobblestone->cracked_stone_bricks":[12,[-31,30,-281],[-30,30,-281],[-29,30,-281],[44,51,-217]],"air->lootr_chest":[1,[45,52,-213]],"air->sand":[1,[0,52,-282]],"lantern->air":[1,[-14,46,-191]]},"worstChunks":{"2,-19":27,"-1,-18":26,"4,-12":22,"2,-14":21,"1,-18":21,"3,-18":20,"4,-18":16,"-3,-17":8,"0,-16":8,"1,-12":6,"-4,-18":6,"2,-12":5,"4,-13":5,"-4,-12":5,"-2,-18":4}} mspt 84.2 max 177.4 entities 951 near 324 [minecraft:villager=191, minecraft:falling_block=48, oror_supreme_bosses:kingdom_guard=36, minecraft:chicken=17, minecraft:sheep=12, minecraft:horse=6, artifacts:mimic=3, oror_supreme_bosses:royal_mage=2, superbwarfare:mle_1934=2, superbwarfare:mk_42=1]
+9630 at the capital 384 94 -782
+9696 chat: 【ベルニカ王国】この地は村人の王国です
+9696 chat: 【ベルニカ王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+9788 chat: 【エルセン王国】この地は村人の王国です
+9788 chat: 【エルセン王国】遠征隊（4名・戦力464）が「kisegi sanctuary」（dungeons_arise）への遠征の準備を始めました
+9803 chat: 【ベルニカ王国】この地は村人の王国です
+9922 chat: 【ミルディン王国】この地は村人の王国です
+9924 chat: 【ミルディン王国】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
+10004 chat: 【ミルディン王国】この地は村人の王国です
+10004 chat: 【ミルディン王国】遠征隊（3名・戦力348）が「obsidilith arena」（bosses_of_mass_destruction）への遠征の準備を始めました
+10037 chat: 【ミルディン王国】この地は村人の王国です
+10037 chat: 【ミルディン王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+10050 frame c14_capital_second_wall_gate_s after 480 ticks (not all drawn)
+10050 screenshot c14_capital_second_wall_gate_s
+10060 audit c14_capital_second_wall_gate_s at 384, 94, -782 chunks 81 unbuilt 0 integrity {"compared":2842188,"differ":258,"nearPalace":0,"pairs":{"air->water":[150,[-55,52,256],[-54,52,256],[-53,52,256],[-52,52,256]],"chest->lootr_chest":[47,[-60,66,187],[-55,66,222],[-57,70,221],[-61,70,223]],"grass_block->sand":[37,[44,64,272],[45,64,272],[46,64,272],[47,64,272]],"water->barnacles":[6,[-2,62,313],[-4,62,314],[-3,62,314],[-2,62,314]],"air->brown_mushroom":[6,[-36,66,186],[-12,66,208],[-14,66,234],[11,66,208]],"water->seagrass":[5,[-62,60,314],[-63,60,315],[-60,60,316],[-64,60,319]],"water->tall_seagrass":[2,[-64,60,315],[-64,61,315]],"air->furnace":[1,[-15,7,260]],"air->urn":[1,[43,19,273]],"air->red_bed":[1,[-16,7,259]],"deepslate_bricks->lootr_chest":[1,[-15,7,262]],"air->fletching_table":[1,[-15,7,261]]},"worstChunks":{"-3,19":42,"-4,19":31,"-2,19":30,"3,17":27,"-3,16":24,"-4,16":18,"-1,19":18,"2,17":6,"-4,15":5,"3,16":5,"-4,14":4,"1,11":4,"-1,16":4,"4,15":3,"0,13":3}} mspt 78.7 max 181.3 entities 974 near 251 [minecraft:villager=188, oror_supreme_bosses:kingdom_guard=32, minecraft:sheep=10, minecraft:chicken=6, minecraft:cow=3, artifacts:mimic=3, superbwarfare:mle_1934=2, minecraft:horse=2, oror_supreme_bosses:royal_mage=2, superbwarfare:hpj_11=2]
+10072 at the capital 384 90 -1078
+10550 frame c15_capital_inner_wall_gate_n after 480 ticks (not all drawn)
+10550 screenshot c15_capital_inner_wall_gate_n
+10558 audit c15_capital_inner_wall_gate_n at 384, 90, -1078 chunks 81 unbuilt 0 integrity {"compared":2792961,"differ":117,"nearPalace":87,"pairs":{"grass_block->sand":[48,[-34,64,-112],[-33,64,-112],[-33,64,-111],[-32,64,-112]],"air->brown_mushroom":[27,[-64,77,14],[-64,77,15],[31,65,-77],[36,65,-80]],"air->sand":[20,[-13,52,-72],[-12,52,-71],[-11,52,-71],[-12,52,-70]],"grass_block->gravel":[16,[15,64,-91],[14,64,-90],[15,64,-90],[14,64,-89]],"water->tall_seagrass":[4,[-58,60,-128],[-58,60,-127],[-58,61,-128],[-58,61,-127]],"air->white_corundum_cluster":[1,[31,34,-70]],"water->seagrass":[1,[-61,60,-128]]},"worstChunks":{"0,-6":31,"-1,-5":20,"-2,-7":14,"1,-5":9,"2,-5":8,"3,-5":8,"1,-6":7,"-4,-8":5,"-3,-7":3,"4,-1":3,"4,-4":2,"2,-6":2,"-4,0":2,"4,-2":1,"4,-3":1}} mspt 48.6 max 156.9 entities 1041 near 182 [minecraft:villager=74, oror_supreme_bosses:kingdom_guard=46, oror_supreme_bosses:imperial_guard=18, minecraft:chicken=13, oror_supreme_bosses:royal_bodyguard=6, minecraft:sheep=6, oror_supreme_bosses:villager_general=4, oror_supreme_bosses:royal_mage=3, minecraft:item=3, superbwarfare:mk_42=1]
+10570 at the capital 384 90 -970
+10978 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
+11050 frame c16_capital_inner_wall_gate_s after 480 ticks (not all drawn)
+11050 screenshot c16_capital_inner_wall_gate_s
+11056 audit c16_capital_inner_wall_gate_s at 384, 90, -970 chunks 81 unbuilt 0 integrity {"compared":2793918,"differ":83,"nearPalace":3,"pairs":{"air->brown_mushroom":[35,[-64,77,14],[-64,77,15],[-47,65,110],[-32,75,31]],"water->tall_seagrass":[24,[-47,60,124],[-45,60,124],[-46,60,125],[-48,60,127]],"water->seagrass":[11,[-63,60,124],[-48,60,124],[-48,60,126],[-46,60,126]],"air->lily_pad":[7,[-60,65,125],[-57,65,125],[-43,65,123],[-48,65,126]],"cobblestone->cracked_stone_bricks":[3,[79,30,70],[78,30,71],[79,30,71]],"obsidian->bone_block":[1,[38,35,111]],"air->urn":[1,[-62,19,69]],"cobblestone->stone_bricks":[1,[78,30,70]]},"worstChunks":{"-3,7":20,"3,7":11,"4,4":6,"4,7":5,"1,5":4,"3,4":4,"4,-1":3,"-4,7":3,"0,4":3,"1,6":3,"2,7":3,"1,4":2,"-2,6":2,"-1,6":2,"2,6":2}} mspt 41.8 max 141.4 entities 1065 near 193 [minecraft:villager=88, oror_supreme_bosses:kingdom_guard=41, oror_supreme_bosses:imperial_guard=18, minecraft:chicken=9, minecraft:sheep=7, oror_supreme_bosses:royal_bodyguard=6, oror_supreme_bosses:villager_general=4, oror_supreme_bosses:royal_mage=3, minecraft:horse=3, minecraft:item=3]
+11070 at the capital -81 108 -1062
+11328 chat: §6[王都] §f王都の御用商人が【ベルニカ王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+11550 frame c17_capital_turret_battery_w after 480 ticks (not all drawn)
+11550 screenshot c17_capital_turret_battery_w
+11556 audit c17_capital_turret_battery_w at -81, 108, -1062 chunks 81 unbuilt 0 integrity {"compared":2767462,"differ":67,"nearPalace":0,"pairs":{"water->barnacles":[29,[-508,62,12],[-507,62,12],[-508,62,13],[-507,62,13]],"water->tall_seagrass":[22,[-498,60,-104],[-498,60,-103],[-497,60,-103],[-498,60,-102]],"water->seagrass":[14,[-508,60,-112],[-506,60,-112],[-507,60,-95],[-507,60,-94]],"air->gravel":[2,[-417,52,-1],[-416,52,-1]]},"worstChunks":{"-31,-6":13,"-31,-4":11,"-32,-7":10,"-31,-3":9,"-32,0":6,"-32,-6":6,"-32,-3":3,"-31,-5":2,"-32,-4":2,"-31,-2":2,"-27,-1":1,"-26,-1":1,"-31,0":1}} mspt 42.9 max 196.3 entities 916 near 144 [minecraft:falling_block=47, oror_supreme_bosses:kingdom_guard=33, minecraft:sheep=13, minecraft:cow=12, minecraft:horse=6, superbwarfare:hpj_11=5, minecraft:chicken=4, artifacts:mimic=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2]
+11570 at the capital 707 108 -1489
+11716 chat: 【グラナート王国】この地は村人の王国です
+12050 frame c18_capital_turret_battery_n after 480 ticks (not all drawn)
+12050 screenshot c18_capital_turret_battery_n
+12055 audit c18_capital_turret_battery_n at 707, 108, -1489 chunks 81 unbuilt 0 integrity {"compared":2796821,"differ":161,"nearPalace":0,"pairs":{"grass_block->cave_air":[62,[350,64,-448],[351,64,-448],[350,64,-447],[351,64,-447]],"gravel->cave_air":[16,[351,64,-443],[351,64,-442],[352,64,-443],[353,64,-443]],"beetroots->air":[11,[350,65,-443],[350,65,-442],[351,65,-442],[351,65,-441]],"beetroots->cave_air":[11,[351,65,-443],[353,65,-443],[354,65,-443],[355,65,-443]],"water->tall_seagrass":[10,[272,60,-491],[273,60,-489],[272,60,-487],[273,60,-487]],"air->sand":[9,[391,52,-417],[392,52,-417],[391,52,-416],[390,52,-415]],"grass_block->stone":[9,[349,64,-448],[349,64,-447],[349,64,-445],[357,64,-453]],"gravel->stone":[8,[350,64,-443],[350,64,-442],[351,64,-441],[357,64,-442]],"grass_block->sand":[8,[394,64,-402],[391,64,-401],[392,64,-401],[393,64,-401]],"polished_blackstone_bricks->cave_air":[6,[356,65,-451],[357,65,-451],[358,65,-451],[356,66,-451]],"chest->lootr_chest":[5,[263,65,-431],[260,66,-422],[266,66,-419],[263,70,-423]],"air->urn":[2,[385,19,-415],[384,31,-414]],"air->brown_mushroom":[2,[261,65,-477],[261,65,-476]],"deepslate_bricks->medium_amethyst_bud":[1,[352,7,-476]],"deepslate_bricks->large_amethyst_bud":[1,[353,4,-474]]},"worstChunks":{"22,-28":67,"22,-29":33,"21,-28":23,"24,-26":17,"17,-31":10,"16,-27":5,"16,-30":2,"22,-30":2,"24,-27":2}} mspt 39.9 max 109.7 entities 921 near 121 [minecraft:chicken=30, oror_supreme_bosses:kingdom_guard=21, minecraft:sheep=20, minecraft:villager=10, minecraft:horse=10, minecraft:cow=9, superbwarfare:hpj_11=6, minecraft:cave_spider=3, superbwarfare:mle_1934=3, superbwarfare:bl_132=2]
+12123 at the capital 689 108 -559
+12550 frame c19_capital_turret_battery_s after 480 ticks (not all drawn)
+12550 screenshot c19_capital_turret_battery_s
+12556 audit c19_capital_turret_battery_s at 689, 108, -559 chunks 81 unbuilt 0 integrity {"compared":2799331,"differ":139,"nearPalace":0,"pairs":{"water->barnacles":[41,[275,60,492],[275,60,493],[287,60,504],[287,60,505]],"grass_block->sand":[33,[286,64,432],[287,64,432],[285,64,433],[286,64,433]],"water->tall_seagrass":[22,[252,60,507],[252,61,507],[256,60,487],[256,60,489]],"water->seagrass":[21,[254,60,508],[257,60,487],[258,60,487],[259,60,487]],"beetroots->air":[10,[297,65,416],[383,65,436],[379,65,437],[380,65,437]],"wheat->air":[6,[287,65,437],[349,65,436],[349,65,437],[350,65,438]],"air->brown_mushroom":[4,[365,66,407],[367,66,409],[366,66,412],[367,67,415]],"air->urn":[1,[377,25,402]],"chest->lootr_chest":[1,[244,65,428]]},"worstChunks":{"17,30":19,"20,29":17,"16,30":16,"18,28":11,"18,30":11,"23,27":9,"20,30":8,"21,30":8,"17,27":6,"17,31":6,"20,31":5,"22,25":4,"21,27":3,"15,31":3,"21,31":3}} mspt 46.1 max 103.1 entities 955 near 94 [minecraft:horse=20, oror_supreme_bosses:kingdom_guard=15, minecraft:sheep=14, minecraft:item=14, minecraft:cow=9, minecraft:chicken=8, minecraft:cave_spider=2, superbwarfare:mle_1934=2, superbwarfare:hpj_11=2, minecraft:pillager=1]
+12570 at the capital -94 103 -1062
+13050 frame c33_capital_battery_gun_view_w after 480 ticks (not all drawn)
+13050 screenshot c33_capital_battery_gun_view_w
+13057 audit c33_capital_battery_gun_view_w at -94, 103, -1062 chunks 81 unbuilt 0 integrity {"compared":2767462,"differ":67,"nearPalace":0,"pairs":{"water->barnacles":[29,[-508,62,12],[-507,62,12],[-508,62,13],[-507,62,13]],"water->tall_seagrass":[22,[-498,60,-104],[-498,60,-103],[-497,60,-103],[-498,60,-102]],"water->seagrass":[14,[-508,60,-112],[-506,60,-112],[-507,60,-95],[-507,60,-94]],"air->gravel":[2,[-417,52,-1],[-416,52,-1]]},"worstChunks":{"-31,-6":13,"-31,-4":11,"-32,-7":10,"-31,-3":9,"-32,0":6,"-32,-6":6,"-32,-3":3,"-31,-5":2,"-32,-4":2,"-31,-2":2,"-27,-1":1,"-26,-1":1,"-31,0":1}} mspt 43.9 max 89.1 entities 1060 near 153 [minecraft:falling_block=47, oror_supreme_bosses:kingdom_guard=34, minecraft:sheep=16, minecraft:cow=11, minecraft:chicken=9, minecraft:horse=9, superbwarfare:hpj_11=5, artifacts:mimic=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2]
+13071 at the capital -129 84 -1124
+13550 frame c20_capital_turret_redoubt_w after 480 ticks (not all drawn)
+13550 screenshot c20_capital_turret_redoubt_w
+13556 audit c20_capital_turret_redoubt_w at -129, 84, -1124 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":122,"nearPalace":0,"pairs":{"water->tall_seagrass":[52,[-498,60,-175],[-499,60,-174],[-498,60,-172],[-498,60,-171]],"water->seagrass":[35,[-497,60,-176],[-506,60,-144],[-500,60,-144],[-501,60,-143]],"water->barnacles":[28,[-498,60,-127],[-497,60,-127],[-498,60,-122],[-498,60,-121]],"grass_block->gravel":[6,[-540,64,-176],[-539,64,-176],[-538,64,-176],[-537,64,-176]],"air->brown_mushroom":[1,[-468,66,-176]]},"worstChunks":{"-32,-8":28,"-31,-6":13,"-31,-4":11,"-32,-11":11,"-31,-10":10,"-32,-7":10,"-31,-3":9,"-31,-9":7,"-32,-6":6,"-34,-11":6,"-32,-3":3,"-32,-9":3,"-31,-5":2,"-32,-4":2,"-30,-11":1}} mspt 40.9 max 81.0 entities 1065 near 146 [oror_supreme_bosses:kingdom_guard=32, minecraft:falling_block=27, minecraft:cow=19, minecraft:sheep=18, minecraft:chicken=12, minecraft:horse=6, artifacts:mimic=5, superbwarfare:hpj_11=5, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3]
+13571 at the capital 897 84 -924
+14050 frame c21_capital_turret_redoubt_e after 480 ticks (not all drawn)
+14050 screenshot c21_capital_turret_redoubt_e
+14058 audit c21_capital_turret_redoubt_e at 897, 84, -924 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":89,"nearPalace":0,"pairs":{"water->tall_seagrass":[38,[494,60,103],[493,60,104],[494,60,104],[493,60,105]],"grass_block->podzol":[22,[511,64,163],[510,64,164],[511,64,164],[510,64,165]],"water->seagrass":[15,[494,60,102],[494,60,105],[493,60,106],[494,60,107]],"air->lily_pad":[10,[494,65,43],[490,65,45],[492,65,79],[494,65,123]],"air->brown_mushroom":[3,[476,65,44],[476,65,89],[591,65,99]],"water->mossy_cobblestone":[1,[501,64,175]]},"worstChunks":{"31,2":25,"31,10":23,"30,6":18,"30,7":6,"31,4":5,"31,3":4,"31,5":2,"30,2":2,"30,4":1,"29,5":1,"36,6":1,"29,2":1}} mspt 59.9 max 151.5 entities 1059 near 116 [minecraft:item=33, oror_supreme_bosses:kingdom_guard=30, minecraft:sheep=10, minecraft:chicken=7, minecraft:horse=4, superbwarfare:hpj_11=4, oror_supreme_bosses:imperial_guard=3, minecraft:cow=3, superbwarfare:mk_42=2, superbwarfare:tow=2]
+14070 at the capital -122 67 -1124
+14550 frame c31_capital_redoubt_door_w after 480 ticks (not all drawn)
+14550 screenshot c31_capital_redoubt_door_w
+14555 audit c31_capital_redoubt_door_w at -122, 67, -1124 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":122,"nearPalace":0,"pairs":{"water->tall_seagrass":[52,[-498,60,-175],[-499,60,-174],[-498,60,-172],[-498,60,-171]],"water->seagrass":[35,[-497,60,-176],[-506,60,-144],[-500,60,-144],[-501,60,-143]],"water->barnacles":[28,[-498,60,-127],[-497,60,-127],[-498,60,-122],[-498,60,-121]],"grass_block->gravel":[6,[-540,64,-176],[-539,64,-176],[-538,64,-176],[-537,64,-176]],"air->brown_mushroom":[1,[-468,66,-176]]},"worstChunks":{"-32,-8":28,"-31,-6":13,"-31,-4":11,"-32,-11":11,"-31,-10":10,"-32,-7":10,"-31,-3":9,"-31,-9":7,"-32,-6":6,"-34,-11":6,"-32,-3":3,"-32,-9":3,"-31,-5":2,"-32,-4":2,"-30,-11":1}} mspt 40.4 max 85.3 entities 1113 near 162 [minecraft:falling_block=49, oror_supreme_bosses:kingdom_guard=30, minecraft:cow=19, minecraft:sheep=18, minecraft:chicken=9, minecraft:horse=6, artifacts:mimic=5, superbwarfare:hpj_11=5, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3]
+14571 at the capital -141 65 -1125
+15050 frame c32_capital_redoubt_room_w after 480 ticks (not all drawn)
+15050 screenshot c32_capital_redoubt_room_w
+15056 audit c32_capital_redoubt_room_w at -141, 65, -1125 chunks 81 unbuilt 0 integrity {"compared":2750346,"differ":122,"nearPalace":0,"pairs":{"water->tall_seagrass":[52,[-498,60,-175],[-499,60,-174],[-498,60,-172],[-498,60,-171]],"water->seagrass":[35,[-497,60,-176],[-506,60,-144],[-500,60,-144],[-501,60,-143]],"water->barnacles":[28,[-498,60,-127],[-497,60,-127],[-498,60,-122],[-498,60,-121]],"grass_block->gravel":[6,[-540,64,-176],[-539,64,-176],[-538,64,-176],[-537,64,-176]],"air->brown_mushroom":[1,[-468,66,-176]]},"worstChunks":{"-32,-8":28,"-31,-6":13,"-31,-4":11,"-32,-11":11,"-31,-10":10,"-32,-7":10,"-31,-3":9,"-31,-9":7,"-32,-6":6,"-34,-11":6,"-32,-3":3,"-32,-9":3,"-31,-5":2,"-32,-4":2,"-30,-11":1}} mspt 47.1 max 89.7 entities 1063 near 140 [oror_supreme_bosses:kingdom_guard=31, minecraft:falling_block=20, minecraft:cow=19, minecraft:sheep=18, minecraft:chicken=12, minecraft:horse=6, artifacts:mimic=6, superbwarfare:hpj_11=5, superbwarfare:tow=3, oror_supreme_bosses:imperial_guard=3]
+15070 at the capital -21 76 -1066
+15550 frame c22_capital_turret_aa_w after 480 ticks (not all drawn)
+15550 screenshot c22_capital_turret_aa_w
+15556 audit c22_capital_turret_aa_w at -21, 76, -1066 chunks 81 unbuilt 0 integrity {"compared":2771540,"differ":92,"nearPalace":0,"pairs":{"air->sand":[51,[-366,43,-25],[-367,43,-24],[-366,43,-24],[-367,43,-23]],"air->water":[17,[-342,31,-80],[-341,31,-80],[-340,31,-80],[-339,31,-80]],"air->gravel":[15,[-417,52,-1],[-416,52,-1],[-350,52,-101],[-349,52,-101]],"grass_block->sand":[5,[-339,64,30],[-338,64,30],[-339,64,31],[-338,64,31]],"water->seagrass":[3,[-376,64,-29],[-384,64,30],[-344,64,-95]],"air->glow_lichen":[1,[-347,19,-64]]},"worstChunks":{"-22,-7":30,"-22,-6":27,"-22,-5":17,"-23,-2":8,"-22,1":5,"-24,-2":1,"-22,-4":1,"-24,1":1,"-27,-1":1,"-26,-1":1}} mspt 41.6 max 87.8 entities 1075 near 129 [oror_supreme_bosses:kingdom_guard=33, minecraft:falling_block=30, minecraft:cow=14, minecraft:sheep=8, minecraft:item=6, superbwarfare:hpj_11=6, minecraft:horse=5, minecraft:chicken=4, superbwarfare:mle_1934=4, superbwarfare:tow=2]
+15609 at the capital 757 76 -1209
+16050 frame c23_capital_turret_aa_ne after 480 ticks (not all drawn)
+16050 screenshot c23_capital_turret_aa_ne
+16058 audit c23_capital_turret_aa_ne at 757, 76, -1209 chunks 81 unbuilt 0 integrity {"compared":2752138,"differ":320,"nearPalace":0,"pairs":{"grass_block->podzol":[74,[374,64,-240],[375,64,-240],[376,64,-240],[377,64,-240]],"air->water":[52,[317,31,-256],[318,31,-256],[319,31,-256],[317,31,-255]],"air->smooth_basalt":[34,[347,19,-216],[347,19,-215],[347,19,-214],[347,19,-213]],"coarse_dirt->podzol":[28,[370,64,-240],[371,64,-240],[372,64,-240],[373,64,-240]],"air->calcite":[23,[336,19,-216],[336,19,-215],[346,19,-215],[346,19,-214]],"grass_block->sand":[19,[358,64,-256],[400,64,-256],[401,64,-256],[402,64,-256]],"air->amethyst_block":[18,[337,19,-216],[338,19,-216],[337,19,-215],[336,19,-214]],"cobblestone->stone_bricks":[8,[370,51,-240],[371,51,-240],[369,51,-239],[370,51,-239]],"wheat->air":[8,[415,65,-215],[441,65,-160],[442,65,-160],[443,65,-160]],"cobblestone->smooth_basalt":[6,[347,18,-215],[347,18,-214],[347,18,-213],[347,18,-212]],"grass_block->gravel":[6,[387,64,-256],[388,64,-256],[389,64,-256],[390,64,-256]],"cobblestone->cracked_stone_bricks":[5,[369,51,-240],[371,51,-239],[369,51,-238],[370,51,-237]],"cobblestone->mossy_stone_bricks":[4,[370,51,-238],[371,51,-238],[369,51,-237],[383,42,-214]],"stone->mossy_cobblestone":[4,[372,63,-178],[371,63,-177],[372,63,-177],[373,63,-177]],"carrots->air":[4,[438,65,-134],[442,65,-128],[443,65,-128],[443,65,-127]],"air->brown_mushroom":[3,[406,66,-128],[408,66,-127],[410,66,-127]],"stone->andesite":[3,[349,63,-160],[350,63,-160],[351,63,-160]],"air->budding_amethyst":[3,[345,20,-214],[341,22,-214],[343,22,-2 mspt 64.2 max 237.5 entities 1135 near 164 [minecraft:villager=32, minecraft:item=24, minecraft:cow=17, minecraft:sheep=16, minecraft:chicken=13, iceandfire:stymphalian_bird=12, oror_supreme_bosses:kingdom_guard=12, superbwarfare:projectile=7, artifacts:mimic=6, minecraft:horse=4]
+16070 at the capital -217 77 -1047
+16550 frame c24_capital_turret_crossfire_w after 480 ticks (not all drawn)
+16550 screenshot c24_capital_turret_crossfire_w
+16556 audit c24_capital_turret_crossfire_w at -217, 77, -1047 chunks 63 unbuilt 0 integrity {"compared":2064384,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 50.9 max 116.7 entities 1090 near 97 [oror_supreme_bosses:kingdom_guard=27, minecraft:sheep=20, minecraft:chicken=12, minecraft:cow=7, minecraft:horse=5, superbwarfare:tow=4, iceandfire:hippocampus=3, artifacts:mimic=3, superbwarfare:hpj_11=3, oror_supreme_bosses:royal_mage=2]
+16571 at the capital 985 77 -1001
+17050 frame c25_capital_turret_crossfire_e after 480 ticks (not all drawn)
+17050 screenshot c25_capital_turret_crossfire_e
+17056 audit c25_capital_turret_crossfire_e at 985, 77, -1001 chunks 63 unbuilt 0 integrity {"compared":2064384,"differ":5,"nearPalace":0,"pairs":{"air->brown_mushroom":[5,[542,65,-25],[574,68,-3],[590,68,-22],[590,68,-21]]},"worstChunks":{"36,-2":3,"33,-2":1,"35,-1":1}} mspt 56.7 max 137.5 entities 1207 near 204 [minecraft:item=56, minecraft:sheep=32, oror_supreme_bosses:kingdom_guard=29, minecraft:cow=21, minecraft:chicken=14, minecraft:pig=12, minecraft:frog=7, minecraft:horse=6, minecraft:falling_block=5, superbwarfare:hpj_11=4]
+17070 at the capital 272 69 -1052
+17220 chat: 【イシュタリア王国】この地は村人の王国です
+17225 chat: 【フィオレ王国】この地は村人の王国です
+17227 chat: 【フィオレ王国】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+17379 chat: 【イシュタリア王国】この地は村人の王国です
+17379 chat: 【イシュタリア王国】遠征隊（5名・戦力580）が「silver dungeon」（aether）への遠征の準備を始めました
+17390 chat: 【ドラヴィア王国】この地は村人の王国です
+17390 chat: 【ドラヴィア王国】遠征隊（4名・戦力464）が「ancient factory」（cataclysm）への遠征の準備を始めました
+17550 frame c26_capital_turret_casemate_w after 480 ticks (not all drawn)
+17550 screenshot c26_capital_turret_casemate_w
+17556 audit c26_capital_turret_casemate_w at 272, 69, -1052 chunks 81 unbuilt 0 integrity {"compared":2788284,"differ":124,"nearPalace":10,"pairs":{"grass_block->sand":[63,[-166,64,32],[-165,64,32],[-164,64,32],[-165,64,33]],"air->brown_mushroom":[23,[-87,65,31],[-82,65,31],[-79,65,-16],[-78,65,-16]],"air->amethyst_block":[14,[-71,19,-96],[-70,19,-96],[-70,19,-95],[-69,19,-95]],"air->calcite":[9,[-71,19,-95],[-70,19,-94],[-69,19,-94],[-71,20,-94]],"chest->lootr_chest":[7,[-162,70,-37],[-167,65,-27],[-161,66,40],[-157,70,-61]],"air->smooth_basalt":[6,[-71,19,-94],[-70,20,-93],[-69,20,-93],[-70,21,-93]],"white_tulip->air":[1,[-165,65,33]],"grass_block->gravel":[1,[-165,64,47]]},"worstChunks":{"-6,-6":39,"-5,-6":29,"-10,1":15,"-5,-1":12,"-10,-3":8,"-11,2":7,"-5,1":4,"-5,2":3,"-6,1":2,"-4,0":2,"-10,-4":1,"-11,-3":1,"-11,-2":1}} mspt 77.9 max 145.2 entities 1457 near 362 [minecraft:villager=191, minecraft:falling_block=61, oror_supreme_bosses:kingdom_guard=44, oror_supreme_bosses:imperial_guard=15, minecraft:sheep=12, minecraft:chicken=9, oror_supreme_bosses:royal_bodyguard=6, minecraft:horse=6, oror_supreme_bosses:villager_general=3, minecraft:item=3]
+17588 at the capital 184 174 -1224
+17616 chat: 【イシュタリア王国】この地は村人の王国です
+17616 chat: 【イシュタリア王国】遠征隊（3名・戦力348）が「ancient vessel」（ati_structures）への遠征の準備を始めました
+17658 chat: 【ヨルムガ王国】この地は村人の王国です
+17680 chat: 【ヨルムガ王国】遠征隊（6名・戦力696）が「old fort」（ati_structures）への遠征の準備を始めました
+17747 chat: 【イシュタリア王国】遠征隊が集まらず、遠征を見送りました
+18050 frame c27_capital_roads_nw after 480 ticks (not all drawn)
+18050 screenshot c27_capital_roads_nw
+18059 audit c27_capital_roads_nw at 184, 174, -1224 chunks 81 unbuilt 0 integrity {"compared":2735084,"differ":576,"nearPalace":0,"pairs":{"grass_block->sand":[213,[-251,64,-272],[-250,64,-272],[-249,64,-272],[-248,64,-272]],"air->sand":[204,[-225,52,-218],[-228,52,-217],[-227,52,-217],[-226,52,-217]],"chest->lootr_chest":[60,[-241,66,-245],[-246,70,-225],[-244,66,-222],[-245,66,-205]],"air->gravel":[44,[-259,52,-152],[-258,52,-152],[-259,52,-151],[-258,52,-151]],"ladder->air":[20,[-214,23,-215],[-214,24,-215],[-214,25,-215],[-214,26,-215]],"air->water":[17,[-134,43,-256],[-133,43,-256],[-132,43,-256],[-131,43,-256]],"grass_block->gravel":[11,[-270,64,-226],[-272,64,-225],[-271,64,-225],[-270,64,-225]],"dandelion->air":[2,[-204,65,-238],[-208,65,-136]],"blue_orchid->air":[2,[-201,65,-237],[-161,65,-192]],"pink_tulip->air":[1,[-163,65,-238]],"allium->air":[1,[-200,65,-238]],"oxeye_daisy->air":[1,[-178,65,-227]]},"worstChunks":{"-14,-14":99,"-15,-9":60,"-13,-15":56,"-15,-17":31,"-15,-10":29,"-15,-14":22,"-13,-17":21,"-12,-15":21,"-14,-16":21,"-14,-9":19,"-13,-9":19,"-9,-16":18,"-16,-12":16,"-15,-12":15,"-17,-10":14}} mspt 84.8 max 188.2 entities 1396 near 212 [minecraft:villager=147, minecraft:item=15, minecraft:sheep=14, oror_supreme_bosses:kingdom_guard=13, minecraft:cow=10, minecraft:chicken=8, minecraft:player=1, superbwarfare:ah_6=1, minecraft:horse=1, superbwarfare:hpj_11=1]
+18072 at the capital 764 174 -1024
+18550 frame c28_capital_roads_e after 480 ticks (not all drawn)
+18550 screenshot c28_capital_roads_e
+18557 audit c28_capital_roads_e at 764, 174, -1024 chunks 81 unbuilt 0 integrity {"compared":2738508,"differ":256,"nearPalace":0,"pairs":{"coarse_dirt->podzol":[84,[368,64,-64],[369,64,-64],[370,64,-64],[371,64,-64]],"grass_block->podzol":[27,[416,64,-51],[417,64,-51],[418,64,-51],[419,64,-51]],"wheat->air":[27,[346,65,-64],[347,65,-64],[348,65,-64],[349,65,-64]],"air->brown_mushroom":[24,[307,65,41],[369,65,-63],[368,65,-57],[370,65,-56]],"water->seagrass":[18,[316,60,59],[313,60,61],[314,60,61],[317,60,61]],"water->tall_seagrass":[16,[315,60,58],[313,60,60],[316,60,61],[315,61,58]],"beetroots->air":[14,[372,65,-64],[372,65,-63],[373,65,-63],[372,65,-62]],"grass_block->sand":[11,[304,64,33],[305,64,33],[304,64,34],[305,64,34]],"air->lily_pad":[6,[319,65,43],[319,65,45],[316,65,46],[314,65,79]],"cobblestone->cracked_stone_bricks":[5,[304,51,-1],[413,30,-3],[414,30,-2],[414,30,-1]],"stone->gravel":[5,[405,63,29],[405,63,30],[406,63,30],[405,63,31]],"stone->coal_ore":[4,[400,63,21],[400,63,22],[401,63,22],[400,63,23]],"cobblestone->stone_bricks":[4,[305,51,-1],[306,51,-1],[415,30,-3],[413,30,-2]],"cobblestone->mossy_stone_bricks":[4,[307,51,-1],[414,30,-3],[415,30,-2],[413,30,-1]],"air->urn":[3,[323,19,63],[416,31,-18],[416,31,-17]],"carrots->air":[3,[426,65,30],[425,65,31],[426,65,31]],"grass_block->mossy_cobblestone":[1,[422,64,-49]]},"worstChunks":{"23,-4":80,"26,-4":28,"26,-3":24,"25,1":21,"21,-4":17,"19,3":16,"19,2":15,"20,4":10,"25,-1":9,"26,1":7,"24,2":7,"19,-1":4,"25,-3":4,"22,2":3,"20,3":3}} mspt 53.5 max 132.6 entities 1306 near 55 [oror_supreme_bosses:kingdom_guard=25, minecraft:cow=8, superbwarfare:hpj_11=5, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2, minecraft:chicken=2, superbwarfare:bl_132=2, minecraft:pillager=1, superbwarfare:mk_42=1]
+18573 at the capital 384 174 -644
+19050 frame c29_capital_roads_s after 480 ticks (not all drawn)
+19050 screenshot c29_capital_roads_s
+19055 audit c29_capital_roads_s at 384, 174, -644 chunks 81 unbuilt 0 integrity {"compared":2739808,"differ":214,"nearPalace":0,"pairs":{"air->water":[108,[-54,31,317],[-53,31,317],[-52,31,317],[-51,31,317]],"water->barnacles":[55,[-53,60,320],[-38,60,320],[-43,60,321],[-38,60,321]],"water->seagrass":[25,[-62,60,314],[-63,60,315],[-60,60,316],[-64,60,319]],"water->tall_seagrass":[16,[-64,60,315],[-64,61,315],[-61,60,324],[-61,61,324]],"air->urn":[4,[-17,19,416],[-12,31,417],[25,19,416],[24,19,417]],"air->gravel":[4,[-39,52,416],[-37,52,416],[-36,52,416],[70,43,418]],"stone->diorite":[2,[-33,63,417],[-33,63,418]]},"worstChunks":{"-3,19":42,"-4,19":31,"-2,20":30,"-2,19":30,"-1,19":18,"3,20":15,"2,20":11,"-4,20":7,"-3,20":7,"-3,26":5,"4,20":4,"1,26":2,"2,22":2,"-4,24":2,"-1,20":2}} mspt 50.5 max 122.6 entities 1275 near 51 [oror_supreme_bosses:kingdom_guard=26, superbwarfare:hpj_11=4, superbwarfare:mle_1934=3, minecraft:sheep=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2, superbwarfare:m_1a_2=2, minecraft:chicken=2, superbwarfare:bl_132=2, minecraft:horse=2]
+19071 at the capital 684 174 -1324
+19117 chat: 【フィオレ王国】この地は村人の王国です
+19550 frame c30_capital_roads_ne after 480 ticks (not all drawn)
+19550 screenshot c30_capital_roads_ne
+19557 audit c30_capital_roads_ne at 684, 174, -1324 chunks 81 unbuilt 0 integrity {"compared":3190719,"differ":208,"nearPalace":0,"pairs":{"air->water":[58,[319,31,-259],[318,31,-258],[319,31,-258],[317,31,-257]],"wheat->air":[49,[225,65,-355],[226,65,-354],[234,65,-354],[225,65,-353]],"stone->granite":[18,[340,63,-275],[341,63,-275],[340,63,-274],[341,63,-274]],"grass_block->sand":[18,[224,64,-358],[224,64,-357],[224,64,-356],[224,64,-355]],"stone->andesite":[18,[356,63,-276],[357,63,-276],[358,63,-276],[356,63,-275]],"stone->gravel":[10,[351,63,-310],[350,63,-309],[351,63,-309],[350,63,-308]],"chest->lootr_chest":[7,[224,66,-242],[226,70,-245],[228,70,-245],[245,66,-240]],"stone->coal_ore":[5,[343,63,-306],[344,63,-306],[343,63,-305],[344,63,-305]],"air->urn":[5,[288,33,-310],[306,17,-321],[336,17,-350],[349,31,-239]],"water->seagrass":[5,[227,60,-324],[228,60,-324],[224,60,-323],[225,60,-322]],"sweet_berry_bush->air":[4,[330,49,-340],[330,41,-329],[330,25,-296],[363,41,-329]],"cobblestone->stone_bricks":[3,[272,51,-282],[272,51,-279],[272,51,-278]],"water->tall_seagrass":[2,[224,60,-322],[224,61,-322]],"cobblestone->mossy_stone_bricks":[2,[272,51,-281],[272,51,-280]],"air->brown_mushroom":[2,[259,65,-307],[263,65,-307]],"pointed_dripstone->air":[1,[329,38,-329]],"pink_bed->air":[1,[224,70,-241]]},"worstChunks":{"19,-16":52,"14,-23":22,"18,-22":22,"21,-18":22,"22,-18":18,"18,-23":18,"21,-20":12,"14,-21":7,"19,-17":6,"17,-18":5,"14,-16":4,"22,-15":3,"15,-15":3,"16,-20":2,"20,-21":2}} mspt 61.0 max 141.3 entities 1356 near 86 [minecraft:item=30, minecraft:villager=23, minecraft:sheep=13, minecraft:cow=9, oror_supreme_bosses:kingdom_guard=3, minecraft:chicken=2, superbwarfare:hpj_11=2, iceandfire:lightning_dragon=1, minecraft:player=1, superbwarfare:mi_28=1]
+19570 at the capital 355 108 -1487
+20050 frame c34_capital_gate_battery_n after 480 ticks (not all drawn)
+20050 screenshot c34_capital_gate_battery_n
+20057 audit c34_capital_gate_battery_n at 355, 108, -1487 chunks 81 unbuilt 0 integrity {"compared":2770782,"differ":125,"nearPalace":0,"pairs":{"grass_block->sand":[45,[-73,64,-432],[-72,64,-432],[-71,64,-432],[-70,64,-432]],"grass_block->gravel":[28,[-96,64,-528],[-95,64,-528],[-96,64,-527],[-95,64,-527]],"air->sand":[19,[-13,52,-417],[-12,52,-417],[-11,52,-417],[-10,52,-417]],"water->tall_seagrass":[12,[-41,60,-494],[-37,60,-494],[-41,60,-493],[-41,61,-494]],"air->brown_mushroom":[7,[-9,65,-465],[14,65,-446],[27,66,-469],[23,66,-467]],"water->seagrass":[7,[-46,60,-496],[-45,60,-496],[-42,60,-496],[-41,60,-496]],"air->lily_pad":[3,[37,65,-499],[46,65,-491],[44,65,-487]],"lever->air":[2,[-2,42,-461],[2,42,-465]],"deepslate_bricks->bone_block":[2,[47,44,-475],[47,45,-475]]},"worstChunks":{"2,-28":21,"-6,-33":20,"-1,-27":19,"-5,-27":18,"-3,-31":12,"-4,-29":8,"1,-32":7,"-2,-27":5,"1,-30":4,"2,-31":2,"2,-30":2,"2,-32":1,"0,-28":1,"-1,-30":1,"-4,-28":1}} mspt 63.7 max 128.3 entities 1279 near 84 [oror_supreme_bosses:kingdom_guard=35, minecraft:sheep=6, minecraft:cow=6, superbwarfare:hpj_11=6, minecraft:horse=5, minecraft:chicken=4, artifacts:mimic=3, superbwarfare:tow=2, oror_supreme_bosses:imperial_guard=2, oror_supreme_bosses:royal_mage=2]
+20071 at the capital 355 79 -1544
+20550 frame c35_capital_gate_outside_n after 480 ticks (not all drawn)
+20550 screenshot c35_capital_gate_outside_n
+20555 audit c35_capital_gate_outside_n at 355, 79, -1544 chunks 81 unbuilt 0 integrity {"compared":2750925,"differ":71,"nearPalace":0,"pairs":{"grass_block->gravel":[28,[-96,64,-528],[-95,64,-528],[-96,64,-527],[-95,64,-527]],"air->brown_mushroom":[17,[-19,68,-590],[-9,69,-574],[-10,69,-573],[-8,69,-573]],"water->tall_seagrass":[12,[-41,60,-494],[-37,60,-494],[-41,60,-493],[-41,61,-494]],"water->seagrass":[7,[-46,60,-496],[-45,60,-496],[-42,60,-496],[-41,60,-496]],"air->lily_pad":[3,[37,65,-499],[46,65,-491],[44,65,-487]],"lever->air":[2,[-2,42,-461],[2,42,-465]],"deepslate_bricks->bone_block":[2,[47,44,-475],[47,45,-475]]},"worstChunks":{"-6,-33":20,"-3,-31":12,"-4,-29":8,"1,-32":7,"1,-30":4,"-1,-36":4,"2,-31":2,"2,-30":2,"0,-35":2,"1,-37":2,"2,-32":1,"0,-36":1,"-1,-30":1,"-2,-37":1,"0,-30":1}} mspt 49.4 max 79.4 entities 1335 near 143 [oror_supreme_bosses:kingdom_guard=37, minecraft:chicken=21, minecraft:falling_block=21, minecraft:sheep=11, minecraft:cow=11, minecraft:frog=8, superbwarfare:hpj_11=6, minecraft:horse=5, superbwarfare:tow=4, oror_supreme_bosses:imperial_guard=2]
+20571 at the capital 218 81 -1357
+20810 chat: 【ルクセリア王国】遠征隊が集まらず、遠征を見送りました
+21050 frame c36_capital_aa_pad_field after 480 ticks (not all drawn)
+21050 screenshot c36_capital_aa_pad_field
+21058 audit c36_capital_aa_pad_field at 218, 81, -1357 chunks 81 unbuilt 0 integrity {"compared":2803658,"differ":567,"nearPalace":0,"pairs":{"grass_block->sand":[263,[-240,64,-380],[-240,64,-379],[-239,64,-379],[-240,64,-378]],"air->sand":[97,[-237,54,-377],[-224,52,-350],[-223,52,-350],[-222,52,-350]],"air->gravel":[52,[-237,52,-377],[-238,52,-376],[-237,52,-376],[-239,52,-375]],"grass_block->gravel":[49,[-229,64,-272],[-228,64,-272],[-227,64,-272],[-240,64,-271]],"air->amethyst_block":[22,[-151,31,-336],[-151,31,-335],[-150,31,-334],[-150,31,-333]],"air->smooth_basalt":[21,[-151,31,-332],[-151,31,-331],[-150,31,-331],[-150,31,-330]],"water->tall_seagrass":[18,[-140,60,-324],[-139,60,-324],[-144,60,-323],[-140,61,-324]],"air->calcite":[17,[-151,31,-333],[-150,31,-332],[-149,31,-331],[-151,32,-333]],"stone->granite":[7,[-177,63,-382],[-178,63,-381],[-177,63,-381],[-178,63,-380]],"water->seagrass":[7,[-145,60,-320],[-142,60,-319],[-141,60,-319],[-142,60,-317]],"air->budding_amethyst":[5,[-151,31,-334],[-150,33,-336],[-150,33,-335],[-149,33,-333]],"stone->coal_ore":[4,[-140,63,-370],[-139,63,-370],[-140,63,-369],[-139,63,-369]],"wheat->air":[4,[-137,65,-353],[-127,65,-354],[-127,65,-353],[-126,65,-353]],"cobblestone->medium_amethyst_bud":[1,[-149,30,-334]]},"worstChunks":{"-10,-21":120,"-9,-18":53,"-11,-21":50,"-13,-21":40,"-14,-18":37,"-15,-17":31,"-12,-19":28,"-12,-21":28,"-13,-19":22,"-15,-24":22,"-13,-17":21,"-9,-20":18,"-14,-22":16,"-14,-21":14,"-9,-21":13}} mspt 65.0 max 140.9 entities 1419 near 194 [minecraft:villager=87, minecraft:chicken=24, oror_supreme_bosses:kingdom_guard=19, minecraft:item=14, minecraft:sheep=9, minecraft:skeleton=5, artifacts:mimic=5, minecraft:pillager=4, minecraft:cave_spider=4, minecraft:horse=4]
+21072 at the capital -121 107 -1062
+21550 frame c37_capital_battery_outside_w after 480 ticks (not all drawn)
+21550 screenshot c37_capital_battery_outside_w
+21558 audit c37_capital_battery_outside_w at -121, 107, -1062 chunks 81 unbuilt 0 integrity {"compared":2750925,"differ":65,"nearPalace":0,"pairs":{"water->barnacles":[29,[-508,62,12],[-507,62,12],[-508,62,13],[-507,62,13]],"water->tall_seagrass":[22,[-498,60,-104],[-498,60,-103],[-497,60,-103],[-498,60,-102]],"water->seagrass":[14,[-508,60,-112],[-506,60,-112],[-507,60,-95],[-507,60,-94]]},"worstChunks":{"-31,-6":13,"-31,-4":11,"-32,-7":10,"-31,-3":9,"-32,0":6,"-32,-6":6,"-32,-3":3,"-31,-5":2,"-32,-4":2,"-31,-2":2,"-31,0":1}} mspt 57.4 max 118.9 entities 1335 near 125 [oror_supreme_bosses:kingdom_guard=35, minecraft:chicken=18, minecraft:sheep=17, minecraft:cow=11, minecraft:horse=11, superbwarfare:hpj_11=6, superbwarfare:tow=4, oror_supreme_bosses:imperial_guard=3, superbwarfare:m_1a_2=3, minecraft:item=3]
+21622 at the capital -21 149 -1429
+22050 frame c38_capital_fortress_roof_nw after 480 ticks (not all drawn)
+22050 screenshot c38_capital_fortress_roof_nw
+22060 audit c38_capital_fortress_roof_nw at -21, 149, -1429 chunks 81 unbuilt 0 integrity {"compared":3053291,"differ":214,"nearPalace":0,"pairs":{"grass_block->sand":[61,[-402,64,-355],[-401,64,-355],[-403,64,-354],[-402,64,-354]],"grass_block->podzol":[58,[-462,64,-400],[-461,64,-400],[-460,64,-400],[-459,64,-400]],"coarse_dirt->podzol":[25,[-461,64,-398],[-460,64,-398],[-459,64,-398],[-458,64,-398]],"grass_block->gravel":[17,[-417,64,-420],[-417,64,-419],[-418,64,-418],[-417,64,-418]],"wheat->air":[15,[-442,65,-385],[-441,65,-385],[-439,65,-385],[-438,65,-385]],"air->sand":[6,[-398,52,-415],[-399,52,-414],[-398,52,-414],[-399,52,-413]],"grass_block->mossy_cobblestone":[5,[-480,64,-417],[-446,64,-417],[-445,64,-417],[-444,64,-417]],"cobblestone->stone_bricks":[5,[-387,18,-416],[-386,18,-416],[-385,18,-416],[-386,18,-415]],"stone->dirt":[5,[-369,63,-389],[-369,63,-388],[-369,63,-387],[-369,63,-386]],"cobblestone->cracked_stone_bricks":[5,[-387,18,-417],[-385,18,-417],[-387,18,-415],[-387,18,-414]],"air->brown_mushroom":[4,[-478,69,-467],[-476,66,-338],[-428,66,-367],[-428,66,-362]],"air->urn":[3,[-401,17,-398],[-398,25,-338],[-351,17,-398]],"cobblestone->mossy_stone_bricks":[2,[-386,18,-417],[-385,18,-415]],"air->sweet_berry_bush":[1,[-337,65,-351]],"water->seagrass":[1,[-376,64,-385]],"obsidian->large_amethyst_bud":[1,[-464,28,-361]]},"worstChunks":{"-29,-25":47,"-26,-25":37,"-24,-29":18,"-25,-26":15,"-22,-28":13,"-26,-22":13,"-22,-29":10,"-25,-23":9,"-26,-23":8,"-25,-25":8,"-24,-25":6,"-27,-27":6,"-28,-25":4,"-28,-27":3,"-25,-27":3}} mspt 52.6 max 112.2 entities 1355 near 75 [minecraft:falling_block=35, oror_supreme_bosses:kingdom_guard=14, minecraft:chicken=5, superbwarfare:hpj_11=5, minecraft:cow=4, minecraft:villager=3, minecraft:sheep=2, superbwarfare:mle_1934=2, superbwarfare:mk_42=1, minecraft:skeleton=1]
+22067 chat: 【フィオレ王国】この地は村人の王国です
+22071 at the capital 782 121 -1360
+22550 frame c39_capital_hall_roof_e after 480 ticks (not all drawn)
+22550 screenshot c39_capital_hall_roof_e
+22559 audit c39_capital_hall_roof_e at 782, 121, -1360 chunks 81 unbuilt 0 integrity {"compared":3254259,"differ":401,"nearPalace":0,"pairs":{"grass_block->sand":[110,[341,64,-274],[342,64,-274],[341,64,-273],[342,64,-273]],"grass_block->podzol":[103,[383,64,-339],[383,64,-338],[383,64,-337],[382,64,-307]],"coarse_dirt->podzol":[72,[382,64,-309],[383,64,-309],[382,64,-308],[383,64,-308]],"stone->granite":[18,[340,63,-275],[341,63,-275],[340,63,-274],[341,63,-274]],"stone->andesite":[18,[356,63,-276],[357,63,-276],[358,63,-276],[356,63,-275]],"wheat->air":[17,[383,65,-322],[383,65,-321],[383,65,-320],[383,65,-319]],"cobblestone->cracked_stone_bricks":[11,[414,42,-260],[415,42,-260],[413,42,-258],[415,42,-258]],"cobblestone->stone_bricks":[10,[414,42,-261],[415,42,-261],[413,42,-260],[414,42,-259]],"stone->gravel":[7,[351,63,-310],[350,63,-309],[351,63,-309],[350,63,-308]],"coarse_dirt->mossy_cobblestone":[6,[415,64,-277],[415,64,-276],[445,64,-334],[446,64,-334]],"stone->coal_ore":[5,[343,63,-306],[344,63,-306],[343,63,-305],[344,63,-305]],"sweet_berry_bush->air":[5,[330,49,-340],[330,41,-329],[330,25,-296],[352,25,-373]],"cobblestone->mossy_stone_bricks":[4,[413,42,-261],[413,42,-259],[416,42,-258],[416,42,-257]],"beetroots->air":[3,[388,65,-385],[389,65,-385],[394,65,-385]],"grass_block->mossy_cobblestone":[3,[415,64,-275],[446,64,-335],[463,64,-328]],"air->urn":[2,[336,17,-350],[354,33,-354]],"water->seagrass":[2,[384,64,-394],[384,64,-393]],"pointed_dripstone->air":[1,[329,38,-329]],"pink_tulip->air":[1,[402,65,-257]],"cornflower->air":[1,[401,65,-257]],"w mspt 55.8 max 140.3 entities 1406 near 176 [minecraft:item=41, minecraft:falling_block=28, minecraft:sheep=22, oror_supreme_bosses:kingdom_guard=20, minecraft:cow=14, minecraft:chicken=9, superbwarfare:hpj_11=8, minecraft:pillager=4, minecraft:skeleton=4, minecraft:witch=4]
+22571 at the capital 788 91 -1374
+23050 frame c40_capital_hall_eaves_e after 480 ticks (not all drawn)
+23050 screenshot c40_capital_hall_eaves_e
+23058 audit c40_capital_hall_eaves_e at 788, 91, -1374 chunks 81 unbuilt 0 integrity {"compared":3208704,"differ":507,"nearPalace":0,"pairs":{"grass_block->sand":[176,[341,64,-274],[342,64,-274],[341,64,-273],[342,64,-273]],"grass_block->podzol":[109,[383,64,-339],[383,64,-338],[383,64,-337],[382,64,-307]],"coarse_dirt->podzol":[72,[382,64,-309],[383,64,-309],[382,64,-308],[383,64,-308]],"air->water":[37,[409,43,-416],[410,43,-416],[411,43,-416],[412,43,-416]],"stone->granite":[18,[340,63,-275],[341,63,-275],[340,63,-274],[341,63,-274]],"stone->andesite":[18,[356,63,-276],[357,63,-276],[358,63,-276],[356,63,-275]],"wheat->air":[17,[383,65,-322],[383,65,-321],[383,65,-320],[383,65,-319]],"air->sand":[7,[391,52,-416],[390,52,-415],[391,52,-415],[389,52,-414]],"grass_block->air":[7,[444,64,-403],[445,64,-403],[444,64,-402],[445,64,-402]],"gravel->air":[7,[441,64,-404],[442,64,-404],[443,64,-404],[442,64,-403]],"stone->gravel":[7,[351,63,-310],[350,63,-309],[351,63,-309],[350,63,-308]],"coarse_dirt->mossy_cobblestone":[6,[415,64,-277],[415,64,-276],[445,64,-334],[446,64,-334]],"air->urn":[6,[336,17,-350],[354,33,-354],[385,19,-415],[384,31,-414]],"stone->coal_ore":[5,[343,63,-306],[344,63,-306],[343,63,-305],[344,63,-305]],"air->brown_mushroom":[4,[471,73,-369],[472,73,-369],[477,65,-289],[479,65,-288]],"beetroots->air":[3,[388,65,-385],[389,65,-385],[394,65,-385]],"grass_block->mossy_cobblestone":[3,[415,64,-275],[446,64,-335],[463,64,-328]],"sweet_berry_bush->air":[2,[352,25,-373],[363,41,-329]],"water->seagrass":[2,[384,64,-394],[384,64,-393]],"water->mossy_co mspt 62.6 max 122.5 entities 1375 near 157 [minecraft:item=44, minecraft:sheep=22, oror_supreme_bosses:kingdom_guard=20, minecraft:cow=18, minecraft:chicken=9, superbwarfare:hpj_11=8, minecraft:villager=5, minecraft:pillager=4, minecraft:skeleton=4, minecraft:witch=4]
+23070 at the capital 800 83 -1358
+23550 frame c41_capital_hall_gable_e after 480 ticks (not all drawn)
+23550 screenshot c41_capital_hall_gable_e
+23558 audit c41_capital_hall_gable_e at 800, 83, -1358 chunks 81 unbuilt 0 integrity {"compared":3091912,"differ":437,"nearPalace":0,"pairs":{"grass_block->podzol":[126,[383,64,-339],[383,64,-338],[383,64,-337],[382,64,-307]],"grass_block->sand":[112,[397,64,-309],[397,64,-308],[398,64,-308],[389,64,-307]],"coarse_dirt->podzol":[72,[382,64,-309],[383,64,-309],[382,64,-308],[383,64,-308]],"water->mossy_cobblestone":[20,[408,64,-321],[495,60,-354],[494,60,-353],[495,60,-353]],"stone->andesite":[18,[356,63,-276],[357,63,-276],[358,63,-276],[356,63,-275]],"wheat->air":[17,[383,65,-322],[383,65,-321],[383,65,-320],[383,65,-319]],"air->brown_mushroom":[13,[471,73,-369],[472,73,-369],[477,65,-289],[479,65,-288]],"cobblestone->cracked_stone_bricks":[11,[414,42,-260],[415,42,-260],[413,42,-258],[415,42,-258]],"water->tall_seagrass":[10,[495,60,-260],[493,60,-259],[494,60,-259],[495,60,-258]],"cobblestone->stone_bricks":[10,[414,42,-261],[415,42,-261],[413,42,-260],[414,42,-259]],"coarse_dirt->mossy_cobblestone":[6,[415,64,-277],[415,64,-276],[445,64,-334],[446,64,-334]],"water->seagrass":[6,[384,64,-394],[384,64,-393],[495,60,-280],[494,60,-279]],"cobblestone->mossy_stone_bricks":[4,[413,42,-261],[413,42,-259],[416,42,-258],[416,42,-257]],"beetroots->air":[3,[388,65,-385],[389,65,-385],[394,65,-385]],"grass_block->mossy_cobblestone":[3,[415,64,-275],[446,64,-335],[463,64,-328]],"sweet_berry_bush->air":[2,[352,25,-373],[363,41,-329]],"pink_tulip->air":[1,[402,65,-257]],"cornflower->air":[1,[401,65,-257]],"air->urn":[1,[354,33,-354]],"chest->lootr_chest":[1,[430,65,-265 mspt 54.7 max 96.9 entities 1349 near 159 [minecraft:item=46, minecraft:sheep=22, oror_supreme_bosses:kingdom_guard=21, minecraft:cow=18, minecraft:chicken=9, superbwarfare:hpj_11=7, minecraft:pillager=4, minecraft:skeleton=4, minecraft:witch=4, minecraft:cave_spider=4]
+23571 at the capital -28 81 -1184
+23632 chat: 【ハイデン王国】この地は村人の王国です
+24050 frame c42_capital_house_gables_w after 480 ticks (not all drawn)
+24050 screenshot c42_capital_house_gables_w
+24057 audit c42_capital_house_gables_w at -28, 81, -1184 chunks 81 unbuilt 0 integrity {"compared":2775395,"differ":163,"nearPalace":0,"pairs":{"air->sand":[54,[-416,52,-211],[-415,52,-211],[-415,52,-210],[-414,52,-210]],"grass_block->sand":[46,[-448,64,-189],[-447,64,-189],[-446,64,-189],[-448,64,-188]],"air->gravel":[29,[-389,52,-150],[-388,52,-150],[-387,52,-150],[-389,52,-149]],"grass_block->gravel":[14,[-433,64,-202],[-433,64,-201],[-434,64,-200],[-433,64,-200]],"wheat->air":[12,[-442,65,-192],[-441,65,-192],[-439,65,-192],[-438,65,-192]],"water->seagrass":[4,[-376,64,-189],[-384,64,-187],[-344,64,-128],[-344,64,-95]],"air->urn":[3,[-383,31,-216],[-382,31,-128],[-380,31,-126]],"air->brown_mushroom":[1,[-468,66,-176]]},"worstChunks":{"-28,-12":39,"-22,-7":30,"-22,-6":27,"-25,-10":16,"-26,-12":11,"-22,-12":8,"-27,-13":8,"-28,-13":6,"-26,-14":4,"-22,-9":3,"-24,-8":2,"-23,-8":2,"-24,-12":2,"-22,-8":1,"-26,-13":1}} mspt 53.0 max 99.6 entities 1381 near 127 [minecraft:cow=24, oror_supreme_bosses:kingdom_guard=20, minecraft:sheep=18, minecraft:falling_block=14, minecraft:chicken=10, minecraft:villager=9, minecraft:horse=6, superbwarfare:hpj_11=6, minecraft:item=5, oror_supreme_bosses:imperial_guard=2]
+24071 at the capital 416 83 -1594
+24550 frame c43_capital_outer_hall_n after 480 ticks (not all drawn)
+24550 screenshot c43_capital_outer_hall_n
+24556 audit c43_capital_outer_hall_n at 416, 83, -1594 chunks 81 unbuilt 0 integrity {"compared":2662935,"differ":24,"nearPalace":0,"pairs":{"air->brown_mushroom":[12,[-17,68,-593],[-19,68,-590],[-9,69,-574],[-10,69,-573]],"water->tall_seagrass":[8,[31,60,-508],[29,60,-506],[31,60,-506],[31,61,-508]],"water->seagrass":[2,[30,60,-504],[62,64,-558]],"air->lily_pad":[2,[37,65,-499],[62,65,-507]]},"worstChunks":{"1,-32":7,"-1,-36":4,"1,-37":2,"4,-32":2,"0,-35":2,"3,-32":1,"-2,-38":1,"3,-35":1,"-2,-37":1,"2,-32":1,"-1,-34":1,"0,-36":1}} mspt 70.0 max 149.2 entities 1368 near 115 [oror_supreme_bosses:kingdom_guard=35, minecraft:sheep=14, minecraft:chicken=11, minecraft:cow=9, minecraft:frog=8, minecraft:pig=6, superbwarfare:hpj_11=6, minecraft:horse=5, superbwarfare:tow=4, superbwarfare:mle_1934=3]
+24572 at the capital 958 74 -791
+25050 frame c44_capital_camp_tents_e after 480 ticks (not all drawn)
+25050 screenshot c44_capital_camp_tents_e
+25055 audit c44_capital_camp_tents_e at 958, 74, -791 chunks 81 unbuilt 0 integrity {"compared":2663568,"differ":90,"nearPalace":0,"pairs":{"water->tall_seagrass":[44,[498,60,213],[498,60,218],[499,60,219],[497,60,221]],"grass_block->podzol":[22,[511,64,163],[510,64,164],[511,64,164],[510,64,165]],"water->seagrass":[17,[499,60,214],[496,60,215],[499,60,215],[496,60,217]],"air->lily_pad":[3,[498,65,269],[496,65,295],[505,65,302]],"air->brown_mushroom":[2,[539,66,215],[540,66,215]],"water->mossy_cobblestone":[1,[501,64,175]],"grass_block->sand":[1,[527,64,201]]},"worstChunks":{"31,17":26,"31,10":23,"31,13":15,"31,16":10,"31,15":7,"31,18":6,"33,13":2,"32,12":1}} mspt 61.2 max 119.0 entities 1385 near 93 [minecraft:item=19, minecraft:sheep=18, oror_supreme_bosses:kingdom_guard=18, minecraft:chicken=9, minecraft:pig=7, minecraft:cow=7, artifacts:mimic=3, superbwarfare:mk_42=2, minecraft:horse=2, iceandfire:lightning_dragon=1]
+25070 at the capital 952 83 -806
+25550 frame c45_capital_camp_tents_top after 480 ticks (not all drawn)
+25550 screenshot c45_capital_camp_tents_top
+25558 audit c45_capital_camp_tents_top at 952, 83, -806 chunks 81 unbuilt 0 integrity {"compared":2663568,"differ":84,"nearPalace":0,"pairs":{"water->tall_seagrass":[42,[498,60,213],[498,60,218],[499,60,219],[497,60,221]],"grass_block->podzol":[22,[511,64,163],[510,64,164],[511,64,164],[510,64,165]],"water->seagrass":[15,[499,60,214],[496,60,215],[499,60,215],[496,60,217]],"air->brown_mushroom":[2,[539,66,215],[540,66,215]],"water->mossy_cobblestone":[1,[501,64,175]],"air->lily_pad":[1,[498,65,269]],"grass_block->sand":[1,[527,64,201]]},"worstChunks":{"31,17":26,"31,10":23,"31,13":15,"31,16":10,"31,15":7,"33,13":2,"32,12":1}} mspt 55.5 max 101.3 entities 1447 near 114 [minecraft:item=28, minecraft:sheep=20, oror_supreme_bosses:kingdom_guard=18, minecraft:cow=14, minecraft:chicken=9, minecraft:pig=7, minecraft:horse=4, artifacts:mimic=3, superbwarfare:hpj_11=3, superbwarfare:mk_42=2]
+25570 at the capital 449 69 -1142
+25728 chat: 【グラナート王国】この地は村人の王国です
+25745 chat: 【カローネ王国】この地は村人の王国です
+26050 frame c46_capital_moat_awning after 480 ticks (not all drawn)
+26050 screenshot c46_capital_moat_awning
+26056 audit c46_capital_moat_awning at 449, 69, -1142 chunks 81 unbuilt 0 integrity {"compared":2811957,"differ":246,"nearPalace":65,"pairs":{"chest->lootr_chest":[48,[17,66,-186],[20,66,-184],[17,70,-186],[25,70,-186]],"water->tall_seagrass":[40,[107,60,-133],[108,60,-133],[106,60,-131],[107,60,-131]],"grass_block->sand":[31,[9,64,-96],[10,64,-96],[11,64,-96],[12,64,-96]],"air->brown_mushroom":[30,[31,65,-77],[36,65,-80],[38,65,-80],[38,65,-79]],"grass_block->cave_air":[17,[23,64,-169],[24,64,-169],[25,64,-169],[26,64,-169]],"grass_block->gravel":[16,[15,64,-91],[14,64,-90],[15,64,-90],[14,64,-89]],"water->seagrass":[15,[109,60,-132],[111,60,-132],[108,60,-130],[111,60,-130]],"cobblestone->stone_bricks":[8,[69,51,-192],[70,51,-192],[71,51,-191],[68,51,-190]],"grass_block->stone":[8,[22,64,-169],[29,64,-168],[30,64,-168],[24,64,-167]],"air->lily_pad":[8,[127,65,-130],[127,65,-109],[126,65,-69],[127,65,-63]],"cobblestone->mossy_stone_bricks":[7,[71,51,-192],[68,51,-191],[69,51,-191],[70,51,-191]],"cobblestone->cracked_stone_bricks":[5,[68,51,-192],[72,51,-192],[72,51,-191],[70,51,-189]],"oak_fence->cave_air":[4,[25,65,-169],[26,65,-169],[27,65,-169],[28,65,-169]],"air->urn":[3,[119,19,-176],[120,19,-176],[123,19,-176]],"spruce_fence->cave_air":[3,[30,65,-169],[31,65,-169],[32,65,-169]],"carrots->air":[2,[111,65,-139],[110,65,-138]],"air->white_corundum_cluster":[1,[31,34,-70]]},"worstChunks":{"0,-6":31,"1,-11":28,"6,-9":24,"4,-12":22,"7,-9":19,"7,-6":16,"1,-10":10,"1,-5":9,"3,-5":8,"2,-5":8,"1,-6":7,"1,-12":6,"4,-10":6,"2,-12":5,"6,-4":5}} mspt 102.9 max 203.7 entities 1727 near 331 [minecraft:villager=225, oror_supreme_bosses:kingdom_guard=34, minecraft:sheep=18, oror_supreme_bosses:imperial_guard=13, minecraft:chicken=13, oror_supreme_bosses:royal_bodyguard=6, artifacts:mimic=4, oror_supreme_bosses:villager_general=3, minecraft:item=3, oror_supreme_bosses:royal_mage=2]
+26071 at the capital 854 111 -734
+26152 chat: 【ミルディン王国】この地は村人の王国です
+26550 frame c47_capital_wall_battery_e after 480 ticks (not all drawn)
+26550 screenshot c47_capital_wall_battery_e
+26559 audit c47_capital_wall_battery_e at 854, 111, -734 chunks 81 unbuilt 0 integrity {"compared":2793523,"differ":250,"nearPalace":0,"pairs":{"water->tall_seagrass":[170,[495,60,235],[495,61,235],[492,60,245],[491,60,246]],"water->seagrass":[49,[493,60,243],[495,60,247],[491,60,248],[494,60,249]],"air->brown_mushroom":[12,[402,66,286],[419,66,357],[427,66,361],[423,66,365]],"air->lily_pad":[8,[416,65,285],[416,65,288],[416,65,293],[495,65,318]],"grass_block->gravel":[4,[400,64,361],[400,64,362],[401,64,363],[400,64,364]],"chest->lootr_chest":[4,[410,66,245],[429,65,243],[429,65,317],[423,66,316]],"air->urn":[2,[417,31,225],[416,31,239]],"grass_block->sand":[1,[400,64,363]]},"worstChunks":{"31,20":58,"30,19":29,"30,15":27,"31,17":26,"30,20":16,"31,19":15,"30,22":14,"31,16":10,"31,15":7,"31,18":6,"25,22":5,"31,22":5,"26,22":5,"30,21":4,"30,16":4}} mspt 66.2 max 128.0 entities 1505 near 114 [oror_supreme_bosses:kingdom_guard=17, minecraft:item=16, minecraft:sheep=13, minecraft:villager=10, minecraft:chicken=10, minecraft:pig=7, minecraft:cow=6, minecraft:skeleton=4, minecraft:witch=4, minecraft:zombie=4]
+26570 at the capital 384 79 -986
+26890 frame 80_palace_hall after 300 ticks (not all drawn)
+26890 screenshot 80_palace_hall
+26901 at the capital 384 80 -1039
+27220 frame 81_palace_throne after 300 ticks (not all drawn)
+27220 screenshot 81_palace_throne
+27232 at the capital 384 79 -1045
+27550 frame 82_palace_throne_close after 300 ticks (not all drawn)
+27550 screenshot 82_palace_throne_close
+27562 at the capital 384 69 -910
+27589 chat: 【ミルディン王国】遠征隊が集まらず、遠征を見送りました
+27619 chat: 【ミルディン王国】遠征隊が集まらず、遠征を見送りました
+27880 frame 83_palace_south_stair after 300 ticks (not all drawn)
+27880 screenshot 83_palace_south_stair
+27891 at the capital 384 77 -954
+28136 chat: 【ミルディン王国】【ミルディン王国】の行商隊（3人）が【ベルニカ王国】へ出発しました　荷：Potato×6、Apple×5
+28136 chat: §6[王都] §f王都の御用商人が【ベルニカ王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+28210 frame 84_palace_front after 300 ticks (not all drawn)
+28210 screenshot 84_palace_front
+28221 at the capital 352 74 -992
+28540 frame 85_palace_corner_stair after 300 ticks (not all drawn)
+28540 screenshot 85_palace_corner_stair
+28551 at the capital 360 76 -1036
+28870 frame 86_palace_library after 300 ticks (not all drawn)
+28870 screenshot 86_palace_library
+28880 at the capital 408 76 -1036
+29200 frame 87_palace_war_room after 300 ticks (not all drawn)
+29200 screenshot 87_palace_war_room
+29211 at the capital 382 76 -1057
+29530 frame 88_palace_treasury after 300 ticks (not all drawn)
+29530 screenshot 88_palace_treasury
+29541 at the capital 384 101 -1042
+29683 chat: 【ベルニカ王国】【ミルディン王国】の行商隊が到着し、取引しました　納品：Potato×6、Apple×5　支払い：エメラルド×1
+29860 frame 89_palace_chapel after 300 ticks (not all drawn)
+29860 screenshot 89_palace_chapel
+29871 at the capital 384 111 -1044
+30190 frame 90_palace_bedchamber after 300 ticks (not all drawn)
+30190 screenshot 90_palace_bedchamber
+30202 at the capital 384 123 -990
+30520 frame 91_palace_ballroom after 300 ticks (not all drawn)
+30520 screenshot 91_palace_ballroom
+30530 at the capital 384 69 -1130
+30589 chat: 【イシュタリア王国】遠征隊が集まらず、遠征を見送りました
+30850 frame 92_palace_north_stair after 300 ticks (not all drawn)
+30850 screenshot 92_palace_north_stair
+30860 at the capital 360 72 -1120
+30932 chat: 【イシュタリア王国】【イシュタリア王国】の行商隊（6人）が【霧の村】へ出発しました　Lv.1 Villagerは向こうに移り住みます
+31180 frame 70_palace_north_stair_side after 300 ticks (not all drawn)
+31180 screenshot 70_palace_north_stair_side
+31190 at the capital 384 83 -1130
+31510 frame 71_palace_north_stair_above after 300 ticks (not all drawn)
+31510 screenshot 71_palace_north_stair_above
+31520 at the capital 364 65 -1106
+31840 frame 72_palace_guard_hall_door after 300 ticks (not all drawn)
+31840 screenshot 72_palace_guard_hall_door
+31851 at the capital 384 77 -952
+31921 chat: 【ベルニカ王国】村の中心近くに銃工房（改造台）を設けました
+32170 frame 73_palace_south_stair_down after 300 ticks (not all drawn)
+32170 screenshot 73_palace_south_stair_down
+32181 at the capital 403 76 -1008
+32500 frame 93_palace_gallery after 300 ticks (not all drawn)
+32500 screenshot 93_palace_gallery
+32511 at the capital 358 120 -1024
+32644 chat: 【ベルニカ王国】【ベルニカ王国】の行商隊（6人）が【カローネ王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
+32830 frame 94_palace_ballroom_west after 300 ticks (not all drawn)
+32830 screenshot 94_palace_ballroom_west
+32840 at the capital 344 84 -1064
+33160 frame 95_palace_tower_passage after 300 ticks (not all drawn)
+33160 screenshot 95_palace_tower_passage
+33170 at the capital 337 87 -1071
+33490 frame 96_palace_tower_stair after 300 ticks (not all drawn)
+33490 screenshot 96_palace_tower_stair
+33500 at the capital 342 140 -1074
+33820 frame 97_palace_tower_top after 300 ticks (not all drawn)
+33820 screenshot 97_palace_tower_top
+33831 at the capital 289 177 -1018
+33844 chat: 【イシュタリア王国】遠征隊が集まらず、遠征を見送りました
+33853 chat: 【フィオレ王国】遠征隊が集まらず、遠征を見送りました
+34150 frame 98_palace_roof_west after 300 ticks (not all drawn)
+34150 screenshot 98_palace_roof_west
+34160 at the capital 384 79 -1045
+34310 field: struck 19133 field=10000.0 breached=false dist=7
+34312 screenshot 99_palace_at_field_struck
+34320 screenshot 79_palace_at_field_ring
+34330 king at 384.7 78.0 -1051.4 (throne 384, 78, -1052, 0.21 blocks)
+34330 capital census {imperial_guard=19, kingdom_guard=71, royal_archmage=1, royal_bodyguard=6, royal_mage=4, royal_sage=1, villager=311, villager_general=4, villager_king=1}
+34338 audit throne at 384, 79, -1045 chunks 81 unbuilt 0 integrity {"compared":2717794,"differ":96,"nearPalace":88,"pairs":{"grass_block->sand":[31,[9,64,-96],[10,64,-96],[11,64,-96],[12,64,-96]],"air->brown_mushroom":[28,[-64,77,14],[-64,77,15],[-32,75,31],[31,65,-77]],"air->sand":[20,[-13,52,-72],[-12,52,-71],[-11,52,-71],[-12,52,-70]],"grass_block->gravel":[16,[15,64,-91],[14,64,-90],[15,64,-90],[14,64,-89]],"air->white_corundum_cluster":[1,[31,34,-70]]},"worstChunks":{"0,-6":31,"-1,-5":20,"1,-5":9,"2,-5":8,"3,-5":8,"1,-6":7,"4,-1":3,"4,-4":2,"2,-6":2,"-4,0":2,"4,-2":1,"4,-3":1,"4,-6":1,"-2,1":1}} mspt 75.5 max 181.6 entities 1599 near 141 [oror_supreme_bosses:kingdom_guard=43, minecraft:villager=29, oror_supreme_bosses:imperial_guard=18, minecraft:chicken=10, oror_supreme_bosses:royal_bodyguard=6, minecraft:sheep=6, oror_supreme_bosses:royal_mage=4, oror_supreme_bosses:villager_general=4, superbwarfare:mk_42=3, superbwarfare:bl_132=3]
+34352 mob batch [ain_sof_aur, angra_mainyu, arcana, bahamut, berit, brutality, chaos]
+34400 chat: 村人王：第一界より帰還！
+34440 chat: 村人王：第二界より帰還！
+34440 chat: 村人王：ア、ア……王ハ……王ハ、繝舌い繝……
+34440 chat: §k####§r 譚台ｺｺ邇 0x0000F00D §k####
+34443 chat: 村人王：三界踏破者、解放！
+34443 chat: ……壊れた殻が、剥がれ落ちていく。
+34500 screenshot m01_mobs_a
+34640 screenshot m01_mobs_b
+34651 audit mobs 1 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 68.8 max 149.6 entities 1532 near 102 [minecraft:item=30, minecraft:falling_block=11, minecraft:horse=11, minecraft:chicken=8, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5, artifacts:mimic=4, quark:toretoise=2]
+34670 mob batch [cursed_love, demiurgos, dungeon_minion, elseria, enkou, eomaia, fallen_savior]
+34820 screenshot m02_mobs_a
+34960 screenshot m02_mobs_b
+34973 audit mobs 2 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 66.9 max 134.4 entities 1544 near 114 [minecraft:item=30, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5, artifacts:mimic=4]
+34994 mob batch [familiar, ferdinand, forbidden_arcana, gokuka, hakyoku, hephaistos, huang_linghua]
+35140 screenshot m03_mobs_a
+35280 screenshot m03_mobs_b
+35291 audit mobs 3 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 57.0 max 93.1 entities 1536 near 111 [minecraft:item=27, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5, artifacts:mimic=4]
+35311 mob batch [imperial_guard, innocence, kingdom_guard, kokuhaku, kurma, lucifara, magna_mater]
+35460 screenshot m04_mobs_a
+35600 screenshot m04_mobs_b
+35610 audit mobs 4 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 54.3 max 111.4 entities 1539 near 111 [minecraft:item=27, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5, artifacts:mimic=4]
+35631 mob batch [mary_sue, mels, merlinus, miyohime, nortia, nun, ouroboros]
+35780 screenshot m05_mobs_a
+35920 screenshot m05_mobs_b
+35930 audit mobs 5 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 52.5 max 110.2 entities 1542 near 115 [minecraft:item=30, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5, artifacts:mimic=4]
+35951 mob batch [relentless_research, riha, royal_archmage, royal_bodyguard, royal_mage, royal_sage, savior]
+36100 screenshot m06_mobs_a
+36240 screenshot m06_mobs_b
+36251 audit mobs 6 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 53.6 max 104.8 entities 1537 near 112 [minecraft:item=28, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, minecraft:cow=5, oror_supreme_bosses:kingdom_guard=5, artifacts:mimic=4]
+36271 mob batch [shinra, sweet_pact, taika, teia, tenki, valeria, villager_general]
+36420 screenshot m07_mobs_a
+36560 screenshot m07_mobs_b
+36570 audit mobs 7 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 54.9 max 88.3 entities 1534 near 114 [minecraft:item=30, minecraft:falling_block=17, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, minecraft:cow=5, oror_supreme_bosses:kingdom_guard=5, artifacts:mimic=4]
+36591 mob batch [villager_king, yggdrasil]
+36740 screenshot m08_mobs_a
+36880 screenshot m08_mobs_b
+36891 audit mobs 8 at -128, 94, -438 chunks 72 unbuilt 0 integrity {"compared":2359296,"differ":802,"nearPalace":0,"pairs":{"air->white_concrete":[783,[-526,89,588],[-525,89,588],[-524,89,588],[-523,89,588]],"air->lantern":[4,[-513,67,601],[-513,67,603],[-511,67,601],[-511,67,603]],"grass_block->deepslate_bricks":[4,[-513,64,602],[-512,64,601],[-511,64,602],[-512,64,603]],"air->mossy_cobblestone_wall":[4,[-513,66,601],[-513,66,603],[-511,66,601],[-511,66,603]],"air->deepslate_bricks":[4,[-513,65,602],[-512,65,601],[-511,65,602],[-512,65,603]],"air->ladder":[1,[-512,65,602]],"grass_block->ladder":[1,[-512,64,602]],"air->spruce_trapdoor":[1,[-512,66,602]]},"worstChunks":{"-32,37":253,"-33,37":230,"-32,38":105,"-33,38":98,"-32,36":60,"-33,36":56}} mspt 56.6 max 96.8 entities 1536 near 120 [minecraft:item=28, minecraft:falling_block=17, superbwarfare:projectile=12, minecraft:horse=11, minecraft:chicken=8, minecraft:turtle=7, minecraft:polar_bear=6, minecraft:sheep=6, oror_supreme_bosses:kingdom_guard=6, minecraft:cow=5]
+36920 finished: complete (palace only)
