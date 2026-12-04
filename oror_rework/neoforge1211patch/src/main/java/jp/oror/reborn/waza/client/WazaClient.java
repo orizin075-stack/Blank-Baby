@@ -173,6 +173,9 @@ public final class WazaClient {
     }
 
     static void put(ClientLevel l, ParticleOptions p, Vec3 at, double vx, double vy, double vz) {
+        if (WazaVisuals.atEye(at.x, at.y, at.z)) {
+            return;
+        }
         l.addParticle(p, at.x, at.y, at.z, vx, vy, vz);
     }
 

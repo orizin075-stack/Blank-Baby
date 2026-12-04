@@ -113,7 +113,9 @@ public final class WazaVisuals {
             }
             Object set = spriteSets.get(id);
             if (set == null) {
-                return false;
+                // (r93, the gods' look) a mod's particle with its own renderer and no sprites drew the missing texture too
+                // (arcana's, demiurgos'): only vanilla's are taken without sprites
+                return !"minecraft".equals(id.getNamespace());
             }
             List<?> sprites = (List<?>) spritesField.get(set);
             if (sprites == null || sprites.isEmpty()) {
@@ -307,8 +309,20 @@ public final class WazaVisuals {
         });
     }
 
+    /**
+     * (r93, the gods' look) A mote put at the eye (a god's mark or a healing heart on the one who watches) filled the whole
+     * screen, a great purple swirl or a red heart: none within a block and a half of the camera.
+     */
+    static boolean atEye(double x, double y, double z) {
+        net.minecraft.client.Camera cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera();
+        return cam != null && cam.isInitialized() && cam.getPosition().distanceToSqr(x, y, z) < 2.25;
+    }
+
     /** Puts a particle, forgetting a type that cannot appear (a mod's particle with no provider on this client). */
     public static void put(ClientLevel l, ParticleOptions p, double x, double y, double z, double vx, double vy, double vz) {
+        if (atEye(x, y, z)) {
+            return;
+        }
         try {
             l.addParticle(p, x, y, z, vx, vy, vz);
         } catch (RuntimeException ex) {
