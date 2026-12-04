@@ -48,6 +48,10 @@ public final class CitadelData {
     public static final int SECTIONS = 12;
     /** Minecraft 1.20.1, the version the save was written by. */
     public static final int DATA_VERSION = 3465;
+    /** (r91) The game's own data version: template chunks at it are read without the data fixer. */
+    public static final int CURRENT = net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion();
+    /** (r91, CI) Template chunks read through the data fixer (an older version than the game's). */
+    public static final java.util.concurrent.atomic.AtomicInteger OLD_READS = new java.util.concurrent.atomic.AtomicInteger();
     /** The king's seat on the gold dais of the throne room, in save coordinates. */
     // (059) the throne of the rebuilt audience hall (tools/citadel/palace.py), no longer at the top of a maze at y 137
     public static final int THRONE_X = 0, THRONE_Y = 79, THRONE_Z = -28;
@@ -117,7 +121,14 @@ public final class CitadelData {
             CompoundTag tag = NbtIo.read(in);
             CompoundTag entityChunk = tag.getCompound("Entities");
             tag.remove("Entities");
-            tag = DataFixTypes.CHUNK.updateToCurrentVersion(DataFixers.getDataFixer(), tag, DATA_VERSION);
+            // (r91) the template is kept at the game's own version (CitadelUpgrade, in CI): read as it is. One of an older
+            // version goes through the game's data fixer, which after the server had run a while took minutes for a
+            // chunk (its rules worked out again on one worker: the capital never finished loading, its people never came)
+            int version = tag.contains("DataVersion", Tag.TAG_ANY_NUMERIC) ? tag.getInt("DataVersion") : DATA_VERSION;
+            if (version < CURRENT) {
+                tag = DataFixTypes.CHUNK.updateToCurrentVersion(DataFixers.getDataFixer(), tag, version);
+                OLD_READS.incrementAndGet();
+            }
             ListTag list = tag.getList("sections", Tag.TAG_COMPOUND);
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag s = list.getCompound(i);
@@ -134,7 +145,10 @@ public final class CitadelData {
             }
             List<CompoundTag> entities = new ArrayList<>();
             if (!entityChunk.isEmpty()) {
-                entityChunk = DataFixTypes.ENTITY_CHUNK.updateToCurrentVersion(DataFixers.getDataFixer(), entityChunk, DATA_VERSION);
+                int ev = entityChunk.contains("DataVersion", Tag.TAG_ANY_NUMERIC) ? entityChunk.getInt("DataVersion") : DATA_VERSION;
+                if (ev < CURRENT) {
+                    entityChunk = DataFixTypes.ENTITY_CHUNK.updateToCurrentVersion(DataFixers.getDataFixer(), entityChunk, ev);
+                }
                 ListTag es = entityChunk.getList("Entities", Tag.TAG_COMPOUND);
                 for (int i = 0; i < es.size(); i++) {
                     entities.add(es.getCompound(i));
@@ -171,6 +185,15 @@ public final class CitadelData {
                 return null;
             }
         });
+    }
+
+    /** (r91, CI) A region file of the template as the jar has it, or null. */
+    static byte[] regionBytes(int rx, int rz) {
+        try (InputStream in = CitadelData.class.getResourceAsStream(ROOT + "r." + rx + "." + rz + ".bin")) {
+            return in == null ? null : in.readAllBytes();
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     /** The posts in the save's chunk sx, sz. */

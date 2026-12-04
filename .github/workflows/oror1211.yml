@@ -336,6 +336,8 @@ jobs:
           awk '/SPELL-SWEEP-START/{on=1} on{print} /SPELL-SWEEP-RESULT/{on=0}' "$RUNNER_TEMP/server/console.log" > out/spell_log.txt || true
           # (053) every thread's stack if the server hung (tools/server_test.sh: nothing logged for three minutes)
           rm -f out/threads_stall.txt; cp "$RUNNER_TEMP/server/threads_stall.txt" out/threads_stall.txt 2>/dev/null || true
+          # (r91) the capital's template at the game's own data version (/oror citadel upgrade), for the overlay
+          if [ -d "$RUNNER_TEMP/server/citadel_upgraded" ]; then mkdir -p out/citadel_upgraded; cp "$RUNNER_TEMP"/server/citadel_upgraded/r.*.bin out/citadel_upgraded/; fi
           # (053) the mobs with guns, uncut (GunMobTest: the census, the lanes, the duels)
           grep -E 'GUN-(CENSUS|MOBS|PARRY)' "$RUNNER_TEMP/server/console.log" > out/gun_mobs.txt || true
           # (054) the villager king's story, uncut (KingStoryTest and what it set off)

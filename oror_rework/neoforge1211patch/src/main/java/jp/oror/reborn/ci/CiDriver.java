@@ -57,6 +57,7 @@ public final class CiDriver {
         if (next < CHECKS.size() && t >= 100 && (next == 0 || finished(CHECKS.get(next - 1)))) {
             String command = switch (CHECKS.get(next)) {
                 case "citadel" -> "oror citadel selftest";
+                case "upgrade" -> "oror citadel upgrade";
                 case "citadelupdate" -> "oror citadel update test";
                 case "war" -> "oror war start 100 test";
                 case "pilots" -> "oror pilots test";
@@ -124,6 +125,7 @@ public final class CiDriver {
         return switch (check) {
             case "idle" -> (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() == null ? Long.MAX_VALUE : net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().getTickCount()) >= idleUntil;
             case "citadel" -> CitadelEvents.selftestDone;
+            case "upgrade" -> jp.oror.reborn.citadel.CitadelUpgrade.done;
             case "citadelupdate" -> jp.oror.reborn.citadel.CitadelUpdate.testDone;
             case "war" -> HundredWar.resultLogged;
             case "pilots" -> PilotTest.resultLogged;

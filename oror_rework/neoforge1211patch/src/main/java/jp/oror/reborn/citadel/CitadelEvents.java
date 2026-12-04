@@ -314,7 +314,7 @@ public final class CitadelEvents {
             }
             LOG.info("WORKER-STACK {} {}", th.getName(), st);
         }
-        LOG.info("CHUNK-HEALTH {\"t\":{},\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\",\"canary\":\"{}\"}", level.getGameTime(),
+        LOG.info("CHUNK-HEALTH {\"t\":{},\"templateOldReads\":" + CitadelData.OLD_READS.get() + ",\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\",\"canary\":\"{}\"}", level.getGameTime(),
             level.getForcedChunks().size(), level.getChunkSource().getLoadedChunksCount(),
             managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())), last);
     }
