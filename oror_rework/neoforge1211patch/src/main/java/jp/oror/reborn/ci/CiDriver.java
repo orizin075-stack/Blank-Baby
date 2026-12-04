@@ -29,6 +29,8 @@ public final class CiDriver {
     private CiDriver() {
     }
 
+    private static long idleUntil = Long.MAX_VALUE;
+
     @SubscribeEvent
     public static void started(ServerStartedEvent e) {
         String p = System.getProperty("oror.ci", "");
@@ -94,6 +96,12 @@ public final class CiDriver {
                 case "efprobe" -> "oror efprobe test";
                 default -> null;
             };
+            if (CHECKS.get(next).equals("idle")) {
+                // (r91) six minutes of nothing: whether the capital's chunks stop loading only because the server has
+                // run a while (after the story test they never finished)
+                idleUntil = server.getTickCount() + 7200;
+                LOG.info("CI idling until tick {}", idleUntil);
+            }
             if (command != null) {
                 LOG.info("CI running /{}", command);
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
@@ -114,6 +122,7 @@ public final class CiDriver {
 
     private static boolean finished(String check) {
         return switch (check) {
+            case "idle" -> (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() == null ? Long.MAX_VALUE : net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().getTickCount()) >= idleUntil;
             case "citadel" -> CitadelEvents.selftestDone;
             case "citadelupdate" -> jp.oror.reborn.citadel.CitadelUpdate.testDone;
             case "war" -> HundredWar.resultLogged;
