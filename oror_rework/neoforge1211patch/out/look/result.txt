@@ -1,81 +1,88 @@
-435 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-535 screenshot popup_VersionCheckWarningScreen
-535 press gui.proceed
-536 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-637 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-697 press selectWorld.create
-698 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-798 screenshot popup_ConfirmScreen
-798 press gui.yes
-799 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-832 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-832 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-832 chat: [JEG] Commands
-832 chat: ------------------------------
-832 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-832 chat: ------------------------------
-832 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-832 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-832 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-832 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-832 chat: OrorTester has made the advancement [Suit Up]
-833 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-833 chat: OrorTester has made the advancement [Ice and Fire]
-833 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-876 chat: Battle dimension backup completed.
-1040 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1140 screenshot popup_
-1141 screen none in LOADING
-1145 chat: Your game mode has been updated to Creative Mode
-1171 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1184 stage at -192 128 320
-1341 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-1382 guard scene: 10 mobs
-1439 screenshot g01_none_a
-1467 screenshot g01_none_b
-1487 guard guard: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
-1499 screenshot g02_guard_a
-1527 screenshot g02_guard_b
-1547 guard parry: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
-1549 screenshot g03_parry_fx_a
-1559 screenshot g03_parry_a
-1577 screenshot g03_parry_fx_b
-1587 screenshot g03_parry_b
-1608 guard block: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
-1609 screenshot g04_block_fx_a
-1619 screenshot g04_block_a
-1637 screenshot g04_block_fx_b
-1647 screenshot g04_block_b
-1669 guard break: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] ef vindicator=none [AdvancedCustomHumanoidMobPatch] ef pillager=none [AdvancedCustomHumanoidMobPatch] ef villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
-1669 screenshot g05_break_fx_a
-1679 screenshot g05_break_a
-1697 screenshot g05_break_fx_b
-1707 screenshot g05_break_b
-1728 guard parried: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
-1739 screenshot g06_parried_a
-1767 screenshot g06_parried_b
-1771 guard scene: 10 OROR mobs
-1799 screenshot o01_none_a
-1827 screenshot o01_none_b
-1848 guard guard: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
-1859 screenshot o02_guard_a
-1887 screenshot o02_guard_b
-1907 guard parry: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
-1909 screenshot o03_parry_fx_a
-1919 screenshot o03_parry_a
-1937 screenshot o03_parry_fx_b
-1947 screenshot o03_parry_b
-1967 guard block: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
-1969 screenshot o04_block_fx_a
-1979 screenshot o04_block_a
-1997 screenshot o04_block_fx_b
-2007 screenshot o04_block_b
-2027 guard break: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
-2029 screenshot o05_break_fx_a
-2039 screenshot o05_break_a
-2057 screenshot o05_break_fx_b
-2067 screenshot o05_break_b
-2087 guard parried: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
-2099 screenshot o06_parried_a
-2127 screenshot o06_parried_b
-2141 finished: complete (guard only)
+573 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+673 screenshot popup_VersionCheckWarningScreen
+673 press gui.proceed
+674 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+775 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+835 press selectWorld.create
+836 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+936 screenshot popup_ConfirmScreen
+936 press gui.yes
+937 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+973 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+973 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+973 chat: [JEG] Commands
+973 chat: ------------------------------
+973 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+973 chat: ------------------------------
+973 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+973 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+973 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+973 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+973 chat: OrorTester has made the advancement [Suit Up]
+974 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+974 chat: OrorTester has made the advancement [Ice and Fire]
+974 chat: 【ルクセリア王国】この地は村人の王国です
+974 chat: 【ミルディン王国】遠征隊（6名・戦力756）が「abandoned factory」（golemdungeons）への遠征の準備を始めました
+974 chat: 【ルクセリア王国】遠征隊（3名・戦力378）がダンジョンへの遠征の準備を始めました
+974 chat: 【ドラヴィア王国】この地は村人の王国です
+974 chat: 【ドラヴィア王国】遠征隊（6名・戦力756）が「skeletosaurus nest」（legendary_monsters）への遠征の準備を始めました
+985 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1004 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+1044 chat: 【ヨルムガ王国】この地は村人の王国です
+1054 chat: 【ヨルムガ王国】この地は村人の王国です
+1085 screenshot popup_
+1086 screen none in LOADING
+1094 chat: Your game mode has been updated to Creative Mode
+1116 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1132 stage at 48 87 144
+1244 chat: Battle dimension backup completed.
+1286 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, minecraft:iron_golem -> net.minecraft.client.renderer.entity.IronGolemRenderer holding 0 minecraft:air, minecraft:iron_golem -> net.minecraft.client.renderer.entity.IronGolemRenderer holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, oror_supreme_bosses:kingdom_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:glock_17, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 jeg:custom_smg, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:bow]
+1330 guard scene: 10 mobs
+1384 screenshot g01_none_a
+1412 screenshot g01_none_b
+1439 guard guard: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [?] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [?]
+1444 screenshot g02_guard_a
+1472 screenshot g02_guard_b
+1493 guard parry: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] ef pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1494 screenshot g03_parry_fx_a
+1504 screenshot g03_parry_a
+1522 screenshot g03_parry_fx_b
+1532 screenshot g03_parry_b
+1554 screenshot g04_block_fx_a
+1555 guard block: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] ef pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1564 screenshot g04_block_a
+1582 screenshot g04_block_fx_b
+1592 screenshot g04_block_b
+1614 screenshot g05_break_fx_a
+1616 guard break: zombie=none [AdvancedCustomHumanoidMobPatch] ef skeleton=none [AdvancedCustomHumanoidMobPatch] ef vindicator=none [AdvancedCustomHumanoidMobPatch] ef pillager=none [AdvancedCustomHumanoidMobPatch] ef villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] ef piglin_brute=none [AdvancedCustomHumanoidMobPatch] ef wither_skeleton=none [AdvancedCustomHumanoidMobPatch] ef iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1624 screenshot g05_break_a
+1642 screenshot g05_break_fx_b
+1652 screenshot g05_break_b
+1672 guard parried: zombie=none [AdvancedCustomHumanoidMobPatch] skeleton=none [AdvancedCustomHumanoidMobPatch] vindicator=none [AdvancedCustomHumanoidMobPatch] pillager=none [AdvancedCustomHumanoidMobPatch] villager=none [no patch] husk=none [AdvancedCustomHumanoidMobPatch] piglin_brute=none [AdvancedCustomHumanoidMobPatch] wither_skeleton=none [AdvancedCustomHumanoidMobPatch] iron_golem=none [IronGolemPatch] wolf=none [no patch]
+1684 screenshot g06_parried_a
+1712 screenshot g06_parried_b
+1717 guard scene: 10 OROR mobs
+1744 screenshot o01_none_a
+1772 screenshot o01_none_b
+1794 guard guard: ferdinand=none [?] riha=none [?] valeria=none [?] kurma=none [?] bahamut=none [?] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1804 screenshot o02_guard_a
+1832 screenshot o02_guard_b
+1854 screenshot o03_parry_fx_a
+1854 guard parry: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1864 screenshot o03_parry_a
+1882 screenshot o03_parry_fx_b
+1892 screenshot o03_parry_b
+1913 guard block: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1914 screenshot o04_block_fx_a
+1924 screenshot o04_block_a
+1942 screenshot o04_block_fx_b
+1952 screenshot o04_block_b
+1974 screenshot o05_break_fx_a
+1977 guard break: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+1984 screenshot o05_break_a
+2002 screenshot o05_break_fx_b
+2012 screenshot o05_break_b
+2037 guard parried: ferdinand=none [no patch] riha=none [no patch] valeria=none [no patch] kurma=none [no patch] bahamut=none [no patch] kingdom_guard=royal imperial_guard=royal royal_bodyguard=royal villager_general=royal royal_mage=royal
+2044 screenshot o06_parried_a
+2072 screenshot o06_parried_b
+2086 finished: complete (guard only)
