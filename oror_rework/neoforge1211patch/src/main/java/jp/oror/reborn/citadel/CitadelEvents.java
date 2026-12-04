@@ -296,7 +296,6 @@ public final class CitadelEvents {
         if (level.getGameTime() % 600 != 0) {
             return;
         }
-        String last = canaryStep(level, 0);
         // (r91) what the world generation's workers are doing (in the capital's stalls one ran the whole time)
         for (Map.Entry<Thread, StackTraceElement[]> en : Thread.getAllStackTraces().entrySet()) {
             Thread th = en.getKey();
@@ -314,9 +313,9 @@ public final class CitadelEvents {
             }
             LOG.info("WORKER-STACK {} {}", th.getName(), st);
         }
-        LOG.info("CHUNK-HEALTH {\"t\":{},\"templateOldReads\":" + CitadelData.OLD_READS.get() + ",\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\",\"canary\":\"{}\"}", level.getGameTime(),
+        LOG.info("CHUNK-HEALTH {\"t\":{},\"templateOldReads\":" + CitadelData.OLD_READS.get() + ",\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\" }", level.getGameTime(),
             level.getForcedChunks().size(), level.getChunkSource().getLoadedChunksCount(),
-            managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())), last);
+            managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())));
     }
 
     private static final net.minecraft.world.level.ChunkPos[] CANARY = new net.minecraft.world.level.ChunkPos[2];
