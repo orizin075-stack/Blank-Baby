@@ -1,237 +1,203 @@
-357 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-457 screenshot popup_VersionCheckWarningScreen
-457 press gui.proceed
-458 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-559 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-619 press selectWorld.create
-620 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-720 screenshot popup_ConfirmScreen
-720 press gui.yes
-721 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-746 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-746 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-746 chat: [JEG] Commands
-746 chat: ------------------------------
-746 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-746 chat: ------------------------------
-746 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-746 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-746 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-746 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-746 chat: OrorTester has made the advancement [Suit Up]
-747 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-747 chat: OrorTester has made the advancement [Ice and Fire]
-747 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-860 chat: Battle dimension backup completed.
-911 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1011 screenshot popup_
-1012 screen none in LOADING
-1014 chat: Your game mode has been updated to Creative Mode
-1042 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1053 stage at -160 90 -160
-1212 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cod -> net.minecraft.client.renderer.entity.CodRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air]
-1252 gods waza: 48 [ain_sof_aur_24, angra_mainyu_24, arcana_24, azazel_phase2_14, azazel_phase3_21, azazel_coop_06, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, king1_08, king_phase2_hero_18, king_phase3_broken_16, king_phase4_baal_22, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1252 waza scenes planned to tick 7583
-1252 gods only: planned to tick 7593
-1313 waza start ain_sof_aur_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-1375 screenshot g_00_ain_sof_aur_24_w
-1389 screenshot g_00_ain_sof_aur_24_s
-1398 screenshot g_00_ain_sof_aur_24_a
-1470 waza start angra_mainyu_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-1530 screenshot g_01_angra_mainyu_24_w
-1544 screenshot g_01_angra_mainyu_24_s
-1554 screenshot g_01_angra_mainyu_24_a
-1627 waza start arcana_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-1686 screenshot g_02_arcana_24_w
-1695 screenshot g_02_arcana_24_s
-1707 screenshot g_02_arcana_24_a
-1739 waza stage azazel2: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-1779 waza start azazel_phase2_14: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-1803 screenshot g_03_azazel_phase2_14_w
-1818 screenshot g_03_azazel_phase2_14_s
-1845 screenshot g_03_azazel_phase2_14_a
-1878 waza stage azazel3: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-1919 waza start azazel_phase3_21: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-1936 screenshot g_04_azazel_phase3_21_w
-1946 screenshot g_04_azazel_phase3_21_s
-1948 screenshot g_04_azazel_phase3_21_a
-1977 waza stage azazel_coop: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-2017 waza start azazel_coop_06: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2028 screenshot g_05_azazel_coop_06_w
-2035 screenshot g_05_azazel_coop_06_s
-2043 screenshot g_05_azazel_coop_06_a
-2115 waza start bahamut_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2181 screenshot g_06_bahamut_24_w
-2197 screenshot g_06_bahamut_24_s
-2208 screenshot g_06_bahamut_24_a
-2280 waza start berit_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2347 screenshot g_07_berit_24_w
-2357 screenshot g_07_berit_24_s
-2372 screenshot g_07_berit_24_a
-2424 bar: 凄惨たる暴虐　◆ Absolute Violence ◆ (Awakened)
-2444 waza start brutality_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2508 screenshot g_08_brutality_24_w
-2524 screenshot g_08_brutality_24_s
-2535 screenshot g_08_brutality_24_a
-2607 waza start chaos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2674 screenshot g_09_chaos_24_w
-2688 screenshot g_09_chaos_24_s
-2697 screenshot g_09_chaos_24_a
-2769 waza start cursed_love_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2837 screenshot g_10_cursed_love_24_w
-2851 screenshot g_10_cursed_love_24_s
-2860 screenshot g_10_cursed_love_24_a
-2932 waza start demiurgos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-2992 screenshot g_11_demiurgos_24_w
-3005 screenshot g_11_demiurgos_24_s
-3014 screenshot g_11_demiurgos_24_a
-3066 bar: 星脈魔祖 エルセリア・アークノア　◆ Primordial Codex ◆ (Awakened)
-3086 waza start elseria_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3147 screenshot g_12_elseria_24_w
-3162 screenshot g_12_elseria_24_s
-3172 screenshot g_12_elseria_24_a
-3244 waza start enkou_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3312 screenshot g_13_enkou_24_w
-3325 screenshot g_13_enkou_24_s
-3334 screenshot g_13_enkou_24_a
-3406 waza start eomaia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3473 screenshot g_14_eomaia_24_w
-3488 screenshot g_14_eomaia_24_s
-3498 screenshot g_14_eomaia_24_a
-3570 waza start fallen_savior_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3632 screenshot g_15_fallen_savior_24_w
-3646 screenshot g_15_fallen_savior_24_s
-3656 screenshot g_15_fallen_savior_24_a
-3728 waza start ferdinand_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3796 screenshot g_16_ferdinand_24_w
-3810 screenshot g_16_ferdinand_24_s
-3820 screenshot g_16_ferdinand_24_a
-3892 waza start forbidden_arcana_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-3954 screenshot g_17_forbidden_arcana_24_w
-3968 screenshot g_17_forbidden_arcana_24_s
-3978 screenshot g_17_forbidden_arcana_24_a
-4050 waza start gokuka_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4115 screenshot g_18_gokuka_24_w
-4130 screenshot g_18_gokuka_24_s
-4140 screenshot g_18_gokuka_24_a
-4213 waza start hakyoku_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4277 screenshot g_19_hakyoku_24_w
-4286 screenshot g_19_hakyoku_24_s
-4300 screenshot g_19_hakyoku_24_a
-4372 waza start hephaistos_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4432 screenshot g_20_hephaistos_24_w
-4441 screenshot g_20_hephaistos_24_s
-4455 screenshot g_20_hephaistos_24_a
-4527 waza start huang_linghua_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4588 screenshot g_21_huang_linghua_24_w
-4604 screenshot g_21_huang_linghua_24_s
-4615 screenshot g_21_huang_linghua_24_a
-4688 waza start innocence_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4751 screenshot g_22_innocence_24_w
-4766 screenshot g_22_innocence_24_s
-4776 screenshot g_22_innocence_24_a
-4808 waza stage king1: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-4848 waza start king1_08: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4859 screenshot g_23_king1_08_w
-4866 screenshot g_23_king1_08_s
-4874 screenshot g_23_king1_08_a
-4906 waza stage king2: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-4946 waza start king_phase2_hero_18: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-4957 screenshot g_24_king_phase2_hero_18_w
-4964 screenshot g_24_king_phase2_hero_18_s
-4972 screenshot g_24_king_phase2_hero_18_a
-5004 waza stage king3: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-5044 waza start king_phase3_broken_16: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5053 screenshot g_25_king_phase3_broken_16_w
-5062 screenshot g_25_king_phase3_broken_16_s
-5085 screenshot g_25_king_phase3_broken_16_a
-5117 waza stage king4: java.lang.NullPointerException: Cannot invoke "Object.getClass()" because "holder" is null
-5158 waza start king_phase4_baal_22: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5181 screenshot g_26_king_phase4_baal_22_w
-5196 screenshot g_26_king_phase4_baal_22_s
-5223 screenshot g_26_king_phase4_baal_22_a
-5295 waza start kokuhaku_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5362 screenshot g_27_kokuhaku_24_w
-5365 screenshot g_27_kokuhaku_24_s
-5388 screenshot g_27_kokuhaku_24_a
-5460 waza start kurma_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5527 screenshot g_28_kurma_24_w
-5540 screenshot g_28_kurma_24_s
-5549 screenshot g_28_kurma_24_a
-5621 waza start lucifara_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5683 screenshot g_29_lucifara_24_w
-5693 screenshot g_29_lucifara_24_s
-5707 screenshot g_29_lucifara_24_a
-5779 waza start magna_mater_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-5844 screenshot g_30_magna_mater_24_w
-5858 screenshot g_30_magna_mater_24_s
-5868 screenshot g_30_magna_mater_24_a
-5940 waza start mary_sue_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6003 screenshot g_31_mary_sue_24_w
-6018 screenshot g_31_mary_sue_24_s
-6029 screenshot g_31_mary_sue_24_a
-6101 waza start mels_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6164 screenshot g_32_mels_24_w
-6179 screenshot g_32_mels_24_s
-6190 screenshot g_32_mels_24_a
-6263 waza start merlinus_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6322 screenshot g_33_merlinus_24_w
-6336 screenshot g_33_merlinus_24_s
-6346 screenshot g_33_merlinus_24_a
-6418 waza start miyohime_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6482 screenshot g_34_miyohime_24_w
-6497 screenshot g_34_miyohime_24_s
-6507 screenshot g_34_miyohime_24_a
-6579 waza start nortia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6640 screenshot g_35_nortia_24_w
-6653 screenshot g_35_nortia_24_s
-6661 screenshot g_35_nortia_24_a
-6733 waza start nun_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6794 screenshot g_36_nun_24_w
-6809 screenshot g_36_nun_24_s
-6819 screenshot g_36_nun_24_a
-6891 waza start ouroboros_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-6954 screenshot g_37_ouroboros_24_w
-6969 screenshot g_37_ouroboros_24_s
-6979 screenshot g_37_ouroboros_24_a
-7051 waza start relentless_research_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7115 screenshot g_38_relentless_research_24_w
-7124 screenshot g_38_relentless_research_24_s
-7136 screenshot g_38_relentless_research_24_a
-7208 waza start riha_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7269 screenshot g_39_riha_24_w
-7283 screenshot g_39_riha_24_s
-7292 screenshot g_39_riha_24_a
-7364 waza start savior_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7424 screenshot g_40_savior_24_w
-7434 screenshot g_40_savior_24_s
-7451 screenshot g_40_savior_24_a
-7523 waza start shinra_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7589 screenshot g_41_shinra_24_w
-7599 screenshot g_41_shinra_24_s
-7613 screenshot g_41_shinra_24_a
-7685 waza start sweet_pact_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7748 screenshot g_42_sweet_pact_24_w
-7757 screenshot g_42_sweet_pact_24_s
-7769 screenshot g_42_sweet_pact_24_a
-7841 waza start taika_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-7905 screenshot g_43_taika_24_w
-7918 screenshot g_43_taika_24_s
-7926 screenshot g_43_taika_24_a
-7998 waza start teia_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-8064 screenshot g_44_teia_24_w
-8074 screenshot g_44_teia_24_s
-8089 screenshot g_44_teia_24_a
-8161 waza start tenki_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-8221 screenshot g_45_tenki_24_w
-8235 screenshot g_45_tenki_24_s
-8244 screenshot g_45_tenki_24_a
-8316 waza start valeria_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-8378 screenshot g_46_valeria_24_w
-8388 screenshot g_46_valeria_24_s
-8405 screenshot g_46_valeria_24_a
-8477 waza start yggdrasil_24: java.lang.NoSuchMethodException: jp.oror.reborn.waza.WazaEngine.start(jp.oror.reborn.SupremeEntity,jp.oror.reborn.waza.Waza,net.minecraft.world.entity.LivingEntity,boolean)
-8542 screenshot g_47_yggdrasil_24_w
-8555 screenshot g_47_yggdrasil_24_s
-8563 screenshot g_47_yggdrasil_24_a
-8605 finished: complete (gods only)
+360 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+460 screenshot popup_VersionCheckWarningScreen
+460 press gui.proceed
+461 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+562 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+622 press selectWorld.create
+623 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+723 screenshot popup_ConfirmScreen
+723 press gui.yes
+724 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+750 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+750 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+750 chat: [JEG] Commands
+750 chat: ------------------------------
+750 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+750 chat: ------------------------------
+750 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+750 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+750 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+750 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+750 chat: OrorTester has made the advancement [Suit Up]
+751 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+751 chat: OrorTester has made the advancement [Ice and Fire]
+761 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+782 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+882 screenshot popup_
+883 screen none in LOADING
+886 chat: Your game mode has been updated to Creative Mode
+913 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+927 stage at -192 96 -176
+927 chat: Battle dimension backup completed.
+1083 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1123 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
+1123 waza scenes planned to tick 6800
+1123 gods only: planned to tick 6810
+1184 waza ain_sof_aur_24 started on Ain Sof Aur
+1246 screenshot g_00_ain_sof_aur_24_w
+1260 screenshot g_00_ain_sof_aur_24_s
+1269 screenshot g_00_ain_sof_aur_24_a
+1342 waza angra_mainyu_24 started on Angra Mainyu
+1401 screenshot g_01_angra_mainyu_24_w
+1415 screenshot g_01_angra_mainyu_24_s
+1425 screenshot g_01_angra_mainyu_24_a
+1472 bar: 運命流転 アルカナ　◆ Fate Rewritten ◆ (Awakened)
+1497 waza arcana_24 started on Lv.5 Arcana
+1557 screenshot g_02_arcana_24_w
+1566 screenshot g_02_arcana_24_s
+1578 screenshot g_02_arcana_24_a
+1650 waza bahamut_24 started on Bahamut
+1716 screenshot g_03_bahamut_24_w
+1732 screenshot g_03_bahamut_24_s
+1743 screenshot g_03_bahamut_24_a
+1815 waza berit_24 started on Lv.5 Berit
+1882 screenshot g_04_berit_24_w
+1892 screenshot g_04_berit_24_s
+1907 screenshot g_04_berit_24_a
+1960 bar: 凄惨たる暴虐　◆ Absolute Violence ◆ (Awakened)
+1979 waza brutality_24 started on Lv.5 Brutality
+2043 screenshot g_05_brutality_24_w
+2059 screenshot g_05_brutality_24_s
+2070 screenshot g_05_brutality_24_a
+2142 waza chaos_24 started on Chaos
+2209 screenshot g_06_chaos_24_w
+2223 screenshot g_06_chaos_24_s
+2232 screenshot g_06_chaos_24_a
+2304 waza cursed_love_24 started on Cursed Love
+2372 screenshot g_07_cursed_love_24_w
+2386 screenshot g_07_cursed_love_24_s
+2395 screenshot g_07_cursed_love_24_a
+2467 waza demiurgos_24 started on Demiurgos
+2527 screenshot g_08_demiurgos_24_w
+2540 screenshot g_08_demiurgos_24_s
+2549 screenshot g_08_demiurgos_24_a
+2622 waza elseria_24 started on Elseria
+2682 screenshot g_09_elseria_24_w
+2697 screenshot g_09_elseria_24_s
+2707 screenshot g_09_elseria_24_a
+2779 waza enkou_24 started on Enkou
+2847 screenshot g_10_enkou_24_w
+2860 screenshot g_10_enkou_24_s
+2869 screenshot g_10_enkou_24_a
+2941 waza eomaia_24 started on Eomaia
+3008 screenshot g_11_eomaia_24_w
+3023 screenshot g_11_eomaia_24_s
+3033 screenshot g_11_eomaia_24_a
+3105 waza fallen_savior_24 started on Lv.5 Fallen Savior
+3167 screenshot g_12_fallen_savior_24_w
+3181 screenshot g_12_fallen_savior_24_s
+3191 screenshot g_12_fallen_savior_24_a
+3263 waza ferdinand_24 started on Ferdinand
+3331 screenshot g_13_ferdinand_24_w
+3345 screenshot g_13_ferdinand_24_s
+3355 screenshot g_13_ferdinand_24_a
+3427 waza forbidden_arcana_24 started on Forbidden Arcana
+3489 screenshot g_14_forbidden_arcana_24_w
+3503 screenshot g_14_forbidden_arcana_24_s
+3513 screenshot g_14_forbidden_arcana_24_a
+3585 waza gokuka_24 started on Gokuka
+3650 screenshot g_15_gokuka_24_w
+3665 screenshot g_15_gokuka_24_s
+3675 screenshot g_15_gokuka_24_a
+3747 waza hakyoku_24 started on Hakyoku
+3812 screenshot g_16_hakyoku_24_w
+3821 screenshot g_16_hakyoku_24_s
+3835 screenshot g_16_hakyoku_24_a
+3907 waza hephaistos_24 started on Hephaistos
+3967 screenshot g_17_hephaistos_24_w
+3976 screenshot g_17_hephaistos_24_s
+3990 screenshot g_17_hephaistos_24_a
+4062 waza huang_linghua_24 started on Huang Linghua
+4123 screenshot g_18_huang_linghua_24_w
+4139 screenshot g_18_huang_linghua_24_s
+4150 screenshot g_18_huang_linghua_24_a
+4222 waza innocence_24 started on Innocence
+4286 screenshot g_19_innocence_24_w
+4301 screenshot g_19_innocence_24_s
+4311 screenshot g_19_innocence_24_a
+4383 waza kokuhaku_24 started on Kokuhaku
+4450 screenshot g_20_kokuhaku_24_w
+4453 screenshot g_20_kokuhaku_24_s
+4476 screenshot g_20_kokuhaku_24_a
+4529 bar: 嶺脈地龍 クールマ　◆ Heart of the Continent ◆ (Awakened)
+4548 waza kurma_24 started on Lv.5 Kurma
+4615 screenshot g_21_kurma_24_w
+4628 screenshot g_21_kurma_24_s
+4637 screenshot g_21_kurma_24_a
+4709 waza lucifara_24 started on Lv.5 Lucifara
+4771 screenshot g_22_lucifara_24_w
+4781 screenshot g_22_lucifara_24_s
+4795 screenshot g_22_lucifara_24_a
+4867 waza magna_mater_24 started on Lv.5 Magna Mater
+4932 screenshot g_23_magna_mater_24_w
+4946 screenshot g_23_magna_mater_24_s
+4956 screenshot g_23_magna_mater_24_a
+5028 waza mary_sue_24 started on Lv.5 Mary Sue
+5091 screenshot g_24_mary_sue_24_w
+5106 screenshot g_24_mary_sue_24_s
+5117 screenshot g_24_mary_sue_24_a
+5189 waza mels_24 started on Lv.5 Mels
+5252 screenshot g_25_mels_24_w
+5267 screenshot g_25_mels_24_s
+5278 screenshot g_25_mels_24_a
+5350 waza merlinus_24 started on Lv.5 Merlinus
+5410 screenshot g_26_merlinus_24_w
+5424 screenshot g_26_merlinus_24_s
+5434 screenshot g_26_merlinus_24_a
+5506 waza miyohime_24 started on Miyohime
+5570 screenshot g_27_miyohime_24_w
+5585 screenshot g_27_miyohime_24_s
+5595 screenshot g_27_miyohime_24_a
+5667 waza nortia_24 started on Nortia
+5728 screenshot g_28_nortia_24_w
+5741 screenshot g_28_nortia_24_s
+5749 screenshot g_28_nortia_24_a
+5821 waza nun_24 started on Nun
+5882 screenshot g_29_nun_24_w
+5897 screenshot g_29_nun_24_s
+5907 screenshot g_29_nun_24_a
+5979 waza ouroboros_24 started on Ouroboros
+6042 screenshot g_30_ouroboros_24_w
+6057 screenshot g_30_ouroboros_24_s
+6067 screenshot g_30_ouroboros_24_a
+6139 waza relentless_research_24 started on Relentless Research
+6203 screenshot g_31_relentless_research_24_w
+6212 screenshot g_31_relentless_research_24_s
+6224 screenshot g_31_relentless_research_24_a
+6296 waza riha_24 started on Riha
+6357 screenshot g_32_riha_24_w
+6371 screenshot g_32_riha_24_s
+6380 screenshot g_32_riha_24_a
+6452 waza savior_24 started on Savior
+6512 screenshot g_33_savior_24_w
+6522 screenshot g_33_savior_24_s
+6539 screenshot g_33_savior_24_a
+6611 waza shinra_24 started on Shinra
+6677 screenshot g_34_shinra_24_w
+6687 screenshot g_34_shinra_24_s
+6701 screenshot g_34_shinra_24_a
+6773 waza sweet_pact_24 started on Sweet Pact
+6836 screenshot g_35_sweet_pact_24_w
+6845 screenshot g_35_sweet_pact_24_s
+6857 screenshot g_35_sweet_pact_24_a
+6929 waza taika_24 started on Taika
+6993 screenshot g_36_taika_24_w
+7006 screenshot g_36_taika_24_s
+7014 screenshot g_36_taika_24_a
+7086 waza teia_24 started on Lv.5 Teia
+7152 screenshot g_37_teia_24_w
+7162 screenshot g_37_teia_24_s
+7177 screenshot g_37_teia_24_a
+7249 waza tenki_24 started on Lv.5 Tenki
+7309 screenshot g_38_tenki_24_w
+7323 screenshot g_38_tenki_24_s
+7332 screenshot g_38_tenki_24_a
+7404 waza valeria_24 started on Lv.5 Valeria
+7466 screenshot g_39_valeria_24_w
+7476 screenshot g_39_valeria_24_s
+7493 screenshot g_39_valeria_24_a
+7565 waza yggdrasil_24 started on Lv.5 Yggdrasil
+7630 screenshot g_40_yggdrasil_24_w
+7643 screenshot g_40_yggdrasil_24_s
+7651 screenshot g_40_yggdrasil_24_a
+7693 finished: complete (gods only)
