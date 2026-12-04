@@ -252,6 +252,7 @@ public final class CitadelEvents {
                 }
             }
             b.append(" light=").append(lightState(level));
+            b.append(" workers=").append(poolState(net.minecraft.Util.backgroundExecutor()));
             b.append(" chunkTasks=").append(level.getChunkSource().getPendingTasksCount())
                 .append(" serverTasks=").append(level.getServer().getPendingTasksCount());
         } catch (Throwable error) {
@@ -345,6 +346,37 @@ public final class CitadelEvents {
             b.append("?").append(error.getClass().getSimpleName());
         }
         return b.toString();
+    }
+
+    /** (r91, CI) The world generation's worker pool: its threads, active, queued (in the stalls no worker was left). */
+    static String poolState(Object ex) {
+        try {
+            Object o = ex;
+            for (int depth = 0; depth < 4 && !(o instanceof java.util.concurrent.ForkJoinPool) && o != null; depth++) {
+                Object next = null;
+                for (Class<?> k = o.getClass(); k != null && next == null; k = k.getSuperclass()) {
+                    for (java.lang.reflect.Field f : k.getDeclaredFields()) {
+                        if (java.util.concurrent.Executor.class.isAssignableFrom(f.getType()) && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                            f.setAccessible(true);
+                            next = f.get(o);
+                            break;
+                        }
+                    }
+                }
+                o = next;
+            }
+            if (o instanceof java.util.concurrent.ForkJoinPool p) {
+                return "pool:" + p.getPoolSize() + ",active:" + p.getActiveThreadCount() + ",running:" + p.getRunningThreadCount() + ",queued:"
+                    + p.getQueuedSubmissionCount() + "+" + p.getQueuedTaskCount() + ",par:" + p.getParallelism() + ",quiescent:" + p.isQuiescent()
+                    + ",type:" + ex.getClass().getSimpleName();
+            }
+            if (o instanceof java.util.concurrent.ThreadPoolExecutor t) {
+                return "tpe:" + t.getPoolSize() + ",active:" + t.getActiveCount() + ",queued:" + t.getQueue().size();
+            }
+            return "?" + ex.getClass().getName();
+        } catch (Throwable error) {
+            return "?" + error;
+        }
     }
 
     /** (r91, CI) The chunks within two of p whose holder is missing or whose full chunk is not done, with their state. */
