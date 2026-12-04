@@ -677,6 +677,12 @@ public final class Look {
         java.util.TreeMap<String, Object[]> best = new java.util.TreeMap<>();
         try {
             java.util.Map<?, ?> book = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.waza.Waza").getField("BY_ID").get(null);
+            java.util.Map<?, ?> types = null;
+            try {
+                types = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.OrorReborn").getField("TYPES").get(null);
+            } catch (ReflectiveOperationException ex) {
+                // every character then
+            }
             for (java.util.Map.Entry<?, ?> e : book.entrySet()) {
                 Object w = e.getValue();
                 String id = String.valueOf(e.getKey());
@@ -686,6 +692,9 @@ public final class Look {
                     tier = ((Number) w.getClass().getMethod("tier").invoke(w)).intValue();
                 } catch (ReflectiveOperationException ex) {
                     // no tier: by its number
+                }
+                if (types != null && !types.containsKey(character)) {
+                    continue;   // (r93) Azazel's phases and the like: no body of their own to stage
                 }
                 Object[] cur = best.get(character);
                 if (cur == null || tier > (int) cur[1] || tier == (int) cur[1] && id.compareTo((String) cur[0]) > 0) {
@@ -963,8 +972,16 @@ public final class Look {
             try {
                 Class<?> book = Class.forName("jp.oror.reborn.waza.Waza");
                 Object w = ((java.util.Map<?, ?>) book.getField("BY_ID").get(null)).get(id);
-                Class.forName("jp.oror.reborn.waza.WazaEngine").getMethod("start", Class.forName("jp.oror.reborn.SupremeEntity"), book,
-                    net.minecraft.world.entity.LivingEntity.class, boolean.class).invoke(null, wazaCaster, w, wazaDummy, true);
+                // (r93) start(Mob, ...) since the royals cast too (it was start(SupremeEntity, ...): no technique was started)
+                java.lang.reflect.Method start;
+                try {
+                    start = Class.forName("jp.oror.reborn.waza.WazaEngine").getMethod("start", net.minecraft.world.entity.Mob.class, book,
+                        net.minecraft.world.entity.LivingEntity.class, boolean.class);
+                } catch (NoSuchMethodException old) {
+                    start = Class.forName("jp.oror.reborn.waza.WazaEngine").getMethod("start", Class.forName("jp.oror.reborn.SupremeEntity"), book,
+                        net.minecraft.world.entity.LivingEntity.class, boolean.class);
+                }
+                start.invoke(null, wazaCaster, w, wazaDummy, true);
                 note("waza " + id + " started on " + (wazaCaster == null ? "-" : wazaCaster.getName().getString()));
             } catch (ReflectiveOperationException | RuntimeException ex) {
                 note("waza start " + id + ": " + ex);
