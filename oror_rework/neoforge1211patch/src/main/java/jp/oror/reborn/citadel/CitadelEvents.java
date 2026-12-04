@@ -239,7 +239,20 @@ public final class CitadelEvents {
             b.append("holder=").append(holder == null ? "none" : holder.getClass().getMethod("getFullStatus").invoke(holder));
             if (holder != null) {
                 b.append(" level=").append(holder.getClass().getMethod("getTicketLevel").invoke(holder));
+                // (r91) whether the holder's promotions came through: each future done, and with a chunk or not
+                for (String fn : new String[]{"getFullChunkFuture", "getTickingChunkFuture", "getEntityTickingChunkFuture"}) {
+                    try {
+                        java.util.concurrent.CompletableFuture<?> cf = (java.util.concurrent.CompletableFuture<?>) holder.getClass().getMethod(fn).invoke(holder);
+                        Object r = cf.isDone() ? cf.getNow(null) : null;
+                        b.append(' ').append(fn.substring(3, fn.length() - 11)).append('=').append(!cf.isDone() ? "pending"
+                            : r instanceof net.minecraft.server.level.ChunkResult<?> cr ? (cr.isSuccess() ? "ok" : "err:" + cr.getError()) : String.valueOf(r));
+                    } catch (Throwable error) {
+                        b.append(' ').append(fn).append("? ").append(error.getClass().getSimpleName());
+                    }
+                }
             }
+            b.append(" chunkTasks=").append(level.getChunkSource().getPendingTasksCount())
+                .append(" serverTasks=").append(level.getServer().getPendingTasksCount());
         } catch (Throwable error) {
             b.append(" holder? ").append(error);
         }
@@ -266,6 +279,25 @@ public final class CitadelEvents {
     public static volatile boolean selftestDone;
 
     private static final java.util.ArrayDeque<ChunkPos> RELEASE = new java.util.ArrayDeque<>();
+
+    private static final boolean CI = !System.getProperty("oror.ci", "").isEmpty();
+
+    /** (r91, CI) Every half minute: how many chunks the world's entity manager knows and sees, how many tasks wait on the
+     * chunk system's and the server's queues, how many chunks are forced (in the full runs the manager stopped taking
+     * chunks somewhere in the story test, and the capital's people waited for it for ever). */
+    @SubscribeEvent
+    public static void health(ServerTickEvent.Post e) {
+        if (!CI) {
+            return;
+        }
+        net.minecraft.server.level.ServerLevel level = e.getServer().overworld();
+        if (level.getGameTime() % 600 != 0) {
+            return;
+        }
+        LOG.info("CHUNK-HEALTH {\"t\":{},\"forced\":{},\"loadedChunks\":{},\"manager\":\"{}\"}", level.getGameTime(),
+            level.getForcedChunks().size(), level.getChunkSource().getLoadedChunksCount(),
+            managerState(level, net.minecraft.world.level.ChunkPos.asLong(level.getSharedSpawnPos())));
+    }
 
     @SubscribeEvent
     public static void release(ServerTickEvent.Post e) {
