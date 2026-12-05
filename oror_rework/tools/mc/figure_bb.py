@@ -306,11 +306,13 @@ class Humanoid(FG.Humanoid):
         aw, ad = self.T['arm']
         for arm, fore, sgn in ((self.arm_r, self.fore_r, -1), (self.arm_l, self.fore_l, 1)):
             x = arm.pivot[0]
-            box(arm, x - aw / 2 - 0.35, self.top - 0.2, -ad / 2 - 0.35, aw + 0.7, self.elbow_y - self.top + 0.4, ad + 0.7, dict(mat, trim=0),
+            # (r94) slimmer from the front, the sleeve's fall hanging behind the forearm (the pack's robed mobs): no
+            # more box as wide as the chest
+            box(arm, x - aw / 2 - 0.3, self.top - 0.2, -ad / 2 - 0.3, aw + 0.6, self.elbow_y - self.top + 0.4, ad + 0.6, dict(mat, trim=0),
                 name='sleeve_up', faces={'bottom': None})
-            depth = ad + 2.0 + drop * 0.35
-            L = self.wrist_y - self.elbow_y + 0.5 + drop * 0.45
-            box(fore, x - aw / 2 - 0.5, self.elbow_y - 0.5, -ad / 2 - 0.5, aw + 1.0, L, depth, mat, name='sleeve',
+            depth = ad + 0.9 + drop * 0.3
+            L = self.wrist_y - self.elbow_y + 0.4 + drop * 0.3
+            box(fore, x - aw / 2 - 0.4, self.elbow_y - 0.4, ad / 2 + 0.45 - depth, aw + 0.8, L, depth, mat, name='sleeve',
                 info={'hem': True}, faces={'top': None})
         return self
 

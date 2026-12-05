@@ -154,7 +154,9 @@ def hair_shades(hair):
         lo, deep = mix(hair, '#6f7598', 0.3), mix(hair, '#5a6088', 0.5)
     else:
         lo, deep = shade(hair, 0.74), shade(hair, 0.55)
-    return C(hair), C(mix(hair, '#ffffff', 0.3)), C(lo), C(deep)
+    # dark hair: a soft cool sheen, not grey stripes (the black hair read as a cage from behind)
+    hi = mix(hair, '#8890b8', 0.16) if lum(hair) < 0.3 else mix(hair, '#ffffff', 0.3)
+    return C(hair), C(hi), C(lo), C(deep)
 
 
 def tones(hair, n, seed):
@@ -316,6 +318,11 @@ def prepare(r):
     if hk is None:
         hk = 0.92 if build in ('child', 'kid') else 0.85 if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
     scale_head(r, float(hk))
+    # (r94, "サイズとかもふさわしいのに") the body, to the top of the hair, is what fills the character's height: a crown,
+    # horns or a hat stand above it instead of shrinking the body to make room
+    if getattr(r, 'height', None) is None:
+        hv = np.concatenate([np.asarray(s.V, float) for s in r.sculpt.surfs if s.bone is head and s.name == 'head'])
+        r.height = round(24.0 - (float(hv[:, 1].min()) - 0.5 * float(hk)), 3)
     return True
 
 

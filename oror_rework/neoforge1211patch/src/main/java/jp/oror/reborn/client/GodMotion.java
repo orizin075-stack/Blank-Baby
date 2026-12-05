@@ -18,8 +18,42 @@ import org.joml.Quaternionf;
  * from the arms and thighs): each bone is given its joint's turn less its parent's.
  */
 final class GodMotion {
-    /** The gods moved this way, and the Nightfall style each fights in. */
-    static final Map<String, String> STYLE = Map.of("kokuhaku", "nf_tachi");
+    /**
+     * A way of fighting: where its standing, walking and running are (the prefix and "idle", "walk", "run"), and its
+     * attacks (a combo, the dash, the air slash). A style without attacks (the casters') only stands and walks so: their
+     * blows and techniques keep their own spell-casting poses.
+     */
+    record Style(String living, String[] moves) {
+    }
+
+    private static Style nf(String folder, String prefix, int autos) {
+        String b = "efn:biped/" + folder + "/" + prefix + "_";
+        String[] m = new String[autos + 2];
+        for (int i = 0; i < autos; i++) {
+            m[i] = b + "auto" + (i + 1);
+        }
+        m[autos] = b + "dash";
+        m[autos + 1] = b + "airslash";
+        return new Style(b, m);
+    }
+
+    private static final Style TACHI = nf("nf_tachi", "nf_tachi", 5);
+    private static final Style SWORD = nf("nf_sword", "nf_sword", 4);
+    private static final Style GREAT = nf("ng_greatsword", "ng_great", 3);
+    private static final Style POLE = nf("nf_meen", "nf_meen", 4);
+    private static final Style CLAW = nf("nf_claw", "nf_claw", 3);
+    private static final Style CAST = new Style("epicfight:biped/living/", new String[0]);
+
+    /** (r94, "全員") every god on the player's body, by what it holds: the blade, the hammer, the staff, the claws, or none. */
+    static final Map<String, Style> STYLE = Map.ofEntries(
+        Map.entry("kokuhaku", TACHI), Map.entry("fallen_savior", SWORD), Map.entry("valeria", GREAT),
+        Map.entry("elseria", POLE), Map.entry("huang_linghua", POLE),
+        Map.entry("gokuka", CLAW), Map.entry("hakyoku", CLAW), Map.entry("shinra", CLAW), Map.entry("taika", CLAW), Map.entry("brutality", CLAW),
+        Map.entry("riha", CAST), Map.entry("tenki", CAST), Map.entry("berit", CAST), Map.entry("ferdinand", CAST), Map.entry("nortia", CAST),
+        Map.entry("lucifara", CAST), Map.entry("mary_sue", CAST), Map.entry("savior", CAST), Map.entry("merlinus", CAST), Map.entry("arcana", CAST),
+        Map.entry("ain_sof_aur", CAST), Map.entry("angra_mainyu", CAST), Map.entry("magna_mater", CAST), Map.entry("ouroboros", CAST),
+        Map.entry("miyohime", CAST), Map.entry("innocence", CAST), Map.entry("cursed_love", CAST), Map.entry("relentless_research", CAST),
+        Map.entry("sweet_pact", CAST));
 
     private static Field partsField;
     private static boolean looked;
@@ -50,15 +84,15 @@ final class GodMotion {
     }
 
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
-        String style = STYLE.get(m.key);
+        Style style = STYLE.get(m.key);
         if (style == null) {
             return;
         }
+        boolean armed = style.moves().length > 0;
         Map<String, ModelPart> P = parts(m);
         if (P == null || !P.containsKey("torso") || !P.containsKey("arm_r") || !P.containsKey("leg_r")) {
             return;
         }
-        String base = "efn:biped/" + style + "/" + style + "_";
         float partial = age - (float) ((int) age);
         long now = e.level().getGameTime();
         EfMotion.Clip c = null;
@@ -69,22 +103,34 @@ final class GodMotion {
             float time = now - w.start() + partial;
             int len = Math.max(1, w.w().length());
             if (time >= 0 && time <= len) {
-                String[] moves = {"auto1", "auto2", "auto3", "auto4", "auto5", "dash", "airslash"};
-                c = clip(base + moves[Math.floorMod(w.w().index(), moves.length)]);
+                if (!armed) {
+                    return;
+                }
+                String[] moves = style.moves();
+                c = clip(moves[Math.floorMod(w.w().index(), moves.length)]);
                 if (c != null) {
                     t = Math.min(c.length(), time / len * c.length());
                 }
             }
         }
-        // a blow: the next of the combo, while the last is still playing out or just over
         int id = e.getId();
+        // a guard's moment or a big move's own dance (TechniqueShow): its keyed pose, as CharacterModel laid it
+        if (c == null && (shown(jp.oror.reborn.show.TechniqueShow.REACT.get(id), now, partial)
+            || shown(jp.oror.reborn.show.TechniqueShow.ACTIVE.get(id), now, partial))) {
+            return;
+        }
+        // a blow: the next of the combo, while the last is still playing out or just over
         if (c == null) {
             float[] seen = SWING.computeIfAbsent(id, k -> new float[]{0F, 0F, -1000F});
             boolean swinging = e.swinging;
-            if (swinging && seen[0] == 0F) {
-                seen[1] = age - seen[2] < 30F ? (seen[1] + 1F) % 5F : 0F;
+            int autos = style.moves().length - 2;
+            if (swinging && seen[0] == 0F && autos > 0) {
+                seen[1] = age - seen[2] < 30F ? (seen[1] + 1F) % autos : 0F;
                 seen[2] = age;
-                BLOW.put(id, new Object[]{base + "auto" + ((int) seen[1] + 1), age});
+                BLOW.put(id, new Object[]{style.moves()[(int) seen[1]], age});
+            }
+            if (!armed && (swinging || e.motion() != 0)) {
+                return;
             }
             seen[0] = swinging ? 1F : 0F;
             if (e.hurtTime == e.hurtDuration - 1 && e.hurtTime > 0) {
@@ -105,7 +151,7 @@ final class GodMotion {
         // standing, walking, running in the weapon's stance
         if (c == null) {
             String living = amount > 0.75F ? "run" : amount > 0.12F ? "walk" : "idle";
-            c = clip(base + living);
+            c = clip(style.living() + living);
             if (c == null) {
                 return;
             }
@@ -117,6 +163,14 @@ final class GodMotion {
         if (moves != null) {
             rig(new EfMotion.Pose(moves, 1F, null), P);
         }
+    }
+
+    private static boolean shown(jp.oror.reborn.show.TechniqueShow.Active a, long now, float partial) {
+        if (a == null) {
+            return false;
+        }
+        float time = now - a.start() + partial;
+        return time >= 0 && time <= a.length();
     }
 
     private static Quaternionf turn(Matrix4f m) {
