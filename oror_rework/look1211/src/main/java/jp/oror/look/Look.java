@@ -352,6 +352,15 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("mobs2") && t >= 240) {
+            // (r94) the creatures chosen from the catalog as references for the gods, close up: front, side and back
+            if (t == 240) {
+                int end = mobCloseups(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (mobs2 only)"));
+                note("mobs2 only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("mobs") && t >= 240) {
             // (r94, the user: "装備以外もモブのデザインや作りこみも参考に") every modded creature in the pack, alone, from the
             // front-left and from behind
@@ -761,6 +770,61 @@ public final class Look {
     }
 
     private static final double[] MOB_FRAME = {4.0, 0.0};
+
+    /** (r94) The catalog's creatures chosen as the gods' references. */
+    private static final String[] CLOSEUPS = {"cataclysm:ignis", "cataclysm:maledictus", "cataclysm:the_harbinger", "cataclysm:netherite_monstrosity", "cataclysm:ender_guardian", "cataclysm:ancient_remnant", "cataclysm:aptrgangr", "cataclysm:scylla", "cataclysm:wadjet", "cataclysm:cindaria", "cataclysm:deepling_priest", "cataclysm:deepling_warlock", "cataclysm:ignited_revenant", "cataclysm:royal_draugr", "cataclysm:kobolediator", "cataclysm:coralssus", "cataclysm:the_leviathan", "cataclysm:the_prowler", "cataclysm:ender_golem", "legendary_monsters:annihilation_pursuer", "legendary_monsters:posessed_paladin", "legendary_monsters:resurrected_knight", "legendary_monsters:the_obliterator", "legendary_monsters:frostbitten_golem", "legendary_monsters:overgrown_colossus", "legendary_monsters:cloud_golem", "legendary_monsters:warped_fungussus", "legendary_monsters:withered_abomination", "legendary_monsters:dune_sentinel", "legendary_monsters:endersent", "legendary_monsters:flameborn_warrior", "legendary_monsters:fractured_apostle", "legendary_monsters:ancient_guardian", "legendary_monsters:knights_armor", "irons_spellbooks:dead_king", "irons_spellbooks:fire_boss", "irons_spellbooks:archevoker", "irons_spellbooks:cryomancer", "irons_spellbooks:priest", "irons_spellbooks:necromancer", "irons_spellbooks:ice_spider", "irons_spellbooks:citadel_keeper", "irons_spellbooks:cultist", "irons_spellbooks:apothecarist", "iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon", "iceandfire:sea_serpent", "iceandfire:hydra", "iceandfire:gorgon", "iceandfire:siren", "iceandfire:amphithere", "iceandfire:dread_lich", "iceandfire:dread_knight", "mowziesmobs:frostmaw", "mowziesmobs:ferrous_wroughtnaut", "mowziesmobs:umvuthana_raptor", "mowziesmobs:umvuthi", "mowziesmobs:naga", "alexscaves:forsaken", "alexscaves:luxtructosaurus", "alexscaves:tremorzilla", "alexscaves:hullbreaker", "alexscaves:atlatitan", "alexscaves:underzealot", "alexscaves:licowitch", "macabre:baal", "macabre:dead_god", "macabre:the_hollow_man", "macabre:gomoria", "macabre:marrow", "aether:valkyrie_queen", "aether:sun_spirit", "aether:valkyrie", "bosses_of_mass_destruction:lich", "bosses_of_mass_destruction:void_blossom", "bosses_of_mass_destruction:obsidilith", "awakened:arbiter", "awakened:archevoker", "awakened:varkos", "awakened:sentinel", "efn:guardian", "wom:saulomonk", "wom:lupus_rex", "combat_evolution:shelmarow"};
+
+    /** (r94) Each chosen creature close up: its camera set back by its size, level with its middle; front, right side, back. */
+    private static int mobCloseups(Minecraft mc, int from) {
+        int at = from;
+        int k = 0;
+        for (String id : CLOSEUPS) {
+            int kk = k++;
+            int t0 = at;
+            String safe = id.replace(':', '_');
+            PLAN.put(t0, () -> {
+                IntegratedServer server = mc.getSingleplayerServer();
+                mc.options.hideGui = true;
+                server.execute(() -> {
+                    command(server, "time set noon");
+                    command(server, "weather clear 1000000");
+                    clearStageNow(server.overworld());
+                    command(server, String.format(java.util.Locale.ROOT, "summon %s %.1f %d %.1f {NoAI:1b,Silent:1b,Invulnerable:1b,NoGravity:1b,"
+                        + "PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"oror_look\",\"oror_look_mob\"]}", id, sx, (int) sy, sz + 10));
+                });
+            });
+            PLAN.put(t0 + 10, () -> {
+                IntegratedServer server = mc.getSingleplayerServer();
+                server.execute(() -> {
+                    double h = 2.0, w = 1.0;
+                    for (Entity e : server.overworld().getEntities((Entity) null, new AABB(sx - 20, sy - 4, sz - 10, sx + 20, sy + 30, sz + 30),
+                        x -> x.getTags().contains("oror_look_mob"))) {
+                        h = e.getBbHeight();
+                        w = e.getBbWidth();
+                        e.setPos(sx, sy, sz + 10);
+                        e.setYRot(180F);
+                        e.setYHeadRot(180F);
+                        if (e instanceof LivingEntity le) {
+                            le.setYBodyRot(180F);
+                        }
+                    }
+                    double size = Math.max(h, w * 1.1);
+                    MOB_FRAME[0] = 0.9 + size * 1.05;
+                    MOB_FRAME[1] = h * 0.5 - 1.62;
+                    note(String.format(java.util.Locale.ROOT, "mob closeup %03d %s h %.1f w %.1f", kk, id, h, w));
+                });
+            });
+            PLAN.put(t0 + 14, () -> view(mc, 0, MOB_FRAME[1], 10 - MOB_FRAME[0], 0F, 0F));
+            PLAN.put(t0 + 30, () -> shot(mc, String.format(java.util.Locale.ROOT, "c_%03d_%s_front", kk, safe)));
+            PLAN.put(t0 + 33, () -> view(mc, MOB_FRAME[0], MOB_FRAME[1], 10, 90F, 0F));
+            PLAN.put(t0 + 48, () -> shot(mc, String.format(java.util.Locale.ROOT, "c_%03d_%s_side", kk, safe)));
+            PLAN.put(t0 + 51, () -> view(mc, 0, MOB_FRAME[1], 10 + MOB_FRAME[0], 180F, 0F));
+            PLAN.put(t0 + 66, () -> shot(mc, String.format(java.util.Locale.ROOT, "c_%03d_%s_back", kk, safe)));
+            at = t0 + 72;
+        }
+        note("mob closeups planned to tick " + at);
+        return at + 10;
+    }
 
     /** (r94) Each creature alone on the stage, still, its camera set back by its size, front-left then behind. */
     private static int mobCatalog(Minecraft mc, int from) {
