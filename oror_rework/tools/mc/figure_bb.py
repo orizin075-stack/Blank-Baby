@@ -120,6 +120,7 @@ class Humanoid(FG.Humanoid):
         if CHIBI and chibi_body and build in CHIBI_BUILDS:          # (r94) the sheets drawn grown-up keep their figure
             T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
+        rig.h = self                                   # (r94) for the regalia laid after the recipe
         self.sc = SC.Sculpt(rig)
         if lum(skin) > 0.9:
             skin = '#%02x%02x%02x' % mix(skin, '#f2cfc2', 0.35)
@@ -332,6 +333,29 @@ class Humanoid(FG.Humanoid):
                 dict(mat, trim=0), name='sleeve', faces={'top': None})
         return self.cuffs(mat)
 
+    def regalia(self, metal, gem, cord, brooch=True, cords=True):
+        """(r94, the user: Kokuhaku's "装飾の作りこみ" for every god) her waist clasp of metal set with a lit gem, two cords
+        hung from it with a metal bead and a tassel each, swaying; a brooch of the same at the collar."""
+        import sculpt as SC
+        y = self.pelvis_top - 0.4
+        ob = self.rig.bone('regalia_clasp', self.hips, (0, y, 0))
+        zf = -self.ring_at(y)[1] - 0.6 - (1.0 if getattr(self, 'robe_len', None) else 0.0)   # clear of a robe's fall
+        SC.crbox(ob, (0.0, y - 0.1, zf), (2.6, 1.8, 0.6), M('metal', metal, stiff=True), radius=0.1, name='clasp')
+        SC.crbox(ob, (0.0, y - 0.1, zf - 0.3), (0.8, 0.8, 0.3), M('gem', gem, glow=True), radius=0.05, name='clasp_gem')
+        if cords:
+            for dx in (-0.7, 0.7):
+                cb = self.rig.bone('regalia_cord' + ('_r' if dx < 0 else '_l'), ob, (dx, y + 0.7, zf), anim='hair', amp=0.05, speed=0.08,
+                                   phase=dx)
+                SC.crbox(cb, (dx, y + 3.0, zf - 0.1), (0.4, 4.2, 0.4), M('cloth', cord, plain=True), radius=0.05, name='cord')
+                SC.crbox(cb, (dx, y + 5.5, zf - 0.1), (0.8, 0.9, 0.8), M('metal', metal), radius=0.1, name='bead')
+                SC.crbox(cb, (dx, y + 6.6, zf - 0.1), (0.7, 1.4, 0.7), M('cloth', cord, accent=metal, plain=True), radius=0.05, name='tassel')
+        if brooch:
+            cw, ch, cd = self.T['chest']
+            zb = -cd / 2 - self.T['bust'] - 0.45
+            SC.crbox(self.torso, (0.0, self.top + 1.4, zb), (1.6, 1.6, 0.4), M('metal', metal, stiff=True), radius=0.1, name='brooch')
+            SC.crbox(self.torso, (0.0, self.top + 1.4, zb - 0.25), (0.8, 0.8, 0.3), M('gem', gem, glow=True), radius=0.05, name='brooch_gem')
+        return self
+
     def puff_sleeves(self, mat):
         aw, ad = self.T['arm']
         for arm in (self.arm_r, self.arm_l):
@@ -375,6 +399,7 @@ class Humanoid(FG.Humanoid):
     # ------------------------------------------------------------------ head
     def head_cube(self, face_spec, skin=None):
         spec = dict(face_spec)
+        self.face_spec = spec
         if 'eye_tpl' in spec and 'style' not in spec:
             spec['style'] = spec['eye_tpl']
         sk = (skin or self.skin)['color'] if isinstance(skin, dict) else (skin or spec.get('skin') or self.skin_color)
@@ -556,15 +581,9 @@ class Humanoid(FG.Humanoid):
         box(parent or self.hips, -a, y0, -b, 2 * a, y1 - y0, 2 * b, dict(mat, pattern=None, trim=0), name=name, info={'hem': False})
         return y1, a, b
 
-    def kokuhaku_scale(self):
-        """(r94, the user: "新しく炬珀作り直したし そのデザインとかバランス参考に全員作り直して") Kokuhaku's balance for all:
-        her hakama to mid-shin (12 on her 18.9 of leg), her haori to the knee (9), close to the body; scaled to the leg."""
-        return (24 - (self.pelvis_top - 0.5)) / 18.9
-
     def skirt(self, mat, length=9.0, flare=1.4, layers=1, top_y=None, tiers=2, name='skirt'):
         y0 = self.pelvis_top - 0.5 if top_y is None else top_y
-        length = min(float(length), 12.0 * self.kokuhaku_scale())
-        flare = min(float(flare), 0.6)
+        flare = min(float(flare), 0.6)                  # (r94) close to the body, as Kokuhaku's hakama; the length per design
         ang = min(0.55, 0.16 + flare * 0.12)
         L = max(4.0, length * 0.9)
         yb, a, b = self._band(mat, name + '_band', y0 - 0.25, y0 + 1.25)
@@ -582,8 +601,7 @@ class Humanoid(FG.Humanoid):
     def robe(self, mat, length=None, flare=2.4, split=False):
         y0 = self.pelvis_top - 0.5
         L = (24 - y0 - 0.3) if length is None else length
-        L = min(float(L), 9.5 * self.kokuhaku_scale())         # (r94) Kokuhaku's haori: to the knee
-        flare = min(float(flare), 2.0)
+        flare = min(float(flare), 2.0)                          # (r94) close to the body; the length per design
         ang = math.atan2(flare * 0.6 + 0.6, L)
         yb, a, b = self._band(mat, 'robe_band', y0 - 0.25, y0 + 1.25)
         kw = dict(start=0.57, sweep=0.86) if split else {}      # (r94) the opening at the front (theta 0 is -z)
@@ -593,7 +611,6 @@ class Humanoid(FG.Humanoid):
         return self
 
     def coat_tails(self, mat, length=10.0):
-        length = min(float(length), 9.5 * self.kokuhaku_scale())    # (r94) to the knee, as Kokuhaku's haori
         y0 = self.waist_y1 - 0.2
         a, b = self.ring_at(y0 + 0.5, 0.35)
         self.flare(self.hips, y0, a, b, float(length), 0.16, dict(mat), name='coat', k=0.6, start=0.3, sweep=0.4, panels=4, inner=0.08)

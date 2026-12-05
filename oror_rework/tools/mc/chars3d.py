@@ -11,8 +11,31 @@ import sculpt as SC
 import trinkets as TK
 
 RECIPES = {}
+# (r94, the user: "装飾の作りこみ" after Kokuhaku) her clasp, cords and brooch on every robed god, in their own metal, gem and
+# cloth; Kokuhaku has hers, the brute and the bare-armed fighter wear none
+NO_REGALIA = {'kokuhaku', 'brutality', 'taika', 'yggdrasil_avatar'}
+
+
+def _regalia(r):
+    h = getattr(r, 'h', None)
+    if h is None or r.key in NO_REGALIA or any(b.name in ('obi_clasp', 'regalia_clasp') for b in r.bones):
+        return r
+    spec = getattr(h, 'face_spec', {}) or {}
+    gem = spec.get('iris2') or spec.get('iris') or '#8fd0ff'
+    from colors import lum
+    if lum(gem) < 0.25:
+        gem = '#c8a0ff'
+    metal = h.accent if lum(h.accent) > 0.35 else '#d8b054'
+    cord = (getattr(h, 'bottom_mat', None) or {}).get('color', '#2a2440')
+    h.regalia(metal, gem, cord)
+    return r
+
+
 def recipe(fn):
-    RECIPES[fn.__name__] = fn
+    def made():
+        return _regalia(fn())
+    made.__name__ = fn.__name__
+    RECIPES[fn.__name__] = made
     return fn
 
 # =============================================================================================== humanoids
