@@ -254,7 +254,7 @@ def prepare(r):
         s.info['ao'] = False
     # (r94, the user: "顔" and the design sheets: the hair a big soft mass round the head, long hair falling wide and full
     # to the hips or the ankles, locks down the front over the shoulders) the hair layer a pixel out, not half
-    bb.cube(head, tuple(lo), tuple(size), P(hair_layer_fn(hair, bangs, long_hair, ears)), name='hair_layer', inflate=1.0,
+    bb.cube(head, tuple(lo), tuple(size), P(hair_layer_fn(hair, bangs, long_hair, ears)), name='hair_layer', inflate=0.5,
             info={'ao': False})
     if long_hair:
         L = size[1] * 1.6

@@ -21,12 +21,13 @@ import figure as FG
 # arm (w, d), upper / fore / hand lengths, shoulder joint x, thigh / shin (w, d), leg x, foot (w, h, d), bust depth
 TEMPLATES = {
     # (r94, the user: "体が変だしバランスおかしい") the reference mobs' body, the Minecraft player's: head 8, a square torso
-    # 8 x 12 x 4, straight arms 3 (slim) or 4 wide and 12 long, legs 4 x 12; no waist, 32 px tall
-    'player_f': dict(top=-8.0, neck=(3.0, 0.3, 3.0), chest=(8.0, 5.7, 4.0), waist=(8.0, 2.0, 4.0), pelvis=(8.0, 4.0, 4.0),
-                     arm=(3.0, 4.0), upper=5.5, fore=5.5, hand=1.0, sx=5.5, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
+    # 8 wide and 4 deep, straight arms 3 (slim) or 4 wide, legs 4 wide; no waist; (the user: "頭を小さく") the torso and
+    # legs a little longer than the player's, the head with its hair a quarter of the height (35 px)
+    'player_f': dict(top=-11.0, neck=(3.0, 0.5, 3.0), chest=(8.0, 6.5, 4.0), waist=(8.0, 2.5, 4.0), pelvis=(8.0, 4.0, 4.0),
+                     arm=(3.0, 4.0), upper=6.5, fore=6.0, hand=1.0, sx=5.5, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
                      foot=(4.0, 1.0, 4.0), bust=0.5),
-    'player_m': dict(top=-8.0, neck=(3.0, 0.3, 3.0), chest=(8.0, 5.7, 4.0), waist=(8.0, 2.0, 4.0), pelvis=(8.0, 4.0, 4.0),
-                     arm=(4.0, 4.0), upper=5.5, fore=5.5, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
+    'player_m': dict(top=-11.0, neck=(3.0, 0.5, 3.0), chest=(8.0, 6.5, 4.0), waist=(8.0, 2.5, 4.0), pelvis=(8.0, 4.0, 4.0),
+                     arm=(4.0, 4.0), upper=6.5, fore=6.0, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
                      foot=(4.0, 1.0, 4.0), bust=0.0),
     'woman': dict(top=-12.0, neck=(2.5, 1.0, 2.5), chest=(7.0, 5.5, 3.5), waist=(5.5, 2.0, 3.0), pelvis=(6.5, 3.5, 3.5),
                   arm=(2.5, 2.5), upper=5.5, fore=5.5, hand=2.0, sx=4.75, thigh=(3.25, 3.25), shin=(3.0, 3.0), lx=1.65,
