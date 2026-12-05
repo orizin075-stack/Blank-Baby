@@ -46,21 +46,15 @@ def kokuhaku():
     r = Rig('kokuhaku')
     h = Humanoid(r, 'woman', skin='#f7ebe6', accent='#80d8ff')
     navy, navy2, gold, white = '#232c52', '#161c38', '#d9b45a', '#f4f5fa'
+    # (r94, the user: "バランス") the reference mobs' balance: the clothes close to the body, the haori to the knee, the
+    # hakama to mid-shin, white leg wraps and navy boots showing, modest sleeves
     h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
-           legs_mat=M('cloth', '#e8eaf2', accent=navy, pattern='stripes'), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
-           arms_mat=M('cloth', white, accent=navy, trim=2), neck='v')
-    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=12, flare=0.0, tiers=1, name='hakama')
-    h.robe(M('cloth', white, accent=navy, trim=3, motif=gold), flare=3.6, split=True)
-    h.kimono_sleeves(M('cloth', white, accent=navy, trim=3, motif=gold), drop=6)
+           legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', pattern='stripes'), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
+           arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=4)
+    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=11, flare=0.0, tiers=1, name='hakama')
+    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=10.5, flare=2.4, split=True)
+    h.kimono_sleeves(M('cloth', white, accent=navy, trim=2, motif=gold), drop=2.5)
     h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
-    # the Ronin set's waist plates: three stepped navy plates over each hip, gold-edged
-    for sx in (-1, 1):
-        pb = r.bone('kusazuri_' + ('r' if sx < 0 else 'l'), h.hips, (sx * 3.0, h.pelvis_top + 1.0, 0), anim='skirt', k=0.6)
-        for k in range(3):
-            y = h.pelvis_top + 1.2 + k * 2.2
-            a, bz = h.ring_at(y, 0.6)
-            SC.crbox(pb, (sx * (a + 0.4 + k * 0.25), y + 1.4, -0.4 + k * 0.2), (1.0, 3.0, bz * 2 - 1.0 - k * 0.6),
-                     M('metal', navy2, accent=gold, trim=1, stiff=True), radius=0.1, name='kusazuri')
     # the obi's gold clasp and two navy cords with gold beads hanging from it
     ob = r.bone('obi_clasp', h.hips, (0, h.pelvis_top - 0.4, 0))
     zf = -h.ring_at(h.pelvis_top - 0.4)[1] - 0.6
@@ -85,15 +79,15 @@ def kokuhaku():
     # crown, then swept back, pale grey over a dark root
     from creatures_ia import chain_boxes
     for sx in (-1, 1):
-        hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 2.6, h.head_top, 0.8))
-        x0, y0 = sx * 2.6, h.head_top + 0.4
-        chain_boxes(hb, [(x0, y0, 0.8), (x0 + sx * 0.4, y0 - 2.2, 1.2)], 1.6, 1.3, M('horn', '#4a505e', plain=True))
-        chain_boxes(hb, [(x0 + sx * 0.4, y0 - 2.2, 1.2), (x0 + sx * 0.9, y0 - 3.8, 2.8), (x0 + sx * 1.2, y0 - 4.6, 5.0),
-                         (x0 + sx * 1.3, y0 - 5.6, 6.6)], 1.2, 0.5, M('horn', '#b8bdc8', tip='#e6ebf3', plain=True))
-        chain_boxes(hb, [(x0 + sx * 0.6, y0 - 2.8, 1.8), (x0 + sx * 1.6, y0 - 3.4, 2.4)], 0.6, 0.4, M('horn', '#b8bdc8', plain=True))
+        hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 2.4, h.head_top, 0.4))
+        x0, y0 = sx * 2.4, h.head_top + 0.6
+        chain_boxes(hb, [(x0, y0, 0.0), (x0 + sx * 0.5, y0 - 1.6, 1.2)], 2.0, 1.8, M('horn', '#5a6070', plain=True))
+        chain_boxes(hb, [(x0 + sx * 0.5, y0 - 1.6, 1.2), (x0 + sx * 0.9, y0 - 3.0, 3.4), (x0 + sx * 1.2, y0 - 3.8, 5.8),
+                         (x0 + sx * 1.3, y0 - 4.8, 7.8)], 1.6, 0.7,
+                    M('horn', '#c4c8d2', tip='#eef1f6', plain=True))
     # navy-and-gold tassels hung from the horns' roots
     for sx in (-1, 1):
-        hx = sx * 3.2
+        hx = sx * 3.4
         tb = r.bone('horn_tassel' + ('_r' if sx < 0 else '_l'), h.head, (hx, h.head_top + 1.0, 0.6), anim='hair', amp=0.06, speed=0.08, phase=sx)
         SC.crbox(tb, (hx, h.head_top + 1.0, 0.6), (0.9, 0.9, 0.9), M('metal', gold), radius=0.1, name='knot')
         SC.crbox(tb, (hx, h.head_top + 3.2, 0.6), (0.5, 3.4, 0.5), M('cloth', navy, plain=True), radius=0.05, name='tassel_cord')

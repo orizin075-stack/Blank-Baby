@@ -263,9 +263,10 @@ def prepare(r):
         if back_end is not None:
             L = max(L, back_end - (hi[1] - 1.0) + 1.0)
         # the mass behind: wider than the head, two pixels thick, its lower part a little wider still
-        bb.cube(head, (lo[0] - 1.5, hi[1] - 2.0, hi[2] + 0.4), (size[0] + 3.0, L * 0.55, 2.0), P(back_hair_fn(hair, L * 0.55)),
+        # (r94, the user: "バランス") within the shoulders and narrowing as it falls
+        bb.cube(head, (lo[0] - 0.5, hi[1] - 2.0, hi[2] + 0.4), (size[0] + 1.0, L * 0.55, 1.6), P(back_hair_fn(hair, L * 0.55)),
                 name='hair_sheet', info={'ao': False})
-        bb.cube(head, (lo[0] - 2.0, hi[1] - 2.0 + L * 0.5, hi[2] + 0.6), (size[0] + 4.0, L * 0.5, 1.6), P(back_hair_fn(hair, L * 0.5)),
+        bb.cube(head, (lo[0] + 0.5, hi[1] - 2.0 + L * 0.5, hi[2] + 0.5), (size[0] - 1.0, L * 0.5, 1.2), P(back_hair_fn(hair, L * 0.5)),
                 name='hair_sheet', info={'ao': False})
     if side_locks:
         for sx in (-1, 1):
