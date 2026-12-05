@@ -1020,7 +1020,33 @@ public final class Look {
         PLAN.put(t0 + 85, () -> shot(mc, "p_" + character + "_back"));
         PLAN.put(t0 + 90, () -> portraitView(mc, 3));
         PLAN.put(t0 + 105, () -> shot(mc, "p_" + character + "_face"));
-        return t0 + 115;
+        // walking: set going across the stage, seen from the side
+        PLAN.put(t0 + 110, () -> {
+            IntegratedServer server = mc.getSingleplayerServer();
+            server.execute(() -> {
+                if (wazaCaster != null) {
+                    wazaCaster.setNoAi(false);
+                    wazaCaster.setPos(sx - 6, wazaCaster.getY(), sz + 10);
+                    wazaCaster.getNavigation().moveTo(sx + 8, wazaCaster.getY(), sz + 10, 0.7);
+                }
+            });
+            view(mc, 0, 0.3, 10 - 7, 0F, 4F);
+        });
+        for (int k = 0; k < 6; k++) {
+            int kk = k;
+            PLAN.put(t0 + 124 + k * 5, () -> shot(mc, String.format(java.util.Locale.ROOT, "p_%s_walk_%d", character, kk)));
+        }
+        PLAN.put(t0 + 156, () -> {
+            IntegratedServer server = mc.getSingleplayerServer();
+            server.execute(() -> {
+                if (wazaCaster != null) {
+                    wazaCaster.getNavigation().stop();
+                    wazaCaster.setNoAi(true);
+                    wazaCaster.setPos(sx, wazaCaster.getY(), sz + 10);
+                }
+            });
+        });
+        return t0 + 165;
     }
 
     /** (r94) Every god still on the stage, seen from the front, the right front and behind. */
