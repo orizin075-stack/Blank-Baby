@@ -352,6 +352,16 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("outfits") && t >= 240) {
+            // (r94, the user: "装備とか残ったやつがナイトフォールクラフトにいっぱいあるんだから そういうの参考に", "凝ってるから")
+            // every modded armour set in the pack, worn by armour stands five at a time, from the front and behind
+            if (t == 240) {
+                int end = outfitScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (outfits only)"));
+                note("outfits only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("gods") && t >= 240) {
             // (r93) every god's strongest technique, caught readied, at its blow and later
             if (t == 240) {
@@ -721,6 +731,88 @@ public final class Look {
         }
         note("gods waza: " + best.size() + " " + java.util.Arrays.toString(out));
         return out;
+    }
+
+    /** (r94) The pack's modded armour, grouped into sets: per set, its pieces by slot (head, chest, legs, feet). */
+    private static List<String[]> outfitSets() {
+        java.util.Map<String, String[]> sets = new java.util.TreeMap<>();
+        java.util.Map<String, Integer> extra = new java.util.HashMap<>();
+        for (net.minecraft.world.item.Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (!(item instanceof net.minecraft.world.item.ArmorItem armor)) {
+                continue;
+            }
+            net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            String ns = id.getNamespace();
+            if (ns.equals("minecraft") || ns.startsWith("oror")) {
+                continue;
+            }
+            int slot = switch (armor.getEquipmentSlot()) {
+                case HEAD -> 0;
+                case CHEST -> 1;
+                case LEGS -> 2;
+                case FEET -> 3;
+                default -> -1;
+            };
+            if (slot < 0) {
+                continue;
+            }
+            String mat = armor.getMaterial().unwrapKey().map(k -> k.location().getPath()).orElse(id.getPath());
+            String key = ns + ":" + mat;
+            // a material with several pieces for one slot (Epic Knights' many helmets) makes more stands
+            int n = 0;
+            while (sets.containsKey(key + "#" + n) && sets.get(key + "#" + n)[slot] != null) {
+                n++;
+            }
+            sets.computeIfAbsent(key + "#" + n, k -> new String[5])[slot] = id.toString();
+            sets.get(key + "#" + n)[4] = key + (n > 0 ? "#" + n : "");
+        }
+        List<String[]> out = new ArrayList<>(sets.values());
+        note("outfits: " + out.size() + " sets");
+        return out;
+    }
+
+    /** (r94) The armour sets on stands five at a time, each batch from the front and from behind. */
+    private static int outfitScenes(Minecraft mc, int from) {
+        List<String[]> sets = outfitSets();
+        int at = from;
+        int per = 5;
+        for (int b = 0; b * per < sets.size(); b++) {
+            List<String[]> batch = sets.subList(b * per, Math.min(sets.size(), (b + 1) * per));
+            int bb = b;
+            int t0 = at;
+            PLAN.put(t0, () -> {
+                IntegratedServer server = mc.getSingleplayerServer();
+                mc.options.hideGui = true;
+                server.execute(() -> {
+                    command(server, "time set noon");
+                    command(server, "weather clear 1000000");
+                    clearStageNow(server.overworld());
+                    StringBuilder names = new StringBuilder("outfits batch " + bb + ":");
+                    for (int i = 0; i < batch.size(); i++) {
+                        String[] set = batch.get(i);
+                        StringBuilder items = new StringBuilder();
+                        for (int slot : new int[]{3, 2, 1, 0}) {
+                            if (items.length() > 0) {
+                                items.append(",");
+                            }
+                            items.append(set[slot] == null ? "{}" : "{id:\"" + set[slot] + "\",count:1}");
+                        }
+                        double x = sx + (i - (batch.size() - 1) / 2.0) * 1.5;
+                        command(server, String.format(java.util.Locale.ROOT, "summon armor_stand %.2f %d %.1f {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,"
+                            + "Invulnerable:1b,Rotation:[180f,0f],ArmorItems:[%s],Tags:[\"oror_look\"]}", x, (int) sy, sz + 8, items));
+                        names.append(" ").append(i + 1).append("=").append(set[4]).append(java.util.Arrays.toString(java.util.Arrays.copyOf(set, 4)));
+                    }
+                    note(names.toString());
+                });
+            });
+            PLAN.put(t0 + 30, () -> view(mc, 0, -0.45, 4.2, 0F, 4F));
+            PLAN.put(t0 + 45, () -> shot(mc, String.format(java.util.Locale.ROOT, "o_%02d_front", bb)));
+            PLAN.put(t0 + 50, () -> view(mc, 0, -0.45, 11.8, 180F, 4F));
+            PLAN.put(t0 + 65, () -> shot(mc, String.format(java.util.Locale.ROOT, "o_%02d_back", bb)));
+            at = t0 + 75;
+        }
+        note("outfits planned to tick " + at);
+        return at + 10;
     }
 
     /** (r94) Every god still on the stage, seen from the front, the right front and behind. */
