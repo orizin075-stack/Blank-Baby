@@ -342,6 +342,16 @@ public final class Look {
             guardScene(mc, t);
             return;
         }
+        if (ONLY.equals("portraits") && t >= 240) {
+            // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
+            // front, its right front and behind, to set beside its design sheet
+            if (t == 240) {
+                int end = portraitScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (portraits only)"));
+                note("portraits only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("gods") && t >= 240) {
             // (r93) every god's strongest technique, caught readied, at its blow and later
             if (t == 240) {
@@ -711,6 +721,57 @@ public final class Look {
         }
         note("gods waza: " + best.size() + " " + java.util.Arrays.toString(out));
         return out;
+    }
+
+    /** (r94) Every god still on the stage, seen from the front, the right front and behind. */
+    private static int portraitScenes(Minecraft mc, int from) {
+        int at = from;
+        int k = 0;
+        for (String id : godsWaza()) {
+            String character = id.substring(0, id.lastIndexOf('_'));
+            int kk = k++;
+            int t0 = at;
+            PLAN.put(t0, () -> {
+                wazaStage(mc, character);
+                IntegratedServer server = mc.getSingleplayerServer();
+                server.execute(() -> {
+                    if (wazaDummy != null) {
+                        wazaDummy.discard();
+                    }
+                    if (wazaCaster != null) {
+                        wazaCaster.setNoAi(true);
+                        wazaCaster.setYRot(180F);
+                        wazaCaster.setYHeadRot(180F);
+                        wazaCaster.setYBodyRot(180F);
+                    }
+                });
+            });
+            PLAN.put(t0 + 30, () -> portraitView(mc, 0));
+            PLAN.put(t0 + 45, () -> shot(mc, String.format(java.util.Locale.ROOT, "p_%02d_%s_front", kk, character)));
+            PLAN.put(t0 + 50, () -> portraitView(mc, 1));
+            PLAN.put(t0 + 65, () -> shot(mc, String.format(java.util.Locale.ROOT, "p_%02d_%s_side", kk, character)));
+            PLAN.put(t0 + 70, () -> portraitView(mc, 2));
+            PLAN.put(t0 + 85, () -> shot(mc, String.format(java.util.Locale.ROOT, "p_%02d_%s_back", kk, character)));
+            PLAN.put(t0 + 90, () -> portraitView(mc, 3));
+            PLAN.put(t0 + 105, () -> shot(mc, String.format(java.util.Locale.ROOT, "p_%02d_%s_face", kk, character)));
+            at = t0 + 115;
+        }
+        note("portraits planned to tick " + at);
+        return at + 10;
+    }
+
+    /** (r94) The camera for a portrait: 0 front, 1 right front, 2 behind, 3 the face close. */
+    private static void portraitView(Minecraft mc, int which) {
+        float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
+        float w = wazaCaster == null ? 0.6F : wazaCaster.getBbWidth();
+        double back = 2.2 + Math.max(h * 1.5, w * 1.3);
+        double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
+        switch (which) {
+            case 0 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 - back, 0F, 0F);
+            case 1 -> view(mc, back * 0.62, h * 0.5 - 1.6 + 0.2, 10 - back * 0.78, 38F, 0F);
+            case 2 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 + back, 180F, 0F);
+            default -> view(mc, 0, eye - 1.6, 10 - Math.max(1.4, w * 0.9 + 0.9), 0F, 0F);
+        }
     }
 
     private static int wazaScenes(Minecraft mc, int from, String[] list, String prefix) {

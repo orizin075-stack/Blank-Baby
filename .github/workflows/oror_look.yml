@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Only one part of the look ('relics': the 058 relic techniques, gauge and tooltips; 'palace': the 059 palace, the capital's walls, turrets and roads checked, every OROR mob set to fight; 'duel': Duel Dominion's items and grimoire; 'guard': a guard's moments and their effects on ten kinds of mob, then on OROR's gods and royals; 'gods': every god's strongest technique, readied, at its blow and later); empty for all of it"
+        description: "Only one part of the look ('relics': the 058 relic techniques, gauge and tooltips; 'palace': the 059 palace, the capital's walls, turrets and roads checked, every OROR mob set to fight; 'duel': Duel Dominion's items and grimoire; 'guard': a guard's moments and their effects on ten kinds of mob, then on OROR's gods and royals; 'gods': every god's strongest technique, readied, at its blow and later; 'portraits': every god still, front, side, back and face); empty for all of it"
         required: false
         default: ''
       pack:
