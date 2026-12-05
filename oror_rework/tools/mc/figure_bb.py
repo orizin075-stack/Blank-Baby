@@ -26,9 +26,18 @@ TEMPLATES = {
     'player_f': dict(top=-12.0, neck=(3.0, 0.5, 3.0), chest=(7.5, 6.6, 3.75), waist=(7.0, 2.5, 3.5), pelvis=(7.5, 4.0, 3.75),
                      arm=(3.0, 3.5), upper=6.8, fore=6.2, hand=1.0, sx=5.25, thigh=(3.75, 3.75), shin=(3.5, 3.5), lx=1.85,
                      foot=(3.5, 1.0, 4.0), bust=0.5),
-    'player_m': dict(top=-11.0, neck=(3.0, 0.5, 3.0), chest=(8.0, 6.5, 4.0), waist=(8.0, 2.5, 4.0), pelvis=(8.0, 4.0, 4.0),
-                     arm=(4.0, 4.0), upper=6.5, fore=6.0, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
-                     foot=(4.0, 1.0, 4.0), bust=0.0),
+    'player_m': dict(top=-13.0, neck=(3.0, 0.5, 3.0), chest=(8.0, 7.0, 4.0), waist=(7.75, 2.5, 4.0), pelvis=(8.0, 4.0, 4.0),
+                     arm=(4.0, 4.0), upper=7.0, fore=6.3, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(3.75, 3.75), lx=2.0,
+                     foot=(4.0, 1.0, 4.25), bust=0.0),
+    'player_y': dict(top=-12.0, neck=(3.0, 0.5, 3.0), chest=(7.5, 6.5, 3.75), waist=(7.25, 2.5, 3.75), pelvis=(7.5, 4.0, 3.75),
+                     arm=(3.5, 3.5), upper=6.6, fore=6.0, hand=1.0, sx=5.5, thigh=(3.75, 3.75), shin=(3.5, 3.5), lx=1.9,
+                     foot=(3.75, 1.0, 4.0), bust=0.0),
+    'player_c': dict(top=-8.0, neck=(2.5, 0.3, 2.5), chest=(6.5, 5.0, 3.25), waist=(6.0, 2.0, 3.0), pelvis=(6.5, 3.5, 3.25),
+                     arm=(2.75, 3.0), upper=5.0, fore=4.6, hand=1.0, sx=4.6, thigh=(3.25, 3.25), shin=(3.0, 3.0), lx=1.6,
+                     foot=(3.0, 1.0, 3.5), bust=0.0),
+    'player_l': dict(top=-14.0, neck=(3.5, 0.5, 3.5), chest=(10.0, 7.5, 5.0), waist=(9.0, 3.0, 4.5), pelvis=(9.5, 4.0, 5.0),
+                     arm=(4.5, 4.5), upper=7.0, fore=6.5, hand=1.5, sx=7.25, thigh=(4.75, 4.75), shin=(4.5, 4.5), lx=2.4,
+                     foot=(4.5, 1.0, 5.0), bust=0.0),
     'woman': dict(top=-12.0, neck=(2.5, 1.0, 2.5), chest=(7.0, 5.5, 3.5), waist=(5.5, 2.0, 3.0), pelvis=(6.5, 3.5, 3.5),
                   arm=(2.5, 2.5), upper=5.5, fore=5.5, hand=2.0, sx=4.75, thigh=(3.25, 3.25), shin=(3.0, 3.0), lx=1.65,
                   foot=(3.0, 1.0, 4.0), bust=0.75),
@@ -70,6 +79,9 @@ HS = 8.0
 # heads tall. The head stays 8; the body under it is shortened (the neck, chest, waist and hips a little, the legs most,
 # the arms with them) and the shoulders brought in a little. The renderer scales the whole to the entity's height.
 CHIBI = False          # (r94) off: the user: the reference mobs are player-shaped; the big head was not asked for
+# (r94, the user: the gods after the reference mobs, player-shaped) the legacy builds' bodies replaced by the player's
+PLAYER_BODY = {'woman': 'player_f', 'maiden': 'player_f', 'goddess': 'player_f', 'man': 'player_m', 'lord': 'player_m',
+               'youth': 'player_y', 'youth2': 'player_y', 'child': 'player_c', 'kid': 'player_c', 'large': 'player_l'}
 CHIBI_BUILDS = ('woman', 'youth', 'man', 'maiden', 'goddess', 'lord', 'youth2')
 
 
@@ -104,7 +116,7 @@ def cbox(bone, cx, cy, cz, sx, sy, sz, mat, **kw):
 class Humanoid(FG.Humanoid):
     def __init__(self, rig, build='woman', skin='#f3dfd7', outfit='#ffffff', accent='#cccccc', hover=0.0, chibi_body=True, **over):
         bb.enable()
-        T = dict(TEMPLATES[build])
+        T = dict(TEMPLATES[PLAYER_BODY.get(build, build)])
         if CHIBI and chibi_body and build in CHIBI_BUILDS:          # (r94) the sheets drawn grown-up keep their figure
             T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
@@ -677,6 +689,38 @@ class Humanoid(FG.Humanoid):
                 b = self.rig.bone(nm, self.head, (sgn * H * 0.55, top + 0.2, 0.3), rot=(-0.1, 0, sgn * 0.25), anim='sway', ax=2,
                                   amp=0.04, speed=0.11, phase=sgn)
                 box(b, sgn * H * 0.55 - 1.0, top - L, -0.1, 2.0, L + 0.4, 0.8, mat, name='ear')
+        return self
+
+    def horns(self, mat, kind='dragon', length=6.0, spread=0.35, base=1.5):
+        """(r94, the user: the horns were odd turned tubes) horns of square links, as the reference mobs build them:
+        'dragon' from above the ears, arcing back with the tip turned up; 'oni' short and upright on the brow; 'ram'
+        curling back and down round the ear; anything else as 'dragon'."""
+        from creatures_ia import chain_boxes
+        top, H = self.head_top, HS / 2
+        L = max(2.0, float(length) * 0.7)
+        w0 = max(1.0, float(base) * 0.9)
+        root = dict(mat, tip=None, plain=True)
+        body = dict(mat, plain=True)
+        for sx in (-1, 1):
+            nm = 'horn_r' if sx < 0 else 'horn_l'
+            if kind == 'oni':
+                x0, y0 = sx * 2.0, top + 0.6
+                b = self.rig.bone(nm, self.head, (x0, y0, -1.0))
+                chain_boxes(b, [(x0, y0, -1.0), (x0 + sx * 0.4, y0 - L * 0.55, -1.2), (x0 + sx * 0.7, y0 - L, -0.8)], w0, w0 * 0.35, body)
+            elif kind == 'ram':
+                x0, y0 = sx * (H + 0.2), top + 2.0
+                b = self.rig.bone(nm, self.head, (x0, y0, 0.0))
+                pts = [(x0, y0, -0.4), (x0 + sx * 1.2, y0 - 1.4, 1.2), (x0 + sx * 2.0, y0 - 0.6, 3.0), (x0 + sx * 2.2, y0 + 1.4, 3.4),
+                       (x0 + sx * 1.8, y0 + 3.0, 2.2)]
+                chain_boxes(b, pts, w0 * 1.1, w0 * 0.4, body)
+            else:
+                x0, y0 = sx * (H + 0.3), top + 2.4
+                b = self.rig.bone(nm, self.head, (x0, y0, 0.4))
+                k = L / 7.0
+                pts = [(x0, y0, -0.6), (x0 + sx * 0.9 * k, y0 - 1.1 * k, 0.9 * k), (x0 + sx * (1.5 + spread) * k, y0 - 2.2 * k, 3.0 * k),
+                       (x0 + sx * (1.7 + spread) * k, y0 - 2.6 * k, 5.4 * k), (x0 + sx * (1.5 + spread) * k, y0 - 3.6 * k, 7.4 * k)]
+                chain_boxes(b, pts[:2], w0 * 1.1, w0, root)
+                chain_boxes(b, pts[1:], w0, w0 * 0.35, body)
         return self
 
     def halo(self, mat, radius=5.0, y=None, tilt=0.18, z=1.6, speed=0.02, name='halo'):

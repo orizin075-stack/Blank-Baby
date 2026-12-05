@@ -311,7 +311,11 @@ def prepare(r):
             ln = size[1] * (1.3 if long_hair else 0.75)
             bb.cube(head, (x0, hi[1] - 3.0, lo[2] + 0.4), (1.5, ln, 2.6), P(back_hair_fn(hair, ln)),
                     name='hair_lock', info={'ao': False})
-    scale_head(r, float(getattr(r, 'head_scale', 1.0)))
+    # (r94) the head a little smaller than the player's, a child's less so
+    hk = getattr(r, 'head_scale', None)
+    if hk is None:
+        hk = 0.92 if build in ('child', 'kid') else 0.85 if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
+    scale_head(r, float(hk))
     return True
 
 
