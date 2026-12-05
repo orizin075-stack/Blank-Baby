@@ -265,6 +265,16 @@ class Humanoid(FG.Humanoid):
         # legs
         tw, td_ = T['thigh']
         sw, sd = T['shin']
+        # (r94, after Kokuhaku: white leg wraps, navy boots strapped in gold, the legs showing under the hakama) the boots
+        # short and set off from the legs, a strap of the accent round them and a toe cap of the legs' colour
+        k_legs = boots_mat is not None and boots_h is None and boots_mat.get('type') == 'cloth' and legs_mat.get('type') == 'cloth'
+        if k_legs:
+            bc, lc = boots_mat['color'], legs_mat['color']
+            if abs(lum(bc) - lum(lc)) < 0.2:
+                bc = shade(bc, 0.42) if lum(lc) > 0.45 else mix(bc, '#ffffff', 0.45)
+            boots_mat = dict(boots_mat, color=bc, stiff=True)
+            legs_mat = dict(legs_mat, stiff=True)
+            boots_h = 3
         bh = boots_h if boots_h is not None else (4 if boots_mat else 0)
         shin_len = self.ankle_y - self.knee_y
         bh_px = 0 if not boots_mat else max(1.0, min(shin_len + 2, bh * shin_len / 6.0))
@@ -283,6 +293,12 @@ class Humanoid(FG.Humanoid):
                     box(shin, x - sw / 2 - 0.45, self.ankle_y - bh_px, -sd / 2 - 0.45, sw + 0.9, 0.75, sd + 0.9, dict(boots_mat, pattern=None),
                         name='boot_cuff', faces={'bottom': None})
             box(shin, x - fw / 2, self.ankle_y, -fd + sd / 2, fw, fh, fd, foot_mat, name='foot', info={'hem': False})
+            if k_legs:
+                strap = M('metal', boots_mat.get('accent') or self.accent, stiff=True)
+                box(shin, x - sw / 2 - 0.35, self.ankle_y - bh_px * 0.55, -sd / 2 - 0.35, sw + 0.7, 0.7, sd + 0.7, strap, name='strap',
+                    faces={'bottom': None})
+                box(shin, x - fw / 2 - 0.25, self.ankle_y - 0.2, -fd + sd / 2 - 0.25, fw + 0.5, fh + 0.45, 1.6,
+                    M('cloth', legs_mat['color'], stiff=True), name='toe')
         return self
 
     # ------------------------------------------------------------------ garments
@@ -303,18 +319,18 @@ class Humanoid(FG.Humanoid):
         return self
 
     def kimono_sleeves(self, mat, drop=6.0, width=None):
+        """(r94, after Kokuhaku: "modest sleeves") the sleeve close over the arm, a little wider at the wrist, ending in
+        Kokuhaku's trimmed cuff: no hanging box"""
         aw, ad = self.T['arm']
-        for arm, fore, sgn in ((self.arm_r, self.fore_r, -1), (self.arm_l, self.fore_l, 1)):
+        if getattr(self, 'arms_mat', None) and self.arms_mat.get('type') == 'cloth' and self.sleeve_l >= 0.8 * (self.wrist_y - self.top):
+            return self.cuffs(mat)                   # the arms already clothed to the wrist, as Kokuhaku's: her cuff alone
+        for arm, fore in ((self.arm_r, self.fore_r), (self.arm_l, self.fore_l)):
             x = arm.pivot[0]
-            # (r94) slimmer from the front, the sleeve's fall hanging behind the forearm (the pack's robed mobs): no
-            # more box as wide as the chest
-            box(arm, x - aw / 2 - 0.3, self.top - 0.2, -ad / 2 - 0.3, aw + 0.6, self.elbow_y - self.top + 0.4, ad + 0.6, dict(mat, trim=0),
+            box(arm, x - aw / 2 - 0.25, self.top - 0.2, -ad / 2 - 0.25, aw + 0.5, self.elbow_y - self.top + 0.4, ad + 0.5, dict(mat, trim=0),
                 name='sleeve_up', faces={'bottom': None})
-            depth = ad + 0.9 + drop * 0.3
-            L = self.wrist_y - self.elbow_y + 0.4 + drop * 0.3
-            box(fore, x - aw / 2 - 0.4, self.elbow_y - 0.4, ad / 2 + 0.45 - depth, aw + 0.8, L, depth, mat, name='sleeve',
-                info={'hem': True}, faces={'top': None})
-        return self
+            box(fore, x - aw / 2 - 0.35, self.elbow_y - 0.3, -ad / 2 - 0.35, aw + 0.7, self.wrist_y - self.elbow_y - 1.2, ad + 0.7,
+                dict(mat, trim=0), name='sleeve', faces={'top': None})
+        return self.cuffs(mat)
 
     def puff_sleeves(self, mat):
         aw, ad = self.T['arm']
@@ -540,8 +556,15 @@ class Humanoid(FG.Humanoid):
         box(parent or self.hips, -a, y0, -b, 2 * a, y1 - y0, 2 * b, dict(mat, pattern=None, trim=0), name=name, info={'hem': False})
         return y1, a, b
 
+    def kokuhaku_scale(self):
+        """(r94, the user: "新しく炬珀作り直したし そのデザインとかバランス参考に全員作り直して") Kokuhaku's balance for all:
+        her hakama to mid-shin (12 on her 18.9 of leg), her haori to the knee (9), close to the body; scaled to the leg."""
+        return (24 - (self.pelvis_top - 0.5)) / 18.9
+
     def skirt(self, mat, length=9.0, flare=1.4, layers=1, top_y=None, tiers=2, name='skirt'):
         y0 = self.pelvis_top - 0.5 if top_y is None else top_y
+        length = min(float(length), 12.0 * self.kokuhaku_scale())
+        flare = min(float(flare), 0.6)
         ang = min(0.55, 0.16 + flare * 0.12)
         L = max(4.0, length * 0.9)
         yb, a, b = self._band(mat, name + '_band', y0 - 0.25, y0 + 1.25)
@@ -559,6 +582,8 @@ class Humanoid(FG.Humanoid):
     def robe(self, mat, length=None, flare=2.4, split=False):
         y0 = self.pelvis_top - 0.5
         L = (24 - y0 - 0.3) if length is None else length
+        L = min(float(L), 9.5 * self.kokuhaku_scale())         # (r94) Kokuhaku's haori: to the knee
+        flare = min(float(flare), 2.0)
         ang = math.atan2(flare * 0.6 + 0.6, L)
         yb, a, b = self._band(mat, 'robe_band', y0 - 0.25, y0 + 1.25)
         kw = dict(start=0.57, sweep=0.86) if split else {}      # (r94) the opening at the front (theta 0 is -z)
@@ -568,6 +593,7 @@ class Humanoid(FG.Humanoid):
         return self
 
     def coat_tails(self, mat, length=10.0):
+        length = min(float(length), 9.5 * self.kokuhaku_scale())    # (r94) to the knee, as Kokuhaku's haori
         y0 = self.waist_y1 - 0.2
         a, b = self.ring_at(y0 + 0.5, 0.35)
         self.flare(self.hips, y0, a, b, float(length), 0.16, dict(mat), name='coat', k=0.6, start=0.3, sweep=0.4, panels=4, inner=0.08)

@@ -92,10 +92,7 @@ def face8(spec, skin, hair, build):
             f[y, x] = col
             if spec.get('glow_eyes') and x == i and not np.allclose(col, lash):
                 g[y, x, :3], g[y, x, 3] = col, 255
-        if not man and shape not in ('void',):
-            yb = y0 + (3 if shape == 'big' else 2)
-            if yb < 8:
-                f[yb, o] = C(mix(skin, '#ff8aa0', 0.3))         # the pale pink cheek
+        # (r94, the user: "ほっぺはいらない") no pink cheek
     if man:
         bc = C(mix(shade(hair, 0.55), '#1a1010', 0.3))
         f[3, 1:3] = f[3, 5:7] = bc                               # men's brows, right over the eyes
@@ -275,7 +272,7 @@ def prepare(r):
         if s.name == 'back_hair' and len(s.V):
             y = float(np.asarray(s.V)[:, 1].max())
             back_end = y if back_end is None else max(back_end, y)
-    side_locks = any(b.name.startswith(('hair_side', 'lock')) for b in r.bones) and not getattr(r, 'no_side_locks', False)
+    side_locks = any(b.name.startswith(('hair_side', 'lock')) for b in r.bones) and not getattr(r, 'no_side_locks', True)   # (r94, the user: "顔の横の髪はいらない") none, as on Kokuhaku
     ears = any('ear' in s.name for s in r.sculpt.surfs if s.bone is head)
     # the old hair out
     gone = set()
