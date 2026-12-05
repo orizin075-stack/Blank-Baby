@@ -1,200 +1,165 @@
-409 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-509 screenshot popup_VersionCheckWarningScreen
-509 press gui.proceed
-510 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-611 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-671 press selectWorld.create
-672 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-772 screenshot popup_ConfirmScreen
-772 press gui.yes
-773 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-796 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-796 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-796 chat: [JEG] Commands
-796 chat: ------------------------------
-796 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-796 chat: ------------------------------
-796 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-796 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-796 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-796 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-796 chat: OrorTester has made the advancement [Suit Up]
-797 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-797 chat: OrorTester has made the advancement [Ice and Fire]
-797 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-836 chat: Battle dimension backup completed.
-946 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1046 screenshot popup_
-1047 screen none in LOADING
-1050 chat: Your game mode has been updated to Creative Mode
-1077 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1089 stage at -96 95 -288
-1247 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, artifacts:mimic -> artifacts.client.mimic.MimicRenderer holding 0 minecraft:air, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 epicfight:stone_spear, minecraft:zombie -> net.minecraft.client.renderer.entity.ZombieRenderer holding 0 minecraft:air]
-1287 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1287 portraits planned to tick 4975
-1287 portraits only: planned to tick 4985
-1352 screenshot p_00_ain_sof_aur_front
-1372 screenshot p_00_ain_sof_aur_side
-1392 screenshot p_00_ain_sof_aur_back
-1412 screenshot p_00_ain_sof_aur_face
-1467 screenshot p_01_angra_mainyu_front
-1487 screenshot p_01_angra_mainyu_side
-1507 screenshot p_01_angra_mainyu_back
-1527 screenshot p_01_angra_mainyu_face
-1582 screenshot p_02_arcana_front
-1602 screenshot p_02_arcana_side
-1622 screenshot p_02_arcana_back
-1642 screenshot p_02_arcana_face
-1697 screenshot p_03_bahamut_front
-1717 screenshot p_03_bahamut_side
-1737 screenshot p_03_bahamut_back
-1757 screenshot p_03_bahamut_face
-1812 screenshot p_04_berit_front
-1832 screenshot p_04_berit_side
-1852 screenshot p_04_berit_back
-1872 screenshot p_04_berit_face
-1927 screenshot p_05_brutality_front
-1947 screenshot p_05_brutality_side
-1967 screenshot p_05_brutality_back
-1987 screenshot p_05_brutality_face
-2042 screenshot p_06_chaos_front
-2062 screenshot p_06_chaos_side
-2082 screenshot p_06_chaos_back
-2102 screenshot p_06_chaos_face
-2157 screenshot p_07_cursed_love_front
-2177 screenshot p_07_cursed_love_side
-2197 screenshot p_07_cursed_love_back
-2217 screenshot p_07_cursed_love_face
-2272 screenshot p_08_demiurgos_front
-2292 screenshot p_08_demiurgos_side
-2312 screenshot p_08_demiurgos_back
-2332 screenshot p_08_demiurgos_face
-2387 screenshot p_09_elseria_front
-2407 screenshot p_09_elseria_side
-2427 screenshot p_09_elseria_back
-2447 screenshot p_09_elseria_face
-2502 screenshot p_10_enkou_front
-2522 screenshot p_10_enkou_side
-2542 screenshot p_10_enkou_back
-2562 screenshot p_10_enkou_face
-2617 screenshot p_11_eomaia_front
-2637 screenshot p_11_eomaia_side
-2657 screenshot p_11_eomaia_back
-2677 screenshot p_11_eomaia_face
-2732 screenshot p_12_fallen_savior_front
-2752 screenshot p_12_fallen_savior_side
-2772 screenshot p_12_fallen_savior_back
-2792 screenshot p_12_fallen_savior_face
-2847 screenshot p_13_ferdinand_front
-2867 screenshot p_13_ferdinand_side
-2887 screenshot p_13_ferdinand_back
-2907 screenshot p_13_ferdinand_face
-2962 screenshot p_14_forbidden_arcana_front
-2982 screenshot p_14_forbidden_arcana_side
-3002 screenshot p_14_forbidden_arcana_back
-3022 screenshot p_14_forbidden_arcana_face
-3077 screenshot p_15_gokuka_front
-3097 screenshot p_15_gokuka_side
-3117 screenshot p_15_gokuka_back
-3137 screenshot p_15_gokuka_face
-3192 screenshot p_16_hakyoku_front
-3212 screenshot p_16_hakyoku_side
-3232 screenshot p_16_hakyoku_back
-3252 screenshot p_16_hakyoku_face
-3307 screenshot p_17_hephaistos_front
-3327 screenshot p_17_hephaistos_side
-3347 screenshot p_17_hephaistos_back
-3367 screenshot p_17_hephaistos_face
-3422 screenshot p_18_huang_linghua_front
-3442 screenshot p_18_huang_linghua_side
-3462 screenshot p_18_huang_linghua_back
-3482 screenshot p_18_huang_linghua_face
-3537 screenshot p_19_innocence_front
-3557 screenshot p_19_innocence_side
-3577 screenshot p_19_innocence_back
-3597 screenshot p_19_innocence_face
-3652 screenshot p_20_kokuhaku_front
-3672 screenshot p_20_kokuhaku_side
-3692 screenshot p_20_kokuhaku_back
-3712 screenshot p_20_kokuhaku_face
-3767 screenshot p_21_kurma_front
-3787 screenshot p_21_kurma_side
-3807 screenshot p_21_kurma_back
-3827 screenshot p_21_kurma_face
-3882 screenshot p_22_lucifara_front
-3902 screenshot p_22_lucifara_side
-3922 screenshot p_22_lucifara_back
-3942 screenshot p_22_lucifara_face
-3997 screenshot p_23_magna_mater_front
-4017 screenshot p_23_magna_mater_side
-4037 screenshot p_23_magna_mater_back
-4057 screenshot p_23_magna_mater_face
-4112 screenshot p_24_mary_sue_front
-4132 screenshot p_24_mary_sue_side
-4152 screenshot p_24_mary_sue_back
-4172 screenshot p_24_mary_sue_face
-4227 screenshot p_25_mels_front
-4247 screenshot p_25_mels_side
-4267 screenshot p_25_mels_back
-4287 screenshot p_25_mels_face
-4342 screenshot p_26_merlinus_front
-4362 screenshot p_26_merlinus_side
-4382 screenshot p_26_merlinus_back
-4402 screenshot p_26_merlinus_face
-4457 screenshot p_27_miyohime_front
-4477 screenshot p_27_miyohime_side
-4497 screenshot p_27_miyohime_back
-4517 screenshot p_27_miyohime_face
-4572 screenshot p_28_nortia_front
-4592 screenshot p_28_nortia_side
-4612 screenshot p_28_nortia_back
-4632 screenshot p_28_nortia_face
-4687 screenshot p_29_nun_front
-4707 screenshot p_29_nun_side
-4727 screenshot p_29_nun_back
-4747 screenshot p_29_nun_face
-4802 screenshot p_30_ouroboros_front
-4822 screenshot p_30_ouroboros_side
-4842 screenshot p_30_ouroboros_back
-4862 screenshot p_30_ouroboros_face
-4917 screenshot p_31_relentless_research_front
-4937 screenshot p_31_relentless_research_side
-4957 screenshot p_31_relentless_research_back
-4977 screenshot p_31_relentless_research_face
-5032 screenshot p_32_riha_front
-5052 screenshot p_32_riha_side
-5072 screenshot p_32_riha_back
-5092 screenshot p_32_riha_face
-5147 screenshot p_33_savior_front
-5167 screenshot p_33_savior_side
-5187 screenshot p_33_savior_back
-5207 screenshot p_33_savior_face
-5262 screenshot p_34_shinra_front
-5282 screenshot p_34_shinra_side
-5302 screenshot p_34_shinra_back
-5322 screenshot p_34_shinra_face
-5377 screenshot p_35_sweet_pact_front
-5397 screenshot p_35_sweet_pact_side
-5417 screenshot p_35_sweet_pact_back
-5437 screenshot p_35_sweet_pact_face
-5492 screenshot p_36_taika_front
-5512 screenshot p_36_taika_side
-5532 screenshot p_36_taika_back
-5552 screenshot p_36_taika_face
-5607 screenshot p_37_teia_front
-5627 screenshot p_37_teia_side
-5647 screenshot p_37_teia_back
-5667 screenshot p_37_teia_face
-5722 screenshot p_38_tenki_front
-5742 screenshot p_38_tenki_side
-5762 screenshot p_38_tenki_back
-5782 screenshot p_38_tenki_face
-5837 screenshot p_39_valeria_front
-5857 screenshot p_39_valeria_side
-5877 screenshot p_39_valeria_back
-5897 screenshot p_39_valeria_face
-5952 screenshot p_40_yggdrasil_front
-5972 screenshot p_40_yggdrasil_side
-5992 screenshot p_40_yggdrasil_back
-6012 screenshot p_40_yggdrasil_face
-6032 finished: complete (portraits only)
+441 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+541 screenshot popup_VersionCheckWarningScreen
+541 press gui.proceed
+542 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+643 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+703 press selectWorld.create
+704 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+804 screenshot popup_ConfirmScreen
+804 press gui.yes
+805 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+832 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+832 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+832 chat: [JEG] Commands
+832 chat: ------------------------------
+832 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+832 chat: ------------------------------
+832 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+832 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+832 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+832 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+832 chat: OrorTester has made the advancement [Suit Up]
+833 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+833 chat: OrorTester has made the advancement [Ice and Fire]
+833 chat: 【グラナート王国】この地は村人の王国です
+833 chat: 【グラナート王国】遠征隊（6名・戦力756）がダンジョンへの遠征の準備を始めました
+863 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+864 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+964 screenshot popup_
+965 screen none in LOADING
+969 chat: Your game mode has been updated to Creative Mode
+995 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1008 stage at 32 89 -32
+1161 chat: 【ルクセリア王国】この地は村人の王国です
+1165 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:diamond_sword, minecraft:vindicator -> net.minecraft.client.renderer.entity.VindicatorRenderer holding 1 minecraft:iron_axe, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:crossbow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:diamond_sword, minecraft:vindicator -> net.minecraft.client.renderer.entity.VindicatorRenderer holding 1 minecraft:iron_axe, minecraft:vindicator -> net.minecraft.client.renderer.entity.VindicatorRenderer holding 1 minecraft:iron_axe, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:vindicator -> net.minecraft.client.renderer.entity.VindicatorRenderer holding 1 minecraft:iron_axe, minecraft:mooshroom -> net.minecraft.client.renderer.entity.MushroomCowRenderer holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:bow, minecraft:mooshroom -> net.minecraft.client.renderer.entity.MushroomCowRenderer holding 0 minecraft:air, minecraft:spider -> net.minecraft.client.renderer.entity.SpiderRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, minecraft:villager -> jp.oror.reborn.client.ArmedVillagers$VillagerArmed holding 1 minecraft:diamond_sword]
+1178 chat: Battle dimension backup completed.
+1205 outfits: 200 sets
+1205 outfits planned to tick 3260
+1205 outfits only: planned to tick 3270
+1226 outfits batch 0: 1=aeronautics:aviators_goggles[aeronautics:aviators_goggles, null, null, null] 2=aether:gravitite[aether:gravitite_helmet, aether:gravitite_chestplate, aether:gravitite_leggings, aether:gravitite_boots] 3=aether:neptune[aether:neptune_helmet, aether:neptune_chestplate, aether:neptune_leggings, aether:neptune_boots] 4=aether:obsidian[aether:obsidian_helmet, aether:obsidian_chestplate, aether:obsidian_leggings, aether:obsidian_boots] 5=aether:phoenix[aether:phoenix_helmet, aether:phoenix_chestplate, aether:phoenix_leggings, aether:phoenix_boots]
+1255 chat: 【朝ヶ原】村が「村」に発展しました（村人10人）
+1261 chat: 【霧谷】村が「村」に発展しました（村人6人）
+1270 screenshot o_00_front
+1290 screenshot o_00_back
+1303 outfits batch 1: 1=aether:sentry[null, null, null, aether:sentry_boots] 2=aether:valkyrie[aether:valkyrie_helmet, aether:valkyrie_chestplate, aether:valkyrie_leggings, aether:valkyrie_boots] 3=aether:zanite[aether:zanite_helmet, aether:zanite_chestplate, aether:zanite_leggings, aether:zanite_boots] 4=alexscaves:darkness[alexscaves:hood_of_darkness, alexscaves:cloak_of_darkness, null, null] 5=alexscaves:diving_suit[alexscaves:diving_helmet, alexscaves:diving_chestplate, alexscaves:diving_leggings, alexscaves:diving_boots]
+1345 screenshot o_01_front
+1365 screenshot o_01_back
+1375 outfits batch 2: 1=alexscaves:gingerbread[alexscaves:gingerbread_helmet, alexscaves:gingerbread_chestplate, alexscaves:gingerbread_leggings, alexscaves:gingerbread_boots] 2=alexscaves:hazmat_suit[alexscaves:hazmat_mask, alexscaves:hazmat_chestplate, alexscaves:hazmat_leggings, alexscaves:hazmat_boots] 3=alexscaves:primordial[alexscaves:primordial_helmet, alexscaves:primordial_tunic, alexscaves:primordial_pants, null] 4=alexscaves:rainbounce[null, null, null, alexscaves:rainbounce_boots] 5=cataclysm:bone_reptile[cataclysm:bone_reptile_helmet, cataclysm:bone_reptile_chestplate, null, null]
+1420 screenshot o_02_front
+1440 screenshot o_02_back
+1450 outfits batch 3: 1=cataclysm:crab[null, cataclysm:bloom_stone_pauldrons, null, null] 2=cataclysm:cursium[cataclysm:cursium_helmet, cataclysm:cursium_chestplate, cataclysm:cursium_leggings, cataclysm:cursium_boots] 3=cataclysm:ignitium[cataclysm:ignitium_helmet, cataclysm:ignitium_chestplate, cataclysm:ignitium_leggings, cataclysm:ignitium_boots] 4=cataclysm:ignitium#1[null, cataclysm:ignitium_elytra_chestplate, null, null] 5=cataclysm:netherite[cataclysm:monstrous_helm, null, null, null]
+1477 chat: 【グラナート王国】この地は村人の王国です
+1484 chat: 【フィオレ王国】この地は村人の王国です
+1495 screenshot o_03_front
+1515 screenshot o_03_back
+1525 outfits batch 4: 1=create:cardboard[create:cardboard_helmet, create:cardboard_chestplate, create:cardboard_leggings, create:cardboard_boots] 2=create:copper[create:copper_diving_helmet, create:copper_backtank, null, create:copper_diving_boots] 3=create:netherite[create:netherite_diving_helmet, create:netherite_backtank, null, create:netherite_diving_boots] 4=efn:duskfire[efn:duskfire_helmet, efn:duskfire_chestplate, efn:duskfire_leggings, efn:duskfire_boots] 5=efn:ruinfighter[efn:ruinfighter_helmet, efn:ruinfighter_chestplate, efn:ruinfighter_leggings, efn:ruinfighter_boots]
+1570 screenshot o_04_front
+1590 screenshot o_04_back
+1602 outfits batch 5: 1=epicfight:stray_cloth[epicfight:stray_hat, epicfight:stray_robe, epicfight:stray_pants, null] 2=fantasy_armor:netherite[fantasy_armor:eclipse_soldier_helmet, fantasy_armor:eclipse_soldier_chestplate, fantasy_armor:eclipse_soldier_leggings, fantasy_armor:eclipse_soldier_boots] 3=fantasy_armor:netherite#1[fantasy_armor:dragonslayer_helmet, fantasy_armor:dragonslayer_chestplate, fantasy_armor:dragonslayer_leggings, fantasy_armor:dragonslayer_boots] 4=fantasy_armor:netherite#10[fantasy_armor:dark_cover_helmet, fantasy_armor:dark_cover_chestplate, fantasy_armor:dark_cover_leggings, fantasy_armor:dark_cover_boots] 5=fantasy_armor:netherite#11[fantasy_armor:spark_of_dawn_helmet, fantasy_armor:spark_of_dawn_chestplate, fantasy_armor:spark_of_dawn_leggings, fantasy_armor:spark_of_dawn_boots]
+1645 screenshot o_05_front
+1665 screenshot o_05_back
+1675 outfits batch 6: 1=fantasy_armor:netherite#12[fantasy_armor:golden_execution_helmet, fantasy_armor:golden_execution_chestplate, fantasy_armor:golden_execution_leggings, fantasy_armor:golden_execution_boots] 2=fantasy_armor:netherite#13[fantasy_armor:forgotten_trace_helmet, fantasy_armor:forgotten_trace_chestplate, fantasy_armor:forgotten_trace_leggings, fantasy_armor:forgotten_trace_boots] 3=fantasy_armor:netherite#14[fantasy_armor:redeemer_helmet, fantasy_armor:redeemer_chestplate, fantasy_armor:redeemer_leggings, fantasy_armor:redeemer_boots] 4=fantasy_armor:netherite#15[fantasy_armor:twinned_helmet, fantasy_armor:twinned_chestplate, fantasy_armor:twinned_leggings, fantasy_armor:twinned_boots] 5=fantasy_armor:netherite#16[fantasy_armor:gilded_hunt_helmet, fantasy_armor:gilded_hunt_chestplate, fantasy_armor:gilded_hunt_leggings, fantasy_armor:gilded_hunt_boots]
+1720 screenshot o_06_front
+1740 screenshot o_06_back
+1752 outfits batch 7: 1=fantasy_armor:netherite#17[fantasy_armor:lady_maria_helmet, fantasy_armor:lady_maria_chestplate, fantasy_armor:lady_maria_leggings, fantasy_armor:lady_maria_boots] 2=fantasy_armor:netherite#18[fantasy_armor:crucible_knight_helmet, fantasy_armor:crucible_knight_chestplate, fantasy_armor:crucible_knight_leggings, fantasy_armor:crucible_knight_boots] 3=fantasy_armor:netherite#19[fantasy_armor:evening_ghost_helmet, fantasy_armor:evening_ghost_chestplate, fantasy_armor:evening_ghost_leggings, fantasy_armor:evening_ghost_boots] 4=fantasy_armor:netherite#2[fantasy_armor:hero_helmet, fantasy_armor:hero_chestplate, fantasy_armor:hero_leggings, fantasy_armor:hero_boots] 5=fantasy_armor:netherite#20[fantasy_armor:ronin_helmet, fantasy_armor:ronin_chestplate, fantasy_armor:ronin_leggings, fantasy_armor:ronin_boots]
+1795 screenshot o_07_front
+1815 screenshot o_07_back
+1825 outfits batch 8: 1=fantasy_armor:netherite#21[fantasy_armor:malenia_helmet, fantasy_armor:malenia_chestplate, fantasy_armor:malenia_leggings, fantasy_armor:malenia_boots] 2=fantasy_armor:netherite#22[fantasy_armor:old_knight_helmet, fantasy_armor:old_knight_chestplate, fantasy_armor:old_knight_leggings, fantasy_armor:old_knight_boots] 3=fantasy_armor:netherite#23[fantasy_armor:silver_knight_helmet, fantasy_armor:silver_knight_chestplate, fantasy_armor:silver_knight_leggings, fantasy_armor:silver_knight_boots] 4=fantasy_armor:netherite#24[fantasy_armor:dead_gladiator_helmet, fantasy_armor:dead_gladiator_chestplate, fantasy_armor:dead_gladiator_leggings, fantasy_armor:dead_gladiator_boots] 5=fantasy_armor:netherite#25[fantasy_armor:flesh_of_the_feaster_helmet, fantasy_armor:flesh_of_the_feaster_chestplate, fantasy_armor:flesh_of_the_feaster_leggings, fantasy_armor:flesh_of_the_feaster_boots]
+1870 screenshot o_08_front
+1890 screenshot o_08_back
+1901 outfits batch 9: 1=fantasy_armor:netherite#26[fantasy_armor:wind_worshipper_helmet, fantasy_armor:wind_worshipper_chestplate, fantasy_armor:wind_worshipper_leggings, fantasy_armor:wind_worshipper_boots] 2=fantasy_armor:netherite#27[fantasy_armor:grave_sentinel_helmet, fantasy_armor:grave_sentinel_chestplate, fantasy_armor:grave_sentinel_leggings, fantasy_armor:grave_sentinel_boots] 3=fantasy_armor:netherite#28[fantasy_armor:ornstein_helmet, fantasy_armor:ornstein_chestplate, fantasy_armor:ornstein_leggings, fantasy_armor:ornstein_boots] 4=fantasy_armor:netherite#29[fantasy_armor:dawncrest_helmet, fantasy_armor:dawncrest_chestplate, fantasy_armor:dawncrest_leggings, fantasy_armor:dawncrest_boots] 5=fantasy_armor:netherite#3[fantasy_armor:golden_horns_helmet, fantasy_armor:golden_horns_chestplate, fantasy_armor:golden_horns_leggings, fantasy_armor:golden_horns_boots]
+1945 screenshot o_09_front
+1965 screenshot o_09_back
+1976 outfits batch 10: 1=fantasy_armor:netherite#4[fantasy_armor:thief_helmet, fantasy_armor:thief_chestplate, fantasy_armor:thief_leggings, fantasy_armor:thief_boots] 2=fantasy_armor:netherite#5[fantasy_armor:wandering_wizard_helmet, fantasy_armor:wandering_wizard_chestplate, fantasy_armor:wandering_wizard_leggings, fantasy_armor:wandering_wizard_boots] 3=fantasy_armor:netherite#6[fantasy_armor:chess_board_knight_helmet, fantasy_armor:chess_board_knight_chestplate, fantasy_armor:chess_board_knight_leggings, fantasy_armor:chess_board_knight_boots] 4=fantasy_armor:netherite#7[fantasy_armor:dark_lord_helmet, fantasy_armor:dark_lord_chestplate, fantasy_armor:dark_lord_leggings, fantasy_armor:dark_lord_boots] 5=fantasy_armor:netherite#8[fantasy_armor:sunset_wings_helmet, fantasy_armor:sunset_wings_chestplate, fantasy_armor:sunset_wings_leggings, fantasy_armor:sunset_wings_boots]
+2020 screenshot o_10_front
+2040 screenshot o_10_back
+2051 outfits batch 11: 1=fantasy_armor:netherite#9[fantasy_armor:fog_guard_helmet, fantasy_armor:fog_guard_chestplate, fantasy_armor:fog_guard_leggings, fantasy_armor:fog_guard_boots] 2=friendsandfoes:wildfire_crown[friendsandfoes:wildfire_crown, null, null, null] 3=iceandfire:blindfold[iceandfire:blindfold, null, null, null] 4=iceandfire:copper[iceandfire:armor_copper_metal_helmet, iceandfire:armor_copper_metal_chestplate, iceandfire:armor_copper_metal_leggings, iceandfire:armor_copper_metal_boots] 5=iceandfire:deathworm_red[iceandfire:deathworm_red_helmet, iceandfire:deathworm_red_chestplate, iceandfire:deathworm_red_leggings, iceandfire:deathworm_red_boots]
+2095 screenshot o_11_front
+2115 screenshot o_11_back
+2126 outfits batch 12: 1=iceandfire:deathworm_white[iceandfire:deathworm_white_helmet, iceandfire:deathworm_white_chestplate, iceandfire:deathworm_white_leggings, iceandfire:deathworm_white_boots] 2=iceandfire:deathworm_yellow[iceandfire:deathworm_yellow_helmet, iceandfire:deathworm_yellow_chestplate, iceandfire:deathworm_yellow_leggings, iceandfire:deathworm_yellow_boots] 3=iceandfire:dragon_scales_amethyst[iceandfire:armor_amethyst_helmet, iceandfire:armor_amethyst_chestplate, iceandfire:armor_amethyst_leggings, iceandfire:armor_amethyst_boots] 4=iceandfire:dragon_scales_black[iceandfire:armor_black_helmet, iceandfire:armor_black_chestplate, iceandfire:armor_black_leggings, iceandfire:armor_black_boots] 5=iceandfire:dragon_scales_blue[iceandfire:armor_blue_helmet, iceandfire:armor_blue_chestplate, iceandfire:armor_blue_leggings, iceandfire:armor_blue_boots]
+2170 screenshot o_12_front
+2190 screenshot o_12_back
+2200 outfits batch 13: 1=iceandfire:dragon_scales_bronze[iceandfire:armor_bronze_helmet, iceandfire:armor_bronze_chestplate, iceandfire:armor_bronze_leggings, iceandfire:armor_bronze_boots] 2=iceandfire:dragon_scales_copper[iceandfire:armor_copper_helmet, iceandfire:armor_copper_chestplate, iceandfire:armor_copper_leggings, iceandfire:armor_copper_boots] 3=iceandfire:dragon_scales_electric[iceandfire:armor_electric_helmet, iceandfire:armor_electric_chestplate, iceandfire:armor_electric_leggings, iceandfire:armor_electric_boots] 4=iceandfire:dragon_scales_gray[iceandfire:armor_gray_helmet, iceandfire:armor_gray_chestplate, iceandfire:armor_gray_leggings, iceandfire:armor_gray_boots] 5=iceandfire:dragon_scales_green[iceandfire:armor_green_helmet, iceandfire:armor_green_chestplate, iceandfire:armor_green_leggings, iceandfire:armor_green_boots]
+2237 chat: 【東ヶ原】村が「村」に発展しました（村人3人）
+2237 chat: 【樺台】村が「村」に発展しました（村人12人）
+2245 screenshot o_13_front
+2265 screenshot o_13_back
+2275 outfits batch 14: 1=iceandfire:dragon_scales_red[iceandfire:armor_red_helmet, iceandfire:armor_red_chestplate, iceandfire:armor_red_leggings, iceandfire:armor_red_boots] 2=iceandfire:dragon_scales_sapphire[iceandfire:armor_sapphire_helmet, iceandfire:armor_sapphire_chestplate, iceandfire:armor_sapphire_leggings, iceandfire:armor_sapphire_boots] 3=iceandfire:dragon_scales_silver[iceandfire:armor_silver_helmet, iceandfire:armor_silver_chestplate, iceandfire:armor_silver_leggings, iceandfire:armor_silver_boots] 4=iceandfire:dragon_scales_white[iceandfire:armor_white_helmet, iceandfire:armor_white_chestplate, iceandfire:armor_white_leggings, iceandfire:armor_white_boots] 5=iceandfire:dragonsteel_fire[iceandfire:dragonsteel_fire_helmet, iceandfire:dragonsteel_fire_chestplate, iceandfire:dragonsteel_fire_leggings, iceandfire:dragonsteel_fire_boots]
+2320 screenshot o_14_front
+2340 screenshot o_14_back
+2352 outfits batch 15: 1=iceandfire:dragonsteel_ice[iceandfire:dragonsteel_ice_helmet, iceandfire:dragonsteel_ice_chestplate, iceandfire:dragonsteel_ice_leggings, iceandfire:dragonsteel_ice_boots] 2=iceandfire:dragonsteel_lightning[iceandfire:dragonsteel_lightning_helmet, iceandfire:dragonsteel_lightning_chestplate, iceandfire:dragonsteel_lightning_leggings, iceandfire:dragonsteel_lightning_boots] 3=iceandfire:earplugs[iceandfire:earplugs, null, null, null] 4=iceandfire:sea_serpent_scales_blue[iceandfire:tide_blue_helmet, iceandfire:tide_blue_chestplate, iceandfire:tide_blue_leggings, iceandfire:tide_blue_boots] 5=iceandfire:sea_serpent_scales_bronze[iceandfire:tide_bronze_helmet, iceandfire:tide_bronze_chestplate, iceandfire:tide_bronze_leggings, iceandfire:tide_bronze_boots]
+2395 screenshot o_15_front
+2415 screenshot o_15_back
+2425 outfits batch 16: 1=iceandfire:sea_serpent_scales_deepblue[iceandfire:tide_deepblue_helmet, iceandfire:tide_deepblue_chestplate, iceandfire:tide_deepblue_leggings, iceandfire:tide_deepblue_boots] 2=iceandfire:sea_serpent_scales_green[iceandfire:tide_green_helmet, iceandfire:tide_green_chestplate, iceandfire:tide_green_leggings, iceandfire:tide_green_boots] 3=iceandfire:sea_serpent_scales_purple[iceandfire:tide_purple_helmet, iceandfire:tide_purple_chestplate, iceandfire:tide_purple_leggings, iceandfire:tide_purple_boots] 4=iceandfire:sea_serpent_scales_red[iceandfire:tide_red_helmet, iceandfire:tide_red_chestplate, iceandfire:tide_red_leggings, iceandfire:tide_red_boots] 5=iceandfire:sea_serpent_scales_teal[iceandfire:tide_teal_helmet, iceandfire:tide_teal_chestplate, iceandfire:tide_teal_leggings, iceandfire:tide_teal_boots]
+2470 screenshot o_16_front
+2490 screenshot o_16_back
+2500 outfits batch 17: 1=iceandfire:sheep[iceandfire:sheep_helmet, iceandfire:sheep_chestplate, iceandfire:sheep_leggings, iceandfire:sheep_boots] 2=iceandfire:silver[iceandfire:armor_silver_metal_helmet, iceandfire:armor_silver_metal_chestplate, iceandfire:armor_silver_metal_leggings, iceandfire:armor_silver_metal_boots] 3=iceandfire:troll_forest[iceandfire:forest_troll_leather_helmet, iceandfire:forest_troll_leather_chestplate, iceandfire:forest_troll_leather_leggings, iceandfire:forest_troll_leather_boots] 4=iceandfire:troll_frost[iceandfire:frost_troll_leather_helmet, iceandfire:frost_troll_leather_chestplate, iceandfire:frost_troll_leather_leggings, iceandfire:frost_troll_leather_boots] 5=iceandfire:troll_mountain[iceandfire:mountain_troll_leather_helmet, iceandfire:mountain_troll_leather_chestplate, iceandfire:mountain_troll_leather_leggings, iceandfire:mountain_troll_leather_boots]
+2545 screenshot o_17_front
+2565 screenshot o_17_back
+2575 outfits batch 18: 1=irons_spellbooks:dev[irons_spellbooks:gold_crown, null, null, null] 2=irons_spellbooks:infernal_sorcerer[null, irons_spellbooks:infernal_sorcerer_chestplate, null, null] 3=irons_spellbooks:netherite_battlemage[irons_spellbooks:netherite_mage_helmet, irons_spellbooks:netherite_mage_chestplate, irons_spellbooks:netherite_mage_leggings, irons_spellbooks:netherite_mage_boots] 4=irons_spellbooks:paladin[null, irons_spellbooks:paladin_chestplate, null, null] 5=irons_spellbooks:pumpkin[irons_spellbooks:pumpkin_helmet, irons_spellbooks:pumpkin_chestplate, irons_spellbooks:pumpkin_leggings, irons_spellbooks:pumpkin_boots]
+2620 screenshot o_18_front
+2640 screenshot o_18_back
+2650 outfits batch 19: 1=irons_spellbooks:school_armor[irons_spellbooks:pyromancer_helmet, irons_spellbooks:pyromancer_chestplate, irons_spellbooks:pyromancer_leggings, irons_spellbooks:pyromancer_boots] 2=irons_spellbooks:school_armor#1[irons_spellbooks:electromancer_helmet, irons_spellbooks:electromancer_chestplate, irons_spellbooks:electromancer_leggings, irons_spellbooks:electromancer_boots] 3=irons_spellbooks:school_armor#2[irons_spellbooks:archevoker_helmet, irons_spellbooks:archevoker_chestplate, irons_spellbooks:archevoker_leggings, irons_spellbooks:archevoker_boots] 4=irons_spellbooks:school_armor#3[irons_spellbooks:cultist_helmet, irons_spellbooks:cultist_chestplate, irons_spellbooks:cultist_leggings, irons_spellbooks:cultist_boots] 5=irons_spellbooks:school_armor#4[irons_spellbooks:cryomancer_helmet, irons_spellbooks:cryomancer_chestplate, irons_spellbooks:cryomancer_leggings, irons_spellbooks:cryomancer_boots]
+2695 screenshot o_19_front
+2715 screenshot o_19_back
+2725 outfits batch 20: 1=irons_spellbooks:school_armor#5[irons_spellbooks:shadowwalker_helmet, irons_spellbooks:shadowwalker_chestplate, irons_spellbooks:shadowwalker_leggings, irons_spellbooks:shadowwalker_boots] 2=irons_spellbooks:school_armor#6[irons_spellbooks:priest_helmet, irons_spellbooks:priest_chestplate, irons_spellbooks:priest_leggings, irons_spellbooks:priest_boots] 3=irons_spellbooks:school_armor#7[irons_spellbooks:plagued_helmet, irons_spellbooks:plagued_chestplate, irons_spellbooks:plagued_leggings, irons_spellbooks:plagued_boots] 4=irons_spellbooks:school_armor#8[irons_spellbooks:wizard_helmet, irons_spellbooks:wizard_chestplate, irons_spellbooks:wizard_leggings, irons_spellbooks:wizard_boots] 5=irons_spellbooks:school_armor#9[irons_spellbooks:wizard_hat, null, null, null]
+2770 screenshot o_20_front
+2790 screenshot o_20_back
+2800 outfits batch 21: 1=irons_spellbooks:speed_boots[null, null, null, irons_spellbooks:speed_boots] 2=irons_spellbooks:tarnished[irons_spellbooks:tarnished_helmet, null, null, null] 3=irons_spellbooks:wandering_magician[irons_spellbooks:wandering_magician_helmet, irons_spellbooks:wandering_magician_chestplate, irons_spellbooks:wandering_magician_leggings, irons_spellbooks:wandering_magician_boots] 4=jeg:bulletproof_helmet_i[jeg:bulletproof_helmet_i, null, null, null] 5=jeg:bulletproof_helmet_ii[jeg:bulletproof_helmet_ii, null, null, null]
+2845 screenshot o_21_front
+2865 screenshot o_21_back
+2876 outfits batch 22: 1=jeg:bulletproof_helmet_iii[jeg:bulletproof_helmet_iii, null, null, null] 2=jeg:bulletproof_helmet_iv[jeg:bulletproof_helmet_iv, null, null, null] 3=jeg:bulletproof_helmet_v[jeg:bulletproof_helmet_v, null, null, null] 4=jeg:bulletproof_helmet_vi[jeg:bulletproof_helmet_vi, null, null, null] 5=jeg:bulletproof_vest_i[null, jeg:bulletproof_vest_i, null, null]
+2920 screenshot o_22_front
+2940 screenshot o_22_back
+2950 outfits batch 23: 1=jeg:bulletproof_vest_ii[null, jeg:bulletproof_vest_ii, null, null] 2=jeg:bulletproof_vest_iii[null, jeg:bulletproof_vest_iii, null, null] 3=jeg:bulletproof_vest_iv[null, jeg:bulletproof_vest_iv, null, null] 4=jeg:bulletproof_vest_v[null, jeg:bulletproof_vest_v, null, null] 5=jeg:bulletproof_vest_vi[null, jeg:bulletproof_vest_vi, null, null]
+2995 screenshot o_23_front
+3015 screenshot o_23_back
+3025 outfits batch 24: 1=jeg:c4_vest[null, jeg:c4_vest, null, null] 2=legendary_monsters:annihilator[legendary_monsters:annihilator_helmet, legendary_monsters:annihilator_chestplate, legendary_monsters:annihilator_leggings, legendary_monsters:annihilator_boots] 3=legendary_monsters:bomber[legendary_monsters:blastproof_helmet, null, null, null] 4=legendary_monsters:chorus[legendary_monsters:chorus_mask, null, null, null] 5=legendary_monsters:cloudy[null, null, null, legendary_monsters:atmospheric_boots]
+3070 screenshot o_24_front
+3090 screenshot o_24_back
+3100 outfits batch 25: 1=legendary_monsters:fiery[null, null, null, legendary_monsters:fiery_boots] 2=legendary_monsters:mossy[null, legendary_monsters:mossy_chestplate, null, null] 3=legendary_monsters:shulker[legendary_monsters:shulker_helmet, null, null, null] 4=legendary_monsters:wither[null, legendary_monsters:withered_ribcage, null, null] 5=macabre:abhorrent_armor[macabre:abhorrent_armor_helmet, macabre:abhorrent_armor_chestplate, macabre:abhorrent_armor_leggings, macabre:abhorrent_armor_boots]
+3145 screenshot o_25_front
+3165 screenshot o_25_back
+3175 outfits batch 26: 1=macabre:baal_armor[macabre:baal_armor_helmet, macabre:baal_armor_chestplate, macabre:baal_armor_leggings, macabre:baal_armor_boots] 2=macabre:blood_clot_armor[macabre:blood_clot_armor_helmet, macabre:blood_clot_armor_chestplate, macabre:blood_clot_armor_leggings, macabre:blood_clot_armor_boots] 3=macabre:ferrum_armor[macabre:ferrum_armor_helmet, macabre:ferrum_armor_chestplate, macabre:ferrum_armor_leggings, macabre:ferrum_armor_boots] 4=macabre:gargamaw_armor[macabre:gargamaw_armor_helmet, macabre:gargamaw_armor_chestplate, macabre:gargamaw_armor_leggings, macabre:gargamaw_armor_boots] 5=macabre:gomoria_armor[macabre:gomoria_armor_helmet, macabre:gomoria_armor_chestplate, macabre:gomoria_armor_leggings, macabre:gomoria_armor_boots]
+3220 screenshot o_26_front
+3240 screenshot o_26_back
+3250 outfits batch 27: 1=macabre:morphegor_armor[macabre:morphegor_armor_helmet, macabre:morphegor_armor_chestplate, macabre:morphegor_armor_leggings, macabre:morphegor_armor_boots] 2=macabre:plasma_armor[macabre:plasma_armor_helmet, macabre:plasma_armor_chestplate, macabre:plasma_armor_leggings, macabre:plasma_armor_boots] 3=macabre:skinsuit[macabre:skinsuit_helmet, macabre:skinsuit_chestplate, macabre:skinsuit_leggings, macabre:skinsuit_boots] 4=macabre:symbiotic_armor[macabre:symbiotic_armor_helmet, macabre:symbiotic_armor_chestplate, macabre:symbiotic_armor_leggings, macabre:symbiotic_armor_boots] 5=macabre:valamon_armor[macabre:valamon_armor_helmet, macabre:valamon_armor_chestplate, macabre:valamon_armor_leggings, macabre:valamon_armor_boots]
+3295 screenshot o_27_front
+3315 screenshot o_27_back
+3325 outfits batch 28: 1=magistuarmory:armet[magistuarmory:armet, null, null, null] 2=magistuarmory:barbute[magistuarmory:barbute, null, null, null] 3=magistuarmory:bascinet[magistuarmory:bascinet, null, null, null] 4=magistuarmory:brigandine[null, magistuarmory:brigandine_chestplate, null, null] 5=magistuarmory:ceremonial[null, magistuarmory:ceremonial_chestplate, null, magistuarmory:ceremonial_boots]
+3370 screenshot o_28_front
+3390 screenshot o_28_back
+3400 outfits batch 29: 1=magistuarmory:ceremonialarmet[magistuarmory:ceremonialarmet, null, null, null] 2=magistuarmory:chainmail[magistuarmory:chainmail_helmet, magistuarmory:chainmail_chestplate, magistuarmory:chainmail_leggings, magistuarmory:chainmail_boots] 3=magistuarmory:crown[magistuarmory:crown_decoration, null, null, null] 4=magistuarmory:crusader[null, magistuarmory:crusader_chestplate, magistuarmory:crusader_leggings, magistuarmory:crusader_boots] 5=magistuarmory:cuirassier[magistuarmory:cuirassier_helmet, magistuarmory:cuirassier_chestplate, magistuarmory:cuirassier_leggings, magistuarmory:cuirassier_boots]
+3445 screenshot o_29_front
+3465 screenshot o_29_back
+3475 outfits batch 30: 1=magistuarmory:flowercrown[magistuarmory:flowercrown_decoration, null, null, null] 2=magistuarmory:gambeson[magistuarmory:coif, magistuarmory:gambeson_chestplate, magistuarmory:pantyhose, magistuarmory:gambeson_boots] 3=magistuarmory:gothic[null, magistuarmory:gothic_chestplate, magistuarmory:gothic_leggings, magistuarmory:gothic_boots] 4=magistuarmory:grand_bascinet[magistuarmory:grand_bascinet, null, null, null] 5=magistuarmory:greathelm[magistuarmory:greathelm, null, null, null]
+3520 screenshot o_30_front
+3540 screenshot o_30_back
+3550 outfits batch 31: 1=magistuarmory:halfarmor[null, magistuarmory:halfarmor_chestplate, null, null] 2=magistuarmory:jousting[null, magistuarmory:jousting_chestplate, magistuarmory:jousting_leggings, magistuarmory:jousting_boots] 3=magistuarmory:kastenbrust[null, magistuarmory:kastenbrust_chestplate, magistuarmory:kastenbrust_leggings, magistuarmory:kastenbrust_boots] 4=magistuarmory:kettlehat[magistuarmory:kettlehat, null, null, null] 5=magistuarmory:knight[null, magistuarmory:knight_chestplate, magistuarmory:knight_leggings, magistuarmory:knight_boots]
+3595 screenshot o_31_front
+3615 screenshot o_31_back
+3625 outfits batch 32: 1=magistuarmory:lamellar[magistuarmory:face_helmet, magistuarmory:lamellar_chestplate, null, magistuarmory:lamellar_boots] 2=magistuarmory:maximilian[null, magistuarmory:maximilian_chestplate, magistuarmory:maximilian_leggings, magistuarmory:maximilian_boots] 3=magistuarmory:maximilian_helmet[magistuarmory:maximilian_helmet, null, null, null] 4=magistuarmory:minicrown[magistuarmory:minicrown_decoration, null, null, null] 5=magistuarmory:norman[magistuarmory:norman_helmet, null, null, null]
+3670 screenshot o_32_front
+3690 screenshot o_32_back
+3701 outfits batch 33: 1=magistuarmory:platemail[null, magistuarmory:platemail_chestplate, magistuarmory:platemail_leggings, magistuarmory:platemail_boots] 2=magistuarmory:rustedbarbute[magistuarmory:rustedbarbute, null, null, null] 3=magistuarmory:rustedchainmail[magistuarmory:rustedchainmail_helmet, magistuarmory:rustedchainmail_chestplate, magistuarmory:rustedchainmail_leggings, magistuarmory:rustedchainmail_boots] 4=magistuarmory:rustedcrusader[null, magistuarmory:rustedcrusader_chestplate, null, magistuarmory:rustedcrusader_boots] 5=magistuarmory:rustedgreathelm[magistuarmory:rustedgreathelm, null, null, null]
+3745 screenshot o_33_front
+3765 screenshot o_33_back
+3775 outfits batch 34: 1=magistuarmory:rustedhalfarmor[null, magistuarmory:rustedhalfarmor_chestplate, null, null] 2=magistuarmory:rustedkettlehat[magistuarmory:rustedkettlehat, null, null, null] 3=magistuarmory:rustednorman[magistuarmory:rustednorman_helmet, null, null, null] 4=magistuarmory:sallet[magistuarmory:sallet, null, null, null] 5=magistuarmory:shishak[magistuarmory:shishak, null, null, null]
+3820 screenshot o_34_front
+3840 screenshot o_34_back
+3851 outfits batch 35: 1=magistuarmory:stechhelm[magistuarmory:stechhelm, null, null, null] 2=magistuarmory:wingedhussarchestplate[null, magistuarmory:wingedhussar_chestplate, null, null] 3=magistuarmory:xivcenturyknight[null, magistuarmory:xivcenturyknight_chestplate, magistuarmory:xivcenturyknight_leggings, magistuarmory:xivcenturyknight_boots] 4=mowziesmobs:geomancer_armor[mowziesmobs:geomancer_beads, mowziesmobs:geomancer_robe, mowziesmobs:geomancer_belt, mowziesmobs:geomancer_sandals] 5=mowziesmobs:sol_visage[mowziesmobs:sol_visage, null, null, null]
+3895 screenshot o_35_front
+3915 screenshot o_35_back
+3925 outfits batch 36: 1=mowziesmobs:umvuthana_mask[mowziesmobs:umvuthana_mask_fury, null, null, null] 2=mowziesmobs:umvuthana_mask#1[mowziesmobs:umvuthana_mask_fear, null, null, null] 3=mowziesmobs:umvuthana_mask#2[mowziesmobs:umvuthana_mask_rage, null, null, null] 4=mowziesmobs:umvuthana_mask#3[mowziesmobs:umvuthana_mask_bliss, null, null, null] 5=mowziesmobs:umvuthana_mask#4[mowziesmobs:umvuthana_mask_misery, null, null, null]
+3970 screenshot o_36_front
+3990 screenshot o_36_back
+4000 outfits batch 37: 1=mowziesmobs:umvuthana_mask#5[mowziesmobs:umvuthana_mask_faith, null, null, null] 2=mowziesmobs:wrought_helm[mowziesmobs:wrought_helmet, null, null, null] 3=quark:backpack[null, quark:backpack, null, null] 4=quark:leather[quark:forgotten_hat, null, null, null] 5=sbwdroneconfig:leather[sbwdroneconfig:fpv_goggles, null, null, null]
+4045 screenshot o_37_front
+4065 screenshot o_37_back
+4076 outfits batch 38: 1=superbwarfare:cemented_carbide[superbwarfare:ru_helmet_6b47, superbwarfare:ru_chest_6b43, null, null] 2=superbwarfare:cemented_carbide#1[superbwarfare:us_helmet_pasgt, superbwarfare:us_chest_iotv, null, null] 3=superbwarfare:steel[superbwarfare:ge_helmet_m_35, null, null, null] 4=superbwarfare:steel#1[superbwarfare:handsome_goggles, null, null, null] 5=wom:cursed_mask[wom:cursed_mask, null, null, null]
+4120 screenshot o_38_front
+4140 screenshot o_38_back
+4151 outfits batch 39: 1=wom:diamond_artefacts[wom:diamond_crown, wom:diamond_armbracelet, wom:diamond_legtopseal, wom:diamond_legbottomseal] 2=wom:emerald_artefacts[wom:emerald_earrings, wom:emerald_chakra, wom:emerald_tasset, wom:emerald_anklebracelet] 3=wom:golden_artefacts[wom:golden_monocle, wom:golden_kit, wom:golden_chrono, wom:golden_mokassin] 4=wom:netherite_artefacts[wom:netherite_mask, wom:netherite_manicle, wom:netherite_belt, wom:netherite_chains] 5=wom:unholy_cursed_mask[wom:unholy_cursed_mask, null, null, null]
+4195 screenshot o_39_front
+4215 screenshot o_39_back
+4235 finished: complete (outfits only)
