@@ -77,12 +77,23 @@ def kokuhaku():
         x = sb.pivot[0]
         SC.crbox(sb, (x, 21.0, 0), (h.T['shin'][0] + 0.7, 0.7, h.T['shin'][1] + 0.7), M('metal', gold, stiff=True), radius=0.05, name='strap')
         SC.crbox(sb, (x, 23.4, -1.4), (h.T['shin'][0] + 0.5, 1.2, 1.6), M('cloth', '#f2f2f6', stiff=True), radius=0.1, name='toe')
-    h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})
+    # (r94, the user: "目も角も指示したのと違う") the eyes as the reference mobs draw them, two by two and quiet: deep navy
+    # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
+    h.head_cube({'iris': '#1f3170', 'glint': '#e2bc58'})
     h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
-    h.horns(M('horn', '#5a6070', tip='#e6ecf4'), kind='dragon', length=9, spread=0.1, base=2.2)
+    # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
+    # crown, then swept back, pale grey over a dark root
+    from creatures_ia import chain_boxes
+    for sx in (-1, 1):
+        hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 2.6, h.head_top, 0.8))
+        x0, y0 = sx * 2.6, h.head_top + 0.4
+        chain_boxes(hb, [(x0, y0, 0.8), (x0 + sx * 0.4, y0 - 2.2, 1.2)], 1.6, 1.3, M('horn', '#4a505e', plain=True))
+        chain_boxes(hb, [(x0 + sx * 0.4, y0 - 2.2, 1.2), (x0 + sx * 0.9, y0 - 3.8, 2.8), (x0 + sx * 1.2, y0 - 4.6, 5.0),
+                         (x0 + sx * 1.3, y0 - 5.6, 6.6)], 1.2, 0.5, M('horn', '#b8bdc8', tip='#e6ebf3', plain=True))
+        chain_boxes(hb, [(x0 + sx * 0.6, y0 - 2.8, 1.8), (x0 + sx * 1.6, y0 - 3.4, 2.4)], 0.6, 0.4, M('horn', '#b8bdc8', plain=True))
     # navy-and-gold tassels hung from the horns' roots
     for sx in (-1, 1):
-        hx = sx * (h.hs / 2 + 0.3)
+        hx = sx * 3.2
         tb = r.bone('horn_tassel' + ('_r' if sx < 0 else '_l'), h.head, (hx, h.head_top + 1.0, 0.6), anim='hair', amp=0.06, speed=0.08, phase=sx)
         SC.crbox(tb, (hx, h.head_top + 1.0, 0.6), (0.9, 0.9, 0.9), M('metal', gold), radius=0.1, name='knot')
         SC.crbox(tb, (hx, h.head_top + 3.2, 0.6), (0.5, 3.4, 0.5), M('cloth', navy, plain=True), radius=0.05, name='tassel_cord')

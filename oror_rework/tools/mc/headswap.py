@@ -86,6 +86,8 @@ def face8(spec, skin, hair, build):
                      (y0 + 2, o): white, (y0 + 2, i): C(mix(ic, '#ffffff', 0.25))}
         else:                                                   # round, sharp, slit
             cells = {(y0, o): white, (y0, i): dark, (y0 + 1, o): white, (y0 + 1, i): mid}
+            if spec.get('glint'):                               # (r94) a light of another colour low in the iris
+                cells[(y0 + 1, i)] = C(spec['glint'])
             if shape == 'sharp':
                 cells[(y0 - 1, 0 if side == 0 else 7)] = lash
         for (y, x), col in cells.items():
