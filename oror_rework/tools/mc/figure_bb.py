@@ -60,7 +60,7 @@ HS = 8.0
 # and a half heads tall, the head and its hair big over a short body; the figures were drawn four and a half to six
 # heads tall. The head stays 8; the body under it is shortened (the neck, chest, waist and hips a little, the legs most,
 # the arms with them) and the shoulders brought in a little. The renderer scales the whole to the entity's height.
-CHIBI = True
+CHIBI = False          # (r94) off: the user: the reference mobs are player-shaped; the big head was not asked for
 CHIBI_BUILDS = ('woman', 'youth', 'man', 'maiden', 'goddess', 'lord', 'youth2')
 
 
