@@ -28,6 +28,12 @@ def _regalia(r):
     metal = h.accent if lum(h.accent) > 0.35 else '#d8b054'
     cord = (getattr(h, 'bottom_mat', None) or {}).get('color', '#2a2440')
     h.regalia(metal, gem, cord)
+    names = ' '.join(b.name for b in r.bones)
+    if not any(k in names for k in ('pauldron', 'shoulder', 'mantle', 'wing')):
+        top = (getattr(h, 'top_mat', None) or {}).get('color', '#e8e8f0')
+        h.mantle(top, metal, gem)
+    if not any(k in names for k in ('halo', 'wheel', 'wing', 'aureole')):
+        h.aureole(metal, gem)
     return r
 
 

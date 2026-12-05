@@ -46,6 +46,13 @@ EYE_SHAPE = {'normal': 'round', 'big': 'big', 'calm': 'calm', 'sharp': 'sharp', 
              'closed': 'closed', 'lowered': 'calm', 'void': 'void'}
 
 
+# (r94, the user: "目とか全体のデザインを全部一から作り直して") the eyes as the user's reference mobs draw them, to choose from:
+# 'tlm' (Touhou Little Maid: two by two, all iris, a light glint), 'ender' (the Ender Dragon Girl: lit eyes, a dark wing at
+# the outer corner), 'tall' (three tall: dark top, glint, light below)
+EYE_STYLE = None
+DRAGON_GODS = {'hakyoku', 'huang_linghua', 'ouroboros'}
+
+
 def face8(spec, skin, hair, build):
     """The 8 x 8 face (rgb, glow) as the references draw it."""
     man = build in ('man', 'large', 'player_m')
@@ -88,9 +95,19 @@ def face8(spec, skin, hair, build):
             cells = {(y0, o): white, (y0, i): dark, (y0 + 1, o): white, (y0 + 1, i): mid}
             if shape == 'sharp':
                 cells[(y0 - 1, 0 if side == 0 else 7)] = lash
+        if EYE_STYLE and not man and shape not in ('closed', 'void', 'calm'):
+            light = C(mix(ic, '#ffffff', 0.3))
+            glint = C(mix(ic, '#ffffff', 0.75))
+            if EYE_STYLE == 'tlm':
+                cells = {(y0, o): glint, (y0, i): dark, (y0 + 1, o): light, (y0 + 1, i): mid}
+            elif EYE_STYLE == 'ender':
+                cells = {(y0, o): C(mix(ic, '#ffffff', 0.15)), (y0, i): mid, (y0 + 1, o): light, (y0 + 1, i): C(mix(ic, '#ffffff', 0.15)),
+                         (y0, 0 if side == 0 else 7): lash}
+            elif EYE_STYLE == 'tall':
+                cells = {(y0, o): dark, (y0, i): dark, (y0 + 1, o): glint, (y0 + 1, i): mid, (y0 + 2, o): light, (y0 + 2, i): light}
         for (y, x), col in cells.items():
             f[y, x] = col
-            if spec.get('glow_eyes') and x == i and not np.allclose(col, lash):
+            if (spec.get('glow_eyes') or EYE_STYLE == 'ender') and x in (o, i) and not np.allclose(col, lash) and not np.allclose(col, white):
                 g[y, x, :3], g[y, x, 3] = col, 255
         # (r94, the user: "ほっぺはいらない") no pink cheek
     if man:
@@ -262,6 +279,14 @@ def prepare(r):
         return False
     mat = hs[0].mat
     spec, skin, hair, build, bangs = mat.get('face', {}), mat['color'], mat.get('hair', '#3a2a24'), mat.get('build', 'woman'), mat.get('bangs', 'bangs')
+    # (r94, the user: "目のデザインは今の炬珀で統一 ドラゴン系は別") every god's eyes as Kokuhaku's: two by two, white outer
+    # column and the iris, lit; the dragon gods' as the Ender Dragon Girl's
+    global EYE_STYLE
+    spec = dict(spec)
+    if not spec.get('veil') and spec.get('style') != 'void':
+        spec['style'] = 'normal'
+        spec['glow_eyes'] = True
+    EYE_STYLE = 'ender' if r.key in DRAGON_GODS else None
     V = np.concatenate([np.asarray(s.V) for s in hs])
     lo, hi = V.min(0), V.max(0)
     size = hi - lo
@@ -294,16 +319,34 @@ def prepare(r):
     # to the hips or the ankles, locks down the front over the shoulders) the hair layer a pixel out, not half
     bb.cube(head, tuple(lo), tuple(size), P(hair_layer_fn(hair, bangs, long_hair, ears)), name='hair_layer', inflate=0.5,
             info={'ao': False})
+    # (r94, the user: "頭・髪の形" - the head read as a box) the hair given a shape of its own: tufts breaking the flat crown,
+    # strands of the bangs standing off the forehead, and the long hair in tapering strands with uneven ends, not a slab
+    hatted = any(('hat' in b.name or 'hood' in b.name) for b in r.bones)
+    if not hatted:
+        for k, (x, w, d, rz, rx) in enumerate(((-2.2, 2.4, 3.6, -0.18, 0.1), (0.6, 2.2, 3.0, 0.12, -0.08), (2.6, 1.8, 2.6, 0.26, 0.15))):
+            y0 = lo[1] - 0.9 + 0.15 * k
+            zc = lo[2] + 1.6 + 1.6 * k
+            bb.cube(head, (x - w / 2, y0, zc - d / 2), (w, 1.1, d), P(back_hair_fn(hair, 1.1)), rot=(rx, 0, rz), pivot=(x, y0 + 1.1, zc),
+                    name='hair_tuft', info={'ao': False})
+    fz = lo[2] - 0.75
+    for x, ln, w in ((-0.35, 4.6, 1.3), (-2.4, 3.3, 1.2), (2.2, 3.5, 1.3)):
+        bb.cube(head, (x - w / 2, lo[1] + 0.6, fz), (w, ln, 0.55), P(back_hair_fn(hair, ln)), rot=(-0.12, 0, 0),
+                pivot=(x, lo[1] + 0.6, fz), name='hair_bang', info={'ao': False})
     if long_hair:
         L = size[1] * 1.6
         if back_end is not None:
             L = max(L, back_end - (hi[1] - 1.0) + 1.0)
-        # the mass behind: wider than the head, two pixels thick, its lower part a little wider still
-        # (r94, the user: "バランス") within the shoulders and narrowing as it falls
-        bb.cube(head, (lo[0] - 0.5, hi[1] - 2.0, hi[2] + 0.4), (size[0] + 1.0, L * 0.55, 1.6), P(back_hair_fn(hair, L * 0.55)),
-                name='hair_sheet', info={'ao': False})
-        bb.cube(head, (lo[0] + 0.5, hi[1] - 2.0 + L * 0.5, hi[2] + 0.5), (size[0] - 1.0, L * 0.5, 1.2), P(back_hair_fn(hair, L * 0.5)),
-                name='hair_sheet', info={'ao': False})
+        n = 5
+        W = size[0] + 1.2
+        w = W / n + 0.35
+        for k in range(n):
+            c = (k + 0.5) / n - 0.5                           # -0.4 .. 0.4 across the back
+            x = c * W
+            ln = L * (1.0 - 0.18 * abs(c) * 2.5 + (0.06 if k % 2 else 0.0))
+            th = 1.6 - 0.25 * abs(c) * 2.5
+            y0 = hi[1] - 3.0
+            bb.cube(head, (x - w / 2, y0, hi[2] + 0.35 + 0.15 * (k % 2)), (w, ln, th), P(back_hair_fn(hair, ln)),
+                    rot=(0.06, 0, c * 0.22), pivot=(x, y0, hi[2] + 0.4), name='hair_sheet', info={'ao': False})
     if side_locks:
         for sx in (-1, 1):
             x0 = lo[0] - 1.6 if sx < 0 else hi[0] + 0.1
