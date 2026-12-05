@@ -48,7 +48,7 @@ EYE_SHAPE = {'normal': 'round', 'big': 'big', 'calm': 'calm', 'sharp': 'sharp', 
 
 def face8(spec, skin, hair, build):
     """The 8 x 8 face (rgb, glow) as the references draw it."""
-    man = build in ('man', 'large')
+    man = build in ('man', 'large', 'player_m')
     f = np.tile(C(skin), (8, 8, 1))
     g = np.zeros((8, 8, 4), np.float32)
     if spec.get('veil'):
@@ -85,20 +85,17 @@ def face8(spec, skin, hair, build):
             cells = {(y0, o): white, (y0, i): dark, (y0 + 1, o): white, (y0 + 1, i): mid,
                      (y0 + 2, o): white, (y0 + 2, i): C(mix(ic, '#ffffff', 0.25))}
         else:                                                   # round, sharp, slit
-            # (r94, the user chose sample E: the eyes as the reference mobs draw them) two wide and two tall, all eye: the
-            # top row dark, the lower row the iris with a light in its inner cell (the character's glint, or a paler iris)
-            top = C(mix(shade(ic, 0.55), '#0a0814', 0.3))
-            glint = C(spec['glint']) if spec.get('glint') else C(mix(ic, '#ffffff', 0.35))
-            cells = {(y0, o): top, (y0, i): top, (y0 + 1, o): mid, (y0 + 1, i): glint}
-            if shape == 'sharp':
-                cells[(y0 - 1, 0 if side == 0 else 7)] = lash
+            cells = {(y0, o): white, (y0, i): dark, (y0 + 1, o): white, (y0 + 1, i): mid}
             if shape == 'sharp':
                 cells[(y0 - 1, 0 if side == 0 else 7)] = lash
         for (y, x), col in cells.items():
             f[y, x] = col
             if spec.get('glow_eyes') and x == i and not np.allclose(col, lash):
                 g[y, x, :3], g[y, x, 3] = col, 255
-        # (r94) no pink cheek: sample E, as the reference mobs
+        if not man and shape not in ('void',):
+            yb = y0 + (3 if shape == 'big' else 2)
+            if yb < 8:
+                f[yb, o] = C(mix(skin, '#ff8aa0', 0.3))         # the pale pink cheek
     if man:
         bc = C(mix(shade(hair, 0.55), '#1a1010', 0.3))
         f[3, 1:3] = f[3, 5:7] = bc                               # men's brows, right over the eyes

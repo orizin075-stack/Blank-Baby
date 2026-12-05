@@ -20,6 +20,14 @@ import figure as FG
 # y coordinates (y down, feet at 24): head top / chin, neck (w, h, d), torso top, chest / waist / pelvis (w, h, d),
 # arm (w, d), upper / fore / hand lengths, shoulder joint x, thigh / shin (w, d), leg x, foot (w, h, d), bust depth
 TEMPLATES = {
+    # (r94, the user: "体が変だしバランスおかしい") the reference mobs' body, the Minecraft player's: head 8, a square torso
+    # 8 x 12 x 4, straight arms 3 (slim) or 4 wide and 12 long, legs 4 x 12; no waist, 32 px tall
+    'player_f': dict(top=-8.0, neck=(3.0, 0.3, 3.0), chest=(8.0, 5.7, 4.0), waist=(8.0, 2.0, 4.0), pelvis=(8.0, 4.0, 4.0),
+                     arm=(3.0, 4.0), upper=5.5, fore=5.5, hand=1.0, sx=5.5, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
+                     foot=(4.0, 1.0, 4.0), bust=0.5),
+    'player_m': dict(top=-8.0, neck=(3.0, 0.3, 3.0), chest=(8.0, 5.7, 4.0), waist=(8.0, 2.0, 4.0), pelvis=(8.0, 4.0, 4.0),
+                     arm=(4.0, 4.0), upper=5.5, fore=5.5, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
+                     foot=(4.0, 1.0, 4.0), bust=0.0),
     'woman': dict(top=-12.0, neck=(2.5, 1.0, 2.5), chest=(7.0, 5.5, 3.5), waist=(5.5, 2.0, 3.0), pelvis=(6.5, 3.5, 3.5),
                   arm=(2.5, 2.5), upper=5.5, fore=5.5, hand=2.0, sx=4.75, thigh=(3.25, 3.25), shin=(3.0, 3.0), lx=1.65,
                   foot=(3.0, 1.0, 4.0), bust=0.75),
@@ -189,7 +197,7 @@ class Humanoid(FG.Humanoid):
         bottom_mat = bottom_mat or top_mat
         legs_mat = legs_mat or self.skin
         if neck == 'auto':
-            neck = 'v' if self.build == 'woman' else ('round' if self.build == 'child' else None)
+            neck = 'v' if self.build in ('woman', 'player_f') else ('round' if self.build == 'child' else None)
         self.top_mat, self.bottom_mat = top_mat, bottom_mat
         cw, ch, cd = T['chest']
         ww, wh, wd = T['waist']
@@ -383,16 +391,16 @@ class Humanoid(FG.Humanoid):
 
     def hair(self, color, style='long', length=12.0, tip=None, bangs=None, side_locks=True, twin=False, ponytail=False,
              ahoge=False, volume=0.5, shine=True, ears_open=False, side_len=None, fringe=False):
-        man = self.build in ('man', 'large')
+        man = self.build in ('man', 'large', 'player_m')
         if bangs is None:
-            bangs = 'bangs' if self.build in ('woman', 'child', 'youth') else 'short'
+            bangs = 'bangs' if self.build in ('woman', 'child', 'youth', 'player_f') else 'short'
         if bangs is False:
             bangs = 'open'
         self.bangs = bangs
         self._set_hair_color(color)
         top = self.head_top
         H = HS / 2 + 0.5
-        long_sides = style in ('long', 'very_long', 'wavy', 'bob') or self.build == 'woman'
+        long_sides = style in ('long', 'very_long', 'wavy', 'bob') or self.build in ('woman', 'player_f')
         back_long = style != 'short' or not man
         shell = M('hair_shell', color, bangs=bangs, long=long_sides, back=back_long, ears_open=ears_open, shine=shine, man=man)
         bb.obox(self.head, (0, top + HS / 2, 0), (HS, HS, HS), np.eye(3), shell, name='hair', inflate=0.5, info={'ao': False},

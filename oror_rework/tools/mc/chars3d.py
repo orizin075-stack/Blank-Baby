@@ -44,16 +44,16 @@ def kokuhaku():
     # haori with navy edges and a hem of gold-studded navy, an obi with a gold clasp and hanging cords, navy boots
     # strapped in gold; dark slate horns hung with navy-and-gold tassels; a long, thick white tail)
     r = Rig('kokuhaku')
-    h = Humanoid(r, 'woman', skin='#f7ebe6', accent='#80d8ff')
+    h = Humanoid(r, 'player_f', skin='#f7ebe6', accent='#80d8ff')
     navy, navy2, gold, white = '#232c52', '#161c38', '#d9b45a', '#f4f5fa'
     # (r94, the user: "バランス") the reference mobs' balance: the clothes close to the body, the haori to the knee, the
     # hakama to mid-shin, white leg wraps and navy boots showing, modest sleeves
     h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
            legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', pattern='stripes'), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
            arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=4)
-    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=11, flare=0.0, tiers=1, name='hakama')
-    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=10.5, flare=2.4, split=True)
-    h.kimono_sleeves(M('cloth', white, accent=navy, trim=2, motif=gold), drop=2.5)
+    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=9, flare=0.0, tiers=1, name='hakama')
+    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=7.5, flare=2.0, split=True)
+    h.kimono_sleeves(M('cloth', white, accent=navy, trim=2, motif=gold), drop=1.0)
     h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
     # the obi's gold clasp and two navy cords with gold beads hanging from it
     ob = r.bone('obi_clasp', h.hips, (0, h.pelvis_top - 0.4, 0))
@@ -73,7 +73,7 @@ def kokuhaku():
         SC.crbox(sb, (x, 23.4, -1.4), (h.T['shin'][0] + 0.5, 1.2, 1.6), M('cloth', '#f2f2f6', stiff=True), radius=0.1, name='toe')
     # (r94, the user: "目も角も指示したのと違う") the eyes as the reference mobs draw them, two by two and quiet: deep navy
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
-    h.head_cube({'iris': '#1f3170', 'glint': '#e2bc58'})
+    h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
     h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
     # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
     # crown, then swept back, pale grey over a dark root
