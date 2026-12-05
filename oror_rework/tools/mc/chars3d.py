@@ -50,9 +50,9 @@ def kokuhaku():
     # hakama to mid-shin, white leg wraps and navy boots showing, modest sleeves
     h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
            legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', stiff=True), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
-           arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=4)
-    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=9, flare=0.0, tiers=1, name='hakama')
-    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=7.5, flare=2.0, split=True)
+           arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=3)
+    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=14, flare=-0.4, tiers=1, name='hakama')
+    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=10.0, flare=1.8, split=True)
     h.cuffs(M('cloth', white, accent=navy, trim=2, motif=gold), at=9)
     h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
     # the obi's gold clasp and two navy cords with gold beads hanging from it
@@ -75,6 +75,7 @@ def kokuhaku():
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
     h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
+    r.no_side_locks = True                    # (the user: "顔の横の髪はいらない") no locks beside the face
     # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
     # crown, then swept back, pale grey over a dark root
     from creatures_ia import chain_boxes

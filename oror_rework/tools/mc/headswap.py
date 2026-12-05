@@ -250,7 +250,7 @@ def prepare(r):
         if s.name == 'back_hair' and len(s.V):
             y = float(np.asarray(s.V)[:, 1].max())
             back_end = y if back_end is None else max(back_end, y)
-    side_locks = any(b.name.startswith(('hair_side', 'lock')) for b in r.bones)
+    side_locks = any(b.name.startswith(('hair_side', 'lock')) for b in r.bones) and not getattr(r, 'no_side_locks', False)
     ears = any('ear' in s.name for s in r.sculpt.surfs if s.bone is head)
     # the old hair out
     gone = set()
