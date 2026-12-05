@@ -26,6 +26,12 @@ public final class CharacterModel extends RigModel<SupremeEntity> {
 
     @Override
     public void setupAnim(SupremeEntity e, float swing, float amount, float age, float yaw, float pitch) {
+        this.base(e, swing, amount, age, yaw, pitch);
+        // (r94) the gods on the player's body: Nightfall's own animations over all of it (GodMotion)
+        GodMotion.apply(this, e, amount, age);
+    }
+
+    private void base(SupremeEntity e, float swing, float amount, float age, float yaw, float pitch) {
         float partial = age - (float) ((int) age);
         // (052) a guard's moment (a parry, a block, the guard broken, parried): its pose for its half second, over
         // whatever else the character was doing (a technique under way goes on afterwards)

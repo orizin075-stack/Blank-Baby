@@ -307,7 +307,7 @@ public final class EfMotion {
     }
 
     /** A turn of Epic Fight's space as a turn of the model's, three quarters of it. */
-    private static Quaternionf modelTurn(Quaternionf ef) {
+    static Quaternionf modelTurn(Quaternionf ef) {
         Matrix3f r = new Matrix3f().rotation(ef);
         Matrix3f rm = new Matrix3f(A).mul(r).mul(new Matrix3f(A).transpose());
         return new Quaternionf().slerp(new Quaternionf().setFromNormalized(rm), AMP);
@@ -327,11 +327,11 @@ public final class EfMotion {
         return new Vector3f((float) Math.atan2(m.m12(), m.m22()), (float) Math.asin(s), (float) Math.atan2(m.m01(), m.m00()));
     }
 
-    private static Quaternionf turnOf(ModelPart part) {
+    static Quaternionf turnOf(ModelPart part) {
         return new Quaternionf().rotationZYX(part.zRot, part.yRot, part.xRot);
     }
 
-    private static void setTurn(ModelPart part, Quaternionf q) {
+    static void setTurn(ModelPart part, Quaternionf q) {
         Vector3f eul = zyx(q);
         part.xRot = eul.x;
         part.yRot = eul.y;
