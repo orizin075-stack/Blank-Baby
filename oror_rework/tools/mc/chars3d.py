@@ -76,6 +76,7 @@ def kokuhaku():
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
     h.hair('#eceef5', style='very_long', length=20, tip='#d6dcea')
+    r.height = 35.5                            # (r94) the hitbox to the top of the hair; the horns stand above it
     r.head_scale = 0.85                       # (the user: "顔が大きすぎ") the head smaller about the neck
     r.no_side_locks = True                    # (the user: "顔の横の髪はいらない") no locks beside the face
     # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
