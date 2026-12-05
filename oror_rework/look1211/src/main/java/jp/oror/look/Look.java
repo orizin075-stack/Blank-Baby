@@ -352,6 +352,19 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.startsWith("god_") && t >= 240) {
+            // (r94, the user: "刀持ってきちんと動く？") one god: still from the front and side, then its techniques, each
+            // readied, at its blow and after, with what it holds
+            if (t == 240) {
+                String key = ONLY.substring(4);
+                int end = portraitOne(mc, 260, key);
+                end = wazaScenes(mc, end, wazaOf(key), "w");
+                int fin = end;
+                PLAN.put(fin, () -> finish(mc, "complete (" + ONLY + ")"));
+                note(ONLY + ": planned to tick " + fin);
+            }
+            return;
+        }
         if (ONLY.equals("mobs2") && t >= 240) {
             // (r94) the creatures chosen from the catalog as references for the gods, close up: front, side and back
             if (t == 240) {
@@ -957,6 +970,57 @@ public final class Look {
         }
         note("outfits planned to tick " + at);
         return at + 10;
+    }
+
+    /** (r94) The techniques of one character, up to eight, the strongest last. */
+    private static String[] wazaOf(String key) {
+        List<String> out = new ArrayList<>();
+        try {
+            java.util.Map<?, ?> book = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.waza.Waza").getField("BY_ID").get(null);
+            for (java.util.Map.Entry<?, ?> e : book.entrySet()) {
+                Object w = e.getValue();
+                if (key.equals(w.getClass().getMethod("character").invoke(w))) {
+                    out.add(String.valueOf(e.getKey()));
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            note("wazaOf: " + ex);
+        }
+        Collections.sort(out);
+        if (out.size() > 8) {
+            out = new ArrayList<>(out.subList(out.size() - 8, out.size()));
+        }
+        note("wazaOf " + key + ": " + out);
+        return out.toArray(new String[0]);
+    }
+
+    /** (r94) One god still: front, right front, behind, face; then left to walk a little toward the camera. */
+    private static int portraitOne(Minecraft mc, int from, String character) {
+        int t0 = from;
+        PLAN.put(t0, () -> {
+            wazaStage(mc, character);
+            IntegratedServer server = mc.getSingleplayerServer();
+            server.execute(() -> {
+                if (wazaDummy != null) {
+                    wazaDummy.discard();
+                }
+                if (wazaCaster != null) {
+                    wazaCaster.setNoAi(true);
+                    wazaCaster.setYRot(180F);
+                    wazaCaster.setYHeadRot(180F);
+                    wazaCaster.setYBodyRot(180F);
+                }
+            });
+        });
+        PLAN.put(t0 + 30, () -> portraitView(mc, 0));
+        PLAN.put(t0 + 45, () -> shot(mc, "p_" + character + "_front"));
+        PLAN.put(t0 + 50, () -> portraitView(mc, 1));
+        PLAN.put(t0 + 65, () -> shot(mc, "p_" + character + "_side"));
+        PLAN.put(t0 + 70, () -> portraitView(mc, 2));
+        PLAN.put(t0 + 85, () -> shot(mc, "p_" + character + "_back"));
+        PLAN.put(t0 + 90, () -> portraitView(mc, 3));
+        PLAN.put(t0 + 105, () -> shot(mc, "p_" + character + "_face"));
+        return t0 + 115;
     }
 
     /** (r94) Every god still on the stage, seen from the front, the right front and behind. */
