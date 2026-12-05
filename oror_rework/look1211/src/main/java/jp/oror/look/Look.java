@@ -352,6 +352,16 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("mobs") && t >= 240) {
+            // (r94, the user: "装備以外もモブのデザインや作りこみも参考に") every modded creature in the pack, alone, from the
+            // front-left and from behind
+            if (t == 240) {
+                int end = mobCatalog(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (mobs only)"));
+                note("mobs only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("outfits") && t >= 240) {
             // (r94, the user: "装備とか残ったやつがナイトフォールクラフトにいっぱいあるんだから そういうの参考に", "凝ってるから")
             // every modded armour set in the pack, worn by armour stands five at a time, from the front and behind
@@ -731,6 +741,76 @@ public final class Look {
         }
         note("gods waza: " + best.size() + " " + java.util.Arrays.toString(out));
         return out;
+    }
+
+    /** (r94) Every modded creature type in the pack (not OROR's, not vanilla, not projectiles or other misc things). */
+    private static List<String> catalogMobs() {
+        List<String> out = new ArrayList<>();
+        for (net.minecraft.world.entity.EntityType<?> type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+            net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+            String ns = id.getNamespace();
+            if (ns.equals("minecraft") || ns.startsWith("oror") || type.getCategory() == net.minecraft.world.entity.MobCategory.MISC
+                || !type.canSummon()) {
+                continue;
+            }
+            out.add(id.toString());
+        }
+        Collections.sort(out);
+        note("mob catalog: " + out.size() + " " + out);
+        return out;
+    }
+
+    private static final double[] MOB_FRAME = {4.0, 0.0};
+
+    /** (r94) Each creature alone on the stage, still, its camera set back by its size, front-left then behind. */
+    private static int mobCatalog(Minecraft mc, int from) {
+        int at = from;
+        int k = 0;
+        for (String id : catalogMobs()) {
+            int kk = k++;
+            int t0 = at;
+            String safe = id.replace(':', '_');
+            PLAN.put(t0, () -> {
+                IntegratedServer server = mc.getSingleplayerServer();
+                mc.options.hideGui = true;
+                server.execute(() -> {
+                    command(server, "time set noon");
+                    command(server, "weather clear 1000000");
+                    clearStageNow(server.overworld());
+                    try {
+                        command(server, String.format(java.util.Locale.ROOT, "summon %s %.1f %d %.1f {NoAI:1b,Silent:1b,Invulnerable:1b,"
+                            + "PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"oror_look\",\"oror_look_mob\"]}", id, sx, (int) sy + 1, sz + 10));
+                    } catch (RuntimeException ex) {
+                        note("mob catalog: " + id + " failed " + ex);
+                    }
+                });
+            });
+            PLAN.put(t0 + 12, () -> {
+                IntegratedServer server = mc.getSingleplayerServer();
+                server.execute(() -> {
+                    double size = 2.0;
+                    for (Entity e : server.overworld().getEntities((Entity) null, new AABB(sx - 20, sy - 4, sz - 10, sx + 20, sy + 30, sz + 30),
+                        x -> x.getTags().contains("oror_look_mob"))) {
+                        size = Math.max(e.getBbHeight(), e.getBbWidth() * 1.2);
+                        e.setYRot(180F);
+                        e.setYHeadRot(180F);
+                        if (e instanceof LivingEntity le) {
+                            le.setYBodyRot(180F);
+                        }
+                    }
+                    MOB_FRAME[0] = 1.6 + size * 1.25;
+                    MOB_FRAME[1] = Math.max(-0.6, size * 0.45 - 1.2);
+                    note(String.format(java.util.Locale.ROOT, "mob catalog %03d %s size %.1f", kk, id, size));
+                });
+            });
+            PLAN.put(t0 + 16, () -> view(mc, -MOB_FRAME[0] * 0.45, MOB_FRAME[1], 10 - MOB_FRAME[0] * 0.9, -25F, 8F));
+            PLAN.put(t0 + 40, () -> view(mc, 0, MOB_FRAME[1], 10 + MOB_FRAME[0], 180F, 8F));
+            PLAN.put(t0 + 32, () -> shot(mc, String.format(java.util.Locale.ROOT, "m_%03d_%s_a", kk, safe)));
+            PLAN.put(t0 + 55, () -> shot(mc, String.format(java.util.Locale.ROOT, "m_%03d_%s_b", kk, safe)));
+            at = t0 + 62;
+        }
+        note("mob catalog planned to tick " + at);
+        return at + 10;
     }
 
     /** (r94) The pack's modded armour, grouped into sets: per set, its pieces by slot (head, chest, legs, feet). */
