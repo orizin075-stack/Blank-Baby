@@ -51,8 +51,8 @@ def kokuhaku():
     h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
            legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', stiff=True), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
            arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=3)
-    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=14, flare=-0.4, tiers=1, name='hakama')
-    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=10.0, flare=1.8, split=True)
+    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=12, flare=-0.4, tiers=1, name='hakama')
+    h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=9.0, flare=1.8, split=True)
     h.cuffs(M('cloth', white, accent=navy, trim=2, motif=gold), at=9)
     h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
     # the obi's gold clasp and two navy cords with gold beads hanging from it

@@ -23,8 +23,8 @@ TEMPLATES = {
     # (r94, the user: "体が変だしバランスおかしい") the reference mobs' body, the Minecraft player's: head 8, a square torso
     # 8 wide and 4 deep, straight arms 3 (slim) or 4 wide, legs 4 wide; no waist; (the user: "頭を小さく") the torso and
     # legs a little longer than the player's, the head with its hair a quarter of the height (35 px)
-    'player_f': dict(top=-12.0, neck=(3.0, 0.5, 3.0), chest=(7.5, 6.5, 3.75), waist=(7.0, 2.5, 3.5), pelvis=(7.5, 4.0, 3.75),
-                     arm=(3.0, 3.5), upper=6.5, fore=6.0, hand=1.0, sx=5.25, thigh=(3.75, 3.75), shin=(3.5, 3.5), lx=1.85,
+    'player_f': dict(top=-14.0, neck=(3.0, 0.5, 3.0), chest=(7.5, 6.6, 3.75), waist=(7.0, 2.5, 3.5), pelvis=(7.5, 4.0, 3.75),
+                     arm=(3.0, 3.5), upper=6.8, fore=6.2, hand=1.0, sx=5.25, thigh=(3.75, 3.75), shin=(3.5, 3.5), lx=1.85,
                      foot=(3.5, 1.0, 4.0), bust=0.5),
     'player_m': dict(top=-11.0, neck=(3.0, 0.5, 3.0), chest=(8.0, 6.5, 4.0), waist=(8.0, 2.5, 4.0), pelvis=(8.0, 4.0, 4.0),
                      arm=(4.0, 4.0), upper=6.5, fore=6.0, hand=1.0, sx=6.0, thigh=(4.0, 4.0), shin=(4.0, 4.0), lx=2.0,
