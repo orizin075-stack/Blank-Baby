@@ -119,6 +119,8 @@ def m_cloth(mat, f, s, ctx):
         # creases deepen toward the hem, where the cloth opens
         depth = 0.5 + 0.5 * (f.v / max(1, f.H - 1)) if f.side else 0.6
         k = k * (1 + (fold - 1) * depth)
+    if BP.FINE and not mat.get('plain'):
+        k = BP.fine_k(k, f, mat, info)                               # (r94) the pack's equipment's texel detail
     rgb = ramp(base, q(k))
     pat = mat.get('pattern')
     pm = BP.pattern_mask(pat, f, mat) if pat else np.zeros((f.H, f.W), bool)
@@ -148,7 +150,10 @@ def m_cloth(mat, f, s, ctx):
         rgb[:, cx + 1] = ramp(base, 1.06) if cx + 1 < f.W else rgb[:, cx + 1 if cx + 1 < f.W else cx]
         btn = (f.v % 4 == 2)
         rgb[btn[:, cx], cx] = ramp(acc, 1.25)
-    return rgb, None, glow
+    alpha = None
+    if BP.FINE and not mat.get('plain'):
+        rgb, alpha = BP.fine_after(rgb, k, f, mat, info, acc)
+    return rgb, alpha, glow
 
 
 def m_skin(mat, f, s, ctx):

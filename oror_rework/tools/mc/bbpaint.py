@@ -199,6 +199,8 @@ def m_cloth(mat, f, s, ctx):
     # slow vertical gradient over tall faces (cloth hangs into shadow)
     if f.side and f.H >= 10 and not info.get('flat'):
         k = k * (1.03 - 0.08 * f.v / max(1, f.H - 1))
+    if FINE and not mat.get('plain'):
+        k = fine_k(k, f, mat, info)
     rgb = ramp(base, quant(k))
     # pattern
     pat = mat.get('pattern')
@@ -225,7 +227,66 @@ def m_cloth(mat, f, s, ctx):
         rgb[:, cx] = ramp(base, 0.82)
         btn = (f.v % 4 == 2)
         rgb[btn[:, cx], cx] = ramp(acc, 1.1)
-    return rgb, None, glow
+    alpha = None
+    if FINE and not mat.get('plain'):
+        rgb, alpha = fine_after(rgb, k, f, mat, info, acc)
+    return rgb, alpha, glow
+
+
+# (r94, the user: the gods after the pack's equipment, "凝ってるから") the pack's armour (Fantasy Armor, Iron's Spells,
+# Epic Knights) is painted texel by texel: a three-tone grain, irregular folds with a dark crease and a lit ridge, a dark
+# outline round every plate, double trims with a small motif, ragged hems. FINE paints cloth (and metal) that way.
+FINE = True
+
+
+def fine_k(k, f, mat, info):
+    H, W = f.H, f.W
+    hm = hashmap(H, W, f.seed ^ 0x5eed)
+    k = k * np.where(hm < 0.16, 0.93, np.where(hm > 0.88, 1.05, 1.0))          # the grain: three tones
+    if f.side and H >= 6 and W >= 3 and (info.get('folds') or info.get('pleats') or H >= 9) and not mat.get('stiff'):
+        rng = np.random.default_rng(f.seed ^ 0xf01d)
+        col = np.ones(W, np.float32)
+        x = int(rng.integers(1, 3))
+        while x < W - 1:
+            col[x] = 0.84                                                       # a crease
+            if x + 1 < W:
+                col[x + 1] = 1.07                                               # its lit ridge
+            x += int(rng.integers(3, 6))
+        # the folds fade toward the top of the face (cloth gathers at its hem)
+        t = np.clip(f.v / max(1, H - 1) * 1.4, 0.25, 1.0)
+        k = k * (1.0 + (col[None, :] - 1.0) * t)
+    if f.side and H >= 4 and W >= 4 and not info.get('t_lo'):
+        ring = (f.u == 0) | (f.u == W - 1) | (f.v == 0) | (f.v == H - 1)
+        k = np.where(ring, k * 0.8, k)                                         # the plate's dark outline
+        inner = ((f.u == 1) | (f.v == 1)) & ~ring
+        k = np.where(inner, k * 1.06, k)                                       # and its lit inner edge
+    return k
+
+
+def fine_after(rgb, k, f, mat, info, acc):
+    H, W = f.H, f.W
+    alpha = None
+    tr = int(mat.get('trim', 0) or 0)
+    if tr and f.side and (info.get('hem', False) or info.get('trim_here')) and H >= tr + 3:
+        # a double trim: a dark rule outside, the accent band, a lit rule inside, a small motif along the band
+        rgb[f.vb == 0] = ramp(acc, 0.62)
+        rgb[f.vb == tr + 1] = ramp(acc, 0.7)
+        mot = mat.get('motif')
+        if mot is not None and tr >= 2:
+            m = (f.vb == max(1, tr // 2 + 1)) & (f.u % 4 == 1)
+            rgb[m] = C(mot)
+    if mat.get('edges') and f.face == 'front' and W >= 5 and f.side:
+        # the open robe's edges: a stripe of the accent down each side with a lit rule inside it
+        e = int(mat.get('edges'))
+        band = (f.u < e) | (f.u >= W - e)
+        rgb[band] = ramp(acc, quant(k[band]))
+        rgb[(f.u == e) | (f.u == W - e - 1)] = ramp(acc, 1.3)
+    rag = mat.get('ragged')
+    if rag and f.side and info.get('hem', False) and H >= 4:
+        rng = np.random.default_rng(f.seed ^ 0x7a9)
+        depth = rng.integers(0, int(rag) + 1, size=W)
+        alpha = np.where(f.vb < depth[None, :], 0.0, 1.0).astype(np.float32)
+    return rgb, alpha
 
 
 def m_skin(mat, f, s, ctx):

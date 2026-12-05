@@ -40,20 +40,53 @@ def cross_crown(r, h, gold, gem=None, radius=5.6, lift=2.2, n=10, tall=(2.6, 1.7
 def kokuhaku():
     # 剣神 炬珀 — 純白の長髪、龍神の角二本、長い尾、月光のような白銀の肌、深い蒼に金色の光の瞳、
     # 古びた剣を一振り（抜刀・迎撃）、蒼白い炎の残光。神龍の力は封じ、剣の道だけを究める寡黙な剣士。
-    # (r94, after sheet 01) white kimono with navy-and-gold trim and wide sleeves, a long white robe open over a navy
-    # hakama, dark slate horns sweeping back with pale tips, a long thick white tail
+    # (r94, sheet 01, made the way the pack's equipment is made: the Ronin set's layered waist plates and cuffs, a white
+    # haori with navy edges and a hem of gold-studded navy, an obi with a gold clasp and hanging cords, navy boots
+    # strapped in gold; dark slate horns hung with navy-and-gold tassels; a long, thick white tail)
     r = Rig('kokuhaku')
     h = Humanoid(r, 'woman', skin='#f7ebe6', accent='#80d8ff')
-    navy = '#232c52'
-    h.body(top_mat=M('cloth', '#f6f7fb', accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
-           legs_mat=M('cloth', navy), boots_mat=M('cloth', '#f2f2f6', accent=navy, trim=2), arms_mat=M('cloth', '#f6f7fb', accent=navy, trim=2), neck='v')
-    h.skirt(M('cloth', navy, accent='#d9b45a', trim=1), length=12, flare=0.0, tiers=1, name='hakama')
-    h.robe(M('cloth', '#f6f7fb', accent=navy, trim=2, pattern='flame'), flare=3.6, split=True)
-    h.obi(M('cloth', navy, accent='#d9b45a', pattern='band'), knot=M('cloth', navy, accent='#d9b45a'))
-    h.kimono_sleeves(M('cloth', '#f6f7fb', accent=navy, trim=2), drop=6)
+    navy, navy2, gold, white = '#232c52', '#161c38', '#d9b45a', '#f4f5fa'
+    h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
+           legs_mat=M('cloth', '#e8eaf2', accent=navy, pattern='stripes'), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
+           arms_mat=M('cloth', white, accent=navy, trim=2), neck='v')
+    h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=12, flare=0.0, tiers=1, name='hakama')
+    h.robe(M('cloth', white, accent=navy, trim=3, motif=gold), flare=3.6, split=True)
+    h.kimono_sleeves(M('cloth', white, accent=navy, trim=3, motif=gold), drop=6)
+    h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
+    # the Ronin set's waist plates: three stepped navy plates over each hip, gold-edged
+    for sx in (-1, 1):
+        pb = r.bone('kusazuri_' + ('r' if sx < 0 else 'l'), h.hips, (sx * 3.0, h.pelvis_top + 1.0, 0), anim='skirt', k=0.6)
+        for k in range(3):
+            y = h.pelvis_top + 1.2 + k * 2.2
+            a, bz = h.ring_at(y, 0.6)
+            SC.crbox(pb, (sx * (a + 0.4 + k * 0.25), y + 1.4, -0.4 + k * 0.2), (1.0, 3.0, bz * 2 - 1.0 - k * 0.6),
+                     M('metal', navy2, accent=gold, trim=1, stiff=True), radius=0.1, name='kusazuri')
+    # the obi's gold clasp and two navy cords with gold beads hanging from it
+    ob = r.bone('obi_clasp', h.hips, (0, h.pelvis_top - 0.4, 0))
+    zf = -h.ring_at(h.pelvis_top - 0.4)[1] - 0.6
+    SC.crbox(ob, (0.0, h.pelvis_top - 0.5, zf), (2.2, 1.6, 0.5), M('metal', gold, stiff=True), radius=0.1, name='clasp')
+    SC.crbox(ob, (0.0, h.pelvis_top - 0.5, zf - 0.3), (0.8, 0.8, 0.3), M('gem', '#5fb8f0', glow=True), radius=0.05, name='clasp_gem')
+    for dx in (-0.7, 0.7):
+        cb = r.bone('cord' + ('_r' if dx < 0 else '_l'), ob, (dx, h.pelvis_top + 0.3, zf), anim='hair', amp=0.05, speed=0.08, phase=dx)
+        SC.crbox(cb, (dx, h.pelvis_top + 2.6, zf - 0.1), (0.4, 4.2, 0.4), M('cloth', navy, plain=True), radius=0.05, name='cord')
+        SC.crbox(cb, (dx, h.pelvis_top + 5.1, zf - 0.1), (0.8, 0.9, 0.8), M('metal', gold), radius=0.1, name='bead')
+        SC.crbox(cb, (dx, h.pelvis_top + 6.2, zf - 0.1), (0.7, 1.4, 0.7), M('cloth', navy, accent=gold, plain=True), radius=0.05, name='tassel')
+    # gold straps over the navy boots, white toes
+    for sx in (-1, 1):
+        sb = h.shin_r if sx < 0 else h.shin_l
+        x = sb.pivot[0]
+        SC.crbox(sb, (x, 21.0, 0), (h.T['shin'][0] + 0.7, 0.7, h.T['shin'][1] + 0.7), M('metal', gold, stiff=True), radius=0.05, name='strap')
+        SC.crbox(sb, (x, 23.4, -1.4), (h.T['shin'][0] + 0.5, 1.2, 1.6), M('cloth', '#f2f2f6', stiff=True), radius=0.1, name='toe')
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})
     h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
     h.horns(M('horn', '#5a6070', tip='#e6ecf4'), kind='dragon', length=9, spread=0.1, base=2.2)
+    # navy-and-gold tassels hung from the horns' roots
+    for sx in (-1, 1):
+        hx = sx * (h.hs / 2 + 0.3)
+        tb = r.bone('horn_tassel' + ('_r' if sx < 0 else '_l'), h.head, (hx, h.head_top + 1.0, 0.6), anim='hair', amp=0.06, speed=0.08, phase=sx)
+        SC.crbox(tb, (hx, h.head_top + 1.0, 0.6), (0.9, 0.9, 0.9), M('metal', gold), radius=0.1, name='knot')
+        SC.crbox(tb, (hx, h.head_top + 3.2, 0.6), (0.5, 3.4, 0.5), M('cloth', navy, plain=True), radius=0.05, name='tassel_cord')
+        SC.crbox(tb, (hx, h.head_top + 5.4, 0.6), (0.9, 1.6, 0.9), M('cloth', navy, accent=gold, plain=True), radius=0.05, name='tassel')
     tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef1f7', accent=navy), segments=8, length=3.6, width=4.2, taper=0.86, droop=-0.1,
          tip_mat=M('scale', '#cfd8e8'))
     # 古びた剣: worn straight-backed blade with a pale blue afterglow, drawn in the right hand
