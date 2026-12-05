@@ -49,11 +49,11 @@ def kokuhaku():
     # (r94, the user: "バランス") the reference mobs' balance: the clothes close to the body, the haori to the knee, the
     # hakama to mid-shin, white leg wraps and navy boots showing, modest sleeves
     h.body(top_mat=M('cloth', white, accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
-           legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', pattern='stripes'), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
+           legs_mat=M('cloth', '#eceef4', accent='#c8ccd8', stiff=True), boots_mat=M('cloth', navy, accent=gold, trim=2, stiff=True),
            arms_mat=M('cloth', white, accent=navy, trim=2), neck='v', boots_h=4)
     h.skirt(M('cloth', navy, accent=gold, trim=2, motif=gold), length=9, flare=0.0, tiers=1, name='hakama')
     h.robe(M('cloth', white, accent=navy, trim=2, motif=gold), length=7.5, flare=2.0, split=True)
-    h.kimono_sleeves(M('cloth', white, accent=navy, trim=2, motif=gold), drop=1.0)
+    h.cuffs(M('cloth', white, accent=navy, trim=2, motif=gold), at=9)
     h.obi(M('cloth', navy, accent=gold, pattern='band'), knot=M('cloth', navy, accent=gold))
     # the obi's gold clasp and two navy cords with gold beads hanging from it
     ob = r.bone('obi_clasp', h.hips, (0, h.pelvis_top - 0.4, 0))
@@ -79,27 +79,27 @@ def kokuhaku():
     # crown, then swept back, pale grey over a dark root
     from creatures_ia import chain_boxes
     for sx in (-1, 1):
-        hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 2.4, h.head_top, 0.4))
-        x0, y0 = sx * 2.4, h.head_top + 0.6
-        chain_boxes(hb, [(x0, y0, 0.0), (x0 + sx * 0.5, y0 - 1.6, 1.2)], 2.0, 1.8, M('horn', '#5a6070', plain=True))
-        chain_boxes(hb, [(x0 + sx * 0.5, y0 - 1.6, 1.2), (x0 + sx * 0.9, y0 - 3.0, 3.4), (x0 + sx * 1.2, y0 - 3.8, 5.8),
-                         (x0 + sx * 1.3, y0 - 4.8, 7.8)], 1.6, 0.7,
-                    M('horn', '#c4c8d2', tip='#eef1f6', plain=True))
+        # (r94) from above the ears, swept back past the head as on the sheet, not standing on the crown
+        hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 4.2, h.head_top + 2.0, 0.5))
+        x0, y0 = sx * 4.4, h.head_top + 2.2
+        chain_boxes(hb, [(x0, y0, -0.5), (x0 + sx * 0.8, y0 - 1.0, 0.8)], 1.8, 1.6, M('horn', '#5a6070', plain=True))
+        chain_boxes(hb, [(x0 + sx * 0.8, y0 - 1.0, 0.8), (x0 + sx * 1.3, y0 - 1.9, 3.2), (x0 + sx * 1.5, y0 - 2.4, 5.8),
+                         (x0 + sx * 1.4, y0 - 3.2, 8.0)], 1.5, 0.6, M('horn', '#c4c8d2', tip='#eef1f6', plain=True))
     # navy-and-gold tassels hung from the horns' roots
     for sx in (-1, 1):
-        hx = sx * 3.4
+        hx = sx * 5.0
         tb = r.bone('horn_tassel' + ('_r' if sx < 0 else '_l'), h.head, (hx, h.head_top + 1.0, 0.6), anim='hair', amp=0.06, speed=0.08, phase=sx)
         SC.crbox(tb, (hx, h.head_top + 1.0, 0.6), (0.9, 0.9, 0.9), M('metal', gold), radius=0.1, name='knot')
         SC.crbox(tb, (hx, h.head_top + 3.2, 0.6), (0.5, 3.4, 0.5), M('cloth', navy, plain=True), radius=0.05, name='tassel_cord')
         SC.crbox(tb, (hx, h.head_top + 5.4, 0.6), (0.9, 1.6, 0.9), M('cloth', navy, accent=gold, plain=True), radius=0.05, name='tassel')
-    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef1f7', accent=navy), segments=8, length=3.6, width=4.2, taper=0.86, droop=-0.1,
+    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef1f7', accent=navy), segments=7, length=3.4, width=6.0, taper=0.8, droop=-0.16,
          tip_mat=M('scale', '#cfd8e8'))
     # 古びた剣: worn straight-backed blade with a pale blue afterglow, drawn in the right hand
     b, at = P.hand(h, 'r', P.POINT_FORWARD)
     P.katana(b, at, M('metal', '#b8c0cc', edge_glow='#7fd6ff'), M('metal', '#8a7a52'), M('cloth', '#1c2440', accent='#c8d8ff', pattern='stripes'), length=20)
     # 無音の鞘 at the left hip
     saya = r.bone('saya', h.hips, (3.4, h.pelvis_y, -0.6), rot=(1.0, 0.1, -0.25))
-    SC.sweep(saya, [(3.4, h.pelvis_y - 0.6, -0.6), (3.4, h.pelvis_y + 11, -0.6)], [0.42, 0.36], 0.32, M('metal', '#1b2238', edge_glow='#5fb0e0'),
+    SC.sweep(saya, [(3.4, h.pelvis_y - 0.6, -0.6), (3.4, h.pelvis_y + 11, -0.6)], [0.42, 0.36], 0.32, M('metal', '#1b2238'),
              k=8, caps=('flat', 'round'), name='scabbard', info={'hem': False})
     SC.torus(saya, (3.4, h.pelvis_y - 0.3, -0.6), 0.45, 0.16, M('metal', '#d9c27a'), axis='y', k=6, n=12, name='koiguchi')
     return r

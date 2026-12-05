@@ -146,14 +146,28 @@ def head_glow(face_name, W, H, s):
     return np.zeros((H, W, 4), np.float32)
 
 
+def hair_shades(hair):
+    """(r94, the user: the white hair read as a block of snow) base, highlight, shadow and deep shadow; pale hair is
+    shaded toward a cool blue-grey, as the reference skins shade white hair, dark hair toward black."""
+    from colors import lum
+    if lum(hair) > 0.72:
+        lo, deep = mix(hair, '#6f7598', 0.3), mix(hair, '#5a6088', 0.5)
+    else:
+        lo, deep = shade(hair, 0.74), shade(hair, 0.55)
+    return C(hair), C(mix(hair, '#ffffff', 0.3)), C(lo), C(deep)
+
+
 def tones(hair, n, seed):
-    """Hair in three tones, scattered in short vertical runs as the skins paint it (deterministic)."""
-    base, hi, lo = C(hair), C(mix(hair, '#ffffff', 0.2)), C(shade(hair, 0.8))
+    """Hair in strands: each column its own tone in long vertical runs, a deep line between some (deterministic)."""
+    base, hi, lo, deep = hair_shades(hair)
     out = np.zeros((n, n, 3), np.float32)
     for x in range(n):
+        col = (x * 37 + seed * 11) % 7
+        tone = [base, base, lo, base, hi, lo, base][col]
         for y in range(n):
-            h = (x * 73 + (y // 2) * 151 + seed * 97) % 10
-            out[y, x] = hi if h < 2 else lo if h > 7 else base
+            out[y, x] = tone
+            if (x * 5 + seed) % 3 == 0 and y >= n // 2:
+                out[y, x] = lo if tone is not lo else deep
     return out
 
 
@@ -190,19 +204,21 @@ def hair_layer_fn(hair, bangs, long_hair, ears):
 
 
 def back_hair_fn(hair, length):
-    hi, lo, base = C(mix(hair, '#ffffff', 0.22)), C(shade(hair, 0.8)), C(hair)
+    base, hi, lo, deep = hair_shades(hair)
 
     def fn(face_name, W, H, s):
         c = np.zeros((H, W, 4), np.float32)
         c[..., :3], c[..., 3] = base, 255
-        if face_name in ('front', 'back'):
+        if face_name in ('front', 'back', 'left', 'right'):
             for x in range(W):
-                if (x // 2) % 3 == 1:
-                    c[:, x, :3] = lo
-                cut = (0, 2, 4, 2)[(x // 2) % 4] if H > 8 else 0
+                t = (x * 37 + W) % 6
+                c[:, x, :3] = [base, lo, base, hi, base, lo][t]
+                if t in (1, 5):
+                    c[H // 2:, x, :3] = deep                  # the strands darken toward their ends
+                cut = (0, 2, 4, 1, 3, 2)[x % 6] if H > 8 else 0
                 if cut:
-                    c[H - cut:, x, 3] = 0
-            c[2:4, :, :3] = hi
+                    c[H - cut:, x, 3] = 0                     # the ends ragged
+            c[1:2, :, :3] = hi
         return c
     return fn
 
