@@ -1,377 +1,72 @@
-417 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-517 screenshot popup_VersionCheckWarningScreen
-517 press gui.proceed
-518 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-619 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-679 press selectWorld.create
-680 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-780 screenshot popup_ConfirmScreen
-780 press gui.yes
-781 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-816 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-816 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-816 chat: [JEG] Commands
-816 chat: ------------------------------
-816 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-816 chat: ------------------------------
-816 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-816 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-816 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-816 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-816 chat: OrorTester has made the advancement [Suit Up]
-817 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-817 chat: OrorTester has made the advancement [Ice and Fire]
-817 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-888 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-897 chat: Battle dimension backup completed.
-988 screenshot popup_
-989 screen none in LOADING
-991 chat: Your game mode has been updated to Creative Mode
-1019 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1030 stage at -96 127 112
-1189 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air]
-1229 mob closeups planned to tick 6380
-1229 mobs2 only: planned to tick 6390
-1261 mob closeup 000 cataclysm:ignis h 3.5 w 2.3
-1279 screenshot c_000_cataclysm_ignis_front
-1297 screenshot c_000_cataclysm_ignis_side
-1315 screenshot c_000_cataclysm_ignis_back
-1334 mob closeup 001 cataclysm:maledictus h 3.0 w 1.5
-1351 screenshot c_001_cataclysm_maledictus_front
-1369 screenshot c_001_cataclysm_maledictus_side
-1387 screenshot c_001_cataclysm_maledictus_back
-1407 mob closeup 002 cataclysm:the_harbinger h 3.8 w 1.6
-1423 screenshot c_002_cataclysm_the_harbinger_front
-1441 screenshot c_002_cataclysm_the_harbinger_side
-1459 screenshot c_002_cataclysm_the_harbinger_back
-1475 mob closeup 003 cataclysm:netherite_monstrosity h 5.8 w 3.0
-1495 screenshot c_003_cataclysm_netherite_monstrosity_front
-1513 screenshot c_003_cataclysm_netherite_monstrosity_side
-1531 screenshot c_003_cataclysm_netherite_monstrosity_back
-1548 mob closeup 004 cataclysm:ender_guardian h 3.8 w 2.5
-1567 screenshot c_004_cataclysm_ender_guardian_front
-1585 screenshot c_004_cataclysm_ender_guardian_side
-1603 screenshot c_004_cataclysm_ender_guardian_back
-1619 mob closeup 005 cataclysm:ancient_remnant h 5.0 w 4.3
-1639 screenshot c_005_cataclysm_ancient_remnant_front
-1657 screenshot c_005_cataclysm_ancient_remnant_side
-1675 screenshot c_005_cataclysm_ancient_remnant_back
-1691 mob closeup 006 cataclysm:aptrgangr h 4.0 w 2.4
-1711 screenshot c_006_cataclysm_aptrgangr_front
-1729 screenshot c_006_cataclysm_aptrgangr_side
-1747 screenshot c_006_cataclysm_aptrgangr_back
-1764 mob closeup 007 cataclysm:scylla h 3.0 w 1.4
-1783 screenshot c_007_cataclysm_scylla_front
-1801 screenshot c_007_cataclysm_scylla_side
-1819 screenshot c_007_cataclysm_scylla_back
-1836 mob closeup 008 cataclysm:wadjet h 3.4 w 0.9
-1855 screenshot c_008_cataclysm_wadjet_front
-1873 screenshot c_008_cataclysm_wadjet_side
-1891 screenshot c_008_cataclysm_wadjet_back
-1907 mob closeup 009 cataclysm:cindaria h 2.3 w 0.6
-1927 screenshot c_009_cataclysm_cindaria_front
-1945 screenshot c_009_cataclysm_cindaria_side
-1963 screenshot c_009_cataclysm_cindaria_back
-1979 mob closeup 010 cataclysm:deepling_priest h 2.3 w 0.6
-1999 screenshot c_010_cataclysm_deepling_priest_front
-2017 screenshot c_010_cataclysm_deepling_priest_side
-2035 screenshot c_010_cataclysm_deepling_priest_back
-2051 mob closeup 011 cataclysm:deepling_warlock h 2.3 w 0.6
-2071 screenshot c_011_cataclysm_deepling_warlock_front
-2089 screenshot c_011_cataclysm_deepling_warlock_side
-2107 screenshot c_011_cataclysm_deepling_warlock_back
-2123 mob closeup 012 cataclysm:ignited_revenant h 2.8 w 1.6
-2143 screenshot c_012_cataclysm_ignited_revenant_front
-2161 screenshot c_012_cataclysm_ignited_revenant_side
-2179 screenshot c_012_cataclysm_ignited_revenant_back
-2195 mob closeup 013 cataclysm:royal_draugr h 2.0 w 1.0
-2215 screenshot c_013_cataclysm_royal_draugr_front
-2233 screenshot c_013_cataclysm_royal_draugr_side
-2251 screenshot c_013_cataclysm_royal_draugr_back
-2267 mob closeup 014 cataclysm:kobolediator h 4.4 w 2.4
-2287 screenshot c_014_cataclysm_kobolediator_front
-2305 screenshot c_014_cataclysm_kobolediator_side
-2323 screenshot c_014_cataclysm_kobolediator_back
-2340 mob closeup 015 cataclysm:coralssus h 2.8 w 2.8
-2359 screenshot c_015_cataclysm_coralssus_front
-2377 screenshot c_015_cataclysm_coralssus_side
-2395 screenshot c_015_cataclysm_coralssus_back
-2411 mob closeup 016 cataclysm:the_leviathan h 3.0 w 4.5
-2431 screenshot c_016_cataclysm_the_leviathan_front
-2449 screenshot c_016_cataclysm_the_leviathan_side
-2467 screenshot c_016_cataclysm_the_leviathan_back
-2483 mob closeup 017 cataclysm:the_prowler h 2.8 w 2.5
-2503 screenshot c_017_cataclysm_the_prowler_front
-2521 screenshot c_017_cataclysm_the_prowler_side
-2539 screenshot c_017_cataclysm_the_prowler_back
-2555 mob closeup 018 cataclysm:ender_golem h 3.5 w 2.5
-2575 screenshot c_018_cataclysm_ender_golem_front
-2593 screenshot c_018_cataclysm_ender_golem_side
-2611 screenshot c_018_cataclysm_ender_golem_back
-2627 mob closeup 019 legendary_monsters:annihilation_pursuer h 5.0 w 1.5
-2647 screenshot c_019_legendary_monsters_annihilation_pursuer_front
-2665 screenshot c_019_legendary_monsters_annihilation_pursuer_side
-2683 screenshot c_019_legendary_monsters_annihilation_pursuer_back
-2699 mob closeup 020 legendary_monsters:posessed_paladin h 3.0 w 1.0
-2719 screenshot c_020_legendary_monsters_posessed_paladin_front
-2737 screenshot c_020_legendary_monsters_posessed_paladin_side
-2755 screenshot c_020_legendary_monsters_posessed_paladin_back
-2771 mob closeup 021 legendary_monsters:resurrected_knight h 3.0 w 1.3
-2791 screenshot c_021_legendary_monsters_resurrected_knight_front
-2809 screenshot c_021_legendary_monsters_resurrected_knight_side
-2827 screenshot c_021_legendary_monsters_resurrected_knight_back
-2843 mob closeup 022 legendary_monsters:the_obliterator h 5.0 w 3.0
-2863 screenshot c_022_legendary_monsters_the_obliterator_front
-2881 screenshot c_022_legendary_monsters_the_obliterator_side
-2899 screenshot c_022_legendary_monsters_the_obliterator_back
-2915 mob closeup 023 legendary_monsters:frostbitten_golem h 2.5 w 1.5
-2935 screenshot c_023_legendary_monsters_frostbitten_golem_front
-2953 screenshot c_023_legendary_monsters_frostbitten_golem_side
-2971 screenshot c_023_legendary_monsters_frostbitten_golem_back
-2988 mob closeup 024 legendary_monsters:overgrown_colossus h 2.6 w 2.0
-3007 screenshot c_024_legendary_monsters_overgrown_colossus_front
-3025 screenshot c_024_legendary_monsters_overgrown_colossus_side
-3043 screenshot c_024_legendary_monsters_overgrown_colossus_back
-3059 mob closeup 025 legendary_monsters:cloud_golem h 2.5 w 1.5
-3079 screenshot c_025_legendary_monsters_cloud_golem_front
-3097 screenshot c_025_legendary_monsters_cloud_golem_side
-3115 screenshot c_025_legendary_monsters_cloud_golem_back
-3131 mob closeup 026 legendary_monsters:warped_fungussus h 2.5 w 1.0
-3151 screenshot c_026_legendary_monsters_warped_fungussus_front
-3169 screenshot c_026_legendary_monsters_warped_fungussus_side
-3187 screenshot c_026_legendary_monsters_warped_fungussus_back
-3203 mob closeup 027 legendary_monsters:withered_abomination h 2.5 w 3.0
-3223 screenshot c_027_legendary_monsters_withered_abomination_front
-3241 screenshot c_027_legendary_monsters_withered_abomination_side
-3259 screenshot c_027_legendary_monsters_withered_abomination_back
-3275 mob closeup 028 legendary_monsters:dune_sentinel h 4.0 w 1.3
-3295 screenshot c_028_legendary_monsters_dune_sentinel_front
-3313 screenshot c_028_legendary_monsters_dune_sentinel_side
-3331 screenshot c_028_legendary_monsters_dune_sentinel_back
-3347 mob closeup 029 legendary_monsters:endersent h 6.0 w 1.0
-3367 screenshot c_029_legendary_monsters_endersent_front
-3385 screenshot c_029_legendary_monsters_endersent_side
-3403 screenshot c_029_legendary_monsters_endersent_back
-3419 mob closeup 030 legendary_monsters:flameborn_warrior h 3.0 w 1.0
-3439 screenshot c_030_legendary_monsters_flameborn_warrior_front
-3457 screenshot c_030_legendary_monsters_flameborn_warrior_side
-3475 screenshot c_030_legendary_monsters_flameborn_warrior_back
-3492 mob closeup 031 legendary_monsters:fractured_apostle h 2.0 w 1.3
-3511 screenshot c_031_legendary_monsters_fractured_apostle_front
-3529 screenshot c_031_legendary_monsters_fractured_apostle_side
-3547 screenshot c_031_legendary_monsters_fractured_apostle_back
-3563 mob closeup 032 legendary_monsters:ancient_guardian h 2.3 w 1.5
-3583 screenshot c_032_legendary_monsters_ancient_guardian_front
-3601 screenshot c_032_legendary_monsters_ancient_guardian_side
-3619 screenshot c_032_legendary_monsters_ancient_guardian_back
-3635 mob closeup 033 legendary_monsters:knights_armor h 2.5 w 1.0
-3655 screenshot c_033_legendary_monsters_knights_armor_front
-3673 screenshot c_033_legendary_monsters_knights_armor_side
-3691 screenshot c_033_legendary_monsters_knights_armor_back
-3708 mob closeup 034 irons_spellbooks:dead_king h 3.5 w 0.9
-3727 screenshot c_034_irons_spellbooks_dead_king_front
-3745 screenshot c_034_irons_spellbooks_dead_king_side
-3763 screenshot c_034_irons_spellbooks_dead_king_back
-3779 mob closeup 035 irons_spellbooks:fire_boss h 3.7 w 1.5
-3799 screenshot c_035_irons_spellbooks_fire_boss_front
-3817 screenshot c_035_irons_spellbooks_fire_boss_side
-3835 screenshot c_035_irons_spellbooks_fire_boss_back
-3851 mob closeup 036 irons_spellbooks:archevoker h 2.0 w 0.6
-3871 screenshot c_036_irons_spellbooks_archevoker_front
-3889 screenshot c_036_irons_spellbooks_archevoker_side
-3907 screenshot c_036_irons_spellbooks_archevoker_back
-3923 mob closeup 037 irons_spellbooks:cryomancer h 1.8 w 0.6
-3943 screenshot c_037_irons_spellbooks_cryomancer_front
-3961 screenshot c_037_irons_spellbooks_cryomancer_side
-3979 screenshot c_037_irons_spellbooks_cryomancer_back
-3995 mob closeup 038 irons_spellbooks:priest h 2.0 w 0.6
-4015 screenshot c_038_irons_spellbooks_priest_front
-4033 screenshot c_038_irons_spellbooks_priest_side
-4051 screenshot c_038_irons_spellbooks_priest_back
-4067 mob closeup 039 irons_spellbooks:necromancer h 1.8 w 0.6
-4087 screenshot c_039_irons_spellbooks_necromancer_front
-4105 screenshot c_039_irons_spellbooks_necromancer_side
-4123 screenshot c_039_irons_spellbooks_necromancer_back
-4139 mob closeup 040 irons_spellbooks:ice_spider h 1.9 w 1.8
-4159 screenshot c_040_irons_spellbooks_ice_spider_front
-4177 screenshot c_040_irons_spellbooks_ice_spider_side
-4195 screenshot c_040_irons_spellbooks_ice_spider_back
-4211 mob closeup 041 irons_spellbooks:citadel_keeper h 2.3 w 0.9
-4231 screenshot c_041_irons_spellbooks_citadel_keeper_front
-4249 screenshot c_041_irons_spellbooks_citadel_keeper_side
-4267 screenshot c_041_irons_spellbooks_citadel_keeper_back
-4283 mob closeup 042 irons_spellbooks:cultist h 1.8 w 0.6
-4303 screenshot c_042_irons_spellbooks_cultist_front
-4321 screenshot c_042_irons_spellbooks_cultist_side
-4339 screenshot c_042_irons_spellbooks_cultist_back
-4355 mob closeup 043 irons_spellbooks:apothecarist h 1.8 w 0.6
-4375 screenshot c_043_irons_spellbooks_apothecarist_front
-4393 screenshot c_043_irons_spellbooks_apothecarist_side
-4411 screenshot c_043_irons_spellbooks_apothecarist_back
-4427 mob closeup 044 iceandfire:fire_dragon h 0.4 w 0.3
-4447 screenshot c_044_iceandfire_fire_dragon_front
-4465 screenshot c_044_iceandfire_fire_dragon_side
-4483 screenshot c_044_iceandfire_fire_dragon_back
-4499 mob closeup 045 iceandfire:ice_dragon h 0.4 w 0.3
-4519 screenshot c_045_iceandfire_ice_dragon_front
-4537 screenshot c_045_iceandfire_ice_dragon_side
-4555 screenshot c_045_iceandfire_ice_dragon_back
-4571 mob closeup 046 iceandfire:lightning_dragon h 0.4 w 0.3
-4591 screenshot c_046_iceandfire_lightning_dragon_front
-4609 screenshot c_046_iceandfire_lightning_dragon_side
-4627 screenshot c_046_iceandfire_lightning_dragon_back
-4643 mob closeup 047 iceandfire:sea_serpent h 2.3 w 2.3
-4663 screenshot c_047_iceandfire_sea_serpent_front
-4681 screenshot c_047_iceandfire_sea_serpent_side
-4699 screenshot c_047_iceandfire_sea_serpent_back
-4715 mob closeup 048 iceandfire:hydra h 1.4 w 2.8
-4735 screenshot c_048_iceandfire_hydra_front
-4753 screenshot c_048_iceandfire_hydra_side
-4771 screenshot c_048_iceandfire_hydra_back
-4787 mob closeup 049 iceandfire:gorgon h 2.0 w 0.8
-4807 screenshot c_049_iceandfire_gorgon_front
-4825 screenshot c_049_iceandfire_gorgon_side
-4843 screenshot c_049_iceandfire_gorgon_back
-4859 mob closeup 050 iceandfire:siren h 0.9 w 1.6
-4879 screenshot c_050_iceandfire_siren_front
-4897 screenshot c_050_iceandfire_siren_side
-4915 screenshot c_050_iceandfire_siren_back
-4931 mob closeup 051 iceandfire:amphithere h 1.3 w 2.5
-4951 screenshot c_051_iceandfire_amphithere_front
-4969 screenshot c_051_iceandfire_amphithere_side
-4987 screenshot c_051_iceandfire_amphithere_back
-5003 mob closeup 052 iceandfire:dread_lich h 1.8 w 0.6
-5023 screenshot c_052_iceandfire_dread_lich_front
-5041 screenshot c_052_iceandfire_dread_lich_side
-5059 screenshot c_052_iceandfire_dread_lich_back
-5075 mob closeup 053 iceandfire:dread_knight h 1.8 w 0.6
-5095 screenshot c_053_iceandfire_dread_knight_front
-5113 screenshot c_053_iceandfire_dread_knight_side
-5131 screenshot c_053_iceandfire_dread_knight_back
-5147 mob closeup 054 mowziesmobs:frostmaw h 4.0 w 4.0
-5167 screenshot c_054_mowziesmobs_frostmaw_front
-5185 screenshot c_054_mowziesmobs_frostmaw_side
-5203 screenshot c_054_mowziesmobs_frostmaw_back
-5219 mob closeup 055 mowziesmobs:ferrous_wroughtnaut h 3.5 w 2.5
-5239 screenshot c_055_mowziesmobs_ferrous_wroughtnaut_front
-5257 screenshot c_055_mowziesmobs_ferrous_wroughtnaut_side
-5275 screenshot c_055_mowziesmobs_ferrous_wroughtnaut_back
-5291 mob closeup 056 mowziesmobs:umvuthana_raptor h 2.0 w 0.9
-5311 screenshot c_056_mowziesmobs_umvuthana_raptor_front
-5329 screenshot c_056_mowziesmobs_umvuthana_raptor_side
-5347 screenshot c_056_mowziesmobs_umvuthana_raptor_back
-5363 mob closeup 057 mowziesmobs:umvuthi h 3.2 w 1.5
-5383 screenshot c_057_mowziesmobs_umvuthi_front
-5401 screenshot c_057_mowziesmobs_umvuthi_side
-5419 screenshot c_057_mowziesmobs_umvuthi_back
-5435 mob closeup 058 mowziesmobs:naga h 1.0 w 3.0
-5455 screenshot c_058_mowziesmobs_naga_front
-5473 screenshot c_058_mowziesmobs_naga_side
-5491 screenshot c_058_mowziesmobs_naga_back
-5507 mob closeup 059 alexscaves:forsaken h 3.5 w 3.0
-5527 screenshot c_059_alexscaves_forsaken_front
-5545 screenshot c_059_alexscaves_forsaken_side
-5563 screenshot c_059_alexscaves_forsaken_back
-5579 mob closeup 060 alexscaves:luxtructosaurus h 8.5 w 6.0
-5599 screenshot c_060_alexscaves_luxtructosaurus_front
-5617 screenshot c_060_alexscaves_luxtructosaurus_side
-5635 screenshot c_060_alexscaves_luxtructosaurus_back
-5651 mob closeup 061 alexscaves:tremorzilla h 11.0 w 4.5
-5671 screenshot c_061_alexscaves_tremorzilla_front
-5689 screenshot c_061_alexscaves_tremorzilla_side
-5707 screenshot c_061_alexscaves_tremorzilla_back
-5723 mob closeup 062 alexscaves:hullbreaker h 4.5 w 4.7
-5743 screenshot c_062_alexscaves_hullbreaker_front
-5761 screenshot c_062_alexscaves_hullbreaker_side
-5779 screenshot c_062_alexscaves_hullbreaker_back
-5795 mob closeup 063 alexscaves:atlatitan h 8.0 w 5.0
-5815 screenshot c_063_alexscaves_atlatitan_front
-5833 screenshot c_063_alexscaves_atlatitan_side
-5851 screenshot c_063_alexscaves_atlatitan_back
-5867 mob closeup 064 alexscaves:underzealot h 1.2 w 0.8
-5887 screenshot c_064_alexscaves_underzealot_front
-5905 screenshot c_064_alexscaves_underzealot_side
-5923 screenshot c_064_alexscaves_underzealot_back
-5939 mob closeup 065 alexscaves:licowitch h 1.9 w 0.8
-5959 screenshot c_065_alexscaves_licowitch_front
-5977 screenshot c_065_alexscaves_licowitch_side
-5995 screenshot c_065_alexscaves_licowitch_back
-6011 mob closeup 066 macabre:baal h 5.0 w 1.7
-6031 screenshot c_066_macabre_baal_front
-6049 screenshot c_066_macabre_baal_side
-6067 screenshot c_066_macabre_baal_back
-6083 mob closeup 067 macabre:dead_god h 7.0 w 2.4
-6103 screenshot c_067_macabre_dead_god_front
-6121 screenshot c_067_macabre_dead_god_side
-6139 screenshot c_067_macabre_dead_god_back
-6155 mob closeup 068 macabre:the_hollow_man h 6.0 w 2.0
-6175 screenshot c_068_macabre_the_hollow_man_front
-6193 screenshot c_068_macabre_the_hollow_man_side
-6211 screenshot c_068_macabre_the_hollow_man_back
-6227 mob closeup 069 macabre:gomoria h 4.8 w 2.0
-6247 screenshot c_069_macabre_gomoria_front
-6265 screenshot c_069_macabre_gomoria_side
-6283 screenshot c_069_macabre_gomoria_back
-6299 mob closeup 070 macabre:marrow h 3.0 w 7.0
-6319 screenshot c_070_macabre_marrow_front
-6337 screenshot c_070_macabre_marrow_side
-6355 screenshot c_070_macabre_marrow_back
-6371 mob closeup 071 aether:valkyrie_queen h 2.0 w 0.8
-6391 screenshot c_071_aether_valkyrie_queen_front
-6409 screenshot c_071_aether_valkyrie_queen_side
-6427 screenshot c_071_aether_valkyrie_queen_back
-6443 mob closeup 072 aether:sun_spirit h 3.4 w 2.5
-6463 screenshot c_072_aether_sun_spirit_front
-6481 screenshot c_072_aether_sun_spirit_side
-6499 screenshot c_072_aether_sun_spirit_back
-6515 mob closeup 073 aether:valkyrie h 2.0 w 0.8
-6535 screenshot c_073_aether_valkyrie_front
-6553 screenshot c_073_aether_valkyrie_side
-6571 screenshot c_073_aether_valkyrie_back
-6577 chat: §4A Blood Moon rises..
-6587 mob closeup 074 bosses_of_mass_destruction:lich h 3.0 w 1.8
-6607 screenshot c_074_bosses_of_mass_destruction_lich_front
-6625 screenshot c_074_bosses_of_mass_destruction_lich_side
-6643 screenshot c_074_bosses_of_mass_destruction_lich_back
-6649 chat: §7The Blood Moon wanes..
-6659 mob closeup 075 bosses_of_mass_destruction:void_blossom h 10.0 w 8.0
-6679 screenshot c_075_bosses_of_mass_destruction_void_blossom_front
-6697 screenshot c_075_bosses_of_mass_destruction_void_blossom_side
-6715 screenshot c_075_bosses_of_mass_destruction_void_blossom_back
-6731 mob closeup 076 bosses_of_mass_destruction:obsidilith h 4.4 w 2.0
-6751 screenshot c_076_bosses_of_mass_destruction_obsidilith_front
-6769 screenshot c_076_bosses_of_mass_destruction_obsidilith_side
-6787 screenshot c_076_bosses_of_mass_destruction_obsidilith_back
-6803 mob closeup 077 awakened:arbiter h 4.4 w 1.8
-6823 screenshot c_077_awakened_arbiter_front
-6841 screenshot c_077_awakened_arbiter_side
-6859 screenshot c_077_awakened_arbiter_back
-6875 mob closeup 078 awakened:archevoker h 2.5 w 0.9
-6895 screenshot c_078_awakened_archevoker_front
-6913 screenshot c_078_awakened_archevoker_side
-6931 screenshot c_078_awakened_archevoker_back
-6947 mob closeup 079 awakened:varkos h 3.3 w 1.1
-6967 screenshot c_079_awakened_varkos_front
-6985 screenshot c_079_awakened_varkos_side
-7003 screenshot c_079_awakened_varkos_back
-7019 mob closeup 080 awakened:sentinel h 7.2 w 2.4
-7039 screenshot c_080_awakened_sentinel_front
-7057 screenshot c_080_awakened_sentinel_side
-7075 screenshot c_080_awakened_sentinel_back
-7091 mob closeup 081 efn:guardian h 1.8 w 0.6
-7111 screenshot c_081_efn_guardian_front
-7129 screenshot c_081_efn_guardian_side
-7147 screenshot c_081_efn_guardian_back
-7163 mob closeup 082 wom:saulomonk h 2.6 w 0.8
-7183 screenshot c_082_wom_saulomonk_front
-7201 screenshot c_082_wom_saulomonk_side
-7219 screenshot c_082_wom_saulomonk_back
-7235 mob closeup 083 wom:lupus_rex h 2.4 w 2.0
-7255 screenshot c_083_wom_lupus_rex_front
-7273 screenshot c_083_wom_lupus_rex_side
-7291 screenshot c_083_wom_lupus_rex_back
-7307 mob closeup 084 combat_evolution:shelmarow h 2.0 w 1.0
-7327 screenshot c_084_combat_evolution_shelmarow_front
-7345 screenshot c_084_combat_evolution_shelmarow_side
-7363 screenshot c_084_combat_evolution_shelmarow_back
-7379 finished: complete (mobs2 only)
+543 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+643 screenshot popup_VersionCheckWarningScreen
+643 press gui.proceed
+644 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+745 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+805 press selectWorld.create
+806 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+906 screenshot popup_ConfirmScreen
+906 press gui.yes
+907 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+942 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+942 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+942 chat: [JEG] Commands
+942 chat: ------------------------------
+942 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+942 chat: ------------------------------
+942 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+942 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+942 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+942 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+942 chat: OrorTester has made the advancement [Suit Up]
+943 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+943 chat: OrorTester has made the advancement [Ice and Fire]
+943 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+964 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1033 chat: Battle dimension backup completed.
+1064 screenshot popup_
+1065 screen none in LOADING
+1069 chat: Your game mode has been updated to Creative Mode
+1095 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1106 stage at 64 95 -96
+1265 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:chicken -> net.minecraft.client.renderer.entity.ChickenRenderer holding 0 minecraft:air]
+1305 wazaOf kokuhaku: [kokuhaku_17, kokuhaku_18, kokuhaku_19, kokuhaku_20, kokuhaku_21, kokuhaku_22, kokuhaku_23, kokuhaku_24]
+1305 waza scenes planned to tick 1401
+1305 god_kokuhaku: planned to tick 1411
+1370 screenshot p_kokuhaku_front
+1390 screenshot p_kokuhaku_side
+1410 screenshot p_kokuhaku_back
+1430 screenshot p_kokuhaku_face
+1481 waza kokuhaku_17 started on Kokuhaku
+1500 screenshot w_00_kokuhaku_17_w
+1505 screenshot w_00_kokuhaku_17_s
+1510 screenshot w_00_kokuhaku_17_a
+1583 waza kokuhaku_18 started on Lv.5 Kokuhaku
+1619 screenshot w_01_kokuhaku_18_w
+1622 screenshot w_01_kokuhaku_18_s
+1636 screenshot w_01_kokuhaku_18_a
+1708 waza kokuhaku_19 started on Lv.5 Kokuhaku
+1745 screenshot w_02_kokuhaku_19_w
+1754 screenshot w_02_kokuhaku_19_s
+1759 screenshot w_02_kokuhaku_19_a
+1831 waza kokuhaku_20 started on Kokuhaku
+1868 screenshot w_03_kokuhaku_20_w
+1877 screenshot w_03_kokuhaku_20_s
+1881 screenshot w_03_kokuhaku_20_a
+1953 waza kokuhaku_21 started on Kokuhaku
+1982 screenshot w_04_kokuhaku_21_w
+1985 screenshot w_04_kokuhaku_21_s
+1995 screenshot w_04_kokuhaku_21_a
+2067 waza kokuhaku_22 started on Lv.5 Kokuhaku
+2096 screenshot w_05_kokuhaku_22_w
+2104 screenshot w_05_kokuhaku_22_s
+2107 screenshot w_05_kokuhaku_22_a
+2179 waza kokuhaku_23 started on Lv.5 Kokuhaku
+2245 screenshot w_06_kokuhaku_23_w
+2259 screenshot w_06_kokuhaku_23_s
+2269 screenshot w_06_kokuhaku_23_a
+2341 waza kokuhaku_24 started on Kokuhaku
+2408 screenshot w_07_kokuhaku_24_w
+2411 screenshot w_07_kokuhaku_24_s
+2434 screenshot w_07_kokuhaku_24_a
+2476 finished: complete (god_kokuhaku)
