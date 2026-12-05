@@ -2,6 +2,7 @@
 proportions, clothing and accessories sculpted over the body. Appearance follows the setting texts and
 characters.json; the bosses hold their 3D relic items, so weapon props are not modelled here."""
 import math
+import numpy as np
 from rig import Rig
 from paint import M
 from figure import Humanoid, tail, wing, orbiters, ring_shape
@@ -74,27 +75,42 @@ def kokuhaku():
     # (r94, the user: "目も角も指示したのと違う") the eyes as the reference mobs draw them, two by two and quiet: deep navy
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
-    h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
+    h.hair('#eceef5', style='very_long', length=20, tip='#d6dcea')
+    r.head_scale = 0.85                       # (the user: "顔が大きすぎ") the head smaller about the neck
     r.no_side_locks = True                    # (the user: "顔の横の髪はいらない") no locks beside the face
     # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
     # crown, then swept back, pale grey over a dark root
     from creatures_ia import chain_boxes
     for sx in (-1, 1):
-        # (r94) from above the ears, swept back past the head as on the sheet, not standing on the crown
+        # (r94) dragon horns of square links, thick at the root above the ears, arcing back past the head, the tip turned up
         hb = r.bone('horn_' + ('r' if sx < 0 else 'l'), h.head, (sx * 4.2, h.head_top + 2.0, 0.5))
-        x0, y0 = sx * 4.4, h.head_top + 2.2
-        chain_boxes(hb, [(x0, y0, -0.5), (x0 + sx * 0.8, y0 - 1.0, 0.8)], 1.8, 1.6, M('horn', '#5a6070', plain=True))
-        chain_boxes(hb, [(x0 + sx * 0.8, y0 - 1.0, 0.8), (x0 + sx * 1.3, y0 - 1.9, 3.2), (x0 + sx * 1.5, y0 - 2.4, 5.8),
-                         (x0 + sx * 1.4, y0 - 3.2, 8.0)], 1.5, 0.6, M('horn', '#c4c8d2', tip='#eef1f6', plain=True))
+        x0, y0 = sx * 4.3, h.head_top + 2.4
+        chain_boxes(hb, [(x0, y0, -0.6), (x0 + sx * 0.9, y0 - 1.1, 0.9)], 2.2, 2.0, M('horn', '#4e5462', plain=True))
+        chain_boxes(hb, [(x0 + sx * 0.9, y0 - 1.1, 0.9), (x0 + sx * 1.5, y0 - 2.2, 3.0), (x0 + sx * 1.7, y0 - 2.6, 5.4),
+                         (x0 + sx * 1.5, y0 - 3.6, 7.4), (x0 + sx * 1.2, y0 - 5.2, 8.4)], 1.9, 0.6,
+                    M('horn', '#b9bfcc', tip='#eef1f6', plain=True))
+        for k, (dy, dz) in enumerate(((-2.0, 2.6), (-2.4, 4.8))):                       # small ridges along its back
+            chain_boxes(hb, [(x0 + sx * 1.6, y0 + dy, dz), (x0 + sx * 1.6, y0 + dy - 0.9, dz + 0.6)], 0.6, 0.3, M('horn', '#8e94a2', plain=True))
     # navy-and-gold tassels hung from the horns' roots
     for sx in (-1, 1):
-        hx = sx * 5.0
+        hx = sx * 5.2
         tb = r.bone('horn_tassel' + ('_r' if sx < 0 else '_l'), h.head, (hx, h.head_top + 1.0, 0.6), anim='hair', amp=0.06, speed=0.08, phase=sx)
         SC.crbox(tb, (hx, h.head_top + 1.0, 0.6), (0.9, 0.9, 0.9), M('metal', gold), radius=0.1, name='knot')
         SC.crbox(tb, (hx, h.head_top + 3.2, 0.6), (0.5, 3.4, 0.5), M('cloth', navy, plain=True), radius=0.05, name='tassel_cord')
         SC.crbox(tb, (hx, h.head_top + 5.4, 0.6), (0.9, 1.6, 0.9), M('cloth', navy, accent=gold, plain=True), radius=0.05, name='tassel')
-    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef1f7', accent=navy), segments=7, length=3.4, width=6.0, taper=0.8, droop=-0.16,
-         tip_mat=M('scale', '#cfd8e8'))
+    # (r94) the tail as square links like the horns: thick at the root, curving down behind her and out to her left,
+    # grey spines along its top
+    tb = r.bone('tail0', h.hips, (0, h.hip_y - 1.0, 1.8), anim='tail', i=0, amp=0.1, speed=0.07)
+    y0 = h.hip_y
+    pts = [(0, y0 - 1.0, 1.6), (0.3, y0 + 0.8, 4.4), (1.4, y0 + 3.6, 7.2), (3.0, y0 + 6.6, 8.8), (4.8, y0 + 9.4, 9.0),
+           (6.4, y0 + 11.6, 7.6), (7.4, y0 + 12.8, 5.6)]
+    chain_boxes(tb, pts, 4.4, 1.0, M('scale', '#e8ecf4', accent=navy, plain=True))
+    for k in range(1, len(pts) - 1):
+        p, q = np.array(pts[k]), np.array(pts[k + 1])
+        m = (p + q) / 2
+        w = 4.4 + (1.0 - 4.4) * k / (len(pts) - 1)
+        chain_boxes(tb, [tuple(m + (0, -w * 0.45, 0)), tuple(m + (0, -w * 0.45 - 1.4, 0.8))], 1.0, 0.4, M('horn', '#8e94a2', plain=True))
+    # the hair a silvered white, so the head is not a block of plain white
     # 古びた剣: worn straight-backed blade with a pale blue afterglow, drawn in the right hand
     b, at = P.hand(h, 'r', P.POINT_FORWARD)
     P.katana(b, at, M('metal', '#b8c0cc', edge_glow='#7fd6ff'), M('metal', '#8a7a52'), M('cloth', '#1c2440', accent='#c8d8ff', pattern='stripes'), length=20)

@@ -227,6 +227,29 @@ def P(fn, glow=None):
     return M('pix', '#ffffff', fn=fn, glow=glow)
 
 
+def scale_head(r, k):
+    """(r94, the user: "顔が大きすぎ") the head and all it carries (hair, horns, ornaments) made smaller about the neck,
+    as a model part's scale would: the 8 x 8 face keeps its pixels, finer."""
+    head = r.by_name.get('head')
+    if head is None or k == 1.0:
+        return
+    hp = np.array(head.pivot, float)
+    sub = set()
+    for b in r.bones:
+        x = b
+        while x is not None:
+            if x is head:
+                sub.add(b.name)
+                break
+            x = x.parent
+    for b in r.bones:
+        if b.name in sub and b is not head:
+            b.pivot = tuple(hp + k * (np.array(b.pivot, float) - hp))
+    for sf in r.sculpt.surfs:
+        if sf.bone.name in sub:
+            sf.V = hp + k * (np.asarray(sf.V, float) - hp)
+
+
 def prepare(r):
     """Swap the head (see the module's notes). A rig without an 8 x 8 x 8 head cube painted 'head' is left alone."""
     import bbpaint as BP
@@ -288,6 +311,7 @@ def prepare(r):
             ln = size[1] * (1.3 if long_hair else 0.75)
             bb.cube(head, (x0, hi[1] - 3.0, lo[2] + 0.4), (1.5, ln, 2.6), P(back_hair_fn(hair, ln)),
                     name='hair_lock', info={'ao': False})
+    scale_head(r, float(getattr(r, 'head_scale', 1.0)))
     return True
 
 
