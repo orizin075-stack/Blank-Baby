@@ -1,6 +1,7 @@
 """Character recipes for the sculpted figures (figure.Humanoid): Minecraft pixel face on a rounded-cube head, human
 proportions, clothing and accessories sculpted over the body. Appearance follows the setting texts and
 characters.json; the bosses hold their 3D relic items, so weapon props are not modelled here."""
+import math
 from rig import Rig
 from paint import M
 from figure import Humanoid, tail, wing, orbiters, ring_shape
@@ -14,24 +15,50 @@ def recipe(fn):
     return fn
 
 # =============================================================================================== humanoids
+
+def cross_crown(r, h, gold, gem=None, radius=5.6, lift=2.2, n=10, tall=(2.6, 1.7), tilt=0.1, name='crown', vertical=False):
+    """(r94) The sheets' crowns: a gold ring floating over (or, vertical, behind) the head, wider than it, upright spikes
+    with a cross bar each, crystals on the tall ones."""
+    cy = h.head_top - lift
+    cz = 0.4 if not vertical else 6.0
+    if vertical:
+        cy = h.head_top + h.hs * 0.5
+    ring = r.bone(name, h.head, (0, cy, cz), rot=((1.5 if vertical else tilt), 0, 0), anim='float', amp=0.25, speed=0.05)
+    SC.torus(ring, (0, cy, cz), radius, 0.42, gold, axis='y', k=8, n=40, name=name + '_band')
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x, z = radius * math.sin(a), cz - radius * math.cos(a)
+        t = tall[i % 2]
+        SC.sweep(ring, [(x, cy, z), (x, cy - t, z)], 0.27, 0.27, gold, k=4, caps=('flat', 'point'), name=name + '_spike', info={'hem': False})
+        SC.sweep(ring, [(x - 0.65, cy - t * 0.62, z), (x + 0.65, cy - t * 0.62, z)], 0.19, 0.19, gold, k=4, caps=('flat', 'flat'),
+                 name=name + '_cross', info={'hem': False})
+        if gem and i % 2 == 0:
+            TK.crystal(ring, (x, cy - t - 0.8, z), 0.45, gem, long=1.8)
+    return ring
+
 @recipe
 def kokuhaku():
     # 剣神 炬珀 — 純白の長髪、龍神の角二本、長い尾、月光のような白銀の肌、深い蒼に金色の光の瞳、
     # 古びた剣を一振り（抜刀・迎撃）、蒼白い炎の残光。神龍の力は封じ、剣の道だけを究める寡黙な剣士。
+    # (r94, after sheet 01) white kimono with navy-and-gold trim and wide sleeves, a long white robe open over a navy
+    # hakama, dark slate horns sweeping back with pale tips, a long thick white tail
     r = Rig('kokuhaku')
     h = Humanoid(r, 'woman', skin='#f7ebe6', accent='#80d8ff')
-    h.body(top_mat=M('cloth', '#f4f7fc', accent='#5aa8e8', pattern='kimono'), bottom_mat=M('cloth', '#253058'),
-           legs_mat=M('cloth', '#253058'), boots_mat=M('cloth', '#eef2f8'), arms_mat=M('cloth', '#f4f7fc', accent='#5aa8e8', trim=2), neck='v')
-    h.obi(M('cloth', '#33467e', accent='#cfe6ff', pattern='band'), knot=M('cloth', '#33467e', accent='#cfe6ff'))
-    h.skirt(M('cloth', '#253058', accent='#6fb8f0', trim=2, pattern='flame'), length=14, flare=0.6, tiers=1)
+    navy = '#232c52'
+    h.body(top_mat=M('cloth', '#f6f7fb', accent=navy, pattern='kimono'), bottom_mat=M('cloth', navy),
+           legs_mat=M('cloth', navy), boots_mat=M('cloth', '#f2f2f6', accent=navy, trim=2), arms_mat=M('cloth', '#f6f7fb', accent=navy, trim=2), neck='v')
+    h.skirt(M('cloth', navy, accent='#d9b45a', trim=1), length=12, flare=0.0, tiers=1, name='hakama')
+    h.robe(M('cloth', '#f6f7fb', accent=navy, trim=2, pattern='flame'), flare=3.6, split=True)
+    h.obi(M('cloth', navy, accent='#d9b45a', pattern='band'), knot=M('cloth', navy, accent='#d9b45a'))
+    h.kimono_sleeves(M('cloth', '#f6f7fb', accent=navy, trim=2), drop=6)
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})
-    h.hair('#f8f9fc', style='very_long', length=18, tip='#cfe2ff')
-    h.horns(M('horn', '#f4eedc', tip='#7fe3ff', glow=True), kind='dragon', length=11, spread=0.3, base=2)
-    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef2fb'), segments=6, length=3, width=3, taper=0.82, droop=0.22,
-         tip_mat=M('scale', '#bfe6ff'))
+    h.hair('#f8f9fc', style='very_long', length=20, tip='#dfe8f6')
+    h.horns(M('horn', '#5a6070', tip='#e6ecf4'), kind='dragon', length=9, spread=0.1, base=2.2)
+    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#eef1f7', accent=navy), segments=8, length=3.6, width=4.2, taper=0.86, droop=-0.1,
+         tip_mat=M('scale', '#cfd8e8'))
     # 古びた剣: worn straight-backed blade with a pale blue afterglow, drawn in the right hand
     b, at = P.hand(h, 'r', P.POINT_FORWARD)
-    P.katana(b, at, M('metal', '#b8c0cc', edge_glow='#7fd6ff'), M('metal', '#8a7a52'), M('cloth', '#1c2440', accent='#c8d8ff', pattern='stripes'), length=16)
+    P.katana(b, at, M('metal', '#b8c0cc', edge_glow='#7fd6ff'), M('metal', '#8a7a52'), M('cloth', '#1c2440', accent='#c8d8ff', pattern='stripes'), length=20)
     # 無音の鞘 at the left hip
     saya = r.bone('saya', h.hips, (3.4, h.pelvis_y, -0.6), rot=(1.0, 0.1, -0.25))
     SC.sweep(saya, [(3.4, h.pelvis_y - 0.6, -0.6), (3.4, h.pelvis_y + 11, -0.6)], [0.42, 0.36], 0.32, M('metal', '#1b2238', edge_glow='#5fb0e0'),
@@ -42,36 +69,58 @@ def kokuhaku():
 @recipe
 def riha():
     # 天冠詠者 理覇 — 雪白の髪、頭上の淡い光の天冠、可憐、言霊の神子＋虚飾の悪魔、明るく気ままな旅人
+    # (r94, after sheet 02) a long layered robe of white, gold and deep violet, wide white sleeves trimmed violet and gold,
+    # a gold spiked crown set with violet gems, glowing lavender cards about her and a book in her hand
     r = Rig('riha')
-    h = Humanoid(r, 'woman', skin='#fbe7df', accent='#ffd36b')
-    h.body(top_mat=M('cloth', '#fffaf0', accent='#d4a03a', pattern='kimono'), bottom_mat=M('cloth', '#b0335c'),
-           legs_mat=M('cloth', '#fbf6ee'), boots_mat=M('cloth', '#b0335c'), arms_mat=M('cloth', '#fffaf0', accent='#b0335c', trim=2))
-    h.obi(M('cloth', '#b0335c', accent='#ffd36b', pattern='band'), knot=M('cloth', '#b0335c', accent='#ffd36b'))
-    h.skirt(M('cloth', '#b0335c', accent='#ffd36b', trim=2), length=11, flare=1.6, tiers=2)
-    h.kimono_sleeves(M('cloth', '#fffaf0', accent='#b0335c', trim=2), drop=4)
-    h.head_cube({'iris': '#e09a28', 'iris2': '#ffe58a', 'style': 'big', 'mouth': 'smile', 'blush': True})
-    h.hair('#fdfdff', style='long', length=15, tip='#ffe6ef', ahoge=True)
-    h.halo(M('ring', '#ffe38a', width=0.16, spikes=12), radius=6, y=h.head_top - 3, tilt=0.12)
-    orbiters(r, h.torso, (0, h.top + 3, 0), M('plane', '#ffe38a', shape='star', glow=True), count=5, radius=10, speed=0.03,
-             name='words', shapes=[(3, 3, 0)])
+    h = Humanoid(r, 'woman', skin='#fbe7df', accent='#e8c35a')
+    gold, violet = '#e2bb55', '#3b2c63'
+    h.body(top_mat=M('cloth', '#fbf8f0', accent=gold, pattern='kimono'), bottom_mat=M('cloth', violet),
+           legs_mat=M('cloth', '#fbf6ee'), boots_mat=M('cloth', '#f6f1e4', accent=gold, trim=2), arms_mat=M('cloth', '#fbf8f0', accent=violet, trim=2))
+    h.skirt(M('cloth', violet, accent='#b49cf0', trim=2, pattern='flame'), length=13, flare=0.0, tiers=2)
+    h.robe(M('cloth', '#fbf8f0', accent=gold, trim=2, pattern='cross'), flare=4.0, split=True)
+    h.obi(M('cloth', violet, accent=gold, pattern='band'), knot=M('cloth', violet, accent=gold))
+    h.kimono_sleeves(M('cloth', '#fbf8f0', accent=violet, trim=2), drop=7)
+    h.head_cube({'iris': '#6f86b8', 'iris2': '#d6e2ff', 'style': 'big', 'mouth': 'smile', 'blush': True})
+    h.hair('#fdfdff', style='very_long', length=18, tip='#e9e4f6', ahoge=True)
+    # 天冠: a gold ring floating above the head, wider than it, with upright cross-tipped spikes and violet crystals
+    cy = h.head_top - 2.2
+    ring = r.bone('crown', h.head, (0, cy, 0.4), rot=(0.1, 0, 0), anim='float', amp=0.25, speed=0.05)
+    SC.torus(ring, (0, cy, 0.4), 5.6, 0.45, M('metal', gold), axis='y', k=8, n=40, name='crown_band')
+    for i in range(10):
+        a = 2 * math.pi * i / 10
+        x, z = 5.6 * math.sin(a), 0.4 - 5.6 * math.cos(a)
+        tall = 2.6 if i % 2 == 0 else 1.7
+        SC.sweep(ring, [(x, cy, z), (x, cy - tall, z)], 0.28, 0.28, M('metal', gold), k=4, caps=('flat', 'point'), name='crown_spike',
+                 info={'hem': False})
+        SC.sweep(ring, [(x - 0.7, cy - tall * 0.62, z), (x + 0.7, cy - tall * 0.62, z)], 0.2, 0.2, M('metal', gold), k=4,
+                 caps=('flat', 'flat'), name='crown_cross', info={'hem': False})
+        if i % 2 == 0:
+            TK.crystal(ring, (x, cy - tall - 0.9, z), 0.5, M('gem', '#9a72e6', glow=True), long=1.8)
+    orbiters(r, h.torso, (0, h.top + 3, 0), M('cloth', '#b9a6f2', accent='#4a3a86', trim=1), count=6, radius=11, speed=0.03,
+             name='words', shapes=[(1.4, 2.0, 0)])
+    # 詠唱の書, held open before her at the left side
+    b, at = P.hand(h, 'l', P.upright('l'))
+    P.book(b, (at[0] + 1.2, at[1] - 1.0, at[2] - 3.2), M('cloth', violet, accent=gold, trim=1), M('cloth', '#f4eedc'))
     return r
 
 @recipe
 def tenki():
     # 唯我万象 天輝 — 白金の長髪、淡い蒼と金の瞳、完成された美の青年、白と金の荘厳な装束（王の礼服＋神官の祭服）
+    # (r94, after sheet 03) a white-and-gold mantle and robe open over a navy front panel, a floating cross crown with blue
+    # stones, near-white platinum hair to the waist
     r = Rig('tenki')
-    h = Humanoid(r, 'man', skin='#f6e3d6', accent='#e7be46')
-    robe = M('cloth', '#fffaee', accent='#e2b33e', trim=2, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#fffaee', accent='#e2b33e', seam=True), bottom_mat=robe, legs_mat=M('cloth', '#f6efe0'),
-           boots_mat=M('metal', '#e2b33e'), arms_mat=M('cloth', '#fffaee', accent='#e2b33e', trim=2), hands_mat=M('cloth', '#ffffff'), neck=None)
-    h.robe(robe, flare=2.0)
-    h.shoulder_pads(M('metal', '#ecc65a', rivets=True))
-    h.cape(M('cloth', '#f8f2e4', accent='#d8a83a', trim=2), length=19, width=11)
-    h.belt(M('metal', '#d8a83a'), buckle=M('gem', '#9fd8ff'))
-    h.head_cube({'iris': '#7fb0ff', 'iris2': '#ffd76a', 'style': 'calm', 'glow_eyes': True})
-    h.hair('#fff2c8', style='long', length=13, tip='#ffe3a0', bangs='parted')
-    h.crown(M('metal', '#f0c64e'), gems=M('gem', '#8fd0ff'), spikes=5, tall=2)
-    h.halo(M('ring', '#ffd76a', width=0.1, inner=0.75), radius=7, y=h.head_top + 1, z=5, tilt=1.45, speed=0.01)
+    h = Humanoid(r, 'man', skin='#f6e3d6', accent='#e2b33e')
+    gold, navy = '#e2b33e', '#26305c'
+    h.body(top_mat=M('cloth', '#fffaee', accent=gold, pattern='kimono'), bottom_mat=M('cloth', navy), legs_mat=M('cloth', '#f6efe0'),
+           boots_mat=M('cloth', '#fffaee', accent=gold, trim=2), arms_mat=M('cloth', '#fffaee', accent=gold, trim=2), hands_mat=M('cloth', '#3a3040'))
+    h.skirt(M('cloth', navy, accent=gold, trim=1, pattern='cross'), length=14, flare=0.0, tiers=1)
+    h.robe(M('cloth', '#fffaee', accent=gold, trim=3, pattern='embroidery'), flare=3.4, split=True)
+    h.kimono_sleeves(M('cloth', '#fffaee', accent=gold, trim=2), drop=4)
+    h.cape(M('cloth', '#f8f2e4', accent=gold, trim=3, pattern='cross'), length=19, width=11)
+    h.belt(M('metal', gold), buckle=M('gem', '#4a78d8'))
+    h.head_cube({'iris': '#5a8ad8', 'iris2': '#ffd76a', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#f6f0e0', style='very_long', length=17, tip='#e8dcc0', bangs='parted')
+    cross_crown(r, h, M('metal', gold), M('gem', '#4a78d8', glow=True), radius=5.0, lift=1.4, n=8, tall=(2.2, 1.5))
     return r
 
 @recipe
@@ -79,18 +128,18 @@ def berit():
     # 万界錬成 ベーリット — 無造作に束ねた黒銀の長髪、琥珀色の瞳、白衣とも礼装ともつかない外套、試験管・魔晶石、金と黒の錬成紋
     r = Rig('berit')
     h = Humanoid(r, 'woman', skin='#f4ddd2', accent='#d5a449')
-    coat = M('cloth', '#eeeee9', accent='#2a2a33', trim=2)
+    coat = M('cloth', '#f4f2ec', accent='#d5a449', trim=2, pattern='embroidery')
     h.body(top_mat=M('cloth', '#2b2833', accent='#d5a449', pattern='circuit'), bottom_mat=M('cloth', '#2b2833'),
            legs_mat=M('cloth', '#2b2833'), boots_mat=M('cloth', '#4a3a2a'), arms_mat=coat,
            hands_mat=M('cloth', '#1e1c22', accent='#e2b34c', pattern='runes', pattern_glow=True), neck='round')
     h.jacket(M('cloth', '#eeeee9', accent='#d5a449'))
-    h.coat_tails(coat, length=11)
+    h.coat_tails(coat, length=15)
     h.belt(M('cloth', '#5a4630'))
     for i, col in enumerate(['#6fe3a8', '#e36fb2', '#6fb0e3']):
         y = h.pelvis_y + 1.0
         TK.vial(h.hips, (-1.6 + i * 1.6, y, -h.ring_at(y)[1] - 0.75), M('gem', '#d8f0ff', glow=False), M('energy', col), r=0.42, L=1.5)
     h.head_cube({'iris': '#e09a2a', 'iris2': '#fff0a0', 'mouth': 'smirk'})
-    h.hair('#4a5060', style='long', length=13, tip='#b8c0cc', ponytail=True, bangs='messy')
+    h.hair('#1c1c26', style='very_long', length=16, tip='#d8d8e4', ponytail=True, bangs='messy')    # (r94, sheet 05) black, streaked white
     b, at = P.hand(h, 'l', (0.6, 0, 0))
     P.flask(b, at, M('gem', '#d8f0ff', glow=False), M('energy', '#7df0c8'))
     orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#d5a449'), M('gem', '#7df0c8'), M('metal', '#b0b6c4')], count=3,
@@ -196,304 +245,379 @@ def ferdinand():
 @recipe
 def nortia():
     # 無法遊戯 ノルティア — 七歳ほどの中性的な子供、虹色の万華鏡の瞳、無垢な笑顔、遊びとゲームの化身
+    # (r94, after sheet 08) a white coat patched in red and navy, navy shorts, red-and-white socks, chunky red shoes, a red and
+    # navy jester's cap with a bell, white hair streaked with colours; dice, cards and toy blocks about the child
     r = Rig('nortia')
-    h = Humanoid(r, 'child', skin='#fde9e2', accent='#f4d06f')
-    h.body(top_mat=M('cloth', '#d6c4f0', accent='#f4d06f', pattern='chevron'), bottom_mat=M('cloth', '#5a6ad8', accent='#f4d06f', pattern='dots'),
-           legs_mat=M('cloth', '#f4f0ff', accent='#5a6ad8', pattern='stripes'), boots_mat=M('cloth', '#f45a7a'),
-           arms_mat=M('cloth', '#d6c4f0', accent='#f4d06f', trim=2), boots_h=3)
-    h.cape(M('cloth', '#f4d06f', accent='#5a6ad8', pattern='chevron', trim=2), length=10, width=8)
-    h.head_cube({'iris': '#c070ff', 'iris2': '#7ff0ff', 'style': 'big', 'mouth': 'grin', 'blush': True, 'glow_eyes': True})
-    h.hair('#c9d8ff', style='bob', length=7, ahoge=True, side_locks=False)
-    h.crown(M('metal', '#f4d06f'), gems=M('gem', '#ff7fd0'), spikes=3, tall=1)
-    orbiters(r, h.torso, (0, h.top + 3, 0), [M('gem', '#ff6f8f'), M('cloth', '#ffffff', accent='#222222', pattern='dots'), M('gem', '#7ff07f'),
-             M('cloth', '#f4f0ff', accent='#e23a4a', pattern='cross')], count=4, radius=9, speed=0.05, name='toys',
-             shapes=[(2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 3, 0)])
+    h = Humanoid(r, 'child', skin='#fde9e2', accent='#e8c050')
+    red, navy, gold = '#d6303c', '#26305a', '#e8c050'
+    h.body(top_mat=M('cloth', '#f6f2ee', accent=red, pattern='dots'), bottom_mat=M('cloth', navy, accent=gold, pattern='stars'),
+           legs_mat=M('cloth', '#f6f2ee', accent=red, pattern='stripes'), boots_mat=M('cloth', red, accent=navy, trim=2),
+           arms_mat=M('cloth', '#f6f2ee', accent=red, trim=2), boots_h=3)
+    h.kimono_sleeves(M('cloth', '#f6f2ee', accent=red, trim=2, pattern='dots'), drop=3)
+    h.coat_tails(M('cloth', '#f6f2ee', accent=navy, trim=2, pattern='chevron'), length=8)
+    h.head_cube({'iris': '#ff5aa8', 'iris2': '#5ae0ff', 'style': 'big', 'mouth': 'grin', 'blush': True, 'glow_eyes': True})
+    h.hair('#f8f4f6', style='bob', length=7, tip='#ff9ad0', ahoge=True, side_locks=True)
+    # the jester's cap: two floppy lobes, red and navy, a gold bell at each tip
+    cap = r.bone('cap', h.head, (0, h.head_top, 0))
+    SC.crbox(cap, (0, h.head_top - 0.6, 0), (h.hs + 0.8, 1.6, h.hs + 0.8), M('cloth', gold, accent=navy, pattern='band'), radius=0.3, name='cap_band')
+    for sx, col in ((-1, red), (1, navy)):
+        lobe = r.bone('cap_' + ('r' if sx < 0 else 'l'), cap, (sx * 1.5, h.head_top - 1.2, 0), anim='hair', amp=0.08, speed=0.07, phase=sx)
+        pts = SC.bezier((sx * 1.5, h.head_top - 1.2, 0), (sx * 3.0, h.head_top - 6.0, 0.5), (sx * 6.5, h.head_top - 6.5, 1.0), (sx * 7.5, h.head_top - 3.0, 1.5), n=10)
+        SC.sweep(lobe, pts, lambda t: 2.4 * (1 - 0.8 * t), None, M('cloth', col, accent=gold), k=8, caps=('round', 'round'), name='cap_lobe', info={'hem': False})
+        TK.sphere(lobe, tuple(pts[-1] + (0, 0.9, 0)), 0.7, M('metal', gold))
+    orbiters(r, h.torso, (0, h.top + 3, 0), [M('cloth', '#ffffff', accent='#222222', pattern='dots'), M('cloth', '#f4f0ff', accent=red, pattern='cross'),
+             M('cloth', '#5ab0e8', accent='#f4f0ff', pattern='stars'), M('cloth', '#f0c040', accent=red, pattern='cross'), M('cloth', '#ffffff', accent='#222222', pattern='dots')],
+             count=5, radius=9, speed=0.05, name='toys', shapes=[(2, 2, 2), (2, 3, 0), (2.2, 2.2, 2.2), (2.2, 2.2, 2.2), (1.6, 1.6, 1.6)])
+    r.height = round(24 - h.head_top + 2.0, 3)          # (r94) the tall hat stands above the hitbox, the figure keeps its size
     return r
 
 @recipe
 def lucifara():
     # 失楽堕天 ルシファーラ — 漆黒の翼、天使の神々しさと悪魔の妖艶さ、白金の髪、深紅の瞳
+    # (r94, after sheet 09) a long black gown open over an ivory front panel with gold crosses, wide black sleeves trimmed in
+    # gold, a black-and-gold thorned crown, platinum hair to the floor, great black wings hung with gold crosses
     r = Rig('lucifara')
-    h = Humanoid(r, 'woman', skin='#f8e4de', accent='#c54573')
-    dress = M('cloth', '#1d1626', accent='#c54573', trim=2, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#1d1626', accent='#c54573', pattern='kimono'), bottom_mat=M('cloth', '#1d1626'), legs_mat=M('cloth', '#2a1e30'),
-           boots_mat=M('cloth', '#120c18', accent='#c54573'), arms_mat=M('cloth', '#2a1e30', accent='#c54573', trim=2),
-           hands_mat=M('cloth', '#1d1626'))
-    h.skirt(M('cloth', '#1d1626', accent='#c54573', trim=2), length=12, flare=1.8, tiers=2)
-    h.head_cube({'iris': '#d0203a', 'iris2': '#ff9ab0', 'style': 'calm', 'mouth': 'smirk', 'glow_eyes': True})
-    h.hair('#f8eedc', style='very_long', length=19, tip='#e8c8b8')
-    h.horns(M('horn', '#2a1a2a', tip='#c54573', glow=True), kind='ram', length=6, base=2)
-    h.halo(M('ring', '#c54573', width=0.14, spikes=6), radius=5, y=h.head_top - 2.5, tilt=0.35)
+    h = Humanoid(r, 'woman', skin='#f8e4de', accent='#d8b054')
+    gold, black = '#d8b054', '#17131c'
+    h.body(top_mat=M('cloth', black, accent=gold, pattern='kimono'), bottom_mat=M('cloth', '#f2ead8'), legs_mat=M('cloth', '#2a1e30'),
+           boots_mat=M('cloth', '#120c18', accent=gold), arms_mat=M('cloth', black, accent=gold, trim=2), hands_mat=M('cloth', black))
+    h.skirt(M('cloth', '#f2ead8', accent=gold, trim=2, pattern='cross'), length=15, flare=0.0, tiers=1)
+    h.robe(M('cloth', black, accent=gold, trim=2, pattern='cross'), flare=4.2, split=True)
+    h.kimono_sleeves(M('cloth', black, accent=gold, trim=2), drop=7)
+    h.stole(M('cloth', gold, accent='#f2ead8', pattern='cross'))
+    h.head_cube({'iris': '#d0203a', 'iris2': '#ff9ab0', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#f4ead6', style='very_long', length=21, tip='#e8dcc4')
+    cross_crown(r, h, M('metal', '#2a2230', accent=gold), M('metal', gold), radius=5.2, lift=1.6, n=10, tall=(2.4, 1.4))
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#1a1420', tip='#5a2040'), span=16, height=14, rest=0.5)
+        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#16121c', tip='#2a2430'), span=18, height=17, rest=0.4)
     return r
 
 @recipe
 def taika():
     # 超克覇王 辿迦 — 引き締まった肉体、鬼の角と紅の瞳の青年、仙境で武を修めた礼儀正しい武人（拳）
+    # (r94, after sheet 10) a sleeveless black gi with red trim, a red sash with long tails, wide black trousers bound at the
+    # shin, black hand wraps, black hair tipped red, red oni horns
     r = Rig('taika')
-    h = Humanoid(r, 'man', skin='#efd0b8', accent='#e44c49')
-    h.body(top_mat=M('skin', '#efd0b8'), bottom_mat=M('cloth', '#2a1a24', accent='#e44c49', pattern='trim'), legs_mat=M('cloth', '#2a1a24'),
-           boots_mat=M('cloth', '#e8e0d8'), arms_mat=M('skin', '#efd0b8'), hands_mat=M('cloth', '#e8e0d8', accent='#e44c49', pattern='stripes'), neck=None)
-    h.obi(M('cloth', '#e44c49', accent='#ffd36b', pattern='band'), knot=M('cloth', '#e44c49'))
-    h.skirt(M('cloth', '#40283a', accent='#e44c49', trim=2), length=9, flare=1.2, tiers=1)
-    h.cuffs(M('cloth', '#e44c49', accent='#ffd36b'), at=8)
+    h = Humanoid(r, 'man', skin='#e8c6aa', accent='#c8302e')
+    red, black = '#c8302e', '#221e1e'
+    h.body(top_mat=M('cloth', black, accent=red, pattern='kimono'), bottom_mat=M('cloth', black, accent='#3a3030', pattern='asanoha'),
+           legs_mat=M('cloth', '#2a2424', accent='#3a3030', pattern='asanoha'), boots_mat=M('cloth', black, accent=red, trim=2),
+           arms_mat=M('skin', '#e8c6aa'), hands_mat=M('cloth', black, accent=red, pattern='stripes'), sleeve_len=2, neck='v')
+    h.obi(M('cloth', red, accent='#e8c050', pattern='band'), knot=M('cloth', red))
+    # the sash's long tails hanging at the left hip
+    sash = r.bone('sash', h.hips, (3.0, h.pelvis_top, -1.0), anim='cape', amp=0.05, speed=0.07)
+    for k, (dx, L) in enumerate(((0.0, 13.0), (1.3, 10.5))):
+        SC.crbox(sash, (3.0 + dx, h.pelvis_top + L / 2, -h.ring_at(h.pelvis_top)[1] + 0.6 + k * 0.4), (1.6, L, 0.4),
+                 M('cloth', red, accent=black, trim=1, pattern='asanoha'), radius=0.1, name='sash_tail')
+    h.cuffs(M('cloth', black, accent=red, trim=2), at=8)
     h.head_cube({'iris': '#e0303a', 'iris2': '#ff9a6a', 'style': 'fierce', 'glow_eyes': True})
-    h.hair('#351e27', style='short', length=6, side_locks=False, bangs='messy')
-    h.horns(M('horn', '#f0e6d8', tip='#e44c49', glow=True), kind='oni', length=5, base=2)
+    h.hair('#1e1a1a', style='short', length=7, tip='#b82828', side_locks=False, bangs='messy')
+    h.horns(M('horn', '#b82828', tip='#f0d0b0'), kind='oni', length=6, base=2.2)
     return r
 
 @recipe
 def mary_sue():
     # 覚醒進化 メアリー・スー — 完璧な美女、主人公、無限の覚醒と進化
+    # (r94, after sheet 11) navy and white battle dress with gold trim, a long navy overskirt open at the front, armoured
+    # gauntlets and greaves set with blue crystals, golden hair with a navy ribbon, crystals of every colour about her hand
     r = Rig('mary_sue')
-    h = Humanoid(r, 'woman', skin='#fae6da', accent='#f2bb5b')
-    h.body(top_mat=M('metal', '#f6eedc', accent='#f2bb5b', pattern='gold_lines'), bottom_mat=M('cloth', '#faf3e7'),
-           legs_mat=M('cloth', '#faf3e7'), boots_mat=M('metal', '#f2bb5b'), arms_mat=M('cloth', '#faf3e7', accent='#f2bb5b', trim=2),
-           hands_mat=M('metal', '#f2e0b0'), neck=None)
-    h.skirt(M('cloth', '#faf3e7', accent='#f2bb5b', trim=2, pattern='embroidery'), length=11, flare=1.6, tiers=2)
-    h.shoulder_pads(M('metal', '#f2bb5b', rivets=True))
-    h.cape(M('cloth', '#c03040', accent='#f2bb5b', trim=2), length=18)
-    h.head_cube({'iris': '#2fa07a', 'iris2': '#c8ffd8', 'mouth': 'smile'})
-    h.hair('#ecc47a', style='very_long', length=19, tip='#fff0c0')
-    h.crown(M('metal', '#f2bb5b'), gems=M('gem', '#ff6f8f'), spikes=3, tall=1)
-    orbiters(r, h.torso, (0, h.top, 0), M('plane', '#ffe38a', shape='star', glow=True), count=3, radius=10, speed=0.04,
-             name='sparkles', shapes=[(3, 3, 0)])
+    h = Humanoid(r, 'woman', skin='#fae6da', accent='#d8b054')
+    navy, gold = '#253a7a', '#d8b054'
+    h.body(top_mat=M('cloth', navy, accent=gold, pattern='gold_lines'), bottom_mat=M('cloth', '#1c2030'),
+           legs_mat=M('cloth', '#1c2030'), boots_mat=M('metal', '#6a4a30', accent=gold, trim=2), arms_mat=M('cloth', '#f6f2ea', accent=navy, trim=2),
+           hands_mat=M('metal', '#3a4a7a', accent=gold, pattern='trim'), neck=None)
+    h.skirt(M('cloth', '#f6f2ea', accent=gold, trim=1), length=7, flare=0.4, tiers=1)
+    h.robe(M('cloth', navy, accent=gold, trim=2, pattern='embroidery'), flare=3.6, split=True)
+    h.belt(M('cloth', '#6a4a30'), buckle=M('metal', gold))
+    h.shoulder_pads(M('metal', '#f0ece4', accent=gold, rivets=True), size=2.8)
+    for sx in (-1, 1):
+        for k in range(3):
+            TK.crystal(h.torso, (sx * (h.T['sx'] + 2.4), h.top + 0.6 - k * 0.9, -0.6 + k * 0.9), 0.5 - k * 0.08, M('gem', '#6fd8ff', glow=True), long=1.8)
+    h.head_cube({'iris': '#3a6ad8', 'iris2': '#b8e0ff', 'mouth': 'smile'})
+    h.hair('#f0d68a', style='very_long', length=19, tip='#f8e8b0')
+    rib = r.bone('ribbon', h.head, (h.hs / 2 - 0.5, h.head_top + 1.5, 1.0))
+    for sx in (-1, 1):
+        SC.crbox(rib, (h.hs / 2 - 0.2, h.head_top + 1.5 + sx * 1.2, 1.4), (0.8, 2.2, 1.8), M('cloth', navy, accent=gold, trim=1), radius=0.3, name='bow')
+    orbiters(r, h.torso, (0, h.top + 1, 0), [M('gem', '#6fd8ff', glow=True), M('gem', '#b070ff', glow=True), M('gem', '#5ae08a', glow=True),
+             M('gem', '#ff8a3a', glow=True)], count=4, radius=8, size=1.8, speed=0.04, name='sparkles', shapes=[(1.6, 2.6, 1.6)])
     return r
 
 @recipe
 def savior():
     # 救世天主 セイヴァー — 白銀の神官服、穏やかな微笑みの青年、結界と救済、天然、慈愛の祈祷杖
+    # (r94, after sheet 12) a white vestment with blue panels and crosses, wide white sleeves banded in blue, a hood at the
+    # back, a gold cross ring standing behind the head with hanging blue banners
     r = Rig('savior')
-    h = Humanoid(r, 'man', skin='#f6e4d8', accent='#dac36c')
-    robe = M('cloth', '#f8f9fc', accent='#dac36c', trim=3, pattern='cross')
-    h.body(top_mat=M('cloth', '#f8f9fc', accent='#dac36c', seam=True), bottom_mat=robe, legs_mat=M('cloth', '#e8e8ef'),
-           boots_mat=M('cloth', '#d8c890'), arms_mat=M('cloth', '#f8f9fc', accent='#dac36c', trim=2), hands_mat=M('cloth', '#ffffff'), neck=None)
-    h.robe(robe, flare=2.2)
-    h.cape(M('cloth', '#e8ecf6', accent='#dac36c', trim=2), length=19)
-    h.stole(M('cloth', '#dac36c', accent='#ffffff', pattern='cross', trim=2))
+    h = Humanoid(r, 'man', skin='#f6e4d8', accent='#d8c070')
+    blue, gold = '#5470b0', '#d8c070'
+    h.body(top_mat=M('cloth', '#f8f9fc', accent=blue, pattern='kimono'), bottom_mat=M('cloth', blue, accent=gold, pattern='cross'),
+           legs_mat=M('cloth', '#e8e8ef'), boots_mat=M('cloth', '#f0f2f8', accent=blue, trim=2), arms_mat=M('cloth', '#f8f9fc', accent=blue, trim=2),
+           hands_mat=M('cloth', '#ffffff'), neck=None)
+    h.skirt(M('cloth', blue, accent=gold, trim=1, pattern='cross'), length=13, flare=0.0, tiers=1)
+    h.robe(M('cloth', '#f8f9fc', accent=blue, trim=3, pattern='cross'), flare=3.8, split=True)
+    h.kimono_sleeves(M('cloth', '#f8f9fc', accent=blue, trim=2, pattern='cross'), drop=6)
+    h.stole(M('cloth', blue, accent='#ffffff', pattern='cross', trim=2))
     h.head_cube({'iris': '#5a98d8', 'style': 'calm', 'mouth': 'smile'})
     h.hair('#e9eaf2', style='short', length=7, bangs='parted')
-    h.halo(M('ring', '#ffe9a0', width=0.16), radius=5, y=h.head_top - 2.5, tilt=0.2)
-    b, at = P.hand(h, 'l', P.upright('l'))
-    top = P.staff(b, at, M('metal', '#f0e8d0'), length=27, below=9)
-    P.cross_head(b, top, M('metal', '#dac36c'), M('gem', '#fff3b0'))
+    cross_crown(r, h, M('metal', gold), None, radius=6.4, n=8, tall=(2.8, 1.8), vertical=True, name='halo')
     return r
 
 @recipe
 def gokuka():
     # 外業呪禍 獄華 — 少女のようで獣・竜・病の怪異、肩口の獣毛、牙、鱗、竜の鉤爪、色彩の変わる不定形の液体の衣
+    # (r94, after sheet 13) silver-lavender hair to the ground, a black robe dripping to the floor with glowing violet crosses,
+    # a great pale fur collar, black horns, bone-white dragon claws
     r = Rig('gokuka')
-    h = Humanoid(r, 'woman', skin='#eadce8', accent='#af55bb')
-    goo = M('oilslick', '#1e1830')
-    h.body(top_mat=goo, bottom_mat=goo, legs_mat=M('scale', '#3a2a4a'), boots_mat=M('horn', '#2a1a2a', tip='#af55bb'),
-           arms_mat=M('scale', '#3a2a4a'), hands_mat=M('horn', '#2a1a2a', tip='#e070f0', glow=True), neck=None)
-    h.skirt(goo, length=12, flare=2.0, tiers=1)
-    h.fur_collar(M('fur', '#4a3a40', tip='#2a2030'))
-    h.head_cube({'iris': '#c060e0', 'iris2': '#ffb0ff', 'style': 'slit', 'mouth': 'fang', 'glow_eyes': True, 'marks': '#af55bb'})
-    h.hair('#322439', style='very_long', length=18, tip='#af55bb', bangs='messy')
-    h.horns(M('horn', '#2a1a2a', tip='#af55bb', glow=True), kind='dragon', length=7, spread=0.5, base=2)
-    tail(r, h.hips, (0, h.hip_y - 1, 2), M('scale', '#3a2a4a', accent='#af55bb', pattern='marks', pattern_glow=True), segments=6,
-         length=3, width=3, taper=0.82, droop=0.2)
+    h = Humanoid(r, 'woman', skin='#eadce8', accent='#9a6ae0')
+    goo = M('cloth', '#18141f', accent='#9a6ae0', pattern='cross', pattern_glow=True)
+    h.body(top_mat=goo, bottom_mat=goo, legs_mat=M('scale', '#2a2234'), boots_mat=M('horn', '#2a1a2a', tip='#9a6ae0'),
+           arms_mat=M('cloth', '#18141f', accent='#9a6ae0', trim=1), hands_mat=M('horn', '#e8e4ec', tip='#b8a8d8'), neck=None)
+    h.robe(M('cloth', '#18141f', accent='#9a6ae0', trim=1, pattern='cross', pattern_glow=True), flare=4.6)
+    h.kimono_sleeves(M('cloth', '#18141f', accent='#9a6ae0', trim=1, pattern='cross', pattern_glow=True), drop=8)
+    h.fur_collar(M('fur', '#d8d4dc', tip='#a8a0b4'))
+    h.head_cube({'iris': '#9a6ae0', 'iris2': '#e0c8ff', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#c8c4d8', style='very_long', length=22, tip='#9a90b8', bangs='messy')
+    h.horns(M('horn', '#1e1826', tip='#9a6ae0', glow=True), kind='dragon', length=8, spread=0.4, base=2)
     for side in ('r', 'l'):
-        P.claws(h, side, M('horn', '#2a1a2a', tip='#e070f0', glow=True), length=4)
-    orbiters(r, h.torso, (0, h.top + 6, 0), M('slime', '#c070e0', alpha=170), count=4, radius=8, size=2, speed=0.04, name='drops')
+        P.claws(h, side, M('horn', '#e8e4ec', tip='#b8a8d8'), length=5)
+    orbiters(r, h.torso, (0, h.top + 6, 0), M('gem', '#9a6ae0', glow=True), count=4, radius=8, size=1.4, speed=0.03, name='drops')
     return r
 
 @recipe
 def merlinus():
     # 魔導深淵 メルリヌス — 白銀の髪、深い紫のローブの幼い少女（元は老賢者）、悠久の叡智の瞳、お茶目、杖と無詠唱の魔導書
+    # (r94, after sheet 14) a wide-brimmed violet witch's hat with a gold band and cyan stones, a violet robe with gold and cyan
+    # runes, a white skirt under it, a dark grimoire glowing cyan held open
     r = Rig('merlinus')
-    h = Humanoid(r, 'child', skin='#fbe8e0', accent='#b294ee')
-    robe = M('cloth', '#492565', accent='#d8c8ff', trim=2, pattern='stars', pattern_glow=True, glow_amount=0.35)
-    h.body(top_mat=M('cloth', '#492565', accent='#e6d070', seam=True), bottom_mat=robe, legs_mat=M('cloth', '#3a1e50'),
-           boots_mat=M('cloth', '#2a1a3a'), arms_mat=M('cloth', '#492565', accent='#b294ee', trim=2))
-    h.robe(robe, flare=2.6)
-    h.kimono_sleeves(M('cloth', '#492565', accent='#b294ee', trim=2), drop=3)
+    h = Humanoid(r, 'child', skin='#fbe8e0', accent='#d8b054')
+    vio, gold, cyan = '#3a2458', '#d8b054', '#4ee0e0'
+    robe = M('cloth', vio, accent=cyan, trim=2, pattern='runes', pattern_glow=True, glow_amount=0.35)
+    h.body(top_mat=M('cloth', vio, accent=gold, pattern='gold_lines'), bottom_mat=M('cloth', '#f2eef4'), legs_mat=M('cloth', '#1e1828'),
+           boots_mat=M('cloth', '#1e1828', accent=gold, trim=2), arms_mat=M('cloth', vio, accent=gold, trim=2))
+    h.skirt(M('cloth', '#f2eef4', accent=vio, trim=1), length=9, flare=0.0, tiers=1)
+    h.robe(robe, flare=3.4, split=True)
+    h.kimono_sleeves(M('cloth', vio, accent=gold, trim=2), drop=5)
     h.head_cube({'iris': '#9a6af0', 'iris2': '#e0d0ff', 'style': 'big', 'mouth': 'smile', 'blush': True})
-    h.hair('#eef1ff', style='long', length=13, tip='#d8dcf8')
-    b, at = P.hand(h, 'r', P.upright('r'))
-    top = P.staff(b, at, M('wood', '#5a3a2a'), length=20, below=5)
-    P.crook_head(b, top, M('wood', '#5a3a2a'), M('gem', '#c8a0ff'))
+    h.hair('#eef1ff', style='very_long', length=15, tip='#d8dcf8')
+    # the witch's hat: a wide brim, a tall cone bent back at the tip, a gold band with cyan stones
+    hat = r.bone('hat', h.head, (0, h.head_top, 0), anim='sway', ax=2, amp=0.03, speed=0.05)
+    hm = M('cloth', vio, accent=gold, pattern='stars')
+    SC.torus(hat, (0, h.head_top + 0.6, 0), 6.2, 0.55, hm, axis='y', k=6, n=32, name='brim')
+    SC.sweep(hat, [(0, h.head_top + 0.6, 0), (0, h.head_top + 0.3, 0)], [6.2, 6.0], None, hm, k=24, caps=('flat', 'flat'), name='brim_disc', info={'hem': False})
+    pts = SC.bezier((0, h.head_top + 0.5, 0), (0, h.head_top - 5, 0.4), (0, h.head_top - 8.5, 2.0), (0, h.head_top - 9.5, 5.0), n=12)
+    SC.sweep(hat, pts, lambda t: 4.6 * (1 - 0.92 * t), None, hm, k=12, caps=('flat', 'point'), name='cone', info={'hem': False})
+    SC.torus(hat, (0, h.head_top - 0.6, 0), 4.3, 0.42, M('metal', gold), axis='y', k=6, n=28, name='hat_band')
+    TK.crystal(hat, (0, h.head_top - 0.7, -4.5), 0.55, M('gem', cyan, glow=True), long=1.4)
+    for sx in (-1, 1):
+        TK.crystal(hat, (sx * 5.4, h.head_top + 1.6, -1.5), 0.4, M('gem', cyan, glow=True), long=1.8)
     bk = r.bone('grimoire', h.torso, (7, h.top + 2, -3), anim='float', amp=0.8, speed=0.08)
-    P.book(bk, (7, h.top + 2, -3), M('cloth', '#5a2a1a', accent='#e6d070', pattern='runes', pattern_glow=True), M('cloth', '#f0e6c8'))
+    P.book(bk, (7, h.top + 2, -3), M('cloth', '#1a2230', accent=cyan, pattern='runes', pattern_glow=True), M('cloth', '#f0e6c8'))
+    r.height = round(24 - h.head_top + 3.0, 3)          # (r94) the tall hat stands above the hitbox, the figure keeps its size
     return r
 
 @recipe
 def arcana():
     # 運命流転 アルカナ — 奇跡のような美貌と神聖な光の天使、星の光を編んだ羽、過去現在未来を映す瞳、運命札
+    # (r94, after sheet 20) a cream and violet layered robe with gold stars, wide sleeves, cream hair in long waves, a gold
+    # star ring over the head, wings of cream and lavender light with gold stars, gold chains of stars about her
     r = Rig('arcana')
     h = Humanoid(r, 'woman', skin='#faeae2', accent='#dabd72')
-    robe = M('cloth', '#f4f5fc', accent='#dabd72', trim=2, pattern='stars', pattern_glow=True)
-    h.body(top_mat=M('cloth', '#f4f5fc', accent='#dabd72', pattern='kimono'), bottom_mat=robe, legs_mat=M('cloth', '#e6e8f4'),
-           boots_mat=M('metal', '#dabd72'), arms_mat=M('cloth', '#f4f5fc', accent='#dabd72', trim=2))
-    h.robe(robe, flare=2.2)
+    vio, cream, gold = '#5a4486', '#f4ecd8', '#dabd72'
+    h.body(top_mat=M('cloth', vio, accent=gold, pattern='stars', pattern_glow=True), bottom_mat=M('cloth', vio), legs_mat=M('cloth', '#e6e0f0'),
+           boots_mat=M('cloth', cream, accent=gold, trim=2), arms_mat=M('cloth', cream, accent=vio, trim=2))
+    h.skirt(M('cloth', vio, accent=gold, trim=2, pattern='stars', pattern_glow=True), length=15, flare=0.0, tiers=1)
+    h.robe(M('cloth', cream, accent=gold, trim=2, pattern='embroidery'), flare=4.4, split=True)
+    h.kimono_sleeves(M('cloth', cream, accent=vio, trim=2), drop=7)
     h.head_cube({'iris': '#7a6ad8', 'iris2': '#ffe9a0', 'style': 'calm', 'mouth': 'smile', 'glow_eyes': True})
-    h.hair('#f8eed2', style='very_long', length=20, tip='#fff8e8')
-    h.halo(M('ring', '#ffe9a0', width=0.12, inner=0.75), radius=5, y=h.head_top - 2.5, tilt=0.2)
+    h.hair('#f4e8cc', style='very_long', length=21, tip='#fff4dc')
+    cross_crown(r, h, M('metal', gold), M('gem', '#ffe9a0', glow=True), radius=5.6, lift=1.8, n=8, tall=(2.6, 1.6))
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#fffaf0', tip='#ffe0a0', glow=True), span=16, height=15, rest=0.45)
-    orbiters(r, h.torso, (0, h.top + 1, 0), M('cloth', '#f8f0dc', accent='#7a5ad8', pattern='cross'), count=3, radius=10, speed=0.03,
-             name='cards', shapes=[(2, 3, 0)])
+        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#f6eee0', tip='#b8a0e8', glow=True), span=18, height=17, rest=0.45)
+    orbiters(r, h.torso, (0, h.top + 1, 0), M('plane', '#ffe08a', shape='star', glow=True), count=6, radius=10, speed=0.03,
+             name='cards', shapes=[(1.6, 1.6, 0)])
     return r
 
 @recipe
 def hakyoku():
     # 無窮覇帝 覇極 — 龍の尾と翼、獣の四肢、王冠のような角、十歳ほどの美少女と獣と兵器の混合、罅割れ・回路の光る文様、爪
+    # (r94, after sheet 23) black armour cracked with violet light, great black-and-violet dragon wings, a long armoured tail
+    # with a blade at its end, a crown of black horns with violet gems, silver hair, armoured claws
     r = Rig('hakyoku')
-    h = Humanoid(r, 'child', skin='#f1e6ee', accent='#ff627f')
+    h = Humanoid(r, 'child', skin='#f1e6ee', accent='#9a5aff')
+    vio = '#9a5aff'
     crack = dict(pattern='cracks', pattern_glow=True, glow_amount=0.7)
-    h.body(top_mat=M('metal', '#211e2e', accent='#ff627f', **crack), bottom_mat=M('cloth', '#2a2438', accent='#ff627f', **crack),
-           legs_mat=M('fur', '#ddd9ea'), boots_mat=M('horn', '#2a2438', tip='#ff627f'), arms_mat=M('fur', '#ddd9ea'),
-           hands_mat=M('horn', '#211e2e', tip='#ff627f', glow=True), neck=None)
-    h.skirt(M('cloth', '#2a2438', accent='#ff627f', trim=1, **crack), length=6, flare=1.4, tiers=1)
-    h.head_cube({'iris': '#ff3a6a', 'iris2': '#ffd0e0', 'style': 'slit', 'mouth': 'fang', 'glow_eyes': True, 'marks': '#ff627f'})
-    h.hair('#e0dcec', style='long', length=13, tip='#ff9ab0', bangs='messy')
-    h.crown(M('horn', '#2a2438', tip='#ff627f', glow=True), spikes=5, tall=3)
-    tail(r, h.hips, (0, h.hip_y - 1, 1.5), M('scale', '#2a2438', accent='#ff627f', pattern='circuit', pattern_glow=True), segments=6,
-         length=3, width=2, taper=0.9, droop=0.2)
+    h.body(top_mat=M('metal', '#1c1824', accent=vio, **crack), bottom_mat=M('metal', '#1c1824', accent=vio, **crack),
+           legs_mat=M('metal', '#24202e', accent=vio, **crack), boots_mat=M('horn', '#1c1824', tip=vio), arms_mat=M('metal', '#24202e', accent=vio, **crack),
+           hands_mat=M('horn', '#1c1824', tip=vio, glow=True), neck=None)
+    h.shoulder_pads(M('metal', '#1c1824', accent=vio, **crack), size=3.0)
+    h.coat_tails(M('membrane', '#2a2040', accent=vio), length=12)
+    h.head_cube({'iris': '#9a6af0', 'iris2': '#e0d0ff', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#d8d4e4', style='very_long', length=16, tip='#a89cc8', bangs='messy')
+    h.horns(M('horn', '#1c1824', tip=vio, glow=True), kind='dragon', length=9, spread=0.5, base=2.2)
+    h.crown(M('horn', '#1c1824', tip=vio, glow=True), gems=M('gem', vio, glow=True), spikes=7, tall=3.2)
+    last = tail(r, h.hips, (0, h.hip_y - 1, 1.5), M('scale', '#1c1824', accent=vio, pattern='circuit', pattern_glow=True), segments=8,
+                length=3.4, width=3.2, taper=0.88, droop=-0.08)
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1, h.top + 2, 1.5), 'membrane', M('membrane', '#2a2438', accent='#ff627f'), span=10, height=8,
-             mat2=M('horn', '#211e2e', tip='#ff627f'), rest=0.5)
+        wing(r, h.torso, sx, (sx * 1, h.top + 2, 1.5), 'membrane', M('membrane', '#2a1e44', accent=vio), span=17, height=16,
+             mat2=M('horn', '#1c1824', tip=vio), rest=0.35)
     for side in ('r', 'l'):
-        P.claws(h, side, M('horn', '#2a2438', tip='#ff627f', glow=True), length=3)
+        P.claws(h, side, M('horn', '#1c1824', tip=vio, glow=True), length=4)
     return r
 
 @recipe
 def shinra():
     # 万物天敵 シンラ — 人と獣の混ざった美しき鬼の少女、小さな角、尖った耳、牙、鉤爪、普段は街の片隅で花を育てる
+    # (r94, after sheet 24) a white blouse with wide sleeves, a long black skirt with a dark red check at the hem, a red belt,
+    # black boots, long black hair with a red flower, small pale horns, pointed ears, black claws
     r = Rig('shinra')
-    h = Humanoid(r, 'woman', skin='#f8e4dc', accent='#bb5476')
-    dress = M('cloth', '#f3eadf', accent='#bb5476', trim=2, pattern='vine')
-    h.body(top_mat=M('cloth', '#f3eadf', accent='#bb5476', pattern='kimono'), bottom_mat=M('cloth', '#f3eadf'), legs_mat=M('skin', '#f8e4dc'),
-           boots_mat=M('cloth', '#5a3a3a'), arms_mat=M('cloth', '#f3eadf', accent='#bb5476', trim=2), hands_mat=M('horn', '#f8e4dc', tip='#bb5476'))
-    h.skirt(dress, length=10, flare=1.4, tiers=2)
-    h.head_cube({'iris': '#c0305a', 'iris2': '#ffb0c8', 'style': 'sad', 'mouth': 'fang'})
-    h.hair('#262230', style='long', length=14, tip='#3a2a40')
-    h.horns(M('horn', '#f0e0d8', tip='#bb5476', glow=True), kind='oni', length=3, base=1)
+    h = Humanoid(r, 'woman', skin='#f8e4dc', accent='#a02a34')
+    red = '#a02a34'
+    h.body(top_mat=M('cloth', '#ece4da', accent=red, pattern='kimono'), bottom_mat=M('cloth', '#1e1a20'), legs_mat=M('cloth', '#1e1a20'),
+           boots_mat=M('cloth', '#1a1418', accent='#6a5a50', trim=2), arms_mat=M('cloth', '#ece4da', accent='#3a3030', trim=2),
+           hands_mat=M('horn', '#2a2024', tip=red))
+    h.kimono_sleeves(M('cloth', '#ece4da', accent='#3a3030', trim=2), drop=4)
+    h.skirt(M('cloth', '#1e1a20', accent=red, trim=2, pattern='asanoha'), length=14, flare=0.6, tiers=1)
+    h.belt(M('cloth', red), buckle=M('metal', '#b0a090'))
+    h.head_cube({'iris': '#c0303a', 'iris2': '#ff9a9a', 'style': 'calm'})
+    h.hair('#1e1a22', style='very_long', length=19, tip='#2a2228')
+    h.horns(M('horn', '#e8dcd0', tip='#c8b8a8'), kind='oni', length=4, base=1.4)
     h.ears('elf', length=3)
-    tail(r, h.hips, (0, h.hip_y - 1, 2), M('fur', '#262230'), segments=5, length=3, width=2, taper=0.9, droop=0.25)
-    h.head.box((3.5, h.head_top + 1, -2), (2, 2, 2), M('gem', '#ff9ab8', glow=False), name='flower')
+    for i, (dx, dy) in enumerate(((0, 0), (1.1, 0.8), (-0.6, 1.2))):
+        TK.sphere(h.head, (h.hs / 2 - 0.2 + dx * 0.3, h.head_top + 1.4 + dy, -1.0 + dx), 0.8, M('cloth', red), name='flower')
     for side in ('r', 'l'):
-        P.claws(h, side, M('horn', '#f0e0d8', tip='#bb5476'), length=3)
+        P.claws(h, side, M('horn', '#2a2024', tip=red), length=3)
     return r
 
 @recipe
 def ain_sof_aur():
     # 全界支配 アインソフオウル — 透明な雰囲気の少年、衣冠束帯を思わせる神聖な装束、頭上に浮かぶ淡く輝く王冠
+    # (r94, after sheet 25) a white over-robe with gold edges, open over a navy robe with gold lines, pale blue sashes, a gold
+    # crown ring with blue crystals over the head, blue crystals and starry panels floating about him
     r = Rig('ain_sof_aur')
-    h = Humanoid(r, 'youth', skin='#f8ece8', accent='#a791ee')
-    robe = M('cloth', '#f3ecfa', accent='#a791ee', trim=3, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#6a5aa8', accent='#e8e0ff', pattern='kimono'), bottom_mat=robe, legs_mat=M('cloth', '#e8e0f4'),
-           boots_mat=M('cloth', '#2a2440'), arms_mat=M('cloth', '#f3ecfa', accent='#a791ee', trim=2))
-    h.robe(robe, flare=3.0)
-    h.kimono_sleeves(M('cloth', '#f3ecfa', accent='#a791ee', trim=2), drop=6)
-    h.head_cube({'iris': '#8a7ae8', 'iris2': '#e0d8ff', 'style': 'calm', 'glow_eyes': True})
-    h.hair('#dbe3fa', style='short', length=7, bangs='bangs')
-    cap = r.bone('kanmuri', h.head, (0, h.head_top, 0))
-    cap.box((-2, h.head_top - 3, -2), (4, 3, 4), M('cloth', '#1a1828', accent='#a791ee', trim_top=True), name='kanmuri')
-    cap.box((-0.5, h.head_top - 2, 2), (1, 8, 0), M('cloth', '#1a1828'), name='ei')
-    # 頭上に浮かぶ淡く輝く王冠
-    h.crown(M('energy', '#cbbcff'), gems=M('gem', '#ffffff'), spikes=5, tall=2, lift=5, name='light_crown')
-    orbiters(r, h.torso, (0, h.top + 4, 0), M('plane', '#cbbcff', shape='diamond', glow=True), count=5, radius=11, speed=0.02,
-             name='branches', shapes=[(3, 3, 0)])
+    h = Humanoid(r, 'youth', skin='#f8ece8', accent='#d8b054')
+    navy, gold = '#1e2448', '#d8b054'
+    h.body(top_mat=M('cloth', navy, accent=gold, pattern='gold_lines'), bottom_mat=M('cloth', navy), legs_mat=M('cloth', '#e8e0f4'),
+           boots_mat=M('cloth', navy, accent=gold, trim=2), arms_mat=M('cloth', '#f6f8fc', accent=gold, trim=2))
+    h.skirt(M('cloth', navy, accent=gold, trim=1, pattern='gold_lines'), length=14, flare=0.0, tiers=1)
+    h.robe(M('cloth', '#f6f8fc', accent=gold, trim=2, pattern='embroidery'), flare=4.0, split=True)
+    h.kimono_sleeves(M('cloth', '#f6f8fc', accent='#8ab0e8', trim=2), drop=7)
+    h.stole(M('cloth', '#a8c8f0', accent='#ffffff', trim=1))
+    h.head_cube({'iris': '#5a7ad8', 'iris2': '#d8e4ff', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#e8eaf2', style='short', length=8, bangs='messy')
+    cross_crown(r, h, M('metal', gold), M('gem', '#8ac8ff', glow=True), radius=5.2, lift=1.8, n=10, tall=(2.4, 1.5))
+    orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#8ac8ff', glow=True), M('cloth', '#2a3a8a', accent='#cfe0ff', pattern='stars', pattern_glow=True)],
+             count=6, radius=11, speed=0.02, name='branches', shapes=[(1.4, 3.2, 1.4), (2.4, 3.2, 0)])
     return r
 
 @recipe
 def angra_mainyu():
     # 全害惡徳 アンラマンユ — 褐色の肌に禍々しい文様、漆黒の衣、深淵のように暗い瞳、静けさと品格
+    # (r94, after sheet 26) layered black robes with gold borders and violet stones, wide sleeves, a circlet, black horns
+    # curling back, black hair to the shoulders, violet eyes, a haze of violet about him
     r = Rig('angra_mainyu')
-    h = Humanoid(r, 'man', skin='#8a6248', accent='#a0474e')
-    black = M('cloth', '#1c1822', accent='#a0474e', trim=2, pattern='marks', pattern_glow=True)
-    h.body(top_mat=M('cloth', '#1c1822', accent='#a0474e', pattern='kimono'), bottom_mat=M('cloth', '#1c1822'), legs_mat=M('cloth', '#141018'),
-           boots_mat=M('cloth', '#0e0a12'), arms_mat=M('skin', '#8a6248', accent='#c04a50', pattern='marks', pattern_glow=True),
-           hands_mat=M('skin', '#8a6248'), sleeve_len=3)
-    h.robe(black, flare=2.0, split=True)
-    h.cape(M('cloth', '#141018', accent='#a0474e', trim=2), length=19)
-    h.head_cube({'iris': '#3a1a2a', 'iris2': '#c0303a', 'style': 'calm', 'marks': '#c04a50', 'line': '#120c10'})
-    h.hair('#161520', style='short', length=7, bangs='swept')
-    orbiters(r, h.torso, (0, h.top + 6, 0), M('gem', '#4a1020'), count=4, radius=9, size=2, speed=0.03, name='malice')
+    h = Humanoid(r, 'man', skin='#8a6248', accent='#d8b054')
+    gold, vio = '#c8a050', '#8a5ad8'
+    h.body(top_mat=M('cloth', '#1a161e', accent=gold, pattern='kimono'), bottom_mat=M('cloth', '#1a161e', accent=gold, pattern='gold_lines'),
+           legs_mat=M('cloth', '#141018'), boots_mat=M('cloth', '#0e0a12', accent=gold, trim=1), arms_mat=M('cloth', '#1a161e', accent=gold, trim=2),
+           hands_mat=M('skin', '#8a6248'))
+    h.robe(M('cloth', '#1a161e', accent=gold, trim=2, pattern='gold_lines'), flare=3.6, split=True)
+    h.kimono_sleeves(M('cloth', '#1a161e', accent=gold, trim=2, pattern='marks'), drop=7)
+    h.stole(M('cloth', '#2a2230', accent=gold, pattern='cross'))
+    h.head_cube({'iris': '#6a3ab8', 'iris2': '#c8a0ff', 'style': 'calm', 'marks': '#2a1a30', 'line': '#120c10'})
+    h.hair('#161520', style='long', length=9, bangs='messy')
+    h.horns(M('horn', '#1a1420', tip=vio), kind='ram', length=5, base=1.8)
+    orbiters(r, h.torso, (0, h.top + 6, 0), M('gem', vio, glow=True), count=4, radius=9, size=1.6, speed=0.03, name='malice')
     return r
 
 @recipe
 def magna_mater():
     # 始源母胎 マグナ・マーテル — 羽、鱗、猫のような瞳、蔦のような指、草木の蔓の髪、慈愛の母
+    # (r94, after sheet 27) a long cream gown overgrown with green vines and white flowers, wide cream sleeves, long green
+    # hair, a crown of branches and gold, great cream wings hung with vines
     r = Rig('magna_mater')
-    h = Humanoid(r, 'woman', skin='#f4e0d0', accent='#dbb685')
-    leafy = M('cloth', '#446a4a', accent='#dbb685', trim=2, pattern='vine')
-    h.body(top_mat=M('cloth', '#5a8a5a', accent='#f0d8a0', pattern='kimono'), bottom_mat=leafy, legs_mat=M('scale', '#7a9a6a'),
-           boots_mat=M('wood', '#5a4030'), arms_mat=M('scale', '#e8d8c0'), hands_mat=M('wood', '#5a7a40'))
-    h.robe(leafy, flare=2.6)
-    h.head_cube({'iris': '#c8a030', 'iris2': '#fff0a0', 'style': 'slit', 'mouth': 'smile'})
-    h.hair('#749a66', style='very_long', length=20, tip='#a8d080', bangs='parted')
-    for i, col in enumerate(['#ff9ab8', '#fff0a0', '#ffffff']):
-        TK.sphere(h.head, (-2.2 + i * 2.2, h.head_top + 0.2, -h.hs / 2 - 0.55), 0.45, M('gem', col, glow=False), name='bloom')
-    h.ears('elf', length=3)
-    for side in ('r', 'l'):
-        b, (x, y, z) = P.hand(h, side, (0.15, 0, 0))
-        for k in range(3):
-            b.box((x - 1 + k, y + 1.5, z - 0.5 + (k % 2)), (0, 3 + k % 2, 1), M('leaf', '#5a8a40'), name='vine_finger')
+    h = Humanoid(r, 'woman', skin='#f4e0d0', accent='#d8b054')
+    cream, green, gold = '#f2ead6', '#5a8a3a', '#d8b054'
+    h.body(top_mat=M('cloth', cream, accent=gold, pattern='kimono'), bottom_mat=M('cloth', cream), legs_mat=M('cloth', cream),
+           boots_mat=M('cloth', cream, accent=gold, trim=1), arms_mat=M('cloth', cream, accent=green, trim=2, pattern='vine'), hands_mat=M('wood', '#5a7a40'))
+    h.skirt(M('cloth', cream, accent=gold, trim=1, pattern='embroidery'), length=15, flare=0.0, tiers=1)
+    h.robe(M('cloth', cream, accent=green, trim=2, pattern='vine'), flare=4.6, split=True)
+    h.kimono_sleeves(M('cloth', cream, accent=green, trim=2, pattern='vine'), drop=8)
+    h.head_cube({'iris': '#4a9a5a', 'iris2': '#d0f0a0', 'style': 'calm', 'mouth': 'smile'})
+    h.hair('#8ab05a', style='very_long', length=21, tip='#c0d890', bangs='parted')
+    h.wreath(M('leaf', green), blossoms=('#ffffff', '#fff4c0', '#ffffff'))
+    cross_crown(r, h, M('metal', gold), None, radius=4.8, lift=0.6, n=6, tall=(1.8, 1.2))
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#e8dcc0', tip='#8ab070'), span=13, height=12, rest=0.5)
+        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#f0e8d4', tip='#8ab05a'), span=18, height=17, rest=0.4)
     return r
 
 @recipe
 def ouroboros():
     # 無限円環 ウロボロス — 背に巨大な車輪を背負う穏やかな青年、時間・生命・宇宙の円環の象徴
+    # (r94, after sheet 28) a cream robe with teal panels and gold borders, wide sleeves, black trousers, silver-white hair with a
+    # gold ornament, the great gold wheel at his back with a white dragon coiled round it
     r = Rig('ouroboros')
-    h = Humanoid(r, 'man', skin='#f4e0d4', accent='#dfb971')
-    robe = M('cloth', '#3a455e', accent='#dfb971', trim=2, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#3a455e', accent='#dfb971', seam=True), bottom_mat=robe, legs_mat=M('cloth', '#2a3246'),
-           boots_mat=M('cloth', '#1e2434'), arms_mat=M('cloth', '#3a455e', accent='#dfb971', trim=2))
-    h.robe(robe, flare=2.0)
-    h.head_cube({'iris': '#d8a840', 'iris2': '#fff0b0', 'style': 'calm', 'mouth': 'smile'})
-    h.hair('#7a8092', style='long', length=10, tip='#a0a8b8')
+    h = Humanoid(r, 'youth', skin='#f4e0d4', accent='#d8b054')
+    cream, teal, gold = '#efe6d2', '#1e4a52', '#c8a050'
+    h.body(top_mat=M('cloth', teal, accent=gold, pattern='kimono'), bottom_mat=M('cloth', teal, accent=gold, pattern='gold_lines'),
+           legs_mat=M('cloth', '#1e1e24'), boots_mat=M('cloth', '#1e1e24', accent=gold, trim=2), arms_mat=M('cloth', cream, accent=teal, trim=2))
+    h.skirt(M('cloth', teal, accent=gold, trim=1, pattern='gold_lines'), length=11, flare=0.0, tiers=1)
+    h.robe(M('cloth', cream, accent=teal, trim=2, pattern='embroidery'), length=13, flare=3.4, split=True)
+    h.kimono_sleeves(M('cloth', cream, accent=teal, trim=2), drop=7)
+    h.head_cube({'iris': '#2aa8a0', 'iris2': '#c0fff4', 'style': 'calm', 'mouth': 'smile'})
+    h.hair('#e8e4da', style='short', length=8, bangs='messy')
     wheel = r.bone('wheel', h.torso, (0, h.top + 4, 5), anim='spin', ax=2, speed=0.02, cast=0.0)
-    TK.wheel(wheel, (0, h.top + 4, 5), 8.5, M('metal', '#b08a48', accent='#6a4a20', pattern='filigree'), runes=M('energy', '#8ab0e8'),
-             hub=M('gem', '#dfb971'))
+    TK.wheel(wheel, (0, h.top + 4, 5), 10.0, M('metal', gold, accent='#6a4a20', pattern='filigree'), runes=M('energy', '#6ad8d0'),
+             hub=M('gem', '#6ad8d0'))
+    # the white dragon coiled round the wheel's rim, its head over the right shoulder
+    pts = [(10.6 * math.sin(a), h.top + 4 - 10.6 * math.cos(a), 5.8) for a in [i * 0.3 for i in range(19)]]
+    SC.sweep(wheel, pts, lambda t: 0.45 + 0.35 * t, None, M('scale', '#f0ece4', accent='#6ad8d0'), k=8, caps=('point', 'round'), name='dragon',
+             info={'hem': False})
+    hx, hy, hz = pts[-1]
+    SC.crbox(wheel, (hx - 1.0, hy - 0.6, hz - 1.0), (3.2, 2.0, 2.4), M('scale', '#f0ece4'), radius=0.4, name='dragon_head')
     return r
 
 @recipe
 def miyohime():
     # 万律自在神 御世姫命 — ナイトドレスと巫女服が融けた霊布、禍々しい王冠、極彩色の幾何学光輪、星海を封じた結晶群、
     # 黒・銀・虹に移ろう髪、罅割れの神紋
+    # (r94, after sheet 30) a white shrine-maiden robe under layered black kimono sleeves and train patterned with stars and
+    # gold, a red sash with tassels, black hair streaked silver, a gold crown of crystals and rings, crystal stars about her
     r = Rig('miyohime')
-    h = Humanoid(r, 'child', skin='#f8eef2', accent='#ba84f0')
-    dress = M('cloth', '#342c54', accent='#ba84f0', trim=2, pattern='stars', pattern_glow=True)
-    h.body(top_mat=M('cloth', '#f8f4fc', accent='#c02a4a', pattern='kimono'), bottom_mat=M('cloth', '#c02a4a'), legs_mat=M('cloth', '#342c54'),
-           boots_mat=M('cloth', '#1a1428'), arms_mat=M('cloth', '#f8f4fc', accent='#c02a4a', trim=2),
+    h = Humanoid(r, 'child', skin='#f8eef2', accent='#d8b054')
+    gold, red = '#d8b054', '#b0202e'
+    h.body(top_mat=M('cloth', '#f8f4fc', accent=red, pattern='kimono'), bottom_mat=M('cloth', '#f8f4fc'), legs_mat=M('cloth', '#f8f4fc'),
+           boots_mat=M('cloth', '#1a1418', accent=red, trim=2), arms_mat=M('cloth', '#1a1626', accent=gold, trim=2),
            hands_mat=M('skin', '#f8eef2', accent='#ba84f0', pattern='cracks', pattern_glow=True))
-    h.robe(dress, flare=3.0, split=True)
-    h.kimono_sleeves(M('cloth', '#f8f4fc', accent='#ba84f0', trim=2, pattern='stars', pattern_glow=True), drop=4)
-    h.head_cube({'iris': '#b070ff', 'iris2': '#7ffff0', 'style': 'big', 'mouth': 'smile', 'glow_eyes': True, 'marks': ['forehead']})
-    h.hair('#dde2f0', style='very_long', length=18, tip='#c890ff', bangs='blunt')
-    crown = r.bone('dread_crown', h.head, (0, h.head_top - 3, 0), anim='float', amp=0.4, speed=0.05)
-    from figure import halo_ring
-    halo_ring(crown, (0, h.head_top - 1.6, 0), h.hs * 0.42, M('metal', '#3a2a4a', width=0.22, spikes=7, accent='#ba84f0',
-                                                                pattern='runes', pattern_glow=True))
-    geo = r.bone('geo_halo', h.head, (0, h.head_top + 1, 6), rot=(1.57, 0, 0), anim='spin', speed=0.015)
-    TK.poly_ring(geo, (0, h.head_top + 1, 6), 6.5, 7, 0.35, M('rainbow', '#ffffff'))
-    TK.poly_ring(geo, (0, h.head_top + 1, 6), 4.6, 7, 0.22, M('rainbow', '#ffffff'))
-    orbiters(r, h.torso, (0, h.top + 6, 0), [M('gem', '#ba84f0'), M('gem', '#7ffff0'), M('gem', '#ff7fd0')], count=6, radius=9,
-             size=2, speed=0.03, name='crystals')
+    h.skirt(M('cloth', '#f8f4fc', accent=red, trim=1), length=13, flare=0.0, tiers=1)
+    h.robe(M('cloth', '#1a1626', accent=gold, trim=2, pattern='stars', pattern_glow=True), flare=4.6, split=True)
+    h.kimono_sleeves(M('cloth', '#1a1626', accent=gold, trim=2, pattern='stars', pattern_glow=True), drop=8)
+    h.obi(M('cloth', red, accent=gold, pattern='band'), knot=M('cloth', red, accent=gold))
+    h.head_cube({'iris': '#7a6ad8', 'iris2': '#d8d0ff', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#16141c', style='very_long', length=20, tip='#d8dce8', bangs='blunt')
+    cross_crown(r, h, M('metal', gold), M('gem', '#c8b0ff', glow=True), radius=5.4, lift=1.4, n=12, tall=(3.0, 1.8))
+    cross_crown(r, h, M('metal', gold), None, radius=7.2, n=8, tall=(2.0, 1.4), vertical=True, name='geo_halo')
+    orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#c8b0ff', glow=True), M('gem', '#a8e8ff', glow=True)], count=6, radius=10,
+             size=1.6, speed=0.03, name='crystals', shapes=[(1.4, 2.8, 1.4)])
     return r
 
 @recipe
 def innocence():
     # 無垢なる全能 — 白銀とも月光ともつかない柔らかな髪、青・金・紫に変わる大きな瞳、六、七歳ほどの小さな子供、玩具箱
+    # (r94, after sheet 31) a long lavender coat with a hood and gold-trimmed cuffs, a cream shirt, brown trousers and boots, a
+    # satchel, silver hair with a violet tint, one eye blue and one gold, three little slime cubes (blue, gold, violet)
     r = Rig('innocence')
-    h = Humanoid(r, 'child', skin='#fdeee8', accent='#c993ff')
-    dress = M('cloth', '#f6f6ff', accent='#c993ff', trim=2)
-    h.body(top_mat=dress, bottom_mat=dress, legs_mat=M('cloth', '#ffffff'), boots_mat=M('cloth', '#e2e5ff'), arms_mat=dress, boots_h=2)
-    h.skirt(M('cloth', '#e6e8ff', accent='#c993ff', trim=2), length=7, flare=1.6, tiers=2)
-    h.head_cube({'iris': '#6a8aff', 'iris2': '#ffd76a', 'style': 'big', 'mouth': 'smile', 'blush': True, 'glow_eyes': True,
-                 'heterochromia': '#c993ff'})
-    h.hair('#edf1fb', style='long', length=11, tip='#d8c8ff', ahoge=True)
-    h.halo(M('ring', '#d8b8ff', width=0.14, inner=0.6), radius=4, y=h.head_top - 2, tilt=0.25)
-    box = r.bone('toybox', h.torso, (-7, h.top + 5, -2), anim='float', amp=0.8, speed=0.07)
-    box.cbox((-7, h.top + 5, -2), (3, 3, 3), M('cloth', '#f0d0ff', accent='#ffffff', pattern='stars'), name='box')
-    orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#ffd76a'), M('gem', '#6a8aff'), M('gem', '#c993ff')], count=5, radius=8,
-             size=1, speed=0.04, name='toys')
+    h = Humanoid(r, 'child', skin='#fdeee8', accent='#d8b054')
+    lav, gold = '#9a88c8', '#d8b054'
+    h.body(top_mat=M('cloth', '#f2ead8', accent='#8a6a48', pattern='kimono'), bottom_mat=M('cloth', '#4a3428'), legs_mat=M('cloth', '#4a3428'),
+           boots_mat=M('cloth', '#5a3a22', accent=gold, trim=2), arms_mat=M('cloth', lav, accent=gold, trim=2), boots_h=3)
+    h.jacket(M('cloth', lav, accent=gold, pattern='cross'))
+    h.coat_tails(M('cloth', lav, accent=gold, trim=2, pattern='cross'), length=9)
+    h.belt(M('cloth', '#6a4a30'), buckle=M('metal', gold))
+    h.head_cube({'iris': '#4a8aff', 'iris2': '#ffd76a', 'style': 'big', 'mouth': 'smile', 'blush': True, 'heterochromia': '#ffc040'})
+    h.hair('#e4e0f0', style='long', length=11, tip='#c8b8e8', ahoge=True)
+    SC.crbox(h.hips, (-3.4, h.pelvis_y + 1.0, -0.4), (1.2, 2.6, 2.8), M('cloth', '#6a4a30', accent=gold, trim=1), radius=0.3, name='satchel')
+    orbiters(r, h.torso, (0, h.top + 2, 0), [M('slime', '#6ac8ff', alpha=200), M('slime', '#ffcc40', alpha=200), M('slime', '#c08aff', alpha=200)],
+             count=3, radius=8, size=2.6, speed=0.035, name='toys')
     return r
 
 @recipe
@@ -520,25 +644,33 @@ def brutality():
 @recipe
 def cursed_love():
     # 邪沌の呪詛 — 腰まで流れる艶やかな黒髪、深い葡萄酒色の瞳、白い肌、穏やかで優しい微笑み、二十歳前後
+    # (r94, after sheet 33) a long gown of dark wine red and black, patterned and slit at the front, wide sleeves, black flowers
+    # and red cords with gold crosses in the long black hair
     r = Rig('cursed_love')
-    h = Humanoid(r, 'woman', skin='#faeceb', accent='#aa4b71')
-    dress = M('cloth', '#351f36', accent='#aa4b71', trim=2, pattern='vine', pattern_glow=True)
-    h.body(top_mat=M('cloth', '#351f36', accent='#e0a0b8', pattern='kimono'), bottom_mat=M('cloth', '#351f36'), legs_mat=M('cloth', '#1a1018'),
-           boots_mat=M('cloth', '#120a10'), arms_mat=M('cloth', '#351f36', accent='#aa4b71', trim=2), hands_mat=M('cloth', '#1e121c'))
-    h.skirt(dress, length=13, flare=1.8, tiers=2)
-    h.head_cube({'iris': '#8a1838', 'iris2': '#e06a90', 'style': 'calm', 'mouth': 'smile'})
-    h.hair('#1b1724', style='very_long', length=20, tip='#2a1a30', bangs='blunt')
-    for i in range(3):
-        h.head.box((3.5, h.head_top + 1 + i * 2, -3 + i), (2, 2, 1), M('gem', '#7a1030', glow=False), grow=0.25, name='rose')
-    orbiters(r, h.torso, (0, h.top + 8, 0), M('plane', '#aa4b71', shape='leaf', glow=True), count=4, radius=9, speed=0.025,
-             name='petals', shapes=[(2, 2, 0)])
+    h = Humanoid(r, 'woman', skin='#faeceb', accent='#c8a050')
+    wine, gold = '#5a1420', '#c8a050'
+    h.body(top_mat=M('cloth', wine, accent=gold, pattern='kimono'), bottom_mat=M('cloth', '#1a0c10'), legs_mat=M('skin', '#faeceb'),
+           boots_mat=M('cloth', '#120a0c', accent=wine, trim=1), arms_mat=M('cloth', wine, accent='#1a0c10', trim=2), hands_mat=M('skin', '#faeceb'))
+    h.robe(M('cloth', wine, accent='#1a0c10', trim=2, pattern='asanoha'), flare=4.4, split=True)
+    h.kimono_sleeves(M('cloth', wine, accent='#1a0c10', trim=2, pattern='asanoha'), drop=8)
+    h.obi(M('cloth', '#1a0c10', accent=gold, pattern='band'))
+    h.head_cube({'iris': '#a01830', 'iris2': '#e06a80', 'style': 'calm', 'mouth': 'smile'})
+    h.hair('#1b1418', style='very_long', length=21, tip='#2a1a20', bangs='blunt')
+    for i, (dx, dy, dz) in enumerate(((0, 0, -1), (0.3, 2.0, 0.5), (-0.2, 3.8, 1.8))):
+        TK.sphere(h.head, (h.hs / 2 + 0.2 + dx, h.head_top + 1 + dy, dz), 0.9, M('cloth', '#2a0e14', accent='#a01830'), name='rose')
+    for sx in (-1, 1):
+        cord = r.bone('cord_' + ('r' if sx < 0 else 'l'), h.head, (sx * (h.hs / 2 + 0.4), h.head_top + 3, 0.5), anim='hair', amp=0.05, speed=0.07, phase=sx)
+        cx = sx * (h.hs / 2 + 0.4)
+        SC.sweep(cord, SC.bezier((cx, h.head_top + 3, 0.5), (cx + sx * 0.8, h.head_top + 8, 1.0), (cx + sx * 0.3, h.head_top + 13, 0.6), n=8),
+                 0.25, None, M('cloth', '#a01830'), k=6, caps=('round', 'round'), name='cord', info={'hem': False})
+        SC.crbox(cord, (cx + sx * 0.3, h.head_top + 13.8, 0.6), (0.9, 1.4, 0.3), M('metal', gold), radius=0.1, name='cross')
     return r
 
 @recipe
 def relentless_research():
     # 戒進の研究 — 短く整えた銀髪、褐色の肌、細い金縁眼鏡、清潔な白衣、四十代、穏やかな声、研究器具
     r = Rig('relentless_research')
-    h = Humanoid(r, 'woman', skin='#8e6650', accent='#8bdbc7')
+    h = Humanoid(r, 'woman', skin='#8e6650', accent='#8bdbc7', chibi_body=False)   # (r94) grown-up on sheet 34
     coat = M('cloth', '#f2f5f6', accent='#8bdbc7', trim=2)
     h.body(top_mat=M('cloth', '#2a3a3e', accent='#8bdbc7', pattern='band'), bottom_mat=M('cloth', '#2a3a3e'), legs_mat=M('cloth', '#2a3a3e'),
            boots_mat=M('cloth', '#1a2426'), arms_mat=coat, hands_mat=M('cloth', '#d8f0ea'), neck='round')
@@ -558,12 +690,12 @@ def fallen_savior():
     # 救堕せし勇者 — 首元までのくすんだ金髪、旅路で焼けた肌、かつて空のようだった蒼い瞳、修復を重ねた白銀の軽鎧、
     # 刃毀れ一つない古びた聖剣（右手に携える）
     r = Rig('fallen_savior')
-    h = Humanoid(r, 'man', skin='#c09070', accent='#d9d589')
+    h = Humanoid(r, 'man', skin='#c09070', accent='#d9d589', chibi_body=False)   # (r94) drawn grown-up on sheet 36
     h.body(top_mat=M('metal', '#bdc7d0', accent='#8a9098', pattern='marks', rivets=True), bottom_mat=M('cloth', '#4a4a50', accent='#d9d589', trim=2),
            legs_mat=M('cloth', '#3a3a40'), boots_mat=M('metal', '#9aa4ae'), arms_mat=M('cloth', '#5a5a62'), hands_mat=M('metal', '#aab4be'), neck=None)
     h.shoulder_pads(M('metal', '#c4ced6', accent='#8a9098', pattern='marks'))
     h.skirt(M('cloth', '#5a5a62', accent='#d9d589', trim=2), length=8, flare=1.2, tiers=1)
-    h.cape(M('cloth', '#e8e0c8', accent='#7a7060', pattern='marks', trim=2), length=18)
+    h.cape(M('cloth', '#33384a', accent='#c8a860', pattern='cross', trim=2), length=19)     # (r94, sheet 36) the dark travel cloak
     h.head_cube({'iris': '#5a7a9a', 'style': 'sad'})
     h.hair('#a89b68', style='bob', length=8, tip='#8a7e58', side_locks=False, bangs='messy')
     b, at = P.hand(h, 'r', P.POINT_FORWARD)
@@ -577,23 +709,39 @@ def fallen_savior():
 @recipe
 def sweet_pact():
     # 甘契の未怪 — 姿の一致しない旅商人、薄布で顔を隠す、安心する声と懐かしい匂い、甘い蜜の契約（甘蜜の契約書）
+    # (r94, after sheet 37) a wide conical hat hung with paper charms and branches bearing gold lanterns, a dark brown robe over
+    # cream layers with gold script, a pack of scrolls on the back, long white hair, amber eyes
     r = Rig('sweet_pact')
-    h = Humanoid(r, 'woman', skin='#f4e2d8', accent='#d8b175')
-    robe = M('cloth', '#424153', accent='#d8b175', trim=2, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#424153', accent='#d8b175', seam=True), bottom_mat=robe, legs_mat=M('cloth', '#2e2d3a'),
-           boots_mat=M('cloth', '#3a2a20'), arms_mat=M('cloth', '#525064', accent='#d8b175', trim=2), hands_mat=M('cloth', '#e8d8c0'), neck=None)
-    h.robe(robe, flare=2.4)
-    h.head_cube({'iris': '#d8a040', 'veil': '#5a5870', 'veil_eyes': '#ffcf6a'})
-    h.hair('#9998a2', style='long', length=14)
-    h.hood(M('cloth', '#353446', accent='#d8b175', trim=2), trim=M('metal', '#d8b175'))
+    h = Humanoid(r, 'child', skin='#f4e2d8', accent='#d8b175')
+    brown, cream, gold = '#3a2a22', '#efe4cc', '#d8b175'
+    h.body(top_mat=M('cloth', cream, accent=brown, pattern='kimono'), bottom_mat=M('cloth', brown), legs_mat=M('cloth', '#2a1e18'),
+           boots_mat=M('cloth', '#3a2a20', accent=gold, trim=2), arms_mat=M('cloth', brown, accent=cream, trim=2), hands_mat=M('skin', '#f4e2d8'), neck=None)
+    h.skirt(M('cloth', cream, accent=gold, trim=1, pattern='runes'), length=12, flare=0.0, tiers=1)
+    h.robe(M('cloth', brown, accent=gold, trim=2, pattern='runes'), flare=3.8, split=True)
+    h.kimono_sleeves(M('cloth', brown, accent=cream, trim=2), drop=7)
+    h.head_cube({'iris': '#d8a040', 'iris2': '#ffe0a0', 'style': 'calm'})
+    h.hair('#e8e4dc', style='very_long', length=17, tip='#d0c8b8')
+    # the wide conical hat, charms hanging from its brim, two branches with lanterns
+    hat = r.bone('hat', h.head, (0, h.head_top, 0), anim='sway', ax=2, amp=0.02, speed=0.05)
+    hm = M('wood', '#4a3626', accent=gold)
+    SC.sweep(hat, [(0, h.head_top + 0.8, 0), (0, h.head_top - 1.2, 0), (0, h.head_top - 3.4, 0)], [7.0, 3.4, 0.2], None, hm, k=24,
+             caps=('flat', 'point'), name='hat', info={'hem': False})
+    for i in range(10):
+        a = 2 * math.pi * (i + 0.5) / 10
+        x, z = 6.4 * math.sin(a), -6.4 * math.cos(a)
+        SC.crbox(hat, (x, h.head_top + 2.4, z), (0.9, 2.8, 0.15), M('cloth', '#f4ead0', accent=brown, pattern='runes'), radius=0.05, name='charm')
+    for sx in (-1, 1):
+        br = r.bone('branch_' + ('r' if sx < 0 else 'l'), hat, (sx * 2.0, h.head_top - 1.5, 0))
+        SC.sweep(br, SC.bezier((sx * 2.0, h.head_top - 1.5, 0), (sx * 5.0, h.head_top - 3.5, 0.5), (sx * 8.0, h.head_top - 3.0, 1.0), n=8),
+                 lambda t: 0.4 * (1 - 0.6 * t), None, M('wood', '#8a6a3a'), k=6, caps=('round', 'round'), name='branch', info={'hem': False})
+        for k in range(2):
+            lx = sx * (5.5 + k * 2.2)
+            SC.crbox(br, (lx, h.head_top - 1.0 + k * 0.3, 0.6), (1.1, 1.5, 1.1), M('energy', '#ffc860', glow=True), radius=0.2, name='lantern')
     pack = r.bone('merchant_pack', h.torso, (0, h.top + 3, 2.5))
-    pack.box((-3.5, h.top + 1, 2.5), (7, 8, 3), M('cloth', '#6a5038', accent='#d8b175', pattern='band'), name='pack')
-    b, at = P.hand(h, 'l', (0.4, 0, 0))
-    P.scroll(b, at, M('cloth', '#f6ead0', accent='#c03040', pattern='runes', pattern_glow=True), M('metal', '#d8b175'))
-    for i in range(3):
-        y = h.pelvis_y + 1.0
-        TK.vial(h.hips, (-1.7 + i * 1.7, y, -h.ring_at(y)[1] - 0.75), M('gem', '#fff4d8', glow=False), M('energy', ['#ffcf6a', '#ff9ab8', '#c8e070'][i]),
-                r=0.5, L=1.3)
+    pack.box((-3.5, h.top + 1, 2.5), (7, 8, 3), M('cloth', '#6a5038', accent=gold, pattern='band'), name='pack')
+    for k in range(2):
+        SC.sweep(pack, [(-4.0, h.top + 0.6 + k * 1.6, 4.0 + k * 0.3), (4.0, h.top + 0.6 + k * 1.6, 4.0 + k * 0.3)], 0.8, None, M('cloth', '#f4ead0', accent=brown),
+                 k=8, caps=('flat', 'flat'), name='scroll', info={'hem': False})
     return r
 
 @recipe

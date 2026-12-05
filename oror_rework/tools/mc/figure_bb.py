@@ -56,6 +56,29 @@ TEMPLATES = {
 
 HS = 8.0
 
+# (r94, the user: "デザイン少し変じゃない" - the gods' bodies against their design sheets) the sheets draw the gods three
+# and a half heads tall, the head and its hair big over a short body; the figures were drawn four and a half to six
+# heads tall. The head stays 8; the body under it is shortened (the neck, chest, waist and hips a little, the legs most,
+# the arms with them) and the shoulders brought in a little. The renderer scales the whole to the entity's height.
+CHIBI = True
+CHIBI_BUILDS = ('woman', 'youth', 'man', 'maiden', 'goddess', 'lord', 'youth2')
+
+
+def chibi(T):
+    T = dict(T)
+    body = 24 - (T['top'] + HS)                  # from the chin to the soles
+    want = 19.0 if T['top'] > -16 else 20.5      # the tall builds (goddess, lord) a little taller
+    k = min(1.0, want / body)
+    for key in ('neck', 'chest', 'waist', 'pelvis'):
+        w, h, d = T[key]
+        T[key] = (w * (0.92 + 0.08 * k), h * (0.55 + 0.45 * k), d * (0.92 + 0.08 * k))
+    T['upper'] = T['upper'] * (0.45 + 0.5 * k)
+    T['fore'] = T['fore'] * (0.45 + 0.5 * k)
+    T['hand'] = T['hand'] * 0.95
+    T['sx'] = T['sx'] * (0.9 + 0.08 * k)
+    T['top'] = 24 - HS - want
+    return T
+
 
 def _is_skin(m):
     return m is None or m.get('type') == 'skin'
@@ -70,9 +93,11 @@ def cbox(bone, cx, cy, cz, sx, sy, sz, mat, **kw):
 
 
 class Humanoid(FG.Humanoid):
-    def __init__(self, rig, build='woman', skin='#f3dfd7', outfit='#ffffff', accent='#cccccc', hover=0.0, **over):
+    def __init__(self, rig, build='woman', skin='#f3dfd7', outfit='#ffffff', accent='#cccccc', hover=0.0, chibi_body=True, **over):
         bb.enable()
         T = dict(TEMPLATES[build])
+        if CHIBI and chibi_body and build in CHIBI_BUILDS:          # (r94) the sheets drawn grown-up keep their figure
+            T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
         self.sc = SC.Sculpt(rig)
         if lum(skin) > 0.9:
@@ -513,7 +538,7 @@ class Humanoid(FG.Humanoid):
         L = (24 - y0 - 0.3) if length is None else length
         ang = math.atan2(flare * 0.6 + 0.6, L)
         yb, a, b = self._band(mat, 'robe_band', y0 - 0.25, y0 + 1.25)
-        kw = dict(start=0.07, sweep=0.86) if split else {}
+        kw = dict(start=0.57, sweep=0.86) if split else {}      # (r94) the opening at the front (theta 0 is -z)
         self.flare(self.hips, y0 + 0.6, a + 0.05, b + 0.05, L - 0.6, ang, dict(mat), name='robe', k=0.5, inner=0.1, panels=10, **kw)
         self.robe_len = L
         self.skirt_r = (y0, a + L * math.sin(ang), b + L * math.sin(ang))

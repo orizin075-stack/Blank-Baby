@@ -568,11 +568,12 @@ def eomaia():
     # elephant's tusks, a stag's antlers and a beast's claws, in harmony: the primal whole. Haughty king and mother:
     # golden eyes under a heavy brow, a proud open jaw.
     r = rig('eomaia')
-    fur = M('fur', '#c99a52', tip='#ecc87e')
-    mane = M('fur', '#6a3f1e', tip='#a8682e')
-    scales = M('scale', '#3e6a52', belly='#a8c89a')
-    ivory = M('horn', '#f2e8d2', tip='#fff6dc')
-    antler = M('horn', '#8a6a44', tip='#ffd36a', glow=True)
+    # (r94, after sheet 21) a white lion: cream mane, pale blue scales and fins, gold antlers and ornaments
+    fur = M('fur', '#ece6da', tip='#fffaf0')
+    mane = M('fur', '#f4ecda', tip='#c8d8e4')
+    scales = M('scale', '#8ab0c8', belly='#d8e8f0')
+    ivory = M('horn', '#f6f0e2', tip='#fffaf0')
+    antler = M('horn', '#c8a050', tip='#ffe08a', glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root')
     body = r.bone('body', root, (0, 13, 2), anim='breath')
     rbox(body, (-5.0, 8.4, -9.5), (5.0, 18.0, 0.0), fur, bevel=1.4)
@@ -606,22 +607,25 @@ def eomaia():
     for sx in (-1, 1):
         box(jaw, (sx * 1.6 - 0.3, 7.6, -23.0), (sx * 1.6 + 0.3, 9.0, -22.4), M('tooth', '#f2ede2'))
     # feathered wings
-    feather = M('feather', '#f2e6cc', tip='#ffd36a', glow=True)
+    feather = M('feather', '#f4f0e6', tip='#7aaed0')
     for sx in (-1, 1):
-        feather_wing(r, body, sx, (sx * 4.6, 9.4, -6.0), 17.0, feather, M('fur', '#e8d8b0'), rot=(0.0, 0.25, 0.6), n=7)
+        feather_wing(r, body, sx, (sx * 4.6, 9.4, -6.0), 19.0, feather, M('metal', '#c8a050'), rot=(0.0, 0.25, 0.75), n=8)
+    # the gold breast ornament with a blue stone
+    rbox(body, (-2.6, 13.0, -14.6), (2.6, 17.0, -13.6), M('metal', '#c8a050'), bevel=0.4)
+    cbox(body, (0, 15.0, -14.8), (1.6, 2.0, 0.6), M('gem', '#5ac8e8', glow=True))
     # legs: lion legs with serpent-scale bands, fish fins at the elbows, big claws
-    claw = M('horn', '#2a2420')
+    claw = M('horn', '#c8a050')
     for sx in (-1, 1):
         up, low = leg(r, body, 'leg_f' + ('r' if sx < 0 else 'l'), 'leg_r' if sx < 0 else 'leg_l',
                       (sx * 4.2, 14.0, -5.5), (sx * 4.6, 19.0, -6.5), (sx * 4.4, 22.6, -6.0), 3.2, 2.4, fur, foot=(3.2, 1.6, 3.6), claw=claw)
         box(low, (sx * 4.6 - 1.3, 19.4, -7.8), (sx * 4.6 + 1.3, 20.6, -5.2), scales)
-        fin(up, [(-6.0, 16.0), (-3.0, 15.5), (0.0, 19.5), (-4.0, 18.5)], 'zy', sx * 5.9, '#3e8a9a', accent='#9ff0ff')
+        fin(up, [(-6.0, 16.0), (-3.0, 15.5), (0.0, 19.5), (-4.0, 18.5)], 'zy', sx * 5.9, '#8ab8d8', accent='#e0f4ff')
         leg(r, body, 'leg_b' + ('r' if sx < 0 else 'l'), 'leg_l' if sx < 0 else 'leg_r',
             (sx * 4.0, 13.0, 10.0), (sx * 4.6, 18.0, 8.0), (sx * 4.4, 22.6, 11.0), 3.8, 2.4, fur, foot=(3.2, 1.6, 3.6), claw=claw)
     ends = tail(r, body, (0, 11.0, 12.5), [5.0, 4.5, 4.0, 3.5], [2.4, 2.0, 1.6, 1.2], scales, droop=-0.3, amp=0.14)
     tb, (tx, ty, tz) = ends[-1]
     fin(tb, [(tz - 1.0, ty), (tz + 3.5, ty - 4.5), (tz + 5.0, ty - 1.0), (tz + 5.0, ty + 1.0), (tz + 3.5, ty + 4.5)], 'zy', 0.0,
-        '#3e8a9a', accent='#9ff0ff')
+        '#8ab8d8', accent='#e0f4ff')
     box(tb, (-1.2, ty - 1.2, tz - 1.0), (1.2, ty + 1.2, tz + 1.4), mane)                         # the tuft
     return r
 
@@ -630,52 +634,53 @@ def eomaia():
 
 @recipe
 def chaos():
-    # 万象混沌 カオス: a shape that changes each time it is seen; here the cloud of countless eyes: a violet-black
-    # mass with a great eye and a grinning maw, eyeballs drifting round it, a rainbow core above, an upside-down
-    # town and fish raining round it.
+    # 万象混沌 カオス: a shape that changes each time it is seen. (r94, after sheet 04) a floating mass of violet-black
+    # cubes with eyes set in them, a great rainbow crystal at its heart, two bone claws reaching down, gothic towers hanging
+    # upside down round it, violet flowers and loose cubes drifting.
     r = rig('chaos')
-    mass = M('void', '#3a1e52')
-    flesh = M('scale', '#2c1640', belly='#4a2a62', pattern='vine', accent='#ff6ad5', pattern_glow=True, glow_amount=0.4, scale_size=1.6)
+    mass = M('void', '#2a1838')
+    flesh = M('scale', '#24142e', belly='#3a2250', pattern='vine', accent='#a86af0', pattern_glow=True, glow_amount=0.4, scale_size=1.6)
+    bone_m = M('horn', '#e8e0d0', tip='#b8a890')
+    stone = M('rock', '#8a8278')
     root = r.bone('root', None, (0, 24, 0), anim='root', hover=2.0, speed=0.05)
     body = r.bone('body', root, (0, 11, 0), anim='liquid', amp=0.04)
-    rbox(body, (-9.0, 1.0, -8.0), (9.0, 20.0, 8.0), flesh, bevel=3.0)
-    for (x, y, z, w) in ((-8.0, 4.0, 2.0, 5.0), (8.5, 6.0, -1.0, 5.5), (0.0, -1.0, 3.0, 6.0), (-5.5, 16.0, -2.0, 5.0),
-                         (6.0, 17.0, 3.0, 4.5), (0.0, 10.0, 7.5, 6.0)):
+    rbox(body, (-9.0, 1.0, -7.0), (9.0, 17.0, 7.0), flesh, bevel=3.0)
+    for (x, y, z, w) in ((-8.0, 4.0, 2.0, 5.0), (8.5, 6.0, -1.0, 5.5), (0.0, -1.0, 3.0, 6.0), (-5.5, 14.0, -2.0, 5.0),
+                         (6.0, 15.0, 3.0, 4.5), (0.0, 10.0, 6.5, 6.0), (-11.0, 9.0, 0.0, 3.0), (11.5, 11.0, 1.0, 3.2)):
         rbox(body, (x - w, y - w * 0.8, z - w * 0.8), (x + w, y + w * 0.8, z + w * 0.8), mass, bevel=1.6)
-    # the great eye and the maw under it
-    rbox(body, (-4.2, 3.2, -8.6), (4.2, 8.8, -7.4), M('simple', '#f2ecf6'), bevel=0.8)
-    eye(body, (0.0, 6.0, -8.7), 7.2, 4.4, 'front', M('eye', '#ff4fd2', sclera='#f6eef8', pupil='slit', mood='fierce', lid='#2c1640'))
-    box(body, (-6.0, 11.0, -8.5), (6.0, 16.5, -7.6), M('mouth', '#240814'))
-    box(body, (-6.6, 10.2, -8.9), (6.6, 11.0, -7.6), flesh)
-    box(body, (-6.6, 16.5, -8.9), (6.6, 17.3, -7.6), flesh)
-    tooth = M('tooth', '#efe8f2')
-    teeth_x(body, -8.4, 11.0, -6.0, 6.0, 9, 0.9, tooth, down=True)
-    teeth_x(body, -8.4, 16.5, -5.6, 5.6, 8, 0.8, tooth, down=False)
-    # drifting eyeballs, each on its own bone
-    irises = ['#7ff6ff', '#ffe46a', '#7dff8a', '#ff8a5a', '#b48cff', '#ff6ad5']
-    spots = [(-10.5, 2.0, -5.0, 2.2), (10.5, 4.0, -4.5, 2.6), (-11.0, 13.0, -3.0, 2.0), (11.0, 14.0, -2.0, 2.2),
-             (-4.0, -2.5, -6.0, 1.8), (5.0, -2.0, -6.0, 1.9)]
+    # the rainbow crystal cluster at its heart
+    for (x, y, z, h, rot) in ((0, 1.0, -7.5, 9.0, 0.0), (-2.4, 3.0, -7.0, 6.0, -0.35), (2.6, 3.4, -7.0, 5.5, 0.4), (0.8, 5.0, -8.2, 4.0, 0.15)):
+        cbox(body, (x, y, z), (2.2, h, 2.2), M('oilslick', '#c8a0ff', glow=True), rot=(0.1, 0.785, rot))
+    # eyes set in cubes over the mass
+    irises = ['#c08aff', '#ffd36a', '#c08aff', '#ff6ad5', '#c08aff', '#7ff6ff', '#c08aff']
+    spots = [(-10.5, 2.0, -5.0, 2.0), (10.5, 4.0, -4.5, 2.2), (-11.0, 13.0, -3.0, 1.8), (11.0, 14.0, -2.0, 2.0),
+             (-5.0, -3.0, -6.0, 1.7), (5.5, -2.5, -6.0, 1.8), (-6.0, 9.0, -7.6, 1.6)]
     for k, (x, y, z, rr) in enumerate(spots):
         b = r.bone(f'eye{k + 1}', body, (x, y, z), anim='chaos', phase=k * 1.1)
-        rbox(b, (x - rr, y - rr, z - rr), (x + rr, y + rr, z + rr), M('simple', '#f2ecf6'), bevel=rr * 0.35)
-        eye(b, (x, y, z - rr - 0.05), rr * 1.8, rr * 1.7, 'front',
-            M('eye', irises[k % len(irises)], sclera='#f6eef8', pupil='round' if k % 2 else 'slit', mood='calm', lid='#d8cce0'))
+        rbox(b, (x - rr, y - rr, z - rr), (x + rr, y + rr, z + rr), M('void', '#3a2250'), bevel=rr * 0.2)
+        eye(b, (x, y, z - rr - 0.05), rr * 1.6, rr * 1.5, 'front',
+            M('eye', irises[k % len(irises)], sclera='#1a1020', pupil='slit', mood='calm', lid='#2a1838', glow_amount=0.8))
+    # two bone claws reaching down and forward
+    for sx in (-1, 1):
+        cb = r.bone('claw_' + ('r' if sx < 0 else 'l'), body, (sx * 9.0, 14.0, -3.0), anim='sway', ax=0, amp=0.05, speed=0.06, phase=sx)
+        chain_boxes(cb, [(sx * 9.0, 14.0, -3.0), (sx * 13.0, 18.0, -7.0), (sx * 14.0, 22.0, -11.0)], 2.2, 1.4, bone_m)
+        for f in range(4):
+            fx = sx * 14.0 + (f - 1.5) * 1.1
+            chain_boxes(cb, [(fx, 22.0, -11.0), (fx, 24.5, -13.0), (fx + sx * 0.2, 25.0, -15.5)], 0.7, 0.3, bone_m)
     # the rainbow core above
     core = r.bone('core', root, (0, -6, 0), anim='pulse', amp=0.12, speed=0.09)
-    cbox(core, (0, -6, 0), (4.0, 4.0, 4.0), M('oilslick', '#ff8ae0', glow=True), rot=(0.6, 0.78, 0.0))
-    # the upside-down town and the fish round it
+    cbox(core, (0, -6, 0), (3.4, 3.4, 3.4), M('oilslick', '#ff8ae0', glow=True), rot=(0.6, 0.78, 0.0))
+    # gothic towers hanging upside down round it, violet flowers and loose cubes
     orbit = r.bone('orbit', root, (0, 10, 0), anim='spin', speed=0.015, cast=0.0)
-    for k in range(4):
-        a = k * math.pi / 2 + 0.4
-        x, z = math.cos(a) * 16.0, math.sin(a) * 16.0
-        box(orbit, (x - 1.6, -1.0, z - 1.6), (x + 1.6, 2.4, z + 1.6), M('simple', '#c8beb0'))      # walls, hanging
-        box(orbit, (x - 2.0, 2.4, z - 2.0), (x + 2.0, 3.4, z + 2.0), M('simple', '#8a3a2a'))       # the roof below
-        box(orbit, (x - 0.5, 0.0, z - 1.7), (x + 0.5, 1.2, z - 1.6), M('energy', '#ffd36a', glow=True))
     for k in range(5):
-        a = k * 2 * math.pi / 5
-        x, y, z = math.cos(a) * 13.0, 18.0 - k * 2.0, math.sin(a) * 13.0
-        box(orbit, (x - 0.6, y - 0.8, z - 1.6), (x + 0.6, y + 0.8, z + 1.2), M('scale', '#ff9a4a', belly='#ffe0b0'))
-        box(orbit, (x - 0.1, y - 1.2, z + 1.2), (x + 0.1, y + 1.2, z + 2.4), M('membrane', '#ff9a4a'))
+        a = k * 2 * math.pi / 5 + 0.4
+        x, z = math.cos(a) * 15.0, math.sin(a) * 15.0
+        box(orbit, (x - 1.4, -4.0, z - 1.4), (x + 1.4, 4.0, z + 1.4), stone)                      # the tower, hanging
+        box(orbit, (x - 1.8, -5.0, z - 1.8), (x + 1.8, -4.0, z + 1.8), stone)
+        seg(orbit, (x, 4.0, z), (x, 9.0, z), 2.0, 2.0, M('rock', '#5a5258'))                     # its spire, pointing down
+        box(orbit, (x - 0.4, -1.0, z - 1.5), (x + 0.4, 1.4, z - 1.4), M('energy', '#c08aff', glow=True))
+        cbox(orbit, (math.cos(a + 0.6) * 11.0, 19.0 - k * 2.5, math.sin(a + 0.6) * 11.0), (1.6, 0.8, 1.6), M('leaf', '#9a6ae0'), rot=(0, a, 0))
+        cbox(orbit, (math.cos(a + 1.2) * 13.0, 2.0 + k * 3.0, math.sin(a + 1.2) * 13.0), (1.4, 1.4, 1.4), mass, rot=(0.4, a, 0.3))
     return r
 
 
@@ -731,24 +736,39 @@ def hephaistos():
 
 @recipe
 def mels():
-    # 至高武王 メルス: a clear sphere of living gel about fifty centimetres across with the world's hardest core
-    # inside; it turns into blade, spear, hammer, shield and bow. Given a quiet face (two calm eyes and a small mouth on
-    # the core) so it reads as a being, not a lump; a few weapon shards circle it.
+    # 至高武王 メルス: a clear sphere of living gel with the world's hardest core inside; it turns into blade, spear,
+    # hammer, shield and bow. (r94, after sheet 06) a faceted crystal sphere with a gold cross at its heart, standing on
+    # eight crystal limbs bound in gold, each ending in a weapon: blades, spears, a shield and an axe.
     r = rig('mels')
     r.translucent = True
+    glass = M('gem', '#cfd8ff', alpha=170)
+    edge = M('metal', '#d8b868')
+    blade = M('gem', '#e0e6ff', glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root')
-    core = r.bone('core', root, (0, 20, 0), anim='pulse', amp=0.05, speed=0.07)
-    rbox(core, (-1.8, 18.2, -1.8), (1.8, 21.8, 1.8), M('gem', '#d8f6ff', glow=True), bevel=0.5)
-    body = r.bone('body', root, (0, 24, 0), anim='liquid', amp=0.07)
-    rbox(body, (-4.2, 15.8, -4.2), (4.2, 24.0, 4.2), M('slime', '#a8e8ff', alpha=110), bevel=1.6)
-    for sx in (-1, 1):
-        eye(body, (sx * 1.5, 19.0, -4.25), 1.3, 1.8, 'front', M('eye', '#123048', pupil='none', mood='calm', lid='#7fc8e8', glow=False))
-    box(body, (-0.7, 21.0, -4.26), (0.7, 21.4, -4.2), M('simple', '#3a7898'))
-    ring = r.bone('shards', root, (0, 19, 0), anim='spin', speed=0.05, cast=0.0)
-    for k, (w, h) in enumerate(((0.4, 3.0), (0.6, 2.2), (0.4, 2.6))):
-        a = k * 2 * math.pi / 3
-        x, z = math.cos(a) * 6.5, math.sin(a) * 6.5
-        cbox(ring, (x, 19, z), (w, h, 0.9), M('gem', '#bff4ff', glow=True), rot=(0, a, 0.3))
+    body = r.bone('body', root, (0, 9, 0), anim='breath')
+    core = r.bone('core', body, (0, 9, 0), anim='pulse', amp=0.05, speed=0.07)
+    cbox(core, (0, 9, 0), (1.2, 4.0, 1.2), M('metal', '#f0d070', glow=True))
+    cbox(core, (0, 8.4, 0), (3.6, 1.2, 1.2), M('metal', '#f0d070', glow=True))
+    for k in range(3):                                                                             # the faceted sphere
+        w = (9.0, 11.0, 9.0)[k]
+        cbox(body, (0, 9, 0), (w, 11.0 - abs(k - 1) * 2.0, w), glass, rot=(0, k * 0.52, 0))
+    cbox(body, (0, 9, 0), (12.0, 7.0, 7.0), glass)
+    cbox(body, (0, 9, 0), (7.0, 7.0, 12.0), glass)
+    for k in range(8):                                                                             # the eight limbs
+        a = (k + 0.5) * math.pi / 4
+        dx, dz = math.cos(a), math.sin(a)
+        p0 = (dx * 5.0, 9.0, dz * 5.0)
+        p1 = (dx * 11.0, 4.0 - (k % 2) * 2.0, dz * 11.0)
+        p2 = (dx * 15.0, 15.0 if k in (1, 6) else 23.0, dz * 15.0)
+        lb = r.bone(f'limb{k}', body, p0, anim='sway', ax=0, amp=0.04, speed=0.06, phase=k)
+        chain_boxes(lb, [p0, p1], 1.6, 1.2, glass)
+        cbox(lb, p1, (2.0, 2.0, 2.0), edge)
+        chain_boxes(lb, [p1, p2], 1.2, 0.8, glass)
+        if k in (1, 6):                                                                            # two raised weapons
+            seg(lb, p2, (p2[0] + dx * 1.0, p2[1] - 9.0, p2[2] + dz * 1.0), 1.6 if k == 1 else 4.4, 0.5, blade)
+        else:
+            seg(lb, (p2[0], p2[1] - 3.0, p2[2]), (p2[0], p2[1] + 1.0, p2[2]), 1.4, 1.4, blade)  # the limb's blade foot
+    r.height = 11.0                  # (r94) the 0.5-block hitbox is the sphere; the limbs stand out round it
     return r
 
 

@@ -228,6 +228,12 @@ def prepare(r):
     lo, hi = V.min(0), V.max(0)
     size = hi - lo
     long_hair = any(b.name.startswith('hair_back') for b in r.bones)
+    # (r94) how far down the recipe's long hair reached (its old strands), for the sheet that replaces them
+    back_end = None
+    for s in r.sculpt.surfs:
+        if s.name == 'back_hair' and len(s.V):
+            y = float(np.asarray(s.V)[:, 1].max())
+            back_end = y if back_end is None else max(back_end, y)
     side_locks = any(b.name.startswith(('hair_side', 'lock')) for b in r.bones)
     ears = any('ear' in s.name for s in r.sculpt.surfs if s.bone is head)
     # the old hair out
@@ -246,16 +252,24 @@ def prepare(r):
     for s in hs:
         s.mat = P(head_fn(spec, skin, hair, build), head_glow)
         s.info['ao'] = False
-    bb.cube(head, tuple(lo), tuple(size), P(hair_layer_fn(hair, bangs, long_hair, ears)), name='hair_layer', inflate=0.5,
+    # (r94, the user: "顔" and the design sheets: the hair a big soft mass round the head, long hair falling wide and full
+    # to the hips or the ankles, locks down the front over the shoulders) the hair layer a pixel out, not half
+    bb.cube(head, tuple(lo), tuple(size), P(hair_layer_fn(hair, bangs, long_hair, ears)), name='hair_layer', inflate=1.0,
             info={'ao': False})
     if long_hair:
         L = size[1] * 1.6
-        bb.cube(head, (lo[0] - 0.5, hi[1] - 1.0, hi[2] + 0.3), (size[0] + 1.0, L, 1.0), P(back_hair_fn(hair, L)), name='hair_sheet',
-                info={'ao': False})
+        if back_end is not None:
+            L = max(L, back_end - (hi[1] - 1.0) + 1.0)
+        # the mass behind: wider than the head, two pixels thick, its lower part a little wider still
+        bb.cube(head, (lo[0] - 1.5, hi[1] - 2.0, hi[2] + 0.4), (size[0] + 3.0, L * 0.55, 2.0), P(back_hair_fn(hair, L * 0.55)),
+                name='hair_sheet', info={'ao': False})
+        bb.cube(head, (lo[0] - 2.0, hi[1] - 2.0 + L * 0.5, hi[2] + 0.6), (size[0] + 4.0, L * 0.5, 1.6), P(back_hair_fn(hair, L * 0.5)),
+                name='hair_sheet', info={'ao': False})
     if side_locks:
         for sx in (-1, 1):
-            x0 = lo[0] - 0.6 if sx < 0 else hi[0] - 0.4
-            bb.cube(head, (x0, hi[1] - 2.0, lo[2] + 0.6), (1.0, size[1] * 0.75, 2.0), P(back_hair_fn(hair, size[1] * 0.75)),
+            x0 = lo[0] - 1.6 if sx < 0 else hi[0] + 0.1
+            ln = size[1] * (1.3 if long_hair else 0.75)
+            bb.cube(head, (x0, hi[1] - 3.0, lo[2] + 0.4), (1.5, ln, 2.6), P(back_hair_fn(hair, ln)),
                     name='hair_lock', info={'ao': False})
     return True
 

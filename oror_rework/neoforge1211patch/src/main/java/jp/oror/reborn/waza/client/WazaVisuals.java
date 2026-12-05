@@ -76,6 +76,9 @@ public final class WazaVisuals {
         "soul_strike", "soul_shoot");
     private static Map<Theme, List<SimpleParticleType>> themes;
     private static final List<String> SKIPPED = new ArrayList<>();
+    /** (r94) The namespaces the technique particles are chosen from. */
+    private static final java.util.Set<String> CURATED = java.util.Set.of("minecraft", "irons_spellbooks", "epicfight", "epicfightx", "efn",
+        "wom", "oror_supreme_bosses", "oror_reborn");
     private static Map<?, ?> spriteSets;
     private static java.lang.reflect.Field spritesField;
     private static boolean spriteLooked;
@@ -150,6 +153,11 @@ public final class WazaVisuals {
             ResourceLocation id = e.getKey().location();
             String path = id.getPath().toLowerCase(Locale.ROOT);
             if (NEVER.stream().anyMatch(path::contains)) {
+                continue;
+            }
+            if (!CURATED.contains(id.getNamespace())) {
+                // (r94, the user: the gods' technique effects looked off) only the mods whose particles are made to go
+                // together (vanilla, Iron's Spells, Epic Fight and its add-ons, OROR's own); the rest mixed styles
                 continue;
             }
             if (missingSprite(id)) {

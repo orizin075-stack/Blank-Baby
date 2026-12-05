@@ -466,35 +466,42 @@ def yggdrasil():
 @recipe
 def nun():
     # 天変万化 ヌン — 黒く蠢く粘性を帯びた魔質の塊。あらゆる形へ変わる。自らを愚者と称する旅人、道化にして哲人。
+    # (r94, after sheet 19) a tall hooded shape of black ooze with violet light in its seams and no face in the hood,
+    # tendrils from under its sleeves, a dark sword and an open book drifting beside it, a raven
     r = Rig('nun')
-    h = Humanoid(r, 'child', skin='#21182d', accent='#a681d9')
-    goo = M('oilslick', '#1c1426', hues=['#a681d9', '#6a4a9a', '#e8d070'])
-    h.body(top_mat=goo, bottom_mat=goo, legs_mat=goo, boots_mat=None, arms_mat=goo, hands_mat=goo, neck=None)
-    h.robe(dict(goo, drips=True), flare=3.0)
-    h.head_cube({'skin': '#1c1426', 'eye_tpl': 'void', 'brows': False, 'mouth': 'none', 'blink': False}, skin=M('oilslick', '#1c1426', hues=['#a681d9']))
-    # the fool's mask and jester cap
-    hs = h.hs
-    mask = r.bone('mask', h.head, (0, h.head_top + hs / 2, -hs / 2 - 0.45), anim='sway', ax=2, amp=0.04, speed=0.05)
-    decals = [('front', x, y, '#c090ff', True) for (x, y) in ((1, 2), (2, 2), (4, 2), (5, 2))]
-    decals += [('front', x, 5, '#2a1a30') for x in (1, 5)] + [('front', x, 6, '#2a1a30') for x in (2, 3, 4)]
-    decals += [('front', 3, 0, '#e8d070'), ('front', 3, 1, '#e8d070')]
-    SC.rbox(mask, (-hs / 2 + 0.3, h.head_top + 0.5, -hs / 2 - 0.55), (hs - 0.6, hs - 0.8, 0.3),
-            M('decal', '#f4f0e8', base=M('cloth', '#f4f0e8', hem_shadow=False), decals=decals), radius=0.12, name='mask', info={'cells': (7, 7)})
-    cap = r.bone('jester', h.head, (0, h.head_top, 0))
-    SC.torus(cap, (0, h.head_top + 0.3, 0), hs / 2 + 0.45, 0.45, M('cloth', '#2a2036', accent='#e8d070'), axis='y', k=8, n=24, name='band')
-    SC.torus(cap, (0, h.head_top + 0.3, 0), hs / 2 + 0.75, 0.18, M('metal', '#e8d070'), axis='y', k=6, n=24, name='band_trim')
+    h = Humanoid(r, 'man', skin='#16101e', accent='#a070f0', chibi_body=False)
+    goo = M('oilslick', '#140e1c', hues=['#a070f0', '#5a3a8a'])
+    robe = M('cloth', '#140e1c', accent='#a070f0', trim=1, pattern='cracks', pattern_glow=True, glow_amount=0.6)
+    h.body(top_mat=robe, bottom_mat=robe, legs_mat=goo, boots_mat=None, arms_mat=robe, hands_mat=goo, neck=None)
+    h.robe(dict(robe, drips=True), flare=4.6)
+    h.kimono_sleeves(robe, drop=8)
+    h.head_cube({'skin': '#08060c', 'eye_tpl': 'void', 'brows': False, 'mouth': 'none', 'blink': False}, skin=M('simple', '#08060c'))
+    h.hood(M('cloth', '#140e1c', accent='#a070f0', trim=1), drape=True)
+    # no face in the hood: a black void over the face, so the shared face painter's eyes do not show
+    SC.crbox(h.head, (0, h.head_top + h.hs / 2 + 0.3, -h.hs / 2 - 0.35), (h.hs - 0.4, h.hs - 0.2, 0.3), M('simple', '#050308'), radius=0.05,
+             name='void')
+    for sx in (-1, 1):                                                                 # tendrils from the sleeves
+        for k in range(2):
+            tb = r.bone(f'tendril_{"r" if sx < 0 else "l"}{k}', h.torso, (sx * 6.0, h.top + 6.0, 0), anim='sway', ax=2, amp=0.1,
+                        speed=0.07, phase=sx + k)
+            pts = SC.bezier((sx * 6.0, h.top + 6.0 + k, 0), (sx * 10.0, h.top + 9.0 + k * 2, -2.0), (sx * 12.0, h.top + 3.0 + k * 4, -1.0),
+                            (sx * 15.0, h.top + 5.0 + k * 5, 1.0), n=12)
+            SC.sweep(tb, pts, lambda t: 0.9 * (1 - 0.8 * t), None, goo, k=8, caps=('round', 'point'), name='tendril', info={'hem': False})
+    sw = r.bone('nun_sword', h.torso, (11, h.top - 2, -2), anim='float', amp=0.6, speed=0.06)
+    SC.crbox(sw, (11, h.top - 4, -2), (1.4, 14.0, 0.5), M('metal', '#2a2234', edge_glow='#a070f0'), radius=0.1, name='blade')
+    SC.crbox(sw, (11, h.top + 3.4, -2), (4.0, 0.8, 0.8), M('metal', '#1a1420'), radius=0.1, name='guard')
+    bk = r.bone('nun_book', h.torso, (-10, h.top + 6, -3), anim='float', amp=0.8, speed=0.08)
+    P.book(bk, (-10, h.top + 6, -3), M('cloth', '#1a1420', accent='#a070f0', pattern='runes', pattern_glow=True), M('cloth', '#d8d0e8'))
+    rv = r.bone('raven', h.torso, (-9, h.top - 4, 0), anim='float', amp=0.5, speed=0.09)
+    SC.crbox(rv, (-9, h.top - 4, 0), (1.6, 1.6, 3.0), M('feather', '#141018'), radius=0.4, name='raven_body')
     for sx in (-1, 1):
-        cb = r.bone('jester_' + ('r' if sx < 0 else 'l'), cap, (sx * 1.6, h.head_top - 0.4, 0), anim='sway', ax=2, amp=0.08, speed=0.07, phase=sx)
-        tip = (sx * 5.2, h.head_top - 2.6, 0.4)
-        SC.sweep(cb, SC.bezier((sx * 1.2, h.head_top + 0.1, 0), (sx * 2.6, h.head_top - 4.2, 0.2), tip, n=10),
-                 lambda t: 1.6 * (1 - 0.8 * t), None, M('cloth', '#2a2036' if sx < 0 else '#7a58b0'), k=10, caps=('flat', 'round'),
-                 name='flap', info={'hem': False})
-        TK.sphere(cb, (tip[0] + sx * 0.3, tip[1] + 0.5, tip[2]), 0.5, M('metal', '#e8d070'), name='bell')
+        SC.crbox(rv, (-9 + sx * 2.2, h.top - 4.6, 0), (3.0, 0.4, 2.0), M('feather', '#141018', tip='#3a2a50'), radius=0.1, name='raven_wing')
     for i in range(5):
         a = i / 5 * math.tau
         st = (math.cos(a) * 3, 23, math.sin(a) * 3)
         d = r.bone(f'drip{i}', h.root, st, anim='sway', ax=0, amp=0.1, speed=0.09, phase=i)
         d.box((st[0] - 0.5, 23, st[2] - 0.5), (1, 1, 1), M('slime', '#2a1e3a', alpha=220), name='drip')
+    r.height = round(24 - h.head_top + 1.0, 3)          # (r94) the hitbox to the hood; the sword and tendrils reach past it
     return r
 
 @recipe

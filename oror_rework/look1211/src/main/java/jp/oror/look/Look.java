@@ -764,7 +764,7 @@ public final class Look {
     private static void portraitView(Minecraft mc, int which) {
         float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
         float w = wazaCaster == null ? 0.6F : wazaCaster.getBbWidth();
-        double back = 2.2 + Math.max(h * 1.5, w * 1.3);
+        double back = 1.0 + Math.max(h * 1.15, w * 1.2);       // the pack's wide field of view: close in so the figure fills the frame
         double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
         switch (which) {
             case 0 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 - back, 0F, 0F);
@@ -1245,8 +1245,10 @@ public final class Look {
     /** (059f) OROR's own: five gods (three of the people's rigs, a beast's and a dragon's) and five of the kingdom's. */
     private static final String[][] OROR_GUARDERS = {
         {"oror_supreme_bosses:ferdinand"}, {"oror_supreme_bosses:riha"}, {"oror_supreme_bosses:valeria"}, {"oror_supreme_bosses:kurma"},
-        {"oror_supreme_bosses:bahamut"}, {"oror_supreme_bosses:kingdom_guard"}, {"oror_supreme_bosses:imperial_guard"},
-        {"oror_supreme_bosses:royal_bodyguard"}, {"oror_supreme_bosses:villager_general"}, {"oror_supreme_bosses:royal_mage"}};
+        // (r94) the royals armed as they stand in the capital (summoned bare, they took the unarmed boxer's guard)
+        {"oror_supreme_bosses:bahamut"}, {"oror_supreme_bosses:kingdom_guard", "iron_sword", "shield"}, {"oror_supreme_bosses:imperial_guard", "iron_sword", ""},
+        {"oror_supreme_bosses:royal_bodyguard", "diamond_sword", ""}, {"oror_supreme_bosses:villager_general", "netherite_sword", ""},
+        {"oror_supreme_bosses:royal_mage", "iron_sword", ""}};
 
     /**
      * (059e) Each of a guard's moments on ten kinds of mob (MobGuard.demo: Epic Fight's animation where it animates the

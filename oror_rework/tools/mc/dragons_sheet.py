@@ -447,10 +447,11 @@ def teia():
         z = -18.0 + k * 5.0
         spike(body, (0, -19.5, z), (0, -25.5 + k * 0.4, z + 3.0), 1.8, blades[k % len(blades)])
     # ------------------------------------------------------------------ the neck: as long as the head (sheet 17), upright
-    pts = [V(0, -17, -21), V(0, -24.5, -24), V(0, -31, -27), V(0, -36, -30.5)]
-    widths = [11.0, 10.0, 9.2]
+    # (r94, the user: the beasts' proportions are off) a longer neck in a gentle S, raised high as on the sheet
+    pts = [V(0, -17, -21), V(0, -25.5, -25.5), V(0, -33.5, -27.5), V(0, -40.5, -26.5), V(0, -45.5, -29.5)]
+    widths = [11.0, 10.0, 9.4, 8.8]
     bone = body
-    for i in range(3):
+    for i in range(4):
         bone = r.bone(f'neck{i + 1}', bone, tuple(pts[i]), anim='sway', ax=1, amp=0.03, speed=0.05, phase=0.6 * i)
         p, q = pts[i], pts[i + 1]
         CI.seg(bone, tuple(p), tuple(q), widths[i] * 0.7, widths[i] * 0.7, frame, up=(0, 0, -1), ext=widths[i] * 0.3)
@@ -527,9 +528,11 @@ def teia():
         CI.cbox(b, tuple(W + V(0, -1.5, 1.5)), (2.6, 0.8, 2.6), light, rot=(0, 0.785, 0))
         # the blades: the longest from the hand pointing out past it, shorter ones fanned back toward the body
         cyc = [blades[0], blades[1], blades[2]]
-        for k, (t, ang, L, w) in enumerate(((1.0, -0.12, 38.0, 4.6), (0.9, 0.18, 37.0, 4.6), (0.75, 0.48, 35.0, 4.4),
-                                            (0.6, 0.78, 32.0, 4.2), (0.45, 1.05, 29.0, 4.0), (0.3, 1.3, 25.0, 3.8),
-                                            (0.18, 1.48, 21.0, 3.6), (0.08, 1.62, 16.0, 3.4))):
+        # (r94) broad blades, close together, as the sheet's crystal feathers (they were thin as sticks)
+        for k, (t, ang, L, w) in enumerate(((1.0, -0.12, 38.0, 7.6), (0.95, 0.04, 37.5, 7.4), (0.88, 0.2, 37.0, 7.4), (0.78, 0.38, 35.5, 7.2),
+                                            (0.68, 0.56, 34.0, 7.0), (0.58, 0.74, 32.0, 6.8), (0.48, 0.92, 30.0, 6.6),
+                                            (0.38, 1.08, 27.5, 6.4), (0.28, 1.24, 25.0, 6.2), (0.18, 1.4, 22.0, 6.0),
+                                            (0.1, 1.52, 18.0, 5.6), (0.04, 1.62, 14.0, 5.0))):
             p = E + (T - E) * t if t > 0.2 else S + (E - S) * (t / 0.2)
             d = V(sx * math.cos(ang), 0.0, math.sin(ang))
             blade(b, p + V(0, 0.2, 0), d, L, w, [cyc[(k + j) % 3] for j in range(3)])
@@ -616,9 +619,9 @@ def kurma():
         c = V(math.sin(a) * (RX + 1.0), RIM + 2.5, CZ + math.cos(a) * (RZ + 1.0))
         tang = V(math.cos(a), 0, -math.sin(a))
         L = 2 * math.pi * math.hypot(RX, RZ) / math.sqrt(2) / n + 2.0
-        CI.seg(body, tuple(c - tang * L / 2), tuple(c + tang * L / 2), 8.0, 6.5, rimst if k % 2 else stone,
-               up=tuple(V(0, -1, 0) * 0.85 + out * 0.5), ext=0.6)
-        hang(body, tuple(c + out * 3.6 + V(0, 2.0, 0)), 4, 2.0, 2.0, 9.0)
+        CI.seg(body, tuple(c - tang * L / 2), tuple(c + tang * L / 2), 8.0, 5.0, rimst if k % 2 else stone,
+               up=tuple(V(0, -1, 0) * 0.6 + out * 0.8), ext=0.6)
+        hang(body, tuple(c + out * 3.6 + V(0, 1.0, 0)), 3, 2.0, 1.5, 4.5)      # (r94) shorter: the legs show under the rim
     # ------------------------------------------------------------------ the land on the shell: a height map in columns
     CELL = 3.0
     peaks = ((-2.0, -4.0, 30.0, 12.0), (9.0, 12.0, 20.0, 8.5), (-10.0, 14.0, 14.0, 7.0), (10.0, -14.0, 11.0, 6.0), (-12.0, -12.0, 8.0, 5.0))
@@ -683,14 +686,15 @@ def kurma():
             ex = V(x, 0, z) + d * 5.9
             CI.box(body, (ex[0] - 2.0, RIM + 12.0, ex[2] - 2.0), (ex[0] + 2.0, RIM + 13.5, ex[2] + 2.0), foam)
     # ------------------------------------------------------------------ the neck and the head
+    # (r94, the user: the beasts' proportions are off) the neck reaches well out past the rim, so the head shows whole
     neck = r.bone('neck', body, (0, -4.0, -24.0), anim='sway', ax=1, amp=0.03, speed=0.04)
-    rseg(neck, V(0, -1.0, -22.0), V(0, -13.0, -32.0), 17.0, 16.0, hide, up=(0, -1, 0), bevel=4.0, ext=3.0)
-    for k in range(4):                                                                              # the pale wrinkled throat
-        t = k / 4
-        c = V(0, 6.0 - 11.0 * t, -23.0 - 9.0 * t)
-        CI.cbox(neck, tuple(c), (12.5 - k * 0.6, 1.6, 3.2), plastron, rot=(-0.55, 0, 0))
-    hang(neck, (0, 3.0, -30.0), 6, 5.0, 2.0, 7.0)
-    A = V(0, -13.0, -32.0)
+    rseg(neck, V(0, 0.0, -22.0), V(0, -9.0, -44.0), 17.0, 16.0, hide, up=(0, -1, 0), bevel=4.0, ext=3.0)
+    for k in range(6):                                                                              # the pale wrinkled throat
+        t = k / 6
+        c = V(0, 7.0 - 9.0 * t, -24.0 - 19.0 * t)
+        CI.cbox(neck, tuple(c), (12.5 - k * 0.4, 1.6, 3.2), plastron, rot=(-0.4, 0, 0))
+    hang(neck, (0, 4.0, -34.0), 6, 5.0, 2.0, 6.0)
+    A = V(0, -9.0, -44.0)
     head = r.bone('head', neck, tuple(A), anim='head')
     H = lambda x, y, z: tuple(A + V(x, y, z))
     CI.rbox(head, H(-8.5, -9.0, -12.0), H(8.5, 2.0, 2.5), hide, bevel=3.4)                         # the skull, rounded
@@ -723,7 +727,8 @@ def kurma():
         sd = 'r' if sx < 0 else 'l'
         for front, z0, anim in ((True, -12.0, 'leg_r' if sx < 0 else 'leg_l'), (False, 18.0, 'leg_l' if sx < 0 else 'leg_r')):
             name = ('leg_f' if front else 'leg_b') + sd
-            hip, knee, foot = V(sx * 16.0, 0.0, z0), V(sx * 20.0, 11.0, z0 - 1.0), V(sx * 21.0, 21.0, z0 - 1.5)
+            z0 = -17.0 if front else 22.0                      # (r94) splayed out past the shell's rim, as on the sheet
+            hip, knee, foot = V(sx * 17.0, 0.0, z0), V(sx * 25.0, 10.0, z0 - (3.0 if front else -1.0)), V(sx * 27.0, 21.0, z0 - (4.5 if front else -1.5))
             up = r.bone(name, body, tuple(hip), anim=anim)
             rseg(up, hip + V(0, -4.0, 0), knee, 15.5, 15.5, mossy, up=(0, 0, -1), bevel=3.4)
             low = r.bone(name + '_low', up, tuple(knee), anim='knee')
