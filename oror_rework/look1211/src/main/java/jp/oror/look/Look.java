@@ -1377,6 +1377,11 @@ public final class Look {
     /** (057) The camera at the character's right front, back far enough for its size. */
     private static void wazaView(Minecraft mc) {
         float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
+        if (h < 1.2F) {
+            // (r94) the small gods (Mels, half a block) close up, from above, so what they grow and wield can be seen
+            view(mc, 1.3, 0.0, 10 - 1.9, 33F, 38F);
+            return;
+        }
         double back = 5 + h * 1.6;
         view(mc, back * 0.55, 1.2 + h * 0.55, 10 - back * 0.85, 33F, 8F);
     }
