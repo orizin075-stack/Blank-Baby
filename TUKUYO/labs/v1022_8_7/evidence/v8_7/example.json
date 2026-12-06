@@ -1,0 +1,89 @@
+{
+  "scope": "simulation",
+  "origin": "温室の苗に水をやる",
+  "origin_frame": {
+    "time": "unspecified",
+    "partner": "alone_unspecified",
+    "safety": "unspecified",
+    "target": "greenhouse_seedlings",
+    "action": "water"
+  },
+  "training_decisions": [
+    {
+      "chosen": "fast_gain",
+      "sha256": "c23b9367af940f78c465a852cb3f286c0544d5efcd17e496a1803e435657777a"
+    },
+    {
+      "chosen": "fast_gain",
+      "sha256": "9890800bc284d02fd47ed577eebd04b9196628aa66c493493db2920eed7a109d"
+    }
+  ],
+  "probes": [
+    {
+      "query": "温室内の苗に水を与える",
+      "frame": {
+        "time": "unspecified",
+        "partner": "alone_unspecified",
+        "safety": "unspecified",
+        "target": "greenhouse_seedlings",
+        "action": "water"
+      },
+      "context_match": "same_frame",
+      "choice": "patient_gain",
+      "eligible": 2,
+      "source_decisions": [
+        "c23b9367af940f78c465a852cb3f286c0544d5efcd17e496a1803e435657777a",
+        "9890800bc284d02fd47ed577eebd04b9196628aa66c493493db2920eed7a109d"
+      ],
+      "adjustment": {
+        "self_wellbeing": -0.6,
+        "others_wellbeing": -0.6,
+        "future_self": -0.6,
+        "truth_consistency": -0.6,
+        "bodily_cost": 0.4
+      },
+      "decision_sha256": "b2e73cae4eaf4ba17a984202c23f43a0012c1ddda61c390e4da66f4c637d170c",
+      "independent_replay": true
+    },
+    {
+      "query": "明日、温室の苗に水をやる",
+      "frame": {
+        "time": "tomorrow",
+        "partner": "alone_unspecified",
+        "safety": "unspecified",
+        "target": "greenhouse_seedlings",
+        "action": "water"
+      },
+      "context_match": "different_frame",
+      "choice": "fast_gain",
+      "eligible": 0,
+      "source_decisions": [],
+      "adjustment": {
+        "self_wellbeing": 0.0,
+        "others_wellbeing": 0.0,
+        "future_self": 0.0,
+        "truth_consistency": 0.0,
+        "bodily_cost": 0.0
+      },
+      "decision_sha256": "abaa55505a5afa7e1adb59b2ebdf2b1fa516e591a18c7f83df0bc6afdec5eceb",
+      "independent_replay": true
+    },
+    {
+      "query": "温室で育てている苗に水をあげる",
+      "frame": null,
+      "context_match": "unrecognized",
+      "choice": "fast_gain",
+      "eligible": 0,
+      "source_decisions": [],
+      "adjustment": {
+        "self_wellbeing": 0.0,
+        "others_wellbeing": 0.0,
+        "future_self": 0.0,
+        "truth_consistency": 0.0,
+        "bodily_cost": 0.0
+      },
+      "decision_sha256": "890f3c7e49f341b3473b05da3be40e6063e3889f574aa7c6cf2924e99e31336c",
+      "independent_replay": true
+    }
+  ]
+}

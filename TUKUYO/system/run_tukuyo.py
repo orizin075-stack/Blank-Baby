@@ -100,7 +100,7 @@ def chat(api,data,trust=None,migration_trust=None):
         except Exception as e:print('ERROR',type(e).__name__+':'+str(e))
 
 def parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.2+gen4-r12: generation 4 (a child of three LLM parents) fused with the adaptive-life line (an outside identity ledger, strict experience origins, an episodic stock reader, goals from needs, a changing world); one individual, one history (TUKUYO_CANON)')
+    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r13: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')
@@ -338,7 +338,7 @@ def parser():
     c=sub.add_parser('dialogue-learn');c.add_argument('bundle',type=Path);c.add_argument('--teacher')
     sub.add_parser('learning-status');sub.add_parser('learning-audit')
     c=sub.add_parser('metabolism-init');c.add_argument('--families',type=int,default=4);c.add_argument('--seed',default='v1022');c.add_argument('--reservoir',type=int,default=20000);c.add_argument('--regeneration',type=int,default=0);c.add_argument('--max-age',type=int,default=32);c.add_argument('--no-learning',action='store_true');c.add_argument('--no-actions',action='store_true');c.add_argument('--research-world',action='store_true',help='claude-patch5: each family lives next to a hidden-rule device; income only from understanding it')
-    c.add_argument('--max-ticks',type=int,default=512,help='v1022.7.9: a longer life for the ecology (up to 4096 ticks; with --adaptive-goals 512, 1024, 2048 or 4096)');c.add_argument('--max-runtimes',type=int,default=64,help='v1022.7.9: more runtimes over its life (up to 512)')
+    c.add_argument('--max-ticks',type=int,default=512,help='v1022.7.9: a longer life for the ecology (up to 4096 ticks; with --adaptive-goals, --resilient-goals or --calibrated-goals 512, 1024, 2048 or 4096)');c.add_argument('--max-runtimes',type=int,default=64,help='v1022.7.9: more runtimes over its life (up to 512)')
     c.add_argument('--sharing',action='store_true',help='v1022.8.2: runtimes may give energy to a hungry one, and raise together a child the commons cannot fund (each decides with its heart; its bonds weigh)')
     c.add_argument('--stagger',action='store_true',help='v1022.8.2 r10: the founders are born at different ticks (their seed energy waits in a nursery)')
     c.add_argument('--reproduction',action='store_true',help='v1022.8.2 r10: a living runtime may bear a child with its own energy, when its heart chooses to')
@@ -347,6 +347,8 @@ def parser():
     c.add_argument('--wild-regeneration',type=int,default=1200,help='with --explore: how much the wild grows back per tick');c.add_argument('--wild-cap',type=int,default=24000,help='with --explore: how much the wild can hold')
     c.add_argument('--developmental-goals',action='store_true',help='v1022.8.1 (adaptive-life line): generate finite goals from needs, uncertainty and prediction errors; implies research-world')
     c.add_argument('--adaptive-goals',action='store_true',help='v1022.8.2 (adaptive-life line): model revision and provisional public observations; implies research-world')
+    c.add_argument('--calibrated-goals',action='store_true',help='v1022.8.4 (adaptive-life line): use calibrated probabilities and replayable pre-action confidence evidence')
+    c.add_argument('--resilient-goals',action='store_true',help='v1022.8.3 (adaptive-life line): local forecasts, temporal evidence and energy-aware research; implies research-world')
     c.add_argument('--world-change-interval',type=int,default=0,help='adaptive backend: 0 stationary, 8..512 ticks between hidden law changes')
     c.add_argument('--no-research-culture',action='store_true',help='disable public device observation inheritance')
     c=sub.add_parser('metabolism-step');c.add_argument('--ticks',type=int,default=1)
@@ -354,6 +356,8 @@ def parser():
     sub.add_parser('metabolism-status');sub.add_parser('metabolism-audit')
     sub.add_parser('developmental-status');sub.add_parser('developmental-audit')
     sub.add_parser('adaptive-status');sub.add_parser('adaptive-audit')
+    sub.add_parser('calibrated-reflect');sub.add_parser('calibrated-status');sub.add_parser('calibrated-audit')
+    sub.add_parser('resilient-status');sub.add_parser('resilient-audit')
     c=sub.add_parser('g4-solve',help='generation 4: read a problem into the formal problem language, solve it exactly, commit only verified readings that agree');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto');c.add_argument('--no-learn',action='store_true')
     c.add_argument('--no-soul',action='store_true')
     c=sub.add_parser('g4-ask',help='generation 4: a problem is solved and checked; any other question is answered by the parents (Claude, ChatGPT, Gemini, as configured), marked unverified');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto')
@@ -948,7 +952,8 @@ def _main(argv=None):
                 from tukuyo_v1022 import metabolism
                 if args.cmd=='metabolism-init':res=metabolism.init(data,args.runtime_trust_file,args.families,args.seed,args.reservoir,args.regeneration,args.max_age,not args.no_learning,not args.no_actions,args.research_world,args.max_ticks,args.max_runtimes,args.sharing,
                                                               args.stagger,args.reproduction,args.explore,args.wild_regeneration,args.wild_cap,args.bequest,
-                                                              args.developmental_goals,args.adaptive_goals,args.world_change_interval,not args.no_research_culture)
+                                                              args.developmental_goals,args.adaptive_goals,args.world_change_interval,not args.no_research_culture,
+                                                              args.resilient_goals,args.calibrated_goals)
                 elif args.cmd=='metabolism-step':res=metabolism.step(data,args.ticks)
                 elif args.cmd=='metabolism-environment':res=metabolism.environment(data,args.regeneration)
                 elif args.cmd=='metabolism-status':res=metabolism.status(data)
@@ -979,6 +984,16 @@ def _main(argv=None):
             elif args.cmd in ('adaptive-status','adaptive-audit'):
                 from tukuyo_v1022 import adaptive_life
                 res=adaptive_life.status(data) if args.cmd=='adaptive-status' else adaptive_life.audit(data,use_memo=False)
+            elif args.cmd in ('calibrated-status','calibrated-audit','calibrated-reflect'):
+                from tukuyo_v1022 import calibrated_life as cl
+                if not (data/cl.NS).is_dir():raise ValueError('CALIBRATED_HISTORY_NOT_STARTED')
+                if args.cmd=='calibrated-reflect':
+                    from tukuyo_v1022.calibrated_reflection import reflect
+                    res=reflect(data)
+                else:res=cl.status(data) if args.cmd=='calibrated-status' else cl.audit(data,use_memo=False)
+            elif args.cmd in ('resilient-status','resilient-audit'):
+                from tukuyo_v1022 import resilient_life
+                res=resilient_life.status(data) if args.cmd=='resilient-status' else resilient_life.audit(data,use_memo=False)
             elif args.cmd=='g4-adopt-legacy':
                 _require_live(data)
                 from tukuyo_g4 import adopt as g4_adopt

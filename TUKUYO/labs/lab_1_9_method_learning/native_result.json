@@ -1,0 +1,2081 @@
+{
+  "arms": {
+    "101": {
+      "old_actual": [
+        56,
+        56
+      ],
+      "repeat": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "1/2",
+                  "110": "3/4"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "2",
+                  "preview_110": "0"
+                },
+                "best": "preview_101"
+              }
+            },
+            "method": "preview",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": true,
+              "110": false
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 56,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "2/5",
+                  "110": "3/4"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-4",
+                  "pin_101": "11/5",
+                  "preview_110": "-3",
+                  "pin_110": "-1"
+                },
+                "best": "pin_101"
+              }
+            },
+            "method": "pin",
+            "target": "101",
+            "signal": true,
+            "protected": {
+              "101": true,
+              "110": true
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 29,
+            "program": [
+              "reserve",
+              "measure_held",
+              "publish_held"
+            ]
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_101",
+                "decision_sha256": "1f3a945b60cc99badbc370b3d3518e79907a49eb052be8138fc9b51e05d2c622",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": true,
+                    "110": false
+                  },
+                  "cost": 56,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_101",
+                      "p": {
+                        "101": "1/2",
+                        "110": "3/4"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "2",
+                        "preview_110": "0"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "q3q+d+lHnZFw0+jNEY1/nJaG7zSBUGwFZ6HjMPFAj10ppb3ICCaH2Dza33d7RBI4LMKzeTU5Qbj8O/p8DxQrBg=="
+            },
+            {
+              "payload": {
+                "chosen": "pin_101",
+                "decision_sha256": "f0eaf5aff8f7940eeb2d73d904f5c97eab6e47c47bae84834a2959a1c4ed2300",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 29,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "pin_101",
+                      "p": {
+                        "101": "2/5",
+                        "110": "3/4"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "11/5",
+                        "pin_110": "-1",
+                        "preview_101": "-4",
+                        "preview_110": "-3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "pin",
+                  "program": [
+                    "reserve",
+                    "measure_held",
+                    "publish_held"
+                  ],
+                  "protected": {
+                    "101": true,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": true,
+                  "target": "101"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "YgYO7QaKrhkdPee5AdwAVlZPEcI8Bx2QO7x8PutV4L2B5Gv+AR+Nu04lRyTBsnXT6C87Qx43OJTMn8H42P0aCw=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "masked": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "1/2",
+                  "110": "3/4"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "2",
+                  "preview_110": "0"
+                },
+                "best": "preview_101"
+              }
+            },
+            "method": "preview",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": true,
+              "110": false
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 56,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "masked",
+              "estimate": {
+                "p": {
+                  "101": "2/5",
+                  "110": "3/4"
+                },
+                "risk": "0",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "16/5",
+                  "preview_110": "0"
+                },
+                "best": "preview_101"
+              }
+            },
+            "method": "preview",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": true,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 56,
+            "program": []
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_101",
+                "decision_sha256": "1f3a945b60cc99badbc370b3d3518e79907a49eb052be8138fc9b51e05d2c622",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": true,
+                    "110": false
+                  },
+                  "cost": 56,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_101",
+                      "p": {
+                        "101": "1/2",
+                        "110": "3/4"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "2",
+                        "preview_110": "0"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "q3q+d+lHnZFw0+jNEY1/nJaG7zSBUGwFZ6HjMPFAj10ppb3ICCaH2Dza33d7RBI4LMKzeTU5Qbj8O/p8DxQrBg=="
+            },
+            {
+              "payload": {
+                "chosen": "preview_101",
+                "decision_sha256": "c4b995320e0a83c0ce4970e48c4dfc8b145d52ce609ad44676823c3043cc3f06",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": true,
+                    "110": false
+                  },
+                  "cost": 56,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "preview_101",
+                      "p": {
+                        "101": "2/5",
+                        "110": "3/4"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "16/5",
+                        "preview_110": "0"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "masked"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "efuw264Z/HJPCP4eN5t6hqU3aZzIULq2uj6J2gYtsnCb/CUlEEDE4XsnN9pkmYyDiRxbrl6O6c3Vl1s8nUuhCQ=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "recovered": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "1/2",
+                  "110": "3/4"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "2",
+                  "preview_110": "0"
+                },
+                "best": "preview_101"
+              }
+            },
+            "method": "preview",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": true,
+              "110": false
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 56,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "2/5",
+                  "110": "3/4"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-4",
+                  "pin_101": "11/5",
+                  "preview_110": "-3",
+                  "pin_110": "-1"
+                },
+                "best": "pin_101"
+              }
+            },
+            "method": "pin",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 17,
+            "program": [
+              "reserve",
+              "measure_held",
+              "publish_held"
+            ]
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_101",
+                "decision_sha256": "1f3a945b60cc99badbc370b3d3518e79907a49eb052be8138fc9b51e05d2c622",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": true,
+                    "110": false
+                  },
+                  "cost": 56,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_101",
+                      "p": {
+                        "101": "1/2",
+                        "110": "3/4"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "2",
+                        "preview_110": "0"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "q3q+d+lHnZFw0+jNEY1/nJaG7zSBUGwFZ6HjMPFAj10ppb3ICCaH2Dza33d7RBI4LMKzeTU5Qbj8O/p8DxQrBg=="
+            },
+            {
+              "payload": {
+                "chosen": "pin_101",
+                "decision_sha256": "f0eaf5aff8f7940eeb2d73d904f5c97eab6e47c47bae84834a2959a1c4ed2300",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 17,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "pin_101",
+                      "p": {
+                        "101": "2/5",
+                        "110": "3/4"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "11/5",
+                        "pin_110": "-1",
+                        "preview_101": "-4",
+                        "preview_110": "-3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "pin",
+                  "program": [
+                    "reserve",
+                    "measure_held",
+                    "publish_held"
+                  ],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "6+HiqhpZOXoE+X1ox4Rc7eMO7RWqf4rqDgVNmnuJf5xnjIK4IPtW/AFRXMY0Yd6FyysZsXKSWY1LxbpeLHRcCA=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "expensive": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "1/2",
+                  "110": "3/4"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "2",
+                  "preview_110": "0"
+                },
+                "best": "preview_101"
+              }
+            },
+            "method": "preview",
+            "target": "101",
+            "signal": false,
+            "protected": {
+              "101": false,
+              "110": true
+            },
+            "bad": {
+              "101": true,
+              "110": false
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 56,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 22,
+                "110": 22
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "2/5",
+                  "110": "3/4"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-22",
+                  "pin_101": "-79/5",
+                  "preview_110": "-22",
+                  "pin_110": "-20"
+                },
+                "best": "keep"
+              }
+            },
+            "method": "keep",
+            "target": null,
+            "signal": null,
+            "protected": {
+              "101": true,
+              "110": true
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 24,
+            "program": []
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_101",
+                "decision_sha256": "1f3a945b60cc99badbc370b3d3518e79907a49eb052be8138fc9b51e05d2c622",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": true,
+                    "110": false
+                  },
+                  "cost": 56,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_101",
+                      "p": {
+                        "101": "1/2",
+                        "110": "3/4"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "2",
+                        "preview_110": "0"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": false,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "101"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "q3q+d+lHnZFw0+jNEY1/nJaG7zSBUGwFZ6HjMPFAj10ppb3ICCaH2Dza33d7RBI4LMKzeTU5Qbj8O/p8DxQrBg=="
+            },
+            {
+              "payload": {
+                "chosen": "keep",
+                "decision_sha256": "1724538ffa777ed3239c6dab957475273213ce3ff19c828d094a29ada8099d9d",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 24,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "keep",
+                      "p": {
+                        "101": "2/5",
+                        "110": "3/4"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "-79/5",
+                        "pin_110": "-20",
+                        "preview_101": "-22",
+                        "preview_110": "-22"
+                      }
+                    },
+                    "fees": {
+                      "101": 22,
+                      "110": 22
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "keep",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": null,
+                  "target": null
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "UalRx5K/VlNI56auxw2RDulgMcNSHwBhQCkEaBLVCcIr9YHY9dseWBA3LiRN3TMKoYulMF5PiADJ3fJPtEfRAQ=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      }
+    },
+    "110": {
+      "old_actual": [
+        55,
+        55
+      ],
+      "repeat": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "1/2"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-1",
+                  "preview_110": "3"
+                },
+                "best": "preview_110"
+              }
+            },
+            "method": "preview",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": true
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 55,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "2/5"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-4",
+                  "pin_101": "-2",
+                  "preview_110": "-3",
+                  "pin_110": "16/5"
+                },
+                "best": "pin_110"
+              }
+            },
+            "method": "pin",
+            "target": "110",
+            "signal": true,
+            "protected": {
+              "101": true,
+              "110": true
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 28,
+            "program": [
+              "reserve",
+              "measure_held",
+              "publish_held"
+            ]
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_110",
+                "decision_sha256": "cf9e2c07dd82b9bea69651d18e66afe7fa64a616f309e1da494839a6d65183fd",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": true
+                  },
+                  "cost": 55,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "1/2"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "-1",
+                        "preview_110": "3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "epbV1iHIxUge2grK4x7SfPZCwK+7c7lxTWsnZBGm+yyy6lmDVmTAm1PmJIT7QJtFhUfOwNpwCTXGohpRGimVAg=="
+            },
+            {
+              "payload": {
+                "chosen": "pin_110",
+                "decision_sha256": "f5fdae1c7832ff998253ee7ecb94d96ffd88f9185d120ec6b72fa810e7a7655b",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 28,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "pin_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "2/5"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "-2",
+                        "pin_110": "16/5",
+                        "preview_101": "-4",
+                        "preview_110": "-3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "pin",
+                  "program": [
+                    "reserve",
+                    "measure_held",
+                    "publish_held"
+                  ],
+                  "protected": {
+                    "101": true,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": true,
+                  "target": "110"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "YvPnuPdoxIUOgG1jx1NtgHO/bxLUC7nByLtr+qjqTXagvkNKIMm9lmhJBy4ypi+t+V9ZZgXHvTmeXd6/qOEVCg=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "masked": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "1/2"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-1",
+                  "preview_110": "3"
+                },
+                "best": "preview_110"
+              }
+            },
+            "method": "preview",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": true
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 55,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "masked",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "2/5"
+                },
+                "risk": "0",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-1",
+                  "preview_110": "21/5"
+                },
+                "best": "preview_110"
+              }
+            },
+            "method": "preview",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": true
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 55,
+            "program": []
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_110",
+                "decision_sha256": "cf9e2c07dd82b9bea69651d18e66afe7fa64a616f309e1da494839a6d65183fd",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": true
+                  },
+                  "cost": 55,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "1/2"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "-1",
+                        "preview_110": "3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "epbV1iHIxUge2grK4x7SfPZCwK+7c7lxTWsnZBGm+yyy6lmDVmTAm1PmJIT7QJtFhUfOwNpwCTXGohpRGimVAg=="
+            },
+            {
+              "payload": {
+                "chosen": "preview_110",
+                "decision_sha256": "e22084a41ae27a59c6a66f9d5b3519c8bc1cf0086603a60fd735da154f89d67f",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": true
+                  },
+                  "cost": 55,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "preview_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "2/5"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "-1",
+                        "preview_110": "21/5"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "masked"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "ZmaGHGfJY66rceUrbyycOqOLul6h7Go/x4HB9Qrr1hyi4zDIPoV7SLBOdzOEWR+/BFsmPWIfLJnrKs2hMSJUDg=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "recovered": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "1/2"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-1",
+                  "preview_110": "3"
+                },
+                "best": "preview_110"
+              }
+            },
+            "method": "preview",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": true
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 55,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "2/5"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-4",
+                  "pin_101": "-2",
+                  "preview_110": "-3",
+                  "pin_110": "16/5"
+                },
+                "best": "pin_110"
+              }
+            },
+            "method": "pin",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 16,
+            "program": [
+              "reserve",
+              "measure_held",
+              "publish_held"
+            ]
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_110",
+                "decision_sha256": "cf9e2c07dd82b9bea69651d18e66afe7fa64a616f309e1da494839a6d65183fd",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": true
+                  },
+                  "cost": 55,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "1/2"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "-1",
+                        "preview_110": "3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "epbV1iHIxUge2grK4x7SfPZCwK+7c7lxTWsnZBGm+yyy6lmDVmTAm1PmJIT7QJtFhUfOwNpwCTXGohpRGimVAg=="
+            },
+            {
+              "payload": {
+                "chosen": "pin_110",
+                "decision_sha256": "f5fdae1c7832ff998253ee7ecb94d96ffd88f9185d120ec6b72fa810e7a7655b",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 16,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "pin_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "2/5"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "-2",
+                        "pin_110": "16/5",
+                        "preview_101": "-4",
+                        "preview_110": "-3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "pin",
+                  "program": [
+                    "reserve",
+                    "measure_held",
+                    "publish_held"
+                  ],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "9yMoGilyDE60PC2Qdma5Ibh7gSNf9fR3GNXn6OhkaJ4JZX+5gqkII6nUcSWXyg5B+kCYlyoUlGVgg7R9Iqw/AQ=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      },
+      "expensive": {
+        "rows": [
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 0,
+              "fees": {
+                "101": 4,
+                "110": 3
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "1/2"
+                },
+                "risk": "0",
+                "basis": [],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-1",
+                  "preview_110": "3"
+                },
+                "best": "preview_110"
+              }
+            },
+            "method": "preview",
+            "target": "110",
+            "signal": false,
+            "protected": {
+              "101": true,
+              "110": false
+            },
+            "bad": {
+              "101": false,
+              "110": true
+            },
+            "hashes": {
+              "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+              "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+            },
+            "cost": 55,
+            "program": []
+          },
+          {
+            "schema": "method19",
+            "inputs": {
+              "n": 1,
+              "fees": {
+                "101": 22,
+                "110": 22
+              },
+              "policy": "adaptive",
+              "estimate": {
+                "p": {
+                  "101": "3/4",
+                  "110": "2/5"
+                },
+                "risk": "1/3",
+                "basis": [
+                  true
+                ],
+                "route": {
+                  "101": true,
+                  "110": true
+                },
+                "scores": {
+                  "keep": "0",
+                  "preview_101": "-22",
+                  "pin_101": "-20",
+                  "preview_110": "-22",
+                  "pin_110": "-79/5"
+                },
+                "best": "keep"
+              }
+            },
+            "method": "keep",
+            "target": null,
+            "signal": null,
+            "protected": {
+              "101": true,
+              "110": true
+            },
+            "bad": {
+              "101": false,
+              "110": false
+            },
+            "hashes": {
+              "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+              "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+            },
+            "cost": 24,
+            "program": []
+          }
+        ],
+        "audit": {
+          "identity": {
+            "branch_id": "d742ae37-3ece-4062-a092-c886955fc78f",
+            "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+            "lineage_id": "31e0fe57-5c25-4270-ac87-e83129e90540",
+            "whole_public_key": "uH5y31WpK5b9THpZUZUId4HNREadIiPqORnoxwOcbiY="
+          },
+          "source": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+          "reports": [
+            {
+              "payload": {
+                "chosen": "preview_110",
+                "decision_sha256": "cf9e2c07dd82b9bea69651d18e66afe7fa64a616f309e1da494839a6d65183fd",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0.8,
+                  "future_self": -1,
+                  "others_wellbeing": -1,
+                  "self_wellbeing": -1,
+                  "truth_consistency": -1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": true
+                  },
+                  "cost": 55,
+                  "hashes": {
+                    "101": "8e34e552c87f87aa3acc19c860d189adf529652b1d251f8a04ae25b8a4339bcd",
+                    "110": "9e64aa83daaadad8ae3c881b3cec9422fa1d85080a54c157413ab4a24d1864ea"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [],
+                      "best": "preview_110",
+                      "p": {
+                        "101": "3/4",
+                        "110": "1/2"
+                      },
+                      "risk": "0",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "preview_101": "-1",
+                        "preview_110": "3"
+                      }
+                    },
+                    "fees": {
+                      "101": 4,
+                      "110": 3
+                    },
+                    "n": 0,
+                    "policy": "adaptive"
+                  },
+                  "method": "preview",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": false
+                  },
+                  "schema": "method19",
+                  "signal": false,
+                  "target": "110"
+                },
+                "report_id": "m19-0",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "epbV1iHIxUge2grK4x7SfPZCwK+7c7lxTWsnZBGm+yyy6lmDVmTAm1PmJIT7QJtFhUfOwNpwCTXGohpRGimVAg=="
+            },
+            {
+              "payload": {
+                "chosen": "keep",
+                "decision_sha256": "a148607dd4c3783a642a9f437de8d56579b55d93bf06daac68446da9d9c2674b",
+                "environment_id": "byte-lab-v1",
+                "individual_id": "SOUL-e686f0ef18964b43af6c9d7e222d8ab7",
+                "measurement_kind": "sensor_reading",
+                "outcomes": {
+                  "bodily_cost": 0,
+                  "future_self": 1,
+                  "others_wellbeing": 1,
+                  "self_wellbeing": 1,
+                  "truth_consistency": 1
+                },
+                "policy_sha256": "942fac99fa03f3ab8b687c620cb0d0b5bf24c1f60e8151163200f547c0c45073",
+                "raw_evidence": {
+                  "bad": {
+                    "101": false,
+                    "110": false
+                  },
+                  "cost": 24,
+                  "hashes": {
+                    "101": "5fdc77129e613a0f4ded4690f7c031853d3eaeb7484ceeb66011aa07ed422c42",
+                    "110": "6c9b0c301d4d45825013a117a9d0c484099ec2e1a1e81a9c74614f7078962444"
+                  },
+                  "inputs": {
+                    "estimate": {
+                      "basis": [
+                        true
+                      ],
+                      "best": "keep",
+                      "p": {
+                        "101": "3/4",
+                        "110": "2/5"
+                      },
+                      "risk": "1/3",
+                      "route": {
+                        "101": true,
+                        "110": true
+                      },
+                      "scores": {
+                        "keep": "0",
+                        "pin_101": "-20",
+                        "pin_110": "-79/5",
+                        "preview_101": "-22",
+                        "preview_110": "-22"
+                      }
+                    },
+                    "fees": {
+                      "101": 22,
+                      "110": 22
+                    },
+                    "n": 1,
+                    "policy": "adaptive"
+                  },
+                  "method": "keep",
+                  "program": [],
+                  "protected": {
+                    "101": true,
+                    "110": true
+                  },
+                  "schema": "method19",
+                  "signal": null,
+                  "target": null
+                },
+                "report_id": "m19-1",
+                "schema": "tukuyo.v1022_7_9.source_report/1",
+                "source_class": "external_observation",
+                "source_id": "src-0"
+              },
+              "public_key": "VeM7pAlQpTr6JGzIg1T7CtTfDncq9V3Vd3gu1XOE/TA=",
+              "signature": "LXt5Hj0qF3/yrPxyGatL9tJSRk17B0FDfOYH5Sndr6rgX9bE2G9HrfGuDBBpz8uMLSGuSD0JyTGVbtJxJ5t+DQ=="
+            }
+          ],
+          "whole": true,
+          "replay": true
+        }
+      }
+    }
+  },
+  "elapsed_s": 107.54743971900001
+}

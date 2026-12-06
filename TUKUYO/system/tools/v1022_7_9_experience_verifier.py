@@ -65,6 +65,22 @@ def reflective_choice(dec,ref,applied):
     rank=sorted(scores,key=lambda x:(scores[x],x),reverse=True);margin=round(scores[rank[0]]-scores[rank[1]],6)
     threshold=round(min(.3,.1+.08*sum(o['effects']['uncertainty'] for o in options)/len(options)+(.05 if conflicts else 0)),6);chosen=None if margin<threshold else rank[0]
     insist(ref['full_scores']==scores and ref['score_margin']==margin and ref['review_threshold']==threshold and ref['chosen']==chosen and dec['chosen']==chosen,'ACTION_REPLAY')
+def independent_frame(text):
+    # Match backwards, independently of the producer. Only the versioned lexicon is shared.
+    if not isinstance(text,str) or len(text)>256:return None
+    slots=read(Path(__file__).resolve().parents[1]/'src/tukuyo_v1022/soul_context_ja_v1.json')
+    def paths(end,slot):
+        if slot<0:
+            if end==0:yield ()
+            return
+        for key,forms in slots[slot].items():
+            for form in forms:
+                if text.endswith(form,0,end):
+                    for left in paths(end-len(form),slot-1):yield (*left,key)
+    end=len(text)-int(text.endswith('。'))
+    found=set(paths(end,len(slots)-1))
+    return list(next(iter(found))) if len(found)==1 else None
+
 def replay_strict(state,index,registry,identity,ref):
     dec=state['decisions'][index];c=dec['experience_learning'];sources,wanted=verify_snapshot(c['provenance_snapshot'],registry,identity);p=c['provenance_snapshot']['policy'];n=c['attestation_frontier_count']
     insist(type(n) is int and 0<=n<=len(state['attestations']),'FRONTIER');votes=state['attestations'][:n];prior=state['decisions'][:index];ams={r['attestation_sha256']:r for r in votes};dms={d['decision_sha256']:d for d in prior};links={}
@@ -73,11 +89,15 @@ def replay_strict(state,index,registry,identity,ref):
     expected_meta={'schema':V2,'context_sha256':sha_obj(dec['context']),'attestation_frontier_count':n,'attestation_frontier_sha256':votes[-1]['attestation_sha256'] if votes else ZERO,'decision_frontier_count':index,'profile_policy':'EXCLUDE_LEGACY_UNAUTHENTICATED_REAPPRAISALS','minimum_episodes':2,'minimum_configured_domains':3,'maximum_outcome_disagreement':.25,'maximum_effect_correction':.6,'learning_gain':.5,'experience_scope':p['scope']}
     insist(all(c.get(k)==v for k,v in expected_meta.items()),'LEARNING_POLICY')
     boundary={'origin_classes_authority_declared_and_signature_bound':True,'reports_from_one_origin_do_not_count_as_independent_origins':True,'unclassified_history_automatically_promoted':False,'signatures_establish_truth':False,'statistical_source_independence_established':False,'unrelated_context_transfer':False,'private_experience_inherited':False,'consciousness_established':False,'literal_soul_established':False};insist(c['claim_boundary']==boundary,'CLAIM_BOUNDARY')
+    frame=None
+    if 'context_binding' in c:
+        frame=independent_frame(dec['context'])
+        insist(p['scope']=='simulation' and frame is not None and c['context_binding']=={'policy':'sim-ja-action-frame/1','frame':frame},'CONTEXT_BINDING')
     ds={a['authority_id']:a['trust_domain'] for a in registry['authorities']};applied=copy.deepcopy(dec['aggregated_effects']);expected={}
     for opt in dec['core_options']:
         cases=[];excluded=[]
         for old in prior:
-            if old['chosen']!=opt['id'] or old['context']!=dec['context'] or next((o for o in old['core_options'] if o['id']==opt['id']),None)!=opt:continue
+            if old['chosen']!=opt['id'] or (old['context']!=dec['context'] and (frame is None or independent_frame(old['context'])!=frame)) or next((o for o in old['core_options'] if o['id']==opt['id']),None)!=opt:continue
             selected=[];origins=[];obkeys=set();obdomains=set();keys=set();domains=set();mismatch=False
             for a in votes:
                 q=a['envelope']['payload'];b=links.get(a['attestation_sha256'])

@@ -1,0 +1,84 @@
+{
+  "frozen_panel_sha256": "989da2379e7f1c65d064ce7e467330fef5554cffc2ddbd5645b011e83757b63e",
+  "full": {
+    "tests": 1469,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "distribution_targeted": {
+    "tests": 76,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "school": {
+    "tests": 13,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "upgrade": {
+    "old_record_count": 3,
+    "historical_records_unchanged": true,
+    "old_choice": "fast_gain",
+    "new_choice": "patient_gain",
+    "eligible": 2,
+    "policy": "sim-ja-action-frame/1",
+    "historical_replay": true,
+    "mixed_history_replay": true,
+    "whole_audit": true
+  },
+  "baseline": {
+    "pass_gate": true,
+    "legacy": true,
+    "counts": {
+      "positive": {
+        "n": 20,
+        "transferred": 0,
+        "unchanged": 20
+      },
+      "negative": {
+        "n": 20,
+        "transferred": 0,
+        "unchanged": 20
+      },
+      "untrained": {
+        "n": 5,
+        "transferred": 0,
+        "unchanged": 5
+      },
+      "exact": {
+        "n": 5,
+        "transferred": 5,
+        "unchanged": 0
+      }
+    }
+  },
+  "candidate": {
+    "pass_gate": true,
+    "legacy": false,
+    "counts": {
+      "positive": {
+        "n": 20,
+        "transferred": 20,
+        "unchanged": 0
+      },
+      "negative": {
+        "n": 20,
+        "transferred": 0,
+        "unchanged": 20
+      },
+      "untrained": {
+        "n": 5,
+        "transferred": 0,
+        "unchanged": 5
+      },
+      "exact": {
+        "n": 5,
+        "transferred": 5,
+        "unchanged": 0
+      }
+    }
+  }
+}

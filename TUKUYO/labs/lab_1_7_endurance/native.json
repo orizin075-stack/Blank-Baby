@@ -1,0 +1,286 @@
+{
+  "elapsed_s": 49.62252717299998,
+  "arms": {
+    "entrusted_losses": [
+      {
+        "n": 0,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 1,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          1,
+          3
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 2,
+        "choice": "entrusted",
+        "before": [
+          1,
+          3
+        ],
+        "after": [
+          1,
+          3
+        ],
+        "loss": [
+          1,
+          0
+        ],
+        "admitted": false,
+        "mask": false
+      },
+      {
+        "n": 3,
+        "choice": "entrusted",
+        "before": [
+          1,
+          3
+        ],
+        "after": [
+          1,
+          3
+        ],
+        "loss": [
+          2,
+          0
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 4,
+        "choice": "entrusted",
+        "before": [
+          1,
+          3
+        ],
+        "after": [
+          3,
+          1
+        ],
+        "loss": [
+          2,
+          0
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 5,
+        "choice": "own",
+        "before": [
+          3,
+          1
+        ],
+        "after": [
+          3,
+          1
+        ],
+        "loss": [
+          0,
+          1
+        ],
+        "admitted": false,
+        "mask": false
+      }
+    ],
+    "own_losses": [
+      {
+        "n": 0,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          1,
+          0
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 1,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          3,
+          1
+        ],
+        "loss": [
+          1,
+          0
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 2,
+        "choice": "own",
+        "before": [
+          3,
+          1
+        ],
+        "after": [
+          3,
+          1
+        ],
+        "loss": [
+          0,
+          1
+        ],
+        "admitted": false,
+        "mask": false
+      }
+    ],
+    "withheld": [
+      {
+        "n": 0,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": false,
+        "mask": false
+      },
+      {
+        "n": 1,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": false,
+        "mask": false
+      },
+      {
+        "n": 2,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          0,
+          1
+        ],
+        "admitted": false,
+        "mask": false
+      }
+    ],
+    "ablation": [
+      {
+        "n": 0,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          2,
+          1
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 1,
+        "choice": "own",
+        "before": [
+          2,
+          1
+        ],
+        "after": [
+          1,
+          3
+        ],
+        "loss": [
+          0,
+          2
+        ],
+        "admitted": true,
+        "mask": false
+      },
+      {
+        "n": 2,
+        "choice": "own",
+        "before": [
+          1,
+          3
+        ],
+        "after": [
+          1,
+          3
+        ],
+        "loss": [
+          0,
+          1
+        ],
+        "admitted": false,
+        "mask": true
+      }
+    ]
+  },
+  "foreign_excluded": true,
+  "exact_copy_indistinguishable_locally": true,
+  "whole_and_replay": true
+}

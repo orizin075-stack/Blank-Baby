@@ -23,6 +23,15 @@ def root(d):return Path(d)/NS
 def child(d,rid):
     if not re.fullmatch(r'R\d{6}',rid):raise ValueError('V1022_RUNTIME_ID')
     return root(d)/'runtimes'/rid
+def _adaptive_life(s):
+    if s['config'].get('calibrated_goals'):
+        from . import calibrated_life
+        return calibrated_life
+    if s['config'].get('resilient_goals'):
+        from . import resilient_life
+        return resilient_life
+    from . import adaptive_life
+    return adaptive_life
 def _cli(d,rid,*args):
     runtime=Path(__file__).resolve().parents[2];token=(root(d)/'private/delegation.token').read_text().strip()
     env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','TUKUYO_OWNER_DELEGATION':token};env.pop('TUKUYO_CRASH_POINT',None)
@@ -53,6 +62,8 @@ def _claims(config):
     return {**CLAIMS,'living_parent_births_without_trait_inheritance':True} if config.get('reproduction') else CLAIMS
 def _validate(s):
     if s.get('schema')!=SCHEMA or s.get('claim_boundary')!=_claims(s.get('config',{})):raise ValueError('V1022_METABOLISM_SCHEMA')
+    if s['config'].get('resilient_goals') and (not s['config'].get('adaptive_goals') or s['config'].get('developmental_goals')):raise ValueError('RESILIENT_CONFIGURATION')
+    if 'calibrated_goals' in s['config'] and (s['config']['calibrated_goals'] is not True or not s['config'].get('adaptive_goals') or s['config'].get('developmental_goals') or s['config'].get('resilient_goals')):raise ValueError('CALIBRATED_CONFIGURATION')
     max_ticks,max_runtimes=bounds(s)
     if type(s['tick']) is not int or not 0<=s['tick']<=max_ticks or len(s['runtimes'])>max_runtimes or len(s['active'])>8:raise ValueError('V1022_METABOLISM_BOUND')
     changes=s.get('environment_changes',[])
@@ -112,7 +123,7 @@ def preflight(d):
         if _snapshot(d,rid)!=row:raise ValueError('V1022_RUNTIME_DRIFT:'+rid)
         if s['config'].get('adaptive_goals'):
             from tukuyo_v1023r import changing_niche
-            changing_niche.audit(child(d,rid),s['seed'],s['research']['runtimes'][rid],rid,s['config']['world_change_interval'])
+            changing_niche.audit(child(d,rid),s['seed'],s['research']['runtimes'][rid],rid,s['config']['world_change_interval'],life=_adaptive_life(s))
         elif s['config'].get('developmental_goals'):
             from tukuyo_v1023r import niche
             niche.audit_development(child(d,rid),s['seed'],s['research']['runtimes'][rid],rid)
@@ -122,7 +133,7 @@ def preflight(d):
         if s['config'].get('adaptive_goals'):
             from tukuyo_v1023r import changing_niche
             rec=s['research']['runtimes'][e['child']]
-            changing_niche.audit_seed(child(d,e['child']),child(d,e['parent']),rec['world_commitment'])
+            changing_niche.audit_seed(child(d,e['child']),child(d,e['parent']),rec['world_commitment'],life=_adaptive_life(s))
         if e['public_learning_commitment']:
             proofs=cognition.state(child(d,e['child']))['inherited_public_learning'];p=next((p for p in proofs if whole.sha_obj(p)==e['public_learning_commitment']),None)
             if p is None or p['public_key']!=s['runtimes'][e['parent']]['whole_public_key'] or p['payload']['source_individual_id']!=s['runtimes'][e['parent']]['individual_id']:raise ValueError('V1022_CULTURAL_PARENT_BINDING')
@@ -163,15 +174,16 @@ def _performance():return {k:0 for k in ('attempts','correct','wrong','abstained
 @transactional()
 def init(d,trust_file,families=4,seed='v1022',reservoir=20000,regeneration=0,max_age=32,learning=True,actions=True,research_world=False,
          max_ticks=512,max_runtimes=64,sharing=False,stagger=False,reproduction=False,explore=False,wild_regeneration=WILD_REGENERATION,wild_cap=WILD_CAP,
-         bequest=False,developmental_goals=False,adaptive_goals=False,world_change_interval=0,research_culture=True):
+         bequest=False,developmental_goals=False,adaptive_goals=False,world_change_interval=0,research_culture=True,resilient_goals=False,calibrated_goals=False):
     if root(d).exists():raise ValueError('V1022_METABOLISM_REINITIALIZATION')
     if type(families) is not int or not 2<=families<=8:raise ValueError('V1022_FAMILY_BOUND')
     if type(reservoir) is not int or not 0<=reservoir<=1000000 or type(regeneration) is not int or not 0<=regeneration<=100000:raise ValueError('V1022_RESOURCE_BOUND')
     if type(max_age) is not int or not 4<=max_age<=128:raise ValueError('V1022_AGE_BOUND')
     if type(max_ticks) is not int or type(max_runtimes) is not int or not 32<=max_ticks<=TICK_BOUND or not 8<=max_runtimes<=RUNTIME_BOUND:raise ValueError('V1022_METABOLISM_BOUND_CONFIG')
+    if sum(bool(x) for x in (adaptive_goals,developmental_goals,resilient_goals,calibrated_goals))>1:raise ValueError('ADAPTIVE_SELECT_ONE_POLICY')
+    if resilient_goals or calibrated_goals:adaptive_goals=True
     if (research_world or developmental_goals or adaptive_goals) and (stagger or reproduction or explore or bequest):raise ValueError('V1022_OPTION_COMBINATION')
     if explore and (type(wild_regeneration) is not int or type(wild_cap) is not int or not 0<=wild_regeneration<=100000 or not 0<=wild_cap<=1000000):raise ValueError('V1022_WILD_BOUND')
-    if adaptive_goals and developmental_goals:raise ValueError('ADAPTIVE_SELECT_ONE_POLICY')
     # the adaptive line's lengths are 512..4096 in powers of two; a world that changes needs the adaptive goals
     if (type(world_change_interval) is not int or (world_change_interval!=0 and not 8<=world_change_interval<=512)
         or (adaptive_goals and max_ticks not in (512,1024,2048,4096)) or (world_change_interval and not adaptive_goals)):raise ValueError('ADAPTIVE_CONFIGURATION')
@@ -198,6 +210,8 @@ def init(d,trust_file,families=4,seed='v1022',reservoir=20000,regeneration=0,max
     if adaptive_goals:
         research_world=True;s['config'].update({'adaptive_goals':True,'world_change_interval':world_change_interval,
                                               'max_ticks':max_ticks,'research_culture':bool(research_culture)})
+        if calibrated_goals:s['config']['calibrated_goals']=True
+        if resilient_goals:s['config']['resilient_goals']=True
     if research_world:
         from tukuyo_v1023r import niche
         schema='tukuyo.v1023r.niche/1'
@@ -249,7 +263,7 @@ def _successor(d,s,parent,tick,bequest=0):
     if 'research' in s:
       if s['config'].get('adaptive_goals'):
         from tukuyo_v1023r import changing_niche
-        from . import adaptive_life
+        adaptive_life=_adaptive_life(s)
         parent_rec=s['research']['runtimes'][parent]
         rec=changing_niche.new_record(s['seed'],s['runtimes'][rid]['family'],parent_rec['niche'],s['config']['world_change_interval'],born_at=tick)
         if s['config']['learning'] and s['config']['research_culture']:
@@ -303,7 +317,7 @@ def step(d,ticks=1):
                 if s['config'].get('adaptive_goals'):
                     from tukuyo_v1023r import changing_niche
                     chosen,credit,extra,niche_row=changing_niche.tick(p,s['seed'],rec,rid,energy,s['config']['max_age']-age0,
-                        s['reservoir'],tick,s['config']['world_change_interval'],s['config']['actions'])
+                        s['reservoir'],tick,s['config']['world_change_interval'],s['config']['actions'],life=_adaptive_life(s))
                 else:
                     chosen,credit,extra,niche_row=niche.tick(s['seed'],rec,rid,energy,s['config']['max_age']-age0,_heart,s['reservoir'],
                         development_data=p if s['config'].get('developmental_goals') else None,actions=s['config']['actions'])

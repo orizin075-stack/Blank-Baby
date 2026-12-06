@@ -1,8 +1,8 @@
-# TUKUYO v1022.8.2+gen4-r12 — プログラム本体
+# TUKUYO v1022.8.7+gen4-r13 — プログラム本体
 
 ここがプログラムの本体です。全体の説明と始め方は、一つ上の `../README.md` にあります。
 
-今の版は `v1022.8.2+gen4-r12` です。第4世代の第11回（`v1022.8.2+gen4-r11`）に、adaptive-life の系統（`v1022.8.2-adaptive-life`）を融合しました。adaptive-life の系統は、こちらの第7回（r7）から分かれて独自に進んだものです。融合の記録は `../evidence_gen4/FUSION_ADAPTIVE_LIFE_2026-10-15.md` にあります。意識や文字どおりの魂を示すものではありません。
+今の版は `v1022.8.7+gen4-r13` です。前の版（`v1022.8.2+gen4-r12`。第4世代と adaptive-life の系統の最初の融合）に、adaptive-life の系統の v1022.8.3〜8.7 と、その上の魂の実験 1.0〜1.9（`../labs/`）を融合しました。adaptive-life の系統は、こちらの第7回（r7）から分かれて独自に進んだものです。融合の記録は `../evidence_gen4/FUSION_LABS_2026-12-05.md`（前回は `../evidence_gen4/FUSION_ADAPTIVE_LIFE_2026-10-15.md`）にあります。意識や文字どおりの魂を示すものではありません。
 
 ## ここにあるもの
 
@@ -24,7 +24,7 @@
 
 ## よく使うコマンド
 
-`A=../deliverables/TUKUYO_v1022_6_TRUST_ANCHOR.txt`、`D=個体のフォルダ`（配布フォルダの外）とします。
+`A=../deliverables/TUKUYO_TRUST_ANCHOR.txt`、`D=個体のフォルダ`（配布フォルダの外）とします。
 
 | すること | コマンド |
 |---|---|
@@ -38,11 +38,17 @@
 | 生態系 | `metabolism-init`・`metabolism-step`・`metabolism-audit`（選択肢は `docs/README_V1022_8_2_JA.md` と `../docs/README_GEN4_DEV_JA.md` §2） |
 | 外部の台帳 | `identity-ledger-*`（`docs/README_V1022_7_8_IDENTITY_JA.md`） |
 | 経験の出どころ | `soul-provenance-*`（`docs/README_V1022_7_9_PROVENANCE_JA.md`）、`experience-provenance-status` |
+| 予測の修復・校正つきの目標 | `metabolism-init --resilient-goals` または `--calibrated-goals`、`resilient-status`・`resilient-audit`・`calibrated-status`・`calibrated-audit`・`calibrated-reflect`（`docs/README_V1022_8_3_JA.md`・`README_V1022_8_4_JA.md`） |
 
 ## 機能ごとの説明（`docs/`）
 
 | 説明 | 中身 |
 |---|---|
+| `README_V1022_8_7_JA.md` | 似た言い換えの場面に過去の経験を使う（adaptive-life。実験は `../labs/v1022_8_7/`） |
+| `README_V1022_8_6_JA.md` | 日英の数量読解と在庫の教材（adaptive-life。`examples/inventory_course_ja.json`） |
+| `README_V1022_8_5_JA.md` | 記憶の問い（常体の記述）と在庫文の予定・可能性（adaptive-life） |
+| `README_V1022_8_4_JA.md` | 校正つきの目標と、日本語の時点の検査（adaptive-life。`--calibrated-goals`） |
+| `README_V1022_8_3_JA.md` | 証拠を保つ予測の修復と学習の予算（adaptive-life。`--resilient-goals`） |
 | `README_V1022_8_2_JA.md` | 変わる環境と、暫定の文化の継承（adaptive-life） |
 | `README_V1022_8_1_JA.md` | 必要と経験から目標を選ぶ（adaptive-life） |
 | `README_V1022_8_JA.md` | 人物・品物・時点を追う在庫の読み手（adaptive-life） |

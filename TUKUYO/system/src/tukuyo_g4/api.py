@@ -154,7 +154,15 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
         if start_not_given(text):
             return {'answer':None,'value':None,'unit':None,'route':None,'learned':None,'readings':[],'reason':'JA:START_NOT_GIVEN'}
         if wished_then_asked_done(text) or not_said_done_then_asked(text):
-            return {'answer':None,'value':None,'unit':None,'route':None,'learned':None,'readings':[],'reason':'JA:EVENT_NOT_SAID_AS_DONE'}
+            # A future possibility need not make *today's inventory* unknown.
+            # Exempt only a complete, independently reconstructed episode graph.
+            from .episodic_reader import parse as parse_episode
+            from .episodic_verify import inspect as check_episode
+            prog=parse_episode(text)
+            resolved=bool(prog and prog.get('schema') and prog['query']['kind']=='state' and prog['query']['phase']=='now'
+                          and any(row['status']=='planned' for row in prog['rows'])
+                          and check_episode(text,program=prog).get('expected') is not None)
+            if not resolved:return {'answer':None,'value':None,'unit':None,'route':None,'learned':None,'readings':[],'reason':'JA:EVENT_NOT_SAID_AS_DONE'}
     if data is not None:
         from .learn import Store,instantiate
         store=Store(Path(data)/'g4')

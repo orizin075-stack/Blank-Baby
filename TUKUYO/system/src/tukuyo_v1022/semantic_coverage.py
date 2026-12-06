@@ -23,6 +23,8 @@ def quantity_scope(query):
     """
     s=text(query)
     if not re.search(r'\d+\s*(?:個|枚|本|冊|台|人|箱|袋|パック|ケース|束|円|時間|分|秒|km|kg|mL|L)',s):return None
+    if re.search(r'(?:多くても|少なくとも|少なくて(?:も)|最大で|最低で)\s*\d+\s*(?:個|枚|本|冊|箱|袋|台)',s):
+        return _result(s,'QUANTITY_EVENT_SCOPE',reason='NON_EXACT_JAPANESE_COUNT')
     # The duration suffix in "50分から" is not the uncertainty verb "分からない".
     scope_surface=re.sub(r'\d+(?:\.\d+)?\s*分から','',s)
     if re.search(r'わけ(?:では|じゃ|でも)|(?:とは|とも)限(?:ら|り)|ないとは|なくは|不明|不詳|未確認|未確定|不確か|分か(?:ら|りません)|わか(?:ら|りません)|断定でき|確かでは|確かじゃ',scope_surface):
@@ -170,16 +172,16 @@ def _colour_counts(s):
     used=[x.span() for x in NUMBER.finditer(s)];nodes=[]
     fail=lambda why:_result(s,'ATTRIBUTE_SUBSET',used,reason=why)
     if words[:2]!=['there','are']:return fail('SUBSET_DECLARATION_UNSUPPORTED')
-    i=2
+    i=2;location=None
     while i<len(words):
         if i+2>=len(words) or not words[i].isdigit() or words[i+1] not in colours or not words[i+2].isalpha():return fail('SUBSET_DECLARATION_UNSUPPORTED')
         nodes.append({'quantity':words[i],'attribute':words[i+1],'entity':words[i+2]});i+=3
         if i>=len(words):return fail('QUERY_ROLE_MISSING')
-        # v1022.8.0: where they are ('... 6 blue cars in a parking lot.') changes no count
-        if words[i] in ('in','at','on') and i+2<len(words) and words[i+1] in ('a','an','the'):
-            j=i+2
-            while j<len(words) and j<i+5 and words[j].isalpha():j+=1
-            if j<len(words) and words[j]=='.':i=j
+        if words[i] in ('in','at','on') and words[i+1:i+2] in (['a'],['an'],['the']):
+            end=i+2
+            while end<len(words) and end<i+4 and words[end].isalpha() and words[end] not in ('and','or'):end+=1
+            if end==i+2 or words[end:end+1]!=['.']:return fail('SUBSET_LOCATION_UNRESOLVED')
+            location=(words[i],tuple(words[i+2:end]));i=end
         if words[i]=='.':i+=1;break
         if words[i] not in ('and',','):return fail('UNRESOLVED_SUBSET_RELATION')
         i+=1
@@ -190,8 +192,8 @@ def _colour_counts(s):
     if i>=len(words):return fail('QUERY_ROLE_MISSING')
     entity=words[i];i+=1
     rest=words[i:]
-    place=len(rest) in (5,6) and rest[0]=='are' and rest[1] in ('in','at','on') and rest[2]=='the' and all(w.isalpha() for w in rest[3:-1]) and rest[-1]=='?'
-    if rest not in (['in','total','?'],['are','there','?']) and not place:return fail('UNCOVERED_SUBSET_CLAUSE')
+    if rest not in (['in','total','?'],['are','there','?']):
+        if not location or rest!=['are',location[0],'the',*location[1],'?']:return fail('SUBSET_QUERY_LOCATION_MISMATCH')
     if not 1<=len(nodes)<=8 or len({x['attribute'] for x in nodes})!=len(nodes):return fail('SUBSET_OVERLAP_NOT_RESOLVED')
     if any(x['entity']!=entity for x in nodes) or attribute and attribute not in {x['attribute'] for x in nodes}:return fail('QUERY_ENTITY_MISMATCH')
     for x in nodes:x['role']='selected' if attribute is None or attribute==x['attribute'] else 'disjoint_other_attribute'
@@ -306,8 +308,8 @@ def _inventory_input(s):
         else:
             # The complete predicate must be accounted for; substring matches
             # cannot hide a second operation or an uncertain report.
-            loss={'売った','売りました','販売した','販売しました','出荷した','出荷しました','食べた','食べました','使った','使いました','捨てた','捨てました','渡した','渡しました','あげた','あげました','返却した','返却しました','仕入先へ返品した','仕入先へ返品しました','紛失した','紛失しました','落として失いました','盗まれた','盗まれました'}
-            gain={'買った','買いました','もらった','もらいました','追加した','追加しました','補充した','補充しました','仕入れた','仕入れました','が客から返品されて戻った','が客から返品されて戻りました','返品されて戻りました','借りて今の在庫に加えました','借りて在庫に加えました','借り入れた'}
+            loss={'なくしてしまいました','問屋に返品しました','譲りました','寄付しました','売り払いました','売った','売りました','販売した','販売しました','出荷した','出荷しました','食べた','食べました','使った','使いました','捨てた','捨てました','渡した','渡しました','あげた','あげました','返却した','返却しました','仕入先へ返品した','仕入先へ返品しました','紛失した','紛失しました','落として失いました','盗まれた','盗まれました'}
+            gain={'入荷しました','買った','買いました','もらった','もらいました','追加した','追加しました','補充した','補充しました','仕入れた','仕入れました','が客から返品されて戻った','が客から返品されて戻りました','返品されて戻りました','借りて今の在庫に加えました','借りて在庫に加えました','借り入れた'}
             zero={'開けた','開けました','数えた','数えました','確認した','確認しました'}
             if after in loss:direction=-1;role='loss'
             elif after in gain:direction=1;role='gain'

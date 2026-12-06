@@ -498,7 +498,9 @@ def integrate(data):
             'authority_domains_prove_real_world_independence': False,
             'external_semantics_verified': False,
             'experience_learning_requires_repeated_signed_outcomes': True,
-            'experience_learning_is_exact_context_and_option_bound': True,
+            'experience_learning_is_exact_context_and_option_bound': False,
+            'core_option_must_match_exactly': True,
+            'bounded_simulation_context_frames': True,
             'legacy_unsigned_calibration_used_by_new_decisions': False,
             'authenticated_outcome_agreement_establishes_truth': False,
             'literal_soul_established': False,
@@ -605,7 +607,7 @@ def deliberate(data, bundle):
     from .soul_experience_learning import prepare
     from . import experience_provenance as provenance
     origin=provenance.snapshot(provenance.preflight(data)) if provenance.needs_preflight(data) else None
-    experience = prepare(state, options, context, effects,origin)
+    experience = prepare(state, options, context, effects,origin,context_frames=True)
     reflective_options = [{**copy.deepcopy(option), 'effects': experience['applied_effects'][option['id']]}
                           for option in options]
     result = reflective.deliberate(data, reflective_options, context, authenticated_only=True)

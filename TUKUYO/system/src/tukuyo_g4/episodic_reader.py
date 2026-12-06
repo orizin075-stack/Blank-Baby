@@ -26,7 +26,7 @@ JVERBS={'買':'buy','購入':'buy','もら':'gain','拾':'gain','食べ':'eat','
 class Outside(ValueError):pass
 class Ambiguous(ValueError):pass
 class Discourse(set):
- def __init__(self):super().__init__();self.pronouns={};self.subject=None
+ def __init__(self):super().__init__();self.pronouns={};self.subject=None;self.goods=set();self.query_names=set();self.query_good=None
 def noun(n):
  n=n.strip().lower();words=n.split()
  if not 1<=len(words)<=3 or any(not re.fullmatch('[a-z]+',w) for w in words):raise Outside('ITEM_GRAMMAR')
@@ -45,11 +45,16 @@ def owner(n,known):
 def pieces(text):
  return [(m.group().strip(),m.start()+len(m.group())-len(m.group().lstrip())) for m in re.finditer(r'[^。.!?？！]+',text) if m.group().strip()]
 def en_statement(s,known):
+ # A bounded initial stock cannot be compiled as an exact number.
+ if re.fullmatch('('+WHO+r')\s+(?:now\s+|initially\s+)?(?:has|had|owns|owned|holds|held)\s+(?:at least|at most|no more than|no fewer than|more than|less than|fewer than|over|under)\s+\d+\s+[A-Za-z ]+',s):
+  raise Ambiguous('BOUNDED_INITIAL_STOCK')
  # The state is an observation at this point, never a reset of an old state.
+ cancelled=re.fullmatch('('+WHO+r') had planned to (.+) but never did',s)
+ if cancelled:s=cancelled[1]+' did not '+cancelled[2]
  m=re.fullmatch('('+WHO+r')\s+(?:(now|initially)\s+)?(has|had|owns|owned|holds|held)\s+('+EN_AMOUNT+r')\s+(.+?)(?:\s+(at first|initially|now|left))?',s)
  if m:
   return dict(kind='state',actor=owner(m[1],known),other=None,item=noun(m[5]),unit=noun(m[5]),amount=int(m[4]) if m[4].isdigit() else None,verb='state',status='completed',initial=m[2]=='initially' or m[6] in ('at first','initially'))
- m=re.fullmatch('('+WHO+r')\s+(?:(did not|didn\'t|does not|never|will|plans to|can|could|may have|might have)\s+)?([a-z]+)\s+(.+?)(?:\s+(tomorrow|today))?',s)
+ m=re.fullmatch('('+WHO+r')\s+(?:(did not|didn\'t|does not|never|will|plans to|wants to|can|could|may have|might have)\s+)?([a-z]+)\s+(.+?)(?:\s+(tomorrow|today))?',s)
  if not m or m[3] not in VERBS:raise Outside('STATEMENT_GRAMMAR')
  if m[3]=='given' and m[2] not in ('may have','might have'):raise Outside('PARTICIPLE_AUXILIARY')
  actor=owner(m[1],known);verb=VERBS[m[3]];tail=m[4];other=None
@@ -67,13 +72,31 @@ def en_statement(s,known):
   if a[3]:
    if verb!='receive':raise Outside('SOURCE_GRAMMAR')
    other=owner(a[3],known)
- status='negated' if m[2] in ('did not',"didn't",'does not','never') else 'planned' if m[2] in ('will','plans to') or m[5]=='tomorrow' else 'ability' if m[2] in ('can','could') else 'uncertain' if m[2] in ('may have','might have') else 'completed'
+ status='negated' if m[2] in ('did not',"didn't",'does not','never') else 'planned' if m[2] in ('will','plans to','wants to') or m[5]=='tomorrow' else 'ability' if m[2] in ('can','could') else 'uncertain' if m[2] in ('may have','might have') else 'completed'
  return dict(kind='event',actor=actor,other=other,item=noun(item),unit=noun(item),amount=int(amount) if amount.isdigit() else None,verb=verb,status=status,initial=False)
+def counter(explicit,amount):
+ found=re.search(COUNTER,amount)
+ if not explicit and not found:raise Ambiguous('MISSING_COUNTER')
+ return explicit or found.group()
 def ja_statement(s,known):
- initial=bool(re.search('はじめに|最初に',s));s=re.sub(r'^(?:今|現在|はじめに|最初に|明日)[、,]?','',s)
+ s=re.sub(r'^(?:あした|あす|明後日|あさって)(?=[、,])','明日',s)
+ future=s.startswith(('明日、','明日,'))
+ if s.startswith('明日') and not future and s.partition('は')[0] not in known.query_names and s.partition('は')[0] not in known:raise Ambiguous('TIME_OR_NAME')
+ initial=bool(re.search('はじめに|最初に',s));s=re.sub(r'^(?:今|現在|はじめに|最初に)[、,]?','',s[3:] if future else s)
+ subject,sep,tail=s.partition('は')
+ prior_day=False
+ if sep and tail.startswith(('明日','昨日')):
+  obj=tail.split('を',1)[0]
+  if obj in known.goods and obj[2:] in known.goods:raise Ambiguous('TIME_OR_ITEM')
+  if obj not in known.goods and obj!=known.query_good:
+   past=tail.startswith('昨日')
+   tail=tail[2:].lstrip('、,')
+   if tail.split('を',1)[0] not in known.goods:raise Ambiguous('TIME_OR_ITEM')
+   prior_day=past;future=not past;s=subject+sep+tail
  m=re.fullmatch('('+JOWNER+r')は(?:はじめに|最初に)?('+JP+')を('+JA_AMOUNT+')(?:('+COUNTER+r'))?(持っています|持っていました|持っている|持っていた)',s)
  if m:
-  unit=m[4] or re.search(COUNTER,m[3]).group()
+  if future or prior_day:raise Ambiguous('DATED_STATE')
+  unit=counter(m[4],m[3])
   return dict(kind='state',actor=owner(m[1],known),other=None,item=jnoun(m[2]),unit=unit,amount=int(m[3]) if m[3].isdigit() else None,verb='state',status='completed',initial=initial)
  m=re.fullmatch('('+JOWNER+r')は(?:('+JOWNER+')(に|から))?('+JP+')を('+JA_AMOUNT+')(?:('+COUNTER+'))?(.+)',s)
  if not m:raise Outside('JA_STATEMENT_GRAMMAR')
@@ -81,10 +104,16 @@ def ja_statement(s,known):
  if verb is None:raise Outside('JA_EVENT_VERB')
  suffix=m[7]
  allowed=r'(?:買|購入|もら|拾|食べ|使|失|売|渡|あげ|受け取)(?:いました|りました|しました|した|った|ました|た|る予定です|う予定です|する予定です|っていません|いませんでした|しませんでした|しません|せます|られます|えます|ったかもしれません|したかもしれません)'
- if not re.fullmatch(allowed,suffix):raise Outside('JA_EVENT_FORM')
+ future_simple=future and suffix in ('買うかもしれません','売るかもしれません','使うかもしれません','食べるかもしれません','買います','購入します','売ります','渡します','食べます','使います','受け取ります','もらいます')
+ if not future_simple and not re.fullmatch(allowed,suffix):raise Outside('JA_EVENT_FORM')
  if m[2] and (m[3]=='に' and verb!='give' or m[3]=='から' and verb not in ('receive','gain')):raise Outside('JA_TRANSFER_DIRECTION')
  status='uncertain' if 'かもしれません' in suffix else 'negated' if re.search('いません|しません',suffix) else 'planned' if '予定' in suffix else 'ability' if re.search('せます|られます|えます',suffix) else 'completed'
- unit=m[6] or re.search(COUNTER,m[5]).group()
+ if future_simple:status='planned'
+ if prior_day:
+  if status!='completed':raise Ambiguous('PAST_MODAL')
+  status='before_stock'
+ if future and status=='completed':raise Ambiguous('TIME_CONFLICT')
+ unit=counter(m[6],m[5])
  return dict(kind='event',actor=owner(m[1],known),other=owner(m[2],known) if m[2] else None,item=jnoun(m[4]),unit=unit,amount=int(m[5]) if m[5].isdigit() else None,verb='receive' if m[2] and m[3]=='から' else verb,status=status,initial=False)
 def en_query(s,known,items):
  m=re.fullmatch(r'How many (.+?) (?:does|did|do) (.+?) (have|own|buy|bought|purchase|give|receive|eat|lose|use)(?: (now|left|at first|initially|in total|altogether|before (?:giving|buying|eating)|after (?:giving|buying|eating)))?',s)
@@ -114,18 +143,23 @@ def parse(text):
  if not 2<=len(chunks)<=33:return None
  language='ja' if re.search('[ぁ-んァ-ヶー一-龠]',text) else 'en';rows=[];known=Discourse();items=set()
  try:
+  query_text=unicodedata.normalize('NFKC',chunks[-1][0]);known.query_names=set(re.findall(r'(?:^|[、,])([一-龠ァ-ヶーA-Za-z]+)は',query_text))
+  target=re.search('は('+JP+r')を何(?:個|本|枚|冊|台)',query_text)
+  known.query_good=target[1] if target else None
   for raw,start in chunks[:-1]:
    s=unicodedata.normalize('NFKC',raw).strip();row=(ja_statement if language=='ja' else en_statement)(s,known)
    if row['amount'] is not None and not 0<=row['amount']<=10**9:raise Outside('NUMBER_LIMIT')
    if row['actor']==row['other']:raise Ambiguous('SELF_TRANSFER')
    if known.subject is not None and known.subject!=row['actor']:known.pronouns.clear()
-   known.subject=row['actor']
+   known.goods.add(row['item']);known.subject=row['actor']
    known.add(row['actor']);items.add((row['item'],row['unit']))
    if row['other']:known.add(row['other'])
    row.update(span=raw,start=start);rows.append(row)
    if len(known)>8 or len(items)>12:raise Outside('ENTITY_LIMIT')
   raw,start=chunks[-1];query=(ja_query if language=='ja' else en_query)(unicodedata.normalize('NFKC',raw).strip(),known,items)
   query.update(span=raw,start=start)
+  if any(r['status']=='before_stock' for r in rows):
+   if not (len(rows)==2 and rows[0]['kind']=='state' and rows[1]['status']=='before_stock' and rows[0]['span'].endswith('持っています') and not rows[0]['initial'] and rows[0]['amount'] is not None and rows[1]['other'] is None and query['kind']=='state' and query['phase']=='now' and query['actors']==[rows[0]['actor']] and all(rows[0][k]==rows[1][k] for k in ('actor','item','unit'))):raise Ambiguous('PAST_STOCK_ORDER')
   if query['item'] in PHYSICAL_UNITS or any(r['item'] in PHYSICAL_UNITS for r in rows):raise Outside('DELEGATE_TYPED_UNITS')
   if len(query['actors'])!=len(set(query['actors'])):raise Ambiguous('DUPLICATE_QUERY_OWNER')
  except Outside:return None

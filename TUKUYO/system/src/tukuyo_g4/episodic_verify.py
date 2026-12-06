@@ -10,7 +10,7 @@ from fractions import Fraction
 class Outside(ValueError):pass
 class Reject(ValueError):pass
 class References(set):
- def __init__(self):super().__init__();self.resolved={};self.last_actor=None
+ def __init__(self):super().__init__();self.resolved={};self.last_actor=None;self.items=set();self.request_subject=None;self.request_item=None
 def clauses(text):
  chunks=[];start=0
  for i,c in enumerate(text):
@@ -56,10 +56,18 @@ def action_en(word):
   if word in forms:return kind
  raise Outside('VERB')
 def statement_en(s,known):
+ words=s.split()
+ start=2 if len(words)>2 and words[1] in ('now','initially') else 1
+ if len(words)>start+3 and words[start] in ('has','had','owns','owned','holds','held'):
+  tail=words[start+1:]
+  for prefix in [('at','least'),('at','most'),('no','more','than'),('no','fewer','than'),('more','than'),('less','than'),('fewer','than'),('over',),('under',)]:
+   if tuple(tail[:len(prefix)])==prefix and len(tail)>len(prefix)+1 and tail[len(prefix)].isdigit():
+    raise Reject('BOUNDED_INITIAL_STOCK')
  t=re.findall(r"[a-z]+|\d+|[^\w\s]",s.lower().replace("didn't",'did not'))
  if len(t)<4:raise Outside('CLAUSE')
  actor=person(t.pop(0),known);phase='now'
  if t[:1] in (['now'],['initially']):phase=t.pop(0)
+ if t[:3]==['had','planned','to'] and t[-3:]==['but','never','did']:t=['did','not']+t[3:-3]
  if t[0] in ('has','had','owns','owned','holds','held'):
   t.pop(0);value,words=amount_en(t)
   if words[-2:]==['at','first']:words=words[:-2];phase='initially'
@@ -68,7 +76,7 @@ def statement_en(s,known):
  status='completed'
  if t[:2] in (['did','not'],['does','not']):status='negated';t=t[2:]
  elif t[:1]==['never']:status='negated';t=t[1:]
- elif t[:2]==['plans','to']:status='planned';t=t[2:]
+ elif t[:2] in (['plans','to'],['wants','to']):status='planned';t=t[2:]
  elif t[:1]==['will']:status='planned';t=t[1:]
  elif t[:1] in (['can'],['could']):status='ability';t=t[1:]
  elif t[:2] in (['may','have'],['might','have']):status='uncertain';t=t[2:]
@@ -118,17 +126,38 @@ def predicate_ja(p):
  return beginnings[root],status
 def statement_ja(s,known):
  initial=False
- for pre in ('はじめに','最初に','現在','明日','今'):
+ pre,sep,tail=s.replace('、',',',1).partition(',')
+ if sep and pre in ('あした','あす','明後日','あさって'):s='明日,'+tail
+ future=s[:2]=='明日' and s[2:3] in ('、',',')
+ if future:s=s[3:]
+ elif s.startswith('明日') and s.split('は',1)[0]!=known.request_subject and s.split('は',1)[0] not in known:raise Reject('TIME_OR_NAME')
+ for pre in ('はじめに','最初に','現在','今'):
   if s.startswith(pre):initial=pre in ('はじめに','最初に');s=s[len(pre):].lstrip('、,');break
  if 'は' not in s or 'を' not in s:raise Outside('PARTICLES')
  left,tail=s.split('は',1);actor=person(left,known)
  for pre in ('はじめに','最初に'):
   if tail.startswith(pre):initial=True;tail=tail[len(pre):]
  head,count=tail.split('を',1);other=None;relation=None
+ prior_day=False
+ if head[:2] in ('昨日','明日') and head in known.items and head[2:] in known.items:raise Reject('TIME_OR_ITEM')
+ if head[:2] in ('昨日','明日') and head not in known.items and head!=known.request_item:
+  label=head[2:].lstrip('、,')
+  if label not in known.items:raise Reject('TIME_OR_ITEM')
+  prior_day=head[:2]=='昨日';future=not prior_day;head=label
  value,unit,predicate=quantity_ja(count)
  if predicate in ('持っています','持っていました','持っている','持っていた'):
+  if future or prior_day:raise Reject('DATED_STATE')
   return dict(kind='state',actor=actor,other=None,item=japanese_item(head),unit=unit,amount=value,verb='state',status='completed',initial=initial)
- verb,status=predicate_ja(predicate)
+ future_forms={'買います':'buy','購入します':'buy','売ります':'sell','渡します':'give','食べます':'eat','使います':'use','受け取ります':'receive','もらいます':'gain'}
+ if future and predicate.endswith('かもしれません'):
+  hypothetical={'買う':'buy','売る':'sell','使う':'use','食べる':'eat'}
+  if predicate[:-len('かもしれません')] in hypothetical:future_forms[predicate]=hypothetical[predicate[:-len('かもしれません')]]
+ if future and predicate in future_forms:verb,status=future_forms[predicate],'planned'
+ else:verb,status=predicate_ja(predicate)
+ if prior_day:
+  if status!='completed':raise Reject('PAST_MODAL')
+  status='before_stock'
+ if future and status=='completed':raise Reject('TIME_CONFLICT')
  if verb in ('give','receive','gain'):
   for particle in ('から','に'):
    if particle in head:
@@ -179,16 +208,22 @@ def interpret(text):
  if not 2<=len(chunks)<=33:return None
  lang='ja' if re.search('[ぁ-んァ-ヶー一-龠]',text) else 'en';rows=[];known=References();items=set()
  try:
+  hint=unicodedata.normalize('NFKC',chunks[-1][0]).replace('、',',').rsplit(',',1)[-1];known.request_subject=hint.partition('は')[0]
+  context=hint.partition('は')[2];known.request_item=context.partition('を何')[0] if 'を何' in context else None
   for raw,start in chunks[:-1]:
    s=unicodedata.normalize('NFKC',raw);row=(statement_ja if lang=='ja' else statement_en)(s,known)
    if row['actor']==row['other']:raise Reject('SELF_TRANSFER')
    if known.last_actor is not None and known.last_actor!=row['actor']:known.resolved.clear()
-   known.last_actor=row['actor']
+   known.items.add(row['item']);known.last_actor=row['actor']
    known.add(row['actor']);items.add((row['item'],row['unit']))
    if row['other']:known.add(row['other'])
    row.update(span=raw,start=start);rows.append(row)
    if len(known)>8 or len(items)>12:raise Outside('ENTITY_LIMIT')
   raw,start=chunks[-1];q=(query_ja if lang=='ja' else query_en)(unicodedata.normalize('NFKC',raw),known);q.update(span=raw,start=start)
+  if any(event['status']=='before_stock' for event in rows):
+   if len(rows)!=2:raise Reject('PAST_STOCK_ORDER')
+   stock,event=rows;identity=lambda a:(a['actor'],a['item'],a['unit'])
+   if stock['kind']!='state' or stock['amount'] is None or stock['initial'] or not stock['span'].endswith('持っています') or event['status']!='before_stock' or event['other'] or identity(stock)!=identity(event) or (q['kind'],q['phase'],q['actors'])!=('state','now',[stock['actor']]):raise Reject('PAST_STOCK_ORDER')
   measurements={'dollar','cent','hour','minute','second','day','week','month','year','meter','centimeter','millimeter','kilometer','mile','foot','feet','inch','yard','pound','ounce','kilogram','gram','liter','milliliter','gallon','quart','pint','cup','money','cash'}
   if q['item'] in measurements or any(row['item'] in measurements for row in rows):raise Outside('MEASUREMENT_READER_APPLIES')
   if len(q['actors'])!=len(set(q['actors'])):raise Reject('DUPLICATE_QUERY_OWNER')

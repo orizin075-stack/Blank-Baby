@@ -1,0 +1,266 @@
+{
+  "teacher": "scripted, offline; not an actual LLM",
+  "plan": {
+    "ok": true,
+    "questions": 12,
+    "skills": [
+      "sale",
+      "supplier_return",
+      "transfer",
+      "donation",
+      "ship",
+      "arrival"
+    ]
+  },
+  "before": [
+    {
+      "skill": "sale",
+      "expected": "146",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "loss",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "supplier_return",
+      "expected": "146",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "stock",
+      "expected": "164",
+      "actual": "164",
+      "verdict": "correct"
+    },
+    {
+      "skill": "transfer",
+      "expected": "146",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "donation",
+      "expected": "146",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "liquidate",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "ship",
+      "expected": "146",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "arrival",
+      "expected": "164",
+      "actual": null,
+      "verdict": "abstain"
+    },
+    {
+      "skill": "refill",
+      "expected": "164",
+      "actual": "164",
+      "verdict": "correct"
+    },
+    {
+      "skill": "breakage",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "theft",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    }
+  ],
+  "after": [
+    {
+      "skill": "sale",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "loss",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "supplier_return",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "stock",
+      "expected": "164",
+      "actual": "164",
+      "verdict": "correct"
+    },
+    {
+      "skill": "transfer",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "donation",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "liquidate",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "ship",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "arrival",
+      "expected": "164",
+      "actual": "164",
+      "verdict": "correct"
+    },
+    {
+      "skill": "refill",
+      "expected": "164",
+      "actual": "164",
+      "verdict": "correct"
+    },
+    {
+      "skill": "breakage",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    },
+    {
+      "skill": "theft",
+      "expected": "146",
+      "actual": "146",
+      "verdict": "correct"
+    }
+  ],
+  "before_score": {
+    "correct": 6,
+    "abstain": 6,
+    "wrong": 0
+  },
+  "after_score": {
+    "correct": 12,
+    "abstain": 0,
+    "wrong": 0
+  },
+  "bad_batch_no_learning_change": true,
+  "learn": {
+    "ok": true,
+    "lesson_id": "cab848dd7acaa0342db2c597127fa4b4fffc568587b6b57298497fd68a2201bc",
+    "distinct_answer_files": 1,
+    "independent_teachers_verified": false,
+    "accepted_examples": 12,
+    "training": {
+      "new_rounds": 12,
+      "active_event_rules": 45
+    },
+    "before": [
+      {
+        "skill": "sale",
+        "expected": "62",
+        "actual": null,
+        "verdict": "abstain"
+      },
+      {
+        "skill": "supplier_return",
+        "expected": "62",
+        "actual": null,
+        "verdict": "abstain"
+      },
+      {
+        "skill": "transfer",
+        "expected": "62",
+        "actual": null,
+        "verdict": "abstain"
+      },
+      {
+        "skill": "donation",
+        "expected": "62",
+        "actual": null,
+        "verdict": "abstain"
+      },
+      {
+        "skill": "ship",
+        "expected": "62",
+        "actual": null,
+        "verdict": "abstain"
+      },
+      {
+        "skill": "arrival",
+        "expected": "74",
+        "actual": null,
+        "verdict": "abstain"
+      }
+    ],
+    "transfer": [
+      {
+        "skill": "sale",
+        "expected": "62",
+        "actual": "62",
+        "verdict": "correct"
+      },
+      {
+        "skill": "supplier_return",
+        "expected": "62",
+        "actual": "62",
+        "verdict": "correct"
+      },
+      {
+        "skill": "transfer",
+        "expected": "62",
+        "actual": "62",
+        "verdict": "correct"
+      },
+      {
+        "skill": "donation",
+        "expected": "62",
+        "actual": "62",
+        "verdict": "correct"
+      },
+      {
+        "skill": "ship",
+        "expected": "62",
+        "actual": "62",
+        "verdict": "correct"
+      },
+      {
+        "skill": "arrival",
+        "expected": "76",
+        "actual": "76",
+        "verdict": "correct"
+      }
+    ],
+    "learning_audit": true,
+    "whole_audit": true
+  },
+  "repeated_new_rounds": 0,
+  "rounds_before": 0,
+  "rounds_after": 12
+}

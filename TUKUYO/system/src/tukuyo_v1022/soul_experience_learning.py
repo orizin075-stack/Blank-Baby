@@ -2,12 +2,14 @@
 
 Configured witness authorship is authenticated. External truth and statistical
 independence are not established. Two acted episodes with three agreeing
-domains each are required; lessons apply to the exact context and core option.
+domains each are required. Strict simulation may also match a complete versioned
+context frame. Historical certificates retain their original matching policy.
 Canonical history, commitments, identity, energy and reward stay unchanged.
 """
 from __future__ import annotations
 import copy
 from statistics import mean
+from . import soul_context as sc
 from tukuyo_v977.whole_state import sha_obj
 
 SCHEMA = 'tukuyo.v1022_7_7.soul_experience_learning/1'
@@ -40,10 +42,10 @@ def _case(decision, attestations):
             'prediction_error': {k: round(observed[k] - predicted[k], 6) for k in FIELDS},
             'mean_absolute_prediction_error': round(mean(abs(observed[k]-predicted[k]) for k in FIELDS), 6)}, None
 
-def prepare(state, options, context, effects, provenance_snapshot=None):
+def prepare(state, options, context, effects, provenance_snapshot=None, *, context_frames=False):
     """Pure replay; evidence_bound_soul must validate state before calling."""
     if provenance_snapshot is not None:
-        return prepare_origin_bound(state,options,context,effects,provenance_snapshot)
+        return prepare_origin_bound(state,options,context,effects,provenance_snapshot,context_frames=context_frames)
     result, learning = copy.deepcopy(effects), {}
     for option in options:
         cases, excluded = [], []
@@ -86,11 +88,12 @@ def replay_prefix(state, index, certificate):
     row=state['decisions'][index]
     from .experience_provenance import LEARNING
     expected=prepare(prior,row['core_options'],row['context'],row['aggregated_effects'],
-                     certificate.get('provenance_snapshot') if certificate.get('schema')==LEARNING else None)
+                     certificate.get('provenance_snapshot') if certificate.get('schema')==LEARNING else None,
+                     context_frames='context_binding' in certificate)
     if expected != certificate: raise ValueError('EVIDENCE_SOUL_LEARNING_REPLAY')
     return expected
 
-def prepare_origin_bound(state,options,context,effects,snapshot):
+def prepare_origin_bound(state,options,context,effects,snapshot,*,context_frames=False):
     from . import experience_provenance as pv
     pv.validate_snapshot(snapshot);p=snapshot['policy'];ident=snapshot['identity']
     if any(ident[k]!=state[k] for k in ('individual_id','lineage_id','branch_id')) or pv.registry(state)!=p['registry']:
@@ -105,11 +108,12 @@ def prepare_origin_bound(state,options,context,effects,snapshot):
         if a is None or a['envelope']!=b['attestation'] or a['seq']<=p['initial_attestation_count'] or d is None or d['seq']<=p['initial_decision_count']:
             raise ValueError('PROVENANCE_LEARNING_FUTURE_OR_LEGACY_BINDING')
         bindings[b['attestation_sha256']]=b
+    frame=sc.frame(context) if context_frames and p['scope']=='simulation' else None
     wanted=pv.SCOPES[p['scope']];applied=copy.deepcopy(effects);learned={}
     for option in options:
         cases=[];excluded=[]
         for d in state['decisions']:
-            if d['chosen']!=option['id'] or d['context']!=context or next((o for o in d['core_options'] if o['id']==option['id']),None)!=option:continue
+            if d['chosen']!=option['id'] or (d['context']!=context and (frame is None or sc.frame(d['context'])!=frame)) or next((o for o in d['core_options'] if o['id']==option['id']),None)!=option:continue
             votes=[];keys=set();ods=set();producers=set();pds=set();origins=[];wrong_scope=False
             for a in state['attestations']:
                 q=a['envelope']['payload'];b=bindings.get(a['attestation_sha256'])
@@ -136,7 +140,8 @@ def prepare_origin_bound(state,options,context,effects,snapshot):
                 delta=GAIN*mean(c['prediction_error'][k] for c in cases);correction[k]=round(max(-MAX_CORRECTION,min(MAX_CORRECTION,delta)),6)
                 applied[option['id']][k]=round(max(0.0 if k=='bodily_cost' else -1.0,min(1.0,effects[option['id']][k]+correction[k])),6)
         learned[option['id']]={'option_sha256':sha_obj(option),'eligible_episode_count':len(cases),'status':'APPLIED_ORIGIN_BOUND_EXPERIENCE' if len(cases)>=MIN_EPISODES else 'WAIT_FOR_ORIGIN_BOUND_REPLICATION','cases':cases,'excluded_cases':excluded,'correction':correction}
-    return {'schema':pv.LEARNING,'context_sha256':sha_obj(context),'attestation_frontier_count':len(state['attestations']),
+    return {**({'context_binding':{'policy':sc.POLICY,'frame':list(frame)}} if frame is not None else {}),
+        'schema':pv.LEARNING,'context_sha256':sha_obj(context),'attestation_frontier_count':len(state['attestations']),
         'attestation_frontier_sha256':state['attestation_head_sha256'],'decision_frontier_count':len(state['decisions']),
         'profile_policy':'EXCLUDE_LEGACY_UNAUTHENTICATED_REAPPRAISALS','minimum_episodes':MIN_EPISODES,
         'minimum_configured_domains':MIN_DOMAINS,'maximum_outcome_disagreement':MAX_DISAGREEMENT,

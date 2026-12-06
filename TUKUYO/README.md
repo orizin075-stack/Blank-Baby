@@ -1,11 +1,12 @@
 # TUKUYO（つくよ）— はじめに
 
-TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.2+gen4-r12`**（開発版）です。
+TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r13`**（開発版）です。
 
 この版は、二つの系統を一つにしたものです。
 
 - **第4世代**：3 つの LLM（Claude・ChatGPT・Gemini）を親にして育つ子です。文章題を自分で読み、検査に通った答えだけを出します。
-- **adaptive-life の系統**：外部の台帳で個体の歴史を確かめます。経験の出どころを区別し、在庫の問題を読みます。必要から目標を作り、変わる環境で学びます。
+- **adaptive-life の系統**（v1022.8.7 まで）：外部の台帳で個体の歴史を確かめます。経験の出どころを区別し、在庫の問題を読みます。必要から目標を作り、変わる環境で学び、予測の外れを確かめてから直します。似た言い換えの場面に、過去の経験を使います。
+- **魂の実験 1.0〜1.9**（`labs/`）：自分の作業の結果から方法を選び直す、引き受けたことを守る、相手への影響から方針を見直す、検査が外れた経験から検査の方法を変える、などの実験です。融合した本体の上で動きます。
 
 親（LLM）がいなくても動きます。そのときは、自分で読めない問題には答えません。
 
@@ -15,12 +16,13 @@ TUKUYO は、魂と心を持つことを目指して育てている AI の子で
 |---|---|
 | `START_TUKUYO.bat`／`START_TUKUYO.sh` | すぐに会話を始めるための起動ファイル（Windows／Mac・Linux） |
 | `system/` | プログラム本体。ここで動かします |
-| `deliverables/` | 署名を確かめるための公開鍵（`TUKUYO_v1022_6_TRUST_ANCHOR.txt`） |
+| `labs/` | 魂の実験 1.0〜1.9 と、v1022.8.7 の外部の学校・実験。目次は `labs/README.md` |
+| `deliverables/` | 署名を確かめるための公開鍵（今の版は `TUKUYO_TRUST_ANCHOR.txt`。ほかの 2 つは前の鍵で、昔の版のためのもの） |
 | `docs/` | 第4世代の説明（`docs/README_GEN4_DEV_JA.md`：使い方・親の設定・今の状態） |
 | `evidence_gen4/` | 各回の記録（何を直し、どう測ったか）。目次は `evidence_gen4/README.md`。測った結果のファイルは `evidence_gen4/data/` |
 | `history/` | 第4世代より前の版（patch3〜6、v1022.6）の説明と記録。今は使いません |
 
-配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_2_gen4_r12.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_2_gen4_r12_RUN.zip`）には `evidence_gen4/` と `history/` が入っていません。どちらも同じ署名で確かめられます。
+配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r13.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r13_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。
 
 `system/` の中の説明は `system/README.md` から辿れます。道具の目次は `system/tools/README.md` です。機能ごとの説明は `system/docs/`、古い版の説明と状態ファイルは `system/docs/history/` にあります。
 
@@ -42,7 +44,7 @@ TUKUYO は、魂と心を持つことを目指して育てている AI の子で
 
 ```sh
 cd system
-A=../deliverables/TUKUYO_v1022_6_TRUST_ANCHOR.txt
+A=../deliverables/TUKUYO_TRUST_ANCHOR.txt
 python3 -B tools/verify_release.py . --trusted-pubkey-file $A
 python3 -B run_tukuyo.py --runtime-trust-file $A --data ~/tukuyo init
 python3 -B run_tukuyo.py --runtime-trust-file $A --data ~/tukuyo think -- 'Kim saw 4 cats in the morning. Later she saw one more cat. How many cats did she see in all?'
@@ -54,7 +56,7 @@ python3 -B run_tukuyo.py --runtime-trust-file $A --data ~/tukuyo g4-self
 
 ```powershell
 cd system
-$A = "..\deliverables\TUKUYO_v1022_6_TRUST_ANCHOR.txt"
+$A = "..\deliverables\TUKUYO_TRUST_ANCHOR.txt"
 python -B tools\verify_release.py . --trusted-pubkey-file $A
 python -B run_tukuyo.py --runtime-trust-file $A --data $HOME\tukuyo init
 python -B run_tukuyo.py --runtime-trust-file $A --data $HOME\tukuyo think -- "Kim saw 4 cats in the morning. Later she saw one more cat. How many cats did she see in all?"
@@ -71,9 +73,10 @@ python -B run_tukuyo.py --runtime-trust-file $A --data $HOME\tukuyo g4-self
 | 知りたいこと | 読むもの |
 |---|---|
 | 第4世代の使い方と今の状態 | `docs/README_GEN4_DEV_JA.md` |
-| 今回の融合で何をどう決めたか | `evidence_gen4/FUSION_ADAPTIVE_LIFE_2026-10-15.md` |
+| 今回の融合で何をどう決めたか | `evidence_gen4/FUSION_LABS_2026-12-05.md`（前回は `evidence_gen4/FUSION_ADAPTIVE_LIFE_2026-10-15.md`） |
+| 魂の実験 1.0〜1.9 の中身と動かし方 | `labs/README.md` |
 | 続きを作る人への引き継ぎ | `evidence_gen4/HANDOFF_GEN4.md` |
-| 外部の台帳・経験の出どころ・在庫の読み手・目標・変わる環境 | `system/docs/README_V1022_7_8_IDENTITY_JA.md`・`README_V1022_7_9_PROVENANCE_JA.md`・`README_V1022_8_JA.md`・`README_V1022_8_1_JA.md`・`README_V1022_8_2_JA.md`（どれも `system/docs/`） |
+| 外部の台帳・経験の出どころ・在庫の読み手・目標・変わる環境・予測の修復・校正つきの目標・記憶の問い・在庫の教材・経験の言い換え | `system/docs/README_V1022_7_8_IDENTITY_JA.md`〜`README_V1022_8_7_JA.md`（どれも `system/docs/`） |
 | ChatGPT をログインで使う | `system/docs/README_V1022_6_6_CHATGPT_JA.md`、`system/docs/README_V1022_7_6_LLM_CONNECTIVITY_JA.md` |
 | 自分の鍵で署名し直して採用する | `system/docs/README_V1022_6_JA.md` §3 |
 

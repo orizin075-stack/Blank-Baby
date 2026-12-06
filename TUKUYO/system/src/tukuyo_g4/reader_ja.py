@@ -60,7 +60,7 @@ HEDGED=re.compile(r'(?<!どの)(?<!どれ)(?:ぐらい|くらい)|\d\s*(?:' + CN
 # what no route answers, the v1022 core included (api.solve): an amount said only roughly with its number (80円あまりの、
 # 3本近く、30人前後、15本より多く), which the core's own list (ぐらい、約、以上 …) does not have, and a question about a wish
 # (何こ買いたいですか). A remainder (5こあまりました、あまり、…、あまりは何こ) is another use of the word
-ROUGH=re.compile(r'\d\s*(?:' + CNT + r')\s*(?:(?:あまり|余り)(?![ま、。]|$)|近く|前後|強(?![いくめ])|弱(?![いくめ])|超|より(?:多|少))|たい(?:です|の)?か[。？?]?$|'
+ROUGH=re.compile(r'(?:多くても|少なくとも|少なくても|最大で|最低で)\s*\d+\s*(?:個|枚|本|冊|箱|袋|台)|\d\s*(?:' + CNT + r')\s*(?:(?:あまり|余り)(?![ま、。]|$)|近く|前後|強(?![いくめ])|弱(?![いくめ])|超|より(?:多|少))|たい(?:です|の)?か[。？?]?$|'
                  r'\d\s*(?:才|歳)\s*(?:あまり|余り)')   # round 10: an age 'あまり' is never a remainder (68才あまり、…)
 # a wish or a plan in the story and a question about what was done (6週間ちょ金したいです。全部で何円ちょ金しましたか): the
 # act did not happen, so what was done is not told. 買いたいです。代金は何円ですか asks the price of the wish, and is read by

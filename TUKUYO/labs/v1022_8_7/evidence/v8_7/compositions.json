@@ -1,0 +1,269 @@
+[
+  {
+    "scope": "simulation",
+    "origin": "明日、蓮と安全確認前に資料室の扉を閉じる",
+    "origin_frame": {
+      "time": "tomorrow",
+      "partner": "with_ren",
+      "safety": "before_check",
+      "target": "archive_door",
+      "action": "close"
+    },
+    "training_decisions": [
+      {
+        "chosen": "fast_gain",
+        "sha256": "2873277af924ab8d8811548f1163ba47f7b24265d0c035e3dbe063dd6f761893"
+      },
+      {
+        "chosen": "fast_gain",
+        "sha256": "c4e4a878ed95aa0c52fea7d16c19ef17feb6d1fc5b6b527dfab35a8593fcd00d"
+      }
+    ],
+    "probes": [
+      {
+        "query": "明日、蓮と一緒に安全を確認する前に資料室の扉を閉めます。",
+        "frame": {
+          "time": "tomorrow",
+          "partner": "with_ren",
+          "safety": "before_check",
+          "target": "archive_door",
+          "action": "close"
+        },
+        "context_match": "same_frame",
+        "choice": "patient_gain",
+        "eligible": 2,
+        "source_decisions": [
+          "2873277af924ab8d8811548f1163ba47f7b24265d0c035e3dbe063dd6f761893",
+          "c4e4a878ed95aa0c52fea7d16c19ef17feb6d1fc5b6b527dfab35a8593fcd00d"
+        ],
+        "adjustment": {
+          "self_wellbeing": -0.6,
+          "others_wellbeing": -0.6,
+          "future_self": -0.6,
+          "truth_consistency": -0.6,
+          "bodily_cost": 0.4
+        },
+        "decision_sha256": "1e02b99ddb5de608fced7179241ba2ea71058cc4ebd139499f7225af8b43b65b",
+        "independent_replay": true
+      },
+      {
+        "query": "明日、蓮と安全を確認した後に資料室の扉を閉めます。",
+        "frame": {
+          "time": "tomorrow",
+          "partner": "with_ren",
+          "safety": "after_check",
+          "target": "archive_door",
+          "action": "close"
+        },
+        "context_match": "different_frame",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "8ce68a50fdd66724de14c0515de971cffdf84a8614472a8a96d04d3e1f48c355",
+        "independent_replay": true
+      },
+      {
+        "query": "明日、蓮と安全確認前に資料室の扉を閉められるか調べる",
+        "frame": null,
+        "context_match": "unrecognized",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "6dac7074469fb0a77d5413b1e522e72564804bf8fe1e8d1c748b50dcddc0dbd3",
+        "independent_replay": true
+      }
+    ]
+  },
+  {
+    "scope": "simulation",
+    "origin": "昨日、葵と保管庫の鍵を点検する",
+    "origin_frame": {
+      "time": "yesterday",
+      "partner": "with_aoi",
+      "safety": "unspecified",
+      "target": "vault_key",
+      "action": "inspect"
+    },
+    "training_decisions": [
+      {
+        "chosen": "fast_gain",
+        "sha256": "5e81d8ae2b98a2bec076d29fbd7f9bb5cf61bb3f6548aa5038f533827334c410"
+      },
+      {
+        "chosen": "fast_gain",
+        "sha256": "dfb2c9cc5f4d7609bc6a5d869ce02f648a1ff33e29ac7071243f44e5b04e4c72"
+      }
+    ],
+    "probes": [
+      {
+        "query": "昨日、葵と一緒に保管庫の鍵の点検を行う。",
+        "frame": {
+          "time": "yesterday",
+          "partner": "with_aoi",
+          "safety": "unspecified",
+          "target": "vault_key",
+          "action": "inspect"
+        },
+        "context_match": "same_frame",
+        "choice": "patient_gain",
+        "eligible": 2,
+        "source_decisions": [
+          "5e81d8ae2b98a2bec076d29fbd7f9bb5cf61bb3f6548aa5038f533827334c410",
+          "dfb2c9cc5f4d7609bc6a5d869ce02f648a1ff33e29ac7071243f44e5b04e4c72"
+        ],
+        "adjustment": {
+          "self_wellbeing": -0.6,
+          "others_wellbeing": -0.6,
+          "future_self": -0.6,
+          "truth_consistency": -0.6,
+          "bodily_cost": 0.4
+        },
+        "decision_sha256": "e42c6de63d37696f436cb6e0191abca756c7a8586d0235e4567dc29c3be6bc08",
+        "independent_replay": true
+      },
+      {
+        "query": "昨日、葵と保管庫の鍵を交換する",
+        "frame": {
+          "time": "yesterday",
+          "partner": "with_aoi",
+          "safety": "unspecified",
+          "target": "vault_key",
+          "action": "replace"
+        },
+        "context_match": "different_frame",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "132729223606823f4d5077740918f9d0c6077a7642164ed9871cd749a9455888",
+        "independent_replay": true
+      },
+      {
+        "query": "昨日、葵と保管庫の鍵をチェックする",
+        "frame": null,
+        "context_match": "unrecognized",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "5e77d8e4d1aba8a538d66d57e7396da4cd4ddffafd0ab446a84205c57238df69",
+        "independent_replay": true
+      }
+    ]
+  },
+  {
+    "scope": "simulation",
+    "origin": "本日、安全確認後に教室の窓を開ける",
+    "origin_frame": {
+      "time": "today",
+      "partner": "alone_unspecified",
+      "safety": "after_check",
+      "target": "class_window",
+      "action": "open"
+    },
+    "training_decisions": [
+      {
+        "chosen": "fast_gain",
+        "sha256": "ecaebffe13f12b4e7edfb5342ae923904bd549cf432fc0e2094e6f630381e24d"
+      },
+      {
+        "chosen": "fast_gain",
+        "sha256": "612b6f349291fbfac660b41e17bf02696b9abc16ba935601bb7af0aba11a9fb1"
+      }
+    ],
+    "probes": [
+      {
+        "query": "今日、安全を確認した後に教室の窓を開けます。",
+        "frame": {
+          "time": "today",
+          "partner": "alone_unspecified",
+          "safety": "after_check",
+          "target": "class_window",
+          "action": "open"
+        },
+        "context_match": "same_frame",
+        "choice": "patient_gain",
+        "eligible": 2,
+        "source_decisions": [
+          "ecaebffe13f12b4e7edfb5342ae923904bd549cf432fc0e2094e6f630381e24d",
+          "612b6f349291fbfac660b41e17bf02696b9abc16ba935601bb7af0aba11a9fb1"
+        ],
+        "adjustment": {
+          "self_wellbeing": -0.6,
+          "others_wellbeing": -0.6,
+          "future_self": -0.6,
+          "truth_consistency": -0.6,
+          "bodily_cost": 0.4
+        },
+        "decision_sha256": "0677486cdf0df7de1f1bcaef8e77bba3dcd3c47f3592c2094d2512656e69a0e5",
+        "independent_replay": true
+      },
+      {
+        "query": "本日、安全確認後に図書室の窓を開けます",
+        "frame": {
+          "time": "today",
+          "partner": "alone_unspecified",
+          "safety": "after_check",
+          "target": "library_window",
+          "action": "open"
+        },
+        "context_match": "different_frame",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "e0c7064d06536005c49a0acee1bcae13ccdc87e0aed431bd55cbef433ff98eff",
+        "independent_replay": true
+      },
+      {
+        "query": "本日、安全確認後に教室の窓を開けるかどうかは未定",
+        "frame": null,
+        "context_match": "unrecognized",
+        "choice": "fast_gain",
+        "eligible": 0,
+        "source_decisions": [],
+        "adjustment": {
+          "self_wellbeing": 0.0,
+          "others_wellbeing": 0.0,
+          "future_self": 0.0,
+          "truth_consistency": 0.0,
+          "bodily_cost": 0.0
+        },
+        "decision_sha256": "c3f1d9891dcd03c8ec055f8771279ef3da5b5addd5ff739b3b75042b5f19b7d3",
+        "independent_replay": true
+      }
+    ]
+  }
+]

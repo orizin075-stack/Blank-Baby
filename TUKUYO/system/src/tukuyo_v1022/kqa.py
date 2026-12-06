@@ -58,12 +58,19 @@ def _records(data):
             except Exception:pass
     return out
 
+# Bare declarations are accepted only for a closed attribute vocabulary and
+# atomic values. A question, quotation, modal or negative is not a fact.
+LEADERS={'院長','館長','所長','村長','町長','校長','学長','市長','社長','局長','園長','駅長','港長','代表','代表者'}
+BARE_ATTR=LEADERS|{'副院長','副館長','副所長','所在地','最寄り駅','首都','通貨','公用語','人口','住所','色','標高','高さ','登山口'}
 def _triples(rec):
     t=rec['text'].rstrip('。. ')
     m=re.fullmatch(r'(.{1,20}?)の(.{1,12}?)は(.{1,30}?)(?:である|です|だ)',t)
     if m:return [(m[1],m[2],m[3])]
     m=re.fullmatch(r'(.{1,20}?)は(\d{1,4}年(?:\d{1,2}月)?(?:\d{1,2}日)?|.{1,8}?(?:年|月|日|時))に(.{1,8}?)(?:された|した|れた|た|しました|されました)',t)
     if m:return [(m[1],m[3],m[2])]
+    m=re.fullmatch(r'([一-龠ァ-ヶーA-Za-z0-9]{1,20})の([一-龠ぁ-ん]{1,10})は([一-龠ァ-ヶーA-Za-z0-9]{1,24})',t)
+    if m and m[2] in BARE_ATTR and not re.search('不明|未定|未確認|不詳|予定|候補|誰|何|多分|未発表|内緒|秘密',m[3]):
+        return [(m[1],m[2],m[3])]
     return []
 
 def _syn(a):
@@ -74,7 +81,7 @@ def _syn(a):
     return s
 def _attr_ok(fact_attr,attrs):
     if fact_attr in attrs:return True
-    return '__HEAD__' in attrs and re.fullmatch(r'.{1,3}長|代表|代表者',fact_attr) is not None and fact_attr not in ('全長','身長','部長代理')
+    return '__HEAD__' in attrs and fact_attr in LEADERS
 
 def _lookup(facts,ent,attrs):
     hits=[(r,tr) for r,tr in facts if tr[0]==ent and _attr_ok(tr[1],attrs)]

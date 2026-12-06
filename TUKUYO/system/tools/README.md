@@ -6,7 +6,7 @@
 
 | 道具 | すること |
 |---|---|
-| `verify_release.py` | 配布物の署名と manifest を確かめる（`verify_release.py . --trusted-pubkey-file ../deliverables/TUKUYO_v1022_6_TRUST_ANCHOR.txt`） |
+| `verify_release.py` | 配布物の署名と manifest を確かめる（`verify_release.py . --trusted-pubkey-file ../deliverables/TUKUYO_TRUST_ANCHOR.txt`） |
 | `verify_zip.py`、`verify_release_zip.py`、`strict_zip_preflight.py` | zip を、展開する前と展開したあとに確かめる |
 | `claude_patch_sign.py` | 自分の鍵を作り（`keygen`）、配布物を署名し直す（`sign`）。採用の手順は `../docs/README_V1022_6_JA.md` §3 |
 

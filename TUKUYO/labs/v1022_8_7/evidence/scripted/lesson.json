@@ -1,0 +1,64 @@
+{
+  "schema": "tukuyo.school.tasks/1",
+  "session": "424073138153b68b09612f6b",
+  "skills": [
+    "sale",
+    "supplier_return",
+    "transfer",
+    "donation",
+    "ship",
+    "arrival"
+  ],
+  "questions": [
+    {
+      "id": "sale-1",
+      "question": "1箱に8個入りが4箱あります。2個販売しました。残りは何個？"
+    },
+    {
+      "id": "sale-2",
+      "question": "1箱に14個入りが3箱あります。11個販売しました。残りは何個？"
+    },
+    {
+      "id": "supplier_return-1",
+      "question": "1箱に6個入りが5箱あります。6個を問屋に返品しました。残りは何個？"
+    },
+    {
+      "id": "supplier_return-2",
+      "question": "1箱に14個入りが7箱あります。11個を問屋に返品しました。残りは何個？"
+    },
+    {
+      "id": "transfer-1",
+      "question": "1箱に6個入りが7箱あります。6個譲りました。残りは何個？"
+    },
+    {
+      "id": "transfer-2",
+      "question": "1箱に14個入りが7箱あります。8個譲りました。残りは何個？"
+    },
+    {
+      "id": "donation-1",
+      "question": "1箱に6個入りが4箱あります。6個寄付しました。残りは何個？"
+    },
+    {
+      "id": "donation-2",
+      "question": "1箱に16個入りが7箱あります。11個寄付しました。残りは何個？"
+    },
+    {
+      "id": "ship-1",
+      "question": "1箱に9個入りが3箱あります。2個を出荷しました。残りは何個？"
+    },
+    {
+      "id": "ship-2",
+      "question": "1箱に12個入りが6箱あります。7個を出荷しました。残りは何個？"
+    },
+    {
+      "id": "arrival-1",
+      "question": "1箱に8個入りが5箱あります。3個を入荷しました。残りは何個？"
+    },
+    {
+      "id": "arrival-2",
+      "question": "1箱に14個入りが4箱あります。11個を入荷しました。残りは何個？"
+    }
+  ],
+  "lesson_id": "cab848dd7acaa0342db2c597127fa4b4fffc568587b6b57298497fd68a2201bc",
+  "instructions": "全問を計算し、JSONオブジェクトだけで回答。形式: {\"lesson_id\":\"<与えられたlesson_id>\",\"answers\":[{\"id\":\"<問題ID>\",\"answer\":整数}]}。余分な説明・項目は入れない。"
+}

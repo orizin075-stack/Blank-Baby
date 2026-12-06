@@ -29,8 +29,10 @@ def validate(r):
         if (type(rec['born_at']) is not int or not 0<=rec['born_at']<=4096 or len(rec['agent']['L1'])!=32
             or set(rec['counters'])!={'probe','trial','work'}
             or any(type(v) is not int or not 0<=v<=4096 for v in rec['counters'].values())):raise ValueError('ADAPTIVE_NICHE_RECORD')
-def tick(data,seed,rec,rid,energy,remaining,reservoir,global_tick,interval,actions=True):
-    from tukuyo_v1022 import adaptive_life as dev
+def tick(data,seed,rec,rid,energy,remaining,reservoir,global_tick,interval,actions=True,life=None):
+    if life is None:
+        from tukuyo_v1022 import adaptive_life as life
+    dev=life
     w=world(seed,rec['niche'],rid,rec['counters'],global_tick,interval);a=ResearchAgent.from_compact(copy.deepcopy(rec['agent']));offer=w.work_offer()
     prepared=dev.prepare(data,a,offer['locked'],energy,max(1,remaining),reservoir,{**ECON,'horizon':remaining},global_tick,enabled=actions)
     a=prepared['agent'];act=prepared['row']['action'];x=prepared['row']['input'];o=None;credit=extra=0
@@ -51,8 +53,10 @@ def tick(data,seed,rec,rid,energy,remaining,reservoir,global_tick,interval,actio
     row.update({'status_after':a.status,'law':a.claim['law'] if a.claim else None});return act,credit,extra,row
 
 _MEMO={}
-def audit(data,seed,rec,rid,interval,use_memo=True):
-    from tukuyo_v1022 import adaptive_life as dev
+def audit(data,seed,rec,rid,interval,use_memo=True,life=None):
+    if life is None:
+        from tukuyo_v1022 import adaptive_life as life
+    dev=life
     s=dev.load(data);rows=dev.episodes(data,s)
     if any(r['global_tick']!=rec['born_at']+r['seq'] for r in rows):raise ValueError('ADAPTIVE_WORLD_TIME')
     if rec['world_commitment']!=scope(seed,rec['niche'],interval):raise ValueError('ADAPTIVE_WORLD_SCOPE')
@@ -80,8 +84,10 @@ def audit(data,seed,rec,rid,interval,use_memo=True):
     if stats!=rec['stats']:raise ValueError('ADAPTIVE_WORLD_STATS')
     if len(_MEMO)>128:_MEMO.clear()
     _MEMO[key]={'count':len(rows),'journal':jb,'counters':counters};return True
-def audit_seed(child_data,parent_data,commitment):
-    from tukuyo_v1022 import adaptive_life as dev
+def audit_seed(child_data,parent_data,commitment,life=None):
+    if life is None:
+        from tukuyo_v1022 import adaptive_life as life
+    dev=life
     env=dev._seed(child_data,commitment)
     if env is None:return True
     if env['payload']!=dev.seed_payload(parent_data,dev.whole._live_identity(child_data)['individual_id'],commitment):raise ValueError('ADAPTIVE_PUBLIC_PARENT_JOURNAL')

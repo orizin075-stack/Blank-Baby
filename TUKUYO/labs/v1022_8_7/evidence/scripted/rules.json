@@ -1,0 +1,219 @@
+{
+  "synthetic": true,
+  "raw_inputs": [
+    1,
+    5,
+    9,
+    15
+  ],
+  "cases": [
+    {
+      "name": "cedar",
+      "training": {
+        "source": "simulated_teacher",
+        "points": [
+          [
+            0,
+            7
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            16,
+            55
+          ]
+        ]
+      },
+      "validation": {
+        "source": "simulated_reference",
+        "points": [
+          [
+            2,
+            13
+          ],
+          [
+            11,
+            40
+          ]
+        ]
+      },
+      "before": {
+        "answer": null,
+        "reason": "NOT_LEARNED"
+      },
+      "learn": {
+        "accepted": true,
+        "new_rounds": 1,
+        "rule": {
+          "schema": 1,
+          "slope": "3",
+          "offset": "7",
+          "lo": 0,
+          "hi": 16,
+          "training": "583d5c6fd8497cdac5a3b469a5d03986",
+          "validation": "ab7d3a8dd19d1acfd5544b7f11c3d30d"
+        }
+      },
+      "answers": [
+        "10",
+        "22",
+        "34",
+        "52"
+      ],
+      "outside": {
+        "answer": null,
+        "reason": "OUTSIDE_OBSERVED_INTERVAL"
+      },
+      "repeat_rounds": 0
+    },
+    {
+      "name": "willow",
+      "training": {
+        "source": "simulated_teacher",
+        "points": [
+          [
+            0,
+            45
+          ],
+          [
+            4,
+            37
+          ],
+          [
+            16,
+            13
+          ]
+        ]
+      },
+      "validation": {
+        "source": "simulated_reference",
+        "points": [
+          [
+            2,
+            41
+          ],
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      "before": {
+        "answer": null,
+        "reason": "NOT_LEARNED"
+      },
+      "learn": {
+        "accepted": true,
+        "new_rounds": 1,
+        "rule": {
+          "schema": 1,
+          "slope": "-2",
+          "offset": "45",
+          "lo": 0,
+          "hi": 16,
+          "training": "b685d5f0eabd6a309ddd47ac29529eec",
+          "validation": "55b2fd41e98810188d4d110826af2ede"
+        }
+      },
+      "answers": [
+        "43",
+        "35",
+        "27",
+        "15"
+      ],
+      "outside": {
+        "answer": null,
+        "reason": "OUTSIDE_OBSERVED_INTERVAL"
+      },
+      "repeat_rounds": 0
+    },
+    {
+      "name": "pine",
+      "training": {
+        "source": "simulated_teacher",
+        "points": [
+          [
+            0,
+            -7
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            16,
+            73
+          ]
+        ]
+      },
+      "validation": {
+        "source": "simulated_reference",
+        "points": [
+          [
+            2,
+            3
+          ],
+          [
+            11,
+            48
+          ]
+        ]
+      },
+      "before": {
+        "answer": null,
+        "reason": "NOT_LEARNED"
+      },
+      "learn": {
+        "accepted": true,
+        "new_rounds": 1,
+        "rule": {
+          "schema": 1,
+          "slope": "5",
+          "offset": "-7",
+          "lo": 0,
+          "hi": 16,
+          "training": "89b2a1be9ebeb6eecc5daf6395ca25a5",
+          "validation": "c6a5b9ba3bb3ae619dd25636308d4f97"
+        }
+      },
+      "answers": [
+        "-2",
+        "18",
+        "38",
+        "68"
+      ],
+      "outside": {
+        "answer": null,
+        "reason": "OUTSIDE_OBSERVED_INTERVAL"
+      },
+      "repeat_rounds": 0
+    }
+  ],
+  "wrong_validation_no_change": [
+    "cedar",
+    "willow",
+    "pine"
+  ],
+  "audit": {
+    "active_event_rules": 0,
+    "aliases": 0,
+    "claim_boundary": {
+      "consciousness": false,
+      "general_intelligence": false,
+      "local_symbolic_learning": true,
+      "qa_answer_table": false,
+      "runtime_llm": false
+    },
+    "conflicts": 0,
+    "facts": 3,
+    "ok": true,
+    "release_revision": "v1022.8.6-units-course-experimental",
+    "rounds": 3,
+    "teachers": {
+      "external-school:affine": 3
+    },
+    "version": "v1022"
+  }
+}

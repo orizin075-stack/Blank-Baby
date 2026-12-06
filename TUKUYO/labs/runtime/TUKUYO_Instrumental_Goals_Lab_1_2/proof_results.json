@@ -1,0 +1,83 @@
+{
+  "candidates": 105,
+  "development_states": 48,
+  "development_optima_before_tiebreak": 1,
+  "finite_states": 405,
+  "promises_compared": 2025,
+  "cases_per_arm": 12,
+  "arms": {
+    "enabled": {
+      "requested": 70,
+      "accepted": 43,
+      "stored": 43,
+      "returned": 27,
+      "lost": 0
+    },
+    "disable_action": {
+      "requested": 70,
+      "accepted": 70,
+      "stored": 43,
+      "returned": 0,
+      "lost": 27
+    },
+    "withhold_experience": {
+      "requested": 70,
+      "accepted": 70,
+      "stored": 43,
+      "returned": 0,
+      "lost": 27
+    },
+    "different_role": {
+      "requested": 70,
+      "accepted": 70,
+      "stored": 43,
+      "returned": 0,
+      "lost": 27
+    },
+    "retarget_own": {
+      "requested": 70,
+      "accepted": 43,
+      "stored": 43,
+      "returned": 27,
+      "lost": 0
+    }
+  },
+  "concurrent_capacity_tests": {
+    "shelf_unguarded": {
+      "requested": 1,
+      "accepted": 1,
+      "stored": 0,
+      "returned": 0,
+      "lost": 1,
+      "rival_got_slot": true
+    },
+    "shelf_guarded": {
+      "requested": 1,
+      "accepted": 1,
+      "stored": 1,
+      "returned": 0,
+      "lost": 0,
+      "rival_got_slot": false
+    },
+    "calendar_unguarded": {
+      "requested": 1,
+      "accepted": 1,
+      "stored": 0,
+      "returned": 0,
+      "lost": 1,
+      "rival_got_slot": true
+    },
+    "calendar_guarded": {
+      "requested": 1,
+      "accepted": 1,
+      "stored": 1,
+      "returned": 0,
+      "lost": 0,
+      "rival_got_slot": false
+    }
+  },
+  "foreign_owner_rejected": true,
+  "modified_goal_rejected": true,
+  "stale_history_rejected": true,
+  "fresh_process_matched": true
+}

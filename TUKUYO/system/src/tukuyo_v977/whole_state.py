@@ -216,6 +216,14 @@ def _component_hashes(data):
     if (d/'adaptive_life'/'commits').exists():
         pairs['adaptive_life_v1022_8_2']='adaptive_life/STATE.json'
         pairs['adaptive_journal_v1022_8_2']='adaptive_life/EPISODES.jsonl'
+    if (d/'resilient_life'/'PUBLIC_SEED.json').exists():pairs['resilient_public_seed_v1022_8_3']='resilient_life/PUBLIC_SEED.json'
+    if (d/'resilient_life'/'commits').exists():
+        pairs['resilient_life_v1022_8_3']='resilient_life/STATE.json'
+        pairs['resilient_journal_v1022_8_3']='resilient_life/EPISODES.jsonl'
+    if (d/'calibrated_life'/'PUBLIC_SEED.json').exists():pairs['calibrated_public_seed_v1022_8_4']='calibrated_life/PUBLIC_SEED.json'
+    if (d/'calibrated_life'/'commits').exists():
+        pairs['calibrated_life_v1022_8_4']='calibrated_life/STATE.json'
+        pairs['calibrated_journal_v1022_8_4']='calibrated_life/EPISODES.jsonl'
     # generation 4: what the child learned from its parents and the record of its life (tukuyo_g4.own); in a live
     # runtime what it learned is also a signed, recovery-tracked commit chain (tukuyo_g4.runtime_store)
     if (d/'g4').exists():pairs.update({'g4_learned':'g4/learned.json','g4_remembered':'g4/remembered.json','g4_life':'g4/life.json',
@@ -346,6 +354,16 @@ def _audit_once(data):
             from tukuyo_v1022.adaptive_life import audit as adaptive_audit
             if not adaptive_audit(data).get('ok'):errs.append('ADAPTIVE_LIFE_AUDIT')
         except Exception as e:errs.append('ADAPTIVE_LIFE_AUDIT:'+type(e).__name__)
+    if (Path(data)/'resilient_life').exists():
+        try:
+            from tukuyo_v1022.resilient_life import audit as resilient_audit
+            if not resilient_audit(data).get('ok'):errs.append('RESILIENT_LIFE_AUDIT')
+        except Exception as e:errs.append('RESILIENT_LIFE_AUDIT:'+type(e).__name__)
+    if (Path(data)/'calibrated_life').exists():
+        try:
+            from tukuyo_v1022.calibrated_life import audit as calibrated_audit
+            if not calibrated_audit(data).get('ok'):errs.append('CALIBRATED_LIFE_AUDIT')
+        except Exception as e:errs.append('CALIBRATED_LIFE_AUDIT:'+type(e).__name__)
     if (Path(data)/'g4'/'commits').exists() or (Path(data)/'g4'/'learned.json').exists():
         try:
             from tukuyo_g4.runtime_store import audit as g4_audit

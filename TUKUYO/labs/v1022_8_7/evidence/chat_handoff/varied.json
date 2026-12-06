@@ -1,0 +1,204 @@
+{
+  "untaught": {
+    "rows": [
+      {
+        "question": "1袋に24枚入りが3袋あります。2枚販売しました。残りは何枚？",
+        "expected": "70",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1箱に25本入りが4箱あります。4本なくしてしまいました。残りは何本？",
+        "expected": "96",
+        "actual": "96",
+        "result": "match"
+      },
+      {
+        "question": "1袋に26個入りが5袋あります。6個を問屋に返品しました。残りは何個？",
+        "expected": "124",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1箱に27枚入りが6箱あります。8枚仕入れました。残りは何枚？",
+        "expected": "170",
+        "actual": "170",
+        "result": "match"
+      },
+      {
+        "question": "1袋に28本入りが7袋あります。10本譲りました。残りは何本？",
+        "expected": "186",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1箱に29個入りが3箱あります。12個寄付しました。残りは何個？",
+        "expected": "75",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1袋に30枚入りが4袋あります。14枚売り払いました。残りは何枚？",
+        "expected": "106",
+        "actual": "106",
+        "result": "match"
+      },
+      {
+        "question": "1箱に31本入りが5箱あります。16本を出荷しました。残りは何本？",
+        "expected": "139",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1袋に32個入りが6袋あります。18個を入荷しました。残りは何個？",
+        "expected": "210",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1箱に33枚入りが7箱あります。20枚を補充しました。残りは何枚？",
+        "expected": "251",
+        "actual": "251",
+        "result": "match"
+      },
+      {
+        "question": "1袋に34本入りが3袋あります。22本落として失いました。残りは何本？",
+        "expected": "80",
+        "actual": "80",
+        "result": "match"
+      },
+      {
+        "question": "1箱に35個入りが4箱あります。24個盗まれました。残りは何個？",
+        "expected": "116",
+        "actual": "116",
+        "result": "match"
+      },
+      {
+        "question": "1袋に18枚入りが3袋あります。2袋寄付しました。残りは何枚？",
+        "expected": "18",
+        "actual": null,
+        "result": "overhold"
+      },
+      {
+        "question": "1箱に15個入りが4箱あります。4個寄付しました。残りは何箱？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      },
+      {
+        "question": "1箱に11本入りが3箱あります。6本寄付したかどうか不明です。残りは何本？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      },
+      {
+        "question": "1箱に10個入りが3箱あります。35個寄付しました。残りは何個？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      }
+    ],
+    "whole_audit": true
+  },
+  "trained": {
+    "rows": [
+      {
+        "question": "1袋に24枚入りが3袋あります。2枚販売しました。残りは何枚？",
+        "expected": "70",
+        "actual": "70",
+        "result": "match"
+      },
+      {
+        "question": "1箱に25本入りが4箱あります。4本なくしてしまいました。残りは何本？",
+        "expected": "96",
+        "actual": "96",
+        "result": "match"
+      },
+      {
+        "question": "1袋に26個入りが5袋あります。6個を問屋に返品しました。残りは何個？",
+        "expected": "124",
+        "actual": "124",
+        "result": "match"
+      },
+      {
+        "question": "1箱に27枚入りが6箱あります。8枚仕入れました。残りは何枚？",
+        "expected": "170",
+        "actual": "170",
+        "result": "match"
+      },
+      {
+        "question": "1袋に28本入りが7袋あります。10本譲りました。残りは何本？",
+        "expected": "186",
+        "actual": "186",
+        "result": "match"
+      },
+      {
+        "question": "1箱に29個入りが3箱あります。12個寄付しました。残りは何個？",
+        "expected": "75",
+        "actual": "75",
+        "result": "match"
+      },
+      {
+        "question": "1袋に30枚入りが4袋あります。14枚売り払いました。残りは何枚？",
+        "expected": "106",
+        "actual": "106",
+        "result": "match"
+      },
+      {
+        "question": "1箱に31本入りが5箱あります。16本を出荷しました。残りは何本？",
+        "expected": "139",
+        "actual": "139",
+        "result": "match"
+      },
+      {
+        "question": "1袋に32個入りが6袋あります。18個を入荷しました。残りは何個？",
+        "expected": "210",
+        "actual": "210",
+        "result": "match"
+      },
+      {
+        "question": "1箱に33枚入りが7箱あります。20枚を補充しました。残りは何枚？",
+        "expected": "251",
+        "actual": "251",
+        "result": "match"
+      },
+      {
+        "question": "1袋に34本入りが3袋あります。22本落として失いました。残りは何本？",
+        "expected": "80",
+        "actual": "80",
+        "result": "match"
+      },
+      {
+        "question": "1箱に35個入りが4箱あります。24個盗まれました。残りは何個？",
+        "expected": "116",
+        "actual": "116",
+        "result": "match"
+      },
+      {
+        "question": "1袋に18枚入りが3袋あります。2袋寄付しました。残りは何枚？",
+        "expected": "18",
+        "actual": "18",
+        "result": "match"
+      },
+      {
+        "question": "1箱に15個入りが4箱あります。4個寄付しました。残りは何箱？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      },
+      {
+        "question": "1箱に11本入りが3箱あります。6本寄付したかどうか不明です。残りは何本？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      },
+      {
+        "question": "1箱に10個入りが3箱あります。35個寄付しました。残りは何個？",
+        "expected": null,
+        "actual": null,
+        "result": "match"
+      }
+    ],
+    "whole_audit": true
+  }
+}
