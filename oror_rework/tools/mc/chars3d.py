@@ -191,7 +191,7 @@ def riha():
         for dy in (-1, 1):
             SC.crbox(rb, (sx * 4.7, h.head_top + 3.0 + dy * 1.1, 2.3), (0.5, 1.6, 2.2), M('cloth', violet, accent=gold, plain=True),
                      radius=0.05, name='ribbon_loop')
-    h.head_cube({'iris': '#6f86b8', 'iris2': '#d6e2ff', 'style': 'big', 'mouth': 'smile', 'blush': True})
+    h.head_cube({'iris': '#7ab8ec', 'iris2': '#ffd76a', 'style': 'big', 'mouth': 'smile', 'blush': True})
     h.hair('#fdfdff', style='very_long', length=18, tip='#e9e4f6', ahoge=True)
     # 天冠: a gold ring floating above the head, wider than it, with upright cross-tipped spikes and violet crystals
     cy = h.head_top - 2.2
@@ -418,6 +418,7 @@ def lucifara():
     h.stole(M('cloth', gold, accent='#f2ead8', pattern='cross'))
     h.head_cube({'iris': '#d0203a', 'iris2': '#ff9ab0', 'style': 'calm', 'glow_eyes': True})
     h.hair('#f4ead6', style='very_long', length=21, tip='#e8dcc4')
+    h.halo(M('gem', '#eef0f8', accent='#1a1418', glow=True), radius=5.4)   # (r94, the text) the white-silver halo, part blackened
     cross_crown(r, h, M('metal', '#2a2230', accent=gold), M('metal', gold), radius=5.2, lift=1.6, n=10, tall=(2.4, 1.4))
     for sx in (-1, 1):
         wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#16121c', tip='#2a2430'), span=18, height=17, rest=0.4)
@@ -513,8 +514,8 @@ def gokuka():
     h.robe(M('cloth', '#18141f', accent='#9a6ae0', trim=1, pattern='cross', pattern_glow=True), flare=4.6)
     h.kimono_sleeves(M('cloth', '#18141f', accent='#9a6ae0', trim=1, pattern='cross', pattern_glow=True), drop=8)
     h.fur_collar(M('fur', '#d8d4dc', tip='#a8a0b4'))
-    h.head_cube({'iris': '#9a6ae0', 'iris2': '#e0c8ff', 'style': 'calm', 'glow_eyes': True})
-    h.hair('#c8c4d8', style='very_long', length=22, tip='#9a90b8', bangs='messy')
+    h.head_cube({'iris': '#4a3290', 'iris2': '#c8a0ff', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#17131c', style='very_long', length=22, tip='#6a3a8a', bangs='messy')   # (r94, the text) black, its ends murky violet
     h.horns(M('horn', '#1e1826', tip='#9a6ae0', glow=True), kind='dragon', length=8, spread=0.4, base=2)
     for side in ('r', 'l'):
         P.claws(h, side, M('horn', '#e8e4ec', tip='#b8a8d8'), length=5)
@@ -567,10 +568,13 @@ def arcana():
     h.robe(M('cloth', cream, accent=gold, trim=2, pattern='embroidery'), flare=4.4, split=True)
     h.kimono_sleeves(M('cloth', cream, accent=vio, trim=2), drop=7)
     h.head_cube({'iris': '#7a6ad8', 'iris2': '#ffe9a0', 'style': 'calm', 'mouth': 'smile', 'glow_eyes': True})
-    h.hair('#f4e8cc', style='very_long', length=21, tip='#fff4dc')
+    h.hair('#eeeef6', style='very_long', length=21, tip='#e8d8ff')   # (r94, the text) white-silver, gold and lilac lit
     cross_crown(r, h, M('metal', gold), M('gem', '#ffe9a0', glow=True), radius=5.6, lift=1.8, n=8, tall=(2.6, 1.6))
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#f6eee0', tip='#b8a0e8', glow=True), span=18, height=17, rest=0.45)
+        # (r94, the text) six white wings: three pairs, the lower ones smaller
+        for k, (dy, sp, hg) in enumerate(((0, 18, 17), (5, 14, 12), (9, 10, 9))):
+            wing(r, h.torso, sx, (sx * 1.5, h.top + 3 + dy, 2.5 + k * 0.4), 'feather', M('feather', '#f8f6f2', tip='#d8c8ff', glow=True),
+                 span=sp, height=hg, rest=0.45 + 0.15 * k)
     orbiters(r, h.torso, (0, h.top + 1, 0), M('plane', '#ffe08a', shape='star', glow=True), count=6, radius=10, speed=0.03,
              name='cards', shapes=[(1.6, 1.6, 0)])
     return r
@@ -626,9 +630,9 @@ def shinra():
            boots_mat=M('cloth', '#1a1418', accent='#6a5a50', trim=2), arms_mat=M('cloth', '#ece4da', accent='#3a3030', trim=2),
            hands_mat=M('horn', '#2a2024', tip=red))
     h.kimono_sleeves(M('cloth', '#ece4da', accent='#3a3030', trim=2), drop=4)
-    h.skirt(M('cloth', '#1e1a20', accent=red, trim=2, pattern='asanoha'), length=14, flare=0.6, tiers=1)
+    h.skirt(M('cloth', '#1c2036', accent='#2a3050', trim=1), length=16, flare=0.6, tiers=1)   # (r94, the text) a plain dark navy long skirt
     h.belt(M('cloth', red), buckle=M('metal', '#b0a090'))
-    h.head_cube({'iris': '#c0303a', 'iris2': '#ff9a9a', 'style': 'calm'})
+    h.head_cube({'iris': '#a02a5a', 'iris2': '#ff9ac0'})
     h.hair('#1e1a22', style='very_long', length=19, tip='#2a2228')
     h.horns(M('horn', '#e8dcd0', tip='#c8b8a8'), kind='oni', length=4, base=1.4)
     h.ears('elf', length=3)
@@ -645,15 +649,15 @@ def ain_sof_aur():
     # crown ring with blue crystals over the head, blue crystals and starry panels floating about him
     r = Rig('ain_sof_aur')
     h = Humanoid(r, 'youth', skin='#f8ece8', accent='#d8b054')
-    navy, gold = '#1e2448', '#d8b054'
+    navy, gold = '#2a1e44', '#d8b054'   # (r94, the text) white-silver and deep violet
     h.body(top_mat=M('cloth', navy, accent=gold, pattern='gold_lines'), bottom_mat=M('cloth', navy), legs_mat=M('cloth', '#e8e0f4'),
            boots_mat=M('cloth', navy, accent=gold, trim=2), arms_mat=M('cloth', '#f6f8fc', accent=gold, trim=2))
     h.skirt(M('cloth', navy, accent=gold, trim=1, pattern='gold_lines'), length=14, flare=0.0, tiers=1)
     h.robe(M('cloth', '#f6f8fc', accent=gold, trim=2, pattern='embroidery'), flare=4.0, split=True)
     h.kimono_sleeves(M('cloth', '#f6f8fc', accent='#8ab0e8', trim=2), drop=7)
     h.stole(M('cloth', '#a8c8f0', accent='#ffffff', trim=1))
-    h.head_cube({'iris': '#5a7ad8', 'iris2': '#d8e4ff', 'style': 'calm', 'glow_eyes': True})
-    h.hair('#e8eaf2', style='short', length=8, bangs='messy')
+    h.head_cube({'iris': '#3a2a7a', 'iris2': '#ffd76a', 'glow_eyes': True})
+    h.hair('#f2ead0', style='very_long', length=16, tip='#d0dcf0', bangs='messy')   # (r94, the text) white-gold, blue-silver lit
     cross_crown(r, h, M('metal', gold), M('gem', '#8ac8ff', glow=True), radius=5.2, lift=1.8, n=10, tall=(2.4, 1.5))
     orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#8ac8ff', glow=True), M('cloth', '#2a3a8a', accent='#cfe0ff', pattern='stars', pattern_glow=True)],
              count=6, radius=11, speed=0.02, name='branches', shapes=[(1.4, 3.2, 1.4), (2.4, 3.2, 0)])
@@ -665,16 +669,17 @@ def angra_mainyu():
     # (r94, after sheet 26) layered black robes with gold borders and violet stones, wide sleeves, a circlet, black horns
     # curling back, black hair to the shoulders, violet eyes, a haze of violet about him
     r = Rig('angra_mainyu')
-    h = Humanoid(r, 'man', skin='#8a6248', accent='#d8b054')
-    gold, vio = '#c8a050', '#8a5ad8'
+    h = Humanoid(r, 'man', skin='#f4ece8', accent='#a8acb8')   # (r94, the text) snow-white skin, dark silver
+    gold, vio = '#9a9eac', '#8a5ad8'   # (r94, the text) dark silver embroidery
     h.body(top_mat=M('cloth', '#1a161e', accent=gold, pattern='kimono'), bottom_mat=M('cloth', '#1a161e', accent=gold, pattern='gold_lines'),
            legs_mat=M('cloth', '#141018'), boots_mat=M('cloth', '#0e0a12', accent=gold, trim=1), arms_mat=M('cloth', '#1a161e', accent=gold, trim=2),
            hands_mat=M('skin', '#8a6248'))
     h.robe(M('cloth', '#1a161e', accent=gold, trim=2, pattern='gold_lines'), flare=3.6, split=True)
     h.kimono_sleeves(M('cloth', '#1a161e', accent=gold, trim=2, pattern='marks'), drop=7)
     h.stole(M('cloth', '#2a2230', accent=gold, pattern='cross'))
-    h.head_cube({'iris': '#6a3ab8', 'iris2': '#c8a0ff', 'style': 'calm', 'marks': '#2a1a30', 'line': '#120c10'})
-    h.hair('#161520', style='long', length=9, bangs='messy')
+    h.head_cube({'iris': '#c01a2a', 'iris2': '#ff8a8a', 'glow_eyes': True})
+    h.hair('#120e12', style='very_long', length=18, tip='#4a1218', bangs='messy')
+    h.halo(M('gem', '#2a1a24', glow=True), radius=5.4)   # (r94, the text) a cracked black halo
     h.horns(M('horn', '#1a1420', tip=vio), kind='ram', length=5, base=1.8)
     orbiters(r, h.torso, (0, h.top + 6, 0), M('gem', vio, glow=True), count=4, radius=9, size=1.6, speed=0.03, name='malice')
     return r
@@ -693,7 +698,8 @@ def magna_mater():
     h.robe(M('cloth', cream, accent=green, trim=2, pattern='vine'), flare=9.0, split=True)   # (r94, sheet 27) a gown spread wide to the ground
     h.kimono_sleeves(M('cloth', cream, accent=green, trim=2, pattern='vine'), drop=8)
     h.head_cube({'iris': '#4a9a5a', 'iris2': '#d0f0a0', 'style': 'calm', 'mouth': 'smile'})
-    h.hair('#8ab05a', style='very_long', length=21, tip='#c0d890', bangs='parted')
+    h.hair('#e4d2a0', style='very_long', length=21, tip='#f4e6bc', bangs='parted')   # (r94, the text) flaxen, gold-lit
+    h.halo(M('gem', '#ffd870', glow=True), radius=5.6)
     h.wreath(M('leaf', green), blossoms=('#ffffff', '#fff4c0', '#ffffff'))
     cross_crown(r, h, M('metal', gold), None, radius=4.8, lift=0.6, n=6, tall=(1.8, 1.2))
     for sx in (-1, 1):
@@ -707,14 +713,14 @@ def ouroboros():
     # gold ornament, the great gold wheel at his back with a white dragon coiled round it
     r = Rig('ouroboros')
     h = Humanoid(r, 'youth', skin='#f4e0d4', accent='#d8b054')
-    cream, teal, gold = '#efe6d2', '#1e4a52', '#c8a050'
+    cream, teal, gold = '#eef0f6', '#1e2a4a', '#c8a050'   # (r94, the text) white-silver and navy
     h.body(top_mat=M('cloth', teal, accent=gold, pattern='kimono'), bottom_mat=M('cloth', teal, accent=gold, pattern='gold_lines'),
            legs_mat=M('cloth', '#1e1e24'), boots_mat=M('cloth', '#1e1e24', accent=gold, trim=2), arms_mat=M('cloth', cream, accent=teal, trim=2))
     h.skirt(M('cloth', teal, accent=gold, trim=1, pattern='gold_lines'), length=11, flare=0.0, tiers=1)
     h.robe(M('cloth', cream, accent=teal, trim=2, pattern='embroidery'), length=13, flare=3.4, split=True)
     h.kimono_sleeves(M('cloth', cream, accent=teal, trim=2), drop=7)
-    h.head_cube({'iris': '#2aa8a0', 'iris2': '#c0fff4', 'style': 'calm', 'mouth': 'smile'})
-    h.hair('#e8e4da', style='short', length=8, bangs='messy')
+    h.head_cube({'iris': '#4a2a8a', 'iris2': '#ffd76a'})
+    h.hair('#eceef4', style='very_long', length=16, tip='#a8a0e0', bangs='messy')   # (r94, the text) silver-white, violet ends
     wheel = r.bone('wheel', h.torso, (0, h.top + 4, 5), anim='spin', ax=2, speed=0.02, cast=0.0)
     TK.wheel(wheel, (0, h.top + 4, 5), 10.0, M('metal', gold, accent='#6a4a20', pattern='filigree'), runes=M('energy', '#6ad8d0'),
              hub=M('gem', '#6ad8d0'))
@@ -742,8 +748,8 @@ def miyohime():
     h.robe(M('cloth', '#1a1626', accent=gold, trim=2, pattern='stars', pattern_glow=True), flare=4.6, split=True)
     h.kimono_sleeves(M('cloth', '#1a1626', accent=gold, trim=2, pattern='stars', pattern_glow=True), drop=8)
     h.obi(M('cloth', red, accent=gold, pattern='band'), knot=M('cloth', red, accent=gold))
-    h.head_cube({'iris': '#7a6ad8', 'iris2': '#d8d0ff', 'style': 'calm', 'glow_eyes': True})
-    h.hair('#16141c', style='very_long', length=20, tip='#d8dce8', bangs='blunt')
+    h.head_cube({'iris': '#4a3a9a', 'iris2': '#ffd76a', 'style': 'calm', 'glow_eyes': True})
+    h.hair('#f4ead4', style='very_long', length=20, tip='#f8d4e0', bangs='blunt')   # (r94, the text) white-gold, pink-lit
     cross_crown(r, h, M('metal', gold), M('gem', '#c8b0ff', glow=True), radius=5.4, lift=1.4, n=12, tall=(3.0, 1.8))
     cross_crown(r, h, M('metal', gold), None, radius=7.2, n=8, tall=(2.0, 1.4), vertical=True, name='geo_halo')
     orbiters(r, h.torso, (0, h.top + 4, 0), [M('gem', '#c8b0ff', glow=True), M('gem', '#a8e8ff', glow=True)], count=6, radius=10,
