@@ -721,18 +721,19 @@ def hephaistos():
     # round a forge-lit crystal cube, its front open on the glowing core, cyan circuits in the seams, orange furnace
     # windows, spires and chimneys hanging beneath; small furnace-workshops float round it, smoking.
     r = rig('hephaistos')
-    plate = M('metal', '#3a3c42', accent='#4fd8e8', pattern='circuit', pattern_glow=True, glow_amount=0.5)
-    plate2 = M('metal', '#55575e', accent='#ff9a3a', rivets=True)
-    dark = M('metal', '#24262b')
-    fire = M('energy', '#ff9a3a', glow=True)
-    cyan = M('energy', '#4fd8e8', glow=True)
+    # (r94, the text: "白銀と鈍い黄金の輝きを帯びた未知の金属...複雑な回路...青白い光が脈動", "水晶質の立方体", "工廠球")
+    plate = M('metal', '#d8dce4', accent='#8ad8ff', pattern='circuit', pattern_glow=True, glow_amount=0.6)
+    plate2 = M('metal', '#b8a060', accent='#8ad8ff', rivets=True)
+    dark = M('metal', '#8a8e98')
+    fire = M('energy', '#a8e4ff', glow=True)
+    cyan = M('energy', '#8ad8ff', glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root', hover=1.5, speed=0.05)
     body = r.bone('body', root, (0, 11, 0), anim='breath')
     C = (0.0, 11.0, 0.0)
     R = 11.0
     # the core: a crystal cube full of forge light
     core = r.bone('core', body, C, anim='pulse', amp=0.04, speed=0.08)
-    cbox(core, C, (8.0, 8.0, 8.0), M('gem', '#ffb060', glow=True), rot=(0.0, 0.785, 0.0))
+    cbox(core, C, (8.0, 8.0, 8.0), M('gem', '#dff6ff', glow=True), rot=(0.62, 0.785, 0.0))       # the crystal cube
     # the shell: plates over a sphere, petals opened in front on the core
     for i in range(7):
         lat = -1.25 + i * (2.5 / 6)
@@ -764,7 +765,7 @@ def hephaistos():
         a = k * math.pi / 3 + 0.3
         x, y, z = math.cos(a) * 19.0, 6.0 + (k % 3) * 5.0, math.sin(a) * 19.0
         b = r.bone(f'orb{k + 1}', root, (0, 11, 0), anim='spin', speed=0.015 + 0.004 * (k % 3), cast=0.0)
-        rbox(b, (x - 2.4, y - 2.4, z - 2.4), (x + 2.4, y + 2.4, z + 2.4), plate2, bevel=0.6)
+        ball(b, (x, y, z), 2.6, plate)                                                      # the factory spheres
         box(b, (x - 1.4, y - 1.0, z - 2.6), (x + 1.4, y + 1.2, z - 2.4), fire)
         box(b, (x + 0.6, y - 5.0, z + 0.6), (x + 1.6, y - 2.4, z + 1.6), dark)
         cbox(b, (x + 1.1, y - 5.6, z + 1.1), (0.8, 0.8, 0.8), M('energy', '#ffd090', glow=True))
@@ -824,9 +825,10 @@ def yggdrasil():
     # island: a great buttressed trunk with no face, boughs spreading to a vast layered crown hung with vines and white
     # flowers, nine worlds glowing as orbs set in it, waterfalls pouring from the island's rim.
     r = rig('yggdrasil')
-    bark = M('wood', '#6a4e34')
-    bark2 = M('wood', '#856446')
-    leaf = M('leaf', '#5aa44a', flowers='#fff4d8')
+    # (r94, the text: "白銀を帯びた淡い褐色の樹皮...溝には古代文字...黄金と翡翠色の魔力", "透明な宝石を思わせる葉...黄金へ白銀へ輝き")
+    bark = M('wood', '#a89070')
+    bark2 = M('wood', '#bca486')
+    leaf = M('leaf', '#6ab85a', flowers='#ffe8a0')
     leaf2 = M('leaf', '#468a3c')
     leaf3 = M('leaf', '#79bd5a', flowers='#ffffff')
     rock = M('rock', '#7a7266')
@@ -844,6 +846,10 @@ def yggdrasil():
         box(trunk, (x - 0.9, 21.0, z - 0.9), (x + 0.9, 33.0, z + 0.9), water)
     # the trunk, buttressed
     rbox(trunk, (-7.0, -14.0, -7.0), (7.0, 21.0, 7.0), bark, bevel=1.8)
+    for k in range(8):                                                                         # runes in the grooves
+        a = k * math.pi / 4
+        x, z = math.sin(a) * 7.05, -math.cos(a) * 7.05
+        cbox(trunk, (x, 2.0 + (k % 3) * 3.0, z), (0.6, 14.0 - (k % 2) * 5.0, 0.6), M('energy', '#ffd870' if k % 2 else '#7af0b0', glow=True), rot=(0, -a, 0))
     for k in range(8):
         a = k * math.pi / 4 + 0.2
         chain_boxes(trunk, [(math.cos(a) * 5.0, 10.0, math.sin(a) * 5.0), (math.cos(a) * 9.0, 18.0, math.sin(a) * 9.0),
@@ -861,6 +867,7 @@ def yggdrasil():
         a = k * 2 * math.pi / 7 + 0.45
         x, z = math.cos(a) * 20.0, math.sin(a) * 20.0
         rbox(crown, (x - 7.5, -32.0, z - 7.5), (x + 7.5, -21.0, z + 7.5), leaf3 if k % 2 else leaf2, bevel=2.6)
+        cbox(crown, (x, -33.0, z), (3.0, 3.0, 3.0), M('gem', '#fff2b0', glow=True), rot=(0.6, a, 0.6))      # gem leaves, gold-lit
         for v in range(2):                                                                         # hanging vines
             vx, vz = x + (v - 0.5) * 6.0, z + (0.5 - v) * 4.0
             box(crown, (vx - 0.3, -21.0, vz - 0.3), (vx + 0.3, -13.0 - 3 * v, vz + 0.3), leaf2)
