@@ -1114,10 +1114,16 @@ public final class Look {
         float w = (wazaCaster == null ? 0.6F : wazaCaster.getBbWidth()) * big;
         double back = 0.8 + Math.max(h * 0.9, w * 1.0);        // the pack's wide field of view: close in so the figure fills the frame
         double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
+        // (r94) never below the ground (Mels, half a block high, had the camera in the floor): looking down at the small
+        double dy = Math.max(0.0, h * 0.5 - 1.6 + 0.2);
+        float pitch = h < 1.2F ? 35F : 0F;
+        if (h < 1.2F) {
+            back = 2.2;
+        }
         switch (which) {
-            case 0 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 - back, 0F, 0F);
-            case 1 -> view(mc, back * 0.62, h * 0.5 - 1.6 + 0.2, 10 - back * 0.78, 38F, 0F);
-            case 2 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 + back, 180F, 0F);
+            case 0 -> view(mc, 0, dy, 10 - back, 0F, pitch);
+            case 1 -> view(mc, back * 0.62, dy, 10 - back * 0.78, 38F, pitch);
+            case 2 -> view(mc, 0, dy, 10 + back, 180F, pitch);
             default -> view(mc, 0, eye - 1.6, 10 - Math.max(1.4, w * 0.9 + 0.9), 0F, 0F);
         }
     }
