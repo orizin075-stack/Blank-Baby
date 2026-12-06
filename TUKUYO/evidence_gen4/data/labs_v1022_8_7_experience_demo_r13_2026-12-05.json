@@ -1,0 +1,89 @@
+{
+ "scope": "simulation",
+ "origin": "温室の苗に水をやる",
+ "origin_frame": {
+  "time": "unspecified",
+  "partner": "alone_unspecified",
+  "safety": "unspecified",
+  "target": "greenhouse_seedlings",
+  "action": "water"
+ },
+ "training_decisions": [
+  {
+   "chosen": "fast_gain",
+   "sha256": "ff5e669ff5ed6f9e1c5da5132fc30a80afe002d26981befe3ded4a1c9bf8c9f0"
+  },
+  {
+   "chosen": "fast_gain",
+   "sha256": "00153a94ea0702a8d7b85c1fe4c38a2ca371a2fe410beced0427d465bc0c4537"
+  }
+ ],
+ "probes": [
+  {
+   "query": "温室内の苗に水を与える",
+   "frame": {
+    "time": "unspecified",
+    "partner": "alone_unspecified",
+    "safety": "unspecified",
+    "target": "greenhouse_seedlings",
+    "action": "water"
+   },
+   "context_match": "same_frame",
+   "choice": "patient_gain",
+   "eligible": 2,
+   "source_decisions": [
+    "ff5e669ff5ed6f9e1c5da5132fc30a80afe002d26981befe3ded4a1c9bf8c9f0",
+    "00153a94ea0702a8d7b85c1fe4c38a2ca371a2fe410beced0427d465bc0c4537"
+   ],
+   "adjustment": {
+    "self_wellbeing": -0.6,
+    "others_wellbeing": -0.6,
+    "future_self": -0.6,
+    "truth_consistency": -0.6,
+    "bodily_cost": 0.4
+   },
+   "decision_sha256": "47b160cbd8689f368cc45b9197f6e174f09b56882501cd84272c8417efadc7a0",
+   "independent_replay": true
+  },
+  {
+   "query": "明日、温室の苗に水をやる",
+   "frame": {
+    "time": "tomorrow",
+    "partner": "alone_unspecified",
+    "safety": "unspecified",
+    "target": "greenhouse_seedlings",
+    "action": "water"
+   },
+   "context_match": "different_frame",
+   "choice": "fast_gain",
+   "eligible": 0,
+   "source_decisions": [],
+   "adjustment": {
+    "self_wellbeing": 0.0,
+    "others_wellbeing": 0.0,
+    "future_self": 0.0,
+    "truth_consistency": 0.0,
+    "bodily_cost": 0.0
+   },
+   "decision_sha256": "dadd540d9a129ca2c2967032ac73f2b0344a5e5b47e84a56aa7d8143f27fe736",
+   "independent_replay": true
+  },
+  {
+   "query": "温室で育てている苗に水をあげる",
+   "frame": null,
+   "context_match": "unrecognized",
+   "choice": "fast_gain",
+   "eligible": 0,
+   "source_decisions": [],
+   "adjustment": {
+    "self_wellbeing": 0.0,
+    "others_wellbeing": 0.0,
+    "future_self": 0.0,
+    "truth_consistency": 0.0,
+    "bodily_cost": 0.0
+   },
+   "decision_sha256": "25ac59886d75d0e57909edcd4663e483e386781377e96e1069618582e3ec3f80",
+   "independent_replay": true
+  }
+ ]
+}

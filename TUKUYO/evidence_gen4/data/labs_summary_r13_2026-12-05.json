@@ -1,0 +1,23 @@
+{
+ "note": "labs rerun on the fused system v1022.8.7+gen4-r13 (signed copy, cost 0, 2026-12-05). Published values are those in labs/lab_1_9_method_learning/*.json",
+ "arena_equal_to_published": true,
+ "arena_simulated_steps": 69120,
+ "live_trial_costs_and_methods_equal_to_published": true,
+ "live_trial_branches": 8,
+ "live_trial_audits_pass": true,
+ "continuity": {
+  "before": 2,
+  "after": 3,
+  "further": 4,
+  "duplicate_rejected": true
+ },
+ "inventory_course_ja": {
+  "before_course": null,
+  "after_course": "46",
+  "question": "1箱に13個入りが4箱あります。6個寄付しました。残りは何個？"
+ },
+ "received_package_verifiers": {
+  "verify19.py --arena": "PASS",
+  "1.8 verify.py": "PASS (with 1.7 check_logs)"
+ }
+}
