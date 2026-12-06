@@ -569,8 +569,8 @@ def eomaia():
     # golden eyes under a heavy brow, a proud open jaw.
     r = rig('eomaia')
     # (r94, after sheet 21) a white lion: cream mane, pale blue scales and fins, gold antlers and ornaments
-    fur = M('fur', '#ece6da', tip='#fffaf0')
-    mane = M('fur', '#f4ecda', tip='#c8d8e4')
+    fur = M('fur', '#efe6d0', tip='#fffaf0')
+    mane = M('fur', '#f4e6c8', tip='#d8b878')
     scales = M('scale', '#8ab0c8', belly='#d8e8f0')
     ivory = M('horn', '#f6f0e2', tip='#fffaf0')
     antler = M('horn', '#c8a050', tip='#ffe08a', glow=True)
@@ -583,6 +583,15 @@ def eomaia():
     # the mane: a ruff of layered fur round the neck and over the shoulders
     for k, (w, y0, y1, z0, z1) in enumerate(((6.6, 3.0, 15.5, -14.0, -9.0), (6.0, 4.5, 14.0, -9.5, -5.5), (5.4, 6.5, 12.0, -6.0, -3.0))):
         rbox(body, (-w, y0, z0), (w, y1, z1), mane, bevel=1.4)
+    # (r94, sheet 21) the great mane: shaggy locks spilling over the shoulders and down the breast, gold-tipped
+    mane2 = M('fur', '#f2e4c4', tip='#d8b060')
+    for k in range(9):
+        a = -1.3 + k * (2.6 / 8)
+        x, z = math.sin(a) * 7.6, -10.5 - math.cos(a) * 3.0
+        b = r.bone('mane_lock%d' % k, body, (x, 2.5, z), anim='hair', amp=0.04, speed=0.06, phase=k)
+        chain_boxes(b, [(x, 2.5, z), (x * 1.12, 9.0, z - 1.4), (x * 1.05, 16.0 + (k % 3), z - 0.6)], 3.0, 1.4, mane2)
+    for k, x in enumerate((-3.0, 0.0, 3.0)):
+        chain_boxes(body, [(x, 1.5, -12.5), (x, -1.0, -9.0), (x * 0.8, 0.5, -5.0)], 3.4, 2.0, mane2)       # the crest
     neck = r.bone('neck', body, (0, 9.5, -10.0), anim='sway', ax=1, amp=0.03, speed=0.05)
     head = r.bone('head', neck, (0, 6.5, -13.0), anim='head')
     rbox(head, (-3.4, 3.4, -19.5), (3.4, 9.6, -13.0), fur, bevel=0.9)
@@ -609,10 +618,17 @@ def eomaia():
     # feathered wings
     feather = M('feather', '#f4f0e6', tip='#7aaed0')
     for sx in (-1, 1):
-        feather_wing(r, body, sx, (sx * 4.6, 9.4, -6.0), 19.0, feather, M('metal', '#c8a050'), rot=(0.0, 0.25, 0.75), n=8)
+        feather_wing(r, body, sx, (sx * 4.6, 9.4, -6.0), 24.0, feather, M('metal', '#c8a050'), rot=(0.0, 0.25, 0.75), n=10)
     # the gold breast ornament with a blue stone
     rbox(body, (-2.6, 13.0, -14.6), (2.6, 17.0, -13.6), M('metal', '#c8a050'), bevel=0.4)
     cbox(body, (0, 15.0, -14.8), (1.6, 2.0, 0.6), M('gem', '#5ac8e8', glow=True))
+    # (r94, sheet 21) blue lantern charms on gold chains hung from the antlers and the breast
+    for k, (bn, at) in enumerate(((head, (-6.2, -7.0, -10.5)), (head, (6.2, -7.0, -10.5)), (head, (-7.8, -4.6, -14.0)), (head, (7.8, -4.6, -14.0)),
+                                   (body, (-3.0, 17.0, -14.2)), (body, (3.0, 17.0, -14.2)))):
+        cb = r.bone('charm%d' % k, bn, at, anim='hair', amp=0.05, speed=0.07, phase=k)
+        for j in range(4):
+            cbox(cb, (at[0], at[1] + 0.5 + j * 0.8, at[2]), (0.35, 0.6, 0.35), M('metal', '#d8b050'))
+        cbox(cb, (at[0], at[1] + 4.2, at[2]), (0.9, 1.4, 0.9), M('gem', '#6ad8f0', glow=True))
     # legs: lion legs with serpent-scale bands, fish fins at the elbows, big claws
     claw = M('horn', '#c8a050')
     for sx in (-1, 1):
@@ -684,140 +700,179 @@ def chaos():
     return r
 
 
+def vsphere(bone, c, R, mat, step=1.5, **kw):
+    """(r94) a rounder voxel ball: slabs stacked through it, each an octagon of two crossing boxes."""
+    cx, cy, cz = c
+    n = max(2, int(2 * R / step))
+    for i in range(n):
+        y = -R + (i + 0.5) * 2 * R / n
+        rr = math.sqrt(max(0.0, R * R - y * y))
+        if rr < 0.4:
+            continue
+        hgt = 2 * R / n + 0.05
+        cbox(bone, (cx, cy + y, cz), (2 * rr, hgt, 2 * rr * 0.72), mat, **kw)
+        cbox(bone, (cx, cy + y, cz), (2 * rr * 0.72, hgt, 2 * rr), mat, **kw)
+
+
 @recipe
 def hephaistos():
-    # 典域工廠 ヘファイストス: a sphere of machinery round an SF cube of crystal or unknown metal, with a forge-lit
-    # eye; machine spheres orbit it, each an arm, an eye, a furnace, a workshop and a weapon.
+    # 典域工廠 ヘファイストス: (r94, sheet 07 and the text again: "未知の金属と水晶質の立方体からなる中枢核...幾重にも
+    # 重なる金属環と精緻な装甲", "装甲板は...花弁のように開いて内部の機構を露出") a great sphere of dark armour plates
+    # round a forge-lit crystal cube, its front open on the glowing core, cyan circuits in the seams, orange furnace
+    # windows, spires and chimneys hanging beneath; small furnace-workshops float round it, smoking.
     r = rig('hephaistos')
-    steel = M('metal', '#5f6f80', accent='#ff9a3a', pattern='rings')
-    dark = M('metal', '#2f3842')
-    glow = M('energy', '#ff9a3a', glow=True)
+    plate = M('metal', '#3a3c42', accent='#4fd8e8', pattern='circuit', pattern_glow=True, glow_amount=0.5)
+    plate2 = M('metal', '#55575e', accent='#ff9a3a', rivets=True)
+    dark = M('metal', '#24262b')
+    fire = M('energy', '#ff9a3a', glow=True)
+    cyan = M('energy', '#4fd8e8', glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root', hover=1.5, speed=0.05)
     body = r.bone('body', root, (0, 11, 0), anim='breath')
-    cbox(body, (0, 11, 0), (7.0, 7.0, 7.0), M('gem', '#9ff0ff', glow=True), rot=(0.62, 0.785, 0.0))
-    # the armillary shell: two rings of plates
-    for k in range(10):
-        a = k * 2 * math.pi / 10
-        x, y = math.cos(a) * 8.5, 11 + math.sin(a) * 8.5
-        cbox(body, (x, y, 0), (2.4, 2.4, 9.0), steel, rot=(0, 0, a))
-        z, x2 = math.cos(a) * 8.5, math.sin(a) * 8.5
-        cbox(body, (x2, 11.0, z), (2.2, 9.0, 2.2), dark, rot=(0, a, 0))
-    # the forge eye in front of the core
-    rbox(body, (-4.6, 6.4, -9.6), (4.6, 15.6, -6.0), dark, bevel=1.0)
-    eye(body, (0, 11, -9.7), 7.0, 7.0, 'front', M('eye', '#ffa040', sclera='#1a1e24', pupil='ring', mood='calm', lid='#2f3842'))
+    C = (0.0, 11.0, 0.0)
+    R = 11.0
+    # the core: a crystal cube full of forge light
+    core = r.bone('core', body, C, anim='pulse', amp=0.04, speed=0.08)
+    cbox(core, C, (8.0, 8.0, 8.0), M('gem', '#ffb060', glow=True), rot=(0.0, 0.785, 0.0))
+    # the shell: plates over a sphere, petals opened in front on the core
+    for i in range(7):
+        lat = -1.25 + i * (2.5 / 6)
+        ring_r = R * math.cos(lat)
+        y = C[1] + R * math.sin(lat)
+        n = max(4, int(ring_r * 0.9))
+        for j in range(n):
+            lon = 2 * math.pi * j / n
+            x, z = ring_r * math.sin(lon), -ring_r * math.cos(lon)
+            if abs(math.sin(lat)) < 0.45 and abs(math.sin(lon)) < 0.42 and z < 0:
+                continue                                                     # the open front, the core seen through it
+            w = max(2.2, 2 * math.pi * ring_r / n * 0.92)
+            cbox(body, (x, y, z), (w, 2.8, 2.2), plate if (i + j) % 3 else plate2, rot=(lat if z < 0 else -lat, -lon, 0))
+            if (i * 7 + j) % 5 == 0:
+                cbox(body, (x * 1.04, y, z * 1.04), (w * 0.4, 0.9, 0.3), fire, rot=(0, -lon, 0))     # furnace windows
+    # the frame of the opening, cyan-lit
     for sx in (-1, 1):
-        box(body, (sx * 4.6, 10.4, -9.4), (sx * 5.8, 11.6, -6.4), glow)
-    # orbiting machine spheres
-    kinds = ['eye', 'furnace', 'arm', 'cannon']
-    for k, kind in enumerate(kinds):
-        a = k * math.pi / 2 + 0.6
-        x, y, z = math.cos(a) * 15.0, 8.0 + (k % 2) * 6.0, math.sin(a) * 15.0
-        b = r.bone(f'orb{k + 1}', root, (0, 11, 0), anim='spin', speed=0.02 + 0.005 * k, cast=0.0)
-        ball(b, (x, y, z), 2.6, steel)
-        if kind == 'eye':
-            eye(b, (x, y, z - 2.65), 2.6, 2.6, 'front', M('eye', '#7ff6ff', pupil='ring', lid='#2f3842'))
-        elif kind == 'furnace':
-            box(b, (x - 1.4, y - 0.8, z - 2.7), (x + 1.4, y + 1.6, z - 2.4), glow)
-            box(b, (x - 0.6, y - 4.6, z - 0.6), (x + 0.6, y - 2.4, z + 0.6), dark)                 # chimney
-        elif kind == 'arm':
-            chain_boxes(b, [(x, y + 2.0, z), (x - 1.0, y + 5.0, z - 2.0), (x - 1.5, y + 6.0, z - 5.0)], 1.0, 0.7, dark)
-            for sx in (-1, 1):
-                seg(b, (x - 1.5, y + 6.0, z - 5.0), (x - 1.5 + sx * 1.0, y + 6.8, z - 6.6), 0.4, 0.4, steel)
-        else:
-            chain_boxes(b, [(x, y, z - 2.0), (x, y, z - 6.5)], 1.4, 1.2, dark)
-            box(b, (x - 0.5, y - 0.5, z - 6.7), (x + 0.5, y + 0.5, z - 6.5), glow)
-    halo = r.bone('halo', root, (0, 11, 0), anim='spin', speed=0.01, cast=0.0)
-    hoop(halo, (0, 11, 0), 19.0, 0.6, M('energy', '#7ff6ff', glow=True), axis='y', n=40, depth=0.4)
-    for k in range(8):
-        a = k * math.pi / 4
-        cbox(halo, (math.cos(a) * 19.0, 11, math.sin(a) * 19.0), (1.0, 1.8, 1.0), M('metal', '#8aa0b4'), rot=(0, -a, 0))
+        box(body, (sx * 4.8 - 0.5, 6.0, -10.6), (sx * 4.8 + 0.5, 16.0, -9.6), dark)
+        box(body, (sx * 4.8 - 0.2, 6.4, -10.8), (sx * 4.8 + 0.2, 15.6, -10.6), cyan)
+    box(body, (-5.3, 5.4, -10.6), (5.3, 6.4, -9.6), dark)
+    box(body, (-5.3, 15.6, -10.6), (5.3, 16.6, -9.6), dark)
+    # spires and chimneys hanging below, and two belts of rings about it
+    for k, (x, z, L) in enumerate(((0, 0, 9.0), (-4.5, 2.0, 6.0), (4.5, 2.0, 6.5), (-2.5, -4.0, 5.0), (2.5, -4.0, 5.5))):
+        box(body, (x - 1.2, C[1] + R - 1.0, z - 1.2), (x + 1.2, C[1] + R - 1.0 + L, z + 1.2), plate2)
+        box(body, (x - 0.5, C[1] + R - 1.0 + L, z - 0.5), (x + 0.5, C[1] + R + L + 1.0, z + 0.5), fire if k == 0 else dark)
+    hoop(body, C, R + 1.2, 0.6, M('metal', '#8a7a5a'), axis='y', n=32, depth=1.4)
+    # furnace-workshops orbiting it, each with a lit window and a chimney
+    for k in range(6):
+        a = k * math.pi / 3 + 0.3
+        x, y, z = math.cos(a) * 19.0, 6.0 + (k % 3) * 5.0, math.sin(a) * 19.0
+        b = r.bone(f'orb{k + 1}', root, (0, 11, 0), anim='spin', speed=0.015 + 0.004 * (k % 3), cast=0.0)
+        rbox(b, (x - 2.4, y - 2.4, z - 2.4), (x + 2.4, y + 2.4, z + 2.4), plate2, bevel=0.6)
+        box(b, (x - 1.4, y - 1.0, z - 2.6), (x + 1.4, y + 1.2, z - 2.4), fire)
+        box(b, (x + 0.6, y - 5.0, z + 0.6), (x + 1.6, y - 2.4, z + 1.6), dark)
+        cbox(b, (x + 1.1, y - 5.6, z + 1.1), (0.8, 0.8, 0.8), M('energy', '#ffd090', glow=True))
     return r
 
 
 @recipe
 def mels():
-    # 至高武王 メルス: a clear sphere of living gel with the world's hardest core inside; it turns into blade, spear,
-    # hammer, shield and bow. (r94, after sheet 06) a faceted crystal sphere with a gold cross at its heart, standing on
-    # eight crystal limbs bound in gold, each ending in a weapon: blades, spears, a shield and an axe.
+    # 至高武王 メルス: (r94, sheet 06 and the text: "透明な粘体...内部には小さな核...丸みを帯びた複雑な結晶構造") a clear
+    # lavender crystal sphere with the gold-crossed core floating in it, bound in gold bands, standing on eight jointed
+    # crystal limbs with gold joints, each ending in a weapon of crystal: spears, blades, a shield and an axe.
     r = rig('mels')
     r.translucent = True
-    glass = M('gem', '#cfd8ff', alpha=170)
-    edge = M('metal', '#d8b868')
-    blade = M('gem', '#e0e6ff', glow=True)
+    glass = M('gem', '#b8b0ff', alpha=150)
+    glass2 = M('gem', '#a8b0f0', alpha=200)
+    gold = M('metal', '#d8b868')
+    blade = M('gem', '#e6eaff', glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root')
-    body = r.bone('body', root, (0, 9, 0), anim='breath')
-    core = r.bone('core', body, (0, 9, 0), anim='pulse', amp=0.05, speed=0.07)
-    cbox(core, (0, 9, 0), (1.2, 4.0, 1.2), M('metal', '#f0d070', glow=True))
-    cbox(core, (0, 8.4, 0), (3.6, 1.2, 1.2), M('metal', '#f0d070', glow=True))
-    for k in range(3):                                                                             # the faceted sphere
-        w = (9.0, 11.0, 9.0)[k]
-        cbox(body, (0, 9, 0), (w, 11.0 - abs(k - 1) * 2.0, w), glass, rot=(0, k * 0.52, 0))
-    cbox(body, (0, 9, 0), (12.0, 7.0, 7.0), glass)
-    cbox(body, (0, 9, 0), (7.0, 7.0, 12.0), glass)
-    for k in range(8):                                                                             # the eight limbs
+    body = r.bone('body', root, (0, 8, 0), anim='breath')
+    C = (0.0, 8.0, 0.0)
+    core = r.bone('core', body, C, anim='pulse', amp=0.06, speed=0.07)
+    vsphere(core, C, 2.0, M('gem', '#fff0b0', glow=True), step=1.0)
+    cbox(core, C, (1.0, 5.0, 1.0), M('metal', '#f0d070', glow=True))
+    cbox(core, (0, 7.4, 0), (4.0, 1.0, 1.0), M('metal', '#f0d070', glow=True))
+    vsphere(body, C, 6.5, glass, step=1.3)
+    for ax in ('y', 'z'):
+        hoop(body, C, 6.7, 0.5, gold, axis=ax, n=28, depth=0.6)
+    for k in range(8):
         a = (k + 0.5) * math.pi / 4
         dx, dz = math.cos(a), math.sin(a)
-        p0 = (dx * 5.0, 9.0, dz * 5.0)
-        p1 = (dx * 11.0, 4.0 - (k % 2) * 2.0, dz * 11.0)
-        p2 = (dx * 15.0, 15.0 if k in (1, 6) else 23.0, dz * 15.0)
+        p0 = (dx * 5.5, 9.0, dz * 5.5)
+        p1 = (dx * 11.5, 4.0 - (k % 2) * 2.0, dz * 11.5)
+        up = k in (1, 6)
+        p2 = (dx * 15.5, 2.0 if up else 22.0, dz * 15.5)
         lb = r.bone(f'limb{k}', body, p0, anim='sway', ax=0, amp=0.04, speed=0.06, phase=k)
-        chain_boxes(lb, [p0, p1], 1.6, 1.2, glass)
-        cbox(lb, p1, (2.0, 2.0, 2.0), edge)
-        chain_boxes(lb, [p1, p2], 1.2, 0.8, glass)
-        if k in (1, 6):                                                                            # two raised weapons
-            seg(lb, p2, (p2[0] + dx * 1.0, p2[1] - 9.0, p2[2] + dz * 1.0), 1.6 if k == 1 else 4.4, 0.5, blade)
-        else:
-            seg(lb, (p2[0], p2[1] - 3.0, p2[2]), (p2[0], p2[1] + 1.0, p2[2]), 1.4, 1.4, blade)  # the limb's blade foot
+        chain_boxes(lb, [p0, p1], 2.4, 1.8, glass2)
+        cbox(lb, p1, (2.6, 2.6, 2.6), gold, rot=(0.6, a, 0.6))
+        chain_boxes(lb, [p1, p2], 1.8, 1.2, glass2)
+        cbox(lb, p2, (1.8, 1.0, 1.8), gold)
+        if k == 1:                                                                                 # a raised spear
+            seg(lb, p2, (p2[0] + dx * 1.5, p2[1] - 10.0, p2[2] + dz * 1.5), 1.4, 1.4, blade)
+            seg(lb, (p2[0] + dx * 1.5, p2[1] - 10.0, p2[2] + dz * 1.5), (p2[0] + dx * 2.0, p2[1] - 13.0, p2[2] + dz * 2.0), 0.6, 0.6, blade)
+        elif k == 6:                                                                               # a raised shield
+            cbox(lb, (p2[0], p2[1] - 3.0, p2[2]), (0.6, 6.0, 4.5), blade, rot=(0, -a, 0))
+        elif k in (2, 5):                                                                          # an axe-blade foot
+            seg(lb, (p2[0], p2[1] - 3.0, p2[2]), (p2[0], p2[1] + 1.0, p2[2]), 1.0, 1.0, blade)
+            cbox(lb, (p2[0] + dx * 1.2, p2[1] - 2.0, p2[2] + dz * 1.2), (0.4, 3.0, 2.4), blade, rot=(0, -a, 0))
+        else:                                                                                      # a spear-point foot
+            seg(lb, (p2[0], p2[1] - 3.5, p2[2]), (p2[0], p2[1] + 1.4, p2[2]), 1.2, 1.2, blade)
     r.height = 11.0                  # (r94) the 0.5-block hitbox is the sphere; the limbs stand out round it
     return r
 
 
 @recipe
 def yggdrasil():
-    # 玖天神樹 イグドラシル: the tree that pierces heaven, holding nine worlds in its boughs; one flower raises the
-    # land around it to a divine sanctum. A gentle old face in the bark: green-lit eyes under knotted brows, a
-    # hollow mouth; nine world-fruits hang glowing under the crown.
+    # 玖天神樹 イグドラシル: (r94, sheet 29 and the text: "九つの世界をその枝葉へ抱き") the world-tree on its floating
+    # island: a great buttressed trunk with no face, boughs spreading to a vast layered crown hung with vines and white
+    # flowers, nine worlds glowing as orbs set in it, waterfalls pouring from the island's rim.
     r = rig('yggdrasil')
-    bark = M('wood', '#5a4030')
-    pale = M('wood', '#7a5a40')
-    leaf = M('leaf', '#4f9a44', flowers='#ffd6f0')
-    leaf2 = M('leaf', '#3f8a3e')
+    bark = M('wood', '#6a4e34')
+    bark2 = M('wood', '#856446')
+    leaf = M('leaf', '#5aa44a', flowers='#fff4d8')
+    leaf2 = M('leaf', '#468a3c')
+    leaf3 = M('leaf', '#79bd5a', flowers='#ffffff')
+    rock = M('rock', '#7a7266')
+    grass = M('leaf', '#5aa44a')
+    water = M('energy', '#8ad0ff', glow=False)
     root = r.bone('root', None, (0, 24, 0), anim='root')
-    trunk = r.bone('body', root, (0, 10, 0), anim='sway', ax=2, amp=0.01, speed=0.02)
-    rbox(trunk, (-6.5, -12.0, -6.5), (6.5, 24.0, 6.5), bark, bevel=1.6)
-    rbox(trunk, (-8.5, 16.0, -8.5), (8.5, 24.0, 8.5), bark, bevel=2.0)
-    for k in range(6):                                                                     # roots
-        a = k * math.pi / 3 + 0.3
-        chain_boxes(trunk, [(math.cos(a) * 6.0, 21.0, math.sin(a) * 6.0), (math.cos(a) * 11.0, 22.6, math.sin(a) * 11.0),
-                            (math.cos(a) * 15.0, 23.6, math.sin(a) * 15.0)], 3.2, 1.4, bark)
-    # the face
-    for sx in (-1, 1):
-        box(trunk, (sx * 0.8, 0.6, -7.4), (sx * 4.4, 2.2, -6.4), pale, rot=(0, 0, sx * -0.15))      # knotted brows
-        eye(trunk, (sx * 2.6, 3.6, -6.65), 3.0, 1.9, 'front', M('eye', '#9fff7a', pupil='round', mood='kind', lid='#3e2a1e'))
-    box(trunk, (-0.8, 3.6, -7.6), (0.8, 7.0, -6.4), pale)                                       # nose knot
-    box(trunk, (-2.6, 8.6, -6.7), (2.6, 10.8, -6.45), M('mouth', '#1e140e'))                    # the hollow mouth
-    box(trunk, (-3.0, 10.8, -7.2), (3.0, 11.6, -6.4), pale)
-    box(trunk, (-2.4, 7.8, -7.0), (2.4, 8.6, -6.4), pale)
-    # boughs to the crown
-    crown = r.bone('crown', trunk, (0, -12, 0), anim='sway', ax=2, amp=0.015, speed=0.025)
+    trunk = r.bone('body', root, (0, 10, 0), anim='sway', ax=2, amp=0.008, speed=0.02)
+    # the island under the roots, its rim and the falls
+    rbox(trunk, (-17.0, 20.0, -17.0), (17.0, 23.0, 17.0), grass, bevel=3.0)
+    rbox(trunk, (-14.0, 23.0, -14.0), (14.0, 27.0, 14.0), rock, bevel=3.0)
+    rbox(trunk, (-8.0, 27.0, -8.0), (8.0, 31.0, 8.0), rock, bevel=2.0)
     for k in range(5):
-        a = k * 2 * math.pi / 5
-        chain_boxes(crown, [(0, -10.0, 0), (math.cos(a) * 9.0, -18.0, math.sin(a) * 9.0), (math.cos(a) * 16.0, -24.0, math.sin(a) * 16.0)],
-                    3.6, 1.6, bark)
-    rbox(crown, (-17.0, -40.0, -17.0), (17.0, -24.0, 17.0), leaf, bevel=4.0)
-    rbox(crown, (-11.0, -46.0, -11.0), (11.0, -38.0, 11.0), leaf2, bevel=3.0)
-    for k in range(5):
-        a = k * 2 * math.pi / 5 + 0.6
-        x, z = math.cos(a) * 17.0, math.sin(a) * 17.0
-        rbox(crown, (x - 7.0, -30.0, z - 7.0), (x + 7.0, -20.0, z + 7.0), leaf if k % 2 else leaf2, bevel=2.4)
-    # the nine world-fruits
-    worlds = ['#ff6ad5', '#6af0ff', '#ffe46a', '#7dff8a', '#a07dff', '#ff8a5a', '#ffffff', '#5a8aff', '#ff5a6a']
+        a = k * 2 * math.pi / 5 + 0.2
+        x, z = math.cos(a) * 15.5, math.sin(a) * 15.5
+        box(trunk, (x - 0.9, 21.0, z - 0.9), (x + 0.9, 33.0, z + 0.9), water)
+    # the trunk, buttressed
+    rbox(trunk, (-7.0, -14.0, -7.0), (7.0, 21.0, 7.0), bark, bevel=1.8)
+    for k in range(8):
+        a = k * math.pi / 4 + 0.2
+        chain_boxes(trunk, [(math.cos(a) * 5.0, 10.0, math.sin(a) * 5.0), (math.cos(a) * 9.0, 18.0, math.sin(a) * 9.0),
+                            (math.cos(a) * 13.0, 21.0, math.sin(a) * 13.0)], 3.6, 1.6, bark2 if k % 2 else bark)
+    # the boughs and the crown
+    crown = r.bone('crown', trunk, (0, -14, 0), anim='sway', ax=2, amp=0.012, speed=0.025)
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        chain_boxes(crown, [(0, -12.0, 0), (math.cos(a) * 10.0, -20.0, math.sin(a) * 10.0), (math.cos(a) * 19.0, -25.0, math.sin(a) * 19.0)],
+                    4.0, 1.8, bark)
+    rbox(crown, (-20.0, -40.0, -20.0), (20.0, -24.0, 20.0), leaf, bevel=5.0)
+    rbox(crown, (-14.0, -48.0, -14.0), (14.0, -38.0, 14.0), leaf2, bevel=4.0)
+    rbox(crown, (-8.0, -53.0, -8.0), (8.0, -46.0, 8.0), leaf3, bevel=3.0)
+    for k in range(7):
+        a = k * 2 * math.pi / 7 + 0.45
+        x, z = math.cos(a) * 20.0, math.sin(a) * 20.0
+        rbox(crown, (x - 7.5, -32.0, z - 7.5), (x + 7.5, -21.0, z + 7.5), leaf3 if k % 2 else leaf2, bevel=2.6)
+        for v in range(2):                                                                         # hanging vines
+            vx, vz = x + (v - 0.5) * 6.0, z + (0.5 - v) * 4.0
+            box(crown, (vx - 0.3, -21.0, vz - 0.3), (vx + 0.3, -13.0 - 3 * v, vz + 0.3), leaf2)
+    # the nine worlds, glowing orbs set in the crown
+    worlds = ['#ffe46a', '#7ad8ff', '#ff9ad8', '#7dff8a', '#b89aff', '#ffb070', '#ffffff', '#6a9aff', '#ff7a8a']
     for k, col in enumerate(worlds):
-        a = k * 2 * math.pi / 9
-        x, z = math.cos(a) * 14.0, math.sin(a) * 14.0
-        b = r.bone(f'fruit{k + 1}', crown, (x, -20.0, z), anim='float', amp=0.6, speed=0.05, phase=k)
-        box(b, (x - 0.15, -21.5, z - 0.15), (x + 0.15, -20.0, z + 0.15), leaf2)
-        cbox(b, (x, -19.4, z), (1.6, 1.6, 1.6), M('gem', col, glow=True), rot=(0.4, 0.6, 0))
+        a = k * 2 * math.pi / 9 + 0.2
+        rad = 24.0 if k % 2 else 19.5                                                            # out on the crown's surface
+        x, y, z = math.cos(a) * rad, -27.0 - (k % 3) * 7.0, math.sin(a) * rad
+        b = r.bone(f'world{k + 1}', crown, (x, y, z), anim='pulse', amp=0.05, speed=0.05, phase=k)
+        vsphere(b, (x, y, z * 1.08), 3.0, M('gem', col, glow=True), step=1.2)
+        hoop(b, (x, y, z * 1.08), 3.4, 0.25, M('metal', '#d8b858'), axis='y', n=16)
     return r
 
 

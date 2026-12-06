@@ -476,7 +476,8 @@ def bahamut():
         w, h, y = prof(-16.0)
         base = V(sx * (w / 2 - 1.0), y + h * 0.18, -16.0)
         fb = r.bone('fin_' + ('r' if sx < 0 else 'l'), body, tuple(base), anim='sway', ax=2, amp=0.1, speed=0.05)
-        feather_plane(fb, base, V(sx * 0.35, 0.8, 0.5), V(sx * 0.12, -0.35, 1.0), 13, 42.0,
+        feather_plane(fb, base, V(sx * 0.85, 0.38, 0.55), V(sx * 0.1, -0.2, 1.0), 13, 42.0,   # (r94, sheet 18) swept out and back, not down like legs
+                     
                       lambda t: 10.0 + 13.0 * math.sin(min(1.0, t * 1.15) * math.pi * 0.9), 3.9, fcols, edge=gold, lantern=lantern, every=4)
     # ------------------------------------------------------------------ the flukes, feathered
     zt, tb = tails[-1]
