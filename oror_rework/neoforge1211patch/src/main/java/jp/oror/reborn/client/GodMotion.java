@@ -124,8 +124,47 @@ final class GodMotion {
         }
     }
 
+    private static final Map<Integer, float[]> GROW = new HashMap<>();
+
+    /**
+     * (r94, the user: "触腕は常時いらん 必要に応じて生やす感じに") Mels's pseudopods, a blade and a fist, are drawn out of the
+     * gel only when it fights - a blow, a technique, a motion under way - growing from its skin over a few ticks and sinking
+     * back after; otherwise it is a plain drop.
+     */
+    private static void pseudopods(CharacterModel m, SupremeEntity e, float age) {
+        Map<String, ModelPart> P = parts(m);
+        if (P == null) {
+            return;
+        }
+        long now = e.level().getGameTime();
+        float partial = age - (float) ((int) age);
+        boolean fighting = e.swinging || e.motion() != 0
+            || jp.oror.reborn.waza.client.WazaClient.playing(e.getId()) != null
+            || shown(jp.oror.reborn.show.TechniqueShow.ACTIVE.get(e.getId()), now, partial);
+        float[] g = GROW.computeIfAbsent(e.getId(), k -> new float[]{0F, age});
+        float dt = Math.max(0F, Math.min(1F, (age - g[1]) / 4F));
+        g[1] = age;
+        g[0] = fighting ? Math.min(1F, g[0] + dt) : Math.max(0F, g[0] - dt * 0.6F);
+        if (GROW.size() > 256) {
+            GROW.clear();
+        }
+        float k = g[0] * g[0] * (3F - 2F * g[0]);
+        for (String n : new String[]{"pseudopod_r", "pseudopod_l"}) {
+            ModelPart part = P.get(n);
+            if (part != null) {
+                part.visible = k > 0.03F;
+                part.xScale = k;
+                part.yScale = k;
+                part.zScale = k;
+            }
+        }
+    }
+
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
         aura(m, e);
+        if ("mels".equals(m.key)) {
+            pseudopods(m, e, age);
+        }
         // (r94) the great beasts' size: BigGodScaleMixin, in the renderer
         Style style = STYLE.get(m.key);
         if (style == null) {
