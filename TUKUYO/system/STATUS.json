@@ -1270,7 +1270,6 @@
   },
   "v1022_8_7_gen4_r14": {
     "classification": "round 14 (development): the first real-time gate of 9.0, one individual lived for 24 hours (87,000 s) and checked all the way; gates written before the run",
-    "tool": "tools/realtime_life.py (v1013 real-time record, a beat a minute: a signed tick and a development problem; audits every 10 beats; a lesson at beat 60; anchors pushed at every segment)",
     "gates_before_the_run": [
       "G1 the record reaches 87,000 s and the witness receipts are 87,000 s apart; GitHub push times of the start and end anchors at least 86,400 s apart",
       "G2 realtime-audit passes and every anchor is in the final record",
@@ -1280,8 +1279,39 @@
       "G6 the lesson kept (46 after it, not before)",
       "G7 no command failed"
     ],
-    "state": "IN_PROGRESS",
     "real_parents_measured": false,
+    "result": {
+      "verdict": "not passed: the work environment (container) restarted at 2026-12-06T15:40Z and stopped the run after 45,706 s of 87,000 s (12 h 41 min); by the rule written before the run, a restart ends the run and the rest is not counted",
+      "beats": 768,
+      "segments_completed": 6,
+      "longest_gap_seconds": 60.0,
+      "gates_at_the_stop": {
+        "G1_duration_witnessed": false,
+        "G1_outside_clock": "not judged (no end anchor); GitHub push times start 02:58:32Z, last segment anchor 14:17:30Z, 40,738 s apart",
+        "G2_record_audit": true,
+        "G3_no_long_gap": true,
+        "G4_every_audit": true,
+        "G5_answers_steady": true,
+        "G6_lesson_kept": true,
+        "G7_no_command_failed": true
+      },
+      "audits_run": 231,
+      "answers": {
+        "all": {
+          "right": 751,
+          "held": 17,
+          "wrong": 0
+        },
+        "came_back": 288,
+        "changed": 0,
+        "new_wrong": 0
+      },
+      "after_the_stop": "whole, soul-identity, identity-canon and realtime audits all pass; the stop fell between beats, not in a write",
+      "watched": "data 0.13 MB -> 2.46 MB, mostly checkpoints that copy the append-only records whole (+0.63 MB at beat 360, +0.92 MB at beat 720); canon audit 0.59 s -> about 0.9-0.97 s; solve median 0.79 s -> 0.82-0.91 s",
+      "report": "../evidence_gen4/data/realtime_24h_report_at_stop_2026-12-06.json"
+    },
+    "state": "STOPPED_NOT_PASSED",
+    "tool": "tools/realtime_life.py (v1013 real-time record, a beat a minute: a signed tick and a development problem; audits every 10 beats; a lesson at beat 60; anchors pushed at every segment)",
     "validation_result_location": "../evidence_gen4/REALTIME_24H_2026-12-06.md"
   },
   "verified_query_independent_semantic_verifier": true,

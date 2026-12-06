@@ -1,0 +1,340 @@
+{
+ "schema": "tukuyo.realtime_life_report/1",
+ "utc": "2026-12-06T15:41:09Z",
+ "started_utc": "2026-12-06T02:58:20Z",
+ "finished_utc": null,
+ "target_seconds": 87000,
+ "beat_seconds": 60.0,
+ "pool_sha256": "04acf99598878b962690c197d8dd158bc7b7660d3f8e65e24ffd7b283db61bc2",
+ "run_id": "26436ee1-778e-469f-863f-73e084b8bdf4",
+ "segments": [
+  {
+   "pid": 984,
+   "start_utc": "2026-12-06T02:58:22Z",
+   "first_beat": 0,
+   "end_utc": "2026-12-06T04:51:23Z",
+   "last_beat": 113
+  },
+  {
+   "pid": 2416,
+   "start_utc": "2026-12-06T04:51:31Z",
+   "first_beat": 114,
+   "end_utc": "2026-12-06T06:44:33Z",
+   "last_beat": 227
+  },
+  {
+   "pid": 3786,
+   "start_utc": "2026-12-06T06:44:38Z",
+   "first_beat": 228,
+   "end_utc": "2026-12-06T08:37:40Z",
+   "last_beat": 341
+  },
+  {
+   "pid": 5120,
+   "start_utc": "2026-12-06T08:37:44Z",
+   "first_beat": 342,
+   "end_utc": "2026-12-06T10:30:47Z",
+   "last_beat": 455
+  },
+  {
+   "pid": 6447,
+   "start_utc": "2026-12-06T10:30:52Z",
+   "first_beat": 456,
+   "end_utc": "2026-12-06T12:23:53Z",
+   "last_beat": 569
+  },
+  {
+   "pid": 7722,
+   "start_utc": "2026-12-06T12:23:58Z",
+   "first_beat": 570,
+   "end_utc": "2026-12-06T14:17:00Z",
+   "last_beat": 683
+  }
+ ],
+ "anchors": [
+  {
+   "name": "start",
+   "ok": true,
+   "file": "<run>/anchors/start.json",
+   "seq": 1,
+   "anchor_sha256": "531ad6fa522d0b96a789fed7425d8184a7a36a2dd22481192414620bd55a0e4c",
+   "utc": "2026-12-06T02:58:22Z",
+   "error": null
+  },
+  {
+   "name": "segment_01",
+   "ok": true,
+   "file": "<run>/anchors/segment_01.json",
+   "seq": 115,
+   "anchor_sha256": "60c5d92c3bcc7433ac0cf515dc4c5db7394dc7d9064e92c72f8af0de78d64cf0",
+   "utc": "2026-12-06T04:51:24Z",
+   "error": null
+  },
+  {
+   "name": "segment_02",
+   "ok": true,
+   "file": "<run>/anchors/segment_02.json",
+   "seq": 229,
+   "anchor_sha256": "a74feacdd3981d911c3d4e899392c716b07588193d2edfe1511728f539b9b340",
+   "utc": "2026-12-06T06:44:33Z",
+   "error": null
+  },
+  {
+   "name": "segment_03",
+   "ok": true,
+   "file": "<run>/anchors/segment_03.json",
+   "seq": 343,
+   "anchor_sha256": "4cb8ecc8503a82f07f18558cf9c126f728a52dcfacd57d72893ca0a10e291326",
+   "utc": "2026-12-06T08:37:40Z",
+   "error": null
+  },
+  {
+   "name": "segment_04",
+   "ok": true,
+   "file": "<run>/anchors/segment_04.json",
+   "seq": 457,
+   "anchor_sha256": "35e003b9a3e727accb93b56db64b622e93913dd3040a05b5dab39471c949f0cd",
+   "utc": "2026-12-06T10:30:47Z",
+   "error": null
+  },
+  {
+   "name": "segment_05",
+   "ok": true,
+   "file": "<run>/anchors/segment_05.json",
+   "seq": 571,
+   "anchor_sha256": "275d755ebbc0c76687d726cf8f83235eb65374e580ac3c95bc8c5a95d1124960",
+   "utc": "2026-12-06T12:23:54Z",
+   "error": null
+  },
+  {
+   "name": "segment_06",
+   "ok": true,
+   "file": "<run>/anchors/segment_06.json",
+   "seq": 685,
+   "anchor_sha256": "7f6b11efa89bea1cd7925f188b93e649e02fbc4b1c82e7bc940ef081e18765ab",
+   "utc": "2026-12-06T14:17:01Z",
+   "error": null
+  }
+ ],
+ "realtime_audit": {
+  "ok": true,
+  "errors": [],
+  "events": 769,
+  "head_sha256": "8a5f402deba3b9a3f1153358ab9cb05ab93e2daadecbc5b113a33fbed6abf2a5",
+  "local_elapsed_seconds": 45706.187342,
+  "local_clock_complete": false,
+  "distinct_process_instances": 769,
+  "external_witness_elapsed_seconds": null,
+  "externally_anchored_complete": false
+ },
+ "beats": 768,
+ "gaps": {
+  "longest_seconds": 60.0,
+  "median_seconds": 60.0,
+  "over_2_beats": []
+ },
+ "anchors_in_final_record": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "audits": {
+  "run": 231,
+  "failed": []
+ },
+ "answers": {
+  "first_pass": {
+   "right": 468,
+   "held": 12
+  },
+  "all": {
+   "right": 751,
+   "held": 17
+  },
+  "changed_when_it_came_back": [],
+  "new_wrong": [],
+  "came_back": 288
+ },
+ "lesson": {
+  "beat": 60,
+  "before": [
+   "外部の思考エンジン（LLM）が未設定で、内蔵コアだけでは答えを確定できません。"
+  ],
+  "after_count": 12,
+  "after_all_46": true
+ },
+ "checkpoints": [
+  360,
+  720
+ ],
+ "failed_commands": [],
+ "by_hour": [
+  {
+   "hour": 0,
+   "beats": 60,
+   "solve_ms_median": 788.5,
+   "tick_ms_median": 608.9,
+   "data_bytes_at_end": 130043,
+   "grades": {
+    "right": 60
+   }
+  },
+  {
+   "hour": 1,
+   "beats": 61,
+   "solve_ms_median": 823.4,
+   "tick_ms_median": 614.1,
+   "data_bytes_at_end": 261576,
+   "grades": {
+    "right": 60,
+    "held": 1
+   }
+  },
+  {
+   "hour": 2,
+   "beats": 60,
+   "solve_ms_median": 773.2,
+   "tick_ms_median": 599.7,
+   "data_bytes_at_end": 332792,
+   "grades": {
+    "right": 60
+   }
+  },
+  {
+   "hour": 3,
+   "beats": 61,
+   "solve_ms_median": 847.6,
+   "tick_ms_median": 642.6,
+   "data_bytes_at_end": 404095,
+   "grades": {
+    "right": 57,
+    "held": 4
+   }
+  },
+  {
+   "hour": 4,
+   "beats": 60,
+   "solve_ms_median": 842.3,
+   "tick_ms_median": 666.8,
+   "data_bytes_at_end": 475702,
+   "grades": {
+    "right": 60
+   }
+  },
+  {
+   "hour": 5,
+   "beats": 61,
+   "solve_ms_median": 862.9,
+   "tick_ms_median": 636.0,
+   "data_bytes_at_end": 547347,
+   "grades": {
+    "right": 60,
+    "held": 1
+   }
+  },
+  {
+   "hour": 6,
+   "beats": 60,
+   "solve_ms_median": 842.1,
+   "tick_ms_median": 611.3,
+   "data_bytes_at_end": 1177715,
+   "grades": {
+    "right": 58,
+    "held": 2
+   }
+  },
+  {
+   "hour": 7,
+   "beats": 61,
+   "solve_ms_median": 952.0,
+   "tick_ms_median": 642.1,
+   "data_bytes_at_end": 1249731,
+   "grades": {
+    "right": 57,
+    "held": 4
+   }
+  },
+  {
+   "hour": 8,
+   "beats": 60,
+   "solve_ms_median": 902.0,
+   "tick_ms_median": 655.8,
+   "data_bytes_at_end": 1320170,
+   "grades": {
+    "right": 60
+   }
+  },
+  {
+   "hour": 9,
+   "beats": 61,
+   "solve_ms_median": 937.0,
+   "tick_ms_median": 668.1,
+   "data_bytes_at_end": 1390617,
+   "grades": {
+    "right": 60,
+    "held": 1
+   }
+  },
+  {
+   "hour": 10,
+   "beats": 60,
+   "solve_ms_median": 844.6,
+   "tick_ms_median": 678.6,
+   "data_bytes_at_end": 1461054,
+   "grades": {
+    "right": 60
+   }
+  },
+  {
+   "hour": 11,
+   "beats": 61,
+   "solve_ms_median": 914.3,
+   "tick_ms_median": 673.2,
+   "data_bytes_at_end": 1531491,
+   "grades": {
+    "right": 57,
+    "held": 4
+   }
+  },
+  {
+   "hour": 12,
+   "beats": 42,
+   "solve_ms_median": 818.6,
+   "tick_ms_median": 673.2,
+   "data_bytes_at_end": 2455782,
+   "grades": {
+    "right": 42
+   }
+  }
+ ],
+ "watched": {
+  "solve_ms_median_first_hour": 788.5,
+  "solve_ms_median_last_hour": 818.6,
+  "tick_ms_median_first_hour": 608.9,
+  "tick_ms_median_last_hour": 673.2,
+  "data_bytes_last": 2455782,
+  "canon_bytes_last": 1117465
+ },
+ "gate": {
+  "G1_duration_witnessed": false,
+  "G2_record_audit": true,
+  "G3_no_long_gap": true,
+  "G4_every_audit": true,
+  "G5_answers_steady": true,
+  "G6_lesson_kept": true,
+  "G7_no_command_failed": true
+ },
+ "ok": false,
+ "claim_boundary": {
+  "cost": 0,
+  "parents_asked": false,
+  "problems": "development sets only",
+  "witness_clock": "the witness signs with its own key; its clock is this machine's clock",
+  "literal_life_established": false,
+  "consciousness_established": false
+ }
+}
