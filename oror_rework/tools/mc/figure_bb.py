@@ -611,9 +611,10 @@ class Humanoid(FG.Humanoid):
         return self
 
     def coat_tails(self, mat, length=10.0):
+        # (r94, sheet 05: the coat open down the front) round the back and sides, theta 0.5 being the front
         y0 = self.waist_y1 - 0.2
         a, b = self.ring_at(y0 + 0.5, 0.35)
-        self.flare(self.hips, y0, a, b, float(length), 0.16, dict(mat), name='coat', k=0.6, start=0.3, sweep=0.4, panels=4, inner=0.08)
+        self.flare(self.hips, y0, a, b, float(length), 0.16, dict(mat), name='coat', k=0.6, start=0.6, sweep=0.8, panels=8, inner=0.08)
         return self
 
     def cape(self, mat, length=16.0, width=None, top=None):

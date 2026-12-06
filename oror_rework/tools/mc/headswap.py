@@ -360,6 +360,7 @@ def prepare(r):
     # (r94) the head a little smaller than the player's, a child's less so
     hk = getattr(r, 'head_scale', None)
     if hk is None:
+        # (r94, the user: 0.85 for the gods; a child's a little larger)
         hk = 0.92 if build in ('child', 'kid') else 0.85 if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
     scale_head(r, float(hk))
     # (r94, "サイズとかもふさわしいのに") the body, to the top of the hair, is what fills the character's height: a crown,

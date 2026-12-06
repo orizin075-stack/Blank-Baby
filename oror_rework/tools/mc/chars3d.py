@@ -41,6 +41,18 @@ def recipe(fn):
 
 # =============================================================================================== humanoids
 
+def hang_cross(r, parent, at, gold, name, size=1.0, gem=None, phase=0.0):
+    """(r94, sheets 02 and 03) a gold cross hung on a short chain, swaying: the robes' and sleeves' pendants."""
+    x, y, z = at
+    cb = r.bone(name, parent, (x, y - 0.6 * size, z), anim='hair', amp=0.04, speed=0.07, phase=phase)
+    SC.crbox(cb, (x, y - 0.1 * size, z), (0.3, 1.0 * size, 0.3), M('metal', gold), radius=0.05, name='chain')
+    SC.crbox(cb, (x, y + 1.2 * size, z), (0.55 * size, 2.0 * size, 0.45), M('metal', gold), radius=0.05, name='cross_v')
+    SC.crbox(cb, (x, y + 0.8 * size, z), (1.6 * size, 0.5 * size, 0.45), M('metal', gold), radius=0.05, name='cross_h')
+    if gem:
+        SC.crbox(cb, (x, y + 0.8 * size, z - 0.3), (0.45, 0.45, 0.2), M('gem', gem, glow=True), radius=0.03, name='cross_gem')
+    return cb
+
+
 def cross_crown(r, h, gold, gem=None, radius=5.6, lift=2.2, n=10, tall=(2.6, 1.7), tilt=0.1, name='crown', vertical=False):
     """(r94) The sheets' crowns: a gold ring floating over (or, vertical, behind) the head, wider than it, upright spikes
     with a cross bar each, crystals on the tall ones."""
@@ -100,8 +112,6 @@ def kokuhaku():
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
     h.hair('#eceef5', style='very_long', length=20, tip='#d6dcea')
-    r.height = 35.5                            # (r94) the hitbox to the top of the hair; the horns stand above it
-    r.head_scale = 0.85                       # (the user: "顔が大きすぎ") the head smaller about the neck
     r.no_side_locks = True                    # (the user: "顔の横の髪はいらない") no locks beside the face
     # the horns as the reference mobs build them (the Ender Dragon Girl's): square rods, not a turned tube; up from the
     # crown, then swept back, pale grey over a dark root
@@ -214,7 +224,15 @@ def tenki():
     gold, navy = '#e2b33e', '#26305c'
     h.body(top_mat=M('cloth', '#fffaee', accent=gold, pattern='kimono'), bottom_mat=M('cloth', navy), legs_mat=M('cloth', '#f6efe0'),
            boots_mat=M('cloth', '#fffaee', accent=gold, trim=2), arms_mat=M('cloth', '#fffaee', accent=gold, trim=2), hands_mat=M('cloth', '#3a3040'))
-    h.skirt(M('cloth', navy, accent=gold, trim=1, pattern='cross'), length=14, flare=0.0, tiers=1)
+    h.skirt(M('cloth', '#fffaee', accent=gold, trim=1, pattern='cross'), length=16, flare=0.0, tiers=1)
+    # (r94, sheet 03) the navy panel down the front and back, edged in gold, a gold star with a blue stone on it
+    for zs in (-1, 1):
+        y0 = h.pelvis_top + 0.4
+        z = zs * (h.ring_at(y0 + 2)[1] + 2.2)
+        pb = r.bone('panel_' + ('f' if zs < 0 else 'b'), h.hips, (0, y0, z), rot=(zs * 0.1, 0, 0), anim='cape', amp=0.02, speed=0.05)
+        SC.crbox(pb, (0, y0 + 8.0, z), (3.6, 16.0, 0.35), M('cloth', navy, accent=gold, trim=2, pattern='cross'), radius=0.05, name='panel')
+        SC.crbox(pb, (0, y0 + 9.0, z + zs * 0.25), (2.0, 2.0, 0.2), M('metal', gold), radius=0.05, name='panel_star')
+        SC.crbox(pb, (0, y0 + 9.0, z + zs * 0.4), (0.8, 0.8, 0.2), M('gem', '#4a78d8', glow=True), radius=0.03, name='panel_gem')
     h.robe(M('cloth', '#fffaee', accent=gold, trim=3, pattern='embroidery'), flare=3.4, split=True)
     h.kimono_sleeves(M('cloth', '#fffaee', accent=gold, trim=2), drop=4)
     h.cape(M('cloth', '#f8f2e4', accent=gold, trim=3, pattern='cross'), length=19, width=11)
@@ -222,6 +240,18 @@ def tenki():
     h.head_cube({'iris': '#5a8ad8', 'iris2': '#ffd76a', 'style': 'calm', 'glow_eyes': True})
     h.hair('#f6f0e0', style='very_long', length=17, tip='#e8dcc0', bangs='parted')
     cross_crown(r, h, M('metal', gold), M('gem', '#4a78d8', glow=True), radius=5.0, lift=1.4, n=8, tall=(2.2, 1.5))
+    # (r94, sheet 03) gold crosses with blue stones hung from the sleeves' ends and down the mantle's open edges
+    aw, ad = h.T['arm']
+    for fore, sx in ((h.fore_r, -1), (h.fore_l, 1)):
+        x = fore.pivot[0]
+        for k, dz in enumerate((-1.0, 1.6)):
+            hang_cross(r, fore, (x + sx * 0.6, h.wrist_y + 1.2 + 1.6 * k, dz), gold, 'sleeve_cross_%s%d' % ('r' if sx < 0 else 'l', k),
+                       size=1.1, gem='#4a78d8', phase=k)
+    for sx in (-1, 1):
+        for k, dy in enumerate((4.0, 10.0, 16.0)):
+            y = h.pelvis_top + dy
+            hang_cross(r, h.hips, (sx * 3.4, y, -h.ring_at(h.pelvis_top + 1)[1] - 1.2 - dy * 0.09), gold,
+                       'robe_cross_%s%d' % ('r' if sx < 0 else 'l', k), size=1.0, gem='#4a78d8', phase=k + sx)
     return r
 
 @recipe
@@ -231,7 +261,7 @@ def berit():
     h = Humanoid(r, 'woman', skin='#f4ddd2', accent='#d5a449')
     coat = M('cloth', '#f4f2ec', accent='#d5a449', trim=2, pattern='embroidery')
     h.body(top_mat=M('cloth', '#2b2833', accent='#d5a449', pattern='circuit'), bottom_mat=M('cloth', '#2b2833'),
-           legs_mat=M('cloth', '#2b2833'), boots_mat=M('cloth', '#4a3a2a'), arms_mat=coat,
+           legs_mat=M('cloth', '#2b2833'), boots_mat=M('cloth', '#1b1a20', accent='#d5a449', trim=2), boots_h=5, arms_mat=coat,
            hands_mat=M('cloth', '#1e1c22', accent='#e2b34c', pattern='runes', pattern_glow=True), neck='round')
     h.jacket(M('cloth', '#eeeee9', accent='#d5a449'))
     h.coat_tails(coat, length=15)
