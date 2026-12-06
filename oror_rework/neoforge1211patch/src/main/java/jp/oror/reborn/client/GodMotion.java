@@ -83,7 +83,49 @@ final class GodMotion {
         return r == null ? null : EfMotion.clip(r);
     }
 
+    /**
+     * (r94, the user: "装飾と威圧感が足りない") each god's presence: a faint aura of its own colour drifting up about it,
+     * once a tick, small motes (the user found big effect particles too much); the dark gods trail a little smoke too.
+     */
+    private static final Map<String, Integer> AURA = Map.ofEntries(
+        Map.entry("kokuhaku", 0x7fd6ff), Map.entry("riha", 0xb49cf0), Map.entry("tenki", 0xffd76a), Map.entry("berit", 0xe0b050),
+        Map.entry("elseria", 0x8fe0ff), Map.entry("valeria", 0xffb050), Map.entry("huang_linghua", 0xffd040), Map.entry("ferdinand", 0x8cc8ff),
+        Map.entry("nortia", 0xff8ad0), Map.entry("lucifara", 0xd02040), Map.entry("taika", 0xe03020), Map.entry("mary_sue", 0x7ad0ff),
+        Map.entry("savior", 0xfff0b0), Map.entry("gokuka", 0x9a6ae0), Map.entry("merlinus", 0x60f0e0), Map.entry("arcana", 0xffe9a0),
+        Map.entry("hakyoku", 0x9a5aff), Map.entry("shinra", 0xc02a5a), Map.entry("ain_sof_aur", 0xa0c8ff), Map.entry("angra_mainyu", 0xa01020),
+        Map.entry("magna_mater", 0xb0f070), Map.entry("ouroboros", 0xffd76a), Map.entry("miyohime", 0xf0d0ff), Map.entry("innocence", 0xd0b0ff),
+        Map.entry("brutality", 0xe85130), Map.entry("cursed_love", 0xc0203a), Map.entry("relentless_research", 0x8bdbc7),
+        Map.entry("fallen_savior", 0xd9d589), Map.entry("sweet_pact", 0xffd080), Map.entry("nun", 0xa070f0));
+    private static final java.util.Set<String> DARK = java.util.Set.of("gokuka", "angra_mainyu", "lucifara", "hakyoku", "cursed_love", "nun", "brutality");
+    private static final Map<Integer, Integer> AURA_TICK = new HashMap<>();
+
+    private static void aura(CharacterModel m, SupremeEntity e) {
+        Integer c = AURA.get(m.key);
+        if (c == null || !e.level().isClientSide() || !e.isAlive()) {
+            return;
+        }
+        Integer last = AURA_TICK.put(e.getId(), e.tickCount);
+        if (last != null && last == e.tickCount) {
+            return;
+        }
+        if (AURA_TICK.size() > 512) {
+            AURA_TICK.clear();
+        }
+        net.minecraft.util.RandomSource rnd = e.getRandom();
+        double w = e.getBbWidth() * 0.9, h = e.getBbHeight();
+        double a = rnd.nextDouble() * Math.PI * 2, rr = w * (0.6 + 0.5 * rnd.nextDouble());
+        double x = e.getX() + Math.cos(a) * rr, y = e.getY() + rnd.nextDouble() * h * 0.9, z = e.getZ() + Math.sin(a) * rr;
+        org.joml.Vector3f col = new org.joml.Vector3f(((c >> 16) & 255) / 255F, ((c >> 8) & 255) / 255F, (c & 255) / 255F);
+        e.level().addParticle(new net.minecraft.core.particles.DustParticleOptions(col, 0.9F), x, y, z, 0, 0.03, 0);
+        if (DARK.contains(m.key) && rnd.nextInt(3) == 0) {
+            e.level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x, e.getY() + 0.1, z, 0, 0.02, 0);
+        } else if (!DARK.contains(m.key) && rnd.nextInt(4) == 0) {
+            e.level().addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, x, y, z, 0, 0.015, 0);
+        }
+    }
+
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
+        aura(m, e);
         Style style = STYLE.get(m.key);
         if (style == null) {
             return;

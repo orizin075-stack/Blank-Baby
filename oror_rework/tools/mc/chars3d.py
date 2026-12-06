@@ -29,7 +29,53 @@ def _regalia(r):
     cord = (getattr(h, 'bottom_mat', None) or {}).get('color', '#2a2440')
     h.regalia(metal, gem, cord)
     # (r94, the user: "キャラの原文確認して だいぶ異なってきてます") no shoulder plates or ring of light the sheets do not draw
+    # (r94, the user: "装飾と威圧感が足りない") the ornaments of a god's dress, in its own colours: chains across the breast to a
+    # jewelled pendant, charms hung round the waist, two long drapes falling from the shoulders behind, a gem at each cuff
+    if r.key not in NO_ORNAMENT:
+        ornaments(r, h, metal, gem, (getattr(h, 'top_mat', None) or {}).get('color', cord))
     return r
+
+
+NO_ORNAMENT = {'kokuhaku', 'brutality', 'taika', 'yggdrasil_avatar', 'fallen_savior'}
+
+
+def ornaments(r, h, metal, gem, cloth):
+    cw, ch, cd = h.T['chest']
+    zf = -cd / 2 - h.T['bust'] - 0.5
+    # chains from each shoulder to the breast, a pendant where they meet
+    for sx in (-1, 1):
+        for k in range(7):
+            t = k / 6.0
+            x = sx * (cw / 2 - 0.7) * (1 - t)
+            y = h.top + 0.6 + 3.6 * math.sin(t * math.pi / 2)
+            SC.crbox(h.torso, (x, y, zf - 0.1 * math.sin(t * math.pi)), (0.55, 0.55, 0.4), M('metal', metal), radius=0.1, name='chain_link')
+    pb = r.bone('pendant', h.torso, (0, h.top + 4.4, zf), anim='hair', amp=0.03, speed=0.06)
+    SC.crbox(pb, (0, h.top + 5.2, zf - 0.1), (1.6, 2.0, 0.45), M('metal', metal, stiff=True), radius=0.12, name='pendant')
+    SC.crbox(pb, (0, h.top + 5.2, zf - 0.4), (0.9, 1.2, 0.3), M('gem', gem, glow=True), radius=0.05, name='pendant_gem')
+    # charms about the waist
+    y = h.pelvis_top + 0.4
+    a, b = h.ring_at(y)
+    for k, ang in enumerate((-1.1, -0.55, 0.0, 0.55, 1.1)):
+        x, z = math.sin(ang) * (a + 0.7), -math.cos(ang) * (b + 0.9)
+        if getattr(h, 'robe_len', None):
+            z -= 0.8
+        cb = r.bone('charm%d' % k, h.hips, (x, y, z), anim='hair', amp=0.05, speed=0.08, phase=k)
+        SC.crbox(cb, (x, y + 1.0, z), (0.3, 2.0, 0.3), M('metal', metal), radius=0.05, name='charm_chain')
+        SC.crbox(cb, (x, y + 2.5, z), (0.9, 0.9, 0.5), M('gem', gem if k % 2 == 0 else metal, glow=k % 2 == 0), radius=0.1, name='charm')
+    # long drapes from the shoulders' backs, edged in metal
+    L = max(10.0, 24.0 - h.top - 3.0)
+    for sx in (-1, 1):
+        x = sx * (cw / 2 + 0.3)
+        db = r.bone('drape_' + ('r' if sx < 0 else 'l'), h.torso, (x, h.top - 0.2, cd / 2 + 0.6), rot=(0.08, 0, sx * 0.05),
+                    anim='cape', amp=0.05, speed=0.06, phase=sx)
+        SC.crbox(db, (x, h.top - 0.2 + L / 2, cd / 2 + 0.58), (1.8, L, 0.35), M('cloth', cloth, accent=metal, trim=2, motif=gem),
+                 radius=0.05, name='drape', info={'hem': True})
+        SC.crbox(db, (x, h.top + 0.4, cd / 2 + 0.2), (1.4, 1.2, 0.6), M('metal', metal, stiff=True), radius=0.1, name='drape_clasp')
+    # a gem at each cuff
+    aw, ad = h.T['arm']
+    for fore in (h.fore_r, h.fore_l):
+        x = fore.pivot[0]
+        SC.crbox(fore, (x, h.wrist_y - 1.0, -ad / 2 - 0.75), (0.8, 0.8, 0.3), M('gem', gem, glow=True), radius=0.05, name='cuff_gem')
 
 
 def recipe(fn):
