@@ -1376,7 +1376,17 @@ public final class Look {
 
     /** (057) The camera at the character's right front, back far enough for its size. */
     private static void wazaView(Minecraft mc) {
-        float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
+        float big = 1F;
+        try {
+            if (wazaCaster != null) {
+                big = (Float) Class.forName("jp.oror.reborn.client.GodScale").getMethod("of", String.class)
+                    .invoke(null, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(wazaCaster.getType()).getPath());
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            big = 1F;
+        }
+        // (r94) the great beasts drawn many times their hitbox: the camera stands back for the size drawn
+        float h = (wazaCaster == null ? 2F : wazaCaster.getBbHeight()) * big;
         if (h < 1.2F) {
             // (r94) the small gods (Mels, half a block) close up, from above, so what they grow and wield can be seen
             view(mc, 1.3, 0.0, 10 - 1.9, 33F, 38F);
