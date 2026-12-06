@@ -126,16 +126,7 @@ final class GodMotion {
 
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
         aura(m, e);
-        float big = GodScale.of(m.key);
-        if (big != 1F) {
-            Map<String, ModelPart> parts = parts(m);
-            ModelPart root = parts == null ? null : parts.get("root");
-            if (root != null) {
-                root.xScale = big;
-                root.yScale = big;
-                root.zScale = big;
-            }
-        }
+        // (r94) the great beasts' size: BigGodScaleMixin, in the renderer
         Style style = STYLE.get(m.key);
         if (style == null) {
             return;
