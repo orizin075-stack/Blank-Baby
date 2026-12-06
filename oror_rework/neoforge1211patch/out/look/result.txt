@@ -1,202 +1,78 @@
-521 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-621 screenshot popup_VersionCheckWarningScreen
-621 press gui.proceed
-622 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-723 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-783 press selectWorld.create
-784 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-884 screenshot popup_ConfirmScreen
-884 press gui.yes
-885 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-919 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-919 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-919 chat: [JEG] Commands
-919 chat: ------------------------------
-919 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-919 chat: ------------------------------
-919 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-919 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-919 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-919 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-919 chat: OrorTester has made the advancement [Suit Up]
-920 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-920 chat: OrorTester has made the advancement [Ice and Fire]
-930 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-931 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-1031 screenshot popup_
-1032 screen none in LOADING
-1040 chat: Your game mode has been updated to Creative Mode
-1062 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1073 stage at 0 87 -32
-1081 chat: Battle dimension backup completed.
-1232 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-1272 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1272 portraits planned to tick 4975
-1272 portraits only: planned to tick 4985
-1337 screenshot p_00_ain_sof_aur_front
-1357 screenshot p_00_ain_sof_aur_side
-1377 screenshot p_00_ain_sof_aur_back
-1397 screenshot p_00_ain_sof_aur_face
-1452 screenshot p_01_angra_mainyu_front
-1472 screenshot p_01_angra_mainyu_side
-1492 screenshot p_01_angra_mainyu_back
-1512 screenshot p_01_angra_mainyu_face
-1567 screenshot p_02_arcana_front
-1587 screenshot p_02_arcana_side
-1607 screenshot p_02_arcana_back
-1627 screenshot p_02_arcana_face
-1682 screenshot p_03_bahamut_front
-1702 screenshot p_03_bahamut_side
-1722 screenshot p_03_bahamut_back
-1742 screenshot p_03_bahamut_face
-1797 screenshot p_04_berit_front
-1817 screenshot p_04_berit_side
-1837 screenshot p_04_berit_back
-1857 screenshot p_04_berit_face
-1912 screenshot p_05_brutality_front
-1932 screenshot p_05_brutality_side
-1952 screenshot p_05_brutality_back
-1972 screenshot p_05_brutality_face
-2027 screenshot p_06_chaos_front
-2047 screenshot p_06_chaos_side
-2067 screenshot p_06_chaos_back
-2087 screenshot p_06_chaos_face
-2142 screenshot p_07_cursed_love_front
-2162 screenshot p_07_cursed_love_side
-2182 screenshot p_07_cursed_love_back
-2202 screenshot p_07_cursed_love_face
-2257 screenshot p_08_demiurgos_front
-2277 screenshot p_08_demiurgos_side
-2297 screenshot p_08_demiurgos_back
-2317 screenshot p_08_demiurgos_face
-2372 screenshot p_09_elseria_front
-2392 screenshot p_09_elseria_side
-2412 screenshot p_09_elseria_back
-2432 screenshot p_09_elseria_face
-2487 screenshot p_10_enkou_front
-2507 screenshot p_10_enkou_side
-2527 screenshot p_10_enkou_back
-2547 screenshot p_10_enkou_face
-2602 screenshot p_11_eomaia_front
-2622 screenshot p_11_eomaia_side
-2642 screenshot p_11_eomaia_back
-2662 screenshot p_11_eomaia_face
-2717 screenshot p_12_fallen_savior_front
-2737 screenshot p_12_fallen_savior_side
-2757 screenshot p_12_fallen_savior_back
-2777 screenshot p_12_fallen_savior_face
-2832 screenshot p_13_ferdinand_front
-2852 screenshot p_13_ferdinand_side
-2872 screenshot p_13_ferdinand_back
-2892 screenshot p_13_ferdinand_face
-2947 screenshot p_14_forbidden_arcana_front
-2967 screenshot p_14_forbidden_arcana_side
-2987 screenshot p_14_forbidden_arcana_back
-3007 screenshot p_14_forbidden_arcana_face
-3062 screenshot p_15_gokuka_front
-3082 screenshot p_15_gokuka_side
-3102 screenshot p_15_gokuka_back
-3122 screenshot p_15_gokuka_face
-3177 screenshot p_16_hakyoku_front
-3197 screenshot p_16_hakyoku_side
-3217 screenshot p_16_hakyoku_back
-3237 screenshot p_16_hakyoku_face
-3292 screenshot p_17_hephaistos_front
-3312 screenshot p_17_hephaistos_side
-3332 screenshot p_17_hephaistos_back
-3352 screenshot p_17_hephaistos_face
-3407 screenshot p_18_huang_linghua_front
-3427 screenshot p_18_huang_linghua_side
-3447 screenshot p_18_huang_linghua_back
-3467 screenshot p_18_huang_linghua_face
-3522 screenshot p_19_innocence_front
-3542 screenshot p_19_innocence_side
-3562 screenshot p_19_innocence_back
-3582 screenshot p_19_innocence_face
-3637 screenshot p_20_kokuhaku_front
-3657 screenshot p_20_kokuhaku_side
-3677 screenshot p_20_kokuhaku_back
-3697 screenshot p_20_kokuhaku_face
-3752 screenshot p_21_kurma_front
-3772 screenshot p_21_kurma_side
-3792 screenshot p_21_kurma_back
-3812 screenshot p_21_kurma_face
-3867 screenshot p_22_lucifara_front
-3887 screenshot p_22_lucifara_side
-3907 screenshot p_22_lucifara_back
-3927 screenshot p_22_lucifara_face
-3982 screenshot p_23_magna_mater_front
-4002 screenshot p_23_magna_mater_side
-4022 screenshot p_23_magna_mater_back
-4042 screenshot p_23_magna_mater_face
-4097 screenshot p_24_mary_sue_front
-4117 screenshot p_24_mary_sue_side
-4137 screenshot p_24_mary_sue_back
-4157 screenshot p_24_mary_sue_face
-4212 screenshot p_25_mels_front
-4232 screenshot p_25_mels_side
-4252 screenshot p_25_mels_back
-4272 screenshot p_25_mels_face
-4327 screenshot p_26_merlinus_front
-4347 screenshot p_26_merlinus_side
-4367 screenshot p_26_merlinus_back
-4387 screenshot p_26_merlinus_face
-4442 screenshot p_27_miyohime_front
-4462 screenshot p_27_miyohime_side
-4482 screenshot p_27_miyohime_back
-4502 screenshot p_27_miyohime_face
-4557 screenshot p_28_nortia_front
-4577 screenshot p_28_nortia_side
-4597 screenshot p_28_nortia_back
-4617 screenshot p_28_nortia_face
-4672 screenshot p_29_nun_front
-4692 screenshot p_29_nun_side
-4712 screenshot p_29_nun_back
-4732 screenshot p_29_nun_face
-4787 screenshot p_30_ouroboros_front
-4807 screenshot p_30_ouroboros_side
-4827 screenshot p_30_ouroboros_back
-4847 screenshot p_30_ouroboros_face
-4902 screenshot p_31_relentless_research_front
-4922 screenshot p_31_relentless_research_side
-4942 screenshot p_31_relentless_research_back
-4962 screenshot p_31_relentless_research_face
-5017 screenshot p_32_riha_front
-5037 screenshot p_32_riha_side
-5039 chat: §6柳谷の遠征隊と朝崎の遠征隊が鉢合わせし、争い始めた！
-5054 chat: §6朝崎の遠征隊と柳谷の遠征隊が鉢合わせし、争い始めた！
-5057 screenshot p_32_riha_back
-5077 screenshot p_32_riha_face
-5132 screenshot p_33_savior_front
-5152 screenshot p_33_savior_side
-5172 screenshot p_33_savior_back
-5192 screenshot p_33_savior_face
-5247 screenshot p_34_shinra_front
-5267 screenshot p_34_shinra_side
-5287 screenshot p_34_shinra_back
-5307 screenshot p_34_shinra_face
-5362 screenshot p_35_sweet_pact_front
-5382 screenshot p_35_sweet_pact_side
-5402 screenshot p_35_sweet_pact_back
-5422 screenshot p_35_sweet_pact_face
-5477 screenshot p_36_taika_front
-5497 screenshot p_36_taika_side
-5517 screenshot p_36_taika_back
-5537 screenshot p_36_taika_face
-5592 screenshot p_37_teia_front
-5612 screenshot p_37_teia_side
-5632 screenshot p_37_teia_back
-5652 screenshot p_37_teia_face
-5707 screenshot p_38_tenki_front
-5727 screenshot p_38_tenki_side
-5747 screenshot p_38_tenki_back
-5767 screenshot p_38_tenki_face
-5822 screenshot p_39_valeria_front
-5842 screenshot p_39_valeria_side
-5862 screenshot p_39_valeria_back
-5882 screenshot p_39_valeria_face
-5937 screenshot p_40_yggdrasil_front
-5957 screenshot p_40_yggdrasil_side
-5977 screenshot p_40_yggdrasil_back
-5997 screenshot p_40_yggdrasil_face
-6017 finished: complete (portraits only)
+426 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+526 screenshot popup_VersionCheckWarningScreen
+526 press gui.proceed
+527 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+628 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+688 press selectWorld.create
+689 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+789 screenshot popup_ConfirmScreen
+789 press gui.yes
+790 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+822 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+822 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+822 chat: [JEG] Commands
+822 chat: ------------------------------
+822 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+822 chat: ------------------------------
+822 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+822 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+822 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+822 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+822 chat: OrorTester has made the advancement [Suit Up]
+823 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+823 chat: OrorTester has made the advancement [Ice and Fire]
+843 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+844 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+944 screenshot popup_
+945 screen none in LOADING
+954 chat: Your game mode has been updated to Creative Mode
+975 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+988 stage at 0 95 32
+1039 chat: Battle dimension backup completed.
+1145 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air]
+1185 wazaOf mels: [mels_17, mels_18, mels_19, mels_20, mels_21, mels_22, mels_23, mels_24]
+1185 waza scenes planned to tick 1441
+1185 god_mels: planned to tick 1451
+1252 screenshot p_mels_front
+1272 screenshot p_mels_side
+1292 screenshot p_mels_back
+1312 screenshot p_mels_face
+1329 screenshot p_mels_walk_0
+1334 screenshot p_mels_walk_1
+1339 screenshot p_mels_walk_2
+1344 screenshot p_mels_walk_3
+1349 screenshot p_mels_walk_4
+1354 screenshot p_mels_walk_5
+1410 waza mels_17 started on Mels
+1430 screenshot w_00_mels_17_w
+1437 screenshot w_00_mels_17_s
+1439 screenshot w_00_mels_17_a
+1511 waza mels_18 started on Lv.5 Mels
+1545 screenshot w_01_mels_18_w
+1548 screenshot w_01_mels_18_s
+1557 screenshot w_01_mels_18_a
+1629 waza mels_19 started on Mels
+1662 screenshot w_02_mels_19_w
+1671 screenshot w_02_mels_19_s
+1676 screenshot w_02_mels_19_a
+1749 waza mels_20 started on Mels
+1777 screenshot w_03_mels_20_w
+1786 screenshot w_03_mels_20_s
+1790 screenshot w_03_mels_20_a
+1862 waza mels_21 started on Mels
+1899 screenshot w_04_mels_21_w
+1908 screenshot w_04_mels_21_s
+1912 screenshot w_04_mels_21_a
+1984 waza mels_22 started on Mels
+2017 screenshot w_05_mels_22_w
+2028 screenshot w_05_mels_22_s
+2034 screenshot w_05_mels_22_a
+2106 waza mels_23 started on Mels
+2166 screenshot w_06_mels_23_w
+2182 screenshot w_06_mels_23_s
+2193 screenshot w_06_mels_23_a
+2266 waza mels_24 started on Mels
+2328 screenshot w_07_mels_24_w
+2343 screenshot w_07_mels_24_s
+2354 screenshot w_07_mels_24_a
+2396 finished: complete (god_mels)
