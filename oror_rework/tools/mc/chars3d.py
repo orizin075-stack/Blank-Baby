@@ -33,7 +33,150 @@ def _regalia(r):
     # jewelled pendant, charms hung round the waist, two long drapes falling from the shoulders behind, a gem at each cuff
     if r.key not in NO_ORNAMENT:
         ornaments(r, h, metal, gem, (getattr(h, 'top_mat', None) or {}).get('color', cord))
+    # (r94, the user: "じゃあ全員作り直していって") each god's own signs, from its text and its sheet
+    fn = SIGNS.get(r.key)
+    if fn:
+        fn(r, h)
     return r
+
+
+def _chain(r, parent, top, n, metal, name, step=0.7, phase=0.0):
+    x, y, z = top
+    b = r.bone(name, parent, top, anim='hair', amp=0.05, speed=0.07, phase=phase)
+    for k in range(n):
+        SC.crbox(b, (x, y + 0.35 + k * step, z), (0.35, 0.55, 0.35), M('metal', metal), radius=0.08, name='link')
+    return b, (x, y + n * step + 0.2, z)
+
+
+def _sun_crown(r, h, gold, rays=16, radius=6.0):
+    c = (0.0, h.head_top + h.hs * 0.45, 3.2)
+    b = r.bone('sun_crown', h.head, c, anim='float', amp=0.15, speed=0.04)
+    SC.torus(b, c, radius, 0.3, M('gem', gold, glow=True), axis='z', k=6, n=40, name='sun_ring')
+    for i in range(rays):
+        a = 2 * math.pi * i / rays
+        ln = 2.2 if i % 2 == 0 else 1.2
+        p0 = (math.sin(a) * (radius + 0.3), c[1] - math.cos(a) * (radius + 0.3), c[2])
+        p1 = (math.sin(a) * (radius + 0.3 + ln), c[1] - math.cos(a) * (radius + 0.3 + ln), c[2])
+        SC.sweep(b, [p0, p1], 0.25, 0.25, M('gem', gold, glow=True), k=4, caps=('flat', 'point'), name='sun_ray', info={'hem': False})
+
+
+def _sign_tenki(r, h):
+    # 光冠: a crown of light like the sun behind his head; a gold mark on the brow
+    _sun_crown(r, h, '#ffd76a')
+    SC.crbox(h.head, (0, h.head_top + 1.8, -h.hs / 2 - 0.9), (1.2, 0.8, 0.2), M('gem', '#ffd76a', glow=True), radius=0.05, name='brow_mark')
+
+
+def _sign_elseria(r, h):
+    # a great cloak over the white robe, silver stars on it; star earrings; stars drifting about her
+    h.cape(M('cloth', '#f2f6ff', accent='#b8c8e8', trim=2, pattern='stars', pattern_glow=True), length=20, width=10)
+    for sx in (-1, 1):
+        b, end = _chain(r, h.head, (sx * (h.hs / 2 + 0.4), h.head_top + h.hs * 0.55, 0.3), 2, '#c8d8f0', 'earring_' + ('r' if sx < 0 else 'l'))
+        TK.crystal(b, end, 0.45, M('gem', '#bfe8ff', glow=True), long=1.0)
+    orbiters(r, h.torso, (0, h.top + 2, 0), M('plane', '#e8f4ff', shape='star', glow=True), count=7, radius=9, speed=0.025,
+             name='stars', shapes=[(1.2, 1.2, 0)])
+
+
+def _sign_huang(r, h):
+    # gold armour on the shoulders worked with dragons and clouds; red cords in her hair; jade at the waist
+    h.shoulder_pads(M('metal', '#d8b040', accent='#2a6a5a', trim=1, pattern='embroidery'), size=3.0)
+    for sx in (-1, 1):
+        b, end = _chain(r, h.head, (sx * 2.2, h.head_top + 3.0, h.hs / 2 + 0.6), 6, '#c02a2a', 'hair_cord_' + ('r' if sx < 0 else 'l'))
+        SC.crbox(b, end, (0.8, 1.2, 0.8), M('gem', '#4ac890', glow=True), radius=0.1, name='jade')
+
+
+def _sign_ferdinand(r, h):
+    # the monocle; small cogs turning about him
+    SC.torus(h.head, (-1.9, h.head_top + h.hs * 0.58, -h.hs / 2 - 0.35), 1.05, 0.14, M('metal', '#d8b050'), axis='z', k=6, n=20, name='monocle')
+    _chain(r, h.head, (-2.9, h.head_top + h.hs * 0.62, -h.hs / 2 - 0.35), 5, '#d8b050', 'monocle_chain')
+    orbiters(r, h.torso, (0, h.top + 1, 0), M('metal', '#b89a60', rivets=True), count=4, radius=8, size=1.4, speed=0.03, name='cogs')
+
+
+def _sign_nortia(r, h):
+    # little bells at the collar
+    zf = -h.T['chest'][2] / 2 - 0.6
+    for x in (-1.6, 0.0, 1.6):
+        SC.crbox(h.torso, (x, h.top + 0.6, zf), (0.9, 0.9, 0.9), M('metal', '#ffd45a'), radius=0.4, name='bell')
+
+
+def _sign_lucifara(r, h):
+    # gold crosses hung from her black wings
+    for bn in ('wing_r', 'wing_l'):
+        wb = r.by_name.get(bn)
+        if wb is None:
+            continue
+        sx = -1 if bn.endswith('r') else 1
+        for k, dx in enumerate((5.0, 9.0, 13.0)):
+            hang_cross(r, wb, (wb.pivot[0] + sx * dx, wb.pivot[1] + 3.0 + k * 0.8, wb.pivot[2] + 0.8), '#d8b054',
+                       'wing_cross_%s%d' % (bn[-1], k), size=1.1, gem='#d0203a', phase=k)
+
+
+def _sign_savior(r, h):
+    # the blue banners hung from his halo, a white cross on each; wings of light
+    for sx in (-1, 1):
+        b = r.bone('banner_' + ('r' if sx < 0 else 'l'), h.head, (sx * 5.2, h.head_top - 0.5, 2.5), anim='cape', amp=0.04, speed=0.06, phase=sx)
+        SC.crbox(b, (sx * 5.2, h.head_top + 3.5, 2.5), (1.4, 7.0, 0.25), M('cloth', '#2a4a9a', accent='#ffffff', trim=1, pattern='cross'),
+                 radius=0.03, name='banner')
+    for sx in (-1, 1):
+        wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#ffffff', tip='#fff4c0', glow=True), span=15, height=14, rest=0.5)
+
+
+def _sign_gokuka(r, h):
+    # chains hung from the horns; a small violet flower in the hand
+    for sx in (-1, 1):
+        _chain(r, h.head, (sx * 4.3, h.head_top + 1.5, 0.5), 6, '#6a5a7a', 'horn_chain_' + ('r' if sx < 0 else 'l'), phase=sx)
+    b, at = P.hand(h, 'l', (0, 0, 0))
+    SC.crbox(b, (at[0], at[1] + 0.6, at[2] - 1.0), (1.2, 1.2, 0.4), M('gem', '#c8a0f0', glow=True), radius=0.4, name='flower')
+
+
+def _sign_merlinus(r, h):
+    # teal lanterns hung from the brim of the hat
+    for k, (x, z) in enumerate(((-5.6, -1.5), (5.6, -1.5), (0.0, 5.6))):
+        b, end = _chain(r, h.head, (x, h.head_top + 0.2, z), 3, '#d8b054', 'lantern%d' % k, phase=k)
+        SC.crbox(b, end, (1.0, 1.4, 1.0), M('gem', '#40f0e0', glow=True), radius=0.1, name='lantern')
+        SC.crbox(b, (end[0], end[1] - 0.8, end[2]), (1.2, 0.3, 1.2), M('metal', '#d8b054'), radius=0.05, name='lantern_cap')
+
+
+def _sign_arcana(r, h):
+    # gold chains of stars hung from her hands; scissors and a spool at her waist
+    for fore, sx in ((h.fore_r, -1), (h.fore_l, 1)):
+        b, end = _chain(r, fore, (fore.pivot[0], h.wrist_y + 0.6, -0.6), 6, '#dabd72', 'star_chain_' + ('r' if sx < 0 else 'l'), phase=sx)
+        SC.crbox(b, end, (1.2, 1.2, 0.3), M('gem', '#ffe08a', glow=True), radius=0.1, name='star')
+    y = h.pelvis_top + 0.6
+    SC.crbox(h.hips, (2.6, y + 1.2, -h.ring_at(y)[1] - 1.0), (0.4, 2.2, 0.3), M('metal', '#e0e4ec'), radius=0.05, name='scissors')
+    SC.torus(h.hips, (-2.6, y + 1.2, -h.ring_at(y)[1] - 1.0), 0.6, 0.25, M('cloth', '#f4e8c4'), axis='z', k=6, n=12, name='spool')
+
+
+def _sign_shinra(r, h):
+    # the silver flower hairpin; the knitted shawl over her shoulders
+    SC.crbox(h.head, (h.hs / 2 + 0.4, h.head_top + 2.2, -1.0), (1.2, 1.2, 0.5), M('metal', '#dfe4ec'), radius=0.4, name='hairpin')
+    h.stole(M('cloth', '#d8cbb8', accent='#a89a88', pattern='stripes'))
+
+
+def _sign_ain(r, h):
+    # clear spheres holding worlds, drifting about him
+    orbiters(r, h.torso, (0, h.top + 1, 0), M('gem', '#b8d8ff', glow=True), count=6, radius=10, size=1.8, speed=0.02, name='worlds')
+
+
+def _sign_cursed_love(r, h):
+    # red cords hung with crosses about her hair and waist
+    for k, (parent, at) in enumerate(((h.head, (-4.6, h.head_top + 3.0, 1.0)), (h.head, (4.6, h.head_top + 3.0, 1.0)),
+                                      (h.hips, (-3.6, h.pelvis_top + 0.5, -2.6)), (h.hips, (3.6, h.pelvis_top + 0.5, -2.6)))):
+        hang_cross(r, parent, at, '#c8a050', 'rosary%d' % k, size=0.9, gem='#c0203a', phase=k)
+
+
+def _sign_miyohime(r, h):
+    # bells at the breast; red tassels from the sleeves
+    zf = -h.T['chest'][2] / 2 - 0.6
+    for x in (-1.2, 0.0, 1.2):
+        SC.crbox(h.torso, (x, h.top + 2.4, zf), (0.8, 0.8, 0.8), M('metal', '#e8c050'), radius=0.35, name='bell')
+    for fore, sx in ((h.fore_r, -1), (h.fore_l, 1)):
+        b, end = _chain(r, fore, (fore.pivot[0] + sx * 1.0, h.wrist_y + 0.4, 1.2), 3, '#c02a3a', 'tassel_' + ('r' if sx < 0 else 'l'))
+        SC.crbox(b, end, (0.8, 1.8, 0.8), M('cloth', '#c02a3a', accent='#e8c050', plain=True), radius=0.1, name='tassel')
+
+
+SIGNS = {'tenki': _sign_tenki, 'elseria': _sign_elseria, 'huang_linghua': _sign_huang, 'ferdinand': _sign_ferdinand, 'nortia': _sign_nortia,
+         'lucifara': _sign_lucifara, 'savior': _sign_savior, 'gokuka': _sign_gokuka, 'merlinus': _sign_merlinus, 'arcana': _sign_arcana,
+         'shinra': _sign_shinra, 'ain_sof_aur': _sign_ain, 'cursed_love': _sign_cursed_love, 'miyohime': _sign_miyohime}
 
 
 NO_ORNAMENT = {'kokuhaku', 'brutality', 'taika', 'yggdrasil_avatar', 'fallen_savior'}
