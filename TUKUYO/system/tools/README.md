@@ -22,6 +22,7 @@
 | `soul_assay.py`、`contamination_assay.py`、`growth_experiment.py` | 魂らしさ・親の言葉による汚染・成長の実験 |
 | `experience_authenticity_experiment.py`、`goal_formation_experiment.py`、`identity_branch_experiment.py`、`restore_cycles.py` | 経験の出どころ・目標・個体の同一性・復元 100 回 |
 | `ecology_long_run.py` | 生態系の長い実行（`--max-ticks`、`--resume`） |
+| `realtime_life.py` | 1 体の個体を実時間で動かし続けて確かめる（9.0 の実時間の関所。区切りごとに同じ `--work` でもう一度呼ぶ。記録は `../../evidence_gen4/REALTIME_24H_2026-12-06.md`） |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |
 | `chatgpt_connect.py` | ChatGPT のログイン（`../docs/README_V1022_6_6_CHATGPT_JA.md`） |

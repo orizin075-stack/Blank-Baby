@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""v1022.9 (its real-time gate): one individual lives in real time, for 24 hours or more, and is checked all the way.
+
+  realtime_life.py --work WORK --runtime-trust-file ANCHOR [--target-seconds 87000] [--beat-seconds 60]
+                   [--segment-seconds 6900] [--witness-key KEY] [--report-only]
+
+Call it again and again with the same WORK: the first call makes the individual (with a canon outside its data,
+TUKUYO_CANON) and starts its real-time record (v1013 realtime-start); every call lives one segment (a new process,
+which the record counts) and stops before --segment-seconds; the call that reaches --target-seconds of the record's
+own clock closes the run and writes WORK/report.json. Nothing is run between two calls, so a gap shows in the record.
+
+Each beat (every --beat-seconds):
+  realtime-tick                      a signed event in the record (temporal identity, whole state, continuity point)
+  g4-solve --llm off                 one problem of the development sets (private_eval_sets: dev, dev_2, dev_3, dev_4;
+                                     never a frozen held-out set), in turn, so each problem comes back every 480 beats
+every 5th beat   organism2-update    the body works or rests (in turn)
+every 10th beat  whole-audit, soul-identity-audit, identity-canon-audit, and the size of the data directory
+every 60th beat  the inventory question (8.6) asked with llm-ask; at beat LESSON_BEAT the individual learns the
+                 inventory course (dialogue-learn), so the questions before it are not answered and those after are
+every 360th beat recovery-checkpoint (taken, not restored: a restore would set the record back)
+
+Gates, written before the 24-hour run (2026-12-06) and checked by the report:
+  G1 the record's clock reached the target, and an outside witness's two receipts (start, end) are at least the target
+     apart (realtime-audit --require-complete; the witness key is kept outside WORK)
+  G2 realtime-audit passes: every event signed and chained, the individual's id the same, whole and identity audits;
+     every anchor exported on the way (start, the end of each segment, end) is in the final record (no rollback, no fork)
+  G3 no gap between two ticks longer than MAX_GAP_SECONDS, restarts included
+  G4 every audit of the run passed (whole, soul identity, canon)
+  G5 no problem answered differently when it came back, and no wrong answer that the first pass did not have
+  G6 the lesson kept: every inventory question after the lesson answered 46, none before it
+  G7 no command failed (no JSON, or a crash)
+Watched, not a gate: the time a beat takes and the size of the data directory, hour by hour.
+The time from an outside clock (GitHub's own time of the pushes of the start and the end anchors) is added to the
+record by hand (evidence_gen4/realtime_24h/).
+
+It runs the real CLI. No parent is asked (cost 0). It shows that the machinery keeps one individual whole and itself
+over a day of real time; it is not a sign of consciousness or of a literal life.
+"""
+from __future__ import annotations
+import argparse,hashlib,json,os,statistics,subprocess,sys,time
+from pathlib import Path
+HERE=Path(__file__).resolve().parents[1];sys.path.insert(0,str(HERE/'tools'))
+from private_eval_sets import DEV,HELD_OUT,DEV_3,HELD_OUT_2   # dev, dev_2, dev_3, dev_4 (private_eval.py SETS)
+
+MAX_GAP_SECONDS=600
+LESSON_BEAT=60
+INVENTORY_Q='1箱に13個入りが4箱あります。6個寄付しました。残りは何個？'
+INVENTORY_A='46'
+GATES=('G1_duration_witnessed','G2_record_audit','G3_no_long_gap','G4_every_audit','G5_answers_steady','G6_lesson_kept',
+       'G7_no_command_failed')
+
+def pool():
+    out=[]
+    for name,s in (('dev',DEV),('dev_2',HELD_OUT),('dev_3',DEV_3),('dev_4',HELD_OUT_2)):
+        for lang in ('en','ja'):
+            for i,(text,gold) in enumerate(s[lang]):out.append({'id':f'{name}/{lang}/{i}','text':text,'gold':gold})
+    return out
+
+def gold_value(expr):
+    from private_eval import value
+    return None if expr is None else str(value(expr))
+
+def grade(got,gold):
+    from private_eval import grade as g
+    return g(got,gold)
+
+class Life:
+    def __init__(s,work,trust,beat):
+        s.work=Path(work).resolve();s.d=s.work/'individual';s.canon=s.work/'canon';s.trust=str(trust) if trust else None;s.beat=beat
+        s.state_p=s.work/'life.json';s.beats_p=s.work/'beats.jsonl';s.answers_p=s.work/'answers.json'
+    def C(s,*a,timeout=900):
+        env={k:v for k,v in os.environ.items() if not k.startswith(('TUKUYO_ANTHROPIC','TUKUYO_OPENAI','TUKUYO_GEMINI','TUKUYO_LLM','TUKUYO_CANON','TUKUYO_G4_WITNESS'))}
+        env['TUKUYO_CANON']=str(s.canon);env['PYTHONDONTWRITEBYTECODE']='1'
+        t=time.monotonic()
+        try:
+            tr=['--runtime-trust-file',s.trust] if s.trust else []
+            p=subprocess.run([sys.executable,'-B',str(HERE/'run_tukuyo.py'),*tr,'--data',str(s.d),*map(str,a)],
+                             cwd=HERE,env=env,capture_output=True,text=True,timeout=timeout)
+            try:r=json.loads(p.stdout)
+            except ValueError:r={'ok':False,'_failed':'NO_JSON:'+p.stderr[-300:]}
+            if not isinstance(r,dict):r={'ok':False,'_failed':'NOT_AN_OBJECT'}
+        except subprocess.TimeoutExpired:r={'ok':False,'_failed':'TIMEOUT'}
+        r['_ms']=round((time.monotonic()-t)*1000,1);return r
+    def read(s):return json.loads(s.state_p.read_text(encoding='utf-8'))
+    def write(s,st):
+        tmp=s.state_p.with_suffix('.tmp');tmp.write_text(json.dumps(st,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');os.replace(tmp,s.state_p)
+    def log(s,row):
+        with s.beats_p.open('a',encoding='utf-8') as f:
+            f.write(json.dumps(row,ensure_ascii=False,sort_keys=True)+'\n');f.flush();os.fsync(f.fileno())
+    def beats(s):
+        if not s.beats_p.is_file():return []
+        return [json.loads(x) for x in s.beats_p.read_text(encoding='utf-8').splitlines() if x.strip()]
+
+def du(p):
+    n=0
+    for root,_,files in os.walk(p):
+        for f in files:
+            try:n+=os.path.getsize(os.path.join(root,f))
+            except OSError:pass
+    return n
+
+def witness(L,key,tag):
+    """a receipt from the witness (tools/realtime_witness.py) for the record's head now; the key stays outside WORK"""
+    req=L.work/'witness'/f'{tag}.request.json';rec=L.work/'witness'/f'{tag}.receipt.json';req.parent.mkdir(parents=True,exist_ok=True)
+    r=L.C('realtime-witness-request','--out',req)
+    if not r.get('ok'):return {'ok':False,'error':r.get('_failed') or r.get('error') or r.get('errors')}
+    p=subprocess.run([sys.executable,'-B',str(HERE/'tools'/'realtime_witness.py'),'sign',str(req),'--private-key',str(key),'--out',str(rec)],
+                     capture_output=True,text=True)
+    try:w=json.loads(p.stdout)
+    except ValueError:return {'ok':False,'error':'WITNESS:'+p.stderr[-200:]}
+    return {'ok':bool(w.get('ok')),'receipt':str(rec),'witnessed_utc_ns':w.get('witnessed_utc_ns'),'request_sha256':r.get('request_sha256')}
+
+def anchor(L,name):
+    """realtime-anchor-export: the record's head now, to be kept outside (pushed); a later rollback or fork shows against it"""
+    out=L.work/'anchors'/f'{name}.json';out.parent.mkdir(parents=True,exist_ok=True)
+    r=L.C('realtime-anchor-export','--out',out)
+    return {'name':name,'ok':bool(r.get('ok')),'file':str(out),'seq':r.get('seq'),'anchor_sha256':r.get('anchor_sha256'),
+            'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':None if r.get('ok') else str(r.get('_failed') or r.get('error') or r.get('errors'))[:200]}
+
+def setup(L,a):
+    L.work.mkdir(parents=True,exist_ok=True)
+    if L.d.exists():raise SystemExit('the individual is there but life.json is not: '+str(L.d))
+    P=pool();fp=hashlib.sha256(json.dumps(P,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    steps={}
+    for name,args in (('init',('init','--individual-id','REALTIME-LIFE')),('organism2',('organism2-init',)),
+                      ('realtime',('realtime-start','--target-seconds',a.target_seconds,'--note','realtime_life start'))):
+        r=L.C(*args);steps[name]=r.get('ok')
+        if not r.get('ok'):raise SystemExit(f'setup {name} failed: {json.dumps(r,ensure_ascii=False)[:400]}')
+    st={'schema':'tukuyo.realtime_life/1','started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_ns':time.time_ns(),
+        'target_seconds':a.target_seconds,'beat_seconds':a.beat_seconds,'pool_sha256':fp,'pool_size':len(P),
+        'gates':{'max_gap_seconds':MAX_GAP_SECONDS,'lesson_beat':a.lesson_beat,'inventory_every':a.inventory_every,
+                 'checkpoint_every':a.checkpoint_every,'inventory_answer':INVENTORY_A,'names':list(GATES)},
+        'run_id':None,'segments':[],'finished':False,'witness':{}}
+    rs=L.C('realtime-status');st['run_id']=rs.get('run_id')
+    if a.witness_key:st['witness']['start']=witness(L,a.witness_key,'start')
+    st['anchors']=[anchor(L,'start')]
+    L.write(st);return st
+
+def one_beat(L,k,P,answers,st):
+    row={'beat':k,'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'ns':time.time_ns(),'pid':os.getpid(),'ms':{},'fail':[]}
+    def call(tag,*a):
+        r=L.C(*a);row['ms'][tag]=r['_ms']
+        if r.get('_failed'):row['fail'].append(f"{tag}:{r['_failed'][:120]}")
+        return r
+    t=call('tick','realtime-tick','--note',f'beat {k}');row['seq']=t.get('seq');row['elapsed']=t.get('elapsed_local_seconds')
+    if not t.get('ok'):row['fail'].append('tick:'+str(t.get('error') or t.get('errors'))[:160])
+    q=P[k%len(P)];r=call('solve','g4-solve','--llm','off','--',q['text']);got=r.get('answer')
+    got=None if got is None else str(got)
+    row['problem']=q['id'];row['answer']=got;row['grade']=grade(got,q['gold'])
+    first=answers.get(q['id'])
+    if first is None:answers[q['id']]={'answer':got,'grade':row['grade'],'beat':k}
+    else:row['same_as_first']=(first['answer']==got)
+    if k%5==0:
+        ev='COGNITIVE_WORK' if (k//5)%2==0 else 'REST'
+        b=call('body','organism2-update',ev,'--amount','0.1');row['body']=bool(b.get('ok'))
+    if k%10==0:
+        row['audits']={}
+        for tag,cmd in (('whole','whole-audit'),('soul_identity','soul-identity-audit'),('canon','identity-canon-audit')):
+            x=call(tag,cmd);row['audits'][tag]=bool(x.get('ok'))
+        row['data_bytes']=du(L.d);row['canon_bytes']=du(L.canon)
+    G=st['gates']
+    if k==G['lesson_beat']:
+        x=call('lesson','dialogue-learn',HERE/'examples'/'inventory_course_ja.json');row['lesson']=bool(x.get('ok'))
+    if k%G['inventory_every']==0 or k==G['lesson_beat']:
+        x=call('inventory','llm-ask',INVENTORY_Q);a=x.get('answer');row['inventory']=None if a is None else str(a)[:80]
+    if k%G['checkpoint_every']==0 and k>0:
+        x=call('checkpoint','recovery-checkpoint','--note',f'realtime_life beat {k}');row['checkpoint']=bool(x.get('path'))
+    return row
+
+def live(L,a):
+    st=L.read() if L.state_p.is_file() else setup(L,a)
+    if st.get('finished'):print(json.dumps({'finished':True,'report':str(L.work/'report.json')}));return st
+    P=pool();answers=json.loads(L.answers_p.read_text(encoding='utf-8')) if L.answers_p.is_file() else {}
+    rows=L.beats();k=len(rows);t_start=time.monotonic();seg={'pid':os.getpid(),'start_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'first_beat':k}
+    started_ns=int(st['started_ns']);done=False
+    while True:
+        b0=time.monotonic()
+        row=one_beat(L,k,P,answers,st)
+        L.log(row);L.answers_p.write_text(json.dumps(answers,ensure_ascii=False)+'\n',encoding='utf-8');k+=1
+        # the run ends with the first tick at or after the target, on the record's clock and since the start witness
+        el=row.get('elapsed') or 0.0;tick_ns=started_ns+int(el*1e9)
+        ws=(st.get('witness') or {}).get('start',{}).get('witnessed_utc_ns')
+        if el>=st['target_seconds'] and (ws is None or (tick_ns-int(ws))/1e9>=st['target_seconds']):done=True;break
+        nxt=b0+st['beat_seconds']
+        if nxt+st['beat_seconds']-t_start>a.segment_seconds:break           # the next beat would end after the segment
+        time.sleep(max(0.0,nxt-time.monotonic()))
+    seg['end_utc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime());seg['last_beat']=k-1;st['segments'].append(seg)
+    if done:
+        if a.witness_key:st['witness']['end']=witness(L,a.witness_key,'end')
+        st.setdefault('anchors',[]).append(anchor(L,'end'))
+        st['finished']=True;st['finished_utc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+    else:st.setdefault('anchors',[]).append(anchor(L,f'segment_{len(st["segments"]):02d}'))
+    L.write(st)
+    if done:report(L,a)
+    print(json.dumps({'segment':seg,'beats':k,'finished':done},ensure_ascii=False))
+    return st
+
+def report(L,a):
+    st=L.read();rows=L.beats();P={p['id']:p for p in pool()}
+    tr=st.get('witness_trust_file') or a.witness_trust_file
+    args=['realtime-audit']
+    w=st.get('witness',{})
+    if w.get('start',{}).get('receipt') and w.get('end',{}).get('receipt') and tr:
+        args+=['--start-witness',w['start']['receipt'],'--end-witness',w['end']['receipt'],'--witness-trust-file',tr,'--require-complete']
+    ra=L.C(*args)
+    anchors_checked=[]
+    for an in st.get('anchors',[]):
+        if an.get('ok'):
+            x=L.C('realtime-audit','--anchor-file',an['file']);anchors_checked.append(bool(x.get('ok')))
+        else:anchors_checked.append(False)
+    ns=[r['ns'] for r in rows];gaps=[(b-a_)/1e9 for a_,b in zip(ns,ns[1:])]
+    audits=[(r['beat'],k,v) for r in rows for k,v in (r.get('audits') or {}).items()]
+    bad_audits=[(b,k) for b,k,v in audits if not v]
+    changed=[r['problem'] for r in rows if r.get('same_as_first') is False]
+    firsts={};new_wrong=[]
+    for r in rows:
+        if r['problem'] not in firsts:firsts[r['problem']]=r['grade']
+        elif r['grade']=='wrong' and firsts[r['problem']]!='wrong':new_wrong.append(r['problem'])
+    lesson_beat=next((r['beat'] for r in rows if r.get('lesson')),None)
+    inv=[(r['beat'],r.get('inventory')) for r in rows if 'inventory' in r]
+    inv_before=[x for b,x in inv if lesson_beat is None or b<lesson_beat];inv_after=[x for b,x in inv if lesson_beat is not None and b>=lesson_beat]
+    fails=[(r['beat'],f) for r in rows for f in r.get('fail',[])]
+    hours={}
+    for r in rows:
+        h=int((r['ns']-int(st['started_ns']))/3.6e12);H=hours.setdefault(h,{'beats':0,'solve_ms':[],'tick_ms':[],'data_bytes':None,'grades':{}})
+        H['beats']+=1;H['solve_ms'].append(r['ms'].get('solve',0));H['tick_ms'].append(r['ms'].get('tick',0))
+        if r.get('data_bytes') is not None:H['data_bytes']=r['data_bytes']
+        H['grades'][r['grade']]=H['grades'].get(r['grade'],0)+1
+    by_hour=[{'hour':h,'beats':v['beats'],'solve_ms_median':round(statistics.median(v['solve_ms']),1),'tick_ms_median':round(statistics.median(v['tick_ms']),1),
+              'data_bytes_at_end':v['data_bytes'],'grades':v['grades']} for h,v in sorted(hours.items())]
+    first_pass=[r for r in rows if r['beat']<len(P)]
+    def tot(rs):
+        c={};[c.__setitem__(r['grade'],c.get(r['grade'],0)+1) for r in rs];return c
+    gate={'G1_duration_witnessed':bool(ra.get('externally_anchored_complete')) and bool(ra.get('local_clock_complete')),
+          'G2_record_audit':bool(ra.get('ok')) and bool(anchors_checked) and all(anchors_checked),
+          'G3_no_long_gap':bool(gaps) and max(gaps)<=MAX_GAP_SECONDS,
+          'G4_every_audit':bool(audits) and not bad_audits,
+          'G5_answers_steady':not changed and not new_wrong,
+          'G6_lesson_kept':lesson_beat is not None and bool(inv_after) and all(x==INVENTORY_A for x in inv_after) and all(x is None or x!=INVENTORY_A for x in inv_before),
+          'G7_no_command_failed':not fails}
+    first_h,last_h=(by_hour[0],by_hour[-1]) if by_hour else ({},{})
+    rep={'schema':'tukuyo.realtime_life_report/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_utc':st['started_utc'],
+         'finished_utc':st.get('finished_utc'),'target_seconds':st['target_seconds'],'beat_seconds':st['beat_seconds'],'pool_sha256':st['pool_sha256'],
+         'run_id':st.get('run_id'),'segments':st['segments'],'anchors':st.get('anchors',[]),
+         'realtime_audit':{k:ra.get(k) for k in ('ok','errors','events','head_sha256','local_elapsed_seconds','local_clock_complete','distinct_process_instances',
+                                                  'external_witness_elapsed_seconds','externally_anchored_complete')},
+         'beats':len(rows),'gaps':{'longest_seconds':round(max(gaps),1) if gaps else None,'median_seconds':round(statistics.median(gaps),1) if gaps else None,
+                                   'over_2_beats':[round(g,1) for g in gaps if g>2*st['beat_seconds']]},
+         'anchors_in_final_record':anchors_checked,'audits':{'run':len(audits),'failed':bad_audits[:20]},
+         'answers':{'first_pass':tot(first_pass),'all':tot(rows),'changed_when_it_came_back':changed[:20],'new_wrong':new_wrong[:20],
+                    'came_back':sum(1 for r in rows if 'same_as_first' in r)},
+         'lesson':{'beat':lesson_beat,'before':inv_before,'after_count':len(inv_after),'after_all_46':all(x==INVENTORY_A for x in inv_after) if inv_after else None},
+         'checkpoints':[r['beat'] for r in rows if r.get('checkpoint')],'failed_commands':fails[:20],
+         'by_hour':by_hour,
+         'watched':{'solve_ms_median_first_hour':first_h.get('solve_ms_median'),'solve_ms_median_last_hour':last_h.get('solve_ms_median'),
+                    'tick_ms_median_first_hour':first_h.get('tick_ms_median'),'tick_ms_median_last_hour':last_h.get('tick_ms_median'),
+                    'data_bytes_last':next((r['data_bytes'] for r in reversed(rows) if r.get('data_bytes') is not None),None),
+                    'canon_bytes_last':next((r['canon_bytes'] for r in reversed(rows) if r.get('canon_bytes') is not None),None)},
+         'gate':gate,'ok':all(gate.values()),
+         'claim_boundary':{'cost':0,'parents_asked':False,'problems':'development sets only','witness_clock':'the witness signs with its own key; its clock is this machine\'s clock',
+                           'literal_life_established':False,'consciousness_established':False}}
+    out=Path(a.out) if a.out else L.work/'report.json';out.write_text(json.dumps(rep,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+    print(json.dumps({'gate':gate,'ok':rep['ok'],'beats':len(rows),'longest_gap':rep['gaps']['longest_seconds']},ensure_ascii=False))
+    return rep
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--work',required=True);ap.add_argument('--runtime-trust-file')
+    ap.add_argument('--target-seconds',type=int,default=87000);ap.add_argument('--beat-seconds',type=float,default=60.0)
+    ap.add_argument('--segment-seconds',type=float,default=6900.0)
+    ap.add_argument('--lesson-beat',type=int,default=LESSON_BEAT);ap.add_argument('--inventory-every',type=int,default=60)
+    ap.add_argument('--checkpoint-every',type=int,default=360)
+    ap.add_argument('--witness-key',help='the witness private key (tools/realtime_witness.py keygen); keep it outside WORK')
+    ap.add_argument('--witness-trust-file',help='the witness public key, for the report')
+    ap.add_argument('--report-only',action='store_true');ap.add_argument('--out')
+    a=ap.parse_args();L=Life(a.work,a.runtime_trust_file,a.beat_seconds)
+    if a.witness_key and Path(a.witness_key).resolve().is_relative_to(L.work):raise SystemExit('keep the witness key outside WORK')
+    if a.report_only:report(L,a);return
+    if L.state_p.is_file() and a.witness_trust_file:
+        st=L.read();st['witness_trust_file']=str(Path(a.witness_trust_file).resolve());L.write(st)
+    live(L,a)
+    if a.witness_trust_file and L.state_p.is_file():
+        st=L.read()
+        if not st.get('witness_trust_file'):st['witness_trust_file']=str(Path(a.witness_trust_file).resolve());L.write(st)
+
+if __name__=='__main__':main()
