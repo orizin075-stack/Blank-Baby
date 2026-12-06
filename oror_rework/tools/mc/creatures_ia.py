@@ -774,48 +774,37 @@ def hephaistos():
 
 @recipe
 def mels():
-    # 至高武王 メルス: (r94, sheet 06 and the text: "透明な粘体...内部には小さな核...丸みを帯びた複雑な結晶構造") a clear
-    # lavender crystal sphere with the gold-crossed core floating in it, bound in gold bands, standing on eight jointed
-    # crystal limbs with gold joints, each ending in a weapon of crystal: spears, blades, a shield and an axe.
+    # 至高武王 メルス: (r94, the user: "その子不定形のスライムやで"; the text: "直径五十センチメートルほどの小さな球体を基本形態と
+    # するスライム...眼も口も持たず...無色透明な身体の奥には...核...澄んだ水晶のような輝き...表面には細かな波紋...粘体は必要に
+    # 応じて形を変え、細長い触腕や刃、拳") a clear slime, a soft round drop a little flattened where it sits, no eyes and no
+    # mouth, ripples on its skin, the small rounded crystal core floating inside; two pseudopods half drawn out of it, one
+    # thinning to a blade, one balling into a fist.
     r = rig('mels')
     r.translucent = True
-    glass = M('gem', '#b8b0ff', alpha=150)
-    glass2 = M('gem', '#a8b0f0', alpha=200)
-    gold = M('metal', '#d8b868')
-    blade = M('gem', '#e6eaff', glow=True)
+    gel = M('gem', '#cfeeff', alpha=80)
+    gel2 = M('gem', '#bfe6ff', alpha=120)
+    ripple = M('gem', '#f4fbff', alpha=170, glow=True)
     root = r.bone('root', None, (0, 24, 0), anim='root')
-    body = r.bone('body', root, (0, 8, 0), anim='breath')
-    C = (0.0, 8.0, 0.0)
-    core = r.bone('core', body, C, anim='pulse', amp=0.06, speed=0.07)
-    vsphere(core, C, 2.0, M('gem', '#fff0b0', glow=True), step=1.0)
-    cbox(core, C, (1.0, 5.0, 1.0), M('metal', '#f0d070', glow=True))
-    cbox(core, (0, 7.4, 0), (4.0, 1.0, 1.0), M('metal', '#f0d070', glow=True))
-    vsphere(body, C, 6.5, glass, step=1.3)
-    for ax in ('y', 'z'):
-        hoop(body, C, 6.7, 0.5, gold, axis=ax, n=28, depth=0.6)
-    for k in range(8):
-        a = (k + 0.5) * math.pi / 4
-        dx, dz = math.cos(a), math.sin(a)
-        p0 = (dx * 5.5, 9.0, dz * 5.5)
-        p1 = (dx * 11.5, 4.0 - (k % 2) * 2.0, dz * 11.5)
-        up = k in (1, 6)
-        p2 = (dx * 15.5, 2.0 if up else 22.0, dz * 15.5)
-        lb = r.bone(f'limb{k}', body, p0, anim='sway', ax=0, amp=0.04, speed=0.06, phase=k)
-        chain_boxes(lb, [p0, p1], 2.4, 1.8, glass2)
-        cbox(lb, p1, (2.6, 2.6, 2.6), gold, rot=(0.6, a, 0.6))
-        chain_boxes(lb, [p1, p2], 1.8, 1.2, glass2)
-        cbox(lb, p2, (1.8, 1.0, 1.8), gold)
-        if k == 1:                                                                                 # a raised spear
-            seg(lb, p2, (p2[0] + dx * 1.5, p2[1] - 10.0, p2[2] + dz * 1.5), 1.4, 1.4, blade)
-            seg(lb, (p2[0] + dx * 1.5, p2[1] - 10.0, p2[2] + dz * 1.5), (p2[0] + dx * 2.0, p2[1] - 13.0, p2[2] + dz * 2.0), 0.6, 0.6, blade)
-        elif k == 6:                                                                               # a raised shield
-            cbox(lb, (p2[0], p2[1] - 3.0, p2[2]), (0.6, 6.0, 4.5), blade, rot=(0, -a, 0))
-        elif k in (2, 5):                                                                          # an axe-blade foot
-            seg(lb, (p2[0], p2[1] - 3.0, p2[2]), (p2[0], p2[1] + 1.0, p2[2]), 1.0, 1.0, blade)
-            cbox(lb, (p2[0] + dx * 1.2, p2[1] - 2.0, p2[2] + dz * 1.2), (0.4, 3.0, 2.4), blade, rot=(0, -a, 0))
-        else:                                                                                      # a spear-point foot
-            seg(lb, (p2[0], p2[1] - 3.5, p2[2]), (p2[0], p2[1] + 1.4, p2[2]), 1.2, 1.2, blade)
-    r.height = 11.0                  # (r94) the 0.5-block hitbox is the sphere; the limbs stand out round it
+    body = r.bone('body', root, (0, 18, 0), anim='liquid', amp=0.05)
+    C = (0.0, 18.5, 0.0)
+    # the drop: a soft clear cube of gel with rounded edges, as the world's slimes are drawn, a little wider than tall where
+    # it sits; a ripple round it and the light on its skin
+    rbox(body, (-6.6, 11.6, -6.6), (6.6, 24.0, 6.6), gel, bevel=1.4)
+    hoop(body, (0, 18.5, 0), 6.75, 0.15, ripple, axis='y', n=4, depth=0.15)
+    cbox(body, (-3.2, 13.6, -6.7), (2.6, 1.0, 0.2), M('gem', '#ffffff', alpha=220, glow=True))
+    cbox(body, (-4.4, 14.8, -6.7), (1.0, 1.4, 0.2), M('gem', '#ffffff', alpha=220, glow=True))
+    # the core: small, rounded, faceted, floating in it
+    core = r.bone('core', body, C, anim='pulse', amp=0.06, speed=0.06)
+    cbox(core, C, (3.8, 3.8, 3.8), M('gem', '#4ab8ff', glow=True), rot=(0.6, 0.785, 0.0))
+    cbox(core, C, (2.2, 2.2, 2.2), M('gem', '#ffffff', alpha=230, glow=True), rot=(0.0, 0.4, 0.6))
+    # two pseudopods drawn out of the gel: one thinning to a blade, one balling into a fist
+    pb = r.bone('pseudopod_r', body, (-6.0, 19.0, -1.0), anim='sway', ax=2, amp=0.06, speed=0.07)
+    SC.tube(pb, [(-5.6, 19.4, -1.0), (-8.2, 17.6, -2.6), (-9.6, 15.2, -3.8)], 1.5, 0.5, mat=gel2, k=10, name='pod')
+    seg(pb, (-9.6, 15.2, -3.8), (-10.4, 12.6, -5.0), 0.3, 1.3, M('gem', '#eef8ff', alpha=210, glow=True))
+    fb = r.bone('pseudopod_l', body, (6.0, 19.5, -1.0), anim='sway', ax=2, amp=0.06, speed=0.07, phase=1.0)
+    SC.tube(fb, [(5.6, 19.8, -1.0), (7.9, 18.4, -2.3), (8.9, 17.2, -3.2)], 1.5, 1.0, mat=gel2, k=10, name='pod')
+    SC.lathe(fb, (9.3, -3.6), [(15.2, 0.3), (15.8, 1.3), (16.9, 1.6), (18.0, 1.2), (18.4, 0.3)], gel2, k=12, name='fist')
+    r.height = 11.0                  # the half-block hitbox holds the drop
     return r
 
 
