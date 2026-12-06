@@ -320,18 +320,18 @@ class Humanoid(FG.Humanoid):
         return self
 
     def kimono_sleeves(self, mat, drop=6.0, width=None):
-        """(r94, after Kokuhaku: "modest sleeves") the sleeve close over the arm, a little wider at the wrist, ending in
-        Kokuhaku's trimmed cuff: no hanging box"""
         aw, ad = self.T['arm']
-        if getattr(self, 'arms_mat', None) and self.arms_mat.get('type') == 'cloth' and self.sleeve_l >= 0.8 * (self.wrist_y - self.top):
-            return self.cuffs(mat)                   # the arms already clothed to the wrist, as Kokuhaku's: her cuff alone
-        for arm, fore in ((self.arm_r, self.fore_r), (self.arm_l, self.fore_l)):
+        for arm, fore, sgn in ((self.arm_r, self.fore_r, -1), (self.arm_l, self.fore_l, 1)):
             x = arm.pivot[0]
-            box(arm, x - aw / 2 - 0.25, self.top - 0.2, -ad / 2 - 0.25, aw + 0.5, self.elbow_y - self.top + 0.4, ad + 0.5, dict(mat, trim=0),
+            # (r94) slimmer from the front, the sleeve's fall hanging behind the forearm (the pack's robed mobs): no
+            # more box as wide as the chest
+            box(arm, x - aw / 2 - 0.3, self.top - 0.2, -ad / 2 - 0.3, aw + 0.6, self.elbow_y - self.top + 0.4, ad + 0.6, dict(mat, trim=0),
                 name='sleeve_up', faces={'bottom': None})
-            box(fore, x - aw / 2 - 0.35, self.elbow_y - 0.3, -ad / 2 - 0.35, aw + 0.7, self.wrist_y - self.elbow_y - 1.2, ad + 0.7,
-                dict(mat, trim=0), name='sleeve', faces={'top': None})
-        return self.cuffs(mat)
+            depth = ad + 0.9 + drop * 0.3
+            L = self.wrist_y - self.elbow_y + 0.4 + drop * 0.3
+            box(fore, x - aw / 2 - 0.4, self.elbow_y - 0.4, ad / 2 + 0.45 - depth, aw + 0.8, L, depth, mat, name='sleeve',
+                info={'hem': True}, faces={'top': None})
+        return self
 
     def regalia(self, metal, gem, cord, brooch=True, cords=True):
         """(r94, the user: Kokuhaku's "装飾の作りこみ" for every god) her waist clasp of metal set with a lit gem, two cords
@@ -354,42 +354,6 @@ class Humanoid(FG.Humanoid):
             zb = -cd / 2 - self.T['bust'] - 0.45
             SC.crbox(self.torso, (0.0, self.top + 1.4, zb), (1.6, 1.6, 0.4), M('metal', metal, stiff=True), radius=0.1, name='brooch')
             SC.crbox(self.torso, (0.0, self.top + 1.4, zb - 0.25), (0.8, 0.8, 0.3), M('gem', gem, glow=True), radius=0.05, name='brooch_gem')
-        return self
-
-    def mantle(self, plate, metal, gem):
-        """(r94, the user: "服をボス級に豪華に") layered shoulder plates as the pack's bosses wear them: three plates over each
-        shoulder, each lower one wider and turned further out, edged in metal, a gem at the top one; on the arm, so they move."""
-        import sculpt as SC
-        aw, ad = self.T['arm']
-        for arm, sgn in ((self.arm_r, -1), (self.arm_l, 1)):
-            x = arm.pivot[0]
-            for i in range(3):
-                w, d = aw + 1.6 + 0.5 * i, ad + 1.8 + 0.3 * i
-                y = self.top - 0.9 + 1.25 * i
-                b = self.rig.bone('mantle_%s%d' % ('r' if sgn < 0 else 'l', i), arm, (x, y, 0), rot=(0, 0, sgn * (0.12 + 0.12 * i)))
-                SC.crbox(b, (x + sgn * 0.3 * i, y + 0.7, 0), (w, 1.4, d), M('metal', plate, accent=metal, trim=1, stiff=True),
-                         radius=0.15, name='mantle_plate')
-                SC.crbox(b, (x + sgn * 0.3 * i, y + 1.35, 0), (w + 0.3, 0.35, d + 0.3), M('metal', metal, stiff=True), radius=0.1,
-                         name='mantle_edge')
-            SC.crbox(arm, (x, self.top - 0.2, -ad / 2 - 1.05), (0.9, 0.9, 0.35), M('gem', gem, glow=True), radius=0.05, name='mantle_gem')
-        return self
-
-    def aureole(self, metal, light, radius=7.5):
-        """(r94, the user: "神々しさや異質さ") a ring of light standing behind the head and shoulders, thin rays round it,
-        slowly turning; the gods without wings, a halo or a wheel of their own."""
-        import sculpt as SC
-        cd = self.T['chest'][2]
-        c = (0.0, self.top - 4.5, cd / 2 + 3.2)
-        b = self.rig.bone('aureole', self.torso, c, anim='float', amp=0.2, speed=0.04)
-        SC.torus(b, c, radius, 0.32, M('gem', light, glow=True), axis='z', k=6, n=36, name='aureole_ring')
-        SC.torus(b, c, radius - 1.3, 0.16, M('metal', metal), axis='z', k=6, n=30, name='aureole_inner')
-        for i in range(12):
-            a = 2 * math.pi * i / 12
-            ln = 1.6 if i % 3 == 0 else 0.9
-            p0 = (c[0] + math.sin(a) * (radius + 0.4), c[1] - math.cos(a) * (radius + 0.4), c[2])
-            p1 = (c[0] + math.sin(a) * (radius + 0.4 + ln), c[1] - math.cos(a) * (radius + 0.4 + ln), c[2])
-            SC.sweep(b, [p0, p1], 0.22, 0.22, M('gem', light, glow=True), k=4, caps=('flat', 'point'), name='aureole_ray',
-                     info={'hem': False})
         return self
 
     def puff_sleeves(self, mat):

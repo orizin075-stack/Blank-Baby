@@ -336,17 +336,21 @@ def prepare(r):
         L = size[1] * 1.6
         if back_end is not None:
             L = max(L, back_end - (hi[1] - 1.0) + 1.0)
-        n = 5
-        W = size[0] + 1.2
-        w = W / n + 0.35
+        # (r94, the sheets: the hair a full mass falling past the shoulders on both sides and down the back) seven strands,
+        # the outer ones from the sides of the head behind the ears, fanned past the shoulders
+        n = 7
+        W = size[0] + 4.0
+        w = W / n + 0.45
         for k in range(n):
-            c = (k + 0.5) / n - 0.5                           # -0.4 .. 0.4 across the back
+            c = (k + 0.5) / n - 0.5                           # -0.43 .. 0.43 across
             x = c * W
-            ln = L * (1.0 - 0.18 * abs(c) * 2.5 + (0.06 if k % 2 else 0.0))
-            th = 1.6 - 0.25 * abs(c) * 2.5
-            y0 = hi[1] - 3.0
-            bb.cube(head, (x - w / 2, y0, hi[2] + 0.35 + 0.15 * (k % 2)), (w, ln, th), P(back_hair_fn(hair, ln)),
-                    rot=(0.06, 0, c * 0.22), pivot=(x, y0, hi[2] + 0.4), name='hair_sheet', info={'ao': False})
+            side = abs(c) > 0.3
+            ln = L * (0.92 - 0.1 * abs(c) + (0.06 if k % 2 else 0.0))
+            th = 1.7 if not side else 1.5
+            y0 = hi[1] - (3.0 if not side else 5.5)
+            z0 = hi[2] + 0.35 + 0.15 * (k % 2) if not side else (lo[2] + hi[2]) / 2 + 0.6
+            bb.cube(head, (x - w / 2, y0, z0), (w, ln, th), P(back_hair_fn(hair, ln)),
+                    rot=(0.08 if not side else 0.04, 0, c * 0.3), pivot=(x, y0, z0), name='hair_sheet', info={'ao': False})
     if side_locks:
         for sx in (-1, 1):
             x0 = lo[0] - 1.6 if sx < 0 else hi[0] + 0.1

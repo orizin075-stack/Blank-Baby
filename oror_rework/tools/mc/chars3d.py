@@ -28,12 +28,7 @@ def _regalia(r):
     metal = h.accent if lum(h.accent) > 0.35 else '#d8b054'
     cord = (getattr(h, 'bottom_mat', None) or {}).get('color', '#2a2440')
     h.regalia(metal, gem, cord)
-    names = ' '.join(b.name for b in r.bones)
-    if not any(k in names for k in ('pauldron', 'shoulder', 'mantle', 'wing')):
-        top = (getattr(h, 'top_mat', None) or {}).get('color', '#e8e8f0')
-        h.mantle(top, metal, gem)
-    if not any(k in names for k in ('halo', 'wheel', 'wing', 'aureole')):
-        h.aureole(metal, gem)
+    # (r94, the user: "キャラの原文確認して だいぶ異なってきてます") no shoulder plates or ring of light the sheets do not draw
     return r
 
 
@@ -158,13 +153,34 @@ def riha():
     # a gold spiked crown set with violet gems, glowing lavender cards about her and a book in her hand
     r = Rig('riha')
     h = Humanoid(r, 'woman', skin='#fbe7df', accent='#e8c35a')
-    gold, violet = '#e2bb55', '#3b2c63'
-    h.body(top_mat=M('cloth', '#fbf8f0', accent=gold, pattern='kimono'), bottom_mat=M('cloth', violet),
-           legs_mat=M('cloth', '#fbf6ee'), boots_mat=M('cloth', '#f6f1e4', accent=gold, trim=2), arms_mat=M('cloth', '#fbf8f0', accent=violet, trim=2))
-    h.skirt(M('cloth', violet, accent='#b49cf0', trim=2, pattern='flame'), length=13, flare=0.0, tiers=2)
-    h.robe(M('cloth', '#fbf8f0', accent=gold, trim=2, pattern='cross'), flare=4.0, split=True)
-    h.obi(M('cloth', violet, accent=gold, pattern='band'), knot=M('cloth', violet, accent=gold))
-    h.kimono_sleeves(M('cloth', '#fbf8f0', accent=violet, trim=2), drop=7)
+    gold, violet, ink = '#e2bb55', '#3b2c63', '#241a33'
+    # (r94, sheet 02 again: "キャラの原文確認して") a short dark violet dress over bare legs, black-and-gold boots on white
+    # soles, the long white robe open down the front over it, its edges and pointed hem panels worked with gold crosses,
+    # violet-lined; wide white sleeves cuffed in violet and gold
+    h.body(top_mat=M('cloth', ink, accent=gold, pattern='cross'), bottom_mat=M('cloth', ink),
+           legs_mat=M('skin', '#fbe7df'), boots_mat=M('cloth', ink, accent=gold, trim=2, pattern='cross'), boots_h=4,
+           arms_mat=M('cloth', '#fbf8f0', accent=violet, trim=2))
+    h.skirt(M('cloth', ink, accent='#b49cf0', trim=1), length=7, flare=0.6, tiers=1)
+    h.robe(M('cloth', '#fbf8f0', accent=gold, trim=3, pattern='cross', motif=violet), flare=2.0, split=True)
+    h.obi(M('cloth', violet, accent=gold, pattern='band'))
+    h.kimono_sleeves(M('cloth', '#fbf8f0', accent=gold, trim=2, motif=violet), drop=7)
+    # gold crosses hung on chains down the robe's front edges
+    for sx in (-1, 1):
+        for k, dy in enumerate((3.0, 8.0, 13.0)):
+            y = h.pelvis_top + dy
+            a, b2 = h.ring_at(min(y, h.pelvis_top + 2))
+            x, z = sx * 2.6, -b2 - 0.9 - dy * 0.06
+            cb = r.bone('robe_cross_%s%d' % ('r' if sx < 0 else 'l', k), h.hips, (x, y - 1.2, z), anim='hair', amp=0.04, speed=0.07, phase=k)
+            SC.crbox(cb, (x, y - 0.6, z), (0.3, 1.2, 0.3), M('metal', gold), radius=0.05, name='chain')
+            SC.crbox(cb, (x, y + 0.6, z), (0.5, 1.8, 0.4), M('metal', gold), radius=0.05, name='cross_v')
+            SC.crbox(cb, (x, y + 0.2, z), (1.4, 0.45, 0.4), M('metal', gold), radius=0.05, name='cross_h')
+    # dark violet ribbons tied in the hair, one each side
+    for sx in (-1, 1):
+        rb = r.bone('ribbon_' + ('r' if sx < 0 else 'l'), h.head, (sx * 4.3, h.head_top + 3.0, 1.5), anim='hair', amp=0.05, speed=0.07, phase=sx)
+        SC.crbox(rb, (sx * 4.5, h.head_top + 3.0, 1.5), (0.8, 1.0, 1.0), M('cloth', violet, plain=True), radius=0.05, name='ribbon_knot')
+        for dy in (-1, 1):
+            SC.crbox(rb, (sx * 4.7, h.head_top + 3.0 + dy * 1.1, 2.3), (0.5, 1.6, 2.2), M('cloth', violet, accent=gold, plain=True),
+                     radius=0.05, name='ribbon_loop')
     h.head_cube({'iris': '#6f86b8', 'iris2': '#d6e2ff', 'style': 'big', 'mouth': 'smile', 'blush': True})
     h.hair('#fdfdff', style='very_long', length=18, tip='#e9e4f6', ahoge=True)
     # 天冠: a gold ring floating above the head, wider than it, with upright cross-tipped spikes and violet crystals
@@ -181,8 +197,8 @@ def riha():
                  caps=('flat', 'flat'), name='crown_cross', info={'hem': False})
         if i % 2 == 0:
             TK.crystal(ring, (x, cy - tall - 0.9, z), 0.5, M('gem', '#9a72e6', glow=True), long=1.8)
-    orbiters(r, h.torso, (0, h.top + 3, 0), M('cloth', '#b9a6f2', accent='#4a3a86', trim=1), count=6, radius=11, speed=0.03,
-             name='words', shapes=[(1.4, 2.0, 0)])
+    orbiters(r, h.torso, (0, h.top + 3, 0), M('cloth', '#9a82e8', accent='#f6f2ff', trim=1, pattern='cross', pattern_glow=True, glow=True),
+             count=8, radius=11, speed=0.03, name='words', shapes=[(1.6, 2.4, 0)])
     # 詠唱の書, held open before her at the left side
     b, at = P.hand(h, 'l', P.upright('l'))
     P.book(b, (at[0] + 1.2, at[1] - 1.0, at[2] - 3.2), M('cloth', violet, accent=gold, trim=1), M('cloth', '#f4eedc'))
