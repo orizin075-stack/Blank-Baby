@@ -1012,14 +1012,26 @@ public final class Look {
                 }
             });
         });
-        PLAN.put(t0 + 30, () -> portraitView(mc, 0));
-        PLAN.put(t0 + 45, () -> shot(mc, "p_" + character + "_front"));
-        PLAN.put(t0 + 50, () -> portraitView(mc, 1));
-        PLAN.put(t0 + 65, () -> shot(mc, "p_" + character + "_side"));
-        PLAN.put(t0 + 70, () -> portraitView(mc, 2));
-        PLAN.put(t0 + 85, () -> shot(mc, "p_" + character + "_back"));
-        PLAN.put(t0 + 90, () -> portraitView(mc, 3));
-        PLAN.put(t0 + 105, () -> shot(mc, "p_" + character + "_face"));
+        // (r94) each still's camera set again just before it, and the god turned back to face front: in the god_ run the
+        // camera stayed where the stage left it for all four stills
+        String[] names = {"front", "side", "back", "face"};
+        for (int v = 0; v < 4; v++) {
+            int vv = v;
+            for (int dt : new int[]{30, 37, 42}) {
+                PLAN.merge(t0 + dt + v * 20, () -> {
+                    portraitView(mc, vv);
+                    IntegratedServer server = mc.getSingleplayerServer();
+                    server.execute(() -> {
+                        if (wazaCaster != null) {
+                            wazaCaster.setYRot(180F);
+                            wazaCaster.setYHeadRot(180F);
+                            wazaCaster.setYBodyRot(180F);
+                        }
+                    });
+                }, (a, b) -> () -> { a.run(); b.run(); });
+            }
+            PLAN.merge(t0 + 47 + v * 20, () -> shot(mc, "p_" + character + "_" + names[vv]), (a, b) -> () -> { a.run(); b.run(); });
+        }
         // walking: set going across the stage, seen from the side
         PLAN.put(t0 + 110, () -> {
             IntegratedServer server = mc.getSingleplayerServer();
@@ -1090,7 +1102,7 @@ public final class Look {
     private static void portraitView(Minecraft mc, int which) {
         float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
         float w = wazaCaster == null ? 0.6F : wazaCaster.getBbWidth();
-        double back = 1.0 + Math.max(h * 1.15, w * 1.2);       // the pack's wide field of view: close in so the figure fills the frame
+        double back = 0.8 + Math.max(h * 0.9, w * 1.0);        // the pack's wide field of view: close in so the figure fills the frame
         double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
         switch (which) {
             case 0 -> view(mc, 0, h * 0.5 - 1.6 + 0.2, 10 - back, 0F, 0F);
