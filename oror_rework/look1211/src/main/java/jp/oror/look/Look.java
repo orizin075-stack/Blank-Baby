@@ -1100,8 +1100,18 @@ public final class Look {
 
     /** (r94) The camera for a portrait: 0 front, 1 right front, 2 behind, 3 the face close. */
     private static void portraitView(Minecraft mc, int which) {
-        float h = wazaCaster == null ? 2F : wazaCaster.getBbHeight();
-        float w = wazaCaster == null ? 0.6F : wazaCaster.getBbWidth();
+        float big = 1F;
+        try {
+            if (wazaCaster != null) {
+                big = (Float) Class.forName("jp.oror.reborn.client.GodScale").getMethod("of", String.class)
+                    .invoke(null, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(wazaCaster.getType()).getPath());
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            big = 1F;
+        }
+        // (r94) the great beasts drawn many times their hitbox (GodScale): the camera stands back for the size drawn
+        float h = (wazaCaster == null ? 2F : wazaCaster.getBbHeight()) * big;
+        float w = (wazaCaster == null ? 0.6F : wazaCaster.getBbWidth()) * big;
         double back = 0.8 + Math.max(h * 0.9, w * 1.0);        // the pack's wide field of view: close in so the figure fills the frame
         double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
         switch (which) {
