@@ -413,7 +413,7 @@ def lucifara():
     h.body(top_mat=M('cloth', black, accent=gold, pattern='kimono'), bottom_mat=M('cloth', '#f2ead8'), legs_mat=M('cloth', '#2a1e30'),
            boots_mat=M('cloth', '#120c18', accent=gold), arms_mat=M('cloth', black, accent=gold, trim=2), hands_mat=M('cloth', black))
     h.skirt(M('cloth', '#f2ead8', accent=gold, trim=2, pattern='cross'), length=15, flare=0.0, tiers=1)
-    h.robe(M('cloth', black, accent=gold, trim=2, pattern='cross'), flare=4.2, split=True)
+    h.robe(M('cloth', black, accent=gold, trim=2, pattern='cross'), flare=9.0, split=True, opening=0.2)   # (r94, sheet 09) a gown spread wide to the floor
     h.kimono_sleeves(M('cloth', black, accent=gold, trim=2), drop=7)
     h.stole(M('cloth', gold, accent='#f2ead8', pattern='cross'))
     h.head_cube({'iris': '#d0203a', 'iris2': '#ff9ab0', 'style': 'calm', 'glow_eyes': True})
@@ -435,6 +435,13 @@ def taika():
            legs_mat=M('cloth', '#2a2424', accent='#3a3030', pattern='asanoha'), boots_mat=M('cloth', black, accent=red, trim=2),
            arms_mat=M('skin', '#e8c6aa'), hands_mat=M('cloth', black, accent=red, pattern='stripes'), sleeve_len=2, neck='v')
     h.obi(M('cloth', red, accent='#e8c050', pattern='band'), knot=M('cloth', red))
+    # (r94, sheet 10) wide black hakama over the legs, a gold lozenge pattern; the red sash's two long tails hanging at his left
+    h.skirt(M('cloth', black, accent='#c8a050', trim=1, pattern='asanoha'), length=15, flare=0.6, tiers=1, name='hakama')
+    for k, dx in enumerate((2.2, 3.4)):
+        y = h.pelvis_top - 0.2
+        tb = r.bone('sash_tail%d' % k, h.hips, (dx, y, -h.ring_at(y)[1] - 1.6), rot=(0.12, 0, 0), anim='hair', amp=0.06, speed=0.08, phase=k)
+        SC.crbox(tb, (dx, y + 5.0 + k, -h.ring_at(y)[1] - 1.7), (1.4, 10.0 + 2 * k, 0.35), M('cloth', red, accent='#1a1010', trim=1),
+                 radius=0.05, name='sash_tail')
     # the sash's long tails hanging at the left hip
     sash = r.bone('sash', h.hips, (3.0, h.pelvis_top, -1.0), anim='cape', amp=0.05, speed=0.07)
     for k, (dx, L) in enumerate(((0.0, 13.0), (1.3, 10.5))):
@@ -458,7 +465,7 @@ def mary_sue():
            legs_mat=M('cloth', '#1c2030'), boots_mat=M('metal', '#6a4a30', accent=gold, trim=2), arms_mat=M('cloth', '#f6f2ea', accent=navy, trim=2),
            hands_mat=M('metal', '#3a4a7a', accent=gold, pattern='trim'), neck=None)
     h.skirt(M('cloth', '#f6f2ea', accent=gold, trim=1), length=7, flare=0.4, tiers=1)
-    h.robe(M('cloth', navy, accent=gold, trim=2, pattern='embroidery'), flare=3.6, split=True)
+    h.robe(M('cloth', navy, accent=gold, trim=2, pattern='embroidery'), flare=3.6, split=True, opening=0.4)   # (r94, sheet 11) open wide in front
     h.belt(M('cloth', '#6a4a30'), buckle=M('metal', gold))
     h.shoulder_pads(M('metal', '#f0ece4', accent=gold, rivets=True), size=2.8)
     for sx in (-1, 1):
@@ -554,7 +561,7 @@ def arcana():
     r = Rig('arcana')
     h = Humanoid(r, 'woman', skin='#faeae2', accent='#dabd72')
     vio, cream, gold = '#5a4486', '#f4ecd8', '#dabd72'
-    h.body(top_mat=M('cloth', vio, accent=gold, pattern='stars', pattern_glow=True), bottom_mat=M('cloth', vio), legs_mat=M('cloth', '#e6e0f0'),
+    h.body(top_mat=M('cloth', cream, accent=vio, pattern='kimono'), bottom_mat=M('cloth', vio), legs_mat=M('cloth', '#e6e0f0'),   # (r94, sheet 20) cream above
            boots_mat=M('cloth', cream, accent=gold, trim=2), arms_mat=M('cloth', cream, accent=vio, trim=2))
     h.skirt(M('cloth', vio, accent=gold, trim=2, pattern='stars', pattern_glow=True), length=15, flare=0.0, tiers=1)
     h.robe(M('cloth', cream, accent=gold, trim=2, pattern='embroidery'), flare=4.4, split=True)
@@ -586,10 +593,22 @@ def hakyoku():
     h.hair('#d8d4e4', style='very_long', length=16, tip='#a89cc8', bangs='messy')
     h.horns(M('horn', '#1c1824', tip=vio, glow=True), kind='dragon', length=9, spread=0.5, base=2.2)
     h.crown(M('horn', '#1c1824', tip=vio, glow=True), gems=M('gem', vio, glow=True), spikes=7, tall=3.2)
-    last = tail(r, h.hips, (0, h.hip_y - 1, 1.5), M('scale', '#1c1824', accent=vio, pattern='circuit', pattern_glow=True), segments=8,
-                length=3.4, width=3.2, taper=0.88, droop=-0.08)
+    # (r94, sheet 23) the tail as Kokuhaku's, of square armoured links: thick at the root, sweeping round behind her to a blade,
+    # violet light in the joints and violet spines along its back
+    from creatures_ia import chain_boxes
+    tb = r.bone('tail0', h.hips, (0, h.hip_y - 1.0, 1.8), anim='tail', i=0, amp=0.1, speed=0.07)
+    y0 = h.hip_y
+    pts = [(0, y0 - 1.0, 1.6), (-0.4, y0 + 0.6, 4.6), (-1.8, y0 + 2.6, 7.6), (-3.8, y0 + 4.4, 9.6), (-6.2, y0 + 5.4, 10.2),
+           (-8.6, y0 + 5.6, 9.0), (-10.4, y0 + 5.2, 6.8)]
+    chain_boxes(tb, pts, 4.0, 1.2, M('metal', '#1c1824', accent=vio, pattern='cracks', pattern_glow=True, plain=True))
+    for k in range(1, len(pts) - 1):
+        m = (np.array(pts[k]) + np.array(pts[k + 1])) / 2
+        w = 4.0 + (1.2 - 4.0) * k / (len(pts) - 1)
+        chain_boxes(tb, [tuple(m + (0, -w * 0.45, 0)), tuple(m + (0, -w * 0.45 - 1.5, 0.6))], 1.0, 0.4, M('gem', vio, glow=True, plain=True))
+    tip = np.array(pts[-1])
+    chain_boxes(tb, [tuple(tip), tuple(tip + (-2.6, 0.4, -2.2))], 1.6, 0.3, M('metal', '#2a2236', accent=vio, plain=True))
     for sx in (-1, 1):
-        wing(r, h.torso, sx, (sx * 1, h.top + 2, 1.5), 'membrane', M('membrane', '#2a1e44', accent=vio), span=17, height=16,
+        wing(r, h.torso, sx, (sx * 1, h.top + 2, 1.5), 'membrane', M('membrane', '#2a1e44', accent=vio), span=22, height=20,
              mat2=M('horn', '#1c1824', tip=vio), rest=0.35)
     for side in ('r', 'l'):
         P.claws(h, side, M('horn', '#1c1824', tip=vio, glow=True), length=4)
@@ -671,7 +690,7 @@ def magna_mater():
     h.body(top_mat=M('cloth', cream, accent=gold, pattern='kimono'), bottom_mat=M('cloth', cream), legs_mat=M('cloth', cream),
            boots_mat=M('cloth', cream, accent=gold, trim=1), arms_mat=M('cloth', cream, accent=green, trim=2, pattern='vine'), hands_mat=M('wood', '#5a7a40'))
     h.skirt(M('cloth', cream, accent=gold, trim=1, pattern='embroidery'), length=15, flare=0.0, tiers=1)
-    h.robe(M('cloth', cream, accent=green, trim=2, pattern='vine'), flare=4.6, split=True)
+    h.robe(M('cloth', cream, accent=green, trim=2, pattern='vine'), flare=9.0, split=True)   # (r94, sheet 27) a gown spread wide to the ground
     h.kimono_sleeves(M('cloth', cream, accent=green, trim=2, pattern='vine'), drop=8)
     h.head_cube({'iris': '#4a9a5a', 'iris2': '#d0f0a0', 'style': 'calm', 'mouth': 'smile'})
     h.hair('#8ab05a', style='very_long', length=21, tip='#c0d890', bangs='parted')
@@ -756,12 +775,14 @@ def brutality():
     # 凄惨たる暴虐 — 二メートルを超える巨体、黒褐色の肌、短く刈った髪、潰れた片目、全身の古傷、破砕拳刃
     r = Rig('brutality')
     h = Humanoid(r, 'large', skin='#6e4a36', accent='#e85130')
-    h.body(top_mat=M('cloth', '#6e4a36', accent='#a87060', pattern='marks', hem_shadow=False), bottom_mat=M('cloth', '#382b26', accent='#e85130', trim=2),
-           legs_mat=M('cloth', '#2a201c', pattern='marks', accent='#4a3a30'), boots_mat=M('cloth', '#1a1412'),
-           arms_mat=M('cloth', '#6e4a36', accent='#a87060', pattern='marks'), hands_mat=M('cloth', '#d8c8b0', accent='#8a2a1a', pattern='marks'),
-           neck=None)
+    # (r94, sheet 32) a sleeveless black leather vest crossed by straps over the bare scarred arms, a wide belt, a torn
+    # dark red cloth hanging at the waist, dark trousers and heavy boots, black bracers
+    h.body(top_mat=M('cloth', '#1e1a18', accent='#4a3a30', pattern='marks'), bottom_mat=M('cloth', '#2a201c', accent='#4a3a30', pattern='marks'),
+           legs_mat=M('cloth', '#2a201c', pattern='marks', accent='#4a3a30'), boots_mat=M('cloth', '#1a1412', accent='#5a4a3a', trim=1), boots_h=4,
+           arms_mat=M('skin', '#6e4a36'), hands_mat=M('cloth', '#1e1a18', accent='#4a3a30'), neck=None, sleeve_len=0)
+    h.cuffs(M('cloth', '#1e1a18', accent='#6a5a4a', trim=1))
     h.belt(M('cloth', '#3a2a20'), buckle=M('metal', '#7a6a5a'))
-    h.shoulder_pads(M('metal', '#4a4048', rivets=True))
+    h.skirt(M('cloth', '#5a1a18', accent='#2a0c0c', trim=1, ragged=True), length=9, flare=0.6, tiers=1, name='rag')
     h.head_cube({'iris': '#c0503a', 'style': 'fierce', 'scar': True, 'mouth': 'grin', 'line': '#1a1010', 'blink': False})
     h.hair('#201b20', style='short', length=4, side_locks=False, bangs='slick', shine=False)
     for side in ('r', 'l'):

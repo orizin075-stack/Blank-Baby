@@ -598,13 +598,13 @@ class Humanoid(FG.Humanoid):
         self.skirt_r = (y0, a + L * math.sin(ang), b + L * math.sin(ang))
         return hub
 
-    def robe(self, mat, length=None, flare=2.4, split=False):
+    def robe(self, mat, length=None, flare=2.4, split=False, opening=0.14):
         y0 = self.pelvis_top - 0.5
         L = (24 - y0 - 0.3) if length is None else length
-        flare = min(float(flare), 2.0)                          # (r94) close to the body; the length per design
+        flare = float(flare)                                    # (r94, the sheets) the robe's spread per design
         ang = math.atan2(flare * 0.6 + 0.6, L)
         yb, a, b = self._band(mat, 'robe_band', y0 - 0.25, y0 + 1.25)
-        kw = dict(start=0.57, sweep=0.86) if split else {}      # (r94) the opening at the front (theta 0 is -z)
+        kw = dict(start=0.5 + opening / 2, sweep=1.0 - opening) if split else {}      # (r94) the opening at the front (0.5)
         self.flare(self.hips, y0 + 0.6, a + 0.05, b + 0.05, L - 0.6, ang, dict(mat), name='robe', k=0.5, inner=0.1, panels=10, **kw)
         self.robe_len = L
         self.skirt_r = (y0, a + L * math.sin(ang), b + L * math.sin(ang))
