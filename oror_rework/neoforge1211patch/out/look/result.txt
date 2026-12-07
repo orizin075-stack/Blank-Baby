@@ -1,212 +1,203 @@
-323 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-423 screenshot popup_VersionCheckWarningScreen
-423 press gui.proceed
-424 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-525 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-585 press selectWorld.create
-586 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-686 screenshot popup_ConfirmScreen
-686 press gui.yes
-687 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-718 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-718 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-718 chat: [JEG] Commands
-718 chat: ------------------------------
-718 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
-718 chat: ------------------------------
-718 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-718 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-718 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-718 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-718 chat: OrorTester has made the advancement [Suit Up]
-719 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-719 chat: OrorTester has made the advancement [Ice and Fire]
-719 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-798 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
-807 chat: Battle dimension backup completed.
-898 screenshot popup_
-899 screen none in LOADING
-906 chat: Your game mode has been updated to Creative Mode
-929 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-940 stage at 0 91 -112
-1099 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, mowziesmobs:ferrous_wroughtnaut -> com.bobmowzie.mowziesmobs.client.render.entity.RenderWroughtnaut holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air]
-1139 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1139 waza scenes planned to tick 6800
-1139 gods only: planned to tick 6810
-1200 waza ain_sof_aur_24 started on Ain Sof Aur
-1222 bar: 全界支配 アインソフオウル　◆ Throne of Infinite Branches ◆ (Awakened)
-1262 screenshot g_00_ain_sof_aur_24_w
-1276 screenshot g_00_ain_sof_aur_24_s
-1285 screenshot g_00_ain_sof_aur_24_a
-1357 waza angra_mainyu_24 started on Lv.5 Angra Mainyu
-1417 screenshot g_01_angra_mainyu_24_w
-1431 screenshot g_01_angra_mainyu_24_s
-1441 screenshot g_01_angra_mainyu_24_a
-1513 waza arcana_24 started on Arcana
-1573 screenshot g_02_arcana_24_w
-1582 screenshot g_02_arcana_24_s
-1594 screenshot g_02_arcana_24_a
-1666 waza bahamut_24 started on Bahamut
-1694 bar: 大海皇鯨 バハムート　◆ World Tide Song ◆ (Awakened)
-1732 screenshot g_03_bahamut_24_w
-1748 screenshot g_03_bahamut_24_s
-1759 screenshot g_03_bahamut_24_a
-1831 waza berit_24 started on Berit
-1898 screenshot g_04_berit_24_w
-1908 screenshot g_04_berit_24_s
-1923 screenshot g_04_berit_24_a
-1995 waza brutality_24 started on Lv.5 Brutality
-1998 bar: 凄惨たる暴虐　◆ Absolute Violence ◆ (Awakened)
-2059 screenshot g_05_brutality_24_w
-2075 screenshot g_05_brutality_24_s
-2086 screenshot g_05_brutality_24_a
-2158 waza chaos_24 started on Chaos
-2225 screenshot g_06_chaos_24_w
-2239 screenshot g_06_chaos_24_s
-2248 screenshot g_06_chaos_24_a
-2320 waza cursed_love_24 started on Lv.5 Cursed Love
-2388 screenshot g_07_cursed_love_24_w
-2402 screenshot g_07_cursed_love_24_s
-2411 screenshot g_07_cursed_love_24_a
-2484 waza demiurgos_24 started on Demiurgos
-2543 screenshot g_08_demiurgos_24_w
-2556 screenshot g_08_demiurgos_24_s
-2565 screenshot g_08_demiurgos_24_a
-2637 waza elseria_24 started on Elseria
-2667 bar: 星脈魔祖 エルセリア・アークノア　◆ Primordial Codex ◆ (Awakened)
-2698 screenshot g_09_elseria_24_w
-2713 screenshot g_09_elseria_24_s
-2723 screenshot g_09_elseria_24_a
-2797 waza enkou_24 started on Enkou
-2850 bar: 災極海獣 淵煌　◆ Abyssal Roar ◆ (Awakened)
-2863 screenshot g_10_enkou_24_w
-2876 screenshot g_10_enkou_24_s
-2885 screenshot g_10_enkou_24_a
-2957 waza eomaia_24 started on Lv.5 Eomaia
-2961 bar: 始祖神獣 エオマイア　◆ Bloodline of All Beasts ◆ (Awakened)
-3024 screenshot g_11_eomaia_24_w
-3039 screenshot g_11_eomaia_24_s
-3049 screenshot g_11_eomaia_24_a
-3121 waza fallen_savior_24 started on Fallen Savior
-3131 bar: 救堕せし勇者　◆ God-Slaying Holy Sword ◆ (Awakened)
-3183 screenshot g_12_fallen_savior_24_w
-3197 screenshot g_12_fallen_savior_24_s
-3207 screenshot g_12_fallen_savior_24_a
-3279 waza ferdinand_24 started on Ferdinand
-3347 screenshot g_13_ferdinand_24_w
-3361 screenshot g_13_ferdinand_24_s
-3371 screenshot g_13_ferdinand_24_a
-3443 waza forbidden_arcana_24 started on Forbidden Arcana
-3505 screenshot g_14_forbidden_arcana_24_w
-3519 screenshot g_14_forbidden_arcana_24_s
-3529 screenshot g_14_forbidden_arcana_24_a
-3601 waza gokuka_24 started on Lv.5 Gokuka
-3666 screenshot g_15_gokuka_24_w
-3681 screenshot g_15_gokuka_24_s
-3691 screenshot g_15_gokuka_24_a
-3763 waza hakyoku_24 started on Lv.5 Hakyoku
-3828 screenshot g_16_hakyoku_24_w
-3837 screenshot g_16_hakyoku_24_s
-3851 screenshot g_16_hakyoku_24_a
-3923 waza hephaistos_24 started on Lv.5 Hephaistos
-3983 screenshot g_17_hephaistos_24_w
-3992 screenshot g_17_hephaistos_24_s
-4006 screenshot g_17_hephaistos_24_a
-4078 waza huang_linghua_24 started on Huang Linghua
-4139 screenshot g_18_huang_linghua_24_w
-4155 screenshot g_18_huang_linghua_24_s
-4166 screenshot g_18_huang_linghua_24_a
-4238 waza innocence_24 started on Innocence
-4302 screenshot g_19_innocence_24_w
-4317 screenshot g_19_innocence_24_s
-4327 screenshot g_19_innocence_24_a
-4399 waza kokuhaku_24 started on Kokuhaku
-4466 screenshot g_20_kokuhaku_24_w
-4469 screenshot g_20_kokuhaku_24_s
-4492 screenshot g_20_kokuhaku_24_a
-4564 waza kurma_24 started on Kurma
-4611 bar: 嶺脈地龍 クールマ　◆ Heart of the Continent ◆ (Awakened)
-4631 screenshot g_21_kurma_24_w
-4644 screenshot g_21_kurma_24_s
-4653 screenshot g_21_kurma_24_a
-4725 waza lucifara_24 started on Lv.5 Lucifara
-4787 screenshot g_22_lucifara_24_w
-4797 screenshot g_22_lucifara_24_s
-4811 screenshot g_22_lucifara_24_a
-4883 waza magna_mater_24 started on Magna Mater
-4895 bar: 始源母胎 マグナ・マーテル　◆ Womb of Endless Life ◆ (Awakened)
-4948 screenshot g_23_magna_mater_24_w
-4962 screenshot g_23_magna_mater_24_s
-4972 screenshot g_23_magna_mater_24_a
-5044 waza mary_sue_24 started on Mary Sue
-5107 screenshot g_24_mary_sue_24_w
-5122 screenshot g_24_mary_sue_24_s
-5133 screenshot g_24_mary_sue_24_a
-5205 waza mels_24 started on Mels
-5268 screenshot g_25_mels_24_w
-5283 screenshot g_25_mels_24_s
-5294 screenshot g_25_mels_24_a
-5366 waza merlinus_24 started on Merlinus
-5426 screenshot g_26_merlinus_24_w
-5440 screenshot g_26_merlinus_24_s
-5450 screenshot g_26_merlinus_24_a
-5522 waza miyohime_24 started on Miyohime
-5586 screenshot g_27_miyohime_24_w
-5601 screenshot g_27_miyohime_24_s
-5611 screenshot g_27_miyohime_24_a
-5683 waza nortia_24 started on Nortia
-5744 screenshot g_28_nortia_24_w
-5757 screenshot g_28_nortia_24_s
-5765 screenshot g_28_nortia_24_a
-5837 waza nun_24 started on Nun
-5898 screenshot g_29_nun_24_w
-5913 screenshot g_29_nun_24_s
-5923 screenshot g_29_nun_24_a
-5975 bar: 無限円環 ウロボロス　◆ Endless Ring ◆ (Awakened)
-5995 waza ouroboros_24 started on Lv.5 Ouroboros
-6058 screenshot g_30_ouroboros_24_w
-6073 screenshot g_30_ouroboros_24_s
-6083 screenshot g_30_ouroboros_24_a
-6155 waza relentless_research_24 started on Lv.5 Relentless Research
-6219 screenshot g_31_relentless_research_24_w
-6228 screenshot g_31_relentless_research_24_s
-6240 screenshot g_31_relentless_research_24_a
-6312 waza riha_24 started on Lv.5 Riha
-6373 screenshot g_32_riha_24_w
-6387 screenshot g_32_riha_24_s
-6396 screenshot g_32_riha_24_a
-6468 waza savior_24 started on Lv.5 Savior
-6469 bar: 救世天主 セイヴァー　◆ The Last Sanctuary ◆ (Awakened)
-6528 screenshot g_33_savior_24_w
-6538 screenshot g_33_savior_24_s
-6555 screenshot g_33_savior_24_a
-6627 waza shinra_24 started on Lv.5 Shinra
-6693 screenshot g_34_shinra_24_w
-6703 screenshot g_34_shinra_24_s
-6717 screenshot g_34_shinra_24_a
-6789 waza sweet_pact_24 started on Lv.5 Sweet Pact
-6852 screenshot g_35_sweet_pact_24_w
-6861 screenshot g_35_sweet_pact_24_s
-6873 screenshot g_35_sweet_pact_24_a
-6945 waza taika_24 started on Lv.5 Taika
-7009 screenshot g_36_taika_24_w
-7022 screenshot g_36_taika_24_s
-7030 screenshot g_36_taika_24_a
-7102 waza teia_24 started on Teia
-7168 screenshot g_37_teia_24_w
-7178 screenshot g_37_teia_24_s
-7193 screenshot g_37_teia_24_a
-7265 waza tenki_24 started on Tenki
-7325 screenshot g_38_tenki_24_w
-7339 screenshot g_38_tenki_24_s
-7348 screenshot g_38_tenki_24_a
-7420 waza valeria_24 started on Valeria
-7482 screenshot g_39_valeria_24_w
-7492 screenshot g_39_valeria_24_s
-7509 screenshot g_39_valeria_24_a
-7581 waza yggdrasil_24 started on Yggdrasil
-7639 bar: 玖天神樹 イグドラシル　◆ Heartleaf of the World Tree ◆ (Awakened)
-7646 screenshot g_40_yggdrasil_24_w
-7659 screenshot g_40_yggdrasil_24_s
-7667 screenshot g_40_yggdrasil_24_a
-7709 finished: complete (gods only)
+442 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+542 screenshot popup_VersionCheckWarningScreen
+542 press gui.proceed
+543 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+644 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+704 press selectWorld.create
+705 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+805 screenshot popup_ConfirmScreen
+805 press gui.yes
+806 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+839 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+839 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+839 chat: [JEG] Commands
+839 chat: ------------------------------
+839 chat: /justEnoughGuns unlockGunRecipes - Unlock all gun recipes
+839 chat: ------------------------------
+839 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+839 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+839 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+839 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+839 chat: OrorTester has made the advancement [Suit Up]
+840 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+840 chat: OrorTester has made the advancement [Ice and Fire]
+840 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+900 chat: Battle dimension backup completed.
+971 screen ttv.migami.jeg.client.MagazineModeClient$1 in LOADING
+1071 screenshot popup_
+1072 screen none in LOADING
+1078 chat: Your game mode has been updated to Creative Mode
+1102 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1115 stage at 448 93 368
+1272 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1312 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
+1312 waza scenes planned to tick 6800
+1312 gods only: planned to tick 6810
+1375 waza ain_sof_aur_24 started on Ain Sof Aur
+1435 screenshot g_00_ain_sof_aur_24_w
+1449 screenshot g_00_ain_sof_aur_24_s
+1458 screenshot g_00_ain_sof_aur_24_a
+1533 waza angra_mainyu_24 started on Angra Mainyu
+1590 screenshot g_01_angra_mainyu_24_w
+1604 screenshot g_01_angra_mainyu_24_s
+1614 screenshot g_01_angra_mainyu_24_a
+1666 bar: 運命流転 アルカナ　◆ Fate Rewritten ◆ (Awakened)
+1686 waza arcana_24 started on Lv.5 Arcana
+1746 screenshot g_02_arcana_24_w
+1755 screenshot g_02_arcana_24_s
+1767 screenshot g_02_arcana_24_a
+1839 waza bahamut_24 started on Bahamut
+1905 screenshot g_03_bahamut_24_w
+1921 screenshot g_03_bahamut_24_s
+1932 screenshot g_03_bahamut_24_a
+2004 waza berit_24 started on Berit
+2071 screenshot g_04_berit_24_w
+2081 screenshot g_04_berit_24_s
+2096 screenshot g_04_berit_24_a
+2168 waza brutality_24 started on Lv.5 Brutality
+2232 screenshot g_05_brutality_24_w
+2248 screenshot g_05_brutality_24_s
+2259 screenshot g_05_brutality_24_a
+2331 waza chaos_24 started on Chaos
+2398 screenshot g_06_chaos_24_w
+2412 screenshot g_06_chaos_24_s
+2421 screenshot g_06_chaos_24_a
+2493 waza cursed_love_24 started on Cursed Love
+2561 screenshot g_07_cursed_love_24_w
+2575 screenshot g_07_cursed_love_24_s
+2584 screenshot g_07_cursed_love_24_a
+2656 waza demiurgos_24 started on Lv.5 Demiurgos
+2716 screenshot g_08_demiurgos_24_w
+2729 screenshot g_08_demiurgos_24_s
+2738 screenshot g_08_demiurgos_24_a
+2789 bar: 星脈魔祖 エルセリア・アークノア　◆ Primordial Codex ◆ (Awakened)
+2810 waza elseria_24 started on Lv.5 Elseria
+2871 screenshot g_09_elseria_24_w
+2886 screenshot g_09_elseria_24_s
+2896 screenshot g_09_elseria_24_a
+2968 waza enkou_24 started on Enkou
+3036 screenshot g_10_enkou_24_w
+3049 screenshot g_10_enkou_24_s
+3058 screenshot g_10_enkou_24_a
+3131 waza eomaia_24 started on Eomaia
+3197 screenshot g_11_eomaia_24_w
+3212 screenshot g_11_eomaia_24_s
+3222 screenshot g_11_eomaia_24_a
+3294 waza fallen_savior_24 started on Fallen Savior
+3356 screenshot g_12_fallen_savior_24_w
+3370 screenshot g_12_fallen_savior_24_s
+3380 screenshot g_12_fallen_savior_24_a
+3452 waza ferdinand_24 started on Ferdinand
+3520 screenshot g_13_ferdinand_24_w
+3534 screenshot g_13_ferdinand_24_s
+3544 screenshot g_13_ferdinand_24_a
+3616 waza forbidden_arcana_24 started on Lv.5 Forbidden Arcana
+3678 screenshot g_14_forbidden_arcana_24_w
+3692 screenshot g_14_forbidden_arcana_24_s
+3702 screenshot g_14_forbidden_arcana_24_a
+3774 waza gokuka_24 started on Lv.5 Gokuka
+3839 screenshot g_15_gokuka_24_w
+3854 screenshot g_15_gokuka_24_s
+3864 screenshot g_15_gokuka_24_a
+3937 waza hakyoku_24 started on Lv.5 Hakyoku
+4001 screenshot g_16_hakyoku_24_w
+4010 screenshot g_16_hakyoku_24_s
+4024 screenshot g_16_hakyoku_24_a
+4097 waza hephaistos_24 started on Lv.5 Hephaistos
+4156 screenshot g_17_hephaistos_24_w
+4165 screenshot g_17_hephaistos_24_s
+4179 screenshot g_17_hephaistos_24_a
+4251 waza huang_linghua_24 started on Lv.5 Huang Linghua
+4312 screenshot g_18_huang_linghua_24_w
+4328 screenshot g_18_huang_linghua_24_s
+4339 screenshot g_18_huang_linghua_24_a
+4411 waza innocence_24 started on Innocence
+4475 screenshot g_19_innocence_24_w
+4490 screenshot g_19_innocence_24_s
+4500 screenshot g_19_innocence_24_a
+4572 waza kokuhaku_24 started on Kokuhaku
+4639 screenshot g_20_kokuhaku_24_w
+4642 screenshot g_20_kokuhaku_24_s
+4665 screenshot g_20_kokuhaku_24_a
+4737 waza kurma_24 started on Kurma
+4804 screenshot g_21_kurma_24_w
+4817 screenshot g_21_kurma_24_s
+4826 screenshot g_21_kurma_24_a
+4898 waza lucifara_24 started on Lucifara
+4960 screenshot g_22_lucifara_24_w
+4970 screenshot g_22_lucifara_24_s
+4984 screenshot g_22_lucifara_24_a
+5056 waza magna_mater_24 started on Magna Mater
+5121 screenshot g_23_magna_mater_24_w
+5135 screenshot g_23_magna_mater_24_s
+5145 screenshot g_23_magna_mater_24_a
+5197 bar: 覚醒進化 メアリー・スー　◆ Eternal Awakening ◆ (Awakened)
+5217 waza mary_sue_24 started on Lv.5 Mary Sue
+5280 screenshot g_24_mary_sue_24_w
+5295 screenshot g_24_mary_sue_24_s
+5306 screenshot g_24_mary_sue_24_a
+5378 waza mels_24 started on Lv.5 Mels
+5441 screenshot g_25_mels_24_w
+5456 screenshot g_25_mels_24_s
+5467 screenshot g_25_mels_24_a
+5539 waza merlinus_24 started on Lv.5 Merlinus
+5599 screenshot g_26_merlinus_24_w
+5613 screenshot g_26_merlinus_24_s
+5623 screenshot g_26_merlinus_24_a
+5695 waza miyohime_24 started on Lv.5 Miyohime
+5759 screenshot g_27_miyohime_24_w
+5774 screenshot g_27_miyohime_24_s
+5784 screenshot g_27_miyohime_24_a
+5856 waza nortia_24 started on Nortia
+5917 screenshot g_28_nortia_24_w
+5930 screenshot g_28_nortia_24_s
+5938 screenshot g_28_nortia_24_a
+6010 waza nun_24 started on Nun
+6071 screenshot g_29_nun_24_w
+6086 screenshot g_29_nun_24_s
+6096 screenshot g_29_nun_24_a
+6168 waza ouroboros_24 started on Ouroboros
+6231 screenshot g_30_ouroboros_24_w
+6246 screenshot g_30_ouroboros_24_s
+6256 screenshot g_30_ouroboros_24_a
+6328 waza relentless_research_24 started on Relentless Research
+6392 screenshot g_31_relentless_research_24_w
+6401 screenshot g_31_relentless_research_24_s
+6413 screenshot g_31_relentless_research_24_a
+6485 waza riha_24 started on Riha
+6546 screenshot g_32_riha_24_w
+6560 screenshot g_32_riha_24_s
+6569 screenshot g_32_riha_24_a
+6641 waza savior_24 started on Savior
+6701 screenshot g_33_savior_24_w
+6711 screenshot g_33_savior_24_s
+6728 screenshot g_33_savior_24_a
+6800 waza shinra_24 started on Shinra
+6866 screenshot g_34_shinra_24_w
+6876 screenshot g_34_shinra_24_s
+6890 screenshot g_34_shinra_24_a
+6962 waza sweet_pact_24 started on Sweet Pact
+7025 screenshot g_35_sweet_pact_24_w
+7034 screenshot g_35_sweet_pact_24_s
+7046 screenshot g_35_sweet_pact_24_a
+7118 waza taika_24 started on Lv.5 Taika
+7182 screenshot g_36_taika_24_w
+7195 screenshot g_36_taika_24_s
+7203 screenshot g_36_taika_24_a
+7275 waza teia_24 started on Lv.5 Teia
+7341 screenshot g_37_teia_24_w
+7351 screenshot g_37_teia_24_s
+7366 screenshot g_37_teia_24_a
+7440 waza tenki_24 started on Tenki
+7498 screenshot g_38_tenki_24_w
+7512 screenshot g_38_tenki_24_s
+7521 screenshot g_38_tenki_24_a
+7593 waza valeria_24 started on Valeria
+7655 screenshot g_39_valeria_24_w
+7665 screenshot g_39_valeria_24_s
+7682 screenshot g_39_valeria_24_a
+7754 waza yggdrasil_24 started on Yggdrasil
+7819 screenshot g_40_yggdrasil_24_w
+7832 screenshot g_40_yggdrasil_24_s
+7840 screenshot g_40_yggdrasil_24_a
+7882 finished: complete (gods only)
