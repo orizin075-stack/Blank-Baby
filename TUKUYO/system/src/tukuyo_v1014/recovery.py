@@ -12,6 +12,7 @@ RECEIPT_SCHEMA='tukuyo.v1014.recovery_receipt/1'
 CHECKPOINT_TXN_SCHEMA='tukuyo.v1014_2.checkpoint_txn/1'
 RESTORE_TXN_SCHEMA='tukuyo.v1014_2.restore_txn/1'
 MAX_BYTES=32*1024*1024
+CHUNK_MIN=256*1024;CHUNK_SIZE=64*1024
 EXCLUDE_PARTS={'__pycache__','.pytest_cache','private','recovery_checkpoints','recovery_blobs','.lineage_transaction','.rsync-tmp'}
 # Private cryptographic material survives a checkpoint restore by design, but
 # transient transaction markers must not.  In particular this matters for
@@ -95,11 +96,33 @@ def _collect(data):
   rel=p.relative_to(data)
   if any(x in EXCLUDE_PARTS for x in rel.parts):continue
   if rel.as_posix()=='v1001/knowledge_index.sqlite3':continue
-  b=p.read_bytes();h=_sha(b);total+=len(b);bp=bd/h
-  if not bp.is_file():atomic_write_bytes(bp,b)
-  elif _sha(bp.read_bytes())!=h:raise ValueError('RECOVERY_BLOB_HASH_COLLISION_OR_CORRUPTION')
-  files[rel.as_posix()]={'sha256':h,'size':len(b),'blob_sha256':h}
+  b=p.read_bytes();h=_sha(b);total+=len(b)
+  if len(b)>=CHUNK_MIN:
+   # v1014.5: a large file is kept as fixed-size chunks. The records that grow are append-only, so every chunk but the
+   # last is the same as at the previous checkpoint and is not stored again.
+   files[rel.as_posix()]={'sha256':h,'size':len(b),'chunk_size':CHUNK_SIZE,'chunks':[_put_blob(bd,b[i:i+CHUNK_SIZE]) for i in range(0,len(b),CHUNK_SIZE)]}
+  else:
+   _put_blob(bd,b);files[rel.as_posix()]={'sha256':h,'size':len(b),'blob_sha256':h}
  return files,total
+
+def _put_blob(bd,b):
+ h=_sha(b);bp=bd/h
+ if not bp.is_file():atomic_write_bytes(bp,b)
+ elif _sha(bp.read_bytes())!=h:raise ValueError('RECOVERY_BLOB_HASH_COLLISION_OR_CORRUPTION')
+ return h
+
+def _chunked_bytes(bd,m):
+ """the bytes of a file kept as chunks (v1014.5); ValueError(code) if a chunk is missing or altered"""
+ ch=m.get('chunks')
+ if not isinstance(ch,list) or not ch or not all(isinstance(h,str) and re.fullmatch(r'[0-9a-f]{64}',h) for h in ch):raise ValueError('CHECKPOINT_STORAGE')
+ out=[]
+ for h in ch:
+  bp=Path(bd)/h
+  if not bp.is_file():raise ValueError('CHECKPOINT_BLOB_MISSING')
+  c=bp.read_bytes()
+  if _sha(c)!=h:raise ValueError('CHECKPOINT_BLOB_HASH')
+  out.append(c)
+ return b''.join(out)
 
 @_locked
 def recover_checkpoint_commit(data):
@@ -124,14 +147,14 @@ def create_checkpoint(data,note=''):
  payload={'schema':SCHEMA,'version':'v1014.2','checkpoint_id':cid,'created_utc_ns':time.time_ns(),'identity':ident,'note':str(note)[:240],
   'realtime':{'run_id':ra.get('run_id'),'events':ra.get('events'),'head_sha256':ra.get('head_sha256')},
   'temporal_identity':{'origin_soul_sha256':ia.get('origin_soul_sha256'),'current_soul_sha256':ia.get('current_soul_sha256'),'transition_count':ia.get('transition_count'),'transition_head_sha256':ia.get('transition_head_sha256')},
-  'files':files,'file_count':len(files),'total_bytes':total,'storage_mode':'content_addressed_delta_v1014_4'}
+  'files':files,'file_count':len(files),'total_bytes':total,'storage_mode':'content_addressed_chunked_v1014_5'}
  sig=Ed25519PrivateKey.from_private_bytes(base64.b64decode(sk64)).sign(_canon(payload));env={'payload':payload,'public_key':pub,'signature':base64.b64encode(sig).decode()}
  out=_checkpoint_dir(data)/(cid+'.json');raw=_canon(env)+b'\n';latest={'schema':'tukuyo.v1014.latest/1','checkpoint_id':cid,'path':out.name,'sha256':_sha(raw)}
  tx={'schema':CHECKPOINT_TXN_SCHEMA,'checkpoint_id':cid,'checkpoint_file':out.name,'checkpoint_sha256':_sha(raw),'latest':latest,'created_utc_ns':time.time_ns()}
  _write(_checkpoint_txn_path(data),tx)
  atomic_write_bytes(out,raw,crashpoint='checkpoint_file');maybe_crash('checkpoint:after_checkpoint')
  _write(root(data)/'LATEST_RECOVERY_CHECKPOINT.json',latest);durable_unlink(_checkpoint_txn_path(data))
- return {'ok':True,'version':'v1014.4','checkpoint_id':cid,'path':str(out),'file_count':len(files),'total_bytes':total,'storage_mode':'content_addressed_delta_v1014_4','blob_count':len({m.get('blob_sha256') for m in files.values() if m.get('blob_sha256')}),'realtime_seq':ra.get('events'),'realtime_head_sha256':ra.get('head_sha256')}
+ return {'ok':True,'version':'v1014.4','checkpoint_id':cid,'path':str(out),'file_count':len(files),'total_bytes':total,'storage_mode':'content_addressed_chunked_v1014_5','blob_count':len({m.get('blob_sha256') for m in files.values() if m.get('blob_sha256')}|{h for m in files.values() for h in m.get('chunks',[])}),'realtime_seq':ra.get('events'),'realtime_head_sha256':ra.get('head_sha256')}
 
 def _verify_env(path,trust_file=None):
  env=json.loads(Path(path).read_text(encoding='utf-8'));p=env.get('payload',{});errs=[]
@@ -156,6 +179,9 @@ def _verify_env(path,trust_file=None):
    try:b=bp.read_bytes()
    except Exception:errs.append('CHECKPOINT_BLOB_READ:'+rel);continue
    if _sha(b)!=h:errs.append('CHECKPOINT_BLOB_HASH:'+rel)
+  elif 'chunks' in m:
+   try:b=_chunked_bytes(data_root/'v1014'/'recovery_blobs',m)
+   except ValueError as e:errs.append(str(e)+':'+rel);continue
   else:
    errs.append('CHECKPOINT_STORAGE:'+rel);continue
   total+=len(b)
@@ -556,6 +582,10 @@ def restore(data,checkpoint,trust_file=None,anchor_file=None,dry_run=False):
    q=stage/'v1014'/'recovery.pub';q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(live_recovery_pub,q)
   for rel,m in p['files'].items():
    if 'b64' in m:b=base64.b64decode(m['b64'])
+   elif 'chunks' in m:
+    try:b=_chunked_bytes(_blob_dir(data),m)
+    except ValueError as e:return {'ok':False,'version':'v1014.5','phase':'checkpoint_blob','errors':[str(e)+':'+rel]}
+    if _sha(b)!=m.get('sha256') or len(b)!=m.get('size'):return {'ok':False,'version':'v1014.5','phase':'checkpoint_blob','errors':['CHECKPOINT_BLOB_HASH:'+rel]}
    else:
     h=str(m.get('blob_sha256',''));bp=_blob_dir(data)/h
     if not bp.is_file():return {'ok':False,'version':'v1014.4','phase':'checkpoint_blob','errors':['CHECKPOINT_BLOB_MISSING:'+rel]}

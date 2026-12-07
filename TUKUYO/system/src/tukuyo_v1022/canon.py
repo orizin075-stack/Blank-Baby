@@ -76,10 +76,27 @@ def content(data):
     q.pop('seq',None);q.pop('previous_unified_state_sha256',None)
     return _sha({'whole':q,'components':_component_hashes(data)})
 
+_LINES_SEEN={}
+
 def _lines(f,verify_with=None,ident=None):
     """the lines of the canon, each (envelope, its hash); ValueError CANON_NOT_ITS_OWN when one is not signed by this
-    individual's key, CANON_CHAIN when the chain is broken. verify_with: the public key ('last' checks the last line only)"""
+    individual's key, CANON_CHAIN when the chain is broken. verify_with: the public key ('last' checks the last line only)
+
+    Within one process the same bytes of the same file are read once: a result is kept by the file's identity, size and
+    modification time and by the checks asked for (a result checked with 'all' also answers 'last'). A changed file is
+    read again in full."""
     if not f.is_file():return []
+    st=f.stat();at=(str(f.resolve()),st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns,ident)
+    vw=None if verify_with is None else (verify_with[0],verify_with[1])
+    for mode in ((vw,) if vw is None or vw[1]=='all' else (vw,(vw[0],'all'))):
+        hit=_LINES_SEEN.get((at,mode))
+        if hit is not None:return list(hit)
+    out=_read_lines(f,verify_with,ident)
+    if len(_LINES_SEEN)>16:_LINES_SEEN.clear()
+    _LINES_SEEN[(at,vw)]=tuple(out)
+    return out
+
+def _read_lines(f,verify_with,ident):
     out=[];prev='0'*64
     raw=[x for x in f.read_text(encoding='utf-8').splitlines() if x.strip()]
     from tukuyo_v977.whole_state import _verify

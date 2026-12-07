@@ -38,6 +38,35 @@ def test_realtime_life_two_segments_and_the_gates(tmp_path):
     again=run_tool(*common)
     assert again[-1].get('finished') is True                             # a finished run is not lived again
 
+def test_an_unplanned_stop_is_recorded_and_the_run_goes_on(tmp_path):
+    keys=tmp_path/'witness';work=tmp_path/'work'
+    subprocess.run([sys.executable,'-B',str(ROOT/'tools'/'realtime_witness.py'),'keygen','--out-dir',str(keys)],check=True,capture_output=True)
+    common=('--work',work,'--witness-key',keys/'realtime_witness.key','--witness-trust-file',keys/'realtime_witness.pub',
+            '--target-seconds',12,'--beat-seconds',1,'--lesson-beat',2,'--inventory-every',2,'--checkpoint-every',3)
+    run_tool(*common,'--segment-seconds',4)
+    # as if the next segment had been killed from outside while it wrote a beat line
+    st=json.loads((work/'life.json').read_text(encoding='utf-8'))
+    st['open_segment']={'pid':1,'start_utc':'2026-12-07T00:00:00Z','first_beat':len((work/'beats.jsonl').read_text().splitlines())}
+    (work/'life.json').write_text(json.dumps(st),encoding='utf-8')
+    with (work/'beats.jsonl').open('ab') as f:f.write(b'{"beat": 99, "tor')
+    out=run_tool(*common,'--segment-seconds',60)
+    assert out[-1]['finished'] is True
+    rep=json.loads((work/'report.json').read_text(encoding='utf-8'))
+    assert rep['ok'],rep['gate']
+    assert len(rep['unplanned_stops'])==1 and rep['unplanned_stops'][0]['torn_beat_bytes_cut']==len(b'{"beat": 99, "tor')
+    names=[x['name'] for x in rep['anchors']]
+    assert names[:3]==['start','segment_01','resume_01'] and names[-1]=='end' and all(rep['anchors_in_final_record'])
+    assert 'open_segment' not in json.loads((work/'life.json').read_text(encoding='utf-8'))
+
+def test_kills_from_outside_leave_the_individual_whole(tmp_path):
+    p=subprocess.run([sys.executable,'-B',str(ROOT/'tools'/'realtime_kill_test.py'),'--work',str(tmp_path/'k'),'--kills','3',
+                      '--target-seconds','30','--seed','7',
+                      *(['--runtime-trust-file',os.environ['TUKUYO_TEST_RUNTIME_ANCHOR']] if os.environ.get('TUKUYO_TEST_RUNTIME_ANCHOR') else [])],
+                     cwd=ROOT,capture_output=True,text=True,timeout=900,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    r=json.loads(p.stdout)
+    assert r['ok'],r
+    assert r['kills_done']==3 and r['unplanned_stops_recorded']==3 and r['resume_anchors']==3
+
 def test_realtime_life_uses_development_problems_only():
     sys.path.insert(0,str(ROOT/'tools'))
     import realtime_life

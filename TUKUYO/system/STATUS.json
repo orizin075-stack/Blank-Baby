@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r14",
+  "release_revision": "v1022.8.7+gen4-r15",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made when the earlier one was lost with a session; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r14",
+  "release_version": "v1022.8.7+gen4-r15",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1321,12 +1321,33 @@
   "verified_query_whole_state_sync": true,
   "verified_reasoning_confidence": true,
   "version": "v1022",
-  "version_compatibility_note": "Legacy module versions retained; release_version and CLI release_revision identify v1022.8.7+gen4-r14: the r13 fusion with the 24-hour real-time run of gate 9.0 (tools/realtime_life.py); r13 is v1022.8.2+gen4-r12 fused with the adaptive-life line up to v1022.8.7 (8.3 resilient learning, 8.4 calibrated goals, 8.5 memory QA, 8.6 inventory lessons, 8.7 soul context frames) and its labs 1.0-1.9 (TUKUYO/labs). See evidence_gen4/FUSION_LABS_2026-12-05.md",
+  "version_compatibility_note": "Legacy module versions retained; release_version and CLI release_revision identify v1022.8.7+gen4-r15: the second 24-hour real-time run of gate 9.0 after chunked checkpoints, a canon read once per process and unplanned stops recorded (tools/realtime_life.py, tools/realtime_kill_test.py); r14 was the first run (stopped at 12 h 41 min by an environment restart); r13 is v1022.8.2+gen4-r12 fused with the adaptive-life line up to v1022.8.7 (8.3 resilient learning, 8.4 calibrated goals, 8.5 memory QA, 8.6 inventory lessons, 8.7 soul context frames) and its labs 1.0-1.9 (TUKUYO/labs). See evidence_gen4/FUSION_LABS_2026-12-05.md",
   "whole_living_cognition_cycle": true,
   "witness_certificate_signature_verification": true,
   "workspace_restore_failure": "V1022_CACHE_MISMATCH:v1022_ecology; future commits 10-13 retained/reappeared after restoring tick8",
   "workspace_restore_reappearance_defense": "SIGNED_RESTORE_FRONTIER_EXTRA_FILE_QUARANTINE_UNTIL_WHOLE_HEAD_ADVANCE",
   "workspace_restore_root_cause_determined": false,
   "world_membership_in_hypothesis_class_proven": false,
-  "world_observation_truth_authenticated": false
+  "world_observation_truth_authenticated": false,
+  "v1022_8_7_gen4_r15": {
+    "classification": "round 15 (development): the second 24-hour real-time run of gate 9.0, after three fixes; gates and the rule for unplanned stops written before the run",
+    "changes": [
+      "v1014.5 checkpoints keep files of 256 KiB and more as 64 KiB content-addressed chunks: the append-only records are not copied whole again (on the first run's data: about 0.85 MB -> about 0.06 MB per checkpoint after the first); older checkpoints read and restore as before",
+      "the canon is read once per process for the same file state (identity, size, times); a changed file is read and checked again in full",
+      "realtime_life.py records an unplanned stop (a segment left open), cuts a torn beat line, exports a resume anchor, writes its answers atomically, and records a crash of its own (G7)"
+    ],
+    "kill_test": {
+      "tool": "tools/realtime_kill_test.py",
+      "kills": 40,
+      "recorded": 40,
+      "resume_anchors_in_record": 40,
+      "gates": "all 7 pass",
+      "audits_after": "all pass",
+      "report": "../evidence_gen4/data/realtime_kill40_2026-12-07.json"
+    },
+    "unplanned_stop_rule": "an unplanned stop (the environment restarts) counts as continuous only when the same individual resumes and every gate holds, G3 (no gap over 600 s) included; stops are reported with their number and length",
+    "state": "IN_PROGRESS",
+    "real_parents_measured": false,
+    "validation_result_location": "../evidence_gen4/REALTIME_24H_2_2026-12-07.md"
+  }
 }

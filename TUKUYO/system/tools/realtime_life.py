@@ -33,6 +33,12 @@ Watched, not a gate: the time a beat takes and the size of the data directory, h
 The time from an outside clock (GitHub's own time of the pushes of the start and the end anchors) is added to the
 record by hand (evidence_gen4/realtime_24h/).
 
+Unplanned stops (added for the second 24-hour run, written before it): a segment can be stopped from outside (the
+work environment restarts and kills every process). The next call finds the segment still open, records an unplanned
+stop (when the last beat was, when it resumed, how long), cuts a beat line that was being written when it stopped, and
+exports a resume anchor before its first beat; the run goes on as the same individual. The gaps, G3, include these
+stops. A stop of the tool itself by an error (not a kill from outside) is recorded as a crash and fails G7.
+
 It runs the real CLI. No parent is asked (cost 0). It shows that the machinery keeps one individual whole and itself
 over a day of real time; it is not a sign of consciousness or of a literal life.
 """
@@ -90,6 +96,18 @@ class Life:
     def beats(s):
         if not s.beats_p.is_file():return []
         return [json.loads(x) for x in s.beats_p.read_text(encoding='utf-8').splitlines() if x.strip()]
+    def cut_torn_beat(s):
+        """a stop while a beat line was being written leaves part of a line: cut it (the beat is lived again)"""
+        if not s.beats_p.is_file():return 0
+        b=s.beats_p.read_bytes();keep=b.rfind(b'\n')+1
+        if keep==len(b):
+            return 0
+        with s.beats_p.open('r+b') as f:f.truncate(keep);f.flush();os.fsync(f.fileno())
+        return len(b)-keep
+    def save_answers(s,answers):
+        tmp=s.answers_p.with_suffix('.tmp');tmp.write_text(json.dumps(answers,ensure_ascii=False)+'\n',encoding='utf-8')
+        with tmp.open('rb') as f:os.fsync(f.fileno())
+        os.replace(tmp,s.answers_p)
 
 def du(p):
     n=0
@@ -170,13 +188,21 @@ def one_beat(L,k,P,answers,st):
 def live(L,a):
     st=L.read() if L.state_p.is_file() else setup(L,a)
     if st.get('finished'):print(json.dumps({'finished':True,'report':str(L.work/'report.json')}));return st
-    P=pool();answers=json.loads(L.answers_p.read_text(encoding='utf-8')) if L.answers_p.is_file() else {}
+    P=pool();torn=L.cut_torn_beat()
+    answers=json.loads(L.answers_p.read_text(encoding='utf-8')) if L.answers_p.is_file() else {}
     rows=L.beats();k=len(rows);t_start=time.monotonic();seg={'pid':os.getpid(),'start_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'first_beat':k}
+    if st.get('open_segment'):                   # the last segment did not close: it was stopped from outside
+        o=st.pop('open_segment');last=rows[-1] if rows else {}
+        stop={'segment':o,'last_beat':last.get('beat'),'last_beat_utc':last.get('utc'),'resumed_utc':seg['start_utc'],
+              'seconds_since_last_beat':round((time.time_ns()-int(last['ns']))/1e9,1) if last else None,'torn_beat_bytes_cut':torn}
+        st.setdefault('unplanned_stops',[]).append(stop)
+        st.setdefault('anchors',[]).append(anchor(L,f'resume_{len(st["unplanned_stops"]):02d}'))
+    st['open_segment']=seg;L.write(st)
     started_ns=int(st['started_ns']);done=False
     while True:
         b0=time.monotonic()
         row=one_beat(L,k,P,answers,st)
-        L.log(row);L.answers_p.write_text(json.dumps(answers,ensure_ascii=False)+'\n',encoding='utf-8');k+=1
+        L.log(row);L.save_answers(answers);k+=1
         # the run ends with the first tick at or after the target, on the record's clock and since the start witness
         el=row.get('elapsed') or 0.0;tick_ns=started_ns+int(el*1e9)
         ws=(st.get('witness') or {}).get('start',{}).get('witnessed_utc_ns')
@@ -185,6 +211,7 @@ def live(L,a):
         if nxt+st['beat_seconds']-t_start>a.segment_seconds:break           # the next beat would end after the segment
         time.sleep(max(0.0,nxt-time.monotonic()))
     seg['end_utc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime());seg['last_beat']=k-1;st['segments'].append(seg)
+    st.pop('open_segment',None)
     if done:
         if a.witness_key:st['witness']['end']=witness(L,a.witness_key,'end')
         st.setdefault('anchors',[]).append(anchor(L,'end'))
@@ -237,7 +264,7 @@ def report(L,a):
           'G4_every_audit':bool(audits) and not bad_audits,
           'G5_answers_steady':not changed and not new_wrong,
           'G6_lesson_kept':lesson_beat is not None and bool(inv_after) and all(x==INVENTORY_A for x in inv_after) and all(x is None or x!=INVENTORY_A for x in inv_before),
-          'G7_no_command_failed':not fails}
+          'G7_no_command_failed':not fails and not st.get('crashes')}
     first_h,last_h=(by_hour[0],by_hour[-1]) if by_hour else ({},{})
     rep={'schema':'tukuyo.realtime_life_report/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_utc':st['started_utc'],
          'finished_utc':st.get('finished_utc'),'target_seconds':st['target_seconds'],'beat_seconds':st['beat_seconds'],'pool_sha256':st['pool_sha256'],
@@ -251,6 +278,7 @@ def report(L,a):
                     'came_back':sum(1 for r in rows if 'same_as_first' in r)},
          'lesson':{'beat':lesson_beat,'before':inv_before,'after_count':len(inv_after),'after_all_46':all(x==INVENTORY_A for x in inv_after) if inv_after else None},
          'checkpoints':[r['beat'] for r in rows if r.get('checkpoint')],'failed_commands':fails[:20],
+         'unplanned_stops':st.get('unplanned_stops',[]),'crashes':st.get('crashes',[]),
          'by_hour':by_hour,
          'watched':{'solve_ms_median_first_hour':first_h.get('solve_ms_median'),'solve_ms_median_last_hour':last_h.get('solve_ms_median'),
                     'tick_ms_median_first_hour':first_h.get('tick_ms_median'),'tick_ms_median_last_hour':last_h.get('tick_ms_median'),
@@ -278,7 +306,12 @@ def main():
     if a.report_only:report(L,a);return
     if L.state_p.is_file() and a.witness_trust_file:
         st=L.read();st['witness_trust_file']=str(Path(a.witness_trust_file).resolve());L.write(st)
-    live(L,a)
+    try:live(L,a)
+    except BaseException as e:                   # the tool itself stopped by an error: a crash (G7), not a stop from outside
+        if L.state_p.is_file() and not isinstance(e,KeyboardInterrupt):
+            st=L.read();st.setdefault('crashes',[]).append({'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'error':(type(e).__name__+':'+str(e))[:300]})
+            st.pop('open_segment',None);L.write(st)
+        raise
     if a.witness_trust_file and L.state_p.is_file():
         st=L.read()
         if not st.get('witness_trust_file'):st['witness_trust_file']=str(Path(a.witness_trust_file).resolve());L.write(st)
