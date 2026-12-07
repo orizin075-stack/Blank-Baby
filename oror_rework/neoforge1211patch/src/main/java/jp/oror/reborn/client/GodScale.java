@@ -9,9 +9,13 @@ import java.util.Map;
  * The factor scales the whole rig about its root, which stands on the ground, so they keep their feet.
  */
 public final class GodScale {
-    /** Drawn height over hitbox height: Kurma 40 blocks, Yggdrasil 60, Bahamut 26, Chaos 16, Enkou 12. */
+    /**
+     * Drawn height over hitbox height: Kurma 12 blocks, Yggdrasil 14, Bahamut 10, Chaos 7, Enkou 7. (r94, the user:
+     * "デカすぎるのもどうかと思う描画できなくてバグるよ") No more than about fourteen blocks: the 40-60 block ones went past what
+     * the game draws well (pieces cut off by near walls and chunks, flicker at the edge of the view).
+     */
     private static final Map<String, Float> SCALE = Map.of(
-        "kurma", 40F / 3F, "yggdrasil", 60F / 7F, "bahamut", 26F / 3F, "chaos", 16F / 3F, "enkou", 12F / 2.8F);
+        "kurma", 12F / 3F, "yggdrasil", 14F / 7F, "bahamut", 10F / 3F, "chaos", 7F / 3F, "enkou", 7F / 2.8F);
 
     private GodScale() {
     }
