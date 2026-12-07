@@ -1161,9 +1161,17 @@ public final class Look {
             PLAN.put(t0, () -> wazaStage(mc, character));
             PLAN.put(t0 + 30, () -> wazaView(mc));
             PLAN.put(t0 + 40, () -> wazaStart(mc, id));
-            PLAN.put(t0 + 40 + Math.max(1, windup - 1), () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_w", prefix, kk, id)));
-            PLAN.put(t0 + 40 + windup + first + 1, () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_s", prefix, kk, id)));
-            PLAN.put(t0 + 40 + windup + Math.max(first + 3, active - 2), () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_a", prefix, kk, id)));
+            int tw = t0 + 40 + Math.max(1, windup - 1), ts = t0 + 40 + windup + first + 1, ta = t0 + 40 + windup + Math.max(first + 3, active - 2);
+            // (r94) the camera back in its place before each still: a song or a blast had thrown the watching player off the
+            // stage (Bahamut's song, a forest)
+            for (int st : new int[]{tw, ts, ta}) {
+                if (st - 2 > t0 + 40) {
+                    PLAN.putIfAbsent(st - 2, () -> wazaView(mc));
+                }
+            }
+            PLAN.put(tw, () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_w", prefix, kk, id)));
+            PLAN.put(ts, () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_s", prefix, kk, id)));
+            PLAN.put(ta, () -> shot(mc, String.format(java.util.Locale.ROOT, "%s_%02d_%s_a", prefix, kk, id)));
             at = t0 + 40 + windup + active + 30;
         }
         note("waza scenes planned to tick " + at);
