@@ -260,7 +260,7 @@ public final class RelicArts {
    }
 
    public static void equip(SupremeEntity b) {
-      if (b.getMainHandItem().isEmpty() && b.spec != null) {
+      if (b.getMainHandItem().isEmpty() && b.spec != null && !jp.oror.reborn.waza.MelsCastle.handlessGod(b)) {
          DeferredItem<Item> relic = CharacterRelics.ITEMS.get(b.spec.id + "_weapon");
          if (relic != null) {
             b.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack((ItemLike)relic.get()));

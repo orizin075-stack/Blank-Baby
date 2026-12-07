@@ -65,8 +65,16 @@ public final class MelsCastle {
         letGo(e.getEntity());
     }
 
+    /** (r94) The gods that are not people (beasts, dragons, the tree, the slime): no hands, so no weapon in them. */
+    public static final java.util.Set<String> HANDLESS_GODS = java.util.Set.of(
+        "mels", "chaos", "hephaistos", "enkou", "kurma", "teia", "bahamut", "eomaia", "demiurgos", "yggdrasil");
+
+    public static boolean handlessGod(Object e) {
+        return e instanceof SupremeEntity b && b.spec != null && HANDLESS_GODS.contains(b.spec.id);
+    }
+
     private static void letGo(net.minecraft.world.entity.Entity e) {
-        if (isMels(e) && !e.level().isClientSide) {
+        if (handlessGod(e) && !e.level().isClientSide) {
             SupremeEntity b = (SupremeEntity) e;
             for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND}) {
                 if (!b.getItemBySlot(slot).isEmpty()) {
