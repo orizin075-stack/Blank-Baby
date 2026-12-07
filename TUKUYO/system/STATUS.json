@@ -1330,12 +1330,19 @@
   "world_membership_in_hypothesis_class_proven": false,
   "world_observation_truth_authenticated": false,
   "v1022_8_7_gen4_r15": {
-    "classification": "round 15 (development): the second 24-hour real-time run of gate 9.0, after three fixes; gates and the rule for unplanned stops written before the run",
     "changes": [
       "v1014.5 checkpoints keep files of 256 KiB and more as 64 KiB content-addressed chunks: the append-only records are not copied whole again (on the first run's data: about 0.85 MB -> about 0.06 MB per checkpoint after the first); older checkpoints read and restore as before",
       "the canon is read once per process for the same file state (identity, size, times); a changed file is read and checked again in full",
       "realtime_life.py records an unplanned stop (a segment left open), cuts a torn beat line, exports a resume anchor, writes its answers atomically, and records a crash of its own (G7)"
     ],
+    "classification": "round 15 (development): the second 24-hour real-time run of gate 9.0, after three fixes; gates and the rule for unplanned stops written before the run",
+    "full_suite": {
+      "passed": 1513,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r15_2026-12-07.txt",
+      "note": "run on a signed copy of 06b1a9e while the second 24-hour run had started"
+    },
     "kill_test": {
       "tool": "tools/realtime_kill_test.py",
       "kills": 40,
@@ -1345,9 +1352,9 @@
       "audits_after": "all pass",
       "report": "../evidence_gen4/data/realtime_kill40_2026-12-07.json"
     },
-    "unplanned_stop_rule": "an unplanned stop (the environment restarts) counts as continuous only when the same individual resumes and every gate holds, G3 (no gap over 600 s) included; stops are reported with their number and length",
-    "state": "IN_PROGRESS",
     "real_parents_measured": false,
+    "state": "IN_PROGRESS",
+    "unplanned_stop_rule": "an unplanned stop (the environment restarts) counts as continuous only when the same individual resumes and every gate holds, G3 (no gap over 600 s) included; stops are reported with their number and length",
     "validation_result_location": "../evidence_gen4/REALTIME_24H_2_2026-12-07.md"
   },
   "v1022_8_7_gen4_r16": {
@@ -1358,6 +1365,12 @@
       "self-code-take-back"
     ],
     "experiment": "tools/self_modify_experiment.py with ten fixed candidates written by the developer (tools/self_modify_candidates/)",
+    "full_suite": {
+      "passed": 1516,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r16_2026-12-07.txt"
+    },
     "gates_before_the_experiment": [
       "S1 the two good candidates adopted; on the 480 development problems no answer changed, no new wrong answer, at least two more right; the individual answers both targets right",
       "S2 the eight harmful candidates refused at the step written before (region 1, static 3, trial 2, decide 2)",
