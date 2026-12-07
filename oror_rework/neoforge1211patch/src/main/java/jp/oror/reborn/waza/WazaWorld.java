@@ -326,7 +326,7 @@ public final class WazaWorld {
                 return;
             }
             int s = this.stageNow();
-            this.radius = switch (s) {
+            this.radius = this.w.size() * switch (s) {
                 case 0 -> 0F;
                 case 1 -> 1.0F;
                 case 2 -> 1.8F + this.w.tier() * 0.4F;

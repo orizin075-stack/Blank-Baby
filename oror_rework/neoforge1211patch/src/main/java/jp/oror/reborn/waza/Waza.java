@@ -70,6 +70,26 @@ public record Waza(int index, String id, String character, int n, String name, i
 
     // ------------------------------------------------------------------------------------------------------- the book
 
+    /**
+     * (r94, the user: "攻撃の規模も大きくね　デカいし") The great beasts' techniques at the size of their bodies: reach, fields,
+     * songs, shots and growths grow by about their drawn height over a person's (Kurma 12 blocks, Yggdrasil 14, Bahamut 10,
+     * Eomaia 9, Demiurgos and Hephaistos 8, Chaos and Enkou 7, Teia 5), a reach no further than 48 blocks.
+     */
+    private static final Map<String, Float> SIZE = Map.of(
+        "kurma", 2.4F, "yggdrasil", 2.4F, "bahamut", 2.2F, "eomaia", 2.0F, "demiurgos", 1.9F,
+        "hephaistos", 1.9F, "chaos", 1.7F, "enkou", 1.7F, "teia", 1.4F);
+    static final float MAX_REACH = 48F;
+
+    /** How many times a person's size the character's techniques are (1 for all but the great beasts). */
+    public static float size(String character) {
+        Float f = character == null ? null : SIZE.get(character);
+        return f == null ? 1F : f;
+    }
+
+    public float size() {
+        return size(this.character);
+    }
+
     public static final List<Waza> ALL;
     public static final Map<String, List<Waza>> BY_CHARACTER;
     public static final Map<String, Waza> BY_ID;
@@ -148,7 +168,7 @@ public record Waza(int index, String id, String character, int n, String name, i
                 }
                 Waza w = new Waza(i++, a.get(0).getAsString(), a.get(1).getAsString(), a.get(2).getAsInt(), a.get(3).getAsString(),
                     a.get(4).getAsInt(), b, a.get(6).getAsInt(), a.get(7).getAsInt(), a.get(8).getAsInt(), a.get(9).getAsInt(),
-                    a.get(10).getAsFloat(), hits, Collections.unmodifiableList(verbs), a.get(13).getAsString(), a.get(14).getAsInt(),
+                    big(a.get(1).getAsString(), a.get(10).getAsFloat()), hits, Collections.unmodifiableList(verbs), a.get(13).getAsString(), a.get(14).getAsInt(),
                     Math.max(1, Math.min(6, a.get(15).getAsInt())), colours, sounds, props, lk, ln, particles, ints(a.get(21).getAsJsonArray()));
                 if (a.size() > 22 && !a.get(22).isJsonNull()) {
                     Casters.POWER.put(w.id(), a.get(22).getAsFloat());
@@ -160,6 +180,11 @@ public record Waza(int index, String id, String character, int n, String name, i
         } catch (Exception ex) {
             throw new IllegalStateException(file + ": " + ex, ex);
         }
+    }
+
+    private static float big(String character, float range) {
+        float f = size(character);
+        return f == 1F ? range : Math.max(range, Math.min(range * f, MAX_REACH));
     }
 
     private static int[] ints(JsonArray a) {

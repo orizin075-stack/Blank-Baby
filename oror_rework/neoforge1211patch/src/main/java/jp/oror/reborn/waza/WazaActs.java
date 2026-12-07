@@ -600,7 +600,7 @@ final class WazaActs {
                 double spread = (k - (n - 1) / 2.0) * 0.12;
                 d = d.yRot((float) spread);
             }
-            WazaWorld.Bolt bolt = new WazaWorld.Bolt(c, from, d.scale(speed), 0.3F + w.tier() * 0.15F, (int) (w.range() / speed) + 20, i, each);
+            WazaWorld.Bolt bolt = new WazaWorld.Bolt(c, from, d.scale(speed), (0.3F + w.tier() * 0.15F) * w.size(), (int) (w.range() / speed) + 20, i, each);
             if (c.target != null && (w.shape() == 0 || w.shape() == 6 || w.shape() == 13 || text.contains("追") || w.tier() >= 2)) {
                 bolt.homing = c.target;
             }
@@ -1046,11 +1046,11 @@ final class WazaActs {
     // --------------------------------------------------------------------------------------- fields, rings, growths
 
     static float fieldRadius(Waza w) {
-        return Mth.clamp(w.range() * 0.5F, 3F, 16F);
+        return Mth.clamp(w.range() * 0.5F, 3F * w.size(), 16F * w.size());
     }
 
     static float songRadius(Waza w) {
-        return Mth.clamp(w.range(), 6F, 24F);
+        return Mth.clamp(w.range(), 6F * w.size(), 24F * w.size());
     }
 
     /** A body in a field: an enemy is held, slowed, turned over...; a friend is helped. Every second while inside. */
