@@ -24,6 +24,7 @@
 | `ecology_long_run.py` | 生態系の長い実行（`--max-ticks`、`--resume`） |
 | `realtime_life.py` | 1 体の個体を実時間で動かし続けて確かめる（9.0 の実時間の関所。区切りごとに同じ `--work` でもう一度呼ぶ。記録は `../../evidence_gen4/REALTIME_24H_2026-12-06.md`・`REALTIME_24H_2_2026-12-07.md`。予定外の停止を記録して続ける） |
 | `realtime_kill_test.py` | 実時間の個体を、外からでたらめな時刻に何度も止め（SIGKILL）、自分のまま続くかを確かめる（`../../evidence_gen4/REALTIME_24H_2_2026-12-07.md` §0.1） |
+| `self_modify_experiment.py` | 安全な自己改変の最初の実験：固定した 10 の候補（`self_modify_candidates/`）を個体に出し、守る範囲・静的な確かめ・砂場の試し・害の測定・取り消し・書き換えの見抜きを確かめる（`../../evidence_gen4/SELF_MODIFY_2026-12-07.md`） |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |
 | `chatgpt_connect.py` | ChatGPT のログイン（`../docs/README_V1022_6_6_CHATGPT_JA.md`） |

@@ -193,6 +193,12 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
     if own is not None:
         readings.append(evaluate(own['spec'],'own') if own.get('spec') else {'route':'own','ok':False,'reason':own.get('reason','OWN_UNREAD')})
         tukuyo_ok|=readings[-1]['ok']
+    # v1022.9: the readers it adopted itself (self_code.py), only when no reading of its own passed; in a process of their
+    # own, and through the same solver, checker and guards
+    if not tukuyo_ok and data is not None:
+        from . import self_code
+        sr=self_code.read(data,text)
+        if sr is not None:readings.append(evaluate(sr['spec'],'self'));tukuyo_ok|=readings[-1]['ok']
     use_llm=llm=='on' or (llm=='auto' and L.available())
     ps=(L.parents() or ['claude']) if use_llm else []
     if order:ps=[p for p in order if p in ps]+[p for p in ps if p not in order]

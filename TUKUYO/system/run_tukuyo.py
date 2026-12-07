@@ -100,7 +100,7 @@ def chat(api,data,trust=None,migration_trust=None):
         except Exception as e:print('ERROR',type(e).__name__+':'+str(e))
 
 def parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r15: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
+    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r16: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')
@@ -358,6 +358,11 @@ def parser():
     sub.add_parser('adaptive-status');sub.add_parser('adaptive-audit')
     sub.add_parser('calibrated-reflect');sub.add_parser('calibrated-status');sub.add_parser('calibrated-audit')
     sub.add_parser('resilient-status');sub.add_parser('resilient-audit')
+    c=sub.add_parser('self-code-propose',help='v1022.9: try a change of its own reading code (only its self region, g4/self_reader): a static check, a trial on a sandbox in processes of their own, adopted only when it reads problems of its own record it could not and does no harm on the tests, then probation (tukuyo_g4.self_code)')
+    c.add_argument('source',type=Path,help='a Python source defining read(text)');c.add_argument('--name',required=True);c.add_argument('--target',default='g4/self_reader')
+    c.add_argument('--tests',type=Path,help='JSON [{"text","gold"}]: the independent test set');c.add_argument('--note',default='')
+    sub.add_parser('self-code-status',help='v1022.9: the readers it adopted and every change it tried')
+    c=sub.add_parser('self-code-take-back',help='v1022.9: undo the last adopted reader (or --name); the record keeps both');c.add_argument('--name');c.add_argument('--why',default='TAKEN_BACK')
     c=sub.add_parser('g4-solve',help='generation 4: read a problem into the formal problem language, solve it exactly, commit only verified readings that agree');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto');c.add_argument('--no-learn',action='store_true')
     c.add_argument('--no-soul',action='store_true')
     c=sub.add_parser('g4-ask',help='generation 4: a problem is solved and checked; any other question is answered by the parents (Claude, ChatGPT, Gemini, as configured), marked unverified');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto')
@@ -1014,6 +1019,17 @@ def _main(argv=None):
                     res['order_it_would_ask']=g4_life.trust_order(data,g4_llm.parents())
                 except Exception as e:  # noqa: BLE001 - readiness does not need a living individual
                     res['trust_in_parents']=None;res['individual']=type(e).__name__
+            elif args.cmd in ('self-code-propose','self-code-status','self-code-take-back'):
+                _require_live(data)
+                from tukuyo_g4 import self_code as g4_self_code
+                from tukuyo_v977.whole_state import sync as whole_sync
+                if args.cmd=='self-code-status':res=g4_self_code.status(data)
+                else:
+                    if args.cmd=='self-code-propose':
+                        tests=json.loads(args.tests.read_text(encoding='utf-8')) if args.tests else []
+                        res=g4_self_code.propose(data,args.source.read_text(encoding='utf-8'),args.name,target=args.target,tests=tests,note=args.note)
+                    else:res=g4_self_code.take_back(data,args.name,args.why)
+                    whole_sync(data)
             elif args.cmd in ('g4-solve','g4-ask','g4-learned','g4-audit','g4-self','g4-remembered','g4-reflect'):
                 _require_live(data)
                 from tukuyo_g4 import api as g4_api,learn as g4_learn,life as g4_life,llm as g4_llm,memory as g4_memory

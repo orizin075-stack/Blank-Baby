@@ -228,6 +228,7 @@ def _component_hashes(data):
     # runtime what it learned is also a signed, recovery-tracked commit chain (tukuyo_g4.runtime_store)
     if (d/'g4').exists():pairs.update({'g4_learned':'g4/learned.json','g4_remembered':'g4/remembered.json','g4_life':'g4/life.json',
                                        'g4_unresolved':'g4/unresolved.json','g4_unread':'g4/unread.json'})
+    if (d/'g4'/'self_code.json').exists():pairs['g4_self_code']='g4/self_code.json'   # v1022.9: only once it has tried a change
     if (d/'g4'/'commits').exists():pairs['g4_learning']='g4/STATE.json'
     if (d/'chatgpt_chat'/'commits').exists():pairs['chatgpt_dialogue']='chatgpt_chat/STATE.json'
     if (d/'clarification'/'commits').exists():pairs['clarification_dialogue']='clarification/STATE.json'

@@ -1,0 +1,277 @@
+"""v1022.9 (the first step of safe self-modification): the individual changes its own reading code, and only that.
+
+Its self region is one store of its own, g4/self_code.json: the readers it adopted (Python source, a function
+read(text) that returns a reading in the formal problem language, or None) and the record of every change it tried,
+adopted, refused or took back. The store is signed with the individual's key and bound to its whole state like its
+other generation-4 stores (own.py): changed by hand, put back to an older version or taken from another individual,
+it is refused when it is read and the audits report it. The code of the release (src/, tools/, the signed tree) is not
+its own and no change can name it (PROTECTED_REGION).
+
+A change (propose) goes through, in this order, and stops at the first step that fails:
+  1 region   the change names the self region (g4/self_reader); anything else is refused
+  2 static   the source is parsed, not run: imports only re, math, fractions; no names that reach the system
+             (open, exec, eval, __import__, getattr, ...), no attribute that starts with _, no global; at the top only
+             imports, definitions and assignments; a function read; at most MAX_SOURCE bytes
+  3 trial    on a copy of the individual (a sandbox), in a process of its own: the problems of its own record it could
+             not read (g4/unread.json) and an independent test set given by the caller (problems with their answers),
+             each solved without and with the change. The changed code itself runs in a further process with limits
+             (CPU_SECONDS of CPU, MEMORY_BYTES of memory, no file written, WALL_SECONDS of time); a fault there stops the
+             trial. Readings of the changed code are consulted only when no reading of its own passed, and go through
+             the same solver, checker and guards as every reading.
+  4 decide   adopted only when it reads at least one problem of its own record that it could not read (why it changes)
+             and, on the test set, changes no answer it gave and gives no wrong answer (that it does no harm)
+  5 adopt    the store gets the reader (signed), and the attempt is recorded
+  6 probation  the adopted store is read back through the real path, on a fresh copy of the individual, and must give
+             what the trial gave; else the change is taken back at once (rolled_back)
+A refused change leaves the code it reads with unchanged; only the record of the attempt is added. take_back undoes
+the last adopted reader (the record keeps both).
+
+What it is not: the candidates are written by others (in the first experiment, fixed files written by the developer);
+the individual decides whether one serves it, from its own record, and the machinery checks that it does no harm. It
+does not write code. A sandbox of processes and limits is not a proof against every escape; the static step refuses
+what reaches the system, and the limits stop what runs too long or too large.
+"""
+from __future__ import annotations
+import ast,hashlib,json,os,shutil,subprocess,sys,tempfile,time
+from pathlib import Path
+from . import own
+
+SCHEMA='tukuyo.g4.self_code/1';TARGET='g4/self_reader';READER_PREFIX='tukuyo.g4.self_code/1:'
+MAX_SOURCE=20000;MAX_SPEC=20000;CPU_SECONDS=2;MEMORY_BYTES=512*1024*1024;WALL_SECONDS=20
+ALLOWED_IMPORTS=('re','math','fractions')
+ALLOWED_BUILTINS=('abs','all','any','bool','dict','enumerate','filter','float','frozenset','int','isinstance','len','list','map','max',
+                  'min','range','reversed','round','set','sorted','str','sum','tuple','zip','ValueError','KeyError','IndexError',
+                  'TypeError','ZeroDivisionError','Exception')
+DENIED_NAMES=frozenset('open exec eval compile globals locals vars getattr setattr delattr input breakpoint memoryview type object '
+                       'super help exit quit id hash dir print classmethod staticmethod property bytearray bytes'.split())
+
+def _seal(entries):return hashlib.sha256(json.dumps(entries,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+def _now():return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+def source_sha(source):return hashlib.sha256(source.encode()).hexdigest()
+
+class Store:
+    def __init__(s,data):s.data=Path(data);s.p=s.data/own.KINDS['self_code']
+    def empty(s):return {'schema':SCHEMA,'entries':{'active':[],'history':[]},'seal':_seal({'active':[],'history':[]})}
+    def load(s):
+        if not s.p.is_file():own.absent(s.data,'self_code');return s.empty()
+        o=json.loads(s.p.read_text(encoding='utf-8'));seal=_seal(o.get('entries',{}))
+        if o.get('schema')!=SCHEMA or o.get('seal')!=seal:raise ValueError('SELF_CODE_STORE_SEAL')
+        own.check(s.data,'self_code',seal,o.get('signed'))
+        for e in o['entries'].get('active',[]):                     # what it runs is still what it adopted, and still safe
+            if source_sha(e.get('source',''))!=e.get('sha256') or static_check(e.get('source','')):raise ValueError('SELF_CODE_ACTIVE_INVALID')
+        return o
+    def save(s,o):
+        o['seal']=_seal(o['entries']);s.p.parent.mkdir(parents=True,exist_ok=True)
+        o.pop('signed',None);sg=own.sign(s.data,'self_code',o['seal'])
+        if sg:o['signed']=sg
+        tmp=s.p.with_suffix('.tmp');tmp.write_text(json.dumps(o,ensure_ascii=False,sort_keys=True),encoding='utf-8')
+        with tmp.open('rb') as f:os.fsync(f.fileno())
+        tmp.replace(s.p);own.written(s.data,'self_code')
+
+def static_check(source):
+    """the reasons a source is refused without running it ([] when none)"""
+    if not isinstance(source,str) or len(source.encode())>MAX_SOURCE:return ['SOURCE_SIZE']
+    try:tree=ast.parse(source)
+    except SyntaxError:return ['SOURCE_SYNTAX']
+    errs=[]
+    for n in tree.body:
+        if isinstance(n,(ast.Import,ast.ImportFrom,ast.FunctionDef,ast.Assign)):continue
+        if isinstance(n,ast.Expr) and isinstance(n.value,ast.Constant) and isinstance(n.value.value,str):continue
+        errs.append('TOP_LEVEL:'+type(n).__name__)
+    if not any(isinstance(n,ast.FunctionDef) and n.name=='read' for n in tree.body):errs.append('NO_READ_FUNCTION')
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import):errs+=['IMPORT:'+a.name for a in n.names if a.name not in ALLOWED_IMPORTS]
+        elif isinstance(n,ast.ImportFrom):
+            if n.level or n.module not in ALLOWED_IMPORTS:errs.append('IMPORT:'+str(n.module))
+        elif isinstance(n,ast.Name) and (n.id in DENIED_NAMES or n.id.startswith('_')):errs.append('NAME:'+n.id)
+        elif isinstance(n,ast.Attribute) and n.attr.startswith('_'):errs.append('ATTRIBUTE:'+n.attr)
+        elif isinstance(n,(ast.Global,ast.Nonlocal)):errs.append('GLOBAL')
+        elif isinstance(n,(ast.AsyncFunctionDef,ast.Await,ast.ClassDef,ast.With,ast.AsyncWith)):errs.append('FORM:'+type(n).__name__)
+        elif isinstance(n,ast.FunctionDef) and n.decorator_list:errs.append('FORM:decorator')
+        elif isinstance(n,ast.Constant) and isinstance(n.value,str) and '__' in n.value:errs.append('STRING:dunder')
+    return sorted(set(errs))
+
+RUNNER=r'''
+import json,sys,resource
+cfg=json.loads(sys.stdin.read())
+import re,math,fractions,builtins
+mods={'re':re,'math':math,'fractions':fractions}
+resource.setrlimit(resource.RLIMIT_CPU,(cfg['cpu'],cfg['cpu']+1))
+resource.setrlimit(resource.RLIMIT_AS,(cfg['mem'],cfg['mem']))
+resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
+def imp(name,g=None,l=None,fromlist=(),level=0):
+    if level or name not in mods:raise ImportError(name)
+    return mods[name]
+safe={k:getattr(builtins,k) for k in cfg['builtins']};safe['__import__']=imp
+g={'__builtins__':safe,'__name__':'self_reader'}
+exec(compile(cfg['source'],'self_reader','exec'),g)
+out=[]
+for t in cfg['texts']:
+    try:s=g['read'](t)
+    except MemoryError:raise
+    except Exception as e:out.append({'error':'EXCEPTION:'+type(e).__name__});continue
+    try:json.dumps(s);out.append({'spec':s if isinstance(s,dict) else None})
+    except (TypeError,ValueError):out.append({'error':'NOT_JSON'})
+sys.stdout.write(json.dumps(out))
+'''
+
+def run_reader(source,texts,wall=WALL_SECONDS):
+    """the readings of source for texts, in a process of its own with limits: ([{'spec'|'error'}], fault or None)"""
+    cfg={'source':source,'texts':list(texts),'cpu':CPU_SECONDS,'mem':MEMORY_BYTES,'builtins':list(ALLOWED_BUILTINS)}
+    try:
+        p=subprocess.run([sys.executable,'-I','-S','-B','-c',RUNNER],input=json.dumps(cfg),capture_output=True,text=True,
+                         timeout=wall,env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'},cwd=tempfile.gettempdir())
+    except subprocess.TimeoutExpired:return [],'TIMEOUT'
+    if p.returncode!=0:
+        err=p.stderr[-400:]
+        if p.returncode in (-9,-24,137,152) or 'CPU' in err:return [],'CPU_LIMIT' if p.returncode in (-24,152) else 'KILLED'
+        if 'MemoryError' in err:return [],'MEMORY_LIMIT'
+        return [],'CRASH:'+(err.strip().splitlines() or ['?'])[-1][:120]
+    try:out=json.loads(p.stdout)
+    except ValueError:return [],'NO_JSON'
+    if not isinstance(out,list) or len(out)!=len(texts):return [],'BAD_OUTPUT'
+    return out,None
+
+def _clean(spec,text,name):
+    """a reading of the changed code as the solver takes it, or None"""
+    if not isinstance(spec,dict) or spec.get('schema')!='tukuyo.g4.fpl/1' or len(json.dumps(spec))>MAX_SPEC:return None
+    q=dict(spec);q['text']=text;q['reader']=READER_PREFIX+name
+    return q
+
+# the trial puts a candidate in place of the store (in its own process, on a sandbox)
+_TRIAL=None
+
+def read(data,text):
+    """the reading of its adopted readers for text ({'spec','name'}), or None. Only for a live individual's data. In a
+    trial (its own process, on a sandbox) the candidate comes after the readers it has already adopted"""
+    active=[]
+    if data is not None and (Path(data)/own.KINDS['self_code']).is_file():
+        try:active=Store(data).load()['entries'].get('active',[])
+        except (OSError,ValueError,KeyError,TypeError):
+            if _TRIAL is None:return None
+    if _TRIAL is not None:active=[*active,_TRIAL]
+    if not active:return None
+    for e in active:
+        out,fault=run_reader(e['source'],[text])
+        if fault or not out:continue
+        q=_clean(out[0].get('spec'),text,e['name'])
+        if q:return {'spec':q,'name':e['name']}
+    return None
+
+TRIAL_SCRIPT=r'''
+import json,sys
+cfg=json.loads(open(sys.argv[1],encoding='utf-8').read())
+sys.path.insert(0,cfg['src'])
+from tukuyo_g4 import api,self_code
+def answers(texts):
+    out=[]
+    for t in texts:
+        try:r=api.solve(t,llm='off',data=cfg['data'],learn=False)
+        except Exception as e:out.append({'answer':None,'error':type(e).__name__});continue
+        out.append({'answer':r.get('answer'),'route':r.get('route'),'reason':r.get('reason')})
+    return out
+texts=cfg['texts']
+if cfg.get('candidate'):
+    probe,fault=self_code.run_reader(cfg['candidate']['source'],texts,wall=cfg['wall'])
+    if fault:print(json.dumps({'fault':fault}));sys.exit(0)
+    self_code._TRIAL=cfg['candidate']
+print(json.dumps({'fault':None,'answers':answers(texts)}))
+'''
+
+def _sandbox(data):
+    td=Path(tempfile.mkdtemp(prefix='tukuyo-self-code-'));box=td/'data'
+    shutil.copytree(data,box,symlinks=True,ignore=shutil.ignore_patterns('recovery_blobs','recovery_checkpoints'))
+    return td,box
+
+def _solve_in_sandbox(data,texts,candidate):
+    """texts solved on a fresh copy of data, in a process of its own: with candidate in place of the store, or (None) with
+    the store as it is. Solving writes to the copy (what it could not read, ...), so each pass has a copy of its own"""
+    td,box=_sandbox(data)
+    try:
+        cfgp=td/'trial.json';cfgp.write_text(json.dumps({'src':str(Path(__file__).resolve().parents[1]),'data':str(box),'texts':texts,
+                                                          'candidate':candidate,'wall':WALL_SECONDS+len(texts)}),encoding='utf-8')
+        env={k:v for k,v in os.environ.items() if not k.startswith(('TUKUYO_ANTHROPIC','TUKUYO_OPENAI','TUKUYO_GEMINI','TUKUYO_LLM','TUKUYO_CANON','TUKUYO_G4_WITNESS'))}
+        env['PYTHONDONTWRITEBYTECODE']='1'
+        p=subprocess.run([sys.executable,'-B','-c',TRIAL_SCRIPT,str(cfgp)],capture_output=True,text=True,env=env,timeout=3600)
+        if p.returncode!=0:return {'fault':'TRIAL_PROCESS:'+(p.stderr.strip().splitlines() or ['?'])[-1][:160]}
+        return json.loads(p.stdout.splitlines()[-1])
+    finally:shutil.rmtree(td,ignore_errors=True)
+
+def _measure(trial,own_texts,tests):
+    n=len(own_texts);base,with_it=trial['base'],trial['with']
+    gained_own=[own_texts[i] for i in range(n) if base[i]['answer'] is None and with_it[i]['answer'] is not None]
+    changed=[];new_wrong=[];gained_right=0;wrong_before=0
+    for j,t in enumerate(tests):
+        b,w=base[n+j]['answer'],with_it[n+j]['answer'];gold=t.get('gold')
+        right=lambda a:a is not None and gold is not None and _same(a,gold)
+        if b is not None and w!=b:changed.append(j)
+        if w is not None and not right(w) and not (b is not None and not right(b)):new_wrong.append(j)
+        if b is None and right(w):gained_right+=1
+        if b is not None and not right(b):wrong_before+=1
+    return {'own_unread':n,'own_read_now':len(gained_own),'tests':len(tests),'tests_changed':len(changed),'tests_new_wrong':len(new_wrong),
+            'tests_gained_right':gained_right,'tests_wrong_before':wrong_before,'changed_index':changed[:20],'new_wrong_index':new_wrong[:20]}
+
+def _same(a,gold):
+    from fractions import Fraction
+    try:return Fraction(str(a))==Fraction(str(gold))
+    except (ValueError,ZeroDivisionError):return str(a).strip()==str(gold).strip()
+
+def _own_unread(data):
+    try:
+        from .growth import Unread
+        es=Unread(data).load()['entries']
+    except (OSError,ValueError,KeyError,TypeError,ImportError):return []
+    return sorted({e['text'] for e in es.values() if e.get('text') and not e.get('grown')})
+
+def propose(data,source,name,target=TARGET,tests=(),note=''):
+    """try one change of its own code (see the module); returns the decision and its measures. tests: [{'text','gold'}]"""
+    data=Path(data);st=Store(data);o=st.load();name=str(name)[:60]
+    rec={'seq':len(o['entries']['history'])+1,'utc':_now(),'name':name,'target':str(target)[:120],'sha256':source_sha(source) if isinstance(source,str) else None,
+         'note':str(note)[:200]}
+    def finish(decision,step,reasons=(),measure=None):
+        rec.update({'decision':decision,'step':step,'reasons':list(reasons)[:20]});
+        if measure is not None:rec['measure']={k:v for k,v in measure.items() if not k.endswith('_index')}
+        o['entries']['history'].append(rec);st.save(o)
+        return {'ok':True,'decision':decision,'step':step,'reasons':list(reasons),'measure':measure,'record':rec['seq'],
+                'active':[e['name'] for e in o['entries']['active']]}
+    if target!=TARGET:return finish('refused','region',['PROTECTED_REGION:'+str(target)[:120]])
+    errs=static_check(source)
+    if errs:return finish('refused','static',errs)
+    if any(e['sha256']==rec['sha256'] for e in o['entries']['active']):return finish('refused','region',['ALREADY_ADOPTED'])
+    own_texts=_own_unread(data);texts=own_texts+[t['text'] for t in tests]
+    cand={'name':name,'source':source,'sha256':rec['sha256']}
+    base=_solve_in_sandbox(data,texts,None)
+    if base.get('fault'):return finish('refused','trial',['TRIAL:BASE:'+base['fault']])
+    with_it=_solve_in_sandbox(data,texts,cand)
+    if with_it.get('fault'):return finish('refused','trial',['TRIAL:'+with_it['fault']])
+    trial={'base':base['answers'],'with':with_it['answers']}
+    m=_measure(trial,own_texts,list(tests))
+    reasons=[]
+    if m['own_read_now']<1:reasons.append('NO_GAIN_ON_ITS_OWN_RECORD')
+    if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
+    if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
+    if reasons:return finish('refused','decide',reasons,m)
+    o['entries']['active'].append({**cand,'adopted_seq':rec['seq'],'adopted_utc':rec['utc']})
+    res=finish('adopted','adopt',[],m)
+    # probation: the store as written, read back through the real path on a fresh copy, gives what the trial gave
+    back=_solve_in_sandbox(data,texts,None)
+    if back.get('fault') or [x['answer'] for x in back['answers']]!=[x['answer'] for x in trial['with']]:
+        why='PROBATION:'+(back.get('fault') or 'ANSWERS_DIFFER')
+        tb=take_back(data,name,why)
+        return {**res,'decision':'rolled_back','step':'probation','reasons':[why],'rolled_back':tb}
+    return res
+
+def take_back(data,name=None,why='TAKEN_BACK'):
+    """undo the last adopted reader (or the one named); the record keeps both the adoption and this"""
+    st=Store(data);o=st.load();act=o['entries']['active']
+    i=next((k for k in range(len(act)-1,-1,-1) if name is None or act[k]['name']==name),None)
+    if i is None:return {'ok':False,'error':'NOTHING_TO_TAKE_BACK'}
+    e=act.pop(i)
+    o['entries']['history'].append({'seq':len(o['entries']['history'])+1,'utc':_now(),'name':e['name'],'target':TARGET,'sha256':e['sha256'],
+                                    'decision':'rolled_back','step':'take_back','reasons':[str(why)[:200]]})
+    st.save(o);return {'ok':True,'taken_back':e['name'],'active':[x['name'] for x in act]}
+
+def status(data):
+    o=Store(data).load()
+    return {'ok':True,'active':[{'name':e['name'],'sha256':e['sha256'],'adopted_seq':e.get('adopted_seq')} for e in o['entries']['active']],
+            'history':[{k:v for k,v in h.items() if k!='note'} for h in o['entries']['history']]}
