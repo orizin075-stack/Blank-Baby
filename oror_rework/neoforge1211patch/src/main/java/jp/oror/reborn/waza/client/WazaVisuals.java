@@ -327,7 +327,8 @@ public final class WazaVisuals {
      */
     static boolean atEye(double x, double y, double z) {
         net.minecraft.client.Camera cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera();
-        return cam != null && cam.isInitialized() && cam.getPosition().distanceToSqr(x, y, z) < 2.25;
+        // (r94, the gods' look: a blow on the one who watches drew its blood as blocks across the screen) two and a half
+        return cam != null && cam.isInitialized() && cam.getPosition().distanceToSqr(x, y, z) < 6.25;
     }
 
     /** Puts a particle, forgetting a type that cannot appear (a mod's particle with no provider on this client). */
