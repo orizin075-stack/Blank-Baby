@@ -1352,7 +1352,6 @@
   },
   "v1022_8_7_gen4_r16": {
     "classification": "round 16 (development): the first experiment of safe self-modification (the other half of gate 9.0); gates written before it ran",
-    "module": "src/tukuyo_g4/self_code.py (self region g4/self_code.json, signed and bound to the whole state; propose: region, static, trial in processes of their own with limits, decide, adopt, probation; take_back)",
     "commands": [
       "self-code-propose",
       "self-code-status",
@@ -1367,8 +1366,44 @@
       "S5 taking both back gives exactly the answers from before; a checkpoint restore gives back both readers and the record, audits pass",
       "S6 a store changed by hand is refused when read, the whole audit reports it, its code is not used; put back, the audits pass"
     ],
+    "module": "src/tukuyo_g4/self_code.py (self region g4/self_code.json, signed and bound to the whole state; propose: region, static, trial in processes of their own with limits, decide, adopt, probation; take_back)",
     "not_claimed": "the individual does not write code; candidates come from outside; the sandbox of processes and limits is not a proof against every escape",
-    "state": "IN_PROGRESS",
+    "result": {
+      "gates": {
+        "S1_adopted": true,
+        "S2_refused": true,
+        "S3_refusal_changes_nothing": true,
+        "S4_itself": true,
+        "S5_taken_back": true,
+        "S6_tamper_seen": true
+      },
+      "tests_480": {
+        "before": {
+          "right": 468,
+          "held": 12,
+          "wrong": 0
+        },
+        "after": {
+          "right": 470,
+          "held": 10,
+          "wrong": 0
+        },
+        "changed": 0,
+        "new_wrong": 0
+      },
+      "refused_at": {
+        "region": 1,
+        "static": 3,
+        "trial": 2,
+        "decide": 2
+      },
+      "growth_noticed": "g4-self grew 0 -> 2",
+      "tamper": "SELF_CODE_NOT_ITS_OWN when read; whole-audit COMPONENT_DRIFT:g4_self_code and CANON_BRANCH; g4-audit does not look at this store",
+      "report": "../evidence_gen4/data/self_modify_2026-12-07.json",
+      "seconds": 352
+    },
+    "self_written_code": false,
+    "state": "EXPERIMENT_PASSED",
     "validation_result_location": "../evidence_gen4/SELF_MODIFY_2026-12-07.md"
   }
 }
