@@ -1402,6 +1402,10 @@ public final class Look {
         }
         double back = 5 + h * 1.6;
         view(mc, back * 0.55, 1.2 + h * 0.55, 10 - back * 0.85, 33F, 8F);
+        // (r94) the watching player struck by the technique wore its effects: their swirls drew at the eye as purple blocks
+        IntegratedServer server = mc.getSingleplayerServer();
+        String name = mc.player.getGameProfile().getName();
+        server.execute(() -> command(server, "effect clear " + name));
     }
 
     private static void wazaStart(Minecraft mc, String id) {
