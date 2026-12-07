@@ -1046,11 +1046,11 @@ final class WazaActs {
     // --------------------------------------------------------------------------------------- fields, rings, growths
 
     static float fieldRadius(Waza w) {
-        return Mth.clamp(w.range() * 0.5F, 3F * w.size(), 16F * w.size());
+        return Mth.clamp(w.range() * 0.5F, 3F * w.size(), Math.min(16F * w.size(), Math.max(16F, Waza.MAX_AREA)));
     }
 
     static float songRadius(Waza w) {
-        return Mth.clamp(w.range(), 6F * w.size(), 24F * w.size());
+        return Mth.clamp(w.range(), 6F * w.size(), Math.min(24F * w.size(), Math.max(24F, Waza.MAX_AREA)));
     }
 
     /** A body in a field: an enemy is held, slowed, turned over...; a friend is helped. Every second while inside. */

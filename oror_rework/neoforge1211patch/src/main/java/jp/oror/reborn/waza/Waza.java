@@ -79,6 +79,8 @@ public record Waza(int index, String id, String character, int n, String name, i
         "kurma", 2.4F, "yggdrasil", 2.4F, "bahamut", 2.2F, "eomaia", 2.0F, "demiurgos", 1.9F,
         "hephaistos", 1.9F, "chaos", 1.7F, "enkou", 1.7F, "teia", 1.4F);
     static final float MAX_REACH = 48F;
+    /** A great beast's field or song no wider than this radius (a 48-block song threw everything off the stage). */
+    static final float MAX_AREA = 32F;
 
     /** How many times a person's size the character's techniques are (1 for all but the great beasts). */
     public static float size(String character) {

@@ -73,7 +73,11 @@ public final class WazaVisuals {
         "rift", "void", "abyss", "portal", "lightning", "thunder", "smoke", "swirl", "cyclone", "geyser", "eruption", "nuke", "meteor", "comet",
         "trail", "streak", "ray", "column", "tower", "circle", "emitter", "burst", "shockwave", "quake", "tremor", "flare", "glare",
         // (059) drawn as the magenta and black of a missing texture in the pack (Legendary Monsters' soul strike)
-        "soul_strike", "soul_shoot");
+        "soul_strike", "soul_shoot",
+        // (r94, the gods' look) Nightfall's parry sparks that spread or close as a ring read the speed as their size and
+        // grew to a ring of blocks before the camera (Teia's windup); Weapons of Miracles' soul_protection needs a body
+        // and brought the client down
+        "expansive", "contractive", "soul_protection");
     private static Map<Theme, List<SimpleParticleType>> themes;
     private static final List<String> SKIPPED = new ArrayList<>();
     /** (r94) The namespaces the technique particles are chosen from. */
