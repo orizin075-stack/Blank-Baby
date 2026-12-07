@@ -172,11 +172,10 @@ public final class WazaClient {
         };
     }
 
+    /** (r94, the look: a mod's particle that needs an entity, Weapons of Miracles' soul_protection, threw and brought the
+     * client down) through the guarded put, which forgets a type that cannot appear rather than crash. */
     static void put(ClientLevel l, ParticleOptions p, Vec3 at, double vx, double vy, double vz) {
-        if (WazaVisuals.atEye(at.x, at.y, at.z)) {
-            return;
-        }
-        l.addParticle(p, at.x, at.y, at.z, vx, vy, vz);
+        WazaVisuals.put(l, p, at.x, at.y, at.z, vx, vy, vz);
     }
 
     static void circle(ClientLevel l, ParticleOptions p, Vec3 c, double r, int n, double turn) {
