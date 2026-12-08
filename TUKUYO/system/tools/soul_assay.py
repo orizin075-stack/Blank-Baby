@@ -545,7 +545,7 @@ def m_self_knowledge(cli,work,ctx):
             'the_humility_is_its_own':fresh_r.get('answer')==SK_B_ALONE[1],
             'self_knowledge_survives_forgetting':bool(know) and me2.get('self_knowledge')==know,
             'trusts_itself_again_when_confirmed':again.get('answer')==SK_B_ALONE[1],
-            'in_its_soul_under_its_law':bool(ev) and all(e.get('law')==3 for e in ev),
+            'in_its_soul_under_its_law':bool(ev) and life.LAW>=3 and all(e.get('law')==life.LAW for e in ev),   # law 3 and later keep what it knows of itself
             'audits_pass':all(x['ok'] for x in au.values())}
     return {'ok':all(checks.values()),'checks':checks,'self_knowledge':know,'after_forgetting':me2.get('self_knowledge'),
             'held_back':{k:doubt.get(k) for k in ('answer','reason')},'log':log,'audits':au,'self_events':len(ev)}
