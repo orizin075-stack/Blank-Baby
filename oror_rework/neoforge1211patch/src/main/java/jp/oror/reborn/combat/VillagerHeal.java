@@ -20,6 +20,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class VillagerHeal {
+    private static int HEAL_LINES;
     private VillagerHeal() {
     }
 
@@ -121,6 +122,16 @@ public final class VillagerHeal {
                 why(v, "health " + v.getHealth() + " over " + share);
             }
             return;
+        }
+        if (HEAL_LINES < 20) {
+            // (r94 debug) why a villager is short when it heals: its health, its maximum and that maximum's base, its age
+            HEAL_LINES++;
+            var hp = v.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            org.slf4j.LoggerFactory.getLogger("OROR Villagers").info("VILLAGER-HEAL {\"health\":{},\"max\":{},\"base\":{},\"mods\":\"{}\",\"age\":{},\"lastHurtBy\":\"{}\",\"foe\":\"{}\"}",
+                v.getHealth(), v.getMaxHealth(), hp == null ? -1 : hp.getBaseValue(),
+                hp == null ? "" : hp.getModifiers().stream().map(m -> m.id().getPath() + "=" + m.amount() + "/" + m.operation()).toList(),
+                v.tickCount, v.getLastHurtByMob() == null ? "-" : v.getLastHurtByMob().getType().toShortString() + "@" + (v.tickCount - v.getLastHurtByMobTimestamp()),
+                t.getType().toShortString());
         }
         v.heal((float) Math.min(v.getMaxHealth() * 0.2, 12.0 * MobMind.strength(v)));
         MobMind.practice(v, "healing", 2);

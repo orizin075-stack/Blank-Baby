@@ -23,6 +23,11 @@ public abstract class VillagerRoleHealthMixin {
     private static void oror$after(Mob m, CallbackInfo ci) {
         float[] r = jp.oror.reborn.village.VillagerRegen.RATIO.get();
         jp.oror.reborn.village.VillagerRegen.RATIO.remove();
+        if (!jp.oror.reborn.village.VillagerRegen.told) {
+            jp.oror.reborn.village.VillagerRegen.told = true;
+            org.slf4j.LoggerFactory.getLogger("OROR Villagers").info("VILLAGER-ROLE-HEALTH {\"ratio\":{},\"maxBefore\":{},\"maxAfter\":{},\"health\":{}}",
+                r == null ? -1 : r[0], r == null ? -1 : r[1], m.getMaxHealth(), m.getHealth());
+        }
         if (r != null && m.isAlive() && m.getMaxHealth() > r[1] + 0.01F) {
             m.setHealth(Math.max(m.getHealth(), Math.min(m.getMaxHealth(), r[0] * m.getMaxHealth())));
         }
