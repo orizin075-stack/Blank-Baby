@@ -1,0 +1,11 @@
+v1022.8.7+gen4-r18 (678f834), full suite on a signed copy of the tree, two parts, after installing requirements-dev.txt
+part 1:
+start 2026-12-08T14:08:06Z
+799 passed in 1745.78s (0:29:05)
+exit=0 end 2026-12-08T14:37:13Z
+part 2:
+start 2026-12-08T14:08:11Z
+743 passed in 1646.50s (0:27:26)
+exit=0 end 2026-12-08T14:35:39Z
+total: 1542 passed, 0 failed, 0 skipped
+first run (before the development packages were installed in the new environment, and before the growth test expected 'recovered'): part 1 790 passed 9 failed, part 2 737 passed 4 failed 2 skipped; 14 of the 15 were missing packages (openai, httpx, jwt, google-genai), 1 was tests/test_g4_growth.py
