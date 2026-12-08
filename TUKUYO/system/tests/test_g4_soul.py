@@ -23,7 +23,7 @@ def test_law_1_is_unchanged():
     s=W._apply_experience_mutation(s,'honesty',0.5,0.3,'z','')
     assert s['core_values']['truthfulness']==0.653 and 'trust' not in s
     assert _apply(_soul(),300,'learning',0.5,0.4,'g4:x','',law=1)['core_values']['curiosity']==1.0   # pinned
-    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=4)
+    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=5)
 
 def test_law_3_is_law_2_and_what_it_knows_of_itself():
     # law 3 lives every experience as law 2 does ...
@@ -96,7 +96,8 @@ def test_a_thought_cut_short_is_finished_at_the_next_start(tmp_path,child):
         r=cli(d,'think','--',L.T,replay=rec,crash=point);assert r.get('rc')==-9,(point,r)     # killed inside the episode
         assert len(_g4_events(d))<4
         a=cli(d,'whole-audit');assert a['ok'],(point,a)                                     # the next start finished it
-        assert [e['kind'] for e in _g4_events(d)]==['learning','parent_help','parent_help','parent_help'],point
+        # ... and, under soul law 4, finishing a thought a stop interrupted is one experience more (survival)
+        assert [e['kind'] for e in _g4_events(d)]==['learning','parent_help','parent_help','parent_help','recovered'],point
         assert _felt(d)==[e['event_sha256'] for e in _g4_events(d)],point                  # and the heart took in each, once
         assert cli(d,'heart-audit')['ok'] and cli(d,'g4-audit')['ok'] and not (d/'g4'/'private'/'EPISODE.json').exists()
 
@@ -197,5 +198,6 @@ def test_looking_back_tells_who_was_right(tmp_path):
     # the same thought, killed after its first experience: the next start finishes it, looking back included, once
     assert cli(k,'think','--',T5b,replay=rec,crash='g4:after_experience').get('rc')==-9
     assert cli(k,'whole-audit')['ok']
-    assert [(e['kind'],e['theme'],e['relation']) for e in _g4_events(k)]==[(e['kind'],e['theme'],e['relation']) for e in _g4_events(d)]
+    got=[(e['kind'],e['theme'],e['relation']) for e in _g4_events(k)]                   # under law 4, then 'recovered'
+    assert got[:-1]==[(e['kind'],e['theme'],e['relation']) for e in _g4_events(d)] and got[-1]==('recovered','g4:recovered','')
     assert cli(k,'g4-self')['disagreements_to_look_back_on']==0 and _felt(k)==[e['event_sha256'] for e in _g4_events(k)]

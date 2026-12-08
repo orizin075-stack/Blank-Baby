@@ -10,6 +10,7 @@ journal -> relations), so every existing audit still covers it:
   discovery         it solved, by itself, with a template learned from its parents      curiosity grows
                     it noticed it can now read alone a problem it could not (growth.py:
                     a wording its parents taught it, or its own reader reads it now)     curiosity grows
+  recovered         it finished a thought that a stop had interrupted (law 4)           survival grows
 Routine answers of its own reader leave no trace: only what teaches it something does. A problem it could not read
 alone is kept (growth.py, g4/unread.json): what it cannot read yet is what it knows of its weak spots.
 
@@ -18,10 +19,13 @@ keeps the disagreement, and when it later learns that wording from parents who a
 it learned: each parent who had been right gets parent_help, each who had been wrong parent_error (theme g4:hindsight),
 in the same episode as the learning.
 
-It lives under soul law 2 (v977 whole_state): growth slows near a bound and every value settles a little back toward
-its temperament with each experience, so what it becomes reflects the mix of its whole life and keeps answering to
-what happens next. Its trust in a parent is the soul's own record of that parent: the share of the parent's readings
-that held up, recent ones weighing more (0.5 for a parent never met).
+It lives under soul law 4 (v977 whole_state; law 2 and 3 before): growth slows near a bound and every value settles a
+little back toward its temperament with each experience, so what it becomes reflects the mix of its whole life and
+keeps answering to what happens next. Its trust in a parent is the soul's own record of that parent: the share of the
+parent's readings that held up, recent ones weighing more (0.5 for a parent never met). Under law 4 the soul acts on how
+it takes what comes: what a parent does weighs by how much the child expected it, a value grows faster the larger it
+is, integrity and survival move, and a parent it trusted who fails it leaves a scar that heals slowly
+(evidence_gen4/SOUL_LAW4_2026-12-08.md).
 
 The experiences of one thought are one episode: they are written ahead (g4/private/EPISODE.json) and the next start
 finishes an episode the process did not (recover), so no experience of a thought is lost or counted twice.
@@ -43,7 +47,8 @@ from pathlib import Path
 from . import own
 
 THEME='g4:'
-LAW=3          # the soul law of generation-4 experiences (law 2 before the fourth round; every event records its law)
+LAW=4          # the soul law of generation-4 experiences (law 2 before the fourth round, law 3 before r18; every event records its law)
+RECOVERED=('recovered',0.4,0.3,'g4:recovered','')   # law 4: it finished a thought a stop had interrupted (survival grows)
 EPISODE='tukuyo.g4.episode/1'
 LIFE='tukuyo.g4.life/1'
 def relation(parent):return 'parent:'+parent
@@ -255,9 +260,10 @@ def _soul_seq(data):
     from tukuyo_v977.whole_state import event_path
     e=last_event(event_path(data));return int(e.get('seq',0)) if e else 0
 
-def _live(data,todo,start,law=LAW):
+def _live(data,todo,start,law=None):
     from tukuyo_v978.heart_loop import process_experience
     from tukuyo_common.atomic_fs import maybe_crash
+    law=LAW if law is None else law
     for x in todo[start:]:
         # what its checker and agreement established (v1022.7.9: origin 'checked')
         process_experience(data,*x,law=law,origin='checked');maybe_crash('g4:after_experience')
@@ -365,7 +371,16 @@ def recover(data):
     if why:
         if p.is_file():os.replace(p,p.with_name('EPISODE.abandoned.json'))
         return {'recovered':False,'abandoned':why}
-    return {'recovered':True,'already_lived':len(done),'lived_now':len(todo)-len(done),'heart_took_in_the_last':felt_again}
+    # law 4: finishing a thought that a stop interrupted is an experience of its own (survival). It is lived after the
+    # episode is closed: a stop now loses this one experience, never one of the thought's
+    came_back=False
+    if LAW>=4 and todo:
+        try:
+            from tukuyo_v977.whole_state import sync
+            _live(data,[list(RECOVERED)],0,LAW);sync(data);came_back=True
+        except Exception:  # noqa: BLE001 - it must never stop the individual from starting
+            came_back=False
+    return {'recovered':True,'already_lived':len(done),'lived_now':len(todo)-len(done),'heart_took_in_the_last':felt_again,'recovered_experience':came_back}
 
 # ----------------------------------------------------------------------------- an inner life
 def reflect(data,act=False,limit=3,order=None):

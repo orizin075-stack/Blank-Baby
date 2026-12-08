@@ -108,7 +108,7 @@ def parser():
     return _PARSER[k]
 
 def _build_parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r17: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
+    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r18: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')

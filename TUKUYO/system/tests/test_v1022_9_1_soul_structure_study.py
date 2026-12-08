@@ -45,4 +45,4 @@ def test_twins_through_the_real_soul_law(tmp_path):
     f=S.upbringing(3);ev=S.events(f,3,25)
     a=S.live(nb,tmp_path,'a',ev);b=S.live(nb,tmp_path,'b',S.events(f,3,25));c=S.live(nb,tmp_path,'c',S.events(S.upbringing(4),4,25))
     assert a==b and a[0]!=c[0]
-    assert set(a[0])>={'value:curiosity','trust:claude','bond:gemini'} and a[0]['value:survival']==0.8   # gen-4 experiences do not move survival
+    assert set(a[0])>={'value:curiosity','trust:claude','bond:gemini'} and a[0]['value:survival']>0.8    # under law 4 they move survival

@@ -4,14 +4,15 @@ v989 temporal identity, v993 relations) as generation 4 lives through it. Offlin
 API key, no cost.
 
   soul_assay.py [--work DIR] [--out REPORT.json] [--only continuity,crash,forgetting,individuality,long_life,integrity,self,close_parents,
-                 self_knowledge,inner_life,own_voice,growth]
+                 self_knowledge,inner_life,own_voice,growth,structure]
                 [--thoughts N] [--runtime-trust-file ANCHOR]
 
 Every property is a set of checks, with the numbers behind them:
   continuity     each step of a scripted life is a new process; after each one the soul is the replay of its own journal
                  (v989), and the whole state audits clean
   crash          the process is killed while the soul is written (TUKUYO_CRASH_POINT); the next start must repair it, every
-                 audit must pass, and no experience of the interrupted thought may be lost or counted twice
+                 audit must pass, and no experience of the interrupted thought may be lost or counted twice (under law 4,
+                 finishing it is one experience more, 'recovered', at most once)
   forgetting     after the surface memory is erased the deep self stays: values, bonds, trust in each parent, the voice,
                  what it learned, and a choice its life shaped (v980, against a control without its experience)
   individuality  children with different lives become different (trust, voice, persona); twins with the same life
@@ -61,6 +62,11 @@ Every property is a set of checks, with the numbers behind them:
                  nothing. A problem an earlier version of its reader could not read, which its reader now reads: it
                  notices that too. Looking at all this changes nothing; it survives the surface memory being erased; a
                  forged record of its growth is refused; every audit passes
+  structure      what a tally of experiences cannot show (evidence_gen4/SOUL_LAW4_2026-12-08.md): the same errors of one
+                 parent early or late in life leave its trust at least 0.1 apart; the same experiences in another order
+                 leave some number of the soul at least 0.01 apart; a parent it trusted who fails it leaves a betrayal
+                 scar, and the same help afterwards raises its trust less than it would without the scar; every audit
+                 passes for a child that lived its scripted life under the current law
 A functional assay of a functional model: it says nothing about consciousness or feeling.
 """
 from __future__ import annotations
@@ -195,12 +201,14 @@ def m_crash(cli,work,ctx):
         killed=k.get('_rc')==-9 or (k.get('_rc') not in (0,None) and 'cli_error' in k)
         if not killed and k.get('ok'):
             rows.append({'crash_point':point,'not_in_this_version':True});continue
-        a=audits(cli,d);got=[e['kind'] for e in g4_events(d)];hearts=felt(d)==[e['event_sha256'] for e in g4_events(d)]
+        a=audits(cli,d);got_all=[e['kind'] for e in g4_events(d)];hearts=felt(d)==[e['event_sha256'] for e in g4_events(d)]
+        got=[k for k in got_all if k!='recovered'];came_back=got_all.count('recovered')
         tpl=json.loads((d/'g4'/'learned.json').read_text(encoding='utf-8'))['templates'] if (d/'g4'/'learned.json').is_file() else {}
         nxt=lv.do(('think',T4));a2=audits(cli,d)
         rows.append({'crash_point':point,'killed':killed,'audits_after_restart':{c:x['ok'] for c,x in a.items()},'errors':[e for x in a.values() for e in x['errors']][:6],
                      'experiences_expected':expected,'experiences_in_soul':got,'heart_took_in_each_once':hearts,'template_learned':len(tpl),
-                     'episode_whole':sorted(got)==sorted(expected),'life_goes_on':bool(nxt.get('ok')) and all(x['ok'] for x in a2.values()),
+                     'recovered_experience':came_back,'episode_whole':sorted(got)==sorted(expected) and came_back<=1,
+                     'life_goes_on':bool(nxt.get('ok')) and all(x['ok'] for x in a2.values()),
                      'errors_later':[e for x in a2.values() for e in x['errors']][:6]})
     hit=[r for r in rows if not r.get('not_in_this_version')]
     checks={'killed_at_every_point':all(r['killed'] for r in hit),
@@ -343,7 +351,7 @@ def m_long_life(cli,work,ctx):
 
 # ----------------------------------------------------------------------------- close parents
 def _close_life(rnd,rel,variant,n=600,k=60,rho=0.3):
-    """one life of n thoughts on k wordings, as the child can observe it, through the real soul law (law 2) and trust
+    """one life of n thoughts on k wordings, as the child can observe it, through the real soul law (the current one) and trust
     record. variant 'at_once': only what it could judge at the time (before looking back existed); 'looking_back': also
     a checker failure when it withheld, and the disagreements it kept, answered once it learned the wording.
     A wording it has learned it reads itself, and only the parent it trusts most checks it (as api.solve plans it)."""
@@ -351,7 +359,7 @@ def _close_life(rnd,rel,variant,n=600,k=60,rho=0.3):
     soul=W._default_soul({'individual_id':'model'});learned={};kept={};failed={p:0 for p in PARENTS}
     def ev(kind,p,theme):
         nonlocal soul
-        soul=W._apply_experience_mutation(soul,kind,*((0.4,0.2) if kind=='parent_help' else (-0.3,0.2)),theme,'parent:'+p,law=2)
+        soul=W._apply_experience_mutation(soul,kind,*((0.4,0.2) if kind=='parent_help' else (-0.3,0.2)),theme,'parent:'+p,law=life.LAW)
         if kind=='parent_error':failed[p]+=1
     def reading(p):
         if rnd.random()<rel[p]:return 'right'
@@ -712,6 +720,65 @@ def m_growth(cli,work,ctx):
             'reflect_before':look0.get('intentions'),'reflect_after':look1.get('intentions'),'life_story':story(meA).get('told'),
             'forged':{'note':note,'audits':fa,'refused':fs.get('refused')},'own_reader_case':{k:own.get(k) for k in ('answer','route','reason','error')},'audits':au}
 
+# ----------------------------------------------------------------------------- structure (what a tally cannot show)
+def lived(results,law=None,shuffle_seed=None):
+    """a soul that lived these results through the real soul law (the experiences of each, as life.record lives them;
+    a first discovery of a template only once), without files: (soul, the number of experiences lived)"""
+    from tukuyo_v977 import whole_state as W
+    law=life.LAW if law is None else law;seq=list(results)
+    if shuffle_seed is not None:random.Random(shuffle_seed).shuffle(seq)
+    soul=W._default_soul({'individual_id':'model'});first=set();n=0
+    for r in seq:
+        for kind,v,imp,theme,rel in life.experiences(r):
+            if rel.startswith('#first:'):
+                if rel in first:continue
+                first.add(rel);rel=''
+            soul=W._apply_experience_mutation(soul,kind,v,imp,theme,rel,law=law);n+=1
+    return soul,n
+
+def m_structure(cli,work,ctx):
+    """what a tally of experiences cannot show: order, the same tally giving another soul, a scar that heals slowly"""
+    from tukuyo_v977 import whole_state as W
+    rnd=random.Random(ctx.get('seed',20261009)+77);rel={'claude':0.9,'gemini':0.9,'chatgpt':0.7};seq=[];known=[]
+    for _ in range(300):
+        k=rnd.random()
+        if k<0.15:seq.append(_alone(rnd,known))
+        elif k<0.25:seq.append(_question())
+        else:
+            res,_r=_thought(rnd,rel)
+            if res['answer'] is not None and res['learned']:known.append(res['learned'])
+            seq.append(res)
+    err=lambda r:any(x[0]=='parent_error' and x[4]=='parent:chatgpt' for x in life.experiences(r))
+    early,_n=lived([r for r in seq if err(r)]+[r for r in seq if not err(r)]);late,_n=lived([r for r in seq if not err(r)]+[r for r in seq if err(r)])
+    te,tl=W.trust_record(early,'parent:chatgpt'),W.trust_record(late,'parent:chatgpt')
+    a,_n=lived(seq);b,_n=lived(seq,shuffle_seed=5)
+    nums=lambda s:{**{'value:'+k:v for k,v in s['core_values'].items()},**{'bond:'+k:v for k,v in s['attachments'].items()},
+                   **{'trust:'+p:W.trust_record(s,'parent:'+p) for p in PARENTS},**{'theme:'+k:t['weight'] for k,t in s['themes'].items()}}
+    na,nb=nums(a),nums(b);diff=max(abs(na.get(k,0)-nb.get(k,0)) for k in set(na)|set(nb))
+    # a parent it trusted fails it once; then the same help as a soul without the scar
+    s=W._default_soul({'individual_id':'model'})
+    for _ in range(40):s=W._apply_experience_mutation(s,'parent_help',0.4,0.2,'g4:reading','parent:claude',law=life.LAW)
+    trusted=W.trust_record(s,'parent:claude');s=W._apply_experience_mutation(s,'parent_error',-0.3,0.2,'g4:reading','parent:claude',law=life.LAW)
+    scar=[x for x in s.get('scars',[]) if x.get('kind')=='betrayal' and x.get('relation')=='parent:claude']
+    healed=copy.deepcopy(s);healed['scars']=[x for x in healed.get('scars',[]) if x not in scar]
+    after_error=W.trust_record(s,'parent:claude')
+    for _ in range(20):
+        s=W._apply_experience_mutation(s,'parent_help',0.4,0.2,'g4:reading','parent:claude',law=life.LAW)
+        healed=W._apply_experience_mutation(healed,'parent_help',0.4,0.2,'g4:reading','parent:claude',law=life.LAW)
+    rise_scar=W.trust_record(s,'parent:claude')-after_error;rise_none=W.trust_record(healed,'parent:claude')-after_error
+    # every audit passes for a child that lived its scripted life under the current law
+    d=work/'structure';new_child(cli,d,'structure');Life(cli,d,work,'chatgpt','structure').run();au=audits(cli,d)
+    laws=sorted({e.get('law',1) for e in g4_events(d)})
+    checks={'order_of_the_same_errors_matters':abs(te-tl)>=0.1,
+            'the_same_tally_another_soul':diff>=0.01,
+            'a_trusted_parent_who_fails_leaves_a_scar':len(scar)==1 and trusted>=0.85,
+            'the_scar_heals_slowly':rise_scar<rise_none,
+            'audits_pass':all(x['ok'] for x in au.values()) and laws==[life.LAW]}
+    return {'ok':all(checks.values()),'checks':checks,'law':life.LAW,'trust_chatgpt_errors_early':round(te,4),'trust_chatgpt_errors_late':round(tl,4),
+            'chatgpt_errors':sum(1 for r in seq if err(r)),'largest_difference_in_another_order':round(diff,4),
+            'scar':{'trust_before':round(trusted,4),'trust_after_the_error':round(after_error,4),'rise_after_20_helps_with_the_scar':round(rise_scar,4),
+                    'rise_without_it':round(rise_none,4),'scars':scar},'laws_of_its_experiences':laws,'audits':au}
+
 # ----------------------------------------------------------------------------- self
 def m_self(cli,work,ctx):
     d=work/'self';src=ctx.get('x')
@@ -733,7 +800,8 @@ def m_self(cli,work,ctx):
             'story_after_forgetting':a.get('life_story')}
 
 MEASURES={'continuity':m_continuity,'crash':m_crash,'forgetting':m_forgetting,'individuality':m_individuality,'long_life':m_long_life,'close_parents':m_close_parents,
-          'integrity':m_integrity,'self':m_self,'self_knowledge':m_self_knowledge,'inner_life':m_inner_life,'own_voice':m_own_voice,'growth':m_growth}
+          'integrity':m_integrity,'self':m_self,'self_knowledge':m_self_knowledge,'inner_life':m_inner_life,'own_voice':m_own_voice,'growth':m_growth,
+          'structure':m_structure}
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--work');ap.add_argument('--out');ap.add_argument('--only');ap.add_argument('--thoughts',type=int,default=600)

@@ -73,11 +73,22 @@ def load_soul(data):
 #          'self:<way of reading>' is one of its own readings that a parent confirmed (self_confirmed) or that two
 #          parents read another way (self_error). It moves the soul's record of that way of reading (held / failed,
 #          recent ones weighing more, as trust in a parent), and neither bonds nor relationship: it is not someone else
-LAWS=(1,2,3)
+#   law 4  (generation 4, r18; evidence_gen4/SOUL_LAW4_2026-12-08.md) law 3, and the soul acts on how it takes what
+#          comes. Expectation: an experience with a parent weighs by how much the child trusted it (help from a parent
+#          it doubted, or a failed reading from one it trusted, weighs more: 0.5 to 1.5). Temperament: curiosity,
+#          truthfulness and relationship grow faster the larger they are (TEMPER + the value). Integrity (what it says
+#          matches what it can back) and survival (it keeps going when what it was given fails, or a thought was
+#          interrupted) move with experiences of their own. A failed reading from a parent trusted BETRAYAL_TRUST or
+#          more leaves a betrayal scar (one a parent); help from a scarred parent weighs SCAR_SLOW (it heals slowly)
+LAWS=(1,2,3,4)
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
 RELATION_RATE=0.02  # law 2: relationship, moved by every experience with another
 TRUST_MEMORY=0.99   # law 2: each new experience with someone keeps 99% of the weight of the earlier ones (about the last 100)
+TEMPER=0.5          # law 4: a value grows at (TEMPER + itself) times its law-2 step
+STEADY_RATE=0.03    # law 4: integrity and survival move with experiences of their own (half the step of curiosity)
+BETRAYAL_TRUST=0.85 # law 4: a failed reading from a parent trusted at least this much leaves a scar
+SCAR_SLOW=0.5       # law 4: help from a parent that left a scar weighs this much of what it would
 
 def _toward(x,d,lo=0.0,hi=1.0):
     # law 2: diminishing returns - a step toward a bound shrinks as the value nears it, so no value is ever pinned
@@ -110,6 +121,44 @@ def _law3(s,kind,v,imp,theme,relation):
         return s
     return _law2(s,kind,v,imp,theme,relation)
 
+def _steady(s,kind,v,imp):
+    # law 4: integrity and survival, which no generation-4 experience moved before
+    cv=s['core_values']
+    if (kind=='honesty' and v>0) or kind=='self_confirmed':cv['integrity']=_toward(cv['integrity'],abs(v)*imp*STEADY_RATE)
+    if kind=='self_error':cv['integrity']=_toward(cv['integrity'],-abs(v)*imp*STEADY_RATE)
+    if kind in ('parent_error','recovered'):cv['survival']=_toward(cv['survival'],abs(v)*imp*STEADY_RATE)
+
+def _law4(s,kind,v,imp,theme,relation):
+    rel=str(relation or '')
+    if rel.startswith('self:'):
+        s=_law3(s,kind,v,imp,theme,relation);_steady(s,kind,v,imp)
+        for k in s['core_values']:s['core_values'][k]=round(s['core_values'][k],6)
+        return s
+    cv=s['core_values'];scars=s.setdefault('scars',[])
+    t0=trust_record(s,rel) if rel else None
+    scarred=bool(rel) and any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in scars)
+    for k,x0 in TEMPERAMENT.items():
+        if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
+    for t in s['themes'].values():t['weight']=round(t['weight']*(1-SETTLE),6)
+    if theme:
+        t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(_toward(t['weight'],v*imp*0.5,-2,2),6)
+    if kind in ('discovery','learning'):cv['curiosity']=_toward(cv['curiosity'],max(0,v)*imp*VALUE_RATE*(TEMPER+cv['curiosity']))
+    if kind=='honesty' and v>0:cv['truthfulness']=_toward(cv['truthfulness'],v*imp*VALUE_RATE*(TEMPER+cv['truthfulness']))
+    if rel:
+        cv['relationship']=_toward(cv['relationship'],v*imp*RELATION_RATE*(TEMPER+cv['relationship']))
+        a=s['attachments'].get(rel,0.0);s['attachments'][rel]=round(_toward(a,v*imp*0.2,-1,1),6)
+        if kind in ('parent_help','parent_error'):
+            w=(0.5+(1-t0))*(SCAR_SLOW if scarred else 1.0) if kind=='parent_help' else 0.5+t0
+            r=s.setdefault('trust',{}).setdefault(rel,{'held':0.0,'failed':0.0})
+            r['held']=round(r['held']*TRUST_MEMORY+(w if kind=='parent_help' else 0.0),6);r['failed']=round(r['failed']*TRUST_MEMORY+(w if kind=='parent_error' else 0.0),6)
+            if kind=='parent_error' and t0>=BETRAYAL_TRUST and not scarred:
+                sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
+                scars.append({'scar_id':sid,'kind':'betrayal','theme':theme,'relation':rel,'strength':round(t0,6)})
+    _steady(s,kind,v,imp)
+    for k in cv:cv[k]=round(cv[k],6)
+    _marks(s,kind,v,imp,theme,relation)
+    return s
+
 def self_trust_record(s,skill):
     # law 3: the share of the child's own readings of this kind that held up when a parent checked them, recent ones
     # weighing more; 0.5 for a way of reading never checked
@@ -136,6 +185,7 @@ def _apply_experience_mutation(s,kind,valence,importance,theme='',relation='',la
     s=copy.deepcopy(s);imp=float(importance);v=float(valence);s['update_seq']+=1
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
+    if law==4:return _law4(s,kind,v,imp,theme,relation)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):

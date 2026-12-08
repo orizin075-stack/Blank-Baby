@@ -2,7 +2,10 @@
 """Can the soul of generation 4 be studied as a structure? (evidence_gen4/SOUL_STRUCTURE_2026-12-08.md, written before
 this ran: the questions, the measures and the criteria R1-R6.)
 
-  soul_structure_study.py [--work DIR] [--out REPORT.json] [--quick] [--runtime-trust-file ANCHOR]
+  soul_structure_study.py [--work DIR] [--out REPORT.json] [--quick] [--law N] [--runtime-trust-file ANCHOR]
+
+--law: the soul law the generation-4 experiences are lived under (the current one when not given; 3 to measure the law
+before r18 again, evidence_gen4/SOUL_LAW4_2026-12-08.md)
 
 Lives are lived through the real soul law (tukuyo_v977 whole_state, laws 2 and 3) and the real path of generation-4
 experiences (tukuyo_g4.life.record), with the model parents of the soul assay's long life (tools/soul_assay.py:
@@ -328,6 +331,20 @@ def m7_toy(work,quick):
     # what a tally has nothing to be given with: looking back on its parents, knowing its own ways of reading, its open
     # questions, its own voice, noticing its own growth
     for name in ('close_parents','self_knowledge','inner_life','own_voice','growth'):res[name]={'ok':False,'why':'a tally has nothing to be given this check with'}
+    # structure (the 13th item): the same errors of one parent early or late; the same experiences in another order; a scar
+    t=Tally(base/'structure').init('TOY-S');seq=events({**f,'rel_claude':0.9,'rel_gemini':0.9,'rel_chatgpt':0.7},77,120 if not quick else 40)
+    exs=[_ex(r) for r in seq];bad=lambda ex:any(e[0]=='parent_error' and e[4]=='parent:chatgpt' for e in ex)
+    def tally_of(order):
+        c={}
+        for ex in order:
+            for e in ex:kk=e[0]+'|'+(e[4] or '-');c[kk]=c.get(kk,0)+1
+        return c
+    early=tally_of([x for x in exs if bad(x)]+[x for x in exs if not bad(x)]);late=tally_of([x for x in exs if not bad(x)]+[x for x in exs if bad(x)])
+    shuffled=list(exs);random.Random(5).shuffle(shuffled)
+    sc={'order_of_the_same_errors_matters':abs(t.trust('chatgpt',early)-t.trust('chatgpt',late))>=0.1,
+        'the_same_tally_another_soul':tally_of(exs)!=tally_of(shuffled),
+        'a_trusted_parent_who_fails_leaves_a_scar':False,'the_scar_heals_slowly':False}
+    res['structure']={'ok':all(sc.values()),'checks':sc}
     return {'passed':sum(1 for x in res.values() if x['ok']),'of':len(res),'measures':res}
 
 # ----------------------------------------------------------------------------- M8, M9: reading the code
@@ -352,7 +369,8 @@ def m9_constants():
     law={}
     for n in ws.body:
         if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('TEMPERAMENT','SETTLE','VALUE_RATE','RELATION_RATE','TRUST_MEMORY') for t in n.targets):law[n.targets[0].id]=len(nums(n.value))
-        if isinstance(n,ast.FunctionDef) and n.name in ('_toward','_law2','_law3','trust_record','self_trust_record'):law[n.name]=len([x for x in nums(n) if x not in (0,1,0.0,1.0)])
+        if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('TEMPER','STEADY_RATE','BETRAYAL_TRUST','SCAR_SLOW') for t in n.targets):law[n.targets[0].id]=len(nums(n.value))
+        if isinstance(n,ast.FunctionDef) and n.name in ('_toward','_law2','_law3','_law4','_steady','trust_record','self_trust_record'):law[n.name]=len([x for x in nums(n) if x not in (0,1,0.0,1.0)])
     exp=next(n for n in lf.body if isinstance(n,ast.FunctionDef) and n.name=='experiences')
     tuples=[n for n in ast.walk(exp) if isinstance(n,ast.Tuple) and len(n.elts)==5 and isinstance(n.elts[0],ast.Constant) and isinstance(n.elts[0].value,str)]
     return {'law':law,'law_total':sum(law.values()),'experience_kinds_in_the_table':len(tuples),'experience_numbers':2*len(tuples),
@@ -377,6 +395,8 @@ def study(work,anchor,quick=False,log=print):
         if seed%12==0:log('population %d/%d %.0fs'%(seed,N,time.time()-t0))
     keys=sorted({k for x in pop for k in x['soul']});moving=[k for k in keys if _var([x['soul'].get(k,0.0) for x in pop])>1e-12]
     allnums=sorted({k for x in pop for k in x['nums']});movnums=[k for k in allnums if _var([float(x['nums'].get(k,0)) for x in pop])>1e-12]
+    sc=[len([k for k in x['nums'] if k.startswith('/scars[') and k.endswith('/strength')]) for x in pop]
+    rep['scars']={'lives_with_a_scar':sum(1 for n in sc if n),'of':len(sc),'mean_scars':round(_mean(sc),3),'note':'descriptive: not part of the readout written before the study'}
     rep['M1_inventory']={'numbers_in_the_soul':len(allnums),'numbers_that_moved':len(movnums),'numbers_that_never_moved':[k for k in allnums if k not in movnums],
                          'readout':keys,'readout_moving':moving,'readout_never_moving':[k for k in keys if k not in moving]}
     # twins
@@ -442,13 +462,18 @@ def study(work,anchor,quick=False,log=print):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--work');ap.add_argument('--out');ap.add_argument('--quick',action='store_true');ap.add_argument('--runtime-trust-file')
-    ap.add_argument('--toy-record',nargs=2,metavar=('DIR','EXPERIENCES'));ap.add_argument('--slow',type=float,default=0.0)
+    ap.add_argument('--toy-record',nargs=2,metavar=('DIR','EXPERIENCES'));ap.add_argument('--slow',type=float,default=0.0);ap.add_argument('--law',type=int)
     a=ap.parse_args()
     if a.toy_record:
         t=Tally(a.toy_record[0]);t.start();t.record(json.loads(a.toy_record[1]),slow=a.slow);return 0
     for k in [k for k in os.environ if k.startswith(('TUKUYO_ANTHROPIC','TUKUYO_OPENAI','TUKUYO_GEMINI','TUKUYO_LLM','TUKUYO_CRASH','TUKUYO_CANON'))]:del os.environ[k]
     work=Path(a.work) if a.work else Path(tempfile.mkdtemp(prefix='soul_structure_'));work.mkdir(parents=True,exist_ok=True)
-    rep={'schema':'tukuyo.soul_structure_study/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'quick':a.quick,
+    from tukuyo_g4 import life
+    if a.law is not None:
+        from tukuyo_v977.whole_state import LAWS
+        if a.law not in LAWS:raise SystemExit('no such soul law: %s'%a.law)
+        life.LAW=a.law
+    rep={'schema':'tukuyo.soul_structure_study/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'quick':a.quick,'law':life.LAW,
          **study(work,a.runtime_trust_file,a.quick,log=lambda m:print(m,file=sys.stderr,flush=True)),
          'claim_boundary':{'functional_study_of_a_functional_model':True,'parents':'model parents (soul_assay long-life generators)','consciousness_established':False,
                            'natural_soul_discovered':False,'cost':0}}
