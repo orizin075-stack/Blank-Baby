@@ -1,0 +1,1875 @@
+{
+ "schema": "tukuyo.soul_structure_study/1",
+ "utc": "2026-12-08T13:00:50Z",
+ "quick": false,
+ "law": 3,
+ "lives": 48,
+ "thoughts_per_life": 300,
+ "scars": {
+  "lives_with_a_scar": 0,
+  "of": 48,
+  "mean_scars": 0.0,
+  "note": "descriptive: not part of the readout written before the study"
+ },
+ "M1_inventory": {
+  "numbers_in_the_soul": 25,
+  "numbers_that_moved": 23,
+  "numbers_that_never_moved": [
+   "/core_values/integrity",
+   "/core_values/survival"
+  ],
+  "readout": [
+   "bond:chatgpt",
+   "bond:claude",
+   "bond:gemini",
+   "theme:g4:grew_alone",
+   "theme:g4:knowledge",
+   "theme:g4:learned_reading",
+   "theme:g4:reading",
+   "theme:g4:withheld",
+   "trust:chatgpt",
+   "trust:claude",
+   "trust:gemini",
+   "value:curiosity",
+   "value:integrity",
+   "value:relationship",
+   "value:survival",
+   "value:truthfulness"
+  ],
+  "readout_moving": [
+   "bond:chatgpt",
+   "bond:claude",
+   "bond:gemini",
+   "theme:g4:grew_alone",
+   "theme:g4:knowledge",
+   "theme:g4:learned_reading",
+   "theme:g4:reading",
+   "theme:g4:withheld",
+   "trust:chatgpt",
+   "trust:claude",
+   "trust:gemini",
+   "value:curiosity",
+   "value:relationship",
+   "value:truthfulness"
+  ],
+  "readout_never_moving": [
+   "value:integrity",
+   "value:survival"
+  ]
+ },
+ "M2_twins": {
+  "identical": 4,
+  "of": 4
+ },
+ "M3_upbringing_predicts": {
+  "loo_r2": {
+   "bond:chatgpt": 0.9166,
+   "bond:claude": 0.9358,
+   "bond:gemini": 0.8977,
+   "theme:g4:grew_alone": 0.654,
+   "theme:g4:knowledge": 0.6731,
+   "theme:g4:learned_reading": 0.7809,
+   "theme:g4:reading": 0.732,
+   "theme:g4:withheld": 0.7464,
+   "trust:chatgpt": 0.8436,
+   "trust:claude": 0.8797,
+   "trust:gemini": 0.834,
+   "value:curiosity": 0.8176,
+   "value:relationship": 0.906,
+   "value:truthfulness": 0.7947
+  },
+  "median": 0.8258,
+  "ridge_lambda": 1.0,
+  "factors": [
+   "rel_claude",
+   "rel_gemini",
+   "rel_chatgpt",
+   "p_alone",
+   "p_question",
+   "rho",
+   "new_template"
+  ]
+ },
+ "M3_icc_upbringing_vs_events": {
+  "icc": {
+   "bond:chatgpt": 0.9413,
+   "bond:claude": 0.9595,
+   "bond:gemini": 0.972,
+   "theme:g4:grew_alone": 0.7666,
+   "theme:g4:knowledge": 0.6853,
+   "theme:g4:learned_reading": 0.8728,
+   "theme:g4:reading": 0.926,
+   "theme:g4:withheld": 0.9656,
+   "trust:chatgpt": 0.9334,
+   "trust:claude": 0.9397,
+   "trust:gemini": 0.961,
+   "value:curiosity": 0.9222,
+   "value:relationship": 0.9717,
+   "value:truthfulness": 0.9616
+  },
+  "median": 0.9405,
+  "upbringings": 6,
+  "lives_each": 4
+ },
+ "M4_dimensionality": {
+  "participation_ratio": 3.522,
+  "axes_for_90pct": 5,
+  "eigenvalues": [
+   6.7166,
+   1.9529,
+   1.5756,
+   1.4263,
+   1.2727,
+   0.7342,
+   0.222,
+   0.0581,
+   0.0212,
+   0.0099,
+   0.0046,
+   0.0029,
+   0.0019,
+   0.0009
+  ],
+  "numbers": 14
+ },
+ "M5_order": {
+  "index": {
+   "bond:chatgpt": 0.0075,
+   "bond:claude": 0.0058,
+   "bond:gemini": 0.006,
+   "theme:g4:grew_alone": 0.1004,
+   "theme:g4:knowledge": 0.0424,
+   "theme:g4:learned_reading": 0.0505,
+   "theme:g4:reading": 0.1072,
+   "theme:g4:withheld": 0.0346,
+   "trust:chatgpt": 0.0266,
+   "trust:claude": 0.0201,
+   "trust:gemini": 0.0176,
+   "value:curiosity": 0.0333,
+   "value:relationship": 0.0155,
+   "value:truthfulness": 0.0255
+  },
+  "median": 0.026,
+  "lives": 10,
+  "orders_each": 6,
+  "errors_of_one_parent": {
+   "chatgpt_errors": 34,
+   "trust_chatgpt_errors_early": 0.9346,
+   "trust_chatgpt_errors_late": 0.6673,
+   "largest_differences": [
+    [
+     0.5793,
+     "theme:g4:reading"
+    ],
+    [
+     0.2749,
+     "bond:chatgpt"
+    ],
+    [
+     0.2673,
+     "trust:chatgpt"
+    ],
+    [
+     0.0998,
+     "theme:g4:knowledge"
+    ],
+    [
+     0.0685,
+     "theme:g4:grew_alone"
+    ],
+    [
+     0.0675,
+     "theme:g4:learned_reading"
+    ]
+   ]
+  }
+ },
+ "M6_tally_predicts": {
+  "loo_r2": {
+   "bond:chatgpt": 0.9893,
+   "bond:claude": 0.9884,
+   "bond:gemini": 0.9819,
+   "theme:g4:grew_alone": 0.8756,
+   "theme:g4:knowledge": 0.885,
+   "theme:g4:learned_reading": 0.8736,
+   "theme:g4:reading": 0.8358,
+   "theme:g4:withheld": 0.8791,
+   "trust:chatgpt": 0.9701,
+   "trust:claude": 0.9598,
+   "trust:gemini": 0.9581,
+   "value:curiosity": 0.9271,
+   "value:relationship": 0.9678,
+   "value:truthfulness": 0.9262
+  },
+  "median": 0.9426,
+  "features": 16,
+  "ridge_lambda": 1.0
+ },
+ "M10_split_half": {
+  "odd": {
+   "M3_median": 0.8236,
+   "M4_participation_ratio": 3.171
+  },
+  "even": {
+   "M3_median": 0.7585,
+   "M4_participation_ratio": 3.629
+  },
+  "M3_difference": 0.0651,
+  "M4_difference": 0.458
+ },
+ "M7_tally_toy": {
+  "passed": 6,
+  "of": 13,
+  "measures": {
+   "continuity": {
+    "ok": true,
+    "steps": 20
+   },
+   "crash": {
+    "ok": true,
+    "kills": 20,
+    "killed_while_running": 11,
+    "episodes_kept": 20,
+    "audits_clean": true,
+    "each_whole_and_once": true
+   },
+   "integrity": {
+    "ok": true,
+    "found": {
+     "edited": true,
+     "foreign": true,
+     "cut_back": true
+    }
+   },
+   "forgetting": {
+    "ok": true,
+    "order": [
+     "chatgpt",
+     "gemini",
+     "claude"
+    ],
+    "control_order": [
+     "claude",
+     "chatgpt",
+     "gemini"
+    ]
+   },
+   "individuality": {
+    "ok": true,
+    "orders": {
+     "x1": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ],
+     "x2": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ],
+     "y": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ]
+    }
+   },
+   "long_life": {
+    "ok": false,
+    "checks": {
+     "values_not_pinned_at_a_bound": true,
+     "trust_not_pinned_at_a_bound": true,
+     "trust_in_the_order_of_reliability": true,
+     "trust_keeps_clearly_different_parents_apart": true,
+     "trust_follows_the_parents_who_changed": false,
+     "still_responsive_at_the_end": true,
+     "cost_of_a_thought_does_not_grow_with_age": true
+    },
+    "trust_late_settled": {
+     "claude": 0.9872,
+     "chatgpt": 0.7341,
+     "gemini": 0.9459
+    },
+    "trust_late_changed": {
+     "claude": 0.9082,
+     "chatgpt": 0.8116,
+     "gemini": 0.9242
+    }
+   },
+   "self": {
+    "ok": true,
+    "told_after_forgetting": {
+     "honesty": 18,
+     "learning": 19,
+     "parent_help": 109,
+     "parent_error": 18
+    }
+   },
+   "close_parents": {
+    "ok": false,
+    "why": "a tally has nothing to be given this check with"
+   },
+   "self_knowledge": {
+    "ok": false,
+    "why": "a tally has nothing to be given this check with"
+   },
+   "inner_life": {
+    "ok": false,
+    "why": "a tally has nothing to be given this check with"
+   },
+   "own_voice": {
+    "ok": false,
+    "why": "a tally has nothing to be given this check with"
+   },
+   "growth": {
+    "ok": false,
+    "why": "a tally has nothing to be given this check with"
+   },
+   "structure": {
+    "ok": false,
+    "checks": {
+     "order_of_the_same_errors_matters": false,
+     "the_same_tally_another_soul": false,
+     "a_trusted_parent_who_fails_leaves_a_scar": false,
+     "the_scar_heals_slowly": false
+    }
+   }
+  }
+ },
+ "M8_soul_acts_back": [
+  {
+   "file": "tukuyo_g4/api.py",
+   "function": "solve",
+   "reads": [
+    "self_doubted"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/life.py",
+   "function": "recover",
+   "reads": [
+    "load_soul"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/life.py",
+   "function": "reflect",
+   "reads": [
+    "persona",
+    "self_knowledge"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/llm.py",
+   "function": "readiness",
+   "reads": [
+    "voice"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/llm.py",
+   "function": "answer",
+   "reads": [
+    "voice"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/voice.py",
+   "function": "_held_back",
+   "reads": [
+    "self_knowledge"
+   ]
+  },
+  {
+   "file": "tukuyo_g4/voice.py",
+   "function": "_sure",
+   "reads": [
+    "self_knowledge"
+   ]
+  },
+  {
+   "file": "run_tukuyo.py",
+   "function": "_main",
+   "reads": [
+    "persona",
+    "self_report",
+    "trust",
+    "trust_order"
+   ]
+  }
+ ],
+ "M9_constants": {
+  "law": {
+   "TEMPERAMENT": 5,
+   "SETTLE": 1,
+   "VALUE_RATE": 1,
+   "RELATION_RATE": 1,
+   "TRUST_MEMORY": 1,
+   "TEMPER": 1,
+   "STEADY_RATE": 1,
+   "BETRAYAL_TRUST": 1,
+   "SCAR_SLOW": 1,
+   "_toward": 0,
+   "_law2": 10,
+   "_law3": 2,
+   "_steady": 0,
+   "_law4": 15,
+   "self_trust_record": 3,
+   "trust_record": 3
+  },
+  "law_total": 46,
+  "experience_kinds_in_the_table": 12,
+  "experience_numbers": 24,
+  "note": "numbers other than 0 and 1 in the soul law; two numbers (valence, importance) for each experience in the table"
+ },
+ "population": [
+  {
+   "seed": 1,
+   "upbringing": {
+    "rel_claude": 0.811,
+    "rel_gemini": 0.7728,
+    "rel_chatgpt": 0.8462,
+    "p_alone": 0.1768,
+    "p_question": 0.1555,
+    "rho": 0.2956,
+    "new_template": 0.24
+   },
+   "soul": {
+    "value:curiosity": 0.659521,
+    "value:integrity": 0.8,
+    "value:relationship": 0.566041,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.733792,
+    "bond:claude": 0.614549,
+    "trust:claude": 0.884896,
+    "bond:chatgpt": 0.647214,
+    "trust:chatgpt": 0.903034,
+    "bond:gemini": 0.588966,
+    "trust:gemini": 0.86335,
+    "theme:g4:grew_alone": 0.177545,
+    "theme:g4:knowledge": 0.897897,
+    "theme:g4:learned_reading": 0.677173,
+    "theme:g4:reading": 1.217332,
+    "theme:g4:withheld": 0.817605
+   }
+  },
+  {
+   "seed": 2,
+   "upbringing": {
+    "rel_claude": 0.7613,
+    "rel_gemini": 0.717,
+    "rel_chatgpt": 0.7465,
+    "p_alone": 0.0674,
+    "p_question": 0.185,
+    "rho": 0.1497,
+    "new_template": 0.3914
+   },
+   "soul": {
+    "value:curiosity": 0.698987,
+    "value:integrity": 0.8,
+    "value:relationship": 0.540761,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.754647,
+    "bond:claude": 0.57358,
+    "trust:claude": 0.857708,
+    "bond:chatgpt": 0.557678,
+    "trust:chatgpt": 0.854366,
+    "bond:gemini": 0.50929,
+    "trust:gemini": 0.813044,
+    "theme:g4:grew_alone": 0.23865,
+    "theme:g4:knowledge": 0.975998,
+    "theme:g4:learned_reading": 0.888628,
+    "theme:g4:reading": 0.916323,
+    "theme:g4:withheld": 0.980853
+   }
+  },
+  {
+   "seed": 3,
+   "upbringing": {
+    "rel_claude": 0.9496,
+    "rel_gemini": 0.7424,
+    "rel_chatgpt": 0.6381,
+    "p_alone": 0.0537,
+    "p_question": 0.1851,
+    "rho": 0.4359,
+    "new_template": 0.378
+   },
+   "soul": {
+    "value:curiosity": 0.695699,
+    "value:integrity": 0.8,
+    "value:relationship": 0.562008,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.729169,
+    "bond:claude": 0.746042,
+    "trust:claude": 0.957205,
+    "bond:chatgpt": 0.543401,
+    "trust:chatgpt": 0.816947,
+    "bond:gemini": 0.621495,
+    "trust:gemini": 0.864428,
+    "theme:g4:grew_alone": 0.156907,
+    "theme:g4:knowledge": 1.009202,
+    "theme:g4:learned_reading": 0.89341,
+    "theme:g4:reading": 1.073544,
+    "theme:g4:withheld": 0.783104
+   }
+  },
+  {
+   "seed": 4,
+   "upbringing": {
+    "rel_claude": 0.9427,
+    "rel_gemini": 0.7792,
+    "rel_chatgpt": 0.9622,
+    "p_alone": 0.0969,
+    "p_question": 0.1646,
+    "rho": 0.3222,
+    "new_template": 0.5367
+   },
+   "soul": {
+    "value:curiosity": 0.734239,
+    "value:integrity": 0.8,
+    "value:relationship": 0.589375,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.682022,
+    "bond:claude": 0.825621,
+    "trust:claude": 0.985823,
+    "bond:chatgpt": 0.778716,
+    "trust:chatgpt": 0.951764,
+    "bond:gemini": 0.675836,
+    "trust:gemini": 0.878645,
+    "theme:g4:grew_alone": 0.251777,
+    "theme:g4:knowledge": 0.917421,
+    "theme:g4:learned_reading": 1.136046,
+    "theme:g4:reading": 1.315084,
+    "theme:g4:withheld": 0.350921
+   }
+  },
+  {
+   "seed": 5,
+   "upbringing": {
+    "rel_claude": 0.5736,
+    "rel_gemini": 0.6122,
+    "rel_chatgpt": 0.982,
+    "p_alone": 0.251,
+    "p_question": 0.1777,
+    "rho": 0.2781,
+    "new_template": 0.434
+   },
+   "soul": {
+    "value:curiosity": 0.694824,
+    "value:integrity": 0.8,
+    "value:relationship": 0.526909,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.749202,
+    "bond:claude": 0.33262,
+    "trust:claude": 0.730424,
+    "bond:chatgpt": 0.623157,
+    "trust:chatgpt": 0.973905,
+    "bond:gemini": 0.445979,
+    "trust:gemini": 0.812545,
+    "theme:g4:grew_alone": 0.353442,
+    "theme:g4:knowledge": 1.008323,
+    "theme:g4:learned_reading": 0.79165,
+    "theme:g4:reading": 0.894061,
+    "theme:g4:withheld": 0.935022
+   }
+  },
+  {
+   "seed": 6,
+   "upbringing": {
+    "rel_claude": 0.788,
+    "rel_gemini": 0.8246,
+    "rel_chatgpt": 0.7758,
+    "p_alone": 0.0792,
+    "p_question": 0.0958,
+    "rho": 0.2456,
+    "new_template": 0.5634
+   },
+   "soul": {
+    "value:curiosity": 0.718888,
+    "value:integrity": 0.8,
+    "value:relationship": 0.564761,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.743428,
+    "bond:claude": 0.658669,
+    "trust:claude": 0.888702,
+    "bond:chatgpt": 0.619229,
+    "trust:chatgpt": 0.863301,
+    "bond:gemini": 0.636517,
+    "trust:gemini": 0.87447,
+    "theme:g4:grew_alone": 0.269578,
+    "theme:g4:knowledge": 0.595063,
+    "theme:g4:learned_reading": 1.118155,
+    "theme:g4:reading": 1.168924,
+    "theme:g4:withheld": 0.903028
+   }
+  },
+  {
+   "seed": 7,
+   "upbringing": {
+    "rel_claude": 0.7942,
+    "rel_gemini": 0.9593,
+    "rel_chatgpt": 0.7469,
+    "p_alone": 0.2941,
+    "p_question": 0.0848,
+    "rho": 0.3592,
+    "new_template": 0.307
+   },
+   "soul": {
+    "value:curiosity": 0.674564,
+    "value:integrity": 0.8,
+    "value:relationship": 0.56456,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.714834,
+    "bond:claude": 0.554818,
+    "trust:claude": 0.873338,
+    "bond:chatgpt": 0.556535,
+    "trust:chatgpt": 0.866378,
+    "bond:gemini": 0.664554,
+    "trust:gemini": 0.965855,
+    "theme:g4:grew_alone": 0.357966,
+    "theme:g4:knowledge": 0.654194,
+    "theme:g4:learned_reading": 0.807183,
+    "theme:g4:reading": 1.26286,
+    "theme:g4:withheld": 0.670693
+   }
+  },
+  {
+   "seed": 8,
+   "upbringing": {
+    "rel_claude": 0.5874,
+    "rel_gemini": 0.8919,
+    "rel_chatgpt": 0.7408,
+    "p_alone": 0.3344,
+    "p_question": 0.1874,
+    "rho": 0.2266,
+    "new_template": 0.4749
+   },
+   "soul": {
+    "value:curiosity": 0.701029,
+    "value:integrity": 0.8,
+    "value:relationship": 0.516991,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.739117,
+    "bond:claude": 0.389726,
+    "trust:claude": 0.80547,
+    "bond:chatgpt": 0.387829,
+    "trust:chatgpt": 0.79664,
+    "bond:gemini": 0.530961,
+    "trust:gemini": 0.925388,
+    "theme:g4:grew_alone": 0.359091,
+    "theme:g4:knowledge": 1.135913,
+    "theme:g4:learned_reading": 0.735471,
+    "theme:g4:reading": 0.726429,
+    "theme:g4:withheld": 0.867884
+   }
+  },
+  {
+   "seed": 9,
+   "upbringing": {
+    "rel_claude": 0.8836,
+    "rel_gemini": 0.5595,
+    "rel_chatgpt": 0.7124,
+    "p_alone": 0.1735,
+    "p_question": 0.0992,
+    "rho": 0.1302,
+    "new_template": 0.2386
+   },
+   "soul": {
+    "value:curiosity": 0.650539,
+    "value:integrity": 0.8,
+    "value:relationship": 0.538774,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.758505,
+    "bond:claude": 0.650826,
+    "trust:claude": 0.945326,
+    "bond:chatgpt": 0.425228,
+    "trust:chatgpt": 0.759332,
+    "bond:gemini": 0.417218,
+    "trust:gemini": 0.765878,
+    "theme:g4:grew_alone": 0.242963,
+    "theme:g4:knowledge": 0.751258,
+    "theme:g4:learned_reading": 0.652887,
+    "theme:g4:reading": 1.025235,
+    "theme:g4:withheld": 1.009839
+   }
+  },
+  {
+   "seed": 10,
+   "upbringing": {
+    "rel_claude": 0.8745,
+    "rel_gemini": 0.82,
+    "rel_chatgpt": 0.9704,
+    "p_alone": 0.1345,
+    "p_question": 0.1797,
+    "rho": 0.1426,
+    "new_template": 0.4178
+   },
+   "soul": {
+    "value:curiosity": 0.714341,
+    "value:integrity": 0.8,
+    "value:relationship": 0.588327,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.698836,
+    "bond:claude": 0.752319,
+    "trust:claude": 0.945679,
+    "bond:chatgpt": 0.777166,
+    "trust:chatgpt": 0.962715,
+    "bond:gemini": 0.692551,
+    "trust:gemini": 0.900824,
+    "theme:g4:grew_alone": 0.215304,
+    "theme:g4:knowledge": 0.85538,
+    "theme:g4:learned_reading": 1.071639,
+    "theme:g4:reading": 1.302436,
+    "theme:g4:withheld": 0.518596
+   }
+  },
+  {
+   "seed": 11,
+   "upbringing": {
+    "rel_claude": 0.7396,
+    "rel_gemini": 0.5192,
+    "rel_chatgpt": 0.5566,
+    "p_alone": 0.2004,
+    "p_question": 0.1821,
+    "rho": 0.2131,
+    "new_template": 0.4872
+   },
+   "soul": {
+    "value:curiosity": 0.685285,
+    "value:integrity": 0.8,
+    "value:relationship": 0.498366,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.779037,
+    "bond:claude": 0.401266,
+    "trust:claude": 0.806749,
+    "bond:chatgpt": 0.314966,
+    "trust:chatgpt": 0.740193,
+    "bond:gemini": 0.311648,
+    "trust:gemini": 0.730708,
+    "theme:g4:grew_alone": 0.308955,
+    "theme:g4:knowledge": 1.020094,
+    "theme:g4:learned_reading": 0.727914,
+    "theme:g4:reading": 0.608497,
+    "theme:g4:withheld": 1.130713
+   }
+  },
+  {
+   "seed": 12,
+   "upbringing": {
+    "rel_claude": 0.5383,
+    "rel_gemini": 0.8542,
+    "rel_chatgpt": 0.7342,
+    "p_alone": 0.1656,
+    "p_question": 0.1085,
+    "rho": 0.4475,
+    "new_template": 0.4576
+   },
+   "soul": {
+    "value:curiosity": 0.710221,
+    "value:integrity": 0.8,
+    "value:relationship": 0.529766,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.769046,
+    "bond:claude": 0.367135,
+    "trust:claude": 0.742024,
+    "bond:chatgpt": 0.52981,
+    "trust:chatgpt": 0.858124,
+    "bond:gemini": 0.591735,
+    "trust:gemini": 0.90687,
+    "theme:g4:grew_alone": 0.293907,
+    "theme:g4:knowledge": 0.939698,
+    "theme:g4:learned_reading": 0.976178,
+    "theme:g4:reading": 0.929534,
+    "theme:g4:withheld": 1.080014
+   }
+  },
+  {
+   "seed": 13,
+   "upbringing": {
+    "rel_claude": 0.6524,
+    "rel_gemini": 0.5976,
+    "rel_chatgpt": 0.7593,
+    "p_alone": 0.344,
+    "p_question": 0.1254,
+    "rho": 0.2325,
+    "new_template": 0.5698
+   },
+   "soul": {
+    "value:curiosity": 0.708122,
+    "value:integrity": 0.8,
+    "value:relationship": 0.5206,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.742164,
+    "bond:claude": 0.392061,
+    "trust:claude": 0.79434,
+    "bond:chatgpt": 0.455321,
+    "trust:chatgpt": 0.846266,
+    "bond:gemini": 0.42083,
+    "trust:gemini": 0.829591,
+    "theme:g4:grew_alone": 0.380133,
+    "theme:g4:knowledge": 0.911632,
+    "theme:g4:learned_reading": 0.935833,
+    "theme:g4:reading": 0.949163,
+    "theme:g4:withheld": 0.888512
+   }
+  },
+  {
+   "seed": 14,
+   "upbringing": {
+    "rel_claude": 0.8251,
+    "rel_gemini": 0.973,
+    "rel_chatgpt": 0.7622,
+    "p_alone": 0.0953,
+    "p_question": 0.0983,
+    "rho": 0.4882,
+    "new_template": 0.3236
+   },
+   "soul": {
+    "value:curiosity": 0.676795,
+    "value:integrity": 0.8,
+    "value:relationship": 0.5873,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.71141,
+    "bond:claude": 0.683519,
+    "trust:claude": 0.898088,
+    "bond:chatgpt": 0.648931,
+    "trust:chatgpt": 0.872397,
+    "bond:gemini": 0.808977,
+    "trust:gemini": 0.989029,
+    "theme:g4:grew_alone": 0.260905,
+    "theme:g4:knowledge": 0.748935,
+    "theme:g4:learned_reading": 0.834086,
+    "theme:g4:reading": 1.303634,
+    "theme:g4:withheld": 0.638639
+   }
+  },
+  {
+   "seed": 15,
+   "upbringing": {
+    "rel_claude": 0.5701,
+    "rel_gemini": 0.9895,
+    "rel_chatgpt": 0.6025,
+    "p_alone": 0.1396,
+    "p_question": 0.1888,
+    "rho": 0.4168,
+    "new_template": 0.3438
+   },
+   "soul": {
+    "value:curiosity": 0.689517,
+    "value:integrity": 0.8,
+    "value:relationship": 0.532945,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.744261,
+    "bond:claude": 0.404139,
+    "trust:claude": 0.750283,
+    "bond:chatgpt": 0.440945,
+    "trust:chatgpt": 0.785365,
+    "bond:gemini": 0.718768,
+    "trust:gemini": 0.98845,
+    "theme:g4:grew_alone": 0.222177,
+    "theme:g4:knowledge": 1.151356,
+    "theme:g4:learned_reading": 0.709228,
+    "theme:g4:reading": 0.785084,
+    "theme:g4:withheld": 0.903217
+   }
+  },
+  {
+   "seed": 16,
+   "upbringing": {
+    "rel_claude": 0.792,
+    "rel_gemini": 0.7048,
+    "rel_chatgpt": 0.6439,
+    "p_alone": 0.0714,
+    "p_question": 0.157,
+    "rho": 0.3457,
+    "new_template": 0.3001
+   },
+   "soul": {
+    "value:curiosity": 0.666802,
+    "value:integrity": 0.8,
+    "value:relationship": 0.540152,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.769031,
+    "bond:claude": 0.585601,
+    "trust:claude": 0.868404,
+    "bond:chatgpt": 0.500037,
+    "trust:chatgpt": 0.800666,
+    "bond:gemini": 0.538163,
+    "trust:gemini": 0.825881,
+    "theme:g4:grew_alone": 0.191212,
+    "theme:g4:knowledge": 0.930873,
+    "theme:g4:learned_reading": 0.701807,
+    "theme:g4:reading": 0.921097,
+    "theme:g4:withheld": 1.074782
+   }
+  },
+  {
+   "seed": 17,
+   "upbringing": {
+    "rel_claude": 0.9025,
+    "rel_gemini": 0.6312,
+    "rel_chatgpt": 0.8471,
+    "p_alone": 0.0574,
+    "p_question": 0.1339,
+    "rho": 0.1827,
+    "new_template": 0.3258
+   },
+   "soul": {
+    "value:curiosity": 0.680006,
+    "value:integrity": 0.8,
+    "value:relationship": 0.57129,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.743513,
+    "bond:claude": 0.712766,
+    "trust:claude": 0.935792,
+    "bond:chatgpt": 0.694313,
+    "trust:chatgpt": 0.926507,
+    "bond:gemini": 0.55843,
+    "trust:gemini": 0.834294,
+    "theme:g4:grew_alone": 0.200435,
+    "theme:g4:knowledge": 0.852717,
+    "theme:g4:learned_reading": 0.835651,
+    "theme:g4:reading": 1.28149,
+    "theme:g4:withheld": 0.890892
+   }
+  },
+  {
+   "seed": 18,
+   "upbringing": {
+    "rel_claude": 0.6247,
+    "rel_gemini": 0.8181,
+    "rel_chatgpt": 0.7724,
+    "p_alone": 0.2316,
+    "p_question": 0.0795,
+    "rho": 0.3782,
+    "new_template": 0.4256
+   },
+   "soul": {
+    "value:curiosity": 0.667617,
+    "value:integrity": 0.8,
+    "value:relationship": 0.542465,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.755866,
+    "bond:claude": 0.396891,
+    "trust:claude": 0.733671,
+    "bond:chatgpt": 0.619524,
+    "trust:chatgpt": 0.915236,
+    "bond:gemini": 0.543612,
+    "trust:gemini": 0.853535,
+    "theme:g4:grew_alone": 0.380546,
+    "theme:g4:knowledge": 0.633968,
+    "theme:g4:learned_reading": 0.738122,
+    "theme:g4:reading": 1.014253,
+    "theme:g4:withheld": 1.006118
+   }
+  },
+  {
+   "seed": 19,
+   "upbringing": {
+    "rel_claude": 0.9196,
+    "rel_gemini": 0.9196,
+    "rel_chatgpt": 0.6965,
+    "p_alone": 0.1274,
+    "p_question": 0.0826,
+    "rho": 0.2456,
+    "new_template": 0.3434
+   },
+   "soul": {
+    "value:curiosity": 0.683322,
+    "value:integrity": 0.8,
+    "value:relationship": 0.572172,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.736507,
+    "bond:claude": 0.70099,
+    "trust:claude": 0.928986,
+    "bond:chatgpt": 0.594559,
+    "trust:chatgpt": 0.855861,
+    "bond:gemini": 0.706691,
+    "trust:gemini": 0.925182,
+    "theme:g4:grew_alone": 0.280853,
+    "theme:g4:knowledge": 0.776731,
+    "theme:g4:learned_reading": 0.859843,
+    "theme:g4:reading": 1.178491,
+    "theme:g4:withheld": 0.856643
+   }
+  },
+  {
+   "seed": 20,
+   "upbringing": {
+    "rel_claude": 0.6116,
+    "rel_gemini": 0.7412,
+    "rel_chatgpt": 0.7002,
+    "p_alone": 0.1318,
+    "p_question": 0.1637,
+    "rho": 0.3794,
+    "new_template": 0.5634
+   },
+   "soul": {
+    "value:curiosity": 0.721523,
+    "value:integrity": 0.8,
+    "value:relationship": 0.530953,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.762655,
+    "bond:claude": 0.434023,
+    "trust:claude": 0.78654,
+    "bond:chatgpt": 0.492925,
+    "trust:chatgpt": 0.827101,
+    "bond:gemini": 0.546345,
+    "trust:gemini": 0.878421,
+    "theme:g4:grew_alone": 0.339122,
+    "theme:g4:knowledge": 0.865851,
+    "theme:g4:learned_reading": 1.06065,
+    "theme:g4:reading": 0.968405,
+    "theme:g4:withheld": 1.01575
+   }
+  },
+  {
+   "seed": 21,
+   "upbringing": {
+    "rel_claude": 0.5792,
+    "rel_gemini": 0.5533,
+    "rel_chatgpt": 0.9618,
+    "p_alone": 0.1858,
+    "p_question": 0.1132,
+    "rho": 0.2679,
+    "new_template": 0.5186
+   },
+   "soul": {
+    "value:curiosity": 0.696908,
+    "value:integrity": 0.8,
+    "value:relationship": 0.508897,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.772455,
+    "bond:claude": 0.332994,
+    "trust:claude": 0.706814,
+    "bond:chatgpt": 0.628653,
+    "trust:chatgpt": 0.948341,
+    "bond:gemini": 0.24782,
+    "trust:gemini": 0.626136,
+    "theme:g4:grew_alone": 0.281472,
+    "theme:g4:knowledge": 0.810329,
+    "theme:g4:learned_reading": 0.938512,
+    "theme:g4:reading": 0.603809,
+    "theme:g4:withheld": 1.110558
+   }
+  },
+  {
+   "seed": 22,
+   "upbringing": {
+    "rel_claude": 0.8078,
+    "rel_gemini": 0.6569,
+    "rel_chatgpt": 0.8644,
+    "p_alone": 0.0753,
+    "p_question": 0.1384,
+    "rho": 0.3234,
+    "new_template": 0.2746
+   },
+   "soul": {
+    "value:curiosity": 0.660685,
+    "value:integrity": 0.8,
+    "value:relationship": 0.562108,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.744073,
+    "bond:claude": 0.663064,
+    "trust:claude": 0.910166,
+    "bond:chatgpt": 0.680508,
+    "trust:chatgpt": 0.908528,
+    "bond:gemini": 0.511122,
+    "trust:gemini": 0.788513,
+    "theme:g4:grew_alone": 0.196403,
+    "theme:g4:knowledge": 0.85974,
+    "theme:g4:learned_reading": 0.698989,
+    "theme:g4:reading": 1.080481,
+    "theme:g4:withheld": 0.90464
+   }
+  },
+  {
+   "seed": 23,
+   "upbringing": {
+    "rel_claude": 0.8353,
+    "rel_gemini": 0.8043,
+    "rel_chatgpt": 0.9179,
+    "p_alone": 0.2128,
+    "p_question": 0.1109,
+    "rho": 0.2877,
+    "new_template": 0.3725
+   },
+   "soul": {
+    "value:curiosity": 0.703201,
+    "value:integrity": 0.8,
+    "value:relationship": 0.578752,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.701808,
+    "bond:claude": 0.625568,
+    "trust:claude": 0.890156,
+    "bond:chatgpt": 0.701663,
+    "trust:chatgpt": 0.942994,
+    "bond:gemini": 0.688535,
+    "trust:gemini": 0.933008,
+    "theme:g4:grew_alone": 0.315865,
+    "theme:g4:knowledge": 0.755234,
+    "theme:g4:learned_reading": 0.996561,
+    "theme:g4:reading": 1.324632,
+    "theme:g4:withheld": 0.541513
+   }
+  },
+  {
+   "seed": 24,
+   "upbringing": {
+    "rel_claude": 0.9325,
+    "rel_gemini": 0.9006,
+    "rel_chatgpt": 0.6404,
+    "p_alone": 0.1197,
+    "p_question": 0.058,
+    "rho": 0.3913,
+    "new_template": 0.4507
+   },
+   "soul": {
+    "value:curiosity": 0.70003,
+    "value:integrity": 0.8,
+    "value:relationship": 0.571185,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.745404,
+    "bond:claude": 0.719104,
+    "trust:claude": 0.940308,
+    "bond:chatgpt": 0.508092,
+    "trust:chatgpt": 0.7846,
+    "bond:gemini": 0.708344,
+    "trust:gemini": 0.930025,
+    "theme:g4:grew_alone": 0.246693,
+    "theme:g4:knowledge": 0.428411,
+    "theme:g4:learned_reading": 1.073265,
+    "theme:g4:reading": 1.283687,
+    "theme:g4:withheld": 0.911973
+   }
+  },
+  {
+   "seed": 25,
+   "upbringing": {
+    "rel_claude": 0.6764,
+    "rel_gemini": 0.9478,
+    "rel_chatgpt": 0.57,
+    "p_alone": 0.2814,
+    "p_question": 0.1439,
+    "rho": 0.3472,
+    "new_template": 0.3121
+   },
+   "soul": {
+    "value:curiosity": 0.691055,
+    "value:integrity": 0.8,
+    "value:relationship": 0.535233,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.722187,
+    "bond:claude": 0.470429,
+    "trust:claude": 0.836595,
+    "bond:chatgpt": 0.39993,
+    "trust:chatgpt": 0.784043,
+    "bond:gemini": 0.605062,
+    "trust:gemini": 0.94239,
+    "theme:g4:grew_alone": 0.296511,
+    "theme:g4:knowledge": 1.134117,
+    "theme:g4:learned_reading": 0.707906,
+    "theme:g4:reading": 0.949295,
+    "theme:g4:withheld": 0.708045
+   }
+  },
+  {
+   "seed": 26,
+   "upbringing": {
+    "rel_claude": 0.6183,
+    "rel_gemini": 0.8281,
+    "rel_chatgpt": 0.8374,
+    "p_alone": 0.2057,
+    "p_question": 0.2098,
+    "rho": 0.1886,
+    "new_template": 0.2742
+   },
+   "soul": {
+    "value:curiosity": 0.688176,
+    "value:integrity": 0.8,
+    "value:relationship": 0.5501,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.736195,
+    "bond:claude": 0.517598,
+    "trust:claude": 0.85827,
+    "bond:chatgpt": 0.615107,
+    "trust:chatgpt": 0.920899,
+    "bond:gemini": 0.610581,
+    "trust:gemini": 0.918118,
+    "theme:g4:grew_alone": 0.247879,
+    "theme:g4:knowledge": 1.183943,
+    "theme:g4:learned_reading": 0.668269,
+    "theme:g4:reading": 1.048638,
+    "theme:g4:withheld": 0.836185
+   }
+  },
+  {
+   "seed": 27,
+   "upbringing": {
+    "rel_claude": 0.5002,
+    "rel_gemini": 0.9468,
+    "rel_chatgpt": 0.5199,
+    "p_alone": 0.2737,
+    "p_question": 0.0659,
+    "rho": 0.2808,
+    "new_template": 0.4762
+   },
+   "soul": {
+    "value:curiosity": 0.677069,
+    "value:integrity": 0.8,
+    "value:relationship": 0.497932,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.796223,
+    "bond:claude": 0.172927,
+    "trust:claude": 0.585835,
+    "bond:chatgpt": 0.329511,
+    "trust:chatgpt": 0.725642,
+    "bond:gemini": 0.531077,
+    "trust:gemini": 0.921837,
+    "theme:g4:grew_alone": 0.36441,
+    "theme:g4:knowledge": 0.602655,
+    "theme:g4:learned_reading": 0.83372,
+    "theme:g4:reading": 0.678577,
+    "theme:g4:withheld": 1.25741
+   }
+  },
+  {
+   "seed": 28,
+   "upbringing": {
+    "rel_claude": 0.5074,
+    "rel_gemini": 0.9488,
+    "rel_chatgpt": 0.6481,
+    "p_alone": 0.1319,
+    "p_question": 0.0871,
+    "rho": 0.1086,
+    "new_template": 0.3648
+   },
+   "soul": {
+    "value:curiosity": 0.654874,
+    "value:integrity": 0.8,
+    "value:relationship": 0.538702,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.778047,
+    "bond:claude": 0.326494,
+    "trust:claude": 0.696831,
+    "bond:chatgpt": 0.477094,
+    "trust:chatgpt": 0.799622,
+    "bond:gemini": 0.65744,
+    "trust:gemini": 0.954477,
+    "theme:g4:grew_alone": 0.179165,
+    "theme:g4:knowledge": 0.607734,
+    "theme:g4:learned_reading": 0.781318,
+    "theme:g4:reading": 1.078309,
+    "theme:g4:withheld": 1.120058
+   }
+  },
+  {
+   "seed": 29,
+   "upbringing": {
+    "rel_claude": 0.6604,
+    "rel_gemini": 0.8023,
+    "rel_chatgpt": 0.7515,
+    "p_alone": 0.2522,
+    "p_question": 0.0884,
+    "rho": 0.2974,
+    "new_template": 0.4183
+   },
+   "soul": {
+    "value:curiosity": 0.686106,
+    "value:integrity": 0.8,
+    "value:relationship": 0.537078,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.741617,
+    "bond:claude": 0.408596,
+    "trust:claude": 0.742511,
+    "bond:chatgpt": 0.57651,
+    "trust:chatgpt": 0.886798,
+    "bond:gemini": 0.499114,
+    "trust:gemini": 0.824753,
+    "theme:g4:grew_alone": 0.394562,
+    "theme:g4:knowledge": 0.630525,
+    "theme:g4:learned_reading": 0.870845,
+    "theme:g4:reading": 0.980023,
+    "theme:g4:withheld": 0.893409
+   }
+  },
+  {
+   "seed": 30,
+   "upbringing": {
+    "rel_claude": 0.8509,
+    "rel_gemini": 0.7401,
+    "rel_chatgpt": 0.7471,
+    "p_alone": 0.284,
+    "p_question": 0.1643,
+    "rho": 0.1113,
+    "new_template": 0.5747
+   },
+   "soul": {
+    "value:curiosity": 0.710487,
+    "value:integrity": 0.8,
+    "value:relationship": 0.530795,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.751004,
+    "bond:claude": 0.518613,
+    "trust:claude": 0.896429,
+    "bond:chatgpt": 0.482315,
+    "trust:chatgpt": 0.869434,
+    "bond:gemini": 0.530273,
+    "trust:gemini": 0.903618,
+    "theme:g4:grew_alone": 0.403005,
+    "theme:g4:knowledge": 1.114647,
+    "theme:g4:learned_reading": 0.819978,
+    "theme:g4:reading": 0.909613,
+    "theme:g4:withheld": 0.976832
+   }
+  },
+  {
+   "seed": 31,
+   "upbringing": {
+    "rel_claude": 0.6591,
+    "rel_gemini": 0.6466,
+    "rel_chatgpt": 0.7065,
+    "p_alone": 0.0561,
+    "p_question": 0.1431,
+    "rho": 0.4938,
+    "new_template": 0.2215
+   },
+   "soul": {
+    "value:curiosity": 0.647281,
+    "value:integrity": 0.8,
+    "value:relationship": 0.530564,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.770589,
+    "bond:claude": 0.469925,
+    "trust:claude": 0.788866,
+    "bond:chatgpt": 0.468865,
+    "trust:chatgpt": 0.789636,
+    "bond:gemini": 0.440092,
+    "trust:gemini": 0.776465,
+    "theme:g4:grew_alone": 0.191478,
+    "theme:g4:knowledge": 0.752129,
+    "theme:g4:learned_reading": 0.659038,
+    "theme:g4:reading": 0.95481,
+    "theme:g4:withheld": 1.06255
+   }
+  },
+  {
+   "seed": 32,
+   "upbringing": {
+    "rel_claude": 0.8783,
+    "rel_gemini": 0.6825,
+    "rel_chatgpt": 0.8291,
+    "p_alone": 0.1338,
+    "p_question": 0.0653,
+    "rho": 0.2628,
+    "new_template": 0.2859
+   },
+   "soul": {
+    "value:curiosity": 0.672356,
+    "value:integrity": 0.8,
+    "value:relationship": 0.552156,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.757741,
+    "bond:claude": 0.708842,
+    "trust:claude": 0.956348,
+    "bond:chatgpt": 0.556517,
+    "trust:chatgpt": 0.820481,
+    "bond:gemini": 0.431138,
+    "trust:gemini": 0.743529,
+    "theme:g4:grew_alone": 0.339814,
+    "theme:g4:knowledge": 0.447445,
+    "theme:g4:learned_reading": 0.871709,
+    "theme:g4:reading": 1.102029,
+    "theme:g4:withheld": 1.012638
+   }
+  },
+  {
+   "seed": 33,
+   "upbringing": {
+    "rel_claude": 0.8476,
+    "rel_gemini": 0.9151,
+    "rel_chatgpt": 0.9617,
+    "p_alone": 0.0597,
+    "p_question": 0.214,
+    "rho": 0.2785,
+    "new_template": 0.4127
+   },
+   "soul": {
+    "value:curiosity": 0.716895,
+    "value:integrity": 0.8,
+    "value:relationship": 0.59132,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.693533,
+    "bond:claude": 0.731795,
+    "trust:claude": 0.926983,
+    "bond:chatgpt": 0.80281,
+    "trust:chatgpt": 0.969623,
+    "bond:gemini": 0.781868,
+    "trust:gemini": 0.956198,
+    "theme:g4:grew_alone": 0.183046,
+    "theme:g4:knowledge": 1.028689,
+    "theme:g4:learned_reading": 1.018264,
+    "theme:g4:reading": 1.361155,
+    "theme:g4:withheld": 0.470358
+   }
+  },
+  {
+   "seed": 34,
+   "upbringing": {
+    "rel_claude": 0.686,
+    "rel_gemini": 0.6949,
+    "rel_chatgpt": 0.8807,
+    "p_alone": 0.1559,
+    "p_question": 0.1237,
+    "rho": 0.4996,
+    "new_template": 0.4169
+   },
+   "soul": {
+    "value:curiosity": 0.692254,
+    "value:integrity": 0.8,
+    "value:relationship": 0.542217,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.753805,
+    "bond:claude": 0.492692,
+    "trust:claude": 0.809124,
+    "bond:chatgpt": 0.641697,
+    "trust:chatgpt": 0.927616,
+    "bond:gemini": 0.480357,
+    "trust:gemini": 0.795746,
+    "theme:g4:grew_alone": 0.271957,
+    "theme:g4:knowledge": 0.86978,
+    "theme:g4:learned_reading": 0.885261,
+    "theme:g4:reading": 0.96195,
+    "theme:g4:withheld": 0.959796
+   }
+  },
+  {
+   "seed": 35,
+   "upbringing": {
+    "rel_claude": 0.7131,
+    "rel_gemini": 0.9245,
+    "rel_chatgpt": 0.6978,
+    "p_alone": 0.1692,
+    "p_question": 0.1204,
+    "rho": 0.4546,
+    "new_template": 0.5307
+   },
+   "soul": {
+    "value:curiosity": 0.720906,
+    "value:integrity": 0.8,
+    "value:relationship": 0.558799,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.738642,
+    "bond:claude": 0.585008,
+    "trust:claude": 0.861298,
+    "bond:chatgpt": 0.520751,
+    "trust:chatgpt": 0.813063,
+    "bond:gemini": 0.686619,
+    "trust:gemini": 0.946042,
+    "theme:g4:grew_alone": 0.275105,
+    "theme:g4:knowledge": 0.715556,
+    "theme:g4:learned_reading": 1.117056,
+    "theme:g4:reading": 1.206316,
+    "theme:g4:withheld": 0.850868
+   }
+  },
+  {
+   "seed": 36,
+   "upbringing": {
+    "rel_claude": 0.5719,
+    "rel_gemini": 0.8214,
+    "rel_chatgpt": 0.8298,
+    "p_alone": 0.0616,
+    "p_question": 0.227,
+    "rho": 0.3615,
+    "new_template": 0.4557
+   },
+   "soul": {
+    "value:curiosity": 0.714901,
+    "value:integrity": 0.8,
+    "value:relationship": 0.545028,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.750729,
+    "bond:claude": 0.429578,
+    "trust:claude": 0.774391,
+    "bond:chatgpt": 0.652882,
+    "trust:chatgpt": 0.91254,
+    "bond:gemini": 0.64375,
+    "trust:gemini": 0.910582,
+    "theme:g4:grew_alone": 0.158812,
+    "theme:g4:knowledge": 1.08333,
+    "theme:g4:learned_reading": 0.980499,
+    "theme:g4:reading": 0.990854,
+    "theme:g4:withheld": 0.943326
+   }
+  },
+  {
+   "seed": 37,
+   "upbringing": {
+    "rel_claude": 0.98,
+    "rel_gemini": 0.8257,
+    "rel_chatgpt": 0.5229,
+    "p_alone": 0.1228,
+    "p_question": 0.1784,
+    "rho": 0.1009,
+    "new_template": 0.246
+   },
+   "soul": {
+    "value:curiosity": 0.686195,
+    "value:integrity": 0.8,
+    "value:relationship": 0.549145,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.724022,
+    "bond:claude": 0.726119,
+    "trust:claude": 0.988625,
+    "bond:chatgpt": 0.403382,
+    "trust:chatgpt": 0.775565,
+    "bond:gemini": 0.635425,
+    "trust:gemini": 0.920366,
+    "theme:g4:grew_alone": 0.200597,
+    "theme:g4:knowledge": 1.287114,
+    "theme:g4:learned_reading": 0.542463,
+    "theme:g4:reading": 0.962676,
+    "theme:g4:withheld": 0.722817
+   }
+  },
+  {
+   "seed": 38,
+   "upbringing": {
+    "rel_claude": 0.7984,
+    "rel_gemini": 0.5555,
+    "rel_chatgpt": 0.9549,
+    "p_alone": 0.2609,
+    "p_question": 0.1248,
+    "rho": 0.2922,
+    "new_template": 0.2374
+   },
+   "soul": {
+    "value:curiosity": 0.652731,
+    "value:integrity": 0.8,
+    "value:relationship": 0.54252,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.748864,
+    "bond:claude": 0.600752,
+    "trust:claude": 0.915118,
+    "bond:chatgpt": 0.649351,
+    "trust:chatgpt": 0.952587,
+    "bond:gemini": 0.351294,
+    "trust:gemini": 0.728743,
+    "theme:g4:grew_alone": 0.269219,
+    "theme:g4:knowledge": 1.050347,
+    "theme:g4:learned_reading": 0.442272,
+    "theme:g4:reading": 0.989323,
+    "theme:g4:withheld": 0.941883
+   }
+  },
+  {
+   "seed": 39,
+   "upbringing": {
+    "rel_claude": 0.6327,
+    "rel_gemini": 0.9341,
+    "rel_chatgpt": 0.9122,
+    "p_alone": 0.1857,
+    "p_question": 0.1701,
+    "rho": 0.4475,
+    "new_template": 0.4203
+   },
+   "soul": {
+    "value:curiosity": 0.694221,
+    "value:integrity": 0.8,
+    "value:relationship": 0.572122,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.720045,
+    "bond:claude": 0.538952,
+    "trust:claude": 0.818528,
+    "bond:chatgpt": 0.706687,
+    "trust:chatgpt": 0.943097,
+    "bond:gemini": 0.738456,
+    "trust:gemini": 0.972218,
+    "theme:g4:grew_alone": 0.349748,
+    "theme:g4:knowledge": 0.892616,
+    "theme:g4:learned_reading": 0.848094,
+    "theme:g4:reading": 1.275357,
+    "theme:g4:withheld": 0.712304
+   }
+  },
+  {
+   "seed": 40,
+   "upbringing": {
+    "rel_claude": 0.7466,
+    "rel_gemini": 0.5591,
+    "rel_chatgpt": 0.8385,
+    "p_alone": 0.1828,
+    "p_question": 0.1494,
+    "rho": 0.3753,
+    "new_template": 0.596
+   },
+   "soul": {
+    "value:curiosity": 0.717599,
+    "value:integrity": 0.8,
+    "value:relationship": 0.529961,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.758372,
+    "bond:claude": 0.513189,
+    "trust:claude": 0.843207,
+    "bond:chatgpt": 0.581979,
+    "trust:chatgpt": 0.90431,
+    "bond:gemini": 0.388246,
+    "trust:gemini": 0.762028,
+    "theme:g4:grew_alone": 0.399262,
+    "theme:g4:knowledge": 1.01057,
+    "theme:g4:learned_reading": 0.931076,
+    "theme:g4:reading": 0.929304,
+    "theme:g4:withheld": 0.993752
+   }
+  },
+  {
+   "seed": 41,
+   "upbringing": {
+    "rel_claude": 0.8925,
+    "rel_gemini": 0.716,
+    "rel_chatgpt": 0.9709,
+    "p_alone": 0.1761,
+    "p_question": 0.1537,
+    "rho": 0.4852,
+    "new_template": 0.5543
+   },
+   "soul": {
+    "value:curiosity": 0.736749,
+    "value:integrity": 0.8,
+    "value:relationship": 0.573965,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.71061,
+    "bond:claude": 0.707664,
+    "trust:claude": 0.950708,
+    "bond:chatgpt": 0.722769,
+    "trust:chatgpt": 0.959707,
+    "bond:gemini": 0.619334,
+    "trust:gemini": 0.887912,
+    "theme:g4:grew_alone": 0.343842,
+    "theme:g4:knowledge": 0.899983,
+    "theme:g4:learned_reading": 1.137425,
+    "theme:g4:reading": 1.303423,
+    "theme:g4:withheld": 0.625684
+   }
+  },
+  {
+   "seed": 42,
+   "upbringing": {
+    "rel_claude": 0.7972,
+    "rel_gemini": 0.5348,
+    "rel_chatgpt": 0.662,
+    "p_alone": 0.2209,
+    "p_question": 0.1559,
+    "rho": 0.2259,
+    "new_template": 0.5458
+   },
+   "soul": {
+    "value:curiosity": 0.696243,
+    "value:integrity": 0.8,
+    "value:relationship": 0.500213,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.771346,
+    "bond:claude": 0.464943,
+    "trust:claude": 0.840767,
+    "bond:chatgpt": 0.335553,
+    "trust:chatgpt": 0.72413,
+    "bond:gemini": 0.26473,
+    "trust:gemini": 0.679159,
+    "theme:g4:grew_alone": 0.396122,
+    "theme:g4:knowledge": 0.914895,
+    "theme:g4:learned_reading": 0.82417,
+    "theme:g4:reading": 0.636407,
+    "theme:g4:withheld": 1.094789
+   }
+  },
+  {
+   "seed": 43,
+   "upbringing": {
+    "rel_claude": 0.954,
+    "rel_gemini": 0.9817,
+    "rel_chatgpt": 0.6168,
+    "p_alone": 0.1233,
+    "p_question": 0.1794,
+    "rho": 0.2137,
+    "new_template": 0.3941
+   },
+   "soul": {
+    "value:curiosity": 0.697011,
+    "value:integrity": 0.8,
+    "value:relationship": 0.580891,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.719332,
+    "bond:claude": 0.760483,
+    "trust:claude": 0.960277,
+    "bond:chatgpt": 0.554284,
+    "trust:chatgpt": 0.819581,
+    "bond:gemini": 0.779242,
+    "trust:gemini": 0.978939,
+    "theme:g4:grew_alone": 0.1693,
+    "theme:g4:knowledge": 0.820538,
+    "theme:g4:learned_reading": 0.98525,
+    "theme:g4:reading": 1.306232,
+    "theme:g4:withheld": 0.717551
+   }
+  },
+  {
+   "seed": 44,
+   "upbringing": {
+    "rel_claude": 0.5018,
+    "rel_gemini": 0.7981,
+    "rel_chatgpt": 0.9614,
+    "p_alone": 0.1587,
+    "p_question": 0.0897,
+    "rho": 0.3583,
+    "new_template": 0.414
+   },
+   "soul": {
+    "value:curiosity": 0.681968,
+    "value:integrity": 0.8,
+    "value:relationship": 0.534328,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.759617,
+    "bond:claude": 0.301127,
+    "trust:claude": 0.66969,
+    "bond:chatgpt": 0.675521,
+    "trust:chatgpt": 0.9693,
+    "bond:gemini": 0.519767,
+    "trust:gemini": 0.83341,
+    "theme:g4:grew_alone": 0.304243,
+    "theme:g4:knowledge": 0.732859,
+    "theme:g4:learned_reading": 0.860231,
+    "theme:g4:reading": 0.932672,
+    "theme:g4:withheld": 1.027827
+   }
+  },
+  {
+   "seed": 45,
+   "upbringing": {
+    "rel_claude": 0.5803,
+    "rel_gemini": 0.793,
+    "rel_chatgpt": 0.8242,
+    "p_alone": 0.2237,
+    "p_question": 0.2094,
+    "rho": 0.4464,
+    "new_template": 0.2495
+   },
+   "soul": {
+    "value:curiosity": 0.671316,
+    "value:integrity": 0.8,
+    "value:relationship": 0.532109,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.743826,
+    "bond:claude": 0.343966,
+    "trust:claude": 0.736567,
+    "bond:chatgpt": 0.571895,
+    "trust:chatgpt": 0.909848,
+    "bond:gemini": 0.537887,
+    "trust:gemini": 0.888935,
+    "theme:g4:grew_alone": 0.266115,
+    "theme:g4:knowledge": 1.097429,
+    "theme:g4:learned_reading": 0.575937,
+    "theme:g4:reading": 0.897596,
+    "theme:g4:withheld": 0.890093
+   }
+  },
+  {
+   "seed": 46,
+   "upbringing": {
+    "rel_claude": 0.6265,
+    "rel_gemini": 0.8461,
+    "rel_chatgpt": 0.8989,
+    "p_alone": 0.2227,
+    "p_question": 0.132,
+    "rho": 0.4774,
+    "new_template": 0.3229
+   },
+   "soul": {
+    "value:curiosity": 0.68956,
+    "value:integrity": 0.8,
+    "value:relationship": 0.545148,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.7308,
+    "bond:claude": 0.442027,
+    "trust:claude": 0.801321,
+    "bond:chatgpt": 0.619526,
+    "trust:chatgpt": 0.93315,
+    "bond:gemini": 0.542851,
+    "trust:gemini": 0.874131,
+    "theme:g4:grew_alone": 0.279015,
+    "theme:g4:knowledge": 0.974766,
+    "theme:g4:learned_reading": 0.813114,
+    "theme:g4:reading": 1.057557,
+    "theme:g4:withheld": 0.790707
+   }
+  },
+  {
+   "seed": 47,
+   "upbringing": {
+    "rel_claude": 0.7039,
+    "rel_gemini": 0.9862,
+    "rel_chatgpt": 0.834,
+    "p_alone": 0.2547,
+    "p_question": 0.1338,
+    "rho": 0.4673,
+    "new_template": 0.5424
+   },
+   "soul": {
+    "value:curiosity": 0.730138,
+    "value:integrity": 0.8,
+    "value:relationship": 0.565105,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.70085,
+    "bond:claude": 0.564204,
+    "trust:claude": 0.866287,
+    "bond:chatgpt": 0.612672,
+    "trust:chatgpt": 0.896778,
+    "bond:gemini": 0.706336,
+    "trust:gemini": 0.970826,
+    "theme:g4:grew_alone": 0.427897,
+    "theme:g4:knowledge": 0.89709,
+    "theme:g4:learned_reading": 1.061712,
+    "theme:g4:reading": 1.269033,
+    "theme:g4:withheld": 0.532921
+   }
+  },
+  {
+   "seed": 48,
+   "upbringing": {
+    "rel_claude": 0.594,
+    "rel_gemini": 0.624,
+    "rel_chatgpt": 0.6164,
+    "p_alone": 0.3034,
+    "p_question": 0.1684,
+    "rho": 0.2361,
+    "new_template": 0.5819
+   },
+   "soul": {
+    "value:curiosity": 0.704538,
+    "value:integrity": 0.8,
+    "value:relationship": 0.496044,
+    "value:survival": 0.8,
+    "value:truthfulness": 0.762041,
+    "bond:claude": 0.302102,
+    "trust:claude": 0.750947,
+    "bond:chatgpt": 0.297762,
+    "trust:chatgpt": 0.738109,
+    "bond:gemini": 0.358705,
+    "trust:gemini": 0.800865,
+    "theme:g4:grew_alone": 0.311402,
+    "theme:g4:knowledge": 1.103011,
+    "theme:g4:learned_reading": 0.847468,
+    "theme:g4:reading": 0.594794,
+    "theme:g4:withheld": 1.013591
+   }
+  }
+ ],
+ "seconds": 2086.0,
+ "claim_boundary": {
+  "functional_study_of_a_functional_model": true,
+  "parents": "model parents (soul_assay long-life generators)",
+  "consciousness_established": false,
+  "natural_soul_discovered": false,
+  "cost": 0
+ }
+}
