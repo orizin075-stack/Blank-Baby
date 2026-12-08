@@ -1,5 +1,5 @@
 {
-  "24h_completed": false,
+  "24h_completed": true,
   "24h_generational_ecology_completed": false,
   "24h_multi_agent_society_completed": false,
   "action_verifier_sensor_role_separation": true,
@@ -41,8 +41,8 @@
   "chatgpt_two_distinct_example_adoption": true,
   "checkpoint_failure_propagates_to_campaign_audit": true,
   "claim_boundary": {
-    "24h_completed": false,
-    "24h_wallclock_completed": false,
+    "24h_completed": true,
+    "24h_wallclock_completed": true,
     "72h_completed": false,
     "72h_wallclock_completed": false,
     "7day_completed": false,
@@ -169,7 +169,7 @@
   "llm_answer_grounding_scope": "LOCALLY_ESTABLISHED_QUERY_AND_BOUNDED_ANSWER_SURFACE",
   "local_symbolic_dialogue_learning": true,
   "long_run_continuity_campaign_harness": true,
-  "long_wallclock_tested": false,
+  "long_wallclock_tested": true,
   "low_margin_action_withheld_for_review": true,
   "managed_workspace_repeated_restore_established": false,
   "mature_commitment_requires_two_canonical_events": true,
@@ -1330,6 +1330,7 @@
   "world_membership_in_hypothesis_class_proven": false,
   "world_observation_truth_authenticated": false,
   "v1022_8_7_gen4_r15": {
+    "24h_completed": true,
     "changes": [
       "v1014.5 checkpoints keep files of 256 KiB and more as 64 KiB content-addressed chunks: the append-only records are not copied whole again (on the first run's data: about 0.85 MB -> about 0.06 MB per checkpoint after the first); older checkpoints read and restore as before",
       "the canon is read once per process for the same file state (identity, size, times); a changed file is read and checked again in full",
@@ -1352,8 +1353,68 @@
       "audits_after": "all pass",
       "report": "../evidence_gen4/data/realtime_kill40_2026-12-07.json"
     },
+    "not_claimed": "the record and witness clocks are this machine's clock (hence the GitHub times); 72 hours, 7 days, a real-time ecology and real LLM parents not run; no claim of consciousness or literal life",
     "real_parents_measured": false,
-    "state": "IN_PROGRESS",
+    "result": {
+      "verdict": "passed: one individual lived 24 h 10 min in real time (87,016.7 s on the record clock) across 14 processes; the work environment restarted twice and the same individual resumed after 37.8 s and 11.5 s, within the rule written before the run",
+      "beats": 1462,
+      "processes": 14,
+      "segments_closed": 11,
+      "unplanned_stops": [
+        {
+          "last_beat": 355,
+          "last_beat_utc": "2026-12-07T07:41:32Z",
+          "resumed_utc": "2026-12-07T07:42:09Z",
+          "seconds": 37.8,
+          "torn_beat_bytes_cut": 0
+        },
+        {
+          "last_beat": 1137,
+          "last_beat_utc": "2026-12-07T20:37:57Z",
+          "resumed_utc": "2026-12-07T20:38:08Z",
+          "seconds": 11.5,
+          "torn_beat_bytes_cut": 0
+        }
+      ],
+      "gates": {
+        "G1_duration_witnessed": true,
+        "G1_outside_clock": "pass: GitHub push times of the start anchor 2026-12-07T01:49:25Z (8598d98) and the end anchor 2026-12-08T01:59:46Z (c85a4b1), 87,021 s apart",
+        "G2_record_audit": true,
+        "G3_no_long_gap": true,
+        "G4_every_audit": true,
+        "G5_answers_steady": true,
+        "G6_lesson_kept": true,
+        "G7_no_command_failed": true
+      },
+      "record_seconds": 87016.7,
+      "witness_seconds": 87016.9,
+      "events": 1463,
+      "anchors_in_final_record": "15 of 15 (start, 11 segments, 2 resumes, end)",
+      "longest_gap_seconds": 60.0,
+      "joins_seconds": "6.3-8.8; 40.7 and 12.1 across the two unplanned stops",
+      "audits_run": 441,
+      "answers": {
+        "all": {
+          "right": 1426,
+          "held": 36,
+          "wrong": 0
+        },
+        "first_pass": {
+          "right": 468,
+          "held": 12,
+          "wrong": 0
+        },
+        "came_back": 982,
+        "changed": 0,
+        "new_wrong": 0
+      },
+      "lesson": "before it (beat 0) not 46; after it (beat 60) 24 of 24 were 46",
+      "after_the_end": "whole, soul-identity, identity-canon (IN_SYNC, 3,262 lines) and realtime audits all pass on the signed run tree 06b1a9e",
+      "watched": "checkpoints add a flat +0.47-0.55 MB each (run 1: +0.63 then +0.92 MB, growing); about 0.40 MB of it is the record grown in the 6 hours between checkpoints, so the 0.06 MB written before the run holds only for checkpoints taken back to back; canon grows 1.5 KB a beat (2.14 MB a day), its audit 0.48 s -> 0.89 s, 10-30% below run 1 at the same hour; solve median 0.69-0.85 s",
+      "report": "../evidence_gen4/data/realtime_24h_2_report_2026-12-08.json",
+      "watched_data": "../evidence_gen4/data/realtime_24h_2_watched_2026-12-08.json"
+    },
+    "state": "PASSED",
     "unplanned_stop_rule": "an unplanned stop (the environment restarts) counts as continuous only when the same individual resumes and every gate holds, G3 (no gap over 600 s) included; stops are reported with their number and length",
     "validation_result_location": "../evidence_gen4/REALTIME_24H_2_2026-12-07.md"
   },
