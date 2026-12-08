@@ -1,231 +1,183 @@
 window CI running /oror war start -> WAR-RESULT None None
-server thread samples in the window 89804
+server thread samples in the window 12825
 
 == packages anywhere in the stack (share of samples)
 100.0%  net.minecraft
- 29.4%  jp.oror
- 26.9%  net.neoforged
-  8.0%  com.atsuishio
-  3.2%  io.redspace
-  0.9%  dev.shadowsoffire
-  0.8%  yesman.epicfight
-  0.2%  top.theillusivec4
+ 45.8%  jp.oror
+ 34.3%  net.neoforged
+  0.4%  yesman.epicfight
+  0.3%  dev.shadowsoffire
+  0.1%  com.atsuishio
+  0.1%  io.redspace
+  0.1%  top.theillusivec4
   0.0%  com.hm.efn
-  0.0%  com.github.alexthe666
 
 == on top of the stack (self)
 100.0%  state = "STATE_RUNNABLE"
 
 == anywhere in the stack (inclusive), mods only
 100.0%  state = "STATE_RUNNABLE"
-  6.9%  dev.ryanhcode.sable.util.SubLevelInclusiveLevelEntityGetter.get
-  5.3%  jp.oror.reborn.ci.ValidationSupport.lambda$startRunner$7
-  4.5%  com.mojang.serialization.Encoder.encodeStart
-  4.5%  com.mojang.serialization.Codec$2.encode
-  4.5%  com.mojang.serialization.Encoder$1.encode
-  4.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
-  4.0%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
-  4.0%  jp.oror.reborn.perf.MagnetRegions.none
-  3.8%  com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.setDimension
-  3.0%  com.mojang.brigadier.context.ContextChain.runExecutable
-  2.9%  jp.oror.reborn.ci.OrorGameTests.tick
-  2.9%  jp.oror.reborn.SupremeEntity.tick
-  2.7%  jp.oror.reborn.ci.CiDriver.tick
-  2.4%  jp.oror.reborn.royal.RoyalMob$1.tick
-  2.4%  jp.oror.reborn.royal.RoyalMob.battle
-  2.1%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
-  2.1%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.handler$znj000$oror_supreme_bosses$oror$attracting
-  2.1%  io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.rideTick
-  1.9%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.handler$znj000$oror_supreme_bosses$oror$repelling
-  1.9%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
-  1.4%  com.atsuishio.superbwarfare.data.gun.GunData.get
-  1.4%  jp.oror.reborn.ci.StructureAudit.tick
-  1.4%  jp.oror.reborn.ci.StructureAudit.step
-  1.3%  jp.oror.reborn.waza.WazaTest.lambda$commands$1
-  1.3%  jp.oror.reborn.waza.WazaTest.start
-  1.2%  jp.oror.reborn.ci.GodCitadelTest.tick
-  1.2%  jp.oror.reborn.ci.GodCitadelTest.step
-  1.2%  com.atsuishio.superbwarfare.data.PMC.get
-  1.1%  jp.oror.reborn.siege.AzazelCapitalSiege.tick
-  1.1%  com.bobmowzie.mowziesmobs.server.ai.AvoidEntityIfNotTamedGoal.canUse
-  1.0%  jp.oror.reborn.AdaptiveCombat.tick
-  1.0%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.run
-  1.0%  jp.oror.reborn.raid.RaidTest.tick
-  1.0%  jp.oror.reborn.SupremeEntity.hurt
-  1.0%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.onIncoming
-  1.0%  jp.oror.reborn.siege.SiegeMobWaypoints.moveTo
-  1.0%  com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-  1.0%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.accumulate
-  1.0%  dev.xkmc.l2damagetracker.contents.attack.Nonlinear.modify
-  1.0%  com.atsuishio.superbwarfare.init.ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1.copy
-  0.9%  com.atsuishio.superbwarfare.data.gun.GunData.copy
-  0.9%  jp.oror.reborn.siege.AzazelCapitalSiege.handler$bbg000$oror_supreme_bosses$oror$guide
-  0.9%  jp.oror.reborn.siege.AzazelCapitalSiege.guide
-  0.9%  jp.oror.reborn.siege.AzazelCapitalSiege.order
-  0.9%  jp.oror.reborn.siege.AzazelCapitalSiege.go
-  0.9%  com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-  0.9%  com.atsuishio.superbwarfare.data.gun.GunData.<init>
-  0.9%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.lambda$event$4
-  0.9%  ttv.migami.jeg.entity.TimedThrowableItemProjectile.tick
-  0.9%  ttv.migami.jeg.entity.TimedThrowableItemProjectile.explodeNow
-  0.9%  ttv.migami.jeg.entity.GrenadeEntity.explode
-  0.8%  com.atsuishio.superbwarfare.world.saveddata.ProjectileChunkSavedData$Companion.tickLevel
-  0.8%  com.atsuishio.superbwarfare.world.saveddata.ProjectileChunkSavedData$Companion.onChunkLoadLevelTick
-  0.8%  com.atsuishio.superbwarfare.world.saveddata.ProjectileChunkSavedData.tick
-  0.8%  com.iafenvoy.iceandfire.entity.SeaSerpentEntity.tick
-  0.8%  com.atsuishio.superbwarfare.world.saveddata.ProjectileChunkSavedData.loadChunkNoGenerate
-  0.8%  com.atsuishio.superbwarfare.data.Prop.getDefault
-  0.8%  jp.oror.reborn.ci.OrorSweep.tick
-  0.8%  jp.oror.reborn.ci.OrorSweep.itemTick
-  0.8%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getMovingBlockCollisions
-  0.8%  com.iafenvoy.iceandfire.entity.SeaSerpentEntity.aiStep
-  0.8%  jp.oror.reborn.waza.MelsCastle.place
-  0.7%  jp.oror.reborn.waza.MelsCastle$Castle.useOn
-  0.7%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
-  0.7%  jp.oror.reborn.vehicle.RoyalPilots.tick
-  0.7%  com.atsuishio.superbwarfare.data.gun.GunProp.AMMO_CONSUMER$lambda$10
-  0.7%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
-  0.7%  com.mojang.serialization.DataResult$Success.flatMap
-  0.7%  com.atsuishio.superbwarfare.data.gun.AmmoConsumer.init
+ 35.4%  jp.oror.reborn.ci.ValidationSupport.lambda$startRunner$7
+ 20.3%  jp.oror.reborn.ci.OrorGameTests.tick
+ 13.3%  ttv.migami.jeg.entity.TimedThrowableItemProjectile.tick
+ 13.2%  ttv.migami.jeg.entity.GrenadeEntity.explode
+ 13.2%  ttv.migami.jeg.entity.TimedThrowableItemProjectile.explodeNow
+  9.1%  com.mojang.serialization.Encoder.encodeStart
+  9.1%  com.mojang.serialization.Codec$2.encode
+  9.1%  com.mojang.serialization.Encoder$1.encode
+  4.8%  com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.setDimension
+  3.3%  ttv.migami.jeg.entity.monster.phantom.AbstractTerrorPhantom.tick
+  3.3%  ttv.migami.jeg.entity.monster.phantom.TerrorPhantom.tick
+  2.5%  com.aetherteam.aether.event.listeners.RecipeListener.onNeighborNotified
+  2.2%  com.aetherteam.aether.event.hooks.RecipeHooks.checkExistenceBanned
+  2.2%  com.mojang.serialization.DataResult$Success.flatMap
+  2.0%  jp.oror.reborn.citadel.CitadelSites.bind
+  2.0%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+  2.0%  jp.oror.reborn.citadel.CitadelEvents.load
+  2.0%  com.serilum.treeharvester_common_neoforge.events.LeafEvents.onNeighbourNotify
+  2.0%  com.serilum.treeharvester.neoforge.events.NeoForgeLeafEvents.onNeighbourNotice
+  1.9%  com.mojang.brigadier.context.ContextChain.runExecutable
+  1.7%  com.mojang.serialization.Decoder.parse
+  1.6%  com.mojang.serialization.Codec$2.decode
+  1.6%  com.mojang.serialization.Decoder$1.decode
+  1.6%  com.mojang.serialization.MapCodec$MapCodecCodec.decode
+  1.6%  com.mojang.serialization.MapDecoder.compressedDecode
+  1.5%  jp.oror.reborn.ci.CiDriver.tick
+  1.5%  com.mojang.serialization.MapDecoder.lambda$compressedDecode$1
+  1.5%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
+  1.5%  com.mojang.serialization.codecs.RecordCodecBuilder$2.decode
+  1.5%  com.aetherteam.aether.event.hooks.RecipeHooks.isBlockPlacementConvertable
+  1.5%  com.mojang.serialization.MapCodec$2.decode
+  1.5%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$3.decode
+  1.5%  com.mojang.serialization.codecs.FieldDecoder.decode
+  1.5%  jp.oror.reborn.SupremeEntity.tick
+  1.5%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
+  1.4%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
+  1.3%  com.mojang.serialization.codecs.ListCodec.decode
+  1.3%  com.mojang.serialization.codecs.ListCodec.lambda$decode$2
+  1.3%  com.mojang.serialization.MapCodec$2.encode
+  1.3%  jp.oror.reborn.ci.GunMobTest.start
+  1.3%  jp.oror.reborn.ci.GunMobTest.lambda$commands$1
+  1.3%  com.mojang.serialization.codecs.FieldEncoder.encode
+  1.2%  com.aetherteam.nitrogen.recipe.BlockPropertyPair.matches
+  1.2%  com.aetherteam.nitrogen.recipe.BlockStateIngredient.test
+  1.2%  com.mojang.serialization.codecs.ListCodec.encode
+  1.1%  jp.oror.reborn.citadel.CitadelSites.glance
+  1.1%  com.aetherteam.aether.recipe.recipes.block.AbstractBiomeParameterRecipe.matches
+  1.1%  com.aetherteam.aether.recipe.recipes.block.PlacementConversionRecipe.convert
+  1.1%  com.aetherteam.nitrogen.recipe.recipes.AbstractBlockStateRecipe.matches
+  1.1%  dev.ryanhcode.sable.util.SubLevelInclusiveLevelEntityGetter.get
+  1.1%  com.mojang.serialization.codecs.ListCodec$DecoderState.accept
+  0.9%  com.mojang.serialization.Codec$4.decode
+  0.9%  com.mojang.serialization.Codec$4.encode
+  0.9%  com.mojang.serialization.Codec$1.decode
+  0.9%  jp.oror.reborn.ci.GunMobTest.tick
+  0.9%  jp.oror.reborn.citadel.CitadelSites.survey
+  0.9%  com.mojang.serialization.Codec$1.encode
+  0.8%  jp.oror.reborn.AdaptiveCombat.tick
+  0.8%  com.mojang.serialization.codecs.KeyDispatchCodec.decode
+  0.8%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
+  0.7%  malte0811.ferritecore.fastmap.FastMap.getKeyFor
+  0.7%  jp.oror.reborn.ci.GunMobTest.census
+  0.7%  jp.oror.reborn.FamiliarEntity.tick
+  0.6%  malte0811.ferritecore.fastmap.FastMap.getValue
+  0.6%  malte0811.ferritecore.impl.FastMapEntryMap.get
+  0.6%  ttv.migami.jeg.entity.ai.GunAttackGoal.tick
+  0.6%  com.mojang.serialization.Decoder$2.decode
+  0.6%  com.aetherteam.aether.event.hooks.RecipeHooks.isBlockPlacementBanned
+  0.6%  com.mojang.serialization.Decoder$1.lambda$decode$1
 
 == anywhere in the stack (inclusive), Minecraft
- 93.8%  net.minecraft.server.MinecraftServer.runServer
- 93.3%  net.minecraft.server.MinecraftServer.lambda$spin$2
- 90.7%  net.minecraft.server.MinecraftServer.tickServer
- 80.9%  net.minecraft.server.MinecraftServer.tickChildren
- 80.9%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
- 78.3%  net.minecraft.server.level.ServerLevel.tick
- 59.4%  net.minecraft.world.level.entity.EntityTickList.forEach
- 59.2%  net.minecraft.server.level.ServerLevel.lambda$tick$2
- 58.9%  net.minecraft.world.level.Level.guardEntityTick
- 58.9%  net.minecraft.server.level.ServerLevel.tickNonPassenger
- 27.8%  net.minecraft.world.entity.Mob.tick
- 27.7%  net.minecraft.world.entity.LivingEntity.tick
- 23.4%  net.minecraft.server.level.ServerChunkCache.getChunk
- 22.9%  net.minecraft.world.level.Level.getChunk
- 21.6%  net.minecraft.world.level.LevelReader.getChunk
- 19.3%  net.minecraft.world.entity.Mob.aiStep
- 19.2%  net.minecraft.world.entity.LivingEntity.aiStep
- 16.1%  net.minecraft.server.level.ServerChunkCache.tick
- 15.3%  net.minecraft.world.level.Level.getBlockState
- 15.1%  net.minecraft.server.level.ServerChunkCache.handler$cab000$alexscaves$ac_getChunk
- 15.1%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.setLastSampledDimension
- 14.6%  net.minecraft.world.entity.Entity.tick
- 12.7%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
- 12.6%  net.minecraft.server.level.ChunkMap.tick
- 12.4%  net.minecraft.util.thread.BlockableEventLoop.pollTask
- 12.4%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
- 12.3%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
- 11.7%  net.minecraft.world.entity.Mob.serverAiStep
- 11.1%  net.minecraft.world.level.material.FluidState.tick
- 11.1%  net.minecraft.world.level.material.FlowingFluid.tick
- 11.0%  net.minecraft.world.level.material.FlowingFluid.spread
- 10.9%  net.minecraft.world.entity.Entity.move
- 10.9%  net.minecraft.world.level.Level.getEntities
- 10.8%  net.minecraft.server.level.ChunkResult$Success.ifSuccess
- 10.7%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27
- 10.7%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28
- 10.7%  net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration
- 10.4%  net.minecraft.world.entity.item.ItemEntity.tick
- 10.2%  net.minecraft.server.level.ChunkMap.processUnloads
- 10.1%  net.minecraft.util.thread.BlockableEventLoop.managedBlock
+ 68.8%  net.minecraft.server.MinecraftServer.runServer
+ 67.7%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 62.2%  net.minecraft.server.MinecraftServer.tickServer
+ 47.9%  net.minecraft.world.level.Level.getChunk
+ 47.8%  net.minecraft.server.MinecraftServer.tickChildren
+ 47.8%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+ 47.6%  net.minecraft.world.level.LevelReader.getChunk
+ 47.2%  net.minecraft.server.level.ServerLevel.tick
+ 45.8%  net.minecraft.server.level.ServerChunkCache.getChunk
+ 36.0%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
+ 35.6%  net.minecraft.util.thread.BlockableEventLoop.pollTask
+ 35.6%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
+ 35.5%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
+ 35.4%  net.minecraft.gametest.framework.GameTestRunner.spawn
+ 35.1%  net.minecraft.gametest.framework.GameTestRunner.createStructuresForBatch
+ 35.0%  net.minecraft.gametest.framework.GameTestRunner.runBatch
+ 34.1%  net.minecraft.gametest.framework.GameTestRunner$1.testCompleted
+ 33.2%  net.minecraft.gametest.framework.GameTestRunner$1.testPassed
+ 32.4%  net.minecraft.gametest.framework.GameTestInfo.lambda$tick$2
+ 31.0%  net.minecraft.gametest.framework.GameTestInfo.tick
+ 30.4%  net.minecraft.world.level.material.FluidState.tick
+ 30.4%  net.minecraft.world.level.material.FlowingFluid.tick
+ 30.4%  net.minecraft.world.level.material.FlowingFluid.spread
+ 30.1%  net.minecraft.world.level.entity.EntityTickList.forEach
+ 30.1%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+ 30.0%  net.minecraft.world.level.Level.guardEntityTick
+ 30.0%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+ 29.8%  net.minecraft.server.level.ChunkResult$Success.ifSuccess
+ 29.7%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28
+ 29.7%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27
+ 29.7%  net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration
+ 29.5%  net.minecraft.world.level.Level.getBlockState
+ 29.1%  net.minecraft.util.thread.BlockableEventLoop.managedBlock
+ 28.4%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock
+ 28.4%  net.minecraft.server.level.ServerLevel.setChunkForced
+ 28.1%  net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0
+ 24.1%  net.minecraft.world.level.material.FlowingFluid.spreadToSides
+ 23.6%  net.minecraft.world.level.material.FlowingFluid.getSpread
+ 22.7%  net.minecraft.gametest.framework.GameTestTicker.tick
+ 22.5%  net.minecraft.world.level.material.FlowingFluid.getNewLiquid
 
 == what the busiest calls spend their time in (callee, share of all samples) and who calls them
-  2.4%  jp.oror.reborn.royal.RoyalMob.battle
-          2.2%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          0.1%  -> net.minecraft.world.entity.ai.sensing.Sensing.hasLineOfSight
-          0.1%  -> net.minecraft.world.entity.Mob.doHurtTarget
-          0.0%  -> jp.oror.reborn.royal.RoyalMob.initiateCastSpell
-          0.0%  -> jp.oror.reborn.royal.RoyalMob.canAttack
-          0.0%  -> net.minecraft.world.entity.ai.control.LookControl.setLookAt
-          0.0%  -> java.lang.ClassLoader.loadClass
-          0.0%  -> net.minecraft.world.entity.LivingEntity.swing
-          0.0%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.isCasting
-          0.0%  -> state = "STATE_RUNNABLE"
-          2.4%  <- jp.oror.reborn.royal.RoyalMob$1.tick
-  0.6%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-          0.5%  -> jp.oror.reborn.royal.RoyalGuns.tick
-          0.0%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.customServerAiStep
-          0.0%  -> jp.oror.reborn.royal.RoyalSovereign.tick
-          0.0%  -> jp.oror.reborn.royal.RoyalMob.kit
-          0.0%  -> jp.oror.reborn.royal.RoyalCoordination.command
-          0.0%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          0.0%  -> jp.oror.reborn.royal.RoyalWarOrders.tick
-          0.0%  -> jp.oror.reborn.royal.RoyalMob.isAlliedTo
-          0.0%  -> state = "STATE_RUNNABLE"
-          0.0%  -> jp.oror.reborn.royal.RoyalThreats.hostilePlayer
-          0.6%  <- net.minecraft.world.entity.Mob.serverAiStep
-  0.3%  jp.oror.reborn.VillagerLife.tick
-          0.0%  -> jp.oror.reborn.VillageRaids.tick
+  0.0%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+          0.0%  -> jp.oror.reborn.royal.RoyalGuns.tick
+          0.0%  <- net.minecraft.world.entity.Mob.serverAiStep
+  0.2%  jp.oror.reborn.VillagerLife.tick
+          0.1%  -> jp.oror.reborn.VillageWork.chores
+          0.0%  -> jp.oror.reborn.VillageVehicles.tick
           0.0%  -> jp.oror.reborn.VillagerLife.handler$zoh000$oror_supreme_bosses$oror$road
           0.0%  -> state = "STATE_RUNNABLE"
-          0.0%  -> jp.oror.reborn.VillageWork.wantsWood
-          0.0%  -> jp.oror.reborn.VillageFlights.tick
+          0.0%  -> jp.oror.reborn.VillagerLife.lumber
+          0.0%  -> jp.oror.reborn.VillageRaids.tick
           0.0%  -> jp.oror.reborn.VillageWork.tidy
-          0.0%  -> jp.oror.reborn.VillageWork.chores
-          0.0%  -> jp.oror.reborn.VillageVehicles.tick
-          0.0%  -> jp.oror.reborn.VillagerLife.build
-          0.0%  -> jp.oror.reborn.VillageExpeditions.member
+          0.0%  -> jp.oror.reborn.VillageVehicles.crew
+          0.0%  -> jp.oror.reborn.WanderingTraders.tick
+          0.0%  -> jp.oror.reborn.VillageFlights.crew
           0.2%  <- net.neoforged.bus.ConsumerEventHandler.invoke
-          0.0%  <- ?
-  4.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
-          0.6%  -> com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-          0.6%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
-          0.6%  -> net.minecraft.world.entity.Entity.baseTick
-          0.4%  -> com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
-          0.4%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.terrainCompact
-          0.4%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
-          0.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
-          0.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.travel
-          0.1%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.supportEntities
-          0.1%  -> com.atsuishio.superbwarfare.event.GunEventHandler.computeEnvironmentRate
-          2.5%  <- net.minecraft.world.entity.Entity.tick
-          1.0%  <- com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-          0.4%  <- com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
-          0.2%  <- com.atsuishio.superbwarfare.entity.vehicle.A10Entity.baseTick
-          0.1%  <- com.atsuishio.superbwarfare.entity.vehicle.TowEntity.baseTick
-  7.3%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          3.9%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          3.4%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-          0.0%  -> state = "STATE_RUNNABLE"
-          4.0%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          1.9%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-          1.3%  <- net.minecraft.world.entity.ai.behavior.AcquirePoi.findPathToPois
-          0.0%  <- net.minecraft.world.entity.ai.navigation.FlyingPathNavigation.createPath
+  2.0%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          1.3%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          0.7%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          0.0%  -> net.minecraft.world.entity.ai.navigation.WallClimberNavigation.createPath
+          1.0%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.8%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          0.2%  <- net.minecraft.world.entity.ai.behavior.AcquirePoi.findPathToPois
+          0.0%  <- com.iafenvoy.iceandfire.entity.ai.AmphithereAIFleePlayerGoal.canUse
           0.0%  <- net.minecraft.world.entity.ai.behavior.MoveToTargetSink.tryComputePath
-  3.8%  com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.setDimension
-          3.6%  -> java.lang.ThreadLocal.set
-          0.2%  -> com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.handler$zni000$oror_supreme_bosses$oror$same
-          0.0%  -> state = "STATE_RUNNABLE"
-          3.8%  <- net.minecraft.world.level.biome.MultiNoiseBiomeSource.setLastSampledDimension
-  4.0%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
-          2.1%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
-          1.9%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
-          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+  4.8%  com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.setDimension
+          4.4%  -> java.lang.ThreadLocal.set
+          0.4%  -> com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.handler$zni000$oror_supreme_bosses$oror$same
+          4.8%  <- net.minecraft.world.level.biome.MultiNoiseBiomeSource.setLastSampledDimension
+  0.5%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+          0.3%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
+          0.2%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
           0.0%  -> java.util.stream.ReferencePipeline.toList
-          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getMagnetismStrengthMultiplier
-          4.0%  <- net.minecraft.world.entity.Entity.handler$cad001$alexscaves$ac_tick
-  0.1%  jp.oror.reborn.combat.MobGuard.tick
-          0.0%  -> java.util.WeakHashMap.get
-          0.0%  -> state = "STATE_RUNNABLE"
-          0.0%  -> jp.oror.reborn.combat.MobGuard.guards
-          0.0%  -> net.minecraft.world.entity.ai.sensing.Sensing.hasLineOfSight
-          0.0%  -> jp.oror.reborn.combat.MobGuard.nativeGuardUp
-          0.0%  -> jp.oror.reborn.show.TechniqueShow.send
-          0.0%  -> jp.oror.reborn.combat.MobGuard.royalRaised
-          0.0%  -> jp.oror.reborn.combat.MobGuard.tier
-          0.0%  -> jp.oror.reborn.combat.MobStamina.tire
+          0.5%  <- net.minecraft.world.entity.Entity.handler$cad001$alexscaves$ac_tick
+  0.0%  jp.oror.reborn.combat.MobGuard.tick
+          0.0%  -> jp.oror.reborn.combat.MobGuard.foe
           0.0%  -> jp.oror.reborn.combat.MobGuard.guard
-          0.1%  <- net.neoforged.bus.EventBus.post
-  1.0%  jp.oror.reborn.AdaptiveCombat.tick
-          0.4%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.0%  -> java.util.WeakHashMap.get
+          0.0%  <- net.neoforged.bus.EventBus.post
+  0.8%  jp.oror.reborn.AdaptiveCombat.tick
+          0.2%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.1%  -> jp.oror.reborn.Teamplay.coordinate
+          0.1%  -> jp.oror.reborn.VillageAI.tick
           0.1%  -> jp.oror.reborn.AdaptiveCombat.strike
-          0.0%  -> jp.oror.reborn.VillageAI.tick
-          0.0%  -> jp.oror.reborn.Teamplay.coordinate
-          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$zmd000$oror_supreme_bosses$oror$spreadIdleWork
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.enemy
           0.0%  -> jp.oror.reborn.AdaptiveCombat.drivenElsewhere
-          0.0%  -> jp.oror.reborn.Teamplay.formation
-          0.0%  -> jp.oror.reborn.MobLevels.initialize
-          0.0%  -> jp.oror.reborn.MobMind.clock
+          0.0%  -> jp.oror.reborn.MobLevels.decisionTicks
           0.0%  -> jp.oror.reborn.MobEquipmentUse.clock
-          1.0%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.footwork
+          0.0%  -> net.minecraft.world.level.EntityGetter.getEntitiesOfClass
+          0.8%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+          0.0%  <- net.minecraft.server.MinecraftServer.runServer
