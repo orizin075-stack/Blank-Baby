@@ -433,9 +433,7 @@ public final class KingStoryTest {
             // then every one of his weapons' seventy motions, the same way
             KingArsenal.Move m = KingArsenal.MOVES.get(r.trial - deeds);
             note(r, sl);
-            for (Zombie z : sl.getEntitiesOfClass(Zombie.class, new AABB(r.at).inflate(40), Zombie::isAlive)) {
-                z.discard();
-            }
+            clearStrays(r, sl);
             double dist = Math.max(2.5, Math.min(14.0, (m.min() + Math.min(m.max(), 16)) / 2.0));
             r.king.teleportTo(r.at.getX() + 0.5, r.at.getY(), r.at.getZ() + 0.5);
             // a blow behind him (the spear's butt) is tried on a dummy behind him
@@ -521,9 +519,7 @@ public final class KingStoryTest {
                 note(r, sl);
                 KingDeeds.Deed d = KingDeeds.DEEDS.get(r.trial);
                 r.lastId = d.id();
-                for (Zombie z : sl.getEntitiesOfClass(Zombie.class, new AABB(r.at).inflate(40), Zombie::isAlive)) {
-                    z.discard();
-                }
+                clearStrays(r, sl);
                 double dist = Math.max(3.0, Math.min(14.0, (d.min() + Math.min(d.max(), 16)) / 2.0));
                 r.king.teleportTo(r.at.getX() + 0.5, r.at.getY(), r.at.getZ() + 0.5);
                 Mob a = sturdy(spawn(r, EntityType.ZOMBIE, dist, 0));
@@ -571,9 +567,7 @@ public final class KingStoryTest {
         }
         if (r.after > 0 && age >= r.after + 20 && age < r.after + 30 && !Boolean.TRUE.equals(out.get("godSlayer"))) {
             // Baal Zebul's last death at the rebel's hand: the rebel and those who fought him become god-slayers
-            for (Zombie z : sl.getEntitiesOfClass(Zombie.class, new AABB(r.at).inflate(40), Zombie::isAlive)) {
-                z.discard();
-            }
+            clearStrays(r, sl);
             if (r.king.isAlive()) {
                 r.rebel.ready();
                 r.king.sovereign().healTo(1F);
@@ -1046,6 +1040,24 @@ public final class KingStoryTest {
     }
 
     /** A zombie that lives through many blows and does not burn. */
+    /**
+     * The trial's zombies gone, and (r94 debug) the world's own hostiles within 96 blocks: zombies of the night holding
+     * JEG guns walked in to fourteen blocks, shot the king and drew him 20-50 blocks off after them, so that his deeds
+     * and moves fell far from the dummy (34 of 42 deeds, 48 of 70 moves) and his death blow found him elsewhere.
+     */
+    private static void clearStrays(Run r, ServerLevel sl) {
+        for (Zombie z : sl.getEntitiesOfClass(Zombie.class, new AABB(r.at).inflate(40), Zombie::isAlive)) {
+            z.discard();
+        }
+        for (net.minecraft.world.entity.monster.Monster m : sl.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,
+            new AABB(r.at).inflate(96, 48, 96), x -> x.isAlive() && !r.made.contains(x) && !x.getPersistentData().getBoolean(DUMMY))) {
+            m.discard();
+        }
+        if (r.king.getTarget() != null && !r.made.contains(r.king.getTarget())) {
+            r.king.setTarget(null);
+        }
+    }
+
     private static Mob sturdy(Mob m) {
         m.getPersistentData().putBoolean(DUMMY, true);
         // standing still: what a deed does to it is what the deed does, not where the dummy walked or was knocked
