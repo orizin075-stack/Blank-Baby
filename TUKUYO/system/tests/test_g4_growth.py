@@ -182,7 +182,8 @@ def test_its_record_of_growth_is_its_own(tmp_path,clean):
     k=tmp_path/'killed';shutil.copytree(d,k)
     assert cli(k,'think','--',T,replay=rec,crash='g4:after_experience').get('rc')==-9
     assert cli(k,'whole-audit')['ok'] and cli(d,'think','--',T,replay=rec)['answer']=='14'
-    assert [(e['kind'],e['theme']) for e in _events(k)]==[(e['kind'],e['theme']) for e in _events(d)] and sum(e['theme']=='g4:grew' for e in _events(k))==1
+    got=[(e['kind'],e['theme']) for e in _events(k)]                                    # under soul law 4, then 'recovered'
+    assert got[:-1]==[(e['kind'],e['theme']) for e in _events(d)] and got[-1]==('recovered','g4:recovered') and sum(e['theme']=='g4:grew' for e in _events(k))==1
     assert cli(k,'g4-self')['growth']==cli(d,'g4-self')['growth'] and cli(k,'g4-audit')['ok']
     # it is kept in its soul and its own record: erasing the surface memory does not take it away
     before=cli(d,'g4-self');cli(d,'soul-forget-surface');after=cli(d,'g4-self')
