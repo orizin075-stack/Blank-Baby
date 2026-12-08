@@ -18,7 +18,12 @@ import org.slf4j.LoggerFactory;
  */
 public final class JegGoals {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Guns");
-    public static final double SPEED = 1.2, RANGE = 24.0;
+    /**
+     * (r94 debug: GUN-MOBS, a JEG gun in the open hit nothing in fifteen seconds from 12 to 15 blocks, four to seven lanes
+     * a run since the range became 24) fourteen blocks: they come within their guns' reach of a moving foe and still
+     * fight from range.
+     */
+    public static final double SPEED = 1.2, RANGE = 14.0;
     private static final Map<Goal, Boolean> TUNED = new WeakHashMap<>();
     private static Field speed, radiusSqr;
     private static boolean looked, told;
@@ -43,7 +48,7 @@ public final class JegGoals {
                 if (speed != null && speed.getDouble(g) > 3.0) {
                     speed.setDouble(g, SPEED);
                 }
-                if (radiusSqr != null && radiusSqr.getFloat(g) < 64F) {
+                if (radiusSqr != null && (radiusSqr.getFloat(g) < 64F || radiusSqr.getFloat(g) > (float) (RANGE * RANGE) + 1F)) {
                     radiusSqr.setFloat(g, (float) (RANGE * RANGE));
                 }
                 tuned++;
