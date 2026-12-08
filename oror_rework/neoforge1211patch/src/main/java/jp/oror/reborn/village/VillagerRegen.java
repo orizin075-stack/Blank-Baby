@@ -16,6 +16,8 @@ public final class VillagerRegen {
     /** VillagerRoleHealthMixin's health share before the trade's share is set, and the health it was out of. */
     public static final ThreadLocal<float[]> RATIO = new ThreadLocal<>();
     public static boolean told;
+    /** Mobs whose growth was filled (MindGrowthHealthMixin), for the log. */
+    public static int grown;
 
     private VillagerRegen() {
     }
