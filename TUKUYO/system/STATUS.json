@@ -1526,9 +1526,61 @@
     },
     "real_parents_measured": false,
     "soul_structure_study": {
-      "state": "RUNNING",
+      "state": "DONE",
       "preregistered": "../evidence_gen4/SOUL_STRUCTURE_2026-12-08.md (pushed in 6b1a445 before it ran)",
-      "tool": "tools/soul_structure_study.py"
+      "tool": "tools/soul_structure_study.py",
+      "verdict": "partly usable as a model for studying a functional soul structure: R1, R2, R3, R5, R6 met; R4 (more than a tally) not met",
+      "criteria": {
+        "R1_observable": true,
+        "R2_lawful_reproducible": true,
+        "R3_more_than_one_dimension": true,
+        "R4_more_than_a_tally": false,
+        "R5_acts_back": true,
+        "R6_falsifiable": true
+      },
+      "numbers": {
+        "soul_numbers": 25,
+        "moved": 23,
+        "never_moved": [
+          "integrity",
+          "survival"
+        ],
+        "twins_identical": "4 of 4",
+        "upbringing_loo_r2_median": 0.826,
+        "icc_upbringing_median": 0.94,
+        "participation_ratio": 3.52,
+        "axes_for_90pct": 5,
+        "first_axis_share": 0.48,
+        "order_index_median": 0.026,
+        "one_parent_errors_early_vs_late_trust": [
+          0.9346,
+          0.6673
+        ],
+        "tally_loo_r2_median": 0.943,
+        "tally_toy_passes": "6 of 12 soul assay properties (continuity, crash, integrity, forgetting, individuality, self)",
+        "behaviours_reading_the_soul": 6,
+        "numbers_a_person_set": 51,
+        "split_half": {
+          "r2_difference": 0.065,
+          "pr_difference": 0.458
+        }
+      },
+      "found": [
+        "the soul mirrors its upbringing: each number follows one factor (trust and bond of a parent its reliability, relationship and truthfulness the parents overall)",
+        "random orders barely matter; a parent's errors early or late leave trust 0.93 or 0.67 (recent experiences weigh more)",
+        "half of the soul assay (the identity properties) is passed by a signed tally of about a hundred lines"
+      ],
+      "proposed_not_done": [
+        "experiences that move survival and integrity",
+        "experiences whose effect depends on the soul as it is",
+        "scars and vows from generation-4 experiences",
+        "assay items that tell a structure from a tally",
+        "a real-time run with experiences that teach"
+      ],
+      "report": "../evidence_gen4/data/soul_structure_2026-12-08.json",
+      "seconds": 1422.6,
+      "cost": 0,
+      "not_claimed": "consciousness; a natural soul; real LLM parents (model parents)"
     },
     "state": "IN_PROGRESS"
   }
