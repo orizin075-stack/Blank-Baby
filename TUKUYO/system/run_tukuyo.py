@@ -99,8 +99,16 @@ def chat(api,data,trust=None,migration_trust=None):
             br.write_chat_log(data,raw,answer)
         except Exception as e:print('ERROR',type(e).__name__+':'+str(e))
 
+_PARSER={}
 def parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r16: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
+    """the command line, built once a process (main and _main both parse the same arguments); built again if the default
+    data directory it reads from the environment has changed"""
+    k=(os.environ.get('TUKUYO_DATA_DIR'),str(Path.home()))
+    if k not in _PARSER:_PARSER.clear();_PARSER[k]=_build_parser()
+    return _PARSER[k]
+
+def _build_parser():
+    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r17: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')

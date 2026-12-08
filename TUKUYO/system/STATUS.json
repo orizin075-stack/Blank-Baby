@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r16",
+  "release_revision": "v1022.8.7+gen4-r17",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made when the earlier one was lost with a session; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r16",
+  "release_version": "v1022.8.7+gen4-r17",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1479,5 +1479,57 @@
     "self_written_code": false,
     "state": "EXPERIMENT_PASSED",
     "validation_result_location": "../evidence_gen4/SELF_MODIFY_2026-12-07.md"
+  },
+  "v1022_8_7_gen4_r17": {
+    "classification": "round 17 (development): what the 24-hour runs taught, three faster checks that say the same, and a study of whether the soul can be studied as a structure (criteria written before it ran)",
+    "improvements": {
+      "what": [
+        "startup check walks the tree with plain strings (the same entries and checks)",
+        "the command line is built once a process",
+        "canon line hashes are worked out only when asked for (the full audit still hashes and checks every line)"
+      ],
+      "same_results": "tests/test_v1022_9_1_faster_checks.py: the earlier startup check kept and run on 12 trees, good and bad, with the same answers; canon hashes equal to hashing every line",
+      "seconds_before_after": {
+        "realtime-tick": [
+          0.517,
+          0.41
+        ],
+        "g4-solve": [
+          0.671,
+          0.56
+        ],
+        "whole-audit": [
+          0.481,
+          0.381
+        ],
+        "soul-identity-audit": [
+          0.468,
+          0.374
+        ],
+        "identity-canon-audit": [
+          0.865,
+          0.778
+        ],
+        "status": [
+          0.56,
+          0.44
+        ]
+      },
+      "data": "../evidence_gen4/data/improve_timing_2026-12-08.json",
+      "record": "../evidence_gen4/IMPROVE_2026-12-08.md",
+      "found_not_done": [
+        "the full canon audit grows 118 us a line (about 2.7 s at 7 days)",
+        "small files are kept whole in every checkpoint",
+        "the 24-hour life left one experience in the soul: it kept the individual, it did not live the soul through time",
+        "12 of 480 development problems held every pass (10 Japanese)"
+      ]
+    },
+    "real_parents_measured": false,
+    "soul_structure_study": {
+      "state": "RUNNING",
+      "preregistered": "../evidence_gen4/SOUL_STRUCTURE_2026-12-08.md (pushed in 6b1a445 before it ran)",
+      "tool": "tools/soul_structure_study.py"
+    },
+    "state": "IN_PROGRESS"
   }
 }
