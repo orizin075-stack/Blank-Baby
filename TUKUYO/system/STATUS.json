@@ -1691,6 +1691,12 @@
     "commands": [
       "g4-choose"
     ],
+    "full_suite": {
+      "passed": 1552,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r19_2026-12-09.txt"
+    },
     "law5": {
       "constants": {
         "TEMPER_RATE": 0.02,
@@ -1704,7 +1710,65 @@
       "old_histories": "laws 1-4 replay to the fingerprints recorded before law 5 was written (tests/test_v1022_9_3_soul_law5.py)"
     },
     "real_parents_measured": false,
-    "state": "IN_PROGRESS",
+    "result": {
+      "verdict": "not passed (D1, D4, D6 met; D2, D3, D5 not)",
+      "gates": {
+        "D1_determinism": true,
+        "D2_grows_apart": false,
+        "D3_meaningful_direction": false,
+        "D4_not_closed_in_and_grows": true,
+        "D5_types": false,
+        "D6_no_harm": true
+      },
+      "numbers": {
+        "divergence_median_at_400": {
+          "A": 0.2174,
+          "B": 5.1218,
+          "C": 3.3523
+        },
+        "divergence_C_by_step": {
+          "50": 5.0831,
+          "100": 4.7143,
+          "200": 4.1801,
+          "400": 3.3523
+        },
+        "M-a_C": {
+          "asks_P_in_X_less": 0.9,
+          "wariness_higher": 0.55,
+          "both": 0.5
+        },
+        "M-b_C_more_autonomous": 0.05,
+        "every_domain_10pct_C": 1.0,
+        "accuracy_median": {
+          "A": 0.94,
+          "B": 0.94,
+          "C": 0.94
+        },
+        "temper_sd_ratio_C_to_A": {
+          "wariness": 0.454,
+          "novelty": null,
+          "autonomy": 0.985
+        }
+      },
+      "found": [
+        "novelty and autonomy reached their bound (0.9) in every life (about step 100 and 210): no settling back was written for them, the pinning of law 1 again",
+        "the first experience stayed in the trust by domain (90% asked that parent less there), not in the temperament (55%)",
+        "twins chose differently from the start but the small world (60 wordings, learned by about step 200) drew them together again",
+        "choosing did not close the child in and did not lower its accuracy"
+      ],
+      "next_proposed": [
+        "let the three variables settle back toward 0.5 and step less near their bounds; balance what raises and lowers them",
+        "a world that cannot be used up (new wordings keep coming, parents slowly change)",
+        "the same criteria D1-D6, compared with law 5"
+      ],
+      "reports": [
+        "../evidence_gen4/data/twins_divergence_r19_2026-12-09.json",
+        "../evidence_gen4/data/soul_assay_r19_law5_2026-12-09.json",
+        "../evidence_gen4/data/contamination_assay_r19_law5_2026-12-09.json",
+        "../evidence_gen4/data/soul_structure_law5_2026-12-09.json"
+      ]
+    },
+    "state": "DONE_NOT_PASSED",
     "tools": [
       "tools/twins_divergence.py"
     ],
