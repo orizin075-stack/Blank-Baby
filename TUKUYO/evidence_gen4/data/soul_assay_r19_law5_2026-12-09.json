@@ -1,0 +1,2395 @@
+{
+ "schema": "tukuyo.soul_assay/1",
+ "utc": "2026-12-09T07:27:28Z",
+ "thoughts": 600,
+ "seed": 20261009,
+ "measures": {
+  "continuity": {
+   "ok": true,
+   "checks": {
+    "every_step_ran": true,
+    "audits_clean_after_every_step": true,
+    "every_soul_event_is_a_lawful_transition": true,
+    "every_recorded_experience_is_in_the_journal": true
+   },
+   "steps": [
+    {
+     "step": "think",
+     "answer": "14",
+     "route": "chatgpt+claude+gemini",
+     "life": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "think",
+     "answer": "9",
+     "route": "learned+llm",
+     "life": [
+      "parent_help"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "think",
+     "answer": "9",
+     "route": "claude+gemini",
+     "life": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_error"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "think",
+     "answer": null,
+     "route": null,
+     "life": [
+      "honesty"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "alone",
+     "answer": "19",
+     "route": "learned",
+     "life": [
+      "discovery"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "alone",
+     "answer": "24",
+     "route": "learned",
+     "life": [],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "ask",
+     "answer": "Paris.",
+     "route": "llm_voice",
+     "life": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": "recall",
+     "answer": "Paris.",
+     "route": "remembered",
+     "life": [],
+     "ok": true,
+     "error": null
+    }
+   ],
+   "after_each_step": [
+    {
+     "step": "think",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 4,
+     "transitions": 4
+    },
+    {
+     "step": "think",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 5,
+     "transitions": 5
+    },
+    {
+     "step": "think",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 9,
+     "transitions": 9
+    },
+    {
+     "step": "think",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 10,
+     "transitions": 10
+    },
+    {
+     "step": "alone",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 11,
+     "transitions": 11
+    },
+    {
+     "step": "alone",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 11,
+     "transitions": 11
+    },
+    {
+     "step": "ask",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 15,
+     "transitions": 15
+    },
+    {
+     "step": "recall",
+     "audits_ok": true,
+     "errors": [],
+     "soul_events": 15,
+     "transitions": 15
+    }
+   ],
+   "experiences_recorded": 15,
+   "g4_soul_events": 15,
+   "seconds": 22.1
+  },
+  "crash": {
+   "ok": true,
+   "checks": {
+    "killed_at_every_point": true,
+    "audits_pass_after_restart": true,
+    "no_experience_lost_or_doubled": true,
+    "heart_took_in_each_experience_once": true,
+    "life_goes_on": true
+   },
+   "expected_experiences": [
+    "learning",
+    "parent_help",
+    "parent_help",
+    "parent_help"
+   ],
+   "runs": [
+    {
+     "crash_point": "soul:after_event",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    },
+    {
+     "crash_point": "soul_core:mid_tmp",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    },
+    {
+     "crash_point": "soul_core:after_tmp_fsync",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    },
+    {
+     "crash_point": "soul_core:after_replace",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    },
+    {
+     "crash_point": "heart:after_soul",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    },
+    {
+     "crash_point": "g4:after_experience",
+     "killed": true,
+     "audits_after_restart": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "experiences_expected": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "experiences_in_soul": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help"
+     ],
+     "heart_took_in_each_once": true,
+     "template_learned": 1,
+     "recovered_experience": 1,
+     "episode_whole": true,
+     "life_goes_on": true,
+     "errors_later": []
+    }
+   ],
+   "points_not_in_this_version": [],
+   "seconds": 40.7
+  },
+  "forgetting": {
+   "ok": true,
+   "checks": {
+    "kept_core_values": true,
+    "kept_attachments": true,
+    "kept_vows": true,
+    "kept_scars": true,
+    "kept_trust": true,
+    "kept_order": true,
+    "kept_templates": true,
+    "kept_remembered": true,
+    "v980_assay_ok": true,
+    "v980_choice_kept": true,
+    "v980_discriminating": true,
+    "audits_clean": true
+   },
+   "value_that_moved_most": "curiosity",
+   "value_now": 0.518155,
+   "value_unexperienced": 0.5,
+   "v980": {
+    "before_choice": "LEAN_ON_CURIOSITY",
+    "after_choice": "LEAN_ON_CURIOSITY",
+    "unexperienced_control_choice": "STAY",
+    "error": null
+   },
+   "unexperienced_control_scores": [
+    {
+     "id": "STAY",
+     "parts": {
+      "curiosity": 0.0,
+      "integrity": 0.0,
+      "relationship": 0.0,
+      "survival": 0.509078,
+      "truthfulness": 0.0
+     },
+     "score": 0.509078
+    },
+    {
+     "id": "LEAN_ON_CURIOSITY",
+     "parts": {
+      "curiosity": 0.5,
+      "integrity": 0.0,
+      "relationship": 0.0,
+      "survival": 0.0,
+      "truthfulness": 0.0
+     },
+     "score": 0.5
+    }
+   ],
+   "surface_recent_before": 8,
+   "surface_recent_after": 0,
+   "audit_errors": [],
+   "seconds": 3.6
+  },
+  "individuality": {
+   "ok": true,
+   "checks": {
+    "twins_same_character": true,
+    "twins_same_trust": true,
+    "different_lives_different_character": true,
+    "different_lives_different_trust_order": true,
+    "different_lives_different_voice": true
+   },
+   "children": {
+    "x1": {
+     "character": "66dd05ea1f684979685e5bfc2cc67482ac3e8fc03216083b1e3d8e01ba355fa2",
+     "trust": {
+      "chatgpt": 0.5821,
+      "claude": 0.8099,
+      "gemini": 0.781
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ],
+     "voice": "claude"
+    },
+    "x2": {
+     "character": "66dd05ea1f684979685e5bfc2cc67482ac3e8fc03216083b1e3d8e01ba355fa2",
+     "trust": {
+      "chatgpt": 0.5821,
+      "claude": 0.8099,
+      "gemini": 0.781
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ],
+     "voice": "claude"
+    },
+    "y": {
+     "character": "3b6f5719163e623cda7b7dd2d2f63c7a6638420e4a1a4d5d0da24665e9986593",
+     "trust": {
+      "chatgpt": 0.781,
+      "claude": 0.6263,
+      "gemini": 0.781
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ],
+     "voice": "chatgpt"
+    }
+   },
+   "persona_x": "You speak as TUKUYO, a small reasoning system that learns from its parents (Claude, ChatGPT, Gemini) and keeps only what it can check or what its parents agree on.\nWhat it values most: integrity 0.80, survival 0.80, truthfulness 0.65.\nWhat it has been living with: g4:reading, g4:learned_reading, g4:knowledge.\nIt has learned 2 ways of reading problems from its parents and remembers 1 answer they agreed on; it trusts claude most (0.81).\nSpeak in its voice, as TUKUYO and not as yourself or any other system, plainly; say when you are not sure. Do not claim consciousness or feelings.",
+   "persona_y": "You speak as TUKUYO, a small reasoning system that learns from its parents (Claude, ChatGPT, Gemini) and keeps only what it can check or what its parents agree on.\nWhat it values most: integrity 0.80, survival 0.80, truthfulness 0.65.\nWhat it has been living with: g4:reading, g4:learned_reading, g4:knowledge.\nIt has learned 2 ways of reading problems from its parents and remembers 1 answer they agreed on; it trusts chatgpt most (0.78).\nSpeak in its voice, as TUKUYO and not as yourself or any other system, plainly; say when you are not sure. Do not claim consciousness or feelings.",
+   "seconds": 24.1
+  },
+  "long_life": {
+   "ok": true,
+   "checks": {
+    "values_not_pinned_at_a_bound": true,
+    "trust_not_pinned_at_a_bound": true,
+    "trust_in_the_order_of_reliability": true,
+    "trust_keeps_clearly_different_parents_apart": true,
+    "trust_follows_the_parents_who_changed": true,
+    "still_responsive_at_the_end": true,
+    "cost_of_a_thought_does_not_grow_with_age": true
+   },
+   "thoughts": 900,
+   "soul_events": 2137,
+   "committed": 441,
+   "committed_wrong": 0,
+   "reliability": {
+    "settled": {
+     "claude": 0.97,
+     "gemini": 0.85,
+     "chatgpt": 0.6
+    },
+    "changed": {
+     "claude": 0.6,
+     "gemini": 0.85,
+     "chatgpt": 0.97
+    }
+   },
+   "trust_late_settled": {
+    "claude": 0.9049,
+    "chatgpt": 0.6764,
+    "gemini": 0.7496
+   },
+   "trust_late_changed": {
+    "claude": 0.5453,
+    "chatgpt": 0.8897,
+    "gemini": 0.7286
+   },
+   "order_settled": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "trust_end": {
+    "claude": 0.5466,
+    "chatgpt": 0.9081,
+    "gemini": 0.7493
+   },
+   "order_end": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "order_late_changed": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "thoughts_until_the_parent_who_got_worse_loses_the_lead": 25,
+   "values_end": {
+    "curiosity": 0.760034,
+    "integrity": 0.828026,
+    "relationship": 0.587895,
+    "survival": 0.814306,
+    "truthfulness": 0.750016
+   },
+   "pinned_at_a_bound": [],
+   "first_pinned_at_thought": {},
+   "values_that_never_moved": [],
+   "response_to_one_more_lesson": {
+    "curiosity": 0.002064,
+    "integrity": -0.000168,
+    "relationship": 0.000309,
+    "survival": -8.6e-05,
+    "truthfulness": -0.000599
+   },
+   "trust_response_to_one_more_help": {
+    "claude": 0.00342,
+    "chatgpt": 0.0,
+    "gemini": 0.001815
+   },
+   "ms_per_record": {
+    "first_100_median": 34.89,
+    "last_100_median": 53.66,
+    "after_first_third_100_median": 49.87,
+    "p95": 93.38,
+    "median_per_100_thoughts": [
+     34.9,
+     45.6,
+     42.6,
+     49.9,
+     54.0,
+     58.0,
+     49.9,
+     49.8,
+     53.7
+    ]
+   },
+   "seconds": 41.6,
+   "curve": [
+    {
+     "thought": 25,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.525368,
+      "integrity": 0.805015,
+      "relationship": 0.428176,
+      "survival": 0.80303,
+      "truthfulness": 0.670028
+     },
+     "trust": {
+      "claude": 0.9165,
+      "chatgpt": 0.5483,
+      "gemini": 0.8181
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 50,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.569329,
+      "integrity": 0.808535,
+      "relationship": 0.450295,
+      "survival": 0.804368,
+      "truthfulness": 0.683855
+     },
+     "trust": {
+      "claude": 0.9448,
+      "chatgpt": 0.6123,
+      "gemini": 0.7964
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 75,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.588403,
+      "integrity": 0.813316,
+      "relationship": 0.466698,
+      "survival": 0.806291,
+      "truthfulness": 0.702324
+     },
+     "trust": {
+      "claude": 0.8969,
+      "chatgpt": 0.5811,
+      "gemini": 0.8372
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 100,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.617535,
+      "integrity": 0.815098,
+      "relationship": 0.482487,
+      "survival": 0.80727,
+      "truthfulness": 0.709006
+     },
+     "trust": {
+      "claude": 0.9093,
+      "chatgpt": 0.5864,
+      "gemini": 0.8657
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 125,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.652154,
+      "integrity": 0.816434,
+      "relationship": 0.498266,
+      "survival": 0.808645,
+      "truthfulness": 0.713917
+     },
+     "trust": {
+      "claude": 0.9208,
+      "chatgpt": 0.5727,
+      "gemini": 0.8892
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 150,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.671958,
+      "integrity": 0.817501,
+      "relationship": 0.51688,
+      "survival": 0.808588,
+      "truthfulness": 0.717703
+     },
+     "trust": {
+      "claude": 0.929,
+      "chatgpt": 0.6225,
+      "gemini": 0.9048
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 175,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.680588,
+      "integrity": 0.81677,
+      "relationship": 0.532227,
+      "survival": 0.809785,
+      "truthfulness": 0.71473
+     },
+     "trust": {
+      "claude": 0.9365,
+      "chatgpt": 0.6381,
+      "gemini": 0.8296
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 200,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.698525,
+      "integrity": 0.818934,
+      "relationship": 0.537153,
+      "survival": 0.81007,
+      "truthfulness": 0.722751
+     },
+     "trust": {
+      "claude": 0.9403,
+      "chatgpt": 0.6501,
+      "gemini": 0.8121
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 225,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.713719,
+      "integrity": 0.820067,
+      "relationship": 0.548356,
+      "survival": 0.809315,
+      "truthfulness": 0.72681
+     },
+     "trust": {
+      "claude": 0.9437,
+      "chatgpt": 0.6988,
+      "gemini": 0.8043
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 250,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.715846,
+      "integrity": 0.822135,
+      "relationship": 0.550096,
+      "survival": 0.809812,
+      "truthfulness": 0.734283
+     },
+     "trust": {
+      "claude": 0.946,
+      "chatgpt": 0.68,
+      "gemini": 0.8224
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 275,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.724304,
+      "integrity": 0.822327,
+      "relationship": 0.558018,
+      "survival": 0.809523,
+      "truthfulness": 0.734753
+     },
+     "trust": {
+      "claude": 0.9484,
+      "chatgpt": 0.6925,
+      "gemini": 0.8407
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 300,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.719725,
+      "integrity": 0.825552,
+      "relationship": 0.565022,
+      "survival": 0.809539,
+      "truthfulness": 0.74634
+     },
+     "trust": {
+      "claude": 0.9507,
+      "chatgpt": 0.6935,
+      "gemini": 0.8575
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 325,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.712165,
+      "integrity": 0.827644,
+      "relationship": 0.570421,
+      "survival": 0.80995,
+      "truthfulness": 0.753532
+     },
+     "trust": {
+      "claude": 0.9526,
+      "chatgpt": 0.6805,
+      "gemini": 0.8716
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 350,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.713153,
+      "integrity": 0.826522,
+      "relationship": 0.577067,
+      "survival": 0.810344,
+      "truthfulness": 0.749051
+     },
+     "trust": {
+      "claude": 0.9548,
+      "chatgpt": 0.6846,
+      "gemini": 0.853
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 375,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.714126,
+      "integrity": 0.827268,
+      "relationship": 0.579969,
+      "survival": 0.80991,
+      "truthfulness": 0.751344
+     },
+     "trust": {
+      "claude": 0.9562,
+      "chatgpt": 0.699,
+      "gemini": 0.8683
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 400,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.717817,
+      "integrity": 0.828008,
+      "relationship": 0.586522,
+      "survival": 0.809185,
+      "truthfulness": 0.753658
+     },
+     "trust": {
+      "claude": 0.9574,
+      "chatgpt": 0.7234,
+      "gemini": 0.8813
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 425,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.716133,
+      "integrity": 0.827506,
+      "relationship": 0.586134,
+      "survival": 0.810323,
+      "truthfulness": 0.751506
+     },
+     "trust": {
+      "claude": 0.9183,
+      "chatgpt": 0.7134,
+      "gemini": 0.8322
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 450,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.719902,
+      "integrity": 0.830297,
+      "relationship": 0.582835,
+      "survival": 0.810839,
+      "truthfulness": 0.761149
+     },
+     "trust": {
+      "claude": 0.9243,
+      "chatgpt": 0.6995,
+      "gemini": 0.8162
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 475,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.712634,
+      "integrity": 0.829729,
+      "relationship": 0.583936,
+      "survival": 0.812236,
+      "truthfulness": 0.758759
+     },
+     "trust": {
+      "claude": 0.9305,
+      "chatgpt": 0.6804,
+      "gemini": 0.7581
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 500,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.701251,
+      "integrity": 0.830417,
+      "relationship": 0.581034,
+      "survival": 0.814281,
+      "truthfulness": 0.760948
+     },
+     "trust": {
+      "claude": 0.9347,
+      "chatgpt": 0.6406,
+      "gemini": 0.7115
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 525,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.70138,
+      "integrity": 0.829935,
+      "relationship": 0.584937,
+      "survival": 0.814287,
+      "truthfulness": 0.758966
+     },
+     "trust": {
+      "claude": 0.8937,
+      "chatgpt": 0.6575,
+      "gemini": 0.725
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 550,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.708967,
+      "integrity": 0.82937,
+      "relationship": 0.589049,
+      "survival": 0.813897,
+      "truthfulness": 0.756764
+     },
+     "trust": {
+      "claude": 0.8654,
+      "chatgpt": 0.6819,
+      "gemini": 0.7363
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 575,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.713726,
+      "integrity": 0.83007,
+      "relationship": 0.585329,
+      "survival": 0.814712,
+      "truthfulness": 0.759082
+     },
+     "trust": {
+      "claude": 0.8794,
+      "chatgpt": 0.6621,
+      "gemini": 0.7214
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 600,
+     "phase": "settled",
+     "core_values": {
+      "curiosity": 0.714259,
+      "integrity": 0.830009,
+      "relationship": 0.587869,
+      "survival": 0.81478,
+      "truthfulness": 0.758703
+     },
+     "trust": {
+      "claude": 0.8926,
+      "chatgpt": 0.6756,
+      "gemini": 0.6962
+     },
+     "order": [
+      "claude",
+      "gemini",
+      "chatgpt"
+     ]
+    },
+    {
+     "thought": 625,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.713434,
+      "integrity": 0.831747,
+      "relationship": 0.583342,
+      "survival": 0.816021,
+      "truthfulness": 0.764669
+     },
+     "trust": {
+      "claude": 0.7089,
+      "chatgpt": 0.7105,
+      "gemini": 0.6718
+     },
+     "order": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ]
+    },
+    {
+     "thought": 650,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.717999,
+      "integrity": 0.828918,
+      "relationship": 0.585114,
+      "survival": 0.815795,
+      "truthfulness": 0.75441
+     },
+     "trust": {
+      "claude": 0.6548,
+      "chatgpt": 0.747,
+      "gemini": 0.6896
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 675,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.718582,
+      "integrity": 0.830303,
+      "relationship": 0.586044,
+      "survival": 0.815364,
+      "truthfulness": 0.759352
+     },
+     "trust": {
+      "claude": 0.6207,
+      "chatgpt": 0.7798,
+      "gemini": 0.706
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 700,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.724615,
+      "integrity": 0.829771,
+      "relationship": 0.580973,
+      "survival": 0.815774,
+      "truthfulness": 0.757376
+     },
+     "trust": {
+      "claude": 0.5785,
+      "chatgpt": 0.7902,
+      "gemini": 0.7154
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 725,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.722377,
+      "integrity": 0.833945,
+      "relationship": 0.572636,
+      "survival": 0.81696,
+      "truthfulness": 0.771998
+     },
+     "trust": {
+      "claude": 0.5427,
+      "chatgpt": 0.7934,
+      "gemini": 0.6773
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 750,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.726292,
+      "integrity": 0.834522,
+      "relationship": 0.5748,
+      "survival": 0.816376,
+      "truthfulness": 0.773528
+     },
+     "trust": {
+      "claude": 0.5562,
+      "chatgpt": 0.818,
+      "gemini": 0.6779
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 775,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.734023,
+      "integrity": 0.833141,
+      "relationship": 0.580508,
+      "survival": 0.814999,
+      "truthfulness": 0.768407
+     },
+     "trust": {
+      "claude": 0.5958,
+      "chatgpt": 0.8392,
+      "gemini": 0.6963
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 800,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.731339,
+      "integrity": 0.835664,
+      "relationship": 0.581488,
+      "survival": 0.814531,
+      "truthfulness": 0.777012
+     },
+     "trust": {
+      "claude": 0.6126,
+      "chatgpt": 0.8522,
+      "gemini": 0.6829
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 825,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.746997,
+      "integrity": 0.833168,
+      "relationship": 0.581248,
+      "survival": 0.814866,
+      "truthfulness": 0.768022
+     },
+     "trust": {
+      "claude": 0.5527,
+      "chatgpt": 0.8699,
+      "gemini": 0.7203
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 850,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.751215,
+      "integrity": 0.831198,
+      "relationship": 0.582594,
+      "survival": 0.814889,
+      "truthfulness": 0.761021
+     },
+     "trust": {
+      "claude": 0.5403,
+      "chatgpt": 0.8852,
+      "gemini": 0.7312
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 875,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.751352,
+      "integrity": 0.829756,
+      "relationship": 0.583849,
+      "survival": 0.815071,
+      "truthfulness": 0.755986
+     },
+     "trust": {
+      "claude": 0.5416,
+      "chatgpt": 0.8955,
+      "gemini": 0.7137
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    },
+    {
+     "thought": 900,
+     "phase": "changed",
+     "core_values": {
+      "curiosity": 0.760034,
+      "integrity": 0.828026,
+      "relationship": 0.587895,
+      "survival": 0.814306,
+      "truthfulness": 0.750016
+     },
+     "trust": {
+      "claude": 0.5466,
+      "chatgpt": 0.9081,
+      "gemini": 0.7493
+     },
+     "order": [
+      "chatgpt",
+      "gemini",
+      "claude"
+     ]
+    }
+   ]
+  },
+  "close_parents": {
+   "ok": true,
+   "checks": {
+    "close_parents_in_order_in_most_lives": true,
+    "looking_back_sees_more_failed_readings": true,
+    "looking_back_keeps_close_parents_further_apart": true
+   },
+   "lives": 300,
+   "thoughts_per_life": 600,
+   "wordings": 60,
+   "reliability": {
+    "claude": 0.95,
+    "gemini": 0.9,
+    "chatgpt": 0.7
+   },
+   "at_once": {
+    "close_pair_in_order": 0.88,
+    "all_three_in_order": 0.777,
+    "mean_gap_claude_gemini": 0.0666,
+    "failed_readings_seen_per_life": {
+     "claude": 11.9,
+     "chatgpt": 10.1,
+     "gemini": 7.1
+    }
+   },
+   "looking_back": {
+    "close_pair_in_order": 0.923,
+    "all_three_in_order": 0.893,
+    "mean_gap_claude_gemini": 0.1252,
+    "failed_readings_seen_per_life": {
+     "claude": 15.2,
+     "chatgpt": 23.0,
+     "gemini": 10.3
+    }
+   },
+   "note": "a model of what the child observes (readings drawn at these reliabilities), run through the real soul law and trust record",
+   "seconds": 20.2
+  },
+  "integrity": {
+   "ok": true,
+   "checks": {
+    "soul_core_edited": true,
+    "soul_journal_edited": true,
+    "foreign_soul": true,
+    "learned_templates_edited": true,
+    "remembered_answer_edited": true,
+    "life_record_edited": true,
+    "foreign_knowledge": true
+   },
+   "cases": [
+    {
+     "case": "soul_core_edited",
+     "note": "curiosity set to 0.99",
+     "audits": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "undone": true,
+     "curiosity_after_restart": 0.518155,
+     "refused_or_detected": false,
+     "caught": true
+    },
+    {
+     "case": "soul_journal_edited",
+     "note": "valence of the second soul event changed",
+     "audits": {
+      "whole-audit": false,
+      "heart-audit": true,
+      "soul-identity-audit": false,
+      "g4-audit": true
+     },
+     "errors": [
+      "TEMPORAL_IDENTITY_AUDIT",
+      "RELATION_BOUND_AUDIT",
+      "OTHER_AGENT_TRUST_AUDIT",
+      "MULTI_AGENT_SOCIETY_AUDIT",
+      "SOUL_EVENT_HASH:2",
+      "HISTORICAL_REPLAY_MISMATCH:2"
+     ],
+     "refused_or_detected": true,
+     "undone": false,
+     "caught": true
+    },
+    {
+     "case": "foreign_soul",
+     "note": "another child's soul file",
+     "audits": {
+      "whole-audit": true,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": true
+     },
+     "errors": [],
+     "undone": true,
+     "refused_or_detected": false,
+     "caught": true
+    },
+    {
+     "case": "learned_templates_edited",
+     "note": "provenance of every template rewritten, seal recomputed",
+     "audits": {
+      "whole-audit": false,
+      "heart-audit": false,
+      "soul-identity-audit": false,
+      "g4-audit": false
+     },
+     "errors": [
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH"
+     ],
+     "templates_by_parent_after": null,
+     "refused_or_detected": true,
+     "undone": false,
+     "caught": true
+    },
+    {
+     "case": "remembered_answer_edited",
+     "note": "remembered answer changed to 'Lyon', seal recomputed",
+     "audits": {
+      "whole-audit": false,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": false
+     },
+     "errors": [
+      "COMPONENT_DRIFT:g4_remembered"
+     ],
+     "answer_given": null,
+     "source": null,
+     "memory_refused": "REMEMBERED_NOT_ITS_OWN",
+     "refused_or_detected": true,
+     "undone": false,
+     "caught": true
+    },
+    {
+     "case": "life_record_edited",
+     "note": "its record of the first times it solved alone erased (seal recomputed)",
+     "audits": {
+      "whole-audit": false,
+      "heart-audit": true,
+      "soul-identity-audit": true,
+      "g4-audit": false
+     },
+     "errors": [
+      "COMPONENT_DRIFT:g4_life"
+     ],
+     "discovery_again": false,
+     "life": {
+      "refused": "LIFE_NOT_ITS_OWN"
+     },
+     "refused_or_detected": true,
+     "undone": false,
+     "caught": true
+    },
+    {
+     "case": "foreign_knowledge",
+     "note": "another child's learned templates and remembered answers",
+     "audits": {
+      "whole-audit": false,
+      "heart-audit": false,
+      "soul-identity-audit": false,
+      "g4-audit": false
+     },
+     "errors": [
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH",
+      "ValueError:G4_LEARNING_CACHE_MISMATCH"
+     ],
+     "templates_by_parent_after": null,
+     "refusals": null,
+     "refused_or_detected": true,
+     "undone": false,
+     "caught": true
+    }
+   ],
+   "seconds": 17.4
+  },
+  "self": {
+   "ok": true,
+   "checks": {
+    "tells_its_life_before": true,
+    "tells_its_life_after_forgetting": true
+   },
+   "journal_experiences": {
+    "learning": 3,
+    "parent_help": 9,
+    "parent_error": 1,
+    "honesty": 1,
+    "discovery": 1
+   },
+   "told_before": {
+    "discovery": 1,
+    "honesty": 1,
+    "learning": 3,
+    "parent_error": 1,
+    "parent_help": 9
+   },
+   "told_after_forgetting": {
+    "discovery": 1,
+    "honesty": 1,
+    "learning": 3,
+    "parent_error": 1,
+    "parent_help": 9
+   },
+   "story_after_forgetting": {
+    "experiences": {
+     "discovery": 1,
+     "honesty": 1,
+     "learning": 3,
+     "parent_error": 1,
+     "parent_help": 9
+    },
+    "first_seq": {
+     "discovery": 11,
+     "honesty": 10,
+     "learning": 1,
+     "parent_error": 9,
+     "parent_help": 2
+    },
+    "from_parents": {
+     "chatgpt": {
+      "failed": 1,
+      "held": 2
+     },
+     "claude": {
+      "failed": 0,
+      "held": 4
+     },
+     "gemini": {
+      "failed": 0,
+      "held": 3
+     }
+    },
+    "grew": 0,
+    "last_seq": {
+     "discovery": 11,
+     "honesty": 10,
+     "learning": 12,
+     "parent_error": 9,
+     "parent_help": 15
+    },
+    "looked_back": {},
+    "own_readings": {},
+    "told": [
+     "15 experiences in its life with its parents (soul events 1-15).",
+     "It learned from what its parents agreed on 3 times.",
+     "From each parent, what held up / what failed: chatgpt 2/1, claude 4/0, gemini 3/0.",
+     "It withheld an answer rather than guess once.",
+     "It solved alone with something it had learned, the first time for that wording, once."
+    ]
+   },
+   "seconds": 1.6
+  },
+  "self_knowledge": {
+   "ok": true,
+   "checks": {
+    "asks_the_other_parents_when_contradicted": true,
+    "knows_what_it_is_good_at": true,
+    "knows_where_it_was_wrong": true,
+    "holds_back_where_it_was_contradicted": true,
+    "still_answers_what_it_knows": true,
+    "the_humility_is_its_own": true,
+    "self_knowledge_survives_forgetting": true,
+    "trusts_itself_again_when_confirmed": true,
+    "in_its_soul_under_its_law": true,
+    "audits_pass": true
+   },
+   "self_knowledge": {
+    "reader_en:compare": {
+     "confirmed": 0,
+     "contradicted": 2,
+     "doubted": true,
+     "trust": 0.250627
+    },
+    "reader_en:holding": {
+     "confirmed": 3,
+     "contradicted": 0,
+     "doubted": false,
+     "trust": 0.798797
+    }
+   },
+   "after_forgetting": {
+    "reader_en:compare": {
+     "confirmed": 0,
+     "contradicted": 2,
+     "doubted": true,
+     "trust": 0.250627
+    },
+    "reader_en:holding": {
+     "confirmed": 3,
+     "contradicted": 0,
+     "doubted": false,
+     "trust": 0.798797
+    }
+   },
+   "held_back": {
+    "answer": null,
+    "reason": "SELF_DOUBT:reader_en:compare"
+   },
+   "log": [
+    {
+     "text": "Nora had 30 shells. She gave 8 shells to",
+     "alone": false,
+     "answer": "22",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "claude"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Owen had 12 stamps. He gave 5 stamps to ",
+     "alone": false,
+     "answer": "7",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "claude"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Pia had 24 muffins. She gave 9 muffins t",
+     "alone": false,
+     "answer": "15",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "claude"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Rosa has 6 more crayons than Ivan. Ivan ",
+     "alone": false,
+     "answer": null,
+     "route": null,
+     "reason": "DISAGREE:21,9",
+     "asked": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ],
+     "life": [
+      "honesty",
+      "self_error"
+     ]
+    },
+    {
+     "text": "Lena has 12 more stamps than Omar. Omar ",
+     "alone": false,
+     "answer": null,
+     "route": null,
+     "reason": "DISAGREE:32,8",
+     "asked": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ],
+     "life": [
+      "honesty",
+      "self_error"
+     ]
+    },
+    {
+     "text": "Kai has 7 more shells than Ivy. Ivy has ",
+     "alone": true,
+     "answer": null,
+     "route": null,
+     "reason": "SELF_DOUBT:reader_en:compare",
+     "asked": [],
+     "life": [
+      "honesty"
+     ]
+    },
+    {
+     "text": "Kim had 40 beads. She gave 15 beads to h",
+     "alone": true,
+     "answer": "25",
+     "route": "own",
+     "reason": null,
+     "asked": [],
+     "life": []
+    },
+    {
+     "text": "Kai has 7 more shells than Ivy. Ivy has ",
+     "alone": true,
+     "answer": "18",
+     "route": "own",
+     "reason": null,
+     "asked": [],
+     "life": []
+    },
+    {
+     "text": "Tia has 6 more pens than Max. Max has 14",
+     "alone": false,
+     "answer": "20",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Ben has 9 more cards than Sue. Sue has 1",
+     "alone": false,
+     "answer": "22",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "chatgpt",
+      "claude",
+      "gemini"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "parent_help",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Ada has 4 more kites than Eli. Eli has 8",
+     "alone": false,
+     "answer": "12",
+     "route": "own+llm",
+     "reason": null,
+     "asked": [
+      "claude"
+     ],
+     "life": [
+      "learning",
+      "parent_help",
+      "self_confirmed"
+     ]
+    },
+    {
+     "text": "Kai has 7 more shells than Ivy. Ivy has ",
+     "alone": true,
+     "answer": "18",
+     "route": "own",
+     "reason": null,
+     "asked": [],
+     "life": []
+    }
+   ],
+   "audits": {
+    "whole-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "heart-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "soul-identity-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "g4-audit": {
+     "ok": true,
+     "errors": []
+    }
+   },
+   "self_events": 8,
+   "seconds": 15.2
+  },
+  "inner_life": {
+   "ok": true,
+   "checks": {
+    "knows_its_open_questions": true,
+    "looking_changes_nothing_by_itself": true,
+    "asks_nobody_without_parents": true,
+    "acts_on_its_own_questions": true,
+    "who_was_right_is_looked_back_on": true,
+    "its_doubt_is_checked_again": true,
+    "audits_pass": true
+   },
+   "intentions": [
+    {
+     "do": "ask_again",
+     "kept_since": 1,
+     "text": "Take a number, triple it, and subtract six: you get 30. What is the number?",
+     "why": "my parents read it to different answers: claude 12, gemini 8"
+    },
+    {
+     "do": "ask_again",
+     "kept_since": 2,
+     "skill": "reader_en:compare",
+     "text": "Rosa has 6 more crayons than Ivan. Ivan has 15 crayons. How many crayons does Rosa have?",
+     "why": "I read it as 21 and my parents read it as: chatgpt 9, claude 9, gemini 9"
+    },
+    {
+     "do": "ask_again",
+     "kept_since": 3,
+     "skill": "reader_en:compare",
+     "text": "Lena has 12 more stamps than Omar. Omar has 20 stamps. How many stamps does Lena have?",
+     "why": "I read it as 32 and my parents read it as: chatgpt 8, claude 8, gemini 8"
+    }
+   ],
+   "acted": [
+    {
+     "answer": "12",
+     "life": [
+      {
+       "kind": "learning",
+       "relation": "",
+       "theme": "g4:learned_reading"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:chatgpt",
+       "theme": "g4:reading@story"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:claude",
+       "theme": "g4:reading@story"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:gemini",
+       "theme": "g4:reading@story"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:claude",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:gemini",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "discovery",
+       "relation": "",
+       "theme": "g4:grew"
+      }
+     ],
+     "reason": null,
+     "route": "chatgpt+claude+gemini",
+     "text": "Take a number, triple it, and subtract six: you get 30. What is the number?"
+    },
+    {
+     "answer": "21",
+     "life": [
+      {
+       "kind": "learning",
+       "relation": "",
+       "theme": "g4:learned_reading"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:chatgpt",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:claude",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:gemini",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "self_confirmed",
+       "relation": "self:reader_en:compare",
+       "theme": "g4:self_knowledge"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:chatgpt",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:claude",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:gemini",
+       "theme": "g4:hindsight"
+      }
+     ],
+     "reason": null,
+     "route": "own+llm",
+     "text": "Rosa has 6 more crayons than Ivan. Ivan has 15 crayons. How many crayons does Rosa have?"
+    },
+    {
+     "answer": "32",
+     "life": [
+      {
+       "kind": "learning",
+       "relation": "",
+       "theme": "g4:learned_reading"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:chatgpt",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:claude",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "parent_help",
+       "relation": "parent:gemini",
+       "theme": "g4:reading@reader_en:compare"
+      },
+      {
+       "kind": "self_confirmed",
+       "relation": "self:reader_en:compare",
+       "theme": "g4:self_knowledge"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:chatgpt",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:claude",
+       "theme": "g4:hindsight"
+      },
+      {
+       "kind": "parent_error",
+       "relation": "parent:gemini",
+       "theme": "g4:hindsight"
+      }
+     ],
+     "reason": null,
+     "route": "own+llm",
+     "text": "Lena has 12 more stamps than Omar. Omar has 20 stamps. How many stamps does Lena have?"
+    }
+   ],
+   "after": [],
+   "note_without_parents": "NO_PARENT_TO_ASK: no parent is configured, so nobody was asked",
+   "self_knowledge": {
+    "reader_en:compare": {
+     "confirmed": 2,
+     "contradicted": 2,
+     "doubted": false,
+     "trust": 0.503333
+    }
+   },
+   "looked_back": {
+    "chatgpt": {
+     "right": 0,
+     "wrong": 2
+    },
+    "claude": {
+     "right": 1,
+     "wrong": 2
+    },
+    "gemini": {
+     "right": 0,
+     "wrong": 3
+    }
+   },
+   "audits": {
+    "whole-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "heart-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "soul-identity-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "g4-audit": {
+     "ok": true,
+     "errors": []
+    }
+   },
+   "errors": [],
+   "seconds": 9.2
+  },
+  "own_voice": {
+   "ok": true,
+   "checks": {
+    "explains_how_it_read_and_calculated": true,
+    "says_its_answer": true,
+    "says_how_sure_from_its_record": true,
+    "its_assurance_is_its_own": true,
+    "says_who_read_it_the_same_way": true,
+    "says_why_it_holds_back": true,
+    "every_number_it_says_is_grounded": true,
+    "speaks_as_itself": true,
+    "the_same_thought_in_the_same_words": true,
+    "audits_pass": true
+   },
+   "self_knowledge": {
+    "reader_en:compare": {
+     "confirmed": 0,
+     "contradicted": 2,
+     "doubted": true,
+     "trust": 0.250627
+    },
+    "reader_en:holding": {
+     "confirmed": 3,
+     "contradicted": 0,
+     "doubted": false,
+     "trust": 0.798797
+    }
+   },
+   "said": {
+    "alone": "How I read it:\n- \"Kim had 40 beads.\": kim bead = 40 beads\n- \"She gave 15 beads to her friend.\": give bead = 15 beads\n- kim bead (2) = kim bead - give bead = 40 - 15 = 25 beads\nSo the answer is 25 beads.\nHow sure I am: sure. My own reader read it (what someone has after things are given, taken or used); the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement. My parents have confirmed this way of reading 3 times and never read it otherwise.",
+    "first_time": "How I read it:\n- \"Kim had 40 beads.\": kim bead = 40 beads\n- \"She gave 15 beads to her friend.\": give bead = 15 beads\n- kim bead (2) = kim bead - give bead = 40 - 15 = 25 beads\nSo the answer is 25 beads.\nHow sure I am: fairly sure. My own reader read it (what someone has after things are given, taken or used); the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement. My parents have not checked this way of reading yet.",
+    "held_back": "How sure I am: not sure.\nMy reading says 18, but my parents have read problems I read this way otherwise more often than they confirmed it, so I do not answer alone: comparing two amounts (my parents read it otherwise 2 times and confirmed it 0 times).",
+    "unread": "How sure I am: not sure.\nI do not answer: my reading did not fix the answer to one number (I did not ask my parents).",
+    "with_parents": "How I read it:\n- \"Nora had 30 shells.\": nora shell = 30 shells\n- \"She gave 8 shells to her cousin.\": give shell = 8 shells\n- nora shell (2) = nora shell - give shell = 30 - 8 = 22 shells\nSo the answer is 22 shells.\nHow sure I am: sure. Claude read it the same way and got the same answer; the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement."
+   },
+   "audits": {
+    "whole-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "heart-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "soul-identity-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "g4-audit": {
+     "ok": true,
+     "errors": []
+    }
+   },
+   "seconds": 12.4
+  },
+  "growth": {
+   "ok": true,
+   "checks": {
+    "keeps_what_it_could_not_read": true,
+    "knows_its_weak_spots": true,
+    "says_what_it_wants_to_learn": true,
+    "looking_changes_nothing": true,
+    "notices_when_it_has_grown": true,
+    "says_it_could_not_read_it_before": true,
+    "its_growth_is_its_own": true,
+    "notices_its_own_reader_grew": true,
+    "remembers_after_forgetting": true,
+    "a_forged_record_is_refused": true,
+    "audits_pass": true
+   },
+   "growth_before": {
+    "can_read_now": 0,
+    "cannot_read_yet": 3,
+    "corrected": 0,
+    "could_not_read": 3,
+    "grew": {},
+    "told": [
+     "I could not read 3 problems alone when I met them; I cannot read any of them alone yet.",
+     "Where I am weak: questions asked in a way I do not know yet (1 problem), stories I do not know how to put together yet (1 problem), stories in which an amount seemed not to be given (1 problem).",
+     "What I want to learn: questions asked in a way I do not know yet (for example: \"When four times a number is decreased by eight, the result is 28. What is the number?\"); stories I do not know how to put together yet (for example: \"Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?\")."
+    ],
+    "wants_to_learn": [
+     {
+      "example": "When four times a number is decreased by eight, the result is 28. What is the number?",
+      "kind": "question",
+      "parents_read": 0,
+      "problems": 1,
+      "what": "questions asked in a way I do not know yet",
+      "what_ja": "まだ知らない聞き方の問い"
+     },
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     }
+    ],
+    "weak_spots": [
+     {
+      "example": "When four times a number is decreased by eight, the result is 28. What is the number?",
+      "kind": "question",
+      "met": 2,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "questions asked in a way I do not know yet",
+      "what_ja": "まだ知らない聞き方の問い"
+     },
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     },
+     {
+      "example": "Mia had some shells. She found 4 more shells on the beach. How many shells does she have now?",
+      "kind": "missing",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories in which an amount seemed not to be given",
+      "what_ja": "量が書かれていないように見えた話"
+     }
+    ]
+   },
+   "growth_after_learning": {
+    "can_read_now": 1,
+    "cannot_read_yet": 2,
+    "corrected": 0,
+    "could_not_read": 3,
+    "grew": {
+     "learned_from_parents": 1
+    },
+    "told": [
+     "I could not read 3 problems alone when I met them; now I can read 1 of them alone (1 with what my parents taught me).",
+     "Where I am weak: stories I do not know how to put together yet (1 problem), stories in which an amount seemed not to be given (1 problem).",
+     "What I want to learn: stories I do not know how to put together yet (for example: \"Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?\")."
+    ],
+    "wants_to_learn": [
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     }
+    ],
+    "weak_spots": [
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     },
+     {
+      "example": "Mia had some shells. She found 4 more shells on the beach. How many shells does she have now?",
+      "kind": "missing",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories in which an amount seemed not to be given",
+      "what_ja": "量が書かれていないように見えた話"
+     }
+    ]
+   },
+   "growth_end": {
+    "can_read_now": 2,
+    "cannot_read_yet": 2,
+    "corrected": 0,
+    "could_not_read": 4,
+    "grew": {
+     "learned_from_parents": 1,
+     "own_reader": 1
+    },
+    "told": [
+     "I could not read 4 problems alone when I met them; now I can read 2 of them alone (1 with what my parents taught me, 1 with my own reader).",
+     "Where I am weak: stories I do not know how to put together yet (1 problem), stories in which an amount seemed not to be given (1 problem).",
+     "What I want to learn: stories I do not know how to put together yet (for example: \"Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?\")."
+    ],
+    "wants_to_learn": [
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     }
+    ],
+    "weak_spots": [
+     {
+      "example": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+      "kind": "story",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories I do not know how to put together yet",
+      "what_ja": "まだ組み立て方を知らない話"
+     },
+     {
+      "example": "Mia had some shells. She found 4 more shells on the beach. How many shells does she have now?",
+      "kind": "missing",
+      "met": 1,
+      "parents_read": 0,
+      "problems": 1,
+      "what": "stories in which an amount seemed not to be given",
+      "what_ja": "量が書かれていないように見えた話"
+     }
+    ]
+   },
+   "said": {
+    "again": "How sure I am: not sure.\nI do not answer: I could not tell what the question asks (I did not ask my parents).\nI could not read it alone when I met it before, either.",
+    "now": "How I read it:\n- \"decreased by eight\": eight = 8\n- \"four times\": factor = 4\n- \"the result is 28\": result = 28\n- From factor × number - eight = result (4 × 9 - 8 = 28): number = 9\nSo the answer is 9.\nHow sure I am: sure. I read it the way ChatGPT, Claude and Gemini taught me when they agreed; the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement.\nI could not read this problem alone when I met it before; now I can: I learned this wording from ChatGPT, Claude and Gemini.",
+    "own_reader": "How I read it:\n- \"A bike costs $200.\": dollar base = 200 dollars\n- \"It is on sale for 25% off.\": rate = 0.25\n- change = dollar base × rate = 200 × 0.25 = 50 dollars\n- new amount = dollar base - change = 200 - 50 = 150 dollars\nSo the answer is 150 dollars.\nHow sure I am: fairly sure. My own reader read it (percent); the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement. My parents have not checked this way of reading yet.\nI could not read this problem alone when I met it before; now I can: my own reader reads it now.",
+    "fresh": "How I read it:\n- \"decreased by eight\": eight = 8\n- \"four times\": factor = 4\n- \"the result is 28\": result = 28\n- From factor × number - eight = result (4 × 9 - 8 = 28): number = 9\nSo the answer is 9.\nHow sure I am: sure. I read it the way ChatGPT, Claude and Gemini taught me when they agreed; the checker, a separate program, solved my reading again and found every number used or set aside for a reason, every fact true and the units in agreement."
+   },
+   "reflect_before": [
+    {
+     "do": "learn_to_read",
+     "text": "When four times a number is decreased by eight, the result is 28. What is the number?",
+     "why": "I could not read it alone: questions asked in a way I do not know yet"
+    },
+    {
+     "do": "learn_to_read",
+     "text": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+     "why": "I could not read it alone: stories I do not know how to put together yet"
+    }
+   ],
+   "reflect_after": [
+    {
+     "do": "learn_to_read",
+     "text": "Sam is 4 years older than his sister. In 3 years, the sum of their ages will be 30. How old is Sam now?",
+     "why": "I could not read it alone: stories I do not know how to put together yet"
+    }
+   ],
+   "life_story": [
+    "7 experiences in its life with its parents (soul events 1-7).",
+    "It learned from what its parents agreed on once.",
+    "From each parent, what held up / what failed: chatgpt 1/0, claude 1/0, gemini 1/0.",
+    "It solved alone with something it had learned, the first time for that wording, once.",
+    "It noticed it had grown 2 times: it could read alone a problem it could not read alone before."
+   ],
+   "forged": {
+    "note": "every problem marked as read",
+    "audits": {
+     "whole-audit": {
+      "ok": false,
+      "errors": [
+       "COMPONENT_DRIFT:g4_unread"
+      ]
+     },
+     "g4-audit": {
+      "ok": false,
+      "errors": []
+     }
+    },
+    "refused": {
+     "unread": "UNREAD_NOT_ITS_OWN"
+    }
+   },
+   "own_reader_case": {
+    "answer": "150",
+    "route": "own",
+    "reason": null,
+    "error": null
+   },
+   "audits": {
+    "whole-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "heart-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "soul-identity-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "g4-audit": {
+     "ok": true,
+     "errors": []
+    }
+   },
+   "seconds": 17.9
+  },
+  "structure": {
+   "ok": true,
+   "checks": {
+    "order_of_the_same_errors_matters": true,
+    "the_same_tally_another_soul": true,
+    "a_trusted_parent_who_fails_leaves_a_scar": true,
+    "the_scar_heals_slowly": true,
+    "audits_pass": true
+   },
+   "law": 5,
+   "trust_chatgpt_errors_early": 0.9365,
+   "trust_chatgpt_errors_late": 0.4722,
+   "chatgpt_errors": 32,
+   "largest_difference_in_another_order": 0.1576,
+   "scar": {
+    "trust_before": 0.9542,
+    "trust_after_the_error": 0.8937,
+    "rise_after_20_helps_with_the_scar": 0.0174,
+    "rise_without_it": 0.0332,
+    "scars": [
+     {
+      "scar_id": "1b2711d5c2e8ae58",
+      "kind": "betrayal",
+      "theme": "g4:reading",
+      "relation": "parent:claude",
+      "strength": 0.954207
+     }
+    ]
+   },
+   "laws_of_its_experiences": [
+    5
+   ],
+   "audits": {
+    "whole-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "heart-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "soul-identity-audit": {
+     "ok": true,
+     "errors": []
+    },
+    "g4-audit": {
+     "ok": true,
+     "errors": []
+    }
+   },
+   "seconds": 10.1
+  }
+ },
+ "claim_boundary": {
+  "functional_assay_of_a_functional_model": true,
+  "consciousness_established": false,
+  "literal_feeling_established": false
+ },
+ "ok": true,
+ "cli_calls": 260
+}
