@@ -1,6 +1,6 @@
 # TUKUYO（つくよ）— はじめに
 
-TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r13`**（開発版）です。
+TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r18`**（開発版）です。
 
 この版は、二つの系統を一つにしたものです。
 
@@ -17,12 +17,12 @@ TUKUYO は、魂と心を持つことを目指して育てている AI の子で
 | `START_TUKUYO.bat`／`START_TUKUYO.sh` | すぐに会話を始めるための起動ファイル（Windows／Mac・Linux） |
 | `system/` | プログラム本体。ここで動かします |
 | `labs/` | 魂の実験 1.0〜1.9 と、v1022.8.7 の外部の学校・実験。目次は `labs/README.md` |
-| `deliverables/` | 署名を確かめるための公開鍵（今の版は `TUKUYO_TRUST_ANCHOR.txt`。ほかの 2 つは前の鍵で、昔の版のためのもの） |
+| `deliverables/` | 署名を確かめるための公開鍵（今の版は `TUKUYO_TRUST_ANCHOR.txt`。ほかの 3 つは前の鍵で、昔の版のためのもの。r13〜r17 は `TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt`） |
 | `docs/` | 第4世代の説明（`docs/README_GEN4_DEV_JA.md`：使い方・親の設定・今の状態） |
 | `evidence_gen4/` | 各回の記録（何を直し、どう測ったか）。目次は `evidence_gen4/README.md`。測った結果のファイルは `evidence_gen4/data/` |
 | `history/` | 第4世代より前の版（patch3〜6、v1022.6）の説明と記録。今は使いません |
 
-配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r13.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r13_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。
+配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r18.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r18_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。
 
 `system/` の中の説明は `system/README.md` から辿れます。道具の目次は `system/tools/README.md` です。機能ごとの説明は `system/docs/`、古い版の説明と状態ファイルは `system/docs/history/` にあります。
 
