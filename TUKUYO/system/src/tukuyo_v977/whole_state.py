@@ -80,7 +80,13 @@ def load_soul(data):
 #          matches what it can back) and survival (it keeps going when what it was given fails, or a thought was
 #          interrupted) move with experiences of their own. A failed reading from a parent trusted BETRAYAL_TRUST or
 #          more leaves a betrayal scar (one a parent); help from a scarred parent weighs SCAR_SLOW (it heals slowly)
-LAWS=(1,2,3,4)
+#   law 5  (generation 4, r19; evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md) law 4, and how it takes what comes grows:
+#          an experience with a parent may name its domain (theme 'base@domain'), and the soul keeps that parent's record
+#          in that domain too (expectation from the trust in that domain). Three variables of its own (temper: wariness,
+#          novelty, autonomy; 0.5 at birth, held within TEMPER_LO..TEMPER_HI, moved at most TEMPER_RATE x importance) act
+#          back: a failed reading weighs (0.5 + wariness) more, help from a scarred parent (1.5 - wariness); novelty and
+#          autonomy weigh what it chooses to do next (tukuyo_g4.choose). At 0.5 each it takes what comes as law 4 does
+LAWS=(1,2,3,4,5)
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
 RELATION_RATE=0.02  # law 2: relationship, moved by every experience with another
@@ -89,6 +95,13 @@ TEMPER=0.5          # law 4: a value grows at (TEMPER + itself) times its law-2 
 STEADY_RATE=0.03    # law 4: integrity and survival move with experiences of their own (half the step of curiosity)
 BETRAYAL_TRUST=0.85 # law 4: a failed reading from a parent trusted at least this much leaves a scar
 SCAR_SLOW=0.5       # law 4: help from a parent that left a scar weighs this much of what it would
+TEMPER0={'wariness':0.5,'novelty':0.5,'autonomy':0.5}   # law 5: how a newborn takes what comes
+TEMPER_RATE=0.02    # law 5: the most one experience moves a variable of how it takes what comes (times its importance)
+TEMPER_LO=0.1       # law 5: the bounds of those variables
+TEMPER_HI=0.9
+DOMAIN_NEW=5.0      # law 5: a domain whose record with a parent weighs less than this is still new to it
+DOUBTED=0.5         # law 5: a parent it trusts less than this in a domain is one it doubted
+TRUSTED=0.7         # law 5: a parent it trusts at least this much in a domain is one it trusted
 
 def _toward(x,d,lo=0.0,hi=1.0):
     # law 2: diminishing returns - a step toward a bound shrinks as the value nears it, so no value is ever pinned
@@ -159,6 +172,62 @@ def _law4(s,kind,v,imp,theme,relation):
     _marks(s,kind,v,imp,theme,relation)
     return s
 
+def temper(s):
+    # law 5: how this soul takes what comes (wariness, novelty, autonomy); 0.5 each for a soul that has not grown one
+    return {**TEMPER0,**(s.get('temper') or {})}
+
+def _tmove(s,k,d):
+    t=s.setdefault('temper',dict(TEMPER0));t[k]=round(min(TEMPER_HI,max(TEMPER_LO,t.get(k,0.5)+d)),6)
+
+def domain_trust_record(s,relation,domain):
+    # law 5: the share of what came from this one in this domain that held up, recent ones weighing more; 0.5 if never
+    r=((s.get('trust_domain') or {}).get(relation) or {}).get(domain)
+    return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
+
+def _law5(s,kind,v,imp,theme,relation):
+    theme=str(theme or '');base,_,dom=theme.partition('@');rel=str(relation or '')
+    if rel.startswith('self:'):
+        s=_law4(s,kind,v,imp,base,relation)
+        if kind=='self_confirmed':_tmove(s,'autonomy',TEMPER_RATE*imp)
+        if kind=='self_error':_tmove(s,'autonomy',-TEMPER_RATE*imp)
+        return s
+    w=temper(s)['wariness'];cv=s['core_values'];scars=s.setdefault('scars',[])
+    t0=trust_record(s,rel) if rel else None
+    scarred=bool(rel) and any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in scars)
+    for k,x0 in TEMPERAMENT.items():
+        if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
+    for t in s['themes'].values():t['weight']=round(t['weight']*(1-SETTLE),6)
+    if base:
+        t=s['themes'].setdefault(base,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(_toward(t['weight'],v*imp*0.5,-2,2),6)
+    if kind in ('discovery','learning'):cv['curiosity']=_toward(cv['curiosity'],max(0,v)*imp*VALUE_RATE*(TEMPER+cv['curiosity']))
+    if kind=='honesty' and v>0:cv['truthfulness']=_toward(cv['truthfulness'],v*imp*VALUE_RATE*(TEMPER+cv['truthfulness']))
+    if rel:
+        cv['relationship']=_toward(cv['relationship'],v*imp*RELATION_RATE*(TEMPER+cv['relationship']))
+        a=s['attachments'].get(rel,0.0);s['attachments'][rel]=round(_toward(a,v*imp*0.2,-1,1),6)
+        if kind in ('parent_help','parent_error'):
+            helped=kind=='parent_help'
+            def weight(t):return (0.5+(1-t))*(SCAR_SLOW*(1.5-w) if scarred else 1.0) if helped else (0.5+t)*(0.5+w)
+            r=s.setdefault('trust',{}).setdefault(rel,{'held':0.0,'failed':0.0});wt=weight(t0)
+            r['held']=round(r['held']*TRUST_MEMORY+(wt if helped else 0.0),6);r['failed']=round(r['failed']*TRUST_MEMORY+(0.0 if helped else wt),6)
+            seen=None;td=t0
+            if dom:
+                rd=s.setdefault('trust_domain',{}).setdefault(rel,{}).setdefault(dom,{'held':0.0,'failed':0.0})
+                seen=rd['held']+rd['failed'];td=(1+rd['held'])/(2+seen);wd=weight(td)
+                rd['held']=round(rd['held']*TRUST_MEMORY+(wd if helped else 0.0),6);rd['failed']=round(rd['failed']*TRUST_MEMORY+(0.0 if helped else wd),6)
+            scar_now=False
+            if not helped and t0>=BETRAYAL_TRUST and not scarred:
+                sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
+                scars.append({'scar_id':sid,'kind':'betrayal','theme':base,'relation':rel,'strength':round(t0,6)});scar_now=True
+            if not helped and td>=TRUSTED:_tmove(s,'wariness',TEMPER_RATE*imp*(2 if scar_now else 1))
+            if helped and td<DOUBTED:_tmove(s,'wariness',-TEMPER_RATE*imp)
+            if not helped and seen is not None and seen<DOMAIN_NEW:_tmove(s,'novelty',-TEMPER_RATE*imp)
+    if kind in ('learning','discovery'):_tmove(s,'novelty',TEMPER_RATE*imp)
+    if kind=='discovery':_tmove(s,'autonomy',TEMPER_RATE*imp)
+    _steady(s,kind,v,imp)
+    for k in cv:cv[k]=round(cv[k],6)
+    _marks(s,kind,v,imp,base,relation)
+    return s
+
 def self_trust_record(s,skill):
     # law 3: the share of the child's own readings of this kind that held up when a parent checked them, recent ones
     # weighing more; 0.5 for a way of reading never checked
@@ -186,6 +255,7 @@ def _apply_experience_mutation(s,kind,valence,importance,theme='',relation='',la
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
     if law==4:return _law4(s,kind,v,imp,theme,relation)
+    if law==5:return _law5(s,kind,v,imp,theme,relation)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):

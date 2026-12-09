@@ -24,6 +24,7 @@
 | `ecology_long_run.py` | 生態系の長い実行（`--max-ticks`、`--resume`） |
 | `realtime_life.py` | 1 体の個体を実時間で動かし続けて確かめる（9.0 の実時間の関所。区切りごとに同じ `--work` でもう一度呼ぶ。記録は `../../evidence_gen4/REALTIME_24H_2026-12-06.md`・`REALTIME_24H_2_2026-12-07.md`。予定外の停止を記録して続ける） |
 | `realtime_kill_test.py` | 実時間の個体を、外からでたらめな時刻に何度も止め（SIGKILL）、自分のまま続くかを確かめる（`../../evidence_gen4/REALTIME_24H_2_2026-12-07.md` §0.1） |
+| `twins_divergence.py` | 分かれていく双子：最初の経験 1 つだけが違う双子を、模擬の世界で 3 つの条件（環境が選ぶ・魂が選ぶ・魂が選び受け取り方も育つ）で生かし、差が広がるか、意味のある向きに分かれるか、閉じこもらないか、型が生まれるかを測る（`../../evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md`） |
 | `soul_structure_study.py` | 魂の作りが、構造の研究の模型になりうるかを測る：48 の一生を本物の魂の法則で生かし、中身・双子・育ちとの関係・次元の数・順番の効き目・数えるだけの模型やおもちゃとの比べ・魂が行いに効く場所・人が決めた定数を出す（`../../evidence_gen4/SOUL_STRUCTURE_2026-12-08.md`） |
 | `self_modify_experiment.py` | 安全な自己改変の最初の実験：固定した 10 の候補（`self_modify_candidates/`）を個体に出し、守る範囲・静的な確かめ・砂場の試し・害の測定・取り消し・書き換えの見抜きを確かめる（`../../evidence_gen4/SELF_MODIFY_2026-12-07.md`） |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |

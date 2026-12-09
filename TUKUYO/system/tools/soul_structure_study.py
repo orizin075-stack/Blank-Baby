@@ -124,6 +124,7 @@ def readout(s):
     for p in PARENTS:
         v['bond:'+p]=float((s.get('attachments') or {}).get('parent:'+p,0.0));v['trust:'+p]=float(trust_record(s,'parent:'+p))
     for t,o in (s.get('themes') or {}).items():v['theme:'+t]=float(o.get('weight',0.0))
+    for k,x in (s.get('temper') or {}).items():v['temper:'+k]=float(x)          # law 5: the readout widened (not part of the one written first)
     return v
 
 def leaves(o,p=''):
@@ -408,7 +409,8 @@ def study(work,anchor,quick=False,log=print):
     # M3: the upbringing predicts the soul?
     X=[[x['f'][k] for k in FACTORS] for x in pop]
     r2={k:loo_r2(X,[x['soul'].get(k,0.0) for x in pop]) for k in moving}
-    rep['M3_upbringing_predicts']={'loo_r2':r2,'median':round(statistics.median([v for v in r2.values() if v is not None]),4),'ridge_lambda':1.0,'factors':list(FACTORS)}
+    reg=lambda d:[v for k,v in d.items() if v is not None and not k.startswith('temper:')]
+    rep['M3_upbringing_predicts']={'loo_r2':r2,'median':round(statistics.median([v for v in r2.values() if v is not None]),4),'median_first_readout':round(statistics.median(reg(r2)),4),'ridge_lambda':1.0,'factors':list(FACTORS)}
     # ICC: the upbringing held, only the events drawn again
     sets=3 if quick else 6;per=2 if quick else 4;groups={}
     for g in range(sets):
@@ -436,7 +438,7 @@ def study(work,anchor,quick=False,log=print):
     err=lambda r:any(x[0]=='parent_error' and x[4]=='parent:chatgpt' for x in life.experiences(r))
     early=[r for r in seq if err(r)]+[r for r in seq if not err(r)];late=[r for r in seq if not err(r)]+[r for r in seq if err(r)]
     a=live(nb,work,'early',early)[0];bb=live(nb,work,'late',late)[0]
-    rep['M5_order']={'index':idx,'median':round(statistics.median(idx.values()),4),'lives':base,'orders_each':orders+1,
+    rep['M5_order']={'index':idx,'median':round(statistics.median(idx.values()),4),'median_first_readout':round(statistics.median(reg(idx)),4),'lives':base,'orders_each':orders+1,
                      'errors_of_one_parent':{'chatgpt_errors':sum(1 for r in seq if err(r)),'trust_chatgpt_errors_early':round(a['trust:chatgpt'],4),
                                              'trust_chatgpt_errors_late':round(bb['trust:chatgpt'],4),
                                              'largest_differences':sorted(((round(abs(a.get(k,0)-bb.get(k,0)),4),k) for k in set(a)|set(bb)),reverse=True)[:6]}}
@@ -444,7 +446,7 @@ def study(work,anchor,quick=False,log=print):
     # M6: a tally predicts the soul?
     tf=[tally_features(x['tally']) for x in pop];tk=sorted({k for t in tf for k in t if _var([float(u.get(k,0)) for u in tf])>1e-12})
     XT=_table(tf,tk);r2t={k:loo_r2(XT,[x['soul'].get(k,0.0) for x in pop]) for k in moving}
-    rep['M6_tally_predicts']={'loo_r2':r2t,'median':round(statistics.median([v for v in r2t.values() if v is not None]),4),'features':len(tk),'ridge_lambda':1.0}
+    rep['M6_tally_predicts']={'loo_r2':r2t,'median':round(statistics.median([v for v in r2t.values() if v is not None]),4),'median_first_readout':round(statistics.median(reg(r2t)),4),'features':len(tk),'ridge_lambda':1.0}
     # M10: split half
     halves={}
     for name,pick in (('odd',1),('even',0)):

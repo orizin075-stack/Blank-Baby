@@ -108,7 +108,7 @@ def parser():
     return _PARSER[k]
 
 def _build_parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r18: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
+    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r19: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')
@@ -376,6 +376,7 @@ def _build_parser():
     c=sub.add_parser('g4-ask',help='generation 4: a problem is solved and checked; any other question is answered by the parents (Claude, ChatGPT, Gemini, as configured), marked unverified');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto')
     c.add_argument('--voices',choices=('one','all'),default='one',help='one: the voice parent answers; all: every configured parent answers (an answer they agree on is remembered)')
     c.add_argument('--no-soul',action='store_true')
+    sub.add_parser('g4-choose',help='generation 4 (soul law 5): what the child would practise next and whom it would ask, with every score that made the choice (its soul, its own records, its open questions); looks only')
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
     sub.add_parser('g4-remembered',help='generation 4: answers its parents agreed on, remembered (not verified)')
     c=sub.add_parser('g4-learned',help='generation 4: readings learned from verified examples')
@@ -1038,6 +1039,10 @@ def _main(argv=None):
                         res=g4_self_code.propose(data,args.source.read_text(encoding='utf-8'),args.name,target=args.target,tests=tests,note=args.note)
                     else:res=g4_self_code.take_back(data,args.name,args.why)
                     whole_sync(data)
+            elif args.cmd=='g4-choose':
+                _require_live(data)
+                from tukuyo_g4 import choose as g4_choose
+                res={'version':'gen4',**g4_choose.for_individual(data)}
             elif args.cmd in ('g4-solve','g4-ask','g4-learned','g4-audit','g4-self','g4-remembered','g4-reflect'):
                 _require_live(data)
                 from tukuyo_g4 import api as g4_api,learn as g4_learn,life as g4_life,llm as g4_llm,memory as g4_memory

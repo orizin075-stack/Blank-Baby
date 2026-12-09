@@ -36,7 +36,7 @@ KINDS=('genesis','turn','death','restore','branch')
 # commands that only look; everything else may change the individual
 _LOOK={'status','system-status','verify-origins','eval','diagnose','recovery-status','recovery-audit','recovery-checkpoint','recovery-restore',
        'succession-pubkey-export','succession-export','evolution-export','archive-list','archive-show','init',
-       'identity-canon-status','identity-canon-audit','identity-canon-adopt'}
+       'identity-canon-status','identity-canon-audit','identity-canon-adopt','g4-choose'}
 
 def looks_only(cmd):return cmd in _LOOK or cmd.endswith(('-status','-audit','-gate-summary'))
 

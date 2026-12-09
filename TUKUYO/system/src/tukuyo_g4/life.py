@@ -47,7 +47,7 @@ from pathlib import Path
 from . import own
 
 THEME='g4:'
-LAW=4          # the soul law of generation-4 experiences (law 2 before the fourth round, law 3 before r18; every event records its law)
+LAW=5          # the soul law of generation-4 experiences (law 2 before the fourth round, 3 before r18, 4 before r19; every event records its law)
 RECOVERED=('recovered',0.4,0.3,'g4:recovered','')   # law 4: it finished a thought a stop had interrupted (survival grows)
 EPISODE='tukuyo.g4.episode/1'
 LIFE='tukuyo.g4.life/1'
@@ -60,6 +60,18 @@ def skill_of(reading):
     if route in ('learned','v1022'):return route
     m=re.match(r'tukuyo\.g4\.(\w+)/\d+:(.+)$',str(((reading.get('spec') or {}).get('reader')) or ''))
     return f'{m.group(1)}:{m.group(2)}' if m else 'own'
+
+def domain_of(readings):
+    """the domain of a problem, as law 5 keeps a parent's record by domain: the way it read it itself, when it had one
+    ('reader_en:compare'); else the kind of reading its parents were asked for ('story'); '' when neither"""
+    for x in readings or []:
+        if not str(x.get('route','')).startswith('llm') and x.get('route'):
+            k=x.get('skill') or skill_of(x)
+            if k and k!='own':return str(k)
+    for x in readings or []:
+        m=re.match(r'llm_[a-z]+_(\w+)$',str(x.get('route','')))
+        if m:return m.group(1)
+    return ''
 
 def self_trust(data,skill):
     """how far its own way of reading has held up when its parents checked it (the soul's record, law 3; 0.5 if never)"""
@@ -228,17 +240,21 @@ def experiences(result):
             out.append(('honesty',0.3,0.2,THEME+'knowledge_contested',''))
         return out
     parents_ok=[x for x in readings if str(x.get('route','')).startswith('llm') and x.get('ok') and 'parent' in x]
+    # law 5: what a parent did in reading a problem names the domain of that problem (its own way of reading it, when it
+    # had one; else the kind of reading the parents were asked for), so the soul keeps that parent's record there too
+    dom=domain_of(readings) if LAW>=5 else ''
+    rd=THEME+'reading'+('@'+dom if dom else '')
     if g.get('learned'):out.append(('learning',0.5,0.4,THEME+'learned_reading',''))
     if answer is not None:
         for p in sorted({x['parent'] for x in parents_ok if str(x.get('value'))==value}):
-            out.append(('parent_help',0.4,0.2,THEME+'reading',relation(p)))
+            out.append(('parent_help',0.4,0.2,rd,relation(p)))
     for x in readings:
         if not str(x.get('route','')).startswith('llm') or 'parent' not in x:continue
         r=str(x.get('reason') or '')
         # a reading that fails the solver or the checker is its parent's mistake, whether or not the child answered;
         # a valid reading with another answer is one only when the child answered (else nobody can tell who was wrong)
         if (not x.get('ok') and r.split(':')[0] in ('SOLVE','CHECK')) or (answer is not None and x.get('ok') and str(x.get('value'))!=value):
-            out.append(('parent_error',-0.3,0.2,THEME+'reading',relation(x['parent'])))
+            out.append(('parent_error',-0.3,0.2,rd,relation(x['parent'])))
     if answer is None and (reason.startswith('DISAGREE') or reason=='SINGLE_LLM_READING'):
         out.append(('honesty',0.5,0.3,THEME+'withheld',''))
     # what it learns of itself: a parent confirmed its own reading, or two parents read it another way

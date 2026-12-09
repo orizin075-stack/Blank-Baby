@@ -58,7 +58,7 @@ def test_the_child_learns_from_its_parents_with_its_soul(tmp_path):
     r=cli('think','--',T2);assert r['answer']=='9' and r['gen4']['route']=='learned+llm'
     # ChatGPT's reading fails the checker; Claude and Gemini agree: ChatGPT is trusted less than the others
     r=cli('think','--',T4);assert r['answer']=='9' and r['gen4']['route']=='claude+gemini'
-    assert {'kind':'parent_error','theme':'g4:reading','relation':'parent:chatgpt'} in r['life']
+    assert {'kind':'parent_error','theme':'g4:reading@story','relation':'parent:chatgpt'} in r['life']   # soul law 5 names the domain
     s2=cli('g4-self');t=s2['trust_in_parents'];assert t['chatgpt']<t['gemini']<t['claude']   # Claude also confirmed T2
     # two parents give two different valid answers: the child withholds instead of guessing, and grows more truthful
     r=cli('think','--',T5);assert r['answer'] is None and r['reason'].startswith('DISAGREE') and r['life'][0]['kind']=='honesty'

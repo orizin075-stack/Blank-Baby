@@ -23,7 +23,7 @@ def test_law_1_is_unchanged():
     s=W._apply_experience_mutation(s,'honesty',0.5,0.3,'z','')
     assert s['core_values']['truthfulness']==0.653 and 'trust' not in s
     assert _apply(_soul(),300,'learning',0.5,0.4,'g4:x','',law=1)['core_values']['curiosity']==1.0   # pinned
-    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=5)
+    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=6)
 
 def test_law_3_is_law_2_and_what_it_knows_of_itself():
     # law 3 lives every experience as law 2 does ...
@@ -173,7 +173,8 @@ def test_a_reading_that_fails_the_checker_is_a_mistake_even_when_the_child_withh
     r={'answer':None,'reason':'DISAGREE:12,8','readings':[{'route':'llm_claude_story','parent':'claude','ok':True,'value':'12'},
        {'route':'llm_gemini_story','parent':'gemini','ok':True,'value':'8'},{'route':'llm_chatgpt_story','parent':'chatgpt','ok':False,'reason':'CHECK:SPAN_NOT_IN_TEXT:x'}]}
     # who of claude and gemini was wrong nobody can tell yet; chatgpt's reading did not hold up at all
-    assert life.experiences(r)==[('parent_error',-0.3,0.2,'g4:reading','parent:chatgpt'),('honesty',0.5,0.3,'g4:withheld','')]
+    # (soul law 5: a parent's reading names the domain of the problem, here the kind of reading it was asked for)
+    assert life.experiences(r)==[('parent_error',-0.3,0.2,'g4:reading@story','parent:chatgpt'),('honesty',0.5,0.3,'g4:withheld','')]
 
 def test_looking_back_tells_who_was_right(tmp_path):
     # the parents disagree on a wording (claude 12, gemini 8): the child withholds and keeps the disagreement. Later two

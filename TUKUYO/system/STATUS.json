@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r18",
+  "release_revision": "v1022.8.7+gen4-r19",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r18",
+  "release_version": "v1022.8.7+gen4-r19",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1685,5 +1685,29 @@
     "signing_key": "new development key (the r13-r17 key was lost with the session)",
     "state": "DONE_NOT_PASSED",
     "validation_result_location": "../evidence_gen4/SOUL_LAW4_2026-12-08.md"
+  },
+  "v1022_8_7_gen4_r19": {
+    "classification": "round 19 (development): soul law 5 (how it takes what comes grows: wariness, novelty, autonomy; a parent's record by domain) and a choice of what to practise next and whom to ask (tukuyo_g4.choose, g4-choose); the experiment of twins that grow apart; criteria written before (evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md, 4a8897c)",
+    "commands": [
+      "g4-choose"
+    ],
+    "law5": {
+      "constants": {
+        "TEMPER_RATE": 0.02,
+        "TEMPER_LO": 0.1,
+        "TEMPER_HI": 0.9,
+        "DOMAIN_NEW": 5.0,
+        "DOUBTED": 0.5,
+        "TRUSTED": 0.7
+      },
+      "domains": "a parent's reading names the domain of the problem (its own way of reading it, else the kind of reading asked for)",
+      "old_histories": "laws 1-4 replay to the fingerprints recorded before law 5 was written (tests/test_v1022_9_3_soul_law5.py)"
+    },
+    "real_parents_measured": false,
+    "state": "IN_PROGRESS",
+    "tools": [
+      "tools/twins_divergence.py"
+    ],
+    "validation_result_location": "../evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md"
   }
 }

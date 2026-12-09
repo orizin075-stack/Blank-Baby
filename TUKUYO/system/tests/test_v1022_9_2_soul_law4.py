@@ -81,7 +81,7 @@ def test_a_child_lives_under_law_4_and_finishing_an_interrupted_thought_is_an_ex
                      {'route':'llm_chatgpt_story','parent':'chatgpt','ok':False,'reason':'CHECK:NUMBER_NOT_IN_TEXT'}]}
     assert [x['kind'] for x in life.record(d,res)]==['learning','parent_help','parent_help','parent_error']
     ev=[json.loads(x) for x in (d/'v977'/'SOUL_EVENTS.jsonl').read_text().splitlines() if x.strip()]
-    assert {e.get('law') for e in ev if str(e.get('theme','')).startswith('g4:')}=={4}
+    assert {e.get('law') for e in ev if str(e.get('theme','')).startswith('g4:')}=={life.LAW}          # the current law (5 since r19)
     surv=W.load_soul(d)['core_values']['survival']
     # an episode written ahead and not lived (as if the process had stopped): the next start finishes it, then lives 'recovered'
     from tukuyo_common.atomic_fs import atomic_write_json
@@ -90,6 +90,7 @@ def test_a_child_lives_under_law_4_and_finishing_an_interrupted_thought_is_an_ex
                       'experiences':[['honesty',0.5,0.3,'g4:withheld','']],'life_after':life._life(d),'resolved':[],'grown':[],'lost':[],'law':4})
     r=life.recover(d);assert r['recovered'] and r['lived_now']==1 and r['recovered_experience']
     ev=[json.loads(x) for x in (d/'v977'/'SOUL_EVENTS.jsonl').read_text().splitlines() if x.strip()]
-    assert [e['kind'] for e in ev[-2:]]==['honesty','recovered'] and ev[-1]['law']==4 and W.load_soul(d)['core_values']['survival']>surv
+    # the episode is finished under the law it was written with (4), and 'recovered' is lived under the current one
+    assert [e['kind'] for e in ev[-2:]]==['honesty','recovered'] and ev[-2]['law']==4 and ev[-1]['law']==life.LAW and W.load_soul(d)['core_values']['survival']>surv
     assert life.recover(d) is None                                                   # nothing left to finish: nothing more
     for c in ('whole-audit','soul-identity-audit','heart-audit','g4-audit'):assert _cli(d,c)['ok'],c
