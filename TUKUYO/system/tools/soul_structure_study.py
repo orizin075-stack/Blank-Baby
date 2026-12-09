@@ -370,8 +370,8 @@ def m9_constants():
     law={}
     for n in ws.body:
         if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('TEMPERAMENT','SETTLE','VALUE_RATE','RELATION_RATE','TRUST_MEMORY') for t in n.targets):law[n.targets[0].id]=len(nums(n.value))
-        if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('TEMPER','STEADY_RATE','BETRAYAL_TRUST','SCAR_SLOW') for t in n.targets):law[n.targets[0].id]=len(nums(n.value))
-        if isinstance(n,ast.FunctionDef) and n.name in ('_toward','_law2','_law3','_law4','_steady','trust_record','self_trust_record'):law[n.name]=len([x for x in nums(n) if x not in (0,1,0.0,1.0)])
+        if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('TEMPER','STEADY_RATE','BETRAYAL_TRUST','SCAR_SLOW','TEMPER0','TEMPER_RATE','TEMPER_LO','TEMPER_HI','DOMAIN_NEW','DOUBTED','TRUSTED') for t in n.targets):law[n.targets[0].id]=len(nums(n.value))
+        if isinstance(n,ast.FunctionDef) and n.name in ('_toward','_law2','_law3','_law4','_steady','_law5','_tmove','domain_trust_record','trust_record','self_trust_record'):law[n.name]=len([x for x in nums(n) if x not in (0,1,0.0,1.0)])
     exp=next(n for n in lf.body if isinstance(n,ast.FunctionDef) and n.name=='experiences')
     tuples=[n for n in ast.walk(exp) if isinstance(n,ast.Tuple) and len(n.elts)==5 and isinstance(n.elts[0],ast.Constant) and isinstance(n.elts[0].value,str)]
     return {'law':law,'law_total':sum(law.values()),'experience_kinds_in_the_table':len(tuples),'experience_numbers':2*len(tuples),
