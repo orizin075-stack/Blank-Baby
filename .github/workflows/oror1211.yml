@@ -327,6 +327,10 @@ jobs:
             for c in $(unzip -l "$AC" | grep -o -E 'com/github/alexmodguy/alexscaves/mixin/[A-Za-z/]*ChunkCache[A-Za-z]*\.class' | sort -u); do
               echo "== $c"; javap -c -p -cp "$AC" "${c%.class}" | awk '/ac_getChunk/ {on=1} on {print} on && /^$/ {on=0}' | head -n 80
             done
+            # (r95) the biome source's side of that hook: what setLastSampledSeed / setLastSampledDimension do (setSeed is synchronized)
+            for c in $(unzip -l "$AC" | grep -o -E 'com/github/alexmodguy/alexscaves/mixin/[A-Za-z/]*(BiomeSource|NoiseBased|Climate)[A-Za-z]*\.class' | sort -u); do
+              echo "== $c"; javap -c -p -cp "$AC" "${c%.class}" | head -n 200
+            done
           } > out/ac_magnet_bytecode.txt 2>&1 || true
       - name: Dedicated server - Grand Citadel with its court and garrison, the hundred-man battle, tanks and aircraft
         env:
