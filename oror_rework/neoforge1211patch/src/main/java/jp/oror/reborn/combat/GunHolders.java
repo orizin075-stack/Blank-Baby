@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * a JEG gun, with an enemy to fight, is given JEG's own tactical gun goal (MobEquipmentUse.nativeGoal: it keeps its
  * distance, takes cover and fires real rounds), and Epic Fight's and its add-ons' melee, chase and guard goals are taken
  * from it while it holds the gun: no more swinging or parrying with a gun. Epic Fight gives them back when it changes to
- * a weapon of its kind. TACZ guns have their own goals (Pillagers Gun, TACZ Bandits) and are left as they are.
+ * a weapon of its kind. (r95) Any other gun (Superb Warfare's) is fired by OROR's own combat: see orors.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GunHolders {
@@ -41,12 +41,25 @@ public final class GunHolders {
             return;
         }
         LivingEntity t = m.getTarget();
-        if (t == null || !t.isAlive() || !Guns.held(m.getMainHandItem())
-            || !BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getNamespace().equals("jeg")) {
+        if (t == null || !t.isAlive() || !Guns.held(m.getMainHandItem())) {
             return;
         }
-        MobEquipmentUse.nativeGoal(m);
+        if (BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getNamespace().equals("jeg")) {
+            MobEquipmentUse.nativeGoal(m);
+        }
         meleeAway(m);
+    }
+
+    /**
+     * (r95, TACZ and JEG out for Superb Warfare) A monster holding any other gun (Superb Warfare's: HostileGuns) has no gun
+     * goal of its own mod, so OROR's adaptive combat fights for it and fires it (MobEquipmentUse), not Epic Fight, whose
+     * melee walked it up to strike with the gun (the CI's lanes: blows only, no shot). EfWatchMixin asks this.
+     */
+    public static boolean orors(Mob m) {
+        if (m instanceof AbstractVillager || m instanceof RoyalMob || m instanceof SupremeEntity || !Guns.held(m.getMainHandItem())) {
+            return false;
+        }
+        return !BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getNamespace().equals("jeg");
     }
 
     /** Epic Fight's and its add-ons' melee, chase and guard goals, taken from a mob that fights with a gun. */

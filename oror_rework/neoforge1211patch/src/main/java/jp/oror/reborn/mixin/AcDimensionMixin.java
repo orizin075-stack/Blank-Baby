@@ -63,6 +63,7 @@ public abstract class AcDimensionMixin {
 
     @Inject(method = "reset", at = @At("HEAD"), remap = false)
     private static void oror$reset(CallbackInfo ci) {
+        jp.oror.reborn.perf.AcSeedGen.gen++;
         oror$main = null;
         oror$mainKey = null;
         oror$last = null;
