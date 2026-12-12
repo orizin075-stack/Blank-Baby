@@ -30,7 +30,8 @@ def mods_of(frames):
         out.add('.'.join(parts[:3] if deep and len(parts) > 3 else parts[:2]))
     return out
 
-THREADS = {'Server thread': 'server', 'Render thread': 'render'}
+# (r95) the client's render thread is the JVM's main thread, renamed once the game starts: JFR may keep the first name
+THREADS = {'Server thread': 'server', 'Render thread': 'render', 'main': 'render'}
 FRAME = re.compile(r'^\s+([\w$.<>/]+)\(')
 
 
@@ -42,16 +43,24 @@ def main(path):
     by_mod = {k: collections.Counter() for k in THREADS.values()}
     # (r95) the frames under each top-of-stack method (four deep): who calls what costs the most
     callers = {k: collections.defaultdict(collections.Counter) for k in THREADS.values()}
-    thread, frames, in_stack = None, [], False
+    thread, frames, in_stack, native = None, [], False, False
+    names = collections.Counter()
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
-            if line.startswith('jdk.ExecutionSample'):
+            if line.startswith('jdk.ExecutionSample') or line.startswith('jdk.NativeMethodSample'):
+                # (r95) native samples too: the render thread spends its time in the GL driver, out of Java, where the
+                # execution samples never see it (0 render samples before); its Java frames still say who called
                 thread, frames, in_stack = None, [], False
+                native = line.startswith('jdk.NativeMethodSample')
                 continue
             s = line.strip()
             if s.startswith('sampledThread = '):
                 m = re.match(r'sampledThread = "(.*?)"', s)
+                names[(m.group(1) if m else '?', native)] += 1
                 thread = THREADS.get(m.group(1)) if m else None
+                # the server thread's native samples are mostly its sleep between ticks: only its Java time counts
+                if native and thread == 'server':
+                    thread = None
             elif s.startswith('stackTrace = ['):
                 in_stack = True
             elif in_stack and s == ']':
@@ -73,7 +82,7 @@ def main(path):
                     if first:
                         oror[thread][first] += 1
                 thread = None
-    for t in THREADS.values():
+    for t in ('server', 'render'):
         n = max(1, total[t])
         print('== %s thread: %d samples' % (t, total[t]))
         print('-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)')
@@ -94,6 +103,9 @@ def main(path):
         for k, v in oror[t].most_common(40):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
         print()
+    print('== samples by thread name (native or not), top 15')
+    for (k, nat), v in names.most_common(15):
+        print('%8d  %s%s' % (v, k, ' [native]' if nat else ''))
 
 
 if __name__ == '__main__':

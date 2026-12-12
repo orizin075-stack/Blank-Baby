@@ -157,7 +157,7 @@ jobs:
           done
           cp $G/look/* $OUT/ 2>/dev/null || true
           if [ -f $RUNNER_TEMP/look.jfr ]; then
-            "$JAVA_HOME/bin/jfr" print --events jdk.ExecutionSample --stack-depth 48 $RUNNER_TEMP/look.jfr > $RUNNER_TEMP/samples.txt 2>/dev/null || true
+            "$JAVA_HOME/bin/jfr" print --events jdk.ExecutionSample,jdk.NativeMethodSample --stack-depth 48 $RUNNER_TEMP/look.jfr > $RUNNER_TEMP/samples.txt 2>/dev/null || true
             python3 -I $P/tools/jfr_top.py $RUNNER_TEMP/samples.txt > $OUT/jfr_top.txt 2>&1 || true
             ls -la $RUNNER_TEMP/look.jfr
           fi
