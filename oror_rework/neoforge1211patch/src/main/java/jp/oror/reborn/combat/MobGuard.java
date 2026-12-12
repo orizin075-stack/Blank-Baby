@@ -293,16 +293,14 @@ public final class MobGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void hurt(LivingIncomingDamageEvent e) {
-        if (!jp.oror.reborn.Trim.GUARD) {
-            return;
-        }
         LivingEntity self = e.getEntity();
         if (self.level().isClientSide || !(self instanceof Mob m) || self instanceof SupremeEntity) {
             // (059f) OROR's characters meet blows at the start of their own hurt (SupremeEntityGuardMixin): in their lore
             // their blows never reach this event (their soul's health takes them), so a god never parried (CI 27: 0/0)
             return;
         }
-        int met = meet(m, e.getSource(), e.getAmount());
+        // (r95) with the guard out of play every blow meets no guard, and the mob may still slip it (the dodge stays)
+        int met = jp.oror.reborn.Trim.GUARD ? meet(m, e.getSource(), e.getAmount()) : NONE;
         if (met == UNDONE) {
             e.setCanceled(true);
         } else if (met == HALVED) {
@@ -340,13 +338,10 @@ public final class MobGuard {
 
     /** (059f) A god's blow, at the start of its hurt: true when the guard undid it (the hurt then does nothing). */
     public static boolean meetGod(SupremeEntity god, DamageSource src, float amount) {
-        if (!jp.oror.reborn.Trim.GUARD) {
-            return false;
-        }
         if (god.level().isClientSide) {
             return false;
         }
-        int met = meet(god, src, amount);
+        int met = jp.oror.reborn.Trim.GUARD ? meet(god, src, amount) : NONE;
         // (059h) its guard down, a god may slip the blow (MobDodge)
         return met == UNDONE || met == NONE && MobDodge.dodge(god, src, amount);
     }
