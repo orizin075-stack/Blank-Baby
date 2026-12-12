@@ -550,3 +550,271 @@ public class com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHold
       52: return
 }
 == com/github/alexmodguy/alexscaves/mixin/client/ClientChunkCacheStorageMixin.class
+== com/github/alexmodguy/alexscaves/mixin/BiomeSourceMixin.class
+Compiled from "BiomeSourceMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.BiomeSourceMixin implements com.github.alexmodguy.alexscaves.server.level.biome.BiomeSourceAccessor {
+  public java.util.function.Supplier<java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> possibleBiomes;
+
+  private boolean ac_expanded;
+
+  private java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> ac_map;
+
+  public com.github.alexmodguy.alexscaves.mixin.BiomeSourceMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #7                  // Field ac_expanded:Z
+       9: aload_0
+      10: new           #13                 // class java/util/HashMap
+      13: dup
+      14: invokespecial #15                 // Method java/util/HashMap."<init>":()V
+      17: putfield      #16                 // Field ac_map:Ljava/util/Map;
+      20: return
+
+  public void setResourceKeyMap(java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #16                 // Field ac_map:Ljava/util/Map;
+       5: return
+
+  public java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> getResourceKeyMap();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field ac_map:Ljava/util/Map;
+       4: areturn
+
+  public synchronized void expandBiomesWith(java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field ac_expanded:Z
+       4: ifne          57
+       7: invokestatic  #20                 // Method com/google/common/collect/ImmutableSet.builder:()Lcom/google/common/collect/ImmutableSet$Builder;
+      10: astore_2
+      11: aload_2
+      12: aload_0
+      13: getfield      #26                 // Field possibleBiomes:Ljava/util/function/Supplier;
+      16: invokeinterface #30,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      21: checkcast     #36                 // class java/lang/Iterable
+      24: invokevirtual #38                 // Method com/google/common/collect/ImmutableSet$Builder.addAll:(Ljava/lang/Iterable;)Lcom/google/common/collect/ImmutableSet$Builder;
+      27: pop
+      28: aload_2
+      29: aload_1
+      30: invokevirtual #38                 // Method com/google/common/collect/ImmutableSet$Builder.addAll:(Ljava/lang/Iterable;)Lcom/google/common/collect/ImmutableSet$Builder;
+      33: pop
+      34: aload_0
+      35: aload_2
+      36: dup
+      37: invokestatic  #44                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      40: pop
+      41: invokedynamic #50,  0             // InvokeDynamic #0:get:(Lcom/google/common/collect/ImmutableSet$Builder;)Lcom/google/common/base/Supplier;
+      46: invokestatic  #53                 // Method com/google/common/base/Suppliers.memoize:(Lcom/google/common/base/Supplier;)Lcom/google/common/base/Supplier;
+      49: putfield      #26                 // Field possibleBiomes:Ljava/util/function/Supplier;
+      52: aload_0
+      53: iconst_1
+      54: putfield      #7                  // Field ac_expanded:Z
+      57: return
+}
+== com/github/alexmodguy/alexscaves/mixin/MultiNoiseBiomeSourceMixin.class
+Compiled from "MultiNoiseBiomeSourceMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.MultiNoiseBiomeSourceMixin implements com.github.alexmodguy.alexscaves.server.level.biome.MultiNoiseBiomeSourceAccessor {
+  private long lastSampledWorldSeed;
+
+  private net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> lastSampledDimension;
+
+  private boolean ac_biomesExpanded;
+
+  public com.github.alexmodguy.alexscaves.mixin.MultiNoiseBiomeSourceMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #7                  // Field ac_biomesExpanded:Z
+       9: return
+
+  private void ac_getNoiseBiomeCoords(int, int, int, net.minecraft.world.level.biome.Climate$Sampler, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>);
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field lastSampledWorldSeed:J
+       4: lconst_0
+       5: lcmp
+       6: ifeq          16
+       9: aload_0
+      10: getfield      #13                 // Field lastSampledWorldSeed:J
+      13: goto          29
+      16: invokestatic  #17                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.isInitialized:()Z
+      19: ifeq          28
+      22: invokestatic  #23                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.getSeed:()J
+      25: goto          29
+      28: lconst_0
+      29: lstore        6
+      31: aload_0
+      32: getfield      #27                 // Field lastSampledDimension:Lnet/minecraft/resources/ResourceKey;
+      35: ifnull        45
+      38: aload_0
+      39: getfield      #27                 // Field lastSampledDimension:Lnet/minecraft/resources/ResourceKey;
+      42: goto          58
+      45: invokestatic  #17                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.isInitialized:()Z
+      48: ifeq          57
+      51: invokestatic  #31                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.getDimension:()Lnet/minecraft/resources/ResourceKey;
+      54: goto          58
+      57: aconst_null
+      58: astore        8
+      60: aload         8
+      62: ifnull        70
+      65: aload         8
+      67: invokestatic  #35                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.setDimension:(Lnet/minecraft/resources/ResourceKey;)V
+      70: aload         8
+      72: ifnull        86
+      75: aload         8
+      77: getstatic     #39                 // Field net/minecraft/world/level/Level.OVERWORLD:Lnet/minecraft/resources/ResourceKey;
+      80: invokevirtual #44                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      83: ifne          87
+      86: return
+      87: aconst_null
+      88: astore        9
+      90: invokestatic  #48                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeMapHolder.isInitialized:()Z
+      93: ifeq          101
+      96: invokestatic  #51                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeMapHolder.getBiomeMap:()Ljava/util/Map;
+      99: astore        9
+     101: aload         9
+     103: ifnull        116
+     106: aload         9
+     108: invokeinterface #55,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+     113: ifeq          127
+     116: aload_0
+     117: checkcast     #60                 // class com/github/alexmodguy/alexscaves/server/level/biome/BiomeSourceAccessor
+     120: invokeinterface #62,  1           // InterfaceMethod com/github/alexmodguy/alexscaves/server/level/biome/BiomeSourceAccessor.getResourceKeyMap:()Ljava/util/Map;
+     125: astore        9
+     127: lload         6
+     129: lconst_0
+     130: lcmp
+     131: ifeq          149
+     134: aload         9
+     136: ifnull        149
+     139: aload         9
+     141: invokeinterface #55,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+     146: ifeq          150
+     149: return
+     150: aload_0
+     151: getfield      #7                  // Field ac_biomesExpanded:Z
+     154: ifne          168
+     157: aload_0
+     158: aload         9
+     160: invokevirtual #65                 // Method ac_ensureBiomesExpanded:(Ljava/util/Map;)V
+     163: aload_0
+     164: iconst_1
+     165: putfield      #7                  // Field ac_biomesExpanded:Z
+     168: lload         6
+     170: iload_1
+     171: iload_3
+     172: invokestatic  #69                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.getRareBiomeInfoForQuad:(JII)Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;
+     175: astore        10
+     177: aload         10
+     179: ifnull        366
+     182: aload         4
+     184: iload_1
+     185: iload_2
+     186: iload_3
+     187: invokevirtual #75                 // Method net/minecraft/world/level/biome/Climate$Sampler.sample:(III)Lnet/minecraft/world/level/biome/Climate$TargetPoint;
+     190: invokevirtual #81                 // Method net/minecraft/world/level/biome/Climate$TargetPoint.depth:()J
+     193: invokestatic  #86                 // Method net/minecraft/world/level/biome/Climate.unquantizeCoord:(J)F
+     196: fstore        11
+     198: aload         10
+     200: invokestatic  #92                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.getRareBiomeOffsetId:(Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;)I
+     203: istore        12
+     205: invokestatic  #96                 // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationConfig.getBiomesSnapshot:()Ljava/util/Map;
+     208: invokeinterface #101,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     213: invokeinterface #105,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     218: astore        13
+     220: aload         13
+     222: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     227: ifeq          366
+     230: aload         13
+     232: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     237: checkcast     #120                // class java/util/Map$Entry
+     240: astore        14
+     242: iload         12
+     244: aload         14
+     246: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     251: checkcast     #125                // class com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition
+     254: invokevirtual #127                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition.getRarityOffset:()I
+     257: if_icmpne     363
+     260: aload         14
+     262: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     267: checkcast     #125                // class com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition
+     270: iload_1
+     271: iload_2
+     272: iload_3
+     273: fload         11
+     275: aload         4
+     277: aload         8
+     279: aload         10
+     281: invokevirtual #131                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition.test:(IIIFLnet/minecraft/world/level/biome/Climate$Sampler;Lnet/minecraft/resources/ResourceKey;Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;)Z
+     284: ifeq          363
+     287: aload         14
+     289: invokeinterface #135,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     294: getstatic     #138                // Field com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRegistry.ABYSSAL_CHASM:Lnet/minecraft/resources/ResourceKey;
+     297: if_acmpne     331
+     300: aload         4
+     302: iload_1
+     303: iload_2
+     304: iload_3
+     305: invokevirtual #75                 // Method net/minecraft/world/level/biome/Climate$Sampler.sample:(III)Lnet/minecraft/world/level/biome/Climate$TargetPoint;
+     308: astore        15
+     310: aload         15
+     312: invokevirtual #143                // Method net/minecraft/world/level/biome/Climate$TargetPoint.continentalness:()J
+     315: invokestatic  #86                 // Method net/minecraft/world/level/biome/Climate.unquantizeCoord:(J)F
+     318: fstore        16
+     320: fload         16
+     322: ldc           #146                // float -0.5f
+     324: fcmpl
+     325: ifle          331
+     328: goto          220
+     331: aload         9
+     333: aload         14
+     335: invokeinterface #135,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     340: invokeinterface #147,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     345: checkcast     #151                // class net/minecraft/core/Holder
+     348: astore        15
+     350: aload         15
+     352: ifnull        363
+     355: aload         5
+     357: aload         15
+     359: invokevirtual #153                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     362: return
+     363: goto          220
+     366: return
+
+  private void ac_ensureBiomesExpanded(java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>);
+    Code:
+       0: aload_0
+       1: astore_3
+       2: aload_3
+       3: instanceof    #60                 // class com/github/alexmodguy/alexscaves/server/level/biome/BiomeSourceAccessor
+       6: ifeq          17
+       9: aload_3
+      10: checkcast     #60                 // class com/github/alexmodguy/alexscaves/server/level/biome/BiomeSourceAccessor
+      13: astore_2
+      14: goto          18
+      17: return
+      18: aload_1
+      19: ifnull        31
+      22: aload_1
+      23: invokeinterface #55,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+      28: ifeq          32
+      31: return
+      32: invokestatic  #159                // Method com/google/common/collect/ImmutableSet.builder:()Lcom/google/common/collect/ImmutableSet$Builder;
+      35: astore_3
+      36: getstatic     #165                // Field com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRegistry.ALEXS_CAVES_BIOMES:Ljava/util/List;
+      39: invokeinterface #169,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      44: astore        4
+      46: aload         4
+      48: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      53: ifeq          96
+      56: aload         4
+      58: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      63: checkcast     #172                // class net/minecraft/resources/ResourceKey
