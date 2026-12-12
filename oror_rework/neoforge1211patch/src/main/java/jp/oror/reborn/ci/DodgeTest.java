@@ -401,8 +401,9 @@ public final class DodgeTest {
         }
         boolean seasoned = vetP >= 0 && freshP >= 0 && vetP - freshP >= 0.3F && vetMax > freshMax;
         boolean windOk = r.forcedWinded && r.windedDodges == 0 && r.recoveredAt > 0;
-        boolean pass = error.isEmpty() && meleeLanes >= 6 && dodgingMelee >= 4 && twice >= 2 && avgCarry >= 0.8 && seen >= 1 && minStamina < 0.7F
-            && winded >= 1 && seasoned && windOk;
+        // (r95) the stamina's own checks only while stamina is in play (Trim)
+        boolean pass = error.isEmpty() && meleeLanes >= 6 && dodgingMelee >= 4 && twice >= 2 && avgCarry >= 0.8 && seen >= 1
+            && (!jp.oror.reborn.Trim.STAMINA || minStamina < 0.7F && winded >= 1 && windOk) && seasoned;
         out.append(String.format(Locale.ROOT, "],\"dodgingMelee\":%d,\"twice\":%d,\"avgCarry\":%.2f,\"arrowsPassed\":%d,\"minStamina\":%.2f,\"winded\":%d,"
             + "\"veteran\":{\"prowess\":%.2f,\"stamina\":%.0f},\"fresh\":{\"prowess\":%.2f,\"stamina\":%.0f},\"seasoned\":%b,"
             + "\"emptied\":{\"winded\":%b,\"dodgesWinded\":%d,\"windBackAt\":%d},"
