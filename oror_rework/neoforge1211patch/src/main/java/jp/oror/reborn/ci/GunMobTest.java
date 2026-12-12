@@ -72,7 +72,7 @@ public final class GunMobTest {
         IronGolem golem;
         boolean walled;
         double minDist = 99, moved, lx, lz;
-        int hits, still, pathTicks;
+        int hits, shots, still, pathTicks;
         String held = "", heldEnd = "";
         List<String> goals = new ArrayList<>();
         List<String> allGoals = new ArrayList<>();
@@ -333,6 +333,9 @@ public final class GunMobTest {
         for (Lane l : r.lanes) {
             if (l.golem == g && (e.getSource().getEntity() == l.mob || e.getSource().getDirectEntity() == l.mob)) {
                 l.hits++;
+                if (e.getSource().getDirectEntity() != l.mob) {
+                    l.shots++;
+                }
             }
         }
     }
@@ -400,8 +403,8 @@ public final class GunMobTest {
             boolean fine = l.hits >= 1;
             ok += fine ? 1 : 0;
             b.append(b.length() > 1 ? "," : "").append('"').append(l.name).append("\":").append(String.format(Locale.ROOT,
-                "{\"held\":\"%s\",\"heldEnd\":\"%s\",\"hits\":%d,\"minDist\":%.1f,\"moved\":%.1f,\"stillTicks\":%d,\"pathTicks\":%d,\"alive\":%b,\"ok\":%b,\"goals\":%s,\"allGoals\":%s}",
-                l.held, l.heldEnd, l.hits, l.minDist, l.moved, l.still, l.pathTicks, l.mob.isAlive(), fine,
+                "{\"held\":\"%s\",\"heldEnd\":\"%s\",\"hits\":%d,\"shotHits\":%d,\"gunShots\":%d,\"minDist\":%.1f,\"moved\":%.1f,\"stillTicks\":%d,\"pathTicks\":%d,\"alive\":%b,\"ok\":%b,\"goals\":%s,\"allGoals\":%s}",
+                l.held, l.heldEnd, l.hits, l.shots, l.mob.getPersistentData().getInt("GunShots"), l.minDist, l.moved, l.still, l.pathTicks, l.mob.isAlive(), fine,
                 l.goals.stream().map(s -> "\"" + s + "\"").toList(), l.allGoals.stream().map(s -> "\"" + s + "\"").toList()));
         }
         b.append(",\"lanes\":").append(r.lanes.size()).append(",\"ok\":").append(ok).append('}');
