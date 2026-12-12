@@ -102,6 +102,8 @@ jobs:
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then python3 -I $P/tools/setup_nightfall.py $P/pack/r$OROR_PACK/oror-install $G/mods | tee $OUT/setup_nightfall.txt; fi
             ls $G/mods | wc -l | tee $OUT/mods_count.txt
             ls $G/mods > $OUT/mods.txt
+            # (r95) each mod of the import: its CurseForge summary and its own description, for the user's list
+            python3 -I $P/tools/mod_info.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" $OUT/mod_info.json | tee $OUT/mod_info_log.txt || true
             exit 0
           fi
           python3 -I $P/tools/fetch_pack.py $P/pack/manifest-053.json "$RUNNER_TEMP/pack053" > $OUT/pack_fetch.txt 2>&1 || true
