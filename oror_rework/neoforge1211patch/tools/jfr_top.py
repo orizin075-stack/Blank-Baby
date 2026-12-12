@@ -45,6 +45,12 @@ def main(path):
     callers = {k: collections.defaultdict(collections.Counter) for k in THREADS.values()}
     thread, frames, in_stack, native = None, [], False, False
     names = collections.Counter()
+    # (r95) the render thread while a world is drawn (not the loading, the title screen or a resource reload), and each
+    # mod's own frames there (its first frame in each sample)
+    world_n = 0
+    world_mod = collections.Counter()
+    world_frames = collections.defaultdict(collections.Counter)
+    world_self = collections.Counter()
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
             if line.startswith('jdk.ExecutionSample') or line.startswith('jdk.NativeMethodSample'):
@@ -78,6 +84,15 @@ def main(path):
                         incl[thread][fr] += 1
                     for mod in mods_of(frames):
                         by_mod[thread][mod] += 1
+                    if thread == 'render' and any('LevelRenderer' in fr or 'ClientLevel' in fr or 'gui.Gui.render' in fr for fr in frames) \
+                            and not any('LoadingOverlay' in fr or 'TitleScreen' in fr or 'ReloadInstance' in fr for fr in frames):
+                        world_n += 1
+                        world_self[frames[0]] += 1
+                        for mod in mods_of(frames):
+                            world_mod[mod] += 1
+                            fr0 = next((fr for fr in frames if mod in fr or ('mixin:' in mod and '$' + mod[6:] + '$' in fr)), None)
+                            if fr0:
+                                world_frames[mod][fr0] += 1
                     first = next((fr for fr in frames if fr.startswith('jp.oror')), None)
                     if first:
                         oror[thread][first] += 1
@@ -103,6 +118,16 @@ def main(path):
         for k, v in oror[t].most_common(40):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
         print()
+    n = max(1, world_n)
+    print('== render thread in a world: %d samples' % world_n)
+    for k, v in world_mod.most_common(30):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
+        for fr, c in world_frames[k].most_common(3):
+            print('            %6.2f%%  %s' % (100.0 * c / n, fr))
+    print('-- self')
+    for k, v in world_self.most_common(25):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
+    print()
     print('== samples by thread name (native or not), top 15')
     for (k, nat), v in names.most_common(15):
         print('%8d  %s%s' % (v, k, ' [native]' if nat else ''))

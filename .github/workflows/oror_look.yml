@@ -104,6 +104,14 @@ jobs:
             ls $G/mods > $OUT/mods.txt
             # (r95) each mod of the import: its CurseForge summary and its own description, for the user's list
             python3 -I $P/tools/mod_info.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" $OUT/mod_info.json | tee $OUT/mod_info_log.txt || true
+            # (r95, the user: FPS) AAA Particles copies the depth buffer every frame (the render profile): its classes, its
+            # hook on the level renderer and what it checks before copying
+            { AJ=$(ls $G/mods/aaa_particles-*.jar | head -n 1)
+              echo "== $AJ"; unzip -l "$AJ" | grep -o -E '[A-Za-z0-9_/$]+\.class' | grep -v -E '/effekseer/swig/|Effekseer.*Native' | head -n 150
+              for c in $(unzip -l "$AJ" | grep -o -E 'mod/chloeprime/aaaparticles/[A-Za-z0-9_/$]*(RenderUtil|EffekRenderer|LevelRenderer[A-Za-z]*Mixin|EffectRegistry|ParticleManager|EffekAssetLoader|ParticleEmitter)[A-Za-z0-9_$]*\.class' | sort -u | head -n 14); do
+                echo "== $c"; javap -c -p -cp "$AJ" "${c%.class}" 2>/dev/null | grep -v -E '^\s+[0-9]+: (aload|iload|fload|astore|istore|dup|pop|iconst|fconst|aconst_null)' | head -n 160
+              done
+            } > $OUT/aaa_bytecode.txt 2>&1 || true
             exit 0
           fi
           python3 -I $P/tools/fetch_pack.py $P/pack/manifest-053.json "$RUNNER_TEMP/pack053" > $OUT/pack_fetch.txt 2>&1 || true
