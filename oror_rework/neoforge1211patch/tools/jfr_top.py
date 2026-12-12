@@ -5,6 +5,31 @@ OROR is behind the time, whatever it called).
 """
 import collections, re, sys
 
+# (r95, the user: "どれが重くしてるかも調べて") each sample's mods: a frame of a mod's own package (its first three parts,
+# or two for a short one), or a mixin's method merged into another class (handler$...$<modid>$..., wrapOperation$... and
+# the like carry the mod's id); the game, Java and the loader are left out
+VANILLA = ('java.', 'jdk.', 'sun.', 'net.minecraft.', 'com.mojang.', 'net.neoforged.', 'cpw.', 'it.unimi.', 'org.spongepowered.',
+           'com.google.', 'io.netty.', 'org.lwjgl.', 'com.sun.', 'org.slf4j.', 'org.apache.', 'oshi.', 'javax.', 'kotlin.',
+           'org.objectweb.', 'com.llamalad7.', 'org.joml.', 'net.fabricmc.', 'com.electronwill.', 'MC-BOOTSTRAP', 'TRANSFORMER',
+           'org.jetbrains.', 'scala.', 'com.ibm.', 'org.openjdk.', 'reactor.', 'de.javagl.')
+MIXIN = re.compile(r'\.(?:handler|redirect|localvar|wrapOperation|wrapMethod|wrapWithCondition|modify\w*|inject\w*|constant)\$\w+?\$(\w+?)\$')
+
+
+def mods_of(frames):
+    out = set()
+    for fr in frames:
+        m = MIXIN.search(fr)
+        if m:
+            out.add('mixin:' + m.group(1))
+            continue
+        cls = fr.rsplit('.', 1)[0]
+        if cls.startswith(VANILLA) or '.' not in cls:
+            continue
+        parts = cls.split('.')
+        deep = parts[0] in ('com', 'net', 'org', 'io', 'dev', 'me', 'de', 'fr', 'team', 'top', 'xyz', 'tech', 'cn', 'jp', 'uk', 'ru', 'pl')
+        out.add('.'.join(parts[:3] if deep and len(parts) > 3 else parts[:2]))
+    return out
+
 THREADS = {'Server thread': 'server', 'Render thread': 'render'}
 FRAME = re.compile(r'^\s+([\w$.<>/]+)\(')
 
@@ -14,6 +39,7 @@ def main(path):
     incl = {k: collections.Counter() for k in THREADS.values()}
     oror = {k: collections.Counter() for k in THREADS.values()}
     total = collections.Counter()
+    by_mod = {k: collections.Counter() for k in THREADS.values()}
     thread, frames, in_stack = None, [], False
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
@@ -38,6 +64,8 @@ def main(path):
                     self_c[thread][frames[0]] += 1
                     for fr in set(frames):
                         incl[thread][fr] += 1
+                    for mod in mods_of(frames):
+                        by_mod[thread][mod] += 1
                     first = next((fr for fr in frames if fr.startswith('jp.oror')), None)
                     if first:
                         oror[thread][first] += 1
@@ -45,6 +73,9 @@ def main(path):
     for t in THREADS.values():
         n = max(1, total[t])
         print('== %s thread: %d samples' % (t, total[t]))
+        print('-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)')
+        for k, v in by_mod[t].most_common(70):
+            print('%6.2f%%  %s' % (100.0 * v / n, k))
         print('-- self (top of stack)')
         for k, v in self_c[t].most_common(35):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
