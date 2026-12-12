@@ -103,7 +103,8 @@ public final class StaminaBars {
             Vec3 at = ent.getPosition(partial).add(0, ent.getBbHeight() + 0.45 + (ent.shouldShowName() ? 0.35 : 0), 0).subtract(cp);
             float hw = 0.45F;
             // the frame, then the health (red, its trail pale) and under it the stamina
-            quad(vc, m, at, left, up, -hw - 0.03F, hw + 0.03F, -0.075F, 0.105F, 0xB0101010);
+            // (r95) with stamina out of play the frame holds the health alone
+            quad(vc, m, at, left, up, -hw - 0.03F, hw + 0.03F, jp.oror.reborn.Trim.STAMINA ? -0.075F : 0.0F, 0.105F, 0xB0101010);
             Vec3 front = at.subtract(look.x() * 0.01, look.y() * 0.01, look.z() * 0.01);
             Vec3 front2 = at.subtract(look.x() * 0.02, look.y() * 0.02, look.z() * 0.02);
             float hf = Mth.clamp(hp / max, 0F, 1F), tf = Mth.clamp(tr[1] / max, 0F, 1F);
@@ -118,7 +119,7 @@ public final class StaminaBars {
             float frac = s == null ? 1F : Mth.clamp(s.percent() / 100F, 0F, 1F);
             boolean winded = s != null && s.winded();
             int argb = winded ? ((now / 4) % 2 == 0 ? 0xFFE84040 : 0xFF8A2020) : frac < 0.34F ? 0xFFE8962E : 0xFFF2D24A;
-            if (frac > 0.005F) {
+            if (jp.oror.reborn.Trim.STAMINA && frac > 0.005F) {
                 quad(vc, m, front2, left, up, -hw, -hw + 2 * hw * frac, -0.05F, -0.005F, argb);
             }
             drew = true;

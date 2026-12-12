@@ -186,6 +186,9 @@ public final class MobGuard {
 
     /** (r83) Its guard up now (BehaveTest). */
     public static boolean raised(LivingEntity e) {
+        if (!jp.oror.reborn.Trim.GUARD) {
+            return false;
+        }
         Guard g = GUARDS.get(e);
         return g != null && g.remaining > 0;
     }
@@ -209,6 +212,9 @@ public final class MobGuard {
 
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
+        if (!jp.oror.reborn.Trim.GUARD) {
+            return;
+        }
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide) {
             return;
         }
@@ -287,6 +293,9 @@ public final class MobGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void hurt(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.GUARD) {
+            return;
+        }
         LivingEntity self = e.getEntity();
         if (self.level().isClientSide || !(self instanceof Mob m) || self instanceof SupremeEntity) {
             // (059f) OROR's characters meet blows at the start of their own hurt (SupremeEntityGuardMixin): in their lore
@@ -331,6 +340,9 @@ public final class MobGuard {
 
     /** (059f) A god's blow, at the start of its hurt: true when the guard undid it (the hurt then does nothing). */
     public static boolean meetGod(SupremeEntity god, DamageSource src, float amount) {
+        if (!jp.oror.reborn.Trim.GUARD) {
+            return false;
+        }
         if (god.level().isClientSide) {
             return false;
         }
@@ -524,6 +536,9 @@ public final class MobGuard {
      */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void royal(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.GUARD) {
+            return;
+        }
         if (!(e.getEntity() instanceof RoyalMob r) || r.level().isClientSide) {
             return;
         }

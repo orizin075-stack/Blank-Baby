@@ -25,6 +25,9 @@ public final class ExhaustionHud {
 
     @SubscribeEvent
     public static void layers(RegisterGuiLayersEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         e.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "exhaustion"), ExhaustionHud::draw);
     }
 

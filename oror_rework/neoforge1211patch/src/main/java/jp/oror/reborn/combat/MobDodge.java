@@ -165,9 +165,30 @@ public final class MobDodge {
     /** Shots already judged by a mob (each is weighed once). */
     private static final Map<Projectile, java.util.Set<Integer>> WEIGHED = new WeakHashMap<>();
 
+    /**
+     * (r95, the user: "回避関係は処理を軽く") The shots in flight, kept as they are fired: a fighting mob looked through every
+     * entity seven blocks about it every other tick for a shot; now it looks only when some shot is flying, and through
+     * those alone. A shot leaves the list when it is gone or lies still (an arrow in the ground).
+     */
+    private static final java.util.Set<Projectile> FLYING = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+
+    @SubscribeEvent
+    public static void fired(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() && e.getEntity() instanceof Projectile p) {
+            FLYING.add(p);
+        }
+    }
+
+    @SubscribeEvent
+    public static void prune(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
+        if (!FLYING.isEmpty()) {
+            FLYING.removeIf(p -> !p.isAlive() || p.tickCount > 2 && p.getDeltaMovement().lengthSqr() < 1.0E-4);
+        }
+    }
+
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel sl) || (m.tickCount + m.getId()) % 2 != 0) {
+        if (FLYING.isEmpty() || !(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel sl) || (m.tickCount + m.getId()) % 2 != 0) {
             return;
         }
         if (m.getTarget() == null && m.getLastHurtByMob() == null || !able(m)) {
@@ -178,7 +199,11 @@ public final class MobDodge {
             return;
         }
         AABB body = m.getBoundingBox().inflate(0.3);
-        for (Projectile p : sl.getEntitiesOfClass(Projectile.class, m.getBoundingBox().inflate(7.0), x -> x.isAlive() && x.getOwner() != m)) {
+        AABB near = m.getBoundingBox().inflate(7.0);
+        for (Projectile p : FLYING.toArray(new Projectile[0])) {
+            if (!p.isAlive() || p.level() != sl || p.getOwner() == m || !near.contains(p.position())) {
+                continue;
+            }
             Vec3 v = p.getDeltaMovement();
             // only a shot it can see coming and step from in time: an arrow's speed or slower (a bullet is met when it
             // lands, dodge()), on course to strike it between a tick and a half and six ticks of its flight from now

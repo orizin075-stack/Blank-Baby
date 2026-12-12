@@ -153,6 +153,9 @@ public final class Exhaustion {
 
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         Player p = e.getEntity();
         if (p.level().isClientSide || !p.isAlive() || p.isCreative() || p.isSpectator()) {
             return;
@@ -189,6 +192,9 @@ public final class Exhaustion {
 
     @SubscribeEvent
     public static void jumped(LivingEvent.LivingJumpEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (e.getEntity() instanceof Player p && !p.level().isClientSide && !p.isCreative() && !p.isSpectator()) {
             float[] s = of(p);
             spend(p, s[1] * 0.04F);
@@ -198,6 +204,9 @@ public final class Exhaustion {
     /** A swing at something: an eighth of a player's stamina, more for a heavy, slow weapon. */
     @SubscribeEvent
     public static void swung(AttackEntityEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         Player p = e.getEntity();
         if (p.level().isClientSide || p.isCreative() || p.isSpectator()) {
             return;
@@ -213,6 +222,9 @@ public final class Exhaustion {
     /** Every mob running (fleeing, charging, in panic) wears its stamina down; a mob walking does not. */
     @SubscribeEvent
     public static void mobTick(EntityTickEvent.Post e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide || (m.tickCount + m.getId()) % 5 != 0 || m.isNoAi() || !m.isAlive()
             || m.isPassenger()) {
             return;
@@ -231,6 +243,9 @@ public final class Exhaustion {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void blows(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         LivingEntity victim = e.getEntity();
         if (victim.level().isClientSide) {
             return;

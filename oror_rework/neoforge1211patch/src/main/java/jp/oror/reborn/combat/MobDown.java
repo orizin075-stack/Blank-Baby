@@ -96,6 +96,9 @@ public final class MobDown {
 
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (DOWN.isEmpty()) {
             return;
         }
@@ -134,6 +137,9 @@ public final class MobDown {
     /** A downed mob strikes no one. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void noBlows(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (e.getSource().getEntity() instanceof Mob m && e.getSource().getDirectEntity() == m && DOWN.containsKey(m)) {
             e.setCanceled(true);
         }
@@ -142,6 +148,9 @@ public final class MobDown {
     /** Struck down: the critical blow (or Combat Evolution's execution), then up with all its stamina. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void struck(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide || !(e.getSource().getEntity() instanceof LivingEntity attacker) || attacker == m) {
             return;
         }

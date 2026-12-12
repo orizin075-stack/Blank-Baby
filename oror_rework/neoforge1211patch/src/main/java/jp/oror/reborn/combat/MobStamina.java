@@ -91,6 +91,9 @@ public final class MobStamina {
 
     /** Its stamina as a share of its depth (1: full). */
     public static float fraction(Mob m) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return 1F;
+        }
         Pool p = POOLS.get(m);
         return p == null || p.value < 0 || p.max <= 0 ? 1F : p.value / p.max;
     }
@@ -103,12 +106,18 @@ public final class MobStamina {
 
     /** Whether it has the stamina for a cost (and is not winded). */
     public static boolean has(Mob m, float cost) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return true;
+        }
         Pool p = pool(m);
         return !p.winded && p.value >= cost;
     }
 
     /** Takes a cost from its stamina: false (and nothing taken) when it has not got it, or is winded. */
     public static boolean spend(Mob m, float cost) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return true;
+        }
         Pool p = pool(m);
         if (p.winded || p.value < cost) {
             return false;
@@ -177,6 +186,9 @@ public final class MobStamina {
 
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide) {
             return;
         }
@@ -227,6 +239,9 @@ public final class MobStamina {
     /** A mob's own blow (one dodged or parried too: it swung all the same): its price taken. */
     @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
     public static void blow(LivingIncomingDamageEvent e) {
+        if (!jp.oror.reborn.Trim.STAMINA) {
+            return;
+        }
         // (r73, the user: "全モブに") every mob's own blow, not only a fighter's
         if (!(e.getSource().getEntity() instanceof Mob attacker) || attacker.level().isClientSide || e.getSource().getDirectEntity() != attacker
             || attacker.isNoAi()) {
