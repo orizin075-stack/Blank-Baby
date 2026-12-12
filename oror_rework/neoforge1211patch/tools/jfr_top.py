@@ -40,6 +40,8 @@ def main(path):
     oror = {k: collections.Counter() for k in THREADS.values()}
     total = collections.Counter()
     by_mod = {k: collections.Counter() for k in THREADS.values()}
+    # (r95) the frames under each top-of-stack method (four deep): who calls what costs the most
+    callers = {k: collections.defaultdict(collections.Counter) for k in THREADS.values()}
     thread, frames, in_stack = None, [], False
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
@@ -62,6 +64,7 @@ def main(path):
                 total[thread] += 1
                 if frames:
                     self_c[thread][frames[0]] += 1
+                    callers[thread][frames[0]][' < '.join(frames[1:5])] += 1
                     for fr in set(frames):
                         incl[thread][fr] += 1
                     for mod in mods_of(frames):
@@ -79,6 +82,11 @@ def main(path):
         print('-- self (top of stack)')
         for k, v in self_c[t].most_common(35):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
+        print('-- callers of the top ten (four frames under)')
+        for k, _ in self_c[t].most_common(10):
+            print('  ' + k)
+            for c, v in callers[t][k].most_common(3):
+                print('   %6.2f%%  < %s' % (100.0 * v / n, c))
         print('-- inclusive')
         for k, v in incl[t].most_common(60):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
