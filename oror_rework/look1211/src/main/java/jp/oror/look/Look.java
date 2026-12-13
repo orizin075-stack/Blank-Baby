@@ -3401,8 +3401,31 @@ public final class Look {
                     command(server, c);
                 }
                 ServerLevel level = server.overworld();
-                BlockPos sp = level.getSharedSpawnPos();
+                BlockPos spawn = level.getSharedSpawnPos();
+                // (r97) dry open ground near the spawn (the first stand was on a river's bed, under water): the nearest
+                // column whose top is a solid block with no fluid over it
+                BlockPos sp = spawn;
                 int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sp.getX(), sp.getZ());
+                search:
+                for (int r = 0; r <= 96; r += 4) {
+                    for (int dx = -r; dx <= r; dx += 4) {
+                        for (int dz = -r; dz <= r; dz += 4) {
+                            if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+                                continue;
+                            }
+                            int x = spawn.getX() + dx, z = spawn.getZ() + dz;
+                            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                            BlockPos ground = new BlockPos(x, top - 1, z);
+                            if (level.getFluidState(ground).isEmpty() && level.getFluidState(ground.above()).isEmpty()
+                                && level.getBlockState(ground).isFaceSturdy(level, ground, net.minecraft.core.Direction.UP)
+                                && level.canSeeSky(ground.above())) {
+                                sp = ground.above();
+                                y = top;
+                                break search;
+                            }
+                        }
+                    }
+                }
                 command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 20", name, sp.getX(), y, sp.getZ()));
                 note("stand at " + sp.getX() + " " + y + " " + sp.getZ() + " biome "
                     + level.getBiome(new BlockPos(sp.getX(), y, sp.getZ())).unwrapKey().map(k -> k.location().toString()).orElse("?"));
