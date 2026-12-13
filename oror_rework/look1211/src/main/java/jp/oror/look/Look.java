@@ -3429,7 +3429,7 @@ public final class Look {
                     var results = server.stopTimeProfiler();
                     Path dir = mc.gameDirectory.toPath().resolve("look");
                     Files.createDirectories(dir);
-                    results.saveResults(dir.resolve("server_profile.txt"));
+                    Files.writeString(dir.resolve("server_profile.txt"), results.getProfilerResults(), StandardCharsets.UTF_8);
                     note(String.format(java.util.Locale.ROOT, "stand: profile of %d ticks over %.1f s saved", results.getTickDuration(), results.getNanoDuration() / 1e9));
                 } catch (Throwable error) {
                     note("stand: profile failed " + error);
@@ -3438,6 +3438,9 @@ public final class Look {
                 hits.sort((x, y) -> y.getValue() - x.getValue());
                 note("stand: blows on the player by kind over the window " + hits);
             });
+        }
+        if (t == STAND_FROM + STAND_LEN + 60) {
+            audit(mc, "stand end");
         }
         if (t == STAND_FROM + STAND_LEN + 200) {
             finish(mc, "complete (stand)");
@@ -3465,6 +3468,7 @@ public final class Look {
             int hostile = 0, after = 0, stuck = 0, spinning = 0, closeNoBlow = 0, blows = 0;
             java.util.Map<String, int[]> kinds = new java.util.TreeMap<>();
             List<String> odd = new ArrayList<>();
+            List<String> idle = new ArrayList<>();
             java.util.Set<UUID> alive = new java.util.HashSet<>();
             for (var m : mobs) {
                 alive.add(m.getUUID());
@@ -3499,6 +3503,21 @@ public final class Look {
                     spinning++;
                     k[5]++;
                     why = (why == null ? "" : why + ", ") + String.format(java.util.Locale.ROOT, "turned %.0f deg in place", s[2]);
+                }
+                if (why == null && enemy && !onMe && dist < 24 && idle.size() < 6) {
+                    List<String> goals = new ArrayList<>();
+                    for (var g : m.goalSelector.getAvailableGoals()) {
+                        if (g.isRunning()) {
+                            goals.add(g.getGoal().getClass().getSimpleName());
+                        }
+                    }
+                    List<String> targets = new ArrayList<>();
+                    for (var g : m.targetSelector.getAvailableGoals()) {
+                        targets.add(g.getGoal().getClass().getSimpleName() + (g.isRunning() ? "*" : ""));
+                    }
+                    idle.add(String.format(java.util.Locale.ROOT, "%s dist %.1f dy %.1f seen %b target %s moved %.1f noAi %b persistent %b goals %s targetGoals %s",
+                        typeOf(m), dist, m.getY() - pl.getY(), m.hasLineOfSight(pl), m.getTarget() == null ? "none" : typeOf(m.getTarget()), moved,
+                        m.isNoAi(), m.isPersistenceRequired(), goals, targets));
                 }
                 if (why != null && odd.size() < 8) {
                     List<String> goals = new ArrayList<>();
@@ -3547,6 +3566,25 @@ public final class Look {
                 level.getDayTime() % 24000, fps, sum / 1e6 / times.length, max / 1e6, all, mobs.size(), hostile, after, blows, stuck, closeNoBlow, spinning, b));
             for (String o : odd) {
                 note("stand odd: " + o);
+            }
+            for (String o : idle) {
+                note("stand idle hostile: " + o);
+            }
+            try {
+                var state = level.getChunkSource().getLastSpawnState();
+                if (state != null) {
+                    StringBuilder c = new StringBuilder("stand spawn caps: chunks " + state.getSpawnableChunkCount());
+                    for (net.minecraft.world.entity.MobCategory cat : net.minecraft.world.entity.MobCategory.values()) {
+                        if (cat == net.minecraft.world.entity.MobCategory.MISC) {
+                            continue;
+                        }
+                        c.append(' ').append(cat.getName()).append(' ').append(state.getMobCategoryCounts().getInt(cat)).append('/')
+                            .append(cat.getMaxInstancesPerChunk() * state.getSpawnableChunkCount() / 289);
+                    }
+                    note(c.toString());
+                }
+            } catch (Throwable error) {
+                note("stand spawn caps failed: " + error);
             }
         } catch (Throwable error) {
             note("stand sample failed: " + error);
