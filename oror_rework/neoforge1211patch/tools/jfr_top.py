@@ -51,6 +51,11 @@ def main(path):
     world_mod = collections.Counter()
     world_frames = collections.defaultdict(collections.Counter)
     world_self = collections.Counter()
+    # (r97, the user: "まだかなり重い", "モブの動きが遅れる") the server thread waiting for a chunk (managedBlock): who asked
+    # for it; the render thread drawing entities: which renderer (the first frame over the dispatcher's render)
+    chunk_wait = collections.Counter()
+    chunk_wait_n = 0
+    renderers = collections.Counter()
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
             if line.startswith('jdk.ExecutionSample') or line.startswith('jdk.NativeMethodSample'):
@@ -93,6 +98,17 @@ def main(path):
                             fr0 = next((fr for fr in frames if mod in fr or ('mixin:' in mod and '$' + mod[6:] + '$' in fr)), None)
                             if fr0:
                                 world_frames[mod][fr0] += 1
+                    if thread == 'server' and any('managedBlock' in fr for fr in frames):
+                        chunk_wait_n += 1
+                        idx = max((i for i, fr in enumerate(frames) if 'ServerChunkCache.getChunk' in fr), default=-1)
+                        if idx >= 0:
+                            chunk_wait[' < '.join(fr for fr in frames[idx + 1:idx + 7])] += 1
+                    if thread == 'render':
+                        idx = max((i for i, fr in enumerate(frames) if fr.endswith('EntityRenderDispatcher.render')), default=-1)
+                        if idx > 0:
+                            r = next((fr for fr in reversed(frames[:idx]) if 'Renderer' in fr and 'EntityRenderDispatcher' not in fr), None)
+                            if r:
+                                renderers[r] += 1
                     first = next((fr for fr in frames if fr.startswith('jp.oror')), None)
                     if first:
                         oror[thread][first] += 1
@@ -118,6 +134,16 @@ def main(path):
         for k, v in oror[t].most_common(40):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
         print()
+    n = max(1, total['server'])
+    print('== server thread waiting on a chunk: %.2f%% of its samples; who asked (six frames under the chunk lookup)' % (100.0 * chunk_wait_n / n))
+    for k, v in chunk_wait.most_common(15):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
+    print()
+    n = max(1, total['render'])
+    print('== render thread: entities drawn, by renderer (share of render samples)')
+    for k, v in renderers.most_common(25):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
+    print()
     n = max(1, world_n)
     print('== render thread in a world: %d samples' % world_n)
     for k, v in world_mod.most_common(30):
