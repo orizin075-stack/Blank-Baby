@@ -91,9 +91,24 @@ public final class ChaseNudge {
         m.getLookControl().setLookAt(t, 30F, 30F);
     }
 
+    private static final Map<Class<?>, Boolean> INDESTRUCTIBLE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * (r97, the standing check: a skeleton with a stone axe stood three blocks from the player, in sight, its path done,
+     * for over twenty seconds without a blow) Indestructible's own chase and combat (AdvancedChasingGoal /
+     * AdvancedCombatGoal, given to the pack's zombies, skeletons and the rest) are not vanilla's melee chase, so such a mob
+     * was not seen here as chasing at all. It is now, by the same rules.
+     */
+    private static boolean indestructible(Class<?> c) {
+        return INDESTRUCTIBLE.computeIfAbsent(c, k -> {
+            String n = k.getName();
+            return n.contains("indestructible") && (n.endsWith("AdvancedChasingGoal") || n.endsWith("AdvancedCombatGoal"));
+        });
+    }
+
     private static boolean meleeChasing(Mob m) {
         for (WrappedGoal w : ((MobGoalSelectorAccess) m).oror$getGoals().getAvailableGoals()) {
-            if (w.isRunning() && w.getGoal() instanceof MeleeAttackGoal) {
+            if (w.isRunning() && (w.getGoal() instanceof MeleeAttackGoal || indestructible(w.getGoal().getClass()))) {
                 return true;
             }
         }
