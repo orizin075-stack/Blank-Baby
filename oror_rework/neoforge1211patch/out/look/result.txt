@@ -1,177 +1,137 @@
-479 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-579 screenshot popup_VersionCheckWarningScreen
-579 press gui.proceed
-580 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-681 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-741 press selectWorld.create
-742 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-842 screenshot popup_ConfirmScreen
-842 press gui.yes
-843 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-876 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-876 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-876 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-876 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-876 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-877 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-877 chat: OrorTester has made the advancement [Suit Up]
-877 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-877 chat: OrorTester has made the advancement [Ice and Fire]
-877 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-887 chat: Battle dimension backup completed.
-976 screen none in LOADING
-985 chat: Your game mode has been updated to Creative Mode
-996 where spawn -173, 48, -208 biome minecraft:forest
-1436 frame t01_spawn after 440 ticks (not all drawn)
-1436 screenshot t01_spawn
-1636 fps 6 at spawn (the summoning chamber, standing still)
-1636 villager brain ticks passed over so far skipped 0 kept turn=0 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
-1636 audit tour spawn (the summoning chamber, standing still) at -173, 48, -208 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 46.5 max 129.9 entities 169 near 168 [minecraft:zombie=29, minecraft:cod=19, minecraft:skeleton=19, minecraft:bogged=12, minecraft:pig=10, minecraft:item=10, minecraft:drowned=9, minecraft:spider=8, minecraft:squid=6, minecraft:glow_squid=6]
-1637 loose at spawn (the summoning chamber, standing still): items {irons_spellbooks:arcane_essence age<-26m=8, irons_spellbooks:common_ink age<-26m=2, minecraft:amethyst_shard age<-26m=6, minecraft:book age<-26m=3, minecraft:diamond age<-26m=2, minecraft:emerald age<-26m=4, minecraft:glowstone_dust age<-26m=8, minecraft:gold_nugget age<-26m=16, minecraft:lapis_lazuli age<-26m=12, minecraft:redstone age<-26m=12} at [-180, 48, -211, -180, 48, -206, -176, 48, -213, -172, 48, -215, -167, 48, -213, -166, 48, -208] falling {minecraft:gravel t000=3, minecraft:suspicious_gravel t000=3} at [-272, 61, -182, -271, 60, -150, -269, 60, -151, -271, 61, -150, -270, 60, -150, -269, 60, -150]
-1637 shots at spawn (the summoning chamber, standing still): {} at []
-1638 chat: Your game mode has been updated to Spectator Mode
-2076 frame t02_spawn_above after 440 ticks (not all drawn)
-2076 screenshot t02_spawn_above
-2634 tour villages [minecraft:village_plains, minecraft:village_taiga, minecraft:village_snowy, minecraft:village_plains, lios_outlandish_villages:spiral_tower_village_sea, dungeons_arise:bandit_village, oror_supreme_bosses:elseria_citadel, oror_supreme_bosses:merlinus_citadel] at [-800, 0, -1088, 880, 0, 384, -688, 0, 624, -1552, 0, -448, 928, 0, 1552, 1632, 0, 3216, -816, 0, -944, -1552, 0, 1200]
-2776 tour planned to tick 18520
-2963 village 0 minecraft:village_plains ground 68
-3007 chat: 【霧沢】村が「村」に発展しました（村人6人）
-3386 frame t10_village_plains_aerial after 480 ticks (not all drawn)
-3386 screenshot t10_village_plains_aerial
-3786 frame t10_village_plains_sw after 390 ticks (not all drawn)
-3786 screenshot t10_village_plains_sw
-4186 frame t10_village_plains_ne after 390 ticks (not all drawn)
-4186 screenshot t10_village_plains_ne
-4196 village scan 0 minecraft:village_plains pieces 133 others [apotheosis:tower_main, alexscaves:underground_cabin, oror_supreme_bosses:elseria_citadel, iceandfire:graveyard, minecraft:mineshaft] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@55fc5fcc @-791, 71, -1069=1, waystones:village/common/waystone @-784, 69, -1038=1} pathBlocks 1500 onPaths {minecraft:hay_block=4, minecraft:oak_trapdoor=1} e.g. [minecraft:oak_trapdoor@-790, 67, -1045, minecraft:hay_block@-826, 65, -1067, minecraft:hay_block@-771, 63, -1097, minecraft:hay_block@-771, 63, -1096, minecraft:hay_block@-771, 63, -1095]
-4208 chat: 【霧沢】村が「町」に発展しました（村人9人）
-4208 chat: 【霧沢】遠征隊（3名・戦力484）がダンジョンへの遠征の準備を始めました
-4436 fps 12 at village 0 minecraft:village_plains
-4436 villager brain ticks passed over so far skipped 7410 kept turn=3703 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
-4436 audit tour village 0 minecraft:village_plains at -774, 77, -1062 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 15.2 max 30.6 entities 242 near 93 [minecraft:villager=25, minecraft:cow=16, minecraft:pig=11, minecraft:sheep=8, guardvillagers:guard=6, minecraft:horse=5, lootr:item_frame=4, minecraft:item=3, minecraft:bee=3, artifacts:mimic=3]
-4436 loose at village 0 minecraft:village_plains: items {minecraft:moss_carpet age<1m=1, minecraft:wheat_seeds age<1m=2} at [-836, 62, -933, -658, 62, -975, -661, 61, -968] falling {minecraft:gravel t000=19, minecraft:sand t000=1} at [-895, 60, -955, -896, 60, -955, -895, 61, -955, -896, 60, -956, -896, 61, -955, -895, 61, -954]
-4436 shots at village 0 minecraft:village_plains: {} at []
-4658 village 1 minecraft:village_taiga ground 66
-4660 chat: 【北野】村が「村」に発展しました（村人3人）
-5056 frame t11_village_taiga_aerial after 480 ticks (not all drawn)
-5056 screenshot t11_village_taiga_aerial
-5456 frame t11_village_taiga_sw after 390 ticks (not all drawn)
-5456 screenshot t11_village_taiga_sw
-5856 frame t11_village_taiga_ne after 390 ticks (not all drawn)
-5856 screenshot t11_village_taiga_ne
-5866 village scan 1 minecraft:village_taiga pieces 56 others [alexscaves:underground_cabin, oror_supreme_bosses:illager_fortress, alexscaves:underground_cabin, ati_structures:silverfish_nest] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@55fc5fcc @901, 69, 385=1} pathBlocks 540 onPaths {minecraft:jack_o_lantern=1, minecraft:pumpkin=2, minecraft:spruce_planks=1} e.g. [minecraft:spruce_planks@877, 66, 393, minecraft:pumpkin@929, 66, 389, minecraft:pumpkin@931, 66, 384, minecraft:jack_o_lantern@931, 66, 385]
-6106 fps 9 at village 1 minecraft:village_taiga
-6106 villager brain ticks passed over so far skipped 13444 kept turn=6723 trading=0 riding=0 target=0 hurt=0 health=0 hostile=0 fleeing=0 player=0
-6107 audit tour village 1 minecraft:village_taiga at 906, 75, 410 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 12.5 max 81.5 entities 283 near 114 [minecraft:falling_block=26, minecraft:chicken=18, minecraft:item=18, minecraft:cow=9, minecraft:wolf=7, minecraft:sheep=6, minecraft:villager=6, minecraft:silverfish=6, minecraft:fox=4, minecraft:pig=2]
-6107 loose at village 1 minecraft:village_taiga: items {minecraft:azalea age<1m=9, minecraft:black_wool age<1m=1, minecraft:egg age<1m=1, minecraft:flowering_azalea age<1m=1, minecraft:ladder age<2m=1, minecraft:moss_carpet age<1m=27, minecraft:mutton age<1m=6, minecraft:oak_button age<2m=2, minecraft:red_banner age<2m=4, minecraft:sweet_berries age<1m=3, minecraft:torch age<1m=3, minecraft:wheat_seeds age<1m=14, minecraft:white_wool age<1m=3} at [753, 53, 263, 753, 53, 282, 778, 45, 255, 781, 47, 256, 781, 47, 257, 781, 46, 258] falling {minecraft:gravel t000=49} at [866, 56, 259, 868, 57, 516, 1018, 44, 299, 1019, 44, 298, 1019, 44, 299, 1016, 44, 300]
-6107 shots at village 1 minecraft:village_taiga: {} at []
-6246 village 2 minecraft:village_snowy ground 70
-6443 chat: 【桜沢】村が「村」に発展しました（村人5人）
-6726 frame t12_village_snowy_aerial after 480 ticks (not all drawn)
-6726 screenshot t12_village_snowy_aerial
-7126 frame t12_village_snowy_sw after 390 ticks (not all drawn)
-7126 screenshot t12_village_snowy_sw
-7526 frame t12_village_snowy_ne after 390 ticks (not all drawn)
-7526 screenshot t12_village_snowy_ne
-7537 village scan 2 minecraft:village_snowy pieces 85 others [iceandfire:mausoleum, alexscaves:underground_cabin, legendary_monsters:frostbitten_temple CROSSES 1 pieces, dungeons_arise:bathhouse, alexscaves:underground_cabin, ati_structures:stray_ruins] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@55fc5fcc @-704, 65, 604=1} pathBlocks 839 onPaths {minecraft:cobblestone=2, minecraft:copper_ore=3, minecraft:gravel=2, minecraft:snow_block=1, minecraft:spruce_fence=1, minecraft:spruce_planks=2, minecraft:spruce_stairs=1, minecraft:stone=52, minecraft:stripped_spruce_log=4, minecraft:tuff=1} e.g. [minecraft:snow_block@-679, 71, 612, minecraft:stripped_spruce_log@-694, 70, 632, minecraft:stripped_spruce_log@-694, 70, 633, minecraft:stripped_spruce_log@-694, 70, 634, minecraft:spruce_stairs@-693, 70, 629, minecraft:spruce_planks@-693, 70, 633, minecraft:stripped_spruce_log@-693, 70, 634, minecraft:spruce_planks@-692, 70, 632, minecraft:spruce_fence@-698, 66, 625, minecraft:cobblestone@-643, 72, 616, minecraft:stone@-643, 72, 617, minecraft:stone@-643, 72, 619]
-7776 fps 9 at village 2 minecraft:village_snowy
-7776 villager brain ticks passed over so far skipped 17993 kept turn=9017 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-7776 audit tour village 2 minecraft:village_snowy at -662, 79, 650 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 16.1 max 28.1 entities 162 near 89 [minecraft:rabbit=35, lootr:item_frame=10, minecraft:cat=6, guardvillagers:guard=6, minecraft:armor_stand=6, minecraft:villager=5, minecraft:polar_bear=4, minecraft:skeleton=4, minecraft:zombie=2, minecraft:item=2]
-7776 loose at village 2 minecraft:village_snowy: items {minecraft:spruce_door age<2m=1, quark:glow_lichen_growth age<1m=1} at [-691, 70, 630, -638, -40, 740] falling {} at []
-7776 shots at village 2 minecraft:village_snowy: {} at []
-7960 village 3 minecraft:village_plains ground 73
-7961 chat: 【東の村】村が「村」に発展しました（村人9人）
-8396 frame t13_village_plains_aerial after 480 ticks (not all drawn)
-8396 screenshot t13_village_plains_aerial
-8796 frame t13_village_plains_sw after 390 ticks (not all drawn)
-8796 screenshot t13_village_plains_sw
-9196 frame t13_village_plains_ne after 390 ticks (not all drawn)
-9196 screenshot t13_village_plains_ne
-9206 village scan 3 minecraft:village_plains pieces 136 others [mowziesmobs:wrought_chamber, minecraft:mineshaft, oror_supreme_bosses:mels_citadel, minecraft:trial_chambers, minecraft:mineshaft, ati_structures:spider_nest] foreignPieces {dev.worldgen.lithostitched.worldgen.poolelement.DelegatingPoolElement@55fc5fcc @-1518, 65, -454=1, friendsandfoes:village/plains/houses/plains_beekeeper_area @-1505, 65, -454=1} pathBlocks 1222 onPaths {minecraft:dandelion=1, minecraft:hay_block=2, minecraft:oak_fence=2, minecraft:oak_planks=5} e.g. [minecraft:oak_planks@-1557, 69, -456, minecraft:oak_planks@-1557, 69, -453, minecraft:oak_fence@-1555, 69, -450, minecraft:oak_planks@-1554, 69, -449, minecraft:oak_planks@-1553, 69, -449, minecraft:oak_fence@-1552, 69, -450, minecraft:oak_planks@-1552, 69, -449, minecraft:hay_block@-1561, 70, -496, minecraft:hay_block@-1559, 70, -497, minecraft:dandelion@-1502, 63, -459]
-9446 fps 7 at village 3 minecraft:village_plains
-9446 villager brain ticks passed over so far skipped 30651 kept turn=15346 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-9446 audit tour village 3 minecraft:village_plains at -1526, 82, -422 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 24.0 max 182.9 entities 297 near 205 [minecraft:falling_block=51, minecraft:item=20, minecraft:sheep=15, minecraft:villager=15, minecraft:chicken=14, minecraft:cave_spider=12, minecraft:cow=12, minecraft:spider=12, minecraft:pig=10, artifacts:mimic=7]
-9446 loose at village 3 minecraft:village_plains: items {minecraft:string age<1m=2, minecraft:string age<2m=27} at [-1553, -4, -495, -1547, 45, -493, -1549, -48, -481, -1542, 0, -477, -1540, 1, -466, -1538, 0, -476] falling {minecraft:gravel t000=51} at [-1554, 14, -320, -1555, 14, -320, -1554, 14, -319, -1554, 15, -320, -1555, 14, -319, -1555, 15, -320]
-9446 shots at village 3 minecraft:village_plains: {} at []
-9638 village 4 lios_outlandish_villages:spiral_tower_village_sea ground 92
-9640 chat: 【西崎】村が「村」に発展しました（村人4人）
-9879 chat: 【桜台】村が「村」に発展しました（村人3人）
-10066 frame t14_spiral_tower_village_sea_aerial after 480 ticks (not all drawn)
-10066 screenshot t14_spiral_tower_village_sea_aerial
-10351 chat: 【楓の里】村が「村」に発展しました（村人5人）
-10466 frame t14_spiral_tower_village_sea_sw after 390 ticks (not all drawn)
-10466 screenshot t14_spiral_tower_village_sea_sw
-10866 frame t14_spiral_tower_village_sea_ne after 390 ticks (not all drawn)
-10866 screenshot t14_spiral_tower_village_sea_ne
-10877 village scan 4 lios_outlandish_villages:spiral_tower_village_sea pieces 13 others [minecraft:trial_chambers, minecraft:ruined_portal_ocean, minecraft:mineshaft, dungeons_arise:illager_galley, minecraft:mineshaft] foreignPieces {lios_outlandish_villages:spiral_tower_village/base/a1b @967, 89, 1518=1, lios_outlandish_villages:spiral_tower_village/base/a2b @885, 78, 1520=1, lios_outlandish_villages:spiral_tower_village/base/a6b @926, 78, 1522=1, lios_outlandish_villages:spiral_tower_village/base/a6b @973, 78, 1582=1, lios_outlandish_villages:spiral_tower_village/base/b2b @978, 78, 1610=1, lios_outlandish_villages:spiral_tower_village/base/c8b @886, 77, 1492=1, lios_outlandish_villages:spiral_tower_village/base/c8b @966, 77, 1552=1, lios_outlandish_villages:spiral_tower_village/base/c9b @979, 68, 1637=1, lios_outlandish_villages:spiral_tower_village/bridge/a1 @923, 78, 1488=1, lios_outlandish_villages:spiral_tower_village/bridge/a3 @928, 78, 1556=1, lios_outlandish_villages:spiral_tower_village/extras/base/base3 @999, 77, 1612=1, lios_outlandish_villages:spiral_tower_village/extras/base/base5 @856, 61, 1498=1, lios_outlandish_villages:spiral_tower_village/extras/base/base6 @989, 65, 1546=1} pathBlocks 0 onPaths {} e.g. []
-11116 fps 7 at village 4 lios_outlandish_villages:spiral_tower_village_sea
-11116 villager brain ticks passed over so far skipped 51581 kept turn=25810 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-11116 audit tour village 4 lios_outlandish_villages:spiral_tower_village_sea at 954, 101, 1578 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 19.7 max 84.2 entities 324 near 214 [minecraft:falling_block=109, minecraft:villager=28, minecraft:item_frame=12, iceandfire:hippocampus=11, lootr:item_frame=10, minecraft:pillager=9, minecraft:tropical_fish=8, minecraft:painting=7, minecraft:armor_stand=6, supplementaries:plunderer=4]
-11116 loose at village 4 lios_outlandish_villages:spiral_tower_village_sea: items {minecraft:string age<1m=27} at [850, -27, 1455, 851, -27, 1454, 851, -27, 1455, 851, -27, 1456, 863, -27, 1456, 857, -27, 1456] falling {iceandfire:frozen_gravel t000=3, minecraft:gravel t000=121} at [805, 50, 1476, 806, 50, 1477, 805, 50, 1477, 804, 50, 1476, 805, 50, 1475, 807, 50, 1477]
-11116 shots at village 4 lios_outlandish_villages:spiral_tower_village_sea: {} at []
-11325 village 5 dungeons_arise:bandit_village ground 87
-11736 frame t15_bandit_village_aerial after 480 ticks (not all drawn)
-11736 screenshot t15_bandit_village_aerial
-12136 frame t15_bandit_village_sw after 390 ticks (not all drawn)
-12136 screenshot t15_bandit_village_sw
-12536 frame t15_bandit_village_ne after 390 ticks (not all drawn)
-12536 screenshot t15_bandit_village_ne
-12584 village scan 5 dungeons_arise:bandit_village pieces 90 others [dungeoncrawl:dungeon, minecraft:mineshaft_mesa, minecraft:trial_chambers, minecraft:mineshaft_mesa, minecraft:mineshaft_mesa CROSSES 19 pieces, alexscaves:underground_cabin] foreignPieces {dungeons_arise:bandit_village/bandit_village_archer_0 @1612, 96, 3212=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1636, 98, 3227=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1636, 98, 3231=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1640, 98, 3227=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1640, 98, 3231=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1643, 96, 3188=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1643, 96, 3192=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1647, 96, 3188=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1647, 96, 3192=1, dungeons_arise:bandit_village/bandit_village_archer_0 @1663, 106, 3225=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1607, 90, 3229=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1611, 89, 3215=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1622, 89, 3225=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1634, 90, 3198=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1648, 86, 3229=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1652, 88, 3191=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1653, 87, 3216=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1654, 87, 3199=1, dungeons_arise:bandit_village/bandit_village_assassin_0 @1663, 89, 3225=1, dungeons_arise:bandit_village/bandit_village_deco_0 @1618, 94, 3205=1, dungeons_arise:bandit_village/bandit_village_deco_10 @1635, 91, 3198=1, dungeons_arise:bandit_village/bandit_village_deco_12 @1653, 88, 3215=1, dungeons_arise:bandit_village/bandit_village_deco_12 @1654, 88, 3200=1, dungeons_arise:bandit_village/bandit_village_deco_4 @1638, 95, 3219=1, dungeons_arise:bandit_village/bandit_village_deco_5 @1607, 96, 3230=1, dungeons_arise:bandit_village/bandit_village_deco_5 @1622, 95, 3226=1, dungeons_arise:bandit_village/bandit_village_deco_5 @1652, 94, 3190=1, dungeons_arise:bandit_village/bandit_village_deco_7 @1596, 90, 3230=1, dungeons_arise:bandit_village/bandit_village_deco_7 @1597, 90, 3220=1, dungeons_arise:bandit_village/bandit_village_deco_9 @1630, 92, 3205=1, dungeons_arise:bandit_village/bandit_village_deco_9 @1649, 86, 3207=1, dungeons_arise:bandit_village/bandit_village_deco_9 @1664, 90, 3215=1, dungeons_arise:bandit_village/bandit_village_house_1 @1629, 101, 3212=1, dungeons_arise:bandit_village/bandit_village_house_1 @1645, 97, 3214=1, dungeons_arise:bandit_village/bandit_village_house_2 @1648, 90, 3229=1, dungeons_arise:bandit_village/bandit_village_house_3 @1638, 93, 3229=1, dungeons_arise:bandit_village/bandit_village_house_3 @1645, 91, 3190=1, dungeons_arise:bandit_village/bandit_village_house_5 @1610, 92, 3214=1, dungeons_arise:bandit_village/bandit_village_house_9 @1663, 100, 3225=1, dungeons_arise:bandit_village/bandit_village_street_0 @1597, 86, 3225=1, dungeons_arise:bandit_village/bandit_village_street_0 @1598, 85, 3225=1, dungeons_arise:bandit_village/bandit_village_street_0 @1598, 87, 3225=1, dungeons_arise:bandit_village/bandit_village_street_0 @1640, 83, 3188=1, dungeons_arise:bandit_village/bandit_village_street_0 @1640, 87, 3224=1, dungeons_arise:bandit_village/bandit_village_street_0 @1644, 82, 3202=1, dungeons_arise:bandit_village/bandit_village_street_0 @1654, 85, 3195=1, dungeons_arise:bandit_village/bandit_village_street_0 @1664, 86, 3220=1, dungeons_arise:bandit_village/bandit_village_street_0 @1665, 85, 3220=1, dungeons_arise:bandit_village/bandit_village_street_2 @1633, 84, 3217=1, dungeons_arise:bandit_village/bandit_village_street_3 @1591, 85, 3225=1, dungeons_arise:bandit_village/bandit_village_street_3 @1605, 87, 3225=1, dungeons_arise:bandit_village/bandit_village_street_3 @1619, 86, 3221=1, dungeons_arise:bandit_village/bandit_village_street_3 @1622, 88, 3210=1, dungeons_arise:bandit_village/bandit_village_street_3 @1633, 85, 3217=1, dungeons_arise:bandit_village/bandit_village_street_3 @1633, 86, 3217=1, dungeons_arise:bandit_village/bandit_village_street_3 @1633, 87, 3224=1, dungeons_arise:bandit_village/bandit_village_street_3 @1640, 81, 3206=1, dungeons_arise:bandit_village/bandit_village_street_3 @1640, 82, 3206=1, dungeons_arise:bandit_village/bandit_village_street_3 @1640, 84, 3195=1, dungeons_arise:bandit_village/bandit_village_street_3 @1644, 82, 3209=1, dungeons_arise:bandit_village/bandit_village_street_3 @1644, 85, 3224=1, dungeons_arise:bandit_village/bandit_village_street_3 @1644, 86, 3224=1, dungeons_arise:bandit_village/bandit_village_street_3 @1647, 85, 3195=1, dungeons_arise:bandit_village/bandit_village_street_3 @1655, 84, 3220=1, dungeons_arise:bandit_village/bandit_village_street_3 @1658, 84, 3220=1, dungeons_arise:bandit_village/bandit_village_street_3 @1658, 85, 3220=1, dungeons_arise:bandit_village/bandit_village_street_3 @1661, 83, 3195=1, dungeons_arise:bandit_village/bandit_village_street_3 @1672, 86, 3220=1, dungeons_arise:bandit_village/bandit_village_street_4 @1586, 85, 3229=1, dungeons_arise:bandit_village/bandit_village_street_4 @1617, 86, 3214=1, dungeons_arise:bandit_village/bandit_village_street_4 @1617, 88, 3214=1, dungeons_arise:bandit_village/bandit_village_street_4 @1617, 91, 3214=1, dungeons_arise:bandit_village/bandit_village_street_4 @1629, 85, 3212=1, dungeons_arise:bandit_village/bandit_village_street_4 @1636, 83, 3212=1, dungeons_arise:bandit_village/bandit_village_street_4 @1637, 85, 3222=1, dungeons_arise:bandit_village/bandit_village_street_4 @1638, 82, 3213=1, dungeons_arise:bandit_village/bandit_village_street_4 @1638, 85, 3213=1, dungeons_arise:bandit_village/bandit_village_street_4 @1642, 81, 3199=1, dungeons_arise:bandit_village/bandit_village_street_4 @1666, 82, 3191=1, dungeons_arise:bandit_village/bandit_village_street_5 @1612, 86, 3223=1, dungeons_arise:bandit_village/bandit_village_street_5 @1612, 87, 3223=1, dungeons_arise:bandit_village/bandit_village_street_5 @1626, 86, 3219=1, dungeons_arise:bandit_village/bandit_village_street_5 @1640, 85, 3197=1, dungeons_arise:bandit_village/bandit_village_street_5 @1642, 83, 3202=1, dungeons_arise:bandit_village/bandit_village_street_5 @1642, 87, 3202=1, dungeons_arise:bandit_village/bandit_village_street_5 @1648, 84, 3222=1, dungeons_arise:bandit_village/bandit_village_street_5 @1651, 85, 3222=1, dungeons_arise:bandit_village/bandit_village_street_5 @1654, 82, 3197=1, dungeons_arise:bandit_village/bandit_village_street_5 @1657, 84, 3193=1, dungeons_arise:bandit_village/bandit_village_street_5 @1679, 85, 3218=1} pathBlocks 0 onPaths {} e.g. []
-12786 fps 7 at village 5 dungeons_arise:bandit_village
-12786 villager brain ticks passed over so far skipped 52216 kept turn=26127 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-12786 audit tour village 5 dungeons_arise:bandit_village at 1658, 96, 3242 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 15.1 max 35.7 entities 306 near 222 [minecraft:falling_block=162, minecraft:item=12, minecraft:skeleton=10, minecraft:husk=9, minecraft:armadillo=7, lootr:lootr_minecart=6, iceandfire:lightning_dragon=4, minecraft:sheep=4, minecraft:zombie=2, artifacts:mimic=2]
-12786 loose at village 5 dungeons_arise:bandit_village: items {minecraft:blue_carpet age<1m=3, minecraft:gravel age<1m=3, minecraft:oak_pressure_plate age<1m=1, minecraft:red_sand age<1m=6} at [1540, 47, 3336, 1576, 36, 3340, 1572, 34, 3340, 1597, 47, 3278, 1597, 47, 3282, 1594, 44, 3281] falling {minecraft:gravel t000=29, minecraft:red_sand t000=137, minecraft:sand t000=2} at [1513, 79, 3181, 1512, 79, 3181, 1513, 80, 3181, 1512, 80, 3181, 1513, 81, 3181, 1512, 81, 3181]
-12786 shots at village 5 dungeons_arise:bandit_village: {} at []
-12950 village 6 oror_supreme_bosses:elseria_citadel ground 66
-13045 chat: 【霧沢】遠征隊が集まらず、遠征を見送りました
-13406 frame t16_elseria_citadel_aerial after 480 ticks (not all drawn)
-13406 screenshot t16_elseria_citadel_aerial
-13806 frame t16_elseria_citadel_sw after 390 ticks (not all drawn)
-13806 screenshot t16_elseria_citadel_sw
-14206 frame t16_elseria_citadel_ne after 390 ticks (not all drawn)
-14206 screenshot t16_elseria_citadel_ne
-14217 village scan 6 oror_supreme_bosses:elseria_citadel pieces 1 others [iceandfire:graveyard, golemdungeons:abandoned_factory, mowziesmobs:wrought_chamber, supplementaries:road_sign, minecraft:village_plains] foreignPieces {oror_supreme_bosses:elseria_citadel @-789, 97, -971=1} pathBlocks 0 onPaths {} e.g. []
-14456 fps 12 at village 6 oror_supreme_bosses:elseria_citadel
-14456 villager brain ticks passed over so far skipped 53811 kept turn=26926 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-14456 audit tour village 6 oror_supreme_bosses:elseria_citadel at -790, 75, -918 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 8.5 max 16.7 entities 209 near 83 [minecraft:sheep=19, minecraft:chicken=11, minecraft:horse=9, guardvillagers:guard=5, minecraft:pig=5, minecraft:villager=5, minecraft:turtle=4, minecraft:cow=4, artifacts:mimic=4, minecraft:silverfish=3]
-14456 loose at village 6 oror_supreme_bosses:elseria_citadel: items {minecraft:moss_carpet age<2m=1, minecraft:wheat_seeds age<1m=2} at [-827, 50, -933, -658, 62, -975, -661, 61, -968] falling {} at []
-14456 shots at village 6 oror_supreme_bosses:elseria_citadel: {} at []
-14650 village 7 oror_supreme_bosses:merlinus_citadel ground 91
-15076 frame t17_merlinus_citadel_aerial after 480 ticks (not all drawn)
-15076 screenshot t17_merlinus_citadel_aerial
-15476 frame t17_merlinus_citadel_sw after 390 ticks (not all drawn)
-15476 screenshot t17_merlinus_citadel_sw
-15876 frame t17_merlinus_citadel_ne after 390 ticks (not all drawn)
-15876 screenshot t17_merlinus_citadel_ne
-15888 village scan 7 oror_supreme_bosses:merlinus_citadel pieces 1 others [alexscaves:underground_cabin, iceandfire:pixie_village, ati_structures:wither_cavern, minecraft:mineshaft, minecraft:mineshaft, ati_structures:deepslate_keep, minecraft:mineshaft, iceandfire:mausoleum CROSSES 1 pieces, apotheosis:tower_spruce, iceandfire:pixie_village CROSSES 1 pieces] foreignPieces {oror_supreme_bosses:merlinus_citadel @-1525, 122, 1173=1} pathBlocks 0 onPaths {} e.g. []
-16126 fps 7 at village 7 oror_supreme_bosses:merlinus_citadel
-16126 villager brain ticks passed over so far skipped 53811 kept turn=26926 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-16126 audit tour village 7 oror_supreme_bosses:merlinus_citadel at -1526, 100, 1226 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 19.9 max 52.6 entities 288 near 200 [minecraft:item=65, iceandfire:pixie=37, minecraft:falling_block=25, lootr:lootr_minecart=13, minecraft:sheep=10, minecraft:fox=9, minecraft:wither_skeleton=8, minecraft:chicken=6, minecraft:wandering_trader=5, minecraft:cow=5]
-16126 loose at village 7 oror_supreme_bosses:merlinus_citadel: items {minecraft:azalea age<1m=6, minecraft:azalea age<2m=2, minecraft:flowering_azalea age<1m=3, minecraft:flowering_azalea age<2m=1, minecraft:glow_berries age<1m=5, minecraft:moss_carpet age<1m=33, minecraft:moss_carpet age<2m=11, minecraft:potato age<2m=2, minecraft:sweet_berries age<1m=5, minecraft:wheat_seeds age<1m=8, minecraft:wheat_seeds age<2m=5, quark:glow_lichen_growth age<1m=7, quark:glow_lichen_growth age<2m=3, quark:glow_shroom age<1m=12, quark:glow_shroom age<2m=1} at [-1638, 14, 1320, -1638, 12, 1320, -1634, 17, 1322, -1623, 15, 1166, -1623, 15, 1166, -1619, -53, 1297] falling {minecraft:gravel t000=17, minecraft:sand t000=8} at [-1662, 58, 1215, -1664, 58, 1215, -1663, 58, 1215, -1662, 58, 1216, -1661, 58, 1216, -1663, 58, 1216]
-16126 shots at village 7 oror_supreme_bosses:merlinus_citadel: {} at []
-16373 over the capital at 832 -576
-16746 frame t30_capital_above after 600 ticks (not all drawn)
-16746 screenshot t30_capital_above
-16872 at the capital 832 71 -780
-16951 chat: 【グラナート王国】この地は村人の王国です
-17036 chat: 【イシュタリア王国】この地は村人の王国です
-17087 chat: 【イシュタリア王国】この地は村人の王国です
-17160 chat: 【ハイデン王国】この地は村人の王国です
-17246 frame t31_capital_road after 490 ticks (not all drawn)
-17246 screenshot t31_capital_road
-17380 at the capital 1380 70 -994
-17646 frame t32_capital_field_gun after 390 ticks (not all drawn)
-17646 screenshot t32_capital_field_gun
-17774 at the capital 1378 71 -712
-18046 frame t33_capital_field_tank after 390 ticks (not all drawn)
-18046 screenshot t33_capital_field_tank
-18096 fps 21 at capital (the east belt's field positions)
-18096 villager brain ticks passed over so far skipped 63503 kept turn=31772 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-18154 audit tour capital (the east belt's field positions) at 1378, 71, -712 chunks 80 unbuilt 0 integrity {"compared":2637206,"differ":18,"nearPalace":0,"pairs":{"air->brown_mushroom":[5,[480,65,-172],[481,65,-97],[622,65,-173],[620,65,-82]],"air->sugar_cane":[4,[509,65,-81],[509,66,-81],[509,67,-81],[509,68,-81]],"air->red_mushroom":[4,[586,65,-207],[589,65,-206],[597,65,-207],[595,65,-206]],"water->podzol":[2,[496,64,-107],[496,64,-106]],"grass_block->sand":[2,[607,64,-172],[607,64,-169]],"air->sweet_berry_bush":[1,[481,65,-67]]},"worstChunks":{"31,-6":4,"36,-13":2,"37,-13":2,"37,-11":2,"38,-6":2,"31,-7":2,"30,-5":1,"38,-11":1,"30,-7":1,"30,-11":1}} mspt 129.3 max 12163.0 entities 182 near 30 [minecraft:sheep=8, oror_supreme_bosses:kingdom_guard=5, minecraft:horse=5, minecraft:cow=4, minecraft:chicken=4, minecraft:player=1, superbwarfare:m_1a_2=1, artifacts:mimic=1, oror_supreme_bosses:imperial_guard=1]
-18156 loose at capital (the east belt's field positions): items {} at [] falling {} at []
-18156 shots at capital (the east belt's field positions): {} at []
-19396 fps 7 at spawn again (after the tour)
-19396 villager brain ticks passed over so far skipped 65438 kept turn=32738 trading=0 riding=0 target=0 hurt=6 health=0 hostile=0 fleeing=30 player=0
-19396 audit tour spawn again (after the tour) at -45, 68, -208 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 22.6 max 51.2 entities 297 near 165 [minecraft:zombie=30, minecraft:cod=19, minecraft:skeleton=19, minecraft:pig=13, minecraft:bogged=12, minecraft:item=12, minecraft:spider=8, minecraft:squid=6, minecraft:glow_squid=6, minecraft:salmon=6]
-19396 loose at spawn again (after the tour): items {irons_spellbooks:arcane_essence age<-26m=8, irons_spellbooks:common_ink age<-26m=2, minecraft:amethyst_shard age<-26m=6, minecraft:book age<-26m=3, minecraft:diamond age<-26m=2, minecraft:emerald age<-26m=4, minecraft:glowstone_dust age<-26m=8, minecraft:gold_nugget age<-26m=16, minecraft:lapis_lazuli age<-26m=12, minecraft:lily_pad age<1m=1, minecraft:redstone age<-26m=12, minecraft:torch age<1m=1} at [-180, 48, -211, -180, 48, -206, -176, 48, -213, -172, 48, -215, -167, 48, -213, -166, 48, -208] falling {minecraft:gravel t000=1} at [-29, 9, -318]
-19396 shots at spawn again (after the tour): {} at []
-19496 finished: complete (tour)
+323 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+423 screenshot popup_VersionCheckWarningScreen
+423 press gui.proceed
+424 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+525 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+585 press selectWorld.create
+586 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+686 screenshot popup_ConfirmScreen
+686 press gui.yes
+687 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+714 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+714 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+714 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+714 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+714 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+714 chat: OrorTester has made the advancement [Suit Up]
+714 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+714 chat: OrorTester has made the advancement [Ice and Fire]
+714 chat: 【月野】村が「村」に発展しました（村人12人）
+714 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+715 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+773 chat: Battle dimension backup completed.
+841 screen none in LOADING
+850 stand at -48 67 64 biome minecraft:river
+850 chat: Your game mode has been updated to Creative Mode
+850 chat: Your game mode has been updated to Survival Mode
+850 chat: §4A Blood Moon rises..
+1452 chat: 【麦の里】村が「村」に発展しました（村人3人）
+1741 frame s01_stand after 540 ticks (not all drawn)
+1741 screenshot s01_stand
+2041 stand: the server's profiler started
+2241 stand 14000 fps 10 mspt 38.7 max 82.7 entities 312 mobs40 26 hostile 10 after 2 blows 16 stood 0 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 16; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:squid=5/after 0/blows 0; 
+2441 stand 14000 fps 13 mspt 32.7 max 84.0 entities 313 mobs40 26 hostile 11 after 2 blows 1 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 1/stood 1; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:squid=5/after 0/blows 0; 
+2441 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+2642 stand 14000 fps 14 mspt 31.2 max 71.3 entities 324 mobs40 29 hostile 12 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:squid=5/after 0/blows 0; 
+2642 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+2642 stand odd: awakened:suppressor after the player but stood dist 16.0 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 57
+2842 stand 14000 fps 14 mspt 27.3 max 56.8 entities 339 mobs40 26 hostile 11 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+2842 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+2842 stand odd: awakened:suppressor after the player but stood dist 16.0 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 57
+3041 stand 14000 fps 15 mspt 25.8 max 49.2 entities 340 mobs40 25 hostile 11 after 2 blows 2 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 2/stood 1; minecraft:pig=4/after 0/blows 0; minecraft:spider=5/after 0/blows 0; 
+3041 stand odd: awakened:suppressor after the player but stood dist 15.6 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+3241 stand 14000 fps 10 mspt 31.4 max 72.1 entities 347 mobs40 20 hostile 8 after 2 blows 1 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 1/stood 1; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+3241 stand odd: awakened:suppressor after the player but stood dist 15.0 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+3441 stand 14000 fps 15 mspt 26.3 max 58.6 entities 353 mobs40 20 hostile 8 after 2 blows 2 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 2/stood 1; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+3441 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+3641 stand 14000 fps 16 mspt 26.1 max 43.2 entities 355 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+3641 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+3641 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+3841 stand 14000 fps 15 mspt 27.7 max 54.0 entities 360 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+3841 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+3841 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+4041 stand 14000 fps 16 mspt 27.8 max 77.2 entities 363 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+4041 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+4041 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+4241 frame s02_stand_night after 439 ticks (not all drawn)
+4241 screenshot s02_stand_night
+4241 stand 14000 fps 16 mspt 25.4 max 90.6 entities 371 mobs40 23 hostile 9 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4241 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+4241 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+4441 stand 14000 fps 16 mspt 26.0 max 42.3 entities 369 mobs40 23 hostile 9 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4441 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+4441 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+4641 stand 14000 fps 15 mspt 25.8 max 43.0 entities 370 mobs40 22 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+4641 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+4641 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+4841 stand 14000 fps 13 mspt 28.5 max 57.3 entities 370 mobs40 21 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+4841 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+4841 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+5041 stand 14000 fps 14 mspt 27.7 max 66.5 entities 370 mobs40 22 hostile 9 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+5041 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+5041 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+5241 stand 14000 fps 16 mspt 25.9 max 46.1 entities 368 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+5241 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+5241 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+5441 stand 14000 fps 15 mspt 24.6 max 42.5 entities 373 mobs40 19 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+5441 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+5441 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+5642 stand 14000 fps 11 mspt 29.0 max 61.0 entities 372 mobs40 19 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:spider=4/after 0/blows 0; 
+5642 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+5642 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+5841 stand 14000 fps 15 mspt 25.0 max 38.9 entities 371 mobs40 18 hostile 7 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; 
+5841 stand odd: awakened:suppressor after the player but stood dist 15.9 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+5841 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+6041 stand 14000 fps 13 mspt 24.9 max 55.4 entities 372 mobs40 17 hostile 6 after 2 blows 1 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 1/stood 1; minecraft:pig=4/after 0/blows 0; 
+6041 stand odd: awakened:suppressor after the player but stood dist 15.7 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+6241 stand 14000 fps 15 mspt 24.6 max 65.8 entities 373 mobs40 16 hostile 5 after 2 blows 1 stood 1 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 1/stood 1; minecraft:pig=4/after 0/blows 0; 
+6241 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+6442 stand 14000 fps 14 mspt 24.7 max 39.3 entities 372 mobs40 17 hostile 6 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; 
+6442 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+6442 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+6642 stand 14000 fps 16 mspt 26.0 max 55.1 entities 372 mobs40 18 hostile 6 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+6642 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+6642 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+6841 stand 14000 fps 14 mspt 27.6 max 279.4 entities 378 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:zombie=5/after 0/blows 0; 
+6841 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+6841 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+7041 stand 14000 fps 15 mspt 24.7 max 47.3 entities 382 mobs40 20 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:zombie=5/after 0/blows 0; 
+7041 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+7041 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+7241 stand 14000 fps 15 mspt 26.5 max 57.4 entities 380 mobs40 21 hostile 9 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:zombie=6/after 0/blows 0; 
+7241 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+7241 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+7441 stand 14000 fps 12 mspt 30.0 max 73.1 entities 382 mobs40 19 hostile 8 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:zombie=5/after 0/blows 0; 
+7441 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+7441 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+7642 stand 14000 fps 15 mspt 25.6 max 58.0 entities 383 mobs40 17 hostile 6 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; 
+7642 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+7642 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+7841 stand 14000 fps 15 mspt 24.0 max 40.7 entities 382 mobs40 17 hostile 6 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; 
+7841 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+7841 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+8042 stand 14000 fps 15 mspt 24.2 max 41.1 entities 386 mobs40 17 hostile 6 after 3 blows 0 stood 3 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:drowned=1/after 1/blows 0/stood 1; minecraft:pig=4/after 0/blows 0; 
+8042 stand odd: minecraft:drowned after the player but stood dist 29.7 moved 0.3 seen true noAi false navDone false hand stone_longsword goals [AdvancedCombatGoal, AdvancedChasingGoal] at -70, 61, 55
+8042 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+8042 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+8242 stand 14000 fps 15 mspt 29.7 max 69.7 entities 387 mobs40 17 hostile 6 after 3 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:drowned=1/after 1/blows 0; minecraft:pig=4/after 0/blows 0; 
+8242 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+8242 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+8441 stand 14000 fps 14 mspt 25.3 max 43.4 entities 389 mobs40 18 hostile 7 after 3 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:drowned=1/after 1/blows 0; minecraft:pig=4/after 0/blows 0; 
+8441 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+8441 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+8641 stand 14000 fps 15 mspt 24.2 max 39.8 entities 382 mobs40 20 hostile 8 after 3 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:drowned=1/after 1/blows 0; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+8641 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+8641 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+8842 stand 14000 fps 15 mspt 25.8 max 43.8 entities 378 mobs40 18 hostile 6 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+8842 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+8842 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+9041 stand 14000 fps 11 mspt 29.8 max 62.1 entities 378 mobs40 17 hostile 5 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+9041 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+9041 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+9241 stand 14000 fps 14 mspt 24.3 max 50.5 entities 377 mobs40 17 hostile 4 after 2 blows 0 stood 2 noblow 0 spin 0 | awakened:suppressor=2/after 2/blows 0/stood 2; minecraft:pig=4/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+9241 stand odd: awakened:suppressor after the player but stood dist 15.8 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -54, 62, 53
+9241 stand odd: awakened:suppressor after the player but stood dist 15.5 moved 0.0 seen true noAi false navDone true hand air goals [RangedAttackGoal] at -51, 63, 56
+9261 stand: profile of 7225 ticks over 360.9 s saved
+9261 stand: blows on the player by kind over the window [awakened:suppressor (shot)=24, awakened:overseer=1]
+9441 finished: complete (stand)
