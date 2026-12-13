@@ -3416,7 +3416,8 @@ public final class Look {
                             int x = spawn.getX() + dx, z = spawn.getZ() + dz;
                             int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                             BlockPos ground = new BlockPos(x, top - 1, z);
-                            if (level.getFluidState(ground).isEmpty() && level.getFluidState(ground.above()).isEmpty()
+                            // (r97b) not a tall building's roof (the second stand was at y 253, over a tower)
+                            if (top < 140 && level.getFluidState(ground).isEmpty() && level.getFluidState(ground.above()).isEmpty()
                                 && level.getBlockState(ground).isFaceSturdy(level, ground, net.minecraft.core.Direction.UP)
                                 && level.canSeeSky(ground.above())) {
                                 sp = ground.above();
