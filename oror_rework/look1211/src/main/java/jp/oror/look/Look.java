@@ -197,6 +197,13 @@ public final class Look {
             shot(mc, pendingShot);
             pendingShot = null;
         }
+        if (ONLY.equals("stand") && t >= 3) {
+            // (r97, the user: "大体のモブが重いし反応しないことがある", "動かない・攻撃してこない", "ガクガク・回転・滑る", "まだかなり
+            // 重い") the player as the user plays: on the ground at the spawn at night for six minutes; what each mob about does
+            // (comes, strikes, stands, spins), the server's tick time and the vanilla profiler's sections over that window
+            standScene(mc, t);
+            return;
+        }
         if (ONLY.equals("tour") && t >= 3) {
             // (r84, the user: "全体的に動作が変なのと重いのと建物の作りが変なのと旧建物の残骸が道にある") no stage: the world as a
             // player meets it - the summoning chamber, the villages about, the capital - its tick time, entities and frames
@@ -3360,6 +3367,190 @@ public final class Look {
         PLAN.put(c0 + 3250, () -> tourAudit(mc, "spawn again (after the tour)"));
         PLAN.put(c0 + 3350, () -> finish(mc, "complete (tour)"));
         note("tour planned to tick " + (c0 + 3350));
+    }
+
+    private static final java.util.Map<UUID, double[]> STAND_LAST = new java.util.HashMap<>();
+    private static final java.util.Map<String, Integer> STAND_HITS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<UUID, Integer> STAND_HIT_BY = new java.util.concurrent.ConcurrentHashMap<>();
+    private static boolean standListening;
+    private static final int STAND_FROM = 1200, STAND_LEN = 7200;
+
+    private static String typeOf(Entity e) {
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+    }
+
+    private static void standScene(Minecraft mc, int t) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        String name = mc.player.getGameProfile().getName();
+        if (t == 3) {
+            mc.options.hideGui = true;
+            if (!standListening) {
+                standListening = true;
+                NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) -> {
+                    Entity by = e.getSource().getEntity();
+                    if (e.getEntity() instanceof ServerPlayer && by != null && by != e.getEntity()) {
+                        STAND_HITS.merge(typeOf(by) + (e.getSource().getDirectEntity() != by ? " (shot)" : ""), 1, Integer::sum);
+                        STAND_HIT_BY.merge(by.getUUID(), 1, Integer::sum);
+                    }
+                });
+            }
+            server.execute(() -> {
+                for (String c : new String[]{"difficulty normal", "gamemode survival " + name, "effect give " + name + " minecraft:resistance infinite 4 true",
+                    "effect give " + name + " minecraft:saturation infinite 0 true", "effect give " + name + " minecraft:regeneration infinite 4 true",
+                    "gamerule doDaylightCycle false", "time set 14000", "weather clear 100000"}) {
+                    command(server, c);
+                }
+                ServerLevel level = server.overworld();
+                BlockPos sp = level.getSharedSpawnPos();
+                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sp.getX(), sp.getZ());
+                command(server, String.format(java.util.Locale.ROOT, "tp %s %d %d %d 0 20", name, sp.getX(), y, sp.getZ()));
+                note("stand at " + sp.getX() + " " + y + " " + sp.getZ() + " biome "
+                    + level.getBiome(new BlockPos(sp.getX(), y, sp.getZ())).unwrapKey().map(k -> k.location().toString()).orElse("?"));
+            });
+            PLAN.put(400, () -> shotWhenDrawn("s01_stand", 400, 900));
+        }
+        if (t == STAND_FROM) {
+            server.execute(() -> {
+                server.startTimeProfiler();
+                note("stand: the server's profiler started");
+            });
+        }
+        if (t >= STAND_FROM && t <= STAND_FROM + STAND_LEN && t % 20 == 0) {
+            boolean report = t > STAND_FROM && (t - STAND_FROM) % 200 == 0;
+            int fps = mc.getFps();
+            server.execute(() -> standSample(server, report, fps));
+        }
+        if (t == STAND_FROM + 1800) {
+            PLAN.put(t + 1, () -> shotWhenDrawn("s02_stand_night", t + 1, t + 400));
+        }
+        if (t == STAND_FROM + STAND_LEN + 20) {
+            server.execute(() -> {
+                try {
+                    var results = server.stopTimeProfiler();
+                    Path dir = mc.gameDirectory.toPath().resolve("look");
+                    Files.createDirectories(dir);
+                    results.saveResults(dir.resolve("server_profile.txt"));
+                    note(String.format(java.util.Locale.ROOT, "stand: profile of %d ticks over %.1f s saved", results.getTickDuration(), results.getNanoDuration() / 1e9));
+                } catch (Throwable error) {
+                    note("stand: profile failed " + error);
+                }
+                java.util.List<java.util.Map.Entry<String, Integer>> hits = new ArrayList<>(STAND_HITS.entrySet());
+                hits.sort((x, y) -> y.getValue() - x.getValue());
+                note("stand: blows on the player by kind over the window " + hits);
+            });
+        }
+        if (t == STAND_FROM + STAND_LEN + 200) {
+            finish(mc, "complete (stand)");
+        }
+    }
+
+    /** Every second: each mob within 40 blocks, where it is and how far it has turned; every ten seconds a summary. */
+    private static void standSample(IntegratedServer server, boolean report, int fps) {
+        try {
+            ServerLevel level = server.overworld();
+            ServerPlayer pl = server.getPlayerList().getPlayers().get(0);
+            List<net.minecraft.world.entity.Mob> mobs = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, pl.getBoundingBox().inflate(40), Entity::isAlive);
+            // per mob: x and z at the window's start, turning summed, last yaw, seconds near the player while after it
+            for (var m : mobs) {
+                double[] s = STAND_LAST.computeIfAbsent(m.getUUID(), k -> new double[]{m.getX(), m.getZ(), 0, m.getYRot(), 0});
+                s[2] += Math.abs(net.minecraft.util.Mth.wrapDegrees(m.getYRot() - (float) s[3]));
+                s[3] = m.getYRot();
+                if (m.getTarget() == pl && m.distanceTo(pl) < 3.5F) {
+                    s[4]++;
+                }
+            }
+            if (!report) {
+                return;
+            }
+            int hostile = 0, after = 0, stuck = 0, spinning = 0, closeNoBlow = 0, blows = 0;
+            java.util.Map<String, int[]> kinds = new java.util.TreeMap<>();
+            List<String> odd = new ArrayList<>();
+            java.util.Set<UUID> alive = new java.util.HashSet<>();
+            for (var m : mobs) {
+                alive.add(m.getUUID());
+                double[] s = STAND_LAST.get(m.getUUID());
+                double moved = Math.sqrt((m.getX() - s[0]) * (m.getX() - s[0]) + (m.getZ() - s[1]) * (m.getZ() - s[1]));
+                int hit = STAND_HIT_BY.getOrDefault(m.getUUID(), 0);
+                boolean enemy = m instanceof net.minecraft.world.entity.monster.Enemy;
+                boolean onMe = m.getTarget() == pl;
+                float dist = m.distanceTo(pl);
+                int[] k = kinds.computeIfAbsent(typeOf(m), x -> new int[6]);
+                k[0]++;
+                String why = null;
+                if (enemy) {
+                    hostile++;
+                }
+                if (onMe) {
+                    after++;
+                    k[1]++;
+                    blows += hit;
+                    k[2] += hit;
+                    if (dist > 4 && moved < 1.0 && hit == 0) {
+                        stuck++;
+                        k[3]++;
+                        why = "after the player but stood";
+                    } else if (s[4] >= 5 && hit == 0) {
+                        closeNoBlow++;
+                        k[4]++;
+                        why = "next to the player, no blow";
+                    }
+                }
+                if (s[2] > 1440 && moved < 2) {
+                    spinning++;
+                    k[5]++;
+                    why = (why == null ? "" : why + ", ") + String.format(java.util.Locale.ROOT, "turned %.0f deg in place", s[2]);
+                }
+                if (why != null && odd.size() < 8) {
+                    List<String> goals = new ArrayList<>();
+                    for (var g : m.goalSelector.getAvailableGoals()) {
+                        if (g.isRunning()) {
+                            goals.add(g.getGoal().getClass().getSimpleName());
+                        }
+                    }
+                    odd.add(String.format(java.util.Locale.ROOT, "%s %s dist %.1f moved %.1f seen %b noAi %b navDone %b hand %s goals %s at %s",
+                        typeOf(m), why, dist, moved, m.hasLineOfSight(pl), m.isNoAi(), m.getNavigation().isDone(),
+                        net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getPath(), goals,
+                        m.blockPosition().toShortString()));
+                }
+                s[0] = m.getX();
+                s[1] = m.getZ();
+                s[2] = 0;
+                s[4] = 0;
+            }
+            STAND_LAST.keySet().retainAll(alive);
+            STAND_HIT_BY.clear();
+            long sum = 0, max = 0;
+            long[] times;
+            try {
+                times = (long[]) net.minecraft.server.MinecraftServer.class.getMethod("getTickTimesNanos").invoke(server);
+            } catch (NoSuchMethodException none) {
+                java.lang.reflect.Field f = net.minecraft.server.MinecraftServer.class.getDeclaredField("tickTimesNanos");
+                f.setAccessible(true);
+                times = (long[]) f.get(server);
+            }
+            for (long v : times) {
+                sum += v;
+                max = Math.max(max, v);
+            }
+            int all = 0;
+            for (Entity e : level.getAllEntities()) {
+                all++;
+            }
+            StringBuilder b = new StringBuilder();
+            kinds.forEach((kind, k) -> {
+                if (k[1] > 0 || k[5] > 0 || k[0] >= 4) {
+                    b.append(kind).append('=').append(k[0]).append("/after ").append(k[1]).append("/blows ").append(k[2])
+                        .append(k[3] > 0 ? "/stood " + k[3] : "").append(k[4] > 0 ? "/noblow " + k[4] : "").append(k[5] > 0 ? "/spin " + k[5] : "").append("; ");
+                }
+            });
+            note(String.format(java.util.Locale.ROOT, "stand %d fps %d mspt %.1f max %.1f entities %d mobs40 %d hostile %d after %d blows %d stood %d noblow %d spin %d | %s",
+                level.getDayTime() % 24000, fps, sum / 1e6 / times.length, max / 1e6, all, mobs.size(), hostile, after, blows, stuck, closeNoBlow, spinning, b));
+            for (String o : odd) {
+                note("stand odd: " + o);
+            }
+        } catch (Throwable error) {
+            note("stand sample failed: " + error);
+        }
     }
 
     /** The server's tick time and entities (audit) and this client's frame rate. */
