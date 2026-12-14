@@ -3594,6 +3594,33 @@ public final class Look {
             for (String o : idle) {
                 note("stand idle hostile: " + o);
             }
+            // (r98) falling blocks round the player (108 were left at the end of r97's stand): what, how old, where, why
+            try {
+                java.util.List<net.minecraft.world.entity.item.FallingBlockEntity> falling = level.getEntitiesOfClass(
+                    net.minecraft.world.entity.item.FallingBlockEntity.class, pl.getBoundingBox().inflate(64));
+                if (!falling.isEmpty()) {
+                    java.util.Map<String, Integer> byBlock = new java.util.TreeMap<>();
+                    int old = 0, still = 0, noGravity = 0;
+                    for (var f : falling) {
+                        byBlock.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(f.getBlockState().getBlock()).toString(), 1, Integer::sum);
+                        if (f.time > 100) {
+                            old++;
+                        }
+                        if (f.getDeltaMovement().lengthSqr() < 1e-6) {
+                            still++;
+                        }
+                        if (f.isNoGravity()) {
+                            noGravity++;
+                        }
+                    }
+                    var f0 = falling.get(0);
+                    note(String.format(java.util.Locale.ROOT, "stand falling blocks: %d (older than 5 s %d, still %d, no gravity %d) %s; first %s at %.1f %.1f %.1f age %d motion %s tags %s",
+                        falling.size(), old, still, noGravity, byBlock, f0.getBlockState(), f0.getX(), f0.getY(), f0.getZ(), f0.time,
+                        f0.getDeltaMovement(), f0.getTags()));
+                }
+            } catch (Throwable error) {
+                note("stand falling blocks failed: " + error);
+            }
             try {
                 var state = level.getChunkSource().getLastSpawnState();
                 if (state != null) {

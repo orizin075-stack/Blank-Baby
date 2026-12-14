@@ -331,6 +331,17 @@ jobs:
             for c in $(unzip -l "$AC" | grep -o -E 'com/github/alexmodguy/alexscaves/mixin/[A-Za-z/]*(BiomeSource|NoiseBased|Climate)[A-Za-z]*\.class' | sort -u); do
               echo "== $c"; javap -c -p -cp "$AC" "${c%.class}" | head -n 200
             done
+            # (r98) its hook on every entity's move (ac_collide, 7% of the server thread standing at night) and Friends &
+            # Foes' wrapper of every chunk's tick (addZombieHorseSpawnEvent, 2% self)
+            for c in $(unzip -l "$AC" | grep -o -E 'com/github/alexmodguy/alexscaves/mixin/[A-Za-z/]*Entity[A-Za-z]*Mixin\.class' | sort -u); do
+              if javap -p -cp "$AC" "${c%.class}" 2>/dev/null | grep -q ac_collide; then
+                echo "== $c"; javap -c -p -cp "$AC" "${c%.class}" | awk '/ac_collide/ {on=1} on {print} on && /^$/ {on=0}' | head -n 200
+              fi
+            done
+            FF=$(ls "$RUNNER_TEMP"/pack053/*.jar | grep -i friendsandfoes | head -n 1)
+            for c in $(unzip -l "$FF" | grep -o -E 'com/faboslav/friendsandfoes/[A-Za-z/]*ServerWorld[A-Za-z]*\.class|com/faboslav/friendsandfoes/[A-Za-z/]*ServerLevel[A-Za-z]*\.class' | sort -u); do
+              echo "== $c"; javap -c -p -cp "$FF" "${c%.class}" | awk '/ZombieHorse/ {on=1} on {print} on && /^$/ {on=0}' | head -n 160
+            done
           } > out/ac_magnet_bytecode.txt 2>&1 || true
       - name: Dedicated server - Grand Citadel with its court and garrison, the hundred-man battle, tanks and aircraft
         env:

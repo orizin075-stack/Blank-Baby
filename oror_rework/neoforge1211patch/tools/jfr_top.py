@@ -32,6 +32,9 @@ def mods_of(frames):
 
 # (r95) the client's render thread is the JVM's main thread, renamed once the game starts: JFR may keep the first name
 THREADS = {'Server thread': 'server', 'Render thread': 'render', 'main': 'render'}
+PROBES = ('EntitySectionStorage.getEntities', 'ac_collide', 'ServerLevel.tickChunk', 'NaturalSpawner.spawnCategoryForPosition',
+          'PathFinder.findPath', 'Brain.tick', 'EventHooks.fireEntityTickPost', 'EventHooks.fireEntityTickPre', 'Entity.move',
+          'GoalSelector.tick', 'Level.tickBlockEntities')
 FRAME = re.compile(r'^\s+([\w$.<>/]+)\(')
 
 
@@ -56,6 +59,10 @@ def main(path):
     chunk_wait = collections.Counter()
     chunk_wait_n = 0
     renderers = collections.Counter()
+    # (r98, the user: "デバッグして まだ下げれる") for the server's costly services, who calls them (the six frames under
+    # the outermost call) and what they spend it on (the six frames over it)
+    probes = {k: (collections.Counter(), collections.Counter()) for k in PROBES}
+    probe_n = collections.Counter()
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
             if line.startswith('jdk.ExecutionSample') or line.startswith('jdk.NativeMethodSample'):
@@ -109,6 +116,14 @@ def main(path):
                             r = next((fr for fr in reversed(frames[:idx]) if 'Renderer' in fr and 'EntityRenderDispatcher' not in fr), None)
                             if r:
                                 renderers[r] += 1
+                    if thread == 'server':
+                        for p in PROBES:
+                            idx = max((i for i, fr in enumerate(frames) if p in fr), default=-1)
+                            if idx >= 0:
+                                probe_n[p] += 1
+                                mod = next((fr for fr in frames[idx + 7:] if mods_of([fr])), '')
+                                probes[p][0][' < '.join(frames[idx + 1:idx + 7]) + (' ... ' + mod if mod else '')] += 1
+                                probes[p][1][' > '.join(reversed(frames[max(0, idx - 6):idx]))] += 1
                     first = next((fr for fr in frames if fr.startswith('jp.oror')), None)
                     if first:
                         oror[thread][first] += 1
@@ -135,6 +150,14 @@ def main(path):
             print('%6.2f%%  %s' % (100.0 * v / n, k))
         print()
     n = max(1, total['server'])
+    print('== server services: inclusive share, callers (six frames under), and what it spends it on (six frames over)')
+    for p in PROBES:
+        print('-- %s: %.2f%%' % (p, 100.0 * probe_n[p] / n))
+        for k, v in probes[p][0].most_common(8):
+            print('   < %6.2f%%  %s' % (100.0 * v / n, k))
+        for k, v in probes[p][1].most_common(8):
+            print('   > %6.2f%%  %s' % (100.0 * v / n, k))
+    print()
     print('== server thread waiting on a chunk: %.2f%% of its samples; who asked (six frames under the chunk lookup)' % (100.0 * chunk_wait_n / n))
     for k, v in chunk_wait.most_common(15):
         print('%6.2f%%  %s' % (100.0 * v / n, k))

@@ -34,11 +34,14 @@ public abstract class SpawnThrottleMixin {
             return;
         }
         int x = chunk.getPos().x, z = chunk.getPos().z;
-        if (((x + z + level.getGameTime()) & 1L) != 0) {
+        // (r98) the monsters on every other tick; the kinds whose cap never fills about the player (bats, fish, squid,
+        // axolotls, the glares: 0/15, 0/20, 0/5 all night in the standing check) on every fourth, each chunk in turn
+        long mask = category == MobCategory.MONSTER ? 1L : 3L;
+        if (((x + z + level.getGameTime()) & mask) != 0) {
             ci.cancel();
             if (!oror$told) {
                 oror$told = true;
-                OROR$LOG.info("SPAWN-THROTTLE natural spawning tried in each chunk on every other tick (half the cost)");
+                OROR$LOG.info("SPAWN-THROTTLE natural spawning tried in each chunk on every other tick for monsters, every fourth for the other kinds");
             }
         }
     }
