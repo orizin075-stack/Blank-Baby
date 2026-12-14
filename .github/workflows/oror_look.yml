@@ -119,6 +119,11 @@ jobs:
               for c in $(unzip -l "$WJ" | grep -o -E 'com/awakenedmod/[A-Za-z0-9_/$]*[Mm]ixin[A-Za-z0-9_/$]*\.class' | sort -u | head -n 120); do
                 if javap -p -cp "$WJ" "${c%.class}" 2>/dev/null | grep -q holdPreviousTick; then echo "== $c"; javap -c -p -cp "$WJ" "${c%.class}" | head -n 200; fi
               done
+              # (r99) Lionfish API's hook on every entity's move (fluidCollision, 2.8% of the server thread)
+              LJ=$(ls $G/mods/lionfishapi-*.jar $G/mods/*lionfish*.jar 2>/dev/null | head -n 1)
+              for c in $(unzip -l "$LJ" | grep -o -E '[A-Za-z0-9_/$]*[Mm]ixin[A-Za-z0-9_/$]*\.class' | sort -u | head -n 120); do
+                if javap -p -cp "$LJ" "${c%.class}" 2>/dev/null | grep -q fluidCollision; then echo "== $c"; javap -c -p -cp "$LJ" "${c%.class}" | head -n 300; fi
+              done
             } > $OUT/aaa_bytecode.txt 2>&1 || true
             exit 0
           fi
