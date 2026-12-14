@@ -103,7 +103,16 @@ public final class Look {
                 }
             }
             case CREATE -> {
-                if (screen instanceof CreateWorldScreen) {
+                if (screen instanceof CreateWorldScreen create) {
+                    if (onScreen == 30 && "stand".equals(ONLY)) {
+                        // (r99) the stand on one fixed world, so that two runs stand in the same place and compare
+                        try {
+                            create.getUiState().setSeed(STAND_SEED);
+                            note("stand seed " + STAND_SEED);
+                        } catch (RuntimeException | LinkageError ex) {
+                            note("stand seed not set: " + ex);
+                        }
+                    }
                     if (onScreen == 60 && !press(screen, Set.of("selectWorld.create"))) {
                         note("no create button");
                     }
@@ -154,6 +163,7 @@ public final class Look {
 
     /** (058) One part only, from the workflow's input: "relics" goes from the stage straight to the relics' scenes. */
     private static final String ONLY = String.valueOf(System.getenv("OROR_LOOK_ONLY")).trim();
+    private static final String STAND_SEED = "villagercraft-stand";
 
     /** (059f) A frame waited for: taken as soon as the chunks about the camera have come and been drawn, or at its deadline. */
     private static String pendingShot;
