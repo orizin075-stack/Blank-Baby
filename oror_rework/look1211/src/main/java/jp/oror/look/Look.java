@@ -3379,6 +3379,9 @@ public final class Look {
         return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
     }
 
+    private static volatile long tickStart;
+    private static final List<String> SPIKES = new ArrayList<>();
+
     private static void standScene(Minecraft mc, int t) {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
@@ -3391,6 +3394,19 @@ public final class Look {
                     if (e.getEntity() instanceof ServerPlayer && by != null && by != e.getEntity()) {
                         STAND_HITS.merge(typeOf(by) + (e.getSource().getDirectEntity() != by ? " (shot)" : ""), 1, Integer::sum);
                         STAND_HIT_BY.merge(by.getUUID(), 1, Integer::sum);
+                    }
+                });
+                // (r98, the user: "デバッグして まだ下げれる"; r97's stand: ticks of 100-180 ms now and then) each server tick
+                // over 60 ms, by the wall clock, so that the profile's samples in those ticks can be told apart
+                NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre e) -> tickStart = System.nanoTime());
+                NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+                    long ns = System.nanoTime() - tickStart;
+                    if (tickStart != 0 && ns > 60_000_000L && SPIKES.size() < 5000) {
+                        java.time.LocalTime end = java.time.LocalTime.now();
+                        java.time.LocalTime start = end.minusNanos(ns);
+                        synchronized (SPIKES) {
+                            SPIKES.add(start + " " + end + " " + (ns / 1_000_000L));
+                        }
                     }
                 });
             }
@@ -4025,6 +4041,11 @@ public final class Look {
             Files.createDirectories(dir);
             synchronized (log) {
                 Files.write(dir.resolve("result.txt"), new ArrayList<>(log), StandardCharsets.UTF_8);
+            }
+            synchronized (SPIKES) {
+                if (!SPIKES.isEmpty()) {
+                    Files.write(dir.resolve("spikes.txt"), new ArrayList<>(SPIKES), StandardCharsets.UTF_8);
+                }
             }
         } catch (Exception error) {
             LOG.error("[look] cannot write the result", error);

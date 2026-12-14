@@ -3,7 +3,7 @@
 methods most often anywhere in it (inclusive, once per sample), and the first OROR method under each sample (who in
 OROR is behind the time, whatever it called).
 """
-import collections, re, sys
+import bisect, collections, re, sys
 
 # (r95, the user: "どれが重くしてるかも調べて") each sample's mods: a frame of a mod's own package (its first three parts,
 # or two for a short one), or a mixin's method merged into another class (handler$...$<modid>$..., wrapOperation$... and
@@ -38,7 +38,33 @@ PROBES = ('EntitySectionStorage.getEntities', 'ac_collide', 'ServerLevel.tickChu
 FRAME = re.compile(r'^\s+([\w$.<>/]+)\(')
 
 
-def main(path):
+def tod(t):
+    """Seconds of the day from HH:MM:SS(.fff...)."""
+    h, m, sec = t.split(':')
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def load_spikes(path):
+    out = []
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                p = line.split()
+                if len(p) >= 3:
+                    out.append((tod(p[0]), tod(p[1]), int(p[2])))
+    except (OSError, ValueError):
+        return []
+    out.sort()
+    return out
+
+
+def main(path, spikes_path=None):
+    # (r98) the server ticks over 60 ms (the look's stand writes them by the wall clock): the samples in them, apart
+    spikes = load_spikes(spikes_path) if spikes_path else []
+    starts = [a for a, _, _ in spikes]
+    sp_n = 0
+    sp_mod, sp_self, sp_incl, sp_oror = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
+    stime = None
     self_c = {k: collections.Counter() for k in THREADS.values()}
     incl = {k: collections.Counter() for k in THREADS.values()}
     oror = {k: collections.Counter() for k in THREADS.values()}
@@ -72,7 +98,12 @@ def main(path):
                 native = line.startswith('jdk.NativeMethodSample')
                 continue
             s = line.strip()
-            if s.startswith('sampledThread = '):
+            if s.startswith('startTime = '):
+                try:
+                    stime = tod(s.split()[2])
+                except (IndexError, ValueError):
+                    stime = None
+            elif s.startswith('sampledThread = '):
                 m = re.match(r'sampledThread = "(.*?)"', s)
                 names[(m.group(1) if m else '?', native)] += 1
                 thread = THREADS.get(m.group(1)) if m else None
@@ -116,6 +147,18 @@ def main(path):
                             r = next((fr for fr in reversed(frames[:idx]) if 'Renderer' in fr and 'EntityRenderDispatcher' not in fr), None)
                             if r:
                                 renderers[r] += 1
+                    if thread == 'server' and spikes and stime is not None:
+                        i = bisect.bisect_right(starts, stime) - 1
+                        if i >= 0 and spikes[i][0] <= stime <= spikes[i][1]:
+                            sp_n += 1
+                            sp_self[frames[0]] += 1
+                            for fr in set(frames):
+                                sp_incl[fr] += 1
+                            for mod in mods_of(frames):
+                                sp_mod[mod] += 1
+                            fo = next((fr for fr in frames if fr.startswith('jp.oror')), None)
+                            if fo:
+                                sp_oror[fo] += 1
                     if thread == 'server':
                         for p in PROBES:
                             idx = max((i for i, fr in enumerate(frames) if p in fr), default=-1)
@@ -158,6 +201,23 @@ def main(path):
         for k, v in probes[p][1].most_common(8):
             print('   > %6.2f%%  %s' % (100.0 * v / n, k))
     print()
+    if spikes:
+        print('== server ticks over 60 ms: %d (longest %d ms, %d over 100 ms), %d samples in them' % (
+            len(spikes), max(d for _, _, d in spikes), sum(1 for _, _, d in spikes if d > 100), sp_n))
+        m = max(1, sp_n)
+        print('-- by mod')
+        for k, v in sp_mod.most_common(30):
+            print('%6.2f%%  %s' % (100.0 * v / m, k))
+        print('-- self')
+        for k, v in sp_self.most_common(25):
+            print('%6.2f%%  %s' % (100.0 * v / m, k))
+        print('-- inclusive')
+        for k, v in sp_incl.most_common(60):
+            print('%6.2f%%  %s' % (100.0 * v / m, k))
+        print('-- first OROR frame')
+        for k, v in sp_oror.most_common(20):
+            print('%6.2f%%  %s' % (100.0 * v / m, k))
+        print()
     print('== server thread waiting on a chunk: %.2f%% of its samples; who asked (six frames under the chunk lookup)' % (100.0 * chunk_wait_n / n))
     for k, v in chunk_wait.most_common(15):
         print('%6.2f%%  %s' % (100.0 * v / n, k))
@@ -183,4 +243,4 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
