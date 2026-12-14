@@ -1,254 +1,109 @@
-353 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-453 screenshot popup_VersionCheckWarningScreen
-453 press gui.proceed
-454 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-555 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-615 press selectWorld.create
-616 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-716 screenshot popup_ConfirmScreen
-716 press gui.yes
-717 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-739 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-739 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-739 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-739 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-739 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-739 chat: OrorTester has made the advancement [Suit Up]
-739 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-739 chat: OrorTester has made the advancement [Ice and Fire]
-739 chat: 【鈴の村】村が「村」に発展しました（村人4人）
-740 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-749 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-862 chat: Battle dimension backup completed.
-891 screen none in LOADING
-897 stand at -4 64 -4 biome minecraft:plains
-897 chat: Your game mode has been updated to Creative Mode
-897 chat: Your game mode has been updated to Survival Mode
-1791 frame s01_stand after 540 ticks (not all drawn)
-1791 screenshot s01_stand
-2091 stand: the server's profiler started
-2291 stand 14000 fps 16 mspt 25.6 max 83.0 entities 388 mobs40 47 hostile 38 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:pillager=5/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
-2291 stand spawn caps: chunks 289 monster 70/70 creature 80/10 ambient 3/15 axolotls 0/5 underground_water_creature 7/5 water_creature 5/5 water_ambient 4/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 3/1
-2491 stand 14000 fps 18 mspt 21.2 max 50.0 entities 389 mobs40 45 hostile 36 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:pillager=5/after 0/blows 0; minecraft:skeleton=28/after 0/blows 0; 
-2491 stand spawn caps: chunks 289 monster 72/70 creature 79/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 4/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 2/1
-2691 stand 14000 fps 16 mspt 25.4 max 81.1 entities 386 mobs40 53 hostile 44 after 16 blows 0 stood 2 noblow 0 spin 0 | minecraft:pillager=13/after 13/blows 0/stood 2; minecraft:skeleton=27/after 0/blows 0; minecraft:vindicator=3/after 3/blows 0; 
-2691 stand odd: minecraft:pillager after the player but stood dist 40.5 moved 0.0 seen false noAi false navDone false hand glove goals [AdvancedCombatGoal, AdvancedChasingGoal] at 7, 63, 35
-2691 stand odd: minecraft:pillager after the player but stood dist 42.0 moved 0.0 seen false noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 7, 63, 37
-2691 stand spawn caps: chunks 289 monster 71/70 creature 79/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 4/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 2/1
-2891 stand 14000 fps 15 mspt 30.3 max 74.4 entities 399 mobs40 53 hostile 44 after 18 blows 5 stood 0 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 5; minecraft:skeleton=25/after 0/blows 0; minecraft:vindicator=3/after 3/blows 0; 
-2891 stand spawn caps: chunks 289 monster 69/70 creature 79/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 2/1
-3091 stand 14000 fps 14 mspt 26.8 max 93.8 entities 436 mobs40 52 hostile 43 after 18 blows 6 stood 1 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 6; minecraft:skeleton=23/after 0/blows 0; minecraft:vindicator=3/after 3/blows 0/stood 1; 
-3091 stand odd: minecraft:vindicator after the player but stood dist 30.4 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3091 stand spawn caps: chunks 289 monster 70/70 creature 79/10 ambient 3/15 axolotls 0/5 underground_water_creature 8/5 water_creature 7/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-3291 stand 14000 fps 14 mspt 28.7 max 90.8 entities 463 mobs40 49 hostile 39 after 18 blows 7 stood 2 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 7; minecraft:skeleton=20/after 0/blows 0; minecraft:vindicator=3/after 3/blows 0/stood 2; 
-3291 stand odd: minecraft:vindicator after the player but stood dist 37.0 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3291 stand odd: minecraft:vindicator after the player but stood dist 37.0 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3291 stand spawn caps: chunks 289 monster 70/70 creature 75/10 ambient 3/15 axolotls 0/5 underground_water_creature 8/5 water_creature 6/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-3491 stand 14000 fps 13 mspt 34.1 max 181.4 entities 502 mobs40 56 hostile 46 after 18 blows 11 stood 2 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 7; minecraft:skeleton=27/after 0/blows 0; minecraft:vindicator=3/after 3/blows 4/stood 2; 
-3491 stand odd: minecraft:vindicator after the player but stood dist 38.6 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3491 stand odd: minecraft:vindicator after the player but stood dist 38.6 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3491 stand spawn caps: chunks 289 monster 70/70 creature 75/10 ambient 3/15 axolotls 0/5 underground_water_creature 7/5 water_creature 5/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-3691 stand 14000 fps 12 mspt 28.7 max 154.7 entities 548 mobs40 63 hostile 50 after 18 blows 11 stood 2 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 3; minecraft:salmon=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=3/after 3/blows 8/stood 2; 
-3691 stand odd: minecraft:vindicator after the player but stood dist 39.5 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3691 stand odd: minecraft:vindicator after the player but stood dist 39.5 moved 0.0 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 9, 64, 12
-3691 stand spawn caps: chunks 289 monster 70/70 creature 75/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-3891 stand 14000 fps 7 mspt 31.9 max 119.6 entities 571 mobs40 64 hostile 49 after 16 blows 17 stood 0 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 11; minecraft:salmon=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=1/after 1/blows 6; 
-3891 stand spawn caps: chunks 289 monster 68/70 creature 67/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-4091 stand 14000 fps 7 mspt 37.0 max 132.8 entities 603 mobs40 62 hostile 48 after 16 blows 8 stood 0 noblow 0 spin 0 | minecraft:pillager=15/after 15/blows 3; minecraft:salmon=4/after 0/blows 0; minecraft:skeleton=28/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=2/after 1/blows 5; 
-4091 stand spawn caps: chunks 289 monster 70/70 creature 71/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 5/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-4291 frame s02_stand_night after 439 ticks (not all drawn)
-4291 screenshot s02_stand_night
-4291 stand 14000 fps 16 mspt 25.6 max 107.8 entities 600 mobs40 77 hostile 61 after 16 blows 6 stood 0 noblow 0 spin 0 | minecraft:pillager=21/after 15/blows 3; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 3; 
-4291 stand spawn caps: chunks 289 monster 69/70 creature 71/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 11/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-4491 stand 14000 fps 22 mspt 26.9 max 91.3 entities 598 mobs40 82 hostile 66 after 16 blows 2 stood 0 noblow 1 spin 0 | minecraft:pillager=24/after 15/blows 2; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=34/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0/noblow 1; 
-4491 stand odd: minecraft:vindicator next to the player, no blow dist 3.8 moved 5.2 seen true noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 2, 62, -48
-4491 stand spawn caps: chunks 289 monster 70/70 creature 72/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 11/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-4691 stand 14000 fps 25 mspt 28.2 max 92.3 entities 570 mobs40 83 hostile 66 after 11 blows 2 stood 0 noblow 0 spin 0 | minecraft:pillager=24/after 10/blows 2; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=34/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-4691 stand idle hostile: minecraft:pillager dist 12.3 dy 7.6 seen false target none moved 0.3 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4691 stand idle hostile: minecraft:pillager dist 8.4 dy 7.5 seen false target none moved 5.9 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4691 stand idle hostile: minecraft:pillager dist 8.7 dy 7.5 seen false target none moved 6.5 noAi false persistent true goals [FloatGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4691 stand idle hostile: minecraft:pillager dist 9.5 dy 7.6 seen false target none moved 4.3 noAi false persistent true goals [RandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4691 stand idle hostile: minecraft:pillager dist 9.1 dy 7.6 seen false target none moved 4.8 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4691 stand spawn caps: chunks 289 monster 70/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 11/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-4891 stand 14000 fps 23 mspt 24.4 max 89.6 entities 554 mobs40 80 hostile 65 after 15 blows 3 stood 3 noblow 0 spin 0 | minecraft:pillager=24/after 14/blows 3/stood 3; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-4891 stand odd: minecraft:pillager after the player but stood dist 9.4 moved 0.9 seen true noAi false navDone false hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 2, 62, -47
-4891 stand odd: minecraft:pillager after the player but stood dist 8.8 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 3, 62, -47
-4891 stand odd: minecraft:pillager after the player but stood dist 10.2 moved 0.4 seen true noAi false navDone false hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 0, 62, -47
-4891 stand idle hostile: minecraft:pillager dist 14.1 dy 7.4 seen false target none moved 0.0 noAi false persistent true goals [FloatGoal, LookAtPlayerGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-4892 stand falling blocks: 1 (older than 5 s 0, still 0, no gravity 0) {supplementaries:ash=1}; first Block{supplementaries:ash}[layers=1] at 9.5 -0.1 -22.5 age 0 motion (0.0, -0.358537298500408, 0.0) tags []
-4892 stand spawn caps: chunks 289 monster 71/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 12/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-5091 stand 14000 fps 22 mspt 21.3 max 36.8 entities 534 mobs40 78 hostile 63 after 15 blows 1 stood 0 noblow 0 spin 0 | minecraft:pillager=24/after 14/blows 1; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-5091 stand idle hostile: minecraft:pillager dist 15.5 dy 7.7 seen false target none moved 0.6 noAi false persistent true goals [RandomStrollGoal, LookAtPlayerGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-5091 stand spawn caps: chunks 289 monster 70/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 12/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-5291 stand 14000 fps 28 mspt 29.7 max 73.1 entities 541 mobs40 76 hostile 59 after 16 blows 3 stood 2 noblow 0 spin 0 | minecraft:pillager=21/after 15/blows 3/stood 2; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-5291 stand odd: minecraft:pillager after the player but stood dist 9.3 moved 0.4 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -51
-5291 stand odd: minecraft:pillager after the player but stood dist 9.6 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 4, 62, -51
-5291 stand spawn caps: chunks 289 monster 71/70 creature 72/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 12/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-5492 stand 14000 fps 15 mspt 25.0 max 43.3 entities 533 mobs40 81 hostile 63 after 16 blows 4 stood 2 noblow 0 spin 0 | minecraft:pillager=24/after 15/blows 4/stood 2; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-5492 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.7 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -51
-5492 stand odd: minecraft:pillager after the player but stood dist 8.4 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 4, 62, -48
-5492 stand spawn caps: chunks 289 monster 70/70 creature 65/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 12/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-5691 stand 14000 fps 22 mspt 22.7 max 73.7 entities 549 mobs40 81 hostile 63 after 16 blows 2 stood 3 noblow 0 spin 0 | minecraft:pillager=23/after 15/blows 2/stood 3; minecraft:salmon=5/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-5691 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-5691 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-5691 stand odd: minecraft:pillager after the player but stood dist 7.3 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-5691 stand spawn caps: chunks 289 monster 70/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 18/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-5891 stand 14000 fps 15 mspt 26.5 max 64.1 entities 572 mobs40 81 hostile 63 after 16 blows 2 stood 13 noblow 0 spin 0 | minecraft:pillager=23/after 15/blows 2/stood 12; minecraft:salmon=5/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0/stood 1; 
-5891 stand odd: minecraft:pillager after the player but stood dist 7.5 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-5891 stand odd: minecraft:pillager after the player but stood dist 7.8 moved 0.4 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-5891 stand odd: minecraft:pillager after the player but stood dist 7.4 moved 0.7 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -49
-5891 stand odd: minecraft:pillager after the player but stood dist 7.4 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-5891 stand odd: minecraft:pillager after the player but stood dist 7.8 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -49
-5891 stand odd: minecraft:pillager after the player but stood dist 7.2 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -50
-5891 stand odd: minecraft:vindicator after the player but stood dist 6.7 moved 0.3 seen true noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 11, 62, -49
-5891 stand odd: minecraft:pillager after the player but stood dist 7.8 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -47
-5891 stand spawn caps: chunks 289 monster 70/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 6/5 water_ambient 18/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 0/1
-6091 stand 14000 fps 22 mspt 21.9 max 35.7 entities 594 mobs40 79 hostile 63 after 16 blows 1 stood 0 noblow 0 spin 0 | minecraft:pillager=23/after 15/blows 1; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-6091 stand spawn caps: chunks 289 monster 71/70 creature 67/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 6/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-6291 stand 14000 fps 22 mspt 26.4 max 69.0 entities 620 mobs40 77 hostile 63 after 14 blows 4 stood 11 noblow 0 spin 0 | minecraft:pillager=23/after 13/blows 4/stood 11; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-6291 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -51
-6291 stand odd: minecraft:pillager after the player but stood dist 8.4 moved 0.3 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -51
-6291 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -50
-6291 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -49
-6291 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -50
-6291 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -49
-6291 stand odd: minecraft:pillager after the player but stood dist 7.9 moved 0.2 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -49
-6291 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.0 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -50
-6291 stand idle hostile: minecraft:pillager dist 8.1 dy 7.5 seen false target none moved 0.4 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-6291 stand idle hostile: minecraft:pillager dist 7.9 dy 7.7 seen true target none moved 0.7 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-6291 stand spawn caps: chunks 289 monster 72/70 creature 73/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 6/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-6492 stand 14000 fps 13 mspt 26.0 max 45.7 entities 627 mobs40 79 hostile 64 after 14 blows 3 stood 11 noblow 0 spin 0 | minecraft:pillager=23/after 13/blows 3/stood 11; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-6492 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 0.1 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -51
-6492 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.2 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -51
-6492 stand odd: minecraft:pillager after the player but stood dist 8.4 moved 0.4 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -50
-6492 stand odd: minecraft:pillager after the player but stood dist 8.0 moved 0.4 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 11, 62, -49
-6492 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.3 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -50
-6492 stand odd: minecraft:pillager after the player but stood dist 8.2 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -49
-6492 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 12, 62, -49
-6492 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.4 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 12, 62, -50
-6492 stand idle hostile: minecraft:pillager dist 8.1 dy 8.0 seen false target none moved 1.1 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-6492 stand idle hostile: minecraft:pillager dist 8.1 dy 8.0 seen false target none moved 0.5 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-6492 stand spawn caps: chunks 289 monster 73/70 creature 73/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-6691 stand 14000 fps 19 mspt 24.7 max 45.6 entities 633 mobs40 82 hostile 65 after 15 blows 6 stood 12 noblow 0 spin 0 | minecraft:pillager=23/after 14/blows 6/stood 11; minecraft:salmon=5/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0/stood 1; 
-6691 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -50
-6691 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 0.3 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -51
-6691 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.4 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -49
-6691 stand odd: minecraft:pillager after the player but stood dist 8.2 moved 0.2 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -49
-6691 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.5 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -50
-6691 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.3 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -49
-6691 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.5 seen true noAi false navDone false hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 13, 62, -49
-6691 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.5 seen true noAi false navDone false hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 12, 62, -50
-6691 stand idle hostile: minecraft:pillager dist 8.2 dy 8.1 seen false target none moved 0.2 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-6691 stand spawn caps: chunks 289 monster 70/70 creature 73/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-6891 stand 14000 fps 20 mspt 26.8 max 273.9 entities 628 mobs40 84 hostile 67 after 16 blows 3 stood 6 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 3/stood 6; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-6891 stand odd: minecraft:pillager after the player but stood dist 7.2 moved 0.7 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -51
-6891 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.4 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -51
-6891 stand odd: minecraft:pillager after the player but stood dist 7.2 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -50
-6891 stand odd: minecraft:pillager after the player but stood dist 7.7 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -50
-6891 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 10, 62, -48
-6891 stand odd: minecraft:pillager after the player but stood dist 7.3 moved 1.0 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 9, 62, -48
-6891 stand idle hostile: minecraft:spider dist 23.5 dy 7.0 seen false target none moved 0.6 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
-6891 stand spawn caps: chunks 289 monster 72/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-7091 stand 14000 fps 13 mspt 30.1 max 73.7 entities 626 mobs40 85 hostile 68 after 16 blows 3 stood 6 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 3/stood 5; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0/stood 1; 
-7091 stand odd: minecraft:pillager after the player but stood dist 8.0 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -50
-7091 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.7 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -49
-7091 stand odd: minecraft:pillager after the player but stood dist 7.7 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-7091 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.2 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -49
-7091 stand odd: minecraft:vindicator after the player but stood dist 7.6 moved 0.8 seen true noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 7, 62, -49
-7091 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 1.0 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 11, 62, -48
-7091 stand spawn caps: chunks 289 monster 70/70 creature 69/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 0/1
-7291 stand 14000 fps 28 mspt 23.9 max 85.3 entities 629 mobs40 83 hostile 68 after 16 blows 4 stood 4 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 4/stood 4; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; 
-7291 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 1.0 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -51
-7291 stand odd: minecraft:pillager after the player but stood dist 8.7 moved 0.8 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -47
-7291 stand odd: minecraft:pillager after the player but stood dist 8.3 moved 0.5 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -47
-7291 stand odd: minecraft:pillager after the player but stood dist 8.2 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -48
-7291 stand spawn caps: chunks 289 monster 72/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-7491 stand 14000 fps 18 mspt 25.1 max 64.3 entities 608 mobs40 85 hostile 67 after 16 blows 3 stood 0 noblow 0 spin 0 | minecraft:pillager=24/after 15/blows 3; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=3/after 1/blows 0; minecraft:zombie=4/after 0/blows 0; 
-7491 stand spawn caps: chunks 289 monster 70/70 creature 64/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-7691 stand 14000 fps 21 mspt 28.3 max 61.9 entities 603 mobs40 84 hostile 66 after 14 blows 2 stood 1 noblow 0 spin 0 | minecraft:pillager=24/after 13/blows 2/stood 1; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=3/after 1/blows 0; 
-7691 stand odd: minecraft:pillager after the player but stood dist 8.9 moved 0.4 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -48
-7691 stand idle hostile: minecraft:pillager dist 8.9 dy 8.3 seen false target none moved 1.2 noAi false persistent true goals [FloatGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-7691 stand idle hostile: minecraft:pillager dist 8.4 dy 8.3 seen false target none moved 1.6 noAi false persistent true goals [FloatGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-7691 stand spawn caps: chunks 289 monster 70/70 creature 72/10 ambient 2/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-7891 stand 14000 fps 16 mspt 30.1 max 54.3 entities 585 mobs40 86 hostile 68 after 14 blows 3 stood 10 noblow 0 spin 0 | minecraft:pillager=23/after 13/blows 3/stood 10; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; minecraft:zombie=4/after 0/blows 0; 
-7891 stand odd: minecraft:pillager after the player but stood dist 8.8 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-7891 stand odd: minecraft:pillager after the player but stood dist 8.8 moved 0.3 seen true noAi false navDone false hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 7, 62, -50
-7891 stand odd: minecraft:pillager after the player but stood dist 8.6 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -49
-7891 stand odd: minecraft:pillager after the player but stood dist 8.7 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -49
-7891 stand odd: minecraft:pillager after the player but stood dist 8.7 moved 0.2 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-7891 stand odd: minecraft:pillager after the player but stood dist 8.8 moved 0.6 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -49
-7891 stand odd: minecraft:pillager after the player but stood dist 8.5 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -49
-7891 stand odd: minecraft:pillager after the player but stood dist 8.7 moved 0.7 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -48
-7891 stand idle hostile: minecraft:pillager dist 9.3 dy 8.6 seen false target none moved 0.0 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-7891 stand idle hostile: minecraft:pillager dist 8.9 dy 8.6 seen false target none moved 0.4 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-7891 stand spawn caps: chunks 289 monster 70/70 creature 64/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-8091 stand 14000 fps 19 mspt 25.7 max 52.6 entities 591 mobs40 85 hostile 65 after 15 blows 6 stood 8 noblow 0 spin 0 | minecraft:pillager=23/after 14/blows 6/stood 7; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=3/after 1/blows 0/stood 1; 
-8091 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-8091 stand odd: minecraft:pillager after the player but stood dist 7.7 moved 0.7 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 8, 62, -51
-8091 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -50
-8091 stand odd: minecraft:pillager after the player but stood dist 7.4 moved 0.3 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -49
-8091 stand odd: minecraft:pillager after the player but stood dist 7.5 moved 0.6 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -49
-8091 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -49
-8091 stand odd: minecraft:vindicator after the player but stood dist 7.6 moved 1.0 seen true noAi false navDone false hand iron_axe goals [FloatGoal, AdvancedCombatGoal, AdvancedChasingGoal] at 9, 62, -50
-8091 stand odd: minecraft:pillager after the player but stood dist 7.5 moved 0.2 seen false noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 9, 62, -47
-8091 stand idle hostile: minecraft:pillager dist 7.5 dy 7.4 seen false target none moved 0.0 noAi false persistent true goals [LookAtPlayerGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-8091 stand spawn caps: chunks 289 monster 70/70 creature 72/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-8291 stand 14000 fps 25 mspt 23.3 max 45.4 entities 583 mobs40 82 hostile 65 after 13 blows 2 stood 0 noblow 0 spin 0 | minecraft:pillager=24/after 12/blows 2; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:vindicator=3/after 1/blows 0; 
-8291 stand idle hostile: minecraft:pillager dist 7.5 dy 7.5 seen false target none moved 2.9 noAi false persistent true goals [FloatGoal, LookAtPlayerGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-8291 stand idle hostile: minecraft:pillager dist 8.4 dy 7.6 seen false target none moved 0.2 noAi false persistent true goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-8291 stand idle hostile: minecraft:pillager dist 8.6 dy 7.6 seen false target none moved 0.4 noAi false persistent true goals [LookAtPlayerGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
-8291 stand spawn caps: chunks 289 monster 70/70 creature 72/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-8491 stand 14000 fps 20 mspt 25.7 max 64.9 entities 572 mobs40 87 hostile 72 after 16 blows 4 stood 9 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 4/stood 9; minecraft:salmon=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; minecraft:zombie=6/after 0/blows 0; 
-8491 stand odd: minecraft:pillager after the player but stood dist 6.7 moved 0.1 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -50
-8491 stand odd: minecraft:pillager after the player but stood dist 6.7 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -50
-8491 stand odd: minecraft:pillager after the player but stood dist 7.0 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -50
-8491 stand odd: minecraft:pillager after the player but stood dist 6.9 moved 0.7 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -49
-8491 stand odd: minecraft:pillager after the player but stood dist 7.3 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -49
-8491 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.8 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -48
-8491 stand odd: minecraft:pillager after the player but stood dist 8.1 moved 0.8 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 8, 62, -48
-8491 stand odd: minecraft:pillager after the player but stood dist 8.0 moved 0.8 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -48
-8491 stand spawn caps: chunks 289 monster 71/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 6/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-8691 stand 14000 fps 12 mspt 27.6 max 59.1 entities 582 mobs40 87 hostile 72 after 16 blows 5 stood 10 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 5/stood 10; minecraft:salmon=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=4/after 1/blows 0; minecraft:zombie=6/after 0/blows 0; 
-8691 stand odd: minecraft:pillager after the player but stood dist 7.2 moved 0.7 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 5, 62, -49
-8691 stand odd: minecraft:pillager after the player but stood dist 6.9 moved 0.7 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-8691 stand odd: minecraft:pillager after the player but stood dist 6.8 moved 0.4 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 5, 62, -50
-8691 stand odd: minecraft:pillager after the player but stood dist 6.9 moved 1.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -50
-8691 stand odd: minecraft:pillager after the player but stood dist 7.2 moved 0.5 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-8691 stand odd: minecraft:pillager after the player but stood dist 6.9 moved 0.9 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-8691 stand odd: minecraft:pillager after the player but stood dist 7.4 moved 0.8 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -49
-8691 stand odd: minecraft:pillager after the player but stood dist 7.3 moved 0.8 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -49
-8691 stand spawn caps: chunks 289 monster 70/70 creature 68/10 ambient 3/15 axolotls 0/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-8891 stand 14000 fps 14 mspt 24.5 max 40.6 entities 599 mobs40 85 hostile 69 after 16 blows 6 stood 12 noblow 0 spin 0 | minecraft:pillager=25/after 15/blows 6/stood 12; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=5/after 1/blows 0; 
-8891 stand odd: minecraft:pillager after the player but stood dist 5.9 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -51
-8891 stand odd: minecraft:pillager after the player but stood dist 7.5 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -49
-8891 stand odd: minecraft:pillager after the player but stood dist 5.5 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -51
-8891 stand odd: minecraft:pillager after the player but stood dist 6.9 moved 0.2 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -50
-8891 stand odd: minecraft:pillager after the player but stood dist 6.3 moved 0.1 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -50
-8891 stand odd: minecraft:pillager after the player but stood dist 5.8 moved 0.0 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 7, 62, -50
-8891 stand odd: minecraft:pillager after the player but stood dist 6.0 moved 0.2 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-8891 stand odd: minecraft:pillager after the player but stood dist 7.8 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 4, 62, -50
-8891 stand spawn caps: chunks 289 monster 70/70 creature 69/10 ambient 3/15 axolotls 0/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-9091 stand 14000 fps 12 mspt 25.9 max 45.9 entities 621 mobs40 84 hostile 69 after 31 blows 9 stood 13 noblow 0 spin 0 | minecraft:evoker=1/after 1/blows 0; minecraft:pillager=25/after 24/blows 8/stood 13; minecraft:salmon=6/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; minecraft:vex=2/after 2/blows 0; minecraft:villager=4/after 0/blows 0; minecraft:vindicator=5/after 3/blows 1; minecraft:zombie=2/after 1/blows 0; 
-9091 stand odd: minecraft:pillager after the player but stood dist 5.7 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -51
-9091 stand odd: minecraft:pillager after the player but stood dist 7.6 moved 0.0 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 5, 62, -49
-9091 stand odd: minecraft:pillager after the player but stood dist 5.1 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -51
-9091 stand odd: minecraft:pillager after the player but stood dist 5.2 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -51
-9091 stand odd: minecraft:pillager after the player but stood dist 7.0 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 5, 62, -50
-9091 stand odd: minecraft:pillager after the player but stood dist 6.2 moved 0.0 seen true noAi false navDone true hand crossbow goals [FloatGoal, RangedCrossbowAttackGoal] at 6, 62, -50
-9091 stand odd: minecraft:pillager after the player but stood dist 6.0 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-9091 stand odd: minecraft:pillager after the player but stood dist 6.1 moved 0.0 seen true noAi false navDone true hand crossbow goals [RangedCrossbowAttackGoal] at 7, 62, -50
-9091 stand spawn caps: chunks 289 monster 71/70 creature 69/10 ambient 3/15 axolotls 0/5 underground_water_creature 4/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-9291 stand 14000 fps 8 mspt 36.4 max 131.0 entities 633 mobs40 64 hostile 53 after 30 blows 16 stood 8 noblow 0 spin 0 | minecraft:evoker=1/after 1/blows 0/stood 1; minecraft:pillager=25/after 24/blows 9/stood 6; minecraft:skeleton=16/after 0/blows 0; minecraft:vex=1/after 1/blows 0; minecraft:vindicator=5/after 3/blows 6/stood 1; minecraft:zombie=3/after 1/blows 1; 
-9291 stand odd: minecraft:pillager after the player but stood dist 12.8 moved 0.8 seen true noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 6, 62, -51
-9291 stand odd: minecraft:vindicator after the player but stood dist 30.8 moved 0.4 seen false noAi false navDone true hand iron_axe goals [AdvancedCombatGoal, AdvancedChasingGoal] at 20, 64, -88
-9291 stand odd: minecraft:evoker after the player but stood dist 36.4 moved 0.0 seen false noAi false navDone true hand air goals [EvokerCastingSpellGoal, EvokerAttackSpellGoal] at 25, 74, -88
-9291 stand odd: minecraft:pillager after the player but stood dist 35.8 moved 0.4 seen false noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 23, 82, -83
-9291 stand odd: minecraft:pillager after the player but stood dist 34.8 moved 0.0 seen false noAi false navDone false hand crossbow goals [RangedCrossbowAttackGoal] at 23, 82, -82
-9291 stand odd: minecraft:pillager after the player but stood dist 36.1 moved 0.5 seen false noAi false navDone false hand iron_longsword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 24, 82, -82
-9291 stand odd: minecraft:pillager after the player but stood dist 35.3 moved 0.0 seen false noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 24, 82, -82
-9291 stand odd: minecraft:pillager after the player but stood dist 31.2 moved 0.0 seen false noAi false navDone true hand iron_tachi goals [AdvancedCombatGoal, AdvancedChasingGoal] at 25, 75, -79
-9291 stand spawn caps: chunks 289 monster 70/70 creature 69/10 ambient 3/15 axolotls 0/5 underground_water_creature 7/5 water_creature 6/5 water_ambient 20/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
-9311 stand: profile of 7220 ticks over 361.0 s saved
-9311 stand: blows on the player by kind over the window [minecraft:pillager (shot)=137, minecraft:vindicator=34, minecraft:zombie=1]
-9352 audit stand end at -1, 62, -64 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 32.2 max 109.6 entities 627 near 547 [minecraft:arrow=226, minecraft:skeleton=57, minecraft:pillager=40, minecraft:zombie=29, iceandfire:pixie=21, minecraft:item=21, minecraft:salmon=20, lootr:item_frame=11, minecraft:vindicator=10, minecraft:pig=10]
-9491 finished: complete (stand)
+475 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
+575 screenshot popup_VersionCheckWarningScreen
+575 press gui.proceed
+576 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+677 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+737 press selectWorld.create
+738 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+838 screenshot popup_ConfirmScreen
+838 press gui.yes
+839 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+872 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+872 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+872 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+872 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+872 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+872 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+882 chat: OrorTester has made the advancement [Suit Up]
+882 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+882 chat: OrorTester has made the advancement [Ice and Fire]
+882 chat: 【東崎】村が「村」に発展しました（村人5人）
+892 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+942 chat: Battle dimension backup completed.
+973 screen none in LOADING
+977 stand at 0 88 0 biome minecraft:taiga
+982 chat: Your game mode has been updated to Creative Mode
+982 chat: Your game mode has been updated to Survival Mode
+1873 frame s01_stand after 540 ticks (not all drawn)
+1873 screenshot s01_stand
+2173 stand: the server's profiler started
+2374 stand 14000 fps 4 mspt 42.8 max 125.4 entities 328 mobs40 48 hostile 36 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=34/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+2375 stand spawn caps: chunks 289 monster 71/70 creature 51/10 ambient 3/15 axolotls 2/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+2573 stand 14000 fps 5 mspt 44.0 max 253.9 entities 339 mobs40 48 hostile 36 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+2573 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 3/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+2773 stand 14000 fps 6 mspt 35.4 max 91.3 entities 341 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+2773 stand spawn caps: chunks 289 monster 72/70 creature 61/10 ambient 3/15 axolotls 3/5 underground_water_creature 4/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+2973 stand 14000 fps 6 mspt 36.1 max 69.2 entities 344 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+2974 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 4/5 underground_water_creature 8/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+3174 stand 14000 fps 7 mspt 33.8 max 65.6 entities 342 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+3174 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 4/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+3374 stand 14000 fps 5 mspt 46.5 max 152.9 entities 341 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+3374 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 4/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+3575 stand 14000 fps 7 mspt 34.4 max 79.6 entities 343 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+3575 stand spawn caps: chunks 289 monster 71/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+3775 stand 14000 fps 7 mspt 34.2 max 99.8 entities 343 mobs40 53 hostile 41 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:zombie=4/after 0/blows 0; 
+3775 stand spawn caps: chunks 289 monster 71/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+3975 stand 14000 fps 8 mspt 33.5 max 56.1 entities 345 mobs40 53 hostile 41 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=35/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:zombie=4/after 0/blows 0; 
+3975 stand spawn caps: chunks 289 monster 71/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 4/5 water_creature 8/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+4173 stand 14000 fps 5 mspt 38.7 max 121.3 entities 347 mobs40 51 hostile 39 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=33/after 0/blows 0; minecraft:villager=5/after 0/blows 0; minecraft:zombie=4/after 0/blows 0; 
+4173 stand spawn caps: chunks 289 monster 70/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+4373 frame s02_stand_night after 439 ticks (not all drawn)
+4373 screenshot s02_stand_night
+4373 stand 14000 fps 7 mspt 34.3 max 133.3 entities 344 mobs40 49 hostile 37 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4373 stand spawn caps: chunks 289 monster 70/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+4573 stand 14000 fps 7 mspt 35.4 max 105.7 entities 346 mobs40 46 hostile 34 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4573 stand spawn caps: chunks 289 monster 70/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+4773 stand 14000 fps 7 mspt 35.0 max 85.6 entities 347 mobs40 46 hostile 34 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4773 stand spawn caps: chunks 289 monster 72/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 4/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+4973 stand 14000 fps 6 mspt 33.4 max 62.4 entities 349 mobs40 47 hostile 35 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+4973 stand spawn caps: chunks 289 monster 71/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+5173 stand 14000 fps 5 mspt 40.8 max 125.4 entities 353 mobs40 47 hostile 35 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+5173 stand spawn caps: chunks 289 monster 73/70 creature 63/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+5373 stand 14000 fps 7 mspt 34.6 max 91.8 entities 349 mobs40 47 hostile 35 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+5373 stand spawn caps: chunks 289 monster 69/70 creature 63/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+5574 stand 14000 fps 8 mspt 34.2 max 60.8 entities 356 mobs40 47 hostile 35 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+5574 stand idle hostile: awakened:pyrokinetic_npc dist 23.8 dy -9.0 seen false target none moved 7.8 noAi false persistent false goals [NpcRoamGoal] targetGoals [NpcHurtByTargetGoal, NearestAttackableTargetGoal]
+5574 stand spawn caps: chunks 289 monster 71/70 creature 64/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+5773 stand 14000 fps 7 mspt 37.3 max 81.2 entities 354 mobs40 47 hostile 35 after 0 blows 0 stood 0 noblow 0 spin 0 | minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=5/after 0/blows 0; 
+5773 stand idle hostile: awakened:pyrokinetic_npc dist 9.9 dy -4.0 seen false target none moved 13.6 noAi false persistent false goals [NpcRoamGoal] targetGoals [NpcHurtByTargetGoal, NearestAttackableTargetGoal]
+5773 stand spawn caps: chunks 289 monster 70/70 creature 64/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+5973 stand 14000 fps 6 mspt 36.4 max 83.9 entities 354 mobs40 46 hostile 35 after 1 blows 2 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 2; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=32/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+5973 stand spawn caps: chunks 289 monster 70/70 creature 63/10 ambient 3/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+6173 stand 14000 fps 7 mspt 41.8 max 128.7 entities 355 mobs40 44 hostile 33 after 1 blows 12 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 12; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; minecraft:villager=4/after 0/blows 0; 
+6173 stand spawn caps: chunks 289 monster 71/70 creature 63/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+6374 stand 14000 fps 6 mspt 34.8 max 61.4 entities 355 mobs40 43 hostile 33 after 1 blows 16 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 16; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
+6374 stand spawn caps: chunks 289 monster 72/70 creature 63/10 ambient 3/15 axolotls 5/5 underground_water_creature 6/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+6573 stand 14000 fps 8 mspt 33.4 max 75.7 entities 352 mobs40 41 hostile 31 after 1 blows 1 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 1; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=28/after 0/blows 0; 
+6573 stand spawn caps: chunks 289 monster 71/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+6773 stand 14000 fps 7 mspt 35.1 max 60.2 entities 357 mobs40 44 hostile 34 after 1 blows 4 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 4; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
+6773 stand spawn caps: chunks 289 monster 72/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+6973 stand 14000 fps 5 mspt 35.5 max 74.8 entities 356 mobs40 40 hostile 30 after 1 blows 12 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 12; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=27/after 0/blows 0; 
+6973 stand spawn caps: chunks 289 monster 70/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+7173 stand 14000 fps 5 mspt 39.3 max 475.7 entities 355 mobs40 40 hostile 30 after 1 blows 19 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 19; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=27/after 0/blows 0; 
+7173 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+7374 stand 14000 fps 7 mspt 35.1 max 72.1 entities 348 mobs40 43 hostile 33 after 1 blows 16 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 16; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
+7374 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+7573 stand 14000 fps 7 mspt 34.5 max 76.4 entities 347 mobs40 44 hostile 34 after 1 blows 4 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 4; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; 
+7573 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+7773 stand 14000 fps 7 mspt 34.2 max 68.0 entities 351 mobs40 41 hostile 31 after 1 blows 9 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 9; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=28/after 0/blows 0; 
+7773 stand spawn caps: chunks 289 monster 71/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+7973 stand 14000 fps 5 mspt 38.4 max 95.3 entities 349 mobs40 42 hostile 32 after 1 blows 4 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 4; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
+7973 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 7/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+8173 stand 14000 fps 7 mspt 33.6 max 74.7 entities 353 mobs40 43 hostile 33 after 1 blows 13 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 13; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=30/after 0/blows 0; 
+8173 stand spawn caps: chunks 289 monster 71/70 creature 62/10 ambient 3/15 axolotls 5/5 underground_water_creature 5/5 water_creature 6/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+8373 stand 14000 fps 4 mspt 43.1 max 76.5 entities 315 mobs40 43 hostile 33 after 1 blows 4 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 4; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; 
+8373 stand spawn caps: chunks 289 monster 70/70 creature 58/10 ambient 3/15 axolotls 5/5 underground_water_creature 4/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+8573 stand 14000 fps 6 mspt 37.5 max 79.8 entities 316 mobs40 39 hostile 29 after 1 blows 0 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 0; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=27/after 0/blows 0; 
+8573 stand spawn caps: chunks 289 monster 70/70 creature 58/10 ambient 3/15 axolotls 5/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+8773 stand 14000 fps 3 mspt 40.1 max 88.3 entities 317 mobs40 43 hostile 33 after 1 blows 2 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 2; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; 
+8773 stand spawn caps: chunks 289 monster 70/70 creature 58/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+8974 stand 14000 fps 4 mspt 40.1 max 76.9 entities 346 mobs40 40 hostile 30 after 1 blows 2 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 2; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=28/after 0/blows 0; 
+8974 stand spawn caps: chunks 289 monster 70/70 creature 57/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 1/1
+9173 stand 14000 fps 4 mspt 38.7 max 101.4 entities 360 mobs40 41 hostile 31 after 1 blows 13 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 13; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=29/after 0/blows 0; 
+9173 stand spawn caps: chunks 289 monster 72/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 7/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 0/1
+9373 stand 14000 fps 5 mspt 32.5 max 118.4 entities 357 mobs40 43 hostile 33 after 1 blows 13 stood 0 noblow 0 spin 0 | awakened:pyrokinetic_npc=1/after 1/blows 13; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=31/after 0/blows 0; 
+9373 stand spawn caps: chunks 289 monster 70/70 creature 61/10 ambient 3/15 axolotls 5/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 0/20 friendsandfoes:glares 0/15 friendsandfoes:rascals 0/1
+9395 stand: profile of 7259 ticks over 360.8 s saved
+9395 stand: blows on the player by kind over the window [awakened:pyrokinetic_npc (shot)=146]
+9433 audit stand end at 4, 88, 0 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 31.2 max 77.1 entities 358 near 274 [minecraft:skeleton=51, minecraft:falling_block=30, minecraft:zombie=26, lootr:lootr_minecart=19, minecraft:spider=16, lootr:item_frame=15, minecraft:sheep=12, minecraft:villager=11, minecraft:pufferfish=9, minecraft:wolf=8]
+9573 finished: complete (stand)
