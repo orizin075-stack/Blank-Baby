@@ -1165,3 +1165,710 @@ public class com.github.alexmodguy.alexscaves.mixin.MultiNoiseBiomeSourceMixin i
      307: return
 
 == com/faboslav/friendsandfoes/common/util/ServerWorldSpawnersUtil.class
+== macabre-0.9.2-neoforge-1.21.1.jar com/curseforge/macabre/init/EntityAnimationFactory.class
+  public static void onEntityTick(net.neoforged.neoforge.event.tick.EntityTickEvent$Pre);
+    Code:
+       0: aload_0
+       1: ifnull        5135
+       4: aload_0
+       5: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+       8: ifnull        5135
+      11: aload_0
+      12: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+      15: astore_2
+      16: aload_2
+      17: instanceof    #13                 // class com/curseforge/macabre/entity/WitnessEntity
+      20: ifeq          53
+      23: aload_2
+      24: checkcast     #13                 // class com/curseforge/macabre/entity/WitnessEntity
+      27: astore_1
+      28: aload_1
+      29: invokevirtual #15                 // Method com/curseforge/macabre/entity/WitnessEntity.getSyncedAnimation:()Ljava/lang/String;
+      32: astore_2
+      33: aload_2
+      34: ldc           #19                 // String undefined
+      36: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      39: ifne          53
+      42: aload_1
+      43: ldc           #19                 // String undefined
+      45: invokevirtual #27                 // Method com/curseforge/macabre/entity/WitnessEntity.setAnimation:(Ljava/lang/String;)V
+      48: aload_1
+      49: aload_2
+      50: putfield      #31                 // Field com/curseforge/macabre/entity/WitnessEntity.animationprocedure:Ljava/lang/String;
+      53: aload_0
+      54: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+      57: astore_2
+      58: aload_2
+      59: instanceof    #35                 // class com/curseforge/macabre/entity/LooseEntity
+      62: ifeq          95
+      65: aload_2
+      66: checkcast     #35                 // class com/curseforge/macabre/entity/LooseEntity
+      69: astore_1
+      70: aload_1
+      71: invokevirtual #37                 // Method com/curseforge/macabre/entity/LooseEntity.getSyncedAnimation:()Ljava/lang/String;
+      74: astore_2
+      75: aload_2
+      76: ldc           #19                 // String undefined
+      78: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      81: ifne          95
+      84: aload_1
+      85: ldc           #19                 // String undefined
+      87: invokevirtual #38                 // Method com/curseforge/macabre/entity/LooseEntity.setAnimation:(Ljava/lang/String;)V
+      90: aload_1
+      91: aload_2
+      92: putfield      #39                 // Field com/curseforge/macabre/entity/LooseEntity.animationprocedure:Ljava/lang/String;
+      95: aload_0
+      96: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+      99: astore_2
+     100: aload_2
+     101: instanceof    #40                 // class com/curseforge/macabre/entity/SkinmawEntity
+     104: ifeq          137
+     107: aload_2
+     108: checkcast     #40                 // class com/curseforge/macabre/entity/SkinmawEntity
+     111: astore_1
+     112: aload_1
+     113: invokevirtual #42                 // Method com/curseforge/macabre/entity/SkinmawEntity.getSyncedAnimation:()Ljava/lang/String;
+     116: astore_2
+     117: aload_2
+     118: ldc           #19                 // String undefined
+     120: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     123: ifne          137
+     126: aload_1
+     127: ldc           #19                 // String undefined
+     129: invokevirtual #43                 // Method com/curseforge/macabre/entity/SkinmawEntity.setAnimation:(Ljava/lang/String;)V
+     132: aload_1
+     133: aload_2
+     134: putfield      #44                 // Field com/curseforge/macabre/entity/SkinmawEntity.animationprocedure:Ljava/lang/String;
+     137: aload_0
+     138: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     141: astore_2
+     142: aload_2
+     143: instanceof    #45                 // class com/curseforge/macabre/entity/LimbsplitterEntity
+     146: ifeq          179
+     149: aload_2
+     150: checkcast     #45                 // class com/curseforge/macabre/entity/LimbsplitterEntity
+     153: astore_1
+     154: aload_1
+     155: invokevirtual #47                 // Method com/curseforge/macabre/entity/LimbsplitterEntity.getSyncedAnimation:()Ljava/lang/String;
+     158: astore_2
+     159: aload_2
+     160: ldc           #19                 // String undefined
+     162: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     165: ifne          179
+     168: aload_1
+     169: ldc           #19                 // String undefined
+     171: invokevirtual #48                 // Method com/curseforge/macabre/entity/LimbsplitterEntity.setAnimation:(Ljava/lang/String;)V
+     174: aload_1
+     175: aload_2
+     176: putfield      #49                 // Field com/curseforge/macabre/entity/LimbsplitterEntity.animationprocedure:Ljava/lang/String;
+     179: aload_0
+     180: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     183: astore_2
+     184: aload_2
+     185: instanceof    #50                 // class com/curseforge/macabre/entity/MarrowEntity
+     188: ifeq          221
+     191: aload_2
+     192: checkcast     #50                 // class com/curseforge/macabre/entity/MarrowEntity
+     195: astore_1
+     196: aload_1
+     197: invokevirtual #52                 // Method com/curseforge/macabre/entity/MarrowEntity.getSyncedAnimation:()Ljava/lang/String;
+     200: astore_2
+     201: aload_2
+     202: ldc           #19                 // String undefined
+     204: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     207: ifne          221
+     210: aload_1
+     211: ldc           #19                 // String undefined
+     213: invokevirtual #53                 // Method com/curseforge/macabre/entity/MarrowEntity.setAnimation:(Ljava/lang/String;)V
+     216: aload_1
+     217: aload_2
+     218: putfield      #54                 // Field com/curseforge/macabre/entity/MarrowEntity.animationprocedure:Ljava/lang/String;
+     221: aload_0
+     222: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     225: astore_2
+     226: aload_2
+     227: instanceof    #55                 // class com/curseforge/macabre/entity/ScalperEntity
+     230: ifeq          263
+     233: aload_2
+     234: checkcast     #55                 // class com/curseforge/macabre/entity/ScalperEntity
+     237: astore_1
+     238: aload_1
+     239: invokevirtual #57                 // Method com/curseforge/macabre/entity/ScalperEntity.getSyncedAnimation:()Ljava/lang/String;
+     242: astore_2
+     243: aload_2
+     244: ldc           #19                 // String undefined
+     246: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     249: ifne          263
+     252: aload_1
+     253: ldc           #19                 // String undefined
+     255: invokevirtual #58                 // Method com/curseforge/macabre/entity/ScalperEntity.setAnimation:(Ljava/lang/String;)V
+     258: aload_1
+     259: aload_2
+     260: putfield      #59                 // Field com/curseforge/macabre/entity/ScalperEntity.animationprocedure:Ljava/lang/String;
+     263: aload_0
+     264: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     267: astore_2
+     268: aload_2
+     269: instanceof    #60                 // class com/curseforge/macabre/entity/BrainmiteEntity
+     272: ifeq          305
+     275: aload_2
+     276: checkcast     #60                 // class com/curseforge/macabre/entity/BrainmiteEntity
+     279: astore_1
+     280: aload_1
+     281: invokevirtual #62                 // Method com/curseforge/macabre/entity/BrainmiteEntity.getSyncedAnimation:()Ljava/lang/String;
+     284: astore_2
+     285: aload_2
+     286: ldc           #19                 // String undefined
+     288: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     291: ifne          305
+     294: aload_1
+     295: ldc           #19                 // String undefined
+     297: invokevirtual #63                 // Method com/curseforge/macabre/entity/BrainmiteEntity.setAnimation:(Ljava/lang/String;)V
+     300: aload_1
+     301: aload_2
+     302: putfield      #64                 // Field com/curseforge/macabre/entity/BrainmiteEntity.animationprocedure:Ljava/lang/String;
+     305: aload_0
+     306: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     309: astore_2
+     310: aload_2
+     311: instanceof    #65                 // class com/curseforge/macabre/entity/ObserverEntity
+     314: ifeq          347
+     317: aload_2
+     318: checkcast     #65                 // class com/curseforge/macabre/entity/ObserverEntity
+     321: astore_1
+     322: aload_1
+     323: invokevirtual #67                 // Method com/curseforge/macabre/entity/ObserverEntity.getSyncedAnimation:()Ljava/lang/String;
+     326: astore_2
+     327: aload_2
+     328: ldc           #19                 // String undefined
+     330: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     333: ifne          347
+     336: aload_1
+     337: ldc           #19                 // String undefined
+     339: invokevirtual #68                 // Method com/curseforge/macabre/entity/ObserverEntity.setAnimation:(Ljava/lang/String;)V
+     342: aload_1
+     343: aload_2
+     344: putfield      #69                 // Field com/curseforge/macabre/entity/ObserverEntity.animationprocedure:Ljava/lang/String;
+     347: aload_0
+     348: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     351: astore_2
+     352: aload_2
+     353: instanceof    #70                 // class com/curseforge/macabre/entity/HandtreeEntity
+     356: ifeq          389
+     359: aload_2
+     360: checkcast     #70                 // class com/curseforge/macabre/entity/HandtreeEntity
+     363: astore_1
+     364: aload_1
+     365: invokevirtual #72                 // Method com/curseforge/macabre/entity/HandtreeEntity.getSyncedAnimation:()Ljava/lang/String;
+     368: astore_2
+     369: aload_2
+     370: ldc           #19                 // String undefined
+     372: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     375: ifne          389
+     378: aload_1
+     379: ldc           #19                 // String undefined
+     381: invokevirtual #73                 // Method com/curseforge/macabre/entity/HandtreeEntity.setAnimation:(Ljava/lang/String;)V
+     384: aload_1
+     385: aload_2
+     386: putfield      #74                 // Field com/curseforge/macabre/entity/HandtreeEntity.animationprocedure:Ljava/lang/String;
+     389: aload_0
+     390: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     393: astore_2
+     394: aload_2
+     395: instanceof    #75                 // class com/curseforge/macabre/entity/HandbushEntity
+     398: ifeq          431
+     401: aload_2
+     402: checkcast     #75                 // class com/curseforge/macabre/entity/HandbushEntity
+     405: astore_1
+     406: aload_1
+     407: invokevirtual #77                 // Method com/curseforge/macabre/entity/HandbushEntity.getSyncedAnimation:()Ljava/lang/String;
+     410: astore_2
+     411: aload_2
+     412: ldc           #19                 // String undefined
+     414: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     417: ifne          431
+     420: aload_1
+     421: ldc           #19                 // String undefined
+     423: invokevirtual #78                 // Method com/curseforge/macabre/entity/HandbushEntity.setAnimation:(Ljava/lang/String;)V
+     426: aload_1
+     427: aload_2
+     428: putfield      #79                 // Field com/curseforge/macabre/entity/HandbushEntity.animationprocedure:Ljava/lang/String;
+     431: aload_0
+     432: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     435: astore_2
+     436: aload_2
+     437: instanceof    #80                 // class com/curseforge/macabre/entity/BiterEntity
+     440: ifeq          473
+     443: aload_2
+     444: checkcast     #80                 // class com/curseforge/macabre/entity/BiterEntity
+     447: astore_1
+     448: aload_1
+     449: invokevirtual #82                 // Method com/curseforge/macabre/entity/BiterEntity.getSyncedAnimation:()Ljava/lang/String;
+     452: astore_2
+     453: aload_2
+     454: ldc           #19                 // String undefined
+     456: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     459: ifne          473
+     462: aload_1
+     463: ldc           #19                 // String undefined
+     465: invokevirtual #83                 // Method com/curseforge/macabre/entity/BiterEntity.setAnimation:(Ljava/lang/String;)V
+     468: aload_1
+     469: aload_2
+     470: putfield      #84                 // Field com/curseforge/macabre/entity/BiterEntity.animationprocedure:Ljava/lang/String;
+     473: aload_0
+     474: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     477: astore_2
+     478: aload_2
+     479: instanceof    #85                 // class com/curseforge/macabre/entity/SpewerEntity
+     482: ifeq          515
+     485: aload_2
+     486: checkcast     #85                 // class com/curseforge/macabre/entity/SpewerEntity
+     489: astore_1
+     490: aload_1
+     491: invokevirtual #87                 // Method com/curseforge/macabre/entity/SpewerEntity.getSyncedAnimation:()Ljava/lang/String;
+     494: astore_2
+     495: aload_2
+     496: ldc           #19                 // String undefined
+     498: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     501: ifne          515
+     504: aload_1
+     505: ldc           #19                 // String undefined
+     507: invokevirtual #88                 // Method com/curseforge/macabre/entity/SpewerEntity.setAnimation:(Ljava/lang/String;)V
+     510: aload_1
+     511: aload_2
+     512: putfield      #89                 // Field com/curseforge/macabre/entity/SpewerEntity.animationprocedure:Ljava/lang/String;
+     515: aload_0
+     516: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     519: astore_2
+     520: aload_2
+     521: instanceof    #90                 // class com/curseforge/macabre/entity/FattyEntity
+     524: ifeq          557
+     527: aload_2
+     528: checkcast     #90                 // class com/curseforge/macabre/entity/FattyEntity
+     531: astore_1
+     532: aload_1
+     533: invokevirtual #92                 // Method com/curseforge/macabre/entity/FattyEntity.getSyncedAnimation:()Ljava/lang/String;
+     536: astore_2
+     537: aload_2
+     538: ldc           #19                 // String undefined
+     540: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     543: ifne          557
+     546: aload_1
+     547: ldc           #19                 // String undefined
+     549: invokevirtual #93                 // Method com/curseforge/macabre/entity/FattyEntity.setAnimation:(Ljava/lang/String;)V
+     552: aload_1
+     553: aload_2
+     554: putfield      #94                 // Field com/curseforge/macabre/entity/FattyEntity.animationprocedure:Ljava/lang/String;
+     557: aload_0
+     558: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Pre.getEntity:()Lnet/minecraft/world/entity/Entity;
+     561: astore_2
+     562: aload_2
+     563: instanceof    #95                 // class com/curseforge/macabre/entity/SpitterEntity
+     566: ifeq          599
+     569: aload_2
+Compiled from "EntityAnimationFactory.java"
+public class com.curseforge.macabre.init.EntityAnimationFactory {
+  public com.curseforge.macabre.init.EntityAnimationFactory();
+  public static void onEntityTick(net.neoforged.neoforge.event.tick.EntityTickEvent$Pre);
+}
+== curios-neoforge-9.5.1+1.21.1.jar CuriosEventHandler tick
+  public void tick(net.neoforged.neoforge.event.tick.EntityTickEvent$Post);
+    Code:
+       0: aload_1
+       1: invokevirtual #508                // Method net/neoforged/neoforge/event/tick/EntityTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/Entity;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #98                 // class net/minecraft/world/entity/LivingEntity
+       9: ifeq          70
+      12: aload_2
+      13: checkcast     #98                 // class net/minecraft/world/entity/LivingEntity
+      16: astore_3
+      17: aload_3
+      18: instanceof    #203                // class net/minecraft/world/entity/player/Player
+      21: ifeq          57
+      24: aload_3
+      25: checkcast     #203                // class net/minecraft/world/entity/player/Player
+      28: astore        4
+      30: aload         4
+      32: getfield      #511                // Field net/minecraft/world/entity/player/Player.containerMenu:Lnet/minecraft/world/inventory/AbstractContainerMenu;
+      35: astore        6
+      37: aload         6
+      39: instanceof    #515                // class top/theillusivec4/curios/common/inventory/container/CuriosContainer
+      42: ifeq          57
+      45: aload         6
+      47: checkcast     #515                // class top/theillusivec4/curios/common/inventory/container/CuriosContainer
+      50: astore        5
+      52: aload         5
+      54: invokevirtual #517                // Method top/theillusivec4/curios/common/inventory/container/CuriosContainer.checkQuickMove:()V
+      57: aload_3
+      58: invokestatic  #357                // Method top/theillusivec4/curios/api/CuriosApi.getCuriosInventory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+      61: aload_3
+      62: invokedynamic #520,  0            // InvokeDynamic #16:accept:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+      67: invokevirtual #364                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      70: return
+
+  private static void lambda$tick$25(net.minecraft.world.entity.LivingEntity, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+    Code:
+       0: aload_1
+       1: invokeinterface #618,  1          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.clearCachedSlotModifiers:()V
+       6: aload_1
+       7: invokeinterface #621,  1          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.handleInvalidStacks:()V
+      12: aload_1
+      13: invokeinterface #624,  1          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.getCurios:()Ljava/util/Map;
+      18: astore_2
+      19: aload_2
+      20: invokeinterface #628,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      25: invokeinterface #632,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      30: astore_3
+      31: aload_3
+      32: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      37: ifeq          938
+      40: aload_3
+      41: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #635                // class java/util/Map$Entry
+      49: astore        4
+      51: aload         4
+      53: invokeinterface #637,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      58: checkcast     #640                // class top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler
+      61: astore        5
+      63: aload         4
+      65: invokeinterface #642,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      70: checkcast     #645                // class java/lang/String
+      73: astore        6
+      75: aload         5
+      77: invokeinterface #647,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getStacks:()Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;
+      82: astore        7
+      84: aload         5
+      86: invokeinterface #651,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getCosmeticStacks:()Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;
+      91: astore        8
+      93: aload         5
+      95: invokeinterface #654,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getRenders:()Lnet/minecraft/core/NonNullList;
+     100: astore        9
+     102: iconst_0
+     103: istore        10
+     105: iload         10
+     107: aload         5
+     109: invokeinterface #658,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getSlots:()I
+     114: if_icmpge     935
+     117: aload         5
+     119: iload         10
+     121: invokeinterface #659,  2          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.updateActiveState:(I)V
+     126: aload         5
+     128: invokeinterface #662,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getActiveStates:()Lnet/minecraft/core/NonNullList;
+     133: astore        11
+     135: aload         11
+     137: invokevirtual #19                 // Method net/minecraft/core/NonNullList.size:()I
+     140: iload         10
+     142: if_icmple     165
+     145: aload         11
+     147: iload         10
+     149: invokevirtual #24                 // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+     152: checkcast     #28                 // class java/lang/Boolean
+     155: invokevirtual #30                 // Method java/lang/Boolean.booleanValue:()Z
+     158: ifeq          165
+     161: iconst_1
+     162: goto          166
+     165: iconst_0
+     166: istore        12
+     168: new           #17                 // class top/theillusivec4/curios/api/SlotContext
+     171: dup
+     172: aload         6
+     174: aload_0
+     175: iload         10
+     177: iconst_0
+     178: aload         9
+     180: invokevirtual #19                 // Method net/minecraft/core/NonNullList.size:()I
+     183: iload         10
+     185: if_icmple     208
+     188: aload         9
+     190: iload         10
+     192: invokevirtual #24                 // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+     195: checkcast     #28                 // class java/lang/Boolean
+     198: invokevirtual #30                 // Method java/lang/Boolean.booleanValue:()Z
+     201: ifeq          208
+     204: iconst_1
+     205: goto          209
+     208: iconst_0
+     209: invokespecial #34                 // Method top/theillusivec4/curios/api/SlotContext."<init>":(Ljava/lang/String;Lnet/minecraft/world/entity/LivingEntity;IZZ)V
+     212: astore        13
+     214: aload         7
+     216: iload         10
+     218: invokeinterface #13,  2           // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.getStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+     223: astore        14
+     225: aload         14
+     227: invokestatic  #73                 // Method top/theillusivec4/curios/api/CuriosApi.getCurio:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Optional;
+     230: astore        15
+     232: iload         12
+     234: ifeq          269
+     237: aload         14
+     239: invokevirtual #37                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     242: ifne          269
+     245: aload         14
+     247: aload_0
+     248: invokevirtual #97                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+     251: aload_0
+     252: iconst_m1
+     253: iconst_0
+     254: invokevirtual #665                // Method net/minecraft/world/item/ItemStack.inventoryTick:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V
+     257: aload         15
+     259: aload         13
+     261: invokedynamic #669,  0            // InvokeDynamic #23:accept:(Ltop/theillusivec4/curios/api/SlotContext;)Ljava/util/function/Consumer;
+     266: invokevirtual #364                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     269: aload_0
+     270: invokevirtual #97                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+     273: getfield      #414                // Field net/minecraft/world/level/Level.isClientSide:Z
+     276: ifne          929
+     279: aload         7
+     281: iload         10
+     283: invokeinterface #672,  2          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.getPreviousStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+     288: astore        16
+     290: aload         14
+     292: aload         16
+     294: invokestatic  #675                // Method net/minecraft/world/item/ItemStack.matches:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+     297: ifne          858
+     300: aload         16
+     302: invokestatic  #73                 // Method top/theillusivec4/curios/api/CuriosApi.getCurio:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Optional;
+     305: astore        17
+     307: aload_0
+     308: aload         14
+     310: aload         15
+     312: aload         17
+     314: aload         6
+     316: iload         10
+     318: iconst_0
+     319: aload         9
+     321: invokevirtual #19                 // Method net/minecraft/core/NonNullList.size:()I
+     324: iload         10
+     326: if_icmple     349
+     329: aload         9
+     331: iload         10
+     333: invokevirtual #24                 // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+     336: checkcast     #28                 // class java/lang/Boolean
+     339: invokevirtual #30                 // Method java/lang/Boolean.booleanValue:()Z
+     342: ifeq          349
+     345: iconst_1
+     346: goto          350
+     349: iconst_0
+     350: getstatic     #679                // Field top/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType.EQUIPMENT:Ltop/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType;
+     353: invokestatic  #683                // Method syncCurios:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Ljava/util/Optional;Ljava/util/Optional;Ljava/lang/String;IZZLtop/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType;)V
+     356: iload         12
+     358: ifeq          844
+     361: getstatic     #687                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+     364: new           #693                // class top/theillusivec4/curios/api/event/CurioChangeEvent
+     367: dup
+     368: aload_0
+     369: aload         6
+     371: iload         10
+     373: aload         16
+     375: aload         14
+     377: invokespecial #695                // Method top/theillusivec4/curios/api/event/CurioChangeEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Ljava/lang/String;ILnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
+     380: invokeinterface #698,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+     385: pop
+     386: aload         13
+     388: invokestatic  #704                // Method top/theillusivec4/curios/api/CuriosApi.getSlotId:(Ltop/theillusivec4/curios/api/SlotContext;)Lnet/minecraft/resources/ResourceLocation;
+     391: astore        18
+     393: aload_0
+     394: invokevirtual #708                // Method net/minecraft/world/entity/LivingEntity.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+     397: astore        19
+     399: aload         16
+     401: invokevirtual #37                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     404: ifne          607
+     407: aload         13
+     409: aload         18
+     411: aload         16
+     413: invokestatic  #712                // Method top/theillusivec4/curios/api/CuriosApi.getAttributeModifiers:(Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/item/ItemStack;)Lcom/google/common/collect/Multimap;
+     416: astore        20
+     418: invokestatic  #573                // Method com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+     421: astore        21
+     423: new           #716                // class java/util/HashSet
+     426: dup
+     427: invokespecial #718                // Method java/util/HashSet."<init>":()V
+     430: astore        22
+     432: aload         20
+     434: invokeinterface #719,  1          // InterfaceMethod com/google/common/collect/Multimap.keySet:()Ljava/util/Set;
+     439: invokeinterface #632,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     444: astore        23
+     446: aload         23
+     448: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     453: ifeq          527
+     456: aload         23
+     458: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     463: checkcast     #597                // class net/minecraft/core/Holder
+     466: astore        24
+     468: aload         24
+     470: invokeinterface #596,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+     475: astore        26
+     477: aload         26
+     479: instanceof    #600                // class top/theillusivec4/curios/api/SlotAttribute
+     482: ifeq          524
+     485: aload         26
+     487: checkcast     #600                // class top/theillusivec4/curios/api/SlotAttribute
+     490: astore        25
+     492: aload         21
+     494: aload         25
+     496: invokevirtual #602                // Method top/theillusivec4/curios/api/SlotAttribute.getIdentifier:()Ljava/lang/String;
+     499: aload         20
+     501: aload         24
+     503: invokeinterface #722,  2          // InterfaceMethod com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+     508: invokeinterface #612,  3          // InterfaceMethod com/google/common/collect/Multimap.putAll:(Ljava/lang/Object;Ljava/lang/Iterable;)Z
+     513: pop
+     514: aload         22
+     516: aload         24
+     518: invokeinterface #725,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     523: pop
+     524: goto          446
+     527: aload         22
+     529: invokeinterface #632,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     534: astore        23
+     536: aload         23
+     538: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     543: ifeq          571
+     546: aload         23
+     548: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     553: checkcast     #597                // class net/minecraft/core/Holder
+     556: astore        24
+     558: aload         20
+     560: aload         24
+     562: invokeinterface #726,  2          // InterfaceMethod com/google/common/collect/Multimap.removeAll:(Ljava/lang/Object;)Ljava/util/Collection;
+     567: pop
+     568: goto          536
+     571: aload         20
+     573: aload         19
+     575: invokedynamic #729,  0            // InvokeDynamic #24:accept:(Lnet/minecraft/world/entity/ai/attributes/AttributeMap;)Ljava/util/function/BiConsumer;
+     580: invokeinterface #732,  2          // InterfaceMethod com/google/common/collect/Multimap.forEach:(Ljava/util/function/BiConsumer;)V
+     585: aload_1
+     586: aload         21
+     588: invokeinterface #586,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.removeSlotModifiers:(Lcom/google/common/collect/Multimap;)V
+     593: aload         17
+     595: aload         13
+     597: aload         14
+     599: invokedynamic #735,  0            // InvokeDynamic #25:accept:(Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/item/ItemStack;)Ljava/util/function/Consumer;
+     604: invokevirtual #364                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     607: aload         14
+     609: invokevirtual #37                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     612: ifne          844
+     615: aload         13
+     617: aload         18
+     619: aload         14
+     621: invokestatic  #712                // Method top/theillusivec4/curios/api/CuriosApi.getAttributeModifiers:(Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/item/ItemStack;)Lcom/google/common/collect/Multimap;
+     624: astore        20
+     626: invokestatic  #573                // Method com/google/common/collect/HashMultimap.create:()Lcom/google/common/collect/HashMultimap;
+     629: astore        21
+     631: new           #716                // class java/util/HashSet
+     634: dup
+     635: invokespecial #718                // Method java/util/HashSet."<init>":()V
+     638: astore        22
+     640: aload         20
+     642: invokeinterface #719,  1          // InterfaceMethod com/google/common/collect/Multimap.keySet:()Ljava/util/Set;
+     647: invokeinterface #632,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     652: astore        23
+     654: aload         23
+     656: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     661: ifeq          735
+     664: aload         23
+     666: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     671: checkcast     #597                // class net/minecraft/core/Holder
+     674: astore        24
+     676: aload         24
+     678: invokeinterface #596,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+     683: astore        26
+     685: aload         26
+     687: instanceof    #600                // class top/theillusivec4/curios/api/SlotAttribute
+     690: ifeq          732
+     693: aload         26
+     695: checkcast     #600                // class top/theillusivec4/curios/api/SlotAttribute
+     698: astore        25
+     700: aload         21
+     702: aload         25
+     704: invokevirtual #602                // Method top/theillusivec4/curios/api/SlotAttribute.getIdentifier:()Ljava/lang/String;
+     707: aload         20
+     709: aload         24
+     711: invokeinterface #722,  2          // InterfaceMethod com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+     716: invokeinterface #612,  3          // InterfaceMethod com/google/common/collect/Multimap.putAll:(Ljava/lang/Object;Ljava/lang/Iterable;)Z
+     721: pop
+     722: aload         22
+     724: aload         24
+     726: invokeinterface #725,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     731: pop
+     732: goto          654
+     735: aload         22
+     737: invokeinterface #632,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     742: astore        23
+     744: aload         23
+     746: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     751: ifeq          779
+     754: aload         23
+     756: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     761: checkcast     #597                // class net/minecraft/core/Holder
+     764: astore        24
+     766: aload         20
+     768: aload         24
+     770: invokeinterface #726,  2          // InterfaceMethod com/google/common/collect/Multimap.removeAll:(Ljava/lang/Object;)Ljava/util/Collection;
+     775: pop
+     776: goto          744
+     779: aload         20
+     781: aload         19
+     783: invokedynamic #738,  0            // InvokeDynamic #26:accept:(Lnet/minecraft/world/entity/ai/attributes/AttributeMap;)Ljava/util/function/BiConsumer;
+     788: invokeinterface #732,  2          // InterfaceMethod com/google/common/collect/Multimap.forEach:(Ljava/util/function/BiConsumer;)V
+     793: aload_1
+     794: aload         21
+     796: invokeinterface #593,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.addTransientSlotModifiers:(Lcom/google/common/collect/Multimap;)V
+     801: aload         15
+     803: aload         13
+     805: aload         16
+     807: invokedynamic #739,  0            // InvokeDynamic #27:accept:(Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/item/ItemStack;)Ljava/util/function/Consumer;
+     812: invokevirtual #364                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     815: aload_0
+     816: instanceof    #291                // class net/minecraft/server/level/ServerPlayer
+     819: ifeq          844
+     822: getstatic     #740                // Field top/theillusivec4/curios/common/CuriosRegistry.EQUIP_TRIGGER:Ljava/util/function/Supplier;
+     825: invokeinterface #746,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+     830: checkcast     #750                // class top/theillusivec4/curios/common/util/EquipCurioTrigger
+     833: aload         13
+     835: aload_0
+     836: checkcast     #291                // class net/minecraft/server/level/ServerPlayer
+     839: aload         14
+     841: invokevirtual #752                // Method top/theillusivec4/curios/common/util/EquipCurioTrigger.trigger:(Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;)V
+     844: aload         7
+     846: iload         10
+     848: aload         14
+     850: invokevirtual #756                // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+     853: invokeinterface #759,  3          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.setPreviousStackInSlot:(ILnet/minecraft/world/item/ItemStack;)V
+     858: aload         8
+     860: iload         10
+     862: invokeinterface #13,  2           // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.getStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+     867: astore        17
+     869: aload         8
+     871: iload         10
+     873: invokeinterface #672,  2          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.getPreviousStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+     878: astore        18
+     880: aload         17
+     882: aload         18
+     884: invokestatic  #675                // Method net/minecraft/world/item/ItemStack.matches:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+     887: ifne          929
+     890: aload_0
+     891: aload         17
+     893: aload         17
+     895: invokestatic  #73                 // Method top/theillusivec4/curios/api/CuriosApi.getCurio:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Optional;
+     898: aload         18
+     900: invokestatic  #73                 // Method top/theillusivec4/curios/api/CuriosApi.getCurio:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Optional;
+     903: aload         6
+     905: iload         10
+     907: iconst_1
+     908: iconst_1
+     909: getstatic     #762                // Field top/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType.COSMETIC:Ltop/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType;
+     912: invokestatic  #683                // Method syncCurios:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Ljava/util/Optional;Ljava/util/Optional;Ljava/lang/String;IZZLtop/theillusivec4/curios/common/network/server/sync/SPacketSyncStack$HandlerType;)V
+     915: aload         8
+     917: iload         10
+     919: aload         17
+     921: invokevirtual #756                // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+     924: invokeinterface #759,  3          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.setPreviousStackInSlot:(ILnet/minecraft/world/item/ItemStack;)V
+     929: iinc          10, 1
+     932: goto          105
+     935: goto          31
+     938: aload_0
+     939: invokevirtual #97                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+     942: invokevirtual #765                // Method net/minecraft/world/level/Level.isClientSide:()Z
+     945: ifne          990
+     948: aload_1
+     949: invokeinterface #767,  1          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.getUpdatingInventories:()Ljava/util/Set;
