@@ -318,7 +318,7 @@ jobs:
             done
           } >> out/report.txt 2>&1 || true
           # (053) what its magnet search reads, and which entities its magnetism moves (for the magnet cache)
-          { for m in tickMagnetism getNearbyAttractingMagnets getNearbyRepellingMagnets isPulledByMagnets attachesToMagnets; do
+          { for m in tickMagnetism getNearbyAttractingMagnets getNearbyRepellingMagnets isPulledByMagnets attachesToMagnets getMovingBlockCollisions; do
               echo "== MagnetUtil.$m"; javap -c -p -cp "$AC" com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil \
                 | awk -v m="$m" 'index($0, " " m "(") && /static/ {on=1} on {print} on && /^$/ {on=0}' | head -n 160
             done
