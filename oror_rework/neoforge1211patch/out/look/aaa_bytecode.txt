@@ -1325,3 +1325,428 @@ public class mod.chloeprime.aaaparticles.client.render.RenderUtil {
       10: getfield      #63                 // Field com/mojang/blaze3d/pipeline/RenderTarget.height:I
       15: invokestatic  #76                 // Method copyDepthSafely:(IIIIII)V
 grep: write error: Broken pipe
+== com/awakenedmod/awakened/core/SlowMotion$Body.class
+Compiled from "SlowMotion.java"
+final class com.awakenedmod.awakened.core.SlowMotion$Body {
+  int divisor;
+
+  int phase;
+
+  boolean skipping;
+
+  long seen;
+
+  private com.awakenedmod.awakened.core.SlowMotion$Body();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+}
+== com/awakenedmod/awakened/core/SlowMotion.class
+Compiled from "SlowMotion.java"
+public final class com.awakenedmod.awakened.core.SlowMotion {
+  private static final long SWEEP_INTERVAL;
+
+  private static final long STALE_AFTER;
+
+  private static final java.util.Map<java.lang.Integer, com.awakenedmod.awakened.core.SlowMotion$Body> BODIES;
+
+  private static volatile long lastSweep;
+
+  private com.awakenedmod.awakened.core.SlowMotion();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean beginClientTick(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokestatic  #7                  // Method tickDivisor:(Lnet/minecraft/world/entity/Entity;)I
+       4: istore_1
+       5: iload_1
+       6: iconst_2
+       7: if_icmpge     34
+      10: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+      13: aload_0
+      14: invokevirtual #17                 // Method net/minecraft/world/entity/Entity.getId:()I
+      17: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: invokeinterface #29,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: ifnull        32
+      28: aload_0
+      29: invokestatic  #35                 // Method restoreInterpolation:(Lnet/minecraft/world/entity/Entity;)V
+      32: iconst_1
+      33: ireturn
+      34: aload_0
+      35: invokevirtual #39                 // Method net/minecraft/world/entity/Entity.level:()Lnet/minecraft/world/level/Level;
+      38: invokevirtual #43                 // Method net/minecraft/world/level/Level.getGameTime:()J
+      41: lstore_2
+      42: lload_2
+      43: invokestatic  #49                 // Method sweep:(J)V
+      46: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+      49: aload_0
+      50: invokevirtual #17                 // Method net/minecraft/world/entity/Entity.getId:()I
+      53: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      56: invokedynamic #53,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      61: invokeinterface #57,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      66: checkcast     #61                 // class com/awakenedmod/awakened/core/SlowMotion$Body
+      69: astore        4
+      71: aload         4
+      73: lload_2
+      74: putfield      #63                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.seen:J
+      77: aload         4
+      79: getfield      #67                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.divisor:I
+      82: iload_1
+      83: if_icmpeq     110
+      86: aload         4
+      88: iload_1
+      89: putfield      #67                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.divisor:I
+      92: aload         4
+      94: iconst_0
+      95: putfield      #71                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.phase:I
+      98: aload         4
+     100: iconst_0
+     101: putfield      #74                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.skipping:Z
+     104: aload_0
+     105: invokestatic  #78                 // Method shortenInterpolation:(Lnet/minecraft/world/entity/Entity;)V
+     108: iconst_1
+     109: ireturn
+     110: aload         4
+     112: aload         4
+     114: getfield      #71                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.phase:I
+     117: iconst_1
+     118: iadd
+     119: iload_1
+     120: irem
+     121: putfield      #71                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.phase:I
+     124: aload         4
+     126: aload         4
+     128: getfield      #71                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.phase:I
+     131: ifeq          138
+     134: iconst_1
+     135: goto          139
+     138: iconst_0
+     139: putfield      #74                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.skipping:Z
+     142: aload_0
+     143: invokestatic  #81                 // Method holdingBack:(Lnet/minecraft/world/entity/Entity;)Z
+     146: ifne          153
+     149: iconst_1
+     150: goto          154
+     153: iconst_0
+     154: ireturn
+
+  public static boolean skipping(net.minecraft.world.entity.Entity);
+    Code:
+       0: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #17                 // Method net/minecraft/world/entity/Entity.getId:()I
+       7: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: invokeinterface #85,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #61                 // class com/awakenedmod/awakened/core/SlowMotion$Body
+      18: astore_1
+      19: aload_1
+      20: ifnull        41
+      23: aload_1
+      24: getfield      #74                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.skipping:Z
+      27: ifeq          41
+      30: aload_0
+      31: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.isPassenger:()Z
+      34: ifne          41
+      37: iconst_1
+      38: goto          42
+      41: iconst_0
+      42: ireturn
+
+  public static boolean holdingBack(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokestatic  #92                 // Method skipping:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          18
+       7: aload_0
+       8: invokestatic  #94                 // Method owned:(Lnet/minecraft/world/entity/Entity;)Z
+      11: ifne          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+
+  public static boolean smoothed(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokestatic  #7                  // Method tickDivisor:(Lnet/minecraft/world/entity/Entity;)I
+       4: iconst_1
+       5: if_icmple     19
+       8: aload_0
+       9: invokestatic  #94                 // Method owned:(Lnet/minecraft/world/entity/Entity;)Z
+      12: ifne          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+
+  private static int tickDivisor(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: instanceof    #97                 // class net/minecraft/world/entity/player/Player
+       4: ifeq          11
+       7: iconst_1
+       8: goto          15
+      11: aload_0
+      12: invokestatic  #99                 // Method com/awakenedmod/awakened/core/TickFreeze.divisorOf:(Lnet/minecraft/world/entity/Entity;)I
+      15: ireturn
+
+  private static boolean owned(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokevirtual #104                // Method net/minecraft/world/entity/Entity.isVehicle:()Z
+       4: ifne          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: invokevirtual #107                // Method net/minecraft/world/entity/Entity.getIndirectPassengers:()Ljava/lang/Iterable;
+      13: invokeinterface #111,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      18: astore_1
+      19: aload_1
+      20: invokeinterface #117,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          62
+      28: aload_1
+      29: invokeinterface #122,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #18                 // class net/minecraft/world/entity/Entity
+      37: astore_2
+      38: aload_2
+      39: instanceof    #97                 // class net/minecraft/world/entity/player/Player
+      42: ifeq          59
+      45: aload_2
+      46: checkcast     #97                 // class net/minecraft/world/entity/player/Player
+      49: astore_3
+      50: aload_3
+      51: invokevirtual #126                // Method net/minecraft/world/entity/player/Player.isLocalPlayer:()Z
+      54: ifeq          59
+      57: iconst_1
+      58: ireturn
+      59: goto          19
+      62: iconst_0
+      63: ireturn
+
+  public static float partialTick(net.minecraft.world.entity.Entity, float);
+    Code:
+       0: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #17                 // Method net/minecraft/world/entity/Entity.getId:()I
+       7: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: invokeinterface #85,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #61                 // class com/awakenedmod/awakened/core/SlowMotion$Body
+      18: astore_2
+      19: aload_2
+      20: ifnull        45
+      23: aload_2
+      24: getfield      #67                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.divisor:I
+      27: iconst_2
+      28: if_icmplt     45
+      31: aload_0
+      32: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.isPassenger:()Z
+      35: ifne          45
+      38: aload_0
+      39: invokestatic  #94                 // Method owned:(Lnet/minecraft/world/entity/Entity;)Z
+      42: ifeq          47
+      45: fload_1
+      46: freturn
+      47: aload_2
+      48: getfield      #71                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.phase:I
+      51: i2f
+      52: fload_1
+      53: fadd
+      54: aload_2
+      55: getfield      #67                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.divisor:I
+      58: i2f
+      59: fdiv
+      60: fstore_3
+      61: fload_3
+      62: fconst_0
+      63: fcmpg
+      64: ifge          71
+      67: fconst_0
+      68: goto          76
+      71: fload_3
+      72: fconst_1
+      73: invokestatic  #129                // Method java/lang/Math.min:(FF)F
+      76: freturn
+
+  private static void shortenInterpolation(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokestatic  #94                 // Method owned:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          8
+       7: return
+       8: return
+
+  private static void restoreInterpolation(net.minecraft.world.entity.Entity);
+    Code:
+       0: return
+
+  private static void sweep(long);
+    Code:
+       0: lload_0
+       1: getstatic     #135                // Field lastSweep:J
+       4: lsub
+       5: ldc2_w        #138                // long 200l
+       8: lcmp
+       9: ifge          13
+      12: return
+      13: lload_0
+      14: putstatic     #135                // Field lastSweep:J
+      17: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+      20: invokeinterface #140,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      25: invokeinterface #144,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      30: astore_2
+      31: aload_2
+      32: invokeinterface #117,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      37: ifeq          78
+      40: lload_0
+      41: aload_2
+      42: invokeinterface #122,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      47: checkcast     #147                // class java/util/Map$Entry
+      50: invokeinterface #149,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      55: checkcast     #61                 // class com/awakenedmod/awakened/core/SlowMotion$Body
+      58: getfield      #63                 // Field com/awakenedmod/awakened/core/SlowMotion$Body.seen:J
+      61: lsub
+      62: ldc2_w        #152                // long 40l
+      65: lcmp
+      66: ifle          31
+      69: aload_2
+      70: invokeinterface #154,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      75: goto          31
+      78: return
+
+  public static void onLevelUnload(net.neoforged.neoforge.event.level.LevelEvent$Unload);
+    Code:
+       0: aload_0
+       1: invokevirtual #156                // Method net/neoforged/neoforge/event/level/LevelEvent$Unload.getLevel:()Lnet/minecraft/world/level/LevelAccessor;
+       4: invokeinterface #162,  1          // InterfaceMethod net/minecraft/world/level/LevelAccessor.isClientSide:()Z
+       9: ifeq          24
+      12: getstatic     #13                 // Field BODIES:Ljava/util/Map;
+      15: invokeinterface #167,  1          // InterfaceMethod java/util/Map.clear:()V
+      20: lconst_0
+      21: putstatic     #135                // Field lastSweep:J
+      24: return
+
+  private static com.awakenedmod.awakened.core.SlowMotion$Body lambda$beginClientTick$0(java.lang.Integer);
+    Code:
+       0: new           #61                 // class com/awakenedmod/awakened/core/SlowMotion$Body
+       3: dup
+       4: invokespecial #170                // Method com/awakenedmod/awakened/core/SlowMotion$Body."<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: new           #171                // class java/util/concurrent/ConcurrentHashMap
+       3: dup
+       4: invokespecial #173                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+       7: putstatic     #13                 // Field BODIES:Ljava/util/Map;
+      10: return
+}
+== com/awakenedmod/awakened/mixin/SlowMotionLerpStepMixin.class
+Compiled from "SlowMotionLerpStepMixin.java"
+public abstract class com.awakenedmod.awakened.mixin.SlowMotionLerpStepMixin {
+  public com.awakenedmod.awakened.mixin.SlowMotionLerpStepMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private int awakened$snapWhileSlowed(int);
+    Code:
+       0: aload_0
+       1: checkcast     #7                  // class net/minecraft/world/entity/Entity
+       4: invokestatic  #9                  // Method com/awakenedmod/awakened/core/SlowMotion.smoothed:(Lnet/minecraft/world/entity/Entity;)Z
+       7: ifeq          14
+      10: iconst_1
+      11: goto          15
+      14: iload_1
+      15: ireturn
+}
+== com/awakenedmod/awakened/mixin/SlowMotionPartialTickMixin.class
+Compiled from "SlowMotionPartialTickMixin.java"
+public abstract class com.awakenedmod.awakened.mixin.SlowMotionPartialTickMixin {
+  public com.awakenedmod.awakened.mixin.SlowMotionPartialTickMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void awakened$stretchPartialTick(org.spongepowered.asm.mixin.injection.invoke.arg.Args);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: invokevirtual #7                  // Method org/spongepowered/asm/mixin/injection/invoke/arg/Args.get:(I)Ljava/lang/Object;
+       5: checkcast     #13                 // class net/minecraft/world/entity/Entity
+       8: astore_2
+       9: aload_1
+      10: iconst_4
+      11: aload_2
+      12: aload_1
+      13: iconst_4
+      14: invokevirtual #7                  // Method org/spongepowered/asm/mixin/injection/invoke/arg/Args.get:(I)Ljava/lang/Object;
+      17: checkcast     #15                 // class java/lang/Float
+      20: invokevirtual #17                 // Method java/lang/Float.floatValue:()F
+      23: invokestatic  #21                 // Method com/awakenedmod/awakened/core/SlowMotion.partialTick:(Lnet/minecraft/world/entity/Entity;F)F
+      26: invokestatic  #27                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      29: invokevirtual #31                 // Method org/spongepowered/asm/mixin/injection/invoke/arg/Args.set:(ILjava/lang/Object;)V
+      32: return
+}
+== com/awakenedmod/awakened/mixin/SlowMotionTickMixin.class
+Compiled from "SlowMotionTickMixin.java"
+public abstract class com.awakenedmod.awakened.mixin.SlowMotionTickMixin {
+  public com.awakenedmod.awakened.mixin.SlowMotionTickMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void awakened$holdPreviousTick(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: invokestatic  #7                  // Method com/awakenedmod/awakened/core/SlowMotion.beginClientTick:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          11
+       7: aload_1
+       8: invokevirtual #13                 // Method net/minecraft/world/entity/Entity.setOldPosAndRot:()V
+      11: return
+
+  private void awakened$holdTickCount(net.minecraft.world.entity.Entity, int);
+    Code:
+       0: aload_1
+       1: invokestatic  #18                 // Method com/awakenedmod/awakened/core/SlowMotion.holdingBack:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifne          12
+       7: aload_1
+       8: iload_2
+       9: putfield      #21                 // Field net/minecraft/world/entity/Entity.tickCount:I
+      12: return
+}
+== com/awakenedmod/awakened/mixin/SlowMotionTickMixin.class
+Compiled from "SlowMotionTickMixin.java"
+public abstract class com.awakenedmod.awakened.mixin.SlowMotionTickMixin {
+  public com.awakenedmod.awakened.mixin.SlowMotionTickMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void awakened$holdPreviousTick(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: invokestatic  #7                  // Method com/awakenedmod/awakened/core/SlowMotion.beginClientTick:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          11
+       7: aload_1
+       8: invokevirtual #13                 // Method net/minecraft/world/entity/Entity.setOldPosAndRot:()V
+      11: return
+
+  private void awakened$holdTickCount(net.minecraft.world.entity.Entity, int);
+    Code:
+       0: aload_1
+       1: invokestatic  #18                 // Method com/awakenedmod/awakened/core/SlowMotion.holdingBack:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifne          12
+       7: aload_1
+       8: iload_2
+       9: putfield      #21                 // Field net/minecraft/world/entity/Entity.tickCount:I
+      12: return
+}
