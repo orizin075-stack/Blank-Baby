@@ -111,6 +111,14 @@ jobs:
               for c in $(unzip -l "$AJ" | grep -o -E 'mod/chloeprime/aaaparticles/[A-Za-z0-9_/$]*(RenderUtil|EffekRenderer|LevelRenderer[A-Za-z]*Mixin|EffectRegistry|ParticleManager|EffekAssetLoader|ParticleEmitter)[A-Za-z0-9_$]*\.class' | sort -u | head -n 14); do
                 echo "== $c"; javap -c -p -cp "$AJ" "${c%.class}" 2>/dev/null | grep -v -E '^\s+[0-9]+: (aload|iload|fload|astore|istore|dup|pop|iconst|fconst|aconst_null)' | head -n 160
               done
+              # (r99) Awakened's slow motion: SlowMotion.beginClientTick in every entity's tick (1.7% of the server thread)
+              WJ=$(ls $G/mods/awakened-*.jar | head -n 1)
+              for c in $(unzip -l "$WJ" | grep -o -E 'com/awakenedmod/[A-Za-z0-9_/$]*SlowMotion[A-Za-z0-9_$]*\.class' | sort -u | head -n 6); do
+                echo "== $c"; javap -c -p -cp "$WJ" "${c%.class}" 2>/dev/null | head -n 400
+              done
+              for c in $(unzip -l "$WJ" | grep -o -E 'com/awakenedmod/[A-Za-z0-9_/$]*[Mm]ixin[A-Za-z0-9_/$]*\.class' | sort -u | head -n 120); do
+                if javap -p -cp "$WJ" "${c%.class}" 2>/dev/null | grep -q holdPreviousTick; then echo "== $c"; javap -c -p -cp "$WJ" "${c%.class}" | head -n 200; fi
+              done
             } > $OUT/aaa_bytecode.txt 2>&1 || true
             exit 0
           fi
