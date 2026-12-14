@@ -433,6 +433,56 @@
       36: invokevirtual #617                // Method net/minecraft/world/entity/EntityType.is:(Lnet/minecraft/tags/TagKey;)Z
       39: ireturn
 
+== MagnetUtil.getMovingBlockCollisions
+  public static java.util.List<net.minecraft.world.phys.shapes.VoxelShape> getMovingBlockCollisions(net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB);
+    Code:
+       0: aload_1
+       1: invokevirtual #663                // Method net/minecraft/world/phys/AABB.getSize:()D
+       4: ldc2_w        #666                // double 1.0E-7d
+       7: dcmpg
+       8: ifge          15
+      11: invokestatic  #668                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+      14: areturn
+      15: aload_0
+      16: invokevirtual #120                // Method net/minecraft/world/entity/Entity.level:()Lnet/minecraft/world/level/Level;
+      19: ldc_w         #671                // class com/github/alexmodguy/alexscaves/server/entity/item/AbstractMovingBlockEntity
+      22: aload_1
+      23: ldc2_w        #666                // double 1.0E-7d
+      26: invokevirtual #406                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      29: invokedynamic #673,  0            // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+      34: invokevirtual #674                // Method net/minecraft/world/level/Level.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      37: astore_2
+      38: aload_2
+      39: invokeinterface #416,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      44: ifeq          51
+      47: invokestatic  #668                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+      50: areturn
+      51: new           #35                 // class java/util/ArrayList
+      54: dup
+      55: invokespecial #37                 // Method java/util/ArrayList."<init>":()V
+      58: astore_3
+      59: aload_2
+      60: invokeinterface #158,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      65: astore        4
+      67: aload         4
+      69: invokeinterface #162,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          110
+      77: aload         4
+      79: invokeinterface #168,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #671                // class com/github/alexmodguy/alexscaves/server/entity/item/AbstractMovingBlockEntity
+      87: astore        5
+      89: aload         5
+      91: aload_0
+      92: if_acmpeq     107
+      95: aload_3
+      96: aload         5
+      98: invokevirtual #677                // Method com/github/alexmodguy/alexscaves/server/entity/item/AbstractMovingBlockEntity.getShape:()Lnet/minecraft/world/phys/shapes/VoxelShape;
+     101: invokeinterface #91,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: goto          67
+     110: aload_3
+     111: areturn
+
 == ACWorldSeedHolder
 Compiled from "ACWorldSeedHolder.java"
 public class com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder {
