@@ -2,11 +2,9 @@ package jp.oror.reborn.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.LivingEntity;
+import jp.oror.reborn.perf.NearbyLiving;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
@@ -32,14 +30,6 @@ public abstract class TargetSearchShareMixin extends TargetGoal {
     @Unique
     private static final Logger OROR$LOG = LoggerFactory.getLogger("OROR Perf");
     @Unique
-    private static final int OROR$TTL = 4;
-    @Unique
-    private static final double OROR$WIDER = 4.0;
-    @Unique
-    private static final Int2ObjectOpenHashMap<Object[]> OROR$SEEN = new Int2ObjectOpenHashMap<>();
-    @Unique
-    private static long oror$sweep;
-    @Unique
     private static boolean oror$told;
 
     private TargetSearchShareMixin(Mob mob, boolean mustSee) {
@@ -51,40 +41,10 @@ public abstract class TargetSearchShareMixin extends TargetGoal {
         target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"),
         remap = false, require = 0)
     private List oror$shared(Level level, Class type, AABB box, Predicate test, Operation<List> original) {
-        if (level.isClientSide || !LivingEntity.class.isAssignableFrom(type) || level.getServer() == null
-            || level.getServer().getRunningThread() != Thread.currentThread()) {
-            return original.call(level, type, box, test);
+        if (!oror$told) {
+            oror$told = true;
+            OROR$LOG.info("TARGET-SHARE a mob's target goals share one search for entities for four ticks");
         }
-        long now = level.getGameTime();
-        if (now - oror$sweep > 200 || OROR$SEEN.size() > 4096) {
-            oror$sweep = now;
-            OROR$SEEN.int2ObjectEntrySet().removeIf(e -> now - (Long) e.getValue()[0] >= OROR$TTL);
-        }
-        int id = this.mob.getId();
-        Object[] seen = OROR$SEEN.get(id);
-        if (seen == null || now - (Long) seen[0] >= OROR$TTL || seen[3] != level || !oror$contains((AABB) seen[1], box)) {
-            AABB wide = box.inflate(OROR$WIDER);
-            List<LivingEntity> all = original.call(level, LivingEntity.class, wide, (Predicate<LivingEntity>) e -> true);
-            seen = new Object[] {now, wide, all, level};
-            OROR$SEEN.put(id, seen);
-            if (!oror$told) {
-                oror$told = true;
-                OROR$LOG.info("TARGET-SHARE a mob's target goals share one search for entities for four ticks");
-            }
-        }
-        List<LivingEntity> all = (List<LivingEntity>) seen[2];
-        List out = new ArrayList<>();
-        for (LivingEntity e : all) {
-            if (type.isInstance(e) && !e.isRemoved() && e.getBoundingBox().intersects(box) && test.test(e)) {
-                out.add(e);
-            }
-        }
-        return out;
-    }
-
-    @Unique
-    private static boolean oror$contains(AABB outer, AABB inner) {
-        return inner.minX >= outer.minX && inner.minY >= outer.minY && inner.minZ >= outer.minZ
-            && inner.maxX <= outer.maxX && inner.maxY <= outer.maxY && inner.maxZ <= outer.maxZ;
+        return NearbyLiving.search(this.mob, level, type, box, test, original);
     }
 }

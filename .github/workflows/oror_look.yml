@@ -87,6 +87,7 @@ jobs:
             if [ "$OROR_LOOK_ONLY" = tour ]; then rm -f "$OUT"/t[0-9][0-9]_*.jpg; fi
           fi
           mkdir -p "$OUT"
+          { lscpu | grep -E "Model name|^CPU\(s\)"; free -m | sed -n 2p; } > "$OUT"/runner_cpu.txt 2>&1 || true
           G=$RUNNER_TEMP/game; mkdir -p $G/mods
           if [ -n "$OROR_PACK" ]; then
             # (r76) the user's crash at the loading screen: the import exactly, its 179 mods, configs and modified jars
