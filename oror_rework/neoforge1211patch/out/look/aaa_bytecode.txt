@@ -1751,303 +1751,457 @@ public abstract class com.awakenedmod.awakened.mixin.SlowMotionTickMixin {
       12: return
 }
 == com/github/L_Ender/lionfishapi/mixin/EntityMixin.class
-Compiled from "EntityMixin.java"
-public class com.github.L_Ender.lionfishapi.mixin.EntityMixin {
+Classfile jar:file:///home/runner/work/_temp/game/mods/lionfishapi-3.1.jar!/com/github/L_Ender/lionfishapi/mixin/EntityMixin.class
+  Last modified May 16, 2026; size 4616 bytes
+  SHA-256 checksum 119dd99aa62120ec758b191a82b71195906c95c2a52044f6bc79e7016264cad9
+  Compiled from "EntityMixin.java"
+public class com.github.L_Ender.lionfishapi.mixin.EntityMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #151                        // com/github/L_Ender/lionfishapi/mixin/EntityMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 3
+Constant pool:
+{
   public com.github.L_Ender.lionfishapi.mixin.EntityMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
-       4: return
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/github/L_Ender/lionfishapi/mixin/EntityMixin;
 
   public net.minecraft.world.phys.Vec3 fluidCollision(net.minecraft.world.phys.Vec3);
+    descriptor: (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: aload_0
-       1: checkcast     #7                  // class net/minecraft/world/entity/Entity
-       4: astore_3
-       5: aload_3
-       6: instanceof    #9                  // class net/minecraft/world/entity/LivingEntity
-       9: ifeq          20
-      12: aload_3
-      13: checkcast     #9                  // class net/minecraft/world/entity/LivingEntity
-      16: astore_2
-      17: goto          22
-      20: aload_1
-      21: areturn
-      22: aload_1
-      23: getfield      #11                 // Field net/minecraft/world/phys/Vec3.y:D
-      26: dconst_0
-      27: dcmpl
-      28: ifle          33
-      31: aload_1
-      32: areturn
-      33: aload_2
-      34: invokevirtual #17                 // Method net/minecraft/world/entity/LivingEntity.getCommandSenderWorld:()Lnet/minecraft/world/level/Level;
-      37: astore_3
-      38: bipush        12
-      40: anewarray     #21                 // class "[D"
-      43: dup
-      44: iconst_0
-      45: iconst_3
-      46: newarray       double
-      48: dup
-      49: iconst_0
-      50: ldc2_w        #23                 // double 0.5d
-      53: dastore
-      54: dup
-      55: iconst_1
-      56: dconst_0
-      57: dastore
-      58: dup
-      59: iconst_2
-      60: ldc2_w        #23                 // double 0.5d
-      63: dastore
-      64: aastore
-      65: dup
-      66: iconst_1
-      67: iconst_3
-      68: newarray       double
-      70: dup
-      71: iconst_0
-      72: ldc2_w        #23                 // double 0.5d
-      75: dastore
-      76: dup
-      77: iconst_1
-      78: dconst_0
-      79: dastore
-      80: dup
-      81: iconst_2
-      82: dconst_0
-      83: dastore
-      84: aastore
-      85: dup
-      86: iconst_2
-      87: iconst_3
-      88: newarray       double
-      90: dup
-      91: iconst_0
-      92: ldc2_w        #23                 // double 0.5d
-      95: dastore
-      96: dup
-      97: iconst_1
-      98: ldc2_w        #25                 // double -1.0d
-     101: dastore
-     102: dup
-     103: iconst_2
-     104: dconst_0
-     105: dastore
-     106: aastore
-     107: dup
-     108: iconst_3
-     109: iconst_3
-     110: newarray       double
-     112: dup
-     113: iconst_0
-     114: ldc2_w        #23                 // double 0.5d
-     117: dastore
-     118: dup
-     119: iconst_1
-     120: dconst_0
-     121: dastore
-     122: dup
-     123: iconst_2
-     124: ldc2_w        #27                 // double -0.5d
-     127: dastore
-     128: aastore
-     129: dup
-     130: iconst_4
-     131: iconst_3
-     132: newarray       double
-     134: dup
-     135: iconst_0
-     136: dconst_0
-     137: dastore
-     138: dup
-     139: iconst_1
-     140: dconst_0
-     141: dastore
-     142: dup
-     143: iconst_2
-     144: ldc2_w        #23                 // double 0.5d
-     147: dastore
-     148: aastore
-     149: dup
-     150: iconst_5
-     151: iconst_3
-     152: newarray       double
-     154: dup
-     155: iconst_0
-     156: dconst_0
-     157: dastore
-     158: dup
-     159: iconst_1
-     160: dconst_0
-     161: dastore
-     162: dup
-     163: iconst_2
-     164: dconst_0
-     165: dastore
-     166: aastore
-     167: dup
-     168: bipush        6
-     170: iconst_3
-     171: newarray       double
-     173: dup
-     174: iconst_0
-     175: dconst_0
-     176: dastore
-     177: dup
-     178: iconst_1
-     179: ldc2_w        #25                 // double -1.0d
-     182: dastore
-     183: dup
-     184: iconst_2
-     185: dconst_0
-     186: dastore
-     187: aastore
-     188: dup
-     189: bipush        7
-     191: iconst_3
-     192: newarray       double
-     194: dup
-     195: iconst_0
-     196: dconst_0
-     197: dastore
-     198: dup
-     199: iconst_1
-     200: dconst_0
-     201: dastore
-     202: dup
-     203: iconst_2
-     204: ldc2_w        #27                 // double -0.5d
-     207: dastore
-     208: aastore
-     209: dup
-     210: bipush        8
-     212: iconst_3
-     213: newarray       double
-     215: dup
-     216: iconst_0
-     217: ldc2_w        #27                 // double -0.5d
-     220: dastore
-     221: dup
-     222: iconst_1
-     223: dconst_0
-     224: dastore
-     225: dup
-     226: iconst_2
-     227: ldc2_w        #23                 // double 0.5d
-     230: dastore
-     231: aastore
-     232: dup
-     233: bipush        9
-     235: iconst_3
-     236: newarray       double
-     238: dup
-     239: iconst_0
-     240: ldc2_w        #27                 // double -0.5d
-     243: dastore
-     244: dup
-     245: iconst_1
-     246: dconst_0
-     247: dastore
-     248: dup
-     249: iconst_2
-     250: dconst_0
-     251: dastore
-     252: aastore
-     253: dup
-     254: bipush        10
-     256: iconst_3
-     257: newarray       double
-     259: dup
-     260: iconst_0
-     261: ldc2_w        #27                 // double -0.5d
-     264: dastore
-     265: dup
-     266: iconst_1
-     267: ldc2_w        #25                 // double -1.0d
-     270: dastore
-     271: dup
-     272: iconst_2
-     273: dconst_0
-     274: dastore
-     275: aastore
-     276: dup
-     277: bipush        11
-     279: iconst_3
-     280: newarray       double
-     282: dup
-     283: iconst_0
-     284: ldc2_w        #27                 // double -0.5d
-     287: dastore
-     288: dup
-     289: iconst_1
-     290: dconst_0
-     291: dastore
-     292: dup
-     293: iconst_2
-     294: ldc2_w        #27                 // double -0.5d
-     297: dastore
-     298: aastore
-     299: astore        4
-     301: aload_1
-     302: getfield      #11                 // Field net/minecraft/world/phys/Vec3.y:D
-     305: dstore        5
-     307: aconst_null
-     308: astore        7
-     310: aload         4
-     312: astore        8
-     314: aload         8
-     316: arraylength
-     317: istore        9
-     319: iconst_0
-     320: istore        10
-     322: iload         10
-     324: iload         9
-     326: if_icmpge     495
-     329: aload         8
-     331: iload         10
-     333: aaload
-     334: astore        11
-     336: aload_2
-     337: invokevirtual #29                 // Method net/minecraft/world/entity/LivingEntity.blockPosition:()Lnet/minecraft/core/BlockPos;
-     340: astore        12
-     342: aload         12
-     344: invokevirtual #33                 // Method net/minecraft/core/BlockPos.getX:()I
-     347: i2d
-     348: aload         11
-     350: iconst_0
-     351: daload
-     352: dadd
-     353: aload         12
-     355: invokevirtual #39                 // Method net/minecraft/core/BlockPos.getY:()I
-     358: i2d
-     359: aload         11
-     361: iconst_1
-     362: daload
-     363: dadd
-     364: aload         12
-     366: invokevirtual #42                 // Method net/minecraft/core/BlockPos.getZ:()I
-     369: i2d
-     370: aload         11
-     372: iconst_2
-     373: daload
-     374: dadd
-     375: invokestatic  #45                 // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
-     378: astore        13
-     380: aload_3
-     381: aload         13
-     383: invokevirtual #49                 // Method net/minecraft/world/level/Level.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
-     386: astore        14
-     388: aload         14
-     390: invokevirtual #55                 // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
-     393: ifeq          399
-     396: goto          489
-     399: invokestatic  #61                 // Method net/minecraft/world/phys/shapes/Shapes.block:()Lnet/minecraft/world/phys/shapes/VoxelShape;
-     402: aload         13
-     404: invokevirtual #33                 // Method net/minecraft/core/BlockPos.getX:()I
-     407: i2d
-     408: aload         13
-     410: invokevirtual #39                 // Method net/minecraft/core/BlockPos.getY:()I
-     413: i2f
-     414: aload         14
+      stack=8, locals=18, args_size=2
+         0: aload_0
+         1: checkcast     #7                  // class net/minecraft/world/entity/Entity
+         4: astore_3
+         5: aload_3
+         6: instanceof    #9                  // class net/minecraft/world/entity/LivingEntity
+         9: ifeq          20
+        12: aload_3
+        13: checkcast     #9                  // class net/minecraft/world/entity/LivingEntity
+        16: astore_2
+        17: goto          22
+        20: aload_1
+        21: areturn
+        22: aload_1
+        23: getfield      #11                 // Field net/minecraft/world/phys/Vec3.y:D
+        26: dconst_0
+        27: dcmpl
+        28: ifle          33
+        31: aload_1
+        32: areturn
+        33: aload_2
+        34: invokevirtual #17                 // Method net/minecraft/world/entity/LivingEntity.getCommandSenderWorld:()Lnet/minecraft/world/level/Level;
+        37: astore_3
+        38: bipush        12
+        40: anewarray     #21                 // class "[D"
+        43: dup
+        44: iconst_0
+        45: iconst_3
+        46: newarray       double
+        48: dup
+        49: iconst_0
+        50: ldc2_w        #23                 // double 0.5d
+        53: dastore
+        54: dup
+        55: iconst_1
+        56: dconst_0
+        57: dastore
+        58: dup
+        59: iconst_2
+        60: ldc2_w        #23                 // double 0.5d
+        63: dastore
+        64: aastore
+        65: dup
+        66: iconst_1
+        67: iconst_3
+        68: newarray       double
+        70: dup
+        71: iconst_0
+        72: ldc2_w        #23                 // double 0.5d
+        75: dastore
+        76: dup
+        77: iconst_1
+        78: dconst_0
+        79: dastore
+        80: dup
+        81: iconst_2
+        82: dconst_0
+        83: dastore
+        84: aastore
+        85: dup
+        86: iconst_2
+        87: iconst_3
+        88: newarray       double
+        90: dup
+        91: iconst_0
+        92: ldc2_w        #23                 // double 0.5d
+        95: dastore
+        96: dup
+        97: iconst_1
+        98: ldc2_w        #25                 // double -1.0d
+       101: dastore
+       102: dup
+       103: iconst_2
+       104: dconst_0
+       105: dastore
+       106: aastore
+       107: dup
+       108: iconst_3
+       109: iconst_3
+       110: newarray       double
+       112: dup
+       113: iconst_0
+       114: ldc2_w        #23                 // double 0.5d
+       117: dastore
+       118: dup
+       119: iconst_1
+       120: dconst_0
+       121: dastore
+       122: dup
+       123: iconst_2
+       124: ldc2_w        #27                 // double -0.5d
+       127: dastore
+       128: aastore
+       129: dup
+       130: iconst_4
+       131: iconst_3
+       132: newarray       double
+       134: dup
+       135: iconst_0
+       136: dconst_0
+       137: dastore
+       138: dup
+       139: iconst_1
+       140: dconst_0
+       141: dastore
+       142: dup
+       143: iconst_2
+       144: ldc2_w        #23                 // double 0.5d
+       147: dastore
+       148: aastore
+       149: dup
+       150: iconst_5
+       151: iconst_3
+       152: newarray       double
+       154: dup
+       155: iconst_0
+       156: dconst_0
+       157: dastore
+       158: dup
+       159: iconst_1
+       160: dconst_0
+       161: dastore
+       162: dup
+       163: iconst_2
+       164: dconst_0
+       165: dastore
+       166: aastore
+       167: dup
+       168: bipush        6
+       170: iconst_3
+       171: newarray       double
+       173: dup
+       174: iconst_0
+       175: dconst_0
+       176: dastore
+       177: dup
+       178: iconst_1
+       179: ldc2_w        #25                 // double -1.0d
+       182: dastore
+       183: dup
+       184: iconst_2
+       185: dconst_0
+       186: dastore
+       187: aastore
+       188: dup
+       189: bipush        7
+       191: iconst_3
+       192: newarray       double
+       194: dup
+       195: iconst_0
+       196: dconst_0
+       197: dastore
+       198: dup
+       199: iconst_1
+       200: dconst_0
+       201: dastore
+       202: dup
+       203: iconst_2
+       204: ldc2_w        #27                 // double -0.5d
+       207: dastore
+       208: aastore
+       209: dup
+       210: bipush        8
+       212: iconst_3
+       213: newarray       double
+       215: dup
+       216: iconst_0
+       217: ldc2_w        #27                 // double -0.5d
+       220: dastore
+       221: dup
+       222: iconst_1
+       223: dconst_0
+       224: dastore
+       225: dup
+       226: iconst_2
+       227: ldc2_w        #23                 // double 0.5d
+       230: dastore
+       231: aastore
+       232: dup
+       233: bipush        9
+       235: iconst_3
+       236: newarray       double
+       238: dup
+       239: iconst_0
+       240: ldc2_w        #27                 // double -0.5d
+       243: dastore
+       244: dup
+       245: iconst_1
+       246: dconst_0
+       247: dastore
+       248: dup
+       249: iconst_2
+       250: dconst_0
+       251: dastore
+       252: aastore
+       253: dup
+       254: bipush        10
+       256: iconst_3
+       257: newarray       double
+       259: dup
+       260: iconst_0
+       261: ldc2_w        #27                 // double -0.5d
+       264: dastore
+       265: dup
+       266: iconst_1
+       267: ldc2_w        #25                 // double -1.0d
+       270: dastore
+       271: dup
+       272: iconst_2
+       273: dconst_0
+       274: dastore
+       275: aastore
+       276: dup
+       277: bipush        11
+       279: iconst_3
+       280: newarray       double
+       282: dup
+       283: iconst_0
+       284: ldc2_w        #27                 // double -0.5d
+       287: dastore
+       288: dup
+       289: iconst_1
+       290: dconst_0
+       291: dastore
+       292: dup
+       293: iconst_2
+       294: ldc2_w        #27                 // double -0.5d
+       297: dastore
+       298: aastore
+       299: astore        4
+       301: aload_1
+       302: getfield      #11                 // Field net/minecraft/world/phys/Vec3.y:D
+       305: dstore        5
+       307: aconst_null
+       308: astore        7
+       310: aload         4
+       312: astore        8
+       314: aload         8
+       316: arraylength
+       317: istore        9
+       319: iconst_0
+       320: istore        10
+       322: iload         10
+       324: iload         9
+       326: if_icmpge     495
+       329: aload         8
+       331: iload         10
+       333: aaload
+       334: astore        11
+       336: aload_2
+       337: invokevirtual #29                 // Method net/minecraft/world/entity/LivingEntity.blockPosition:()Lnet/minecraft/core/BlockPos;
+       340: astore        12
+       342: aload         12
+       344: invokevirtual #33                 // Method net/minecraft/core/BlockPos.getX:()I
+       347: i2d
+       348: aload         11
+       350: iconst_0
+       351: daload
+       352: dadd
+       353: aload         12
+       355: invokevirtual #39                 // Method net/minecraft/core/BlockPos.getY:()I
+       358: i2d
+       359: aload         11
+       361: iconst_1
+       362: daload
+       363: dadd
+       364: aload         12
+       366: invokevirtual #42                 // Method net/minecraft/core/BlockPos.getZ:()I
+       369: i2d
+       370: aload         11
+       372: iconst_2
+       373: daload
+       374: dadd
+       375: invokestatic  #45                 // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+       378: astore        13
+       380: aload_3
+       381: aload         13
+       383: invokevirtual #49                 // Method net/minecraft/world/level/Level.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+       386: astore        14
+       388: aload         14
+       390: invokevirtual #55                 // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
+       393: ifeq          399
+       396: goto          489
+       399: invokestatic  #61                 // Method net/minecraft/world/phys/shapes/Shapes.block:()Lnet/minecraft/world/phys/shapes/VoxelShape;
+       402: aload         13
+       404: invokevirtual #33                 // Method net/minecraft/core/BlockPos.getX:()I
+       407: i2d
+       408: aload         13
+       410: invokevirtual #39                 // Method net/minecraft/core/BlockPos.getY:()I
+       413: i2f
+       414: aload         14
+       416: invokevirtual #67                 // Method net/minecraft/world/level/material/FluidState.getOwnHeight:()F
+       419: fadd
+       420: f2d
+       421: aload         13
+       423: invokevirtual #42                 // Method net/minecraft/core/BlockPos.getZ:()I
+       426: i2d
+       427: invokevirtual #71                 // Method net/minecraft/world/phys/shapes/VoxelShape.move:(DDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+       430: astore        15
+       432: aload         15
+       434: aload_2
+       435: invokevirtual #77                 // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       438: ldc2_w        #23                 // double 0.5d
+       441: invokevirtual #81                 // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+       444: invokestatic  #87                 // Method net/minecraft/world/phys/shapes/Shapes.create:(Lnet/minecraft/world/phys/AABB;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+       447: getstatic     #91                 // Field net/minecraft/world/phys/shapes/BooleanOp.AND:Lnet/minecraft/world/phys/shapes/BooleanOp;
+       450: invokestatic  #97                 // Method net/minecraft/world/phys/shapes/Shapes.joinIsNotEmpty:(Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/BooleanOp;)Z
+       453: ifeq          489
+       456: aload         15
+       458: getstatic     #101                // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+       461: invokevirtual #107                // Method net/minecraft/world/phys/shapes/VoxelShape.max:(Lnet/minecraft/core/Direction$Axis;)D
+       464: aload_2
+       465: invokevirtual #111                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+       468: dsub
+       469: dconst_1
+       470: dsub
+       471: dstore        16
+       473: dload         5
+       475: dload         16
+       477: dcmpg
+       478: ifge          489
+       481: dload         16
+       483: dstore        5
+       485: aload         14
+       487: astore        7
+       489: iinc          10, 1
+       492: goto          322
+       495: aload         7
+       497: ifnonnull     502
+       500: aload_1
+       501: areturn
+       502: new           #114                // class com/github/L_Ender/lionfishapi/server/event/StandOnFluidEvent
+       505: dup
+       506: aload_2
+       507: aload         7
+       509: invokespecial #116                // Method com/github/L_Ender/lionfishapi/server/event/StandOnFluidEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/material/FluidState;)V
+       512: astore        8
+       514: getstatic     #119                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+       517: aload         8
+       519: invokeinterface #125,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+       524: pop
+       525: aload         8
+       527: invokevirtual #131                // Method com/github/L_Ender/lionfishapi/server/event/StandOnFluidEvent.isCanceled:()Z
+       530: ifeq          561
+       533: aload_2
+       534: fconst_0
+       535: putfield      #134                // Field net/minecraft/world/entity/LivingEntity.fallDistance:F
+       538: aload_2
+       539: iconst_1
+       540: invokevirtual #138                // Method net/minecraft/world/entity/LivingEntity.setOnGround:(Z)V
+       543: new           #12                 // class net/minecraft/world/phys/Vec3
+       546: dup
+       547: aload_1
+       548: getfield      #142                // Field net/minecraft/world/phys/Vec3.x:D
+       551: dload         5
+       553: aload_1
+       554: getfield      #145                // Field net/minecraft/world/phys/Vec3.z:D
+       557: invokespecial #148                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+       560: areturn
+       561: aload_1
+       562: areturn
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           17       3     2 entity   Lnet/minecraft/world/entity/LivingEntity;
+          473      16    16 height   D
+          342     147    12 sourcePos   Lnet/minecraft/core/BlockPos;
+          380     109    13   pos   Lnet/minecraft/core/BlockPos;
+          388     101    14 fluidState   Lnet/minecraft/world/level/material/FluidState;
+          432      57    15 shape   Lnet/minecraft/world/phys/shapes/VoxelShape;
+          336     153    11 offset   [D
+            0     563     0  this   Lcom/github/L_Ender/lionfishapi/mixin/EntityMixin;
+            0     563     1 original   Lnet/minecraft/world/phys/Vec3;
+           22     541     2 entity   Lnet/minecraft/world/entity/LivingEntity;
+           38     525     3 level   Lnet/minecraft/world/level/Level;
+          301     262     4 offsets   [[D
+          307     256     5 highestValue   D
+          310     253     7 highestFluid   Lnet/minecraft/world/level/material/FluidState;
+          514      49     8 event   Lcom/github/L_Ender/lionfishapi/server/event/StandOnFluidEvent;
+      StackMapTable: number_of_entries = 9
+        frame_type = 20 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 1
+          locals = [ class net/minecraft/world/entity/LivingEntity ]
+        frame_type = 10 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 288
+          locals = [ class com/github/L_Ender/lionfishapi/mixin/EntityMixin, class net/minecraft/world/phys/Vec3, class net/minecraft/world/entity/LivingEntity, class net/minecraft/world/level/Level, class "[[D", double, class net/minecraft/world/level/material/FluidState, class "[[D", int, int ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 76
+          locals = [ class com/github/L_Ender/lionfishapi/mixin/EntityMixin, class net/minecraft/world/phys/Vec3, class net/minecraft/world/entity/LivingEntity, class net/minecraft/world/level/Level, class "[[D", double, class net/minecraft/world/level/material/FluidState, class "[[D", int, int, class "[D", class net/minecraft/core/BlockPos, class net/minecraft/core/BlockPos, class net/minecraft/world/level/material/FluidState ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 89
+          locals = [ class com/github/L_Ender/lionfishapi/mixin/EntityMixin, class net/minecraft/world/phys/Vec3, class net/minecraft/world/entity/LivingEntity, class net/minecraft/world/level/Level, class "[[D", double, class net/minecraft/world/level/material/FluidState, class "[[D", int, int ]
+          stack = []
+        frame_type = 248 /* chop */
+          offset_delta = 5
+        frame_type = 6 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 58
+          locals = [ class com/github/L_Ender/lionfishapi/server/event/StandOnFluidEvent ]
+    RuntimeVisibleAnnotations:
+      0: #184(#185=[s#75],#186=I#187,#188=I#189,#190=[s#191],#192=@#193(#194=s#195,#196=s#197))
+        org.spongepowered.asm.mixin.injection.ModifyVariable(
+          method=["move"]
+          ordinal=1
+          index=3
+          name=["vec32"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE_ASSIGN"
+            target="Lnet/minecraft/world/entity/Entity;collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
+          )
+        )
+}
+SourceFile: "EntityMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #201(#194=[c#202])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/world/entity/Entity;]
+    )
+InnerClasses:
+  public static abstract #206= #102 of #204; // Axis=class net/minecraft/core/Direction$Axis of class net/minecraft/core/Direction
