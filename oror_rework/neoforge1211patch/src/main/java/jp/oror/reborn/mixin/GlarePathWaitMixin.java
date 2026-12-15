@@ -38,8 +38,42 @@ public abstract class GlarePathWaitMixin {
         throw new AssertionError();
     }
 
+    @Shadow
+    private net.minecraft.world.level.pathfinder.Path path;
+
     @Unique
     private static long oror$waits;
+
+    /** What the glares' walking does, told once a minute: searches by the kind of place, their ends, and the stops. */
+    @Unique
+    private static final long[] OROR$SEEN = new long[10];
+    @Unique
+    private static long oror$told;
+
+    @Unique
+    private static void oror$tell(Mob mob) {
+        long now = mob.level().getGameTime();
+        if (oror$told == 0) {
+            oror$told = now;
+        } else if (now - oror$told >= 1200) {
+            oror$told = now;
+            long[] c = OROR$SEEN;
+            LoggerFactory.getLogger("OROR Perf").info("GLARE-PATH-STATS searches {} (to a place {}, to a mob {}, other {}) none {} partial {} whole {}; stops {} (short of a place {}, at it {})",
+                c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9]);
+            java.util.Arrays.fill(c, 0L);
+        }
+    }
+
+    @Inject(method = "tryComputePath(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/ai/memory/WalkTarget;J)Z", at = @At("HEAD"), remap = false, require = 0)
+    private void oror$count(Mob mob, WalkTarget target, long time, CallbackInfoReturnable<Boolean> cir) {
+        if (mob.getType() != PathBudget.glare()) {
+            return;
+        }
+        OROR$SEEN[0]++;
+        Object t = target.getTarget();
+        OROR$SEEN[t instanceof BlockPosTracker ? 1 : t instanceof net.minecraft.world.entity.ai.behavior.EntityTracker ? 2 : 3]++;
+        oror$tell(mob);
+    }
 
     @Unique
     private void oror$hold(String why) {
@@ -56,6 +90,10 @@ public abstract class GlarePathWaitMixin {
             return;
         }
         WalkTarget target = mob.getBrain().getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+        OROR$SEEN[7]++;
+        if (target != null && target.getTarget() instanceof BlockPosTracker) {
+            OROR$SEEN[this.reachedTarget(mob, target) ? 9 : 8]++;
+        }
         if (target != null && target.getTarget() instanceof BlockPosTracker && !this.reachedTarget(mob, target)) {
             this.oror$hold("stopped short of where it wanted to go");
         }
@@ -63,7 +101,11 @@ public abstract class GlarePathWaitMixin {
 
     @Inject(method = "tryComputePath(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/ai/memory/WalkTarget;J)Z", at = @At("RETURN"), remap = false, require = 0)
     private void oror$wait(Mob mob, WalkTarget target, long time, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ() || mob.level().isClientSide() || mob.getType() != PathBudget.glare()) {
+        if (mob.level().isClientSide() || mob.getType() != PathBudget.glare()) {
+            return;
+        }
+        OROR$SEEN[this.path == null ? 4 : this.path.canReach() ? 6 : 5]++;
+        if (cir.getReturnValueZ()) {
             return;
         }
         this.oror$hold("found no way");
