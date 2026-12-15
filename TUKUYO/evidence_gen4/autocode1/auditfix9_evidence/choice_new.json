@@ -1,0 +1,91 @@
+{
+  "pairs": 3240,
+  "non_tied": 3240,
+  "ties": 0,
+  "changed": 18,
+  "example": {
+    "min_gap": 0.004601146000000056,
+    "inputs": {
+      "own": {
+        "calc": 0.4,
+        "story": 0.5
+      },
+      "practised": {
+        "calc": 16,
+        "story": 8
+      }
+    },
+    "fixed": {
+      "schema": "tukuyo.g4.choose/1",
+      "domain": "calc",
+      "ask": [
+        "claude",
+        "gemini"
+      ],
+      "scores": {
+        "calc": {
+          "own": 0.4,
+          "best_parent": 0.5,
+          "at_ease": 0.25,
+          "to_grow": 0.842535625,
+          "open": 0.0,
+          "score": 0.546267813
+        },
+        "story": {
+          "own": 0.5,
+          "best_parent": 0.5,
+          "at_ease": 0.25,
+          "to_grow": 0.833333333,
+          "open": 0.0,
+          "score": 0.541666667
+        }
+      },
+      "parent_scores": {
+        "claude": 0.65,
+        "gemini": 0.65
+      },
+      "temper": {
+        "wariness": 0.5,
+        "novelty": 0.5,
+        "autonomy": 0.5
+      },
+      "curiosity": 0.500149978
+    },
+    "actual": {
+      "schema": "tukuyo.g4.choose/1",
+      "domain": "story",
+      "ask": [
+        "claude",
+        "gemini"
+      ],
+      "scores": {
+        "calc": {
+          "own": 0.4,
+          "best_parent": 0.5,
+          "at_ease": 0.24,
+          "to_grow": 0.842535625,
+          "open": 0.0,
+          "score": 0.553318525
+        },
+        "story": {
+          "own": 0.5,
+          "best_parent": 0.5,
+          "at_ease": 0.26,
+          "to_grow": 0.833333333,
+          "open": 0.0,
+          "score": 0.558133333
+        }
+      },
+      "parent_scores": {
+        "claude": 0.656,
+        "gemini": 0.656
+      },
+      "temper": {
+        "wariness": 0.5,
+        "novelty": 0.52,
+        "autonomy": 0.52
+      },
+      "curiosity": 0.500149978
+    }
+  }
+}

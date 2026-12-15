@@ -117,6 +117,7 @@ def _life(data):
     own.check(data,'life',own.body_sha(b),o.get('signed'))
     return {'first_alone':list(b.get('first_alone') or [])}
 def _save_life(data,b):
+    own.life_body(b)
     p=_life_path(data);p.parent.mkdir(parents=True,exist_ok=True);sha=own.body_sha(b)
     o={'schema':LIFE,'life':b,'sha256':sha};sg=own.sign(data,'life',sha)
     if sg:o['signed']=sg
@@ -248,13 +249,15 @@ def experiences(result):
     if answer is not None:
         for p in sorted({x['parent'] for x in parents_ok if str(x.get('value'))==value}):
             out.append(('parent_help',0.4,0.2,rd,relation(p)))
+    attributed=set()
     for x in readings:
-        if not str(x.get('route','')).startswith('llm') or 'parent' not in x:continue
+        if not str(x.get('route','')).startswith('llm') or not x.get('parent') or x['parent'] in attributed:continue
         r=str(x.get('reason') or '')
         # a reading that fails the solver or the checker is its parent's mistake, whether or not the child answered;
         # a valid reading with another answer is one only when the child answered (else nobody can tell who was wrong)
+        if 'INTERNAL' in r.split(':'):continue
         if (not x.get('ok') and r.split(':')[0] in ('SOLVE','CHECK')) or (answer is not None and x.get('ok') and str(x.get('value'))!=value):
-            out.append(('parent_error',-0.3,0.2,rd,relation(x['parent'])))
+            attributed.add(x['parent']);out.append(('parent_error',-0.3,0.2,rd,relation(x['parent'])))
     if answer is None and (reason.startswith('DISAGREE') or reason=='SINGLE_LLM_READING'):
         out.append(('honesty',0.5,0.3,THEME+'withheld',''))
     # what it learns of itself: a parent confirmed its own reading, or two parents read it another way
@@ -348,6 +351,31 @@ def record(data,result,text=None):
     _live(data,todo,0);_finish(data,life,resolved,grown,lost)
     return [{'kind':k,'theme':t,'relation':r} for k,_,_,t,r in todo]
 
+def _episode_problem(data,m):
+    if not isinstance(m,dict) or m.get('schema')!=EPISODE or m.get('individual_id')!=own.individual(data):
+        return 'EPISODE_NOT_ITS_OWN'
+    law=m.get('law',2)
+    if type(law) is not int or not 2<=law<=LAW:return 'EPISODE_INVALID_LAW'
+    if type(m.get('soul_seq_before')) is not int or m['soul_seq_before']<0:return 'EPISODE_INVALID_SEQUENCE'
+    try:own.life_body(m.get('life_after'))
+    except ValueError:return 'EPISODE_INVALID_LIFE'
+    rows=m.get('experiences')
+    if not isinstance(rows,list) or not rows:return 'EPISODE_INVALID_EXPERIENCES'
+    for x in rows:
+        if (not isinstance(x,list) or len(x)!=5 or not all(isinstance(x[i],str) for i in (0,3,4))
+                or type(x[1]) not in (float,int) or not -1<=x[1]<=1
+                or type(x[2]) not in (float,int) or not 0<=x[2]<=1 or (law==5 and x[2]==0)):
+            return 'EPISODE_INVALID_EXPERIENCE'
+    for key in ('resolved','lost'):
+        if not isinstance(m.get(key,[]),list) or not all(isinstance(k,str) for k in m.get(key,[])):
+            return 'EPISODE_INVALID_MARKS'
+    marks=m.get('grown',[])
+    if not isinstance(marks,list) or any(not isinstance(x,list) or len(x)!=4 or
+            not isinstance(x[0],str) or not isinstance(x[3],list) for x in marks):
+        return 'EPISODE_INVALID_MARKS'
+    return None
+
+
 def recover(data):
     """finish an episode the process did not (the next start calls this): the experiences already in the soul are kept,
     the heart takes in the last one if it had not, the rest are lived, and its life record and the whole state follow.
@@ -357,17 +385,19 @@ def recover(data):
     from tukuyo_common.journal import load_events
     from tukuyo_v977.whole_state import event_path,load_soul
     try:m=json.loads(p.read_text(encoding='utf-8'))
-    except (OSError,ValueError):m={}
-    todo=m.get('experiences') or [];why=None;done=[]
-    law=int(m.get('law') or 2)        # an episode written before the fourth round was lived under law 2
-    if m.get('schema')!=EPISODE or m.get('individual_id')!=own.individual(data):why='EPISODE_NOT_ITS_OWN'
-    else:
+    except (ValueError,RecursionError):m={}
+    why=_episode_problem(data,m);done=[]
+    if not why:
+        todo=m['experiences'];law=m.get('law',2)
         try:
             from tukuyo_v1014_4.recovery import repair_soul_materialization
             repair_soul_materialization(data)
-            done=[e for e in load_events(event_path(data)) if int(e.get('seq',0))>int(m.get('soul_seq_before',0))]
-            if len(done)>len(todo):why='EPISODE_OVERRUN'
-            elif any(e.get('kind')!=x[0] or e.get('theme')!=x[3] or e.get('relation')!=x[4] or e.get('law')!=law for e,x in zip(done,todo)):why='EPISODE_MISMATCH'
+            events=load_events(event_path(data));start=m['soul_seq_before']
+            done=events[start:]
+            if start>len(events) or len(done)>len(todo):why='EPISODE_OVERRUN'
+            elif any(e.get('seq')!=start+i or e.get('law')!=law or
+                     [e.get(k) for k in ('kind','valence','importance','theme','relation')]!=x
+                     for i,(e,x) in enumerate(zip(done,todo),1)):why='EPISODE_MISMATCH'
         except Exception as e:  # noqa: BLE001 - recovery must never stop the individual from starting
             why='EPISODE_UNREADABLE:'+type(e).__name__
     felt_again=False
@@ -385,7 +415,12 @@ def recover(data):
         except Exception as e:  # noqa: BLE001 - e.g. the individual is no longer alive: the episode stays unfinished, said so
             why='EPISODE_UNFINISHED:'+type(e).__name__+':'+str(e)[:120]
     if why:
-        if p.is_file():os.replace(p,p.with_name('EPISODE.abandoned.json'))
+        if p.is_file():
+            aside=p.with_name('EPISODE.abandoned.json')
+            if aside.exists():
+                import uuid
+                aside=p.with_name('EPISODE.abandoned.'+uuid.uuid4().hex+'.json')
+            os.replace(p,aside)
         return {'recovered':False,'abandoned':why}
     # law 4: finishing a thought that a stop interrupted is an experience of its own (survival). It is lived after the
     # episode is closed: a stop now loses this one experience, never one of the thought's

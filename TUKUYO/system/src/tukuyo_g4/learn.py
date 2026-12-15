@@ -120,6 +120,33 @@ def instantiate(tpl,text):
     spec['unused']=[{'raw':nums[u['slot']].raw,'why':u['why']} for u in tpl['reading'].get('unused') or []]
     return spec
 
+def _numeric_case(text):
+    return [str(n.value) for n in skeleton(text)[2]]
+
+
+def _reconfirm(old,tpl,spec,provenance):
+    """Only fresh, matching numeric trials count; agreement is not semantic proof."""
+    from .memory import parent_id
+    from .methods import signature
+    parents=provenance.get('parents') if isinstance(provenance,dict) else None
+    if not isinstance(parents,(list,tuple)) or len({parent_id(p) for p in parents}-{''})<2:
+        old.pop('pending_method',None)
+        return None
+    value=_numeric_case(spec['text'])
+    method=hashlib.sha256(signature(tpl).encode()).hexdigest()
+    pending=old.get('pending_method',{})
+    if pending.get('method')!=method:
+        pending={}
+        old.pop('pending_method',None)
+    if not value or value in (_numeric_case(old['example']),old.get('conflict_case'),pending.get('values')):
+        return None
+    trial={'method':method,'values':value,'provenance':provenance}
+    if not pending:
+        old['pending_method']=trial
+        return None
+    return [pending,trial]
+
+
 class Store:
     """learned templates of one individual: <dir>/learned.json, sealed with the sha256 of its body. In a live individual
     the templates are a signed, recovery-tracked commit of its runtime (runtime_store.py: learned.json is then a cache
@@ -172,8 +199,19 @@ class Store:
             hist=list(old.get('replaced') or [])+[{k:old.get(k) for k in ('reading','example','provenance','learned_utc','contested_by')}]
             o['templates'][tid]={**tpl,'example':spec['text'],'provenance':provenance,'seen':1,'learned_utc':now,'replaced':hist}
             s.save(o);return tid
+        if old and old.get('conflicts'):
+            trials=_reconfirm(old,tpl,spec,provenance)
+            if not trials:
+                s.save(o);return None
+            hist=list(old.get('replaced') or [])+[{k:old[k] for k in
+                ('reading','example','provenance','learned_utc','conflicts','conflict_case','conflict_method') if k in old}]
+            o['templates'][tid]={**tpl,'example':spec['text'],'provenance':provenance,
+                'seen':2,'learned_utc':now,'replaced':hist,'reconfirmed':trials}
+            s.save(o);return tid
         if old and not same:
-            old['conflicts']=old.get('conflicts',0)+1;s.save(o);return None
+            old.update(conflicts=1,conflict_case=_numeric_case(spec['text']),
+                       conflict_method={'reading':tpl['reading'],'example':spec['text'],'provenance':provenance})
+            s.save(o);return None
         if old:
             old['seen']=old.get('seen',1)+1;s.save(o);return tid
         o['templates'][tid]={**tpl,'example':spec['text'],'provenance':provenance,'seen':1,'learned_utc':now}
@@ -188,10 +226,18 @@ class Store:
         """every template must reproduce its own example: instantiate, solve, check"""
         from .solve import solve
         from .check import check
-        o=s.load();bad=[]
+        o=s.load();bad=[];conflicts=[];contested=[]
         for tid,t in o['templates'].items():
-            spec=instantiate(t,t['example'])
-            r=solve(spec) if spec else {'ok':False}
-            c=check(spec,r['values']) if r.get('ok') else {'ok':False}
-            if not c.get('ok'):bad.append(tid)
-        return {'ok':not bad,'templates':len(o['templates']),'bad':bad,'contested':sorted(k for k,t in o['templates'].items() if t.get('contested'))}
+            try:
+                if t.get('conflicts'):conflicts.append(tid)
+                if t.get('contested'):contested.append(tid)
+                spec=instantiate(t,t['example'])
+                if not spec or tid!=s.key_of(t['example']):bad.append(tid);continue
+                r=solve(spec)
+                if not r.get('ok') or not check(spec,r['values']).get('ok'):bad.append(tid)
+            except (KeyError,TypeError,ValueError,IndexError,AttributeError,OverflowError):
+                bad.append(tid)
+        blocked=set(bad+conflicts+contested)
+        return {'ok':not blocked,'integrity_ok':not bad,'templates':len(o['templates']),
+                'available':len(o['templates'])-len(blocked),'bad':bad,'conflicts':sorted(conflicts),
+                'contested':sorted(contested)}

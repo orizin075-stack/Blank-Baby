@@ -7,11 +7,12 @@ SC='tukuyo.v1022.release.manifest/1';RS='tukuyo.v1022.release.receipt/1';PS='tuk
 def c(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
 def h(b):return hashlib.sha256(b).hexdigest()
 def verify(root,key):
- root=Path(root);bad=[]
+ root=Path(root);bad=[];files={}
  try:
   kb=base64.b64decode(key.strip(),validate=True)
   if len(kb)!=32:raise ValueError('KEYLEN')
   mb=(root/'META/RELEASE_MANIFEST.json').read_bytes();m=json.loads(mb);r=json.loads((root/'META/RELEASE_RECEIPT.json').read_bytes());p=r['payload'];files=m.get('files',{})
+  if not isinstance(files,dict):files={};raise ValueError('MANIFEST_FILES')
   if m.get('schema')!=SC or m.get('version')!=VER or m.get('file_count')!=len(files):bad.append('MANIFEST_SCHEMA')
   if r.get('schema')!=RS or r.get('public_key')!=key.strip():bad.append('TRUST_ROOT_MISMATCH')
   if p.get('schema')!=PS or p.get('version')!=VER or p.get('manifest_sha256')!=h(mb):bad.append('RECEIPT_BINDING')

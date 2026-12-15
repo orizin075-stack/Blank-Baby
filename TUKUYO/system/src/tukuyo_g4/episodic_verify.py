@@ -26,7 +26,9 @@ def person(t,known):
   if t in known.resolved:return known.resolved[t]
   if not known:return t
   if len(known)!=1:raise Reject('AMBIGUOUS_ACTOR')
-  value=sorted(known)[0];known.resolved[t]=value;return value
+  value=sorted(known)[0]
+  if t in ('he','she') and known.resolved.get('she' if t=='he' else 'he')==value:raise Reject('PRONOUN_CONFLICT')
+  known.resolved[t]=value;return value
  if not re.fullmatch('[a-z]+|[一-龠ァ-ヶーA-Za-z]{1,20}',t):raise Outside('OWNER')
  return t.lower()
 def item_en(words):

@@ -169,13 +169,13 @@ def _one_of_pack(text,nums,sents,sk):
         X=sing(a['X'].split()[-1]);cur=sing(a['cur'])
         s=_Spec(text,nums);n=s.bind('count',_k(a,'n'),X);p=s.bind('price',_k(a,'p'),cur)
         if q['one']:s.unused(_k(q,'one'),'one: the price of one is asked')
-        s.qty('each',f'{cur}/{X}');s.rel(f'each = {p} / {n}',*sents[1]);return _done(s,'each',cur,'one_of_pack')
+        s.qty('each',f'{cur}/{X}');s.rel(f'each = {p} / {n}',*sents[1]);return _done(s,'each',f'{cur}/{X}','one_of_pack')
     if len(sk)==1:
         m=re.fullmatch(rf"if #(?P<n>\d+) (?P<X>{W}) costs? #(?P<p>\d+) (?P<cur>dollars|cents), how much does (?:one|each|a|an) (?P<X2>{W}) cost(?: in (?P<cur2>dollars|cents))?",sk[0])
         if not m or sing(m['X'])!=sing(m['X2']) or (m['cur2'] and m['cur2']!=m['cur']):return None
         X=sing(m['X']);cur=sing(m['cur'])
         s=_Spec(text,nums);n=s.bind('count',_k(m,'n'),X);p=s.bind('price',_k(m,'p'),cur)
-        s.qty('each',f'{cur}/{X}');s.rel(f'each = {p} / {n}',*sents[0]);return _done(s,'each',cur,'one_of_pack')
+        s.qty('each',f'{cur}/{X}');s.rel(f'each = {p} / {n}',*sents[0]);return _done(s,'each',f'{cur}/{X}','one_of_pack')
     return None
 
 

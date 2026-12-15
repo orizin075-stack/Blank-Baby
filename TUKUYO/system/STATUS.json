@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r19",
+  "release_revision": "v1022.8.7+gen4-r20",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r19",
+  "release_version": "v1022.8.7+gen4-r20",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1773,5 +1773,23 @@
       "tools/twins_divergence.py"
     ],
     "validation_result_location": "../evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md"
+  },
+  "v1022_8_7_gen4_r20": {
+    "classification": "round 20 (development): fusion with r19-autocode1-auditfix12, made from r19 elsewhere (11 debug fixes, codegen: reader code made from the problems it could not read and adopted only through the self-code gates, 12 rounds of audit fixes on a 122-item ledger, soul law 5 revision 2 for new experiences); re-signed with this line's development key",
+    "criteria_before": "F1 full suite, F2 soul assay 13 and contamination 6, F3 fingerprints of laws 1-4 and law 5 revision 1 equal r19, F4 the fused tree verifies with this key and not with the received one",
+    "real_parents_measured": false,
+    "received": {
+      "zip_sha256": "0dfe5510b64641b57b9e3726f0bf9b9770f159476c509147a93f98f4b7fc7e9c",
+      "lite_zip_sha256": "ed11a96f75f1aefdb5deb9944f4c207ba7a50c24104cea4d62aeb92503e62631",
+      "signed_by": "V7A4uLd/gexAGtteLRPNAeNCrzvY4CvP5PvNzXGCfZk= (kept as deliverables/TUKUYO_v1022_8_7_r19_autocode1_auditfix12_TRUST_ANCHOR.txt)",
+      "verified_as_received": "1650 files, ok"
+    },
+    "soul_laws": "laws 1-4 and law 5 revision 1 (every record written before) replay as in r19; new law 5 experiences use revision 2 (full precision; novelty and autonomy are not raised by experiences that are not positive)",
+    "state": "IN_PROGRESS",
+    "taken_in": {
+      "system_files": 59,
+      "reports_and_evidence": "../evidence_gen4/autocode1/"
+    },
+    "validation_result_location": "../evidence_gen4/FUSION_AUTOCODE1_2026-12-15.md"
   }
 }

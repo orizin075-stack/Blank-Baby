@@ -329,7 +329,16 @@ def _inverse(t,stm,q):
     n=re.fullmatch(r'1つ(?:の数)?は(\d+)です。',stm[1]) if m else None
     if m and n and re.search(r'もう1つ',q):
         a=b.bind('sum','1',Fraction(m.group(1)),stm[0],integer=False);c=b.bind('one','1',Fraction(n.group(1)),stm[1],integer=False)
-        b.rel('other','1',f'{a} - {c}',q,integer=False,signed=True);b.skip('2','2つの数の2 (数の個数)');return b.spec('other','inverse')
+        # Bind numeric observations separately from the two roles 'one' and
+        # 'the other one', even when the observed number is itself 1 or 2.
+        nums=N.find(t)
+        if len(nums)!=5 or [nums[i].value for i in (0,2,4)]!=[2,1,1]:return None
+        b.f[0]['number_start']=nums[1].start
+        b.f[1]['number_start']=nums[3].start
+        b.rel('other','1',f'{a} - {c}',q,integer=False,signed=True)
+        for i,why in ((0,'数の個数'),(2,'一方の数'),(4,'もう一方の数')):
+            b.unused.append(dict(raw=nums[i].raw,start=nums[i].start,why=why))
+        return b.spec('other','inverse')
     return None
 
 

@@ -208,16 +208,36 @@ def _same(a,b):
     return a
 
 SPAN_EDGES='.,;:!?"\'“”‘’「」『』。、'
+def _quote_index(text):
+    """Prepare once per check. Keep original offsets even across whitespace."""
+    raw=text.translate(N._FW)
+    offsets=[i for i,c in enumerate(raw) if not c.isspace()]
+    compact=''.join(raw[i] for i in offsets)
+    # Use the regex engine for non-ASCII case equivalences (e.g. dotted I).
+    folded=compact.lower() if compact.isascii() else None
+    def locate(span):
+        core=''.join((span or '').translate(N._FW).split()).strip(SPAN_EDGES)
+        if not core:return []
+        if folded is None or not core.isascii():
+            pat=r'\s*'.join(re.escape(ch) for ch in core)
+            return [m.span() for m in re.finditer(pat,raw,re.I)]
+        key=core.lower()
+        matches=[]
+        start=0
+        while (pos:=folded.find(key,start))>=0:
+            start=pos+len(key)
+            matches.append((offsets[pos],offsets[start-1]+1))
+        return matches
+    return locate
+
 def _locate(text,span):
-    # a quote of the text, its words in the text's order. Spacing, letter case and the punctuation around it may differ:
-    # parents write '5 apples.' for '... 5 apples and ...', or begin a quote with a small letter (the fusion limits round:
-    # before, 482 of 505 readings quoted in small letters and 376 with a period added were refused)
-    core=re.sub(r'\s+','',(span or '').translate(N._FW)).strip(SPAN_EDGES)
-    if not core:return []
-    pat=r'\s*'.join(re.escape(ch) for ch in core)
-    return [(m.start(),m.end()) for m in re.finditer(pat,text.translate(N._FW),re.I)]
+    return _quote_index(text)(span)
 
 def check(spec,values):
+    try:return _check(spec,values)
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError,RecursionError) as e:
+        return {'ok':False,'failures':['MALFORMED:'+type(e).__name__]}
+def _check(spec,values):
     fails=[];out={'ok':False,'failures':fails}
     if not isinstance(spec,dict) or spec.get('schema')!=SCHEMA:fails.append('SCHEMA');return out
     text=spec.get('text') or ''
@@ -253,8 +273,10 @@ def check(spec,values):
     # units
     for f,l,r in facts:
         try:_same(_unit(l,qs),_unit(r,qs))
+        except KeyError as e:fails.append('UNDECLARED:'+str(e))
         except _UnitClash as e:fails.append('UNITS:'+f['eq']+':'+str(e))
     # grounding
+    locate=_quote_index(text)
     nums=N.find(text);covered=set();unused=[]
     def lits(t,acc):
         if t[0]=='num':acc.append(t[1])
@@ -266,33 +288,70 @@ def check(spec,values):
         bind=None
         for a,b in ((l,r),(r,l)):
             if a[0]=='var' and b[0]=='num':bind=(a[1],b[1])
+            elif a[0]=='var' and b[0]=='neg' and b[1][0]=='num':bind=(a[1],-b[1][1])
             elif a[0]=='var' and b[0]=='bin' and b[1]=='/' and b[2][0]=='num' and b[3][0]=='num' and b[3][1]!=0:bind=(a[1],b[2][1]/b[3][1])
         if bind and f.get('known') is not None:
             said=str(f.get('known')).strip()
-            if not said or (bind[1] not in KNOWN and KNOWN_FACTS.get(said.lower())!=bind[1]):fails.append('KNOWN_CONSTANT:'+f['eq'])
+            from .audit_semantics import known_ok
+            if not known_ok(said.lower(),bind[1],qmeta[bind[0]].get('unit'),text):fails.append('KNOWN_CONSTANT:'+f['eq'])
             continue
         if bind:
-            spots=_locate(text,f.get('span'))
+            spots=locate(f.get('span'))
             if not spots:fails.append('SPAN_NOT_IN_TEXT:'+f['eq']);continue
             hit=[i for i,n in enumerate(nums) if any(s<=n.start and n.end<=e for s,e in spots) and
                  (n.value==bind[1] or n.kind=='percent' and n.value/100==bind[1])]
+            if 'number_start' in f:hit=[i for i in hit if type(f['number_start']) is int and nums[i].start==f['number_start']]
             if not hit:fails.append('NUMBER_NOT_IN_SPAN:'+f['eq']);continue
-            covered.update(hit)
+            if len(hit)!=1:fails.append('AMBIGUOUS_NUMBER_OCCURRENCE:'+f['eq']);continue
+            if hit[0] in covered:fails.append('REUSED_NUMBER:'+f['eq']);continue
+            covered.add(hit[0])
         else:
             bad=[x for x in lits(l,[])+lits(r,[]) if x not in RELATION_LITERALS]
             if bad:fails.append('NUMBER_IN_RELATION:'+f['eq'])
-            if not _locate(text,f.get('span')):fails.append('SPAN_NOT_IN_TEXT:'+f['eq'])
+            # A bare +1/-1 is a change in quantity, not a consequence of arithmetic.
+            # Require an explicit cue in the quoted clause (inclusive counting,
+            # adjacent quantities, increment, or a complement).
+            count_formula=re.fullmatch(r'\s*[A-Za-z_]\w*\s*=\s*1(?:\s*\+\s*1)+\s*',f['eq'])
+            count_grounded=count_formula and any(n.value==f['eq'].count('+')+1 for n in N.find(str(f.get('span') or '')))
+            if not count_grounded and re.search(r'(?:[+-]\s*1\b|\b1\s*-)',f['eq']) and not re.search(
+                r'\b(?:one|1|consecutive|next|previous|inclusive|including|remaining|other|rest|percent|discount|increase|decrease|probability|opposite|complement|both ends)\b|[%％]|連続|次|前|含|残|割|増|減|両端|ひとつ|一つ|1',
+                str(f.get('span') or ''),re.I):fails.append('UNSUPPORTED_UNIT_OFFSET')
+            if not locate(f.get('span')):fails.append('SPAN_NOT_IN_TEXT:'+f['eq'])
     declared=spec.get('unused') or []
     for u in declared:
         raw=str((u or {}).get('raw','')).strip()
         if not str((u or {}).get('why','')).strip():fails.append('UNUSED_WITHOUT_REASON:'+raw);continue
         m=[i for i,n in enumerate(nums) if n.raw==raw or (N.find(raw) and N.find(raw)[0].value==n.value and len(N.find(raw))==1)]
-        if not m:fails.append('UNUSED_NOT_IN_TEXT:'+raw)
+        literal=[i for i in m if nums[i].raw==raw]
+        if literal:m=literal
+        elif len(N.find(raw))==1:
+            spots=locate(raw)
+            if spots:m=[i for i in m if any(a<=nums[i].start and nums[i].end<=b for a,b in spots)]
+        if 'start' in u:m=[i for i in m if nums[i].start==u['start']]
+        if len(m)!=1 or m[0] in covered or m[0] in unused:fails.append('AMBIGUOUS_OR_USED_UNUSED:'+raw);continue
         unused.extend(m)
     for i,n in enumerate(nums):
         if i in covered or i in unused or N.optional(n,text):continue
         fails.append('NUMBER_NOT_ACCOUNTED:'+n.raw)
     ask=spec.get('ask')
+    from .audit_semantics import issue,mismatch
+    if ask not in qs:fails.append('ASK_NOT_DECLARED')
+    elif spec.get('answer_unit') is not None:
+        from .audit_semantics import answer_unit_ok
+        if not answer_unit_ok(text,spec['answer_unit'],qmeta[ask].get('unit')):fails.append('ANSWER_UNIT_MISMATCH')
+    why=issue(text)
+    # A Japanese indefinite quantity is allowed only if the full episode
+    # is independently reconstructed and its requested answer is forced.
+    if why and not (why=='UNSPECIFIED_AMOUNT' and isinstance(spec.get('episodic_program'),dict)):
+        fails.append(why)
+    if ask in v and mismatch(text,v[ask]):fails.append('STATED_TOTAL_MISMATCH')
+    from .scoped_stock import read as scoped
+    from .stock_replay import reference,matches_source
+    if scoped(text) is not None:
+        ref=reference(text)
+        if not ref or ref[0] is None or v.get(ask)!=ref[0] or qmeta.get(ask,{}).get('unit')!=ref[1]:
+            fails.append('SCOPED_STOCK_DECLARATION_MISMATCH')
+        elif not matches_source(facts,ask,ref[2]):fails.append('SCOPED_STOCK_SOURCE_MISMATCH')
     if 'episodic_program' in spec:
         from .episodic_verify import inspect as verify_episode
         uc=verify_episode(text,fmt(v[ask]) if ask in v else None,spec['episodic_program'])

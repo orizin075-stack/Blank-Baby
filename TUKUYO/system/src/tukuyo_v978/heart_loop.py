@@ -1,5 +1,6 @@
 from __future__ import annotations
-import hashlib,json,time
+import hashlib,json,time,math
+from functools import wraps
 from pathlib import Path
 from tukuyo_v977.whole_state import load_soul,experience as soul_experience,sha_obj,canon,_live_identity
 
@@ -75,6 +76,14 @@ def _derive_goal(soul,h,data=None):
 PENDING_SCHEMA='tukuyo.v978.pending_feeling/1'
 def pending_path(data): return root(data)/'private'/'PENDING_FEELING.json'
 
+def _serialized(fn):
+    @wraps(fn)
+    def wrapped(data,*args,**kwargs):
+        from tukuyo_v1019.transaction import _writer_lock
+        with _writer_lock(data):return fn(data,*args,**kwargs)
+    return wrapped
+
+@_serialized
 def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
@@ -85,6 +94,10 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     from tukuyo_v977.whole_state import event_path
     # Written ahead: if the process dies after the soul took the experience in and before the heart did, the next start
     # lets the heart take it in (recover_pending), so heart and soul do not drift apart until some later experience.
+    if pending_path(data).exists():
+        recover_pending(data)
+        if pending_path(data).exists():raise ValueError('HEART_PENDING_UNRESOLVED')
+    if law==5 and importance==0:raise ValueError('ZERO_IMPORTANCE')
     last=last_event(event_path(data))
     atomic_write_json(pending_path(data),{'schema':PENDING_SCHEMA,'individual_id':_live_identity(data)['individual_id'],
         'soul_seq_before':int(last.get('seq',0)) if last else 0,'experience':[kind,valence,importance,theme,relation,law]})
@@ -94,6 +107,7 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     durable_unlink(pending_path(data))
     return out
 
+@_serialized
 def recover_pending(data):
     """the next start after a process died inside process_experience: if the soul took the experience in and the heart
     did not, the heart takes it in now; if the soul never did, nothing happened and the note is dropped"""
@@ -110,13 +124,26 @@ def recover_pending(data):
         durable_unlink(p);return {'recovered':False,'reason':'HEART_PENDING_UNREADABLE:'+type(e).__name__}
     if not after:durable_unlink(p);return {'recovered':False,'reason':'SOUL_NEVER_TOOK_IT_IN'}
     e=after[0]
-    if len(after)!=1 or e.get('kind')!=kind or e.get('theme')!=theme or e.get('relation')!=relation or int(e.get('law',1))!=int(law):
-        durable_unlink(p);return {'recovered':False,'reason':'HEART_PENDING_MISMATCH'}
+    if len(after)!=1 or e.get('kind')!=kind or e.get('theme')!=theme or e.get('relation')!=relation or e.get('law',1)!=law or e.get('valence')!=valence or e.get('importance')!=importance:
+        return {'recovered':False,'reason':'HEART_PENDING_MISMATCH'}
     try:
+        if state_path(data).is_file():
+            h=load(data);events=load_events(events_path(data))
+            if h['seq']!=len(events):
+                mem=(h.get('episodic_meanings') or [{}])[-1]
+                if not (h['seq']==len(events)+1 and mem.get('seq')==h['seq']
+                        and h['soul_sha256']==e['soul_sha256']==sha_obj(load_soul(data))
+                        and all(mem.get(k)==e.get(k) for k in ('kind','theme','relation','valence','importance'))
+                        and not any(row.get('soul_event_sha256')==e['event_sha256'] for row in events)):
+                    return {'recovered':False,'reason':'HEART_EVENT_COUNT'}
+                _append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,
+                    'relation':relation,'meaning':mem['meaning'],'emotion':dict(h['emotion']),'active_goal':h['active_goal'],
+                    'heart_sha256':sha_obj(h),'soul_event_sha256':e['event_sha256']})
+                durable_unlink(p);return {'recovered':True,'action':'RESTORED_MISSING_HEART_EVENT'}
         if felt(data,e):durable_unlink(p);return {'recovered':False,'reason':'ALREADY_FELT'}
         feel(data,kind,valence,importance,theme,relation,{'soul':load_soul(data),'event':e})
     except Exception as x:  # noqa: BLE001 - a damaged heart is the audits' to report; it must not stop every start
-        durable_unlink(p);return {'recovered':False,'reason':'HEART_COULD_NOT_TAKE_IT_IN:'+type(x).__name__}
+        return {'recovered':False,'reason':'HEART_COULD_NOT_TAKE_IT_IN:'+type(x).__name__}
     durable_unlink(p);return {'recovered':True,'action':'HEART_TOOK_IN_THE_LAST_EXPERIENCE'}
 
 def felt(data,soul_event):
@@ -124,7 +151,7 @@ def felt(data,soul_event):
     from tukuyo_common.journal import load_events
     if not state_path(data).exists():return False   # no heart yet: a new one would only seem to follow the soul
     h=load(data)
-    if h.get('soul_sha256')==soul_event.get('soul_sha256'):return True
+    # A matching materialized soul alone is not evidence of a durable heart event.
     return any(e.get('soul_event_sha256')==soul_event.get('event_sha256') for e in load_events(events_path(data))[-256:])
 
 def feel(data,kind,valence,importance,theme,relation,sr):
@@ -204,10 +231,14 @@ def _score_option(data,soul,h,opt):
         if vow.get('theme') and vow['theme'] in opt.get('themes',[]): score+=min(0.5,float(vow.get('strength',0))*0.25)
     return round(score,6),parts
 
+@_serialized
 def choose(data,options,context='',adjustments=None,adjustment_label='external_bounded_adjustment'):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     if not isinstance(options,list) or len(options)<2: raise ValueError('HEART_OPTIONS_REQUIRED')
+    for o in options:
+        if not isinstance(o,dict) or not isinstance(o.get('signals',{}),dict):raise ValueError('HEART_OPTION_SIGNALS')
+        if any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) for v in o.get('signals',{}).values()):raise ValueError('HEART_OPTION_SIGNAL_NOT_FINITE')
     ids=[o.get('id') for o in options]
     if any(not isinstance(x,str) or not x for x in ids) or len(set(ids))!=len(ids):raise ValueError('HEART_OPTION_IDS')
     if adjustments is not None:
@@ -225,11 +256,19 @@ def choose(data,options,context='',adjustments=None,adjustment_label='external_b
     ev=_append(data,{'individual_id':h['individual_id'],'type':'ACTION_SELECTION','context':context,'chosen':chosen['id'],'scores':ranked,'heart_sha256':sha_obj(h)})
     return {'ok':True,'version':'v978','chosen':chosen['id'],'scores':ranked,'active_goal':h.get('active_goal'),'event':ev}
 
+@_serialized
 def feedback(data,action_id,outcome_valence,importance,theme='',origin=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     h=load(data)
     if not h.get('last_action') or h['last_action'].get('chosen')!=action_id: raise ValueError('HEART_FEEDBACK_ACTION_BINDING')
+    from tukuyo_common.journal import load_events
+    if pending_path(data).exists():
+        recover_pending(data)
+        if pending_path(data).exists():raise ValueError('HEART_PENDING_UNRESOLVED')
+    for row in reversed(load_events(events_path(data))):
+        if row.get('type')=='ACTION_SELECTION':break
+        if row.get('kind')=='action_feedback':raise ValueError('HEART_FEEDBACK_ALREADY_RECORDED')
     res=process_experience(data,'action_feedback',float(outcome_valence),float(importance),theme or action_id,'',origin=origin)
     h=load(data);h['last_feedback']={'action_id':action_id,'outcome_valence':float(outcome_valence),'importance':float(importance),'theme':theme};_write(state_path(data),h)
     return {'ok':True,'feedback':h['last_feedback'],'loop_result':res}
@@ -239,6 +278,7 @@ def audit(data):
     if h.get('soul_sha256')!=sha_obj(s):errs.append('HEART_SOUL_DRIFT')
     from tukuyo_common.journal import migrate_boxed_json,load_events
     p=events_path(data);hp=event_head_path(data);migrate_boxed_json(legacy_events_path(data),p,hp,'tukuyo.v1011.heart_event_head/1',sha_obj,'individual_id')
+    if len(load_events(p))!=h.get('seq'):errs.append('HEART_EVENT_COUNT')
     if p.exists():
         prev=ZERO
         for i,e in enumerate(load_events(p),1):

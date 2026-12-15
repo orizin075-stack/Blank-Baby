@@ -1,0 +1,132 @@
+{
+ "rows": [
+  {
+   "case": "12,34",
+   "command": "g4-solve",
+   "text": "There are 12,34 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "NO_VERIFIED_READING",
+   "match": true
+  },
+  {
+   "case": "12,34",
+   "command": "think",
+   "text": "There are 12,34 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "MEMORY_PREMISES_MISSING",
+   "match": true
+  },
+  {
+   "case": "decimal",
+   "command": "g4-solve",
+   "text": "There are 1.2.3 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "NO_VERIFIED_READING",
+   "match": true
+  },
+  {
+   "case": "decimal",
+   "command": "think",
+   "text": "There are 1.2.3 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "MEMORY_PREMISES_MISSING",
+   "match": true
+  },
+  {
+   "case": "zero",
+   "command": "g4-solve",
+   "text": "There are 5/0 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "NO_VERIFIED_READING",
+   "match": true
+  },
+  {
+   "case": "zero",
+   "command": "think",
+   "text": "There are 5/0 apples. How many apples?",
+   "expected": null,
+   "answer": null,
+   "reason": "MEMORY_PREMISES_MISSING",
+   "match": true
+  },
+  {
+   "case": "jzero",
+   "command": "g4-solve",
+   "text": "零分の三個のりんごがあります。全部で何個？",
+   "expected": null,
+   "answer": null,
+   "reason": "NO_VERIFIED_READING",
+   "match": true
+  },
+  {
+   "case": "jzero",
+   "command": "think",
+   "text": "零分の三個のりんごがあります。全部で何個？",
+   "expected": null,
+   "answer": null,
+   "reason": "MEMORY_PREMISES_MISSING",
+   "match": true
+  },
+  {
+   "case": "jbad",
+   "command": "g4-solve",
+   "text": "三分の二三個のりんごがあります。全部で何個？",
+   "expected": null,
+   "answer": null,
+   "reason": "MALFORMED_QUANTITY",
+   "match": true
+  },
+  {
+   "case": "jbad",
+   "command": "think",
+   "text": "三分の二三個のりんごがあります。全部で何個？",
+   "expected": null,
+   "answer": null,
+   "reason": "MEMORY_PREMISES_MISSING",
+   "match": true
+  },
+  {
+   "case": "plain",
+   "command": "g4-solve",
+   "text": "Rita has 19 pears. How many pears does she have?",
+   "expected": "19",
+   "answer": "19",
+   "reason": null,
+   "match": true
+  },
+  {
+   "case": "plain",
+   "command": "think",
+   "text": "Rita has 19 pears. How many pears does she have?",
+   "expected": "19",
+   "answer": "19",
+   "reason": null,
+   "match": true
+  },
+  {
+   "case": "math",
+   "command": "g4-solve",
+   "text": "8 - 3",
+   "expected": "5",
+   "answer": null,
+   "reason": "NO_VERIFIED_READING",
+   "match": false
+  },
+  {
+   "case": "math",
+   "command": "think",
+   "text": "8 - 3",
+   "expected": "5",
+   "answer": "5",
+   "reason": null,
+   "match": true
+  }
+ ],
+ "whole": true,
+ "soul": true
+}

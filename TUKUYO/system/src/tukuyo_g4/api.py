@@ -30,6 +30,7 @@ import os,re,time
 from fractions import Fraction
 from pathlib import Path
 from . import llm as L
+from .numbers import reuse_input_scan
 from .solve import solve as _solve
 from .check import check as _check
 from .fpl import fmt,unit_word
@@ -58,6 +59,20 @@ def _input_coverage(text,answer,proof=None,mine=False):
     learned wording, the v1022 core: mine=True) a refusal for one of NOT_FOR_OWN_READINGS is set aside (kept in
     'set_aside'); every other check applies, the event-scope guard ('3個食べたわけではない') and an asked entity that is
     not the one declared ('4 red balls and 6 blue apples ... red balls in total') among them"""
+    from .scoped_stock import read as scoped
+    from .stock_replay import replay
+    if scoped(text) is not None:
+        result=replay(text)
+        ok=bool(result and result[0] is not None and Fraction(str(answer))==result[0])
+        return {'recognized':True,'ok':ok,'reason':None if ok else 'SCOPED_STOCK_MISMATCH',
+                'method':'stock_clause_replay','unit':result[1] if result else None}
+    if '車輪' in text:
+        m=re.fullmatch(r'(自転車|三輪車|一輪車|自動車|車)が([0-9]{1,8})台あります。車輪は(?:全部で|合計で)?何個ですか[。?？]',text.strip())
+        if m:
+            expected=int(m[2])*{'自転車':2,'三輪車':3,'一輪車':1,'自動車':4,'車':4}[m[1]]
+            ok=Fraction(str(answer))==expected
+            return dict(recognized=True,ok=ok,method='vehicle_part_count',unit='個',
+                        reason=None if ok else 'VEHICLE_PART_COUNT_MISMATCH')
     from .episodic_verify import inspect as episodic_inspect
     episodic=episodic_inspect(text,answer)
     if episodic.get('recognized'):return episodic
@@ -90,6 +105,16 @@ def _different_things(a,b):
     a disagreement: before, units were compared as written, and parents who wrote 'cookies' did not agree with a reading
     in 'cookie'. Each word is put in its singular by the checker's unit_word (the fusion limits round: the reader's
     singular took 'barbies' for 'barby' and 'barbie' as it is)"""
+    if not a or not b or a==b:return False
+    if re.search(r'[぀-ヿ㐀-鿿/*^]|\bper\b',str(a)+' '+str(b),re.I):
+        from .fpl import parse_unit
+        def dims(u):
+            aliases={'円':'yen','時間':'hour','分':'minute','日':'day','h':'hour','s':'second'}
+            if ' per ' in u:u=u.replace(' per ','/')
+            return {aliases.get(k,k):v for k,v in parse_unit(u).items() if v}
+        if str(a) in GENERIC_UNIT_WORDS or str(b) in GENERIC_UNIT_WORDS:return False
+        try:return dims(a)!=dims(b)
+        except ValueError:return True
     wa,wb=_unit_words(a),_unit_words(b)
     return wa is not None and wb is not None and not (wa<=wb or wb<=wa)
 
@@ -109,7 +134,13 @@ def _event_words_learned(data):
 def _own(text):
     try:from . import reader
     except ImportError:return None
-    return reader.read(text)
+    # The English selector has already solved and checked its winning candidate.
+    # Reuse only that in-process evaluation of the exact same spec object.
+    checked=[]
+    result=reader.read(text,_checked=checked)
+    if checked and checked[-1]['spec'] is result.get('spec'):
+        return {**result,'_evaluated':checked[-1]}
+    return result
 
 def evaluate(spec,route):
     """solve + check one reading. A reading may come from outside, so a fault while solving or checking it is a failed
@@ -140,9 +171,30 @@ def v1022_reading(r):
     except (ValueError,ZeroDivisionError):return {'route':'v1022','ok':False,'reason':'V1022:NOT_A_NUMBER'}
     return {'route':'v1022','ok':True,'value':fmt(v),'answer':v,'unit':None,'proof_kind':(r.get('proof') or {}).get('kind')}
 
+@reuse_input_scan
 def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
     """v1022: a reading of the v1022 core made by the caller (think); it then replaces the core's own call.
     order: the parents in the order to ask them (life.trust_order: the child's trust), the configured ones only"""
+    from .audit_semantics import issue
+    semantic_issue=issue(text)
+    unique_episode=False
+    if semantic_issue=='UNSPECIFIED_AMOUNT':
+        # Exempt only a full episode with an independently unique projection.
+        # The checker requires the attached source program for each reading.
+        from .episodic_reader import parse
+        from .episodic_verify import inspect
+        program=parse(text)
+        if program and program.get('schema') and inspect(text,program=program).get('target_unique_in_linear_constraints'):
+            semantic_issue=None
+            unique_episode=True
+            v1022=None
+    if semantic_issue:return dict(answer=None,value=None,unit=None,route=None,learned=None,readings=[],reason=semantic_issue)
+    from .scoped_stock import read as scoped
+    from .stock_replay import replay
+    scoped_read=scoped(text)
+    scope_result=replay(text) if scoped_read is not None else None
+    if scoped_read is not None and (not scoped_read.get('spec') or not scope_result or scope_result[0] is None):
+        return dict(answer=None,value=None,unit=None,route=None,learned=None,readings=[],reason='SCOPED_STOCK_UNRESOLVED')
     readings=[];tukuyo_ok=False
     store=None
     # v1022.8.0: an amount said only roughly ('80円あまりの', '3本近く', '15本より多く') or a question about a wish: no
@@ -162,7 +214,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
             resolved=bool(prog and prog.get('schema') and prog['query']['kind']=='state' and prog['query']['phase']=='now'
                           and any(row['status']=='planned' for row in prog['rows'])
                           and check_episode(text,program=prog).get('expected') is not None)
-            if not resolved:return {'answer':None,'value':None,'unit':None,'route':None,'learned':None,'readings':[],'reason':'JA:EVENT_NOT_SAID_AS_DONE'}
+            if not (resolved or scope_result):return {'answer':None,'value':None,'unit':None,'route':None,'learned':None,'readings':[],'reason':'JA:EVENT_NOT_SAID_AS_DONE'}
     if data is not None:
         from .learn import Store,instantiate
         store=Store(Path(data)/'g4')
@@ -177,7 +229,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
     # v1022.8 (fused): a reading of the v1022 core made by the episodic reader is the same generator as the own
     # reader's episodic reading, so it is not counted as a second, independent reading
     if v1022 is not None and v1022.get('proof_kind')!='episodic_quantity':readings.append(v1022);tukuyo_ok|=v1022['ok']
-    if JA.search(text) and data is not None and v1022 is None:
+    if JA.search(text) and data is not None and v1022 is None and not unique_episode:
         old=_v1022(data,text)
         if old.get('proof_kind')!='episodic_quantity':readings.append(old);tukuyo_ok|=old['ok']
     # its own reader, in English and (v1022.8.0) in Japanese (reader_ja): a Japanese problem the v1022 core also reads
@@ -191,7 +243,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
         if rd.startswith('tukuyo.g4.reader_units/1:') and ('holding' in rd or 'change' in rd):
             own={'spec':None,'reason':'UNITS:EVENT_WORDS_NOT_LEARNED'}
     if own is not None:
-        readings.append(evaluate(own['spec'],'own') if own.get('spec') else {'route':'own','ok':False,'reason':own.get('reason','OWN_UNREAD')})
+        readings.append((own.get('_evaluated') or evaluate(own['spec'],'own')) if own.get('spec') else {'route':'own','ok':False,'reason':own.get('reason','OWN_UNREAD')})
         tukuyo_ok|=readings[-1]['ok']
     # v1022.9: the readers it adopted itself (self_code.py), only when no reading of its own passed; in a process of their
     # own, and through the same solver, checker and guards
@@ -201,7 +253,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
         if sr is not None:readings.append(evaluate(sr['spec'],'self'));tukuyo_ok|=readings[-1]['ok']
     use_llm=llm=='on' or (llm=='auto' and L.available())
     ps=(L.parents() or ['claude']) if use_llm else []
-    if order:ps=[p for p in order if p in ps]+[p for p in ps if p not in order]
+    if order:ps=list(dict.fromkeys([p for p in order if p in ps]+[p for p in ps if p not in order]))
     # what it knows of itself: a way of reading its parents have read otherwise more often than they confirmed it is not
     # enough alone (life.self_doubted, the soul's record, law 3). Its own reader and the v1022 core only: a learned
     # template is judged one by one (contested, taught again), not as a way of reading
@@ -242,7 +294,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
             against=sorted(((v,sorted(p)) for v,p in by.items() if len(p)>=2),key=lambda q:-len(q[1]))
             if not against:continue
             v,who=against[0]
-            if x['route']=='learned' and store is not None:
+            if learn and x['route']=='learned' and store is not None:
                 try:
                     if store.contest(x['template'],{'value':fmt(v),'parents':who,'text':text,'was':fmt(x['answer'])}):contested=x['template']
                 except ValueError:contested=None
@@ -260,7 +312,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
     vals={r['answer'] for r in good}
     if len(vals)>1:
         reason='DISAGREE:'+','.join(sorted(fmt(v) for v in vals))
-        if store is not None:_keep_for_later(data,text,readings,reason)
+        if learn and store is not None:_keep_for_later(data,text,readings,reason)
         return {**out,'reason':reason}
     # the same number of different things is not an agreement ('5 apples' and '5 oranges')
     us=[r['unit'] for r in good if r.get('unit')]
@@ -275,7 +327,7 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
     elif len(fams)>=2:route='+'.join(fams)
     elif len(llms)>=2 and len(ps)==1:route='llm+llm'
     else:
-        if store is not None:_keep_for_later(data,text,readings,'SINGLE_LLM_READING')
+        if learn and store is not None:_keep_for_later(data,text,readings,'SINGLE_LLM_READING')
         return {**out,'reason':'SINGLE_LLM_READING','withheld':good[0]['value']}
     g=next((r for r in good if r.get('spec')),good[0])
     # The v1022 reading has already passed its schema-specific input guards.
@@ -293,6 +345,9 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
         for parent in fams:
             if not any(r.get('parent')==parent and r['route'].endswith('goal') for r in readings):ask_parent(parent,'goal')
         both=[r for r in readings if r.get('parent') in fams]
+        out['readings']=[{k:v for k,v in r.items() if k!='answer'} for r in readings]
+        units=[r.get('unit') for r in both if r.get('ok')]
+        if any(_different_things(a,b) for i,a in enumerate(units) for b in units[i+1:]):return {**out,'reason':'UNIT_DISAGREEMENT'}
         if all(r['ok'] for r in both) and len({r['answer'] for r in both})==1 and len(both)>=2*len(fams):
             coverage={'recognized':False,'ok':True,'set_aside':coverage['reason'],'confirmed_by_both_views':fams}
         else:
@@ -303,6 +358,9 @@ def solve(text,llm='auto',data=None,learn=True,v1022=None,order=None):
         expected_unit=coverage['program']['query']['unit']
         if _different_things(g['unit'],expected_unit):
             return {**out,'reason':'EPISODIC_ANSWER_UNIT_MISMATCH','input_coverage':coverage,'withheld':g['value']}
+    if scope_result and (Fraction(g['value'])!=scope_result[0] or
+            any(r.get('unit') and r['unit']!=scope_result[1] for r in good)):
+        return {**out,'reason':'SCOPED_STOCK_MISMATCH','withheld':g['value']}
     if mine and llms and data is not None:
         # a parent read it the same way, and the answer stands: its own way of reading held up
         out['self_checks']=self_checks+[{'skill':r['skill'],'held':True} for r in good if not r['route'].startswith('llm') and r.get('skill')]
@@ -362,6 +420,10 @@ def think(data,text,base,llm='auto',learn=True,order=None):
                 'recognized':True,'reason':scope['reason'],'proof':None,
                 'verification_evidence':{'input_coverage':scope}}
     from . import numbers as N
+    notation=N.notation_issue(text)
+    if notation:
+        return {'ok':True,'answer':None,'confidence':0.,'uncertain':True,'recognized':True,
+                'reason':notation,'proof':None}
     if not N.find(text):return base
     a=base.get('answer')
     if a is not None and not base.get('uncertain'):
@@ -409,8 +471,8 @@ def think(data,text,base,llm='auto',learn=True,order=None):
             'explanation':(info['voice'] or {}).get('said') or (_explain(g) if g else None),'gen4':info,'claim_boundary':CLAIMS}
 
 def _same(a,b):
-    norm=lambda x:re.sub(r'[\s。、．，,.!！?？「」『』"\'()（）]','',str(x)).lower()
-    return norm(a)==norm(b)
+    from .memory import identity
+    return identity(a)==identity(b)
 
 NOT_PROBLEM_SHAPES=('EN:QUESTION_FORM','EN:NO_QUESTION','EN:NO_SENTENCES','EN:QUESTION_NOT_LAST')
 def _a_problem(r):
@@ -449,7 +511,7 @@ def ask(text,llm='auto',data=None,learn=True,voices='one',order=None,persona='',
                      'models':e['models'],'since':e['utc'],'confirmed':e.get('confirmed',1),'reason':None,'readings':r['readings']}
     if not use_llm:return {**r,'kind':'question','verified':False,'reason':'NOT_A_PROBLEM_AND_NO_LLM',**refused}
     ps=L.parents() or ['claude']
-    if order:ps=[p for p in order if p in ps]+[p for p in ps if p not in order]
+    if order:ps=list(dict.fromkeys([p for p in order if p in ps]+[p for p in ps if p not in order]))
     env_voice=os.environ.get('TUKUYO_LLM_VOICE','').strip()
     v=env_voice if env_voice in ps else ps[0]
     who=[v]+[p for p in ps if p!=v] if voices=='all' else [v]
@@ -465,7 +527,8 @@ def ask(text,llm='auto',data=None,learn=True,voices='one',order=None,persona='',
     if not vc['speaks_as_tukuyo']:out['voice']={**vc,'note':'the parent did not speak as TUKUYO: these are '+str(a.get('parent'))+"'s words, not the child's"}
     if voices=='all':
         out['answers']=[{**{k:x.get(k) for k in ('parent','ok','answer','model','reason')},**({'voice':voice_check(x['answer'])} if x.get('ok') else {})} for x in got]
-        out['agree']=len(ok)>=2 and all(_same(x['answer'],a['answer']) for x in ok)
+        from .memory import parent_id
+        out['agree']=len({parent_id(x.get('parent')) for x in ok}-{''})>=2 and all(_same(x['answer'],a['answer']) for x in ok)
         if out['agree'] and remember and data is not None:
             from .memory import Memory
             m=Memory(data)

@@ -1,0 +1,28 @@
+{"id": "EN01", "text": "Tom has 5 apples and 3 apples. How many apples does he have altogether?", "expected": "8", "actual": "8", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN02", "text": "Tom has 5 apples and 3 oranges. How many apples does he have?", "expected": "5", "actual": "5", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN03", "text": "Tom has 5 apples and 3 oranges. How many fruits does he have altogether?", "expected": "8", "actual": "8", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN04", "text": "Tom had 5 apples. He gave away 3 apples. How many apples does he have now?", "expected": "2", "actual": "2", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN05", "text": "Tom had 5 apples. He did not give away 3 apples. How many apples does he have now?", "expected": "5", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "EN06", "text": "Tom has 5 apples. He plans to buy 3 apples tomorrow. How many apples does he have now?", "expected": "5", "actual": "5", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN07", "text": "Tom has 5 apples. He may buy 3 apples tomorrow. How many apples will he have tomorrow?", "expected": null, "actual": null, "status": "pass", "reason": "POSSIBLE_EVENT", "route": null}
+{"id": "EN08", "text": "Tom has 5 apples. He bought some more apples. How many apples does he have now?", "expected": null, "actual": null, "status": "pass", "reason": "EPISODIC_UNDERDETERMINED", "route": null}
+{"id": "EN09", "text": "Tom has 5 apples. He bought at least 3 more apples. How many apples does he have now?", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "EN10", "text": "Tom has 5 apples. He bought about 3 more apples. How many apples does he have now?", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "EN11", "text": "Tom has 5 apples. Mary has 3 apples. How many apples does Tom have?", "expected": "5", "actual": "5", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN12", "text": "Tom had 5 apples yesterday. How many apples does Tom have today?", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "EN13", "text": "Tom has 5 apples, including 3 red apples. How many apples does he have?", "expected": "5", "actual": "5", "status": "pass", "reason": null, "route": "own"}
+{"id": "EN14", "text": "Tom has 5 apples and 3 apples. How many oranges does he have?", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "EN15", "text": "Tom has 5 apples. He gave Mary 3 apples. How many apples does Mary have now?", "expected": null, "actual": null, "status": "pass", "reason": "EPISODIC_UNDERDETERMINED", "route": null}
+{"id": "EN16", "text": "A rope is 1,000.5 meters long. Another is 2 meters long. What is the total length in meters?", "expected": "1002.5", "actual": "1002.5", "status": "pass", "reason": null, "route": "own"}
+{"id": "JA01", "text": "りんごが5個あります。3個もらいました。全部で何個ですか？", "expected": "8", "actual": "8", "status": "pass", "reason": null, "route": "own"}
+{"id": "JA02", "text": "りんごが5個あります。3個は赤いりんごです。全部で何個ですか？", "expected": "5", "actual": null, "status": "withheld", "reason": "EVENT_PREDICATE_NOT_IN_INDEPENDENT_SCHEMAS", "route": null}
+{"id": "JA03", "text": "りんごが5個あります。3個は買いませんでした。今何個ありますか？", "expected": "5", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA04", "text": "りんごが5個あります。明日3個買う予定です。今何個ありますか？", "expected": "5", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA05", "text": "りんごが5個あります。さらに何個か買いました。全部で何個ですか？", "expected": null, "actual": null, "status": "pass", "reason": "UNSPECIFIED_AMOUNT", "route": null}
+{"id": "JA06", "text": "りんごが5個あります。3個以上買いました。全部で何個ですか？", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA07", "text": "りんごが5個あります。3個くらい買いました。全部で何個ですか？", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA08", "text": "太郎はりんごを5個持っています。花子は3個持っています。太郎は何個持っていますか？", "expected": "5", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA09", "text": "昨日りんごを5個持っていました。今日は何個持っていますか？", "expected": null, "actual": null, "status": "pass", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA10", "text": "りんごが5個とみかんが3個あります。りんごは何個ありますか？", "expected": "5", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA11", "text": "1個200円のパンを3個買い、1000円払いました。おつりはいくらですか？", "expected": "400", "actual": null, "status": "withheld", "reason": "NO_VERIFIED_READING", "route": null}
+{"id": "JA12", "text": "りんごが5個あります。花子に3個あげました。花子は今何個持っていますか？", "expected": null, "actual": null, "status": "pass", "reason": "UNCOVERED_INVENTORY_CLAUSE", "route": null}

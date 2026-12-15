@@ -72,9 +72,42 @@ def witnessed(data):
 _PENDING=ContextVar('g4_witness_pending',default=None)
 def witness_begin():
     _PENDING.set(None)
-def witness_after_apply(data):
-    p=_PENDING.get();_PENDING.set(None)
-    for kind,seq in (p or {}).items():_note(data,kind,seq,now=True)
+def witness_plan(stage,tx):
+    """Freeze the witness destination, individual and per-store revisions before publishing redo."""
+    pending=_PENDING.get() or {}
+    if not pending:return None
+    from tukuyo_v977.whole_state import _sign,sha_obj
+    items=[]
+    for (root,kind),seq in sorted(pending.items()):
+        rel=Path(root).resolve().relative_to(Path(stage).resolve()).as_posix()
+        items.append([rel,individual(root),kind,seq])
+    return _sign(stage,{'schema':'tukuyo.g4.witness_redo/1','target':str(Path(os.environ[WITNESS_ENV]).resolve()),
+                        'individual_id':individual(stage),'transaction':sha_obj(tx),'items':items})
+
+def witness_validate(data,tx):
+    proof=tx.get('witness')
+    if proof is None:return
+    from tukuyo_v977.whole_state import _verify,_key_paths,sha_obj
+    p=proof['payload'];body={k:v for k,v in tx.items() if k not in ('witness','sha256')}
+    loc=os.environ.get(WITNESS_ENV,'').strip()
+    if (not _verify(proof,_key_paths(data)[1].read_text().strip()) or p['schema']!='tukuyo.g4.witness_redo/1'
+            or p['individual_id']!=individual(data) or p['transaction']!=sha_obj(body)):raise ValueError('G4_WITNESS_REDO_BINDING')
+    if not loc or str(Path(loc).resolve())!=p['target']:raise ValueError('G4_WITNESS_RECOVERY_DESTINATION')
+    for rel,ident,kind,seq in p['items']:
+        path=Path(rel)
+        if path.is_absolute() or '..' in path.parts or kind not in KINDS or type(seq) is not int or seq<1:raise ValueError('G4_WITNESS_REDO_ENTRY')
+        root=Path(data)/path
+        if root.exists() and individual(root) is not None and (individual(root)!=ident or witnessed(root).get(kind,0)>seq):
+            raise ValueError('G4_WITNESS_REDO_STALE')
+
+def witness_after_apply(data,tx):
+    proof=tx.get('witness')
+    if proof is None:return
+    for rel,ident,kind,seq in proof['payload']['items']:
+        root=Path(data)/rel
+        actual=len(list((root/'g4/commits').glob('*.json'))) if kind=='learned' else _seq_on_disk(root,kind)
+        if individual(root)!=ident or actual!=seq:raise ValueError('G4_WITNESS_REDO_REVISION')
+        _note(root,kind,seq,now=True)
 
 def _note(data,kind,seq,now=False):
     """tell the witness that this store was written with this number (after the write)"""
@@ -84,8 +117,13 @@ def _note(data,kind,seq,now=False):
     if ACTIVE.get() and not now:
         p=_PENDING.get()
         if p is None:p={};_PENDING.set(p)
-        p[kind]=max(p.get(kind,0),seq);return
+        k=(str(Path(data).resolve()),kind);p[k]=max(p.get(k,0),seq);return
+    from tukuyo_v1022.canon import _Lock
+    with _Lock(f):return _merge_witness(data,f,kind,seq,now)
+
+def _merge_witness(data,f,kind,seq,replaying):
     seqs=witnessed(data)
+    if replaying and seqs.get(kind,0)>seq:raise ValueError('G4_WITNESS_REDO_STALE')
     if seqs.get(kind,0)>=seq:return
     seqs[kind]=seq
     from tukuyo_v977.whole_state import _sign,canon
@@ -210,11 +248,39 @@ def not_its_own(data):
         except (OSError,ValueError,KeyError,TypeError,AttributeError):out.append('g4_'+kind)
     return out
 
+def numbered_body(kind,o):
+    entries=o.get('entries');n=o.get('next')
+    if type(n) is not int or not 1<=n<2**63 or not isinstance(entries,dict):raise ValueError(kind.upper()+'_COUNTER')
+    for e in entries.values():
+        if not isinstance(e,dict):raise ValueError(kind.upper()+'_COUNTER')
+        used=[e.get('seq')] if kind=='unresolved' else [e.get('first'),e.get('last')]+[e[k].get('seq') for k in ('lost','grown') if isinstance(e.get(k),dict)]
+        if not all(type(v) is int and 0<v<n for v in used):raise ValueError(kind.upper()+'_COUNTER')
+    if 'counter_format' not in o:return entries
+    if type(o['counter_format']) is not int or o['counter_format']!=2:raise ValueError(kind.upper()+'_COUNTER_FORMAT')
+    return {'counter_format':2,'entries':entries,'next':n}
+
+def check_legacy_counter(data,kind,o):
+    if 'counter_format' in o or individual(data) is None:return
+    from tukuyo_v977.whole_state import state_path,_verify,_key_paths,_read
+    p=state_path(data)
+    if p.is_file():
+        env=_read(p)
+        if _verify(env,_key_paths(data)[1].read_text().strip()) and _recorded(data,kind)==_file_sha(Path(data)/KINDS[kind]):return
+    raise ValueError(kind.upper()+'_LEGACY_COUNTER_UNCONFIRMED')
+
+def life_body(b):
+    if (not isinstance(b,dict) or set(b)!={'first_alone'} or not isinstance(b['first_alone'],list)
+            or any(not isinstance(k,str) or not k.strip() for k in b['first_alone'])):
+        raise ValueError('LIFE_STORE_SHAPE')
+    return b
+
 def body(kind,o):
     """the signed part of each store"""
     if kind=='learned':return o['templates']
-    if kind in ('remembered','unresolved','unread','self_code'):return o['entries']
-    return o['life'] if 'life' in o else {'first_alone':o.get('first_alone',[])}
+    if kind in ('unread','unresolved'):return numbered_body(kind,o)
+    if kind in ('remembered','self_code'):return o['entries']
+    if not isinstance(o,dict):raise ValueError('LIFE_STORE_SHAPE')
+    return life_body(o['life'] if 'life' in o else o)
 
 def unsynced(data):
     """True when the only drift of the whole state is generation-4 stores this individual signed itself (written, then the

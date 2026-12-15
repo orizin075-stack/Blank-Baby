@@ -20,7 +20,8 @@ def _legacy(data,kind):
     if not p.is_file():return None
     try:o=json.loads(p.read_text(encoding='utf-8'))
     except (OSError,ValueError):raise ValueError(kind.upper()+'_NOT_JSON') from None
-    if not isinstance(o,dict) or o.get('signed') is not None:return None
+    if not isinstance(o,dict):raise ValueError(kind.upper()+'_STORE_SHAPE')
+    if o.get('signed') is not None:return None
     if kind=='learned':
         if (Path(data)/'g4'/'commits').exists():return None
         if o.get('schema')!=LEARNED or o.get('sha256')!=own.body_sha(o.get('templates',{})):raise ValueError('LEARNED_STORE_SEAL')
@@ -30,9 +31,10 @@ def _legacy(data,kind):
         body=o['entries']
     else:
         b=own.body('life',o)
-        if 'life' in o and o.get('sha256')!=own.body_sha(b):raise ValueError('LIFE_STORE_SEAL')
-        if not isinstance(b.get('first_alone',[]),list):raise ValueError('LIFE_STORE_SEAL')
-        body={'first_alone':list(b.get('first_alone') or [])}
+        from .life import LIFE
+        if 'life' in o and (o.get('schema')!=LIFE or o.get('sha256')!=own.body_sha(b)):raise ValueError('LIFE_STORE_SEAL')
+        body=b
+    if not isinstance(body,dict):raise ValueError(kind.upper()+'_STORE_SHAPE')
     rec=own._recorded(data,kind)
     if rec is not own.NOT_RECORDED and rec==own._file_sha(p):return None        # recorded as it is: it is read already
     return body
@@ -50,17 +52,23 @@ def look(data):
 
 def adopt(data):
     """sign the unsigned stores as this individual's own: the owner asked for it (g4-adopt-legacy --yes)"""
+    from tukuyo_v1019.transaction import _writer_lock
+    with _writer_lock(data):return _adopt_locked(data)
+
+def _adopt_locked(data):
     if own.individual(data) is None:raise ValueError('NOT_A_LIVE_INDIVIDUAL')
     done={}
-    b=_legacy(data,'remembered')
+    # Validate all inputs before touching even the first store.
+    stores={k:_legacy(data,k) for k in ('remembered','life','learned')}
+    b=stores['remembered']
     if b is not None:
         from .memory import Memory
-        Memory(data)._save({'schema':REMEMBERED,'entries':b});done['remembered']=len(b)
-    b=_legacy(data,'life')
+        Memory(data)._write({'schema':REMEMBERED,'entries':b});done['remembered']=len(b)
+    b=stores['life']
     if b is not None:
         from .life import _save_life
         _save_life(data,b);done['life']=len(b['first_alone'])
-    b=_legacy(data,'learned')
+    b=stores['learned']
     if b is not None:
         # the first signed commit of what it learned (runtime_store.py); the unsigned file is moved out of the way first,
         # as the commit's own checks would refuse it, and put back if the commit fails

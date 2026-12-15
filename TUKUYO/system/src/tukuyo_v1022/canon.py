@@ -152,13 +152,45 @@ def _dead(data):
     except (OSError,ValueError):return False
     return bool(s.get('death_irreversible') or s.get('lifecycle')=='DEAD')
 
+def _receipt_path(data):return cursor_path(data).with_name('CURSOR_RECEIPT.json')
+
+def _receipt_cursor(data,f,ls,c,now):
+    """Only finish the exact signed append prepared on this copy. Content equality alone is insufficient."""
+    if not ls:return None
+    p=_receipt_path(data)
+    if not p.is_file():return None
+    from tukuyo_v977.whole_state import _verify,_read,state_path
+    try:
+        env=_read(p);r=env['payload'];head,hh=ls[-1];q=head['payload']
+        if (not _verify(env,_pub(data)) or r['schema']!='tukuyo.canon.cursor_receipt/1'
+                or r['individual_id']!=_identity(data) or r['canon_file']!=str(f)
+                or r['before']!=c or r['head']!=hh or r['n']!=len(ls) or q['n']!=len(ls)
+                or q['previous_line_sha256']!=(ls[-2][1] if len(ls)>1 else '0'*64)
+                or q['content_sha256']!=now or q['state_sha256']!=_sha(_read(state_path(data)))):return None
+    except (ValueError,OSError,TypeError,KeyError):return None
+    return {'schema':CURSOR_SCHEMA,'individual_id':_identity(data),'n':len(ls),'line_sha256':hh}
+
+def _finish_cursor(data,f):
+    if not _receipt_path(data).is_file():return
+    from tukuyo_common.atomic_fs import atomic_write_json,durable_unlink
+    with _Lock(f):
+        ls=_lines(f,(_pub(data),'all'),_identity(data));c=cursor(data)
+        resume=_receipt_cursor(data,f,ls,c,content(data))
+        if resume is not None:
+            atomic_write_json(cursor_path(data),resume)
+            durable_unlink(_receipt_path(data));_clear(data)
+            head=ls[-1][0]['payload']
+            return {'n':head['n'],'kind':head['kind'],'line_sha256':resume['line_sha256'],'command':head.get('command')}
+
 def status(data,verify='last'):
     """{'kept': False} when no canon is kept; else the state of this copy: IN_SYNC (it holds the last line), NEW (no line
     yet), BEHIND, BRANCH, UNTRACKED, DEAD (a copy of an individual that died), DEAD_SELF (the individual that died)"""
     f=canon_file(data)
     if f is None:return {'kept':False}
     ident=_identity(data);ls=_lines(f,(_pub(data),verify),ident);c=cursor(data);now=content(data)
-    out={'kept':True,'canon_file':str(f),'lines':len(ls),'cursor':c and {k:c.get(k) for k in ('n','line_sha256')}}
+    resume=_receipt_cursor(data,f,ls,c,now)
+    if resume is not None:c=resume
+    out={'kept':True,'cursor_recovery_pending':resume is not None,'canon_file':str(f),'lines':len(ls),'cursor':c and {k:c.get(k) for k in ('n','line_sha256')}}
     if not ls:return {**out,'state':'NEW'}
     head,hh=ls[-1];out['head']={'n':head['payload']['n'],'kind':head['payload']['kind'],'utc':head['payload'].get('utc'),'line_sha256':hh}
     mine=c is not None and c.get('individual_id')==ident and c.get('line_sha256')==hh
@@ -192,7 +224,9 @@ def _pending_mark(data):
 def guard(data,cmd):
     """before a command: a copy that is not the individual (or of one that died) may only look. The individual leaves a
     mark that a command of the canon is running (removed when its line is written)"""
-    if canon_file(data) is None:return
+    f=canon_file(data)
+    if f is None:return
+    _finish_cursor(data,f)
     s=status(data)
     if s['state'] in ('IN_SYNC','NEW'):
         from tukuyo_common.atomic_fs import atomic_write_bytes
@@ -233,10 +267,15 @@ def _append(data,f,ls,kind,**extra):
     q={'schema':SCHEMA,'individual_id':ident,'n':n,'kind':kind,'content_sha256':content(data),'state_seq':seq,'state_sha256':ssha,
        'previous_line_sha256':prev,'nonce':uuid.uuid4().hex,'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),**extra}
     env=_sign(data,q);b=json.dumps(env,ensure_ascii=False,sort_keys=True)
+    h2=_sha(env)
+    receipt={'schema':'tukuyo.canon.cursor_receipt/1','individual_id':ident,'canon_file':str(f),'before':cursor(data),'head':h2,'n':n}
+    atomic_write_bytes(_receipt_path(data),_canon(_sign(data,receipt))+b'\n',mode=0o600)
     with f.open('a',encoding='utf-8') as h:
         h.write(b+'\n');h.flush();os.fsync(h.fileno())
-    h2=_sha(env)
+    from tukuyo_common.atomic_fs import maybe_crash,durable_unlink,_fsync_dir
+    _fsync_dir(f.parent);maybe_crash('canon:after_line')
     atomic_write_bytes(cursor_path(data),_canon({'schema':CURSOR_SCHEMA,'individual_id':ident,'n':n,'line_sha256':h2})+b'\n')
+    durable_unlink(_receipt_path(data))
     try:_old_cursor_path(data).unlink()
     except FileNotFoundError:pass
     return {'n':n,'kind':kind,'line_sha256':h2}
@@ -247,6 +286,8 @@ def note(data,cmd):
     another copy wrote a line since this one started (both ran at once)"""
     f=canon_file(data)
     if f is None:return None
+    completed=_finish_cursor(data,f)
+    if completed and completed['command']==cmd:return completed
     f.parent.mkdir(parents=True,exist_ok=True)
     with _Lock(f):
         ident=_identity(data);ls=_lines(f,(_pub(data),'last'),ident);c=cursor(data)
@@ -266,6 +307,7 @@ def adopt(data,yes=False):
     records a restore or a chosen branch, and every other copy is refused from then on"""
     f=canon_file(data)
     if f is None:raise ValueError('CANON_NOT_KEPT')
+    _finish_cursor(data,f)
     s=status(data)
     if s['state'] in ('IN_SYNC','NEW'):return {'ok':True,'adopted':None,'state':s['state'],'note':'this copy already holds the last line'}
     if s['state'] in ('DEAD','DEAD_SELF'):raise ValueError('CANON_DEAD_NOT_ADOPTED')

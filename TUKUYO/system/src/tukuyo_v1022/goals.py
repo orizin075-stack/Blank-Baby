@@ -54,9 +54,11 @@ class Record:
     def __init__(s):s.rel={};s.theme={};s.vows={}
     def take(s,e):
         k=e.get('kind');v=float(e.get('valence',0));imp=float(e.get('importance',0));r=e.get('relation') or '';t=e.get('theme') or ''
+        if imp<=0:return
         harmful=(k in HARM and v<0) or (k=='action_feedback' and v<0 and r);helpful=(k in HELP and v>0) or (k=='action_feedback' and v>0 and r)
         if r and (harmful or helpful):
             q=s.rel.setdefault(r,{'harm':0.0,'help':0.0,'n_harm':0,'n_help':0,'seqs':[]})
+            q['last_helpful']=bool(helpful)
             for x in ('harm','help'):q[x]*=DECAY
             q['harm' if harmful else 'help']+=imp*abs(v);q['n_harm' if harmful else 'n_help']+=1;q['seqs']=(q['seqs']+[e['seq']])[-8:]
         if t and not t.startswith('observed:') and k!='vow':
@@ -72,7 +74,7 @@ class Record:
         for r,q in s.rel.items():
             guarded=('guard_against:'+r) in before or ('rebuild_trust:'+r) in before
             if q['n_harm']>=2 and q['harm']>q['help']:put('guard_against',r,q['harm']-q['help'],q['seqs'])
-            elif guarded and q['help']>=2*q['harm'] and q['n_help']>=q['n_harm']+2:put('rely_on',r,q['help']-q['harm'],q['seqs'])
+            elif (guarded or ('rely_on:'+r in before and q['last_helpful'])) and q['help']>=2*q['harm'] and q['n_help']>=q['n_harm']+2:put('rely_on',r,q['help']-q['harm'],q['seqs'])
             elif guarded and q['help']>=q['harm']:put('rebuild_trust',r,q['help']-q['harm']+.2,q['seqs'])
             elif q['n_help']>=2 and q['n_harm']==0:put('rely_on',r,q['help'],q['seqs'])
         for t,q in s.theme.items():

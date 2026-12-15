@@ -1,0 +1,62 @@
+.F.F.F...F.....F...........................F............F............... [ 90%]
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u925b\u7b46\u3092\u4f55\u672c\u304b\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u8475\u306f\u925b\u7b46\u30927\u672c\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u51db\u306f\u8475\u306b\u925b\u7b46\u30925\u672c\u6e21\u3057\u307e\u3057\u305f\u3002\u4eca\u3001\u8475\u306f\u925b\u7b46\u3092\u4f55\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u304b\uff1f-12] _
+tests/test_v1022_8_episodic_reasoning.py:20: in test_known_target_is_not_blocked_by_unrelated_unknowns
+    assert api.solve(text,llm='off')['answer']==answer
+E   AssertionError: assert None == '12'
+_ test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u306f\u3058\u3081\u306b\u925b\u7b46\u3092\u4f55\u672c\u304b\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u51db\u306f\u925b\u7b46\u30925\u672c\u8cb7\u3044\u307e\u3057\u305f\u3002\u4eca\u3001\u51db\u306f\u925b\u7b46\u309217\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u306f\u3058\u3081\u306b\u3001\u51db\u306f\u925b\u7b46\u3092\u4f55\u672c\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u304b\uff1f-12] _
+tests/test_v1022_8_episodic_reasoning.py:20: in test_known_target_is_not_blocked_by_unrelated_unknowns
+    assert api.solve(text,llm='off')['answer']==answer
+E   AssertionError: assert None == '12'
+_ test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u925b\u7b46\u309217\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u8475\u306f\u925b\u7b46\u30927\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u51db\u306f\u8475\u306b\u925b\u7b46\u3092\u4f55\u672c\u304b\u6e21\u3057\u307e\u3057\u305f\u3002\u51db\u3068\u8475\u306e\u925b\u7b46\u306f\u5408\u308f\u305b\u3066\u4f55\u672c\u3067\u3059\u304b\uff1f-24] _
+tests/test_v1022_8_episodic_reasoning.py:20: in test_known_target_is_not_blocked_by_unrelated_unknowns
+    assert api.solve(text,llm='off')['answer']==answer
+E   AssertionError: assert None == '24'
+________________ test_public_cli_keeps_g4_whole_and_soul_audits ________________
+tests/test_v1022_8_episodic_reasoning.py:131: in test_public_cli_keeps_g4_whole_and_soul_audits
+    assert run(d,'g4-solve',q,'--llm','off')['answer']=='12'
+E   AssertionError: assert None == '12'
+_ test_english_story_forms[A pack of 4 muffins costs 6 dollars. How much does one muffin cost?-1.5] _
+tests/test_v1022_8_0_readers.py:150: in test_english_story_forms
+    assert Fraction(own(text)) == Fraction(answer)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:264: in __new__
+    raise TypeError("argument should be a string "
+E   TypeError: argument should be a string or a Rational instance
+_ test_the_laws_read_these[Mina reads 9 pages each night. How many pages does she read in a week?-63] _
+tests/test_v1022_8_0_r11_units.py:85: in test_the_laws_read_these
+    assert got == Fraction(answer), (text, got, (U.read_ja_text(text) if U.re.search(r'[぀-ヿ一-鿿]', text) else U.read_en(text)).get('reason'))
+E   AssertionError: ('Mina reads 9 pages each night. How many pages does she read in a week?', None, None)
+E   assert None == Fraction(63, 1)
+E    +  where Fraction(63, 1) = Fraction(63)
+_ test_the_laws_read_these[\u81ea\u8ee2\u8eca\u304c6\u53f0\u3042\u308a\u307e\u3059\u3002\u8eca\u8f2a\u306f\u5168\u90e8\u3067\u4f55\u500b\u3067\u3059\u304b\u3002-12] _
+tests/test_v1022_8_0_r11_units.py:85: in test_the_laws_read_these
+    assert got == Fraction(answer), (text, got, (U.read_ja_text(text) if U.re.search(r'[぀-ヿ一-鿿]', text) else U.read_en(text)).get('reason'))
+E   AssertionError: ('自転車が6台あります。車輪は全部で何個ですか。', None, None)
+E   assert None == Fraction(12, 1)
+E    +  where Fraction(12, 1) = Fraction(12)
+_ test_more_japanese_forms[2\u3064\u306e\u6570\u3092\u305f\u3059\u306840\u306b\u306a\u308a\u307e\u3059\u30021\u3064\u306f15\u3067\u3059\u3002\u3082\u30461\u3064\u306e\u6570\u306f\u3044\u304f\u3064\u3067\u3059\u304b\u3002-25] _
+tests/test_v1022_8_2_r10_readers.py:97: in test_more_japanese_forms
+    assert own(text) == answer
+E   AssertionError: assert None == '25'
+E    +  where None = own('2つの数をたすと40になります。1つは15です。もう1つの数はいくつですか。')
+=============================== warnings summary ===============================
+../../../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_v1022_8_episodic_reasoning.py::test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u925b\u7b46\u3092\u4f55\u672c\u304b\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u8475\u306f\u925b\u7b46\u30927\u672c\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u51db\u306f\u8475\u306b\u925b\u7b46\u30925\u672c\u6e21\u3057\u307e\u3057\u305f\u3002\u4eca\u3001\u8475\u306f\u925b\u7b46\u3092\u4f55\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u304b\uff1f-12]
+FAILED tests/test_v1022_8_episodic_reasoning.py::test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u306f\u3058\u3081\u306b\u925b\u7b46\u3092\u4f55\u672c\u304b\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u3002\u51db\u306f\u925b\u7b46\u30925\u672c\u8cb7\u3044\u307e\u3057\u305f\u3002\u4eca\u3001\u51db\u306f\u925b\u7b46\u309217\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u306f\u3058\u3081\u306b\u3001\u51db\u306f\u925b\u7b46\u3092\u4f55\u672c\u6301\u3063\u3066\u3044\u307e\u3057\u305f\u304b\uff1f-12]
+FAILED tests/test_v1022_8_episodic_reasoning.py::test_known_target_is_not_blocked_by_unrelated_unknowns[\u51db\u306f\u925b\u7b46\u309217\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u8475\u306f\u925b\u7b46\u30927\u672c\u6301\u3063\u3066\u3044\u307e\u3059\u3002\u51db\u306f\u8475\u306b\u925b\u7b46\u3092\u4f55\u672c\u304b\u6e21\u3057\u307e\u3057\u305f\u3002\u51db\u3068\u8475\u306e\u925b\u7b46\u306f\u5408\u308f\u305b\u3066\u4f55\u672c\u3067\u3059\u304b\uff1f-24]
+FAILED tests/test_v1022_8_episodic_reasoning.py::test_public_cli_keeps_g4_whole_and_soul_audits
+FAILED tests/test_v1022_8_0_readers.py::test_english_story_forms[A pack of 4 muffins costs 6 dollars. How much does one muffin cost?-1.5]
+FAILED tests/test_v1022_8_0_r11_units.py::test_the_laws_read_these[Mina reads 9 pages each night. How many pages does she read in a week?-63]
+FAILED tests/test_v1022_8_0_r11_units.py::test_the_laws_read_these[\u81ea\u8ee2\u8eca\u304c6\u53f0\u3042\u308a\u307e\u3059\u3002\u8eca\u8f2a\u306f\u5168\u90e8\u3067\u4f55\u500b\u3067\u3059\u304b\u3002-12]
+FAILED tests/test_v1022_8_2_r10_readers.py::test_more_japanese_forms[2\u3064\u306e\u6570\u3092\u305f\u3059\u306840\u306b\u306a\u308a\u307e\u3059\u30021\u3064\u306f15\u3067\u3059\u3002\u3082\u30461\u3064\u306e\u6570\u306f\u3044\u304f\u3064\u3067\u3059\u304b\u3002-25]
+8 failed, 72 passed, 1 warning in 2.92s

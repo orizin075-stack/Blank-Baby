@@ -1,0 +1,201 @@
+[
+ {
+  "input": "－５",
+  "expected": [
+   "-5"
+  ],
+  "actual": [
+   "-5"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "−5万",
+  "expected": [
+   "-50000"
+  ],
+  "actual": [
+   "-50000"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "−三十円",
+  "expected": [
+   "-30"
+  ],
+  "actual": [
+   "-30"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "−2割5分",
+  "expected": [
+   "-25"
+  ],
+  "actual": [
+   "-25"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "−三分の一",
+  "expected": [
+   "-1/3"
+  ],
+  "actual": [
+   "-1/3"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "12,34",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_GROUPING"
+ },
+ {
+  "input": "１，２３",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_GROUPING"
+ },
+ {
+  "input": "1,234,56",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_GROUPING"
+ },
+ {
+  "input": "1.2.3",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_DECIMAL"
+ },
+ {
+  "input": "１．２．３",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_DECIMAL"
+ },
+ {
+  "input": "4/0",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "ZERO_DENOMINATOR"
+ },
+ {
+  "input": "－４／０",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "ZERO_DENOMINATOR"
+ },
+ {
+  "input": "零分の三",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "ZERO_DENOMINATOR"
+ },
+ {
+  "input": "十十分の一",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_JAPANESE_FRACTION"
+ },
+ {
+  "input": "三分の二三",
+  "expected": [],
+  "actual": [],
+  "match": true,
+  "diagnostic": "MALFORMED_JAPANESE_FRACTION"
+ },
+ {
+  "input": "1,234.5",
+  "expected": [
+   "2469/2"
+  ],
+  "actual": [
+   "2469/2"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "3/4",
+  "expected": [
+   "3/4"
+  ],
+  "actual": [
+   "3/4"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "二分の一",
+  "expected": [
+   "1/2"
+  ],
+  "actual": [
+   "1/2"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "5-3",
+  "expected": [
+   "5",
+   "3"
+  ],
+  "actual": [
+   "5",
+   "3"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "20%, 7",
+  "expected": [
+   "20",
+   "7"
+  ],
+  "actual": [
+   "20",
+   "7"
+  ],
+  "match": true,
+  "diagnostic": null
+ },
+ {
+  "input": "4, 8, 12",
+  "expected": [
+   "4",
+   "8",
+   "12"
+  ],
+  "actual": [
+   "4",
+   "8",
+   "12"
+  ],
+  "match": true,
+  "diagnostic": null
+ }
+]

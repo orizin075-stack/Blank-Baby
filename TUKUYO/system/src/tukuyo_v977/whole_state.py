@@ -19,7 +19,11 @@ def _key_paths(data):
 
 def _ensure_key(data):
     skp,pkp=_key_paths(data);skp.parent.mkdir(parents=True,exist_ok=True)
-    if skp.exists() and pkp.exists():return skp.read_text().strip(),pkp.read_text().strip()
+    if skp.exists() and pkp.exists():
+        raw,pub=skp.read_text().strip(),pkp.read_text().strip()
+        if Ed25519PrivateKey.from_private_bytes(base64.b64decode(raw,validate=True)).public_key().public_bytes_raw()!=base64.b64decode(pub,validate=True):raise ValueError('WHOLE_KEY_MISMATCH')
+        return raw,pub
+    if skp.exists() or pkp.exists() or state_path(data).exists():raise ValueError('WHOLE_KEY_INCOMPLETE')
     sk=Ed25519PrivateKey.generate(); raw=base64.b64encode(sk.private_bytes_raw()).decode();pub=base64.b64encode(sk.public_key().public_bytes_raw()).decode()
     atomic_write_text(skp,raw,mode=0o600);atomic_write_text(pkp,pub);return raw,pub
 
@@ -87,6 +91,7 @@ def load_soul(data):
 #          back: a failed reading weighs (0.5 + wariness) more, help from a scarred parent (1.5 - wariness); novelty and
 #          autonomy weigh what it chooses to do next (tukuyo_g4.choose). At 0.5 each it takes what comes as law 4 does
 LAWS=(1,2,3,4,5)
+LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
 RELATION_RATE=0.02  # law 2: relationship, moved by every experience with another
@@ -107,13 +112,27 @@ def _toward(x,d,lo=0.0,hi=1.0):
     # law 2: diminishing returns - a step toward a bound shrinks as the value nears it, so no value is ever pinned
     return x+d*((hi-x) if d>=0 else (x-lo))/(hi-lo)
 
-def _law2(s,kind,v,imp,theme,relation):
+def _themes(s,theme,v,imp,fine):
+    # The six-decimal rule is part of historical state hashes. In revision 2
+    # retain float precision, flushing only a stalled subnormal to zero.
+    for t in s['themes'].values():
+        old=t['weight']
+        faded=old*(1-SETTLE)
+        if fine:
+            t['weight']=faded if faded!=old else 0.0
+        else:
+            t['weight']=round(faded,6)
+    if theme:
+        t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0})
+        t['encounters']+=1
+        value=_toward(t['weight'],v*imp*0.5,-2,2)
+        t['weight']=value if fine else round(value,6)
+
+def _law2(s,kind,v,imp,theme,relation,*,fine=False):
     cv=s['core_values']
     for k,x0 in TEMPERAMENT.items():
         if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
-    for t in s['themes'].values():t['weight']=round(t['weight']*(1-SETTLE),6)
-    if theme:
-        t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(_toward(t['weight'],v*imp*0.5,-2,2),6)
+    _themes(s,theme,v,imp,fine)
     if kind in ('discovery','learning'):cv['curiosity']=_toward(cv['curiosity'],max(0,v)*imp*VALUE_RATE)
     if kind=='honesty' and v>0:cv['truthfulness']=_toward(cv['truthfulness'],v*imp*VALUE_RATE)
     if relation:
@@ -122,13 +141,14 @@ def _law2(s,kind,v,imp,theme,relation):
         if kind in ('parent_help','parent_error'):
             r=s.setdefault('trust',{}).setdefault(relation,{'held':0.0,'failed':0.0})
             r['held']=round(r['held']*TRUST_MEMORY+(kind=='parent_help'),6);r['failed']=round(r['failed']*TRUST_MEMORY+(kind=='parent_error'),6)
-    for k in cv:cv[k]=round(cv[k],6)
+    if not fine:
+        for k in cv:cv[k]=round(cv[k],6)
     _marks(s,kind,v,imp,theme,relation)
     return s
 
-def _law3(s,kind,v,imp,theme,relation):
+def _law3(s,kind,v,imp,theme,relation,*,fine=False):
     if str(relation).startswith('self:'):
-        s=_law2(s,kind,v,imp,theme,'')
+        s=_law2(s,kind,v,imp,theme,'',fine=fine)
         r=s.setdefault('self_trust',{}).setdefault(str(relation).split(':',1)[1],{'held':0.0,'failed':0.0})
         r['held']=round(r['held']*TRUST_MEMORY+(kind=='self_confirmed'),6);r['failed']=round(r['failed']*TRUST_MEMORY+(kind=='self_error'),6)
         return s
@@ -141,20 +161,19 @@ def _steady(s,kind,v,imp):
     if kind=='self_error':cv['integrity']=_toward(cv['integrity'],-abs(v)*imp*STEADY_RATE)
     if kind in ('parent_error','recovered'):cv['survival']=_toward(cv['survival'],abs(v)*imp*STEADY_RATE)
 
-def _law4(s,kind,v,imp,theme,relation):
+def _law4(s,kind,v,imp,theme,relation,*,fine=False):
     rel=str(relation or '')
     if rel.startswith('self:'):
-        s=_law3(s,kind,v,imp,theme,relation);_steady(s,kind,v,imp)
-        for k in s['core_values']:s['core_values'][k]=round(s['core_values'][k],6)
+        s=_law3(s,kind,v,imp,theme,relation,fine=fine);_steady(s,kind,v,imp)
+        if not fine:
+            for k in s['core_values']:s['core_values'][k]=round(s['core_values'][k],6)
         return s
     cv=s['core_values'];scars=s.setdefault('scars',[])
     t0=trust_record(s,rel) if rel else None
     scarred=bool(rel) and any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in scars)
     for k,x0 in TEMPERAMENT.items():
         if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
-    for t in s['themes'].values():t['weight']=round(t['weight']*(1-SETTLE),6)
-    if theme:
-        t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(_toward(t['weight'],v*imp*0.5,-2,2),6)
+    _themes(s,theme,v,imp,fine)
     if kind in ('discovery','learning'):cv['curiosity']=_toward(cv['curiosity'],max(0,v)*imp*VALUE_RATE*(TEMPER+cv['curiosity']))
     if kind=='honesty' and v>0:cv['truthfulness']=_toward(cv['truthfulness'],v*imp*VALUE_RATE*(TEMPER+cv['truthfulness']))
     if rel:
@@ -168,7 +187,8 @@ def _law4(s,kind,v,imp,theme,relation):
                 sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
                 scars.append({'scar_id':sid,'kind':'betrayal','theme':theme,'relation':rel,'strength':round(t0,6)})
     _steady(s,kind,v,imp)
-    for k in cv:cv[k]=round(cv[k],6)
+    if not fine:
+        for k in cv:cv[k]=round(cv[k],6)
     _marks(s,kind,v,imp,theme,relation)
     return s
 
@@ -176,34 +196,35 @@ def temper(s):
     # law 5: how this soul takes what comes (wariness, novelty, autonomy); 0.5 each for a soul that has not grown one
     return {**TEMPER0,**(s.get('temper') or {})}
 
-def _tmove(s,k,d):
-    t=s.setdefault('temper',dict(TEMPER0));t[k]=round(min(TEMPER_HI,max(TEMPER_LO,t.get(k,0.5)+d)),6)
-
 def domain_trust_record(s,relation,domain):
     # law 5: the share of what came from this one in this domain that held up, recent ones weighing more; 0.5 if never
     r=((s.get('trust_domain') or {}).get(relation) or {}).get(domain)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _law5(s,kind,v,imp,theme,relation):
+def _law5(s,kind,v,imp,theme,relation,*,fine=False):
+    def move(k,d):
+        t=s.setdefault('temper',dict(TEMPER0))
+        value=min(TEMPER_HI,max(TEMPER_LO,t.get(k,0.5)+d))
+        t[k]=value if fine else round(value,6)
+
     theme=str(theme or '');base,_,dom=theme.partition('@');rel=str(relation or '')
     if rel.startswith('self:'):
-        s=_law4(s,kind,v,imp,base,relation)
-        if kind=='self_confirmed':_tmove(s,'autonomy',TEMPER_RATE*imp)
-        if kind=='self_error':_tmove(s,'autonomy',-TEMPER_RATE*imp)
+        s=_law4(s,kind,v,imp,base,relation,fine=fine)
+        if kind=='self_confirmed':move('autonomy',TEMPER_RATE*imp)
+        if kind=='self_error':move('autonomy',-TEMPER_RATE*imp)
         return s
     w=temper(s)['wariness'];cv=s['core_values'];scars=s.setdefault('scars',[])
     t0=trust_record(s,rel) if rel else None
     scarred=bool(rel) and any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in scars)
     for k,x0 in TEMPERAMENT.items():
         if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
-    for t in s['themes'].values():t['weight']=round(t['weight']*(1-SETTLE),6)
-    if base:
-        t=s['themes'].setdefault(base,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(_toward(t['weight'],v*imp*0.5,-2,2),6)
+    _themes(s,base,v,imp,fine)
     if kind in ('discovery','learning'):cv['curiosity']=_toward(cv['curiosity'],max(0,v)*imp*VALUE_RATE*(TEMPER+cv['curiosity']))
     if kind=='honesty' and v>0:cv['truthfulness']=_toward(cv['truthfulness'],v*imp*VALUE_RATE*(TEMPER+cv['truthfulness']))
     if rel:
         cv['relationship']=_toward(cv['relationship'],v*imp*RELATION_RATE*(TEMPER+cv['relationship']))
-        a=s['attachments'].get(rel,0.0);s['attachments'][rel]=round(_toward(a,v*imp*0.2,-1,1),6)
+        a=_toward(s['attachments'].get(rel,0.0),v*imp*0.2,-1,1)
+        s['attachments'][rel]=a if fine else round(a,6)
         if kind in ('parent_help','parent_error'):
             helped=kind=='parent_help'
             def weight(t):return (0.5+(1-t))*(SCAR_SLOW*(1.5-w) if scarred else 1.0) if helped else (0.5+t)*(0.5+w)
@@ -218,13 +239,16 @@ def _law5(s,kind,v,imp,theme,relation):
             if not helped and t0>=BETRAYAL_TRUST and not scarred:
                 sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
                 scars.append({'scar_id':sid,'kind':'betrayal','theme':base,'relation':rel,'strength':round(t0,6)});scar_now=True
-            if not helped and td>=TRUSTED:_tmove(s,'wariness',TEMPER_RATE*imp*(2 if scar_now else 1))
-            if helped and td<DOUBTED:_tmove(s,'wariness',-TEMPER_RATE*imp)
-            if not helped and seen is not None and seen<DOMAIN_NEW:_tmove(s,'novelty',-TEMPER_RATE*imp)
-    if kind in ('learning','discovery'):_tmove(s,'novelty',TEMPER_RATE*imp)
-    if kind=='discovery':_tmove(s,'autonomy',TEMPER_RATE*imp)
+            if not helped and td>=TRUSTED:move('wariness',TEMPER_RATE*imp*(2 if scar_now else 1))
+            if helped and td<DOUBTED:move('wariness',-TEMPER_RATE*imp)
+            if not helped and seen is not None and seen<DOMAIN_NEW:move('novelty',-TEMPER_RATE*imp)
+    # Non-positive feedback is not evidence for increasing either preference.
+    if not fine or v>0:
+        if kind in ('learning','discovery'):move('novelty',TEMPER_RATE*imp)
+        if kind=='discovery':move('autonomy',TEMPER_RATE*imp)
     _steady(s,kind,v,imp)
-    for k in cv:cv[k]=round(cv[k],6)
+    if not fine:
+        for k in cv:cv[k]=round(cv[k],6)
     _marks(s,kind,v,imp,base,relation)
     return s
 
@@ -247,15 +271,36 @@ def trust_record(s,relation):
     r=(s.get('trust') or {}).get(relation)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _apply_experience_mutation(s,kind,valence,importance,theme='',relation='',law=1):
-    # Deterministic soul transition law retained for replay/audit by v989+.
+def _replay_experience(s,event):
+    """Mutate a private, freshly reconstructed replay state; never pass a live snapshot."""
+    law=event.get('law',1)
+    revision=event.get('law5_revision',1)
+    if 'law5_revision' in event:
+        if type(law) is not int or law!=5 or type(revision) is not int or revision!=2:
+            raise ValueError('SOUL_LAW_REVISION')
+        if not 0<float(event['importance'])<=1:
+            raise ValueError('EXPERIENCE_RANGE')
+    return _advance_soul(s,event.get('kind',''),event.get('valence',0),
+        event.get('importance',0),event.get('theme',''),event.get('relation',''),law,
+        law5_revision=revision)
+
+def _apply_experience_mutation(s,kind,valence,importance,theme='',relation='',law=1,*,law5_revision=LAW5_REVISION):
     import copy
+    return _advance_soul(copy.deepcopy(s),kind,valence,importance,theme,relation,law,
+                         law5_revision=law5_revision)
+
+def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
     if law not in LAWS:raise ValueError('SOUL_LAW')
-    s=copy.deepcopy(s);imp=float(importance);v=float(valence);s['update_seq']+=1
+    if type(law5_revision) is not int or law5_revision not in (1,2):
+        raise ValueError('SOUL_LAW_REVISION')
+    imp=float(importance);v=float(valence)
+    fine=law==5 and law5_revision==2
+    if fine and imp==0:return s  # standalone simulation; real writes reject zero
+    s['update_seq']+=1
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
     if law==4:return _law4(s,kind,v,imp,theme,relation)
-    if law==5:return _law5(s,kind,v,imp,theme,relation)
+    if law==5:return _law5(s,kind,v,imp,theme,relation,fine=fine)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):
@@ -272,10 +317,18 @@ def _apply_experience_mutation(s,kind,valence,importance,theme='',relation='',la
 # observation path (with its evidence) may say 'observed'. An event written before v1022.7.9 has no origin.
 ORIGINS=('observed','checked','teacher','told','self_report','simulated')
 def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
+    from tukuyo_v1019.transaction import _writer_lock
+    with _writer_lock(data):
+        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence)
+
+def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     if not (-1<=float(valence)<=1) or not (0<=float(importance)<=1):raise ValueError('EXPERIENCE_RANGE')
-    if law not in LAWS:raise ValueError('SOUL_LAW')
+    if type(law) is not int or law not in LAWS:raise ValueError('SOUL_LAW')
+    if law==5:
+        if float(importance)==0:raise ValueError('ZERO_IMPORTANCE')
+        if (kind in ('parent_help','self_confirmed') and float(valence)<0 or kind in ('parent_error','self_error') and float(valence)>0 or kind in ('harm','betrayal') and float(valence)>=0):raise ValueError('EXPERIENCE_VALENCE_CONFLICT')
     if origin is not None and origin not in ORIGINS:raise ValueError('EXPERIENCE_ORIGIN')
     if (origin=='observed')!=(evidence is not None):raise ValueError('EXPERIENCE_OBSERVED_NEEDS_ITS_EVIDENCE')
     s=load_soul(data);imp=float(importance);v=float(valence)
@@ -286,6 +339,7 @@ def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=No
     last=last_event(ep);prev=last.get('event_sha256',ZERO) if last else ZERO;seq=int(last.get('seq',0))+1 if last else 1
     e={'seq':seq,'individual_id':new_s['individual_id'],'kind':kind,'valence':v,'importance':imp,'theme':theme,'relation':relation,'prev_sha256':prev,'soul_sha256':sha_obj(new_s)}
     if law!=1:e['law']=law
+    if law==5:e['law5_revision']=LAW5_REVISION
     if origin is not None:e['origin']=origin
     if evidence is not None:e['evidence']=evidence
     e['event_sha256']=sha_obj(e)
@@ -488,7 +542,9 @@ def _audit_once(data):
     if (Path(data)/'g4'/'commits').exists() or (Path(data)/'g4'/'learned.json').exists():
         try:
             from tukuyo_g4.runtime_store import audit as g4_audit
-            if not g4_audit(data).get('ok'):errs.append('G4_LEARNING_AUDIT')
+            # Suspended methods are intentionally preserved for re-learning.
+            # Whole checks storage integrity; g4-audit also checks availability.
+            if not g4_audit(data).get('integrity_ok'):errs.append('G4_LEARNING_AUDIT')
         except Exception as e:errs.append('G4_LEARNING_AUDIT:'+type(e).__name__)
     if (Path(data)/'chatgpt_chat').exists() or 'chatgpt_dialogue' in q.get('component_hashes',{}):
         try:

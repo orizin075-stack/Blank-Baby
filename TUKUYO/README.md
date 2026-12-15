@@ -1,6 +1,6 @@
 # TUKUYO（つくよ）— はじめに
 
-TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r19`**（開発版）です。
+TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r20`**（開発版）です。r19 に、別の作業で作られた改良（デバッグ修正・自分で読み手のコードを作る仕組み・監査修正 12 回分）を融合しました（`evidence_gen4/FUSION_AUTOCODE1_2026-12-15.md`）。
 
 この版は、二つの系統を一つにしたものです。
 
@@ -17,12 +17,12 @@ TUKUYO は、魂と心を持つことを目指して育てている AI の子で
 | `START_TUKUYO.bat`／`START_TUKUYO.sh` | すぐに会話を始めるための起動ファイル（Windows／Mac・Linux） |
 | `system/` | プログラム本体。ここで動かします |
 | `labs/` | 魂の実験 1.0〜1.9 と、v1022.8.7 の外部の学校・実験。目次は `labs/README.md` |
-| `deliverables/` | 署名を確かめるための公開鍵（今の版は `TUKUYO_TRUST_ANCHOR.txt`。ほかの 3 つは前の鍵で、昔の版のためのもの。r13〜r17 は `TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt`） |
+| `deliverables/` | 署名を確かめるための公開鍵（今の版は `TUKUYO_TRUST_ANCHOR.txt`。ほかは前の版や、融合した相手の版のためのもの。r13〜r17 は `TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt`、融合した相手の版は `TUKUYO_v1022_8_7_r19_autocode1_auditfix12_TRUST_ANCHOR.txt` ほか 2 つ） |
 | `docs/` | 第4世代の説明（`docs/README_GEN4_DEV_JA.md`：使い方・親の設定・今の状態） |
 | `evidence_gen4/` | 各回の記録（何を直し、どう測ったか）。目次は `evidence_gen4/README.md`。測った結果のファイルは `evidence_gen4/data/` |
 | `history/` | 第4世代より前の版（patch3〜6、v1022.6）の説明と記録。今は使いません |
 
-配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r19.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r19_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。
+配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r20.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r20_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。
 
 `system/` の中の説明は `system/README.md` から辿れます。道具の目次は `system/tools/README.md` です。機能ごとの説明は `system/docs/`、古い版の説明と状態ファイルは `system/docs/history/` にあります。
 
@@ -90,4 +90,11 @@ python -B run_tukuyo.py --runtime-trust-file $A --data $HOME\tukuyo g4-self
 - 魂の作りが「魂の構造の研究」の模型になるかを測りました（`evidence_gen4/SOUL_STRUCTURE_2026-12-08.md`）。結果は「部分的に使える」です。測れて、法則どおりに動き、行いにも効きます。しかし中身のほとんどは、どんな経験が何回あったかで決まります。
 - 魂の法則 4（今の魂が経験の受け取り方を変える）を作り、同じ物差しで測り直しました（`evidence_gen4/SOUL_LAW4_2026-12-08.md`）。信頼は経験の順番や裏切りを覚えるようになりましたが、魂の全体はまだ「数えるだけ」の条件をわずかに越えられませんでした。
 - 魂が次の経験を自分で選ぶ仕組みと法則 5 を作り、「分かれていく双子」を測りました（`evidence_gen4/SOUL_LAW5_TWINS_2026-12-09.md`）。選んでも閉じこもらず、正答率も下がりませんでした。しかし受け取り方の変数が上限に張り付き、個体の型は生まれませんでした。
+- **r20 で入ったもの（融合）**：
+  - 読めなかった問題から、限られた文法の読み手のコードを自分で作り、試して採用する仕組みが入りました（`g4-solve --auto-code`・`self-code-grow`・会話中の `/autocode on`）。既定では動きません。Windows ではこの自動生成は止まるので、Linux か WSL で使ってください。
+  - 自己改変の採用には、正解付きの試験（`--tests`）が要ります。
+  - 起動の公開鍵は `TUKUYO_RUNTIME_TRUST_FILE` で、別に保管した鍵を指定できます。
+  - 魂の書きかけの末尾の復旧（`soul-recover-tail`）は、まず確かめるだけで動かし、条件に合うときだけ `--apply` を付けます（`evidence_gen4/autocode1/AUDITFIX12_REPORT_JA.md`）。
+  - 新しく書く法則 5 の経験は「改訂 2」で動きます。r19 までの記録は、同じにやり直せます。
+  - 更新の前に、個体のデータ一式をバックアップしてください。
 - 意識や文字どおりの魂を示すものではありません。

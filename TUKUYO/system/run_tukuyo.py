@@ -55,14 +55,29 @@ def _require_live(data):
 
 def chat(api,data,trust=None,migration_trust=None):
     br=api['bridge'];_require_live(data);v955_full_status(api,data,migration_trust)
-    print('TUKUYO v1022.6.6: fused Gen4 cognition + bounded research/lineage. /help for commands.')
+    print(f'TUKUYO {release_revision()}: fused Gen4 cognition + bounded research/lineage. /help for commands.')
+    auto_code=os.environ.get('TUKUYO_AUTO_CODE')=='1'
     while True:
         try:raw=input('あなた > ').strip()
         except (KeyboardInterrupt,EOFError):print('\n終了');return
         if not raw:continue
         if raw in ('/quit','/exit'):return
         try:
-            if raw=='/help':answer='/status /tick N /eval EXPR /exit. Additional modules: run "python run_tukuyo.py lab" in another shell.'
+            if auto_code and not raw.startswith('/'):
+                from tukuyo_g4 import codegen,api as g4_api,life as g4_life
+                if codegen.hypothesis(raw):
+                    from tukuyo_v977.whole_state import sync
+                    r=g4_api.solve(raw,llm='off',data=data)
+                    g4_life.record(data,r,raw)
+                    codegen.after_failure(data,r,raw);sync(data)
+                    a=r.get('post_growth_answer',r.get('answer'))
+                    print('TUKUYO > '+(str(a) if a is not None else 'まだ検証できる答えがありません。'))
+                    if r.get('self_code_growth'):print('自動コード生成: '+str(r['self_code_growth'].get('decision')))
+                    br.write_chat_log(data,raw,str(a) if a is not None else '未解決');continue
+            if raw=='/help':answer='/status /tick N /eval EXPR /autocode on|off /exit. Additional modules: run "python run_tukuyo.py lab" in another shell.'
+            elif raw in ('/autocode on','/autocode off'):
+                auto_code=raw.endswith(' on')
+                answer='自動コード生成: '+('ON' if auto_code else 'OFF')
             elif raw=='/status':
                 s=v955_full_status(api,data,migration_trust);answer=f"tick {s['organism']['runtime_tick']}, energy {s['organism']['energy']}; guarded={s['full_integration']['v846_1_guard']['ok']}"
             elif raw.startswith('/tick '):
@@ -108,7 +123,7 @@ def parser():
     return _PARSER[k]
 
 def _build_parser():
-    p=argparse.ArgumentParser(description='TUKUYO v1022.8.7+gen4-r19: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
+    p=argparse.ArgumentParser(description=f'TUKUYO {release_revision()}: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
     p.add_argument('--cap-trust-dir',type=Path,help='External pinned capability authority key. Required to resolve learned legacy capabilities.')
@@ -369,9 +384,10 @@ def _build_parser():
     c=sub.add_parser('self-code-propose',help='v1022.9: try a change of its own reading code (only its self region, g4/self_reader): a static check, a trial on a sandbox in processes of their own, adopted only when it reads problems of its own record it could not and does no harm on the tests, then probation (tukuyo_g4.self_code)')
     c.add_argument('source',type=Path,help='a Python source defining read(text)');c.add_argument('--name',required=True);c.add_argument('--target',default='g4/self_reader')
     c.add_argument('--tests',type=Path,help='JSON [{"text","gold"}]: the independent test set');c.add_argument('--note',default='')
+    sub.add_parser('self-code-grow',help='synthesize and trial one reader from its own unread experiences (offline)')
     sub.add_parser('self-code-status',help='v1022.9: the readers it adopted and every change it tried')
     c=sub.add_parser('self-code-take-back',help='v1022.9: undo the last adopted reader (or --name); the record keeps both');c.add_argument('--name');c.add_argument('--why',default='TAKEN_BACK')
-    c=sub.add_parser('g4-solve',help='generation 4: read a problem into the formal problem language, solve it exactly, commit only verified readings that agree');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto');c.add_argument('--no-learn',action='store_true')
+    c=sub.add_parser('g4-solve',help='generation 4: read a problem into the formal problem language, solve it exactly, commit only verified readings that agree');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto');c.add_argument('--no-learn',action='store_true');c.add_argument('--auto-code',action='store_true',help='try offline code synthesis after a failed learned problem')
     c.add_argument('--no-soul',action='store_true')
     c=sub.add_parser('g4-ask',help='generation 4: a problem is solved and checked; any other question is answered by the parents (Claude, ChatGPT, Gemini, as configured), marked unverified');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto')
     c.add_argument('--voices',choices=('one','all'),default='one',help='one: the voice parent answers; all: every configured parent answers (an answer they agree on is remembered)')
@@ -380,9 +396,11 @@ def _build_parser():
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
     sub.add_parser('g4-remembered',help='generation 4: answers its parents agreed on, remembered (not verified)')
     c=sub.add_parser('g4-learned',help='generation 4: readings learned from verified examples')
-    c=sub.add_parser('g4-audit',help='generation 4: every learned reading must reproduce its own example')
+    sub.add_parser('g4-audit',help='check learned readings, availability and pending experiences')
+    tail=sub.add_parser('soul-recover-tail',help='inspect an incomplete Soul journal line beyond the signed head')
+    tail.add_argument('--apply',action='store_true',help='save the extra fragment and restore the verified prefix')
     c=sub.add_parser('g4-reflect',help='generation 4: what the child is unsure of (disagreements it could not settle, what was contested, problems it could not read alone, its own ways of reading in doubt) and what it wants to do about it; with --act it tries again alone what it can now read, and asks its parents on its own (paid calls when parents are configured)')
-    c.add_argument('--act',action='store_true');c.add_argument('--limit',type=int,default=3)
+    c.add_argument('--act',action='store_true');c.add_argument('--limit',type=int,default=3);c.add_argument('--auto-code',action='store_true',help='with --act, synthesize one reader from own experience')
     sub.add_parser('identity-canon-status',help='v1022.7.8: with a canon kept outside the data directory (TUKUYO_CANON), is this copy the individual (it holds the last line), a copy left behind or put back, a branch, or a copy of one that died')
     sub.add_parser('identity-canon-audit',help='v1022.7.8: every line of the canon signed by this individual and chained, and this copy\'s place in it')
     c=sub.add_parser('identity-canon-adopt',help='v1022.7.8: the owner says this copy is the individual (a backup put back, or one of two copies that lived on); with --yes the canon records it and every other copy is refused');c.add_argument('--yes',action='store_true')
@@ -438,6 +456,12 @@ def _main(argv=None):
             lineage_recover(data)
             from tukuyo_v1014.recovery import enforce_restore_frontier
             enforce_restore_frontier(data)
+            if args.cmd=='soul-recover-tail':
+                from tukuyo_v1019.lifecycle import guard_command
+                from tukuyo_v1014_4.recovery import recover_soul_tail
+                guard_command(data,args.cmd)
+                output(recover_soul_tail(data,apply=args.apply))
+                return 0
             from tukuyo_v1014_2.crash_recovery import recover_startup
             startup_recovery=recover_startup(data)
             if not startup_recovery.get('ok'):
@@ -1028,7 +1052,7 @@ def _main(argv=None):
                     res['order_it_would_ask']=g4_life.trust_order(data,g4_llm.parents())
                 except Exception as e:  # noqa: BLE001 - readiness does not need a living individual
                     res['trust_in_parents']=None;res['individual']=type(e).__name__
-            elif args.cmd in ('self-code-propose','self-code-status','self-code-take-back'):
+            elif args.cmd in ('self-code-propose','self-code-status','self-code-take-back','self-code-grow'):
                 _require_live(data)
                 from tukuyo_g4 import self_code as g4_self_code
                 from tukuyo_v977.whole_state import sync as whole_sync
@@ -1037,6 +1061,9 @@ def _main(argv=None):
                     if args.cmd=='self-code-propose':
                         tests=json.loads(args.tests.read_text(encoding='utf-8')) if args.tests else []
                         res=g4_self_code.propose(data,args.source.read_text(encoding='utf-8'),args.name,target=args.target,tests=tests,note=args.note)
+                    elif args.cmd=='self-code-grow':
+                        from tukuyo_g4.codegen import grow
+                        res=grow(data)
                     else:res=g4_self_code.take_back(data,args.name,args.why)
                     whole_sync(data)
             elif args.cmd=='g4-choose':
@@ -1053,6 +1080,9 @@ def _main(argv=None):
                     res={'ok':True,'version':'gen4',**g4_api.solve(args.query,llm=args.llm,data=data,learn=not args.no_learn,order=order)}
                     res['voice']=g4_voice.explain(args.query,res,data)   # in its own words, as it was when it answered
                     if not args.no_soul:res['life']=g4_life.record(data,res,args.query)
+                    if (args.auto_code or os.environ.get('TUKUYO_AUTO_CODE')=='1') and not args.no_learn and not args.no_soul and res.get('answer') is None:
+                        from tukuyo_g4.codegen import after_failure
+                        after_failure(data,res,args.query)
                     if (data/'g4').exists():whole_sync(data)   # what it learned is part of the whole state
                 elif args.cmd=='g4-ask':
                     res={'ok':True,'version':'gen4',**g4_api.ask(args.query,llm=args.llm,data=data,voices=args.voices,order=order,persona=g4_life.persona(data))}
@@ -1061,6 +1091,10 @@ def _main(argv=None):
                 elif args.cmd=='g4-self':res={'ok':True,'version':'gen4',**g4_life.self_report(data)}
                 elif args.cmd=='g4-reflect':
                     res={'ok':True,'version':'gen4',**g4_life.reflect(data,act=args.act,limit=args.limit,order=order)}
+                    if args.act and (args.auto_code or os.environ.get('TUKUYO_AUTO_CODE')=='1'):
+                        from tukuyo_g4.codegen import grow
+                        res['self_code_growth']=grow(data)
+                        whole_sync(data)
                     if (res.get('acted') or res.get('tried_alone')) and (data/'g4').exists():whole_sync(data)
                 elif args.cmd=='g4-remembered':
                     o=g4_memory.Memory(data).load()
@@ -1083,7 +1117,7 @@ def _main(argv=None):
                     try:un=g4_unread(data).load()['entries'];un={'ok':True,'kept':len(un),'grown':sum(1 for e in un.values() if e.get('grown'))}
                     except ValueError as e:un={'ok':False,'reason':str(e)}
                     pend=(Path(data)/'g4'/'private'/'EPISODE.json').is_file();aside=(Path(data)/'g4'/'private'/'EPISODE.abandoned.json').is_file()
-                    res={**res,'ok':bool(res.get('ok')) and m['ok'] and lv['ok'] and ur['ok'] and un['ok'] and not pend,'remembered':m,'life_record':lv,'unresolved':ur,'unread':un,'episode_pending':pend,
+                    res={**res,'ok':bool(res.get('ok')) and m['ok'] and lv['ok'] and ur['ok'] and un['ok'] and not pend and not aside,'remembered':m,'life_record':lv,'unresolved':ur,'unread':un,'episode_pending':pend,
                          'episode_set_aside':aside}   # a thought whose experiences could not be finished (see the startup actions)
             elif args.cmd in ('research-run','research-status','research-audit'):
                 if args.cmd=='research-run':_require_live(data)

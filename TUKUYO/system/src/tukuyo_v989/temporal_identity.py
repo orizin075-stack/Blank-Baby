@@ -2,7 +2,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from tukuyo_v977.whole_state import (
-    canon, sha_obj, _live_identity, _default_soul, _apply_experience_mutation,
+    canon, sha_obj, _live_identity, _default_soul, _replay_experience,
     load_soul, event_path as soul_event_path, legacy_event_path as legacy_soul_event_path, event_head_path as soul_event_head_path,
 )
 
@@ -52,11 +52,9 @@ def _replay(data):
     errors=_verify_event_chain(events,ident)
     soul=_default_soul(ident);origin_sha=sha_obj(soul);prev_transition=ZERO;transitions=[]
     for i,e in enumerate(events,1):
-        before=sha_obj(soul)
+        before=transitions[-1]['to_soul_sha256'] if transitions else origin_sha
         try:
-            soul=_apply_experience_mutation(
-                soul,e.get('kind',''),float(e.get('valence',0)),float(e.get('importance',0)),
-                e.get('theme',''),e.get('relation',''),e.get('law',1))
+            soul=_replay_experience(soul,e)
         except Exception as exc:
             errors.append(f'REPLAY_EVENT:{i}:{type(exc).__name__}')
             break

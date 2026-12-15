@@ -405,6 +405,8 @@ def _en(text):
     try:
         if re.search(r'\b(?:some|several|a few|many of|about|around|approximately|maybe|might|will|plans?|if|probably)\b',low):_refuse('SITUATION_HEDGED_OR_UNKNOWN_AMOUNT')
         if re.search(r'\b(?:'+AMBIG_EN+r')\b',low):_refuse('SITUATION_AMBIGUOUS_VERB')
+        if any(re.search(r'\b(?:must|should|(?:has|have|needs?) to)\s+(?:buy|get|give|sell|take|receive)\b',s,re.I) for s in sents[:-1]):
+            _refuse('SITUATION_EVENT_NOT_ESTABLISHED')
         b=_en_build(sents)
         if not b:return None
         ctx['holdings']=max(len(b[0].order),len({k[1] for k in b[0].hold}))

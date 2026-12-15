@@ -59,13 +59,16 @@ def _writer_lock(data):
     finally: LOCKED_ROOTS.reset(token)
 
 def _files(data):
+    from tukuyo_common.atomic_fs import is_atomic_temp
     return {p.relative_to(data).as_posix():p for p in Path(data).rglob('*')
-            if p.is_file() and TAG not in p.relative_to(data).parts and '.tukuyo-atomic-' not in p.name}
+            if p.is_file() and TAG not in p.relative_to(data).parts and not is_atomic_temp(p.name)}
 
 def _apply(data,tx):
     if tx.get('schema')!='tukuyo.v1019.1.lineage_transaction/1': raise ValueError('LINEAGE_TXN_SCHEMA')
     z=dict(tx);h=z.pop('sha256',None)
     if h!=sha_obj(z): raise ValueError('LINEAGE_TXN_HASH')
+    from tukuyo_g4.own import witness_validate,witness_after_apply
+    witness_validate(data,tx)
     rows=[]
     for r in tx['writes']:
         rel=Path(r['path'])
@@ -75,6 +78,11 @@ def _apply(data,tx):
         b=base64.b64decode(r['bytes'],validate=True) if r['bytes'] is not None else None
         if b is not None and hashlib.sha256(b).hexdigest()!=r['sha256']: raise ValueError('LINEAGE_TXN_BYTES')
         rows.append((p,b,r['mode']))
+    outputs=[]
+    for r in tx.get('outputs',[]):
+        b=base64.b64decode(r['bytes'],validate=True)
+        if hashlib.sha256(b).hexdigest()!=r['sha256']:raise ValueError('LINEAGE_TXN_OUTPUT')
+        outputs.append((Path(r['path']),b))
     for i,(p,b,mode) in enumerate(rows):
         for attempt in range(3):
             if b is None:durable_unlink(p)
@@ -82,10 +90,7 @@ def _apply(data,tx):
             if (not p.exists()) if b is None else (p.is_file() and p.read_bytes()==b):break
         else:raise ValueError('LINEAGE_TXN_WRITE_VERIFY:'+str(p.relative_to(data)))
         maybe_crash('lineage:apply:'+str(i))
-    for r in tx.get('outputs',[]):
-        b=base64.b64decode(r['bytes'],validate=True)
-        if hashlib.sha256(b).hexdigest()!=r['sha256']: raise ValueError('LINEAGE_TXN_OUTPUT')
-        atomic_write_bytes(Path(r['path']),b)
+    for p,b in outputs:atomic_write_bytes(p,b)
     maybe_crash('lineage:after_apply')
     # Do not acknowledge a transaction merely because replace() returned. Keep
     # the redo record until every after-image and the signed component binding
@@ -106,6 +111,8 @@ def _apply(data,tx):
             token=ACTIVE.set(False)
             try:preflight(data)
             finally:ACTIVE.reset(token)
+    if tx.get('witness'):
+        maybe_crash('witness:before_update');witness_after_apply(data,tx);maybe_crash('witness:after_update')
     durable_unlink(Path(data)/TAG/'PREPARED.json')
 
 def _recover(data):
@@ -171,7 +178,7 @@ def transactional(out_parameter=None):
                     output=Path(bound.arguments[out_parameter]).resolve()
                     bound.arguments[out_parameter]=td/'output.json'
                 token=ACTIVE.set(True)
-                from tukuyo_g4.own import witness_begin,witness_after_apply
+                from tukuyo_g4.own import witness_begin,witness_plan
                 witness_begin()
                 try:
                     result=fn(*bound.args,**bound.kwargs)
@@ -183,7 +190,7 @@ def transactional(out_parameter=None):
                     for name in sorted(set(before)|set(after)):
                         old=before[name].read_bytes() if name in before else None
                         new=after[name].read_bytes() if name in after else None
-                        if old==new: continue
+                        if old==new and (before[name].stat().st_mode & 0o777)==(after[name].stat().st_mode & 0o777): continue
                         writes.append({'path':name,'bytes':None if new is None else base64.b64encode(new).decode(),
                                        'sha256':None if new is None else hashlib.sha256(new).hexdigest(),
                                        'mode':after[name].stat().st_mode & 0o777 if name in after else 0o600})
@@ -192,12 +199,13 @@ def transactional(out_parameter=None):
                         b=Path(bound.arguments[out_parameter]).read_bytes()
                         outputs=[{'path':str(output),'bytes':base64.b64encode(b).decode(),'sha256':hashlib.sha256(b).hexdigest()}]
                     tx={'schema':'tukuyo.v1019.1.lineage_transaction/1','operation':fn.__name__,'writes':writes,'outputs':outputs}
+                    plan=witness_plan(stage,tx)
+                    if plan:tx['witness']=plan
                     tx['sha256']=sha_obj(tx)
                     maybe_crash('lineage:before_prepare')
                     atomic_write_bytes(td/'PREPARED.json',canon(tx)+b'\n',mode=0o600)
                     maybe_crash('lineage:after_prepare')
                     _apply(data,tx)
-                    witness_after_apply(data)          # generation 4: the witness outside notes what was applied
                     if output is not None and isinstance(result,dict):result['package_file']=str(output)
                     return result
                 finally:

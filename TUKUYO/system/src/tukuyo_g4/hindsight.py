@@ -24,12 +24,14 @@ class Unresolved:
     def __init__(s,data):s.data=Path(data);s.p=s.data/'g4'/'unresolved.json'
     def load(s):
         if not s.p.is_file():own.absent(s.data,'unresolved');return {'schema':SCHEMA,'entries':{},'next':1}
-        o=json.loads(s.p.read_text(encoding='utf-8'));sha=_sha(o.get('entries',{}))
-        if o.get('schema')!=SCHEMA or o.get('sha256')!=sha:raise ValueError('UNRESOLVED_STORE_SEAL')
+        o=json.loads(s.p.read_text(encoding='utf-8'));sha=_sha(own.body('unresolved',o))
+        own.check_legacy_counter(s.data,'unresolved',o)
         own.check(s.data,'unresolved',sha,o.get('signed'))
+        if o.get('schema')!=SCHEMA or o.get('sha256')!=sha:raise ValueError('UNRESOLVED_STORE_SEAL')
         return o
     def _save(s,o):
-        o={'schema':SCHEMA,'entries':o['entries'],'next':int(o.get('next',1)),'sha256':_sha(o['entries'])}
+        o={'schema':SCHEMA,'entries':o['entries'],'next':o['next'],'counter_format':2}
+        o['sha256']=own.body_sha(own.body('unresolved',o))
         sg=own.sign(s.data,'unresolved',o['sha256'])
         if sg:o['signed']=sg
         s.p.parent.mkdir(parents=True,exist_ok=True);tmp=s.p.with_suffix('.tmp')

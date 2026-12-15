@@ -74,15 +74,17 @@ class Unread:
     def __init__(s,data):s.data=Path(data);s.p=s.data/'g4'/'unread.json'
     def load(s):
         if not s.p.is_file():own.absent(s.data,'unread');return {'schema':SCHEMA,'entries':{},'next':1}
-        o=json.loads(s.p.read_text(encoding='utf-8'));sha=own.body_sha(o.get('entries',{}))
-        if o.get('schema')!=SCHEMA or o.get('sha256')!=sha:raise ValueError('UNREAD_STORE_SEAL')
+        o=json.loads(s.p.read_text(encoding='utf-8'));sha=own.body_sha(own.body('unread',o))
+        own.check_legacy_counter(s.data,'unread',o)
         own.check(s.data,'unread',sha,o.get('signed'))
+        if o.get('schema')!=SCHEMA or o.get('sha256')!=sha:raise ValueError('UNREAD_STORE_SEAL')
         return o
     def _save(s,o):
         es=o['entries']
         if len(es)>MAX:
             for k,_ in sorted(es.items(),key=lambda kv:(not kv[1].get('grown'),kv[1].get('last',0)))[:len(es)-MAX]:del es[k]
-        o={'schema':SCHEMA,'entries':es,'next':int(o.get('next',1)),'sha256':own.body_sha(es)}
+        o={'schema':SCHEMA,'entries':es,'next':o['next'],'counter_format':2}
+        o['sha256']=own.body_sha(own.body('unread',o))
         sg=own.sign(s.data,'unread',o['sha256'])
         if sg:o['signed']=sg
         s.p.parent.mkdir(parents=True,exist_ok=True)
@@ -135,7 +137,8 @@ def _parents(g):
     if not ok:return 'could_not'
     vals={str(x.get('value')) for x in ok}
     if len(vals)>1:return 'disagreed'
-    return 'agreed' if len({x.get('parent') for x in ok})>=2 or len(ok)>=2 else 'one'
+    from .memory import parent_id
+    return 'agreed' if len({parent_id(x.get('parent')) for x in ok}-{''})>=2 else 'one'
 
 def cannot_read(result):
     """what this result shows it could not read alone: {'why', 'reason', 'parents'}, or None: it read the problem itself
@@ -170,6 +173,7 @@ def _answered_alone(result):
 
 def _how(x):
     r=str(x.get('route'))
+    if r=='self':return 'self'
     return 'learned' if r=='learned' else ('v1022' if r=='v1022' else 'own')
 
 def _teachers(data,x):
@@ -189,6 +193,24 @@ def alone(data,text):
         return None
     a=_answered_alone(r)
     return (a[0],_how(a[1]),_teachers(data,a[1])) if a else None
+
+def recheck_after_removal(data):
+    """Re-evaluate availability without writing an experience or changing past episodes."""
+    u=Unread(data);o=u.load();n=o['next'];changed=0
+    for e in o['entries'].values():
+        old=e.get('grown') or {}
+        if old.get('how')!='self':continue
+        result=alone(data,e['text'])
+        if result and result[0]==old['value'] and result[1]=='self':continue
+        e.pop('grown')
+        e['lost']={'seq':n,'why':'self_code_removed','was':old['value']}
+        if result:
+            value,how,teachers=result
+            e['grown']={'seq':n,'how':how,'value':value}
+            if teachers:e['grown']['teachers']=teachers
+        changed+=1
+    if changed:o['next']=n+1;u._save(o)
+    return changed
 
 def may_notice(data,result,text=None):
     """cheap: could this result show growth? (it learned a wording, or answered alone, and it keeps unread problems)"""
@@ -259,6 +281,7 @@ def _how_words(how,teachers,ja,again=False):
         who=_who(teachers,ja) if teachers else ('親' if ja else 'my parents')
         if again:return f'この言い回しを {who} から教わり直しました' if ja else f'I learned this wording again from {who}'
         return f'この言い回しを {who} から教わりました' if ja else f'I learned this wording from {who}'
+    if how=='self':return '自分で採用したコードで読めます' if ja else 'a reader I adopted reads it now'
     if how=='v1022':return 'いまは前の世代の考え方で解けます' if ja else 'my older core solves it now'
     return 'いまは自分の読み方で読めます' if ja else 'my own reader reads it now'
 
@@ -294,7 +317,7 @@ def report(data):
     (from its own record; it reads, it changes nothing). ValueError when the record is not its own"""
     es=sorted(Unread(data).load()['entries'].values(),key=lambda e:e.get('first',0))
     opened=[e for e in es if not e.get('grown')];grown=[e for e in es if e.get('grown')]
-    names={'learned':'learned_from_parents','own':'own_reader','v1022':'older_core'}
+    names={'self':'self_code','learned':'learned_from_parents','own':'own_reader','v1022':'older_core'}
     grew={}
     for e in grown:
         k=names.get(e['grown'].get('how'),'own_reader');grew[k]=grew.get(k,0)+1
@@ -313,7 +336,7 @@ def report(data):
     told=[];corrected=sum(1 for e in grown if e['grown'].get('corrected_from') is not None)
     def n_(k,w):return f"{k} {w}{'s' if k!=1 else ''}"
     if es:
-        how=[f"{grew[k]} with {w}" for k,w in (('learned_from_parents','what my parents taught me'),('own_reader','my own reader'),('older_core','my older core')) if grew.get(k)]
+        how=[f"{grew[k]} with {w}" for k,w in (('learned_from_parents','what my parents taught me'),('own_reader','my own reader'),('self_code','code I adopted'),('older_core','my older core')) if grew.get(k)]
         told.append(f"I could not read {n_(len(es),'problem')} alone when I met {'them' if len(es)!=1 else 'it'}; "
                     +((f"now I can read {len(grown)} of them alone" if len(es)!=1 else 'now I can read it alone')+f" ({', '.join(how)})." if grown else
                       ('I cannot read any of them alone yet.' if len(es)!=1 else 'I cannot read it alone yet.')))

@@ -1,0 +1,143 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+____________________________ test_readonly_conflict ____________________________
+../../../../fixr19d/control/test_fixed.py:33: in test_readonly_conflict
+    assert r['reason'].startswith('DISAGREE') and before==snap()
+E   assert (True and {PosixPath('g...\n  }\n }\n}'} == {PosixPath('g...\n  }\n }\n}'}
+E    +  where True = <built-in method startswith of str object at 0x7fd49db86f70>('DISAGREE')
+E    +    where <built-in method startswith of str object at 0x7fd49db86f70> = 'DISAGREE:5,9'.startswith
+E     
+E     Differing items:
+E     {PosixPath('g4/learned.json'): b'{\n "schema": "tukuyo.g4.learned/1",\n "sha256": "2b9337c0fba0681c362cc723ed35181b925...n    ],\n    "schema": "tukuyo.g4.fpl/1",\n    "unused": []\n   },\n   "seen": 1,\n   "unused_guards": []\n  }\n }\n}'} != {PosixPath('g4/learned.json'): b'{\n "schema": "tukuyo.g4.learned/1",\n "sha256": "db607980a18b99fe7ede6808c6855fcdc13...n    ],\n    "schema": "tukuyo.g4.fpl/1",\n    "unused": []\n   },\n   "seen": 1,\n   "unused_guards": []\n  }\n }\n}'}
+E     Right contains 1 more item:
+E     {PosixPath('g4/unresolved.json'): b'{"entries": {...
+E     
+E     ...Full output truncated, use '-vv' to show)
+_________________________ test_two_teacher_views[True] _________________________
+../../../../fixr19d/control/test_fixed.py:49: in test_two_teacher_views
+    assert len([x for x in r['readings'] if x.get('parent') and x['ok']])==4,r
+E   AssertionError: {'answer': '9', 'value': '9', 'unit': 'apple', 'route': 'claude+gemini', ...}
+E   assert 2 == 4
+E    +  where 2 = len([{'route': 'llm_story', 'ok': True, 'value': '9', 'unit': 'apple', ...}, {'route': 'llm_gemini_story', 'ok': True, 'value': '9', 'unit': 'apple', ...}])
+________________________ test_two_teacher_views[False] _________________________
+../../../../fixr19d/control/test_fixed.py:49: in test_two_teacher_views
+    assert len([x for x in r['readings'] if x.get('parent') and x['ok']])==4,r
+E   AssertionError: {'answer': '9', 'value': '9', 'unit': 'apple', 'route': 'claude+gemini', ...}
+E   assert 2 == 4
+E    +  where 2 = len([{'route': 'llm_story', 'ok': True, 'value': '9', 'unit': 'apple', ...}, {'route': 'llm_gemini_story', 'ok': True, 'value': '9', 'unit': 'apple', ...}])
+_____________________________ test_units_teachers ______________________________
+../../../../fixr19d/control/test_fixed.py:53: in test_units_teachers
+    assert api._different_things('円','個') and api._different_things('kg/hour','km/hour')
+E   AssertionError: assert (False)
+E    +  where False = <function _different_things at 0x7fd49da0ec00>('円', '個')
+E    +    where <function _different_things at 0x7fd49da0ec00> = api._different_things
+______________________________ test_goal_history _______________________________
+../../../../fixr19d/control/test_fixed.py:64: in test_goal_history
+    assert 'rely_on:P' in b
+E   AssertionError: assert 'rely_on:P' in {}
+________________________________ test_key_loss _________________________________
+../../../../fixr19d/control/test_fixed.py:75: in test_key_loss
+    with pytest.raises(ValueError):w.sync(d)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____________________________ test_storage_preflight ____________________________
+../../../../fixr19d/control/test_fixed.py:84: in test_storage_preflight
+    assert f.read_text()=='before' and not (tmp_path/'out').exists()
+E   AssertionError: assert ('after' == 'before'
+E     
+E     - before
+E     + after)
+__________________________________ test_modes __________________________________
+../../../../fixr19d/control/test_fixed.py:88: in test_modes
+    assert f.stat().st_mode&0o777==0o640
+E   AssertionError: assert (33188 & 511) == 416
+E    +  where 33188 = os.stat_result(st_mode=33188, st_ino=16820, st_dev=39, st_nlink=1, st_uid=1000, st_gid=1000, st_size=1, st_atime=1797054466, st_mtime=1797054466, st_ctime=1797054466).st_mode
+E    +    where os.stat_result(st_mode=33188, st_ino=16820, st_dev=39, st_nlink=1, st_uid=1000, st_gid=1000, st_size=1, st_atime=1797054466, st_mtime=1797054466, st_ctime=1797054466) = stat()
+E    +      where stat = PosixPath('/tmp/pytest-of-agent/pytest-4/test_modes0/r/extra').stat
+_________________________________ test_unread __________________________________
+../../../../fixr19d/control/test_fixed.py:96: in test_unread
+    ok,reasons=succession._fresh_child(d);assert not ok and 'UNREAD_HISTORY' in reasons
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert (not True)
+__________________________ test_feedback_and_signals ___________________________
+../../../../fixr19d/control/test_fixed.py:102: in test_feedback_and_signals
+    with pytest.raises(ValueError,match='ALREADY_RECORDED'):h.feedback(d,chosen,1,1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_________________________________ test_pending _________________________________
+../../../../fixr19d/control/test_fixed.py:110: in test_pending
+    assert not h.audit(d)['ok']
+E   assert not True
+____________________________ test_pending_mismatch _____________________________
+../../../../fixr19d/control/test_fixed.py:119: in test_pending_mismatch
+    assert h.recover_pending(d)['reason']=='HEART_PENDING_MISMATCH' and p.exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'reason'
+___________________________ test_cursors_and_cleanup ___________________________
+../../../../fixr19d/control/test_fixed.py:129: in test_cursors_and_cleanup
+    again,end=journal.read_from_offset(p,off);assert [e['seq'] for e in first+again]==[1,2] and end==p.stat().st_size
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert ([1, 2, 2] == [1, 2]
+E     
+E     Left contains one more item: 2
+E     Use -v to get more diff)
+__________________________ test_parallel_experiences ___________________________
+../../../../fixr19d/control/test_fixed.py:136: in test_parallel_experiences
+    list(pool.map(lambda i:w.experience(d,'learning',1,.7,'topic'+str(i),law=5),range(8)))
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../fixr19d/control/test_fixed.py:136: in <lambda>
+    list(pool.map(lambda i:w.experience(d,'learning',1,.7,'topic'+str(i),law=5),range(8)))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tukuyo_v977/whole_state.py:307: in experience
+    sync_transitions(data)
+src/tukuyo_v989/temporal_identity.py:161: in sync_transitions
+    if current_sha!=before: raise ValueError('TEMPORAL_IDENTITY_PRECHECK:ILLEGAL_STATE_JUMP')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: TEMPORAL_IDENTITY_PRECHECK:ILLEGAL_STATE_JUMP
+_____________________________ test_reader_fallback _____________________________
+../../../../fixr19d/control/test_fixed.py:149: in test_reader_fallback
+    assert r['name']=='valid' and api.evaluate(r['spec'],'self')['value']=='19'
+E   AssertionError: assert ('invalid' == 'valid'
+E     
+E     - valid
+E     + invalid
+E     ? ++)
+=============================== warnings summary ===============================
+../../../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../fixr19d/control/test_fixed.py::test_readonly_conflict - as...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_two_teacher_views[True]
+FAILED ../../../../fixr19d/control/test_fixed.py::test_two_teacher_views[False]
+FAILED ../../../../fixr19d/control/test_fixed.py::test_units_teachers - Asser...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_goal_history - Asserti...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_key_loss - Failed: DID...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_storage_preflight - As...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_modes - AssertionError...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_unread - assert (not T...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_feedback_and_signals
+FAILED ../../../../fixr19d/control/test_fixed.py::test_pending - assert not True
+FAILED ../../../../fixr19d/control/test_fixed.py::test_pending_mismatch - Key...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_cursors_and_cleanup - ...
+FAILED ../../../../fixr19d/control/test_fixed.py::test_parallel_experiences
+FAILED ../../../../fixr19d/control/test_fixed.py::test_reader_fallback - Asse...
+15 failed, 1 warning in 1.51s

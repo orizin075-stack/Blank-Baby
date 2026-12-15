@@ -6,19 +6,20 @@ ZERO='0'*64
 def _line(o):return json.dumps(o,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)+'\n'
 def migrate_boxed_json(old_path,journal_path,head_path,schema,sha_obj,identity_key=None):
     old_path=Path(old_path);journal_path=Path(journal_path);head_path=Path(head_path)
-    if journal_path.exists():return
+    if journal_path.is_file() and head_path.is_file():return
+    if head_path.exists() and not journal_path.exists():raise ValueError('MIGRATION_MISSING_JOURNAL')
     journal_path.parent.mkdir(parents=True,exist_ok=True);events=[];individual_id=None
     if old_path.exists():
-        try:
-            box=json.loads(old_path.read_text(encoding='utf-8'));events=list(box.get('events') or []);individual_id=box.get('individual_id')
-        except Exception:events=[]
-    tmp=journal_path.with_suffix(journal_path.suffix+'.tmp')
-    with tmp.open('w',encoding='utf-8',newline='\n') as f:
-        for e in events:f.write(_line(e))
-    os.replace(tmp,journal_path)
+        box=json.loads(old_path.read_text(encoding='utf-8'));events=box['events'];individual_id=box.get('individual_id')
+        if not isinstance(events,list) or any(not isinstance(e,dict) for e in events):raise ValueError('MIGRATION_INVALID_SOURCE')
+    from .atomic_fs import atomic_write_bytes,atomic_write_text
+    expected=''.join(_line(e) for e in events).encode()
+    if journal_path.exists():
+        if journal_path.read_bytes()!=expected:raise ValueError('MIGRATION_JOURNAL_MISMATCH')
+    else:atomic_write_bytes(journal_path,expected)
     head={'schema':schema,'count':len(events),'head_sha256':events[-1].get('event_sha256',ZERO) if events else ZERO,'journal_size':journal_path.stat().st_size}
     if identity_key and individual_id:head[identity_key]=individual_id
-    head['head_record_sha256']=sha_obj(head);head_path.write_text(_line(head),encoding='utf-8')
+    head['head_record_sha256']=sha_obj(head);atomic_write_text(head_path,_line(head))
 def load_events(path):
     p=Path(path)
     if not p.exists():return []
@@ -40,10 +41,17 @@ def append_event(journal_path,head_path,event,head_schema,sha_obj,identity=None)
     if identity is not None:head['individual_id']=identity
     head['head_record_sha256']=sha_obj(head);hp.write_text(_line(head),encoding='utf-8');return event
 def read_from_offset(path,offset):
-    p=Path(path);offset=max(0,int(offset or 0));size=p.stat().st_size if p.exists() else 0
-    if offset>size:raise ValueError('JOURNAL_OFFSET_AHEAD')
-    if not p.exists() or offset==size:return [],size
-    with p.open('rb') as f:f.seek(offset);raw=f.read()
+    p=Path(path);offset=max(0,int(offset or 0))
+    try:f=p.open('rb')
+    except FileNotFoundError:
+        if offset:raise ValueError('JOURNAL_OFFSET_AHEAD')
+        return [],0
+    with f:
+        size=os.fstat(f.fileno()).st_size
+        if offset>size:raise ValueError('JOURNAL_OFFSET_AHEAD')
+        f.seek(offset);raw=f.read(size-offset)
+        if len(raw)!=size-offset:raise ValueError('JOURNAL_CHANGED_DURING_READ')
+        if raw and not raw.endswith(b'\n'):raise ValueError('JOURNAL_INCOMPLETE_RECORD')
     return [json.loads(x.decode('utf-8')) for x in raw.splitlines() if x.strip()],size
 
 

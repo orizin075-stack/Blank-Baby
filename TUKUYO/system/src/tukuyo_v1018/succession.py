@@ -196,6 +196,12 @@ def _fresh_child(data):
     if op.is_file() and int(_read(op).get('seq',0))!=0: reasons.append('ORGANISM_HISTORY')
     hp=d/'v978/HEART_STATE.json'
     if hp.is_file() and int(_read(hp).get('seq',0))!=0: reasons.append('HEART_HISTORY')
+    from tukuyo_g4.growth import Unread
+    from tukuyo_g4.hindsight import Unresolved
+    for name,store in [('UNREAD',Unread(d)),('UNRESOLVED',Unresolved(d))]:
+        try:
+            if store.load().get('entries'):reasons.append(name+'_HISTORY')
+        except (TypeError,ValueError,OSError,KeyError):reasons.append(name+'_INVALID')
     return not reasons,reasons
 
 def effective_values(data,st=None,native=None):

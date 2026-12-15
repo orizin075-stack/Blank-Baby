@@ -150,9 +150,10 @@ def parse_unit(u):
     for i,p in enumerate(parts):
         if p=='*':sign=1;continue
         if p=='/':sign=-1;continue
-        m=re.fullmatch(r'(.+?)(?:\^(-?\d+))?',p.strip())
+        m=re.fullmatch(r'([\w%$¥€£°]+(?:[ -][\w%$¥€£°]+)*)(?:\^(-?\d{1,2}))?',p.strip())
         if not m or not m.group(1).strip():raise FPLError('BAD_UNIT:'+u)
         base=unit_base(m.group(1));exp=int(m.group(2) or 1)*sign
+        if not 1<=abs(exp)<=12:raise FPLError('BAD_UNIT_EXPONENT')
         if base in ('1','%'):continue
         out[base]=out.get(base,0)+exp
         if out[base]==0:del out[base]
@@ -176,6 +177,8 @@ UNIT_PLURALS={'people':'person','children':'child','men':'man','women':'woman','
 UNIT_SINGULARS=frozenset(UNIT_PLURALS.values())
 def unit_word(w):
     """one word of a unit in its singular: 'people' -> person, 'loaves' -> loaf, 'cookies' -> cookie, 'barbies' -> barby"""
+    if w in ('news','species','series','physics','mathematics','economics','gas','status'):return w
+    if w=='gases':return 'gas'
     if w in UNIT_PLURALS:return UNIT_PLURALS[w]
     if w in UNIT_SINGULARS or len(w)<=3:return w
     if re.search(r'(sses|xes|ches|shes|zzes)$',w):return w[:-2]

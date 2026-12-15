@@ -95,7 +95,7 @@ def recover_conversation(data):
     return {'ok':True,'recovered':True,'action':'CONVERSATION_TXN_ROLLED_BACK'}
 
 def repair_soul_materialization(data):
-    from tukuyo_v977.whole_state import _live_identity,_default_soul,_apply_experience_mutation,event_path,legacy_event_path,event_head_path,sha_obj,soul_path,canon
+    from tukuyo_v977.whole_state import _live_identity,_default_soul,_replay_experience,event_path,legacy_event_path,event_head_path,sha_obj,soul_path,canon
     from tukuyo_common.journal import migrate_boxed_json,load_events
     d=Path(data)
     if not (d/'state'/'integration_state.json').is_file():return {'ok':True,'repaired':False}
@@ -110,7 +110,7 @@ def repair_soul_materialization(data):
     if current_sha==expected:return _catch_up_derived(d,last)
     evs=load_events(ep);s=_default_soul(ident)
     for i,e in enumerate(evs,1):
-        s=_apply_experience_mutation(s,e.get('kind',''),float(e.get('valence',0)),float(e.get('importance',0)),e.get('theme',''),e.get('relation',''),e.get('law',1))
+        s=_replay_experience(s,e)
         if sha_obj(s)!=e.get('soul_sha256'):raise ValueError('SOUL_REPLAY_MISMATCH:'+str(i))
     expected=sha_obj(s)
     atomic_write_bytes(sp,canon(s)+b'\n')
@@ -149,3 +149,57 @@ def _catch_up_derived(d,last):
         return {'ok':True,'repaired':False}
     _sync_relations(d)
     return {'ok':True,'repaired':True,'action':'SOUL_DERIVED_STATE_CAUGHT_UP'}
+
+
+def recover_soul_tail(data,*,apply=False):
+    """Recover only an incomplete extra line after the last signed Soul head."""
+    from tukuyo_v977 import whole_state as w
+    from tukuyo_v989.temporal_identity import _verify_event_chain
+    from tukuyo_v1019.transaction import _writer_lock
+    from tukuyo_v1022.canon import canon_file
+    d=Path(data)
+    with _writer_lock(d):
+        if canon_file(d) is not None:raise ValueError('TAIL_CANON_UNSUPPORTED')
+        p=w.event_path(d);hp=w.event_head_path(d)
+        if p.parent.is_symlink() or any(f.is_symlink() or not f.is_file()
+                for f in (p,hp,w.soul_path(d),w.state_path(d),w._key_paths(d)[1])):
+            raise ValueError('TAIL_FILES')
+        if not w.quick_audit(d)['ok']:raise ValueError('TAIL_WHOLE')
+        env=w._read(w.state_path(d));q=env['payload']
+        if not w._verify(env,w._key_paths(d)[1].read_text().strip()):raise ValueError('TAIL_SIGNATURE')
+        head_bytes=hp.read_bytes()
+        if w.sha_bytes(head_bytes)!=q['component_hashes'].get('soul_events'):raise ValueError('TAIL_UNBOUND')
+        head=json.loads(head_bytes)
+        if (head.pop('head_record_sha256',None)!=w.sha_obj(head)
+                or head.get('schema')!='tukuyo.v1011.soul_event_head/1'):raise ValueError('TAIL_HEAD')
+        n=head['journal_size'];raw=p.read_bytes()
+        if type(n) is not int or not 0<=n<=len(raw) or (n and raw[n-1]!=10):
+            raise ValueError('TAIL_COMMITTED_BYTES_MISSING')
+        prefix,tail=raw[:n],raw[n:]
+        rows=[json.loads(line) for line in prefix.splitlines()]
+        if (len(rows)!=head['count'] or _verify_event_chain(rows,q['identity'])
+                or (rows[-1]['event_sha256'] if rows else w.ZERO)!=head['head_sha256']):
+            raise ValueError('TAIL_CHAIN')
+        soul=w._default_soul(q['identity'])
+        for e in rows:
+            soul=w._replay_experience(soul,e)
+            if w.sha_obj(soul)!=e['soul_sha256']:raise ValueError('TAIL_REPLAY')
+        if w.sha_obj(soul)!=q['soul_core_sha256']:raise ValueError('TAIL_CORE')
+        result={'ok':True,'committed':len(rows),'extra_bytes':len(tail),'applied':False}
+        if not tail:return result
+        if not tail.startswith(b'{') or b'\n' in tail or b'\r' in tail:
+            raise ValueError('TAIL_NOT_FRAGMENT')
+        try:json.loads(tail)
+        except (json.JSONDecodeError,UnicodeDecodeError):pass
+        else:raise ValueError('TAIL_COMPLETE_EVENT')
+        result['fragment_sha256']=w.sha_bytes(tail)
+        if not apply:return result
+        backup=p.with_name('SOUL_TAIL.'+result['fragment_sha256']+'.partial')
+        if backup.is_symlink() or (backup.exists() and backup.read_bytes()!=tail):
+            raise ValueError('TAIL_BACKUP_MISMATCH')
+        if not backup.exists():atomic_write_bytes(backup,tail,mode=0o600)
+        if (backup.read_bytes()!=tail or p.read_bytes()!=raw or hp.read_bytes()!=head_bytes
+                or w._read(w.state_path(d))!=env or not w.quick_audit(d)['ok']):
+            raise ValueError('TAIL_CHANGED')
+        atomic_write_bytes(p,prefix)
+        return {**result,'applied':True,'quarantine':backup.name}

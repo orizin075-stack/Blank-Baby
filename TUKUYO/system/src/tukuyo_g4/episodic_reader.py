@@ -40,7 +40,9 @@ def owner(n,known):
   if n in known.pronouns:return known.pronouns[n]
   if not known:return n
   if len(known)!=1:raise Ambiguous('AMBIGUOUS_ACTOR')
-  value=next(iter(known));known.pronouns[n]=value;return value
+  value=next(iter(known))
+  if n in ('he','she') and known.pronouns.get('she' if n=='he' else 'he')==value:raise Ambiguous('PRONOUN_CONFLICT')
+  known.pronouns[n]=value;return value
  return n
 def pieces(text):
  return [(m.group().strip(),m.start()+len(m.group())-len(m.group().lstrip())) for m in re.finditer(r'[^。.!?？！]+',text) if m.group().strip()]

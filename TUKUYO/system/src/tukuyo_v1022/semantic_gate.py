@@ -424,7 +424,7 @@ def _b_equation(s,toks):
 EN_DEC=r'(?:ate|eats|eat|gave away|gives away|give away|lost|loses|lose|used|uses|use|broke|breaks|dropped|drops|spent|spends)'
 EN_INC=r'(?:got|gets|get|found|finds|find|received|receives|bought|buys|buy|picked|picks|collected|collects|was given|is given|won|wins|made|makes|baked|bakes)'
 # an event that did not happen, or may happen later: 'did not', 'is going to lose', 'might buy', 'wanted to eat'
-EN_UNDONE=r"\b(?:not|never)\b|n't\b|\b(?:will|would|might|may|could|going to|plans? to|planned to|wants? to|wanted to|hopes? to|thinks? about|thought about)\b"
+EN_UNDONE=r"\b(?:not|never)\b|n't\b|\b(?:will|would|might|may|could|going to|(?:must|should|has to|have to|needs? to)(?=\s+(?:buy|get|give|sell|take|receive)\b)|plans? to|planned to|wants? to|wanted to|hopes? to|thinks? about|thought about)\b"
 def _b_en_change(s,toks):
     if HEDGE.search(s) or re.search(r'\beach\b|\btimes\b|\btwice\b|\bper\b|\bmore than\b|\bfewer than\b|\bless than\b|\bsold\b|\bsells\b|\blent\b|\bborrowed\b|\$|dollars?|\bcents?\b',s,re.I):return None
     # 'Max has 12 marbles. He is going to lose 5 marbles later. How many does Max have now?' was 7 (the fusion limits round)

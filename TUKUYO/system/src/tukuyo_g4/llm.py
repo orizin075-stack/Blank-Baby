@@ -152,7 +152,7 @@ EXAMPLES={
      {'eq':'big - small = gap','span':'差は14','known':''},
      {'eq':'total = 50','span':'和は50','known':''},
      {'eq':'gap = 14','span':'差は14です','known':''}],
-    'ask':'big','answer_unit':'','unused':[{'raw':'2','why':'how many numbers there are, not an amount'}]}),
+    'ask':'big','answer_unit':'','unused':[{'raw':'大小2つ','why':'number of variables'}, {'raw':'2つの数の和','why':'same two variables'}]}),
  ],
 }
 

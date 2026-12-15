@@ -1139,7 +1139,7 @@ class Plan:
         if f.m.kind=='percent' and unit not in ('percent','1'):no('PERCENT_AS_AMOUNT')    # '25% of them' is not 25 of them
         if integer is None:integer=f.m.value.denominator==1 and noun not in UNITS and noun!='dollar' and '/' not in unit
         name=s.new(base,unit,integer=integer)
-        s.facts.append({'eq':f'{name} = {lit(f.m.value)}','span':f.span});s.used.add(f.m.start);return name
+        s.facts.append({'eq':f'{name} = {lit(f.m.value)}','span':f.span,'number_start':f.m.start});s.used.add(f.m.start);return name
     def rel(s,eq,span):s.facts.append({'eq':eq,'span':span})
     def _derived(s,f,base,unit,integer):
         """an amount made of two numbers of the story (compose): a count of groups and what one group holds (3 boxes x 6
@@ -2185,6 +2185,9 @@ def schema_price(st,ask):
         qb=[x for x in ask.qframes if x.noun==money or (x.m and st.t[max(0,x.m.start-1):x.m.start]=='$')]
         if len(budget)+len(qb)!=1 or len(fr)+len(ask.qframes)!=2:return None
         bq=p.bind(budget[0] if budget else qb[0],'budget',money,integer=False)
+        if ask.of==item and noun!=item:
+            if not re.search(r'\b(?:a|one)\s+'+re.escape(noun)+r'\s+of\s+'+re.escape(item)+r'\b',pr.span,re.I):return None
+            item=noun
         pq=p.bind(pr,f'price_per_{item}',f'{money}/{item}',integer=False)
         n=p.new(f'{item}s',item);p.rel(f'{n} = floor({bq} / {pq})',ask.text);return p,n,noun
     return None
@@ -2496,6 +2499,16 @@ SCHEMAS=[schema_gcd_lcm,schema_change,schema_compare_things,schema_holding,schem
 
 # ----------------------------------------------------------------------------- read
 def read(text):
+    from .audit_semantics import SUBSET,issue
+    why=issue(text)
+    if why:return {'spec':None,'reason':'EN:'+why}
+    m=SUBSET.fullmatch(text.strip())
+    if m:
+        from .fpl import SCHEMA
+        return {'spec':{'schema':SCHEMA,'text':text,'ask':'total','answer_unit':m['item'],
+            'quantities':[{'name':'total','unit':m['item'],'integer':True}],
+            'facts':[{'eq':'total = '+m['n'],'span':m['n']+' '+m['item']}],
+            'unused':[{'raw':m['k'],'start':text.index(text.strip())+m.start('k'),'why':'already included in total'}]}}
     try:return _read_pronouns(text)
     except NoRead as e:return {'spec':None,'reason':'EN:'+str(e)}
     except (ArithmeticError,ValueError,KeyError,IndexError,TypeError,AttributeError,RecursionError) as e:
@@ -2530,6 +2543,7 @@ def _read_pronouns(text,limit=32):
     if not ambiguous:
         r=done[0][1]
         if isinstance(r,NoRead):raise r
+        if not _consistent(r['pronouns']):no('PRONOUN_CONFLICT')
         return r
     def answer(r):
         if isinstance(r,NoRead) or not _consistent(r['pronouns']):return None
@@ -2686,14 +2700,14 @@ def finish(st,p,target,noun,ask):
     linked={x for f in st.frames for x in (f.per,f.of,f.other,f.item) if x}
     for f in st.frames:
         if f.m is None or f.m.start in p.used or N.optional(f.m,st.t):continue
-        if f.m.start in p.skip:unused.append({'raw':f.m.raw,'why':p.skip[f.m.start]});continue
+        if f.m.start in p.skip:unused.append({'raw':f.m.raw,'start':f.m.start,'why':p.skip[f.m.start]});continue
         why=_irrelevant(st,f,noun,ask,linked)
         if why is None:no('UNUSED:'+f.kind+':'+f.m.raw)
-        unused.append({'raw':f.m.raw,'why':why})
+        unused.append({'raw':f.m.raw,'start':f.m.start,'why':why})
     for x in ask.qframes:
         if x.m.start not in p.used and not N.optional(x.m,st.t):no('UNUSED_QUESTION_NUMBER:'+x.m.raw)
     for x in ask.restated or ():
-        if x.m.start not in p.used:unused.append({'raw':x.m.raw,'why':f'the question points back to the {x.m.raw} {x.noun}s of the story'})
+        if x.m.start not in p.used:unused.append({'raw':x.m.raw,'start':x.m.start,'why':f'the question points back to the {x.m.raw} {x.noun}s of the story'})
     out_pos={f.m.start for f in st.frames if f.m is not None and f.m.start not in p.used and not N.optional(f.m,st.t)}|{x.m.start for x in ask.restated or ()}
     for n in st.nums:
         if n.start in p.used or N.optional(n,st.t) or n.start in out_pos:continue
@@ -2713,7 +2727,7 @@ def finish(st,p,target,noun,ask):
                     q['unknown_source']={'start':st.t.find(span),'text':span};break
             if 'unknown_source' in q:break
     spec={'schema':'tukuyo.g4.fpl/1','lang':'en','text':st.t,'quantities':list(p.qs.values()),'facts':p.facts,'ask':target,
-          'answer_unit':noun or '','unused':unused,'reader':'tukuyo.g4.reader_en/3:'+p.name+('+compose' if getattr(st,'composed',False) else '')}
+          'answer_unit':p.qs[target]['unit'],'unused':unused,'reader':'tukuyo.g4.reader_en/3:'+p.name+('+compose' if getattr(st,'composed',False) else '')}
     return {'spec':spec}
 
 def _other_persons_stock(st,f,ask):

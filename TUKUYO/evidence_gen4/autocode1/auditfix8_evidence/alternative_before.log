@@ -1,0 +1,106 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_alternative[static] ___________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc1b6f80620>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_alternative_static_0')
+stage = 'static'
+
+    @pytest.mark.parametrize('stage',['static','positive','negative'])
+    def test_alternative(monkeypatch,tmp_path,stage):
+        keep(tmp_path,EN)
+        keep(tmp_path,JA)
+        first=C.generate(C.hypothesis(EN))
+        check=S.static_check
+        run=S.run_reader
+        def precheck(src):
+            if src==first and stage=='static':return ['simulated']
+            return check(src)
+        def probe(src,ts):
+            if src==first and ((stage=='positive' and len(ts)>3) or (stage=='negative' and len(ts)==3)):return [],'simulated'
+            return run(src,ts)
+        monkeypatch.setattr(S,'static_check',precheck)
+        monkeypatch.setattr(S,'run_reader',probe)
+        monkeypatch.setattr(S,'propose',lambda *a,**kw:dict(decision='refused'))
+        r=C.grow(tmp_path)
+>       assert r['decision']=='refused' and r['hypothesis']=='first * second'
+E       AssertionError: assert ('skipped' == 'refused'
+E         
+E         - refused
+E         + skipped)
+
+../../../../fixr19h/test_r19_auditfix8.py:27: AssertionError
+__________________________ test_alternative[positive] __________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc1b6578d40>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_alternative_positive_0')
+stage = 'positive'
+
+    @pytest.mark.parametrize('stage',['static','positive','negative'])
+    def test_alternative(monkeypatch,tmp_path,stage):
+        keep(tmp_path,EN)
+        keep(tmp_path,JA)
+        first=C.generate(C.hypothesis(EN))
+        check=S.static_check
+        run=S.run_reader
+        def precheck(src):
+            if src==first and stage=='static':return ['simulated']
+            return check(src)
+        def probe(src,ts):
+            if src==first and ((stage=='positive' and len(ts)>3) or (stage=='negative' and len(ts)==3)):return [],'simulated'
+            return run(src,ts)
+        monkeypatch.setattr(S,'static_check',precheck)
+        monkeypatch.setattr(S,'run_reader',probe)
+        monkeypatch.setattr(S,'propose',lambda *a,**kw:dict(decision='refused'))
+        r=C.grow(tmp_path)
+>       assert r['decision']=='refused' and r['hypothesis']=='first * second'
+E       AssertionError: assert ('skipped' == 'refused'
+E         
+E         - refused
+E         + skipped)
+
+../../../../fixr19h/test_r19_auditfix8.py:27: AssertionError
+__________________________ test_alternative[negative] __________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc1b6596030>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_alternative_negative_0')
+stage = 'negative'
+
+    @pytest.mark.parametrize('stage',['static','positive','negative'])
+    def test_alternative(monkeypatch,tmp_path,stage):
+        keep(tmp_path,EN)
+        keep(tmp_path,JA)
+        first=C.generate(C.hypothesis(EN))
+        check=S.static_check
+        run=S.run_reader
+        def precheck(src):
+            if src==first and stage=='static':return ['simulated']
+            return check(src)
+        def probe(src,ts):
+            if src==first and ((stage=='positive' and len(ts)>3) or (stage=='negative' and len(ts)==3)):return [],'simulated'
+            return run(src,ts)
+        monkeypatch.setattr(S,'static_check',precheck)
+        monkeypatch.setattr(S,'run_reader',probe)
+        monkeypatch.setattr(S,'propose',lambda *a,**kw:dict(decision='refused'))
+        r=C.grow(tmp_path)
+>       assert r['decision']=='refused' and r['hypothesis']=='first * second'
+E       AssertionError: assert ('skipped' == 'refused'
+E         
+E         - refused
+E         + skipped)
+
+../../../../fixr19h/test_r19_auditfix8.py:27: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../fixr19h/test_r19_auditfix8.py::test_alternative[static] - ...
+FAILED ../../../../fixr19h/test_r19_auditfix8.py::test_alternative[positive]
+FAILED ../../../../fixr19h/test_r19_auditfix8.py::test_alternative[negative]
+3 failed, 3 deselected, 1 warning in 0.64s

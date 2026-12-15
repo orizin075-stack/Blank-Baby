@@ -38,7 +38,17 @@ from . import own
 
 SCHEMA='tukuyo.g4.self_code/1';TARGET='g4/self_reader';READER_PREFIX='tukuyo.g4.self_code/1:'
 MAX_SOURCE=20000;MAX_SPEC=20000;CPU_SECONDS=2;MEMORY_BYTES=512*1024*1024;WALL_SECONDS=20
-ALLOWED_IMPORTS=('re','math','fractions')
+# Expose only documented calculation/regular-expression interfaces, never module internals.
+MODULE_EXPORTS={
+    're': ('compile','search','match','fullmatch','split','findall','finditer','sub','subn','escape',
+           'A','ASCII','I','IGNORECASE','L','LOCALE','M','MULTILINE','S','DOTALL','U','UNICODE','X','VERBOSE','NOFLAG','Pattern','Match','error'),
+    'math': ('acos','acosh','asin','asinh','atan','atan2','atanh','ceil','comb','copysign','cos','cosh','degrees',
+             'dist','e','erf','erfc','exp','expm1','fabs','factorial','floor','fmod','frexp','fsum','gamma','gcd','hypot',
+             'inf','isclose','isfinite','isinf','isnan','isqrt','lcm','ldexp','lgamma','log','log10','log1p','log2',
+             'modf','nan','perm','pi','pow','prod','radians','remainder','sin','sinh','sqrt','tan','tanh','tau','trunc'),
+    'fractions': ('Fraction',),
+}
+ALLOWED_IMPORTS=tuple(MODULE_EXPORTS)
 ALLOWED_BUILTINS=('abs','all','any','bool','dict','enumerate','filter','float','frozenset','int','isinstance','len','list','map','max',
                   'min','range','reversed','round','set','sorted','str','sum','tuple','zip','ValueError','KeyError','IndexError',
                   'TypeError','ZeroDivisionError','Exception')
@@ -64,15 +74,16 @@ class Store:
         o['seal']=_seal(o['entries']);s.p.parent.mkdir(parents=True,exist_ok=True)
         o.pop('signed',None);sg=own.sign(s.data,'self_code',o['seal'])
         if sg:o['signed']=sg
-        tmp=s.p.with_suffix('.tmp');tmp.write_text(json.dumps(o,ensure_ascii=False,sort_keys=True),encoding='utf-8')
-        with tmp.open('rb') as f:os.fsync(f.fileno())
-        tmp.replace(s.p);own.written(s.data,'self_code')
+        from tukuyo_common.atomic_fs import atomic_write_text
+        atomic_write_text(s.p,json.dumps(o,ensure_ascii=False,sort_keys=True));own.written(s.data,'self_code')
 
 def static_check(source):
     """the reasons a source is refused without running it ([] when none)"""
     if not isinstance(source,str) or len(source.encode())>MAX_SOURCE:return ['SOURCE_SIZE']
-    try:tree=ast.parse(source)
-    except SyntaxError:return ['SOURCE_SYNTAX']
+    try:
+        tree=ast.parse(source)
+        compile(tree,'<reader>','exec')  # compiler validates context; no execution here
+    except (SyntaxError,ValueError,RecursionError):return ['SOURCE_SYNTAX']
     errs=[]
     for n in tree.body:
         if isinstance(n,(ast.Import,ast.ImportFrom,ast.FunctionDef,ast.Assign)):continue
@@ -83,6 +94,7 @@ def static_check(source):
         if isinstance(n,ast.Import):errs+=['IMPORT:'+a.name for a in n.names if a.name not in ALLOWED_IMPORTS]
         elif isinstance(n,ast.ImportFrom):
             if n.level or n.module not in ALLOWED_IMPORTS:errs.append('IMPORT:'+str(n.module))
+            else:errs+=['IMPORT_MEMBER:'+str(n.module)+'.'+a.name for a in n.names if a.name not in MODULE_EXPORTS[n.module]]
         elif isinstance(n,ast.Name) and (n.id in DENIED_NAMES or n.id.startswith('_')):errs.append('NAME:'+n.id)
         elif isinstance(n,ast.Attribute) and n.attr.startswith('_'):errs.append('ATTRIBUTE:'+n.attr)
         elif isinstance(n,(ast.Global,ast.Nonlocal)):errs.append('GLOBAL')
@@ -94,8 +106,9 @@ def static_check(source):
 RUNNER=r'''
 import json,sys,resource
 cfg=json.loads(sys.stdin.read())
-import re,math,fractions,builtins
-mods={'re':re,'math':math,'fractions':fractions}
+import re,math,fractions,builtins,types
+raw={'re':re,'math':math,'fractions':fractions}
+mods={name:types.SimpleNamespace(**{k:getattr(raw[name],k) for k in keys if hasattr(raw[name],k)}) for name,keys in cfg['exports'].items()}
 resource.setrlimit(resource.RLIMIT_CPU,(cfg['cpu'],cfg['cpu']+1))
 resource.setrlimit(resource.RLIMIT_AS,(cfg['mem'],cfg['mem']))
 resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
@@ -110,18 +123,22 @@ for t in cfg['texts']:
     try:s=g['read'](t)
     except MemoryError:raise
     except Exception as e:out.append({'error':'EXCEPTION:'+type(e).__name__});continue
-    try:json.dumps(s);out.append({'spec':s if isinstance(s,dict) else None})
+    try:json.dumps(s,allow_nan=False);out.append({'spec':s if isinstance(s,dict) else None})
     except (TypeError,ValueError):out.append({'error':'NOT_JSON'})
 sys.stdout.write(json.dumps(out))
 '''
 
 def run_reader(source,texts,wall=WALL_SECONDS):
     """the readings of source for texts, in a process of its own with limits: ([{'spec'|'error'}], fault or None)"""
-    cfg={'source':source,'texts':list(texts),'cpu':CPU_SECONDS,'mem':MEMORY_BYTES,'builtins':list(ALLOWED_BUILTINS)}
+    if static_check(source):return [],'STATIC_REFUSED'
+    texts=list(texts)
+    if os.name!='posix':return [],'RESOURCE_LIMITS_UNAVAILABLE'
+    cfg={'source':source,'texts':texts,'cpu':CPU_SECONDS,'mem':MEMORY_BYTES,'builtins':list(ALLOWED_BUILTINS),'exports':MODULE_EXPORTS}
     try:
         p=subprocess.run([sys.executable,'-I','-S','-B','-c',RUNNER],input=json.dumps(cfg),capture_output=True,text=True,
                          timeout=wall,env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'},cwd=tempfile.gettempdir())
     except subprocess.TimeoutExpired:return [],'TIMEOUT'
+    except OSError:return [],'PROCESS_START_FAILED'
     if p.returncode!=0:
         err=p.stderr[-400:]
         if p.returncode in (-9,-24,137,152) or 'CPU' in err:return [],'CPU_LIMIT' if p.returncode in (-24,152) else 'KILLED'
@@ -140,22 +157,42 @@ def _clean(spec,text,name):
 
 # the trial puts a candidate in place of the store (in its own process, on a sandbox)
 _TRIAL=None
+_TRIAL_ACTIVE=None
+
+def _outside_generated_form(entry,text):
+    # Only our exact compiler output has a proven early return on non-match.
+    # Never run a stored expression or trust a name/metadata flag in this process.
+    example=entry.get('example')
+    if not example:return False
+    from .codegen import hypothesis,generate
+    import re
+    h=hypothesis(example)
+    if not h:return False
+    for pattern in dict.fromkeys((h['pattern'],h['literal'])):
+        if generate({**h,'pattern':pattern})==entry['source']:
+            return not re.fullmatch(pattern,text.strip())
+    return False
+
 
 def read(data,text):
     """the reading of its adopted readers for text ({'spec','name'}), or None. Only for a live individual's data. In a
     trial (its own process, on a sandbox) the candidate comes after the readers it has already adopted"""
     active=[]
-    if data is not None and (Path(data)/own.KINDS['self_code']).is_file():
+    if _TRIAL_ACTIVE is not None:active=_TRIAL_ACTIVE
+    elif data is not None and (Path(data)/own.KINDS['self_code']).is_file():
         try:active=Store(data).load()['entries'].get('active',[])
         except (OSError,ValueError,KeyError,TypeError):
             if _TRIAL is None:return None
     if _TRIAL is not None:active=[*active,_TRIAL]
     if not active:return None
     for e in active:
+        if _outside_generated_form(e,text):continue
         out,fault=run_reader(e['source'],[text])
         if fault or not out:continue
         q=_clean(out[0].get('spec'),text,e['name'])
-        if q:return {'spec':q,'name':e['name']}
+        if q:
+            from .api import evaluate
+            if evaluate(q,'self')['ok']:return {'spec':q,'name':e['name']}
     return None
 
 TRIAL_SCRIPT=r'''
@@ -171,22 +208,35 @@ def answers(texts):
         out.append({'answer':r.get('answer'),'route':r.get('route'),'reason':r.get('reason')})
     return out
 texts=cfg['texts']
+# Read once per isolated pass; probation runs in a new process on a fresh copy.
+self_code._TRIAL_ACTIVE=self_code.Store(cfg['data']).load()['entries']['active']
 if cfg.get('candidate'):
-    probe,fault=self_code.run_reader(cfg['candidate']['source'],texts,wall=cfg['wall'])
+    probe=[]
+    for start in range(0,len(texts),24):
+        rows,fault=self_code.run_reader(cfg['candidate']['source'],texts[start:start+24],wall=cfg['wall'])
+        if fault:break
+        probe.extend(rows)
     if fault:print(json.dumps({'fault':fault}));sys.exit(0)
+    if any(x.get('error') for x in probe):
+        print(json.dumps({'fault':'CANDIDATE:'+next(x['error'] for x in probe if x.get('error'))}));sys.exit(0)
     self_code._TRIAL=cfg['candidate']
 print(json.dumps({'fault':None,'answers':answers(texts)}))
 '''
 
 def _sandbox(data):
     td=Path(tempfile.mkdtemp(prefix='tukuyo-self-code-'));box=td/'data'
-    shutil.copytree(data,box,symlinks=True,ignore=shutil.ignore_patterns('recovery_blobs','recovery_checkpoints'))
-    return td,box
+    try:
+        if any(p.is_symlink() for p in Path(data).rglob('*')):raise ValueError('TRIAL_DATA_SYMLINK')
+        shutil.copytree(data,box,symlinks=False,ignore=shutil.ignore_patterns('recovery_blobs','recovery_checkpoints'))
+        return td,box
+    except BaseException:
+        shutil.rmtree(td,ignore_errors=True);raise
 
 def _solve_in_sandbox(data,texts,candidate):
     """texts solved on a fresh copy of data, in a process of its own: with candidate in place of the store, or (None) with
     the store as it is. Solving writes to the copy (what it could not read, ...), so each pass has a copy of its own"""
-    td,box=_sandbox(data)
+    try:td,box=_sandbox(data)
+    except (OSError,ValueError) as e:return {'fault':'TRIAL_COPY:'+type(e).__name__}
     try:
         cfgp=td/'trial.json';cfgp.write_text(json.dumps({'src':str(Path(__file__).resolve().parents[1]),'data':str(box),'texts':texts,
                                                           'candidate':candidate,'wall':WALL_SECONDS+len(texts)}),encoding='utf-8')
@@ -194,11 +244,17 @@ def _solve_in_sandbox(data,texts,candidate):
         env['PYTHONDONTWRITEBYTECODE']='1'
         p=subprocess.run([sys.executable,'-B','-c',TRIAL_SCRIPT,str(cfgp)],capture_output=True,text=True,env=env,timeout=3600)
         if p.returncode!=0:return {'fault':'TRIAL_PROCESS:'+(p.stderr.strip().splitlines() or ['?'])[-1][:160]}
-        return json.loads(p.stdout.splitlines()[-1])
+        out=json.loads(p.stdout.splitlines()[-1])
+        if not isinstance(out,dict):return {'fault':'TRIAL_BAD_OUTPUT'}
+        if not out.get('fault') and (not isinstance(out.get('answers'),list) or len(out['answers'])!=len(texts) or any(not isinstance(x,dict) or 'error' in x or 'answer' not in x for x in out['answers'])):return {'fault':'TRIAL_BAD_ANSWERS'}
+        return out
+    except subprocess.TimeoutExpired:return {'fault':'TRIAL_TIMEOUT'}
+    except (OSError,ValueError,IndexError):return {'fault':'TRIAL_BAD_OUTPUT'}
     finally:shutil.rmtree(td,ignore_errors=True)
 
 def _measure(trial,own_texts,tests):
     n=len(own_texts);base,with_it=trial['base'],trial['with']
+    changed_own=sum(base[i]['answer'] is not None and base[i]['answer']!=with_it[i]['answer'] for i in range(n))
     gained_own=[own_texts[i] for i in range(n) if base[i]['answer'] is None and with_it[i]['answer'] is not None]
     changed=[];new_wrong=[];gained_right=0;wrong_before=0
     for j,t in enumerate(tests):
@@ -208,7 +264,7 @@ def _measure(trial,own_texts,tests):
         if w is not None and not right(w) and not (b is not None and not right(b)):new_wrong.append(j)
         if b is None and right(w):gained_right+=1
         if b is not None and not right(b):wrong_before+=1
-    return {'own_unread':n,'own_read_now':len(gained_own),'tests':len(tests),'tests_changed':len(changed),'tests_new_wrong':len(new_wrong),
+    return {'own_unread':n,'own_changed':changed_own,'own_read_now':len(gained_own),'tests':len(tests),'tests_changed':len(changed),'tests_new_wrong':len(new_wrong),
             'tests_gained_right':gained_right,'tests_wrong_before':wrong_before,'changed_index':changed[:20],'new_wrong_index':new_wrong[:20]}
 
 def _same(a,gold):
@@ -223,11 +279,23 @@ def _own_unread(data):
     except (OSError,ValueError,KeyError,TypeError,ImportError):return []
     return sorted({e['text'] for e in es.values() if e.get('text') and not e.get('grown')})
 
-def propose(data,source,name,target=TARGET,tests=(),note=''):
+def _commit_live(fn,data,*args):
+    # Real individuals publish code and growth records together, after probation.
+    # Unit fixtures without an integration state do not have Whole keys.
+    if (Path(data)/'state'/'integration_state.json').exists():
+        from tukuyo_v1019.transaction import transactional
+        return transactional()(fn)(data,*args)
+    return fn(data,*args)
+
+def propose(data,source,name,target=TARGET,tests=(),note='',*,example=None,synthesis=None):
+    return _commit_live(_propose,data,source,name,target,tests,note,example,synthesis)
+
+def _propose(data,source,name,target,tests,note,example,synthesis=None):
     """try one change of its own code (see the module); returns the decision and its measures. tests: [{'text','gold'}]"""
     data=Path(data);st=Store(data);o=st.load();name=str(name)[:60]
     rec={'seq':len(o['entries']['history'])+1,'utc':_now(),'name':name,'target':str(target)[:120],'sha256':source_sha(source) if isinstance(source,str) else None,
          'note':str(note)[:200]}
+    if synthesis is not None:rec['synthesis']=synthesis
     def finish(decision,step,reasons=(),measure=None):
         rec.update({'decision':decision,'step':step,'reasons':list(reasons)[:20]});
         if measure is not None:rec['measure']={k:v for k,v in measure.items() if not k.endswith('_index')}
@@ -238,8 +306,12 @@ def propose(data,source,name,target=TARGET,tests=(),note=''):
     errs=static_check(source)
     if errs:return finish('refused','static',errs)
     if any(e['sha256']==rec['sha256'] for e in o['entries']['active']):return finish('refused','region',['ALREADY_ADOPTED'])
+    if any(e['name']==name for e in o['entries']['active']):return finish('refused','region',['NAME_ALREADY_ADOPTED'])
+    if not isinstance(tests,(list,tuple)) or not tests or any(not isinstance(t,dict) or not isinstance(t.get('text'),str) or not t['text'].strip() or t.get('gold') is None for t in tests):
+        return finish('refused','trial',['INDEPENDENT_TESTS_REQUIRED'])
     own_texts=_own_unread(data);texts=own_texts+[t['text'] for t in tests]
     cand={'name':name,'source':source,'sha256':rec['sha256']}
+    if example is not None:cand['example']=example
     base=_solve_in_sandbox(data,texts,None)
     if base.get('fault'):return finish('refused','trial',['TRIAL:BASE:'+base['fault']])
     with_it=_solve_in_sandbox(data,texts,cand)
@@ -247,6 +319,7 @@ def propose(data,source,name,target=TARGET,tests=(),note=''):
     trial={'base':base['answers'],'with':with_it['answers']}
     m=_measure(trial,own_texts,list(tests))
     reasons=[]
+    if m['own_changed']:reasons.append('CHANGES_OWN_ANSWERS:%d'%m['own_changed'])
     if m['own_read_now']<1:reasons.append('NO_GAIN_ON_ITS_OWN_RECORD')
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
@@ -254,14 +327,19 @@ def propose(data,source,name,target=TARGET,tests=(),note=''):
     o['entries']['active'].append({**cand,'adopted_seq':rec['seq'],'adopted_utc':rec['utc']})
     res=finish('adopted','adopt',[],m)
     # probation: the store as written, read back through the real path on a fresh copy, gives what the trial gave
+    from tukuyo_common.atomic_fs import maybe_crash
+    maybe_crash('self_code:before_probation')
     back=_solve_in_sandbox(data,texts,None)
     if back.get('fault') or [x['answer'] for x in back['answers']]!=[x['answer'] for x in trial['with']]:
         why='PROBATION:'+(back.get('fault') or 'ANSWERS_DIFFER')
-        tb=take_back(data,name,why)
+        tb=_take_back(data,name,why,False)
         return {**res,'decision':'rolled_back','step':'probation','reasons':[why],'rolled_back':tb}
     return res
 
 def take_back(data,name=None,why='TAKEN_BACK'):
+    return _commit_live(_take_back,data,name,why,True)
+
+def _take_back(data,name,why,refresh):
     """undo the last adopted reader (or the one named); the record keeps both the adoption and this"""
     st=Store(data);o=st.load();act=o['entries']['active']
     i=next((k for k in range(len(act)-1,-1,-1) if name is None or act[k]['name']==name),None)
@@ -269,7 +347,10 @@ def take_back(data,name=None,why='TAKEN_BACK'):
     e=act.pop(i)
     o['entries']['history'].append({'seq':len(o['entries']['history'])+1,'utc':_now(),'name':e['name'],'target':TARGET,'sha256':e['sha256'],
                                     'decision':'rolled_back','step':'take_back','reasons':[str(why)[:200]]})
-    st.save(o);return {'ok':True,'taken_back':e['name'],'active':[x['name'] for x in act]}
+    st.save(o)
+    from .growth import recheck_after_removal
+    changed=recheck_after_removal(data) if refresh else 0
+    return {'ok':True,'taken_back':e['name'],'active':[x['name'] for x in act],'growth_updated':changed}
 
 def status(data):
     o=Store(data).load()

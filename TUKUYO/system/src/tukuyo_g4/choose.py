@@ -24,10 +24,12 @@ def _r(x):return round(float(x),9)
 
 def choose(soul,domains,parents,practised=None,asked=None,open_=None,own=None,temper_fixed=False,domain_trust=True):
     from tukuyo_v977.whole_state import temper,trust_record,domain_trust_record,self_trust_record
-    domains=list(domains);parents=list(parents);practised=practised or {};asked=asked or {};open_=open_ or {};own=own or {}
+    from .memory import parent_id
+    domains=list(domains);parents=list(dict.fromkeys(parent_id(p) for p in parents if parent_id(p)));practised=practised or {};asked=asked or {};open_=open_ or {};own=own or {}
     tp={'wariness':0.5,'novelty':0.5,'autonomy':0.5} if temper_fixed else temper(soul)
     nov,aut,war=tp['novelty'],tp['autonomy'],tp['wariness'];cur=float((soul.get('core_values') or {}).get('curiosity',0.5))
     def trust(p,d):return domain_trust_record(soul,'parent:'+p,d) if domain_trust else trust_record(soul,'parent:'+p)
+    if not domains:return {'schema':SCHEMA,'domain':None,'ask':[],'scores':{},'parent_scores':{},'reason':'NO_DOMAINS','temper':tp,'curiosity':cur}
     rows={}
     for d in domains:
         o=float(own[d]) if d in own else self_trust_record(soul,d)
@@ -42,7 +44,7 @@ def choose(soul,domains,parents,practised=None,asked=None,open_=None,own=None,te
     return {'schema':SCHEMA,'domain':pick,'ask':ask,'scores':rows,'parent_scores':ps,
             'temper':{k:_r(v) for k,v in tp.items()},'curiosity':_r(cur)}
 
-def for_individual(data,parents=('claude','chatgpt','gemini')):
+def for_individual(data,parents=('claude','chatgpt','gemini'),*,unread_entries=None):
     """what this individual would practise next and whom it would ask, from its soul and its own records (looks only):
     the domains are the ways of reading its parents have checked and the kinds of problem its parents read for it; how
     often it practised and asked each comes from its soul journal; open questions are its parents' disagreements it
@@ -66,7 +68,8 @@ def for_individual(data,parents=('claude','chatgpt','gemini')):
         pass
     try:
         from .growth import Unread
-        for x in (Unread(data).load().get('entries') or {}).values():
+        if unread_entries is None:unread_entries=Unread(data).load()['entries']
+        for x in unread_entries.values():
             if x.get('grown'):continue                                   # it can read that one now
             k=str(x.get('why') or 'story');open_[k]=open_.get(k,0)+1
             if k not in domains:domains.append(k)

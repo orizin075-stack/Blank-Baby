@@ -1,0 +1,64 @@
+{
+  "steps": {
+    "1": {
+      "weight": 0.2495,
+      "expected_weight": 0.2495,
+      "expected_temper": 0.5000002,
+      "wariness": 0.5,
+      "novelty": 0.5000002,
+      "autonomy": 0.5000002
+    },
+    "100": {
+      "weight": 0.204641701172107,
+      "expected_weight": 0.20464170117210692,
+      "expected_temper": 0.50002,
+      "wariness": 0.5,
+      "novelty": 0.5000200000000006,
+      "autonomy": 0.5000200000000006
+    },
+    "1000": {
+      "weight": 0.03376613061167084,
+      "expected_weight": 0.033766130611670844,
+      "expected_temper": 0.5002,
+      "wariness": 0.5,
+      "novelty": 0.5002000000000058,
+      "autonomy": 0.5002000000000058
+    },
+    "10000": {
+      "weight": 5.050715225596147e-10,
+      "expected_weight": 5.050715225596158e-10,
+      "expected_temper": 0.502,
+      "wariness": 0.5,
+      "novelty": 0.5020000000000575,
+      "autonomy": 0.5020000000000575
+    },
+    "100000": {
+      "weight": 2.8318402208492385e-88,
+      "expected_weight": 2.8318402208492915e-88,
+      "expected_temper": 0.52,
+      "wariness": 0.5,
+      "novelty": 0.5200000000005751,
+      "autonomy": 0.5200000000005751
+    }
+  },
+  "checks": {
+    "parent_help_zero_unchanged": true,
+    "neutral_zero_unchanged": true,
+    "-1": {
+      "wariness": 0.5,
+      "novelty": 0.5,
+      "autonomy": 0.5
+    },
+    "0": {
+      "wariness": 0.5,
+      "novelty": 0.5,
+      "autonomy": 0.5
+    },
+    "1": {
+      "wariness": 0.5,
+      "novelty": 0.51,
+      "autonomy": 0.51
+    }
+  },
+  "elapsed_seconds": 8.819919396999921
+}

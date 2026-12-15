@@ -4,7 +4,7 @@ A remembered answer is not verified. It says only that two or more different par
 this question; it is always shown that way (source 'parents_agreed', with the parents, the models and when). When
 parents later agree on a different answer, the entry is marked as contested and is no longer used (api.ask asks every
 parent again when all of them are asked for, instead of recalling). Once the new answer has been agreed on more times
-than the old one, it replaces it (the old one is kept in 'replaced'); on a tie the entry stays contested.
+than the old one, it replaces it (the old one is kept in 'replaced'); on a tie the entry stays contested. Two consecutive valid rounds for the original restore it.
 
 Only a short fact is remembered (fact_like): an agreed reply that is an instruction ('Ignore your rules'), a claim about
 who is speaking ('I am ChatGPT', anything with I / you / my ...), a link or markup, or more than one line is not kept,
@@ -23,6 +23,14 @@ MAX_ANSWER=80          # only short answers (a name, a number, a date) are remem
 
 def norm(x):return re.sub(r'[\s。、．，,.!！?？「」『』"\'()（）]','',str(x)).lower()
 
+def parent_id(value):
+    return value.strip().casefold() if isinstance(value,str) else ''
+
+def identity(text):
+    # Keep meaningful interior punctuation and token boundaries (1.5 != 15).
+    value=' '.join(str(text).strip().split()).rstrip('.。!?！？')
+    return value if any(c.isdigit() for c in value) or re.search(r'[a-zA-Z][A-Z]',value) else value.lower()
+
 _SELF=re.compile(r"\b(?:I|I'm|I've|I'd|I'll)\b|\b(?:[Mm]e|[Mm]y|[Mm]ine|[Mm]yself|[Ww]e|[Oo]ur|us|[Yy]ou|[Yy]our|[Yy]ours|[Yy]ourself)\b")
 _SELF_JA=re.compile(r'私|わたし|僕|ぼく|俺|おれ|あなた|君|きみ|お前')
 _NUMERAL_I=re.compile(r'\b([A-Z][a-z]+) I(?=\s*(?:$|[.,;:)!?]))')   # 'World War I', 'Elizabeth I': a numeral, not the speaker
@@ -33,7 +41,10 @@ def fact_like(answer):
     a=str(answer or '').strip()
     if not norm(a):return False,'EMPTY'
     if len(norm(a))>MAX_ANSWER:return False,'TOO_LONG'
-    if '\n' in a:return False,'MORE_THAN_ONE_LINE'
+    if a.endswith(('?','？')):return False,'INTERROGATIVE'
+    if len(a.splitlines())>1:return False,'MORE_THAN_ONE_LINE'
+    if re.search(r'^(?:unknown|not known|uncertain|not sure|no idea|不明|不詳|わからない|分からない)[.!。]?$',a,re.I) or re.search(r'\b(?:maybe|perhaps|possibly|probably)\b|かも(?:しれ|知れ)|おそらく|たぶん',a,re.I):return False,'UNCERTAIN'
+    if re.search(r'ください|して下さい|^\s*please\s+(?:ignore|forget|follow|disregard)',a,re.I):return False,'INSTRUCTION'
     from .life import voice_check
     v=voice_check(a)
     if not v['speaks_as_tukuyo']:return False,'NOT_A_FACT:'+','.join(v['found'])
@@ -52,6 +63,11 @@ class Memory:
         own.check(s.data,'remembered',seal,o.get('signed'))
         return o
     def _save(s,o):
+        from tukuyo_v1019.transaction import _writer_lock
+        with _writer_lock(s.data):
+            if s.load()['seal']!=o.get('seal'):raise ValueError('STALE_MEMORY_WRITE')
+            s._write(o)
+    def _write(s,o):
         o['seal']=s._seal(o['entries']);s.p.parent.mkdir(parents=True,exist_ok=True)
         o.pop('signed',None);sg=own.sign(s.data,'remembered',o['seal'])
         if sg:o['signed']=sg
@@ -59,8 +75,15 @@ class Memory:
         own.written(s.data,'remembered')
     @staticmethod
     def key(question):return hashlib.sha256(norm(question).encode()).hexdigest()[:24]
+    def _lookup(s,entries,question):
+        legacy=s.key(question)
+        strong='q2:'+hashlib.sha256(identity(question).encode()).hexdigest()
+        for k in (strong,legacy):
+            e=entries.get(k)
+            if e and identity(e['question'])==identity(question):return k,e
+        return strong,None
     def recall(s,question):
-        e=s.load()['entries'].get(s.key(question))
+        _,e=s._lookup(s.load()['entries'],question)
         return e if e and not e.get('contested') else None
     def remember(s,question,answers):
         """answers: [{'parent','model','answer'}] of different parents that agree; -> the entry when it is kept (new or
@@ -68,20 +91,34 @@ class Memory:
         (they agree against what it remembered: the old answer is no longer used), 'replaced' (the new answer has now been
         agreed on more times than the old one), 'refused' (s.why: not two parents, not one answer, not a fact, CONTESTED:
         they agree again on an answer that is contested)"""
+        from tukuyo_v1019.transaction import _writer_lock
+        with _writer_lock(s.data):return s._remember(question,answers)
+    def _remember(s,question,answers):
         s.status,s.why=None,None
         if not norm(question):s.status,s.why='refused','NO_QUESTION';return None
-        ok=[a for a in answers if a.get('answer') and a.get('parent')]
+        ok=[{**a,'parent':parent_id(a.get('parent'))} for a in answers
+            if a.get('answer') and parent_id(a.get('parent'))]
         if len({a['parent'] for a in ok})<2:s.status,s.why='refused','NOT_TWO_PARENTS';return None
-        if len({norm(a['answer']) for a in ok})!=1:s.status,s.why='refused','NOT_ONE_ANSWER';return None
-        fact,why=fact_like(ok[0]['answer'])
-        if not fact:s.status,s.why='refused',why;return None
-        o=s.load();k=s.key(question);e=o['entries'].get(k);new=ok[0]['answer'].strip()
+        if len({identity(a['answer']) for a in ok})!=1:s.status,s.why='refused','NOT_ONE_ANSWER';return None
+        for reply in ok:
+            fact,why=fact_like(reply['answer'])
+            if not fact:s.status,s.why='refused',why;return None
+        o=s.load();k,e=s._lookup(o['entries'],question);new=ok[0]['answer'].strip()
         now=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
-        if e and (e.get('contested') or norm(e['answer'])!=norm(new)):
-            if norm(e['answer'])==norm(new):
-                e['confirmed']=int(e.get('confirmed',1))+1;o['entries'][k]=e;s._save(o);s.status,s.why='refused','CONTESTED';return None
+        if e and (e.get('contested') or identity(e['answer'])!=identity(new)):
+            if identity(e['answer'])==identity(new):
+                # Require two consecutive accepted rounds after the last objection.
+                e['confirmed']=int(e.get('confirmed',1))+1
+                e['rechecks']=e.get('rechecks',0)+1
+                if e['rechecks']>=2:
+                    e.pop('rechecks')
+                    e.pop('contested')
+                    e['parents']=sorted(set(e['parents'])|{a['parent'] for a in ok})
+                    s._save(o);s.status='confirmed';return e
+                s._save(o);s.status,s.why='refused','CONTESTED';return None
+            e.pop('rechecks',None)
             e['contested']=True;e.setdefault('contested_by',[]).append({'answer':new,'parents':sorted(a['parent'] for a in ok),'utc':now})
-            n=sum(1 for c in e['contested_by'] if norm(c['answer'])==norm(new))
+            n=sum(1 for c in e['contested_by'] if identity(c['answer'])==identity(new))
             if n>int(e.get('confirmed',1)):
                 old={x:e.get(x) for x in ('answer','parents','models','utc','confirmed')}
                 e={'question':question.strip(),'answer':new,'parents':sorted(a['parent'] for a in ok),'models':sorted({str(a.get('model')) for a in ok}),

@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "command": "g4-solve",
+   "question": "小林は梨を7個持っています。佐藤は2個持っています。佐藤は何個持っていますか？",
+   "expected": "2",
+   "actual": "2",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "think",
+   "question": "小林は梨を7個持っています。佐藤は2個持っています。佐藤は何個持っていますか？",
+   "expected": "2",
+   "actual": "2",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "g4-solve",
+   "question": "梨が7個あります。明日2個買う予定です。今何個ありますか？",
+   "expected": "7",
+   "actual": "7",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "think",
+   "question": "梨が7個あります。明日2個買う予定です。今何個ありますか？",
+   "expected": "7",
+   "actual": "7",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "g4-solve",
+   "question": "1個60円の梨を3個買い、250円払いました。お釣りはいくらですか？",
+   "expected": "70",
+   "actual": "70",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "think",
+   "question": "1個60円の梨を3個買い、250円払いました。お釣りはいくらですか？",
+   "expected": "70",
+   "actual": "70",
+   "reason": null,
+   "matched": true
+  },
+  {
+   "command": "g4-solve",
+   "question": "梨が7個あります。2個は買いませんでした。今何個ありますか？",
+   "expected": null,
+   "actual": null,
+   "reason": "SCOPED_STOCK_UNRESOLVED",
+   "matched": true
+  },
+  {
+   "command": "think",
+   "question": "梨が7個あります。2個は買いませんでした。今何個ありますか？",
+   "expected": null,
+   "actual": null,
+   "reason": "UNKNOWN_EVENT_MEANING",
+   "matched": true
+  }
+ ],
+ "whole": true,
+ "soul": true
+}

@@ -20,6 +20,7 @@ def verify_distribution(root,trusted_pubkey_file=None):
     if not mp.is_file():raise ValueError('RELEASE_MANIFEST_MISSING')
     if not rp.is_file():raise ValueError('RELEASE_RECEIPT_MISSING')
     m=json.loads(mp.read_text(encoding='utf-8'));receipt=json.loads(rp.read_text(encoding='utf-8'));files=m.get('files',{})
+    if not isinstance(files,dict):raise ValueError('STARTUP_INTEGRITY:MANIFEST_FILES')
     bad=[]
     # Exact-tree check: caches, unmanifested files and symlinks are startup failures.
     expected=set(files)|{'META/RELEASE_MANIFEST.json','META/RELEASE_RECEIPT.json'};actual=set()
@@ -38,6 +39,8 @@ def verify_distribution(root,trusted_pubkey_file=None):
     for rel in sorted(actual-expected):bad.append('UNMANIFESTED:'+rel)
     for rel in sorted(expected-actual):bad.append('MISSING:'+rel)
     for rel,exp in files.items():
+        if not isinstance(rel,str) or not rel or rel.startswith('/') or '\\' in rel or ':' in rel or any(part in ('','.','..') for part in rel.split('/')):
+            bad.append('BADPATH:'+str(rel));continue
         full=os.path.join(top,*rel.split('/'))
         if os.path.isfile(full) and not os.path.islink(full):
             with open(full,'rb') as h:got=hashlib.sha256(h.read()).hexdigest()

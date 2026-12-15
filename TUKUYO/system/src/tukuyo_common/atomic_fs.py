@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, os, signal, tempfile, uuid
+import json, os, re, signal, stat, tempfile, uuid
 from pathlib import Path
 
 TMP_TAG='.tukuyo-atomic-'
@@ -20,9 +20,10 @@ def maybe_crash(point):
 
 def atomic_write_bytes(path, data, mode=None, crashpoint=None):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True);b=bytes(data)
+    if mode is None and p.is_file() and not p.is_symlink():mode=stat.S_IMODE(p.stat().st_mode)&0o777
     tmp=p.parent/(f'.{p.name}{TMP_TAG}{os.getpid()}-{uuid.uuid4().hex}')
     try:
-        with tmp.open('wb') as f:
+        with os.fdopen(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o666 if mode is None else mode),'wb') as f:
             if crashpoint and os.environ.get('TUKUYO_CRASH_POINT')==f'{crashpoint}:mid_tmp':
                 cut=max(1,len(b)//2) if b else 0
                 f.write(b[:cut]);f.flush();os.fsync(f.fileno());maybe_crash(f'{crashpoint}:mid_tmp')
@@ -55,11 +56,14 @@ def durable_unlink(path):
     except FileNotFoundError:return False
     _fsync_dir(p.parent);return True
 
+def is_atomic_temp(name):
+    return bool(re.fullmatch(r'\..+\.tukuyo-atomic-[0-9]+-[0-9a-f]{32}',name))
+
 def cleanup_orphan_temps(root):
     root=Path(root);removed=[]
     if not root.exists():return removed
     for p in root.rglob('*'):
-        if p.is_file() and TMP_TAG in p.name:
+        if p.is_file() and is_atomic_temp(p.name):
             try:p.unlink();removed.append(str(p.relative_to(root)))
             except OSError:pass
     return removed

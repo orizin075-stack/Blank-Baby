@@ -40,6 +40,7 @@ def stream_result(events):
     for count,event in enumerate(events,1):
         if count>4096:return None,failure('STREAM_EVENT_BOUND')
         kind=getattr(event,'type',None)
+        if completed is not None and kind!='response.completed':return None,failure('STREAM_PROTOCOL_AFTER_COMPLETION')
         if kind in ('response.failed','response.incomplete','error'):
             err=getattr(getattr(event,'response',None),'error',None)
             code=getattr(err,'code',None) or getattr(event,'code',None)

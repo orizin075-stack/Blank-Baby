@@ -82,7 +82,7 @@ def _asks_the_groups(text,spec):
     if qn==au or qn==au.split('/')[0]:return False
     return any(u==qn or (len(u.split('/'))==2 and u.split('/')[1]==qn) for n,u in units.items() if n!=spec.get('ask'))
 
-def _refused(text,spec):
+def _refused(text,spec,checked):
     if _asks_what_is_not(text,spec):return 'EN:ASKS_WHAT_IS_NOT'
     if _asks_the_groups(text,spec):return 'EN:ASKS_THE_GROUPS'
     # a rate of a thing per the same thing ('bookshelf/bookshelf'): the reader took the groups for the content
@@ -95,6 +95,7 @@ def _refused(text,spec):
     from .api import evaluate
     ev=evaluate(spec,'own')
     if not ev['ok']:return ev.get('reason') or 'EN:READING_DID_NOT_CHECK'
+    if checked is not None:checked.append(ev)
     return None
 
 # a statement of what did not happen: what could or should have been ('Maya could have had 14 stickers'), what almost
@@ -111,7 +112,10 @@ def _not_done_en(text):
     s=sentences(text)
     return any(NOT_DONE_EN.search(text[a:b]) for a,b in s[:-1])
 
-def read(text):
+def read(text,*,_checked=None):
+    from .scoped_stock import read as scoped
+    scoped_result=scoped(text)
+    if scoped_result is not None:return scoped_result
     from .episodic_reader import read as episodic
     episode=episodic(text)
     if episode is not None:return episode
@@ -131,28 +135,28 @@ def read(text):
     why=None
     r=forms_en.read(text)
     if r and r.get('spec'):
-        why=_refused(text,r['spec'])
+        why=_refused(text,r['spec'],_checked)
         if not why:return r
     r=reader_en.read(text)
     if r and r.get('spec'):
-        why=_refused(text,r['spec'])
+        why=_refused(text,r['spec'],_checked)
         if not why:return r
     # v1022.8.0: everyday story forms the story reader leaves unread
     from . import forms_story_en
     f=forms_story_en.read(text)
     if f and f.get('spec'):
-        why=_refused(text,f['spec'])
+        why=_refused(text,f['spec'],_checked)
         if not why:return f
     # round 10: everyday forms in looser words (forms_everyday_en)
     from . import forms_everyday_en
     e=forms_everyday_en.read(text)
     if e and e.get('spec'):
-        why=_refused(text,e['spec'])
+        why=_refused(text,e['spec'],_checked)
         if not why:return e
     # round 11: the reader by what the amounts are (reader_units), when no reader by wording reads it
     from . import reader_units
     u=reader_units.read_en(text)
     if u and u.get('spec'):
-        why=_refused(text,u['spec'])
+        why=_refused(text,u['spec'],_checked)
         if not why:return u
     return {'spec':None,'reason':why} if why else r
