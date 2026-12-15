@@ -16,6 +16,7 @@ fdlib-1.0.9-1.21.1.jar	com/finderfeed/fdlib/mixin/ItemEntityRendererMixin
 iceandfire-2.1.4.jar	com/iafenvoy/iceandfire/mixin/ChickenMixin
 iceandfire-2.1.4.jar	com/iafenvoy/iceandfire/mixin/MobMixin
 irons_spellbooks-1.21.1-3.16.3.jar	io/redspace/ironsspellbooks/mixin/ClientEntityMixin
+oror_supreme_bosses-0.17.39-059-preview.jar	jp/oror/reborn/mixin/RestingItemCheckMixin
 owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar	io/wispforest/owo/mixin/recipe_remainders/CraftingResultSlotMixin
 superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar	com/atsuishio/superbwarfare/mixins/SteelPipeFallMixin
 supplementaries-1.21.1-4.1.4-neoforge.jar	net/mehvahdjukaar/supplementaries/mixins/SkeletonMixin
@@ -2032,6 +2033,200 @@ RuntimeInvisibleAnnotations:
   0: #127(#120=[c#128])
     org.spongepowered.asm.mixin.Mixin(
       value=[class Lnet/minecraft/world/entity/Entity;]
+    )
+== oror_supreme_bosses-0.17.39-059-preview.jar jp/oror/reborn/mixin/RestingItemCheckMixin
+Classfile jar:file:///home/runner/work/_temp/game/mods/oror_supreme_bosses-0.17.39-059-preview.jar!/jp/oror/reborn/mixin/RestingItemCheckMixin.class
+  Last modified Dec 15, 2026; size 3670 bytes
+  SHA-256 checksum 9ee5ea86ea89e9a9dd026557fd1ac0a8e4fbcf7c3e6f1c8bb12b53069b57119e
+  Compiled from "RestingItemCheckMixin.java"
+public abstract class jp.oror.reborn.mixin.RestingItemCheckMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #38                         // jp/oror/reborn/mixin/RestingItemCheckMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 5, attributes: 2
+Constant pool:
+{
+  private static final org.slf4j.Logger OROR$LOG;
+    descriptor: Lorg/slf4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    RuntimeVisibleAnnotations:
+      0: #77()
+        org.spongepowered.asm.mixin.Unique
+
+  private static boolean oror$told;
+    descriptor: Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    RuntimeVisibleAnnotations:
+      0: #77()
+        org.spongepowered.asm.mixin.Unique
+
+  public jp.oror.reborn.mixin.RestingItemCheckMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Ljp/oror/reborn/mixin/RestingItemCheckMixin;
+
+  private boolean oror$resting();
+    descriptor: ()Z
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=2, args_size=1
+         1: checkcast     #7                  // class net/minecraft/world/entity/item/ItemEntity
+         6: getfield      #9                  // Field net/minecraft/world/entity/item/ItemEntity.noPhysics:Z
+         9: ifne          33
+        13: invokevirtual #13                 // Method net/minecraft/world/entity/item/ItemEntity.onGround:()Z
+        16: ifeq          33
+        20: invokevirtual #17                 // Method net/minecraft/world/entity/item/ItemEntity.getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+        23: invokevirtual #21                 // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+        26: ldc2_w        #27                 // double 1.0E-5d
+        29: dcmpl
+        30: ifle          35
+        34: ireturn
+        36: getfield      #29                 // Field net/minecraft/world/entity/item/ItemEntity.tickCount:I
+        40: invokevirtual #33                 // Method net/minecraft/world/entity/item/ItemEntity.getId:()I
+        43: iadd
+        45: iand
+        46: ifne          51
+        50: ireturn
+        51: getstatic     #37                 // Field oror$told:Z
+        54: ifne          71
+        58: putstatic     #37                 // Field oror$told:Z
+        61: getstatic     #42                 // Field OROR$LOG:Lorg/slf4j/Logger;
+        64: ldc           #46                 // String RESTING-ITEMS an item lying still looks whether it is stuck in a block one tick in four
+        66: invokeinterface #48,  2           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+        72: ireturn
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      73     0  this   Ljp/oror/reborn/mixin/RestingItemCheckMixin;
+            5      68     1  self   Lnet/minecraft/world/entity/item/ItemEntity;
+      StackMapTable: number_of_entries = 4
+        frame_type = 252 /* append */
+          offset_delta = 33
+          locals = [ class net/minecraft/world/entity/item/ItemEntity ]
+        frame_type = 1 /* same */
+        frame_type = 15 /* same */
+        frame_type = 19 /* same */
+    RuntimeVisibleAnnotations:
+      0: #77()
+        org.spongepowered.asm.mixin.Unique
+
+  private boolean oror$restLevel(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Boolean>);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Z
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=5, args_size=5
+         1: invokevirtual #54                 // Method oror$resting:()Z
+         4: ifne          39
+        10: anewarray     #2                  // class java/lang/Object
+        16: aastore
+        20: aastore
+        24: aastore
+        25: invokeinterface #57,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        30: checkcast     #63                 // class java/lang/Boolean
+        33: invokevirtual #65                 // Method java/lang/Boolean.booleanValue:()Z
+        36: ifeq          43
+        40: goto          44
+        44: ireturn
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      45     0  this   Ljp/oror/reborn/mixin/RestingItemCheckMixin;
+            0      45     1 level   Lnet/minecraft/world/level/Level;
+            0      45     2 entity   Lnet/minecraft/world/entity/Entity;
+            0      45     3   box   Lnet/minecraft/world/phys/AABB;
+            0      45     4 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      45     4 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Boolean;>;
+      StackMapTable: number_of_entries = 3
+        frame_type = 39 /* same */
+        frame_type = 3 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+    Signature: #99                          // (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Boolean;>;)Z
+    RuntimeVisibleAnnotations:
+      0: #100(#101=[s#102],#103=[@#104(#105=s#106,#107=s#108)],#109=Z#110,#111=I#110)
+        com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(
+          method=["tick()V"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/world/level/Level;noCollision(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z"
+          )]
+          remap=false
+          require=0
+        )
+
+  private boolean oror$restGetter(net.minecraft.world.level.CollisionGetter, net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Boolean>);
+    descriptor: (Lnet/minecraft/world/level/CollisionGetter;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Z
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=5, args_size=5
+         1: invokevirtual #54                 // Method oror$resting:()Z
+         4: ifne          39
+        10: anewarray     #2                  // class java/lang/Object
+        16: aastore
+        20: aastore
+        24: aastore
+        25: invokeinterface #57,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        30: checkcast     #63                 // class java/lang/Boolean
+        33: invokevirtual #65                 // Method java/lang/Boolean.booleanValue:()Z
+        36: ifeq          43
+        40: goto          44
+        44: ireturn
+      LineNumberTable:
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      45     0  this   Ljp/oror/reborn/mixin/RestingItemCheckMixin;
+            0      45     1 level   Lnet/minecraft/world/level/CollisionGetter;
+            0      45     2 entity   Lnet/minecraft/world/entity/Entity;
+            0      45     3   box   Lnet/minecraft/world/phys/AABB;
+            0      45     4 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      45     4 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Boolean;>;
+      StackMapTable: number_of_entries = 3
+        frame_type = 39 /* same */
+        frame_type = 3 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+    Signature: #115                         // (Lnet/minecraft/world/level/CollisionGetter;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Boolean;>;)Z
+    RuntimeVisibleAnnotations:
+      0: #100(#101=[s#102],#103=[@#104(#105=s#106,#107=s#116)],#109=Z#110,#111=I#110)
+        com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(
+          method=["tick()V"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/world/level/CollisionGetter;noCollision(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z"
+          )]
+          remap=false
+          require=0
+        )
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc           #68                 // String OROR Perf
+         2: invokestatic  #70                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+         5: putstatic     #42                 // Field OROR$LOG:Lorg/slf4j/Logger;
+         8: return
+      LineNumberTable:
+}
+SourceFile: "RestingItemCheckMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #121(#105=[c#84])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/world/entity/item/ItemEntity;]
     )
 == owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar io/wispforest/owo/mixin/recipe_remainders/CraftingResultSlotMixin
 Classfile jar:file:///home/runner/work/_temp/game/mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar!/io/wispforest/owo/mixin/recipe_remainders/CraftingResultSlotMixin.class
