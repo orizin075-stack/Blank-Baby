@@ -31,7 +31,9 @@ def issue(text):
         for e in re.finditer(r'\d+(?:\.\d+)?[eE]([+-]?\d+)',text):
             if len(e[1])>3 or abs(int(e[1]))>36:return 'NUMBER_OUT_OF_BOUNDS'
     if re.search(r'\d{121}',text):return 'NUMBER_OUT_OF_BOUNDS'
-    if re.search(r'(?:何(?:個|人|本|枚|匹|冊|円)か|いくつか|いくらか)',text):return 'UNSPECIFIED_AMOUNT'
+    # 'some' (何個か食べました, いくつか, いくらか払いました) leaves an amount unsaid; the question itself (残りは何個か？,
+    # 合計はいくらか。) does not (r20: the question was taken for an unsaid amount, and a correct answer withheld)
+    if re.search(r'(?:何(?:個|人|本|枚|匹|冊|円)か|いくつか|いくらか)(?!\s*(?:[？?]|[。．]?\s*$))',text):return 'UNSPECIFIED_AMOUNT'
     if re.search(r'\b(?:may|might|could possibly)\s+(?:buy|get|receive|lose|sell|give|add|take)\b',text,re.I):return 'POSSIBLE_EVENT'
     if re.search(r'\bincluding\b',text,re.I):
         m=SUBSET.fullmatch(text.strip())
