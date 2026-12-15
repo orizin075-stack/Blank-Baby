@@ -44,7 +44,7 @@ public final class PathBudget {
 
     private static boolean told;
 
-    private static EntityType<?> glare() {
+    public static EntityType<?> glare() {
         if (glare == null) {
             glare = BuiltInRegistries.ENTITY_TYPE.getOptional(GLARE).orElse(EntityType.MARKER);
         }
