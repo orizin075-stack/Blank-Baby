@@ -3637,6 +3637,29 @@ public final class Look {
                     k.append(en.getKey()).append('=').append(en.getValue()[0]).append(" (oldest ").append(en.getValue()[1] / 20).append("s) ");
                 }
                 note("stand kinds: " + k);
+                // the dropped items by item, with the oldest's age as the item counts it (despawns at 6000; -32768 never)
+                java.util.Map<String, int[]> items = new java.util.HashMap<>();
+                for (Entity e : level.getAllEntities()) {
+                    if (e instanceof net.minecraft.world.entity.item.ItemEntity it) {
+                        int[] c = items.computeIfAbsent(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).toString(), x -> new int[]{0, Integer.MIN_VALUE, 0, 0});
+                        c[0]++;
+                        c[1] = Math.max(c[1], it.getAge());
+                        if (it.getAge() < 0) {
+                            c[2]++;
+                        }
+                        if (it.isInWater()) {
+                            c[3]++;
+                        }
+                    }
+                }
+                List<java.util.Map.Entry<String, int[]>> ti = new ArrayList<>(items.entrySet());
+                ti.sort((x, y) -> y.getValue()[0] - x.getValue()[0]);
+                StringBuilder ib = new StringBuilder();
+                for (java.util.Map.Entry<String, int[]> en : ti.subList(0, Math.min(15, ti.size()))) {
+                    int[] v = en.getValue();
+                    ib.append(en.getKey()).append('=').append(v[0]).append(" (age ").append(v[1]).append(v[2] > 0 ? ", never " + v[2] : "").append(v[3] > 0 ? ", water " + v[3] : "").append(") ");
+                }
+                note("stand items: " + ib);
             }
             // (r98) falling blocks round the player (108 were left at the end of r97's stand): what, how old, where, why
             try {
