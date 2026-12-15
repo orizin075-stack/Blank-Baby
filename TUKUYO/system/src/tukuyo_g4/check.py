@@ -334,13 +334,13 @@ def _check(spec,values):
         if i in covered or i in unused or N.optional(n,text):continue
         fails.append('NUMBER_NOT_ACCOUNTED:'+n.raw)
     ask=spec.get('ask')
-    # r21: a number of the text that a fact binds reaches the answer. The facts that share no quantity with the asked
-    # one, directly or through others, do not change it; a number bound there is said to be used and is not
-    # ('ペン2本とノート1さつを買うと何円': the pens' 120 and 2 were bound, and the answer was the notebook alone, 150 for 390).
-    # A number the answer does not need is declared unused, with the reason. A reading of a whole episode
-    # (episodic_program) is apart: its episode is built again and checked on its own below, and a stock it binds may be
-    # there only to show the giving could happen ('Lucy has 14 marbles … Lucy gives Tom 4 … Tom now': 14 is not in the
-    # sum, and is needed)
+    # r21: a number of the text is not worked on and then left out of the answer. A group of facts that shares no
+    # quantity with the asked one, directly or through others, does not change it; when that group works something out
+    # (a relation, not only a number noted) from numbers of the text, the reading did the work and threw it away
+    # ('ペン2本とノート1さつを買うと何円': the cost of the pens, 120 x 2, was worked out and the answer was the notebook alone,
+    # 150 for 390). A number noted and not needed ('梨が6個と桃が6個あります。桃は何個': the 6 of the pears) is not refused
+    # here: readings of stock note every amount and check the source of the answer apart. A reading of a whole episode
+    # (episodic_program) is built again and checked on its own below
     if ask in qmeta and 'episodic_program' not in spec:
         up={n:n for n in names}
         def root(x):
@@ -352,12 +352,14 @@ def _check(spec,values):
             elif t[0]=='bin':names_in(t[2],acc);names_in(t[3],acc)
             elif t[0]=='call':[names_in(a,acc) for a in t[2]]
             return acc
-        for f,l,r in facts:
-            xs=[x for x in names_in(l,[])+names_in(r,[]) if x in up]
+        vars_of=[(f,[x for x in names_in(l,[])+names_in(r,[]) if x in up]) for f,l,r in facts]
+        for f,xs in vars_of:
             for x in xs[1:]:up[root(x)]=root(xs[0])
+        noted={id(f) for f,l,r in bound_facts}
+        worked={root(xs[0]) for f,xs in vars_of if xs and id(f) not in noted and f.get('known') is None and len(xs)>1}
         for f,l,r in bound_facts:
             xs=[x for x in names_in(l,[])+names_in(r,[]) if x in up]
-            if xs and all(root(x)!=root(ask) for x in xs):fails.append('NUMBER_DOES_NOT_REACH_ASK:'+f['eq'])
+            if xs and root(xs[0])!=root(ask) and root(xs[0]) in worked:fails.append('NUMBER_DOES_NOT_REACH_ASK:'+f['eq'])
     from .audit_semantics import issue,mismatch
     if ask not in qs:fails.append('ASK_NOT_DECLARED')
     elif spec.get('answer_unit') is not None:

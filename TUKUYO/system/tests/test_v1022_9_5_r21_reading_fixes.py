@@ -5,8 +5,9 @@ The received checker takes a number left out of a reading as one place of the te
 way. The Japanese reader still declared '1' once for the two 1s of 'ペンは1本120円、ノートは1さつ150円', so its right
 reading (390) was refused, and the reader by units, tried last, answered for the notebook alone (150). Mended in three
 places, each enough alone for this problem: the Japanese reader declares each number it leaves out at its place; the
-reader by units never leaves out an amount the question itself gives; and the checker refuses a reading in which a number
-of the text is bound but does not reach the answer.
+reader by units never leaves out an amount the question itself gives; and the checker refuses a reading that works
+something out from numbers of the text and leaves it out of the answer (a number only noted is not refused: readings of
+stock note every amount and check the source of the answer apart).
 
 Only the open development sets (dev, dev_3) are read problem by problem here; dev_2 and dev_4 are counted only in the
 evidence, and the locked test sets are never used."""
