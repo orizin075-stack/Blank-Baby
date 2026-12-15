@@ -164,6 +164,7 @@ public final class Look {
     /** (058) One part only, from the workflow's input: "relics" goes from the stage straight to the relics' scenes. */
     private static final String ONLY = String.valueOf(System.getenv("OROR_LOOK_ONLY")).trim();
     private static final String STAND_SEED = "villagercraft-stand";
+    private static int standKindsN;
 
     /** (059f) A frame waited for: taken as soon as the chunks about the camera have come and been drawn, or at its deadline. */
     private static String pendingShot;
@@ -3619,6 +3620,23 @@ public final class Look {
             }
             for (String o : idle) {
                 note("stand idle hostile: " + o);
+            }
+            // (r101, the user: "バグで重い部分とか極端な部分") every fifth note, the world's entities by kind, with the oldest of each
+            // kind: a kind that only grows, or whose entities live far longer than they should, is a leak
+            if (standKindsN++ % 5 == 0) {
+                java.util.Map<String, int[]> census = new java.util.HashMap<>();
+                for (Entity e : level.getAllEntities()) {
+                    int[] c = census.computeIfAbsent(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(), x -> new int[2]);
+                    c[0]++;
+                    c[1] = Math.max(c[1], e.tickCount);
+                }
+                List<java.util.Map.Entry<String, int[]>> top = new ArrayList<>(census.entrySet());
+                top.sort((x, y) -> y.getValue()[0] - x.getValue()[0]);
+                StringBuilder k = new StringBuilder();
+                for (java.util.Map.Entry<String, int[]> en : top.subList(0, Math.min(25, top.size()))) {
+                    k.append(en.getKey()).append('=').append(en.getValue()[0]).append(" (oldest ").append(en.getValue()[1] / 20).append("s) ");
+                }
+                note("stand kinds: " + k);
             }
             // (r98) falling blocks round the player (108 were left at the end of r97's stand): what, how old, where, why
             try {

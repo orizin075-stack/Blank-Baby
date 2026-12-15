@@ -105,25 +105,24 @@ jobs:
             ls $G/mods > $OUT/mods.txt
             # (r95) each mod of the import: its CurseForge summary and its own description, for the user's list
             python3 -I $P/tools/mod_info.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" $OUT/mod_info.json | tee $OUT/mod_info_log.txt || true
-            # (r95, the user: FPS) AAA Particles copies the depth buffer every frame (the render profile): its classes, its
-            # hook on the level renderer and what it checks before copying
-            { AJ=$(ls $G/mods/aaa_particles-*.jar | head -n 1)
-              echo "== $AJ"; unzip -l "$AJ" | grep -o -E '[A-Za-z0-9_/$]+\.class' | grep -v -E '/effekseer/swig/|Effekseer.*Native' | head -n 150
-              for c in $(unzip -l "$AJ" | grep -o -E 'mod/chloeprime/aaaparticles/[A-Za-z0-9_/$]*(RenderUtil|EffekRenderer|LevelRenderer[A-Za-z]*Mixin|EffectRegistry|ParticleManager|EffekAssetLoader|ParticleEmitter)[A-Za-z0-9_$]*\.class' | sort -u | head -n 14); do
-                echo "== $c"; javap -c -p -cp "$AJ" "${c%.class}" 2>/dev/null | grep -v -E '^\s+[0-9]+: (aload|iload|fload|astore|istore|dup|pop|iconst|fconst|aconst_null)' | head -n 160
+            # (r101, the user: "バグで重い部分とか極端な部分") 14 dropped items cost a twentieth of the server's tick: the mods'
+            # mixins on ItemEntity; Nightfall's trigger entities (15 left about the player); Superb Warfare's burn effect,
+            # which takes an effect off every living entity every tick
+            { python3 -I $P/tools/mixin_targets.py $G/mods 'net/minecraft/world/entity/item/ItemEntity' > $OUT/item_mixins.txt || true
+              echo "== mixins naming ItemEntity"; cat $OUT/item_mixins.txt
+              while IFS="$(printf '\t')" read -r jar cls; do
+                echo "== $jar $cls"; javap -c -p -v -cp "$G/mods/$jar" "$cls" 2>/dev/null | grep -v -E '^ +(#[0-9]+ = |line [0-9]+:|[0-9]+: (aload|iload|fload|dload|astore|istore|dup|pop|iconst|fconst|dconst|aconst_null))' | head -n 260
+              done < $OUT/item_mixins.txt
+              EJ=$(ls $G/mods/*.jar | while read -r j; do unzip -l "$j" 2>/dev/null | grep -q 'com/hm/efn/' && echo "$j"; done | head -n 1)
+              echo "== efn $EJ"
+              unzip -l "$EJ" | grep -o -E 'com/hm/efn/[A-Za-z0-9_/$]*[Tt]rigger[A-Za-z0-9_$]*\.class' | sort -u | head -n 30
+              for c in $(unzip -l "$EJ" | grep -o -E 'com/hm/efn/[A-Za-z0-9_/$]*[Tt]rigger[A-Za-z0-9_$]*\.class' | grep -i entit | sort -u | head -n 4); do
+                echo "== $c"; javap -c -p -cp "$EJ" "${c%.class}" 2>/dev/null | grep -v -E '^\s+[0-9]+: (aload|iload|fload|dload|astore|istore|dup|pop|iconst|fconst|dconst|aconst_null)' | head -n 500
               done
-              # (r99) Awakened's slow motion: SlowMotion.beginClientTick in every entity's tick (1.7% of the server thread)
-              WJ=$(ls $G/mods/awakened-*.jar | head -n 1)
-              for c in $(unzip -l "$WJ" | grep -o -E 'com/awakenedmod/[A-Za-z0-9_/$]*SlowMotion[A-Za-z0-9_$]*\.class' | sort -u | head -n 6); do
-                echo "== $c"; javap -c -p -cp "$WJ" "${c%.class}" 2>/dev/null | head -n 400
-              done
-              for c in $(unzip -l "$WJ" | grep -o -E 'com/awakenedmod/[A-Za-z0-9_/$]*[Mm]ixin[A-Za-z0-9_/$]*\.class' | sort -u | head -n 120); do
-                if javap -p -cp "$WJ" "${c%.class}" 2>/dev/null | grep -q holdPreviousTick; then echo "== $c"; javap -c -p -cp "$WJ" "${c%.class}" | head -n 200; fi
-              done
-              # (r99) Lionfish API's hook on every entity's move (fluidCollision, 2.8% of the server thread)
-              LJ=$(ls $G/mods/lionfishapi-*.jar $G/mods/*lionfish*.jar 2>/dev/null | head -n 1)
-              for c in $(unzip -l "$LJ" | grep -o -E '[A-Za-z0-9_/$]*[Mm]ixin[A-Za-z0-9_/$]*\.class' | sort -u | head -n 120); do
-                if javap -p -cp "$LJ" "${c%.class}" 2>/dev/null | grep -q fluidCollision; then echo "== $c"; javap -c -p -v -cp "$LJ" "${c%.class}" | grep -v -E '^ +(#[0-9]+ = |line [0-9]+:)' | head -n 1500; fi
+              unzip -p "$EJ" 'com/hm/efn/*' 2>/dev/null | grep -a -o -E '[a-z_]*trigger[a-z_]*' | sort | uniq -c | sort -rn | head -n 20
+              SJ=$(ls $G/mods/superbwarfare-*.jar 2>/dev/null | head -n 1)
+              for c in $(unzip -l "$SJ" | grep -o -E 'com/atsuishio/superbwarfare/mobeffect/BurnMobEffect[A-Za-z0-9_$]*\.class' | sort -u); do
+                echo "== $c"; javap -c -p -cp "$SJ" "${c%.class}" 2>/dev/null | head -n 200
               done
             } > $OUT/aaa_bytecode.txt 2>&1 || true
             exit 0

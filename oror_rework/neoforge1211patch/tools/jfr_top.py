@@ -34,7 +34,7 @@ def mods_of(frames):
 THREADS = {'Server thread': 'server', 'Render thread': 'render', 'main': 'render'}
 PROBES = ('EntitySectionStorage.getEntities', 'ac_collide', 'ServerLevel.tickChunk', 'NaturalSpawner.spawnCategoryForPosition',
           'PathFinder.findPath', 'Brain.tick', 'EventHooks.fireEntityTickPost', 'EventHooks.fireEntityTickPre', 'Entity.move',
-          'GoalSelector.tick', 'Level.tickBlockEntities')
+          'GoalSelector.tick', 'Level.tickBlockEntities', 'ItemEntity.tick', 'LivingEntity.baseTick')
 FRAME = re.compile(r'^\s+([\w$.<>/]+)\(')
 
 
@@ -89,6 +89,10 @@ def main(path, spikes_path=None):
     # the outermost call) and what they spend it on (the six frames over it)
     probes = {k: (collections.Counter(), collections.Counter()) for k in PROBES}
     probe_n = collections.Counter()
+    # (r101, the user: "バグで重い部分とか極端な部分") the server's entity ticks by the entity's own tick method (what each kind
+    # of entity costs), and the mods' event listeners by method (whose listener is heavy)
+    ent_tick = collections.Counter()
+    listeners = collections.Counter()
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
             if line.startswith('jdk.ExecutionSample') or line.startswith('jdk.NativeMethodSample'):
@@ -160,6 +164,20 @@ def main(path, spikes_path=None):
                             if fo:
                                 sp_oror[fo] += 1
                     if thread == 'server':
+                        idx = max((i for i, fr in enumerate(frames) if fr.endswith('ServerLevel.tickNonPassenger')
+                                   or fr.endswith('ServerLevel.tickPassenger')), default=-1)
+                        if idx > 0:
+                            ent_tick[next((fr for fr in reversed(frames[:idx]) if 'EventHooks' not in fr and 'guardEntityTick' not in fr
+                                           and 'neoforged.bus' not in fr and not fr.startswith('jdk.')
+                                           and 'wrapOperation' not in fr and 'mixinextras' not in fr), frames[idx - 1])] += 1
+                        seen = set()
+                        for i, fr in enumerate(frames):
+                            if i > 0 and (fr.endswith('SubscribeEventListener.invoke') or fr.endswith('ConsumerEventHandler.invoke')):
+                                lis = next((x for x in reversed(frames[:i]) if not x.startswith('jdk.') and not x.startswith('sun.')
+                                            and 'lambda$' not in x and not x.startswith('java.')), frames[i - 1])
+                                seen.add(lis)
+                        for lis in seen:
+                            listeners[lis] += 1
                         for p in PROBES:
                             idx = max((i for i, fr in enumerate(frames) if p in fr), default=-1)
                             if idx >= 0:
@@ -200,6 +218,13 @@ def main(path, spikes_path=None):
             print('   < %6.2f%%  %s' % (100.0 * v / n, k))
         for k, v in probes[p][1].most_common(8):
             print('   > %6.2f%%  %s' % (100.0 * v / n, k))
+    print()
+    print('== server entity ticks by the entity tick method (inclusive)')
+    for k, v in ent_tick.most_common(40):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
+    print('== server event listeners (inclusive)')
+    for k, v in listeners.most_common(40):
+        print('%6.2f%%  %s' % (100.0 * v / n, k))
     print()
     if spikes:
         print('== server ticks over 60 ms: %d (longest %d ms, %d over 100 ms), %d samples in them' % (
