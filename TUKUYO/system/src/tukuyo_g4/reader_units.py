@@ -408,8 +408,11 @@ def _whole(spec,tg,pool,steps,ctx):
     # the question names one of several amounts: the one whose words it has, and not another's
     if len(cs)>=2 and tg.tags:
         pick=[a for a in cs if _distinct_full(a,[x for x in cs if x is not a])&tg.tags]
+        # r21: never one that leaves out an amount the question itself gives ('ペン2本とノート1さつを買うと何円': the cost of
+        # the pens was made from the 2 of the question, and was left out: 150 for 390)
         if len(pick)==1 and pick[0].derived and all(x.ref or x.used or (x.derived and x.kept!='converted') for x in cs if x is not pick[0]) and \
-                not any(_distinct_full(x,[pick[0]])&tg.tags for x in cs if x is not pick[0]):
+                not any(_distinct_full(x,[pick[0]])&tg.tags for x in cs if x is not pick[0]) and \
+                not any(x.inq for x in cs if x is not pick[0] and not x.ref):
             return _ask(spec,tg,pick[0],steps,ctx)
     no('NO_LAW_FOR_THE_QUESTION')
 

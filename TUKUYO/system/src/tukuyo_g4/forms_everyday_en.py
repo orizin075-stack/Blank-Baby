@@ -476,8 +476,10 @@ def _times(text,nums,sents,sk):
         a=re.fullmatch(rf"(?:a|the) (?P<A>[a-z]+) has #(?P<a>\d+) (?P<X>{W}) and #(?P<k>\d+)(?: times)? as many (?P<Y>{W})",sk[0])
         q=re.fullmatch(rf"how many (?P<Y2>{W}) does the (?P<A2>[a-z]+) have",sk[1])
         if a and q and a['A']==q['A2'] and sing(q['Y2'])==sing(a['Y']) and sing(a['Y'])!=sing(a['X']):
-            Y=sing(a['Y']);x=s.bind('base',_k(a,'a'),'1');k=s.bind('times',_k(a,'k'))
-            s.qty('other','1',True);s.rel(f'other = {k} * {x}',*sents[1]);return _done(s,'other',Y,'times')
+            # r21: in units of their own (so many sheep for each cow), so that the answer is in the unit asked: the
+            # received checker refuses an answer said in sheep from a count without a unit
+            X=sing(a['X']);Y=sing(a['Y']);x=s.bind('base',_k(a,'a'),X);k=s.bind('times',_k(a,'k'),f'{Y}/{X}')
+            s.qty('other',Y,True);s.rel(f'other = {k} * {x}',*sents[1]);return _done(s,'other',Y,'times')
     return None
 
 

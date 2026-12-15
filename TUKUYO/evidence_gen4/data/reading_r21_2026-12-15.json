@@ -1,0 +1,98 @@
+{
+ "schema": "tukuyo.reading_measure/1",
+ "utc": "2026-12-15",
+ "route": "own reading only (api.solve, llm=off), in process",
+ "problems": "the 480 development problems: dev and dev_3 open (counted by set), dev_2 and dev_4 counted in total only; the locked test sets not used",
+ "r19": {
+  "right": 465,
+  "held": 15,
+  "wrong": 0,
+  "by_set": {
+   "dev/en": {
+    "right": 60
+   },
+   "dev/ja": {
+    "right": 59,
+    "held": 1
+   },
+   "dev_3/en": {
+    "right": 59,
+    "held": 1
+   },
+   "dev_3/ja": {
+    "right": 58,
+    "held": 2
+   }
+  },
+  "dev_2_and_dev_4": {
+   "right": 229,
+   "held": 11
+  }
+ },
+ "r20": {
+  "right": 457,
+  "held": 21,
+  "wrong": 2,
+  "by_set": {
+   "dev/en": {
+    "right": 60
+   },
+   "dev/ja": {
+    "right": 58,
+    "wrong": 1,
+    "held": 1
+   },
+   "dev_3/en": {
+    "right": 57,
+    "held": 3
+   },
+   "dev_3/ja": {
+    "right": 57,
+    "held": 2,
+    "wrong": 1
+   }
+  },
+  "dev_2_and_dev_4": {
+   "right": 225,
+   "held": 15
+  }
+ },
+ "r21": {
+  "right": 463,
+  "held": 17,
+  "wrong": 0,
+  "by_set": {
+   "dev/en": {
+    "right": 60
+   },
+   "dev/ja": {
+    "right": 59,
+    "held": 1
+   },
+   "dev_3/en": {
+    "right": 59,
+    "held": 1
+   },
+   "dev_3/ja": {
+    "right": 58,
+    "held": 2
+   }
+  },
+  "dev_2_and_dev_4": {
+   "right": 227,
+   "held": 13
+  }
+ },
+ "r20_to_r21_open_sets": {
+  "dev/ja/29": "150 (wrong) -> 390 (right)",
+  "dev_3/ja/32": "260 (wrong) -> 380 (right)",
+  "dev_3/en/31": "held -> 36 (right)",
+  "dev_3/en/52": "held -> 36 (right)"
+ },
+ "median_ms_per_problem": {
+  "r19": 2.6,
+  "r20": 2.2,
+  "r21": 2.3
+ },
+ "note": "dev_2 and dev_4 were not looked at problem by problem; r21 still holds 2 more of them than r19 (in total), left as it is"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "tukuyo.command_time/1",
+ "utc": "2026-12-15",
+ "how": "wall time of one command in a fresh process, a fresh child initialised first; r20 and r21 alternated, 11 rounds, median (ms)",
+ "r20": {
+  "g4-solve": 715,
+  "status": 519,
+  "whole-audit": 453
+ },
+ "r21": {
+  "g4-solve": 663,
+  "status": 477,
+  "whole-audit": 420
+ },
+ "where_the_time_goes_r21_g4_solve_cprofile_s": {
+  "total": 0.79,
+  "compiling_python_source": 0.36,
+  "compiling_regular_expressions": 0.2,
+  "legacy_layers_mounted": 0.087,
+  "startup_integrity_check": 0.071,
+  "reading_and_checking_the_problem": "the rest"
+ },
+ "why_source_is_compiled_every_time": "the startup check refuses any bytecode cache inside the signed tree, and the CLI turns writing them off",
+ "not_done_estimate": {
+  "what": "the same g4-solve with compiled code reused (a scratch copy whose CLI writes bytecode to an outside folder, re-signed for the probe only)",
+  "median_ms": 300,
+  "why_not_done": "reusing compiled code from outside the signed tree lets whoever can write that folder run code; a safe form is a signed bundle of compiled code made at signing time, a design decision left to the owner"
+ },
+ "earlier_figure_corrected": "a figure of 0.22 s given in conversation came from a probe child whose init had failed (an early error); the right figures are these"
+}

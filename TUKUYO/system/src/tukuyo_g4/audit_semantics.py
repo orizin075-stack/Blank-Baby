@@ -67,7 +67,10 @@ def known_ok(s,num,unit,text=''):
     for (b,a),(v,msg) in {**{key:(v,f'1{key[0]} = {v}{key[1]}') for key,v in CONVJ.items()},**JA}.items():
         if num==v and compact(s)==compact(msg) and fpl.parse_unit(unit)==fpl.parse_unit(a+'/'+b):return True
     if (s,num)==('1週間は7日',7):return fpl.parse_unit(unit)=={'日':1}
-    return (s,num) in {('正方形の辺は4本',4),('行きと帰りで2回',2),('1わりは10分の1',10)} and not fpl.parse_unit(unit)
+    # r21: the sides of a square, said in English as in Japanese, and only of a text about a square
+    if (s,num) in {('正方形の辺は4本',4),('a square has 4 sides',4)}:
+        return not fpl.parse_unit(unit) and bool(re.search(r'正方形|\bsquares?\b',text,re.I))
+    return (s,num) in {('行きと帰りで2回',2),('1わりは10分の1',10)} and not fpl.parse_unit(unit)
 
 def answer_unit_ok(text,display,formal):
     aliases={'ドル':'dollar','$':'dollar','日':'day','円':'yen','時間':'hour','分':'minute'}

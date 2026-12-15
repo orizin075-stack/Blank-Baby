@@ -277,7 +277,7 @@ def _check(spec,values):
         except _UnitClash as e:fails.append('UNITS:'+f['eq']+':'+str(e))
     # grounding
     locate=_quote_index(text)
-    nums=N.find(text);covered=set();unused=[]
+    nums=N.find(text);covered=set();unused=[];bound_facts=[]
     def lits(t,acc):
         if t[0]=='num':acc.append(t[1])
         elif t[0]=='neg':lits(t[1],acc)
@@ -304,7 +304,7 @@ def _check(spec,values):
             if not hit:fails.append('NUMBER_NOT_IN_SPAN:'+f['eq']);continue
             if len(hit)!=1:fails.append('AMBIGUOUS_NUMBER_OCCURRENCE:'+f['eq']);continue
             if hit[0] in covered:fails.append('REUSED_NUMBER:'+f['eq']);continue
-            covered.add(hit[0])
+            covered.add(hit[0]);bound_facts.append((f,l,r))
         else:
             bad=[x for x in lits(l,[])+lits(r,[]) if x not in RELATION_LITERALS]
             if bad:fails.append('NUMBER_IN_RELATION:'+f['eq'])
@@ -334,6 +334,30 @@ def _check(spec,values):
         if i in covered or i in unused or N.optional(n,text):continue
         fails.append('NUMBER_NOT_ACCOUNTED:'+n.raw)
     ask=spec.get('ask')
+    # r21: a number of the text that a fact binds reaches the answer. The facts that share no quantity with the asked
+    # one, directly or through others, do not change it; a number bound there is said to be used and is not
+    # ('ペン2本とノート1さつを買うと何円': the pens' 120 and 2 were bound, and the answer was the notebook alone, 150 for 390).
+    # A number the answer does not need is declared unused, with the reason. A reading of a whole episode
+    # (episodic_program) is apart: its episode is built again and checked on its own below, and a stock it binds may be
+    # there only to show the giving could happen ('Lucy has 14 marbles … Lucy gives Tom 4 … Tom now': 14 is not in the
+    # sum, and is needed)
+    if ask in qmeta and 'episodic_program' not in spec:
+        up={n:n for n in names}
+        def root(x):
+            while up[x]!=x:up[x]=up[up[x]];x=up[x]
+            return x
+        def names_in(t,acc):
+            if t[0]=='var':acc.append(t[1])
+            elif t[0]=='neg':names_in(t[1],acc)
+            elif t[0]=='bin':names_in(t[2],acc);names_in(t[3],acc)
+            elif t[0]=='call':[names_in(a,acc) for a in t[2]]
+            return acc
+        for f,l,r in facts:
+            xs=[x for x in names_in(l,[])+names_in(r,[]) if x in up]
+            for x in xs[1:]:up[root(x)]=root(xs[0])
+        for f,l,r in bound_facts:
+            xs=[x for x in names_in(l,[])+names_in(r,[]) if x in up]
+            if xs and all(root(x)!=root(ask) for x in xs):fails.append('NUMBER_DOES_NOT_REACH_ASK:'+f['eq'])
     from .audit_semantics import issue,mismatch
     if ask not in qs:fails.append('ASK_NOT_DECLARED')
     elif spec.get('answer_unit') is not None:

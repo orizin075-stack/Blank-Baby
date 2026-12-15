@@ -126,16 +126,48 @@ class _B:
         s.qty(name,unit,True);s.f.append({'eq':f'{name} = {fmt(value)}','known':said});return name
     def skip(s,raw,why):s.unused.append({'raw':raw,'why':why})
     def spec(s,ask,form):
+        # r21: the checker (since the received auditfix) takes a number left out as one place in the text, never every
+        # number written the same way. So each 1 or month left out here is declared at its own place ('start'), and only
+        # a place no fact binds ('ペンは1本120円、ノートは1さつ150円…ノート1さつを買う': two 1s of the price, one 1 bought)
+        t=s.text.translate(N._FW);found=N.find(t);starts={n.start for n in found}
+        from .check import _quote_index
+        locate=_quote_index(t)
+        def val(x):
+            try:return Fraction(x)
+            except (ValueError,ZeroDivisionError):return None
+        def held(raw):
+            out=set();v=val(raw)
+            for f in s.f:
+                if 'span' not in f or v is None or val(f['eq'].split('=')[1].strip())!=v:continue
+                spots=locate(f['span'])
+                hit=[n.start for n in found if n.raw==raw and any(a<=n.start and n.end<=b for a,b in spots)]
+                if 'number_start' in f:hit=[x for x in hit if x==f['number_start']]
+                if len(hit)==1:out.add(hit[0])
+            return out
+        def said(raw):return {u.get('start') for u in s.unused if u['raw']==raw}
         bound={f['eq'].split('=')[1].strip() for f in s.f if 'span' in f}
         for m in re.finditer(r'(?<![\d.])(\d+)\s*月(?![間曜])',s.text):
-            if m.group(1) not in bound and not any(u['raw']==m.group(1) for u in s.unused):s.skip(m.group(1),'日付の月 (量ではない)')
+            if m.group(1) not in bound and not any(u['raw']==m.group(1) for u in s.unused):
+                s.unused.append({'raw':m.group(1),'why':'日付の月 (量ではない)',**({'start':m.start(1)} if m.start(1) in starts else {})})
         for m in re.finditer(r'(?<![\d.])1\s*(?:'+CNT+r')(?:の[^\s、。]{1,6}?)?(?:分|あたり|当たり)?(?:は|に|が)?\s*(?:何|いくら)',s.text):
-            if not any(u['raw']=='1' for u in s.unused):s.skip('1','「1…何」の1 (問いの単位)')
-        t=s.text.translate(N._FW);ones=[n for n in N.find(t) if n.raw=='1' and not N.optional(n,t)]
+            if not any(u['raw']=='1' for u in s.unused) and m.start() not in held('1'):
+                s.unused.append({'raw':'1','why':'「1…何」の1 (問いの単位)',**({'start':m.start()} if m.start() in starts else {})})
+        # a number a form left out without its place: pinned, in the order of the text, only when the numbers written so
+        # that no fact binds and no other declaration names are exactly as many as these declarations (else left as they
+        # are, and the checker refuses them as before)
+        for raw in sorted({u['raw'] for u in s.unused if 'start' not in u}):
+            pending=[u for u in s.unused if u['raw']==raw and 'start' not in u]
+            taken=held(raw)|{x for x in said(raw) if x is not None}
+            for strict in (True,False):
+                free=[n.start for n in found if n.raw==raw and n.start not in taken and not (strict and N.optional(n,t))]
+                if len(free)==len(pending):
+                    for u,st in zip(pending,free):u['start']=st
+                    break
+        ones=[n for n in found if n.raw=='1' and not N.optional(n,t)]
         bases={m.start() for m in re.finditer(r'(?<![\d.])1(?=\s*(?:'+CNT+r')\s*(?:\d|は\s*\d|で\s*\d))',t)}
-        binds_one=any(f['eq'].split('=')[1].strip()=='1' for f in s.f if 'span' in f)
-        if ones and not any(u['raw']=='1' for u in s.unused) and all(n.start in bases for n in ones if not binds_one):
-            if any(n.start in bases for n in ones):s.skip('1','1つあたりの量の1 (割合のもと)')
+        free=[n for n in ones if n.start not in held('1') and n.start not in said('1')]
+        if free and all(n.start in bases for n in free) and not any(u['raw']=='1' and 'start' not in u for u in s.unused):
+            for n in free:s.unused.append({'raw':'1','why':'1つあたりの量の1 (割合のもと)','start':n.start})
         return {'schema':SCHEMA,'lang':'ja','text':s.text,'quantities':list(s.q.values()),'facts':s.f,'ask':ask,
                 'answer_unit':s.q[ask]['unit'],'unused':s.unused,'reader':f'{READER}:{form}'}
 
@@ -212,6 +244,13 @@ def read(text):
         if r=='STOP':return {'spec':None,'reason':'JA:AMOUNT_NOT_GIVEN'}
         if r is not None:
             r['text']=text
+            # r21: places were counted in the text without its leading spaces; the checker counts them in the text itself
+            lead=len(text)-len(text.lstrip())
+            if lead:
+                for u in r.get('unused') or []:
+                    if type(u.get('start')) is int:u['start']+=lead
+                for f in r.get('facts') or []:
+                    if type(f.get('number_start')) is int:f['number_start']+=lead
             # round 10: a reading the checker does not pass lets the next form try ('2人の本は合わせて': the 2 is the
             # number of people, which the comparing form left unbound)
             if evaluate(r,'own')['ok']:return {'spec':r}

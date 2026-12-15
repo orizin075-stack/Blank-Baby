@@ -115,14 +115,39 @@ def chat(api,data,trust=None,migration_trust=None):
         except Exception as e:print('ERROR',type(e).__name__+':'+str(e))
 
 _PARSER={}
-def parser():
+def parser(argv=None,*,only=False):
     """the command line, built once a process (main and _main both parse the same arguments); built again if the default
-    data directory it reads from the environment has changed"""
-    k=(os.environ.get('TUKUYO_DATA_DIR'),str(Path.home()))
-    if k not in _PARSER:_PARSER.clear();_PARSER[k]=_build_parser()
+    data directory it reads from the environment has changed.
+
+    r21: with only=True, the command of argv is built in full and the other 300 or so are not (about 40 ms of the 220 ms of
+    a command): the global options before it all take one value, so the command is the first other word. With help asked
+    for, a word that is no command, or anything unusual, the whole command line is built, as before"""
+    want=_command_of(sys.argv[1:] if argv is None else argv) if only else None
+    k=(os.environ.get('TUKUYO_DATA_DIR'),str(Path.home()),want)
+    if k not in _PARSER:
+        _PARSER.clear()
+        built=_build_parser(want) if want else None
+        _PARSER[k]=built if built is not None else _build_parser()
     return _PARSER[k]
 
-def _build_parser():
+def _command_of(argv):
+    """the command word of argv, or None (help, '--', an option it does not know)"""
+    i=0;argv=list(argv)
+    while i<len(argv):
+        t=str(argv[i])
+        if t in ('-h','--help','--'):return None
+        if t.startswith('-'):
+            if not t.startswith('--') or len(t)<3:return None
+            i+=1 if '=' in t else 2;continue
+        return t
+    return None
+
+class _Unbuilt:
+    """a command not asked for: whatever is added to it is let go"""
+    def __getattr__(s,name):return s._take
+    def _take(s,*a,**k):return s
+
+def _build_parser(only=None):
     p=argparse.ArgumentParser(description=f'TUKUYO {release_revision()}: generation 4 fused with the adaptive-life line up to v1022.8.7 (outside identity ledger, strict experience origins, episodic stock reader, goals from needs, a changing world, resilient and calibrated goals, soul context frames, memory QA); one individual, one history (TUKUYO_CANON)')
     p.add_argument('--data',type=Path,default=Path(os.environ.get('TUKUYO_DATA_DIR', str(Path.home()/'.tukuyo'/'v999_data'))))
     p.add_argument('--ep-trust-dir',type=Path,help='External pinned local/observer/evaluator/authority public keys. Required after epistemic init.')
@@ -141,6 +166,12 @@ def _build_parser():
     p.add_argument('--identity-ledger',type=Path,help='Shared pinned history witness outside the individual')
     p.add_argument('--identity-ledger-trust-file',type=Path,help='External witness public key')
     sub=p.add_subparsers(dest='cmd',required=True)
+    if only:
+        made=[];whole=sub.add_parser
+        def one(name,**kw):
+            if only in (name,*kw.get('aliases',())):made.append(name);return whole(name,**kw)
+            return _Unbuilt()
+        sub.add_parser=one
     for name in ('identity-ledger-enroll','identity-ledger-check','identity-ledger-publish','identity-ledger-recover-receipt'):sub.add_parser(name)
     ilb=sub.add_parser('identity-ledger-branch');ilb.add_argument('--child-data',type=Path,required=True)
     sub.add_parser('verify-origins')
@@ -430,10 +461,13 @@ def _build_parser():
     x=ss.add_parser('receive');x.add_argument('packet',type=Path);x.add_argument('--ack-out',required=True,type=Path)
     x=ss.add_parser('ack');x.add_argument('packet',type=Path);x.add_argument('ack',type=Path)
     x=ss.add_parser('peer');x.add_argument('peer');x.add_argument('--private',action='store_true')
+    if only:
+        del sub.add_parser
+        if len(made)!=1:return None
     return p
 
 def _main(argv=None):
-    args=parser().parse_args(argv)
+    args=parser(argv,only=True).parse_args(argv)
     if args.chatgpt_auth:os.environ['TUKUYO_CHATGPT_AUTH']=args.chatgpt_auth
     data=args.data.resolve()
     try:
@@ -1561,7 +1595,7 @@ def _main(argv=None):
 def main(argv=None):
     # Serialize startup recovery, reads and command dispatch as one operation.
     # The per-root lock is reentrant for nested lineage operations.
-    args=parser().parse_args(argv)
+    args=parser(argv,only=True).parse_args(argv)
     from tukuyo_v1019.transaction import _writer_lock
     try:
         from tukuyo_v1022 import identity_ledger as il
