@@ -1777,6 +1777,12 @@
   "v1022_8_7_gen4_r20": {
     "classification": "round 20 (development): fusion with r19-autocode1-auditfix12, made from r19 elsewhere (11 debug fixes, codegen: reader code made from the problems it could not read and adopted only through the self-code gates, 12 rounds of audit fixes on a 122-item ledger, soul law 5 revision 2 for new experiences); re-signed with this line's development key",
     "criteria_before": "F1 full suite, F2 soul assay 13 and contamination 6, F3 fingerprints of laws 1-4 and law 5 revision 1 equal r19, F4 the fused tree verifies with this key and not with the received one",
+    "full_suite": {
+      "passed": 1770,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r20_2026-12-15.txt"
+    },
     "real_parents_measured": false,
     "received": {
       "zip_sha256": "0dfe5510b64641b57b9e3726f0bf9b9770f159476c509147a93f98f4b7fc7e9c",
@@ -1784,8 +1790,32 @@
       "signed_by": "V7A4uLd/gexAGtteLRPNAeNCrzvY4CvP5PvNzXGCfZk= (kept as deliverables/TUKUYO_v1022_8_7_r19_autocode1_auditfix12_TRUST_ANCHOR.txt)",
       "verified_as_received": "1650 files, ok"
     },
+    "result": {
+      "verdict": "fusion passed (F1-F4): F1 on the second full run, after a regression of the received version was fixed",
+      "criteria": {
+        "F1_full_suite": "1770 passed, 0 failed (first run 1763 passed, 1 failed)",
+        "F2_soul_assay_and_contamination": "13 of 13, 6 of 6",
+        "F3_old_souls": "laws 1-4 and law 5 revision 1 equal r19",
+        "F4_signature": "1651 files verify with this key; not with the received one"
+      },
+      "fixed": "tukuyo_g4/audit_semantics.py took the question itself (残りは何個か？) for an unsaid amount and withheld a correct answer; the same test fails on the received version as it came",
+      "law5_revision2_effect": "the twins experiment and the structure study give the same numbers as revision 1 (novelty still pinned at 0.9)",
+      "not_checked": [
+        "the speed comparisons of the received reports",
+        "long real-time runs",
+        "Windows or macOS",
+        "real LLM parents",
+        "codegen beyond its fixed grammars"
+      ],
+      "reports": [
+        "../evidence_gen4/data/soul_assay_r20_2026-12-15.json",
+        "../evidence_gen4/data/contamination_assay_r20_2026-12-15.json",
+        "../evidence_gen4/data/twins_divergence_r20_law5rev2_2026-12-15.json",
+        "../evidence_gen4/data/soul_structure_r20_law5rev2_2026-12-15.json"
+      ]
+    },
     "soul_laws": "laws 1-4 and law 5 revision 1 (every record written before) replay as in r19; new law 5 experiences use revision 2 (full precision; novelty and autonomy are not raised by experiences that are not positive)",
-    "state": "IN_PROGRESS",
+    "state": "FUSION_PASSED",
     "taken_in": {
       "system_files": 59,
       "reports_and_evidence": "../evidence_gen4/autocode1/"

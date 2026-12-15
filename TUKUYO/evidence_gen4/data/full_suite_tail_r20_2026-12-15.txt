@@ -1,0 +1,11 @@
+v1022.8.7+gen4-r20 (bab8d01), full suite on a signed copy of the tree, two parts
+part 1:
+start 2026-12-15T05:05:25Z
+941 passed in 1640.42s (0:27:20)
+exit=0 end 2026-12-15T05:32:46Z
+part 2:
+start 2026-12-15T05:05:28Z
+829 passed in 1637.43s (0:27:17)
+exit=0 end 2026-12-15T05:32:46Z
+total: 1770 passed, 0 failed, 0 skipped
+first run (3aebc94, the fused tree before the fix): 1763 passed, 1 failed (tests/test_claude_patch1.py::test_cp1_inexact_counts_abstain_and_crosscheck_keeps_correct_answers); the same test fails on the received version as it came

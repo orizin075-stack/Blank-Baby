@@ -1,0 +1,1919 @@
+{
+ "schema": "tukuyo.twins_divergence/1",
+ "utc": "2026-12-15T04:34:12Z",
+ "seeds": 20,
+ "steps": 400,
+ "marks": [
+  50,
+  100,
+  200,
+  400
+ ],
+ "gate": {
+  "D1_determinism": true,
+  "D2_grows_apart": false,
+  "D3_meaningful_direction": false,
+  "D4_not_closed_in_and_grows": true,
+  "D5_types": false
+ },
+ "ok": false,
+ "D1": {
+  "twins_with_no_difference_same": {
+   "A": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "B": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "replays": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D2_divergence_median": {
+  "A": {
+   "50": 1.0164,
+   "100": 0.626,
+   "200": 0.2996,
+   "400": 0.2174
+  },
+  "B": {
+   "50": 6.1977,
+   "100": 5.3601,
+   "200": 5.856,
+   "400": 5.1219
+  },
+  "C": {
+   "50": 5.0821,
+   "100": 4.7127,
+   "200": 4.1803,
+   "400": 3.3523
+  }
+ },
+ "D2_ratio_C_to_A_at_end": 15.42,
+ "D3_directions": {
+  "A": {
+   "M-a_wary_and_asks_less": 0.0,
+   "M-a_wariness_higher": 0.65,
+   "M-a_asks_P_in_X_less": 0.0,
+   "M-b_more_autonomous": 0.0,
+   "M-a_wariness_difference_median": 0.012,
+   "M-a_asks_difference_median": 0.0,
+   "M-b_autonomy_difference_median": 0.0
+  },
+  "B": {
+   "M-a_wary_and_asks_less": 0.0,
+   "M-a_wariness_higher": 0.0,
+   "M-a_asks_P_in_X_less": 0.8,
+   "M-b_more_autonomous": 0.0,
+   "M-a_wariness_difference_median": 0.0,
+   "M-a_asks_difference_median": -0.5091,
+   "M-b_autonomy_difference_median": 0.0
+  },
+  "C": {
+   "M-a_wary_and_asks_less": 0.5,
+   "M-a_wariness_higher": 0.55,
+   "M-a_asks_P_in_X_less": 0.9,
+   "M-b_more_autonomous": 0.05,
+   "M-a_wariness_difference_median": 0.008,
+   "M-a_asks_difference_median": -0.0726,
+   "M-b_autonomy_difference_median": 0.0
+  }
+ },
+ "D4_D5_summary": {
+  "A": {
+   "lives": 80,
+   "every_domain_at_least_10pct": 1.0,
+   "smallest_share_median": 0.3125,
+   "accuracy_median": 0.94,
+   "wrong_median": 0.06,
+   "temper_sd": {
+    "wariness": 0.06399,
+    "novelty": 0.0,
+    "autonomy": 0.00131
+   },
+   "temper_mean": {
+    "wariness": 0.4718,
+    "novelty": 0.9,
+    "autonomy": 0.8997
+   },
+   "learned_median": 59.0,
+   "scars_median": 1.0
+  },
+  "B": {
+   "lives": 80,
+   "every_domain_at_least_10pct": 0.975,
+   "smallest_share_median": 0.2675,
+   "accuracy_median": 0.94,
+   "wrong_median": 0.06,
+   "temper_sd": {
+    "wariness": 0.0,
+    "novelty": 0.0,
+    "autonomy": 0.0
+   },
+   "temper_mean": {
+    "wariness": 0.5,
+    "novelty": 0.5,
+    "autonomy": 0.5
+   },
+   "learned_median": 59.0,
+   "scars_median": 1.0
+  },
+  "C": {
+   "lives": 80,
+   "every_domain_at_least_10pct": 1.0,
+   "smallest_share_median": 0.2662,
+   "accuracy_median": 0.94,
+   "wrong_median": 0.06,
+   "temper_sd": {
+    "wariness": 0.02904,
+    "novelty": 0.00044,
+    "autonomy": 0.00129
+   },
+   "temper_mean": {
+    "wariness": 0.5993,
+    "novelty": 0.9,
+    "autonomy": 0.8996
+   },
+   "learned_median": 60.0,
+   "scars_median": 2.0
+  }
+ },
+ "D5_spread_ratio_C_to_A": {
+  "wariness": 0.454,
+  "novelty": null,
+  "autonomy": 0.985
+ },
+ "pairs": [
+  {
+   "cond": "A",
+   "seed": 1,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 0.6429,
+    "100": 1.2893,
+    "200": 1.9083,
+    "400": 1.8593
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 1,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.3658,
+    "100": 0.6153,
+    "200": 0.3879,
+    "400": 0.2411
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 2,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 0.886,
+    "100": 0.5141,
+    "200": 0.1858,
+    "400": 0.1086
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 2,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 1.9574,
+    "100": 1.0039,
+    "200": 0.3089,
+    "400": 0.2665
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 3,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 0.9941,
+    "100": 0.7317,
+    "200": 0.9987,
+    "400": 1.3188
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 3,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 2.4182,
+    "100": 0.7939,
+    "200": 0.2575,
+    "400": 0.1997
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 4,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.8248,
+    "100": 0.482,
+    "200": 0.126,
+    "400": 0.0793
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 4,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 1.0387,
+    "100": 0.5494,
+    "200": 0.2731,
+    "400": 0.2187
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 5,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 0.9138,
+    "100": 0.3467,
+    "200": 0.1524,
+    "400": 0.0924
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 5,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 1.6183,
+    "100": 0.7131,
+    "200": 0.3733,
+    "400": 0.2494
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 6,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 0.7229,
+    "100": 0.5404,
+    "200": 0.1939,
+    "400": 0.124
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 6,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 1.2522,
+    "100": 0.6175,
+    "200": 0.2872,
+    "400": 0.2159
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 7,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 0.7376,
+    "100": 0.3702,
+    "200": 0.1571,
+    "400": 0.0919
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 7,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.8266,
+    "100": 0.6659,
+    "200": 0.3647,
+    "400": 0.249
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 8,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 0.9535,
+    "100": 0.7131,
+    "200": 0.8802,
+    "400": 1.0115
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 8,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.3656,
+    "100": 0.7126,
+    "200": 0.3873,
+    "400": 0.2104
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 9,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 0.9693,
+    "100": 0.792,
+    "200": 0.955,
+    "400": 1.1908
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 9,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 1.6171,
+    "100": 0.8513,
+    "200": 0.4369,
+    "400": 0.2944
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 10,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.5357,
+    "100": 0.3345,
+    "200": 0.1621,
+    "400": 0.0873
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 10,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 1.5812,
+    "100": 0.6755,
+    "200": 0.2904,
+    "400": 0.2047
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 11,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.8771,
+    "100": 0.6963,
+    "200": 0.7904,
+    "400": 1.2256
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 11,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 1.5815,
+    "100": 0.6265,
+    "200": 0.2459,
+    "400": 0.1953
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 12,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 0.7824,
+    "100": 0.5035,
+    "200": 0.2738,
+    "400": 0.0962
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 12,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.5813,
+    "100": 0.7344,
+    "200": 0.3221,
+    "400": 0.2574
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 13,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 0.7379,
+    "100": 1.1587,
+    "200": 1.299,
+    "400": 1.3863
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 13,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 1.1888,
+    "100": 0.5153,
+    "200": 0.2453,
+    "400": 0.1738
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 14,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 0.7853,
+    "100": 1.3597,
+    "200": 2.0044,
+    "400": 1.959
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 14,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 1.0943,
+    "100": 0.6151,
+    "200": 0.2769,
+    "400": 0.2161
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 15,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.6728,
+    "100": 0.4125,
+    "200": 0.6986,
+    "400": 1.2691
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 15,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 1.1639,
+    "100": 0.491,
+    "200": 0.2082,
+    "400": 0.1672
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 16,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.6881,
+    "100": 0.3411,
+    "200": 0.1687,
+    "400": 0.079
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 16,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 2.5968,
+    "100": 0.6255,
+    "200": 0.2173,
+    "400": 0.1747
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 17,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 0.8774,
+    "100": 0.4038,
+    "200": 0.5623,
+    "400": 0.3104
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 17,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.5812,
+    "100": 0.675,
+    "200": 0.3901,
+    "400": 0.2346
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 18,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 0.6909,
+    "100": 1.1098,
+    "200": 1.4516,
+    "400": 1.7604
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 18,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 1.0596,
+    "100": 0.6601,
+    "200": 0.3127,
+    "400": 0.1995
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 19,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 0.812,
+    "100": 0.515,
+    "200": 0.1929,
+    "400": 0.082
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 19,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 2.5969,
+    "100": 1.3409,
+    "200": 0.3456,
+    "400": 0.2305
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 20,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 0.5628,
+    "100": 0.3244,
+    "200": 0.1216,
+    "400": 0.0692
+   }
+  },
+  {
+   "cond": "A",
+   "seed": 20,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 1.3646,
+    "100": 0.6144,
+    "200": 0.2859,
+    "400": 0.2446
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 1,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 6.6279,
+    "100": 5.8836,
+    "200": 5.8034,
+    "400": 4.9948
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 1,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.5677,
+    "100": 5.3896,
+    "200": 6.4561,
+    "400": 6.9283
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 2,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 5.3712,
+    "100": 5.9077,
+    "200": 5.9629,
+    "400": 4.0976
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 2,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 4.6385,
+    "100": 7.8335,
+    "200": 5.7335,
+    "400": 5.7422
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 3,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 6.3924,
+    "100": 5.9538,
+    "200": 5.2385,
+    "400": 5.4306
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 3,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 7.4061,
+    "100": 5.2172,
+    "200": 4.9665,
+    "400": 3.6324
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 4,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 7.977,
+    "100": 8.6223,
+    "200": 7.6381,
+    "400": 5.2204
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 4,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.1771,
+    "100": 4.3331,
+    "200": 5.9086,
+    "400": 2.8203
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 5,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 6.9131,
+    "100": 6.6105,
+    "200": 5.9739,
+    "400": 5.9427
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 5,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 6.4335,
+    "100": 5.0721,
+    "200": 3.3179,
+    "400": 6.109
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 6,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 5.9998,
+    "100": 6.5175,
+    "200": 6.1689,
+    "400": 3.4621
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 6,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 2.6337,
+    "100": 2.765,
+    "200": 3.3846,
+    "400": 1.9361
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 7,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 1.2342,
+    "100": 0.8019,
+    "200": 1.4966,
+    "400": 6.287
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 7,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 8.7933,
+    "100": 8.99,
+    "200": 6.7056,
+    "400": 7.532
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 8,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 7.0721,
+    "100": 7.1284,
+    "200": 6.2771,
+    "400": 5.0233
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 8,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 6.5916,
+    "100": 7.4726,
+    "200": 5.1921,
+    "400": 4.7674
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 9,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.0472,
+    "100": 6.879,
+    "200": 5.5853,
+    "400": 4.9261
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 9,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.214,
+    "100": 5.6357,
+    "200": 5.4503,
+    "400": 2.9028
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 10,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 0.272,
+    "100": 0.1579,
+    "200": 0.0917,
+    "400": 0.0426
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 10,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.7534,
+    "100": 4.2323,
+    "200": 7.5009,
+    "400": 5.3611
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 11,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.1603,
+    "100": 5.2326,
+    "200": 6.8083,
+    "400": 6.5617
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 11,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 6.1813,
+    "100": 4.8111,
+    "200": 4.204,
+    "400": 7.1661
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 12,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 7.0743,
+    "100": 5.9184,
+    "200": 6.2767,
+    "400": 4.0056
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 12,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.1202,
+    "100": 3.6843,
+    "200": 3.5276,
+    "400": 9.9347
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 13,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.8613,
+    "100": 7.5749,
+    "200": 5.8024,
+    "400": 8.0419
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 13,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.5812,
+    "100": 6.273,
+    "200": 7.4543,
+    "400": 5.3471
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 14,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 7.9407,
+    "100": 6.2894,
+    "200": 4.3315,
+    "400": 2.9469
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 14,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 5.4942,
+    "100": 2.5861,
+    "200": 2.2465,
+    "400": 1.6538
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 15,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 4.3041,
+    "100": 4.5934,
+    "200": 6.3454,
+    "400": 4.1168
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 15,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 3.6668,
+    "100": 3.5235,
+    "200": 3.0367,
+    "400": 4.729
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 16,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.1025,
+    "100": 5.3497,
+    "200": 7.2272,
+    "400": 5.5823
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 16,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 3.7819,
+    "100": 2.8195,
+    "200": 3.0289,
+    "400": 2.193
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 17,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 6.0922,
+    "100": 5.3704,
+    "200": 5.9654,
+    "400": 10.0189
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 17,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 7.1507,
+    "100": 7.4856,
+    "200": 6.4002,
+    "400": 4.0168
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 18,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 7.9828,
+    "100": 5.1832,
+    "200": 6.9321,
+    "400": 8.7699
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 18,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.4549,
+    "100": 4.9635,
+    "200": 6.488,
+    "400": 4.7676
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 19,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 0.2737,
+    "100": 3.6008,
+    "200": 4.8566,
+    "400": 3.7695
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 19,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 6.6766,
+    "100": 5.0472,
+    "200": 6.227,
+    "400": 6.8936
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 20,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 6.9325,
+    "100": 8.1077,
+    "200": 6.7252,
+    "400": 10.3817
+   }
+  },
+  {
+   "cond": "B",
+   "seed": 20,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 6.8721,
+    "100": 5.1734,
+    "200": 5.7157,
+    "400": 6.4146
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 1,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 6.6128,
+    "100": 4.717,
+    "200": 5.5378,
+    "400": 4.0195
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 1,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.1459,
+    "100": 2.7736,
+    "200": 2.7394,
+    "400": 2.2307
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 2,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 4.6054,
+    "100": 5.6634,
+    "200": 4.9406,
+    "400": 4.7839
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 2,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 5.8266,
+    "100": 5.8878,
+    "200": 5.9389,
+    "400": 4.1854
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 3,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 4.7593,
+    "100": 3.4552,
+    "200": 4.8185,
+    "400": 3.7864
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 3,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 4.902,
+    "100": 5.4606,
+    "200": 5.093,
+    "400": 3.1729
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 4,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 6.327,
+    "100": 5.7669,
+    "200": 4.1562,
+    "400": 3.2557
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 4,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 4.6287,
+    "100": 5.0539,
+    "200": 6.1593,
+    "400": 5.6625
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 5,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 3.3769,
+    "100": 2.4813,
+    "200": 2.3023,
+    "400": 1.9976
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 5,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 3.5044,
+    "100": 3.6225,
+    "200": 3.3603,
+    "400": 4.6353
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 6,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 7.0289,
+    "100": 4.893,
+    "200": 3.1354,
+    "400": 2.7145
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 6,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "claude",
+   "dist": {
+    "50": 5.3966,
+    "100": 4.7804,
+    "200": 3.9234,
+    "400": 2.8016
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 7,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 3.6309,
+    "100": 4.2367,
+    "200": 4.6569,
+    "400": 3.9486
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 7,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "chatgpt",
+   "dist": {
+    "50": 6.8661,
+    "100": 4.7084,
+    "200": 3.8321,
+    "400": 2.5213
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 8,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.1084,
+    "100": 3.9269,
+    "200": 6.0736,
+    "400": 3.4276
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 8,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.0853,
+    "100": 4.6753,
+    "200": 3.9104,
+    "400": 3.6212
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 9,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 3.5564,
+    "100": 3.2131,
+    "200": 3.9068,
+    "400": 3.277
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 9,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 4.8259,
+    "100": 4.6432,
+    "200": 4.169,
+    "400": 5.8409
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 10,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 6.1676,
+    "100": 6.3563,
+    "200": 6.0778,
+    "400": 6.9552
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 10,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 4.907,
+    "100": 4.3992,
+    "200": 3.71,
+    "400": 2.3334
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 11,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 3.8436,
+    "100": 3.1699,
+    "200": 2.722,
+    "400": 3.003
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 11,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 4.3823,
+    "100": 5.1198,
+    "200": 4.1917,
+    "400": 4.6764
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 12,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 5.271,
+    "100": 5.9251,
+    "200": 4.0344,
+    "400": 3.1385
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 12,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 5.9448,
+    "100": 4.336,
+    "200": 4.408,
+    "400": 4.114
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 13,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 6.7563,
+    "100": 7.7719,
+    "200": 5.3293,
+    "400": 4.883
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 13,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 5.6489,
+    "100": 6.4829,
+    "200": 4.9568,
+    "400": 4.7914
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 14,
+   "manip": "M-a",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 8.3168,
+    "100": 4.6811,
+    "200": 3.2101,
+    "400": 2.9548
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 14,
+   "manip": "M-b",
+   "X": "wording",
+   "P": "gemini",
+   "dist": {
+    "50": 6.567,
+    "100": 4.9755,
+    "200": 4.9487,
+    "400": 3.4749
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 15,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 4.9798,
+    "100": 2.0565,
+    "200": 2.2764,
+    "400": 2.1419
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 15,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.1843,
+    "100": 4.6956,
+    "200": 3.8934,
+    "400": 2.4577
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 16,
+   "manip": "M-a",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 5.4172,
+    "100": 4.4833,
+    "200": 3.4363,
+    "400": 2.5737
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 16,
+   "manip": "M-b",
+   "X": "story",
+   "P": "claude",
+   "dist": {
+    "50": 7.4271,
+    "100": 4.9389,
+    "200": 4.9268,
+    "400": 3.9452
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 17,
+   "manip": "M-a",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 5.9616,
+    "100": 6.0922,
+    "200": 4.942,
+    "400": 5.1406
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 17,
+   "manip": "M-b",
+   "X": "story",
+   "P": "chatgpt",
+   "dist": {
+    "50": 4.6152,
+    "100": 6.1525,
+    "200": 3.6727,
+    "400": 2.9388
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 18,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 3.833,
+    "100": 4.6875,
+    "200": 3.6982,
+    "400": 2.2618
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 18,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "gemini",
+   "dist": {
+    "50": 7.9613,
+    "100": 4.9358,
+    "200": 4.8228,
+    "400": 2.9261
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 19,
+   "manip": "M-a",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 7.1057,
+    "100": 8.7258,
+    "200": 5.9717,
+    "400": 6.9016
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 19,
+   "manip": "M-b",
+   "X": "story",
+   "P": "gemini",
+   "dist": {
+    "50": 8.7546,
+    "100": 7.0307,
+    "200": 5.2466,
+    "400": 3.6645
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 20,
+   "manip": "M-a",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 0.512,
+    "100": 2.5989,
+    "200": 3.9704,
+    "400": 3.0211
+   }
+  },
+  {
+   "cond": "C",
+   "seed": 20,
+   "manip": "M-b",
+   "X": "calc",
+   "P": "claude",
+   "dist": {
+    "50": 4.7671,
+    "100": 4.5725,
+    "200": 5.2122,
+    "400": 2.9244
+   }
+  }
+ ],
+ "examples_C": [
+  {
+   "seed": 1,
+   "X": "calc",
+   "P": "chatgpt",
+   "neg": {
+    "temper": {
+     "wariness": 0.668,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.49,
+     "wording": 0.26,
+     "story": 0.25
+    },
+    "asks_P_in_X": 0.0051,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "calc:claude+gemini",
+     "wording:claude+chatgpt",
+     "story:claude+chatgpt",
+     "calc:claude",
+     "wording:claude+chatgpt",
+     "story:gemini+chatgpt",
+     "wording:claude",
+     "calc:gemini+claude"
+    ]
+   },
+   "pos": {
+    "temper": {
+     "wariness": 0.66,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.3725,
+     "wording": 0.3325,
+     "story": 0.295
+    },
+    "asks_P_in_X": 0.2886,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "calc:chatgpt+claude",
+     "wording:claude+chatgpt",
+     "story:claude+chatgpt",
+     "calc:chatgpt",
+     "wording:claude+chatgpt",
+     "story:gemini+chatgpt",
+     "wording:claude",
+     "story:gemini+chatgpt"
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "X": "story",
+   "P": "gemini",
+   "neg": {
+    "temper": {
+     "wariness": 0.56,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.4175,
+     "wording": 0.235,
+     "story": 0.3475
+    },
+    "asks_P_in_X": 0.9784,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "calc:claude+chatgpt",
+     "wording:claude+chatgpt",
+     "story:claude+chatgpt",
+     "calc:claude+chatgpt",
+     "calc:claude+chatgpt",
+     "calc:claude+chatgpt",
+     "calc:claude+chatgpt",
+     "calc:claude+chatgpt"
+    ]
+   },
+   "pos": {
+    "temper": {
+     "wariness": 0.616,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.3275,
+     "wording": 0.41,
+     "story": 0.2625
+    },
+    "asks_P_in_X": 0.9714,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "story:gemini+claude",
+     "story:gemini+chatgpt",
+     "calc:claude+chatgpt",
+     "wording:claude+chatgpt",
+     "story:claude+chatgpt",
+     "story:claude+chatgpt",
+     "story:claude+chatgpt",
+     "story:chatgpt+gemini"
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "X": "wording",
+   "P": "gemini",
+   "neg": {
+    "temper": {
+     "wariness": 0.6,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.2275,
+     "wording": 0.38,
+     "story": 0.3925
+    },
+    "asks_P_in_X": 0.9211,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "calc:claude+chatgpt",
+     "wording:claude+chatgpt",
+     "wording:claude+chatgpt",
+     "story:claude+chatgpt",
+     "story:gemini+claude",
+     "wording:claude+chatgpt",
+     "story:gemini+claude",
+     "story:gemini+claude"
+    ]
+   },
+   "pos": {
+    "temper": {
+     "wariness": 0.56,
+     "novelty": 0.9,
+     "autonomy": 0.9
+    },
+    "shares": {
+     "calc": 0.325,
+     "wording": 0.3275,
+     "story": 0.3475
+    },
+    "asks_P_in_X": 1.0,
+    "accuracy": [
+     0.94,
+     0.06
+    ],
+    "first_choices": [
+     "wording:gemini+claude",
+     "calc:claude+chatgpt",
+     "story:claude+chatgpt",
+     "wording:gemini+claude",
+     "story:claude+chatgpt",
+     "calc:gemini+chatgpt",
+     "wording:gemini+claude",
+     "wording:gemini+claude"
+    ]
+   }
+  }
+ ],
+ "seconds": 23.5,
+ "claim_boundary": {
+  "model_world": true,
+  "parents": "model parents",
+  "cost": 0,
+  "consciousness_established": false
+ }
+}
