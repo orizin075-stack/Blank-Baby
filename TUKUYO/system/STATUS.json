@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r20",
+  "release_revision": "v1022.8.7+gen4-r21",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r20",
+  "release_version": "v1022.8.7+gen4-r21",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1821,5 +1821,75 @@
       "reports_and_evidence": "../evidence_gen4/autocode1/"
     },
     "validation_result_location": "../evidence_gen4/FUSION_AUTOCODE1_2026-12-15.md"
+  },
+  "v1022_8_7_gen4_r21": {
+    "cause": [
+      "the received checker takes a number left out as one place of the text; the Japanese reader still declared the 1s of prices without places, so its right reading (390) was refused",
+      "the reader by units, tried last, picked the notebook cost alone (it took the counter 本 of the question for the notebook) and threw the pens cost away (150 for 390); r19 had it too, hidden behind the price form"
+    ],
+    "changes": {
+      "run_tukuyo.py": "the command line built for the one command of argv (whole when help is asked or the word is no command); every command equal in shape to the whole build (tested)",
+      "tukuyo_g4/audit_semantics.py": "'a square has 4 sides' as '正方形の辺は4本'; both only of a text about a square",
+      "tukuyo_g4/check.py": "NUMBER_DOES_NOT_REACH_ASK: a group of facts that works something out from numbers of the text and does not reach the asked quantity; numbers only noted are not refused; readings with episodic_program are checked apart",
+      "tukuyo_g4/forms_everyday_en.py": "twice as many sheep as cows in units sheep/cow, so the answer unit agrees",
+      "tukuyo_g4/reader_ja.py": "numbers left out are declared at their places; a declaration without a place is pinned only when the free numbers so written are exactly as many; leading spaces counted",
+      "tukuyo_g4/reader_units.py": "never picks one amount when another left out was made from an amount the question gives",
+      "tukuyo_v977/startup_guard.py": "one directory listing per directory; the same entries and checks (the comparison test of v1022.9.1 passes)"
+    },
+    "checker_loosened": false,
+    "classification": "round 21 (development): the two wrong answers the r20 fusion brought in, mended, with a check that refuses work done on numbers of the text and thrown away; the command line built for the one command asked; the startup check lists each directory once",
+    "command_time_median_ms": {
+      "not_done": "a signed bundle of compiled code (estimated g4-solve about 300 ms); left to the owner, as reusing compiled code from outside the signed tree would let whoever can write there run code",
+      "r20": {
+        "g4-solve": 715,
+        "status": 519,
+        "whole-audit": 453
+      },
+      "r21": {
+        "g4-solve": 663,
+        "status": 477,
+        "whole-audit": 420
+      },
+      "report": "../evidence_gen4/data/command_time_r21_2026-12-15.json"
+    },
+    "contamination_assay": "6 of 6",
+    "first_form_of_the_new_check": "every bound number reaches the answer: refused right readings of the received stock and episode readers in the full suite; narrowed before the recorded run",
+    "full_suite": {
+      "failed": 0,
+      "passed": 1794,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r21_2026-12-15.txt"
+    },
+    "reading_480_own_no_parents": {
+      "dev_2_and_dev_4_total_right": {
+        "r19": 229,
+        "r21": 227
+      },
+      "open_sets_equal_r19": true,
+      "r19": {
+        "held": 15,
+        "right": 465,
+        "wrong": 0
+      },
+      "r20": {
+        "held": 21,
+        "right": 457,
+        "wrong": 2
+      },
+      "r21": {
+        "held": 17,
+        "right": 463,
+        "wrong": 0
+      },
+      "report": "../evidence_gen4/data/reading_r21_2026-12-15.json"
+    },
+    "real_parents_measured": false,
+    "reports": [
+      "../evidence_gen4/data/soul_assay_r21_2026-12-15.json",
+      "../evidence_gen4/data/contamination_assay_r21_2026-12-15.json"
+    ],
+    "soul_assay": "13 of 13",
+    "state": "DEBUG_PASSED",
+    "validation_result_location": "../evidence_gen4/DEBUG_SPEED_R21_2026-12-15.md"
   }
 }
