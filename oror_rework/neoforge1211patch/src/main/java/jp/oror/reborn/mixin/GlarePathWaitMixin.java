@@ -46,7 +46,7 @@ public abstract class GlarePathWaitMixin {
 
     /** What the glares' walking does, told once a minute: searches by the kind of place, their ends, and the stops. */
     @Unique
-    private static final long[] OROR$SEEN = new long[10];
+    private static final long[] OROR$SEEN = new long[16];
     @Unique
     private static long oror$told;
 
@@ -58,8 +58,8 @@ public abstract class GlarePathWaitMixin {
         } else if (now - oror$told >= 1200) {
             oror$told = now;
             long[] c = OROR$SEEN;
-            LoggerFactory.getLogger("OROR Perf").info("GLARE-PATH-STATS searches {} (to a place {}, to a mob {}, other {}) none {} partial {} whole {}; stops {} (short of a place {}, at it {})",
-                c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9]);
+            LoggerFactory.getLogger("OROR Perf").info("GLARE-PATH-STATS searches {} (to a place {}, to a mob {}, other {}) none {} partial {} whole {}; stops {} (short of a place {}, at it {}); partial to a place: in a solid block {}, in water {}, open air {}, end within 2 blocks {}, nodes {}",
+                c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12], c[13], c[14]);
             java.util.Arrays.fill(c, 0L);
         }
     }
@@ -105,6 +105,15 @@ public abstract class GlarePathWaitMixin {
             return;
         }
         OROR$SEEN[this.path == null ? 4 : this.path.canReach() ? 6 : 5]++;
+        if (this.path != null && !this.path.canReach() && target.getTarget() instanceof BlockPosTracker) {
+            net.minecraft.core.BlockPos at = target.getTarget().currentBlockPosition();
+            net.minecraft.world.level.block.state.BlockState state = mob.level().getBlockState(at);
+            OROR$SEEN[!state.getCollisionShape(mob.level(), at).isEmpty() ? 10 : !state.getFluidState().isEmpty() ? 11 : 12]++;
+            if (this.path.getEndNode() != null && this.path.getEndNode().asBlockPos().distManhattan(at) <= 2) {
+                OROR$SEEN[13]++;
+            }
+            OROR$SEEN[14] += this.path.getNodeCount();
+        }
         if (cir.getReturnValueZ()) {
             return;
         }
