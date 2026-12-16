@@ -1,0 +1,38 @@
+{
+ "schema": "tukuyo.command_time/1",
+ "utc": "2026-12-16",
+ "how": "wall time of one command in a fresh process, a fresh child initialised first; r21 and r22 alternated, 11 rounds, median (ms), the machine idle",
+ "r21": {
+  "g4-solve": 696,
+  "status": 486,
+  "whole-audit": 429
+ },
+ "r22": {
+  "g4-solve": 263,
+  "status": 284,
+  "whole-audit": 250
+ },
+ "what": [
+  "compiled code of the runtime (616 modules) signed with the release and used where it matches the signed tree",
+  "regular expressions of the runtime (606) recorded at signing and handed to the engine for exactly the same pattern and flags"
+ ],
+ "on_off_same_tree_g4_solve_ms": {
+  "bundle_on": "about 270",
+  "TUKUYO_CODE_BUNDLE=off": "about 700"
+ },
+ "bundle_bytes": 6981690,
+ "index_bytes": 153956,
+ "canon_whole_audit_in_process_ms": {
+  "canon_lines": 3309,
+  "canon_bytes": 2136516,
+  "every_line": 484,
+  "from_the_mark_nothing_new": 25,
+  "from_the_mark_10_new_lines": 32,
+  "expected_7_days": "about 2.7 s -> about 0.15 s (most of what is left is reading the JSON of every line)"
+ },
+ "full_suite_slowest_part": {
+  "r21": "18 min 13 s",
+  "r22": "11 min 49 s"
+ },
+ "r17_conclusion_corrected": "r17 found an outside bytecode folder (PYTHONPYCACHEPREFIX) no faster; the CLI turns writing bytecode off at its start, so none was written and that probe measured nothing"
+}

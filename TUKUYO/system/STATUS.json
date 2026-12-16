@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r21",
+  "release_revision": "v1022.8.7+gen4-r22",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r21",
+  "release_version": "v1022.8.7+gen4-r22",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1891,5 +1891,76 @@
     "soul_assay": "13 of 13",
     "state": "DEBUG_PASSED",
     "validation_result_location": "../evidence_gen4/DEBUG_SPEED_R21_2026-12-15.md"
+  },
+  "v1022_8_7_gen4_r22": {
+    "classification": "round 22 (development): the compiled code (616 modules) and the regular expressions (606) of the runtime signed with the release and used only where they match the signed tree; the whole canon audit goes on from a signed mark of the last one",
+    "code_bundle": {
+      "files": [
+        "META/CODE_INDEX.json",
+        "META/CODE_BUNDLE.bin"
+      ],
+      "made_by": "tools/build_code_bundle.py, run by claude_patch_sign.py sign (--no-code-bundle to leave it out)",
+      "used_when": [
+        "the same Python (magic number, implementation, cache tag) without -O",
+        "the receipt signature holds over the manifest, and the outside key when one is given",
+        "the manifest names the index and every module source hash of the index",
+        "per module: the source on disk and the code read have the hashes of the index"
+      ],
+      "turned_off_by": "TUKUYO_CODE_BUNDLE=off",
+      "regular_expressions": "only on the same Python version and regular-expression engine; any other pattern compiled as before"
+    },
+    "canon_audit_mark": {
+      "file": "canon/private/AUDIT_MARK.json",
+      "written": "after a whole audit passes, by the individual itself only",
+      "not_used_when": [
+        "not this individual",
+        "not this canon file",
+        "the canon no longer begins with the bytes it names"
+      ]
+    },
+    "command_time_median_ms": {
+      "r21": {
+        "g4-solve": 696,
+        "status": 486,
+        "whole-audit": 429
+      },
+      "r22": {
+        "g4-solve": 263,
+        "status": 284,
+        "whole-audit": 250
+      },
+      "report": "../evidence_gen4/data/command_time_r22_2026-12-16.json"
+    },
+    "canon_whole_audit_ms_3309_lines": {
+      "every_line": 484,
+      "from_the_mark": 25
+    },
+    "answers_changed": false,
+    "reading_480_own_no_parents": {
+      "right": 463,
+      "held": 17,
+      "wrong": 0
+    },
+    "full_suite": {
+      "passed": 1813,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r22_2026-12-16.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/soul_assay_r22_2026-12-16.json",
+      "../evidence_gen4/data/contamination_assay_r22_2026-12-16.json"
+    ],
+    "r17_corrected": "the outside bytecode probe of r17 measured nothing (the CLI turns writing bytecode off)",
+    "not_done": [
+      "the 4 held problems of the open sets (unchanged since r19)",
+      "Windows and macOS timing",
+      "real LLM parents"
+    ],
+    "real_parents_measured": false,
+    "state": "SPEED_PASSED",
+    "validation_result_location": "../evidence_gen4/SPEED_CANON_R22_2026-12-16.md"
   }
 }

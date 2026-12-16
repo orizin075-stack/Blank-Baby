@@ -244,4 +244,5 @@ python3 -B system/tools/verify_release.py system --trusted-pubkey-file deliverab
 ```
 
 - 鍵が変わると、代謝を動かしている個体は `runtime-trust-rebind --previous-trust-file 古いアンカー` を 1 回実行する必要があります（v1022.6 の README「採用と移行」と同じ）。
+- r22 から、`claude_patch_sign.py sign` は署名の前に、本体の変換済みのプログラムと正規表現の表を作ります（`META/CODE_INDEX.json`・`META/CODE_BUNDLE.bin`、`tools/build_code_bundle.py`）。署名に使った Python と同じ版でだけ使われ、ほかの版では今までどおり元の文から動きます。作らないときは `--no-code-bundle` を付けます。束が今の元の文と合っているかは `python3 -B system/tools/build_code_bundle.py system --check` で確かめられます。
 - 第4世代の版を出すときは、版の名前で署名し、アンカーのファイル名も版の名前にします。正式に採用するときは、利用者ご自身の鍵で署名し直します（v1022.6 の README §3 と同じ手順）。
