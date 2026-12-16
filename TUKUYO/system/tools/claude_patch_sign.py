@@ -22,7 +22,7 @@ def keygen(out):
     (out/'patch_signing.key').write_text(b64(sk.private_bytes_raw()));(out/'patch_signing.pub').write_text(b64(sk.public_key().public_bytes_raw()))
     print(json.dumps({'ok':True,'public_key':b64(sk.public_key().public_bytes_raw())}))
 
-def sign(root,keyfile,revision):
+def sign(root,keyfile,revision,code_bundle=True):
     sk=Ed25519PrivateKey.from_private_bytes(base64.b64decode(keyfile.read_text().strip(),validate=True));pub=b64(sk.public_key().public_bytes_raw())
     meta=root/'META';seed=meta/'TRAINED_SKILLS.json';orig=meta/'TRAINED_SKILLS.v1022_original.json'
     if seed.is_file():
@@ -32,6 +32,11 @@ def sign(root,keyfile,revision):
         seed.write_bytes(canon(new)+b'\n')
     bad=[p for p in root.rglob('*') if '__pycache__' in p.parts or p.suffix in ('.pyc','.pyo') or p.is_symlink()]
     if bad:raise SystemExit('refusing to sign: caches/symlinks present: '+str(bad[:3]))
+    if code_bundle:
+        # r22: the compiled code of the runtime, signed with it (META/CODE_INDEX.json, META/CODE_BUNDLE.bin)
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from build_code_bundle import build
+        build(root)
     old=json.loads((meta/'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
     files={}
     for p in sorted(root.rglob('*')):
@@ -51,6 +56,7 @@ def main():
     ap=argparse.ArgumentParser();s=ap.add_subparsers(dest='cmd',required=True)
     k=s.add_parser('keygen');k.add_argument('--out-dir',type=Path,required=True)
     g=s.add_parser('sign');g.add_argument('root',type=Path);g.add_argument('--private-key',type=Path,required=True);g.add_argument('--revision',default='v1022+claude-patch1')
+    g.add_argument('--no-code-bundle',action='store_true',help='do not make the compiled code of the runtime (META/CODE_*)')
     a=ap.parse_args()
-    keygen(a.out_dir) if a.cmd=='keygen' else sign(a.root.resolve(),a.private_key,a.revision)
+    keygen(a.out_dir) if a.cmd=='keygen' else sign(a.root.resolve(),a.private_key,a.revision,not a.no_code_bundle)
 if __name__=='__main__':main()

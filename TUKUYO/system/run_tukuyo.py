@@ -9,6 +9,11 @@ import os
 from pathlib import Path
 import argparse,hashlib,json,sys,uuid
 sys.dont_write_bytecode=True
+if __name__=='__main__':
+    # r22: the compiled code signed with the release, used only where it matches the signed tree (tukuyo_v977/code_bundle.py)
+    sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))
+    from tukuyo_v977.code_bundle import install as _code_bundle
+    _code_bundle(Path(__file__).resolve().parent)
 
 # v944-v947 bounded science route
 sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))

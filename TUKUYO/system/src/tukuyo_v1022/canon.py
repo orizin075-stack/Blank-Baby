@@ -78,12 +78,47 @@ def content(data):
 
 _LINES_SEEN={}
 
+# r22: the whole audit goes on from where the last one ended. After a whole audit passes, the individual signs a mark of
+# what it checked (canon/private/AUDIT_MARK.json): how many lines, how many bytes, the sha256 of those bytes and the hash
+# of the last line. The next audit takes the lines of those bytes as checked when the file still begins with exactly
+# those bytes (their sha256), and checks every line after them as before (signature, number, the line before). On the
+# 24-hour run's canon, checking every line's signature took about 0.4 s, and it grows with the canon (about 2.7 s for
+# 7 days). A mark that is not this individual's, not of this file, or whose bytes are no longer the beginning of the
+# file is not used: the whole canon is checked as before. Whoever holds the individual's key can sign a mark, as he
+# can sign a line.
+MARK_SCHEMA='tukuyo.v1022.canon_audit_mark/1'
+def mark_path(data):return Path(data)/'canon'/'private'/'AUDIT_MARK.json'
+
+def _audit_mark(data,f,pub,ident):
+    """the signed mark of the last whole audit of this canon, when it is this individual's and of this file"""
+    p=mark_path(data)
+    if not p.is_file():return None
+    from tukuyo_v977.whole_state import _verify
+    try:
+        env=json.loads(p.read_text(encoding='utf-8'));m=env['payload']
+        if not _verify(env,pub) or m.get('schema')!=MARK_SCHEMA or m.get('individual_id')!=ident or m.get('canon_file')!=str(f):return None
+        if type(m.get('n')) is not int or m['n']<1 or type(m.get('bytes')) is not int or m['bytes']<1:return None
+        if not all(isinstance(m.get(k),str) and len(m[k])==64 for k in ('prefix_sha256','line_sha256')):return None
+        return m
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):return None
+
+def _write_mark(data,f,ls,ident):
+    """after a whole audit passed: what it checked, signed by the individual"""
+    if not len(ls) or ls.nbytes is None:return None
+    from tukuyo_common.atomic_fs import atomic_write_bytes
+    from tukuyo_v977.whole_state import _sign,canon as _canon
+    m={'schema':MARK_SCHEMA,'individual_id':ident,'canon_file':str(f),'n':len(ls),'bytes':ls.nbytes,'prefix_sha256':ls.sha,
+       'line_sha256':ls[-1][1],'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+    atomic_write_bytes(mark_path(data),_canon(_sign(data,m))+b'\n')
+    return {'n':m['n'],'bytes':m['bytes']}
+
 class _Lines:
     """the lines of a canon, each (envelope, its hash). A hash is worked out when it is asked for: a command that needs
     only the last line does not hash every line (v1022.9.1: on the 24-hour run's canon of 3,276 lines the check before
     a command went from about 39 ms to about 12 ms; it grows with the canon). 'all' hashes every line, as the chain needs"""
-    __slots__=('envs','_h')
-    def __init__(s,envs,hashes=None):s.envs=envs;s._h=list(hashes) if hashes is not None else [None]*len(envs)
+    __slots__=('envs','_h','trusted','nbytes','sha')
+    def __init__(s,envs,hashes=None,trusted=0,nbytes=None,sha=None):
+        s.envs=envs;s._h=list(hashes) if hashes is not None else [None]*len(envs);s.trusted=trusted;s.nbytes=nbytes;s.sha=sha
     def __len__(s):return len(s.envs)
     def _hash(s,i):
         h=s._h[i]
@@ -98,7 +133,7 @@ class _Lines:
         for i in range(len(s.envs)):yield (s.envs[i],s._hash(i))
     def kinds(s):return [e['payload']['kind'] for e in s.envs]
 
-def _lines(f,verify_with=None,ident=None):
+def _lines(f,verify_with=None,ident=None,mark=None):
     """the lines of the canon, each (envelope, its hash); ValueError CANON_NOT_ITS_OWN when one is not signed by this
     individual's key, CANON_CHAIN when the chain is broken. verify_with: the public key ('last' checks the last line only)
 
@@ -111,18 +146,28 @@ def _lines(f,verify_with=None,ident=None):
     for mode in ((vw,) if vw is None or vw[1]=='all' else (vw,(vw[0],'all'))):
         hit=_LINES_SEEN.get((at,mode))
         if hit is not None:return hit
-    out=_read_lines(f,verify_with,ident)
+    out=_read_lines(f,verify_with,ident,mark)
     if len(_LINES_SEEN)>16:_LINES_SEEN.clear()
     _LINES_SEEN[(at,vw)]=out
     return out
 
-def _read_lines(f,verify_with,ident):
+def _read_lines(f,verify_with,ident,mark=None):
     envs=[];prev='0'*64;chain=verify_with is not None and verify_with[1]=='all';hs=[] if chain else None
-    raw=[x for x in f.read_text(encoding='utf-8').splitlines() if x.strip()]
+    b=f.read_bytes();raw=[x for x in b.decode('utf-8').splitlines() if x.strip()]
+    trusted=0
+    if chain and mark is not None and len(b)>=mark['bytes'] and b[mark['bytes']-1:mark['bytes']]==b'\n' and \
+            hashlib.sha256(b[:mark['bytes']]).hexdigest()==mark['prefix_sha256'] and \
+            sum(1 for x in b[:mark['bytes']].decode('utf-8').splitlines() if x.strip())==mark['n']:
+        trusted=mark['n']
     from tukuyo_v977.whole_state import _verify
     for i,x in enumerate(raw,1):
         try:env=json.loads(x);q=env['payload'];q.get
         except (ValueError,KeyError,TypeError,AttributeError):raise ValueError('CANON_MALFORMED') from None
+        if i<=trusted:
+            # checked by the last whole audit (its signed mark), byte for byte the same
+            envs.append(env);hs.append(mark['line_sha256'] if i==trusted else None)
+            if i==trusted:prev=mark['line_sha256']
+            continue
         full=verify_with is not None and (chain or i==len(raw))
         if full:
             if not _verify(env,verify_with[0]) or q.get('schema')!=SCHEMA or q.get('individual_id')!=ident:raise ValueError('CANON_NOT_ITS_OWN')
@@ -131,7 +176,8 @@ def _read_lines(f,verify_with,ident):
             if q.get('n')!=i or q.get('previous_line_sha256')!=prev or q.get('kind') not in KINDS:raise ValueError('CANON_CHAIN')
             hs.append(h);prev=h
         envs.append(env)
-    return _Lines(envs,hs)
+    whole=chain and b.endswith(b'\n')
+    return _Lines(envs,hs,trusted,len(b) if whole else None,hashlib.sha256(b).hexdigest() if whole else None)
 
 def _pub(data):
     from tukuyo_v977.whole_state import _key_paths
@@ -342,9 +388,16 @@ def audit(data):
     f=canon_file(data)
     if f is None:return {'ok':True,'kept':False}
     try:
-        ls=_lines(f,(_pub(data),'all'),_identity(data));s=status(data)
+        pub,ident=_pub(data),_identity(data)
+        ls=_lines(f,(pub,'all'),ident,_audit_mark(data,f,pub,ident));s=status(data)
     except ValueError as e:return {'ok':False,'kept':True,'errors':[str(e)]}
     kinds={}
     for k in ls.kinds():kinds[k]=kinds.get(k,0)+1
     bad=s['state'] not in ('IN_SYNC','NEW','DEAD_SELF')
-    return {'ok':not bad,'kept':True,'state':s['state'],'lines':len(ls),'kinds':kinds,'errors':['CANON_'+s['state']] if bad else [],'status':s}
+    checked={'lines_taken_from_the_last_audit':ls.trusted,'lines_checked_now':len(ls)-ls.trusted}
+    if not bad:
+        # only the individual itself (a copy left behind or a branch does not mark)
+        try:checked['mark']=_write_mark(data,f,ls,ident)
+        except (OSError,ValueError) as e:checked['mark']={'not_written':type(e).__name__}
+    return {'ok':not bad,'kept':True,'state':s['state'],'lines':len(ls),'kinds':kinds,'errors':['CANON_'+s['state']] if bad else [],'status':s,
+            'checked':checked}
