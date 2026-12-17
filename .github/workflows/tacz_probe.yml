@@ -21,11 +21,9 @@ jobs:
           mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
           curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o tacz.jar https://mediafilez.forgecdn.net/files/9027/337/tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar
           mkdir x && (cd x && unzip -q ../tacz.jar '*.class' '*.json')
-          for k in com/tacz/guns/entity/shooter/LivingEntityReload com/tacz/guns/entity/shooter/LivingEntityAim com/tacz/guns/entity/shooter/LivingEntityCrawl \
-                   com/tacz/guns/entity/shooter/LivingEntityBolt com/tacz/guns/entity/shooter/LivingEntityMelee com/tacz/guns/entity/shooter/LivingEntitySpeedModifier \
-                   com/tacz/guns/entity/shooter/LivingEntityHeat com/tacz/guns/entity/shooter/LivingEntitySprint com/tacz/guns/entity/shooter/ShooterDataHolder \
-                   com/tacz/guns/api/item/IGun com/tacz/guns/entity/sync/core/SyncedDataKey; do
-            echo "=================== $k"; javap -p -c -cp x "$k" | head -n 700
+          for k in com/tacz/guns/entity/shooter/LivingEntityShoot com/tacz/guns/entity/shooter/LivingEntityMelee com/tacz/guns/entity/shooter/LivingEntityDrawGun; do
+            echo "=================== $k"; javap -p -c -cp x "$k" | sed -n '/getShootCoolDown()\|getMeleeCoolDown()\|getDrawCoolDown()/,/^$/p'
           done
-          echo "== who else calls these ticks or the shooter data"; grep -rlE 'tickReloadState|getProcessedSprintStatus|updateSpeedModifier' x --include='*.class'
-          grep -rl 'MinecraftServer' x/com/tacz/guns/mixin --include='*.class'
+          echo "=================== holder init"; javap -p -c -cp x com/tacz/guns/entity/shooter/ShooterDataHolder | sed -n '/ShooterDataHolder();/,/^$/p;/void initialData/,/^$/p'
+          echo "=================== mixin annotations"; javap -p -v -cp x com/tacz/guns/mixin/common/LivingEntityMixin | grep -nE 'onTickServerSide|Inject|At|tick|RuntimeInvisible|method|value|HEAD|TAIL|RETURN' | head -n 80
+          javap -p -cp x com/tacz/guns/api/entity/IGunOperator | head -n 60
