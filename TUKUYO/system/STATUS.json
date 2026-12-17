@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r22",
+  "release_revision": "v1022.8.7+gen4-r23",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r22",
+  "release_version": "v1022.8.7+gen4-r23",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -1962,5 +1962,105 @@
     "real_parents_measured": false,
     "state": "SPEED_PASSED",
     "validation_result_location": "../evidence_gen4/SPEED_CANON_R22_2026-12-16.md"
+  },
+  "v1022_8_7_gen4_r23": {
+    "classification": "round 23 (development): more of third-party English problems read alone (ASDiv dev: half A worked on, half B counted only); criteria R1-R5 written before (evidence_gen4/READING_ASDIV_R23_2026-12-17.md, 2b27c99)",
+    "new_forms": {
+      "tukuyo_g4/forms_division_en.py": [
+        "share_left",
+        "last_day",
+        "not_full",
+        "containers"
+      ],
+      "tukuyo_g4/forms_relations_en.py": [
+        "difference",
+        "ratio",
+        "each_holds",
+        "same_total",
+        "each_times"
+      ]
+    },
+    "checker_loosened": false,
+    "held_back_by_the_new_forms": [
+      "a question about a thing, a kind or a person the story does not tell",
+      "numbers of two different people",
+      "a ratio asked of a thing it does not name",
+      "two things told side by side (which is shared)",
+      "so many for each one when how many ones is not told",
+      "a whole told beside its parts"
+    ],
+    "asdiv_dev_own": {
+      "r22": {
+        "correct": 531,
+        "wrong": 3,
+        "abstain": 549
+      },
+      "r23": {
+        "correct": 569,
+        "wrong": 3,
+        "abstain": 511
+      },
+      "A_worked_on": {
+        "r22": {
+          "correct": 263,
+          "wrong": 2
+        },
+        "r23": {
+          "correct": 293,
+          "wrong": 2
+        }
+      },
+      "B_counted_only": {
+        "r22": {
+          "correct": 268,
+          "wrong": 1
+        },
+        "r23": {
+          "correct": 276,
+          "wrong": 1
+        }
+      }
+    },
+    "mgsm_ja_dev_own": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 139
+    },
+    "reading_480_own_no_parents": {
+      "right": 463,
+      "held": 17,
+      "wrong": 0,
+      "dev_2_and_dev_4_right": 227
+    },
+    "criteria": {
+      "R1": "not met as written: the 2 wrong of A are problems whose given answer is wrong (59 for a sequence given as 50; 701/7 for a mean given as 100.1)",
+      "R2": "met (A 263 -> 293)",
+      "R3": "met (B 268 -> 276)",
+      "R4": "met",
+      "R5": "met"
+    },
+    "verdict": "not passed as written (R1); four of five met",
+    "full_suite": {
+      "passed": 1849,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r23_2026-12-17.txt",
+      "first_run": "4 failed: wrong answers of the new forms on questions the tests hold back; fixed before the recorded run"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/reading_asdiv_r23_2026-12-17.json",
+      "../evidence_gen4/data/soul_assay_r23_2026-12-17.json",
+      "../evidence_gen4/data/contamination_assay_r23_2026-12-17.json"
+    ],
+    "left_for_later": [
+      "the readers before r23 still answer some questions about a person the story does not tell",
+      "MGSM Japanese (many steps) not read"
+    ],
+    "test_splits_used": false,
+    "real_parents_measured": false,
+    "state": "READING_R4_OF_R5",
+    "validation_result_location": "../evidence_gen4/READING_ASDIV_R23_2026-12-17.md"
   }
 }
