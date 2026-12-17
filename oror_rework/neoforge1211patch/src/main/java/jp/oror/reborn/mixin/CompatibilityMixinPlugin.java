@@ -24,6 +24,9 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * falling living entity's feet for a fluid it might stand on, every tick) asks {@code FluidGate.living} in place of its
  * own "is a living entity" test, so it passes over an entity with no fluid at all in the blocks it would look at, as it
  * passes over an entity that is not living (see FluidGate).
+ *
+ * (r104) After the mixins on LivingEntity are applied, TACZ's shooter tick handler first asks {@code TaczRest.rest},
+ * and returns at once when it says the entity is a mob at rest with no TACZ gun (see TaczRest).
  */
 public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
     private static final Map<String, String> NEEDS = Map.ofEntries(
@@ -40,7 +43,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("NightfallEnemyRecoveryMixin", "indestructible"),
         Map.entry("NightfallIntegratedProviderMixin", "indestructible"),
         Map.entry("NightfallNativeParryFeedbackMixin", "indestructible"),
-        Map.entry("LionfishFluidGateMixin", "lionfishapi"));
+        Map.entry("LionfishFluidGateMixin", "lionfishapi"),
+        Map.entry("TaczRestMixin", "tacz"));
 
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
@@ -85,7 +89,32 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
     public void postApply(String target, ClassNode node, String mixin, IMixinInfo info) {
         if (mixin.endsWith(".LionfishFluidGateMixin")) {
             gateLionfish(node);
+        } else if (mixin.endsWith(".TaczRestMixin")) {
+            gateTacz(node);
         }
+    }
+
+    private static void gateTacz(ClassNode node) {
+        org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger("OROR Perf");
+        for (MethodNode m : node.methods) {
+            if (!m.name.contains("tacz") || !m.name.endsWith("onTickServerSide")
+                || !m.desc.equals("(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V")
+                || (m.access & Opcodes.ACC_STATIC) != 0) {
+                continue;
+            }
+            org.objectweb.asm.tree.InsnList gate = new org.objectweb.asm.tree.InsnList();
+            org.objectweb.asm.tree.LabelNode go = new org.objectweb.asm.tree.LabelNode();
+            gate.add(new org.objectweb.asm.tree.VarInsnNode(Opcodes.ALOAD, 0));
+            gate.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "jp/oror/reborn/perf/TaczRest", "rest", "(Ljava/lang/Object;)Z", false));
+            gate.add(new org.objectweb.asm.tree.JumpInsnNode(Opcodes.IFEQ, go));
+            gate.add(new org.objectweb.asm.tree.InsnNode(Opcodes.RETURN));
+            gate.add(go);
+            m.instructions.insert(gate);
+            m.maxStack = Math.max(m.maxStack, 1);
+            log.info("TACZ-REST TACZ's shooter tick asks first whether the entity is at rest ({})", m.name);
+            return;
+        }
+        log.warn("TACZ-REST TACZ's shooter tick handler not found in LivingEntity; left as it is");
     }
 
     private static void gateLionfish(ClassNode node) {
