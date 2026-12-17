@@ -1,0 +1,19 @@
+r23 full suite on the frozen signed copy (v1022.8.7+gen4-r23, final), four parts run side by side, 2026-12-17 (UTC)
+-- part 1 (38 test files)
+start 2026-12-17T09:22:47Z
+554 passed in 869.91s (0:14:29)
+exit=0 end 2026-12-17T09:37:18Z
+-- part 2 (38 test files)
+start 2026-12-17T09:22:47Z
+482 passed in 504.67s (0:08:24)
+exit=0 end 2026-12-17T09:31:13Z
+-- part 3 (38 test files)
+start 2026-12-17T09:22:47Z
+417 passed in 612.93s (0:10:12)
+exit=0 end 2026-12-17T09:33:01Z
+-- part 4 (38 test files)
+start 2026-12-17T09:22:47Z
+396 passed in 906.09s (0:15:06)
+exit=0 end 2026-12-17T09:37:54Z
+total: 1849 passed, 0 failed, 0 skipped (r22: 1813; new in r23: 36 in test_v1022_9_8_r23_more_forms.py)
+the first run of this round (before the guards) failed 4 tests that hold questions back: test_g4_forms_more2, test_g4_reader, test_g4_forms_more, test_g4_reader_diff (wrong answers of the new forms; fixed, see READING_ASDIV_R23_2026-12-17.md)
