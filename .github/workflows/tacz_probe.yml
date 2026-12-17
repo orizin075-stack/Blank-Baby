@@ -21,13 +21,11 @@ jobs:
           mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
           curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o tacz.jar https://mediafilez.forgecdn.net/files/9027/337/tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar
           mkdir x && (cd x && unzip -q ../tacz.jar '*.class' '*.json')
-          echo "== mixin configs"; for m in x/*.mixins.json; do echo "-- $m"; cat "$m"; echo; done
-          echo "== classes mentioning onTickServerSide or ShooterTick"
-          grep -rlE 'onTickServerSide|tickServerSide' x --include='*.class' | head -n 40
-          for c in $(grep -rlE 'onTickServerSide' x --include='*.class' | head -n 10); do
-            k=${c#x/}; k=${k%.class}
-            echo "=================== $k"; javap -p -c -cp x "$k" | head -n 900
+          for k in com/tacz/guns/entity/shooter/LivingEntityReload com/tacz/guns/entity/shooter/LivingEntityAim com/tacz/guns/entity/shooter/LivingEntityCrawl \
+                   com/tacz/guns/entity/shooter/LivingEntityBolt com/tacz/guns/entity/shooter/LivingEntityMelee com/tacz/guns/entity/shooter/LivingEntitySpeedModifier \
+                   com/tacz/guns/entity/shooter/LivingEntityHeat com/tacz/guns/entity/shooter/LivingEntitySprint com/tacz/guns/entity/shooter/ShooterDataHolder \
+                   com/tacz/guns/api/item/IGun com/tacz/guns/entity/sync/core/SyncedDataKey; do
+            echo "=================== $k"; javap -p -c -cp x "$k" | head -n 700
           done
-          echo "== shooter data holder and synced data"
-          for c in $(find x -path '*entity/shooter*' -name '*.class' | head -n 40); do k=${c#x/}; k=${k%.class}; echo "----- $k"; javap -p -cp x "$k"; done
-          for c in $(find x -path '*entity/sync*' -name '*.class' | head -n 40); do k=${c#x/}; k=${k%.class}; echo "----- $k"; javap -p -c -cp x "$k" | head -n 300; done
+          echo "== who else calls these ticks or the shooter data"; grep -rlE 'tickReloadState|getProcessedSprintStatus|updateSpeedModifier' x --include='*.class'
+          grep -rl 'MinecraftServer' x/com/tacz/guns/mixin --include='*.class'
