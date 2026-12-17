@@ -19,9 +19,11 @@ from fractions import Fraction
 from . import numbers as N
 from .forms_en import _Spec
 from .reader_en import sentences
-from .forms_division_en import sing,_after,one_holder
+from .forms_division_en import sing,_after,one_holder,names_told
 
 FORM='tukuyo.g4.forms_relations_en/1'
+KINDS=set('red blue green yellow black white pink purple orange brown gray grey gold silver big small large little tall short long '
+          'old new young hot cold first second third last left right upper lower boys girls adults children men women'.split())
 STOPW={'the','a','an','of','to','was','were','is','are','be','been','that','who','which','his','her','their','its','in','on','at',
        'for','with','by','and','or','if','there','it','he','she','they','we','you','i','had','has','have','did','do','does','what',
        'how','many','much','compared','ratio','than','then','so','still'}
@@ -73,7 +75,7 @@ def read(text):
     try:
         for f in (_difference,_ratio,_each_holds,_same_total,_each_times):
             r=f(text)
-            if r and (f in (_same_total,_difference) or one_holder(text,[n for n in N.find(text) if not N.optional(n,text) and not _time_one(text,n)])):return r
+            if r and names_told(text) and (f in (_same_total,_difference) or one_holder(text,[n for n in N.find(text) if not N.optional(n,text) and not _time_one(text,n)])):return r
     except (ArithmeticError,ValueError,KeyError,IndexError,TypeError,AttributeError,re.error):
         return None
     return None
@@ -88,6 +90,18 @@ def _difference(text):
     if not m:return None
     a=a+m.start('q')
     if any(n.start>=a for n in nums):return None            # the numbers are told before the question
+    # a kind the story does not tell ('3 red pens and 8 blue pens ... red pens and green pens')
+    told={w.lower() for w in re.findall(r"[A-Za-z]+",text[:a])}
+    if any(w.lower() in KINDS and w.lower() not in told for w in re.findall(r"[A-Za-z]+",text[a:b])):return None
+    # each number is of a thing the question asks about, or of a measure, or of nothing said ('nine of them'):
+    # '129 stickers ... 140 stamps ... Lena's stickers and Omar's stickers' is held back
+    from .forms_everyday_en import unit as munit
+    asked={sing(w.lower()) for w in re.findall(r"[A-Za-z]+",text[a:b])}
+    for n in nums:
+        w=re.match(r"\s*([A-Za-z]+)",text[n.end:n.end+20])
+        w=sing(w.group(1).lower()) if w else ''
+        if w and w not in asked and not munit(w) and not munit(w+'s') and w not in ('but','and','of','left','more','them','it','each','in','on','at',
+                                                                                       'for','to','from','with','was','were','is','are','now'):return None
     if nums[0].value==nums[1].value:return None
     big,small=(nums[0],nums[1]) if nums[0].value>nums[1].value else (nums[1],nums[0])
     from .forms_everyday_en import unit as munit

@@ -24,9 +24,9 @@
     "abstain": 230
    },
    "B": {
-    "correct": 279,
+    "correct": 276,
     "wrong": 1,
-    "abstain": 278
+    "abstain": 281
    }
   }
  },
@@ -38,9 +38,9 @@
   },
   "r23": {
    "items": 1083,
-   "correct": 572,
+   "correct": 569,
    "wrong": 3,
-   "abstain": 508
+   "abstain": 511
   }
  },
  "mgsm_ja_dev": {
@@ -229,5 +229,9 @@
    "r23": 227
   }
  },
- "results_sha256": "0163811d1617f7f217d4f23a170cbe08bf68ef8d741c464b892787a54ef10309"
+ "results_sha256": "ac2184f40d677c863dd8addabc21e3e97cf5c8fe35e37e908ef6702107543946",
+ "b_measured": [
+  "279 right with the first version (before the full suite)",
+  "276 right with the final version: the guards added after the full suite found 4 wrong answers of the new forms hold 3 more of B back"
+ ]
 }

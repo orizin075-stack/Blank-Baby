@@ -89,6 +89,14 @@ def one_holder(text,nums):
     return all(x&named[0] for x in named[1:]) if named else True
 
 
+def names_told(text):
+    """every name the question says is a name the story said ('... Lena's stickers and Kim's stickers?' with no Kim)"""
+    ss=sentences(text)
+    if not ss:return True
+    a,b=ss[-1]
+    return _names(text[a:b])<=_names(text[:a])|_names(re.split(r",\s*(?=(?:how|what|find)\b)",text[a:b],flags=re.I)[0] if re.match(r"\s*if\b",text[a:b],re.I) else '')
+
+
 def _two(text):
     nums=[n for n in N.find(text) if not N.optional(n,text)]
     if len(nums)!=2:return None
@@ -126,7 +134,7 @@ def read(text):
     try:
         for f in (_share_left,_last_day,_not_full,_containers):
             r=f(text)
-            if r and one_holder(text,[n for n in N.find(text) if not N.optional(n,text)]):return r
+            if r and names_told(text) and one_holder(text,[n for n in N.find(text) if not N.optional(n,text)]):return r
     except (ArithmeticError,ValueError,KeyError,IndexError,TypeError,AttributeError,re.error):
         return None
     return None
