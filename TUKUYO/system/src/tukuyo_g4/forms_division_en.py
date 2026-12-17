@@ -70,6 +70,25 @@ def _question(text):
     return (a+m.start(),b),heads,q
 
 
+STARTERS={'If','The','A','An','Each','Every','How','What','There','One','He','She','They','It','His','Her','Their','Its','We','I','You',
+          'Then','After','Before','When','While','At','In','On','For','During','Divide','Find','Some','All','Both','Now','Yesterday','Today'}
+def _names(s):
+    return {w for w in re.findall(r"\b[A-Z][a-z]+\b",s) if w not in STARTERS}
+
+def one_holder(text,nums):
+    """the people the sentences of the numbers and the question name are one: a number of one person's and a number
+    of another's are never put together ('Tom reads 20 pages per day. Ann reads for 4 days. How many pages does Tom
+    read?')"""
+    ss=sentences(text)
+    def sent(pos):
+        for a,b in ss:
+            if a<=pos<b:return text[a:b]
+        return ''
+    sets=[_names(sent(n.start)) for n in nums]+[_names(text[ss[-1][0]:ss[-1][1]])] if ss else []
+    named=[x for x in sets if x]
+    return all(x&named[0] for x in named[1:]) if named else True
+
+
 def _two(text):
     nums=[n for n in N.find(text) if not N.optional(n,text)]
     if len(nums)!=2:return None
@@ -107,7 +126,7 @@ def read(text):
     try:
         for f in (_share_left,_last_day,_not_full,_containers):
             r=f(text)
-            if r:return r
+            if r and one_holder(text,[n for n in N.find(text) if not N.optional(n,text)]):return r
     except (ArithmeticError,ValueError,KeyError,IndexError,TypeError,AttributeError,re.error):
         return None
     return None

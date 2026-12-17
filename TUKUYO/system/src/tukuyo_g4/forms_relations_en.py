@@ -19,7 +19,7 @@ from fractions import Fraction
 from . import numbers as N
 from .forms_en import _Spec
 from .reader_en import sentences
-from .forms_division_en import sing,_after
+from .forms_division_en import sing,_after,one_holder
 
 FORM='tukuyo.g4.forms_relations_en/1'
 STOPW={'the','a','an','of','to','was','were','is','are','be','been','that','who','which','his','her','their','its','in','on','at',
@@ -73,7 +73,7 @@ def read(text):
     try:
         for f in (_difference,_ratio,_each_holds,_same_total,_each_times):
             r=f(text)
-            if r:return r
+            if r and (f in (_same_total,_difference) or one_holder(text,[n for n in N.find(text) if not N.optional(n,text) and not _time_one(text,n)])):return r
     except (ArithmeticError,ValueError,KeyError,IndexError,TypeError,AttributeError,re.error):
         return None
     return None
@@ -124,6 +124,15 @@ def _ratio(text):
     a,b=ss[-1];q=text[a:b]
     if not re.search(r"\bhow many\b|\bwhat is the (?:combined|total)\b",q,re.I):return None
     total=bool(re.search(r"\b(?:total|combined|altogether|in all|in total|together)\b",q,re.I))
+    # what the question asks is a part of the ratio: the other part ('how many lions'), or, with no other part named,
+    # the thing of the ratio; for the total, a thing of the ratio or of the given number. Never a thing the ratio does not
+    # name ('the ratio of zebras to lions ... how many tigers')
+    qw=_words(q)-{'total','combined','altogether','all','together','amount','number'}
+    if total:
+        if not qw&(t1|t2|g):return None
+    elif terms[1:] :
+        if not qw&(only1 if second else only2) or qw&(only2 if second else only1):return None
+    elif not qw&t1:return None
     other=given.value*Q/P
     if other.denominator!=1:return None
     s=_S(text,nums);n=s.bind('given',gi,'1')
