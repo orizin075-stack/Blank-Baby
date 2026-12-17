@@ -1,0 +1,233 @@
+{
+ "schema": "tukuyo.reading_measure/1",
+ "utc": "2026-12-17",
+ "route": "own reading only (llm off, nothing learned), tools/g4_bench.py run --system g4 --split dev",
+ "data": "ASDiv (Miao et al. 2020, CC BY-NC 4.0) and MGSM (Shi et al. 2022) fetched by g4_bench.py fetch and checked by their pinned sha256; not shipped",
+ "split_of_asdiv_dev": "sha256 of tukuyo-r23-asdiv-dev-half:<id>, first byte odd -> B (counted only), even -> A (worked on)",
+ "asdiv_dev": {
+  "r22": {
+   "A": {
+    "correct": 263,
+    "wrong": 2,
+    "abstain": 260
+   },
+   "B": {
+    "correct": 268,
+    "wrong": 1,
+    "abstain": 289
+   }
+  },
+  "r23": {
+   "A": {
+    "correct": 293,
+    "wrong": 2,
+    "abstain": 230
+   },
+   "B": {
+    "correct": 279,
+    "wrong": 1,
+    "abstain": 278
+   }
+  }
+ },
+ "asdiv_dev_total": {
+  "r22": {
+   "correct": 531,
+   "wrong": 3,
+   "abstain": 549
+  },
+  "r23": {
+   "items": 1083,
+   "correct": 572,
+   "wrong": 3,
+   "abstain": 508
+  }
+ },
+ "mgsm_ja_dev": {
+  "r22": {
+   "correct": 0,
+   "wrong": 0,
+   "abstain": 139
+  },
+  "r23": {
+   "items": 139,
+   "correct": 0,
+   "wrong": 0,
+   "abstain": 139
+  }
+ },
+ "a_changes_by_id": [
+  {
+   "id": "nluds-0227",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0496",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0504",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0506",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0759",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0761",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0765",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0772",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0789",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-0799",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1236",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1261",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1264",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1275",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1276",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1277",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1278",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1290",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1538",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1559",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1560",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1583",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1653",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1663",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1669",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1683",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1686",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1732",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-1743",
+   "r22": "abstain",
+   "r23": "correct"
+  },
+  {
+   "id": "nluds-2150",
+   "r22": "abstain",
+   "r23": "correct"
+  }
+ ],
+ "a_wrong_both_gold": {
+  "nluds-1079": "14, 23, 32, 41, 50: the sixth is 59 (TUKUYO); the set says 50",
+  "nluds-1985": "the mean of 100, 92, 109, 96, 103, 96, 105 is 701/7 (TUKUYO); the set says 100.1, rounded"
+ },
+ "b_wrong": "1 in r22 and in r23; not looked at",
+ "the_480": {
+  "r22": {
+   "right": 463,
+   "held": 17,
+   "wrong": 0
+  },
+  "r23": {
+   "right": 463,
+   "held": 17,
+   "wrong": 0
+  },
+  "dev_2_and_dev_4_right": {
+   "r22": 227,
+   "r23": 227
+  }
+ },
+ "results_sha256": "0163811d1617f7f217d4f23a170cbe08bf68ef8d741c464b892787a54ef10309"
+}

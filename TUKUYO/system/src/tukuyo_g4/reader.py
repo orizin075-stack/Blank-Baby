@@ -153,6 +153,17 @@ def read(text,*,_checked=None):
     if e and e.get('spec'):
         why=_refused(text,e['spec'],_checked)
         if not why:return e
+    # r23: a division with a remainder, as third-party problems write it (forms_division_en)
+    from . import forms_division_en
+    d=forms_division_en.read(text)
+    if d and d.get('spec'):
+        why=_refused(text,d['spec'],_checked)
+        if not why:return d
+    from . import forms_relations_en
+    d=forms_relations_en.read(text)
+    if d and d.get('spec'):
+        why=_refused(text,d['spec'],_checked)
+        if not why:return d
     # round 11: the reader by what the amounts are (reader_units), when no reader by wording reads it
     from . import reader_units
     u=reader_units.read_en(text)
