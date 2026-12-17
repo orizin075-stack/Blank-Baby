@@ -1,0 +1,33 @@
+# One-off look at what TACZ 1.1.8 does every tick for every living entity (its LivingEntity mixin and the
+# shooter-data tick), to see whether mobs that never hold a TACZ gun can skip it without any change in behaviour.
+# javap output goes to the job log only; nothing from the jar is committed.
+name: TACZ tick probe
+on:
+  push:
+    branches: [claude/jolly-einstein-wvpjq1]
+    paths: ['.github/workflows/tacz_probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch and look
+        run: |
+          mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
+          curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o tacz.jar https://mediafilez.forgecdn.net/files/9027/337/tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar
+          mkdir x && (cd x && unzip -q ../tacz.jar '*.class' '*.json')
+          echo "== mixin configs"; for m in x/*.mixins.json; do echo "-- $m"; cat "$m"; echo; done
+          echo "== classes mentioning onTickServerSide or ShooterTick"
+          grep -rlE 'onTickServerSide|tickServerSide' x --include='*.class' | head -n 40
+          for c in $(grep -rlE 'onTickServerSide' x --include='*.class' | head -n 10); do
+            k=${c#x/}; k=${k%.class}
+            echo "=================== $k"; javap -p -c -cp x "$k" | head -n 900
+          done
+          echo "== shooter data holder and synced data"
+          for c in $(find x -path '*entity/shooter*' -name '*.class' | head -n 40); do k=${c#x/}; k=${k%.class}; echo "----- $k"; javap -p -cp x "$k"; done
+          for c in $(find x -path '*entity/sync*' -name '*.class' | head -n 40); do k=${c#x/}; k=${k%.class}; echo "----- $k"; javap -p -c -cp x "$k" | head -n 300; done
