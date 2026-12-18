@@ -1,0 +1,25 @@
+# One-off look at Multiplayer Boss Fight 1.0.3's default boss config (it names an attribute operation 1.21.1 does not
+# have, so none of its entries load) and at how it reads that file, to write a config it can read. Job log only.
+name: Multiplayer Boss Fight config probe
+on:
+  push:
+    branches: [claude/jolly-einstein-wvpjq1]
+    paths: ['.github/workflows/mbf_probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch and look
+        run: |
+          mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
+          curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o mbf.jar https://mediafilez.forgecdn.net/files/8165/250/multiplayer_boss_fight-neoforge1.21.1-1.0.3.jar
+          mkdir x && (cd x && unzip -q ../mbf.jar)
+          find x -type f ! -name '*.class' | sed 's/^x\///' | sort
+          for f in $(find x -type f \( -name '*.json' -o -name '*.toml' \) ! -path '*/lang/*' | head -n 20); do echo "=================== $f"; head -c 6000 "$f"; echo; done
+          for c in $(find x -name '*.class' | grep -iE 'Boss|Config' | head -n 20); do k=${c#x/}; k=${k%.class}; echo "=================== $k"; javap -p -c -cp x "$k" | grep -nE 'public|private|static|ldc|invoke|getstatic' | head -n 250; done
