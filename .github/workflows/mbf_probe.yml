@@ -20,6 +20,6 @@ jobs:
           mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
           curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o mbf.jar https://mediafilez.forgecdn.net/files/8165/250/multiplayer_boss_fight-neoforge1.21.1-1.0.3.jar
           mkdir x && (cd x && unzip -q ../mbf.jar)
-          find x -type f ! -name '*.class' | sed 's/^x\///' | sort
-          for f in $(find x -type f \( -name '*.json' -o -name '*.toml' \) ! -path '*/lang/*' | head -n 20); do echo "=================== $f"; head -c 6000 "$f"; echo; done
-          for c in $(find x -name '*.class' | grep -iE 'Boss|Config' | head -n 20); do k=${c#x/}; k=${k%.class}; echo "=================== $k"; javap -p -c -cp x "$k" | grep -nE 'public|private|static|ldc|invoke|getstatic' | head -n 250; done
+          javap -p -c -cp x com/p1nero/multiplayer_boss_fight/MultiplayerBossManager | sed -n '/refreshBossAttributes/,/^$/p' | head -n 400
+          javap -p -c -cp x com/p1nero/multiplayer_boss_fight/MultiplayerBossFightMod | head -n 200
+          cat x/demo.jsonc
