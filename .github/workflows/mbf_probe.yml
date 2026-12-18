@@ -20,6 +20,4 @@ jobs:
           mkdir -p $RUNNER_TEMP/j && cd $RUNNER_TEMP/j
           curl -sSfL -A 'Mozilla/5.0 (oror-nightfall-ci)' -o mbf.jar https://mediafilez.forgecdn.net/files/8165/250/multiplayer_boss_fight-neoforge1.21.1-1.0.3.jar
           mkdir x && (cd x && unzip -q ../mbf.jar)
-          javap -p -c -cp x com/p1nero/multiplayer_boss_fight/MultiplayerBossManager | sed -n '/refreshBossAttributes/,/^$/p' | head -n 400
-          javap -p -c -cp x com/p1nero/multiplayer_boss_fight/MultiplayerBossFightMod | head -n 200
-          cat x/demo.jsonc
+          javap -p -c -cp x com/p1nero/multiplayer_boss_fight/MultiplayerBossManager | sed -n '/void applyAttributeModifiers/,/^$/p'
