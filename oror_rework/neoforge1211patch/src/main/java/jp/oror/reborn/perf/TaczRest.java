@@ -2,6 +2,7 @@ package jp.oror.reborn.perf;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
@@ -105,18 +106,21 @@ public final class TaczRest {
                 MethodHandles.Lookup lookup = MethodHandles.publicLookup();
                 java.lang.reflect.Method get = LivingEntity.class.getMethod("getDataHolder");
                 Class<?> holder = get.getReturnType();
-                data = lookup.unreflect(get);
-                gunItem = lookup.unreflectGetter(holder.getField("currentGunItem"));
-                aiming = lookup.unreflectGetter(holder.getField("isAiming"));
-                bolting = lookup.unreflectGetter(holder.getField("isBolting"));
-                crawling = lookup.unreflectGetter(holder.getField("isCrawling"));
-                meleePrep = lookup.unreflectGetter(holder.getField("meleePrepTickCount"));
-                reloadTime = lookup.unreflectGetter(holder.getField("reloadTimestamp"));
+                // typed to Object / primitives, so the calls below are exact and the JIT can inline them
+                MethodType toObj = MethodType.methodType(Object.class, Object.class);
+                data = lookup.unreflect(get).asType(MethodType.methodType(Object.class, LivingEntity.class));
+                gunItem = lookup.unreflectGetter(holder.getField("currentGunItem")).asType(toObj);
+                aiming = lookup.unreflectGetter(holder.getField("isAiming")).asType(MethodType.methodType(boolean.class, Object.class));
+                bolting = lookup.unreflectGetter(holder.getField("isBolting")).asType(MethodType.methodType(boolean.class, Object.class));
+                crawling = lookup.unreflectGetter(holder.getField("isCrawling")).asType(MethodType.methodType(boolean.class, Object.class));
+                meleePrep = lookup.unreflectGetter(holder.getField("meleePrepTickCount")).asType(MethodType.methodType(int.class, Object.class));
+                reloadTime = lookup.unreflectGetter(holder.getField("reloadTimestamp")).asType(MethodType.methodType(long.class, Object.class));
                 java.lang.reflect.Field type = holder.getField("reloadStateType");
-                reloadType = lookup.unreflectGetter(type);
-                aimProgress = lookup.unreflectGetter(holder.getField("aimingProgress"));
-                sprintTime = lookup.unreflectGetter(holder.getField("sprintTimeS"));
-                setAimClock = lookup.unreflectSetter(holder.getField("aimingTimestamp"));
+                reloadType = lookup.unreflectGetter(type).asType(toObj);
+                aimProgress = lookup.unreflectGetter(holder.getField("aimingProgress")).asType(MethodType.methodType(float.class, Object.class));
+                sprintTime = lookup.unreflectGetter(holder.getField("sprintTimeS")).asType(MethodType.methodType(float.class, Object.class));
+                setAimClock = lookup.unreflectSetter(holder.getField("aimingTimestamp"))
+                    .asType(MethodType.methodType(void.class, Object.class, long.class));
                 for (Object c : type.getType().getEnumConstants()) {
                     if (((Enum<?>) c).name().equals("NOT_RELOADING")) {
                         notReloading = c;
@@ -148,22 +152,23 @@ public final class TaczRest {
             if (GUN.isInstance(e.getMainHandItem().getItem())) {
                 return false;
             }
-            Object h = DATA.invoke(e);
+            Object h = (Object) DATA.invokeExact(e);
             return h != null
-                && GUN_ITEM.invoke(h) == null
-                && !(boolean) AIMING.invoke(h)
-                && !(boolean) BOLTING.invoke(h)
-                && !(boolean) CRAWLING.invoke(h)
-                && (int) MELEE_PREP.invoke(h) == -1
-                && (long) RELOAD_TIME.invoke(h) == -1L
-                && RELOAD_TYPE.invoke(h) == NOT_RELOADING
-                && (float) AIM_PROGRESS.invoke(h) == 0F
-                && (float) SPRINT_TIME.invoke(h) == 0F;
+                && (Object) GUN_ITEM.invokeExact(h) == null
+                && !(boolean) AIMING.invokeExact(h)
+                && !(boolean) BOLTING.invokeExact(h)
+                && !(boolean) CRAWLING.invokeExact(h)
+                && (int) MELEE_PREP.invokeExact(h) == -1
+                && (long) RELOAD_TIME.invokeExact(h) == -1L
+                && (Object) RELOAD_TYPE.invokeExact(h) == NOT_RELOADING
+                && (float) AIM_PROGRESS.invokeExact(h) == 0F
+                && (float) SPRINT_TIME.invokeExact(h) == 0F;
         }
 
         /** What TACZ's aim step does with no gun besides keeping the progress at nought: the aiming clock is now. */
         static void touchAimClock(LivingEntity e) throws Throwable {
-            SET_AIM_CLOCK.invoke(DATA.invoke(e), System.currentTimeMillis());
+            Object h = (Object) DATA.invokeExact(e);
+            SET_AIM_CLOCK.invokeExact(h, System.currentTimeMillis());
         }
     }
 }

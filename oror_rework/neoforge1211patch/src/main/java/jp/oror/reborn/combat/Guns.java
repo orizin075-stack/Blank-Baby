@@ -18,18 +18,25 @@ public final class Guns {
     private Guns() {
     }
 
+    /** (r106) The answer for each item, found once: an item's id and class never change, and the look walked its class names. */
+    private static final java.util.Map<Item, Boolean> KNOWN = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static boolean held(ItemStack s) {
         if (s == null || s.isEmpty()) {
             return false;
         }
-        String ns = BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace();
+        return KNOWN.computeIfAbsent(s.getItem(), Guns::gun);
+    }
+
+    private static boolean gun(Item item) {
+        String ns = BuiltInRegistries.ITEM.getKey(item).getNamespace();
         if (ns.equals("minecraft") || ns.equals("oror_supreme_bosses")) {
             return false;
         }
-        if (MODS.contains(ns) && !(s.getItem() instanceof SwordItem)) {
+        if (MODS.contains(ns) && !(item instanceof SwordItem)) {
             return true;
         }
-        for (Class<?> c = s.getItem().getClass(); c != null && c != Item.class; c = c.getSuperclass()) {
+        for (Class<?> c = item.getClass(); c != null && c != Item.class; c = c.getSuperclass()) {
             if (c.getSimpleName().toLowerCase(Locale.ROOT).contains("gun")) {
                 return true;
             }

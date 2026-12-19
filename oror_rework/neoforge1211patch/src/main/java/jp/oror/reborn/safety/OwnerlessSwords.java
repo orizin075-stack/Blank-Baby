@@ -43,8 +43,17 @@ public final class OwnerlessSwords {
     private OwnerlessSwords() {
     }
 
+    /** (r106) The summoned sword's entity type, found once (null without Nightfall); before, each entity's id was looked up every tick. */
+    private static volatile Object swordType;
+    private static final Object NONE = new Object();
+
     private static boolean sword(Entity e) {
-        return SWORD.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));
+        Object t = swordType;
+        if (t == null) {
+            t = BuiltInRegistries.ENTITY_TYPE.getOptional(SWORD).<Object>map(x -> x).orElse(NONE);
+            swordType = t;
+        }
+        return e.getType() == t;
     }
 
     /** True when the sword's Epic Fight patch is there and has no owner's patch; false when it has one or cannot be read. */
