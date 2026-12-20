@@ -44,7 +44,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("NightfallIntegratedProviderMixin", "indestructible"),
         Map.entry("NightfallNativeParryFeedbackMixin", "indestructible"),
         Map.entry("LionfishFluidGateMixin", "lionfishapi"),
-        Map.entry("TaczRestMixin", "tacz"));
+        Map.entry("TaczRestMixin", "tacz"),
+        Map.entry("MahouTradeMixin", "mahoutsukai"));
 
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
