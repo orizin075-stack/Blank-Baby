@@ -56,8 +56,9 @@ public final class BehaveTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Behave");
     public static volatile boolean resultLogged;
     static final String[] TYPES = {"zombie", "husk", "skeleton", "stray", "spider", "witch", "vindicator", "pillager", "piglin_brute",
-        "wither_skeleton", "zombified_piglin", "enderman", "drowned", "villager", "evoker", "piglin", "zombie@jeg:revolver", "skeleton@jeg:custom_smg",
-        "husk@jeg:revolver", "piglin@jeg:custom_smg"};
+        "wither_skeleton", "zombified_piglin", "enderman", "drowned", "villager", "evoker", "piglin", "zombie@superbwarfare:m_1911", "skeleton@superbwarfare:mp_5",
+        "husk@superbwarfare:m_1911", "piglin@superbwarfare:vector"};
+    // (r108) the gun lanes were JEG's guns; JEG left the pack, so they ran empty-handed (gear "air"): the pack's own guns now
     static final java.util.Set<String> RANGED = java.util.Set.of("skeleton", "stray", "witch", "pillager", "evoker");
     static final int FIGHT = 300, IDLE = 200, WORLD = 400, LANE = 16;
 

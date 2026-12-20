@@ -15,6 +15,8 @@ import org.slf4j.LoggerFactory;
 public final class SaneMoves {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Safety");
     private static final double MAX = 64.0;
+    /** (r108) a living thing's motion or step past 32 blocks a tick (see SaneMotionMixin) */
+    public static final double LIVING_MAX = 32.0, LIVING_MAX_SQR = LIVING_MAX * LIVING_MAX;
     public static int capped, invalid;
 
     private SaneMoves() {
@@ -31,7 +33,7 @@ public final class SaneMoves {
             return Vec3.ZERO;
         }
         double l2 = x * x + y * y + z * z;
-        if (l2 > MAX * MAX) {
+        if (l2 > LIVING_MAX_SQR && (l2 > MAX * MAX || e instanceof net.minecraft.world.entity.LivingEntity)) {
             capped++;
             // (r80 debug: seventy a CI run, every one a vex, each step the way back to the world's origin, 400 to 1300
             // blocks) a living thing that would cross more than 64 blocks in one step does not move, and its motion is

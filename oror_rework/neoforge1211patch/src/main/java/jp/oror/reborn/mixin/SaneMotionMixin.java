@@ -16,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class SaneMotionMixin {
     @ModifyVariable(method = "setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", at = @At("HEAD"), argsOnly = true, require = 0)
     private Vec3 oror$saneMotion(Vec3 v) {
-        return v.lengthSqr() > 4096.0 ? SaneMoves.motion((Entity) (Object) this, v) : v;
+        // (r108) 32 blocks a tick: a villager kept a motion of 63.9 (64 by 11 a tick, just under the old cap of 64), so
+        // every tick its move swept 64 blocks of collisions and was never stopped; no real motion is near 32
+        return v.lengthSqr() > SaneMoves.LIVING_MAX_SQR ? SaneMoves.motion((Entity) (Object) this, v) : v;
     }
 }
