@@ -1,3 +1,4 @@
+# One-off (2): the trade handler's signature.
 # One-off: find the "Mahoutukai" (Mahou Tsukai) mod on CurseForge, its 1.21.1 NeoForge files, and its dependencies
 name: Mahou Tsukai probe
 on:
@@ -54,4 +55,15 @@ jobs:
                       print('==', n); print(z.read(n).decode('utf-8', 'replace')[:3000])
                   print('top packages', sorted({'/'.join(n.split('/')[:3]) for n in z.namelist() if n.endswith('.class')})[:20])
                   print('data namespaces', sorted({n.split('/')[1] for n in z.namelist() if n.startswith('data/') and n.count('/') > 1}))
-                  print('worldgen', [n for n in z.namelist() if '/worldgen/' in n][:40])
+                  open('/tmp/mahou.jar', 'wb').write(data)
+                  break
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: javap
+        run: |
+          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.handlers.ServerHandler | grep -iE 'trade|class'
+          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.item.william.William | grep -iE 'trade|class'
+          javap -p -c -cp /tmp/mahou.jar stepsword.mahoutsukai.handlers.ServerHandler | sed -n '/tradeVillager(/,/return$/p' | head -30
+          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.mixin.MixinAbstractVillager stepsword.mahoutsukai.mixin.MixinMob 2>&1 | head -30
