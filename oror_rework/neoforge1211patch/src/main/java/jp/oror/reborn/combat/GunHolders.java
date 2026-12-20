@@ -44,8 +44,11 @@ public final class GunHolders {
         if (t == null || !t.isAlive() || !Guns.held(m.getMainHandItem())) {
             return;
         }
-        if (BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getNamespace().equals("jeg")) {
+        String ns = BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getNamespace();
+        if (ns.equals("jeg")) {
             MobEquipmentUse.nativeGoal(m);
+        } else if (ns.equals("superbwarfare")) {
+            HostileGunAmmo.keep(m, m.getMainHandItem());
         }
         meleeAway(m);
     }

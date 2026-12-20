@@ -180,6 +180,8 @@ public final class BehaveTest {
             if (spec.length > 1) {
                 net.minecraft.world.item.Item gun = BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec[1]));
                 mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(gun));
+                // (r108) as HostileGuns arms one (its gun's rounds kept: combat.HostileGunAmmo); a new gun holds none
+                mob.addTag("OrorHostileGun");
             }
             r.level.addFreshEntity(mob);
             l.gear = BuiltInRegistries.ITEM.getKey(mob.getMainHandItem().getItem()).getPath();

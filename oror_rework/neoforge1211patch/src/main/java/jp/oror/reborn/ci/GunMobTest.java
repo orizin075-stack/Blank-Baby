@@ -404,7 +404,7 @@ public final class GunMobTest {
             ok += fine ? 1 : 0;
             b.append(b.length() > 1 ? "," : "").append('"').append(l.name).append("\":").append(String.format(Locale.ROOT,
                 "{\"held\":\"%s\",\"heldEnd\":\"%s\",\"hits\":%d,\"shotHits\":%d,\"gunShots\":%d,\"minDist\":%.1f,\"moved\":%.1f,\"stillTicks\":%d,\"pathTicks\":%d,\"alive\":%b,\"ok\":%b,\"goals\":%s,\"allGoals\":%s}",
-                l.held, l.heldEnd, l.hits, l.shots, l.mob.getPersistentData().getInt("GunShots"), l.minDist, l.moved, l.still, l.pathTicks, l.mob.isAlive(), fine,
+                l.held, l.heldEnd, l.hits, l.shots, l.mob.getPersistentData().getCompound("OrorMind").getInt("GunShots"), l.minDist, l.moved, l.still, l.pathTicks, l.mob.isAlive(), fine,
                 l.goals.stream().map(s -> "\"" + s + "\"").toList(), l.allGoals.stream().map(s -> "\"" + s + "\"").toList()));
         }
         b.append(",\"lanes\":").append(r.lanes.size()).append(",\"ok\":").append(ok).append('}');
