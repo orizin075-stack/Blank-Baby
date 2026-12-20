@@ -1,0 +1,31 @@
+# One-off look at the names of Epic Fight 21.17.3.1's built-in animations (yesman.epicfight.gameasset.Animations), to
+# map the relic techniques whose motions are not found (UCHIGATANA_SKILL, FATAL_DRAW, GIANT_WHIRLWIND, GUILLOTINE_AXE,
+# SPEAR_SLASH, SPEAR_THRUST) to ones this version has. javap output goes to the job log only.
+name: EF animation names probe
+on:
+  push:
+    branches: [claude/jolly-einstein-wvpjq1]
+    paths: ['.github/workflows/ef_anim_probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: oror_rework/neoforge1211patch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch and look
+        run: |
+          python3 -I tools/cf_fetch.py pack/manifest-0.17.23.json pack/lock-0.17.23.json libs epic-fight-21.17.3.1-mc1.21.1-neoforge.jar
+          J=libs/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar
+          echo "=================== Animations fields"
+          javap -p -cp $J yesman.epicfight.gameasset.Animations | grep -E 'static' | grep -vE '\(' | sed -E 's/.* ([A-Z0-9_]+);$/\1/' | sort | tr '\n' ' '
+          echo
+          echo "=================== matching"
+          javap -p -cp $J yesman.epicfight.gameasset.Animations | grep -E 'static' | grep -vE '\(' | grep -iE 'UCHIGATANA|BATTOJUTSU|DRAW|WHIRLWIND|GUILLOTINE|SPEAR|SLASH|THRUST|AXE|GREATSWORD|METEOR|TACHI|LONGSWORD|DAGGER' | head -n 200
