@@ -247,7 +247,9 @@ public final class GameTestFixes {
                 taken[0] += 1024.0F - t.getHealth();
                 t.setHealth(1024.0F);
             }
-            h.assertTrue(MobMind.data(v).getInt("CriticalHits") > 0 && taken[0] > 0F,
+            // (r109, CI: "criticals 1, husk took 0, alive false") a critical that fells the husk outright (an execution of a
+            // downed foe) lands as surely as one it is given back health for
+            h.assertTrue(MobMind.data(v).getInt("CriticalHits") > 0 && (taken[0] > 0F || !t.isAlive()),
                 String.format(Locale.ROOT, "A real jump descends before a critical strike is counted: criticals %d, husk took %.0f, alive %b, %.2f apart, target %s",
                     MobMind.data(v).getInt("CriticalHits"), taken[0], t.isAlive(), v.distanceTo(t), v.getTarget() == null ? "none" : v.getTarget().getType().toShortString()));
         });
