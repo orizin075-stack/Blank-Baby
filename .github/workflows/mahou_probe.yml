@@ -1,0 +1,57 @@
+# One-off: find the "Mahoutukai" (Mahou Tsukai) mod on CurseForge, its 1.21.1 NeoForge files, and its dependencies
+name: Mahou Tsukai probe
+on:
+  push:
+    branches: [claude/jolly-einstein-wvpjq1]
+    paths: ['.github/workflows/mahou_probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Look up and fetch
+        shell: python3 -I {0}
+        run: |
+          import json, urllib.request, urllib.parse, zipfile, io
+          H = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept': 'application/json'}
+          def get(u):
+              try:
+                  return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60))
+              except Exception as e:
+                  print('fail', u, e); return None
+          found = {}
+          for slug in ['mahoutukai', 'mahou-tsukai', 'mahoutsukai', 'mahou-tukai', 'mahou-tsukai-neoforge', 'mahou-tsukai-mod']:
+              d = get('https://api.cfwidget.com/minecraft/mc-mods/' + slug) or {}
+              if d.get('id'):
+                  print('PROJECT', slug, d['id'], d.get('title'), '|', (d.get('summary') or '')[:200], '| downloads', d.get('downloads', {}).get('total'))
+                  found[d['id']] = slug
+          s = get('https://www.curseforge.com/api/v1/mods/search?gameId=432&index=0&classId=6&filterText=mahou&pageSize=20&sortField=1') or {}
+          for m in (s.get('data') or [])[:20]:
+              print('SEARCH', m.get('id'), m.get('slug'), m.get('name'), '|', (m.get('summary') or '')[:120])
+          for pid in found:
+              rows = []
+              for page in range(6):
+                  d = get(f'https://www.curseforge.com/api/v1/mods/{pid}/files?pageIndex={page}&pageSize=50&sort=dateCreated&sortDescending=true')
+                  rows += (d or {}).get('data') or []
+              print('files', pid, len(rows))
+              for r in rows[:15]:
+                  print('  FILE', r['id'], r['fileName'], r.get('gameVersions'), r.get('dateCreated', '')[:10])
+              ok = [r for r in rows if '1.21.1' in r.get('gameVersions', []) and 'NeoForge' in r.get('gameVersions', [])]
+              print('1.21.1 NeoForge:', [(r['id'], r['fileName']) for r in ok][:8])
+              if ok:
+                  f = ok[0]
+                  url = f"https://mediafilez.forgecdn.net/files/{f['id'] // 1000}/{f['id'] % 1000}/" + urllib.parse.quote(f['fileName'])
+                  data = urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=300).read()
+                  print('JAR', f['id'], f['fileName'], len(data))
+                  z = zipfile.ZipFile(io.BytesIO(data))
+                  for n in z.namelist():
+                      if n.endswith('neoforge.mods.toml') or n.endswith('mods.toml'):
+                          print('==', n); print(z.read(n).decode('utf-8', 'replace')[:6000])
+                  mix = [n for n in z.namelist() if n.endswith('.mixins.json')]
+                  print('mixins', mix)
+                  for n in mix:
+                      print('==', n); print(z.read(n).decode('utf-8', 'replace')[:3000])
+                  print('top packages', sorted({'/'.join(n.split('/')[:3]) for n in z.namelist() if n.endswith('.class')})[:20])
+                  print('data namespaces', sorted({n.split('/')[1] for n in z.namelist() if n.startswith('data/') and n.count('/') > 1}))
+                  print('worldgen', [n for n in z.namelist() if '/worldgen/' in n][:40])
