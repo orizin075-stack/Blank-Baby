@@ -1,258 +1,258 @@
-[02:05:08] [Server thread/INFO] [OROR Spells/]: SPELL-SWEEP-START {"spells":123,"perRole":{KING=123, GENERAL=121, BODYGUARD=123, GUARD=123, IMPERIAL=123, MAGE=123, ARCHMAGE=123, SAGE=123}}
-[02:05:08] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:chunker 1
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:chunker started=true failed=false kept=false ticks=70
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:dripstone_bolt 1
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:dripstone_bolt started=true failed=false kept=false ticks=70
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:eroding_boulder 1
-[02:05:09] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-2 ImprovedNoise.noise:75 < BlendedNoise.compute:148 < DensityFunctions$Ap2.compute:1121 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Ap2.compute:1121 < DensityFunctions$Ap2.compute:1121 < DensityFunctions$Ap2.compute:1119 < DensityFunctions$Ap2.compute:1119 < DensityFunctions$Ap2.compute:1119 < DensityFunctions$RangeChoice.compute:723 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Ap2.compute:1126 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Ap2.fillArray:1157 < DensityFunctions$PureTransformer.fillArray:275 < DensityFunctions$TransformerWithContext.fillArray:256 < NoiseChunk$NoiseInterpolator.fillArray:651 < NoiseChunk.fillSlice:288 < NoiseChunk.advanceCellX:312 < NoiseBasedChunkGenerator.doFill:348 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f05a7a36000.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
-[02:05:09] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-3 PalettedContainer$Data.copyFrom:320 < PalettedContainer.onResize:108 < SingleValuePalette.idFor:37 < PalettedContainer.getAndSet:131 < PalettedContainer.getAndSetUnchecked:127 < LevelChunkSection.setBlockState:63 < NoiseBasedChunkGenerator.doFill:396 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f05a7a36000.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
-[02:05:09] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-1 OreVeinifier$$Lambda/0x00007f05a79adbf8.calculate:-1 < MaterialRuleList.calculate:530 < NoiseChunk.getInterpolatedState:225 < NoiseBasedChunkGenerator.doFill:385 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f05a7a36000.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
-[02:05:09] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:3,running:3,queued:0+1,par:3,quiescent:false,type:ForkJoinPool chunkTasks=1 serverTasks=0" }
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:eroding_boulder started=true failed=false kept=false ticks=70
-[02:05:09] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:fissure 1
-[02:05:10] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:fissure started=true failed=false kept=false ticks=25
-[02:05:10] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:geo_conductor 1
-[02:05:11] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:geo_conductor started=true failed=false kept=false ticks=25
-[02:05:11] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:petrivise 1
-[02:05:13] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:petrivise started=true failed=false kept=false ticks=25
-[02:05:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:pillar_of_the_resounding_earth 1
-[02:05:14] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:pillar_of_the_resounding_earth started=true failed=false kept=false ticks=25
-[02:05:14] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:seismic_surf 1
-[02:05:15] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:seismic_surf started=true failed=false kept=false ticks=30
-[02:05:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:solar_beam 1
-[02:05:17] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:solar_beam started=true failed=false kept=false ticks=25
-[02:05:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:solar_storm 1
-[02:05:18] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:solar_storm started=true failed=false kept=false ticks=30
-[02:05:18] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:tremor_spike 1
-[02:05:20] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:tremor_spike started=true failed=false kept=false ticks=25
-[02:05:20] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:tremor_step 1
-[02:05:21] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:tremor_step started=true failed=false kept=false ticks=25
-[02:05:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:abyssal_shroud 1
-[02:05:22] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:abyssal_shroud started=true failed=false kept=true ticks=25
-[02:05:22] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:acid_orb 1
-[02:05:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:acid_orb started=true failed=false kept=true ticks=25
-[02:05:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:acupuncture 1
-[02:05:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:acupuncture started=true failed=false kept=true ticks=25
-[02:05:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:angel_wing 1
-[02:05:26] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:angel_wing started=true failed=false kept=false ticks=25
-[02:05:26] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:arcane_shackle 1
-[02:05:27] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:arcane_shackle started=true failed=false kept=false ticks=25
-[02:05:27] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:arrow_volley 1
-[02:05:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:arrow_volley started=true failed=false kept=false ticks=30
-[02:05:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ascension 1
-[02:05:30] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ascension started=true failed=false kept=false ticks=25
-[02:05:30] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ball_lightning 1
-[02:05:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ball_lightning started=true failed=false kept=true ticks=25
-[02:05:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:black_hole 1
-[02:05:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:black_hole started=true failed=false kept=false ticks=70
-[02:05:35] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blaze_storm 1
-[02:05:36] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:05:38] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blaze_storm started=true failed=false kept=true ticks=60
-[02:05:38] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blessing_of_life 1
-[02:05:40] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blessing_of_life started=true failed=false kept=true ticks=30
-[02:05:40] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blight 1
-[02:05:42] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blight started=true failed=false kept=true ticks=50
-[02:05:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blizzard 1
-[02:05:43] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blizzard started=true failed=false kept=false ticks=25
-[02:05:44] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_needles 1
-[02:05:45] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_needles started=true failed=false kept=true ticks=25
-[02:05:45] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_slash 1
-[02:05:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_slash started=true failed=false kept=true ticks=25
-[02:05:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_step 1
-[02:05:47] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_step started=true failed=false kept=false ticks=25
-[02:05:47] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:burning_dash 1
-[02:05:49] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:burning_dash started=true failed=false kept=false ticks=25
-[02:05:49] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:chain_creeper 1
-[02:05:50] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:chain_creeper started=true failed=false kept=true ticks=30
-[02:05:50] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:chain_lightning 1
-[02:05:52] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:chain_lightning started=true failed=false kept=true ticks=25
-[02:05:52] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:charge 1
-[02:05:53] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:charge started=true failed=false kept=true ticks=25
-[02:05:53] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cleanse 1
-[02:05:56] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cleanse started=true failed=false kept=false ticks=60
-[02:05:56] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cloud_of_regeneration 1
-[02:05:59] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cloud_of_regeneration started=true failed=false kept=true ticks=70
-[02:05:59] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cone_of_cold 1
-[02:06:03] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cone_of_cold started=true failed=false kept=true ticks=70
-[02:06:03] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:counterspell 1
-[02:06:04] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:counterspell started=true failed=false kept=true ticks=25
-[02:06:04] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:devour 1
-[02:06:06] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:devour started=true failed=false kept=true ticks=25
-[02:06:06] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:divine_smite 1
-[02:06:06] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:06:07] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:divine_smite started=true failed=false kept=false ticks=25
-[02:06:07] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:dragon_breath 1
-[02:06:10] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:dragon_breath started=true failed=false kept=true ticks=70
-[02:06:10] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:earthquake 1
-[02:06:12] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:earthquake started=true failed=false kept=false ticks=40
-[02:06:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:echoing_strikes 1
-[02:06:14] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:echoing_strikes started=true failed=false kept=false ticks=25
-[02:06:14] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:eldritch_blast 1
-[02:06:15] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:eldritch_blast started=true failed=false kept=true ticks=25
-[02:06:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:electrocute 1
-[02:06:19] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:electrocute started=true failed=false kept=true ticks=70
-[02:06:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:evasion 1
-[02:06:20] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:evasion started=true failed=false kept=false ticks=25
-[02:06:20] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_strike 1
-[02:06:21] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_strike started=true failed=false kept=true ticks=25
-[02:06:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_swirl 1
-[02:06:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_swirl started=true failed=false kept=false ticks=25
-[02:06:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_ward 1
-[02:06:24] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_ward started=true failed=false kept=true ticks=25
-[02:06:24] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fire_arrow 1
-[02:06:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fire_arrow started=true failed=false kept=false ticks=25
-[02:06:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fire_breath 1
-[02:06:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fire_breath started=true failed=false kept=true ticks=70
-[02:06:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fireball 1
-[02:06:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fireball started=true failed=false kept=true ticks=40
-[02:06:31] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firebolt 1
-[02:06:32] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firebolt started=true failed=false kept=true ticks=25
-[02:06:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firecracker 1
-[02:06:33] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firecracker started=true failed=false kept=true ticks=25
-[02:06:33] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firefly_swarm 1
-[02:06:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firefly_swarm started=true failed=false kept=true ticks=30
-[02:06:35] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:flaming_barrage 1
-[02:06:36] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:06:36] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:flaming_barrage started=true failed=false kept=true ticks=25
-[02:06:36] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:flaming_strike 1
-[02:06:37] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:flaming_strike started=true failed=false kept=true ticks=25
-[02:06:38] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fortify 1
-[02:06:41] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fortify started=true failed=false kept=true ticks=60
-[02:06:41] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frost_step 1
-[02:06:42] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frost_step started=true failed=false kept=false ticks=25
-[02:06:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frostbite 1
-[02:06:43] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frostbite started=true failed=false kept=false ticks=25
-[02:06:43] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frostwave 1
-[02:06:44] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frostwave started=true failed=false kept=true ticks=25
-[02:06:44] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gluttony 1
-[02:06:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gluttony started=true failed=false kept=false ticks=25
-[02:06:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gravity_fissure 1
-[02:06:47] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gravity_fissure started=true failed=false kept=false ticks=25
-[02:06:47] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:greater_heal 1
-[02:06:51] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:greater_heal started=true failed=false kept=true ticks=70
-[02:06:51] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:guiding_bolt 1
-[02:06:52] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:guiding_bolt started=true failed=false kept=true ticks=25
-[02:06:52] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gust 1
-[02:06:53] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gust started=true failed=false kept=true ticks=25
-[02:06:53] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:haste 1
-[02:06:55] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:haste started=true failed=false kept=true ticks=30
-[02:06:55] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heal 1
-[02:06:56] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heal started=true failed=false kept=true ticks=25
-[02:06:56] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:healing_circle 1
-[02:06:57] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:healing_circle started=true failed=false kept=true ticks=25
-[02:06:57] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heartstop 1
-[02:06:59] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heartstop started=true failed=false kept=true ticks=25
-[02:06:59] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heat_surge 1
-[02:07:00] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heat_surge started=true failed=false kept=true ticks=25
-[02:07:00] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_block 1
-[02:07:01] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_block started=true failed=false kept=true ticks=25
-[02:07:01] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_spikes 1
-[02:07:03] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_spikes started=true failed=false kept=true ticks=25
-[02:07:03] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_tomb 1
-[02:07:04] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_tomb started=true failed=false kept=false ticks=25
-[02:07:04] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:icicle 1
-[02:07:05] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:icicle started=true failed=false kept=true ticks=25
-[02:07:05] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:invisibility 1
-[02:07:06] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:07:07] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:invisibility started=true failed=false kept=false ticks=40
-[02:07:07] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lightning_bolt 1
-[02:07:08] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lightning_bolt started=true failed=false kept=true ticks=25
-[02:07:09] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lightning_lance 1
-[02:07:11] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lightning_lance started=true failed=false kept=true ticks=40
-[02:07:11] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lob_creeper 1
-[02:07:12] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lob_creeper started=true failed=false kept=true ticks=25
-[02:07:12] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magic_arrow 1
-[02:07:13] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magic_arrow started=true failed=false kept=true ticks=30
-[02:07:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magic_missile 1
-[02:07:15] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magic_missile started=true failed=false kept=true ticks=25
-[02:07:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magma_bomb 1
-[02:07:16] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magma_bomb started=true failed=false kept=true ticks=25
-[02:07:16] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:oakskin 1
-[02:07:17] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:oakskin started=true failed=false kept=true ticks=25
-[02:07:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:planar_sight 1
-[02:07:19] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:planar_sight started=true failed=false kept=false ticks=25
-[02:07:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:pocket_dimension 1
-[02:07:20] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:pocket_dimension started=false failed=false kept=false ticks=25
-[02:07:20] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_arrow 1
-[02:07:21] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_arrow started=true failed=false kept=true ticks=25
-[02:07:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_breath 1
-[02:07:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_breath started=true failed=false kept=true ticks=70
-[02:07:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_splash 1
-[02:07:26] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_splash started=true failed=false kept=true ticks=25
-[02:07:26] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:portal 1
-[02:07:27] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:portal started=true failed=false kept=false ticks=25
-[02:07:27] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:raise_dead 1
-[02:07:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:raise_dead started=true failed=false kept=true ticks=30
-[02:07:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:raise_hell 1
-[02:07:30] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:raise_hell started=true failed=false kept=false ticks=25
-[02:07:30] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ray_of_frost 1
-[02:07:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ray_of_frost started=true failed=false kept=true ticks=25
-[02:07:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ray_of_siphoning 1
-[02:07:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ray_of_siphoning started=true failed=false kept=true ticks=70
-[02:07:35] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:recall 1
-[02:07:36] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:07:36] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:recall started=false failed=false kept=false ticks=25
-[02:07:36] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:root 1
-[02:07:39] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:root started=true failed=false kept=true ticks=50
-[02:07:39] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sacrifice 1
-[02:07:40] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sacrifice started=false failed=false kept=false ticks=30
-[02:07:40] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:scapegoat 1
-[02:07:42] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:scapegoat started=true failed=false kept=false ticks=25
-[02:07:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:scorch 1
-[02:07:43] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:scorch started=true failed=false kept=true ticks=25
-[02:07:43] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sculk_tentacles 1
-[02:07:44] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sculk_tentacles started=true failed=false kept=true ticks=25
-[02:07:44] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shadow_slash 1
-[02:07:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shadow_slash started=true failed=false kept=false ticks=25
-[02:07:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shield 1
-[02:07:47] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shield started=true failed=false kept=true ticks=25
-[02:07:47] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shockwave 1
-[02:07:48] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shockwave started=true failed=false kept=true ticks=25
-[02:07:48] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:slow 1
-[02:07:50] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:slow started=true failed=false kept=true ticks=30
-[02:07:50] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:snowball 1
-[02:07:51] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:snowball started=true failed=false kept=false ticks=25
-[02:07:51] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sonic_boom 1
-[02:07:53] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sonic_boom started=true failed=false kept=true ticks=30
-[02:07:53] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:spectral_hammer 1
-[02:07:54] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:spectral_hammer started=false failed=false kept=false ticks=25
-[02:07:54] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:spider_aspect 1
-[02:07:55] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:spider_aspect started=true failed=false kept=false ticks=25
-[02:07:55] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:starfall 1
-[02:07:59] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:starfall started=true failed=false kept=true ticks=70
-[02:07:59] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:stomp 1
-[02:08:00] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:stomp started=true failed=false kept=true ticks=25
-[02:08:00] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_ender_chest 1
-[02:08:01] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_ender_chest started=true failed=false kept=false ticks=25
-[02:08:01] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_horse 1
-[02:08:03] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_horse started=true failed=false kept=false ticks=25
-[02:08:03] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_polar_bear 1
-[02:08:04] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_polar_bear started=true failed=false kept=true ticks=25
-[02:08:04] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_swords 1
-[02:08:05] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_swords started=true failed=false kept=false ticks=25
-[02:08:05] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_vex 1
-[02:08:06] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4200,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[02:08:07] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_vex started=true failed=false kept=true ticks=25
-[02:08:07] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sunbeam 1
-[02:08:08] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sunbeam started=true failed=false kept=true ticks=25
-[02:08:08] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:telekinesis 1
-[02:08:11] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:telekinesis started=true failed=false kept=false ticks=70
-[02:08:11] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:teleport 1
-[02:08:13] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:teleport started=true failed=false kept=false ticks=25
-[02:08:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:throw 1
-[02:08:14] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:throw started=true failed=false kept=false ticks=25
-[02:08:14] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:thunderstorm 1
-[02:08:16] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:thunderstorm started=true failed=false kept=false ticks=40
-[02:08:16] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:touch_dig 1
-[02:08:18] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:touch_dig started=false failed=false kept=false ticks=30
-[02:08:18] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:volt_strike 1
-[02:08:19] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:volt_strike started=true failed=false kept=false ticks=25
-[02:08:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wall_of_fire 1
-[02:08:20] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wall_of_fire started=true failed=false kept=true ticks=25
-[02:08:20] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wisp 1
-[02:08:22] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wisp started=true failed=false kept=true ticks=25
-[02:08:22] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wither_skull 1
-[02:08:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wither_skull started=true failed=false kept=true ticks=25
-[02:08:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wololo 1
-[02:08:24] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wololo started=false failed=false kept=false ticks=25
-[02:08:24] [Server thread/INFO] [OROR Spells/]: SPELL-SWEEP-RESULT {"tried":123,"castStarted":117,"keptForRoyals":69,"failed":{},"failedButKept":[],"pass":true}
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-SWEEP-START {"spells":123,"perRole":{KING=123, GENERAL=121, BODYGUARD=123, GUARD=123, IMPERIAL=123, MAGE=123, ARCHMAGE=123, SAGE=123}}
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:chunker 1
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:chunker started=true failed=false kept=false ticks=70
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:dripstone_bolt 1
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:dripstone_bolt started=true failed=false kept=false ticks=70
+[09:57:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:eroding_boulder 1
+[09:57:17] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-1 DensityFunctions$Ap2.compute:1135 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Ap2.compute:1121 < DensityFunctions$RangeChoice.compute:723 < DensityFunctions$Ap2.fillArray:1164 < DensityFunctions$Ap2.fillArray:1145 < NoiseChunk.selectCellYZ:359 < NoiseBasedChunkGenerator.doFill:355 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f074fa4f738.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[09:57:17] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-2 DensityFunctions$RangeChoice.compute:719 < DensityFunctions$Ap2.fillArray:1164 < DensityFunctions$Ap2.fillArray:1145 < NoiseChunk.selectCellYZ:359 < NoiseBasedChunkGenerator.doFill:355 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f074fa4f738.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[09:57:17] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-3 NoiseChunk.lambda$new$0:193 < NoiseChunk$$Lambda/0x00007f074f9c9b60.calculate:-1 < MaterialRuleList.calculate:530 < NoiseChunk.getInterpolatedState:225 < NoiseBasedChunkGenerator.doFill:385 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007f074fa4f738.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[09:57:17] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:4,taskPerBatch:1000,scheduled:true,work:false workers=pool:3,active:3,running:3,queued:2+1,par:3,quiescent:false,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:57:19] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:eroding_boulder started=true failed=false kept=false ticks=70
+[09:57:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:fissure 1
+[09:57:21] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:fissure started=true failed=false kept=false ticks=25
+[09:57:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:geo_conductor 1
+[09:57:22] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:geo_conductor started=true failed=false kept=false ticks=25
+[09:57:22] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:petrivise 1
+[09:57:23] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:petrivise started=true failed=false kept=false ticks=25
+[09:57:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:pillar_of_the_resounding_earth 1
+[09:57:25] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:pillar_of_the_resounding_earth started=true failed=false kept=false ticks=25
+[09:57:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:seismic_surf 1
+[09:57:26] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:seismic_surf started=true failed=false kept=false ticks=30
+[09:57:26] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:solar_beam 1
+[09:57:27] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:solar_beam started=true failed=false kept=false ticks=25
+[09:57:27] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:solar_storm 1
+[09:57:29] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:solar_storm started=true failed=false kept=false ticks=30
+[09:57:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:tremor_spike 1
+[09:57:30] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:tremor_spike started=true failed=false kept=false ticks=25
+[09:57:30] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING gtbcs_geomancy_plus:tremor_step 1
+[09:57:32] [Server thread/INFO] [OROR Spells/]: SPELL-END gtbcs_geomancy_plus:tremor_step started=true failed=false kept=false ticks=25
+[09:57:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:abyssal_shroud 1
+[09:57:33] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:abyssal_shroud started=true failed=false kept=true ticks=25
+[09:57:33] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:acid_orb 1
+[09:57:34] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:acid_orb started=true failed=false kept=true ticks=25
+[09:57:34] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:acupuncture 1
+[09:57:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:acupuncture started=true failed=false kept=true ticks=25
+[09:57:36] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:angel_wing 1
+[09:57:37] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:angel_wing started=true failed=false kept=false ticks=25
+[09:57:37] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:arcane_shackle 1
+[09:57:38] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:arcane_shackle started=true failed=false kept=false ticks=25
+[09:57:38] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:arrow_volley 1
+[09:57:40] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:arrow_volley started=true failed=false kept=false ticks=30
+[09:57:40] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ascension 1
+[09:57:41] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ascension started=true failed=false kept=false ticks=25
+[09:57:41] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ball_lightning 1
+[09:57:42] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ball_lightning started=true failed=false kept=true ticks=25
+[09:57:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:black_hole 1
+[09:57:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:black_hole started=true failed=false kept=false ticks=70
+[09:57:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blaze_storm 1
+[09:57:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:57:49] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blaze_storm started=true failed=false kept=true ticks=60
+[09:57:49] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blessing_of_life 1
+[09:57:50] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blessing_of_life started=true failed=false kept=true ticks=30
+[09:57:50] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blight 1
+[09:57:53] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blight started=true failed=false kept=true ticks=50
+[09:57:53] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blizzard 1
+[09:57:54] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blizzard started=true failed=false kept=false ticks=25
+[09:57:54] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_needles 1
+[09:57:56] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_needles started=true failed=false kept=true ticks=25
+[09:57:56] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_slash 1
+[09:57:57] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_slash started=true failed=false kept=true ticks=25
+[09:57:57] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:blood_step 1
+[09:57:58] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:blood_step started=true failed=false kept=false ticks=25
+[09:57:58] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:burning_dash 1
+[09:57:59] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:burning_dash started=true failed=false kept=false ticks=25
+[09:57:59] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:chain_creeper 1
+[09:58:01] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:chain_creeper started=true failed=false kept=true ticks=30
+[09:58:01] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:chain_lightning 1
+[09:58:02] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:chain_lightning started=true failed=false kept=true ticks=25
+[09:58:02] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:charge 1
+[09:58:04] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:charge started=true failed=false kept=true ticks=25
+[09:58:04] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cleanse 1
+[09:58:07] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cleanse started=true failed=false kept=false ticks=60
+[09:58:07] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cloud_of_regeneration 1
+[09:58:10] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cloud_of_regeneration started=true failed=false kept=true ticks=70
+[09:58:10] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:cone_of_cold 1
+[09:58:14] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:cone_of_cold started=true failed=false kept=true ticks=70
+[09:58:14] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:counterspell 1
+[09:58:15] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:counterspell started=true failed=false kept=true ticks=25
+[09:58:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:devour 1
+[09:58:16] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:devour started=true failed=false kept=true ticks=25
+[09:58:16] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:divine_smite 1
+[09:58:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:58:18] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:divine_smite started=true failed=false kept=false ticks=25
+[09:58:18] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:dragon_breath 1
+[09:58:21] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:dragon_breath started=true failed=false kept=true ticks=70
+[09:58:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:earthquake 1
+[09:58:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:earthquake started=true failed=false kept=false ticks=40
+[09:58:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:echoing_strikes 1
+[09:58:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:echoing_strikes started=true failed=false kept=false ticks=25
+[09:58:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:eldritch_blast 1
+[09:58:26] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:eldritch_blast started=true failed=false kept=true ticks=25
+[09:58:26] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:electrocute 1
+[09:58:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:electrocute started=true failed=false kept=true ticks=70
+[09:58:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:evasion 1
+[09:58:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:evasion started=true failed=false kept=false ticks=25
+[09:58:31] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_strike 1
+[09:58:32] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_strike started=true failed=false kept=true ticks=25
+[09:58:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_swirl 1
+[09:58:33] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_swirl started=true failed=false kept=false ticks=25
+[09:58:33] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fang_ward 1
+[09:58:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fang_ward started=true failed=false kept=true ticks=25
+[09:58:35] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fire_arrow 1
+[09:58:36] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fire_arrow started=true failed=false kept=false ticks=25
+[09:58:36] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fire_breath 1
+[09:58:39] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fire_breath started=true failed=false kept=true ticks=70
+[09:58:39] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fireball 1
+[09:58:41] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fireball started=true failed=false kept=true ticks=40
+[09:58:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firebolt 1
+[09:58:43] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firebolt started=true failed=false kept=true ticks=25
+[09:58:43] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firecracker 1
+[09:58:44] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firecracker started=true failed=false kept=true ticks=25
+[09:58:44] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:firefly_swarm 1
+[09:58:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:firefly_swarm started=true failed=false kept=true ticks=30
+[09:58:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:flaming_barrage 1
+[09:58:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:58:47] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:flaming_barrage started=true failed=false kept=true ticks=25
+[09:58:47] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:flaming_strike 1
+[09:58:48] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:flaming_strike started=true failed=false kept=true ticks=25
+[09:58:48] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:fortify 1
+[09:58:51] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:fortify started=true failed=false kept=true ticks=60
+[09:58:51] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frost_step 1
+[09:58:53] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frost_step started=true failed=false kept=false ticks=25
+[09:58:53] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frostbite 1
+[09:58:54] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frostbite started=true failed=false kept=false ticks=25
+[09:58:54] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:frostwave 1
+[09:58:55] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:frostwave started=true failed=false kept=true ticks=25
+[09:58:55] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gluttony 1
+[09:58:56] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gluttony started=true failed=false kept=false ticks=25
+[09:58:57] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gravity_fissure 1
+[09:58:58] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gravity_fissure started=true failed=false kept=false ticks=25
+[09:58:58] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:greater_heal 1
+[09:59:01] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:greater_heal started=true failed=false kept=true ticks=70
+[09:59:01] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:guiding_bolt 1
+[09:59:03] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:guiding_bolt started=true failed=false kept=true ticks=25
+[09:59:03] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:gust 1
+[09:59:04] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:gust started=true failed=false kept=true ticks=25
+[09:59:04] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:haste 1
+[09:59:05] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:haste started=true failed=false kept=true ticks=30
+[09:59:06] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heal 1
+[09:59:07] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heal started=true failed=false kept=true ticks=25
+[09:59:07] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:healing_circle 1
+[09:59:08] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:healing_circle started=true failed=false kept=true ticks=25
+[09:59:08] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heartstop 1
+[09:59:09] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heartstop started=true failed=false kept=true ticks=25
+[09:59:09] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:heat_surge 1
+[09:59:11] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:heat_surge started=true failed=false kept=true ticks=25
+[09:59:11] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_block 1
+[09:59:12] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_block started=true failed=false kept=true ticks=25
+[09:59:12] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_spikes 1
+[09:59:13] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_spikes started=true failed=false kept=true ticks=25
+[09:59:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ice_tomb 1
+[09:59:15] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ice_tomb started=true failed=false kept=false ticks=25
+[09:59:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:icicle 1
+[09:59:16] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:icicle started=true failed=false kept=true ticks=25
+[09:59:16] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:invisibility 1
+[09:59:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:59:18] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:invisibility started=true failed=false kept=false ticks=40
+[09:59:18] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lightning_bolt 1
+[09:59:19] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lightning_bolt started=true failed=false kept=true ticks=25
+[09:59:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lightning_lance 1
+[09:59:21] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lightning_lance started=true failed=false kept=true ticks=40
+[09:59:21] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:lob_creeper 1
+[09:59:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:lob_creeper started=true failed=false kept=true ticks=25
+[09:59:23] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magic_arrow 1
+[09:59:24] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magic_arrow started=true failed=false kept=true ticks=30
+[09:59:24] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magic_missile 1
+[09:59:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magic_missile started=true failed=false kept=true ticks=25
+[09:59:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:magma_bomb 1
+[09:59:27] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:magma_bomb started=true failed=false kept=true ticks=25
+[09:59:27] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:oakskin 1
+[09:59:28] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:oakskin started=true failed=false kept=true ticks=25
+[09:59:28] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:planar_sight 1
+[09:59:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:planar_sight started=true failed=false kept=false ticks=25
+[09:59:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:pocket_dimension 1
+[09:59:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:pocket_dimension started=false failed=false kept=false ticks=25
+[09:59:31] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_arrow 1
+[09:59:32] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_arrow started=true failed=false kept=true ticks=25
+[09:59:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_breath 1
+[09:59:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_breath started=true failed=false kept=true ticks=70
+[09:59:36] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:poison_splash 1
+[09:59:37] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:poison_splash started=true failed=false kept=true ticks=25
+[09:59:37] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:portal 1
+[09:59:38] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:portal started=true failed=false kept=false ticks=25
+[09:59:38] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:raise_dead 1
+[09:59:40] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:raise_dead started=true failed=false kept=true ticks=30
+[09:59:40] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:raise_hell 1
+[09:59:41] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:raise_hell started=true failed=false kept=false ticks=25
+[09:59:41] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ray_of_frost 1
+[09:59:42] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ray_of_frost started=true failed=false kept=true ticks=25
+[09:59:42] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:ray_of_siphoning 1
+[09:59:46] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:ray_of_siphoning started=true failed=false kept=true ticks=70
+[09:59:46] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:recall 1
+[09:59:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[09:59:47] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:recall started=false failed=false kept=false ticks=25
+[09:59:47] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:root 1
+[09:59:50] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:root started=true failed=false kept=true ticks=50
+[09:59:50] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sacrifice 1
+[09:59:51] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sacrifice started=false failed=false kept=false ticks=25
+[09:59:51] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:scapegoat 1
+[09:59:52] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:scapegoat started=true failed=false kept=false ticks=25
+[09:59:52] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:scorch 1
+[09:59:54] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:scorch started=true failed=false kept=true ticks=25
+[09:59:54] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sculk_tentacles 1
+[09:59:55] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sculk_tentacles started=true failed=false kept=true ticks=25
+[09:59:55] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shadow_slash 1
+[09:59:56] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shadow_slash started=true failed=false kept=false ticks=25
+[09:59:56] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shield 1
+[09:59:57] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shield started=true failed=false kept=true ticks=25
+[09:59:57] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:shockwave 1
+[09:59:59] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:shockwave started=true failed=false kept=true ticks=25
+[09:59:59] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:slow 1
+[10:00:00] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:slow started=true failed=false kept=true ticks=30
+[10:00:00] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:snowball 1
+[10:00:02] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:snowball started=true failed=false kept=false ticks=25
+[10:00:02] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sonic_boom 1
+[10:00:03] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sonic_boom started=true failed=false kept=true ticks=30
+[10:00:03] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:spectral_hammer 1
+[10:00:05] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:spectral_hammer started=false failed=false kept=false ticks=30
+[10:00:05] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:spider_aspect 1
+[10:00:06] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:spider_aspect started=true failed=false kept=false ticks=25
+[10:00:06] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:starfall 1
+[10:00:10] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:starfall started=true failed=false kept=true ticks=70
+[10:00:10] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:stomp 1
+[10:00:11] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:stomp started=true failed=false kept=true ticks=25
+[10:00:11] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_ender_chest 1
+[10:00:12] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_ender_chest started=true failed=false kept=false ticks=25
+[10:00:12] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_horse 1
+[10:00:13] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_horse started=true failed=false kept=false ticks=25
+[10:00:13] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_polar_bear 1
+[10:00:15] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_polar_bear started=true failed=false kept=true ticks=25
+[10:00:15] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_swords 1
+[10:00:16] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_swords started=true failed=false kept=false ticks=25
+[10:00:16] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:summon_vex 1
+[10:00:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4200,"templateOldReads":0,"forced":9,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[10:00:17] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:summon_vex started=true failed=false kept=true ticks=25
+[10:00:17] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:sunbeam 1
+[10:00:19] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:sunbeam started=true failed=false kept=true ticks=25
+[10:00:19] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:telekinesis 1
+[10:00:22] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:telekinesis started=true failed=false kept=false ticks=70
+[10:00:22] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:teleport 1
+[10:00:23] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:teleport started=true failed=false kept=false ticks=25
+[10:00:24] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:throw 1
+[10:00:25] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:throw started=true failed=false kept=false ticks=25
+[10:00:25] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:thunderstorm 1
+[10:00:27] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:thunderstorm started=true failed=false kept=false ticks=40
+[10:00:27] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:touch_dig 1
+[10:00:28] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:touch_dig started=false failed=false kept=false ticks=25
+[10:00:28] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:volt_strike 1
+[10:00:29] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:volt_strike started=true failed=false kept=false ticks=25
+[10:00:29] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wall_of_fire 1
+[10:00:31] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wall_of_fire started=true failed=false kept=true ticks=25
+[10:00:31] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wisp 1
+[10:00:32] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wisp started=true failed=false kept=true ticks=25
+[10:00:32] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wither_skull 1
+[10:00:33] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wither_skull started=true failed=false kept=true ticks=25
+[10:00:33] [Server thread/INFO] [OROR Spells/]: SPELL-TRY KING irons_spellbooks:wololo 1
+[10:00:35] [Server thread/INFO] [OROR Spells/]: SPELL-END irons_spellbooks:wololo started=false failed=false kept=false ticks=25
+[10:00:35] [Server thread/INFO] [OROR Spells/]: SPELL-SWEEP-RESULT {"tried":123,"castStarted":117,"keptForRoyals":69,"failed":{},"failedButKept":[],"pass":true}
