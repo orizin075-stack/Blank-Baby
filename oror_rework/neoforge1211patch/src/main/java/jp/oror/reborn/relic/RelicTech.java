@@ -1018,6 +1018,18 @@ public final class RelicTech {
         private static boolean looked, broken;
         private static final Map<String, Object> FOUND = new HashMap<>();
         static final List<String> MISSING = new ArrayList<>();
+        /**
+         * (r107) The motions of the 1.20 Epic Fight that this one (21.17) names otherwise: the techniques asked for them
+         * first and fell back to their second choice (the great axe's guillotine to the meteor slam, the katana's draw
+         * to its dash).
+         */
+        private static final Map<String, String> RENAMED = Map.of(
+            "UCHIGATANA_SKILL", "BATTOJUTSU",
+            "FATAL_DRAW", "BATTOJUTSU_DASH",
+            "GIANT_WHIRLWIND", "STEEL_WHIRLWIND",
+            "GUILLOTINE_AXE", "THE_GUILLOTINE",
+            "SPEAR_SLASH", "SPEAR_TWOHAND_AUTO2",
+            "SPEAR_THRUST", "SPEAR_DASH");
         static int played;
         static String playWhy = "";
 
@@ -1114,7 +1126,17 @@ public final class RelicTech {
                 Field f = animations.getField(name);
                 a = f.get(null);
             } catch (ReflectiveOperationException | LinkageError | RuntimeException ex) {
-                MISSING.add(name);
+                String to = RENAMED.get(name);
+                if (to != null) {
+                    try {
+                        a = animations.getField(to).get(null);
+                    } catch (ReflectiveOperationException | LinkageError | RuntimeException ex2) {
+                        a = null;
+                    }
+                }
+                if (a == null) {
+                    MISSING.add(name);
+                }
             }
             FOUND.put(name, a);
             return a;
