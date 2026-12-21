@@ -1,4 +1,4 @@
-# One-off (4): Mahou Tsukai's entities, what they are.
+# One-off (5): Mahou Tsukai's living tick handler, what it does for every entity.
 # One-off: find the "Mahoutukai" (Mahou Tsukai) mod on CurseForge, its 1.21.1 NeoForge files, and its dependencies
 name: Mahou Tsukai probe
 on:
@@ -64,6 +64,18 @@ jobs:
       - name: javap
         run: |
           J=/tmp/mahou.jar
-          for c in FamiliarEntity WilliamEntity GateWeaponProjectileEntity WeaponProjectileEntity MorganBallEntity ExcaliburSmiteEntity MentalDisplacementEntity; do javap -p -cp $J stepsword.mahoutsukai.entity.$c | head -2 | tail -1; done
-          javap -p -cp $J stepsword.mahoutsukai.entity.FamiliarEntity | grep -iE "owner|team|ally|alli|target" | head -20
-          unzip -l $J | grep -oE "stepsword/mahoutsukai/entity/[a-z]+/[A-Za-z0-9_]*Entity\.class" | head -60
+          javap -p -c -cp $J stepsword.mahoutsukai.handlers.ServerHandler > /tmp/sh.txt
+          python3 -I - <<'PY'
+          import re
+          t = open('/tmp/sh.txt').read().split('\n')
+          out, on = [], False
+          for l in t:
+              if re.match(r'^  (public|private|static|protected).*\(', l):
+                  on = 'livingEvent' in l or 'LivingTick' in l or 'EntityTick' in l
+                  if on: out.append(l)
+                  continue
+              if on and ('invoke' in l or 'instanceof' in l or 'getstatic' in l or 'ifeq' in l or 'ifne' in l or 'return' in l):
+                  out.append(l)
+          print('\n'.join(out[:400]))
+          PY
+          grep -n "SubscribeEvent\|EntityTickEvent\|LivingEvent\|public static void\|public void" /tmp/sh.txt | head -60
