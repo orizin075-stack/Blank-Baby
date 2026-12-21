@@ -101,6 +101,37 @@ public final class StructureFooting {
             || s.is(Blocks.TALL_SEAGRASS) || s.is(BlockTags.CORALS) || s.is(Blocks.BIG_DRIPLEAF) || s.is(Blocks.BIG_DRIPLEAF_STEM);
     }
 
+    /**
+     * (r111) And what stands there without a body to stand on (a mushroom, a torch, a berry bush, a rail): the footing
+     * stopped on it, and once it broke off (too much light, a neighbour gone) the floor's edge hung over a block of air
+     * (the elseria citadel's edge, 0 to 6 columns a run, after placing; no enderman, no round and no OROR code took it).
+     */
+    private static boolean loose(BlockState s) {
+        return !s.hasBlockEntity() && !s.isAir() && s.getFluidState().isEmpty()
+            && s.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()
+            && s.getBlock().defaultDestroyTime() >= 0F && !s.is(Blocks.END_PORTAL) && !s.is(Blocks.NETHER_PORTAL);
+    }
+
+    /** (r111) what the footing went through as loose, and what part-block it stopped on: told by the structure audit */
+    public static final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicLong> THROUGH = new java.util.concurrent.ConcurrentHashMap<>(),
+        STOPPED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static void tell(java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicLong> map, BlockState s) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+        java.util.concurrent.atomic.AtomicLong n = map.get(id);
+        if (n == null && map.size() < 48) {
+            n = map.computeIfAbsent(id, k -> new java.util.concurrent.atomic.AtomicLong());
+        }
+        if (n != null) {
+            n.incrementAndGet();
+        }
+    }
+
+    public static String told(java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicLong> map) {
+        return map.entrySet().stream().sorted((a, b) -> Long.compare(b.getValue().get(), a.getValue().get())).limit(12)
+            .map(e -> e.getKey() + " " + e.getValue().get()).collect(java.util.stream.Collectors.joining("; "));
+    }
+
     private static boolean plainFoot(BlockState s) {
         Block b = s.getBlock();
         return full(s) && !s.hasBlockEntity() && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.ICE) && !s.is(BlockTags.WOOL)
@@ -242,8 +273,15 @@ public final class StructureFooting {
                         break;
                     }
                     m.set(w.getX(), y, w.getZ());
-                    if (!open(level.getBlockState(m))) {
-                        break;
+                    BlockState under = level.getBlockState(m);
+                    if (!open(under)) {
+                        if (!loose(under)) {
+                            if (!under.isCollisionShapeFullBlock(level, m)) {
+                                tell(STOPPED, under);
+                            }
+                            break;
+                        }
+                        tell(THROUGH, under);
                     }
                     level.setBlock(m, foot, 2);
                     footed++;
