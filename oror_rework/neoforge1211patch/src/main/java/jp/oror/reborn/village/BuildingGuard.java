@@ -251,7 +251,8 @@ public final class BuildingGuard {
                 // (r111) OROR's own code is told too, each way once (STAGE-REMOVED "oror"): the elseria citadel's floor
                 // edge lost the ground under it by the gun post check's lanes, and nothing else had been named
                 if (fr.stream().anyMatch(c -> c.startsWith("net.minecraft.server.level.ServerPlayerGameMode") || c.startsWith("net.minecraft.world.level.levelgen.")
-                    || c.startsWith("net.minecraft.world.level.material.") || c.contains("randomTick") || c.contains("tickBlock") || c.contains("tickFluid"))) {
+                    || c.startsWith("net.minecraft.world.level.material.") || c.contains("randomTick") || c.contains("tickBlock") || c.contains("tickFluid"))
+                    && fr.stream().noneMatch(c -> c.startsWith("net.minecraft.world.level.block.FireBlock"))) {
                     return null;
                 }
                 return String.join(" < ", fr.stream().filter(c -> !c.startsWith("java.") && !c.startsWith("jdk.") && !c.startsWith("jp.oror.reborn.village.BuildingGuard")

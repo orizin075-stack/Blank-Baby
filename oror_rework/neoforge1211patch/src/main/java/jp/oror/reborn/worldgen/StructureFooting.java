@@ -107,6 +107,10 @@ public final class StructureFooting {
      * (the elseria citadel's edge, 0 to 6 columns a run, after placing; no enderman, no round and no OROR code took it).
      */
     private static boolean loose(BlockState s) {
+        // (r111) and a tree's trunk or a huge mushroom under the floor's edge: it burns (a round's fire) and leaves air
+        if (s.is(BlockTags.LOGS) || s.is(Blocks.MUSHROOM_STEM) || s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.RED_MUSHROOM_BLOCK)) {
+            return true;
+        }
         return !s.hasBlockEntity() && !s.isAir() && s.getFluidState().isEmpty()
             && s.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()
             && s.getBlock().defaultDestroyTime() >= 0F && !s.is(Blocks.END_PORTAL) && !s.is(Blocks.NETHER_PORTAL);
