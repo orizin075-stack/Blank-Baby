@@ -1,4 +1,4 @@
-# One-off (2): the trade handler's signature.
+# One-off (3): how Mahou Tsukai stops mobs' goals, its effects and entities.
 # One-off: find the "Mahoutukai" (Mahou Tsukai) mod on CurseForge, its 1.21.1 NeoForge files, and its dependencies
 name: Mahou Tsukai probe
 on:
@@ -63,7 +63,8 @@ jobs:
           java-version: '21'
       - name: javap
         run: |
-          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.handlers.ServerHandler | grep -iE 'trade|class'
-          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.item.william.William | grep -iE 'trade|class'
-          javap -p -c -cp /tmp/mahou.jar stepsword.mahoutsukai.handlers.ServerHandler | sed -n '/tradeVillager(/,/return$/p' | head -30
-          javap -p -cp /tmp/mahou.jar stepsword.mahoutsukai.mixin.MixinAbstractVillager stepsword.mahoutsukai.mixin.MixinMob 2>&1 | head -30
+          J=/tmp/mahou.jar
+          javap -p -c -cp $J stepsword.mahoutsukai.mixin.MixinMob | grep -E "^  [a-z].*\(|invoke|getstatic|instanceof|ldc" | head -80
+          echo "== effects"; unzip -l $J | grep -oE "stepsword/mahoutsukai/effects/[A-Za-z0-9_/]*\.class" | head -60
+          echo "== entities"; unzip -l $J | grep -oE "stepsword/mahoutsukai/entity/[A-Za-z0-9_]*\.class" | head -80
+          echo "== registry strings"; javap -p -c -constants -cp $J stepsword.mahoutsukai.MahouRegistry 2>/dev/null | grep -oE 'String [a-z_]+' | sort -u | tr '\n' ' ' | head -c 6000
