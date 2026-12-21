@@ -39,6 +39,16 @@ stop (when the last beat was, when it resumed, how long), cuts a beat line that 
 exports a resume anchor before its first beat; the run goes on as the same individual. The gaps, G3, include these
 stops. A stop of the tool itself by an error (not a kill from outside) is recorded as a crash and fails G7.
 
+Lessons over time (r24, for the 72-hour run; off unless --teach-every is given): at the beats --teach-offset,
+--teach-offset + --teach-every, ... the individual learns the next lesson of a plan fixed at the start: the offline
+teacher curricula of the signed tree (META/TEACHER_CURRICULA, the same files run_dialogue_school.py replays), ten
+examples at a time, each with dialogue-learn (a soul experience: learning, from the teacher). A lesson is lived exactly
+once: before learning it again after a stop from outside, the tool looks in the soul's own events whether it was
+lived already. --reflect-every: the individual looks at what it is unsure of (g4-reflect --act; no parent to ask).
+--soul-every: the soul as it is (SOUL_CORE) and what it would choose (g4-choose) are written in the beat. Gate G8 (only
+with lessons): every lesson of the plan lived once, in order, each as one soul experience from its teacher, and every
+experience of the soul accounted for by a lesson.
+
 It runs the real CLI. No parent is asked (cost 0). It shows that the machinery keeps one individual whole and itself
 over a day of real time; it is not a sign of consciousness or of a literal life.
 """
@@ -54,6 +64,28 @@ INVENTORY_Q='1箱に13個入りが4箱あります。6個寄付しました。�
 INVENTORY_A='46'
 GATES=('G1_duration_witnessed','G2_record_audit','G3_no_long_gap','G4_every_audit','G5_answers_steady','G6_lesson_kept',
        'G7_no_command_failed')
+CURRICULA='META/TEACHER_CURRICULA'
+
+def lesson_plan(chunk=10):
+    """the lessons of the offline teacher curricula, in a fixed order: (file, teacher, examples), ten examples each"""
+    out=[]
+    for f in sorted((HERE/CURRICULA).glob('*.json')):
+        if 'feedback' in f.name or 'manifest' in f.name:continue
+        b=json.loads(f.read_text(encoding='utf-8'))
+        for i in range(0,len(b['examples']),chunk):out.append((f.name,b['teacher'],b['examples'][i:i+chunk]))
+    return out
+
+def soul_events(L):
+    p=L.d/'v977'/'SOUL_EVENTS.jsonl'
+    if not p.is_file():return []
+    return [json.loads(x) for x in p.read_text(encoding='utf-8').splitlines() if x.strip()]
+
+def soul_now(L):
+    try:
+        c=json.loads((L.d/'v977'/'SOUL_CORE.json').read_text(encoding='utf-8'));c=c.get('payload',c)
+        return {'update_seq':c.get('update_seq'),'core_values':c.get('core_values'),'attachments':c.get('attachments'),
+                'themes':{k:v.get('weight') for k,v in (c.get('themes') or {}).items()},'scars':len(c.get('scars') or [])}
+    except (OSError,ValueError,AttributeError):return None
 
 def pool():
     out=[]
@@ -147,8 +179,17 @@ def setup(L,a):
     st={'schema':'tukuyo.realtime_life/1','started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_ns':time.time_ns(),
         'target_seconds':a.target_seconds,'beat_seconds':a.beat_seconds,'pool_sha256':fp,'pool_size':len(P),
         'gates':{'max_gap_seconds':MAX_GAP_SECONDS,'lesson_beat':a.lesson_beat,'inventory_every':a.inventory_every,
-                 'checkpoint_every':a.checkpoint_every,'inventory_answer':INVENTORY_A,'names':list(GATES)},
+                 'checkpoint_every':a.checkpoint_every,'inventory_answer':INVENTORY_A,
+                 'teach_every':a.teach_every,'teach_offset':a.teach_offset,'reflect_every':a.reflect_every,'soul_every':a.soul_every,
+                 'names':list(GATES)+(['G8_lessons_lived'] if a.teach_every else [])},
         'run_id':None,'segments':[],'finished':False,'witness':{}}
+    if a.teach_every:
+        plan=[];ld=L.work/'lessons';ld.mkdir(exist_ok=True)
+        for n,(fname,teacher,ex) in enumerate(lesson_plan()[:a.teach_limit or None]):
+            b=json.dumps({'teacher':teacher,'examples':ex},ensure_ascii=False,sort_keys=True);(ld/f'{n:03d}.json').write_text(b+'\n',encoding='utf-8')
+            plan.append({'n':n,'file':fname,'teacher':teacher,'examples':len(ex),'sha256':hashlib.sha256(b.encode()).hexdigest(),
+                         'beat':a.teach_offset+n*a.teach_every})
+        st['lessons']=plan
     rs=L.C('realtime-status');st['run_id']=rs.get('run_id')
     if a.witness_key:st['witness']['start']=witness(L,a.witness_key,'start')
     st['anchors']=[anchor(L,'start')]
@@ -181,6 +222,26 @@ def one_beat(L,k,P,answers,st):
         x=call('lesson','dialogue-learn',HERE/'examples'/'inventory_course_ja.json');row['lesson']=bool(x.get('ok'))
     if k%G['inventory_every']==0 or k==G['lesson_beat']:
         x=call('inventory','llm-ask',INVENTORY_Q);a=x.get('answer');row['inventory']=None if a is None else str(a)[:80]
+    if G.get('teach_every') and k>=G['teach_offset'] and (k-G['teach_offset'])%G['teach_every']==0:
+        n=(k-G['teach_offset'])//G['teach_every'];plan=st.get('lessons') or []
+        if n<len(plan):
+            le=plan[n];f=L.work/'lessons'/f'{n:03d}.json'
+            if hashlib.sha256(f.read_text(encoding='utf-8').rstrip('\n').encode()).hexdigest()!=le['sha256']:
+                row['fail'].append(f'teach:{n}:LESSON_FILE_CHANGED');row['teach']={'n':n,'ok':False}
+            else:
+                # exactly once: a lesson lived before a stop from outside is in the soul's own events already
+                done=[x for x in st.get('lessons') or [] if x['n']<n]
+                lived=sum(1 for e in soul_events(L) if e.get('origin')=='teacher' and e.get('relation')==le['teacher'])
+                want=sum(1 for x in done if x['teacher']==le['teacher'])
+                if lived>want:row['teach']={'n':n,'teacher':le['teacher'],'ok':True,'lived_before_a_stop':True}
+                else:
+                    x=call('teach','dialogue-learn',f,'--teacher',le['teacher'])
+                    row['teach']={'n':n,'teacher':le['teacher'],'ok':bool(x.get('ok')),'rounds':x.get('rounds')}
+    if G.get('reflect_every') and k%G['reflect_every']==G['reflect_every']//2:
+        x=call('reflect','g4-reflect','--act');row['reflect']={'ok':bool(x.get('ok')),'open':x.get('open'),'acted':len(x.get('acted') or [])}
+    if G.get('soul_every') and k%G['soul_every']==0:
+        row['soul']=soul_now(L);c=call('choose','g4-choose')
+        row['choose']={'domain':c.get('domain'),'temper':c.get('temper'),'curiosity':c.get('curiosity')} if c.get('ok') else None
     if k%G['checkpoint_every']==0 and k>0:
         x=call('checkpoint','recovery-checkpoint','--note',f'realtime_life beat {k}');row['checkpoint']=bool(x.get('path'))
     return row
@@ -265,6 +326,26 @@ def report(L,a):
           'G5_answers_steady':not changed and not new_wrong,
           'G6_lesson_kept':lesson_beat is not None and bool(inv_after) and all(x==INVENTORY_A for x in inv_after) and all(x is None or x!=INVENTORY_A for x in inv_before),
           'G7_no_command_failed':not fails and not st.get('crashes')}
+    lessons=None
+    if st['gates'].get('teach_every'):
+        plan=st.get('lessons') or [];taught=[r['teach'] for r in rows if 'teach' in r]
+        evs=soul_events(L);teach_ev=[e for e in evs if e.get('origin')=='teacher']
+        inv=next((r for r in rows if r.get('lesson')),None)
+        inv_teacher=json.loads((HERE/'examples'/'inventory_course_ja.json').read_text(encoding='utf-8')).get('teacher')
+        expected=[x['teacher'] for x in plan[:len(taught)]]
+        seq_teachers=[e.get('relation') for e in teach_ev]
+        if inv is not None and inv_teacher in seq_teachers:seq_teachers.remove(inv_teacher)
+        lessons={'planned':len(plan),'lived':len(taught),'ok':sum(1 for t in taught if t.get('ok')),
+                 'in_order':[t['n'] for t in taught]==list(range(len(taught))),
+                 'lived_before_a_stop':[t['n'] for t in taught if t.get('lived_before_a_stop')],
+                 'soul_events':len(evs),'soul_events_from_teachers':len(teach_ev),
+                 'soul_events_by_kind':{k:sum(1 for e in evs if e.get('kind')==k) for k in sorted({e.get('kind') for e in evs})},
+                 'teachers_in_order':seq_teachers==expected,
+                 'soul_at_start':next((r['soul'] for r in rows if r.get('soul')),None),'soul_at_end':soul_now(L)}
+        gate['G8_lessons_lived']=(lessons['lived']==lessons['planned'] and lessons['ok']==lessons['planned'] and lessons['in_order']
+                                  and lessons['teachers_in_order'] and len(evs)==len(teach_ev)==lessons['planned']+(1 if inv is not None else 0))
+        soul_by_hour=[{'hour':int((r['ns']-int(st['started_ns']))/3.6e12),'beat':r['beat'],'soul':r.get('soul'),'choose':r.get('choose')} for r in rows if 'soul' in r]
+        lessons['soul_by_hour']=soul_by_hour
     first_h,last_h=(by_hour[0],by_hour[-1]) if by_hour else ({},{})
     rep={'schema':'tukuyo.realtime_life_report/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_utc':st['started_utc'],
          'finished_utc':st.get('finished_utc'),'target_seconds':st['target_seconds'],'beat_seconds':st['beat_seconds'],'pool_sha256':st['pool_sha256'],
@@ -284,8 +365,10 @@ def report(L,a):
                     'tick_ms_median_first_hour':first_h.get('tick_ms_median'),'tick_ms_median_last_hour':last_h.get('tick_ms_median'),
                     'data_bytes_last':next((r['data_bytes'] for r in reversed(rows) if r.get('data_bytes') is not None),None),
                     'canon_bytes_last':next((r['canon_bytes'] for r in reversed(rows) if r.get('canon_bytes') is not None),None)},
+         'lessons_over_time':lessons,'canon_audit_ms_by_hour':[{'hour':h,'median':round(statistics.median(v),1)} for h,v in sorted(
+             {int((r['ns']-int(st['started_ns']))/3.6e12):[x['ms']['canon'] for x in rows if 'canon' in x['ms'] and int((x['ns']-int(st['started_ns']))/3.6e12)==int((r['ns']-int(st['started_ns']))/3.6e12)] for r in rows if 'canon' in r['ms']}.items())],
          'gate':gate,'ok':all(gate.values()),
-         'claim_boundary':{'cost':0,'parents_asked':False,'problems':'development sets only','witness_clock':'the witness signs with its own key; its clock is this machine\'s clock',
+         'claim_boundary':{'cost':0,'parents_asked':False,'problems':'development sets only','lessons':'offline teacher curricula replayed (exercise repetition, not a live conversation)' if st['gates'].get('teach_every') else None,'witness_clock':'the witness signs with its own key; its clock is this machine\'s clock',
                            'literal_life_established':False,'consciousness_established':False}}
     out=Path(a.out) if a.out else L.work/'report.json';out.write_text(json.dumps(rep,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     print(json.dumps({'gate':gate,'ok':rep['ok'],'beats':len(rows),'longest_gap':rep['gaps']['longest_seconds']},ensure_ascii=False))
@@ -298,6 +381,9 @@ def main():
     ap.add_argument('--segment-seconds',type=float,default=6900.0)
     ap.add_argument('--lesson-beat',type=int,default=LESSON_BEAT);ap.add_argument('--inventory-every',type=int,default=60)
     ap.add_argument('--checkpoint-every',type=int,default=360)
+    ap.add_argument('--teach-every',type=int,default=0,help='r24: a lesson of the offline teacher curricula every N beats (0: none)')
+    ap.add_argument('--teach-offset',type=int,default=40);ap.add_argument('--teach-limit',type=int,default=0,help='only the first N lessons (short runs)')
+    ap.add_argument('--reflect-every',type=int,default=0);ap.add_argument('--soul-every',type=int,default=0)
     ap.add_argument('--witness-key',help='the witness private key (tools/realtime_witness.py keygen); keep it outside WORK')
     ap.add_argument('--witness-trust-file',help='the witness public key, for the report')
     ap.add_argument('--report-only',action='store_true');ap.add_argument('--out')
