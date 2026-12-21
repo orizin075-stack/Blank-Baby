@@ -1,4 +1,4 @@
-# One-off (3): how Mahou Tsukai stops mobs' goals, its effects and entities.
+# One-off (4): Mahou Tsukai's entities, what they are.
 # One-off: find the "Mahoutukai" (Mahou Tsukai) mod on CurseForge, its 1.21.1 NeoForge files, and its dependencies
 name: Mahou Tsukai probe
 on:
@@ -64,7 +64,6 @@ jobs:
       - name: javap
         run: |
           J=/tmp/mahou.jar
-          javap -p -c -cp $J stepsword.mahoutsukai.mixin.MixinMob | grep -E "^  [a-z].*\(|invoke|getstatic|instanceof|ldc" | head -80
-          echo "== effects"; unzip -l $J | grep -oE "stepsword/mahoutsukai/effects/[A-Za-z0-9_/]*\.class" | head -60
-          echo "== entities"; unzip -l $J | grep -oE "stepsword/mahoutsukai/entity/[A-Za-z0-9_]*\.class" | head -80
-          echo "== registry strings"; javap -p -c -constants -cp $J stepsword.mahoutsukai.MahouRegistry 2>/dev/null | grep -oE 'String [a-z_]+' | sort -u | tr '\n' ' ' | head -c 6000
+          for c in FamiliarEntity WilliamEntity GateWeaponProjectileEntity WeaponProjectileEntity MorganBallEntity ExcaliburSmiteEntity MentalDisplacementEntity; do javap -p -cp $J stepsword.mahoutsukai.entity.$c | head -2 | tail -1; done
+          javap -p -cp $J stepsword.mahoutsukai.entity.FamiliarEntity | grep -iE "owner|team|ally|alli|target" | head -20
+          unzip -l $J | grep -oE "stepsword/mahoutsukai/entity/[a-z]+/[A-Za-z0-9_]*Entity\.class" | head -60
