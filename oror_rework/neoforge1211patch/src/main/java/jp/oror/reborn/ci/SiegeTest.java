@@ -45,7 +45,7 @@ public final class SiegeTest {
 
     private static final class Track {
         String kind;
-        int samples, ridden, airborne, shots;
+        int samples, ridden, airborne, shots, riddenAir;
         double maxAlt, firstDist = -1, closest = 1e9, path;
         double lx = Double.NaN, lz;
         /** (r65) its rider, and whether the capital shot it out of the saddle (the mount flew on without it) */
@@ -255,6 +255,7 @@ public final class SiegeTest {
             boolean air = alt > 4 && !e.onGround();
             if (ridden) {
                 t.ridden++;
+                t.riddenAir += air ? 1 : 0;
                 t.rider = e.getPassengers().get(0);
             } else if (t.rider != null && !t.rider.isAlive()) {
                 t.riderShot = true;
@@ -303,7 +304,9 @@ public final class SiegeTest {
         for (Track t : r.tracks.values()) {
             kinds.merge(t.kind, 1, Integer::sum);
             boolean heli = t.kind.startsWith("superbwarfare:");
-            boolean flew = t.samples > 0 && t.airborne * 2 >= t.samples;
+            // (r111) as with "ridden" (r65): a mount the capital shot the rider off flew while it was ridden, then came down
+            // riderless and stood out the rest of the siege on the ground (the defence won, not the flying failed)
+            boolean flew = t.samples > 0 && t.airborne * 2 >= t.samples || t.riderShot && t.ridden > 0 && t.riddenAir * 2 >= t.ridden;
             if (heli) {
                 helis++;
                 helisFlew += flew ? 1 : 0;
