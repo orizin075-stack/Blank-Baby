@@ -221,6 +221,8 @@ public final class BuildingGuard {
 
     private static final java.util.Map<String, Integer> SHOT_VIA = new java.util.HashMap<>();
     private static int removalsLogged;
+    /** (r111) the ways OROR's own code took a stage's block, each told once */
+    private static final java.util.Set<String> OROR_REMOVERS = new java.util.HashSet<>();
 
     /**
      * (r69, second look) A block set to air or to a fluid on the server thread (ShotBlockGuardMixin): kept if Superb
@@ -246,18 +248,20 @@ public final class BuildingGuard {
         if (removalsLogged < 30 && CI && stage(sl, p, new java.util.HashMap<>())) {
             String who = StackWalker.getInstance().walk(f -> {
                 java.util.List<String> fr = f.limit(64).map(s -> s.getClassName() + "." + s.getMethodName()).toList();
-                if (fr.stream().anyMatch(c -> c.startsWith("jp.oror.") && !c.startsWith("jp.oror.reborn.mixin.") && !c.startsWith("jp.oror.reborn.village.BuildingGuard")
-                    || c.startsWith("net.minecraft.server.level.ServerPlayerGameMode") || c.startsWith("net.minecraft.world.level.levelgen.")
+                // (r111) OROR's own code is told too, each way once (STAGE-REMOVED "oror"): the elseria citadel's floor
+                // edge lost the ground under it by the gun post check's lanes, and nothing else had been named
+                if (fr.stream().anyMatch(c -> c.startsWith("net.minecraft.server.level.ServerPlayerGameMode") || c.startsWith("net.minecraft.world.level.levelgen.")
                     || c.startsWith("net.minecraft.world.level.material.") || c.contains("randomTick") || c.contains("tickBlock") || c.contains("tickFluid"))) {
                     return null;
                 }
                 return String.join(" < ", fr.stream().filter(c -> !c.startsWith("java.") && !c.startsWith("jdk.") && !c.startsWith("jp.oror.reborn.village.BuildingGuard")
                     && !c.startsWith("jp.oror.reborn.mixin.ShotBlockGuardMixin")).limit(24).toList());
             });
-            if (who != null) {
+            boolean ours = who != null && java.util.Arrays.stream(who.split(" < ")).anyMatch(c -> c.startsWith("jp.oror.") && !c.startsWith("jp.oror.reborn.mixin."));
+            if (who != null && (!ours || OROR_REMOVERS.add(who.length() > 600 ? who.substring(0, 600) : who))) {
                 removalsLogged++;
-                LOG.info("STAGE-REMOVED {\"at\":\"{}\",\"block\":\"{}\",\"by\":\"{}\"}", p.toShortString(),
-                    net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(old.getBlock()), who);
+                LOG.info("STAGE-REMOVED {\"at\":\"{}\",\"block\":\"{}\",\"oror\":{},\"by\":\"{}\"}", p.toShortString(),
+                    net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(old.getBlock()), ours, who);
             }
         }
         return false;
