@@ -62,6 +62,8 @@ public final class MobTraceTest {
         String stuck;
         /** (r80) the gun a mod gave it at spawn, taken back for its vanilla weapon */
         String regeared;
+        /** (r110, CI: the wither skeleton died after one hit, twice) what killed the lane's mob, and when */
+        String death;
     }
 
     /** A vanilla mob's own weapon, as vanilla spawns it. */
@@ -190,6 +192,22 @@ public final class MobTraceTest {
     }
 
     @SubscribeEvent
+    public static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        Run r = run;
+        if (r == null) {
+            return;
+        }
+        for (Lane l : r.lanes) {
+            if (l.mob == e.getEntity()) {
+                Entity by = e.getSource().getEntity(), direct = e.getSource().getDirectEntity();
+                l.death = "t" + (r.level.getGameTime() - r.started) + " " + e.getSource().getMsgId()
+                    + " by=" + (by == null ? "-" : by.getType().toShortString()) + " direct=" + (direct == null ? "-" : direct.getType().toShortString())
+                    + " hp=" + l.mob.getMaxHealth();
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
         Run r = run;
         if (r == null) {
@@ -277,7 +295,8 @@ public final class MobTraceTest {
                 l.hits, l.minDist, l.moved, l.still, l.mob.isAlive(), ok, l.goals.stream().map(s -> "\"" + s + "\"").toList(),
                 (l.brain.isEmpty() ? "" : ",\"brain\":\"" + String.join(" | ", l.brain).replace('"', '\'') + "\"")
                     + (l.stuck == null ? "" : ",\"stuck\":\"" + l.stuck.replace('"', '\'') + "\"")
-                    + (l.regeared == null ? "" : ",\"regeared\":\"" + l.regeared + "\"")));
+                    + (l.regeared == null ? "" : ",\"regeared\":\"" + l.regeared + "\"")
+                    + (l.death == null ? "" : ",\"death\":\"" + l.death + "\"")));
         }
         StringBuilder b = new StringBuilder("{");
         out.forEach((k, v) -> b.append(b.length() > 1 ? "," : "").append('"').append(k).append("\":").append(v));
