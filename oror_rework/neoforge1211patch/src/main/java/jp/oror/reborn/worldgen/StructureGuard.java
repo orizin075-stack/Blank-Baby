@@ -38,6 +38,8 @@ public final class StructureGuard {
     private static final ConcurrentHashMap<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, Boolean>> HERE = new ConcurrentHashMap<>();
     private static final ThreadLocal<int[]> PLACING = ThreadLocal.withInitial(() -> new int[1]);
     public static final AtomicLong REFUSED = new AtomicLong(), STARTS = new AtomicLong();
+    /** (r111) blocks of OROR buildings (and under their floors) an enderman would have taken (StructureGuardEndermanMixin) */
+    public static final AtomicLong ENDER_KEPT = new AtomicLong();
     private static Field templateField;
     private static volatile boolean failed, said;
 
