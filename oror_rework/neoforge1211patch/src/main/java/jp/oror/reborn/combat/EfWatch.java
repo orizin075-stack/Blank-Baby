@@ -15,7 +15,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * patch that cannot strike, a goal that never fires) is taken over by OROR's fighting for half a minute, then given back
  * to Epic Fight to try again (EfWatchMixin: AdaptiveCombat.drivenElsewhere).
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class EfWatch {
     static final class Watch {
         long closeSince = -1, takenUntil = -1;
@@ -33,7 +32,6 @@ public final class EfWatch {
         return w != null && m.level().getGameTime() < w.takenUntil;
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide || (m.tickCount + m.getId()) % 10 != 0 || m.isNoAi() || !m.isAlive()) {
             return;

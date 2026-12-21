@@ -176,12 +176,11 @@ public final class TechniqueShow {
         Map.entry("ricochet", new int[]{8, 20}), Map.entry("afterimage", new int[]{6, 36}), Map.entry("charge", new int[]{10, 30}),
         Map.entry("breath", new int[]{12, 44}));
 
-    @EventBusSubscriber(modid = "oror_supreme_bosses")
+    /** (r110) its tick is called by perf.EntityTickHub */
     public static final class Watch {
         private Watch() {
         }
 
-        @SubscribeEvent
         public static void tick(EntityTickEvent.Post e) {
             if (!(e.getEntity() instanceof SupremeEntity b) || b.level().isClientSide || b.spec == null) {
                 return;

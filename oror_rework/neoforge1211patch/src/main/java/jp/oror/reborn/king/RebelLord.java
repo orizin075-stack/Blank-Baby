@@ -406,7 +406,6 @@ public final class RebelLord {
     }
 
     /** Keeps a boss bar for each lord alive and in a fight (each second). */
-    @SubscribeEvent
     public static void lordTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide || m.tickCount % 20 != 0 || !m.getPersistentData().getBoolean(LORD)
             || m.getPersistentData().getBoolean(RebelPact.ALLY)) {

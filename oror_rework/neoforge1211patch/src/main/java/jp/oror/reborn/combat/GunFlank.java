@@ -25,7 +25,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * ground that sees the target and that it can walk to, nearest first, and goes there; a sight of its target ends it.
  * Not the royals (RoyalArmory brings their guns to bear) nor fliers.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GunFlank {
     static final String BLIND = "OrorGunBlind", UNTIL = "OrorFlankUntil", SPOT = "OrorFlankSpot";
     /** Checked every ten ticks; going round after thirty ticks without a sight; a way taken for at most five seconds. */
@@ -34,7 +33,6 @@ public final class GunFlank {
     private GunFlank() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel sl)
             || (m.tickCount + m.getId()) % EVERY != 0 || m instanceof RoyalMob || m.isNoGravity() || m.isNoAi()

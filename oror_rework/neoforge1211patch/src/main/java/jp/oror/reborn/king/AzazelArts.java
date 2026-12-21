@@ -160,7 +160,6 @@ public final class AzazelArts {
     // ------------------------------------------------------------------------------------------------ choosing
 
     /** Every quarter second: when he has a foe and is not at an art, one that fits the distance and is ready. */
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob az) || !(az.level() instanceof ServerLevel sl) || !azazel(az) || !az.isAlive()) {
             return;

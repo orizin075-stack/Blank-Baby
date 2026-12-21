@@ -55,12 +55,10 @@ public final class MelsCastle {
 
     /** No weapon in his hands (the liquid martial artist fights with his body): let go as each tick begins and ends,
      * whatever (the mob mind's weapon choice, a mod's equipment) put it there. */
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
     public static void unarmedBefore(EntityTickEvent.Pre e) {
         letGo(e.getEntity());
     }
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void unarmed(EntityTickEvent.Post e) {
         letGo(e.getEntity());
     }

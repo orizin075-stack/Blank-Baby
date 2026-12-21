@@ -324,7 +324,6 @@ public final class GodSlayer {
         }
     }
 
-    @SubscribeEvent
     public static void lift(EntityTickEvent.Post e) {
         if (e.getEntity() instanceof LivingEntity v && !v.level().isClientSide && v.tickCount % 20 == 0) {
             CompoundTag d = v.getPersistentData();

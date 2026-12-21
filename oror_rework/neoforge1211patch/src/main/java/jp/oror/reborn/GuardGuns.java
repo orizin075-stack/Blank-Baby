@@ -16,12 +16,10 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * than three blocks off now fires it as the village's own armed do (MobEquipmentUse, the same reloading and pace);
  * closer, he fights as his own mod has him.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GuardGuns {
     private GuardGuns() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel level) || (m.tickCount + m.getId()) % 5 != 0) {
             return;

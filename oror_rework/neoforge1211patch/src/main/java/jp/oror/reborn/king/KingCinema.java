@@ -115,7 +115,6 @@ public final class KingCinema {
         }
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof RoyalMob king) || !(king.level() instanceof ServerLevel sl)) {
             return;

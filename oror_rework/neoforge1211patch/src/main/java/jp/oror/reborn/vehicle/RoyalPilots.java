@@ -34,7 +34,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * runway, glide down, touch down, brake and park. Everything a vehicle needs to remember (mode, post, runway, flight
  * log) is in its persistent data, so it survives saving.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class RoyalPilots {
     public static final String CREWED = "oror_crewed";
     public static final String KEY = "OrorPilot";
@@ -105,7 +104,6 @@ public final class RoyalPilots {
         return true;
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         Entity v = e.getEntity();
         if (v.level().isClientSide || !v.getTags().contains(CREWED) || !v.isAlive()) {
@@ -1302,7 +1300,6 @@ public final class RoyalPilots {
     }
 
     /** Royal soldiers posted to a vehicle (OrorMotor in their data) bring it out and board it the first time they act. */
-    @SubscribeEvent
     public static void motorPool(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof RoyalMob m) || m.level().isClientSide || m.tickCount % 20 != 1) {
             return;

@@ -58,7 +58,6 @@ public final class BrainTargets {
      * played, MOBS-TRACE). A brain mob with a foe out of reach and nowhere to walk is walked to it, as its brain's own
      * SetWalkTargetFromAttackTargetIfTargetOutOfReach would.
      */
-    @SubscribeEvent
     public static void close(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || !(m instanceof AbstractPiglin || m instanceof Hoglin) || m.level().isClientSide
             || (m.tickCount + m.getId()) % 10 != 0 || m.isNoAi() || m.isPassenger() || MobDown.isDown(m)) {

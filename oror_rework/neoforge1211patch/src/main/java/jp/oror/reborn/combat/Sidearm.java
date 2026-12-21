@@ -24,14 +24,12 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * for himself at range as before. The gun is kept on him while it is holstered (a villager's own gun goes back to his
  * pack afterwards, as the village's gear does).
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class Sidearm {
     private static final String HOLSTER = "OrorHolsteredGun", ISSUED = "OrorIssuedBlade";
 
     private Sidearm() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || m.level().isClientSide || (m.tickCount + m.getId()) % 5 != 0 || m instanceof SupremeEntity
             || m.isPassenger()) {

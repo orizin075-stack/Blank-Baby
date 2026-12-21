@@ -210,7 +210,6 @@ public final class MobGuard {
 
     // ------------------------------------------------------------------------------------------------ raising the guard
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!jp.oror.reborn.Trim.GUARD) {
             return;

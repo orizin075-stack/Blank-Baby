@@ -11,7 +11,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * healed and backed off every eight seconds instead of fighting. Out of a fight (no target, not struck for ten seconds)
  * it now mends: a fiftieth of its health and half a heart every two seconds.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class VillagerRegen {
     /** VillagerRoleHealthMixin's health share before the trade's share is set, and the health it was out of. */
     public static final ThreadLocal<float[]> RATIO = new ThreadLocal<>();
@@ -22,7 +21,6 @@ public final class VillagerRegen {
     private VillagerRegen() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof AbstractVillager v) || v.level().isClientSide || (v.tickCount + v.getId()) % 40 != 0) {
             return;

@@ -184,7 +184,6 @@ public final class MobStamina {
 
     // ------------------------------------------------------------------------------------------------- over time
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!jp.oror.reborn.Trim.STAMINA) {
             return;

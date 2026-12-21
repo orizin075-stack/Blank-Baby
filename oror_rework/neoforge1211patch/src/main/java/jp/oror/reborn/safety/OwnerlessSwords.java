@@ -114,7 +114,6 @@ public final class OwnerlessSwords {
         return NO_OWNER;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void tick(EntityTickEvent.Pre e) {
         Entity en = e.getEntity();
         if (!sword(en) || !ownerless(en)) {

@@ -31,7 +31,6 @@ import org.slf4j.LoggerFactory;
  * the kingdom's people within {@value #RANGE} blocks, as the kingdom's own soldiers fire theirs (RoyalGuns: the gun's own
  * shot, its rate, its reload; ammunition without end). The dragons keep their fire and their bite.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class SiegeGunners {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Siege");
     static final String GUNNER = "OrorSiegeGunner", WINGMAN = "OrorSiegeWingman", DELAY = "OrorSiegeGunDelay", SHOTS = "OrorSiegeShots";
@@ -63,7 +62,6 @@ public final class SiegeGunners {
         return null;
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         Entity self = e.getEntity();
         if (self.level().isClientSide() || !(self.level() instanceof ServerLevel level)) {

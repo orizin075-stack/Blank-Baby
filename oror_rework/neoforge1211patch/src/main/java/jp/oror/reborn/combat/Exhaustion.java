@@ -220,7 +220,6 @@ public final class Exhaustion {
     // ---------------------------------------------------------------------------------------- the mobs' running
 
     /** Every mob running (fleeing, charging, in panic) wears its stamina down; a mob walking does not. */
-    @SubscribeEvent
     public static void mobTick(EntityTickEvent.Post e) {
         if (!jp.oror.reborn.Trim.STAMINA) {
             return;

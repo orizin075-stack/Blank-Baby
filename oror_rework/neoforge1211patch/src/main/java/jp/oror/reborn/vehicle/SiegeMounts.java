@@ -138,7 +138,6 @@ public final class SiegeMounts {
             src.getDirectEntity() == null ? "none" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(src.getDirectEntity().getType()).getPath());
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         Entity v = e.getEntity();
         if (v.level().isClientSide() || !(v instanceof Mob m) || !m.isAlive() || m.isPassenger()

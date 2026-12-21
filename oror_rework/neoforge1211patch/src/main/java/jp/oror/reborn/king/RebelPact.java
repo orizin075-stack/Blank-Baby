@@ -142,7 +142,6 @@ public final class RebelPact {
     }
 
     /** Those already set on a friend let go; allies at work (each half second). */
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel sl) || m.tickCount % 10 != Math.floorMod(m.getId(), 10)) {
             return;

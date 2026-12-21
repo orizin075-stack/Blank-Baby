@@ -18,7 +18,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * low_health_mob_retreats_during_healing, failing since 052: health 12.0 of 45.3 before and after, healing 0). Same rule,
  * same timer (NextHeal), so a villager the old way reaches is never healed twice.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class VillagerHeal {
     private static int HEAL_LINES;
     private VillagerHeal() {
@@ -61,7 +60,6 @@ public final class VillagerHeal {
      * off past its senses' reach (the GameTest's villager, 10 to 12 blocks off within a second: "no foe", never healed;
      * passing or not as the look's tick fell).
      */
-    @SubscribeEvent
     public static void foe(EntityTickEvent.Pre e) {
         if (e.getEntity() instanceof Villager v && v.level() instanceof ServerLevel sl) {
             LivingEntity held = v.getTarget();
@@ -72,7 +70,6 @@ public final class VillagerHeal {
         }
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Villager v) || !(v.level() instanceof ServerLevel sl) || (v.tickCount + v.getId()) % 5 != 0
             || !v.isAlive() || v.isBaby() || !jp.oror.reborn.RebornConfig.SMART_MOBS.get()) {

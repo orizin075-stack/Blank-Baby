@@ -12,12 +12,10 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * facing his hall; he used to wander a block or so off it (his idle stroll and look-around goals), and only walked back
  * when more than a block away. In a fight he leaves it as before (RoyalMob's own combat), and returns when it is over.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class ThroneSeat {
     private ThroneSeat() {
     }
 
-    @SubscribeEvent
     public static void sit(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof RoyalMob king) || king.level().isClientSide || king.tickCount % 4 != 0 || king.role() != RoyalRole.KING
             || !"throne".equals(king.getPersistentData().getString("OrorCitadelPost")) || king.getTarget() != null || !king.hasRestriction()) {

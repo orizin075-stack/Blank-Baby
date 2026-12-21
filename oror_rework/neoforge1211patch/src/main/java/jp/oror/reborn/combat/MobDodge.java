@@ -186,7 +186,6 @@ public final class MobDodge {
         }
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (FLYING.isEmpty() || !(e.getEntity() instanceof Mob m) || !(m.level() instanceof ServerLevel sl) || (m.tickCount + m.getId()) % 2 != 0) {
             return;

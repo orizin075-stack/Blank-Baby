@@ -386,14 +386,12 @@ public final class HundredWar {
         return String.join(",", out);
     }
 
-    @SubscribeEvent
     public static void beforeTick(EntityTickEvent.Pre e) {
         if (war != null && war.endedAt < 0 && !e.getEntity().level().isClientSide && e.getEntity().getTags().contains(TAG)) {
             TICKING.put(e.getEntity().getId(), System.nanoTime());
         }
     }
 
-    @SubscribeEvent
     public static void afterTick(EntityTickEvent.Post e) {
         Long t0 = TICKING.isEmpty() ? null : TICKING.remove(e.getEntity().getId());
         if (t0 != null) {

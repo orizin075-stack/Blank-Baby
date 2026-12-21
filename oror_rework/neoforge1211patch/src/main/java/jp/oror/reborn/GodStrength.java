@@ -100,7 +100,6 @@ public final class GodStrength {
     }
 
     /** The first tick of a god new to the world: whole at its 100,000 (its spawning set its own health). */
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (e.getEntity() instanceof SupremeEntity b && !b.level().isClientSide && !b.getPersistentData().getBoolean(FULL)) {
             harden(b);

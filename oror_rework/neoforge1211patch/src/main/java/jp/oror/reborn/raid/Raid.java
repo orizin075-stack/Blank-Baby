@@ -476,7 +476,6 @@ public final class Raid {
         STRUCK.get().clear();
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof SupremeEntity b) || !(b.level() instanceof ServerLevel sl) || !b.isAlive()) {
             return;

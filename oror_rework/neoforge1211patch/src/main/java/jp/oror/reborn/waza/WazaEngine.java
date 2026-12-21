@@ -148,7 +148,6 @@ public final class WazaEngine {
 
     // --------------------------------------------------------------------------------------------------------- ticking
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void tick(EntityTickEvent.Pre e) {
         if (!(e.getEntity() instanceof SupremeEntity b) || !(b.level() instanceof ServerLevel sl) || b.spec == null) {
             return;
@@ -259,7 +258,6 @@ public final class WazaEngine {
     }
 
     /** For the CI check: a character in its yard stays where it was put, but for its own moves. */
-    @SubscribeEvent(priority = EventPriority.LOW)
     public static void after(EntityTickEvent.Post e) {
         if (e.getEntity() instanceof SupremeEntity b && !b.level().isClientSide) {
             Brain br = BRAINS.get(b.getId());

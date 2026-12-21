@@ -95,7 +95,6 @@ public final class CapitalLoadTest {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void entityBefore(EntityTickEvent.Pre e) {
         Run r = run;
         if (r != null && r.measureFrom >= 0 && !e.getEntity().level().isClientSide) {
@@ -103,7 +102,6 @@ public final class CapitalLoadTest {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void entityAfter(EntityTickEvent.Post e) {
         Run r = run;
         if (r == null || r.measureFrom < 0 || e.getEntity().level().isClientSide) {

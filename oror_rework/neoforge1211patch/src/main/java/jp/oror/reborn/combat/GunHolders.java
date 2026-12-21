@@ -27,12 +27,10 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * from it while it holds the gun: no more swinging or parrying with a gun. Epic Fight gives them back when it changes to
  * a weapon of its kind. (r95) Any other gun (Superb Warfare's) is fired by OROR's own combat: see orors.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GunHolders {
     private GunHolders() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || m.level().isClientSide || m.tickCount % 10 != Math.floorMod(m.getId(), 10)) {
             return;

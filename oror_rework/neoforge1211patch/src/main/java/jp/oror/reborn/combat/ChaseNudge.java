@@ -21,7 +21,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * winded, a guard or a retreat of its own, is sent after the foe again. A mob whose chase is not a melee one (a gunner,
  * an archer, a brain's) is left to its own.
  */
-@EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class ChaseNudge {
     private static final Map<Mob, int[]> STILL = new WeakHashMap<>();
     private static final Map<Mob, Long> CLOSING = new WeakHashMap<>();
@@ -31,7 +30,6 @@ public final class ChaseNudge {
     private ChaseNudge() {
     }
 
-    @SubscribeEvent
     public static void tick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || m.level().isClientSide || (m.tickCount + m.getId()) % 4 != 0) {
             return;
@@ -70,7 +68,6 @@ public final class ChaseNudge {
     }
 
     /** (r92) A mob being walked in to its foe's reach: steered each tick before its AI runs. */
-    @SubscribeEvent
     public static void closeIn(EntityTickEvent.Pre e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || m.level().isClientSide) {
             return;
