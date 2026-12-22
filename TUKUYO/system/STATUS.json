@@ -208,10 +208,10 @@
   "recovery_signer_continuity": "REPAIRED_NON_ROTATING_KEY_RECONCILIATION",
   "recovery_storage_mode": "CONTENT_ADDRESSED_DELTA_EXCLUDING_REBUILDABLE_INDEX",
   "relation_bound_scar_choice": true,
-  "release_revision": "v1022.8.7+gen4-r23",
+  "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r23",
+  "release_version": "v1022.8.7+gen4-r25",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2062,5 +2062,94 @@
     "real_parents_measured": false,
     "state": "READING_R4_OF_R5",
     "validation_result_location": "../evidence_gen4/READING_ASDIV_R23_2026-12-17.md"
+  },
+  "v1022_8_7_gen4_r25": {
+    "classification": "round 25 (development): the individual writes readers of its own - by itself in its look at itself (S1), and from three examples with answers of a wording (L1-L5); criteria written before building (evidence_gen4/SELF_GROWTH_R25_2026-12-22.md, c858211, revised a932909)",
+    "new": {
+      "tukuyo_g4/taught.py": "induce a wording (what stays, what changes, what changes together) and an expression from three or more examples with answers, write it as Python source, adopt it through self_code.propose",
+      "commands": [
+        "self-code-study"
+      ],
+      "tools": [
+        "form_lessons.py",
+        "form_study.py",
+        "realtime_life.py --auto-code"
+      ]
+    },
+    "first_design": "dropped before building: rules that say one word like another, found from half A, did not reach S2 and S3",
+    "S1": {
+      "laps_of_480_right": [
+        466,
+        468,
+        468,
+        468,
+        468,
+        468,
+        468
+      ],
+      "wrong": 0,
+      "readers_it_wrote": 2,
+      "soul_discoveries": 2,
+      "beats": 3382,
+      "verdict": "passed"
+    },
+    "half_A_worked_on": {
+      "forms": 85,
+      "adopted": 83,
+      "held_right": 247,
+      "held_none": 2,
+      "held_wrong": 0,
+      "near_answered": 0,
+      "near_asked": 201
+    },
+    "half_B_counted_once": {
+      "forms": 109,
+      "adopted": 102,
+      "held_right": 287,
+      "held_none": 19,
+      "held_wrong": 0,
+      "near_answered": 0,
+      "near_asked": 238,
+      "right_answers_lost": 0,
+      "answers_changed_to_wrong": 0,
+      "taken_back": 102
+    },
+    "criteria": {
+      "S1": "met",
+      "L1": "met (93.6%, 50% asked)",
+      "L2": "not met (93.8% right, 95% asked; none wrong)",
+      "L3": "met",
+      "L4": "met",
+      "L5": "met"
+    },
+    "verdict": "S1 passed; L1-L5 not passed (L2)",
+    "full_suite": {
+      "passed": 1879,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r25_2026-12-22.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/form_study_A_r25_2026-12-22.json",
+      "../evidence_gen4/data/form_study_B_r25_2026-12-22.json",
+      "../evidence_gen4/data/self_growth_s1_r25_2026-12-22.json",
+      "../evidence_gen4/data/soul_assay_r25_2026-12-22.json",
+      "../evidence_gen4/data/contamination_assay_r25_2026-12-22.json"
+    ],
+    "boundaries": [
+      "the answers come from a teacher: learning, not discovery",
+      "only the wording it was taught is read",
+      "held problems are third-party wordings with amounts, names and things replaced by a fixed procedure"
+    ],
+    "left_for_later": [
+      "lessons (dialogue-learn) are written to the soul under law 1 with a fixed weight",
+      "asking for examples by itself",
+      "joining taught wordings",
+      "remainders, rounding, conversions, four and more amounts"
+    ],
+    "test_splits_used": false,
+    "real_parents_asked": false
   }
 }
