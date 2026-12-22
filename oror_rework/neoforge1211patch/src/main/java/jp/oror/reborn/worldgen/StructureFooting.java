@@ -267,8 +267,9 @@ public final class StructureFooting {
                 // beside a cellar or a pit holds water, a stone keeps it out. What the template itself holds wet stays
                 // wet; a building without a cellar (enkou's, on the sea bed) is left as it is.
                 if (low < s.ground()) {
-                    int top = s.high()[c] < s.ground() ? s.sy() : s.ground();
-                    for (int y = low + 1; y < top; y++) {
+                    // up to the first full block over it, at the ground or above: a shaft under a roof far up (the city's, at
+                    // 40 blocks) kept the water of its top four rows, and that fell back down into the dried pit
+                    for (int y = low + 1; y < s.sy(); y++) {
                         int i = c * s.sy() + y;
                         if (s.wet().get(i)) {
                             continue;
@@ -286,6 +287,9 @@ public final class StructureFooting {
                             }
                         }
                         if (kept && full(in)) {
+                            if (y >= s.ground()) {
+                                break;
+                            }
                             continue;
                         }
                         for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
