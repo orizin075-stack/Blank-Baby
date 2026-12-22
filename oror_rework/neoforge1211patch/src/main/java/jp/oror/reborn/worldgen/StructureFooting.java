@@ -48,13 +48,13 @@ public final class StructureFooting {
     /** For CI (StructureAudit): pieces done, cells cleared inside, footing blocks laid. */
     public static final java.util.concurrent.atomic.AtomicLong PIECES = new java.util.concurrent.atomic.AtomicLong(),
         CLEARED = new java.util.concurrent.atomic.AtomicLong(), FOOTED = new java.util.concurrent.atomic.AtomicLong(),
-        DRAINED = new java.util.concurrent.atomic.AtomicLong();
+        DRAINED = new java.util.concurrent.atomic.AtomicLong(), SEALED = new java.util.concurrent.atomic.AtomicLong();
 
     private StructureFooting() {
     }
 
     /** One template, as columns: its lowest and highest full block, the empty cells, its ground and footing blocks. */
-    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, BitSet wet, int ground, BlockState[] foot) {
+    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, BitSet filled, BitSet wet, int ground, BlockState[] foot) {
     }
 
     private static Field field(Class<?> c, String name) throws NoSuchFieldException {
@@ -220,7 +220,7 @@ public final class StructureFooting {
                 foot[c] = Blocks.STONE_BRICKS.defaultBlockState();
             }
         }
-        Shape s = new Shape(sx, sy, sz, low, high, empty, wet, ground, foot);
+        Shape s = new Shape(sx, sy, sz, low, high, empty, filled, wet, ground, foot);
         SHAPES.put(id.toString(), s);
         return s;
     }
@@ -247,7 +247,7 @@ public final class StructureFooting {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         BlockState air = Blocks.AIR.defaultBlockState();
         int minY = level.getMinBuildHeight();
-        long cleared = 0, footed = 0, drained = 0;
+        long cleared = 0, footed = 0, drained = 0, sealed = 0;
         for (int x = 0; x < s.sx(); x++) {
             for (int z = 0; z < s.sz(); z++) {
                 int c = x * s.sz() + z;
@@ -261,26 +261,52 @@ public final class StructureFooting {
                 }
                 int base = origin.getY();
                 // (r112) the cellars dry: where the land's own water or lava lay in the rock, a room below the building's
-                // ground kept it (it is no "natural ground" above), and it washed the torches and cobwebs away: 6853 cells
-                // of the kingdom's cellars, 1533 of the illager city's. A stair or a fence set into it was waterlogged.
-                // What the template itself holds wet stays wet; a building without a cellar (enkou's, on the sea bed) is
-                // left as it is.
-                for (int y = low + 1; y < s.high()[c] && y < s.ground(); y++) {
-                    int i = c * s.sy() + y;
-                    if (s.wet().get(i)) {
-                        continue;
-                    }
-                    m.set(w.getX(), base + y, w.getZ());
-                    BlockState in = level.getBlockState(m);
-                    if (in.getFluidState().isEmpty()) {
-                        continue;
-                    }
-                    if (s.empty().get(i)) {
-                        level.setBlock(m, air, 2);
-                        drained++;
-                    } else if (in.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) {
-                        level.setBlock(m, in.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, false), 2);
-                        drained++;
+                // ground kept it (it is no "natural ground"), and it washed the torches and cobwebs away: 6853 cells of the
+                // kingdom's cellars, 1533 of the illager city's. A stair or a fence set into it was waterlogged. A pit open
+                // to the sky (the city's moat of spikes, its webbed shafts) is dried to its top, and where the bare land
+                // beside a cellar or a pit holds water, a stone keeps it out. What the template itself holds wet stays
+                // wet; a building without a cellar (enkou's, on the sea bed) is left as it is.
+                if (low < s.ground()) {
+                    int top = s.high()[c] < s.ground() ? s.sy() : s.ground();
+                    for (int y = low + 1; y < top; y++) {
+                        int i = c * s.sy() + y;
+                        if (s.wet().get(i)) {
+                            continue;
+                        }
+                        m.set(w.getX(), base + y, w.getZ());
+                        BlockState in = level.getBlockState(m);
+                        boolean kept = s.filled().get(i);
+                        if (!in.getFluidState().isEmpty()) {
+                            if (!kept) {
+                                level.setBlock(m, air, 2);
+                                drained++;
+                            } else if (in.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) {
+                                level.setBlock(m, in.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, false), 2);
+                                drained++;
+                            }
+                        }
+                        if (kept && full(in)) {
+                            continue;
+                        }
+                        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                            int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                            boolean own = nx >= 0 && nz >= 0 && nx < s.sx() && nz < s.sz();
+                            if (own) {
+                                int nl = s.low()[nx * s.sz() + nz];
+                                if (nl >= 0 && nl <= y || s.filled().get((nx * s.sz() + nz) * s.sy() + y)) {
+                                    continue;
+                                }
+                            }
+                            BlockPos beside = StructureTemplate.calculateRelativePosition(settings, new BlockPos(nx, y, nz)).offset(origin);
+                            // the next piece of the same building (the kingdom's four) dries its own rooms: no wall across them
+                            if (!own && StructureGuard.inside(level.getLevel(), beside)) {
+                                continue;
+                            }
+                            if (!level.getBlockState(beside).getFluidState().isEmpty()) {
+                                level.setBlock(beside, (beside.getY() < 0 ? Blocks.DEEPSLATE : Blocks.STONE).defaultBlockState(), 2);
+                                sealed++;
+                            }
+                        }
                     }
                 }
                 for (int y = low + 1; y < s.high()[c]; y++) {
@@ -327,5 +353,6 @@ public final class StructureFooting {
         CLEARED.addAndGet(cleared);
         FOOTED.addAndGet(footed);
         DRAINED.addAndGet(drained);
+        SEALED.addAndGet(sealed);
     }
 }

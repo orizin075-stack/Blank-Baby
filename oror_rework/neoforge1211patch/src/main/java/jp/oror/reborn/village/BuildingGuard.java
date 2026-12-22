@@ -317,7 +317,9 @@ public final class BuildingGuard {
             });
         });
         // the pieces the world knows of here, or (a stage set out by hand, as the gods' check does) whose boxes StructureGuard holds
-        if (jp.oror.reborn.worldgen.StructureGuard.inside(sl, p) && !inCapital(p, 64)) {
+        // (r112) and the four blocks under one: Superb Warfare's shells took the dirt from under the elseria citadel's floor
+        // edge (FootWatch: CannonShellEntity.afterHitBlock), which no box holds
+        if (jp.oror.reborn.worldgen.StructureGuard.insideOrUnder(sl, p) && !inCapital(p, 64)) {
             return true;
         }
         for (net.minecraft.world.level.levelgen.structure.StructureStart start : starts) {

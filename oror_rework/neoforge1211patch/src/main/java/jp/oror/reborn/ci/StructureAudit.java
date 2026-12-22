@@ -151,10 +151,10 @@ public final class StructureAudit {
             r.index++;
         }
         if (r.index >= r.keys.size() && r.start == null) {
-            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingDrained\":{},\"footingLaid\":{},\"footingThrough\":\"{}\",\"footingStoppedOnPart\":\"{}\",\"guardStarts\":{},\"guardRefused\":{},\"enderKept\":{},\"underKept\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"terrainFitCalls\":{},\"terrainFitMs\":{},\"terrainFitMissed\":{},\"ticks\":{}}",
+            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingDrained\":{},\"footingSealed\":{},\"footingLaid\":{},\"footingThrough\":\"{}\",\"footingStoppedOnPart\":\"{}\",\"guardStarts\":{},\"guardRefused\":{},\"enderKept\":{},\"underKept\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"terrainFitCalls\":{},\"terrainFitMs\":{},\"terrainFitMissed\":{},\"ticks\":{}}",
                 r.keys.size(), r.found, r.missingTotal, r.intrudingTotal, r.floatingTotal, r.indoorTotal, r.darkTotal,
                 String.join(" ", r.notFound), String.join(" ", r.byCode), jp.oror.reborn.worldgen.StructureFooting.PIECES.get(),
-                jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.DRAINED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
+                jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.DRAINED.get(), jp.oror.reborn.worldgen.StructureFooting.SEALED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
                 jp.oror.reborn.worldgen.StructureFooting.told(jp.oror.reborn.worldgen.StructureFooting.THROUGH),
                 jp.oror.reborn.worldgen.StructureFooting.told(jp.oror.reborn.worldgen.StructureFooting.STOPPED),
                 jp.oror.reborn.worldgen.StructureGuard.STARTS.get(), jp.oror.reborn.worldgen.StructureGuard.REFUSED.get(), jp.oror.reborn.worldgen.StructureGuard.ENDER_KEPT.get(), jp.oror.reborn.worldgen.StructureGuard.UNDER_KEPT.get(),
