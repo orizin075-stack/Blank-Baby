@@ -1,7 +1,8 @@
 """next_release.py <previous release zip> <OROR jar from CI> <README for the new release> <out zip> <old rel> <new rel>
 
 Makes the next import zip of 村人クラフト from the previous one: the shipped OROR jar keeps its processed assets (the
-optimised textures, the relic models) and takes from the CI jar every class that is new or changed and the mixin list;
+optimised textures, the relic models) and takes from the CI jar every class and data file (templates, loot, recipes: r112)
+that is new or changed and the mixin list;
 its version becomes 0.17.39-<new>. The previous README goes into the history file, the new README is added, and the
 manifest and preflight scripts name the new release. Everything else is copied as it is.
 """
@@ -23,7 +24,8 @@ with zipfile.ZipFile(buf, 'w') as jar:
     for info in shipped.infolist():
         data = shipped.read(info.filename)
         c = ci_info.get(info.filename)
-        if c is not None and c.CRC != info.CRC and (info.filename.endswith('.class') or info.filename == 'oror_reborn.mixins.json'):
+        if c is not None and c.CRC != info.CRC and (info.filename.endswith('.class') or info.filename.startswith('data/')
+                                                         or info.filename == 'oror_reborn.mixins.json'):
             data = ci.read(c)
             taken.append(info.filename)
         if info.filename == 'META-INF/neoforge.mods.toml':
@@ -36,7 +38,7 @@ with zipfile.ZipFile(buf, 'w') as jar:
         jar.writestr(ni, data)
         names.add(info.filename)
     for c in ci.infolist():
-        if c.filename not in names and c.filename.endswith('.class'):
+        if c.filename not in names and not c.is_dir() and (c.filename.endswith('.class') or c.filename.startswith('data/')):
             ni = zipfile.ZipInfo(c.filename, date_time=c.date_time)
             ni.compress_type = zipfile.ZIP_DEFLATED
             jar.writestr(ni, ci.read(c))
@@ -81,5 +83,6 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
 
 import os
 size = os.path.getsize(out)
-print(json.dumps({'out': out, 'bytes': size, 'under30MB': size < 30_000_000, 'classesTaken': len(taken), 'classesAdded': added,
+print(json.dumps({'out': out, 'bytes': size, 'under30MB': size < 30_000_000, 'classesTaken': sum(n.endswith('.class') for n in taken),
+                  'dataTaken': [n for n in taken if n.startswith('data/')], 'classesAdded': added,
                   'mixinsTaken': 'oror_reborn.mixins.json' in taken, 'history': hist_new}, ensure_ascii=False))
