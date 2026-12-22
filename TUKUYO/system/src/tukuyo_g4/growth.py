@@ -68,6 +68,10 @@ def _key(text):
     from .learn import Store
     return Store.key_of(text)
 
+def not_to_be_told(e):
+    """did its teachers say that this problem has no answer that can be told? (wish.py): not a weak spot of its own"""
+    return (e.get('wish') or {}).get('came')=='cannot_be_told'
+
 class Unread:
     """the problems it could not read alone: {entry id: {'text', 'key', 'lang', 'why', 'reason', 'parents', 'first', 'last',
     'met', 'grown': {'seq', 'how', 'value', 'teachers'} once it can read it alone}}"""
@@ -316,7 +320,7 @@ def report(data):
     """g4-self: what it could not read alone, what it can read now and how, its weak spots and what it wants to learn
     (from its own record; it reads, it changes nothing). ValueError when the record is not its own"""
     es=sorted(Unread(data).load()['entries'].values(),key=lambda e:e.get('first',0))
-    opened=[e for e in es if not e.get('grown')];grown=[e for e in es if e.get('grown')]
+    opened=[e for e in es if not e.get('grown') and not not_to_be_told(e)];grown=[e for e in es if e.get('grown')];untold=len(es)-len(opened)-len(grown)
     names={'self':'self_code','learned':'learned_from_parents','own':'own_reader','v1022':'older_core'}
     grew={}
     for e in grown:
@@ -342,9 +346,10 @@ def report(data):
                       ('I cannot read any of them alone yet.' if len(es)!=1 else 'I cannot read it alone yet.')))
     if corrected:told.append(f"{n_(corrected,'problem')} I had first read with what I was taught, and two of my parents later read the wording otherwise; "
                              f"they taught me again, and I read {'them' if corrected!=1 else 'it'} otherwise now.")
+    if untold:told.append(f"{n_(untold,'problem')} I rightly held back on: my teachers say that {'they' if untold!=1 else 'it'} cannot be told.")
     if weak:told.append('Where I am weak: '+', '.join(f"{q['what']} ({n_(q['problems'],'problem')})" for q in weak)+'.')
     if wants:told.append('What I want to learn: '+'; '.join(f"{q['what']} (for example: \"{q['example']}\")" for q in wants)+'.')
-    return {'could_not_read':len(es),'cannot_read_yet':len(opened),'can_read_now':len(grown),'grew':grew,'corrected':corrected,'weak_spots':weak,
+    return {'could_not_read':len(es),'cannot_read_yet':len(opened),'can_read_now':len(grown),'grew':grew,'corrected':corrected,**({'cannot_be_told':untold} if untold else {}),'weak_spots':weak,
             'wants_to_learn':[{k:q[k] for k in ('kind','what','what_ja','problems','parents_read','example')} for q in wants],'told':told}
 
 def look(data,limit=None):
@@ -356,5 +361,5 @@ def look(data,limit=None):
     for eid,e in (es if limit is None else es[:max(0,int(limit))]):
         a=alone(data,e['text'])
         if a:now.append({'id':eid,'text':e['text'],'answer':a[0],'how':a[1]})
-        elif e.get('why')!='missing' or e.get('parents')=='agreed':still.append({'id':eid,'text':e['text'],'why':e.get('why') or 'other'})
+        elif not not_to_be_told(e) and (e.get('why')!='missing' or e.get('parents')=='agreed'):still.append({'id':eid,'text':e['text'],'why':e.get('why') or 'other'})
     return now,still,len(es)

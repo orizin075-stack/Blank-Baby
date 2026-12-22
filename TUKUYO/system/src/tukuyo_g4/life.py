@@ -511,9 +511,12 @@ def life_story(data):
     """what it lived through, from its soul journal (the canonical record: forgetting the surface memory does not touch it)"""
     from tukuyo_common.journal import load_events
     from tukuyo_v977.whole_state import event_path
-    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0
+    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0}
     for e in load_events(event_path(data)):
         if not str(e.get('theme','')).startswith(THEME):continue
+        if str(e['theme']).partition('@')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
+            if e['kind'] in ('learning','honesty'):wished['asks']+=1;wished['learned']+=e['kind']=='learning' and float(e.get('valence') or 0)>0.1
+            continue
         k=e['kind'];kinds[k]=kinds.get(k,0)+1;first.setdefault(k,e['seq']);last[k]=e['seq']
         if k in ('self_confirmed','self_error'):
             q=mine.setdefault(str(e.get('relation','')).split(':',1)[-1],{'confirmed':0,'contradicted':0});q['confirmed' if k=='self_confirmed' else 'contradicted']+=1
@@ -541,7 +544,8 @@ def life_story(data):
         if kinds.get('honesty') and doubt:lines.append(f"It held back on its own where its parents had read it otherwise before {times(doubt)}.")
         if asked:lines.append(f"It went back to its parents with questions of its own {times(asked)}.")
         if grew:lines.append(f"It noticed it had grown {times(grew)}: it could read alone a problem it could not read alone before.")
-    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,'first_seq':first,'last_seq':last,'told':lines}
+    if wished['asks']:lines.append(f"It asked its teachers for what it could not read and lived what came of it {times(wished['asks'])}; {times(wished['learned'])} it learned to read it.")
+    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),'first_seq':first,'last_seq':last,'told':lines}
 
 def self_report(data,parents=('claude','chatgpt','gemini')):
     """how the child has grown: what it learned, from whom, how far it trusts each parent, and its soul and heart"""

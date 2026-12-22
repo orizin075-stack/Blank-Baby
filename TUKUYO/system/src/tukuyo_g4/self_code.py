@@ -19,7 +19,8 @@ A change (propose) goes through, in this order, and stops at the first step that
              trial. Readings of the changed code are consulted only when no reading of its own passed, and go through
              the same solver, checker and guards as every reading.
   4 decide   adopted only when it reads at least one problem of its own record that it could not read (why it changes)
-             and, on the test set, changes no answer it gave and gives no wrong answer (that it does no harm)
+             and, on the test set, changes no answer it gave and gives no wrong answer (that it does no harm); since r27
+             never when it reads a problem its teachers said cannot be told (wish.py)
   5 adopt    the store gets the reader (signed), and the attempt is recorded
   6 probation  the adopted store is read back through the real path, on a fresh copy of the individual, and must give
              what the trial gave; else the change is taken back at once (rolled_back)
@@ -283,6 +284,12 @@ def _own_unread(data):
     except (OSError,ValueError,KeyError,TypeError,ImportError):return []
     return sorted({e['text'] for e in es.values() if e.get('text') and not e.get('grown')})
 
+def _not_to_be_told(data):
+    """the problems its teachers said have no answer that can be told (wish.py): no reader may read them"""
+    from .growth import Unread,not_to_be_told
+    try:return {e['text'] for e in Unread(data).load()['entries'].values() if e.get('text') and not_to_be_told(e)}
+    except (OSError,ValueError,KeyError,TypeError):return set()
+
 def _commit_live(fn,data,*args):
     # Real individuals publish code and growth records together, after probation.
     # Unit fixtures without an integration state do not have Whole keys.
@@ -323,7 +330,11 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
     if with_it.get('fault'):return finish('refused','trial',['TRIAL:'+with_it['fault']])
     trial={'base':base['answers'],'with':with_it['answers']}
     m=_measure(trial,own_texts,list(tests))
-    reasons=[]
+    reasons=[];untold=_not_to_be_told(data)
+    if untold:
+        n=sum(t in untold and trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None for i,t in enumerate(own_texts))
+        m['own_read_now']-=n
+        if n:reasons.append('READS_WHAT_CANNOT_BE_TOLD:%d'%n)
     if m['own_changed']:reasons.append('CHANGES_OWN_ANSWERS:%d'%m['own_changed'])
     if m['own_read_now']<1:reasons.append('NO_GAIN_ON_ITS_OWN_RECORD')
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])

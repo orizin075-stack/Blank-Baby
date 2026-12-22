@@ -57,6 +57,13 @@ answer may then change, but only from held back to right (G5), and an experience
 discovery that it had grown (G8). Gate G9 (only with --auto-code): it adopted a reader of its own, and a problem it held
 back at first came back and was answered right.
 
+Asking for what it lacks (r27; off unless --beg-every is given, with --notebook files): at every N-th beat the individual
+asks its teachers about a problem it could not read (g4-beg: its soul chooses which, and whom; tukuyo_g4.wish), and the
+answers come from the notebooks, copied into WORK at the start. An answer may then change from held back to right, as
+with --auto-code (G5). Gate G10 (only with --beg-every): it learned to read something it asked for, no ask failed, and
+every ask of its own record was lived exactly once (one 'learning' or 'honesty' of theme g4:asked each); an ask of a beat
+a stop cut off counts as an ask of that beat's record though the beat was lived again.
+
 It runs the real CLI. No parent is asked (cost 0). It shows that the machinery keeps one individual whole and itself
 over a day of real time; it is not a sign of consciousness or of a literal life.
 """
@@ -189,9 +196,13 @@ def setup(L,a):
         'gates':{'max_gap_seconds':MAX_GAP_SECONDS,'lesson_beat':a.lesson_beat,'inventory_every':a.inventory_every,
                  'checkpoint_every':a.checkpoint_every,'inventory_answer':INVENTORY_A,
                  'teach_every':a.teach_every,'teach_offset':a.teach_offset,'reflect_every':a.reflect_every,'soul_every':a.soul_every,
-                 'names':list(GATES)+(['G8_lessons_lived'] if a.teach_every else [])+(['G9_grew_by_itself'] if a.auto_code else [])},
+                 'names':list(GATES)+(['G8_lessons_lived'] if a.teach_every else [])+(['G9_grew_by_itself'] if a.auto_code else [])+(['G10_asked_for_what_it_lacks'] if a.beg_every else [])},
         'run_id':None,'segments':[],'finished':False,'witness':{}}
     if a.auto_code:st['gates']['auto_code']=True
+    if a.beg_every:
+        nd=L.work/'notebooks';nd.mkdir(exist_ok=True);st['gates']['beg_every']=a.beg_every;st['notebooks']=[]
+        for i,f in enumerate(a.notebook):
+            b=Path(f).read_bytes();(nd/f'{i:02d}.json').write_bytes(b);st['notebooks'].append({'file':f'{i:02d}.json','teacher':json.loads(b)['teacher'],'sha256':hashlib.sha256(b).hexdigest()})
     if a.teach_every:
         plan=[];ld=L.work/'lessons';ld.mkdir(exist_ok=True)
         for n,(fname,teacher,ex) in enumerate(lesson_plan()[:a.teach_limit or None]):
@@ -255,6 +266,13 @@ def one_beat(L,k,P,answers,st):
         if G.get('auto_code'):
             g=x.get('self_code_growth') or {};row['reflect']['tried_alone']=len(x.get('tried_alone') or [])
             row['reflect']['grew']={k_:g.get(k_) for k_ in ('decision','step','reason','reasons','hypothesis') if g.get(k_) is not None}
+    if G.get('beg_every') and k%G['beg_every']==G['beg_every']-1:
+        fs=[L.work/'notebooks'/x['file'] for x in st['notebooks']]
+        if [hashlib.sha256(f.read_bytes()).hexdigest() for f in fs]!=[x['sha256'] for x in st['notebooks']]:row['fail'].append('beg:NOTEBOOK_CHANGED')
+        else:
+            x=call('beg','g4-beg',*fs);w=x.get('wish') or {}
+            row['beg']={'ok':bool(x.get('ok')),'kind':w.get('kind'),'to':w.get('to'),'came':x.get('came'),'chosen_by':x.get('chosen_by')} if w or not x.get('ok') else {'ok':True,'nothing':x.get('reason')}
+            if not x.get('ok'):row['fail'].append('beg:'+str(x.get('error'))[:160])
     if G.get('soul_every') and k%G['soul_every']==0:
         row['soul']=soul_now(L);c=call('choose','g4-choose')
         row['choose']={'domain':c.get('domain'),'temper':c.get('temper'),'curiosity':c.get('curiosity')} if c.get('ok') else None
@@ -321,7 +339,7 @@ def report(L,a):
         if r['problem'] not in firsts:firsts[r['problem']]=r['grade']
         elif r['grade']=='wrong' and firsts[r['problem']]!='wrong':new_wrong.append(r['problem'])
     grown_answers=[]                             # r25: held back at first, right when it came back (only its own growth may do this)
-    if st['gates'].get('auto_code'):
+    if st['gates'].get('auto_code') or st['gates'].get('beg_every'):
         grown_answers=sorted({r['problem'] for r in rows if r.get('same_as_first') is False and firsts[r['problem']]=='held' and r['grade']=='right'})
         changed=[r['problem'] for r in rows if r.get('same_as_first') is False and not (firsts[r['problem']]=='held' and r['grade']=='right')]
     lesson_beat=next((r['beat'] for r in rows if r.get('lesson')),None)
@@ -349,7 +367,7 @@ def report(L,a):
     lessons=None
     if st['gates'].get('teach_every'):
         plan=st.get('lessons') or [];taught=[r['teach'] for r in rows if 'teach' in r]
-        evs=[e for e in soul_events(L) if not (st['gates'].get('auto_code') and e.get('kind')=='discovery' and e.get('theme')=='g4:grew')];checks=[e for e in evs if e.get('origin')=='teacher' and e.get('relation')=='self:lesson']   # r26: its own answers as the lesson found them
+        evs=[e for e in soul_events(L) if not ((st['gates'].get('auto_code') or st['gates'].get('beg_every')) and e.get('kind')=='discovery' and e.get('theme')=='g4:grew')];evs=[e for e in evs if not str(e.get('theme') or '').startswith('g4:asked')];checks=[e for e in evs if e.get('origin')=='teacher' and e.get('relation')=='self:lesson']   # r26: its own answers as the lesson found them
         evs=[e for e in evs if e not in checks];teach_ev=[e for e in evs if e.get('origin')=='teacher']
         inv=next((r for r in rows if r.get('lesson')),None)
         inv_teacher=json.loads((HERE/'examples'/'inventory_course_ja.json').read_text(encoding='utf-8')).get('teacher')
@@ -375,6 +393,16 @@ def report(L,a):
               'answers_held_then_right':len(grown_answers),
               'soul_discoveries_of_growth':sum(1 for e in soul_events(L) if e.get('kind')=='discovery' and e.get('theme')=='g4:grew')}
         gate['G9_grew_by_itself']=bool(grew['adopted_at_beats']) and bool(grown_answers)
+    asked=None
+    if st['gates'].get('beg_every'):
+        begs=[r['beg'] for r in rows if 'beg' in r];real=[b for b in begs if b.get('ok') and 'nothing' not in b]
+        p=L.d/'g4'/'unread.json';es=(json.loads(p.read_text(encoding='utf-8'))['entries'] if p.is_file() else {}).values();ws=[e['wish'] for e in es if (e.get('wish') or {}).get('turns')]
+        turns=sum(len(w['turns']) for w in ws);came={};[came.__setitem__(w['came'],came.get(w['came'],0)+1) for w in ws]
+        ev=[e for e in soul_events(L) if str(e.get('theme') or '').startswith('g4:asked')];lived=sum(1 for e in ev if e.get('kind') in ('learning','honesty'))
+        asked={'asks_in_beats':len(real),'asks_in_its_record':turns,'asks_lived':lived,'cut_off_by_a_stop':turns-len(real),'came':came,'kinds':{k:sum(1 for b in real if b.get('kind')==k) for k in sorted({b.get('kind') for b in real})},
+               'nothing_to_ask':len(begs)-len(real),'answers_held_then_right':len(grown_answers)}
+        gate['G10_asked_for_what_it_lacks']=(bool(came.get('learned')) and turns==lived and 'waiting' not in came
+                                             and 0<=turns-len(real)<=len(st.get('unplanned_stops',[])) and all(b.get('ok') for b in begs))
     first_h,last_h=(by_hour[0],by_hour[-1]) if by_hour else ({},{})
     rep={'schema':'tukuyo.realtime_life_report/1','utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'started_utc':st['started_utc'],
          'finished_utc':st.get('finished_utc'),'target_seconds':st['target_seconds'],'beat_seconds':st['beat_seconds'],'pool_sha256':st['pool_sha256'],
@@ -394,7 +422,7 @@ def report(L,a):
                     'tick_ms_median_first_hour':first_h.get('tick_ms_median'),'tick_ms_median_last_hour':last_h.get('tick_ms_median'),
                     'data_bytes_last':next((r['data_bytes'] for r in reversed(rows) if r.get('data_bytes') is not None),None),
                     'canon_bytes_last':next((r['canon_bytes'] for r in reversed(rows) if r.get('canon_bytes') is not None),None)},
-         'lessons_over_time':lessons,'self_growth':grew,'canon_audit_ms_by_hour':[{'hour':h,'median':round(statistics.median(v),1)} for h,v in sorted(
+         'lessons_over_time':lessons,'self_growth':grew,'asked_its_teachers':asked,'canon_audit_ms_by_hour':[{'hour':h,'median':round(statistics.median(v),1)} for h,v in sorted(
              {int((r['ns']-int(st['started_ns']))/3.6e12):[x['ms']['canon'] for x in rows if 'canon' in x['ms'] and int((x['ns']-int(st['started_ns']))/3.6e12)==int((r['ns']-int(st['started_ns']))/3.6e12)] for r in rows if 'canon' in r['ms']}.items())],
          'gate':gate,'ok':all(gate.values()),
          'claim_boundary':{'cost':0,'parents_asked':False,'problems':'development sets only','lessons':'offline teacher curricula replayed (exercise repetition, not a live conversation)' if st['gates'].get('teach_every') else None,'witness_clock':'the witness signs with its own key; its clock is this machine\'s clock',
@@ -414,10 +442,14 @@ def main():
     ap.add_argument('--teach-offset',type=int,default=40);ap.add_argument('--teach-limit',type=int,default=0,help='only the first N lessons (short runs)')
     ap.add_argument('--reflect-every',type=int,default=0);ap.add_argument('--soul-every',type=int,default=0)
     ap.add_argument('--auto-code',action='store_true',help='r25: with --reflect-every, it may write readers of its own from what it could not read')
+    ap.add_argument('--beg-every',type=int,default=0,help='r27: at every N-th beat it asks its teachers (the notebooks) for what it lacks (0: never)')
+    ap.add_argument('--notebook',action='append',default=[],help='with --beg-every: a teacher whose answers are in a file (again for each teacher)')
     ap.add_argument('--witness-key',help='the witness private key (tools/realtime_witness.py keygen); keep it outside WORK')
     ap.add_argument('--witness-trust-file',help='the witness public key, for the report')
     ap.add_argument('--report-only',action='store_true');ap.add_argument('--out')
-    a=ap.parse_args();L=Life(a.work,a.runtime_trust_file,a.beat_seconds)
+    a=ap.parse_args()
+    if a.beg_every and not a.notebook:ap.error('--beg-every needs --notebook')
+    L=Life(a.work,a.runtime_trust_file,a.beat_seconds)
     if a.witness_key and Path(a.witness_key).resolve().is_relative_to(L.work):raise SystemExit('keep the witness key outside WORK')
     if a.report_only:report(L,a);return
     if L.state_p.is_file() and a.witness_trust_file:

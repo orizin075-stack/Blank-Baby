@@ -79,7 +79,11 @@ def chat(api,data,trust=None,migration_trust=None):
                     print('TUKUYO > '+(str(a) if a is not None else 'まだ検証できる答えがありません。'))
                     if r.get('self_code_growth'):print('自動コード生成: '+str(r['self_code_growth'].get('decision')))
                     br.write_chat_log(data,raw,str(a) if a is not None else '未解決');continue
-            if raw=='/help':answer='/status /tick N /eval EXPR /autocode on|off /exit. Additional modules: run "python run_tukuyo.py lab" in another shell.'
+            if raw in ('/ねだる','/wish'):
+                from tukuyo_g4 import wish as g4_wish
+                answer=g4_wish.conversation(data,input,lambda t:print('TUKUYO > '+t));print('TUKUYO > '+answer)
+                br.write_chat_log(data,raw,answer);continue
+            if raw=='/help':answer='/status /tick N /eval EXPR /ねだる (/wish) /autocode on|off /exit. Additional modules: run "python run_tukuyo.py lab" in another shell.'
             elif raw in ('/autocode on','/autocode off'):
                 auto_code=raw.endswith(' on')
                 answer='自動コード生成: '+('ON' if auto_code else 'OFF')
@@ -431,6 +435,13 @@ def _build_parser(only=None):
     c.add_argument('--voices',choices=('one','all'),default='one',help='one: the voice parent answers; all: every configured parent answers (an answer they agree on is remembered)')
     c.add_argument('--no-soul',action='store_true')
     sub.add_parser('g4-choose',help='generation 4 (soul law 5): what the child would practise next and whom it would ask, with every score that made the choice (its soul, its own records, its open questions); looks only')
+    c=sub.add_parser('g4-wish',help='r27: what the child would ask a teacher for next - a problem it could not read alone - and whom, with every score that made the choice, in its own words; looks only')
+    c.add_argument('--teachers',default='',help='names, separated by commas (default: those it has asked before, else 先生)')
+    c=sub.add_parser('g4-wish-ask',help='r27: it asks (one wish at a time; the wish waits until it is answered)');c.add_argument('--teachers',default='',help='as g4-wish')
+    c=sub.add_parser('g4-wish-reply',help='r27: what the teachers say to the wish that waits: a JSON file ({"replies":[{"teacher","answer","examples":[{"text","answer"}]}]}, or "cannot_be_told": true), or one teacher by the options; it learns and lives what came of it')
+    c.add_argument('replies',type=Path,nargs='?');c.add_argument('--teacher',default='');c.add_argument('--answer');c.add_argument('--example',action='append',default=[],metavar='"PROBLEM = ANSWER"')
+    c.add_argument('--cannot-be-told',action='store_true');c.add_argument('--do-not-know',action='store_true')
+    c=sub.add_parser('g4-beg',help='r27: one wish, asked and answered at once from teachers whose answers are in files (offline; schema tukuyo.teacher_notebook/1)');c.add_argument('notebooks',type=Path,nargs='+')
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
     sub.add_parser('g4-remembered',help='generation 4: answers its parents agreed on, remembered (not verified)')
     c=sub.add_parser('g4-learned',help='generation 4: readings learned from verified examples')
@@ -1114,6 +1125,20 @@ def _main(argv=None):
                 _require_live(data)
                 from tukuyo_g4 import choose as g4_choose
                 res={'version':'gen4',**g4_choose.for_individual(data)}
+            elif args.cmd in ('g4-wish','g4-wish-ask','g4-wish-reply','g4-beg'):
+                _require_live(data)
+                from tukuyo_g4 import wish as g4_wish
+                if args.cmd in ('g4-wish','g4-wish-ask'):
+                    ts=g4_wish.known(data,[t for t in args.teachers.replace('、',',').split(',') if t.strip()])
+                    res={'version':'gen4',**(g4_wish.look(data,ts) if args.cmd=='g4-wish' else g4_wish.ask(data,ts))}
+                elif args.cmd=='g4-beg':res={'version':'gen4',**g4_wish.beg(data,[json.loads(f.read_text(encoding='utf-8')) for f in args.notebooks])}
+                else:
+                    if args.replies:rs=json.loads(args.replies.read_text(encoding='utf-8'));rs=rs.get('replies',rs) if isinstance(rs,dict) else rs
+                    else:rs=g4_wish.said(args.teacher,args.answer,args.example,args.cannot_be_told,args.do_not_know)
+                    res={'version':'gen4',**g4_wish.take(data,rs)}
+                if args.cmd!='g4-wish':
+                    from tukuyo_v977.whole_state import sync as whole_sync
+                    whole_sync(data)
             elif args.cmd in ('g4-solve','g4-ask','g4-learned','g4-audit','g4-self','g4-remembered','g4-reflect'):
                 _require_live(data)
                 from tukuyo_g4 import api as g4_api,learn as g4_learn,life as g4_life,llm as g4_llm,memory as g4_memory

@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--teach-every',type=int,default=0);ap.add_argument('--teach-offset',type=int,default=40);ap.add_argument('--teach-limit',type=int,default=0)
     ap.add_argument('--reflect-every',type=int,default=0);ap.add_argument('--soul-every',type=int,default=0);ap.add_argument('--auto-code',action='store_true')
+    ap.add_argument('--beg-every',type=int,default=0);ap.add_argument('--notebook',action='append',default=[])
     a=ap.parse_args();work=Path(a.work).resolve();rng=random.Random(a.seed)
     keys=Path(tempfile.mkdtemp(prefix='tukuyo-kill-witness-'))
     subprocess.run([sys.executable,'-B',str(HERE/'tools'/'realtime_witness.py'),'keygen','--out-dir',str(keys)],check=True,capture_output=True)
@@ -40,6 +41,7 @@ def main():
     if a.teach_every:base+=['--teach-every',str(a.teach_every),'--teach-offset',str(a.teach_offset)]+(['--teach-limit',str(a.teach_limit)] if a.teach_limit else [])
     if a.reflect_every:base+=['--reflect-every',str(a.reflect_every)]+(['--auto-code'] if a.auto_code else [])
     if a.soul_every:base+=['--soul-every',str(a.soul_every)]
+    if a.beg_every:base+=['--beg-every',str(a.beg_every)]+[x for f in a.notebook for x in ('--notebook',str(Path(f).resolve()))]
     def call(seconds,kill_after=None):
         p=subprocess.Popen([*base,'--segment-seconds',str(seconds)],cwd=HERE,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                            start_new_session=True)
