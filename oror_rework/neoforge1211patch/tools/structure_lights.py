@@ -19,6 +19,9 @@ import lights
 PREFIX = 'data/oror_supreme_bosses/structure/'
 
 
+DEEP = {'royal036/': 52}      # templates with their cellars written out (kingdomgen.py): the height of their ground
+
+
 def state_key(p):
     props = p.get('Properties') or {}
     if not props:
@@ -26,7 +29,9 @@ def state_key(p):
     return p['Name'] + '[' + ','.join('%s=%s' % (k, anvil.val(v)) for k, v in sorted(props.items())) + ']'
 
 
-def light_template(nbt):
+def light_template(nbt, deep=None):
+    """deep (r113): a template whose cellars are written out as cave air has rock everywhere else under this height; down
+    there only what is pitch dark is lit (no monster of the night comes), by soul torches: a dungeon keeps its gloom."""
     size = [anvil.val(v) for v in nbt['size']]
     X, Y, Z = size
     if 'palette' not in nbt:
@@ -50,6 +55,15 @@ def light_template(nbt):
         at[(x, y, z)] = i
     if not hold.any():
         return None
+    enough = np.full((1, Y, 1), 8)
+    if deep:
+        there = np.zeros((X, Y, Z), bool)
+        for (x, y, z) in at:
+            there[x, y, z] = True
+        rock = ~there
+        rock[:, deep:, :] = False
+        pas[rock] = opn[rock] = False
+        enough[0, :deep, 0] = 1
     L = lights.propagate(pas, src)
     solid = ~pas
     roof = np.zeros_like(pas)
@@ -61,7 +75,7 @@ def light_template(nbt):
     st[:, 1:, :] &= hold[:, :-1, :]
     st[:, :-1, :] &= opn[:, 1:, :]
     st &= roof
-    dark0 = st & (L < 8)
+    dark0 = st & (L < enough)
     if not dark0.any():
         return {'indoor': int(st.sum()), 'dark_before': 0, 'dark_after': 0, 'placed': 0}, None
     pal_index = {k: i for i, k in enumerate(keys)}
@@ -101,8 +115,9 @@ def light_template(nbt):
         rng.shuffle(b)
     for i in np.concatenate(blocks):
         x, y, z = (int(v) for v in cells[i])
-        if L[x, y, z] >= 8:
+        if L[x, y, z] >= enough[0, y, 0]:
             continue
+        soul = bool(deep) and y < deep
         h = y + 1
         best = None
         for r in (0, 1, 2):
@@ -121,22 +136,25 @@ def light_template(nbt):
             if best:
                 break
         if best:
-            put(best[0], h, best[1], 'minecraft:wall_torch[facing=%s]' % best[2], 'minecraft:wall_torch', {'facing': best[2]}, 14)
+            w = 'minecraft:soul_wall_torch' if soul else 'minecraft:wall_torch'
+            put(best[0], h, best[1], '%s[facing=%s]' % (w, best[2]), w, {'facing': best[2]}, 10 if soul else 14)
             continue
         done = False
         for k in range(3, 9):
             if y + k >= Y or not opn[x, y + k - 1, z]:
                 break
             if hold[x, y + k, z]:
-                put(x, y + k - 1, z, 'minecraft:lantern[hanging=true,waterlogged=false]', 'minecraft:lantern',
-                    {'hanging': 'true', 'waterlogged': 'false'}, 15)
+                w = 'minecraft:soul_lantern' if soul else 'minecraft:lantern'
+                put(x, y + k - 1, z, w + '[hanging=true,waterlogged=false]', w,
+                    {'hanging': 'true', 'waterlogged': 'false'}, 10 if soul else 15)
                 done = True
                 break
             if not pas[x, y + k, z]:
                 break
         if not done:
-            put(x, y, z, 'minecraft:torch', 'minecraft:torch', None, 14)
-    dark1 = st & (L < 8) & opn
+            w = 'minecraft:soul_torch' if soul else 'minecraft:torch'
+            put(x, y, z, w, w, None, 10 if soul else 14)
+    dark1 = st & (L < enough) & opn
     from collections import Counter
     return {'indoor': int(st.sum()), 'dark_before': int(dark0.sum()), 'dark_after': int(dark1.sum()),
             'placed': dict(Counter(placed))}, nbt
@@ -153,7 +171,7 @@ def main():
         if want and rel not in want:
             continue
         nbt = anvil.read_nbt_typed(gzip.decompress(z.read(n)))
-        res = light_template(nbt)
+        res = light_template(nbt, next((g for k, g in DEEP.items() if rel.startswith(k)), None))
         if res is None:
             print(rel, 'skipped (no palette or no solid block)')
             continue

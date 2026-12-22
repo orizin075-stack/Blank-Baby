@@ -54,7 +54,7 @@ public final class StructureFooting {
     }
 
     /** One template, as columns: its lowest and highest full block, the empty cells, its ground and footing blocks. */
-    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, BitSet filled, BitSet wet, int ground, BlockState[] foot) {
+    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, BitSet filled, BitSet wet, int ground, BlockState[] foot, boolean rooms) {
     }
 
     private static Field field(Class<?> c, String name) throws NoSuchFieldException {
@@ -168,6 +168,7 @@ public final class StructureFooting {
         java.util.Arrays.fill(low, -1);
         java.util.Arrays.fill(high, -1);
         BlockState[] foot = new BlockState[sx * sz];
+        boolean rooms = false;
         BitSet filled = new BitSet(sx * sy * sz), wet = new BitSet(sx * sy * sz);
         if (!palettes.isEmpty()) {
             for (StructureTemplate.StructureBlockInfo info : palettes.get(0).blocks()) {
@@ -176,6 +177,7 @@ public final class StructureFooting {
                     continue;
                 }
                 BlockState s = info.state();
+                rooms |= s.is(Blocks.CAVE_AIR);
                 if (s.isAir() || s.is(Blocks.STRUCTURE_VOID) || s.is(Blocks.JIGSAW)) {
                     continue;
                 }
@@ -220,7 +222,7 @@ public final class StructureFooting {
                 foot[c] = Blocks.STONE_BRICKS.defaultBlockState();
             }
         }
-        Shape s = new Shape(sx, sy, sz, low, high, empty, filled, wet, ground, foot);
+        Shape s = new Shape(sx, sy, sz, low, high, empty, filled, wet, ground, foot, rooms);
         SHAPES.put(id.toString(), s);
         return s;
     }
@@ -313,7 +315,8 @@ public final class StructureFooting {
                         }
                     }
                 }
-                for (int y = low + 1; y < s.high()[c]; y++) {
+                // (r113) a template with its cellars written out (cave air: the kingdom's) keeps the rock between them
+                for (int y = s.rooms() ? Math.max(low, s.ground()) + 1 : low + 1; y < s.high()[c]; y++) {
                     if (!s.empty().get(c * s.sy() + y)) {
                         continue;
                     }

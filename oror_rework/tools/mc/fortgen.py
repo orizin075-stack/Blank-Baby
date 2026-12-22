@@ -15,7 +15,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from structgen import Byte, Canvas, Double, Float, Int, L, OPP, item  # noqa: E402
+from structgen import Byte, Canvas, Double, Float, Int, L, OPP, Short as structgen_short, item  # noqa: E402
 
 NS = 'oror_supreme_bosses'
 G = 18            # the ground; one stands at G + 1
@@ -104,7 +104,8 @@ class Fort(Canvas):
                     for y in range(y0, y1 + 1):
                         self.set(x, y, z, (s or self.stone)(x, y, z) if callable(s or self.stone) else s)
 
-    def round_tower(self, cx, cz, r, top, roof=None, door=None, floors=6, doors2=(), base=G):
+    def round_tower(self, cx, cz, r, top, roof=None, door=None, floors=6, doors2=(), base=None):
+        base = G if base is None else base
         """A drum tower: a battered foot, slits, corbels under a wider parapet; its floors, ladder and lights; a spire if given."""
         for y in range(G - 3 if base == G else base + 1, top + 1):
             rr = r + (0 if base != G else .9 if y <= G + 2 else .45 if y <= G + 4 else 0) + .3
@@ -442,7 +443,6 @@ def secret(c, x, y, z, a, n):
                     c.cut(*p, *p)
                 elif k >= 0 or not c.get(*p):
                     c.set(*p, c.stones[0])
-    p = at(0, 2, 0); c.set(*p, c.stones[0]); p = at(0, 2, 1); c.set(*p, c.stones[0])
     for k in (0, 1):
         c.set(*at(1, 1, k), f'piston_head[facing={OPP[a]},short=false,type=sticky]')
         c.set(*at(2, 1, k), f'sticky_piston[extended=true,facing={OPP[a]}]')
@@ -471,7 +471,8 @@ def dummy(c, x, z, facing):
     c.set(x, S + 2, z, f'carved_pumpkin[facing={facing}]')
 
 
-def brazier(c, x, z, y=S, h=2):
+def brazier(c, x, z, y=None, h=2):
+    y = S if y is None else y
     for k in range(h):
         c.set(x, y + k, z, f'{c.wallb}[up=true]')
     c.set(x, y + h, z, f'{c.fire}[lit=true]')
@@ -501,7 +502,8 @@ def ground(c, m, patches):
                 c.set(x, G, z, c.r.choice(mix))
 
 
-def worker(c, x, z, trade, level=3, y=S):
+def worker(c, x, z, trade, level=3, y=None):
+    y = S if y is None else y
     c.who(x, y, z, 'villager', {'Xp': Int(1), 'VillagerData': {'type': 'minecraft:plains', 'profession': 'minecraft:none', 'level': Int(1)},
           'NeoForgeData': {'OrorSettlement': 'fortress', 'RoyalDeferredProfession': 'minecraft:' + trade, 'RoyalDeferredLevel': Int(level)}})
 

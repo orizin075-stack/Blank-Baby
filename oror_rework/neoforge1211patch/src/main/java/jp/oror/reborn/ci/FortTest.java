@@ -59,8 +59,9 @@ import org.slf4j.LoggerFactory;
 public final class FortTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
     public static volatile boolean resultLogged;
-    private static final String[] FORTS = {"villager_fortress", "illager_fortress"};
-    private static final int[] GUNS = {8, 9};
+    private static final String[] FORTS = {"villager_fortress", "illager_fortress", "villager_kingdom"};
+    /** What each should hold: guns, hidden doors, gates (DungeonGates), chests at least, a dispenser over a gate. */
+    private static final int[] GUNS = {8, 9, 12}, DOORS = {2, 1, 1}, GATES = {0, 0, 4}, CHESTS = {12, 12, 90};
     private static final int FIRE = 700;
     private static Run run;
 
@@ -78,7 +79,8 @@ public final class FortTest {
         final List<Entity> guns = new ArrayList<>();
         final Map<Mob, Entity> marks = new HashMap<>();
         final Map<Mob, Integer> struck = new HashMap<>();
-        int crewed, opened, shut, loosed, chests, empty, people;
+        int crewed, opened, shut, loosed, chests, empty, people, gates;
+        final List<String> gateFaults = new ArrayList<>();
         final Map<String, Integer> tables = new TreeMap<>();
         final List<String> failed = new ArrayList<>();
     }
@@ -111,7 +113,8 @@ public final class FortTest {
         r.marks.clear();
         r.struck.clear();
         r.tables.clear();
-        r.crewed = r.opened = r.shut = r.loosed = r.chests = r.empty = r.people = r.loaded = 0;
+        r.crewed = r.opened = r.shut = r.loosed = r.chests = r.empty = r.people = r.loaded = r.gates = 0;
+        r.gateFaults.clear();
         r.phase = 0;
         r.fort++;
         if (r.fort >= FORTS.length) {
@@ -147,7 +150,7 @@ public final class FortTest {
             step(r, r.level.getGameTime());
         } catch (Throwable t) {
             LOG.error("FORT failed", t);
-            r.failed.add(FORTS[Math.min(r.fort, 1)] + " " + t);
+            r.failed.add(FORTS[Math.min(r.fort, FORTS.length - 1)] + " " + t);
             next(r);
         }
     }
@@ -203,9 +206,16 @@ public final class FortTest {
                 for (BlockPos d : r.doors) {
                     r.shut += l.getBlockState(r.pistons.get(d)).getValue(BlockStateProperties.EXTENDED) ? 1 : 0;
                 }
+                for (var mark : jp.oror.reborn.worldgen.DungeonGates.in(l, r.bb)) {
+                    r.gates++;
+                    String bad = jp.oror.reborn.worldgen.DungeonGates.trial(l, mark);
+                    if (!bad.isEmpty()) {
+                        r.gateFaults.add(mark.getBlockPos().toShortString() + ": " + bad);
+                    }
+                }
                 for (Entity g : r.guns) {
                     // a mark in the air before it: a husk for the kingdom's, a golem for the illagers'
-                    Mob m = (Mob) (r.fort == 0 ? EntityType.HUSK : EntityType.IRON_GOLEM).create(l);
+                    Mob m = (Mob) (r.fort != 1 ? EntityType.HUSK : EntityType.IRON_GOLEM).create(l);
                     if (m == null) {
                         continue;
                     }
@@ -314,11 +324,11 @@ public final class FortTest {
             b.append(b.length() > 0 ? "; " : "").append(String.format(Locale.ROOT, "%s at %s crew %d fired %d struck %d %s", EntityType.getKey(g.getType()).getPath(),
                 g.blockPosition().toShortString(), g.getPassengers().size(), shots, hits, p.getString("LayWhy")));
         }
-        int want = GUNS[r.fort], doors = r.fort == 0 ? 2 : 1;
+        int want = GUNS[r.fort], doors = DOORS[r.fort];
         boolean pass = r.guns.size() == want && r.crewed == want && r.doors.size() == doors && r.opened == doors && r.shut == doors
-            && r.loosed == r.drops.size() && !r.drops.isEmpty() && r.chests >= 12 && r.empty == 0 && fired * 3 >= want * 2;
-        LOG.info("FORT {\"id\":\"{}\",\"box\":\"{}\",\"people\":{},\"guns\":{},\"crewed\":{},\"fired\":{},\"doors\":{},\"opened\":{},\"shut\":{},\"drops\":{},\"loosed\":{},\"chests\":{},\"emptyLoot\":{},\"tables\":\"{}\",\"each\":\"{}\",\"pass\":{}}",
-            fort, r.bb, r.people, r.guns.size(), r.crewed, fired, r.doors.size(), r.opened, r.shut, r.drops.size(), r.loosed, r.chests, r.empty, r.tables, b, pass);
+            && r.loosed == r.drops.size() && !r.drops.isEmpty() && r.chests >= CHESTS[r.fort] && r.empty == 0 && r.gates == GATES[r.fort] && r.gateFaults.isEmpty() && fired * 3 >= want * 2;
+        LOG.info("FORT {\"id\":\"{}\",\"box\":\"{}\",\"people\":{},\"guns\":{},\"crewed\":{},\"fired\":{},\"doors\":{},\"opened\":{},\"shut\":{},\"drops\":{},\"loosed\":{},\"chests\":{},\"emptyLoot\":{},\"tables\":\"{}\",\"gates\":{},\"gateFaults\":\"{}\",\"each\":\"{}\",\"pass\":{}}",
+            fort, r.bb, r.people, r.guns.size(), r.crewed, fired, r.doors.size(), r.opened, r.shut, r.drops.size(), r.loosed, r.chests, r.empty, r.tables, r.gates, String.join(" | ", r.gateFaults), b, pass);
         if (!pass) {
             r.failed.add(fort);
         }
