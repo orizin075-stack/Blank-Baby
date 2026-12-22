@@ -30,6 +30,7 @@
 | `form_lessons.py` | r25：第三者の問題から、言い方ごとの教材（教える例 3 つ・教えない問題 3 つ・読んではいけない問題）を、決まった手順で作る |
 | `lesson_soul_study.py` | r26：教材で変わったことが魂に届くかを測る（条件 K1〜K7a。記録は `../../evidence_gen4/SOUL_LAW6_LESSONS_2026-12-22.md`）。`--quick` は道具の試運転用で、判定には使わない |
 | `twins_growing_world.py` | r26：使い尽くせない世界の双子（見るだけ） |
+| `wish_study.py` | r27：自分から先生に頼んで学べるかを測る（条件 N1〜N9。記録は `../../evidence_gen4/SOUL_ASKS_R27_2026-12-22.md`）。半分 B は合計だけを見る。`--make --half pool` で、`realtime_life.py --beg-every` 用の先生のノートを作る |
 | `form_study.py` | r25：3 つの例から自分で読み手を書けるかを測る（条件 L1〜L5。記録は `../../evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。半分 B は合計だけを見る |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |

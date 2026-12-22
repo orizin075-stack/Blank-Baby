@@ -115,7 +115,10 @@ def chat(api,data,trust=None,migration_trust=None):
                     if cr.get('source')=='local-proof':
                         answer=str(cr['answer'])+(f"（{cr['explanation']}）" if cr.get('explanation') and cr.get('explanation')!=cr.get('answer') else '')
                     elif cr.get('source')=='none':
-                        cr=cognitive_answer(data,raw);answer=str(cr['answer'])+' （未検証）'
+                        # r27: a problem nothing answered is kept, so that it can ask about it (/ねだる)
+                        from tukuyo_g4 import wish as g4_wish
+                        answer=g4_wish.met(data,raw)
+                        if answer is None:cr=cognitive_answer(data,raw);answer=str(cr['answer'])+' （未検証）'
                     else:
                         mark={'verified':'','partially_verified':' （一部未検証）','unverified':' （未検証）'}.get(cr.get('status'),'')
                         answer=str(cr['answer'])+mark

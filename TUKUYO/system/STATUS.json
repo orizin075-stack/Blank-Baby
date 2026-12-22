@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r25",
+  "release_version": "v1022.8.7+gen4-r27",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2216,5 +2216,60 @@
       "lessons of planning and semantics that change nothing",
       "told experiences still live under law 1"
     ]
+  },
+  "v1022_8_7_gen4_r27": {
+    "classification": "round 27 (development): the child asks a teacher for what it lacks - its soul chooses which problem it could not read, and whom to ask; criteria N1-N9 written before building (evidence_gen4/SOUL_ASKS_R27_2026-12-22.md, 312fd7f), judged once on half B of ASDiv dev (its second use, in counts only)",
+    "new": {
+      "tukuyo_g4/wish.py": "the choice, the wish, what the teachers say, and what of it is learned, kept and lived, in one transaction",
+      "commands": [
+        "g4-wish",
+        "g4-wish-ask",
+        "g4-wish-reply",
+        "g4-beg",
+        "/ねだる in the conversation"
+      ],
+      "self_code.py": "a reader that reads a problem its teachers said cannot be told is not adopted",
+      "tools": [
+        "wish_study.py",
+        "realtime_life.py --beg-every"
+      ]
+    },
+    "criteria": {
+      "N1": "met: 101 of 109 wordings; problems never taught 293 right, 10 held back, 0 wrong; near texts read 0 of 256",
+      "N2": "met in the order judged (22 against 19.05 at random); over 20 orders 19.45 against 19.95: no better than chance",
+      "N3": "met: 200 of 200 souls",
+      "N4": "met at the bound: 4 of 40 asks differ, by their order only",
+      "N5": "met: nothing learned from the liar of three, trust 0.13 against 0.97",
+      "N6": "met",
+      "N7": "met",
+      "N8": "not met at first (the run of 40 forced stops ended before the first teachable problem: G10), met when run longer with a new seed; 24 of 24 asks cut off at fixed points went on once",
+      "N9": "met: novelty 0.885 after 400 full lessons, 0.68-0.77 after 200 ordinary experiences"
+    },
+    "verdict": "N1-N7 and N9 met at the first measurement; N8 met when run again, longer",
+    "full_suite": {
+      "passed": 1945,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r27_2026-12-22.txt",
+      "passed_on_the_judged_candidate": 1943
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/wish_study_halfB_r27_2026-12-22.json",
+      "../evidence_gen4/data/realtime_kill40_r27_first_2026-12-22.json",
+      "../evidence_gen4/data/realtime_kill40_r27_2026-12-22.json",
+      "../evidence_gen4/data/soul_assay_r27_2026-12-22.json",
+      "../evidence_gen4/data/contamination_assay_r27_2026-12-22.json"
+    ],
+    "boundaries": [
+      "with one teacher only, a teacher who lies is believed: 12 of 12 wordings were learned wrong",
+      "the answers are a teacher's: learning, not discovery",
+      "when to ask is given from outside",
+      "the teachers were files made by a fixed procedure; no person and no LLM was asked",
+      "the 72-hour run (r24) does not contain this",
+      "no claim of consciousness or of a literal soul"
+    ],
+    "added_after_the_judgement": "a problem met in the conversation that nothing answered is kept, so that /ねだる can ask about it (tukuyo_g4.wish.met); asking and learning are as judged"
   }
 }

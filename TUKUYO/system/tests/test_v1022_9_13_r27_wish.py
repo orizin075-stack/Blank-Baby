@@ -146,6 +146,27 @@ def test_the_conversation(born,tmp_path,monkeypatch):
         t=Q.look(d,['先生'])['wish']['text'];it=iter(says[t]);out=Q.conversation(d,lambda p:next(it),told.append);assert out==Q.CAME['cannot_be_told' if t==VAGUE else 'nobody_knows']
     assert first in told[0] and Q.conversation(d,hear,told.append)=='いま、教えてほしい問題はありません。'
 
+def test_what_is_a_problem_in_the_conversation():
+    for t in (P,SARA[0][0],'りんごが5個、みかんが3個あります。あわせていくつ？'):assert Q.a_problem(t),t
+    for t in ('2018年のワールドカップの得点王は何点取った？','こんにちは','5+3','りんごが5個、みかんが3個あります。','I have 2 cats and 3 dogs.'):assert not Q.a_problem(t),t
+    assert Q.words({'text':'x','why':'story'},['先生','ken'])['ja'].startswith('先生、kenさん、「x」')
+
+@posix
+def test_a_talk_in_which_it_begs(born,tmp_path):
+    import subprocess
+    d=copyof(born,tmp_path)
+    lines=[SARA[0][0],'/ねだる','14',*[f'{t} = {a}' for t,a in SARA[1:]],'さらが9まいあります。1まいにいちごを6こずつのせると、5こあまりました。いちごは何こありますか。 = 59','','さらが8まいあります。1まいにくりを4こずつのせると、3こあまりました。くりは何こありますか。','/exit']
+    assert cli(d,'g4-wish-ask')['wish']                                                                              # an older wish waits: it is asked again first
+    w=Q.look(d,['先生'])['wish']['text'];first=['決まらない'] if w==VAGUE else ['わからない']
+    second=['わからない'] if w==VAGUE else ['決まらない']
+    lines=lines[:1]+['/ねだる',*first,'/ねだる',*second]+lines[1:]
+    env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONIOENCODING':'utf-8'}
+    for k in ('TUKUYO_CANON','TUKUYO_LLM_PROVIDER','TUKUYO_LLM_COMMAND','TUKUYO_LLM_TEACHERS','TUKUYO_G4_WITNESS'):env.pop(k,None)
+    anchor=os.environ.get('TUKUYO_TEST_RUNTIME_ANCHOR');root=Path(__file__).resolve().parents[1]
+    p=subprocess.run([sys.executable,'-B',str(root/'run_tukuyo.py'),*(['--runtime-trust-file',anchor] if anchor else []),'--data',str(d),'chat'],cwd=root,env=env,input='\n'.join(lines)+'\n',capture_output=True,text=True,timeout=600)
+    assert 'まだひとりでは答えられません' in p.stdout and '読めるようになりました' in p.stdout and 'TUKUYO > 35' in p.stdout and 'ERROR' not in p.stdout,p.stdout[-1500:]
+    assert SARA[0][0] in record(d) and record(d)[SARA[0][0]]['grown'] and cli(d,'whole-audit')['ok']
+
 @posix
 def test_teachers_who_disagree_teach_nothing(born,tmp_path):
     d=copyof(born,tmp_path);lie=[{'text':t,'answer':str(int(a)+1)} for t,a in KITES];nb=[book(tmp_path,'liar',answer='13',examples=lie),book(tmp_path,'mari')]

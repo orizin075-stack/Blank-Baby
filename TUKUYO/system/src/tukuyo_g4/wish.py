@@ -33,7 +33,7 @@ of it happened, or none. The answers are a teacher's: this is learning, not disc
 a problem it was taught.
 """
 from __future__ import annotations
-import math
+import math,re
 from fractions import Fraction
 from . import growth,self_code as S
 
@@ -110,10 +110,12 @@ def whom(soul,kind,teachers,asked,n=2):
     ps={t:round(domain_trust_record(soul,relation(t),kind)+tp['novelty']*0.3/math.sqrt(1+asked.get((t,kind),0))-tp['wariness']*0.2*(relation(t) in scarred),9) for t in order}
     return sorted(order,key=lambda t:(-ps[t],order.index(t)))[:n],ps
 
+def called(t):return t if t.endswith(('先生','さん','くん','ちゃん')) else t+'さん'
+
 def words(e,to):
     """what it says to them"""
     k=growth.WORDS.get(str(e.get('why')),growth.WORDS['other'])
-    return {'ja':f"{'さん、'.join(to)}さん、「{e['text']}」がひとりでは読めませんでした（{k[1]}）。答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。答えが決まらない問題なら、そう教えてください。",
+    return {'ja':f"{'、'.join(map(called,to))}、「{e['text']}」がひとりでは読めませんでした（{k[1]}）。答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。答えが決まらない問題なら、そう教えてください。",
             'en':f"{' and '.join(to)}: I could not read \"{e['text']}\" alone ({k[0]}). Please tell me its answer and {EXAMPLES} problems put the same way with their answers; or tell me that it cannot be told."}
 
 def pick(es,soul,teachers,reads=lambda text:False):
@@ -300,6 +302,22 @@ def said(teacher='',answer=None,examples=(),cannot=False,unknown=False):
     if value(answer) is None:raise ValueError('ANSWER')
     return [{**x,'answer':answer,'examples':ex}]
 
+def a_problem(text):
+    """is this, said in the conversation, a problem? two amounts or more, and it asks for one"""
+    from .numbers import find
+    return len(find(text))>1 and bool(re.search(r'\bhow (?:many|much|far|long|old|tall)\b|\bwhat (?:is|was|are|were)\b|何|なん|いくつ|いくら|どれだけ|どのくらい|どれくらい',text,re.I)) and bool(re.search(r'[?？]|[かの][。]?\s*$',text))
+
+def met(data,text):
+    """a problem met in the conversation that nothing answered: it tries it with all its readings and, when it cannot
+    read it, keeps it as one to ask about; what it says, or None when this is no problem"""
+    if not a_problem(text):return None
+    from . import api,life
+    from tukuyo_v977.whole_state import sync
+    r=api.solve(text,llm='off',data=data);life.record(data,r,text);sync(data)
+    if r.get('answer') is not None:return str(r['answer'])+(str(r.get('unit') or '') if growth.JA.search(text) else ' '+str(r.get('unit') or '')).rstrip()
+    kept=growth.Unread(data).load()['entries'].get(growth.Unread.entry_id(text))
+    return 'この問題は、まだひとりでは答えられません。'+('「/ねだる」と入れてもらえれば、教えてもらって覚えます。' if kept and not growth.not_to_be_told(kept) else '')
+
 CAME={'learned':'ありがとう。この言い方を読めるようになりました。','cannot_be_told':'答えが決まらない問題だったのですね。控えておいてよかったです。もう聞きません。',
       'no_examples':'ありがとう。答えはわかりました。読み方は、例がないとまだわかりません。','nobody_knows':'わかりました。また別のときに考えます。',
       'one_word':'ありがとう。ほかの先生にも聞いてから、覚えます。','disagree':'先生どうしで答えが違いました。まだ覚えないでおきます。','not_learned':'ありがとう。でも、この例からは読み方をひとつに決められませんでした。'}
@@ -309,7 +327,7 @@ def conversation(data,hear,say):
     if not r.get('wish'):return 'いま、教えてほしい問題はありません。'
     to=r['wish']['to'];say(r['wish']['words']['ja']);replies=[]
     for t in to:
-        say((f'{t}さんの' if len(to)>1 else '')+'答えを書いてください（決まらないなら「決まらない」、わからないなら「わからない」、あとにするなら空のまま）。')
+        say((f'{called(t)}の' if len(to)>1 else '')+'答えを書いてください（決まらないなら「決まらない」、わからないなら「わからない」、あとにするなら空のまま）。')
         a=hear('答え > ').strip()
         if not a:return 'わかりました。教えてもらえるまで待っています。'
         if a in ('決まらない','決まりません'):replies+=said(t,cannot=True);continue
