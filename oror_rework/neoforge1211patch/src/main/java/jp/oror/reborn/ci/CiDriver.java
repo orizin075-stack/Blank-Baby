@@ -95,6 +95,9 @@ public final class CiDriver {
                 case "siege" -> "oror siege test";
                 case "gods" -> "oror structures gods";
                 case "efprobe" -> "oror efprobe test";
+                case "events" -> "oror events test";
+                case "godbattle" -> "oror godbattle test";
+                case "godraid" -> "oror godraid test";
                 default -> null;
             };
             if (CHECKS.get(next).equals("idle")) {
@@ -163,6 +166,9 @@ public final class CiDriver {
             case "siege" -> SiegeTest.resultLogged;
             case "gods" -> GodCitadelTest.resultLogged;
             case "efprobe" -> jp.oror.efprobe.EfProbeCore.done;
+            case "events" -> jp.oror.reborn.EventsTest.resultLogged;
+            case "godbattle" -> GodBattleTest.resultLogged;
+            case "godraid" -> GodRaidTest.resultLogged;
             default -> true;
         };
     }
