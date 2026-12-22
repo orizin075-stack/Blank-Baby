@@ -97,7 +97,7 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     if pending_path(data).exists():
         recover_pending(data)
         if pending_path(data).exists():raise ValueError('HEART_PENDING_UNRESOLVED')
-    if law==5 and importance==0:raise ValueError('ZERO_IMPORTANCE')
+    if law in (5,6) and importance==0:raise ValueError('ZERO_IMPORTANCE')
     last=last_event(event_path(data))
     atomic_write_json(pending_path(data),{'schema':PENDING_SCHEMA,'individual_id':_live_identity(data)['individual_id'],
         'soul_seq_before':int(last.get('seq',0)) if last else 0,'experience':[kind,valence,importance,theme,relation,law]})

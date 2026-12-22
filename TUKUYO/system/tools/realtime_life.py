@@ -48,6 +48,8 @@ lived already. --reflect-every: the individual looks at what it is unsure of (g4
 --soul-every: the soul as it is (SOUL_CORE) and what it would choose (g4-choose) are written in the beat. Gate G8 (only
 with lessons): every lesson of the plan lived once, in order, each as one soul experience from its teacher, and every
 experience of the soul accounted for by a lesson.
+Since r26 (soul law 6) a lesson may also send the soul what it found of the child's own answers (relation self:lesson);
+those are counted apart, and the one experience from the teacher weighs by what the lesson changed.
 
 Its own growth (r25; off unless --auto-code is given, with --reflect-every): the individual's look at itself may also
 write one reader of its own from what it could not read (g4-reflect --act --auto-code: the gates of self_code.py). An
@@ -89,7 +91,7 @@ def soul_events(L):
 def soul_now(L):
     try:
         c=json.loads((L.d/'v977'/'SOUL_CORE.json').read_text(encoding='utf-8'));c=c.get('payload',c)
-        return {'update_seq':c.get('update_seq'),'core_values':c.get('core_values'),'attachments':c.get('attachments'),
+        return {'update_seq':c.get('update_seq'),'core_values':c.get('core_values'),'attachments':c.get('attachments'),'temper':c.get('temper'),
                 'themes':{k:v.get('weight') for k,v in (c.get('themes') or {}).items()},'scars':len(c.get('scars') or [])}
     except (OSError,ValueError,AttributeError):return None
 
@@ -344,7 +346,8 @@ def report(L,a):
     lessons=None
     if st['gates'].get('teach_every'):
         plan=st.get('lessons') or [];taught=[r['teach'] for r in rows if 'teach' in r]
-        evs=[e for e in soul_events(L) if not (st['gates'].get('auto_code') and e.get('kind')=='discovery' and e.get('theme')=='g4:grew')];teach_ev=[e for e in evs if e.get('origin')=='teacher']
+        evs=[e for e in soul_events(L) if not (st['gates'].get('auto_code') and e.get('kind')=='discovery' and e.get('theme')=='g4:grew')];checks=[e for e in evs if e.get('origin')=='teacher' and e.get('relation')=='self:lesson']   # r26: its own answers as the lesson found them
+        evs=[e for e in evs if e not in checks];teach_ev=[e for e in evs if e.get('origin')=='teacher']
         inv=next((r for r in rows if r.get('lesson')),None)
         inv_teacher=json.loads((HERE/'examples'/'inventory_course_ja.json').read_text(encoding='utf-8')).get('teacher')
         expected=[x['teacher'] for x in plan[:len(taught)]]
@@ -353,7 +356,7 @@ def report(L,a):
         lessons={'planned':len(plan),'lived':len(taught),'ok':sum(1 for t in taught if t.get('ok')),
                  'in_order':[t['n'] for t in taught]==list(range(len(taught))),
                  'lived_before_a_stop':[t['n'] for t in taught if t.get('lived_before_a_stop')],
-                 'soul_events':len(evs),'soul_events_from_teachers':len(teach_ev),
+                 'soul_events':len(evs),'soul_events_from_teachers':len(teach_ev),'soul_events_of_its_own_answers':len(checks),
                  'soul_events_by_kind':{k:sum(1 for e in evs if e.get('kind')==k) for k in sorted({e.get('kind') for e in evs})},
                  'teachers_in_order':seq_teachers==expected,
                  'soul_at_start':next((r['soul'] for r in rows if r.get('soul')),None),'soul_at_end':soul_now(L)}

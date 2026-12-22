@@ -28,6 +28,8 @@
 | `soul_structure_study.py` | 魂の作りが、構造の研究の模型になりうるかを測る：48 の一生を本物の魂の法則で生かし、中身・双子・育ちとの関係・次元の数・順番の効き目・数えるだけの模型やおもちゃとの比べ・魂が行いに効く場所・人が決めた定数を出す（`../../evidence_gen4/SOUL_STRUCTURE_2026-12-08.md`） |
 | `self_modify_experiment.py` | 安全な自己改変の最初の実験：固定した 10 の候補（`self_modify_candidates/`）を個体に出し、守る範囲・静的な確かめ・砂場の試し・害の測定・取り消し・書き換えの見抜きを確かめる（`../../evidence_gen4/SELF_MODIFY_2026-12-07.md`） |
 | `form_lessons.py` | r25：第三者の問題から、言い方ごとの教材（教える例 3 つ・教えない問題 3 つ・読んではいけない問題）を、決まった手順で作る |
+| `lesson_soul_study.py` | r26：教材で変わったことが魂に届くかを測る（条件 K1〜K7a。記録は `../../evidence_gen4/SOUL_LAW6_LESSONS_2026-12-22.md`）。`--quick` は道具の試運転用で、判定には使わない |
+| `twins_growing_world.py` | r26：使い尽くせない世界の双子（見るだけ） |
 | `form_study.py` | r25：3 つの例から自分で読み手を書けるかを測る（条件 L1〜L5。記録は `../../evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。半分 B は合計だけを見る |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |

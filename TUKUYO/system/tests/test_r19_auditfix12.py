@@ -53,7 +53,7 @@ def test_bad_law_does_not_apply_or_erase_prior_quarantine(tmp_path):
     p=life._episode_path(d);p.parent.mkdir(parents=True,exist_ok=True)
     before=w.soul_path(d).read_bytes()
     rows=[]
-    for law in (0,True,1,'5',None,5.5,6,[]):
+    for law in (0,True,1,'5',None,5.5,life.LAW+1,[]):
         raw=json.dumps(dict(schema=life.EPISODE,individual_id=own.individual(d),soul_seq_before=0,
                             law=law,life_after={'first_alone':[]},experiences=[['discovery',.5,.1,'g4:test','']])).encode()
         p.write_bytes(raw);rows.append(raw)

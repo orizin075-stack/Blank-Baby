@@ -90,7 +90,13 @@ def load_soul(data):
 #          novelty, autonomy; 0.5 at birth, held within TEMPER_LO..TEMPER_HI, moved at most TEMPER_RATE x importance) act
 #          back: a failed reading weighs (0.5 + wariness) more, help from a scarred parent (1.5 - wariness); novelty and
 #          autonomy weigh what it chooses to do next (tukuyo_g4.choose). At 0.5 each it takes what comes as law 4 does
-LAWS=(1,2,3,4,5)
+#   law 6  (generation 4, r26; evidence_gen4/SOUL_LAW6_LESSONS_2026-12-22.md) law 5 (revision 2), and how it takes what
+#          comes is never pinned either: with each experience the three variables settle a little back toward 0.5
+#          (SETTLE, as the values do) and a step shrinks as a variable nears its bound (at 0.5 it is law 5's step); what
+#          it learned or found moves novelty by how good it was (valence / 0.5), so a lesson that taught it nothing no
+#          longer counts as one that did. No constant is new. Lessons reach the soul under this law
+#          (tukuyo_v1022.lesson_outcome)
+LAWS=(1,2,3,4,5,6)
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
@@ -201,19 +207,25 @@ def domain_trust_record(s,relation,domain):
     r=((s.get('trust_domain') or {}).get(relation) or {}).get(domain)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _law5(s,kind,v,imp,theme,relation,*,fine=False):
+def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False):
+    # six: law 6 - the variables of how it takes what comes settle back, and near a bound move less
     def move(k,d):
         t=s.setdefault('temper',dict(TEMPER0))
+        if six:t[k]=_toward(t.get(k,0.5),2*d,TEMPER_LO,TEMPER_HI);return
         value=min(TEMPER_HI,max(TEMPER_LO,t.get(k,0.5)+d))
         t[k]=value if fine else round(value,6)
+    def settle():
+        for k,x in (s.get('temper') or {}).items():s['temper'][k]=0.5+(x-0.5)*(1-SETTLE)
 
     theme=str(theme or '');base,_,dom=theme.partition('@');rel=str(relation or '')
     if rel.startswith('self:'):
         s=_law4(s,kind,v,imp,base,relation,fine=fine)
+        if six:settle()
         if kind=='self_confirmed':move('autonomy',TEMPER_RATE*imp)
         if kind=='self_error':move('autonomy',-TEMPER_RATE*imp)
         return s
     w=temper(s)['wariness'];cv=s['core_values'];scars=s.setdefault('scars',[])
+    if six:settle()
     t0=trust_record(s,rel) if rel else None
     scarred=bool(rel) and any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in scars)
     for k,x0 in TEMPERAMENT.items():
@@ -243,7 +255,10 @@ def _law5(s,kind,v,imp,theme,relation,*,fine=False):
             if helped and td<DOUBTED:move('wariness',-TEMPER_RATE*imp)
             if not helped and seen is not None and seen<DOMAIN_NEW:move('novelty',-TEMPER_RATE*imp)
     # Non-positive feedback is not evidence for increasing either preference.
-    if not fine or v>0:
+    if six:
+        if kind in ('learning','discovery'):move('novelty',TEMPER_RATE*imp*v/0.5)
+        if kind=='discovery' and v>0:move('autonomy',TEMPER_RATE*imp)
+    elif not fine or v>0:
         if kind in ('learning','discovery'):move('novelty',TEMPER_RATE*imp)
         if kind=='discovery':move('autonomy',TEMPER_RATE*imp)
     _steady(s,kind,v,imp)
@@ -294,13 +309,13 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
     if type(law5_revision) is not int or law5_revision not in (1,2):
         raise ValueError('SOUL_LAW_REVISION')
     imp=float(importance);v=float(valence)
-    fine=law==5 and law5_revision==2
+    fine=law==6 or law==5 and law5_revision==2
     if fine and imp==0:return s  # standalone simulation; real writes reject zero
     s['update_seq']+=1
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
     if law==4:return _law4(s,kind,v,imp,theme,relation)
-    if law==5:return _law5(s,kind,v,imp,theme,relation,fine=fine)
+    if law>=5:return _law5(s,kind,v,imp,theme,relation,fine=fine,six=law==6)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):
@@ -326,7 +341,7 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
     require_alive(data)
     if not (-1<=float(valence)<=1) or not (0<=float(importance)<=1):raise ValueError('EXPERIENCE_RANGE')
     if type(law) is not int or law not in LAWS:raise ValueError('SOUL_LAW')
-    if law==5:
+    if law>=5:
         if float(importance)==0:raise ValueError('ZERO_IMPORTANCE')
         if (kind in ('parent_help','self_confirmed') and float(valence)<0 or kind in ('parent_error','self_error') and float(valence)>0 or kind in ('harm','betrayal') and float(valence)>=0):raise ValueError('EXPERIENCE_VALENCE_CONFLICT')
     if origin is not None and origin not in ORIGINS:raise ValueError('EXPERIENCE_ORIGIN')

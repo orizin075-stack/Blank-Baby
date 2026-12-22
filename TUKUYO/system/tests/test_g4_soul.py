@@ -23,7 +23,7 @@ def test_law_1_is_unchanged():
     s=W._apply_experience_mutation(s,'honesty',0.5,0.3,'z','')
     assert s['core_values']['truthfulness']==0.653 and 'trust' not in s
     assert _apply(_soul(),300,'learning',0.5,0.4,'g4:x','',law=1)['core_values']['curiosity']==1.0   # pinned
-    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=6)
+    with pytest.raises(ValueError,match='SOUL_LAW'):W._apply_experience_mutation(_soul(),'learning',0.5,0.4,'','',law=7)
 
 def test_law_3_is_law_2_and_what_it_knows_of_itself():
     # law 3 lives every experience as law 2 does ...

@@ -81,7 +81,7 @@ def test_a_child_lives_under_law_4_and_finishing_an_interrupted_thought_is_an_ex
                      {'route':'llm_chatgpt_story','parent':'chatgpt','ok':False,'reason':'CHECK:NUMBER_NOT_IN_TEXT'}]}
     assert [x['kind'] for x in life.record(d,res)]==['learning','parent_help','parent_help','parent_error']
     ev=[json.loads(x) for x in (d/'v977'/'SOUL_EVENTS.jsonl').read_text().splitlines() if x.strip()]
-    assert {e.get('law') for e in ev if str(e.get('theme','')).startswith('g4:')}=={life.LAW}          # the current law (5 since r19)
+    assert {e.get('law') for e in ev if str(e.get('theme','')).startswith('g4:')}=={life.LAW}          # the current law (6 since r26)
     surv=W.load_soul(d)['core_values']['survival']
     # an episode written ahead and not lived (as if the process had stopped): the next start finishes it, then lives 'recovered'
     from tukuyo_common.atomic_fs import atomic_write_json

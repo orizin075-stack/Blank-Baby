@@ -612,11 +612,18 @@ def learn(data,bundle,teacher=None):
     _validate(s)
     for r in records:atomic_write_bytes(Path(data)/NS/'dialogues'/f"{r['seq']:06d}.json",whole.canon(r)+b'\n')
     store.save(data,NS,COMPONENT,s)
+    # r26: the lesson reaches the soul under law 6, by what it changed (lesson_outcome); before, always the same under law 1
     from tukuyo_v978.heart_loop import process_experience
-    process_experience(data,'learning',.15,.2,'teacher-dialogue',teacher,origin='teacher');whole.sync(data)
+    from . import lesson_outcome
+    from tukuyo_common.atomic_fs import maybe_crash
     responses=[{'id':e.get('id'),'question':e['question'],'result':solve(data,e['question'],e.get('formal_task'))} for e in examples]
+    lesson=lesson_outcome.outcome(examples,[r['student_before'].get('answer') for r in records],[r['result'].get('answer') for r in responses])
+    lived=lesson_outcome.experiences(lesson,teacher)
+    for x in lived:process_experience(data,*x,law=lesson_outcome.LAW,origin='teacher');maybe_crash('lesson:after_experience')
+    whole.sync(data)
     return {'ok':True,'version':'v1022','teacher':teacher,'rounds':s['rounds'],'new_rounds':len(records),
-            'active_event_rules':sum(not r['conflict'] and len(r['support'])>=2 for r in s['event_rules'].values()),'aliases':len(s['aliases']),'facts':len(s['facts']),'responses':responses}
+            'active_event_rules':sum(not r['conflict'] and len(r['support'])>=2 for r in s['event_rules'].values()),'aliases':len(s['aliases']),'facts':len(s['facts']),
+            'lesson':lesson,'reached_the_soul':[{'kind':k,'valence':v,'importance':i,'relation':r} for k,v,i,_,r in lived],'responses':responses}
 def audit(data):
     try:
         s=state(data);previous=whole.ZERO

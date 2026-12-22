@@ -19,7 +19,7 @@ keeps the disagreement, and when it later learns that wording from parents who a
 it learned: each parent who had been right gets parent_help, each who had been wrong parent_error (theme g4:hindsight),
 in the same episode as the learning.
 
-It lives under soul law 4 (v977 whole_state; law 2 and 3 before): growth slows near a bound and every value settles a
+It lives under soul law 6 (v977 whole_state; what follows holds since law 4): growth slows near a bound and every value settles a
 little back toward its temperament with each experience, so what it becomes reflects the mix of its whole life and
 keeps answering to what happens next. Its trust in a parent is the soul's own record of that parent: the share of the
 parent's readings that held up, recent ones weighing more (0.5 for a parent never met). Under law 4 the soul acts on how
@@ -47,7 +47,8 @@ from pathlib import Path
 from . import own
 
 THEME='g4:'
-LAW=5          # the soul law of generation-4 experiences (law 2 before the fourth round, 3 before r18, 4 before r19; every event records its law)
+LAW=6          # the soul law of generation-4 experiences (law 2 before the fourth round, 3 before r18, 4 before r19, 5 before r26; every event records its law)
+LESSON='lesson'   # its own answers as its lessons found them (tukuyo_v1022.lesson_outcome): kept apart from the ways of reading, so no answer waits on it
 RECOVERED=('recovered',0.4,0.3,'g4:recovered','')   # law 4: it finished a thought a stop had interrupted (survival grows)
 EPISODE='tukuyo.g4.episode/1'
 LIFE='tukuyo.g4.life/1'
@@ -364,7 +365,7 @@ def _episode_problem(data,m):
     for x in rows:
         if (not isinstance(x,list) or len(x)!=5 or not all(isinstance(x[i],str) for i in (0,3,4))
                 or type(x[1]) not in (float,int) or not -1<=x[1]<=1
-                or type(x[2]) not in (float,int) or not 0<=x[2]<=1 or (law==5 and x[2]==0)):
+                or type(x[2]) not in (float,int) or not 0<=x[2]<=1 or (law>=5 and x[2]==0)):
             return 'EPISODE_INVALID_EXPERIENCE'
     for key in ('resolved','lost'):
         if not isinstance(m.get(key,[]),list) or not all(isinstance(k,str) for k in m.get(key,[])):
@@ -483,7 +484,9 @@ def reflect(data,act=False,limit=3,order=None):
         if x['text'] not in seen:intents.append({'do':'learn_to_read','text':x['text'],'why':'I could not read it alone: '+growth.WORDS.get(x['why'],growth.WORDS['other'])[0]});seen.add(x['text'])
     for k in doubted:
         if not any(x.get('skill')==k for x in intents):
-            intents.append({'do':'check_my_reading','skill':k,'text':None,'why':'my parents have read this kind of problem otherwise more often than they confirmed it'})
+            intents.append({'do':'check_my_reading','skill':k,'text':None,
+                            'why':'in my lessons, my answers were wrong more often than right' if k==LESSON else
+                                  'my parents have read this kind of problem otherwise more often than they confirmed it'})
     out={'ok':True,'open':{'disagreements':len(entries),'doubted_ways_of_reading':doubted,
                            'contested':sum(1 for x in intents if x['why'].startswith(('two parents','my parents agreed'))),
                            'could_not_read':unread,'can_read_now':len(now)},'intentions':intents}
