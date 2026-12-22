@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -125,12 +126,10 @@ public final class WarlordKeeper {
         if (!had) {
             w.getPersistentData().putBoolean("OrorWarlord", true);
             MobLevels.set(w, 5);
-            w.setCustomName(Component.literal(city ? "§4邪悪な都の将軍" : "§4邪悪な砦の隊長"));
+            w.setCustomName(Component.literal(city ? "§4邪悪な都の将軍" : "§4要塞の隊長"));
             w.setCustomNameVisible(true);
             w.setPersistenceRequired();
-            if (w.getMainHandItem().isEmpty()) {
-                w.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
-            }
+            arm(l, w, city);
             w.setHealth(w.getMaxHealth());
         }
         seen.done.add(key);
@@ -142,5 +141,21 @@ public final class WarlordKeeper {
                 q.displayClientMessage(line, false);
             }
         }
+    }
+
+    /** As the first headquarters' commanders were armed (tools/mc/structgen.py): a netherite axe, diamond or iron armour. */
+    private static void arm(ServerLevel l, Vindicator w, boolean city) {
+        var ench = l.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        ItemStack axe = new ItemStack(Items.NETHERITE_AXE);
+        axe.enchant(ench.getHolderOrThrow(Enchantments.SHARPNESS), city ? 6 : 5);
+        axe.enchant(ench.getHolderOrThrow(Enchantments.FIRE_ASPECT), 2);
+        if (city) {
+            axe.enchant(ench.getHolderOrThrow(Enchantments.KNOCKBACK), 1);
+        }
+        w.setItemSlot(EquipmentSlot.MAINHAND, axe);
+        w.setItemSlot(EquipmentSlot.HEAD, new ItemStack(city ? Items.DIAMOND_HELMET : Items.IRON_HELMET));
+        w.setItemSlot(EquipmentSlot.CHEST, new ItemStack(city ? Items.DIAMOND_CHESTPLATE : Items.IRON_CHESTPLATE));
+        w.setItemSlot(EquipmentSlot.LEGS, new ItemStack(city ? Items.DIAMOND_LEGGINGS : Items.IRON_LEGGINGS));
+        w.setItemSlot(EquipmentSlot.FEET, new ItemStack(city ? Items.DIAMOND_BOOTS : Items.IRON_BOOTS));
     }
 }
