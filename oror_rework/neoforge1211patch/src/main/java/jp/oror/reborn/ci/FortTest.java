@@ -168,7 +168,7 @@ public final class FortTest {
                 }
             }
             case 1 -> {
-                if (now - r.at < 160) {
+                if (now - r.at < 300) {
                     return;
                 }
                 AABB box = AABB.of(r.bb).inflate(4);

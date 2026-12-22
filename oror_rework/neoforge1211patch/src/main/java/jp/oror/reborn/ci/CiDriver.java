@@ -25,6 +25,10 @@ public final class CiDriver {
     private static final List<String> CHECKS = new ArrayList<>();
     private static long startedAt = -1;
     private static int next;
+    /** Checks that did not begin, or gave no result in LONGEST ticks: the ones after them are run all the same. */
+    private static final java.util.Set<String> GIVEN_UP = new java.util.HashSet<>();
+    private static final long LONGEST = 45000;
+    private static long beganAt;
 
     private CiDriver() {
     }
@@ -42,6 +46,8 @@ public final class CiDriver {
         }
         startedAt = CHECKS.isEmpty() ? -1 : e.getServer().getTickCount();
         next = 0;
+        beganAt = 0;
+        GIVEN_UP.clear();
         if (startedAt >= 0) {
             LOG.info("CI checks: {}", CHECKS);
         }
@@ -109,10 +115,21 @@ public final class CiDriver {
             }
             if (command != null) {
                 LOG.info("CI running /{}", command);
-                server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+                // (r113) one that throws as it begins never logs a result: the run waited two hours for it (51024146704)
+                boolean[] ran = {false};
+                server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withCallback((ok, n) -> ran[0] |= ok), command);
+                if (!ran[0]) {
+                    GIVEN_UP.add(CHECKS.get(next));
+                    LOG.error("CI-FAILED {\"check\":\"{}\",\"why\":\"did not begin\"}", CHECKS.get(next));
+                }
             }
+            beganAt = t;
             next++;
             return;
+        }
+        if (next > 0 && t - beganAt > LONGEST && !finished(CHECKS.get(next - 1))) {
+            GIVEN_UP.add(CHECKS.get(next - 1));
+            LOG.error("CI-FAILED {\"check\":\"{}\",\"why\":\"no result in {} ticks\"}", CHECKS.get(next - 1), LONGEST);
         }
         boolean done = next >= CHECKS.size() && CHECKS.stream().allMatch(CiDriver::finished);
         // (r63) 130000 (the siege and the 41 gods' citadels added); (059g) 100000 (was 90000): the checks added in 059g (gun posts, roads, village arms) take some 4,500 ticks more
@@ -126,6 +143,9 @@ public final class CiDriver {
     }
 
     private static boolean finished(String check) {
+        if (GIVEN_UP.contains(check)) {
+            return true;
+        }
         return switch (check) {
             case "idle" -> (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() == null ? Long.MAX_VALUE : net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().getTickCount()) >= idleUntil;
             case "citadel" -> CitadelEvents.selftestDone;

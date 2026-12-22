@@ -16,6 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -148,11 +149,34 @@ public final class EventsTest {
         build(r);
         r.player = new Onlooker(level);
         r.player.moveTo(r.village.getX() + 8.5, r.village.getY(), r.village.getZ() + 8.5, 0F, 0F);
-        level.addNewPlayer(r.player);
+        wire(r.player, true);
+        try {
+            level.addNewPlayer(r.player);
+        } catch (RuntimeException ex) {
+            // a mod that wants more of a client than a stand-in has: he is put in the list of players all the same
+            LOG.warn("EVENTS the onlooker's arrival was not taken well", ex);
+            if (!level.players().contains(r.player)) {
+                level.players().add(r.player);
+            }
+        }
         level.setDayTime(1000);
         LOG.info("EVENTS-START {\"village\":\"{}\",\"wild\":\"{}\",\"players\":{}}", r.village.toShortString(), r.wild.toShortString(), level.players().size());
         run = r;
         return 1;
+    }
+
+    /**
+     * (CI run 51024146704) A stand-in's connection has no channel, and a mod that greets who joins (TenshiLib) asks it what
+     * its client can hear: the whole test ended there. While the test runs it has one that leads nowhere.
+     */
+    private static void wire(ServerPlayer p, boolean on) {
+        try {
+            java.lang.reflect.Field f = net.minecraft.network.Connection.class.getDeclaredField("channel");
+            f.setAccessible(true);
+            f.set(p.connection.getConnection(), on ? new io.netty.channel.embedded.EmbeddedChannel() : null);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            LOG.warn("EVENTS no channel for the onlooker", ex);
+        }
     }
 
     private static void build(Run r) {
@@ -762,6 +786,7 @@ public final class EventsTest {
             }
         }
         r.level.removePlayerImmediately(r.player, Entity.RemovalReason.DISCARDED);
+        wire(r.player, false);
         VillageLedger.get(r.level).villages.remove(r.home.id);
         VillageProgress.get(r.level).villages.remove(r.home.id);
         for (ChunkPos p : r.forced) {
