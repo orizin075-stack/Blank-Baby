@@ -116,7 +116,12 @@ class Fort(Canvas):
                             self.set(x, y, z, self.stone(x, y, z))
                         else:
                             self.b.pop((x, y, z), None)
-        levels = list(range(base, top - 3, floors)) + [top]
+        # a floor at the sill of every door, and others between them
+        stops = sorted({base, top} | {d[1] - 1 for d in list(doors2) + ([door] if door else []) if isinstance(d, tuple)})
+        levels = [stops[0]]
+        for a, b in zip(stops, stops[1:]):
+            n = max(1, round((b - a) / floors)) if b - a > floors + 1 else 1
+            levels += [a + round((b - a) * k / n) for k in range(1, n + 1)]
         for f in levels[1:]:
             self.disc(cx, cz, r - 1.7, f, f, (lambda x, y, z: self.plank) if f != top else None)
         # corbels and the parapet
@@ -129,7 +134,11 @@ class Fort(Canvas):
             self.b.pop((x, top + 1, z), None)
         for x, z in self.ring(cx, cz, r + .3):
             self.set(x, G + 9, z, self.trim) if base == G and (G + 9) < top - 3 else None
-        lx, lz = int(cx), int(cz - r + 2)
+        # the ladder on a side without a door (a door on it cut the ladder in two)
+        taken = {d[0] if isinstance(d, tuple) else d for d in ([door] if door else []) + list(doors2)}
+        way = next(w for w in ('north', 'south', 'west', 'east') if w not in taken)
+        ux, uz = VEC[way]
+        lx, lz = int(cx + ux * (r - 2)), int(cz + uz * (r - 2))
         # arrow slits on every floor, eight ways
         for f in levels[:-1]:
             for k in range(8):
@@ -143,9 +152,9 @@ class Fort(Canvas):
                             self.b.pop((x, y, z), None)
         # inside: a ladder on the north, lights, stores
         for y in range(base + 1, top + 1):
-            self.set(lx, y, lz, 'ladder[facing=south]')
-            self.set(lx, y, lz - 1, self.stone(lx, y, lz - 1))
-        self.set(lx, top + 1, lz, f'{self.wood}_trapdoor[facing=north,half=bottom,open=false]')
+            self.set(lx, y, lz, f'ladder[facing={OPP[way]}]')
+            self.set(lx + ux, y, lz + uz, self.stone(lx + ux, y, lz + uz))
+        self.set(lx, top + 1, lz, f'{self.wood}_trapdoor[facing={way},half=bottom,open=false]')
         for f, g in zip(levels, levels[1:]):
             self.hang(int(cx), g, int(cz), 2 if g - f > 5 else 1)
             for k, (dx, dz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
@@ -781,7 +790,7 @@ def villager():
             for y in range(G - 3, G + 1):
                 c.set(x, y, z, 'water' if e <= 1 and y > G - 3 else 'cobblestone')
             if e == 2:
-                c.set(x, S, z, 'cobblestone_wall[up=true]')
+                c.set(x, S, z, 'cobblestone_wall[up=true]' if (x, z) != (88, 72) else 'cobblestone_slab[type=bottom]')
     # and what is down it: a door in its side, a way up to a dry vault
     c.box(74, 8, 66, 91, 14, 74)
     c.box(86, 8, 68, 90, 14, 72)
@@ -894,8 +903,8 @@ def illager():
     c.box(62, G - 3, 114, 81, G + 24, 122)
     for x0, x1, y0, y1 in ((63, 80, G + 25, G + 26), (65, 78, G + 27, G + 27)):
         c.box(x0, y0, 115, x1, y1, 122)
-    c.round_tower(58, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('west', T + 1), ('east', G + 13)])
-    c.round_tower(85, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('east', T + 1), ('west', G + 13)])
+    c.round_tower(58, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('west', T + 1), ('east', G + 13), ('east', G + 28)])
+    c.round_tower(85, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('east', T + 1), ('west', G + 13), ('west', G + 28)])
     c.cut(69, S, 112, 74, S + 7, 124)
     c.cut(66, G + 13, 116, 77, G + 18, 120)          # the room behind the eyes
     c.fill(66, G + 12, 116, 77, G + 12, 120, c.plank)
@@ -1197,6 +1206,8 @@ def illager():
         c.fill(105, S, z0_, 105, S + 2, z1_, 'dark_oak_fence')
         for z in range(z0_ - 1, z1_ + 2):
             c.set(105, S + 3, z, 'dark_oak_log[axis=z]')
+        c.cut(105, S, z0_ + 1, 105, S + 2, z1_ - 1)
+        c.fill(105, S + 4, z0_ + 1, 105, S + 5, z1_ - 1, 'iron_bars')
         for x in range(106, 117):
             for z in range(z0_, z1_ + 1):
                 c.set(x, G, z, c.r.choice(['mud', 'coarse_dirt', 'podzol']))
@@ -1230,13 +1241,10 @@ def illager():
     # the old fortress' machines: pits beside the ways, the dripstones in two towers, mines
     trap(c, 'spikes', 44, 92); trap(c, 'spikes', 92, 92); trap(c, 'spikes', 52, 74); trap(c, 'spikes', 85, 74)
     for cx, cz in ((25, 118), (118, 25)):
-        c.cut(cx - 4, S, cz - 4, cx + 4, G + 14, cz + 4)
+        c.cut(cx - 4, S, cz - 4, cx + 4, G + 15, cz + 4)
         for x, z in ((cx - 5, cz), (cx + 5, cz)):
             c.torch(x, S + 2, z, 'east' if x < cx else 'west')
         trap(c, 'dropper', cx - 3, cz - 3)
-        c.disc(cx, cz, 7.2, G + 15, G + 15, lambda x, y, z: c.plank)
-        for y in range(S, G + 27):
-            c.set(cx, y, cz - 7, 'ladder[facing=south]')
     for x, z in ((66, 98), (77, 98), (66, 78), (77, 78)):
         c.set(x, G - 1, z, 'tnt[unstable=false]'); c.set(x, S, z, 'stone_pressure_plate[powered=false]')
     # the sky's middle kept open and level
