@@ -421,6 +421,8 @@ def _build_parser(only=None):
     c.add_argument('source',type=Path,help='a Python source defining read(text)');c.add_argument('--name',required=True);c.add_argument('--target',default='g4/self_reader')
     c.add_argument('--tests',type=Path,help='JSON [{"text","gold"}]: the independent test set');c.add_argument('--note',default='')
     sub.add_parser('self-code-grow',help='synthesize and trial one reader from its own unread experiences (offline)')
+    c=sub.add_parser('self-code-study',help='r25: learn ways of putting a problem from three or more examples of each with their answers, as readers it writes itself (offline): JSON {"lessons":[{"examples":[{"text","answer"}, ...]}, ...]} or one list of examples')
+    c.add_argument('lessons',type=Path)
     sub.add_parser('self-code-status',help='v1022.9: the readers it adopted and every change it tried')
     c=sub.add_parser('self-code-take-back',help='v1022.9: undo the last adopted reader (or --name); the record keeps both');c.add_argument('--name');c.add_argument('--why',default='TAKEN_BACK')
     c=sub.add_parser('g4-solve',help='generation 4: read a problem into the formal problem language, solve it exactly, commit only verified readings that agree');c.add_argument('query');c.add_argument('--llm',choices=('auto','on','off'),default='auto');c.add_argument('--no-learn',action='store_true');c.add_argument('--auto-code',action='store_true',help='try offline code synthesis after a failed learned problem')
@@ -1091,7 +1093,7 @@ def _main(argv=None):
                     res['order_it_would_ask']=g4_life.trust_order(data,g4_llm.parents())
                 except Exception as e:  # noqa: BLE001 - readiness does not need a living individual
                     res['trust_in_parents']=None;res['individual']=type(e).__name__
-            elif args.cmd in ('self-code-propose','self-code-status','self-code-take-back','self-code-grow'):
+            elif args.cmd in ('self-code-propose','self-code-status','self-code-take-back','self-code-grow','self-code-study'):
                 _require_live(data)
                 from tukuyo_g4 import self_code as g4_self_code
                 from tukuyo_v977.whole_state import sync as whole_sync
@@ -1103,6 +1105,9 @@ def _main(argv=None):
                     elif args.cmd=='self-code-grow':
                         from tukuyo_g4.codegen import grow
                         res=grow(data)
+                    elif args.cmd=='self-code-study':
+                        from tukuyo_g4.taught import study
+                        res=study(data,json.loads(args.lessons.read_text(encoding='utf-8')))
                     else:res=g4_self_code.take_back(data,args.name,args.why)
                     whole_sync(data)
             elif args.cmd=='g4-choose':

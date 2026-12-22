@@ -163,7 +163,8 @@ def grow(data):
     entries=Unread(data).load()['entries']
     pending=[e for e in entries.values() if not e.get('grown') and e.get('text')]
     state=S.Store(data).load()['entries']
-    if len(state['active'])>=MAX_ACTIVE:return {'ok':True,'decision':'skipped','reason':'ACTIVE_LIMIT'}
+    # r25: the readers written from lessons (taught.py) have a limit of their own
+    if sum(1 for e in state['active'] if not e.get('name','').startswith('taught-'))>=MAX_ACTIVE:return {'ok':True,'decision':'skipped','reason':'ACTIVE_LIMIT'}
     if len({e['text'] for e in pending})>MAX_UNREAD:return {'ok':True,'decision':'skipped','reason':'UNREAD_TRIAL_LIMIT'}
     prior={}
     for record in state['history']:

@@ -26,9 +26,10 @@ A change (propose) goes through, in this order, and stops at the first step that
 A refused change leaves the code it reads with unchanged; only the record of the attempt is added. take_back undoes
 the last adopted reader (the record keeps both).
 
-What it is not: the candidates are written by others (in the first experiment, fixed files written by the developer);
-the individual decides whether one serves it, from its own record, and the machinery checks that it does no harm. It
-does not write code. A sandbox of processes and limits is not a proof against every escape; the static step refuses
+Who writes the candidates: in the first experiment, the developer (fixed files). Since r20 the individual writes some
+itself, from what it could not read (codegen.py, two sentence forms), and since r25 from three examples with answers of
+a wording it is taught (taught.py); in both a program it filled in from a grammar a person wrote. The individual decides
+whether a candidate serves it, from its own record, and the machinery checks that it does no harm. A sandbox of processes and limits is not a proof against every escape; the static step refuses
 what reaches the system, and the limits stop what runs too long or too large.
 """
 from __future__ import annotations
@@ -162,6 +163,9 @@ _TRIAL_ACTIVE=None
 def _outside_generated_form(entry,text):
     # Only our exact compiler output has a proven early return on non-match.
     # Never run a stored expression or trust a name/metadata flag in this process.
+    if entry.get('form') is not None:                                # r25: written from examples it was taught
+        from .taught import outside
+        return outside(entry['form'],entry['source'],text)
     example=entry.get('example')
     if not example:return False
     from .codegen import hypothesis,generate
@@ -287,10 +291,10 @@ def _commit_live(fn,data,*args):
         return transactional()(fn)(data,*args)
     return fn(data,*args)
 
-def propose(data,source,name,target=TARGET,tests=(),note='',*,example=None,synthesis=None):
-    return _commit_live(_propose,data,source,name,target,tests,note,example,synthesis)
+def propose(data,source,name,target=TARGET,tests=(),note='',*,example=None,synthesis=None,form=None):
+    return _commit_live(_propose,data,source,name,target,tests,note,example,synthesis,form)
 
-def _propose(data,source,name,target,tests,note,example,synthesis=None):
+def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None):
     """try one change of its own code (see the module); returns the decision and its measures. tests: [{'text','gold'}]"""
     data=Path(data);st=Store(data);o=st.load();name=str(name)[:60]
     rec={'seq':len(o['entries']['history'])+1,'utc':_now(),'name':name,'target':str(target)[:120],'sha256':source_sha(source) if isinstance(source,str) else None,
@@ -312,6 +316,7 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None):
     own_texts=_own_unread(data);texts=own_texts+[t['text'] for t in tests]
     cand={'name':name,'source':source,'sha256':rec['sha256']}
     if example is not None:cand['example']=example
+    if form is not None:cand['form']=form
     base=_solve_in_sandbox(data,texts,None)
     if base.get('fault'):return finish('refused','trial',['TRIAL:BASE:'+base['fault']])
     with_it=_solve_in_sandbox(data,texts,cand)
