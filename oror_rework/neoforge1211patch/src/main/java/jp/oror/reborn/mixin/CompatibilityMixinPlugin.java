@@ -55,6 +55,9 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             return mods != null && mods.getMods().stream()
                 .anyMatch(mod -> mod.getModId().equals("suppressionmod") && mod.getVersion().toString().equals("1.2.0"));
         }
+        if (name.equals("FootWatchMixin")) {
+            return !System.getProperty("oror.ci", "").isBlank();
+        }
         String needed = NEEDS.get(name);
         return needed == null || loaded(needed);
     }

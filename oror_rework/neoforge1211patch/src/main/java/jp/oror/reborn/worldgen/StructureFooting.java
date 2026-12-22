@@ -30,7 +30,8 @@ import org.slf4j.LoggerFactory;
  * the land falls away from its centre (a slope, a valley, a lake) its floor hung over the drop.
  * <ul>
  * <li>Inside: in each column of the template, between its lowest and highest block, a cell the template leaves empty
- * that holds natural ground (rock, dirt, sand, gravel, logs, leaves, snow, plants) is cleared to air.</li>
+ * that holds natural ground (rock, dirt, sand, gravel, logs, leaves, snow, plants) is cleared to air; below its ground,
+ * the land's water and lava too (r112).</li>
  * <li>Under: a column that starts at the template's ground (its most common lowest block, give or take one) gets a footing
  * down to the land, at most 64 blocks, through air, water, lava, leaves and plants, of the template's own lowest block
  * where that is a plain full block, of stone bricks otherwise.</li>
@@ -46,13 +47,14 @@ public final class StructureFooting {
     private static volatile boolean failed;
     /** For CI (StructureAudit): pieces done, cells cleared inside, footing blocks laid. */
     public static final java.util.concurrent.atomic.AtomicLong PIECES = new java.util.concurrent.atomic.AtomicLong(),
-        CLEARED = new java.util.concurrent.atomic.AtomicLong(), FOOTED = new java.util.concurrent.atomic.AtomicLong();
+        CLEARED = new java.util.concurrent.atomic.AtomicLong(), FOOTED = new java.util.concurrent.atomic.AtomicLong(),
+        DRAINED = new java.util.concurrent.atomic.AtomicLong();
 
     private StructureFooting() {
     }
 
     /** One template, as columns: its lowest and highest full block, the empty cells, its ground and footing blocks. */
-    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, int ground, BlockState[] foot) {
+    private record Shape(int sx, int sy, int sz, int[] low, int[] high, BitSet empty, BitSet wet, int ground, BlockState[] foot) {
     }
 
     private static Field field(Class<?> c, String name) throws NoSuchFieldException {
@@ -166,7 +168,7 @@ public final class StructureFooting {
         java.util.Arrays.fill(low, -1);
         java.util.Arrays.fill(high, -1);
         BlockState[] foot = new BlockState[sx * sz];
-        BitSet filled = new BitSet(sx * sy * sz);
+        BitSet filled = new BitSet(sx * sy * sz), wet = new BitSet(sx * sy * sz);
         if (!palettes.isEmpty()) {
             for (StructureTemplate.StructureBlockInfo info : palettes.get(0).blocks()) {
                 BlockPos p = info.pos();
@@ -178,6 +180,9 @@ public final class StructureFooting {
                     continue;
                 }
                 filled.set((p.getX() * sz + p.getZ()) * sy + p.getY());
+                if (!s.getFluidState().isEmpty()) {
+                    wet.set((p.getX() * sz + p.getZ()) * sy + p.getY());
+                }
                 if (full(s)) {
                     int c = p.getX() * sz + p.getZ();
                     if (low[c] < 0 || p.getY() < low[c]) {
@@ -215,7 +220,7 @@ public final class StructureFooting {
                 foot[c] = Blocks.STONE_BRICKS.defaultBlockState();
             }
         }
-        Shape s = new Shape(sx, sy, sz, low, high, empty, ground, foot);
+        Shape s = new Shape(sx, sy, sz, low, high, empty, wet, ground, foot);
         SHAPES.put(id.toString(), s);
         return s;
     }
@@ -242,7 +247,7 @@ public final class StructureFooting {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         BlockState air = Blocks.AIR.defaultBlockState();
         int minY = level.getMinBuildHeight();
-        long cleared = 0, footed = 0;
+        long cleared = 0, footed = 0, drained = 0;
         for (int x = 0; x < s.sx(); x++) {
             for (int z = 0; z < s.sz(); z++) {
                 int c = x * s.sz() + z;
@@ -255,6 +260,29 @@ public final class StructureFooting {
                     continue;
                 }
                 int base = origin.getY();
+                // (r112) the cellars dry: where the land's own water or lava lay in the rock, a room below the building's
+                // ground kept it (it is no "natural ground" above), and it washed the torches and cobwebs away: 6853 cells
+                // of the kingdom's cellars, 1533 of the illager city's. A stair or a fence set into it was waterlogged.
+                // What the template itself holds wet stays wet; a building without a cellar (enkou's, on the sea bed) is
+                // left as it is.
+                for (int y = low + 1; y < s.high()[c] && y < s.ground(); y++) {
+                    int i = c * s.sy() + y;
+                    if (s.wet().get(i)) {
+                        continue;
+                    }
+                    m.set(w.getX(), base + y, w.getZ());
+                    BlockState in = level.getBlockState(m);
+                    if (in.getFluidState().isEmpty()) {
+                        continue;
+                    }
+                    if (s.empty().get(i)) {
+                        level.setBlock(m, air, 2);
+                        drained++;
+                    } else if (in.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) {
+                        level.setBlock(m, in.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, false), 2);
+                        drained++;
+                    }
+                }
                 for (int y = low + 1; y < s.high()[c]; y++) {
                     if (!s.empty().get(c * s.sy() + y)) {
                         continue;
@@ -288,6 +316,9 @@ public final class StructureFooting {
                     level.setBlock(m, foot, 2);
                     footed++;
                 }
+                if (jp.oror.reborn.ci.FootWatch.ON && base + low - 1 >= minY) {
+                    jp.oror.reborn.ci.FootWatch.laid(m.set(w.getX(), base + low - 1, w.getZ()), level.getBlockState(m));
+                }
             }
         }
         if (PIECES.getAndIncrement() == 0) {
@@ -295,5 +326,6 @@ public final class StructureFooting {
         }
         CLEARED.addAndGet(cleared);
         FOOTED.addAndGet(footed);
+        DRAINED.addAndGet(drained);
     }
 }

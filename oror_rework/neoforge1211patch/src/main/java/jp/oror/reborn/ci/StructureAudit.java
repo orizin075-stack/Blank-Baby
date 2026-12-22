@@ -151,13 +151,13 @@ public final class StructureAudit {
             r.index++;
         }
         if (r.index >= r.keys.size() && r.start == null) {
-            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingLaid\":{},\"footingThrough\":\"{}\",\"footingStoppedOnPart\":\"{}\",\"guardStarts\":{},\"guardRefused\":{},\"enderKept\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"terrainFitCalls\":{},\"terrainFitMs\":{},\"terrainFitMissed\":{},\"ticks\":{}}",
+            LOG.info("STRUCT-AUDIT-RESULT {\"structures\":{},\"found\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},\"indoor\":{},\"dark\":{},\"notFound\":\"{}\",\"placedByCode\":\"{}\",\"footingPieces\":{},\"footingCleared\":{},\"footingDrained\":{},\"footingLaid\":{},\"footingThrough\":\"{}\",\"footingStoppedOnPart\":\"{}\",\"guardStarts\":{},\"guardRefused\":{},\"enderKept\":{},\"underKept\":{},\"roofedColumns\":{},\"terrainFitChunks\":{},\"terrainFitCalls\":{},\"terrainFitMs\":{},\"terrainFitMissed\":{},\"ticks\":{}}",
                 r.keys.size(), r.found, r.missingTotal, r.intrudingTotal, r.floatingTotal, r.indoorTotal, r.darkTotal,
                 String.join(" ", r.notFound), String.join(" ", r.byCode), jp.oror.reborn.worldgen.StructureFooting.PIECES.get(),
-                jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
+                jp.oror.reborn.worldgen.StructureFooting.CLEARED.get(), jp.oror.reborn.worldgen.StructureFooting.DRAINED.get(), jp.oror.reborn.worldgen.StructureFooting.FOOTED.get(),
                 jp.oror.reborn.worldgen.StructureFooting.told(jp.oror.reborn.worldgen.StructureFooting.THROUGH),
                 jp.oror.reborn.worldgen.StructureFooting.told(jp.oror.reborn.worldgen.StructureFooting.STOPPED),
-                jp.oror.reborn.worldgen.StructureGuard.STARTS.get(), jp.oror.reborn.worldgen.StructureGuard.REFUSED.get(), jp.oror.reborn.worldgen.StructureGuard.ENDER_KEPT.get(),
+                jp.oror.reborn.worldgen.StructureGuard.STARTS.get(), jp.oror.reborn.worldgen.StructureGuard.REFUSED.get(), jp.oror.reborn.worldgen.StructureGuard.ENDER_KEPT.get(), jp.oror.reborn.worldgen.StructureGuard.UNDER_KEPT.get(),
                 r.roofedTotal, jp.oror.reborn.worldgen.TerrainFit.CHUNKS.get(), jp.oror.reborn.worldgen.TerrainFit.CALLS.get(),
                 jp.oror.reborn.worldgen.TerrainFit.NANOS.get() / 1000000, jp.oror.reborn.worldgen.TerrainFit.MISSED.get(), r.level.getGameTime() - r.startedAt);
             resultLogged = true;
@@ -440,7 +440,7 @@ public final class StructureAudit {
                                 // (r66) what fills the gap, and what the column's foot is (the template's lowest block as placed)
                                 floatSamples.add(base.getX() + " " + base.getY() + " " + base.getZ() + " gap " + gap + " "
                                     + BuiltInRegistries.BLOCK.getKey(level.getBlockState(base.below()).getBlock()).getPath() + " under "
-                                    + BuiltInRegistries.BLOCK.getKey(level.getBlockState(base).getBlock()).getPath() + " (template " + x + " " + low + " " + z + ")");
+                                    + BuiltInRegistries.BLOCK.getKey(level.getBlockState(base).getBlock()).getPath() + " (template " + x + " " + low + " " + z + ") " + FootWatch.told(base.below()));
                             }
                         }
                     }

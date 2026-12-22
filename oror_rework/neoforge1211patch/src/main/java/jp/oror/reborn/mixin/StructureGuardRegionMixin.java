@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class StructureGuardRegionMixin {
     @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
     private void oror$guard(BlockPos pos, BlockState state, int flags, int recursionLeft, CallbackInfoReturnable<Boolean> cir) {
-        if (StructureGuard.refuse(((WorldGenRegion) (Object) this).getLevel(), pos)) {
+        WorldGenRegion region = (WorldGenRegion) (Object) this;
+        if (StructureGuard.refuse(region.getLevel(), pos) || StructureGuard.refuseUnder(region, pos, state)) {
             cir.setReturnValue(false);
         }
     }

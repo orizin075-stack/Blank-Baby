@@ -40,6 +40,10 @@ public final class StructureGuard {
     public static final AtomicLong REFUSED = new AtomicLong(), STARTS = new AtomicLong();
     /** (r111) blocks of OROR buildings (and under their floors) an enderman would have taken (StructureGuardEndermanMixin) */
     public static final AtomicLong ENDER_KEPT = new AtomicLong();
+    /** (r112) blocks under a floor of OROR's that a later feature would have opened */
+    public static final AtomicLong UNDER_KEPT = new AtomicLong();
+    /** For CI: each kind of feature kept from opening the ground under a floor, told once */
+    private static final java.util.Set<String> UNDER_WHO = ConcurrentHashMap.newKeySet();
     private static Field templateField;
     private static volatile boolean failed, said;
 
@@ -205,5 +209,45 @@ public final class StructureGuard {
             }
         }
         return false;
+    }
+
+    /**
+     * (r112) Whether a world-generation write is to be refused because it would open the ground under one of OROR's floors:
+     * a full block in the four under a piece, about to become air, a fluid or a part-block. The guard above holds only the
+     * piece's own box, so the land its footing stands on was still open to the features that come after it, the
+     * neighbouring chunks' among them. What is as full as before (ore, dirt under a tree) is let through.
+     */
+    public static boolean refuseUnder(net.minecraft.server.level.WorldGenRegion region, BlockPos pos, net.minecraft.world.level.block.state.BlockState to) {
+        if (BOXES.isEmpty() || PLACING.get()[0] > 0) {
+            return false;
+        }
+        Box[] boxes = BOXES.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+        if (boxes == null) {
+            return false;
+        }
+        for (Box b : boxes) {
+            BoundingBox bb = b.box();
+            if (pos.getY() < bb.minY() && pos.getY() >= bb.minY() - 4 && pos.getX() >= bb.minX() && pos.getX() <= bb.maxX()
+                && pos.getZ() >= bb.minZ() && pos.getZ() <= bb.maxZ() && here(region.getLevel(), b.structure())) {
+                if (full(to) || !full(region.getBlockState(pos))) {
+                    return false;
+                }
+                UNDER_KEPT.incrementAndGet();
+                if (jp.oror.reborn.ci.FootWatch.ON && UNDER_WHO.size() < 40) {
+                    String who = jp.oror.reborn.ci.FootWatch.who();
+                    if (UNDER_WHO.add(who)) {
+                        LOG.info("STRUCT-UNDER {\"at\":\"{}\",\"under\":{},\"was\":\"{}\",\"to\":\"{}\",\"by\":\"{}\"}", pos.toShortString(), bb.minY() - pos.getY(),
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(region.getBlockState(pos).getBlock()).getPath(),
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(to.getBlock()).getPath(), who);
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean full(net.minecraft.world.level.block.state.BlockState s) {
+        return !s.isAir() && s.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
     }
 }
