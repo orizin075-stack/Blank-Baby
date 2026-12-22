@@ -78,7 +78,8 @@ public final class WorldShot {
                 }
             }
             StringBuilder who = new StringBuilder();
-            for (Entity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(x0, low, z0, x1 + 1, high + 1, z1 + 1), Entity::isAlive)) {
+            for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(x0, low, z0, x1 + 1, high + 1, z1 + 1),
+                x -> x.isAlive() && (x instanceof LivingEntity || x.getTags().contains(jp.oror.reborn.vehicle.RoyalPilots.CREWED)))) {
                 who.append(who.length() > 0 ? "," : "").append(String.format(Locale.ROOT, "[\"%s\",%.1f,%.1f,%.1f,%.1f,%.1f]", EntityType.getKey(e.getType()),
                     e.getX() - x0, e.getY() - low, e.getZ() - z0, e.getBbWidth(), e.getBbHeight()));
             }

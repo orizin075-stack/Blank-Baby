@@ -1,0 +1,257 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:glock_17",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:m_1911",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:mp_5",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:ak_47",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:m_4",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:sks",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:aa_12",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:m_60",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:rpk",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:svd",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:rpg",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 3,
+    "max": 5
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:handgun_ammo",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 16,
+        "max": 48
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:rifle_ammo",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 24,
+        "max": 64
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:shotgun_ammo",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 8,
+        "max": 24
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:sniper_ammo",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 6,
+        "max": 16
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:heavy_ammo",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 8,
+        "max": 24
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:hand_grenade",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "superbwarfare:rpg_rocket_standard",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:arrow",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 16,
+        "max": 48
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_sword",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:shield",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_chestplate",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond_sword",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:gunpowder",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

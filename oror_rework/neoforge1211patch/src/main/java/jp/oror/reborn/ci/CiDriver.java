@@ -95,6 +95,7 @@ public final class CiDriver {
                 case "siege" -> "oror siege test";
                 case "gods" -> "oror structures gods";
                 case "efprobe" -> "oror efprobe test";
+                case "forts" -> "oror forts test";
                 case "events" -> "oror events test";
                 case "godbattle" -> "oror godbattle test";
                 case "godraid" -> "oror godraid test";
@@ -166,6 +167,7 @@ public final class CiDriver {
             case "siege" -> SiegeTest.resultLogged;
             case "gods" -> GodCitadelTest.resultLogged;
             case "efprobe" -> jp.oror.efprobe.EfProbeCore.done;
+            case "forts" -> FortTest.resultLogged;
             case "events" -> jp.oror.reborn.EventsTest.resultLogged;
             case "godbattle" -> GodBattleTest.resultLogged;
             case "godraid" -> GodRaidTest.resultLogged;

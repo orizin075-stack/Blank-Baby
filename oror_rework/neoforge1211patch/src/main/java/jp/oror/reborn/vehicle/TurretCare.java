@@ -45,6 +45,10 @@ final class TurretCare {
             return;
         }
         place(level, v, p);
+        if (p.getBoolean(FortArms.SIDE)) {
+            FortArms.recrew(level, v, p);
+            return;
+        }
         crew(level, v, p);
     }
 

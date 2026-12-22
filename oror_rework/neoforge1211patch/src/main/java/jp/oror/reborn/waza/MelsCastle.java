@@ -46,6 +46,9 @@ public final class MelsCastle {
     public static Item CASTLE;
     static final ResourceLocation FORTRESS = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "villager_fortress");
 
+    /** The template's ground: one stands on it a block higher. */
+    static final int GROUND = 18;
+
     private MelsCastle() {
     }
 
@@ -110,7 +113,9 @@ public final class MelsCastle {
         Direction f = facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
         BlockPos floor = used.above();
         BlockPos centre = floor.relative(f, size.getZ() / 2 + 2);
-        BlockPos origin = centre.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+        // (r113) the template's ground is eighteen blocks up (its footing and cellars under it): set on the land by it. Placed
+        // by its foot, as the first, flat template was, the fort stood fifteen blocks over the ground on nothing
+        BlockPos origin = centre.offset(-size.getX() / 2, -GROUND - 1, -size.getZ() / 2);
         BlockPos far = origin.offset(size.getX(), 0, size.getZ());
         if (!sl.hasChunksAt(origin, far) || origin.getY() + size.getY() >= sl.getMaxBuildHeight() || origin.getY() <= sl.getMinBuildHeight() + 2) {
             if (p != null) {
@@ -120,24 +125,43 @@ public final class MelsCastle {
         }
         // (058) not over what someone built: no castle in the capital or a village, none over a chest or any other block
         // with something in it, none over a house (worked wood and stone, doors, beds, glass)
-        String taken = taken(sl, origin, size);
+        String taken = taken(sl, origin.above(GROUND + 1), new Vec3i(size.getX(), size.getY() - GROUND - 1, size.getZ()));
         if (taken != null) {
             if (p != null) {
                 p.displayClientMessage(Component.literal("ここには城を建てられない（" + taken + "）。何も建っていない土地で使ってください"), true);
             }
             return false;
         }
-        // the foundation: under every column of the footprint, stone bricks down to the ground (at most sixteen)
+        template.placeInWorld(sl, origin, origin, new StructurePlaceSettings().setIgnoreEntities(false)
+            .addProcessor(jp.oror.reborn.royal.RoyalClearingProcessor.INSTANCE)
+            .addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor.INSTANCE), sl.random, Block.UPDATE_ALL);
+        // the foundation: under every column of its works, stone bricks down to the ground (at most sixteen)
         BlockState stone = Blocks.STONE_BRICKS.defaultBlockState();
+        int[] low = new int[size.getX() * size.getZ()];
+        java.util.Arrays.fill(low, Integer.MAX_VALUE);
+        net.minecraft.nbt.CompoundTag all = template.save(new net.minecraft.nbt.CompoundTag());
+        net.minecraft.nbt.ListTag palette = all.getList("palette", 10), blocks = all.getList("blocks", 10);
+        for (int i = 0; i < blocks.size(); i++) {
+            net.minecraft.nbt.CompoundTag b = blocks.getCompound(i);
+            if (palette.getCompound(b.getInt("state")).getString("Name").equals("minecraft:structure_void")) {
+                continue;
+            }
+            net.minecraft.nbt.ListTag q = b.getList("pos", 3);
+            int k = q.getInt(0) * size.getZ() + q.getInt(2);
+            low[k] = Math.min(low[k], q.getInt(1));
+        }
         for (int x = 0; x < size.getX(); x++) {
             for (int z = 0; z < size.getZ(); z++) {
-                BlockPos at = origin.offset(x, -1, z);
+                int y = low[x * size.getZ() + z];
+                if (y > GROUND) {
+                    continue;
+                }
+                BlockPos at = origin.offset(x, y - 1, z);
                 for (int d = 0; d < 16 && sl.getBlockState(at).canBeReplaced(); d++, at = at.below()) {
                     sl.setBlock(at, stone, Block.UPDATE_CLIENTS);
                 }
             }
         }
-        template.placeInWorld(sl, origin, origin, new StructurePlaceSettings().setIgnoreEntities(false), sl.random, Block.UPDATE_ALL);
         sl.playSound(null, centre, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 2F, 0.8F);
         sl.playSound(null, centre, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1F);
         return true;

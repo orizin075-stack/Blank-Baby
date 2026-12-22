@@ -214,7 +214,7 @@ public final class RoyalPilots {
         }
         if (p.hasUUID("Target") && v.level() instanceof ServerLevel level && now - p.getLong("TargetSeen") < 400
             && level.getEntity(p.getUUID("Target")) instanceof LivingEntity kept && kept.isAlive()
-            && inReach(v, kept, hold) && RoyalSovereign.hostile(kept)
+            && inReach(v, kept, hold) && FortArms.foe(p, kept)
             && v.getPassengers().stream().noneMatch(r -> r instanceof LivingEntity lr && jp.oror.reborn.combat.Sides.friends(lr, kept))) {
             if (v.tickCount % 20 == 7) {
                 p.putLong("TargetSeen", now);
@@ -228,8 +228,12 @@ public final class RoyalPilots {
         // (050) the guns on the walls looked only 24 blocks up and down, so nothing that flew was ever fired on: a
         // turret looks 64 up and down, a close-in gun 128 all round
         double reach = heli ? 200 : air ? 160 : aa ? 128 : still ? 96 : 64, high = heli ? 120 : air ? 96 : aa ? 128 : still ? 64 : 24;
+        if (p.getBoolean(FortArms.SIDE)) {
+            // (r113) the illagers' fortress watches its own ground, not the next village
+            reach = Math.min(reach, FortArms.REACH);
+        }
         List<LivingEntity> near = v.level().getEntitiesOfClass(LivingEntity.class, v.getBoundingBox().inflate(reach, high, reach),
-            l -> l.isAlive() && RoyalSovereign.hostile(l) && !(l.getVehicle() != null && l.getVehicle() == v) && !buried(l));
+            l -> l.isAlive() && FortArms.foe(p, l) && !(l.getVehicle() != null && l.getVehicle() == v) && !buried(l));
         LivingEntity best = null;
         double bestD = Double.MAX_VALUE;
         for (LivingEntity l : near) {
@@ -1301,6 +1305,11 @@ public final class RoyalPilots {
 
     /** Royal soldiers posted to a vehicle (OrorMotor in their data) bring it out and board it the first time they act. */
     public static void motorPool(EntityTickEvent.Post e) {
+        if (e.getEntity() instanceof net.minecraft.world.entity.raid.Raider r && r.tickCount % 20 == 1 && r.level() instanceof ServerLevel sl) {
+            // (r113) the illagers' fortress has its guns too
+            FortArms.raider(r, sl);
+            return;
+        }
         if (!(e.getEntity() instanceof RoyalMob m) || m.level().isClientSide || m.tickCount % 20 != 1) {
             return;
         }
@@ -1333,6 +1342,10 @@ public final class RoyalPilots {
         d.remove("OrorMotor");
         Entity v = deploy(level, at, yaw, id, seats - 1, null);
         if (v != null) {
+            if (d.getBoolean(FortArms.DEPOT)) {
+                d.remove(FortArms.DEPOT);
+                FortArms.posted(level, m, v, id);
+            }
             m.startRiding(v, true);
             if (still) {
                 // a turret's gunner: the turret aims and fires at the target the crew is given; he needs no mind of his own

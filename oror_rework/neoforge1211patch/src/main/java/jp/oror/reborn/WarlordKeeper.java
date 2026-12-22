@@ -105,6 +105,14 @@ public final class WarlordKeeper {
         Vindicator w = l.getEntitiesOfClass(Vindicator.class, box, x -> x.isAlive() && x.getPersistentData().getBoolean("OrorWarlord")).stream().findFirst().orElse(null);
         boolean had = w != null;
         if (w == null) {
+            // Azazel's general already commands a fortress (RebelLord.court): it is he, as he is
+            w = l.getEntitiesOfClass(Vindicator.class, box, x -> x.isAlive() && x.getPersistentData().getBoolean("OrorRebelGeneral")).stream().findFirst().orElse(null);
+            if (w != null) {
+                w.getPersistentData().putBoolean("OrorWarlord", true);
+                had = true;
+            }
+        }
+        if (w == null) {
             w = l.getEntitiesOfClass(Vindicator.class, box, x -> x.isAlive() && !x.isPassenger() && !x.getPersistentData().hasUUID("OrorHorde")).stream()
                 .min(Comparator.comparingDouble(x -> x.distanceToSqr(mid.getX(), x.getY(), mid.getZ()))).orElse(null);
         }
