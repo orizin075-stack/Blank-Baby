@@ -203,6 +203,10 @@ public final class GodRaidTest {
             r.settled = true;
             int ground = r.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, r.middle.getX(), r.middle.getZ());
             r.middle = new BlockPos(r.middle.getX(), PLAN[r.site][0].equals("capital") ? r.middle.getY() : Math.min(ground, r.middle.getY()), r.middle.getZ());
+            if (PLAN[r.site][0].equals("capital")) {
+                WorldShot.take(r.level, "capital", new BoundingBox(r.middle.getX() - 144, r.middle.getY() - 12, r.middle.getZ() - 144, r.middle.getX() + 144,
+                    r.middle.getY() + 12, r.middle.getZ() + 144), 0);
+            }
             LOG.info("GOD-RAID-SITE {\"site\":\"{}\",\"middle\":\"{}\",\"people\":\"{}\"}", PLAN[r.site][0], r.middle.toShortString(), census(r));
         }
         if (r.now == null) {

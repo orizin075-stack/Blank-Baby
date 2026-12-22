@@ -233,6 +233,9 @@ public final class StructureAudit {
         }
         try {
             audit(r);
+            if (!r.current.location().getPath().endsWith("_citadel")) {
+                WorldShot.take(r.level, r.current.location().getPath(), r.start.getBoundingBox(), 15);
+            }
         } finally {
             for (ChunkPos p : r.todo) {
                 r.level.setChunkForced(p.x, p.z, false);

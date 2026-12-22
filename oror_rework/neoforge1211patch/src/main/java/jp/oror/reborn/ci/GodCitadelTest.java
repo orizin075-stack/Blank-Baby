@@ -288,6 +288,7 @@ public final class GodCitadelTest {
                     LOG.info("GOD-SPAWNER-AREA {\"id\":\"{}\",\"lost\":\"{}\"}", s.audit.current.location(), lost);
                 }
                 StructureAudit.audit(s.audit);
+                WorldShot.take(level, s.audit.current.location().getPath(), s.audit.start.getBoundingBox(), 15);
                 seal(s);
                 release(s);
                 s.phase = 0;

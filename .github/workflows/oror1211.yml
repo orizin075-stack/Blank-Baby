@@ -434,6 +434,16 @@ jobs:
           grep -E 'CAPITAL-INTEGRITY' "$RUNNER_TEMP/server/console.log" | sed 's/},/},\n/g' > out/capital_integrity.txt || true
           cat "$RUNNER_TEMP/server/jfr_dump.txt" >> out/war_profile.txt 2>/dev/null || true
           exit $rc
+      - name: The structures the server built, for pictures (r113)
+        if: always()
+        run: |
+          rm -rf out/worldshots; mkdir -p out/worldshots
+          cp "$RUNNER_TEMP"/server/worldshots/*.gz out/worldshots/ 2>/dev/null || { rmdir out/worldshots; exit 0; }
+          ls -l out/worldshots | tail -n 60
+          python3 -m pip install -q pillow || true
+          find build "$HOME/.gradle" -name '*.jar' 2>/dev/null | grep -iE 'client-extra|minecraft-resources|resources-aka|client.*\.jar$' | head -n 20 | tee out/worldshots/jars.txt
+          CLIENT=$(grep -iE 'client-extra|minecraft-resources' out/worldshots/jars.txt | head -n 1)
+          python3 tools/tex_colors.py out/worldshots/colors.json "$RUNNER_TEMP"/pack053/*.jar out/oror_supreme_bosses-*.jar $CLIENT || true
       - name: Ice and Fire's griefing (r66 probe)
         if: always()
         run: |
