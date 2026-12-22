@@ -4,11 +4,38 @@ from pathlib import Path
 from tukuyo_v977.whole_state import canon,sha_obj,_live_identity
 SCHEMA='tukuyo.v1007.organism2/1';ZERO='0'*64
 
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def _read(p):return json.loads(Path(p).read_text())
 def root(data):return Path(data)/'v1007'
 def state_path(data):return root(data)/'ORGANISM2_STATE.json'
 def events_path(data):return root(data)/'ORGANISM2_EVENTS.json'
+PENDING='tukuyo.v1007.pending_update/1'
+def pending_path(data):return Path(data)/'v1014'/'private'/'ORGANISM2_PENDING.json'
+def _both(data,q,box):
+ """the state and its event are two files: outside a transaction they are noted ahead (r26), so that the next start
+ finishes what a stopped process left half done (recover)"""
+ from tukuyo_common.atomic_fs import durable_unlink,maybe_crash
+ from tukuyo_v1019.transaction import ACTIVE
+ note=None if ACTIVE.get() else pending_path(data)
+ if note:_write(note,{'schema':PENDING,'state':q,'event':box['events'][-1]})
+ _write(state_path(data),q);maybe_crash('organism2:between');_write(events_path(data),box);maybe_crash('organism2:after_both')
+ if note:durable_unlink(note)
+def recover(data):
+ """finish an update a stopped process left between its two files; a note that does not fit them is dropped, never guessed at"""
+ from tukuyo_common.atomic_fs import durable_unlink
+ note=pending_path(data)
+ if not note.is_file():return None
+ why=None
+ try:
+  m=_read(note);q=m['state'];e=m['event'];s=_read(state_path(data));box=_read(events_path(data));last=box['events'][-1] if box['events'] else None
+  if m.get('schema')!=PENDING or q.get('individual_id')!=_live_identity(data)['individual_id'] or q['state_sha256']!=sha_obj({k:v for k,v in q.items() if k!='state_sha256'}) \
+    or e['event_sha256']!=sha_obj({k:v for k,v in e.items() if k!='event_sha256'}) or e['after_sha256']!=q['state_sha256'] or s['state_sha256'] not in (e['before_sha256'],e['after_sha256']):why='NOTE_DOES_NOT_FIT'
+  elif last!=e and e['prev_sha256']!=(last['event_sha256'] if last else ZERO):why='EVENT_DOES_NOT_FOLLOW'
+ except (OSError,ValueError,KeyError,TypeError,AttributeError) as x:why='UNREADABLE:'+type(x).__name__
+ if why is None:
+  _write(state_path(data),q)
+  if last!=e:box['events'].append(e);_write(events_path(data),box)
+ durable_unlink(note);return {'recovered':why is None,'reason':why}
 def _life(s):
  if s['death_irreversible']:return 'DEAD'
  if s['integrity']<=20 or s['energy']<=5:return 'CRITICAL'
@@ -40,8 +67,8 @@ def update(data,event,amount=.2):
  else:raise ValueError('V1007_EVENT')
  q['energy']=round(max(0,q['energy']),6);q['integrity']=round(max(0,q['integrity']),6)
  if q['integrity']<=0 or (q['energy']<=0 and q['damage']>.7):q['death_irreversible']=True
- q['lifecycle']=_life(q);q['seq']=int(s['seq'])+1;q['state_sha256']=sha_obj({k:v for k,v in q.items() if k!='state_sha256'});_write(state_path(data),q)
- box=_read(events_path(data));prev=box['events'][-1]['event_sha256'] if box['events'] else ZERO;e={'seq':q['seq'],'event':event,'amount':a,'before_sha256':s['state_sha256'],'after_sha256':q['state_sha256'],'prev_sha256':prev};e['event_sha256']=sha_obj(e);box['events'].append(e);_write(events_path(data),box)
+ q['lifecycle']=_life(q);q['seq']=int(s['seq'])+1;q['state_sha256']=sha_obj({k:v for k,v in q.items() if k!='state_sha256'})
+ box=_read(events_path(data));prev=box['events'][-1]['event_sha256'] if box['events'] else ZERO;e={'seq':q['seq'],'event':event,'amount':a,'before_sha256':s['state_sha256'],'after_sha256':q['state_sha256'],'prev_sha256':prev};e['event_sha256']=sha_obj(e);box['events'].append(e);_both(data,q,box)
  return {'ok':True,'version':'v1007','state':q,'needs':_needs(q),'event':e}
 def self_preservation(data,options):
  s=load(data);n=_needs(s);rows=[]
@@ -63,11 +90,11 @@ def metabolic_tick(data,credit,burn,max_age=32):
  q={k:v for k,v in s.items() if k!='state_sha256'};q['metabolic_age']=s.get('metabolic_age',0)+1;q['energy']=after/100
  cause='ENERGY' if after==0 else 'AGE' if q['metabolic_age']>=max_age else None;residual=after if cause else 0
  if cause:q['energy']=0.;q['death_irreversible']=True;q['death_cause']=cause
- q['lifecycle']=_life(q);q['seq']=s['seq']+1;q['state_sha256']=sha_obj(q);_write(state_path(data),q)
+ q['lifecycle']=_life(q);q['seq']=s['seq']+1;q['state_sha256']=sha_obj(q)
  box=_read(events_path(data));prev=box['events'][-1]['event_sha256'] if box['events'] else ZERO
  e={'seq':q['seq'],'event':'METABOLIC_TICK','amount':0,'before_sha256':s['state_sha256'],'after_sha256':q['state_sha256'],'prev_sha256':prev,
     'before_energy':before,'credit':credit,'burn':actual_burn+residual,'after_energy':int(round(q['energy']*100)),'cause':cause}
- e['event_sha256']=sha_obj(e);box['events'].append(e);_write(events_path(data),box)
+ e['event_sha256']=sha_obj(e);box['events'].append(e);_both(data,q,box)
  return {'ok':True,'state':q,'event':e,'burn':actual_burn+residual,'death_cause':cause}
 def resource_credit(data,credit,receipt_sha256):
  """Record a finite transfer without inventing an elapsed biological tick."""
@@ -82,7 +109,7 @@ def resource_credit(data,credit,receipt_sha256):
  e={'seq':q['seq'],'event':'RESOURCE_CREDIT','amount':0,'before_sha256':s['state_sha256'],'after_sha256':q['state_sha256'],'prev_sha256':prev,
     'before_energy':before,'credit':credit,'burn':0,'after_energy':after,'cause':None,'receipt_sha256':receipt_sha256,
     'age_before':s.get('metabolic_age',0),'age_after':q.get('metabolic_age',0)}
- e['event_sha256']=sha_obj(e);box['events'].append(e);_write(state_path(data),q);_write(events_path(data),box)
+ e['event_sha256']=sha_obj(e);box['events'].append(e);_both(data,q,box)
  return {'ok':True,'state':q,'event':e,'burn':0,'death_cause':None}
 
 def resource_gift(data,amount,receipt_sha256):
@@ -98,7 +125,7 @@ def resource_gift(data,amount,receipt_sha256):
  e={'seq':q['seq'],'event':'RESOURCE_GIFT','amount':0,'before_sha256':s['state_sha256'],'after_sha256':q['state_sha256'],'prev_sha256':prev,
     'before_energy':before,'credit':0,'burn':0,'gift':amount,'after_energy':after,'cause':None,'receipt_sha256':receipt_sha256,
     'age_before':s.get('metabolic_age',0),'age_after':q.get('metabolic_age',0)}
- e['event_sha256']=sha_obj(e);box['events'].append(e);_write(state_path(data),q);_write(events_path(data),box)
+ e['event_sha256']=sha_obj(e);box['events'].append(e);_both(data,q,box)
  return {'ok':True,'state':q,'event':e,'burn':0,'death_cause':None}
 
 def audit(data):

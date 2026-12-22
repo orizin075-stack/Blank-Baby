@@ -5,7 +5,7 @@ from tukuyo_v977.whole_state import canon,sha_obj,_live_identity
 from tukuyo_v990.closed_environment import make_world,observation,transition
 from tukuyo_v991.grounded_organism import default_physiology,apply_physiology,needs,burden
 SCHEMA='tukuyo.v999.adaptive_policy_assay/1'
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def path(data):return Path(data)/'v999'/'ADAPTIVE_POLICY_ASSAY.json'
 
 def _episode(profile,seed,policy,max_steps=40):

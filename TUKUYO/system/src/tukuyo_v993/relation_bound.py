@@ -6,7 +6,7 @@ from tukuyo_v978.heart_loop import load as load_heart,_score_option
 from tukuyo_common.journal import migrate_boxed_json,load_events,read_from_offset,last_event,prefix_last_event
 SCHEMA='tukuyo.v993.relation_bound_state/2'
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def path(data):return Path(data)/'v993'/'RELATION_BOUND_STATE.json'
 def _blank(peer):return {'peer_id':peer,'encounters':0,'positive_count':0,'negative_count':0,'betrayal_count':0,'harm_count':0,'trust':0.5,'attachment':0.0,'scar_load':0.0,'risk':0.0,'support_load':0.0,'last_source_event_sha256':None}
 def _apply_event(m,e):

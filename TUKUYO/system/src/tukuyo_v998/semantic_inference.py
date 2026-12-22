@@ -6,7 +6,7 @@ from tukuyo_v994.constructive_semantics import context_snapshot
 SCHEMA='tukuyo.v998.semantic_events/1';ZERO='0'*64
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def path(data):return Path(data)/'v998'/'SEMANTIC_INFERENCE_EVENTS.jsonl'
 def legacy_path(data):return Path(data)/'v998'/'SEMANTIC_INFERENCE_EVENTS.json'
 def head_path(data):return Path(data)/'v998'/'SEMANTIC_EVENT_HEAD.json'

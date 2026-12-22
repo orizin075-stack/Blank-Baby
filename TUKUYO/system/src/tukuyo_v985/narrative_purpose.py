@@ -10,7 +10,7 @@ PURPOSES=('PRESERVE_INTEGRITY','SEEK_KNOWLEDGE','MAINTAIN_RELATIONSHIPS','SELF_M
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def _write(p,o):
-    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+    from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def state_path(data):return Path(data)/'v985'/'NARRATIVE_PURPOSE_STATE.json'
 def events_path(data):return Path(data)/'v985'/'NARRATIVE_PURPOSE_EVENTS.json'
 

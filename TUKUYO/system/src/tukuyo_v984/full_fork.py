@@ -7,7 +7,7 @@ SCHEMA='tukuyo.v984.full_runtime_fork_assay/1'
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def _write(p,o):
-    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+    from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def _fsha(p):
     p=Path(p);return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 def report_path(data):return Path(data)/'v984'/'FULL_RUNTIME_FORK_ASSAY.json'

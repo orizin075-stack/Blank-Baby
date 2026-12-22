@@ -8,7 +8,7 @@ ACTIONS=('MOVE_FORWARD','MOVE_BACK','GATHER','REST','SHIELD')
 PROFILES=('TRAIN_A','TRAIN_B','HOLDOUT_A','HOLDOUT_B')
 
 def _read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o): p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o): from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def root(data): return Path(data)/'v990'
 def state_path(data): return root(data)/'ENVIRONMENT_STATE.json'
 def origin_path(data): return root(data)/'ENVIRONMENT_ORIGIN.json'

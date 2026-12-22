@@ -39,7 +39,9 @@ def append_event(journal_path,head_path,event,head_schema,sha_obj,identity=None)
     with jp.open('a',encoding='utf-8',newline='\n') as f:f.write(_line(event));f.flush();os.fsync(f.fileno())
     head={'schema':head_schema,'count':int(event.get('seq',0)),'head_sha256':event.get('event_sha256',ZERO),'journal_size':jp.stat().st_size}
     if identity is not None:head['individual_id']=identity
-    head['head_record_sha256']=sha_obj(head);hp.write_text(_line(head),encoding='utf-8');return event
+    head['head_record_sha256']=sha_obj(head);
+    from .atomic_fs import write_state
+    write_state(hp,_line(head).encode('utf-8'));return event
 def read_from_offset(path,offset):
     p=Path(path);offset=max(0,int(offset or 0))
     try:f=p.open('rb')

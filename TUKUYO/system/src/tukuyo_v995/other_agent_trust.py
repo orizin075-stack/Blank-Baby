@@ -6,7 +6,7 @@ from tukuyo_v993.relation_bound import _derive as derive_relations,_blank as bla
 from tukuyo_common.journal import migrate_boxed_json,load_events,read_from_offset,last_event,prefix_last_event
 SCHEMA='tukuyo.v995.other_agent_models/2'
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def path(data):return Path(data)/'v995'/'OTHER_AGENT_MODELS.json'
 def _new(peer):return {'peer_id':peer,'encounters':0,'trust':0.5,'unresolved_harm':0.0,'raw_unresolved_harm':0.0,'positive_evidence':0.0,'negative_evidence':0.0,'recent_valences':[],'history':[]}
 def _apply(m,e):

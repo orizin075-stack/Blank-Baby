@@ -18,7 +18,7 @@ EXCLUDE_PARTS={'__pycache__','.pytest_cache','private','recovery_checkpoints','r
 # transient transaction markers must not.  In particular this matters for
 # nested runtime trees whose startup recovery is not necessarily invoked before
 # the owner resumes them in a later process.
-EPHEMERAL_PRIVATE_NAMES={'PENDING_MUTATION.json','REALTIME_PENDING.json','EPISODE_TXN.json','CONVERSATION_TXN.json','CHECKPOINT_TXN.json'}
+EPHEMERAL_PRIVATE_NAMES={'PENDING_MUTATION.json','ORGANISM2_PENDING.json','REALTIME_PENDING.json','EPISODE_TXN.json','CONVERSATION_TXN.json','CHECKPOINT_TXN.json'}
 
 def _is_ephemeral_private_name(name):
  return name in EPHEMERAL_PRIVATE_NAMES or name.endswith('_TXN.json') or name.endswith('_PENDING.json')

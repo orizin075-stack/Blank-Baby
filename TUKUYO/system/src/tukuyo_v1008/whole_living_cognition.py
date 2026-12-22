@@ -6,7 +6,7 @@ from tukuyo_v1005.verifier import solve
 from tukuyo_v1006.research_agent import assay as research_assay
 from tukuyo_v1007.organism2 import load as load_org,init as init_org,update as update_org,audit as org_audit
 SCHEMA='tukuyo.v1008.whole_living_cognition/1'
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def cycle(data,query='What should I do next?'):
  if not (Path(data)/'v1007'/'ORGANISM2_STATE.json').exists():init_org(data)
  before=load_org(data)

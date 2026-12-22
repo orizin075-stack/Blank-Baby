@@ -8,7 +8,7 @@ from tukuyo_v987.plan_executor import state_path as execution_path,audit as exec
 SCHEMA='tukuyo.v988.strategy_state/1';EVENT_SCHEMA='tukuyo.v988.strategy_events/1';ZERO='0'*64
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def state_path(data):return Path(data)/'v988'/'STRATEGY_STATE.json'
 def events_path(data):return Path(data)/'v988'/'STRATEGY_EVENTS.json'
 

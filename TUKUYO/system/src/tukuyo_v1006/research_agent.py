@@ -5,7 +5,7 @@ from tukuyo_v977.whole_state import canon,sha_obj,_live_identity
 SCHEMA='tukuyo.v1006.autonomous_research/1'
 # Oracle is isolated from the learner: learner receives only query(x,y)->z.
 OPS={'ADD':lambda x,y:x+y,'SUB':lambda x,y:x-y,'MUL':lambda x,y:x*y,'MAX':max,'MIN':min}
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def _domain(seed):
  r=random.Random(seed);op=r.choice(sorted(OPS));a=r.choice([-2,-1,1,2]);b=r.choice([-2,-1,0,1,2]);return {'op':op,'a':a,'b':b}
 def _oracle(secret,x,y):return OPS[secret['op']](x,y)*secret['a']+secret['b']

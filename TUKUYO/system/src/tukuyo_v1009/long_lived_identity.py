@@ -19,7 +19,7 @@ def _read(p):
 
 
 def _write(p,o):
-    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+    from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 
 
 def root(data): return Path(data)/'v1009'

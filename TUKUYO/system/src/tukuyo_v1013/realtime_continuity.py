@@ -160,7 +160,7 @@ def _append(data,kind,note=''):
         f.write(line);f.flush();os.fsync(f.fileno())
     maybe_crash('realtime:after_event')
     _write(head_path(data),{'schema':'tukuyo.v1013.realtime_head/1','run_id':st['run_id'],'seq':seq,'event_sha256':sha_obj(env)})
-    _write(state_path(data),new_state);durable_unlink(pending_path(data));return payload
+    _write(state_path(data),new_state);durable_unlink(pending_path(data));maybe_crash('realtime:after_append');return payload
 
 def start(data,profile='24h',target_seconds=None,note=''):
     if state_path(data).exists(): raise ValueError('REALTIME_RUN_ALREADY_EXISTS')

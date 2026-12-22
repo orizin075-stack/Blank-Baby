@@ -8,7 +8,7 @@ from tukuyo_v1002.cognition import _calc,_state_context,_math_expression
 SCHEMA='tukuyo.v1004.deliberation/1'
 
 def _write(p,o):
- p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+ from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def _tool(data,name,args):
  if name=='calculator': return {'value':_calc(str(args.get('expression','')))}
  if name=='memory_search': return {'results':search(data,str(args.get('query','')),min(8,max(1,int(args.get('k',5)))))}

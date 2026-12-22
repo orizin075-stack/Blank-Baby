@@ -6,7 +6,7 @@ from tukuyo_v990.closed_environment import make_world,observation,context_class,
 from tukuyo_v991.grounded_organism import default_physiology,apply_physiology,derive_evaluation,needs,burden
 
 SCHEMA='tukuyo.v992.holdout_assay/1'
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def result_path(data):return Path(data)/'v992'/'HOLDOUT_ASSAY.json'
 
 def _run_episode(profile,seed,policy,max_steps=28):

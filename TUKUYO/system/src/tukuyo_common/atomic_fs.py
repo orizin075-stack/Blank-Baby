@@ -40,6 +40,20 @@ def atomic_write_bytes(path, data, mode=None, crashpoint=None):
             if tmp.exists(): tmp.unlink()
         except OSError: pass
 
+def write_state(path,data):
+    """r26: a state file is replaced whole. A process stopped while it writes leaves the old file or the new one, never
+    an empty or a torn one (an individual whose body file was empty could not go on). Inside a transaction, which works
+    on its own copy of the tree and makes it durable when it commits, the copy is not forced to disk."""
+    p=Path(path)
+    if os.environ.get('TUKUYO_CRASH_POINT'):return atomic_write_bytes(p,data,crashpoint='state:'+p.name)
+    try:
+        from tukuyo_v1019.transaction import ACTIVE
+        copy=ACTIVE.get()
+    except ImportError:copy=False
+    if not copy:return atomic_write_bytes(p,data)
+    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.parent/(f'.{p.name}{TMP_TAG}{os.getpid()}-{uuid.uuid4().hex}')
+    tmp.write_bytes(bytes(data));os.replace(tmp,p);return p
+
 def atomic_write_text(path, text, encoding='utf-8', mode=None, crashpoint=None):
     return atomic_write_bytes(path,str(text).encode(encoding),mode=mode,crashpoint=crashpoint)
 

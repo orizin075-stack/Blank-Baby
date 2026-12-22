@@ -7,7 +7,7 @@ from tukuyo_v978.heart_loop import load as load_heart
 SCHEMA='tukuyo.v983.homeostasis_state/1';ZERO='0'*64
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def state_path(data):return Path(data)/'v983'/'HOMEOSTASIS_STATE.json'
 def events_path(data):return Path(data)/'v983'/'HOMEOSTASIS_EVENTS.json'
 def _organism(data):return _read(Path(data)/'state'/'organism'/'organism_state.json')['payload']

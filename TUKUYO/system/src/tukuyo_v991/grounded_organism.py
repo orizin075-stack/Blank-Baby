@@ -8,7 +8,7 @@ from tukuyo_v990.closed_environment import act as env_act,audit as env_audit,eve
 SCHEMA='tukuyo.v991.grounded_organism/1'; EVENT_SCHEMA='tukuyo.v991.grounded_events/1'; ZERO='0'*64
 
 def _read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def _write(p,o):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(canon(o)+b'\n')
+def _write(p,o):from tukuyo_common.atomic_fs import write_state;write_state(p,canon(o)+b'\n')
 def root(data):return Path(data)/'v991'
 def state_path(data):return root(data)/'GROUNDED_ORGANISM_STATE.json'
 def origin_path(data):return root(data)/'GROUNDED_ORGANISM_ORIGIN.json'

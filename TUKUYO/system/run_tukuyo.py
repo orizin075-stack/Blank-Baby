@@ -1228,14 +1228,18 @@ def _main(argv=None):
             elif args.cmd in ('organism2-init','organism2-update','organism2-preserve','organism2-status','organism2-audit'):
                 _require_live(data)
                 from tukuyo_v1007.organism2 import init,update,self_preservation,audit,load,_needs
+                from tukuyo_v1014_2.crash_recovery import begin_mutation,end_mutation
+                if args.cmd in ('organism2-init','organism2-update'):begin_mutation(data,('organism2_state_v1007','organism2_events_v1007'))
                 if args.cmd=='organism2-init':res=init(data)
                 elif args.cmd=='organism2-update':res=update(data,args.event,args.amount)
                 elif args.cmd=='organism2-preserve':res=self_preservation(data,json.loads(args.options.read_text(encoding='utf-8')))
                 elif args.cmd=='organism2-status':
                     st=load(data);res={'ok':True,'version':'v1007','state':st,'needs':_needs(st)}
                 else:res=audit(data)
-                if args.cmd in ('organism2-init','organism2-update') and res.get('ok'):
-                    from tukuyo_v977.whole_state import sync as whole_sync; whole_sync(data)
+                if args.cmd in ('organism2-init','organism2-update'):
+                    if res.get('ok'):
+                        from tukuyo_v977.whole_state import sync as whole_sync; whole_sync(data)
+                    end_mutation(data)
             elif args.cmd in ('living-cycle','living-audit'):
                 _require_live(data)
                 from tukuyo_v1008.whole_living_cognition import cycle,audit
@@ -1317,14 +1321,18 @@ def _main(argv=None):
             elif args.cmd in ('realtime-start','realtime-tick','realtime-status','realtime-anchor-export','realtime-witness-request','realtime-audit'):
                 _require_live(data)
                 from tukuyo_v1013.realtime_continuity import start as rt_start,tick as rt_tick,status as rt_status,export_anchor as rt_anchor,witness_request as rt_witness,audit as rt_audit
+                from tukuyo_v1014_2.crash_recovery import begin_mutation,end_mutation
+                if args.cmd in ('realtime-start','realtime-tick'):begin_mutation(data,('realtime_continuity_v1013',))
                 if args.cmd=='realtime-start':res=rt_start(data,args.profile,args.target_seconds,args.note)
                 elif args.cmd=='realtime-tick':res=rt_tick(data,args.note)
                 elif args.cmd=='realtime-status':res=rt_status(data)
                 elif args.cmd=='realtime-anchor-export':res=rt_anchor(data,args.out)
                 elif args.cmd=='realtime-witness-request':res=rt_witness(data,args.out)
                 else:res=rt_audit(data,args.anchor_file,args.start_witness,args.end_witness,args.witness_trust_file,args.require_complete)
-                if args.cmd in ('realtime-start','realtime-tick') and res.get('ok'):
-                    from tukuyo_v977.whole_state import sync as whole_sync; whole_sync(data)
+                if args.cmd in ('realtime-start','realtime-tick'):
+                    if res.get('ok'):
+                        from tukuyo_v977.whole_state import sync as whole_sync; whole_sync(data)
+                    end_mutation(data)
             elif args.cmd=='agenda-propose':
                 from tukuyo_v959.agenda import propose_agenda
                 from tukuyo_v967.integrated_system import append_event,canon as v967canon

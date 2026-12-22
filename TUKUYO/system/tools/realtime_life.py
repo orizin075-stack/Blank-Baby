@@ -228,7 +228,10 @@ def one_beat(L,k,P,answers,st):
         row['data_bytes']=du(L.d);row['canon_bytes']=du(L.canon)
     G=st['gates']
     if k==G['lesson_beat']:
-        x=call('lesson','dialogue-learn',HERE/'examples'/'inventory_course_ja.json');row['lesson']=bool(x.get('ok'))
+        # exactly once, as the lessons over time (r26: a stop between this lesson and the end of its beat had it taught twice)
+        f=HERE/'examples'/'inventory_course_ja.json';who=json.loads(f.read_text(encoding='utf-8')).get('teacher')
+        if any(e.get('origin')=='teacher' and e.get('relation')==who for e in soul_events(L)):row['lesson']=True;row['lesson_lived_before_a_stop']=True
+        else:x=call('lesson','dialogue-learn',f);row['lesson']=bool(x.get('ok'))
     if k%G['inventory_every']==0 or k==G['lesson_beat']:
         x=call('inventory','llm-ask',INVENTORY_Q);a=x.get('answer');row['inventory']=None if a is None else str(a)[:80]
     if G.get('teach_every') and k>=G['teach_offset'] and (k-G['teach_offset'])%G['teach_every']==0:

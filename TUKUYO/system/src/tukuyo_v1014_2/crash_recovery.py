@@ -7,6 +7,13 @@ MUTATION_SCHEMA='tukuyo.v1014_2.pending_mutation/1'
 
 def mutation_marker(data):return Path(data)/'v1014'/'private'/'PENDING_MUTATION.json'
 
+def begin_mutation(data,components):
+    """r26: a command that changes parts of the individual and signs the whole state afterwards names those parts first; if
+    it is stopped in between, the next start signs again - when nothing but those parts differs"""
+    from tukuyo_common.atomic_fs import atomic_write_json
+    atomic_write_json(mutation_marker(data),{'schema':MUTATION_SCHEMA,'components':sorted(components)})
+def end_mutation(data):durable_unlink(mutation_marker(data))
+
 def recover_startup(data):
     data=Path(data);actions=[];errors=[]
     if not data.exists():return {'ok':True,'version':'v1014.2','actions':[],'errors':[]}
@@ -54,6 +61,13 @@ def recover_startup(data):
         realtime_changed=bool(r.get('repaired'))
         if realtime_changed:actions.append('REALTIME_PENDING_COMPLETED')
     except Exception as e:errors.append('REALTIME_REPAIR:'+type(e).__name__+':'+str(e))
+    # r26: the body's state and its event are two files; finish an update that stopped between them.
+    organism_changed=False
+    try:
+        from tukuyo_v1007.organism2 import recover as organism_recover
+        o=organism_recover(data)
+        if o:actions.append('ORGANISM2_UPDATE_COMPLETED' if o['recovered'] else 'ORGANISM2_NOTE_DROPPED:'+str(o['reason']));organism_changed=o['recovered']
+    except Exception as e:errors.append('V1007_RECOVERY:'+type(e).__name__+':'+str(e))
     # v1015 living episode marker: never leave a partially applied life episode silent.
     living_changed=False
     try:
@@ -75,14 +89,23 @@ def recover_startup(data):
         except Exception as e:errors.append('G4_RECOVERY:'+type(e).__name__+':'+str(e))
     # A verified answer may have committed while unified state did not.
     m=mutation_marker(data)
-    mutation_pending=False
+    mutation_pending=False;parts=None
     if m.is_file():
         try:
             obj=json.loads(m.read_text(encoding='utf-8'))
             if obj.get('schema')!=MUTATION_SCHEMA:raise ValueError('PENDING_MUTATION_SCHEMA')
-            mutation_pending=True
+            mutation_pending=True;parts=obj.get('components')
         except Exception as e:errors.append('PENDING_MUTATION:'+type(e).__name__+':'+str(e))
-    if (realtime_changed or mutation_pending or soul_changed or living_changed or g4_changed) and (data/'state'/'integration_state.json').is_file():
+    if mutation_pending and parts is not None and not (realtime_changed or soul_changed or living_changed or g4_changed or organism_changed):
+        # the command named what it would change: sign again only when nothing else differs, else leave it to the audits
+        try:
+            from tukuyo_v977.whole_state import quick_audit
+            drift=set(quick_audit(data)['errors'])
+        except Exception as e:drift={'UNREADABLE:'+type(e).__name__}
+        if not drift or not drift<={'COMPONENT_DRIFT:'+str(k) for k in parts}:
+            durable_unlink(m);mutation_pending=False
+            if drift:actions.append('PENDING_MUTATION_OTHER_PARTS_DIFFER')
+    if (realtime_changed or mutation_pending or soul_changed or living_changed or g4_changed or organism_changed) and (data/'state'/'integration_state.json').is_file():
         try:
             from tukuyo_v977.whole_state import sync as whole_sync
             whole_sync(data);actions.append('WHOLE_STATE_RESYNC')
