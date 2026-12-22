@@ -144,15 +144,20 @@ def _trust(s,t):
     return trust_record(s,t)
 
 # ------------------------------------------------------------------ replayed: the same functions, no disk
-def replay(problems,taught,why,soul,steps,choice='soul',seed=0,teachers=TEACHERS):
-    """asks in a world whose problems teach what N1 found (taught: ids learned); the soul lives what comes of them"""
+def replay(problems,taught,why,soul,steps,choice='soul',seed=0,teachers=TEACHERS,past=None):
+    """asks in a world whose problems teach what N1 found (taught: ids learned); the soul lives what comes of them. past: a
+    record (g4/unread.json) it brings along; what is in it is not asked about again here"""
     from tukuyo_g4 import wish as Q
     from tukuyo_v977 import whole_state as W
-    soul=copy.deepcopy(soul);es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(problems) if x['id'] in why};by={x['id']:x for x in problems};n=len(problems)+1;out=[];r=random.Random(f'{choice}:{seed}')
+    soul=copy.deepcopy(soul);es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(problems) if x['id'] in why};by={x['id']:x for x in problems};n=len(problems)+1;out=[];lag=int((past or {}).get('next',1))+1
+    if past:                                                     # what it lived before comes before
+        for e in es.values():e['first']+=lag
+        n+=lag;es={**{k:{**e,'grown':e.get('grown') or {'seq':e.get('last',1)}} for k,e in past['entries'].items()},**es}
+    r=random.Random(f'{choice}:{seed}')
     for _ in range(steps):
         if choice=='soul':p=Q.pick(es,soul,teachers)
         else:
-            can=[k for k,e in es.items() if Q.askable(e,teachers,soul)]
+            can=[k for k,e in es.items() if k in by and Q.askable(e,teachers,soul)]
             if choice=='kind':ks=sorted({es[k]['why'] for k in can});k_=r.choice(ks) if ks else None;can=[k for k in can if es[k]['why']==k_]
             k=r.choice(can) if can else None
             p={'wish':None} if k is None else {'wish':{'id':k,'kind':es[k]['why'],'to':Q.whom(soul,es[k]['why'],Q.left(es[k],teachers,soul),Q.kinds_of(es,teachers)[1],1 if (es[k].get('wish') or {}).get('said') else 2)[0]},'chosen_by':choice}

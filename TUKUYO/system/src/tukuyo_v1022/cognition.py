@@ -618,7 +618,8 @@ def learn(data,bundle,teacher=None):
     from tukuyo_common.atomic_fs import maybe_crash
     responses=[{'id':e.get('id'),'question':e['question'],'result':solve(data,e['question'],e.get('formal_task'))} for e in examples]
     lesson=lesson_outcome.outcome(examples,[r['student_before'].get('answer') for r in records],[r['result'].get('answer') for r in responses])
-    lived=lesson_outcome.experiences(lesson,teacher)
+    from tukuyo_g4.topics import of_lesson
+    lived=lesson_outcome.experiences(lesson,teacher,of_lesson([str(e['question']) for e in examples]))
     for x in lived:process_experience(data,*x,law=lesson_outcome.LAW,origin='teacher');maybe_crash('lesson:after_experience')
     whole.sync(data)
     return {'ok':True,'version':'v1022','teacher':teacher,'rounds':s['rounds'],'new_rounds':len(records),

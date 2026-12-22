@@ -70,11 +70,12 @@ def relation(teacher):
     """the teacher as the soul keeps them; a name that would be read as its own reading or as a parent is kept apart"""
     t=str(teacher);return 'teacher:'+t if t.startswith(('self:','parent:')) else t
 
-def experiences(c,teacher):
+def experiences(c,teacher,about=None):
     """[(kind, valence, importance, theme, relation)] of one lesson, from its counts alone"""
+    from tukuyo_g4.topics import theme                         # r28: what the lesson was about, when most of it was about one thing
     n=c['problems'];r,w=c['right_before'],c['wrong_before'];g=c['newly_right']/n;out=[]
     if r>w:out.append(('self_confirmed',0.2,round(0.15*(r-w)/n,6),'g4:self_knowledge','self:'+SKILL))
     if w>r:out.append(('self_error',-0.3,round(0.3*(w-r)/n,6),'g4:self_knowledge','self:'+SKILL))
     known=(r+c['held_before'])/n
-    out.append(('learning',round(0.5*g+0.1*known-0.1*c['still_not']/n,6),round(0.1+0.9*g,6),'teacher-dialogue',relation(teacher)))
+    out.append(('learning',round(0.5*g+0.1*known-0.1*c['still_not']/n,6),round(0.1+0.9*g,6),theme('teacher-dialogue',about),relation(teacher)))
     return out

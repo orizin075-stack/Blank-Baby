@@ -514,7 +514,7 @@ def life_story(data):
     kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0}
     for e in load_events(event_path(data)):
         if not str(e.get('theme','')).startswith(THEME):continue
-        if str(e['theme']).partition('@')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
+        if str(e['theme']).partition('@')[0].partition('/')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
             if e['kind'] in ('learning','honesty'):wished['asks']+=1;wished['learned']+=e['kind']=='learning' and float(e.get('valence') or 0)>0.1
             continue
         k=e['kind'];kinds[k]=kinds.get(k,0)+1;first.setdefault(k,e['seq']);last[k]=e['seq']
@@ -552,6 +552,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
     from tukuyo_v977.whole_state import load_soul
     from tukuyo_v978.heart_loop import load as load_heart,state_path as heart_state_path,_default as heart_default
     from .learn import Store
+    from .topics import NAMES as TOPICS,likes
     from . import memory
     # a report only reads: a child that never felt anything has no heart file yet, and asking must not make one
     s=load_soul(data);h=load_heart(data) if heart_state_path(data).exists() else heart_default(data);refused={}
@@ -576,6 +577,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
          'trust_in_parents':{p:round(trust(data,p),4) for p in parents},
          'bond_with_parents':{p:s.get('attachments',{}).get(relation(p),0.0) for p in parents},
          'soul':{'core_values':s.get('core_values'),'vows':s.get('vows'),'g4_themes':{k:v for k,v in s.get('themes',{}).items() if k.startswith(THEME)}},
+         'likes':[{'topic':k,'ja':TOPICS[k][0],'en':TOPICS[k][1],'how_much':round(v,4)} for k,v in likes(s).items() if v>0],     # r28: what it lived well (topics.py)
          'heart':{'emotion':h.get('emotion'),'active_goal':(h.get('active_goal') or {}).get('goal')},
          'life_story':life_story(data),
          'self_knowledge':self_knowledge(data),
