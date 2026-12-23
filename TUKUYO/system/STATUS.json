@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r31",
+  "release_version": "v1022.8.7+gen4-r32",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2452,6 +2452,48 @@
       "an honest teacher who slips one time in ten is scarred in 5% of lives (law 7: 0)",
       "what changes is the record in the soul: wrong wordings kept of a teacher who begins to lie three times in ten 1.37 -> 1.22, right ones 9.38 -> 8.70",
       "it tells how often, not whether on purpose",
+      "no person has been the teacher yet",
+      "no claim of consciousness or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r32": {
+    "classification": "round 32 (development): every second test of a lone teacher it believes is a problem that teacher taught it, asked once more; another answer than then, and the lesson is given up and asked for anew; criteria J1-J8 written before building (evidence_gen4/SOUL_ASKS_AGAIN_R32_2026-12-23.md, d10a04a), judged once",
+    "new": {
+      "tukuyo_g4/trusting.py": "again: which lesson to ask about once more; what an answer to it says of the teacher; no new soul law",
+      "tukuyo_g4/wish.py": "a lesson of which the teacher says something else now is given up; the conversation says so",
+      "tools": [
+        "again_study.py",
+        "trust_study.py: --teacher lies10, --tree"
+      ]
+    },
+    "criteria": {
+      "J1": "met: wrong wordings kept of a teacher who lies one time in ten 1.69 -> 0.38 of 60 asks, of one who begins to 1.12 -> 0.37; right ones 86% of before",
+      "J2": "met: no more questions",
+      "J3": "met: 100%, 98.3% and 96.3% of the right wordings of honest teachers (no slips, 2%, 5%)",
+      "J4": "met",
+      "J5": "met: three real lives together 10 -> 3 wordings read wrong, 73 -> 80 read right, 272 -> 309 asks",
+      "J6": "met",
+      "J7": "met: laws 1-8 the same; 41 audits of older individuals; lessons of r31 are asked again",
+      "J8": "met: the soul assay unchanged, 13 of 13"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 2006,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r32_2026-12-23.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/again_study_r32_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r32_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r32_2026-12-23.json"
+    ],
+    "boundaries": [
+      "a teacher who tells the same lie twice, or is mistaken the same way twice, is not found out (1.82 -> 1.82)",
+      "which of the two answers was wrong is not known: about half of what it gives up was right, and has to be asked for again",
+      "when nothing is left to ask for, lessons not yet asked again stay as they are (27 of 83 in the real lives, among them all 3 wrong ones)",
       "no person has been the teacher yet",
       "no claim of consciousness or of a literal soul"
     ]
