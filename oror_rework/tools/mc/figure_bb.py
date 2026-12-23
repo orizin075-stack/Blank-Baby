@@ -121,6 +121,8 @@ class Humanoid(FG.Humanoid):
             T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
         rig.h = self                                   # (r94) for the regalia laid after the recipe
+        if not hasattr(rig, 'soft'):
+            rig.soft = True                            # (r113) the gods painted and their hair built as the realm's people
         self.sc = SC.Sculpt(rig)
         if lum(skin) > 0.9:
             skin = '#%02x%02x%02x' % mix(skin, '#f2cfc2', 0.35)
@@ -128,6 +130,7 @@ class Humanoid(FG.Humanoid):
         self.skin = M('skin', skin)
         self.accent = accent
         self.hair_color = '#3a2a24'
+        self.has_hair = False
         self.hs = HS
         self.head_top = T['top']
         self.chin_y = self.head_top + HS
@@ -268,7 +271,8 @@ class Humanoid(FG.Humanoid):
         sw, sd = T['shin']
         # (r94, after Kokuhaku: white leg wraps, navy boots strapped in gold, the legs showing under the hakama) the boots
         # short and set off from the legs, a strap of the accent round them and a toe cap of the legs' colour
-        k_legs = boots_mat is not None and boots_h is None and boots_mat.get('type') == 'cloth' and legs_mat.get('type') == 'cloth'
+        soft = bool(getattr(self.rig, 'soft', False))
+        k_legs = not soft and boots_mat is not None and boots_h is None and boots_mat.get('type') == 'cloth' and legs_mat.get('type') == 'cloth'
         if k_legs:
             bc, lc = boots_mat['color'], legs_mat['color']
             if abs(lum(bc) - lum(lc)) < 0.2:
@@ -277,6 +281,8 @@ class Humanoid(FG.Humanoid):
             legs_mat = dict(legs_mat, stiff=True)
             boots_h = 3
         bh = boots_h if boots_h is not None else (4 if boots_mat else 0)
+        if soft and boots_mat:
+            boots_mat = dict(boots_mat, stiff=True, pattern=None)
         shin_len = self.ankle_y - self.knee_y
         bh_px = 0 if not boots_mat else max(1.0, min(shin_len + 2, bh * shin_len / 6.0))
         self.legs_mat, self.boots_mat, self.boots_h = legs_mat, boots_mat, bh_px
@@ -286,6 +292,9 @@ class Humanoid(FG.Humanoid):
             box(leg, x - tw / 2, self.hip_y, -td_ / 2, tw, self.knee_y - self.hip_y + 0.25, td_, legs_mat, name='thigh', info={'hem': False})
             box(shin, x - sw / 2, self.knee_y, -sd / 2, sw, shin_len, sd, legs_mat, name='shin', info={'hem': False})
             foot_mat = boots_mat or legs_mat
+            if soft and boots_mat and bh_px > 0:
+                self._soft_boot(shin, x, sw, sd, fw, fh, fd, bh_px, boots_mat)
+                continue
             if boots_mat and bh_px > 0:
                 g = 0.25
                 box(shin, x - sw / 2 - g, self.ankle_y - bh_px, -sd / 2 - g, sw + 2 * g, bh_px, sd + 2 * g, boots_mat, name='boot',
@@ -301,6 +310,21 @@ class Humanoid(FG.Humanoid):
                 box(shin, x - fw / 2 - 0.25, self.ankle_y - 0.2, -fd + sd / 2 - 0.25, fw + 0.5, fh + 0.45, 1.6,
                     M('cloth', legs_mat['color'], stiff=True), name='toe')
         return self
+
+    def _soft_boot(self, shin, x, sw, sd, fw, fh, fd, h, mat):
+        """(r113) a boot cut to the leg: the shaft, a turned-down top, a strap with its buckle, the foot on a dark sole."""
+        c = mat['color']
+        dark = M('cloth', '#%02x%02x%02x' % shade(c, 0.55), stiff=True, plain=True)
+        cuff = M('cloth', mat.get('accent') or self.accent, stiff=True, plain=True)
+        y0 = self.ankle_y - h
+        box(shin, x - sw / 2 - 0.18, y0, -sd / 2 - 0.18, sw + 0.36, h, sd + 0.36, dict(mat, trim=0), name='boot', info={'hem': False}, faces={'bottom': None})
+        box(shin, x - sw / 2 - 0.42, y0 - 0.2, -sd / 2 - 0.42, sw + 0.84, 1.3, sd + 0.84, dict(mat, color='#%02x%02x%02x' % shade(c, 1.18), trim=0), name='boot_top', faces={'bottom': None})
+        box(shin, x - sw / 2 - 0.46, y0 + 0.7, -sd / 2 - 0.46, sw + 0.92, 0.5, sd + 0.92, cuff, name='boot_edge', faces={'bottom': None})
+        box(shin, x - fw / 2, self.ankle_y - 0.6, -fd + sd / 2 + 0.2, fw, fh + 0.35, fd - 0.2, dict(mat, trim=0), name='foot', info={'hem': False})
+        box(shin, x - fw / 2 - 0.12, self.ankle_y + fh - 0.5, -fd + sd / 2 + 0.05, fw + 0.24, 0.5, fd + 0.1, dark, name='sole')
+        if h >= 3.5 and self.rig.key != 'kokuhaku':          # (hers are strapped by her own recipe)
+            box(shin, x - sw / 2 - 0.34, self.ankle_y - 1.7, -sd / 2 - 0.34, sw + 0.68, 0.6, sd + 0.68, dark, name='strap', faces={'bottom': None})
+            box(shin, x - 0.5, self.ankle_y - 1.85, -sd / 2 - 0.55, 1.0, 0.9, 0.3, M('metal', '#d8b050'), name='buckle')
 
     # ------------------------------------------------------------------ garments
     def jacket(self, mat, rows=None, open_front=True):
@@ -419,6 +443,7 @@ class Humanoid(FG.Humanoid):
 
     def _set_hair_color(self, color):
         self.hair_color = color
+        self.has_hair = True
         for m in (self.head_mat, getattr(self, 'blink_mat', None)):
             if m is not None:
                 m['hair'] = color
@@ -454,6 +479,7 @@ class Humanoid(FG.Humanoid):
             bangs = 'open'
         self.bangs = bangs
         self._set_hair_color(color)
+        self.rig.hair_tip = tip
         top = self.head_top
         H = HS / 2 + 0.5
         long_sides = style in ('long', 'very_long', 'wavy', 'bob') or self.build in ('woman', 'player_f')
@@ -525,6 +551,8 @@ class Humanoid(FG.Humanoid):
                 nm = 'r' if sgn < 0 else 'l'
                 pts = [(sgn * (H - 0.2), top + HS * 0.2, 1.0), (sgn * (H + 2.4), top + HS * 0.1, 1.4), (sgn * (H + 2.8), top + 2 + L * 0.5, 1.8),
                        (sgn * (H + 2.0), top + 1.5 + L * 0.95, 2.0)]
+                if getattr(self.rig, 'soft', False):     # from behind the head, over the back: nothing beside the face
+                    pts = [(sgn * (H - 1.4), top + HS * 0.24, H - 0.6), (sgn * (H + 0.2), top + HS * 0.3, H + 1.6), (sgn * (H + 0.6), top + 2 + L * 0.5, H + 1.6), (sgn * H, top + 1.5 + L * 0.95, H + 1.0)]
                 up_b, lo_b = self._strand_chain(self.head, f'twin_{nm}', pts, [2.6, 3.2, 2.8, 1.2], 2.4, hm,
                                                 dict(amp=0.06, speed=0.08, phase=sgn * 1.3, drag=0.5, up=(0, 0, 1)), split=0.45, name='twin')
                 cbox(up_b, sgn * (H + 0.5), top + HS * 0.18, 1.1, 1.6, 1.6, 1.8, M('cloth', self.accent), name='twin_tie')
@@ -577,6 +605,9 @@ class Humanoid(FG.Humanoid):
         return hub
 
     def _band(self, mat, name, y0, y1, grow=0.25, parent=None):
+        if getattr(self.rig, 'soft', False):                    # two bands at one height would flicker through each other
+            self._bands = getattr(self, '_bands', 0) + 1
+            grow += 0.07 * self._bands
         a, b = self.ring_at(y0 + 0.01, grow)
         box(parent or self.hips, -a, y0, -b, 2 * a, y1 - y0, 2 * b, dict(mat, pattern=None, trim=0), name=name, info={'hem': False})
         return y1, a, b
@@ -587,7 +618,7 @@ class Humanoid(FG.Humanoid):
         ang = min(0.55, 0.16 + flare * 0.12)
         L = max(4.0, length * 0.9)
         yb, a, b = self._band(mat, name + '_band', y0 - 0.25, y0 + 1.25)
-        if tiers >= 2:
+        if tiers >= 2 and not getattr(self.rig, 'soft', False):
             inner = dict(mat)
             inner.pop('pattern', None)
             inner['trim'] = 0
@@ -628,8 +659,9 @@ class Humanoid(FG.Humanoid):
         box(a, -w / 2, y0, z, w, h1 + 0.3, 0.5, dict(mat), name='cape', info={'hem': False, 'folds': True})
         b = self.rig.bone('cape_low', a, (0, y0 + h1, z + 0.25), rot=(0.06, 0, 0), anim='cape', amp=0.05, speed=0.06, phase=0.8, drag=0.4)
         box(b, -w / 2 - 0.4, y0 + h1, z, w + 0.8, L - h1, 0.5, dict(mat), name='cape_hem', info={'hem': True, 'folds': True})
-        # mantle over the shoulders
-        g = 0.45
+        # mantle over the shoulders (a second cape's a little outside the first's)
+        g = 0.45 + 0.14 * getattr(self, '_mantles', 0)
+        self._mantles = getattr(self, '_mantles', 0) + 1
         box(self.torso, -cw / 2 - g - 0.6, self.top - 0.5, -cd / 2 - g, cw + 2 * g + 1.2, 2.2, cd + 2 * g, dict(mat, pattern=None),
             name='mantle', info={'hem': True}, faces={'bottom': None})
         return a

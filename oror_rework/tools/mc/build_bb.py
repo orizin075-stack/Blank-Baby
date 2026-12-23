@@ -43,8 +43,24 @@ def save_palette(im, path):
         p.putpalette([v for _, c in cols for v in c[:3]])
         p.save(path, 'PNG', optimize=True, transparency=bytes(c[3] for _, c in cols))
     else:
-        q = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-        q.save(path, 'PNG', optimize=True)
+        # (r113) the 256 found by clustering the image's own colours: the octree turned greys brown and dropped the shades between
+        import numpy as np
+        a = np.asarray(im).reshape(-1, 4).astype(np.float32)
+        a[a[:, 3] < 8] = 0
+        u, inv, n = np.unique(a, axis=0, return_inverse=True, return_counts=True)
+        w = np.array([0.55, 0.77, 0.4, 1.0], np.float32); x = u * w; wt = np.sqrt(n.astype(np.float32))
+        o = np.lexsort((u[:, 2], u[:, 0], u[:, 1])); c = x[o[np.linspace(0, len(o) - 1, 256).astype(int)]].copy(); c[0] = 0
+        for _ in range(14):
+            lab = np.concatenate([((x[i:i + 4096, None] - c[None]) ** 2).sum(-1).argmin(1) for i in range(0, len(x), 4096)])
+            s = np.bincount(lab, wt, 256)
+            for d in range(4):
+                m = np.bincount(lab, wt * x[:, d], 256); c[:, d] = np.where(s > 0, m / np.maximum(s, 1e-9), c[:, d])
+            c[0] = 0
+        lab = np.concatenate([((x[i:i + 4096, None] - c[None]) ** 2).sum(-1).argmin(1) for i in range(0, len(x), 4096)])
+        pal = np.clip(np.round(c / w), 0, 255).astype(np.uint8)
+        p = Image.fromarray(lab[inv.reshape(-1)].astype(np.uint8).reshape(im.size[1], im.size[0]), 'P')
+        p.putpalette(pal[:, :3].tobytes())
+        p.save(path, 'PNG', optimize=True, transparency=bytes(pal[:, 3]))
 
 
 def build_one(name, fn, outdir, preview=True):
@@ -55,7 +71,9 @@ def build_one(name, fn, outdir, preview=True):
     B3.cubes_to_surfaces(r)
     import headswap
     headswap.prepare(r)                      # 059g: the head (face and hair) as the user's references draw it
+    BP.SOFT = bool(getattr(r, 'soft', False))
     SC.bake(r, BP.paint_surf)
+    BP.SOFT = False
     tex, glow, size = SC.atlas(r)
     os.makedirs(os.path.join(outdir, 'textures'), exist_ok=True)
     os.makedirs(os.path.join(outdir, 'meshes'), exist_ok=True)

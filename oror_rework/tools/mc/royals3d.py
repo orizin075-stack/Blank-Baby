@@ -16,9 +16,18 @@ def C(c, **k): return M('cloth', c, **k)
 def Me(c, **k): return M('metal', c, **k)
 
 
+import numpy as np
+
+
+def _rot(rx, ry):
+    cx, sx, cy, sy = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry)
+    return np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+
+
 class K:
     def __init__(self, key):
-        self.r = Rig('royal_' + key, height=34.0); self.r.palette = True
+        bb.enable()
+        self.r = Rig('royal_' + key, height=34.0); self.r.palette = True; self.r.soft = True
         self.b = {n: self.r.bone(n, p, at) for n, p, at in BONES}
 
     def box(self, bone, c, s, mat, rad=0.25, name='x', **kw):
@@ -30,10 +39,13 @@ class K:
         b = self.box
         b('head', (0, -top / 2, 0), (8, top, 8), sk, 0.5, 'skull')
         b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
-        b('head', (0, -5.45, -4.12), (6.6, 0.95, 0.5), C(brow, plain=True), 0.1, 'brow')
+        b('head', (0, -5.45, -4.12), (6.8, 0.95, 0.5), C(brow, plain=True), 0.1, 'brow')
         for s in (-1, 1):
-            b('head', (s * 1.9, -4.2, -4.02), (1.9, 1.15, 0.2), C('#f4f2ec', plain=True), 0.02, 'white')
-            b('head', (s * 1.55, -4.2, -4.1), (0.95, 1.15, 0.2), M('gem', eye), 0.02, 'iris')
+            # (r113, the user: "目は縦で") upright: the white outside, the iris dark over light, a lid of the brow's colour
+            ec = '#%02x%02x%02x' % tuple(int(int(eye[i:i + 2], 16) * 0.42) for i in (1, 3, 5))
+            b('head', (s * 2.65, -3.75, -4.02), (0.6, 1.9, 0.2), C('#f4f2ec', plain=True, stiff=True), 0.02, 'white')
+            b('head', (s * 1.9, -4.35, -4.04), (0.95, 1.1, 0.2), C(ec, plain=True, stiff=True), 0.02, 'pupil')
+            b('head', (s * 1.9, -3.3, -4.04), (0.95, 1.1, 0.2), M('gem', eye), 0.02, 'iris')
             b('head', (s * 4.05, -3.6, 0.2), (0.7, 2.2, 1.6), sk, 0.2, 'ear')
         if beard:
             m = M('fur', beard)
@@ -41,6 +53,12 @@ class K:
             b('head', (0, 2.4 if old else 1.5, -4.2), (5.0, 4.4 if old else 1.8, 1.4), m, 0.4, 'beard_low')
             if old: b('head', (0, 5.4, -4.2), (2.8, 3.4, 1.1), m, 0.4, 'beard_tip')
             for s in (-1, 1): b('head', (s * 3.8, -2.4, -2.6), (0.9, 3.6, 3.0), m, 0.2, 'whisker')
+
+    def emblem(self, bone, c, r, metal, gem='#4a86ff', back=False):
+        q = -1 if not back else 1
+        for a in (0.0, math.pi / 4):
+            bb.cube(self.b[bone], (c[0] - r * 0.62, c[1] - r * 0.62, c[2] - 0.2 + q * a * 0.12), (r * 1.24, r * 1.24, 0.4), metal, rot=(0, 0, a), pivot=tuple(c), name='sun')
+        bb.cube(self.b[bone], (c[0] - r * 0.32, c[1] - r * 0.32, c[2] - 0.2 + q * 0.3), (r * 0.64, r * 0.64, 0.4), M('gem', gem), rot=(0, 0, math.pi / 4), pivot=tuple(c), name='sun_gem')
 
     def limbs(self, sleeve, cuff, glove, trousers, boot, wide=0.0):
         for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')):
@@ -51,33 +69,38 @@ class K:
             self.box(a, (x, 12.4, 0), (3.4, 3.0, 3.5), glove, 0.5, 'hand')
             self.box(a, (x - s * 1.5, 12.1, -1.6), (0.9, 1.8, 1.0), glove, 0.3, 'thumb')
             x = s * 2
-            self.box(l, (x, 16.4, 0), (3.8, 8.4, 3.8), trousers, 0.4, 'leg')
-            self.box(l, (x, 21.6, 0), (4.1, 4.8, 4.2), boot, 0.4, 'boot')
-            self.box(l, (x, 23.2, -1.2), (3.9, 1.6, 5.4), boot, 0.5, 'toe')
-            self.box(l, (x, 19.5, 0), (4.4, 0.9, 4.5), cuff, 0.2, 'boot_top')
+            self.box(l, (x, 16.4, 0), (3.7, 8.4, 3.7), trousers, 0.4, 'leg')
+            self.box(l, (x, 21.6, 0), (3.85, 4.8, 4.0), boot, 0.4, 'boot')
+            self.box(l, (x, 23.2, -1.2), (3.75, 1.6, 5.0), boot, 0.5, 'toe')
+            self.box(l, (x, 19.5, 0), (4.0, 0.9, 4.4), cuff, 0.2, 'boot_top')
 
     def torso(self, mat, belt, buckle):
         self.box('body', (0, 6, 0), (8.4, 12, 5.6), mat, 0.7, 'chest')
         self.box('body', (0, 11.2, 0), (8.9, 1.5, 6.2), belt, 0.2, 'belt')
         self.box('body', (0, 11.2, -3.2), (1.9, 2.0, 0.6), buckle, 0.15, 'buckle')
 
+    def plate(self, bone, c, w, h, mat, yaw=0.0, tilt=0.0, t=0.45, name='cloth', **info):
+        """A hanging cloth: one plate from its upper edge's middle c, turned by yaw, its foot swung out by tilt."""
+        info = dict(dict(hem=True, folds=True), **info)
+        Rm = bb.rot_matrix(tilt, yaw, 0.0) if hasattr(bb, 'rot_matrix') else _rot(tilt, yaw)
+        ctr = np.asarray(c, float) + Rm @ np.array([0, h / 2, 0])
+        return bb.obox(self.b[bone], ctr, (w, h, t), Rm, mat, name=name, info=info)
+
     def skirt(self, mat, trim, y1=20.0, flare=1.6, open_=0.0):
-        """The robe's skirt: panels hung round the hips, each a little out at the hem, a fold between each two."""
+        """The robe's skirt: ten broad plates hung round the hips, folds and a gold border painted on each."""
         n = 10
-        y0 = 11.4
+        y0 = 11.2
+        h = y1 - y0 + 0.4
+        m = dict(mat, accent=(trim or {}).get('color', mat.get('accent')), trim=2)
+        tilt = math.atan2(flare + 0.2, h)
         for i in range(n):
             a = (i + 0.5) / n * math.tau
             sx, sz = math.sin(a), -math.cos(a)
             if open_ and sz < -0.9: continue
-            top = (sx * 4.0, y0, sz * 2.7)
-            low = (sx * (4.4 + flare), y1, sz * (3.1 + flare))
-            SC.sweep(self.b['body'], [top, ((top[0] + low[0]) / 2 + sx * .1, (y0 + y1) / 2, (top[2] + low[2]) / 2 + sz * .1), low],
-                     lambda t: 1.45 + 0.55 * t, 0.42, mat, k=8, up=(sx, 0, sz), caps=('flat', 'flat'), name='fold', info={'hem': False})
-        for i in range(n * 2):
-            a = i / (n * 2) * math.tau
-            sx, sz = math.sin(a), -math.cos(a)
-            if open_ and sz < -0.95: continue
-            SC.crbox(self.b['body'], (sx * (4.45 + flare), y1 - 0.4, sz * (3.15 + flare)), (1.75, 0.9, 1.35), trim, radius=0.2, name='hem')
+            rx, rz = 4.1, 2.9
+            nx, nz = sx / rx, sz / rz; q = math.hypot(nx, nz); nx, nz = nx / q, nz / q
+            w = math.tau / n * (rx + rz) / 2 * 1.28 + flare * 0.62
+            self.plate('body', (sx * rx, y0, sz * rz), w, h, m, yaw=math.atan2(-nx, -nz), tilt=-tilt, name='skirt%d' % i)
 
     def tabard(self, mat, trim, y1=19.0, w=4.6, back=True):
         for z, on in ((-3.35, True), (3.35, back)):
@@ -91,13 +114,11 @@ class K:
             self.box('body', (0, y1, z * 1.06 + f * 1.2), (w + 0.9, 0.7, 0.5), trim, 0.08, 'tab_hem')
 
     def cape(self, mat, trim, w=10.0, y1=20.0, crest=None):
-        n = 5
-        for i in range(n):
-            x = (i - (n - 1) / 2) * (w / n)
-            SC.sweep(self.b['cape'], [(x * 0.78, 0.9, 3.7), (x * 0.92, 7, 4.5 + 0.25 * (i % 2)), (x * 1.06, 14, 5.0 + 0.4 * (i % 2)), (x * 1.18, y1, 5.4 + 0.6 * (i % 2))],
-                     lambda t: w / n * (0.52 + 0.12 * t), 0.4, mat, k=8, up=(0, 0, -1), caps=('flat', 'flat'), name='cape', info={'hem': False})
-        self.box('cape', (0, y1 + 0.1, 5.75), (w * 1.24, 0.8, 1.3), trim, 0.2, 'cape_hem')
-        self.box('body', (0, 0.7, 2.6), (w * 0.92, 1.5, 2.2), trim, 0.4, 'cape_yoke')
+        m = dict(mat, accent=(trim or {}).get('color', mat.get('accent')))
+        h1 = (y1 - 0.8) * 0.5
+        self.plate('cape', (0, 0.8, 3.7), w * 0.94, h1 + 0.3, dict(m, trim=0), tilt=0.10, name='cape', hem=False)
+        self.plate('cape', (0, 0.8 + h1 * 0.995, 3.75 + h1 * 0.1), w * 1.08, h1, dict(m, trim=3, edges=1), tilt=0.13, name='cape_low')
+        self.box('body', (0, 0.55, 2.9), (w * 1.0, 1.7, 2.6), trim, 0.4, 'cape_yoke')
         if crest: crest()
 
     def pauldrons(self, plate, plate2, rim, tiers=3, big=1.0, boss=None):
@@ -118,16 +139,16 @@ class K:
             self.box(a, (x, 12.2, -0.1), (3.9, 2.4, 4.0), plate, 0.4, 'gauntlet')
             if knee:
                 x = s * 2
-                self.box(l, (x, 21.0, -0.2), (4.5, 4.6, 4.7), plate, 0.4, 'greave')
+                self.box(l, (x, 21.0, -0.2), (3.95, 4.6, 4.5), plate, 0.4, 'greave')
                 self.box(l, (x, 18.4, -1.9), (3.6, 1.9, 1.4), rim, 0.4, 'poleyn')
-                self.box(l, (x, 23.3, -1.5), (4.3, 1.5, 6.0), plate, 0.5, 'sabaton')
+                self.box(l, (x, 23.3, -1.5), (3.9, 1.5, 5.4), plate, 0.5, 'sabaton')
 
     def cuirass(self, plate, plate2, rim, tassets=True):
         self.box('body', (0, 4.4, 0), (9.2, 8.0, 6.4), plate, 1.0, 'cuirass')
         self.box('body', (0, 4.0, -3.05), (6.8, 5.6, 1.3), plate2, 0.6, 'breast')
         self.box('body', (0, 4.4, -3.7), (0.7, 7.2, 0.5), rim, 0.15, 'keel')
         self.box('body', (0, 0.4, 0), (6.6, 1.5, 6.2), rim, 0.4, 'gorget')
-        for k in range(2): self.box('body', (0, 8.8 + k * 1.3, 0), (8.8 - k * 0.1, 1.5, 6.1), plate2 if k else plate, 0.3, 'fauld')
+        for k in range(2): self.box('body', (0, 8.8 + k * 1.3, 0), (9.5 - k * 0.2, 1.5, 6.8 - k * 0.2), plate2 if k else plate, 0.3, 'fauld')
         if tassets:
             for s in (-1, 1):
                 for k in range(3):
@@ -161,7 +182,7 @@ def kingdom_guard():
     b('head', (0, -8.5, 0), (9.8, 0.7, 9.8), gold, 0.15, 'band')
     k.torso(coat, leather, gold); k.skirt(coat, leather, y1=18.6, flare=1.2)
     k.tabard(blue, gold, y1=18.6)
-    TK.star_plate(k.b['body'], (0, 5.6, -3.75), 1.7, gold); b('body', (0, 0.5, 0), (6.8, 1.4, 6.2), mail, 0.4, 'collar')
+    k.emblem('body', (0, 5.0, -3.75), 1.5, gold); b('body', (0, 0.5, 0), (6.8, 1.4, 6.2), mail, 0.4, 'collar')
     k.limbs(mail, leather, leather, coat, leather)
     for s, a in ((-1, 'right_arm'), (1, 'left_arm')):
         b(a, (s * 6.1, 0.6, 0), (4.9, 2.6, 4.9), steel, 0.9, 'spaulder'); b(a, (s * 6.1, 1.9, 0), (5.1, 0.6, 5.1), gold, 0.15, 'rim'); b(a, (s * 6, 8.0, 0), (4.3, 3.4, 4.4), leather, 0.4, 'bracer')
@@ -184,7 +205,7 @@ def imperial_guard():
     b('head', (0, 0.4, 0.4), (8.6, 1.2, 8.0), gold, 0.3, 'helm_low')
     b('crest', (0, -11.6, -0.4), (1.3, 1.6, 8.2), gold, 0.3, 'comb'); k.plume(C('#2b57c4', plain=True), l=8.5)
     k.torso(dark, gold, M('gem', '#4a86ff', glow=True)); k.cuirass(white, white2, gold)
-    TK.star_plate(k.b['body'], (0, 3.6, -4.05), 1.6, gold); TK.sphere(k.b['body'], (0, 3.6, -4.2), 0.7, M('gem', '#4a86ff', glow=True))
+    k.emblem('body', (0, 3.6, -4.05), 1.7, gold)
     b('body', (0, 15.4, -3.9), (3.4, 7.6, 0.45), blue, 0.1, 'loin'); b('body', (0, 19.0, -3.95), (3.9, 0.7, 0.55), gold, 0.1, 'loin_hem')
     k.skirt(blue, gold, y1=18.4, flare=0.9)
     k.limbs(dark, gold, dark, dark, dark); k.gauntlets(white, gold); k.pauldrons(white, white2, gold, 3, 1.08, M('gem', '#4a86ff', glow=True))
@@ -203,7 +224,7 @@ def royal_bodyguard():
     for j in (-1, 0, 1): b('head', (j * 1.9, 0.2, -5.15), (0.5, 1.4, 0.3), red, 0.05, 'vent')
     b('head', (0, -6.4, 1.0), (9.6, 9.8, 8.4), cl, 1.1, 'hood'); b('head', (0, -10.9, -0.6), (8.2, 1.8, 9.2), cl, 0.7, 'hood_top')
     for s in (-1, 1): b('head', (s * 4.4, -4.8, -3.5), (1.2, 8.6, 2.6), cl, 0.4, 'hood_side'); b('head', (s * 3.9, -5.0, -4.7), (0.5, 8.0, 0.6), red, 0.1, 'hood_trim')
-    b('head', (0, -9.6, -4.9), (8.0, 0.7, 0.7), red, 0.15, 'hood_trim'); b('head', (0, 0.9, 1.2), (10.2, 2.0, 8.6), cl, 0.7, 'hood_cowl')
+    b('head', (0, -8.6, -4.6), (8.8, 3.4, 1.2), cl, 0.3, 'hood_brow'); b('head', (0, -6.9, -5.0), (8.2, 0.6, 0.7), red, 0.15, 'hood_trim'); b('head', (0, 0.9, 1.2), (10.2, 2.0, 8.6), cl, 0.7, 'hood_cowl')
     SC.sweep(k.b['head'], [(0, -10.2, 3.4), (0, -9.4, 6.0), (0, -6.0, 7.0), (0, -2.8, 6.4)], lambda t: 2.4 * (1 - t) + 0.3, lambda t: 1.6 * (1 - t) + 0.3, cl, k=8, caps=('flat', 'point'), name='tail', info={'hem': False})
     k.torso(cl, blk2, red); k.cuirass(blk, blk2, red, tassets=True)
     k.skirt(cl, cr, y1=19.4, flare=1.4, open_=1)
@@ -227,14 +248,15 @@ def robes(key, main, trim, inner, gem, skin='#e0b090', eye='#3a7ad0', brow='#5a4
     for s in (-1, 1): b('body', (s * 1.9, 5.8, -3.1), (0.45, 10.6, 0.7), t, 0.1, 'stole_trim'); b('body', (s * 2.0, 16.2, -4.5), (0.45, 8.6, 0.5), t, 0.1, 'stole_trim')
     TK.sphere(k.b['body'], (0, 1.6, -3.7), 0.95, M('gem', gem, glow=True)); b('body', (0, 1.6, -3.4), (2.4, 2.4, 0.5), t, 0.3, 'brooch')
     k.limbs(m, t, M('skin', skin), i, C('#4a3426'), wide=0.9)
-    for s, a in ((-1, 'right_arm'), (1, 'left_arm')):   # wide sleeves, open below the wrist
-        SC.sweep(k.b[a], [(s * 6, 4.6, 0), (s * 6, 8.2, 0.4), (s * 6.1, 11.4, 1.2)], lambda q: 2.2 + 0.9 * q, lambda q: 2.2 + 1.5 * q, m, k=12, up=(0, 0, -1), caps=('flat', 'flat'), name='sleeve', info={'hem': False})
-        b(a, (s * 6.1, 11.3, 1.2), (6.4, 0.7, 7.6), t, 0.2, 'sleeve_hem')
+    mt = dict(m, accent=trim, trim=2)
+    for s, a in ((-1, 'right_arm'), (1, 'left_arm')):   # wide sleeves, open below the wrist, their fall behind the hand
+        bb.cube(k.b[a], (s * 6 - 2.5, 4.4, -2.5), (5.0, 3.4, 5.0), dict(m, trim=0), name='sleeve_up', faces={'bottom': None})
+        bb.cube(k.b[a], (s * 6 - 2.75, 7.4, -2.6), (5.5, 4.4, 6.4), mt, name='sleeve', info={'hem': True, 'folds': True}, faces={'top': None})
+        bb.cube(k.b[a], (s * 6 - 2.4, 11.4, 0.6), (4.8, 1.6, 3.0), mt, name='sleeve_fall', info={'hem': True}, faces={'top': None})
     # a shoulder cape
-    for n in range(9):
-        a = (n + 0.5) / 9 * math.tau; sx, sz = math.sin(a), -math.cos(a)
-        SC.sweep(k.b['body'], [(sx * 3.0, -0.2, sz * 2.4), (sx * 5.0, 1.2, sz * 3.4), (sx * 6.0, 4.0, sz * 4.2)], lambda q: 1.5 + 0.8 * q, 0.4, m, k=8, up=(sx, 0.3, sz), caps=('flat', 'flat'), name='mantle', info={'hem': False})
-        SC.crbox(k.b['body'], (sx * 6.05, 4.0, sz * 4.25), (3.0, 0.7, 2.0), t, radius=0.2, name='mantle_hem')
+    bb.cube(k.b['body'], (-5.4, -0.5, -3.7), (10.8, 3.6, 7.4), mt, name='mantle', info={'hem': True}, faces={'bottom': None})
+    for s, a in ((-1, 'right_arm'), (1, 'left_arm')):
+        bb.cube(k.b[a], (s * 6 - 2.7, -0.9, -3.0), (5.4, 4.4, 6.0), mt, name='mantle_arm', info={'hem': True}, faces={'bottom': None})
     if hood:
         b('head', (0, -6.2, 1.0), (9.8, 10.0, 8.6), m, 1.2, 'hood'); b('head', (0, -10.7, -0.4), (8.6, 2.0, 9.2), m, 0.8, 'hood_top')
         for s in (-1, 1): b('head', (s * 4.5, -4.6, -3.4), (1.2, 8.8, 2.8), m, 0.4, 'hood_side'); b('head', (s * 4.1, -4.8, -4.8), (0.6, 8.6, 0.6), t, 0.15, 'hood_trim')
@@ -252,7 +274,7 @@ def royal_mage():
     silver = Me('#c6d6ea')
     b('head', (0, -8.4, 0.2), (14.4, 0.9, 14.4), m, 0.4, 'brim')
     SC.sweep(k.b['head'], [(0, -8.8, 0.2), (0.1, -12.4, 0.5), (0.5, -16.0, 1.9), (1.4, -18.8, 4.2), (2.4, -19.0, 6.6)], lambda q: 4.7 * (1 - q) ** 0.8 + 0.35, None, m, k=10, up=(0, 0, -1), caps=('flat', 'round'), name='cone', info={'hem': False})
-    TK.star_plate(k.b['head'], (0, -13.2, -3.9), 1.5, Me('#ffe28a')); TK.sphere(k.b['head'], (2.5, -18.6, 7.2), 0.8, Me('#ffe28a')); b('head', (0, -9.3, 0.2), (9.9, 1.3, 9.9), silver, 0.2, 'band'); b('head', (0, -9.3, -4.9), (2.6, 2.2, 0.6), Me('#ffe28a'), 0.2, 'buckle')
+    k.emblem('head', (0, -12.4, -3.9), 1.3, Me('#ffe28a'), '#8ad0ff'); TK.sphere(k.b['head'], (2.5, -18.6, 7.2), 0.8, Me('#ffe28a')); b('head', (0, -9.3, 0.2), (9.9, 1.3, 9.9), silver, 0.2, 'band'); b('head', (0, -9.3, -4.9), (2.6, 2.2, 0.6), Me('#ffe28a'), 0.2, 'buckle')
     b('head', (0, -4.6, 3.6), (8.6, 8.0, 1.8), M('hair', '#6a4a30'), 0.5, 'hair')
     TK.book(k.b['body'], (4.9, 14.0, -0.6), C('#7a2a3a', accent='#ffe28a', trim=1), C('#f2ead2', plain=True), w=1.6, h=3.8, d=3.0)
     for n in range(3): SC.sweep(k.b['body'], [(-4.6, 12.6 + n * 0.2, -2.2 + n * 1.5), (-5.6, 16.0, -2.4 + n * 1.5)], 0.62, 0.62, C('#efe4c4', plain=True), k=8, caps=('flat', 'flat'), name='scroll', info={'hem': False})
@@ -310,7 +332,7 @@ def villager_general():
     SC.sweep(k.b['body'], [(-4.4, 0.8, -3.4), (-0.4, 5.6, -4.3), (3.6, 10.4, -3.6), (4.9, 13.6, -2.4), (5.4, 18.0, -2.8)], 0.95, 0.3, red, k=8, caps=('flat', 'flat'), name='sash', info={'hem': False})
     k.skirt(blue, gold, y1=19.0, flare=1.2); b('body', (0, 15.4, -4.0), (3.6, 8.0, 0.45), red, 0.1, 'loin'); b('body', (0, 19.2, -4.05), (4.1, 0.7, 0.55), gold, 0.1, 'loin_hem')
     k.limbs(dark, gold, dark, dark, dark); k.gauntlets(st, gold); k.pauldrons(st, st2, gold, 4, 1.18, M('gem', '#ff4a3a', glow=True))
-    k.cape(red, gold, w=11.4, y1=21.0, crest=lambda: (TK.star_plate(k.b['cape'], (0, 9.0, 5.7), 2.6, gold, normal=(0, 0, 1)), None))
+    k.cape(red, gold, w=11.4, y1=21.0, crest=lambda: k.emblem('cape', (0, 9.0, 5.2), 2.6, gold, '#ffb030', back=True))
     return k.r
 
 

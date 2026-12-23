@@ -13,7 +13,11 @@ R = {}
 
 
 def recipe(f):
-    R[f.__name__] = f
+    def dressed():
+        r = f()
+        if f.__name__ in FINERY: finery(r.h, **FINERY[f.__name__])
+        return r
+    R[f.__name__] = dressed
     return f
 
 
@@ -22,9 +26,9 @@ def Me(c, **k): return M('metal', c, **k)
 
 
 def folk(id_, build, skin, top, bottom, legs, boots, arms=None, accent='#caa050', hands=None, collar=None, boots_h=4):
-    r = Rig(id_); r.palette = True
+    r = Rig(id_); r.palette = True; r.soft = True
     h = Humanoid(r, build, skin=skin, accent=accent)
-    h.body(top_mat=top, bottom_mat=bottom, legs_mat=legs, boots_mat=boots, arms_mat=arms or top, hands_mat=hands, collar_mat=collar, boots_h=boots_h)
+    h.body(top_mat=top, bottom_mat=bottom, legs_mat=legs, boots_mat=boots, arms_mat=arms or top, hands_mat=hands, collar_mat=collar, boots_h=max(5, boots_h) if boots_h != 2 else 2)
     return r, h
 
 
@@ -35,8 +39,13 @@ def apron(r, h, mat, length=9.0, bib=True):
     if bib:
         z = h.front_at(h.top + 3)[2] if isinstance(h.front_at(h.top + 3), (tuple, list)) else -2.4
         SC.crbox(h.torso, (0, (y0 + h.waist_y) / 2, z - 0.35), (4.6, h.waist_y - y0, 0.45), mat, radius=0.05, name='bib')
-    SC.crbox(b, (0, h.waist_y + length / 2, -2.75), (6.0, length, 0.5), mat, radius=0.05, name='apron')
-    SC.crbox(b, (0, h.waist_y + length * 0.62, -3.05), (3.0, 2.2, 0.3), mat, radius=0.05, name='pocket')
+    # hung outside the skirt's fall and following its slope
+    import bb
+    y0, z0 = h.waist_y + 0.2, -3.0
+    bb.cube(b, (-3.1, y0, z0 - 0.4), (6.2, length, 0.4), dict(mat, trim=mat.get('trim') or 1), rot=(-0.2, 0, 0), pivot=(0, y0, z0), name='apron', info={'hem': True})
+    for sx in (-1, 1):
+        bb.cube(b, (sx * 1.5 - 1.1, y0 + length * 0.36, z0 - 0.62), (2.2, 2.2, 0.3), dict(mat, trim=0, stiff=True), rot=(-0.2, 0, 0), pivot=(0, y0, z0), name='pocket')
+    bb.cube(b, (-3.4, y0 - 0.5, z0 - 0.3), (6.8, 1.0, 0.5), dict(mat, trim=0, stiff=True), name='apron_band')
 
 
 def hat(r, h, brim, crown, mat, band=None, tall=4.0, tip=0.0, name='hat'):
@@ -71,6 +80,129 @@ def pole(b, at, length, mat, head=None):
 
 def box(b, c, s, mat, name='thing'):
     SC.crbox(b, c, s, mat, radius=0.08, name=name)
+
+
+def finery(h, trim='#d8b050', cuff=None, collar=None, neck='#f4f0e8', mantle=None, pauldron=None, pouch=None, tabard=None, emblem=None, brooch=None,
+           sash=None, bracer=None, cord=None, strap=None):
+    """(r113) What makes a figure of the good packs rich: parts laid over the clothes, each a thing of its own with its trim."""
+    import bb
+    T = h.T; aw, ad = T['arm']; cw, ch, cd = T['chest']; zf = -cd / 2 - T['bust']
+    gold = Me(trim, stiff=True)
+    if cuff:
+        for fore in (h.fore_r, h.fore_l):
+            x = fore.pivot[0]; y = h.wrist_y - 2.4
+            bb.cube(fore, (x - aw / 2 - 0.38, y, -ad / 2 - 0.38), (aw + 0.76, 2.2, ad + 0.76), C(cuff, stiff=True), name='cuff')
+            bb.cube(fore, (x - aw / 2 - 0.46, y - 0.2, -ad / 2 - 0.46), (aw + 0.92, 0.5, ad + 0.92), gold, name='cuff_rim')
+            for i in range(2): bb.cube(fore, (x + (0.55 + aw / 2) * (1 if x > 0 else -1) - 0.15, y + 0.7 + i * 0.8, -0.3), (0.3, 0.5, 0.6), gold, name='cuff_stud')
+    if bracer:
+        for fore in (h.fore_r, h.fore_l):
+            x = fore.pivot[0]; y = h.elbow_y + 1.0
+            bb.cube(fore, (x - aw / 2 - 0.35, y, -ad / 2 - 0.35), (aw + 0.7, 3.4, ad + 0.7), C(bracer, stiff=True), name='bracer')
+            for dy in (0.3, 2.5): bb.cube(fore, (x - aw / 2 - 0.45, y + dy, -ad / 2 - 0.45), (aw + 0.9, 0.45, ad + 0.9), gold, name='bracer_band')
+    if collar == 'stand':
+        for s in (-1, 1):
+            bb.cube(h.torso, (s * 2.1 - 1.0, h.top - 1.5, -cd / 2 + 0.1), (2.0, 1.9, 0.5), C(neck, accent=trim, trim=0, stiff=True), rot=(0.25, s * -0.35, s * 0.18), pivot=(s * 2.1, h.top, -cd / 2), name='collar_wing')
+        bb.cube(h.torso, (-2.9, h.top - 1.9, cd / 2 - 0.4), (5.8, 2.2, 0.6), C(neck, accent=trim, stiff=True), rot=(-0.18, 0, 0), pivot=(0, h.top, cd / 2), name='collar_back')
+    elif collar == 'cravat':
+        bb.cube(h.torso, (-1.3, h.top - 0.4, zf - 0.7), (2.6, 1.3, 0.8), C(neck), name='cravat')
+        bb.cube(h.torso, (-0.95, h.top + 0.8, zf - 0.6), (1.9, 2.6, 0.5), C(neck), rot=(-0.12, 0, 0), pivot=(0, h.top + 0.8, zf), name='cravat_fall', info={'hem': True})
+    elif collar == 'scarf':
+        bb.cube(h.torso, (-3.2, h.top - 1.3, -cd / 2 - 0.9), (6.4, 1.9, cd + 1.8), C(neck, accent=trim), name='scarf', info={'folds': True})
+        b = h.rig.bone('scarf_end', h.torso, (1.8, h.top + 0.3, zf - 0.6), anim='hair', amp=0.06, speed=0.08)
+        bb.cube(b, (0.9, h.top + 0.2, zf - 0.95), (2.0, 6.2, 0.5), C(neck, accent=trim, trim=2), rot=(-0.05, 0, -0.08), pivot=(1.8, h.top, zf), name='scarf_end', info={'hem': True})
+    elif collar == 'sailor':
+        bb.cube(h.torso, (-cw / 2 - 0.3, h.top - 0.35, -cd / 2 - 0.35), (cw + 0.6, 0.8, cd + 0.7), C(neck, stiff=True), name='sailor')
+        bb.cube(h.torso, (-cw / 2 + 0.2, h.top, cd / 2 + 0.05), (cw - 0.4, 4.0, 0.5), C(neck, accent=trim, trim=1), name='sailor_back', info={'hem': True})
+        for s in (-1, 1): bb.cube(h.torso, (s * 1.7 - 0.8, h.top - 0.1, zf - 0.45), (1.6, 3.2, 0.4), C(neck, accent=trim, trim=1, stiff=True), rot=(0, 0, s * 0.42), pivot=(s * 1.9, h.top, zf), name='sailor_front', info={'hem': True})
+        bb.cube(h.torso, (-0.6, h.top + 2.5, zf - 0.75), (1.2, 1.1, 0.6), C(trim, stiff=True), name='knot')
+        for s in (-1, 1): bb.cube(h.torso, (s * 0.7 - 0.55, h.top + 3.2, zf - 0.65), (1.1, 2.4, 0.4), C(trim), rot=(0, 0, s * -0.3), pivot=(0, h.top + 3.2, zf), name='ribbon', info={'hem': True})
+    elif collar == 'ruff':
+        for i in range(8):
+            a = i * math.tau / 8
+            bb.cube(h.torso, (math.sin(a) * 2.7 - 1.1, h.top - 0.7, -math.cos(a) * 2.2 - 0.6), (2.2, 0.8, 1.2), C(neck), rot=(0, a, 0), pivot=(math.sin(a) * 2.7, h.top, -math.cos(a) * 2.2), name='ruff')
+    if mantle:
+        bb.cube(h.torso, (-cw / 2 - 1.0, h.top - 0.35, -cd / 2 - 0.75), (cw + 2.0, 2.0, cd + 1.5), C(mantle, stiff=True), name='mantle', faces={'bottom': None})
+        bb.cube(h.torso, (-cw / 2 - 1.1, h.top + 1.3, -cd / 2 - 0.85), (cw + 2.2, 0.5, cd + 1.7), gold, name='mantle_rim', faces={'bottom': None, 'top': None})
+        for arm in (h.arm_r, h.arm_l):
+            x = arm.pivot[0]; s = 1 if x > 0 else -1
+            bb.cube(arm, (x - aw / 2 - 0.45, h.top - 0.55, -ad / 2 - 0.6), (aw + 0.9, 2.9, ad + 1.2), C(mantle, accent=trim, trim=1), rot=(0, 0, s * -0.1), pivot=(x, h.top, 0), name='mantle_arm', info={'hem': True})
+    if pauldron:
+        for arm in ((h.arm_r,) if pauldron.get('one') else (h.arm_r, h.arm_l)):
+            x = arm.pivot[0]; s = 1 if x > 0 else -1
+            for i in range(3):
+                bb.cube(arm, (x - aw / 2 - 0.9 + i * 0.12, h.top - 0.9 + i * 1.15, -ad / 2 - 0.9 + i * 0.12), (aw + 1.8 - i * 0.24, 1.35, ad + 1.8 - i * 0.24), Me(pauldron['c'], stiff=True), rot=(0, 0, s * (-0.22 + i * 0.07)), pivot=(x, h.top, 0), name='plate')
+                bb.cube(arm, (x - aw / 2 - 1.0 + i * 0.12, h.top + 0.2 + i * 1.15, -ad / 2 - 1.0 + i * 0.12), (aw + 2.0 - i * 0.24, 0.35, ad + 2.0 - i * 0.24), gold, rot=(0, 0, s * (-0.22 + i * 0.07)), pivot=(x, h.top, 0), name='plate_rim')
+            TK.sphere(arm, (x, h.top - 0.2, -ad / 2 - 1.0), 0.55, M('gem', pauldron.get('gem', '#e05050')), 'plate_gem')
+    y = h.pelvis_top; a, bz = h.ring_at(y + 0.5, 0.4)
+    if tabard:
+        ta = -0.12
+        if h.skirt_r: ta = -(math.atan2(h.skirt_r[2] - bz, 24 - y - 1 if h.robe_len else 9.0) + 0.1); bz += 0.35
+        b = h.rig.bone('tabard', h.hips, (0, y, -bz), anim='hair', amp=0.035, speed=0.06); L = tabard[1]
+        bb.cube(b, (-1.7, y + 0.4, -bz - 0.75), (3.4, L, 0.4), C(tabard[0], accent=trim, trim=3, edges=1), rot=(ta, 0, 0), pivot=(0, y, -bz), name='tabard', info={'hem': True})
+        if emblem:
+            ye, ze = y + L * 0.5 * math.cos(ta), -bz - 0.75 + L * 0.5 * math.sin(ta)
+            bb.cube(b, (-0.8, ye - 0.8, ze - 0.25), (1.6, 1.6, 0.25), Me(trim, stiff=True), rot=(ta, 0, 0.785), pivot=(0, ye, ze), name='emblem')
+            bb.cube(b, (-0.4, ye - 0.4, ze - 0.45), (0.8, 0.8, 0.3), M('gem', emblem), rot=(ta, 0, 0.785), pivot=(0, ye, ze), name='emblem_gem')
+    if sash:
+        bb.cube(h.hips, (-a - 0.1, y - 0.4, -bz - 0.1), (2 * a + 0.2, 1.7, 2 * bz + 0.2), C(sash), name='sash', info={'hem': False})
+        b = h.rig.bone('sash_end', h.hips, (a - 0.6, y + 0.8, -bz), anim='hair', amp=0.06, speed=0.07)
+        for i in range(2): bb.cube(b, (a - 1.8 + i * 1.0, y + 0.9, -bz - 0.55 - i * 0.2), (1.3, 6.5 - i * 1.6, 0.35), C(sash, accent=trim, trim=2), rot=(-0.06, 0, -0.1 + i * 0.14), pivot=(a - 0.6, y + 0.9, -bz), name='sash_end', info={'hem': True})
+        bb.cube(h.hips, (a - 1.7, y - 0.2, -bz - 0.6), (1.5, 1.4, 0.7), C(sash, stiff=True), name='sash_knot')
+    if pouch:
+        for s, w in ((-1, 2.4), (1, 1.8)) if not sash else ((-1, 2.4),):
+            x = s * (a - 0.5)
+            bb.cube(h.hips, (x - w / 2, y + 0.8, -bz - 1.1), (w, 2.6, 1.3), C(pouch, stiff=True), name='pouch')
+            bb.cube(h.hips, (x - w / 2 - 0.12, y + 0.65, -bz - 1.25), (w + 0.24, 1.2, 1.5), C('#%02x%02x%02x' % __import__('colors').shade(pouch, 0.72), stiff=True), name='pouch_flap')
+            bb.cube(h.hips, (x - 0.3, y + 1.5, -bz - 1.4), (0.6, 0.6, 0.25), gold, name='pouch_clasp')
+    if strap:                                                  # a bandolier over the shoulder
+        for z, sg in ((zf - 0.42, 1), (cd / 2 + 0.05, -1)):
+            bb.cube(h.torso, (-0.7, h.top - 0.6, z), (1.3, h.waist_y1 - h.top + 2.2, 0.4), C(strap, stiff=True), rot=(0, 0, -0.62), pivot=(0, (h.top + h.waist_y1) / 2, z), name='strap')
+        bb.cube(h.torso, (-0.75, h.top + 3.4, zf - 0.65), (1.5, 1.5, 0.35), gold, rot=(0, 0, -0.62), pivot=(0, h.top + 4.1, zf), name='strap_buckle')
+    if brooch:
+        bb.cube(h.torso, (-0.85, h.top + 0.35, zf - 1.05), (1.7, 1.7, 0.4), gold, rot=(0, 0, 0.785), pivot=(0, h.top + 1.2, zf), name='brooch')
+        bb.cube(h.torso, (-0.45, h.top + 0.75, zf - 1.3), (0.9, 0.9, 0.35), M('gem', brooch), rot=(0, 0, 0.785), pivot=(0, h.top + 1.2, zf), name='brooch_gem')
+    if cord:
+        for i in range(2): bb.cube(h.torso, (-cw / 2 + 0.3, h.top + 1.9 + i * 0.9, zf - 0.5 - i * 0.08), (cw * 0.55, 0.32, 0.3), C(cord, plain=True, stiff=True), rot=(0, 0, 0.2 - i * 0.08), pivot=(-cw / 2, h.top + 1.9, zf), name='cord')
+
+
+# who wears what of it
+FINERY = {
+    'hanaen': dict(trim='#e0b050', cuff='#c8402c', collar='stand', neck='#2a2c38', pouch='#5a3322', brooch='#ffb040'),
+    'shirin': dict(trim='#c88a3a', bracer='#4a2a18', collar='scarf', neck='#8a3020', pouch='#4a2a18', strap='#4a2a18'),
+    'qualia': dict(trim='#a890e0', collar='stand', neck='#e8e8f4', brooch='#c8a0ff'),
+    'byakuto': dict(trim='#c8b070', cuff='#26365e', collar='stand', neck='#fafafc', pouch='#8a5a3a'),
+    'rurika': dict(trim='#c8a050', cuff='#2a5a48', collar='cravat', neck='#f4ecd8', brooch='#e05a5a', pouch='#6a4a30'),
+    'grete': dict(trim='#c8b8e8', cuff='#5a3478', collar='ruff', neck='#f0e8f8', brooch='#a85ae8'),
+    'juno': dict(trim='#c8a850', cuff='#26386a', collar='cravat', neck='#ffffff', brooch='#a8d8ff', pouch='#5a4030', tabard=('#26386a', 7), emblem='#a8d8ff'),
+    'leohart': dict(trim='#c8a050', bracer='#5a3a24', pouch='#5a3a24', strap='#4a2e1c', collar='scarf', neck='#8a2f28'),
+    'chiho': dict(trim='#c8a050', collar='scarf', neck='#c8503a', pouch='#6a4a2a', bracer='#5a8a4a'),
+    'lyselia': dict(trim='#c8a850', cuff='#a8c860', brooch='#b05ac0', pouch='#6a4a30', sash='#a8c860', collar='cravat', neck='#f4f2ec'),
+    'fioretta': dict(trim='#a8e0c0', cuff='#34463e', collar='stand', neck='#d8dce4', pouch='#4a4a52', brooch='#5ae0a8'),
+    'shiori': dict(trim='#d8c0f0', brooch='#d4c4ec'),
+    'sephilia': dict(trim='#c8d850', cuff='#4a8a5a', mantle='#5aa890', brooch='#c8ff70', tabard=('#4a8a5a', 9), emblem='#c8ff70'),
+    'sakuma': dict(trim='#a89060', bracer='#4a3424', pouch='#5a4028', collar='scarf', neck='#8a5a3a'),
+    'serephia': dict(trim='#a88ad8', cuff='#2a3458', collar='stand', neck='#e8e8f0', brooch='#b8a0f0', pouch='#3a3a48'),
+    'orvio': dict(trim='#a0d0b0', bracer='#2a3444', tabard=('#2a4a50', 10), emblem='#a0ffc0', collar='stand', neck='#4a5a6a', sash='#2a6a54'),
+    'phronophoros': dict(trim='#e8cc6a', cuff='#3a4a8a', mantle='#2a3a78', brooch='#6a90ff', tabard=('#2a3a78', 10), emblem='#f0d060'),
+    'axiom': dict(trim='#a8c8f0', cuff='#3a4460', collar='stand', neck='#e8eef8', brooch='#9a86ff', pouch='#2a2e40'),
+    'mangan': dict(trim='#f0d890', brooch='#ffc0f0', mantle='#ffe4f0', tabard=('#e4d8ff', 9), emblem='#ffc0f0'),
+    'verinoea': dict(trim='#e0b84a', cuff='#1a2246', brooch='#5ad0ff', tabard=('#1a2246', 11), emblem='#5ad0ff'),
+    'metsuen': dict(trim='#d8d8e4', mantle='#1a181e', brooch='#d82a3a', tabard=('#1a181e', 9), emblem='#d82a3a'),
+    'mirei': dict(trim='#d8b050', cuff='#2f6a4a', collar='cravat', neck='#c84a3a', pouch='#6a4028', brooch='#5ae0a0'),
+    'gozo': dict(trim='#e0b040', bracer='#5a3a24', tabard=('#8a2a24', 9), emblem='#ffd060', strap='#5a3a24'),
+    'noel': dict(trim='#f0d070', cuff='#3a5aa0', collar='cravat', neck='#fbf6ea', brooch='#4a90e0', strap='#5a3a24', pouch='#5a3a24'),
+    'togo': dict(trim='#d8b050', bracer='#3a4660', pouch='#6a4428'),
+    'tomari': dict(trim='#e0b060', cuff='#fbf7ee', collar='stand', neck='#fbf7ee', brooch='#e05a4a'),
+    'kinsei': dict(trim='#e8c050', cuff='#2a2230', collar='cravat', neck='#f4f0f8', brooch='#a04ae0', pouch='#6a4a20'),
+    'lunaria': dict(trim='#e8d890', cuff='#6a5aa8', brooch='#c8a0ff', tabard=('#4a3c86', 11), emblem='#fff0c0'),
+    'iroha': dict(trim='#f0c050', collar='scarf', neck='#5ab0e0', pouch='#8a5a3a', bracer='#e05a8a'),
+    'homura': dict(trim='#f0a040', bracer='#3a3430', pouch='#4a3a2a', strap='#3a2e24'),
+    'genzo': dict(trim='#c8b080', bracer='#5a5444', pouch='#6a5030', collar='scarf', neck='#c8b48a'),
+    'mitsuba': dict(trim='#f0b030', cuff='#f0b030', collar='ruff', neck='#fffaf0', brooch='#ffb020', pouch='#6a4a2a'),
+    'sawarabi': dict(trim='#f0c050', bracer='#c85a3a', collar='stand', neck='#f4f0e0', strap='#6a4a2a', tabard=('#f4f0e0', 6)),
+    'clemens': dict(trim='#d8b04a', cuff='#7a2a4a', mantle='#f4ecd8', brooch='#d83a5a', tabard=('#7a2a4a', 12), emblem='#ffe090'),
+    'kuro': dict(trim='#c8a050', bracer='#2a2630', pouch='#4a3424', strap='#4a3424', collar='scarf', neck='#5a2a4a'),
+}
 
 
 def flower(b, c, r, col, heart='#ffe08a'):
@@ -141,7 +273,7 @@ def byakuto():
     # 白燈: deep indigo hair with milky tips, pale gold eyes, a second closed pair, navy clothes, white coat, a stethoscope
     navy = '#26365e'
     r, h = folk('byakuto', 'woman', '#f4ddd0', C(navy, accent='#e8dcb0'), C(navy), C('#e8e6ee'), C('#3a3a52'), C('#fafafc', accent=navy, trim=1), '#e8dcb0')
-    h.skirt(C(navy, accent='#e8dcb0', trim=1), length=8, flare=0.8); h.robe(C('#fafafc', accent='#d8dce8', trim=1), length=13, flare=1.2, split=True)
+    h.skirt(C(navy, accent='#e8dcb0', trim=1), length=7, flare=-0.6); h.jacket(C('#fafafc', accent='#d8dce8')); h.coat_tails(C('#fafafc', accent='#26365e', trim=2), length=12)
     h.head_cube({'iris': '#f0d890', 'iris2': '#fff6d0', 'mouth': 'smile'}); h.hair('#2a3264', style='long', length=13, tip='#f0ecf4')
     for s in (-1, 1): box(h.head, (s * 1.9, h.head_top + 2.6, -h.hs / 2 - 0.45), (1.6, 0.28, 0.12), C('#6a5a72', plain=True), 'closed_eye')
     for s in (-1, 1): SC.sweep(h.torso, [(s * 1.3, h.top + 0.5, -1.7), (s * 1.5, h.top + 3, -2.6), (0.4, h.top + 5.2, -2.9)], 0.22, 0.22, C('#3a3a4a', plain=True), k=5, name='tube', info={'hem': False})
@@ -177,7 +309,10 @@ def grete():
     for s in (-1, 1): wing(r, h.torso, s, h.top + 3, 11, C('#e4ecff', accent='#b8c8ff', trim=1)) if False else None
     for s in (-1, 1):
         w = r.bone('wing_%s' % ('r' if s < 0 else 'l'), h.torso, (s, h.top + 2, 2.2), anim='wing_r' if s < 0 else 'wing_l', amp=0.25, speed=0.08)
-        for k in range(5): a = math.radians(-30 + k * 22); SC.sweep(w, [(s * 1.2, h.top + 2, 2.4), (s * (3 + 8 * math.cos(a)), h.top + 1 + 9 * math.sin(a), 4)], lambda t: 0.9 * (1 - 0.7 * t), 0.16, C('#e4ecff', accent='#c0ccff', plain=True), k=4, caps=('flat', 'point'), name='feather', info={'hem': False})
+        for k in range(3):
+            for q in range(5):
+                a = math.radians(-58 + k * 40 + q * 9); L = 13 - k * 2.2 - q * 1.3
+                SC.sweep(w, [(s * 1.3, h.top + 2 + k, 2.5), (s * (2 + L * math.cos(a)), h.top + 2 + k + L * math.sin(a), 3.8 + k * 0.5)], lambda t: 1.0 * (1 - 0.6 * t), 0.16, C(('#eef2ff', '#d4deff', '#b4c2f4')[k], plain=True), k=4, caps=('flat', 'point'), name='feather', info={'hem': False})
     def dumb(b, at): pole(b, at, 7, Me('#9aa0b0'), lambda q, e: (box(q, (e[0], e[1], e[2] + 0.4), (3.6, 3.6, 1.6), Me('#3a3a48'), 'weight'), box(q, (e[0], e[1], e[2] + 6.6), (3.6, 3.6, 1.6), Me('#3a3a48'), 'weight')))
     held(h, r, 'r', dumb)
     return r
@@ -423,7 +558,8 @@ def tomari():
 def kinsei():
     # 金成: the money changer; a thin man, slick hair, a purple coat, a monocle, a purse and scales
     r, h = folk('kinsei', 'man', '#ecd0b8', C('#4a2a5a', accent='#e8c050', trim=2), C('#2a2230'), C('#2a2230'), C('#1c1820'), C('#4a2a5a', accent='#e8c050', trim=2), '#e8c050', collar=C('#f4f0f8'))
-    h.jacket(C('#4a2a5a', accent='#e8c050')); h.coat_tails(C('#4a2a5a', accent='#e8c050', trim=2), length=11); h.head_cube({'iris': '#c8902a', 'mouth': 'smirk', 'monocle': '#e8c050'}); h.hair('#2a2430', style='short', length=4, side_locks=False, bangs='slick')
+    h.jacket(C('#4a2a5a', accent='#e8c050')); h.coat_tails(C('#4a2a5a', accent='#e8c050', trim=2), length=11); h.head_cube({'iris': '#c8902a', 'mouth': 'smirk'}); h.hair('#2a2430', style='short', length=4, side_locks=False, bangs='slick')
+    for dx, dy, w, t in ((0, -1.1, 2.4, 0.25), (0, 1.1, 2.4, 0.25), (-1.1, 0, 0.25, 2.2), (1.1, 0, 0.25, 2.2), (1.1, 2.6, 0.2, 3.0)): box(h.head, (1.9 + dx, h.head_top + 4.6 + dy, -h.hs / 2 - 0.5), (w, t, 0.25), Me('#e8c050'), 'monocle')
     hat(r, h, 1.0, 4.4, C('#2a2230'), C('#e8c050'))
     held(h, r, 'r', lambda b, at: (pole(b, at, 5, Me('#e8c050')), SC.sweep(b, [(at[0] - 3, at[1], at[2] - 3), (at[0] + 3, at[1], at[2] - 3)], 0.25, 0.25, Me('#e8c050'), k=5, name='beam', info={'hem': False}), [box(b, (at[0] + s * 3, at[1] + 2.4, at[2] - 3), (2.2, 0.5, 2.2), Me('#f0d070'), 'pan') for s in (-1, 1)]))
     return r

@@ -296,7 +296,7 @@ def kokuhaku():
         sb = h.shin_r if sx < 0 else h.shin_l
         x = sb.pivot[0]
         SC.crbox(sb, (x, 21.0, 0), (h.T['shin'][0] + 0.7, 0.7, h.T['shin'][1] + 0.7), M('metal', gold, stiff=True), radius=0.05, name='strap')
-        SC.crbox(sb, (x, 23.4, -1.4), (h.T['shin'][0] + 0.5, 1.2, 1.6), M('cloth', '#f2f2f6', stiff=True), radius=0.1, name='toe')
+        SC.crbox(sb, (x, 23.3, -2.0), (h.T['shin'][0] + 0.55, 1.3, 1.9), M('cloth', '#f2f2f6', stiff=True), radius=0.1, name='toe')
     # (r94, the user: "目も角も指示したのと違う") the eyes as the reference mobs draw them, two by two and quiet: deep navy
     # with a gold light low in the iris (深い蒼に金色の光の瞳), not glowing
     h.head_cube({'iris': '#2b55c8', 'iris2': '#ffd45a', 'glow_eyes': True})     # (r94, the user) the white-and-blue eyes as they were
