@@ -196,6 +196,11 @@ final class Land {
             }
             for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, 0, -1), p.offset(1, 1, 1))) {
                 if (!logs.contains(q)) {
+                    BlockState s = l.getBlockState(q);
+                    if (!s.isAir() && !wild(s) && s.getFluidState().isEmpty() && !s.is(Blocks.VINE) && !s.is(Blocks.BEE_NEST) && !s.is(Blocks.COCOA)
+                        && !s.is(BlockTags.LOGS) && s.isCollisionShapeFullBlock(l, q)) {
+                        return;                                        // planks, stone or glass at it: part of a house
+                    }
                     todo.add(q.immutable());
                 }
             }
@@ -204,12 +209,14 @@ final class Land {
         Set<BlockPos> leaves = new HashSet<>();
         for (BlockPos p : logs) {
             for (BlockPos q : BlockPos.betweenClosed(p.offset(-3, -1, -3), p.offset(3, 3, 3))) {
-                if (l.isLoaded(q) && l.getBlockState(q).is(BlockTags.LEAVES)) {
+                BlockState s = l.isLoaded(q) ? l.getBlockState(q) : Blocks.AIR.defaultBlockState();
+                // (leaves someone has set stay, and make no tree of a cabin)
+                if (s.is(BlockTags.LEAVES) && !(s.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT) && s.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT))) {
                     leaves.add(q.immutable());
                 }
             }
         }
-        if (leaves.size() < 6 && logs.size() > 3) {
+        if (leaves.size() < 6) {
             return;
         }
         for (BlockPos p : logs) {
