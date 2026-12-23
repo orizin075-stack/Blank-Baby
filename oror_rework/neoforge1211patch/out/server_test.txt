@@ -1,44 +1,283 @@
-server did not start
-[0.373s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
-[0.373s][info][jfr,startup] 
-[0.373s][info][jfr,startup] Use jcmd 7511 JFR.dump name=1 to copy recording data to file.
-[32m[12:28:37.248] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.262, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
-[m[32m[12:28:37.249] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
-[m[32m[12:28:37.250] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1021-aws 
-[mException in thread "main" java.lang.NoClassDefFoundError: org/lwjgl/Version
-	at LAYER SERVICE/sodium_service@0.8.13+mc1.21.1/net.caffeinemc.mods.sodium.client.compatibility.checks.PreLaunchChecks.isUsingKnownCompatibleLwjglVersion(PreLaunchChecks.java:136)
-	at LAYER SERVICE/sodium_service@0.8.13+mc1.21.1/net.caffeinemc.mods.sodium.client.compatibility.checks.PreLaunchChecks.checkLwjglRuntimeVersion(PreLaunchChecks.java:30)
-	at LAYER SERVICE/sodium_service@0.8.13+mc1.21.1/net.caffeinemc.mods.sodium.client.compatibility.checks.PreLaunchChecks.checkEnvironment(PreLaunchChecks.java:25)
-	at LAYER SERVICE/sodium_service@0.8.13+mc1.21.1/net.caffeinemc.mods.sodium.service.SodiumWorkarounds.bootstrap(SodiumWorkarounds.java:19)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.ImmediateWindowHandler.lambda$load$2(ImmediateWindowHandler.java:47)
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
-	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
-	at java.base/java.util.ServiceLoader$ProviderSpliterator.tryAdvance(ServiceLoader.java:1499)
-	at java.base/java.util.Spliterator.forEachRemaining(Spliterator.java:332)
-	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
-	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
-	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
-	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
-	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
-	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.ImmediateWindowHandler.load(ImmediateWindowHandler.java:45)
-	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.ModDirTransformerDiscoverer.earlyInitialization(ModDirTransformerDiscoverer.java:42)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.TransformationServicesHandler.lambda$discoverServices$17(TransformationServicesHandler.java:125)
-	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.TransformationServicesHandler.discoverServices(TransformationServicesHandler.java:125)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:83)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
-	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
-	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210)
-	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69)
-Caused by: java.lang.ClassNotFoundException: org.lwjgl.Version
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:216)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at cpw.mods.securejarhandler/cpw.mods.cl.ModuleClassLoader.loadClass(ModuleClassLoader.java:216)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	... 26 more
-[mException in thread "main" java.lang.NoClassDefFoundError: org/lwjgl/Version
-Caused by: java.lang.ClassNotFoundException: org.lwjgl.Version
+missing: CITADEL-SELFTEST {
+[12:34:13] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[12:34:14] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[12:34:15] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[12:34:15] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1074}
+[12:34:15] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[12:34:20] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE hanaen wanted -196, 67, 928 stands -196, 67, 928 off 0
+[12:34:21] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE shirin wanted -162, 67, 666 stands -162, 67, 666 off 0
+[12:34:22] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE qualia wanted -432, 67, 702 stands -432, 67, 702 off 0
+[12:34:22] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE byakuto wanted -546, 67, 818 stands -548, 67, 820 off 2
+[12:34:22] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE rurika wanted -536, 67, 826 stands -536, 67, 826 off 0
+[12:34:23] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE grete wanted -122, 67, 640 stands -122, 67, 640 off 0
+[12:34:23] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE juno wanted -360, 67, 1026 stands -360, 67, 1026 off 0
+[12:34:24] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE leohart wanted -362, 67, 1142 stands -362, 67, 1142 off 0
+[12:34:24] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE chiho wanted -208, 67, 942 stands -209, 67, 941 off 1
+[12:34:24] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/royal oror_supreme_bosses:kingdom_guard at -361, 67, 1146 post=street hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE lyselia wanted -192, 67, 954 stands -192, 67, 954 off 0
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -203, 67, 934 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -196, 67, 934 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE fioretta wanted -596, 67, 1066 stands -596, 67, 1066 off 0
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -183, 67, 955 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -183, 67, 948 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -177, 67, 955 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:26] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE shiori wanted -546, 67, 1142 stands -546, 67, 1142 off 0
+[12:34:26] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE sephilia wanted -608, 67, 1050 stands -608, 67, 1050 off 0
+[12:34:26] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE sakuma wanted -172, 67, 944 stands -172, 67, 944 off 0
+[12:34:27] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE serephia wanted -424, 67, 714 stands -424, 67, 714 off 0
+[12:34:27] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE orvio wanted -606, 67, 1086 stands -606, 67, 1086 off 0
+[12:34:27] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE phronophoros wanted -158, 67, 680 stands -158, 67, 680 off 0
+[12:34:27] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE axiom wanted -440, 67, 714 stands -440, 67, 714 off 0
+[12:34:27] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE mangan wanted -548, 67, 1116 stands -549, 67, 1115 off 1
+[12:34:28] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE verinoea wanted -432, 79, 694 stands -439, 77, 699 off 8
+[12:34:28] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE metsuen wanted -520, 67, 926 stands -524, 67, 922 off 5
+[12:34:29] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE mirei wanted -190, 67, 814 stands -190, 67, 814 off 0
+[12:34:29] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE gozo wanted -304, 67, 733 stands -304, 67, 733 off 0
+[12:34:30] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE noel wanted -354, 67, 1058 stands -354, 67, 1058 off 0
+[12:34:30] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE togo wanted -574, 67, 674 stands -574, 67, 674 off 0
+[12:34:30] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE tomari wanted -582, 67, 684 stands -582, 67, 684 off 0
+[12:34:30] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE kinsei wanted -328, 67, 1038 stands -328, 67, 1038 off 0
+[12:34:31] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE lunaria wanted -408, 67, 724 stands -408, 67, 724 off 0
+[12:34:31] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE iroha wanted -384, 67, 1068 stands -384, 67, 1068 off 0
+[12:34:31] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE homura wanted -376, 67, 1030 stands -376, 67, 1030 off 0
+[12:34:31] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE genzo wanted -522, 67, 1112 stands -522, 67, 1112 off 0
+[12:34:32] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE mitsuba wanted -616, 67, 1100 stands -616, 67, 1100 off 0
+[12:34:32] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE sawarabi wanted -358, 67, 734 stands -358, 67, 734 off 0
+[12:34:32] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE clemens wanted -546, 69, 938 stands -548, 69, 936 off 2
+[12:34:32] [Server thread/INFO] [OROR People/]: PEOPLE-PLACE kuro wanted -180, 67, 918 stands -180, 67, 918 off 0
+[12:35:04] [Server thread/INFO] [OROR People/]: PEOPLE-ARENA waves 8 won 1 begun 1
+[12:35:04] [Server thread/INFO] [OROR People/]: PEOPLE-RESULT {"people":35,"placed":35,"choices":165,"wantedCalled":1,"arenaRounds":8,"ticks":562,"failed":"","pass":true}
+[12:35:17] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"ain_sof_aur","gates":5,"kinds":"hazard,order,marks,fight,marks","locked":true,"faults":""}
+[12:35:17] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"ain_sof_aur","at":"19888 94 19817","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"19888.5 95.0 19817.5","ok":true}
+[12:35:30] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"angra_mainyu","gates":5,"kinds":"hazard,fight,marks,fight,marks","locked":true,"faults":""}
+[12:35:30] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"angra_mainyu","at":"27639 79 25136","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"27639.5 80.0 25136.5","ok":true}
+[12:35:40] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"arcana","gates":5,"kinds":"order,race,marks,fight,marks","locked":true,"faults":""}
+[12:35:40] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"arcana","at":"25767 100 19120","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"25767.5 101.0 19120.5","ok":true}
+[12:35:54] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"bahamut","gates":5,"kinds":"fires,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:35:54] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"bahamut","at":"28697 79 19840","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"28697.5 80.0 19840.5","ok":true}
+[12:36:04] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"berit","gates":5,"kinds":"hazard,order,marks,fight,marks","locked":true,"faults":""}
+[12:36:04] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"berit","at":"32423 79 19648","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"32423.5 80.0 19648.5","ok":true}
+[12:36:13] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"brutality","gates":5,"kinds":"hazard,fight,marks,fight,marks","locked":true,"faults":""}
+[12:36:13] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"brutality","at":"34880 112 19689","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"34880.5 113.0 19689.5","ok":true}
+[12:36:26] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"chaos","gates":5,"kinds":"leap,seals,marks,fight,marks","locked":true,"faults":""}
+[12:36:26] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"chaos","at":"37961 80 19728","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"37961.5 81.0 19728.5","ok":true}
+[12:36:34] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"cursed_love","gates":5,"kinds":"hush,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:36:34] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"cursed_love","at":"20039 85 23024","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"20039.5 86.0 23024.5","ok":true}
+[12:36:41] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"demiurgos","gates":0,"kinds":"","locked":false,"faults":""}
+[12:36:41] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"demiurgos","at":"23104 76 23031","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:36:49] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"elseria","gates":0,"kinds":"","locked":false,"faults":""}
+[12:36:49] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"elseria","at":"26039 83 22512","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:36:56] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"enkou","gates":5,"kinds":"leap,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:36:56] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"enkou","at":"29143 79 22912","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"29143.5 80.0 22912.5","ok":true}
+[12:37:10] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"eomaia","gates":5,"kinds":"seals,fight,marks,fight,marks","locked":true,"faults":""}
+[12:37:10] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"eomaia","at":"32729 79 22192","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"32729.5 80.0 22192.5","ok":true}
+[12:37:18] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"36188, 92, 21776","crew":"kingdom_guard","depot":"36184, 91, 21772"}
+[12:37:21] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"fallen_savior","gates":5,"kinds":"fight,hush,marks,fight,marks","locked":true,"faults":""}
+[12:37:21] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"fallen_savior","at":"36240 79 21751","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"36240.5 80.0 21751.5","ok":true}
+[12:37:34] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"ferdinand","gates":5,"kinds":"race,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:37:34] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"ferdinand","at":"38736 80 22775","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"38736.5 81.0 22775.5","ok":true}
+[12:37:44] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"forbidden_arcana","gates":5,"kinds":"seals,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:37:44] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"forbidden_arcana","at":"19440 79 25511","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"19440.5 80.0 25511.5","ok":true}
+[12:37:52] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"gokuka","gates":5,"kinds":"hush,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:37:52] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"gokuka","at":"22128 79 24809","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"22128.5 80.0 24809.5","ok":true}
+[12:37:57] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"hakyoku","gates":0,"kinds":"","locked":false,"faults":""}
+[12:37:57] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"hakyoku","at":"26167 64 25904","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:38:10] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"hephaistos","gates":0,"kinds":"","locked":false,"faults":""}
+[12:38:10] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"hephaistos","at":"28880 79 25689","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:38:22] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"huang_linghua","gates":5,"kinds":"order,fight,marks,fight,marks","locked":true,"faults":""}
+[12:38:22] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"huang_linghua","at":"32039 91 25904","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"32039.5 92.0 25904.5","ok":true}
+[12:38:33] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"innocence","gates":5,"kinds":"leap,hush,marks,fight,marks","locked":true,"faults":""}
+[12:38:33] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"innocence","at":"34553 80 25344","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"34553.5 81.0 25344.5","ok":true}
+[12:38:46] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"kokuhaku","gates":5,"kinds":"order,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:38:46] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"kokuhaku","at":"38073 84 25696","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"38073.5 85.0 25696.5","ok":true}
+[12:38:56] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"kurma","gates":5,"kinds":"fight,leap,marks,fight,marks","locked":true,"faults":""}
+[12:38:56] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"kurma","at":"19833 124 27936","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"19833.5 125.0 27936.5","ok":true}
+[12:39:10] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"lucifara","gates":5,"kinds":"hush,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:39:10] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"lucifara","at":"22304 119 28247","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"22304.5 120.0 28247.5","ok":true}
+[12:39:23] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"magna_mater","gates":5,"kinds":"fires,seals,marks,fight,marks","locked":true,"faults":""}
+[12:39:23] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"magna_mater","at":"26089 149 28832","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"26089.5 150.0 28832.5","ok":true}
+[12:39:28] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"mary_sue","gates":0,"kinds":"","locked":false,"faults":""}
+[12:39:28] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"mary_sue","at":"28887 76 28880","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:39:35] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"mels","gates":0,"kinds":"","locked":false,"faults":""}
+[12:39:35] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"mels","at":"31561 79 28848","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:39:43] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"merlinus","gates":5,"kinds":"order,seals,marks,fight,marks","locked":true,"faults":""}
+[12:39:43] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"merlinus","at":"33936 84 29671","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"33936.5 85.0 29671.5","ok":true}
+[12:39:50] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"miyohime","gates":0,"kinds":"","locked":false,"faults":""}
+[12:39:50] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"miyohime","at":"37968 76 29031","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:39:59] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"nortia","gates":0,"kinds":"","locked":false,"faults":""}
+[12:39:59] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"nortia","at":"19911 79 32544","sealInWorld":false,"sealTaken":true,"risen":0,"bossAt":"","ok":false}
+[12:40:09] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"nun","gates":5,"kinds":"leap,order,marks,fight,marks","locked":true,"faults":""}
+[12:40:09] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"nun","at":"22375 94 31888","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"22375.5 95.0 31888.5","ok":true}
+[12:40:19] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"ouroboros","gates":5,"kinds":"race,seals,marks,fight,marks","locked":true,"faults":""}
+[12:40:19] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"ouroboros","at":"26295 81 31776","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"26295.5 82.0 31776.5","ok":true}
+[12:40:36] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"relentless_research","gates":5,"kinds":"hazard,order,marks,fight,marks","locked":true,"faults":""}
+[12:40:36] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"relentless_research","at":"28887 79 31888","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"28887.5 80.0 31888.5","ok":true}
+[12:40:49] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"riha","gates":5,"kinds":"leap,hush,marks,fight,marks","locked":true,"faults":""}
+[12:40:49] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"riha","at":"32032 117 31961","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"32032.5 118.0 31961.5","ok":true}
+[12:41:00] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"savior","gates":5,"kinds":"fires,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:41:00] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"savior","at":"35031 84 31904","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"35031.5 85.0 31904.5","ok":true}
+[12:41:14] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"shinra","gates":5,"kinds":"hush,leap,marks,fight,marks","locked":true,"faults":""}
+[12:41:14] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"shinra","at":"39191 83 31008","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"39191.5 84.0 31008.5","ok":true}
+[12:41:23] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"sweet_pact","gates":5,"kinds":"race,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:41:23] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"sweet_pact","at":"18688 79 33751","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"18688.5 80.0 33751.5","ok":true}
+[12:41:34] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"taika","gates":5,"kinds":"fight,race,marks,fight,marks","locked":true,"faults":""}
+[12:41:34] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"taika","at":"21696 175 33735","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"21696.5 176.0 33735.5","ok":true}
+[12:41:50] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"teia","gates":5,"kinds":"leap,hazard,marks,fight,marks","locked":true,"faults":""}
+[12:41:50] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"teia","at":"30553 94 33952","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"30553.5 95.0 33952.5","ok":true}
+[12:42:03] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"tenki","gates":5,"kinds":"hazard,fires,marks,fight,marks","locked":true,"faults":""}
+[12:42:03] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"tenki","at":"28576 84 34903","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"28576.5 85.0 34903.5","ok":true}
+[12:42:12] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"valeria","gates":5,"kinds":"hazard,race,marks,fight,marks","locked":true,"faults":""}
+[12:42:12] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"valeria","at":"31879 86 35008","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"31879.5 87.0 35008.5","ok":true}
+[12:42:23] [Server thread/INFO] [OROR Structures/]: GOD-TRIALS {"god":"yggdrasil","gates":5,"kinds":"leap,fires,marks,fight,marks","locked":true,"faults":""}
+[12:42:23] [Server thread/INFO] [OROR Structures/]: GOD-SEAL {"god":"yggdrasil","at":"34832 90 34903","sealInWorld":true,"sealTaken":true,"risen":1,"bossAt":"34832.5 91.0 34903.5","ok":true}
+[12:42:23] [Server thread/INFO] [OROR Structures/]: GODS-RESULT {"citadels":41,"made":41,"notMade":"","placed":41,"sealsTried":41,"godsRisen":33,"missing":624983,"intruding":137878,"floatingColumns":17209,"asTheWorldDoes":41,"indoor":183364,"dark":157577,"failed":"demiurgos (trials: 0 gates, seal not locked ); demiurgos (seal not in world, 0 risen); elseria (trials: 0 gates, seal not locked ); elseria (seal not in world, 0 risen); hakyoku (trials: 0 gates, seal not locked ); hakyoku (seal not in world, 0 risen); hephaistos (trials: 0 gates, seal not locked ); hephaistos (seal not in world, 0 risen); mary_sue (trials: 0 gates, seal not locked ); mary_sue (seal not in world, 0 risen); mels (trials: 0 gates, seal not locked ); mels (seal not in world, 0 risen); miyohime (trials: 0 gates, seal not locked ); miyohime (seal not in world, 0 risen); nortia (trials: 0 gates, seal not locked ); nortia (seal not in world, 0 risen)","ticks":3179,"pass":false}
+[12:42:23] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=124 changedUnderWalk=0 reentries=0 active=true
+[12:42:23] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[12:42:23] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":3841}
+[m[33m[12:33:30.428] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[12:33:32.941] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[12:33:32.943] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[12:33:33.552] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[12:33:33.557] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[12:33:33.557] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[12:33:33.666] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[12:33:33.667] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[12:33:33.686] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[12:33:33.687] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[12:33:33.688] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[12:33:33.689] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[12:33:33.689] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[12:33:33.690] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[12:33:33.846] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[12:33:33.976] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[12:33:33.978] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[12:33:34.009] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[12:33:34.168] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[12:33:34.173] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[12:33:34.224] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[12:33:34.226] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[12:33:34.301] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[12:33:34.302] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[12:33:34.303] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[12:33:34.390] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[12:33:34.391] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[12:33:34.412] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[12:33:34.421] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[12:33:39] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+java.nio.file.NoSuchFileException: ./config/jupiter.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[12:33:40] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[12:33:48] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[12:33:55] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+[12:33:56] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[12:34:03] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (6840 ms)
+[12:34:08] [Worker-Main-2/ERROR] [minecraft/SculkShriekerBlockEntity]: Failed to parse vibration listener for Sculk Shrieker: 'No key selector in MapLike[{event_delay:0,event_distance:0.0f,range:8,source:{pos:[I;-425,-56,-205],type:"minecraft:block"}}]'
+[12:34:08] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-320, y=-45, z=-203}
+[12:34:08] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-423, y=-50, z=-211}
+[12:34:10] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-318, y=-45, z=-204}
+[12:34:10] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-318, y=-45, z=-202}
+[12:34:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-420, y=-50, z=-211}
+[12:34:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-413, y=-49, z=-217}
+[12:34:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-418, y=-50, z=-208}
+[12:34:15] [Server thread/INFO] [OROR CI/]: CI checks: [people, gods]
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[12:34:16] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
+[12:34:16] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[12:34:17] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"19, 111, 8","via":"21, 93, 14","off":16.3}
+[12:34:19] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"13, 106, 47","via":"14, 93, 36","off":20.8}
+[12:34:19] [Server thread/INFO] [OROR CI/]: CI running /oror people test
+[12:34:24] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/royal oror_supreme_bosses:kingdom_guard at -361, 67, 1146 post=street hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -203, 67, 934 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -196, 67, 934 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -183, 67, 955 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -183, 67, 948 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+[12:34:25] [Server thread/INFO] [OROR Citadel/]: GARRISON-LEFT NONE/villager minecraft:villager at -177, 67, 955 post=town hurt=- by CitadelGarrison.left:314 < ServerLevel$EntityCallbacks.onTrackingEnd:1796 < ServerLevel$EntityCallbacks.onTrackingEnd:1726 < PersistentEntitySectionManager.stopTracking:140 < PersistentEntitySectionManager.lambda$updateChunkStatus$6:171 < PersistentEntitySectionManager.updateChunkStatus:160 < PersistentEntitySectionManager.updateChunkStatus:146 < ChunkMap.onFullChunkStatusChange:1198 < ChunkHolder.demoteFullChunk:281 < ChunkHolder.updateFutures:335 < DistanceManager.lambda$runAllUpdates$1:119 < DistanceManager.runAllUpdates:119 < ServerChunkCache.runDistanceManagerUpdates:279 < ServerChunkCache.tick:318 < ServerLevel.tick:379 < MinecraftServer.tickChildren:1037 < DedicatedServer.tickChildren:317 < MinecraftServer.tickServer:917 < MinecraftServer.runServer:707 < MinecraftServer.lambda$spin$2:267 < 
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[12:34:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[12:34:47] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:47] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-342, 67, 636","off":16.7}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-334, 67, 652","off":34.9}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-289, 67, 661","via":"-299, 67, 652","off":23.3}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-262, 67, 725","via":"-259, 67, 698","off":37.2}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"10, 93, 11","off":16.2}
+[12:34:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-334, 67, 652","off":51.2}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-335, 67, 650","off":32.3}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-268, 67, 661","via":"-265, 67, 653","off":18.4}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-289, 67, 661","via":"-299, 67, 653","off":22.9}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-335, 67, 650","off":48.4}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-337, 67, 647","off":28.8}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-336, 67, 646","off":45.0}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-279, 67, 661","via":"-265, 67, 652","off":26.7}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-337, 68, 645","off":43.6}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-279, 67, 661","via":"-300, 67, 660","off":31.0}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6, 107, 6","via":"7, 81, 11","off":15.3}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-279, 67, 661","via":"-291, 67, 653","off":24.9}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-279, 67, 661","via":"-293, 67, 652","off":26.6}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-337, 71, 645","off":43.6}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-342, 67, 634","off":15.2}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-342, 67, 651","off":32.3}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-337, 72, 646","off":43.9}
+[12:34:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-342, 67, 652","off":33.1}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-336, 78, 646","off":44.2}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-342, 67, 652","off":33.3}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-335, 77, 646","off":44.3}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-343, 67, 654","off":34.9}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-335, 67, 652","off":34.3}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-343, 67, 629","via":"-335, 67, 651","off":33.0}
+[12:34:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-346, 67, 613","via":"-335, 77, 646","off":44.3}
+[12:35:01] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":49,"loadedChunks":1930,"manager":"chunkLoadStatuses=LOADED (of 170) chunkVisibility=TICKING (of 170) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[12:35:04] [Server thread/INFO] [OROR CI/]: CI running /oror structures gods
+[12:35:51] [Worker-Main-1/ERROR] [minecraft/MonsterRoomFeature]: Failed to fetch mob spawner entity at (28663, 20, 19841)
+[12:36:26] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-2 ImprovedNoise.noise:75 < PerlinNoise.getValue:165 < PerlinNoise.getValue:150 < NormalNoise.getValue:98 < DensityFunction$NoiseHolder.getValue:53 < DensityFunctions$ShiftNoise.compute:774 < DensityFunctions$ShiftB.compute:807 < DensityFunctions$ShiftedNoise.compute:669 < Climate$Sampler.sample:467 < MultiNoiseBiomeSource.getNoiseBiome:73 < BiomeSource.getBiomesWithin:65 < MineshaftStructure.handler$bmp001$alexscaves$ac_findGenerationPoint:534 < MineshaftStructure.findGenerationPoint:-1 < Structure.findValidGenerationPoint:197 < Structure.generate:96 < ChunkGenerator.tryGenerateStructure:555 < ChunkGenerator.lambda$createStructures$14:517 < ChunkGenerator$$Lambda/0x00007f85cfb1a790.accept:-1 < Iterable.forEach:75 < ChunkGenerator.createStructures:473 < ChunkStatusTasks.generateStructureStarts:41 < ChunkPyramid$$Lambda/0x00007f85cfac1ba0.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143 < ChunkGenerationTask.scheduleLayer:121 < ChunkGenerationTask.scheduleNextLayer:74 < ChunkGenerationTask.runUntilWait:59 < ChunkMap.lambda$runGenerationTask$21:658 < ChunkMap$$Lambda/0x00007f85cfb0d470.run:-1 < ChunkTaskPriorityQueueSorter.lambda$message$1:62 < ChunkTaskPriorityQueueSorter$$Lambda/0x00007f85cfb158c0.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843
+[12:36:26] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":100,"loadedChunks":2137,"manager":"chunkLoadStatuses=LOADED (of 120) chunkVisibility=TICKING (of 120) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:1,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[12:37:18] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"36188, 92, 21776","crew":"kingdom_guard","depot":"36184, 91, 21772"}
+[12:37:43] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-1 ImprovedNoise.noise:75 < PerlinNoise.getValue:165 < PerlinNoise.getValue:150 < NormalNoise.getValue:98 < DensityFunction$NoiseHolder.getValue:53 < DensityFunctions$ShiftNoise.compute:774 < DensityFunctions$ShiftB.compute:807 < DensityFunctions$ShiftedNoise.compute:669 < Climate$Sampler.sample:467 < MultiNoiseBiomeSource.getNoiseBiome:73 < BiomeSource.getBiomesWithin:65 < OceanMonumentStructure.handler$bne002$alexscaves$ac_findGenerationPoint:528 < OceanMonumentStructure.findGenerationPoint:-1 < Structure.findValidGenerationPoint:197 < Structure.generate:96 < ChunkGenerator.tryGenerateStructure:555 < ChunkGenerator.lambda$createStructures$14:489 < ChunkGenerator$$Lambda/0x00007f85cfb1a790.accept:-1 < Iterable.forEach:75 < ChunkGenerator.createStructures:473 < ChunkStatusTasks.generateStructureStarts:41 < ChunkPyramid$$Lambda/0x00007f85cfac1ba0.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143 < ChunkGenerationTask.scheduleLayer:121 < ChunkGenerationTask.scheduleNextLayer:74 < ChunkGenerationTask.runUntilWait:59 < ChunkMap.lambda$runGenerationTask$21:658 < ChunkMap$$Lambda/0x00007f85cfb0d470.run:-1 < ChunkTaskPriorityQueueSorter.lambda$message$1:62 < ChunkTaskPriorityQueueSorter$$Lambda/0x00007f85cfb158c0.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843
+[12:37:43] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":90,"loadedChunks":2942,"manager":"chunkLoadStatuses=LOADED (of 161) chunkVisibility=TICKING (of 161) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:9,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=1 serverTasks=1" }
+[12:38:56] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":0,"loadedChunks":1682,"manager":"chunkLoadStatuses=LOADED (of 98) chunkVisibility=TICKING (of 98) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[12:40:09] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":1,"loadedChunks":2411,"manager":"chunkLoadStatuses=LOADED (of 123) chunkVisibility=TICKING (of 123) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=3 serverTasks=0" }
+[12:40:46] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-169, y=-51, z=-80}
+[12:40:46] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-169, y=-51, z=-77}
+[12:41:50] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":1,"loadedChunks":2940,"manager":"chunkLoadStatuses=LOADED (of 123) chunkVisibility=TICKING (of 123) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=1 serverTasks=0" }
+[12:42:23] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=124 changedUnderWalk=0 reentries=0 active=true
+[12:42:23] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[12:42:23] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":3841}
