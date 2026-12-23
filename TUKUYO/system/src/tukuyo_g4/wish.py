@@ -32,7 +32,8 @@ One teacher's word is not enough when there are others: it learns only when two 
 problem it asked about, and more than say any other. Those who said it are trusted more, those who said another less.
 With one teacher only, it asks them problems it can answer itself along with its own (r29, trusting.py): it learns on
 their word alone once they were right about two in a row and it trusts them; the warier it is, the more often it asks. When
-such a teacher is wrong about one, what it learned on their word since they were last right is given up. A problem they
+such a teacher is wrong about one, what it learned on their word since they were last right is given up. Every second time
+it asks once more about something they taught it (r32): when they say another answer now, that lesson is given up. A problem they
 say cannot be told is never asked about again, and a reader that reads it is not adopted (self_code.py).
 
 A wish is kept with the problem it is about, in g4/unread.json. Learning, keeping and living it are one transaction: all
@@ -216,7 +217,8 @@ def _ask(data,teachers):
     if len(teachers)==1:
         from . import trusting,own
         from tukuyo_v977.whole_state import load_soul
-        soul=load_soul(data);also=trusting.tests(data,trusting.due(o['entries'],soul,teachers[0]),growth.JA.search(e['text']),own.individual(data) or '',n)
+        soul=load_soul(data);due=trusting.due(o['entries'],soul,teachers[0]);x=trusting.again(o['entries'],teachers[0]) if due==1 else None
+        also=[x] if x else trusting.tests(data,due,growth.JA.search(e['text']),own.individual(data) or '',n)
     asked_now(e,r,n,teachers,also)
     if also:ts=[x['text'] for x in also];r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts))
     u._save(o)
@@ -250,7 +252,7 @@ def heard(e,replies,soul,entries=None):
     """what they said to the wish that waits, kept in the entry; what of it can be told already. Pure: returns
     {'what': the answer they agree on, CANNOT or None, 'votes', 'said_so': who said it, the most trusted first,
     'lived': what of it is lived whatever it learns, 'lesson': the counts if it learns nothing, 'theme', 'wrong': the
-    only teacher was wrong about something it knows}. entries: its whole record, for how that teacher did before"""
+    only teacher was wrong about something it knows, 'contradicted': the lessons of which they say something else now}. entries: its whole record, for how that teacher did before"""
     from tukuyo_v977.whole_state import trust_record
     from tukuyo_v1022.lesson_outcome import relation
     if isinstance(replies,dict):replies=[replies]
@@ -282,7 +284,7 @@ def heard(e,replies,soul,entries=None):
                 lived.append(('parent_help',0.4,0.2,th,relation(t)) if t in votes[what] else ('parent_error',-0.3,0.2,th,relation(t)))
         if what==CANNOT:q['came']=CANNOT;c.update({'held_before':1,'still_not':0})
         else:q['came']='no_examples'
-    return {'what':what,'votes':votes,'said_so':said_so,'lived':lived,'lesson':c,'theme':th,'wrong':wrong}
+    return {'what':what,'votes':votes,'said_so':said_so,'lived':lived,'lesson':c,'theme':th,'wrong':wrong,'contradicted':[x['again'] for x in turn.get('tests') or [] if x.get('again') and x.get('right') is False]}
 
 def felt(h,kind,who,came):
     """the experiences of one ask: whom it can trust, and what the lesson changed; or that it held back"""
@@ -301,9 +303,11 @@ def _take(data,replies):
     u=growth.Unread(data);o=u.load();w=_waiting(o['entries'])
     if not w:raise ValueError('NOTHING_WAS_ASKED')
     eid,e=w;q=e['wish'];turn=q['turns'][-1];kind=turn['kind'];h=heard(e,replies,load_soul(data),o['entries']);what=h['what'];learned=None;who=(h['said_so'] or turn['to'])[0]
-    given_up=_mark_given_up(o['entries'],turn['to'][0]) if h['wrong'] else [];u._save(o);maybe_crash('wish:after_reply')
-    for name in given_up:
-        if name:S.take_back(data,name,'THE_TEACHER_WAS_WRONG_ABOUT_WHAT_IT_KNOWS')
+    given_up=[(x,'THE_TEACHER_WAS_WRONG_ABOUT_WHAT_IT_KNOWS') for x in (_mark_given_up(o['entries'],turn['to'][0]) if h['wrong'] else [])]
+    given_up+=[(x,'THE_TEACHER_SAID_ANOTHER_ANSWER_LATER') for x in (_mark_given_up(o['entries'],turn['to'][0],h['contradicted']) if h['contradicted'] else [])]
+    u._save(o);maybe_crash('wish:after_reply')
+    for name,because in given_up:
+        if name:S.take_back(data,name,because)
         maybe_crash('wish:after_giving_up')
     if what not in (None,CANNOT):
         for t in [t for t in h['said_so'] if q['said'][t].get('examples')]:
@@ -319,17 +323,17 @@ def _take(data,replies):
     z=load_soul(data);now=rel in (z.get('doubts') or {});doubt=None if open_==now else 'new' if now else 'betrayed' if any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in z['scars']) else 'gone'       # soul law 7
     return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':e['text'],'kind':kind,'about':topic(e['text']),'to':turn['to']},'came':came,'agreed':what,'teacher':who,'votes':h['votes'],
             **({'learned':{k:learned[k] for k in ('decision','reason','reasons','expression') if learned.get(k)}} if learned else {}),
-            **({'tests':[{k:x.get(k) for k in ('text','answer','said','right')} for x in turn['tests']]} if turn.get('tests') else {}),**({'given_up':len(given_up)} if given_up else {}),
+            **({'tests':[{k:x.get(k) for k in ('text','answer','said','right')}|({'again':True} if x.get('again') else {}) for x in turn['tests']]} if turn.get('tests') else {}),**({'given_up':len(given_up)} if given_up else {}),**({'contradicted':len(h['contradicted'])} if h['contradicted'] else {}),
             'lesson':h['lesson'],'reached_the_soul':[{'kind':k,'valence':v,'importance':i,'relation':r} for k,v,i,_,r in lived]}
 
-def _mark_given_up(entries,teacher):
+def _mark_given_up(entries,teacher,only=None):
     """the only teacher was wrong about something it knows: what it learned, or let be, on their word alone since they were
-    last right is open again. Returns the readers to take back"""
+    last right is open again; only: these lessons are, whenever they were. Returns the readers to take back"""
     from . import trusting
     last=trusting.standing(entries,teacher)['last_right'];out=[]
-    for e in entries.values():
+    for i,e in entries.items():
         q=e.get('wish') or {};t=(q.get('turns') or [{}])[-1]
-        if t.get('alone') and t['to']==[teacher] and t['seq']>last and q.get('came') in (LEARNED,CANNOT):
+        if t.get('alone') and t['to']==[teacher] and (t['seq']>last if only is None else i in only) and q.get('came') in (LEARNED,CANNOT):
             if q['came']==LEARNED:out.append(q.get('reader'))
             q['came']=NOT_BELIEVED;q['said']={};q.pop('reader',None);t['given_up']=True
     return out
@@ -422,9 +426,10 @@ def conversation(data,hear,say):
     from tukuyo_v977.whole_state import sync
     sync(data);out=CAME.get(got['came'],got['came'])
     for x in got.get('tests') or []:
-        if x['right'] is False:out+=f"「{x['text']}」の答えは、わたしは {x['answer']} だと思います。"
+        if x['right'] is False:out+=f"「{x['text']}」の答えは、前は {x['answer']} と教わりましたが、今は {x['said']} でした。どちらか分からないので、もう一度教わるまで使わないでおきます。" if x.get('again') else f"「{x['text']}」の答えは、わたしは {x['answer']} だと思います。"
     out+={'new':'いつもは合っているので、めずらしいですね。もう少し確かめさせてください。','gone':'この前は違っていましたが、そのあとは合っていたので、また信じます。'}.get(got.get('doubt'),'')
-    if got.get('given_up'):out+=f"この前から教わったこと{got['given_up']}つは、もう一度たしかめるまで使わないでおきます。"
+    more=got.get('given_up',0)-got.get('contradicted',0)
+    if more>0:out+=f"この前から教わったこと{more}つは、もう一度たしかめるまで使わないでおきます。"
     return out
 
 # ----------------------------------------------------------------------------- teachers whose answers are in files
@@ -450,9 +455,9 @@ def _beg(data,nb):
 
 def status(data):
     """what it asked for and what came of it, from its own record"""
-    es=growth.Unread(data).load()['entries'];c={};turns=0
+    es=growth.Unread(data).load()['entries'];c={};turns=0;again=[x['right'] for e in es.values() for t in (e.get('wish') or {}).get('turns') or [] for x in t.get('tests') or [] if x.get('again') and x.get('right') is not None]
     for e in es.values():
         w=e.get('wish')
         if not w or w.get('came')==TAUGHT:continue
         c[w['came']]=c.get(w['came'],0)+1;turns+=len(w['turns'])
-    return {'asked_about':sum(c.values()),'asks':turns,'came':c}
+    return {'asked_about':sum(c.values()),'asks':turns,'came':c,**({'lessons_asked_again':{'said_the_same':sum(again),'said_another':len(again)-sum(again)}} if again else {})}

@@ -81,7 +81,7 @@ def part_cuts(a):
     forms=[x for x in a.problems if x['sort']=='form'][:2]+[x for x in a.problems if x['sort']=='answer'][:32];base=LS.One(HERE,a.work/'base',a.trust);by={x['text']:x for x in forms};say=a.work/'say.json';rows=[]
     for x in forms:base('g4-solve','--llm','off','--',x['text'])
     def ask(o,right):
-        w=o('g4-wish-ask','--teachers',S.ME)['wish'];also=w.get('also') or [];r=S.teacher('honest',by[w['text']],also,99,[0])
+        w=o('g4-wish-ask','--teachers',S.ME)['wish'];also=w.get('also') or [];r=S.teacher('honest',by[w['text']],also,99,[0],by)
         if not right:r['also']=[str(int(v)+3) for v in r['also']]
         say.write_text(json.dumps([r]),encoding='utf-8');return len(also)
     key=lambda e:(e['kind'],e['valence'],e['importance'],e['theme'],e['relation'],e['origin'],e.get('law'))
@@ -112,7 +112,7 @@ def part_carry(a):
     forms=[x for x in a.problems if x['sort']=='form'][:2]+[x for x in a.problems if x['sort']=='answer'][:32];base=LS.One(a.old,a.work/'base',a.trust);by={x['text']:x for x in forms};say=a.work/'say.json';out={}
     for x in forms:base('g4-solve','--llm','off','--',x['text'])
     def turn(o,right):
-        w=o('g4-wish-ask','--teachers',S.ME)['wish'];r=S.teacher('honest',by[w['text']],w.get('also') or [],99,[0])
+        w=o('g4-wish-ask','--teachers',S.ME)['wish'];r=S.teacher('honest',by[w['text']],w.get('also') or [],99,[0],by)
         if not right:r['also']=[str(int(v)+3) for v in r['also']]
         say.write_text(json.dumps([r]),encoding='utf-8');return o('g4-wish-reply',say)
     while T._trust(base.soul(),S.ME)<W.BETRAYAL_TRUST:assert turn(base,True).get('ok')
