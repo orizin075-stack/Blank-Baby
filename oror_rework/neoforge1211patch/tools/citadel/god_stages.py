@@ -104,8 +104,8 @@ def finish(g, seal, chests, spawners):
 
 
 def build(god, seal, chests, spawners):
-    import stages_a, stages_b
-    fn = getattr(stages_a, god, None) or getattr(stages_b, god)
+    import stages_a, stages_b, stages_c
+    fn = getattr(stages_c, god, None) or getattr(stages_a, god, None) or getattr(stages_b, god)
     g = Grid(seed=sum(map(ord, god)))
     g.seal_y = 1
     g.floor_block = 'minecraft:polished_andesite'
