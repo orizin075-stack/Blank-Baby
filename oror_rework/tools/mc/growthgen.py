@@ -372,6 +372,35 @@ def gate(P):
     return p
 
 
+def bastion(P):
+    """A gun's tower: thick, nine high, open to the south over a low sill; its gunner climbs from the back."""
+    p = Plan('bastion', P); g = p.g; C = 20
+    for y in range(0, 10):
+        out = 5 if y < 2 else 4
+        for x in range(C - 5, C + 6):
+            for z in range(C - 5, C + 6):
+                m = max(abs(x - C), abs(z - C))
+                if m > out or m == out and abs(x - C) == abs(z - C) and y > 1:
+                    continue
+                if m >= 3 or y in (0, 9):
+                    g.set(x, y, z, P['trim'] if y in (1, 8) or m == 4 and abs(x - C) in (0, 4) and abs(z - C) in (0, 4) else M(g, P['base']) if y < 9 or m >= 3 else P['stone'])
+                else:
+                    g.set(x, y, z, AIR)
+    p.door(C, 1, C - 4, 'north'); g.set(C, 1, C - 3, AIR); g.set(C, 2, C - 3, AIR); g.set(C, 1, C - 5, AIR); g.set(C, 0, C - 5, P['stone'])
+    p.ladder(C - 2, C - 2, 1, 9, 'south')
+    for x in range(C - 4, C + 5):                                      # behind and beside: a parapet; before it none
+        for z in range(C - 4, C + 1):
+            if max(abs(x - C), abs(z - C)) == 4 and not abs(x - C) == abs(z - C):
+                g.set(x, 10, z, P['stonewall'])
+    for x, z in ((C - 4, C - 3), (C + 4, C - 3)):
+        g.set(x, 11, z, lantern(P['lamp']))
+    g.set(C + 2, 1, C + 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C + 2, 1, C + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C, 8, C, lantern(P['lamp'], True)); g.set(C, 4, C - 3, AIR) if False else None
+    for y in (4, 5):
+        for x, z in ((C - 4, C), (C + 4, C), (C, C + 4)):
+            g.set(x, y, z, P['glass'] if P is FOLK else 'iron_bars'); g.set(x + (1 if x < C else -1 if x > C else 0), y, z - (1 if z > C else 0), AIR)
+    return p
+
+
 def keep(P):
     """The castle: a hall with a throne between four round towers, a square donjon behind it, its yard and stair before."""
     p = Plan('keep', P); g = p.g; C = 27
@@ -541,6 +570,6 @@ def pen(P):
 if __name__ == '__main__':
     out = sys.argv[1]
     for P in (FOLK, DARK):
-        plans = [square(P)] + ([tent(P), home(P, 2), home(P, 3), pen(P)] if P is DARK else [home(P, 1), home(P, 2), home(P, 3), field(P)]) + [store(P), forge(P), tower(P), tavern(P), barracks(P), gate(P), keep(P)]
+        plans = [square(P)] + ([tent(P), home(P, 2), home(P, 3), pen(P)] if P is DARK else [home(P, 1), home(P, 2), home(P, 3), field(P)]) + [store(P), forge(P), tower(P), tavern(P), barracks(P), gate(P), bastion(P), keep(P)]
         for p in plans:
             print('dark' if P is DARK else 'folk', p.n, p.save(out))

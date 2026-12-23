@@ -167,7 +167,21 @@ public final class TerrainFit {
     }
 
     /** One piece: its box and the y of its ground (the floor sits on it). */
-    public record Cut(int minX, int maxX, int minZ, int maxZ, int base) {
+    public record Cut(int minX, int maxX, int minZ, int maxZ, int base, int top) {
+        public Cut(int minX, int maxX, int minZ, int maxZ, int base) {
+            this(minX, maxX, minZ, maxZ, base, Integer.MAX_VALUE);
+        }
+    }
+
+    /** (r113) The gods' holy grounds have their halls under them: one stands forty-five over the bottom of the box. */
+    static final int SHRINE = 45;
+
+    private static boolean shrine(String path) {
+        return path.endsWith("_citadel");
+    }
+
+    private static int ground(String path, int otherwise) {
+        return shrine(path) ? SHRINE : GROUND.getOrDefault(path, otherwise);
     }
 
     /** The pieces that shape this chunk's terrain (none: null). */
@@ -215,7 +229,8 @@ public final class TerrainFit {
                                 || b.maxZ() + REACH < pos.getMinBlockZ() || b.minZ() - REACH > pos.getMaxBlockZ()) {
                                 continue;
                             }
-                            out.add(new Cut(b.minX(), b.maxX(), b.minZ(), b.maxZ(), b.minY() + GROUND.getOrDefault(registry.getKey(st).getPath(), pe.getGroundLevelDelta())));
+                            out.add(new Cut(b.minX(), b.maxX(), b.minZ(), b.maxZ(), b.minY() + ground(registry.getKey(st).getPath(), pe.getGroundLevelDelta()),
+                                level.dimensionType().hasCeiling() ? 114 : Integer.MAX_VALUE));
                         }
                     }
                 }
@@ -247,7 +262,7 @@ public final class TerrainFit {
             return false;                          // realm() has them
         }
         TerrainAdjustment t = st.terrainAdaptation();
-        if (GROUND.containsKey(id.getPath())) {
+        if (GROUND.containsKey(id.getPath()) || shrine(id.getPath())) {
             return true;                           // the game's own beard would go by the bottom of the box: it is off for them
         }
         if (t != TerrainAdjustment.BEARD_BOX && t != TerrainAdjustment.BEARD_THIN) {
@@ -295,6 +310,9 @@ public final class TerrainFit {
                     // above the slope rising from the piece's ground, steeper here, gentler there
                     double over = y - (c.base() + out * UP_SLOPE * (1 + 0.35 * m) + (d > 0 ? Math.max(0, n) * 1.2 : 0));
                     double w = smooth((over + 2) / 3.0) * smooth((UP_REACH - d) / UP_FADE);
+                    if (c.top() != Integer.MAX_VALUE) {
+                        w *= smooth((c.top() - y) / 6.0);            // the Nether keeps its roof
+                    }
                     cut = Math.max(cut, w);
                 }
             } else if (d < DOWN_REACH) {

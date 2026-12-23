@@ -35,12 +35,17 @@ def main(base, classes, lang, out, old, new, overlay=None):
             for f in names:
                 path = os.path.join(root, f)
                 files[os.path.relpath(path, overlay).replace(os.sep, '/')] = open(path, 'rb').read()
+    packed = {n for n in files if n.endswith('.osb')}
     replaced, merged, overlaid, dropped = [], [], 0, []
     with zipfile.ZipFile(base) as src, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as dst:
         for info in src.infolist():
             name = info.filename
             if name.endswith('.class') and name[:-len('.class')].split('$')[0] in outer:
                 replaced.append(name)
+                continue
+            # (r113) a structure packed small (tools/citadel/osb.py) stands for its old template
+            if '/structure/' in name and name.endswith('.nbt') and name.replace('/structure/', '/structure_packed/')[:-4] + '.osb' in packed:
+                dropped.append(name)
                 continue
             if name.startswith(DROPPED):
                 dropped.append(name)

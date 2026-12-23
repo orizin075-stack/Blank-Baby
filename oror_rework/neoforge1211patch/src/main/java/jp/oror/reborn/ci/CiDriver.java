@@ -105,6 +105,7 @@ public final class CiDriver {
                 case "events" -> "oror events test";
                 case "godbattle" -> "oror godbattle test";
                 case "godraid" -> "oror godraid test";
+                case "realms" -> "oror realms test";
                 default -> null;
             };
             if (CHECKS.get(next).equals("idle")) {
@@ -191,6 +192,7 @@ public final class CiDriver {
             case "events" -> jp.oror.reborn.EventsTest.resultLogged;
             case "godbattle" -> GodBattleTest.resultLogged;
             case "godraid" -> GodRaidTest.resultLogged;
+            case "realms" -> jp.oror.reborn.realm.RealmTest.resultLogged;
             default -> true;
         };
     }

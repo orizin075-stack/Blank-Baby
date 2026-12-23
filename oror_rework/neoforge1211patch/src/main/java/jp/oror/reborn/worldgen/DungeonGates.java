@@ -46,7 +46,7 @@ import org.slf4j.LoggerFactory;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class DungeonGates {
-    private static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
+    static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
     public static final String GATE = "OrorGate", FOE = "OrorGateFoe";
     private static final int EVERY = 10;
 
@@ -55,6 +55,7 @@ public final class DungeonGates {
 
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
+        Trials.quick();
         if (e.getServer().getTickCount() % EVERY != 3) {
             return;
         }
@@ -80,6 +81,7 @@ public final class DungeonGates {
                 }
             }
         }
+        Trials.scanned();
     }
 
     /** One look at a gate (also the CI's way in). */
@@ -89,7 +91,10 @@ public final class DungeonGates {
             return;
         }
         try {
-            if (g.getString("Kind").equals("seals")) {
+            Trials.greet(l, mark, g);
+            if (Trials.has(g.getString("Kind"))) {
+                Trials.run(l, mark, g);
+            } else if (g.getString("Kind").equals("seals")) {
                 seals(l, mark, g);
             } else {
                 fight(l, mark, g);
@@ -101,7 +106,7 @@ public final class DungeonGates {
         }
     }
 
-    private static void keep(BlockEntity mark, CompoundTag g) {
+    static void keep(BlockEntity mark, CompoundTag g) {
         mark.getPersistentData().put(GATE, g);
         mark.setChanged();
     }
@@ -172,11 +177,11 @@ public final class DungeonGates {
         LOG.info("DUNGEON-GATE seals {} open at {}", all, mark.getBlockPos().toShortString());
     }
 
-    private static void sayAll(ServerLevel l, BlockEntity mark, String text, ChatFormatting color) {
+    static void sayAll(ServerLevel l, BlockEntity mark, String text, ChatFormatting color) {
         say(l, new AABB(mark.getBlockPos()).inflate(48), text, color);
     }
 
-    private static void clear(ServerLevel l, AABB box) {
+    static void clear(ServerLevel l, AABB box) {
         for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX - 1, box.maxY - 1, box.maxZ - 1))) {
             if (!l.getBlockState(q).isAir()) {
                 l.sendParticles(ParticleTypes.POOF, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 2, 0.3, 0.3, 0.3, 0.01);
@@ -192,6 +197,20 @@ public final class DungeonGates {
                 l.setBlock(q, Block.updateFromNeighbourShapes(bars, l, q), Block.UPDATE_ALL);
             }
         }
+    }
+
+    /** (r113) A fight called off: the bars it let down go up again; what else shuts a way (a trial's barrier) stays. */
+    private static void unbar(ServerLevel l, BlockEntity mark, CompoundTag g) {
+        int[] d = g.getIntArray("Doors");
+        for (int i = 0; i + 5 < d.length; i += 6) {
+            AABB b = box(mark, d, i);
+            for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(b.minX, b.minY, b.minZ), BlockPos.containing(b.maxX - 1, b.maxY - 1, b.maxZ - 1))) {
+                if (l.getBlockState(q).is(Blocks.IRON_BARS)) {
+                    l.setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        }
+        l.playSound(null, mark.getBlockPos(), SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 2F, 0.6F);
     }
 
     private static void doors(ServerLevel l, BlockEntity mark, CompoundTag g, boolean closed) {
@@ -223,13 +242,16 @@ public final class DungeonGates {
             return;
         }
         List<Mob> foes = l.getEntitiesOfClass(Mob.class, room.inflate(24), m -> m.isAlive() && m.getPersistentData().getString(FOE).equals(id));
+        if (g.getBoolean("Boss")) {
+            Trials.bar(l, mark, foes, in);
+        }
         if (in.isEmpty()) {
             // dead or gone: the doors open again and those who came with it go
             int gone = g.getInt("Gone") + 1;
             g.putInt("Gone", gone);
             if (gone * EVERY >= 200) {
                 foes.forEach(Entity::discard);
-                doors(l, mark, g, false);
+                unbar(l, mark, g);
                 g.putInt("Wave", 0);
                 g.putInt("Gone", 0);
             }
@@ -314,6 +336,9 @@ public final class DungeonGates {
      */
     public static String trial(ServerLevel l, BlockEntity mark) {
         CompoundTag g = mark.getPersistentData().getCompound(GATE);
+        if (Trials.has(g.getString("Kind"))) {
+            return Trials.trial(l, mark, g);
+        }
         if (g.getString("Kind").equals("seals")) {
             int[] levers = g.getIntArray("Levers");
             AABB door = box(mark, g.getIntArray("Door"), 0);
@@ -330,7 +355,7 @@ public final class DungeonGates {
                     return "open too early";
                 }
             }
-            return before < 20 ? "a door of " + before + " blocks" : blocks(l, door) > 0 ? "the door still stands" : "";
+            return before < (g.contains("Title") ? 12 : 20) ? "a door of " + before + " blocks" : blocks(l, door) > 0 ? "the door still stands" : "";
         }
         AABB room = box(mark, g.getIntArray("Room"), 0);
         String id = mark.getBlockPos().asLong() + "";
@@ -363,11 +388,14 @@ public final class DungeonGates {
         }
         doors(l, mark, g, false);
         g.putInt("Wave", 0);
+        if (g.contains("Title")) {
+            g.putBoolean("Open", true);                                // (a holy ground's: the gate that waits for it is tried next)
+        }
         keep(mark, g);
         return bad.toString();
     }
 
-    private static int blocks(ServerLevel l, AABB box) {
+    static int blocks(ServerLevel l, AABB box) {
         int n = 0;
         for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX - 1, box.maxY - 1, box.maxZ - 1))) {
             n += l.getBlockState(q).isAir() ? 0 : 1;

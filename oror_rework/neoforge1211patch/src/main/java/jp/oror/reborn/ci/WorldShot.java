@@ -35,7 +35,7 @@ public final class WorldShot {
     private WorldShot() {
     }
 
-    static void take(ServerLevel level, String name, BoundingBox bb, int margin) {
+    public static void take(ServerLevel level, String name, BoundingBox bb, int margin) {
         long t0 = System.nanoTime();
         try {
             int x0 = bb.minX() - margin, x1 = bb.maxX() + margin, z0 = bb.minZ() - margin, z1 = bb.maxZ() + margin;

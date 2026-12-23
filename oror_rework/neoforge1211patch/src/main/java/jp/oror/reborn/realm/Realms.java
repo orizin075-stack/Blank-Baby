@@ -209,6 +209,33 @@ public final class Realms extends SavedData {
         seek(null, true, p.blockPosition(), 220, 420);
     }
 
+    /** A party of so many comes to a place and begins (the test's, the command's). */
+    static Realm plant(ServerLevel level, boolean dark, BlockPos at, int people) {
+        Realms db = get(level);
+        long now = level.getGameTime();
+        Realm r = new Realm(UUID.randomUUID(), dark, at);
+        r.born = r.seen = now;
+        r.store = 400;
+        r.nextFound = now + 48000;
+        for (int i = 0; i < people; i++) {
+            Mob m = dark ? illager(level, r, at) : EntityType.VILLAGER.create(level);
+            if (m == null) {
+                continue;
+            }
+            m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
+            if (!dark) {
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.SPAWN_EGG, null);
+            }
+            CompoundTag t = new CompoundTag();
+            if (m.save(t)) {
+                r.arrivals.add(t);
+            }
+        }
+        db.all.add(r);
+        db.setDirty();
+        return r;
+    }
+
     void seek(Realm from, boolean dark, BlockPos round, int near, int far) {
         seek = new Seek();
         seek.from = from;

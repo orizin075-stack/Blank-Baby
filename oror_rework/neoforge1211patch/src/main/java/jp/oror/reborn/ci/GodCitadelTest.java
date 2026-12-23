@@ -524,6 +524,12 @@ public final class GodCitadelTest {
         return start.isValid() ? start : null;
     }
 
+    /** The halls' trials, their gate, the guardian, the master of them all. */
+    private static int order(net.minecraft.world.level.block.entity.BlockEntity b) {
+        var g = b.getPersistentData().getCompound(jp.oror.reborn.worldgen.DungeonGates.GATE);
+        return g.getBoolean("Master") ? 3 : g.getBoolean("Boss") ? 2 : g.getString("Kind").equals("marks") ? 1 : 0;
+    }
+
     private static void release(State s) {
         for (ChunkPos p : s.chunks) {
             s.audit.level.setChunkForced(p.x, p.z, false);
@@ -564,6 +570,25 @@ public final class GodCitadelTest {
         boolean inWorld = level.getBlockState(at).is(sealState.getBlock());
         FakePlayer p = FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("oror-gods-test".getBytes()), "[OROR Gods]"));
         p.moveTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 3.5);
+        // (r113) the trials stand between: the seal must not answer before they are done; then each is gone through, in order
+        PlayerInteractEvent.RightClickBlock early = new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at,
+            new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+        NeoForge.EVENT_BUS.post(early);
+        boolean locked = early.isCanceled() && level.getBlockState(at).is(sealState.getBlock());
+        List<net.minecraft.world.level.block.entity.BlockEntity> gates = jp.oror.reborn.worldgen.DungeonGates.in(level, s.audit.start.getBoundingBox());
+        gates.sort(java.util.Comparator.comparingInt(b -> order(b)));
+        StringBuilder faults = new StringBuilder(), kinds = new StringBuilder();
+        for (net.minecraft.world.level.block.entity.BlockEntity g : gates) {
+            String kind = g.getPersistentData().getCompound(jp.oror.reborn.worldgen.DungeonGates.GATE).getString("Kind"), wrong = jp.oror.reborn.worldgen.DungeonGates.trial(level, g);
+            kinds.append(kinds.length() > 0 ? "," : "").append(kind);
+            if (!wrong.isEmpty()) {
+                faults.append(kind).append(": ").append(wrong).append(' ');
+            }
+        }
+        LOG.info("GOD-TRIALS {\"god\":\"{}\",\"gates\":{},\"kinds\":\"{}\",\"locked\":{},\"faults\":\"{}\"}", god, gates.size(), kinds, locked, faults);
+        if (!locked || gates.size() != 5 || faults.length() > 0) {
+            s.failed.add(god + " (trials: " + gates.size() + " gates" + (locked ? "" : ", seal not locked") + " " + faults + ")");
+        }
         PlayerInteractEvent.RightClickBlock ev = new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at,
             new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
         NeoForge.EVENT_BUS.post(ev);
