@@ -3,6 +3,7 @@ RoyalModel's own parts (head, body, arms, legs, cape: the same pivots), so that 
 python3 royals3d.py <outdir> [name ...]: meshes/royal_<role>.bin, textures/royal_<role>.png, preview/."""
 import math, os, sys
 import bb
+from colors import hexc
 import sculpt as SC
 import trinkets as TK
 from paint import M
@@ -39,7 +40,8 @@ class K:
         b = self.box
         b('head', (0, -top / 2, 0), (8, top, 8), sk, 0.5, 'skull')
         b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
-        b('head', (0, -5.45, -4.12), (6.8, 0.95, 0.5), C(brow, plain=True), 0.1, 'brow')
+        br = '#%02x%02x%02x' % tuple(int(a_ * .55 + b_ * .45) for a_, b_ in zip(hexc(brow), hexc(skin)))      # (r113, "顔が怖い") thin, soft brows, apart: one dark bar over both eyes looked fierce
+        [b('head', (e * 2.05, -5.55, -4.12), (2.3, 0.55, 0.42), C(br, plain=True), 0.06, 'brow') for e in (-1, 1)]
         for s in (-1, 1):
             # (r113, the user: "目は縦で", "炬珀とかのデータ確認して") Kokuhaku's: two by two, the white outside, the iris dark over its colour, unlit
             ec = '#%02x%02x%02x' % tuple(int(int(eye[i:i + 2], 16) * 0.42) for i in (1, 3, 5))
