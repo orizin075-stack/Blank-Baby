@@ -113,7 +113,20 @@ class Canvas:
     def entity(self, x, y, z, nbt):
         if self.ok(x, y, z): self.ents.append(((x + 0.5, float(y), z + 0.5), (x, y, z), nbt))
 
+    def hang_up(self):
+        """(r113) What hangs, hangs from something: a chain that ends short of the ceiling over it is drawn up to it."""
+        name = lambda p: (self.b.get(p) or ('air',))[0].split('[')[0]
+        empty = ('air', 'cave_air', 'light', 'structure_void', 'water')
+        for (x, y, z), (s, _) in list(self.b.items()):
+            if not (s == 'chain[axis=y]' and name((x, y - 1, z)) not in empty or s.split('[')[0] in ('lantern', 'soul_lantern') and 'hanging=true' in s) or name((x, y + 1, z)) not in empty:
+                continue
+            k = next((k for k in range(2, 26) if name((x, y + k, z)) not in empty), None)
+            if k and not any(w in name((x, y + k, z)) for w in ('torch', 'lantern', 'carpet', 'banner', 'fire')):
+                for i in range(1, k):
+                    self.b[(x, y + i, z)] = ('chain[axis=y]', None)
+
     def save(self, path):
+        self.hang_up()
         palette, index, blocks = [], {}, []
         for (x, y, z), (s, nbt) in sorted(self.b.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
             name, props = state(s)

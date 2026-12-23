@@ -791,7 +791,7 @@ def villager():
     balls(c, 70, 91, 'polished_andesite'); balls(c, 78, 92, 'cobblestone'); brazier(c, 70, 77); brazier(c, 85, 77)
     # a wooden watch tower, the well, the armourers' racks along the inner wall
     for x, z in ((33, 67), (37, 67), (33, 71), (37, 71)):
-        c.fill(x, S, z, x, G + 17, z, 'spruce_log[axis=y]')
+        c.fill(x, S, z, x, G + 19, z, 'spruce_log[axis=y]')            # up to the roof: it stood on nothing
     for y in (G + 6, G + 12):
         for x, z in frame(33, 67, 37, 71):
             c.put(x, y, z, 'spruce_fence')

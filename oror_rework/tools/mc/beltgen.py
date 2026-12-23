@@ -350,9 +350,9 @@ def foundry(c, x0, z0, x1, z1, axis):
 
 
 # ================================================================================================ the farm's
-def barn(c, x0, z0, x1, z1, axis):
+def barn(c, x0, z0, x1, z1, axis, *old):
     """A tithe barn: stone to a man's height, boards above, a roof to the eaves; nave and aisles of oak, hay to the collar."""
-    c.begin(x0 - 1, z0 - 1, x1 + 1, z1 + 1)
+    c.begin(*old)                                    # all the ground of the barn that stood here: its gables hung in the air
     w = Way(c, x0, z0, axis)
     La, Wb = (x1 - x0, z1 - z0) if axis == 'x' else (z1 - z0, x1 - x0)
     m, r, H = Wb // 2, c.r, 8
@@ -742,7 +742,7 @@ BARNS = []
 if __name__ == '__main__':
     to = sys.argv[1]
     cap, names, garrison = np.load(sys.argv[2], mmap_mode='r'), json.load(open(sys.argv[3])), json.load(open(sys.argv[4]))['entries']
-    BARNS += [tuple(r) for r in json.load(open(os.path.join(to, 'barns.json')))]
+    BARNS += [tuple(r) for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'barns.json')))]
     c = belt(cap, names, garrison)
     g = c.b
     print('blocks', int((g.a > 0).sum()), 'stock places', len(c.stock), 'rects', len(c.rects))
