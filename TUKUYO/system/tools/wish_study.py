@@ -149,6 +149,7 @@ def replay(problems,taught,why,soul,steps,choice='soul',seed=0,teachers=TEACHERS
     record (g4/unread.json) it brings along; what is in it is not asked about again here"""
     from tukuyo_g4 import wish as Q
     from tukuyo_v977 import whole_state as W
+    from tukuyo_v1022.lesson_outcome import LAW
     soul=copy.deepcopy(soul);es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(problems) if x['id'] in why};by={x['id']:x for x in problems};n=len(problems)+1;out=[];lag=int((past or {}).get('next',1))+1
     if past:                                                     # what it lived before comes before
         for e in es.values():e['first']+=lag
@@ -166,7 +167,7 @@ def replay(problems,taught,why,soul,steps,choice='soul',seed=0,teachers=TEACHERS
         if by[k]['sort']=='form' and h['what'] not in (None,Q.CANNOT):
             m=4;ok=k in taught;e['wish']['came']='learned' if ok else 'not_learned';h['lesson']={'problems':m,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':m if ok else 0,'still_not':0 if ok else m}
             if ok:e['grown']={'seq':n}
-        for x in Q.felt(h,p['wish']['kind'],who,e['wish']['came']):soul=W._apply_experience_mutation(soul,*x,law=6)
+        for x in Q.felt(h,p['wish']['kind'],who,e['wish']['came']):soul=W._apply_experience_mutation(soul,*x,law=LAW)
         out.append({'id':k,'kind':p['wish']['kind'],'to':p['wish']['to'],'came':e['wish']['came'],'by':p['chosen_by']})
     return out,soul
 def table(a):

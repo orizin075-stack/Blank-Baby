@@ -313,8 +313,11 @@ def _take(data,replies):
     if what is not None:_settle(data,eid,learned,what,who)
     came=growth.Unread(data).load()['entries'][eid]['wish']['came'];lived=felt(h,kind,who,came)
     # a lesson is what a teacher said; that two of them agree, or do not, is what comparing them established
+    from tukuyo_v1022.lesson_outcome import relation
+    rel=relation(turn['to'][0]);open_=rel in (load_soul(data).get('doubts') or {})
     for x in lived:process_experience(data,*x,law=LAW,origin='teacher' if x[0]=='learning' or x[4].startswith('self:') else 'checked');maybe_crash('wish:after_experience')
-    return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':kind,'about':topic(e['text']),'to':turn['to']},'came':came,'agreed':what,'teacher':who,'votes':h['votes'],
+    z=load_soul(data);now=rel in (z.get('doubts') or {});doubt=None if open_==now else 'new' if now else 'betrayed' if any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in z['scars']) else 'gone'       # soul law 7
+    return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':e['text'],'kind':kind,'about':topic(e['text']),'to':turn['to']},'came':came,'agreed':what,'teacher':who,'votes':h['votes'],
             **({'learned':{k:learned[k] for k in ('decision','reason','reasons','expression') if learned.get(k)}} if learned else {}),
             **({'tests':[{k:x.get(k) for k in ('text','answer','said','right')} for x in turn['tests']]} if turn.get('tests') else {}),**({'given_up':len(given_up)} if given_up else {}),
             'lesson':h['lesson'],'reached_the_soul':[{'kind':k,'valence':v,'importance':i,'relation':r} for k,v,i,_,r in lived]}
@@ -420,6 +423,7 @@ def conversation(data,hear,say):
     sync(data);out=CAME.get(got['came'],got['came'])
     for x in got.get('tests') or []:
         if x['right'] is False:out+=f"「{x['text']}」の答えは、わたしは {x['answer']} だと思います。"
+    out+={'new':'いつもは合っているので、めずらしいですね。もう少し確かめさせてください。','gone':'この前は違っていましたが、そのあとは合っていたので、また信じます。'}.get(got.get('doubt'),'')
     if got.get('given_up'):out+=f"この前から教わったこと{got['given_up']}つは、もう一度たしかめるまで使わないでおきます。"
     return out
 

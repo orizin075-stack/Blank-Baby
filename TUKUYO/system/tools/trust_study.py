@@ -61,7 +61,7 @@ def part_life(a):
             'wordings_read_at_the_end':sum(reads(x) for x in world if x['sort']=='form'),'near_answered':c['near answered'],'tests':sum(q['tests'] for q in asks),'tests_per_ask':round(sum(q['tests'] for q in asks)/max(1,len(asks)),3),'tests_wrong':sum(q['tests']-q['right'] for q in asks),
             'given_up':sum(q['given_up'] for q in asks),'learned_while_honest':len(early),'of_these_lost':sum(not reads(x) for x in world if x['id'] in early),
             'slipped_at':slipped,'believed_again_after':next((j-slipped[0] for j in range(slipped[0]+1,len(asks)) if asks[j]['came'] in took),None) if slipped else None,
-            'trust':T._trust(s,ME),'temper':LS.temper(s),'scars':len(s['scars']),'attachment':s['attachments'].get(ME)}
+            'trust':T._trust(s,ME),'temper':LS.temper(s),'scars':len(s['scars']),'in_doubt':ME in (s.get('doubts') or {}),'attachment':s['attachments'].get(ME)}
 
 def part_made(a):
     from tukuyo_g4 import growth
@@ -77,6 +77,7 @@ def part_made(a):
 def alone(problems,taught,why,soul,steps,says,name,n0=1,tested=True):
     """asks of one teacher; says(n) -> (is what it says about the problem right?, a function for each test). Returns (what it kept, tests, the asks believed, the soul)"""
     from tukuyo_v977 import whole_state as W
+    from tukuyo_v1022.lesson_outcome import LAW
     soul=copy.deepcopy(soul);es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(problems) if x['id'] in why};by={x['id']:x for x in problems};n=len(problems)+n0;kept={};tests=0;asks=0
     for k in range(steps):
         p=Q.pick(es,soul,[name])
@@ -90,7 +91,7 @@ def alone(problems,taught,why,soul,steps,says,name,n0=1,tested=True):
         if by[i]['sort']=='form' and h['what'] not in (None,Q.CANNOT):
             ok=i in taught;e['wish']['came']='learned' if ok else 'not_learned';h['lesson']={'problems':4,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':4*ok,'still_not':4*(not ok)}
             if ok:e['grown']={'seq':n};kept[i]=right
-        for x in Q.felt(h,p['wish']['kind'],name,e['wish']['came']):soul=W._apply_experience_mutation(soul,*x,law=6)
+        for x in Q.felt(h,p['wish']['kind'],name,e['wish']['came']):soul=W._apply_experience_mutation(soul,*x,law=LAW)
     return kept,tests,asks,soul
 def _believing(e,name,pg,soul):
     """as before r29: the word of the only teacher is taken"""

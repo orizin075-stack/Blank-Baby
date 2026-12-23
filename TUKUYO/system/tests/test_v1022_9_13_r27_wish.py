@@ -120,7 +120,7 @@ def test_it_asks_learns_and_lives_it(born,tmp_path):
     assert read(d,NEW)=='22' and read(d,P)=='12' and read(d,VAGUE) is None and read(d,NEW.replace('31','some')) is None
     r=record(d);assert r[P]['grown']['teachers']==['mari'] and r[P]['wish']['came']=='learned' and all(r[t]['grown'] for t,_ in KITES) and r[VAGUE]['wish']['came']=='cannot_be_told'
     lived=[(e['kind'],e['relation'],e['origin'],e['law']) for e in events(d)[n0:]];learn=[e for e in events(d)[n0:] if e['kind']=='learning']
-    assert lived.count(('parent_help','mari','checked',6))==2==lived.count(('parent_help','ken','checked',6)) and len(lived)==6 and sorted((e['valence'],e['importance']) for e in learn)==[(.1,.1),(.5,1.)]
+    assert lived.count(('parent_help','mari','checked',7))==2==lived.count(('parent_help','ken','checked',7)) and len(lived)==6 and sorted((e['valence'],e['importance']) for e in learn)==[(.1,.1),(.5,1.)]
     # what it was taught is no discovery of its own
     cli(d,'g4-reflect','--act');assert len(events(d))==n0+6
     g=cli(d,'g4-self');assert g['growth']['cannot_be_told']==1 and g['growth']['cannot_read_yet']==0 and not g['growth']['wants_to_learn'] and any('asked its teachers' in x for x in g['life_story']['told'])

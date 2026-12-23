@@ -7,7 +7,7 @@ taught, which would test the teacher with the teacher's own word.
 
   how often   until it was right about NEED of them in a row, nothing is learned on its word alone; then one goes along with
               as many of the asks as the soul is wary (wariness 0.5: every second one); one wrong answer, and it starts again
-              (and with every one while it is not trusted)
+              (and with every one while it is not trusted, or in doubt)
   believed    NEED in a row, trusted at least law 5's TRUSTED, and right about everything it was asked this time
   not right   the soul lives a parent_error as heavy as its trust was, and what the child learned on this teacher's word
               alone since the last time it was right is given up (wish.py takes it back)
@@ -76,7 +76,8 @@ def due(entries,soul,teacher):
     from tukuyo_v1022.lesson_outcome import relation
     s=standing(entries,teacher)
     if s['row']<NEED:return NEED-s['row']
-    if trust_record(soul,relation(teacher))<TRUSTED:return 1     # right again, but not trusted yet: each ask is a chance
+    # right again, but not trusted yet, or in doubt (soul law 7: it trusted them well, and they failed it): each ask is a chance
+    if trust_record(soul,relation(teacher))<TRUSTED or relation(teacher) in (soul.get('doubts') or {}):return 1
     w=temper(soul)['wariness'];k=s['since']+1;return int(math.floor(w*k)>math.floor(w*(k-1)))
 
 def judge(entries,turn,said,soul):

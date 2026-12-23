@@ -96,7 +96,13 @@ def load_soul(data):
 #          it learned or found moves novelty by how good it was (valence / 0.5), so a lesson that taught it nothing no
 #          longer counts as one that did. No constant is new. Lessons reach the soul under this law
 #          (tukuyo_v1022.lesson_outcome)
-LAWS=(1,2,3,4,5,6)
+#   law 7  (generation 4, r30; evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md) law 6, and a slip is no betrayal: a failure of
+#          one trusted BETRAYAL_TRUST or more that brings the trust below it leaves a doubt (doubts: whom, and how much it
+#          trusted them) and no scar. When more failures bring the trust below DOUBTED while the doubt is open, that is
+#          the betrayal: the scar, as strong as the trust the doubt began with. Once the trust is back at BETRAYAL_TRUST
+#          the doubt is gone without a trace (the failure stays in the record of trust). No constant is new; scars of
+#          before stay
+LAWS=(1,2,3,4,5,6,7)
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
@@ -207,7 +213,7 @@ def domain_trust_record(s,relation,domain):
     r=((s.get('trust_domain') or {}).get(relation) or {}).get(domain)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False):
+def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False,seven=False):
     # six: law 6 - the variables of how it takes what comes settle back, and near a bound move less
     def move(k,d):
         t=s.setdefault('temper',dict(TEMPER0))
@@ -247,11 +253,18 @@ def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False):
                 rd=s.setdefault('trust_domain',{}).setdefault(rel,{}).setdefault(dom,{'held':0.0,'failed':0.0})
                 seen=rd['held']+rd['failed'];td=(1+rd['held'])/(2+seen);wd=weight(td)
                 rd['held']=round(rd['held']*TRUST_MEMORY+(wd if helped else 0.0),6);rd['failed']=round(rd['failed']*TRUST_MEMORY+(0.0 if helped else wd),6)
-            scar_now=False
-            if not helped and t0>=BETRAYAL_TRUST and not scarred:
+            scar_now=False;doubts=s.get('doubts') or {};betrayed=t0
+            if seven:                                            # law 7: a doubt first; it is a betrayal when the trust is lost
+                t1=trust_record(s,rel);first=not helped and rel not in doubts and t0>=BETRAYAL_TRUST and t1<BETRAYAL_TRUST and not scarred
+                lost=not helped and rel in doubts and t1<DOUBTED and not scarred
+                if first:s.setdefault('doubts',{})[rel]=round(t0,6)
+                elif lost or helped and rel in doubts and t1>=BETRAYAL_TRUST:
+                    betrayed=doubts.pop(rel)
+                    if not doubts:s.pop('doubts',None)
+            if (lost if seven else not helped and t0>=BETRAYAL_TRUST and not scarred):
                 sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
-                scars.append({'scar_id':sid,'kind':'betrayal','theme':base,'relation':rel,'strength':round(t0,6)});scar_now=True
-            if not helped and td>=TRUSTED:move('wariness',TEMPER_RATE*imp*(2 if scar_now else 1))
+                scars.append({'scar_id':sid,'kind':'betrayal','theme':base,'relation':rel,'strength':round(betrayed,6)});scar_now=True
+            if not helped and (td>=TRUSTED or seven and scar_now):move('wariness',TEMPER_RATE*imp*(2 if scar_now else 1))
             if helped and td<DOUBTED:move('wariness',-TEMPER_RATE*imp)
             if not helped and seen is not None and seen<DOMAIN_NEW:move('novelty',-TEMPER_RATE*imp)
     # Non-positive feedback is not evidence for increasing either preference.
@@ -309,13 +322,13 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
     if type(law5_revision) is not int or law5_revision not in (1,2):
         raise ValueError('SOUL_LAW_REVISION')
     imp=float(importance);v=float(valence)
-    fine=law==6 or law==5 and law5_revision==2
+    fine=law>=6 or law==5 and law5_revision==2
     if fine and imp==0:return s  # standalone simulation; real writes reject zero
     s['update_seq']+=1
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
     if law==4:return _law4(s,kind,v,imp,theme,relation)
-    if law>=5:return _law5(s,kind,v,imp,theme,relation,fine=fine,six=law==6)
+    if law>=5:return _law5(s,kind,v,imp,theme,relation,fine=fine,six=law>=6,seven=law>=7)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):

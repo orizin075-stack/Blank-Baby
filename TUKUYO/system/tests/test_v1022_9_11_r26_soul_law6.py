@@ -91,7 +91,7 @@ def test_lessons_through_the_command_line(tmp_path):
     # the second lesson is cut between its two experiences: nothing of it stays, and taught again it is lived once
     n=len(_events(d));assert teach(0,TUKUYO_CRASH_POINT='lesson:after_experience')['ok'] is False and _cli(d,'status')['ok'] and len(_events(d))==n
     assert teach(0)['ok'];ev=_events(d);assert [e['kind'] for e in ev[n:]]==['self_confirmed','learning']
-    assert all(e['law']==6 and e['origin']=='teacher' for e in ev) and [e['relation'] for e in ev if e['kind']=='learning']==['planning','social_memory','planning']
+    assert all(e['law']==O.LAW and e['origin']=='teacher' for e in ev) and [e['relation'] for e in ev if e['kind']=='learning']==['planning','social_memory','planning']
     s=W.load_soul(d);assert W.temper(s)['novelty']>.5<W.temper(s)['autonomy'] and s['attachments']['social_memory']>5*abs(s['attachments']['planning'])
     assert set(s['self_trust'])=={'lesson'}
     for c in ('whole-audit','soul-identity-audit','learning-audit'):assert _cli(d,c)['ok'],c
