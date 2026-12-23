@@ -1159,4 +1159,30 @@ def villager_king_regal():
     for fore in (h.fore_r, h.fore_l):
         x = fore.pivot[0]
         bb.ccube(fore, (x, h.wrist_y + 1.0, -1.25), (1.0, 0.5, 0.3), P['ruby'], name='ring')
+    # (r113, the user: "こまごました装飾") the ribbon and the star of his order, the mantle's clasps, the seal and the keys of the realm at his belt, worked cuffs
+    BL, BD, ER = M('cloth', '#2f5cb8', plain=True, stiff=True), M('cloth', '#e8c860', plain=True, stiff=True), M('cloth', '#f4f1ea', plain=True, stiff=True)
+    zf = -cd / 2 - 0.45; t0, y9 = h.top, h.pelvis_top; q45 = math.pi / 4; F = {'ao': False}
+    def bit(bn, at, sz, m, a=0.0): bb.ccube(bn, at, sz, m, rot=(0, 0, a), name='fine', info=F)
+    n = 9; sl = math.atan2(cw - 1.0, y9 - t0 - 2.4)
+    for i in range(n):
+        t = (i + 0.5) / n; x, y = -cw / 2 + 0.8 + (cw - 1.6) * t, t0 + 2.6 + (y9 - t0 - 2.8) * t
+        bit(h.torso, (x, y, zf), (2.0, 1.6, 0.24), BL, -sl); [bit(h.torso, (x + e * 0.85 * math.cos(sl), y - e * 0.85 * math.sin(sl), zf - 0.08), (0.24, 1.6, 0.2), BD, -sl) for e in (-1, 1)]
+    x, y = cw / 2 - 1.5, t0 + 5.0
+    for k in range(4): bit(h.torso, (x, y, zf - 0.2 - k * 0.02), (0.5, 3.0, 0.3), P['gold2'], k * q45)
+    bit(h.torso, (x, y, zf - 0.42), (1.2, 1.2, 0.3), P['pearl'], q45); bit(h.torso, (x, y, zf - 0.58), (0.7, 0.7, 0.3), P['sapphire'], q45)
+    for k, (g_, b_) in enumerate(((P['ruby'], ER), (P['emerald'], BL))):                       # two lesser medals on their ribbons
+        xx = x - 0.55 + k * 1.15; bit(h.torso, (xx, y + 2.1, zf - 0.12), (0.7, 0.9, 0.2), b_); bit(h.torso, (xx, y + 2.95, zf - 0.2), (0.8, 0.8, 0.3), P['gold2'], q45); bit(h.torso, (xx, y + 2.95, zf - 0.36), (0.36, 0.36, 0.2), g_, q45)
+    for e in (-1, 1):                                                                          # the mantle's clasps
+        bit(h.torso, (e * 2.9, t0 + 1.7, -cd / 2 - 1.5), (1.5, 1.5, 0.4), P['gold2'], q45); bit(h.torso, (e * 2.9, t0 + 1.7, -cd / 2 - 1.75), (0.7, 0.7, 0.3), P['sapphire'], q45); bit(h.torso, (e * 2.9, t0 + 3.0, -cd / 2 - 1.45), (0.34, 1.2, 0.3), P['gold2'])
+    zb = -h.ring_at(y9)[1] - 1.4
+    for e, L in ((1, 5), (-1, 4)):                                                             # what hangs from the belt, on fine links
+        for i in range(L): bit(h.hips, (e * 2.7, y9 + 1.4 + i * 0.62, zb - i * 0.16), (0.44 if i % 2 else 0.26, 0.5, 0.26), P['gold2'])
+        y_, z_ = y9 + 1.6 + L * 0.62, zb - L * 0.16 - 0.1
+        if e > 0: bit(h.hips, (2.7, y_ + 0.5, z_), (1.7, 1.7, 0.5), P['gold2'], q45); bit(h.hips, (2.7, y_ + 0.5, z_ - 0.3), (1.0, 1.0, 0.3), M('cloth', '#b81e2c', plain=True, stiff=True), q45); bit(h.hips, (2.7, y_ + 0.5, z_ - 0.46), (0.3, 1.0, 0.16), BD)
+        else:
+            for d_, a in ((-0.5, 0.25), (0.45, -0.2)): bit(h.hips, (-2.7 + d_, y_ + 0.2, z_), (0.9, 0.9, 0.24), P['gold2'], q45 + a); bit(h.hips, (-2.7 + d_ * 1.5, y_ + 1.7, z_), (0.28, 2.4, 0.22), P['gold2'], a); bit(h.hips, (-2.7 + d_ * 1.5 + 0.35, y_ + 2.5, z_), (0.6, 0.3, 0.2), P['gold2'], a)
+    for fore, e in ((h.fore_r, -1), (h.fore_l, 1)):
+        x = fore.pivot[0]; aw_, ad_ = h.T['arm']; yy = h.wrist_y - 1.0
+        bb.ccube(fore, (x, yy, 0), (aw_ + 1.5, 0.9, ad_ + 1.5), ER, name='fine', info=F)
+        for i in range(3): bit(fore, (x - 1.0 + i, yy, -ad_ / 2 - 0.82), (0.26, 0.42, 0.14), M('cloth', '#16141a', plain=True, stiff=True)); bb.ccube(fore, (x + e * (aw_ / 2 + 0.8), yy - 1.1 - i * 0.8, 0), (0.24, 0.42, 0.42), P['gold2'], rot=(q45, 0, 0), name='fine', info=F)
     return r
