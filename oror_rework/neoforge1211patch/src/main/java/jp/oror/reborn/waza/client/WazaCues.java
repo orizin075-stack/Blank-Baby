@@ -79,7 +79,8 @@ public final class WazaCues {
             l.playLocalSound(e.getX(), e.getY(), e.getZ(), s, SoundSource.HOSTILE, 0.8F + 0.4F * w.tier(), c == DODGE ? 1.8F : 1.4F, false);
         }
         var mc = Minecraft.getInstance();
-        if (w.tier() >= 2 && t == 0 && mc.player != null && (p.target() == mc.player.getId() || e.distanceToSqr(mc.player) < 30 * 30)) {
+        // (the word of it comes a tick or two after it began)
+        if (w.tier() >= 2 && t < wu && !(shown == w && caster == e.getId() && start == p.start()) && mc.player != null && (p.target() == mc.player.getId() || e.distanceToSqr(mc.player) < 30 * 30)) {
             // the nearer one's, the heavier one's
             if (shown == null || now - seen > 3 || w.tier() >= shown.tier() || caster == e.getId()) {
                 shown = w;
