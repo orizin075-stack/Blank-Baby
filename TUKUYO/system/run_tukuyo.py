@@ -444,6 +444,7 @@ def _build_parser(only=None):
     c=sub.add_parser('g4-wish-reply',help='r27: what the teachers say to the wish that waits: a JSON file ({"replies":[{"teacher","answer","examples":[{"text","answer"}]}]}, or "cannot_be_told": true), or one teacher by the options; it learns and lives what came of it')
     c.add_argument('replies',type=Path,nargs='?');c.add_argument('--teacher',default='');c.add_argument('--answer');c.add_argument('--example',action='append',default=[],metavar='"PROBLEM = ANSWER"')
     c.add_argument('--cannot-be-told',action='store_true');c.add_argument('--do-not-know',action='store_true')
+    c.add_argument('--also',action='append',default=[],metavar='ANSWER',help='the answer of each problem that was asked along with it, in their order ("わからない" when not known)')
     c=sub.add_parser('g4-beg',help='r27: one wish, asked and answered at once from teachers whose answers are in files (offline; schema tukuyo.teacher_notebook/1)');c.add_argument('notebooks',type=Path,nargs='+')
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
     sub.add_parser('g4-remembered',help='generation 4: answers its parents agreed on, remembered (not verified)')
@@ -1137,7 +1138,7 @@ def _main(argv=None):
                 elif args.cmd=='g4-beg':res={'version':'gen4',**g4_wish.beg(data,[json.loads(f.read_text(encoding='utf-8')) for f in args.notebooks])}
                 else:
                     if args.replies:rs=json.loads(args.replies.read_text(encoding='utf-8'));rs=rs.get('replies',rs) if isinstance(rs,dict) else rs
-                    else:rs=g4_wish.said(args.teacher,args.answer,args.example,args.cannot_be_told,args.do_not_know)
+                    else:rs=g4_wish.said(args.teacher,args.answer,args.example,args.cannot_be_told,args.do_not_know,args.also)
                     res={'version':'gen4',**g4_wish.take(data,rs)}
                 if args.cmd!='g4-wish':
                     from tukuyo_v977.whole_state import sync as whole_sync

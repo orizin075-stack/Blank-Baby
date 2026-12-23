@@ -1,0 +1,97 @@
+"""Is what this teacher says right? Asked with problems the child can answer itself (r29; evidence_gen4/SOUL_TESTS_R29_2026-12-23.md).
+
+With two teachers or more the child learns what two of them agree on (wish.py). With one, nobody contradicts a lie. So
+it asks that teacher, along with what it wants to know, the answer to a problem it makes itself: the words of a table a
+person wrote, other amounts every time, and the answer from its own reading of the text - never from a reader it was
+taught, which would test the teacher with the teacher's own word.
+
+  how often   until it was right about NEED of them in a row, nothing is learned on its word alone; then one goes along with
+              as many of the asks as the soul is wary (wariness 0.5: every second one); one wrong answer, and it starts again
+              (and with every one while it is not trusted)
+  believed    NEED in a row, trusted at least law 5's TRUSTED, and right about everything it was asked this time
+  not right   the soul lives a parent_error as heavy as its trust was, and what the child learned on this teacher's word
+              alone since the last time it was right is given up (wish.py takes it back)
+
+A teacher who answers these rightly and lies about the rest is not found out.
+"""
+from __future__ import annotations
+import hashlib,math,random
+
+NEED=2;KNOWN='@known'
+_N='Tom Ann Ben Mia Sam Lucy Jack Emma Leo Nina'.split();_T='apples pencils stickers marbles books coins shells cards'.split()
+_J='りんご みかん クッキー あめ ビー玉 シール カード えんぴつ'.split()
+# (the words, the amounts, the answer by the person who wrote them: only the measuring tools use the last)
+MADE=[
+ ('There are {a} {t} in a box and {b} {t} in a bag. How many {t} are there in all?',lambda r:(r(3,89),r(3,89)),lambda a,b:a+b),
+ ('{n} bought {a} {t} on Monday and {b} {t} on Tuesday. How many {t} did {n} buy in all?',lambda r:(r(3,89),r(3,89)),lambda a,b:a+b),
+ ('{t} for a class: {a} {t} are shared equally among {b} children. How many {t} does each child get?',lambda r:(lambda b:(b*r(3,12),b))(r(3,12)),lambda a,b:a//b),
+ ('{n} had {a} {t}. {n} gave {b} {t} to {m}. How many {t} does {n} have left?',lambda r:(lambda b:(b+r(2,60),b))(r(2,40)),lambda a,b:a-b),
+ ('{n} had {a} {t}. {m} gave {n} {b} more {t}. How many {t} does {n} have now?',lambda r:(r(3,89),r(3,89)),lambda a,b:a+b),
+ ('There are {a} boxes with {b} {t} in each box. How many {t} are there in all?',lambda r:(r(3,19),r(3,29)),lambda a,b:a*b),
+ ('{n} has {a} {t}. {m} has {b} more {t} than {n}. How many {t} does {m} have?',lambda r:(r(3,89),r(3,40)),lambda a,b:a+b),
+ ('{t}が{a}個あります。{b}個食べました。残りは何個ですか。',lambda r:(lambda b:(b+r(2,60),b))(r(2,40)),lambda a,b:a-b),
+ ('1箱に{t}が{a}個入っています。{b}箱では全部で何個ですか。',lambda r:(r(3,24),r(3,19)),lambda a,b:a*b),
+ ('1個{a}円の{t}を{b}個買いました。代金は何円ですか。',lambda r:(10*r(2,30),r(3,9)),lambda a,b:a*b),
+ ('{t}が{a}個、{u}が{b}個あります。あわせて何個ですか。',lambda r:(r(3,89),r(3,89)),lambda a,b:a+b)]
+
+def make(*seed):
+    """a problem of its own: (text, the answer by the formula of the table). The same seed, the same problem"""
+    r=random.Random(int.from_bytes(hashlib.sha256(('tukuyo-r29:'+':'.join(map(str,seed))).encode()).digest()[:8],'big'))
+    words,amounts,by=r.choice(MADE);ja=not words.isascii();n,m=r.sample(_N,2);t,u=r.sample(_J if ja else _T,2)
+    if ja and '食べ' in words:t=r.choice(_J[:4])
+    a,b=amounts(r.randint)
+    if a==b:a+=1
+    return words.format(n=n,m=m,t=t,u=u,a=a,b=b),str(by(a,b))
+
+def tests(data,n,ja,*seed):
+    """n problems it can answer by a reading that is its own, in Japanese or in English: [{'text', 'answer'}]"""
+    from . import growth
+    out=[]
+    for i in range(60*n):
+        if len(out)==n:break
+        t,_=make(*seed,i)
+        if bool(growth.JA.search(t))!=bool(ja):continue
+        a=growth.alone(data,t)
+        if a and a[1] in ('own','v1022') and t not in [x['text'] for x in out]:out.append({'text':t,'answer':a[0]})
+    return out
+
+def standing(entries,teacher):
+    """how this teacher did when it was the only one, from the record of the asks: right in a row, asks since then, the
+    last time it was right, how many it was asked"""
+    ts=sorted((t for e in entries.values() for t in (e.get('wish') or {}).get('turns') or [] if t.get('of')==1 and t['to']==[teacher] and 'heard' in t),key=lambda t:t['seq'])
+    row=since=asked=wrong=0;last=0
+    for t in ts:
+        since+=row>=NEED;ok=True
+        for x in t.get('tests') or []:
+            if x.get('right') is None:ok=False;continue
+            asked+=1
+            if x['right']:row+=1
+            else:row=since=0;ok=False;wrong+=1
+        if t.get('tests') and ok:last=t['seq']
+    return {'row':row,'since':since,'last_right':last,'asked':asked,'wrong':wrong}
+
+def due(entries,soul,teacher):
+    """how many go along with the next ask"""
+    from tukuyo_v977.whole_state import temper,trust_record,TRUSTED
+    from tukuyo_v1022.lesson_outcome import relation
+    s=standing(entries,teacher)
+    if s['row']<NEED:return NEED-s['row']
+    if trust_record(soul,relation(teacher))<TRUSTED:return 1     # right again, but not trusted yet: each ask is a chance
+    w=temper(soul)['wariness'];k=s['since']+1;return int(math.floor(w*k)>math.floor(w*(k-1)))
+
+def judge(entries,turn,said,soul):
+    """what it said to the tests of this ask, written into the turn. Returns (believed?, was it wrong about one?, what the
+    soul lives of it)"""
+    from tukuyo_v977.whole_state import trust_record,TRUSTED,_apply_experience_mutation
+    from tukuyo_v1022.lesson_outcome import relation,LAW
+    from .self_code import _same
+    import copy
+    t=turn['to'][0];rel=relation(t);also=list(said.get('also') or []);lived=[];z=copy.deepcopy(soul);all_right=True
+    for i,x in enumerate(turn.get('tests') or []):
+        a=also[i] if i<len(also) else None
+        if a is None:x['right']=None;all_right=False;continue
+        x['said']=a;x['right']=bool(_same(a,x['answer']))
+        lived.append(('parent_help',0.4,0.2,'g4:asked'+KNOWN,rel) if x['right'] else ('parent_error',-0.3,round(max(0.2,trust_record(z,rel)),6),'g4:asked'+KNOWN,rel))
+        z=_apply_experience_mutation(z,*lived[-1],law=LAW);all_right&=x['right']
+    turn['heard']=True
+    row=standing(entries,t)['row'];return all_right and row>=NEED and trust_record(z,rel)>=TRUSTED,any(x.get('right') is False for x in turn.get('tests') or []),lived

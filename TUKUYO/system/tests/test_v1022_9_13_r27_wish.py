@@ -1,5 +1,5 @@
 """r27: the child asks a teacher for what it lacks (tukuyo_g4/wish.py; evidence_gen4/SOUL_ASKS_R27_2026-12-22.md)"""
-import copy,json,os,shutil,sys
+import copy,json,os,re,shutil,sys
 from pathlib import Path
 import pytest
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'tools'),str(Path(__file__).resolve().parent)]
@@ -7,6 +7,7 @@ from tukuyo_g4 import growth,self_code as S,wish as Q
 from tukuyo_v977 import whole_state as W
 from test_v1022_9_self_code import cli
 from test_v1022_9_10_r25_taught_forms import KITES,SARA,ex
+from trust_study import formula
 
 posix=pytest.mark.skipif(os.name!='posix',reason='POSIX sandbox')
 P='Kim had 15 kites. Yesterday Kim tore 3 kites at the park. How many kites can Kim fly?'
@@ -88,7 +89,7 @@ def test_only_those_asked_may_answer():
     e=entry();asks(e,['a','b'])
     for bad in ([{'teacher':'c','answer':1}],[{'answer':1}],[{'teacher':'a','answer':1},{'teacher':'a','answer':2}]):
         with pytest.raises(ValueError):Q.heard(copy.deepcopy(e),bad,soul())
-    one=entry();asks(one,['a'],of=1);assert Q.heard(one,{'answer':12},soul())['what']=='12'                            # one teacher only: its name may be left out
+    one=entry();asks(one,['a'],of=1);h=Q.heard(one,{'answer':12},soul());assert h['what'] is None and one['wish']['came']=='not_believed'                            # one teacher only: its name may be left out; its word alone is not enough before it was tested (r29)
 def test_what_a_person_types():
     assert Q.said('a','12',['x 3 = 4','y 4＝5'])==[{'teacher':'a','answer':'12','examples':[{'text':'x 3','answer':'4'},{'text':'y 4','answer':'5'}]}]
     assert Q.said('a',cannot=True)==[{'teacher':'a','cannot_be_told':True}] and Q.said('a',unknown=True)==[{'teacher':'a'}]
@@ -132,10 +133,11 @@ def test_it_asks_learns_and_lives_it(born,tmp_path):
 @posix
 def test_a_person_answers(born,tmp_path):
     d=copyof(born,tmp_path);w=cli(d,'g4-wish-ask');assert w['waiting'] and w['wish']['to']==['先生'];again=cli(d,'g4-wish-ask');assert again['wish']==w['wish']                     # one wish at a time
-    if w['wish']['text']==VAGUE:assert cli(d,'g4-wish-reply','--cannot-be-told')['came']=='cannot_be_told';w=cli(d,'g4-wish-ask')
+    also=lambda w:[x for t in w['wish'].get('also') or [] for x in ('--also',formula(t))]                              # r29: what it knows, asked along with it
+    if w['wish']['text']==VAGUE:assert cli(d,'g4-wish-reply','--cannot-be-told',*also(w))['came']=='cannot_be_told';w=cli(d,'g4-wish-ask')
     assert w['wish']['text']==P
-    r=cli(d,'g4-wish-reply','--answer','12',*[x for t,a in KITES for x in ('--example',f'{t} = {a}')]);assert r['came']=='learned' and read(d,NEW)=='22'
-    assert not any(e['kind']=='parent_help' for e in events(d))                                                        # nobody else could confirm it
+    r=cli(d,'g4-wish-reply','--answer','12',*[x for t,a in KITES for x in ('--example',f'{t} = {a}')],*also(w));assert r['came']=='learned' and read(d,NEW)=='22'
+    assert {e['theme'] for e in events(d) if e['kind']=='parent_help'}=={'g4:asked@known'}                              # nobody else could confirm it, but it was right about what it knows
     assert not cli(d,'g4-wish-reply','--answer','12').get('ok')                                                        # nothing was asked
 
 def test_the_conversation(born,tmp_path,monkeypatch):
@@ -143,7 +145,7 @@ def test_the_conversation(born,tmp_path,monkeypatch):
     first=Q.look(d,['先生'])['wish']['text'];later=iter(['']);assert '待って' in Q.conversation(d,lambda p:next(later),told.append) and Q.look(d,['先生'])['waiting']
     says={VAGUE:['決まらない'],P:['わからない']}
     for _ in range(2):
-        t=Q.look(d,['先生'])['wish']['text'];it=iter(says[t]);out=Q.conversation(d,lambda p:next(it),told.append);assert out==Q.CAME['cannot_be_told' if t==VAGUE else 'nobody_knows']
+        t=Q.look(d,['先生'])['wish']['text'];it=iter(says[t]);hear_=lambda p:formula(told[-1][3:]) if re.match('（\\d）',told[-1]) else next(it);out=Q.conversation(d,hear_,told.append);assert out==Q.CAME['cannot_be_told' if t==VAGUE else 'nobody_knows']
     assert first in told[0] and Q.conversation(d,hear,told.append)=='いま、教えてほしい問題はありません。'
 
 def test_what_is_a_problem_in_the_conversation():
@@ -152,19 +154,27 @@ def test_what_is_a_problem_in_the_conversation():
     assert Q.words({'text':'x','why':'story'},['先生','ken'])['ja'].startswith('先生、kenさん、「x」')
 
 @posix
-def test_a_talk_in_which_it_begs(born,tmp_path):
+def talk(d,say,answer,example):
+    """a talk through the command line: say, answer and example are what the person types at each prompt; what is asked
+    along with a wish (（1）...) is answered by the formula (r29)"""
     import subprocess
-    d=copyof(born,tmp_path)
-    lines=[SARA[0][0],'/ねだる','14',*[f'{t} = {a}' for t,a in SARA[1:]],'さらが9まいあります。1まいにいちごを6こずつのせると、5こあまりました。いちごは何こありますか。 = 59','','さらが8まいあります。1まいにくりを4こずつのせると、3こあまりました。くりは何こありますか。','/exit']
-    assert cli(d,'g4-wish-ask')['wish']                                                                              # an older wish waits: it is asked again first
-    w=Q.look(d,['先生'])['wish']['text'];first=['決まらない'] if w==VAGUE else ['わからない']
-    second=['わからない'] if w==VAGUE else ['決まらない']
-    lines=lines[:1]+['/ねだる',*first,'/ねだる',*second]+lines[1:]
     env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONIOENCODING':'utf-8'}
     for k in ('TUKUYO_CANON','TUKUYO_LLM_PROVIDER','TUKUYO_LLM_COMMAND','TUKUYO_LLM_TEACHERS','TUKUYO_G4_WITNESS'):env.pop(k,None)
-    anchor=os.environ.get('TUKUYO_TEST_RUNTIME_ANCHOR');root=Path(__file__).resolve().parents[1]
-    p=subprocess.run([sys.executable,'-B',str(root/'run_tukuyo.py'),*(['--runtime-trust-file',anchor] if anchor else []),'--data',str(d),'chat'],cwd=root,env=env,input='\n'.join(lines)+'\n',capture_output=True,text=True,timeout=600)
-    assert 'まだひとりでは答えられません' in p.stdout and '読めるようになりました' in p.stdout and 'TUKUYO > 35' in p.stdout and 'ERROR' not in p.stdout,p.stdout[-1500:]
+    anchor=os.environ.get('TUKUYO_TEST_RUNTIME_ANCHOR');root=Path(__file__).resolve().parents[1];say,answer,example=iter(say),iter(answer),iter(example);out='';raw=b''
+    p=subprocess.Popen([sys.executable,'-B',str(root/'run_tukuyo.py'),*(['--runtime-trust-file',anchor] if anchor else []),'--data',str(d),'chat'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    while chunk:=os.read(p.stdout.fileno(),65536):
+        raw+=chunk;out=raw.decode('utf-8','ignore')
+        for prompt,lines in (('あなた > ',say),('答え > ',answer),('例 > ',example)):
+            if out.endswith(prompt) and raw.endswith(prompt.encode()):
+                last=out.splitlines()[-2] if '\n' in out else '';m=re.search(r'TUKUYO > （\d）(.+)$',last)
+                line=formula(m[1]) if prompt=='答え > ' and m else next(lines);p.stdin.write((line+'\n').encode());p.stdin.flush();raw+=b'\n';break
+    p.wait(timeout=60);return out
+def test_a_talk_in_which_it_begs(born,tmp_path):
+    d=copyof(born,tmp_path);assert cli(d,'g4-wish-ask')['wish']                                                      # an older wish waits: it is asked again first
+    w=Q.look(d,['先生'])['wish']['text'];first=['決まらない','わからない'] if w==VAGUE else ['わからない','決まらない']
+    out=talk(d,[SARA[0][0],'/ねだる','/ねだる','/ねだる','さらが8まいあります。1まいにくりを4こずつのせると、3こあまりました。くりは何こありますか。','/exit'],[*first,'14'],
+             [f'{t} = {a}' for t,a in SARA[1:]]+['さらが9まいあります。1まいにいちごを6こずつのせると、5こあまりました。いちごは何こありますか。 = 59',''])
+    assert 'まだひとりでは答えられません' in out and '読めるようになりました' in out and 'TUKUYO > 35' in out and 'ERROR' not in out,out[-1500:]
     assert SARA[0][0] in record(d) and record(d)[SARA[0][0]]['grown'] and cli(d,'whole-audit')['ok']
 
 @posix
