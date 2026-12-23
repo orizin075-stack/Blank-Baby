@@ -369,6 +369,16 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("cues") && t >= 240) {
+            // (r113) the great techniques as the player sees them: the glint, the name and its bar, the opening; then the people
+            // at their places in the capital
+            if (t == 240) {
+                int end = cueScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (cues only)"));
+                note("cues only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("portraits") && t >= 240) {
             // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
             // front, its right front and behind, to set beside its design sheet
@@ -1199,6 +1209,84 @@ public final class Look {
                 }
             }));
             at = q0 + 128;
+        }
+        return at + 10;
+    }
+
+    private static int cueScenes(Minecraft mc, int from) {
+        int at = from;
+        java.util.Map<?, ?> book;
+        try {
+            book = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.waza.Waza").getField("BY_ID").get(null);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            note("cues: " + ex);
+            return at;
+        }
+        String[] ids = godsWaza();
+        for (int k = 0; k < ids.length; k += 5) {
+            String id = ids[k], character = id.substring(0, id.lastIndexOf('_'));
+            int wu, al, len;
+            try {
+                Object w = book.get(id);
+                wu = ((Number) w.getClass().getMethod("windup").invoke(w)).intValue();
+                al = ((Number) w.getClass().getMethod("activeLength").invoke(w)).intValue();
+                len = ((Number) w.getClass().getMethod("length").invoke(w)).intValue();
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                note("cue " + id + ": " + ex);
+                continue;
+            }
+            int t0 = at;
+            plan(t0, () -> wazaStage(mc, character));
+            plan(t0 + 30, () -> {
+                mc.options.hideGui = false;
+                view(mc, 3.5, 0.3, 0, 14F, 2F);
+            });
+            plan(t0 + 45, () -> wazaStart(mc, id));
+            int[] when = {Math.max(2, wu / 2), wu - 5, wu + 3, wu + al + 6};
+            for (int i = 0; i < 4; i++) {
+                int n = i;
+                plan(t0 + 45 + when[i] - 2, () -> view(mc, 3.5, 0.3, 0, 14F, 2F));
+                plan(t0 + 45 + when[i] + 1, () -> shot(mc, "r6_cue_" + character + "_" + n));
+            }
+            at = t0 + 45 + len + 25;
+        }
+        // the capital: where the people live and work
+        String[][] who = {{"mirei", "178", "65", "-66"}, {"gozo", "64", "65", "-147"}, {"hanaen", "172", "65", "48"}, {"clemens", "-178", "67", "58"}, {"mangan", "-180", "65", "236"}, {"noel", "14", "65", "178"},
+            {"shirin", "206", "65", "-214"}, {"sephilia", "-240", "65", "170"}};
+        IntegratedServer server = mc.getSingleplayerServer();
+        for (int k = 0; k < who.length; k++) {
+            String[] w = who[k];
+            int t0 = at, n = k;
+            plan(t0, () -> server.execute(() -> {
+                try {
+                    Object site = Class.forName("jp.oror.reborn.citadel.CitadelSites").getMethod("capital").invoke(null);
+                    if (site == null) {
+                        note("no capital yet");
+                        return;
+                    }
+                    BlockPos p = (BlockPos) site.getClass().getMethod("toWorld", int.class, int.class, int.class).invoke(site, Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3]));
+                    String name = mc.player.getGameProfile().getName();
+                    command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f facing %.1f %.1f %.1f", name, p.getX() + 0.5, p.getY() + 1.5, p.getZ() + 6.5, p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5));
+                } catch (ReflectiveOperationException | RuntimeException ex) {
+                    note("capital: " + ex);
+                }
+            }));
+            int wait = k == 0 ? 900 : 420;
+            // looked at where they are now
+            plan(t0 + wait - 30, () -> server.execute(() -> {
+                ServerPlayer p = server.getPlayerList().getPlayer(mc.player.getUUID());
+                Entity e = p.level().getEntities(p, p.getBoundingBox().inflate(40), x -> net.minecraft.world.entity.EntityType.getKey(x.getType()).getPath().equals(w[0])).stream().findFirst().orElse(null);
+                note(w[0] + " " + (e == null ? "is not there" : "at " + e.blockPosition().toShortString()));
+                if (e != null) {
+                    net.minecraft.world.phys.Vec3 f = e.getLookAngle();
+                    command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f facing %.2f %.2f %.2f", mc.player.getGameProfile().getName(), e.getX() + f.x * 3.2, e.getY() + 0.3, e.getZ() + f.z * 3.2, e.getX(), e.getY() + 1.1, e.getZ()));
+                }
+            }));
+            plan(t0 + wait, () -> {
+                mc.options.hideGui = false;
+                shot(mc, "r7_capital_" + n + "_" + w[0]);
+            });
+            at = t0 + wait + 10;
         }
         return at + 10;
     }
