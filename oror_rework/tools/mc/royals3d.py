@@ -25,7 +25,7 @@ class K:
         return SC.crbox(self.b[bone], c, s, mat, radius=rad, name=name, **kw)
 
     # ---------------------------------------------------------------- the villager
-    def face(self, skin='#c49474', eye='#2f8a4a', brow='#5a4030', beard=None, old=False, top=10.0):
+    def face(self, skin='#e0b090', eye='#2f8a4a', brow='#5a4030', beard=None, old=False, top=10.0):
         sk, sd = M('skin', skin), M('skin', '#%02x%02x%02x' % tuple(int(int(skin[i:i + 2], 16) * 0.86) for i in (1, 3, 5)))
         b = self.box
         b('head', (0, -top / 2, 0), (8, top, 8), sk, 0.5, 'skull')
@@ -152,7 +152,7 @@ def kingdom_guard():
     """The realm's foot: a kettle hat over a mail coif, a quilted coat under a blue tabard with the sun of the realm."""
     k = K('kingdom_guard'); b = k.box
     steel, iron, blue, gold = Me('#aeb6c2'), Me('#7f8896'), C('#2f55a8', accent='#e0b850', trim=1), Me('#d8aa48')
-    mail, coat, leather = Me('#8d95a2', pattern='chain'), C('#cfc6b2'), M('cloth', '#5a3c26')
+    mail, coat, leather = Me('#8d95a2', pattern='scales'), C('#cfc6b2'), M('cloth', '#5a3c26')
     k.face(brow='#4a3426', top=8.6)
     b('head', (0, -5.6, 0.7), (8.9, 9.6, 8.2), mail, 0.6, 'coif', skip=())
     b('head', (0, 0.6, 0.4), (9.4, 1.8, 8.4), mail, 0.5, 'coif_low')
@@ -218,7 +218,7 @@ def royal_bodyguard():
     return k.r
 
 
-def robes(key, main, trim, inner, gem, skin='#c49474', eye='#3a7ad0', brow='#5a4030', beard=None, old=False, hood=True, cape=None, y1=20.6, flare=2.0):
+def robes(key, main, trim, inner, gem, skin='#e0b090', eye='#3a7ad0', brow='#5a4030', beard=None, old=False, hood=True, cape=None, y1=20.6, flare=2.0):
     k = K(key); b = k.box
     m, t, i = C(main, accent=trim, trim=1), Me(trim), C(inner, accent=trim, pattern='embroidery')
     k.face(skin=skin, eye=eye, brow=brow, beard=beard, old=old)
@@ -276,7 +276,7 @@ def royal_archmage():
 @recipe
 def royal_sage():
     """The sage: cream and gold, a long white beard, a tall cap with a disc of light behind the head, prayer beads."""
-    k, m, t, i = robes('royal_sage', '#efe6cc', '#dcae48', '#c8492e', '#62d6ff', skin='#c89a7c', brow='#f2efe6', beard='#f2efe6', old=True, hood=False, y1=21.2, flare=2.0); b = k.box
+    k, m, t, i = robes('royal_sage', '#efe6cc', '#dcae48', '#c8492e', '#62d6ff', skin='#e4ba9a', brow='#f2efe6', beard='#f2efe6', old=True, hood=False, y1=21.2, flare=2.0); b = k.box
     b('head', (0, -10.2, 0), (8.8, 2.0, 8.8), t, 0.4, 'cap_band')
     for n in range(4): b('head', (0, -11.9 - n * 1.8, 0), (8.2 - n * 0.7, 2.2, 7.6 - n * 1.3), m, 0.6, 'mitre')
     b('head', (0, -13.8, -3.6), (1.0, 6.4, 0.6), t, 0.15, 'mitre_bar'); b('head', (0, -13.6, -3.5), (4.2, 1.0, 0.6), t, 0.15, 'mitre_bar'); TK.sphere(k.b['head'], (0, -10.2, -4.7), 0.9, M('gem', '#62d6ff', glow=True))
