@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r28",
+  "release_version": "v1022.8.7+gen4-r29",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2325,5 +2325,49 @@
       "verdict": "not passed: G3 (30,104 s when the work environment stopped)",
       "report": "../evidence_gen4/REALTIME_72H_2_2026-12-22.md"
     }
+  },
+  "v1022_8_7_gen4_r29": {
+    "classification": "round 29 (development): a lone teacher is tested with problems the child can answer itself; how often is the wariness of its soul; criteria T1-T8 written before building (evidence_gen4/SOUL_TESTS_R29_2026-12-23.md, 3521a18), judged once on half B of ASDiv dev (its fourth use, in counts only)",
+    "new": {
+      "tukuyo_g4/trusting.py": "problems of its own (a table of words a person wrote, other amounts every time, the answer from its own reading), when one is due, and what the answer says of the teacher; no new soul law",
+      "tukuyo_g4/wish.py": "on the word of a lone teacher it learns only after two right answers in a row and when it trusts them; a wrong one gives up what was learned since the last right one",
+      "commands": [
+        "g4-wish-reply --also"
+      ],
+      "tools": [
+        "trust_study.py"
+      ]
+    },
+    "criteria": {
+      "T1": "met: nothing learned from a lone liar in 200 asks (12 of 12 wrong in r27)",
+      "T2": "met: 101 of 109 wordings, as with three teachers; 0.51 tests an ask",
+      "T3": "met: nothing wrong left, nothing right lost",
+      "T4": "met: 2,000 of 2,000",
+      "T5": "met: 1.26 times as many tests by a child three teachers deceived",
+      "T6": "met: believed again at the next ask",
+      "T7": "met",
+      "T8": "met"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 1976,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r29_2026-12-23.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/trust_study_halfB_r29_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r29_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r29_2026-12-23.json"
+    ],
+    "boundaries": [
+      "a teacher who lies one time in ten passes nearly untouched (model: 1.6 against 1.9 wrong wordings of 60 asks)",
+      "a teacher who is right about the tests only is not found out",
+      "one slip of a teacher it trusted fully leaves a scar for good",
+      "one notebook alone teaches nothing any more (g4-beg): it cannot answer problems that are new every time",
+      "no claim of consciousness or of a literal soul"
+    ]
   }
 }
