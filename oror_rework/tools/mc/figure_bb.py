@@ -123,6 +123,9 @@ class Humanoid(FG.Humanoid):
         rig.h = self                                   # (r94) for the regalia laid after the recipe
         if not hasattr(rig, 'soft'):
             rig.soft = True                            # (r113) the gods painted and their hair built as the realm's people
+        if rig.soft:
+            import wear
+            rig.wear = wear.WEAR.get(rig.key)
         self.sc = SC.Sculpt(rig)
         if lum(skin) > 0.9:
             skin = '#%02x%02x%02x' % mix(skin, '#f2cfc2', 0.35)
@@ -325,6 +328,14 @@ class Humanoid(FG.Humanoid):
         if h >= 3.5 and self.rig.key != 'kokuhaku':          # (hers are strapped by her own recipe)
             box(shin, x - sw / 2 - 0.34, self.ankle_y - 1.7, -sd / 2 - 0.34, sw + 0.68, 0.6, sd + 0.68, dark, name='strap', faces={'bottom': None})
             box(shin, x - 0.5, self.ankle_y - 1.85, -sd / 2 - 0.55, 1.0, 0.9, 0.3, M('metal', '#d8b050'), name='buckle')
+            if getattr(self.rig, 'wear', None):
+                gd = M('metal', getattr(self.rig, 'wear')['frame_col'], stiff=True)
+                box(shin, x - fw / 2 - 0.14, self.ankle_y + 0.05, -fd + sd / 2 + 0.06, fw + 0.28, fh - 0.3, 1.0, gd, name='toe_cap')
+                if h >= 4.5 and self.rig.wear.get('greave'):     # a plate on the shin with its stud
+                    box(shin, x - 0.9, self.ankle_y - h + 1.4, -sd / 2 - 0.45, 1.8, h - 3.2, 0.35, gd, name='shin_plate')
+                    box(shin, x - 0.4, self.ankle_y - h + 1.8, -sd / 2 - 0.6, 0.8, 0.8, 0.25, M('cloth', self.rig.wear['glyph_col'], plain=True, stiff=True), name='shin_stud')
+                elif h >= 4.5:                                    # laced up the front
+                    for i in range(3): box(shin, x - 0.75, self.ankle_y - h + 1.6 + i * 0.75, -sd / 2 - 0.3, 1.5, 0.3, 0.2, M('cloth', mat.get('accent') or self.accent, plain=True, stiff=True), name='lace')
 
     # ------------------------------------------------------------------ garments
     def jacket(self, mat, rows=None, open_front=True):
@@ -353,6 +364,12 @@ class Humanoid(FG.Humanoid):
                 name='sleeve_up', faces={'bottom': None})
             depth = ad + 0.9 + drop * 0.3
             L = self.wrist_y - self.elbow_y + 0.4 + drop * 0.3
+            if getattr(self.rig, 'wear', None):
+                m = dict(mat, trim=max(2, int(mat.get('trim', 0) or 0)))
+                box(fore, x - aw / 2 - 0.45, self.elbow_y - 0.4, -ad / 2 - 0.45, aw + 0.9, L * 0.5, ad + 1.5, dict(mat, trim=0), name='sleeve_mid', faces={'top': None, 'bottom': None})
+                box(fore, x - aw / 2 - 0.95, self.elbow_y - 0.4 + L * 0.42, -ad / 2 - 0.7, aw + 1.9, L * 0.62, depth + 0.7, m, name='sleeve', info={'hem': True}, faces={'top': None})
+                box(fore, x - aw / 2 - 0.2, self.wrist_y - 0.9, -ad / 2 - 0.2, aw + 0.4, 1.1, ad + 0.4, M('cloth', mat.get('accent', '#caa050'), stiff=True), name='under_cuff')
+                continue
             box(fore, x - aw / 2 - 0.4, self.elbow_y - 0.4, ad / 2 + 0.45 - depth, aw + 0.8, L, depth, mat, name='sleeve',
                 info={'hem': True}, faces={'top': None})
         return self
@@ -573,6 +590,9 @@ class Humanoid(FG.Humanoid):
               shape='trap', folds=None, hem_cut=None, panels=None, inner=0.0, thick=0.5):
         """Panels round an ellipse (rx, rz) at height y0, each a plate tilted out by `angle`, on its own swaying bone."""
         L = float(length)
+        look = getattr(self.rig, 'wear', None)                    # (r113) the wearer's own cut, frame and sign
+        if look and name in ('skirt', 'robe', 'coat', 'skirt2') and mat.get('type') == 'cloth':
+            mat = dict(look, **mat)
         spread = L * math.sin(angle)
         npan = panels or (8 if (rx + rz) < 7 else 10)
         if sweep < 1:
@@ -596,7 +616,8 @@ class Humanoid(FG.Humanoid):
             w = max(chord_t, chord_b) + 0.35
             yb = self.rig.bone(f'{name}_y{i}', hub, (px, y0, pz), rot=(0, yaw, 0))
             tb_ = self.rig.bone(f'{name}_p{i}', yb, (px, y0, pz), rot=(-angle, 0, 0), anim='skirt', k=k)
-            box(tb_, px - w / 2, y0, pz - thick, w, L, thick, dict(mat), name=name,
+            Lp, out = (L - (1.3 if i % 2 else 0.0), 0.16 * (i % 2)) if look and mat.get('hem_shape') else (L, 0.0)
+            box(tb_, px - w / 2, y0, pz - thick - out, w, Lp, thick, dict(mat), name=name,
                 info={'hem': True, 'folds': True, 'hem_cut': hem_cut, 'panel': i})
             if inner:
                 box(tb_, px - w / 2, y0 + 0.2, pz + 0.02, w, L - 0.4, 0.0, dict(mat, color='#%02x%02x%02x' % shade(mat['color'], 0.55),
@@ -655,6 +676,9 @@ class Humanoid(FG.Humanoid):
         z = cd / 2 + 0.35
         L = float(length)
         h1 = L * 0.5
+        look = getattr(self.rig, 'wear', None)
+        if look and mat.get('type') == 'cloth':
+            mat = dict(look, glyph_scale=2, glyph_all=True, **mat)
         a = self.rig.bone('cape', self.torso, (0, y0, z), rot=(0.1, 0, 0), anim='cape', amp=0.04, speed=0.06)
         box(a, -w / 2, y0, z, w, h1 + 0.3, 0.5, dict(mat), name='cape', info={'hem': False, 'folds': True})
         b = self.rig.bone('cape_low', a, (0, y0 + h1, z + 0.25), rot=(0.06, 0, 0), anim='cape', amp=0.05, speed=0.06, phase=0.8, drag=0.4)

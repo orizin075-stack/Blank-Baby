@@ -16,6 +16,7 @@ def recipe(f):
     def dressed():
         r = f()
         if f.__name__ in FINERY: finery(r.h, **FINERY[f.__name__])
+        if f.__name__ in TRINKETS: trinkets(r.h, FINERY.get(f.__name__, {}).get('trim', '#d8b050'), **TRINKETS[f.__name__])
         return r
     R[f.__name__] = dressed
     return f
@@ -138,7 +139,7 @@ def finery(h, trim='#d8b050', cuff=None, collar=None, neck='#f4f0e8', mantle=Non
         ta = -0.12
         if h.skirt_r: ta = -(math.atan2(h.skirt_r[2] - bz, 24 - y - 1 if h.robe_len else 9.0) + 0.1); bz += 0.35
         b = h.rig.bone('tabard', h.hips, (0, y, -bz), anim='hair', amp=0.035, speed=0.06); L = tabard[1]
-        bb.cube(b, (-1.7, y + 0.4, -bz - 0.75), (3.4, L, 0.4), C(tabard[0], accent=trim, trim=3, edges=1), rot=(ta, 0, 0), pivot=(0, y, -bz), name='tabard', info={'hem': True})
+        bb.cube(b, (-2.1, y + 0.4, -bz - 0.75), (4.2, L, 0.4), dict(h.rig.wear or {}, glyph_all=True, **C(tabard[0], accent=trim, trim=2)), rot=(ta, 0, 0), pivot=(0, y, -bz), name='tabard', info={'hem': True})
         if emblem:
             ye, ze = y + L * 0.5 * math.cos(ta), -bz - 0.75 + L * 0.5 * math.sin(ta)
             bb.cube(b, (-0.8, ye - 0.8, ze - 0.25), (1.6, 1.6, 0.25), Me(trim, stiff=True), rot=(ta, 0, 0.785), pivot=(0, ye, ze), name='emblem')
@@ -163,6 +164,79 @@ def finery(h, trim='#d8b050', cuff=None, collar=None, neck='#f4f0e8', mantle=Non
         bb.cube(h.torso, (-0.45, h.top + 0.75, zf - 1.3), (0.9, 0.9, 0.35), M('gem', brooch), rot=(0, 0, 0.785), pivot=(0, h.top + 1.2, zf), name='brooch_gem')
     if cord:
         for i in range(2): bb.cube(h.torso, (-cw / 2 + 0.3, h.top + 1.9 + i * 0.9, zf - 0.5 - i * 0.08), (cw * 0.55, 0.32, 0.3), C(cord, plain=True, stiff=True), rot=(0, 0, 0.2 - i * 0.08), pivot=(-cw / 2, h.top + 1.9, zf), name='cord')
+
+
+def trinkets(h, trim, chain=None, belt2=None, ear=None, pin=None, ribbon=None, sides=None, half=None, band=None, choker=None, bow=None, goggles=None, garter=None, brim=None, epaulet=None):
+    """(r113) What hangs, pins and buckles: read off the user's sheets (Berit's vials and chains, Riha's charms, Kokuhaku's tassels,
+    Merlinus' brooch and the lamps on her brim, Savior's banners)."""
+    import bb
+    r = h.rig; T = h.T; aw, ad = T['arm']; cw, ch, cd = T['chest']; g = Me(trim, stiff=True); y = h.pelvis_top; a, bz = h.ring_at(y + 0.5, 0.5); H = h.hs / 2; top = h.head_top
+    cube = lambda b, c, s, m, rot=(0, 0, 0), name='x', **k: bb.cube(b, (c[0] - s[0] / 2, c[1] - s[1] / 2, c[2] - s[2] / 2), s, m, rot=rot, name=name, **k)
+    gem = lambda c: M('gem', c)
+
+    def charm(b, c, kind, col, k=1.0):
+        x, yy, z = c
+        if kind == 'cross': cube(b, (x, yy + 1.0 * k, z), (0.5 * k, 2.0 * k, 0.4), g, name='charm'); cube(b, (x, yy + 0.7 * k, z), (1.4 * k, 0.5 * k, 0.42), g, name='charm')
+        elif kind == 'vial': cube(b, (x, yy + 0.2, z), (0.7, 0.5, 0.7), g, name='cork'); cube(b, (x, yy + 1.4, z), (1.1, 1.9, 1.1), M('gem', col), name='vial')
+        elif kind == 'key': cube(b, (x, yy + 0.4, z), (1.0, 0.9, 0.35), g, name='key'); cube(b, (x, yy + 1.7, z), (0.4, 1.9, 0.35), g, name='key'); cube(b, (x + 0.45, yy + 2.3, z), (0.6, 0.4, 0.35), g, name='key')
+        elif kind == 'coin': cube(b, (x, yy + 0.7, z), (1.3, 1.3, 0.3), g, rot=(0, 0, 0.785), name='coin'); cube(b, (x, yy + 0.7, z - 0.1), (0.5, 0.5, 0.35), C(col, plain=True, stiff=True), name='coin')
+        elif kind == 'lamp': cube(b, (x, yy + 0.2, z), (1.3, 0.4, 1.3), g, name='lamp'); cube(b, (x, yy + 1.1, z), (1.0, 1.4, 1.0), M('gem', col, glow=True), name='lamp'); cube(b, (x, yy + 1.9, z), (1.3, 0.35, 1.3), g, name='lamp')
+        elif kind == 'bell': cube(b, (x, yy + 0.7, z), (1.2, 1.2, 1.2), g, name='bell'); cube(b, (x, yy + 1.4, z), (0.5, 0.4, 0.5), C('#2a2018', stiff=True), name='bell')
+        elif kind == 'tassel': cube(b, (x, yy + 0.4, z), (0.8, 0.8, 0.8), g, name='bead'); cube(b, (x, yy + 1.8, z), (0.7, 2.2, 0.7), C(col, plain=True), name='tassel')
+        elif kind == 'star': [cube(b, (x, yy + 0.8, z), (1.1, 1.1, 0.35), g, rot=(0, 0, q), name='star') for q in (0, 0.785)]; cube(b, (x, yy + 0.8, z - 0.2), (0.5, 0.5, 0.3), gem(col), rot=(0, 0, 0.785), name='star')
+        elif kind == 'feather': cube(b, (x, yy + 1.4, z), (0.9, 2.6, 0.25), C(col, plain=True), rot=(0, 0, 0.12), name='feather')
+        else: cube(b, (x, yy + 0.9, z), (1.0, 1.7, 1.0), gem(col), rot=(0, 0.785, 0), name='gem')
+
+    def hang(name, parent, at, n, kind, col, step=0.8, k=1.0):
+        b = r.bone(name, parent, at, anim='hair', amp=0.07, speed=0.08, phase=len(name))
+        for i in range(n): cube(b, (at[0], at[1] + 0.35 + i * step, at[2]), (0.42 if i % 2 else 0.3, 0.7, 0.3 if i % 2 else 0.42), g, name='link')
+        charm(b, (at[0], at[1] + n * step + 0.1, at[2]), kind, col, k)
+    for i, (kind, col, n) in enumerate(chain or ()):
+        x = (a - 0.6 - i * 1.35) * (1 if i % 2 else -1); hang('chain%d' % i, h.hips, (x, y + 1.1, -bz - 0.55 - 0.15 * i), n, kind, col)
+    if belt2:                                                  # a second belt slung across the hips
+        for z, s in ((-bz - 0.12, 1), (bz + 0.12, -1)): cube(h.hips, (0, y + 1.5, z), (2 * a + 0.5, 1.0, 0.35), C(belt2, stiff=True), rot=(0, 0, 0.16 * s), name='belt2')
+        for s in (-1, 1): cube(h.hips, (s * (a + 0.12), y + 1.5 + s * 0.8, 0), (0.35, 1.0, 2 * bz + 0.3), C(belt2, stiff=True), name='belt2')
+        cube(h.hips, (-0.9, y + 1.35, -bz - 0.38), (1.5, 1.4, 0.35), g, rot=(0, 0, 0.16), name='buckle2')
+        for x in (0.9, 2.1): cube(h.hips, (x, y + 1.6 + x * 0.1, -bz - 0.36), (0.35, 0.35, 0.3), g, name='stud')
+    for s in (-1, 1):
+        if ear: hang('earring_%s' % ('r' if s < 0 else 'l'), h.head, (s * (H + 0.95), top + 5.4, -1.2), 1, ear[0], ear[1], 0.7, 0.7)
+        if band:                                               # a band on the upper arm, its cord hanging
+            arm = h.arm_r if s < 0 else h.arm_l; x = arm.pivot[0]; cube(arm, (x, h.top + 4.2, 0), (aw + 0.7, 1.0, ad + 0.7), C(band, stiff=True), name='armband'); cube(arm, (x, h.top + 4.2, 0), (aw + 0.8, 0.35, ad + 0.8), g, name='armband_rim')
+            hang('armcord_%s' % ('r' if s < 0 else 'l'), arm, (x + s * (aw / 2 + 0.5), h.top + 4.6, 0), 2, 'tassel', band, 0.7)
+        if sides:                                              # long framed cloths from the belt at each side
+            b = r.bone('side_%s' % ('r' if s < 0 else 'l'), h.hips, (s * (a - 0.2), y + 0.6, 0), anim='hair', amp=0.05, speed=0.06, phase=s); ang = -s * (0.18 if h.skirt_r is None else math.atan2(max(0.3, h.skirt_r[1] - a + 0.3), 10))
+            bb.cube(b, (s * (a + 0.35) - 0.2, y + 0.6, -1.7), (0.4, sides[1], 3.4), dict(C(sides[0], accent=trim, trim=2)), rot=(0, 0, ang), pivot=(s * (a + 0.2), y + 0.6, 0), name='side', info={'hem': True})
+            bb.cube(b, (s * (a + 0.35) - 0.3, y + 0.4, -2.0), (0.6, 0.9, 4.0), g, rot=(0, 0, ang), pivot=(s * (a + 0.2), y + 0.6, 0), name='side_bar')
+        if epaulet:
+            arm = h.arm_r if s < 0 else h.arm_l; x = arm.pivot[0]; cube(arm, (x + s * 0.3, h.top - 0.5, 0), (aw + 1.2, 0.9, ad + 1.2), g, name='epaulet'); cube(arm, (x + s * 0.3, h.top - 1.1, 0), (1.4, 0.7, 1.4), gem(epaulet), name='epaulet_gem')
+            for i in range(4): cube(arm, (x + s * (aw / 2 + 0.75), h.top + 0.8, -ad / 2 + 0.2 + i * (ad - 0.4) / 3), (0.4, 1.9, 0.5), g, name='fringe')
+        if garter:
+            leg = h.leg_r if s < 0 else h.leg_l; tw, td = T['thigh']
+            if s > 0: cube(leg, (leg.pivot[0], h.knee_y - 0.9, 0), (tw + 0.5, 0.9, td + 0.5), C(garter, stiff=True), name='garter'); cube(leg, (leg.pivot[0], h.knee_y - 0.9, -td / 2 - 0.35), (0.9, 1.0, 0.3), g, name='garter_buckle')
+    if pin:                                                    # at the temple: a flower, its gold pins and a falling charm
+        c = (H + 0.75, top + 1.6, -2.2)
+        for i in range(5): t = i * math.tau / 5; cube(h.head, (c[0], c[1] + math.sin(t) * 0.95, c[2] + math.cos(t) * 0.95), (0.5, 1.05, 1.05), C(pin[0], plain=True), rot=(t, 0, 0), name='petal')
+        cube(h.head, (c[0] + 0.2, c[1], c[2]), (0.6, 0.8, 0.8), gem(pin[1]), name='heart'); cube(h.head, (c[0] + 0.05, c[1] - 0.9, c[2] + 1.7), (0.3, 0.3, 3.4), g, rot=(0.45, 0, 0), name='hairpin')
+        hang('pin_charm', h.head, (c[0] + 0.3, c[1] + 0.8, c[2] + 0.6), 2, 'tassel', pin[0], 0.7)
+    if ribbon:
+        for s in (-1, 1): cube(h.head, (s * 1.7, top + 0.4, H + 1.0), (3.0, 2.2, 0.8), C(ribbon, accent=trim, trim=1), rot=(0, 0, s * 0.35), name='ribbon'); cube(h.head, (s * 0.8, top + 3.4, H + 1.3), (1.3, 4.4, 0.4), C(ribbon, accent=trim, trim=2), rot=(0.15, 0, s * -0.18), name='ribbon_tail', info={'hem': True})
+        cube(h.head, (0, top + 0.6, H + 1.3), (1.2, 1.3, 1.0), g, name='ribbon_knot')
+    if half:                                                   # a short cape over one shoulder only
+        look = dict(r.wear or {}); b = r.bone('half_cape', h.torso, (h.shoulder_x, h.top, 0), anim='cape', amp=0.03, speed=0.05)
+        bb.cube(b, (0.6, h.top - 0.6, -cd / 2 - 0.9), (h.shoulder_x + aw / 2 + 0.3, 1.6, cd + 1.8), C(half, accent=trim, trim=1), name='half_top')
+        bb.cube(b, (h.shoulder_x + aw / 2 + 0.55, h.top - 0.2, -cd / 2 - 1.0), (0.4, 8.5, cd + 2.0), C(half, accent=trim, trim=2), rot=(0, 0, -0.07), pivot=(h.shoulder_x + aw / 2, h.top, 0), name='half_side', info={'hem': True})
+        bb.cube(b, (0.6, h.top + 0.6, cd / 2 + 0.75), (h.shoulder_x + aw / 2 + 0.2, 8.5, 0.4), dict(look, glyph_all=True, **C(half, accent=trim, trim=2)), rot=(0.06, 0, 0), pivot=(3, h.top, cd / 2), name='half_back', info={'hem': True})
+        cube(h.torso, (1.0, h.top + 0.6, -cd / 2 - T['bust'] - 1.0), (1.5, 1.5, 0.4), g, rot=(0, 0, 0.785), name='half_clasp')
+    if choker: cube(h.head, (0, h.chin_y + 0.6, 0), (T['neck'][0] + 0.6, 0.8, T['neck'][2] + 0.6), C(choker[0], stiff=True), name='choker'); charm(h.head, (0, h.chin_y + 0.9, -T['neck'][2] / 2 - 0.6), choker[1], choker[2], 0.7)
+    if bow:
+        for s in (-1, 1): cube(h.torso, (s * 2.4, h.waist_y1 - 0.8, cd / 2 + 1.2), (4.0, 3.0, 1.1), C(bow, accent=trim, trim=1), rot=(0, 0, s * 0.28), name='bow'); cube(h.torso, (s * 1.3, h.waist_y1 + 3.8, cd / 2 + 1.5), (1.8, 7.0, 0.4), dict(C(bow, accent=trim, trim=2), hem_shape='swallow', frame=True, frame_col=trim), rot=(0.12, 0, s * -0.12), name='bow_tail', info={'hem': True})
+        cube(h.torso, (0, h.waist_y1 - 0.8, cd / 2 + 1.7), (1.6, 1.8, 1.0), g, name='bow_knot')
+    if goggles:
+        for s in (-1, 1): cube(h.head, (s * 1.9, top + 1.0, -H - 1.3), (2.6, 2.2, 1.0), g, name='goggle'); cube(h.head, (s * 1.9, top + 1.0, -H - 1.75), (1.7, 1.3, 0.3), gem(goggles), name='lens')
+        cube(h.head, (0, top + 1.0, 0), (2 * H + 1.9, 1.0, 2 * H + 1.9), C('#3a2a20', stiff=True), name='goggle_strap', faces={'top': None, 'bottom': None})
+    if brim:                                                   # charms from a hat's brim, a brooch on its band
+        for i, (x, z) in enumerate(((-H - 2.0, -2.0), (H + 2.0, -1.0), (H + 1.4, 3.0))): hang('brim%d' % i, h.head, (x, top + 0.2, z), 1 + i % 2, brim[0], brim[1], 0.8, 0.8)
+        cube(h.head, (1.6, top - 1.0, -H - 0.9), (2.4, 2.4, 0.5), g, rot=(0, 0, 0.785), name='brooch'); cube(h.head, (1.6, top - 1.0, -H - 1.2), (1.1, 1.1, 0.4), gem(brim[1]), rot=(0, 0, 0.785), name='brooch_gem')
 
 
 # who wears what of it
@@ -202,6 +276,45 @@ FINERY = {
     'sawarabi': dict(trim='#f0c050', bracer='#c85a3a', collar='stand', neck='#f4f0e0', strap='#6a4a2a', tabard=('#f4f0e0', 6)),
     'clemens': dict(trim='#d8b04a', cuff='#7a2a4a', mantle='#f4ecd8', brooch='#d83a5a', tabard=('#7a2a4a', 12), emblem='#ffe090'),
     'kuro': dict(trim='#c8a050', bracer='#2a2630', pouch='#4a3424', strap='#4a3424', collar='scarf', neck='#5a2a4a'),
+}
+
+
+TRINKETS = {
+    'hanaen': dict(chain=(('vial', '#e05a3a', 2), ('vial', '#f0c040', 1), ('tassel', '#c8402c', 2)), pin=('#c8402c', '#ffd060'), sides=('#c8402c', 9), garter='#c8402c'),
+    'shirin': dict(goggles='#ffb050', belt2='#4a2a18', chain=(('gem', '#ff8a2a', 1), ('key', '', 2)), band='#8a3020'),
+    'qualia': dict(ear=('gem', '#c8a0ff'), sides=('#5a4a8a', 10), chain=(('gem', '#a0c8ff', 2), ('star', '#c8a0ff', 1))),
+    'byakuto': dict(half='#fafafc', ear=('cross', ''), chain=(('vial', '#8ad0ff', 1), ('cross', '', 2)), garter='#26365e'),
+    'rurika': dict(pin=('#ff8ab0', '#ffe08a'), belt2='#6a4a30', chain=(('vial', '#5ae0a0', 2), ('vial', '#e05a8a', 1)), garter='#c83a3a'),
+    'grete': dict(brim=('star', '#b8d0ff'), choker=('#1c1426', 'bell', ''), sides=('#5a3478', 9), chain=(('star', '#e8b8ff', 2),), garter='#c8b8e8'),
+    'juno': dict(epaulet='#a8d8ff', chain=(('key', '', 2), ('key', '', 1), ('key', '', 3)), band='#26386a'),
+    'leohart': dict(belt2='#4a2e1c', ear=('feather', '#e8e0d0'), chain=(('coin', '#4a3020', 1),), garter='#4a2e1c'),
+    'chiho': dict(pin=('#f8e8a0', '#f0a030'), belt2='#6a4a2a', chain=(('gem', '#f0c040', 1), ('tassel', '#5a8a4a', 1)), ribbon='#c8503a'),
+    'lyselia': dict(ear=('gem', '#b05ac0'), sides=('#5a2a4a', 9), chain=(('gem', '#a8c860', 2), ('vial', '#b05ac0', 1)), garter='#a8c860'),
+    'fioretta': dict(half='#3a6a54', ear=('gem', '#5ae0a8'), chain=(('gem', '#5ae0a8', 2), ('vial', '#a8e0c0', 1)), belt2='#3a3a42'),
+    'shiori': dict(pin=('#ffffff', '#ffe08a'), bow='#e8dcf4', ear=('tassel', '#b8a0e0'), chain=(('tassel', '#6a5498', 3),)),
+    'sephilia': dict(ear=('gem', '#c8ff70'), sides=('#4a8a5a', 12), band='#4a8a5a', chain=(('gem', '#c8ff70', 2),)),
+    'sakuma': dict(belt2='#3a2818', chain=(('lamp', '#ffc860', 1), ('key', '', 1)), band='#5a4028'),
+    'serephia': dict(ear=('gem', '#b8a0f0'), sides=('#3a4468', 10), chain=(('lamp', '#c8a0ff', 2), ('vial', '#a0c8f0', 1))),
+    'orvio': dict(ear=('gem', '#a0ffc0'), band='#2a6a54', chain=(('lamp', '#a0ffc0', 2),)),
+    'phronophoros': dict(ear=('star', '#6a90ff'), sides=('#2a3478', 12), epaulet='#6a90ff', chain=(('star', '#f0d060', 3), ('star', '#6a90ff', 2))),
+    'axiom': dict(epaulet='#a8c8f0', sides=('#3a4460', 8), chain=(('gem', '#a8c8f0', 1), ('gem', '#9a86ff', 2))),
+    'mangan': dict(pin=('#ffffff', '#ffc0f0'), ear=('star', '#a8d0ff'), sides=('#ffd8ec', 12), bow='#c8dcff', chain=(('star', '#ffc0f0', 3), ('star', '#a8d0ff', 2), ('tassel', '#d8b8ff', 2))),
+    'verinoea': dict(epaulet='#5ad0ff', ear=('gem', '#5ad0ff'), sides=('#f6f6fc', 13), chain=(('gem', '#5ad0ff', 3), ('star', '#e0b84a', 2))),
+    'metsuen': dict(pin=('#ffffff', '#d82a3a'), ear=('tassel', '#8a1a2a'), sides=('#1a181e', 12), bow='#8a1a2a', chain=(('cross', '', 3), ('tassel', '#8a1a2a', 2))),
+    'mirei': dict(ribbon='#c84a3a', belt2='#4a3024', ear=('gem', '#5ae0a0'), chain=(('key', '', 2), ('coin', '#2f6a4a', 1)), garter='#d8b050'),
+    'gozo': dict(belt2='#3a2418', band='#8a2a24', chain=(('coin', '#8a2a24', 1), ('coin', '#3a2418', 2)), choker=('#5a3a24', 'gem', '#e05040')),
+    'noel': dict(half='#8a3a4a', ear=('star', '#4a90e0'), chain=(('bell', '', 2), ('star', '#4a90e0', 1)), garter='#f0d070'),
+    'togo': dict(belt2='#6a4428', chain=(('key', '', 1), ('tassel', '#c83a34', 2)), band='#c83a34'),
+    'tomari': dict(pin=('#f8f0e0', '#e05a4a'), chain=(('key', '', 2), ('key', '', 1)), choker=('#6a3a2c', 'gem', '#e05a4a'), bow='#fbf7ee'),
+    'kinsei': dict(epaulet='#a04ae0', chain=(('coin', '#4a2a5a', 1), ('coin', '#4a2a5a', 2), ('coin', '#4a2a5a', 3)), sides=('#4a2a5a', 8)),
+    'lunaria': dict(ear=('star', '#c8a0ff'), sides=('#4a3c86', 12), chain=(('star', '#e8d890', 3), ('gem', '#c8a0ff', 2)), choker=('#4a3c86', 'star', '#fff0c0')),
+    'iroha': dict(ribbon='#5ab0e0', belt2='#6a4028', chain=(('vial', '#e05a8a', 1), ('vial', '#5ab0e0', 2), ('vial', '#f0c040', 1)), garter='#e05a8a'),
+    'homura': dict(goggles='#ffd080', belt2='#2a201a', chain=(('lamp', '#ffb050', 1), ('lamp', '#ff8a2a', 2)), band='#e06a2a'),
+    'genzo': dict(belt2='#5a4428', chain=(('fish', '#c8d8e0', 1), ('bell', '', 2)), band='#4a6a7a'),
+    'mitsuba': dict(ear=('gem', '#ffb020'), bow='#fffaf0', chain=(('vial', '#ffb020', 2), ('bell', '', 1)), choker=('#4a3420', 'gem', '#ffb020'), garter='#4a3420'),
+    'sawarabi': dict(half='#3a8a7a', ribbon='#c85a3a', chain=(('bell', '', 1), ('feather', '#ffffff', 1)), garter='#f0c050'),
+    'clemens': dict(epaulet='#d83a5a', sides=('#7a2a4a', 13), chain=(('cross', '', 3), ('cross', '', 2)), choker=('#fbf8f0', 'cross', '')),
+    'kuro': dict(belt2='#3a2a20', ear=('feather', '#4a4658'), chain=(('key', '', 2), ('coin', '#1c1a22', 1), ('gem', '#8ad0ff', 2)), half='#26232e'),
 }
 
 

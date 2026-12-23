@@ -200,8 +200,36 @@ def face16(spec, skin, hair, build):
     return f, g
 
 
+def face_gaia(spec, skin, hair, build):
+    """(r113, the user: "目が怖い", "顔なんか違う", "Touhou Little MaidとかGrimoire of Gaiaとか調べて参考にして") the face as Grimoire of
+    Gaia's textures, Touhou Little Maid and the user's own thirty-seven sheets all draw it: the eye two by two and upright - the outer
+    column a dark lash over the white, the inner one the iris, dark over bright; the skin warm in the fringe's shade, lighter about the
+    nose, a little darker at the jaw's corners. No nose, mouth, blush or light in the eye."""
+    if spec.get('veil') or EYE_SHAPE.get(spec.get('style', 'normal')) == 'void':
+        return face8(spec, skin, hair, build)
+    base = C(skin); dark_skin = lum(skin) < 0.45
+    warm = C(mix(shade(skin, 0.93), '#ffb27a' if not dark_skin else '#7a3c20', 0.16)); under = C(mix(shade(skin, 0.86), '#f09a6a' if not dark_skin else '#6a3018', 0.2)); light = C(mix(skin, '#ffffff', 0.3 if not dark_skin else 0.1))
+    f = np.tile(base, (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32)
+    f[:4] = under; f[4] = warm; f[6, 3:5] = light; f[5, 3:5] = C(mix(skin, '#ffffff', 0.12)); f[7, 0] = f[7, 7] = warm
+    iris, iris_r = spec.get('iris', '#5a3a2a'), spec.get('heterochromia') or spec.get('iris', '#5a3a2a')
+    lash = C(mix(shade(hair, 0.42 if lum(hair) > 0.25 else 0.6), '#1a0f14', 0.55))
+    for side, ic in ((0, iris), (1, iris_r)):
+        o, n = (1, 2) if side == 0 else (6, 5)
+        q = 1.0 - max(0.0, lum(ic) - 0.55) * 0.75                 # a pale iris deep enough to be seen beside the white
+        f[4, o] = lash; f[5, o] = C('#f4f4f4')
+        f[4, n] = C(mix(shade(ic, q * 0.66), '#1a0f1e', 0.12)); f[5, n] = C(shade(ic, q * 1.0))
+        if EYE_STYLE == 'ender':                                  # the dragon gods: the Ender Dragon Girl's lit eyes
+            for y in (4, 5): g[y, n, :3], g[y, n, 3] = f[y, n], 255
+    if spec.get('scar'):
+        f[3, 2] = f[6, 1] = C(mix(skin, '#8a2a2a', 0.45))
+    marks = spec.get('marks')
+    if marks and isinstance(marks, (list, tuple)):
+        f[2, 3:5] = C(spec.get('iris2') or iris)
+    return f, g
+
+
 def head_fn(spec, skin, hair, build):
-    face, fglow = (face16 if TALL else face8)(spec, skin, hair, build)
+    face, fglow = (face_gaia if SOFT else face8)(spec, skin, hair, build)
 
     def fn(face_name, W, H, s):
         if face_name == 'front':
@@ -458,13 +486,14 @@ def locks(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, 
         lk(cx - 1.2, y0 - 1.55, cz + 1.0, 1.4, 0.9, 4.6, T[1], rot=(0.04, -0.14, -0.1), point=False)
     # the fringe: to the lash, not over the eye
     if not slick:
-        full = {'short': (3.1, 2.4, 2.9, 2.1, 2.7, 2.3, 3.0), 'parted': (3.7, 3.2, 2.2, 1.4, 2.0, 3.1, 3.7), 'open': (3.0, 2.2, 1.3, 1.0, 1.3, 2.2, 3.0),
-                'swept': (3.7, 3.5, 3.1, 2.8, 2.4, 2.0, 2.6), 'blunt': (3.5,) * 7, 'messy': (3.6, 2.5, 3.5, 2.6, 3.4, 2.4, 3.6)}.get(bangs, (3.7, 2.9, 3.5, 2.7, 3.4, 3.0, 3.7))
+        # seven locks over eight columns: 0 and 6 to the lash's level, 1 and 5 (over the irises) short, the middle down between the eyes
+        full = {'short': (3.3, 2.0, 2.7, 3.2, 2.7, 2.0, 3.3), 'parted': (4.0, 2.7, 2.0, 1.5, 2.2, 2.8, 4.0), 'open': (3.5, 2.0, 1.3, 1.1, 1.3, 2.0, 3.5),
+                'swept': (4.0, 2.4, 3.0, 3.6, 2.9, 2.1, 3.3), 'blunt': (3.6, 2.7, 3.2, 3.5, 3.2, 2.7, 3.6), 'messy': (4.0, 2.1, 3.5, 2.8, 3.8, 2.2, 4.0)}.get(bangs, (4.1, 2.2, 3.3, 4.3, 3.2, 2.2, 4.1))
         for k in range(7):
             x = (k - 3) * 1.27; ln = full[k] * (0.88 if man else 1.0)
-            lean = -0.07 * (k - 3) + rng.uniform(-0.07, 0.07)
+            lean = -0.035 * (k - 3) + rng.uniform(-0.03, 0.03)
             lk(cx + x, y0 - (0.35 if not hatted else -0.3), lo[2] - (0.45 if not hooded else 0.3) - (0.28 if not hooded else 0.12) * (k % 2), 1.55, ln + (0.35 if not hatted else -0.3), 0.65, T[(k * 2 + seed) % 5], rot=(-0.05, 0, lean))
-        for k, x in enumerate(() if hooded else (-2.0, 0.55, 2.3)):  # a second row, shorter, on top
+        for k, x in enumerate(() if hooded else (-2.6, 0.15, 2.6)):  # a second row, shorter, on top
             lk(cx + x, y0 - 0.75, lo[2] - 0.8, 1.7, 2.1 + 0.25 * k, 0.6, T[(k + 2) % 5], rot=(-0.12, 0, -0.12 * x / 2))
     if hooded:                                                 # under a hood only the fringe shows
         return

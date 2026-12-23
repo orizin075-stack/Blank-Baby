@@ -236,7 +236,62 @@ def soft_k(f, info, mat, folds=True):
     return np.round(k / 0.06) * 0.06                            # (r113, Iron's Spells' robes) broad patches of few tones, no grain
 
 
+GLYPH = {
+    'cross': ('..#..', '..#..', '#####', '..#..', '..#..', '..#..', '..#..'), 'star': ('...#...', '...#...', '..###..', '#######', '..###..', '...#...', '...#...'),
+    'bloom': ('...#...', '..#.#..', '.#.#.#.', '#.###.#', '.#.#.#.', '..#.#..', '...#...'), 'moon': ('..###..', '.##....', '##.....', '##.....', '##.....', '.##....', '..###..'),
+    'leaf': ('....##.', '..####.', '.#####.', '.###.#.', '##.###.', '.#.....', '#......'), 'flame': ('...#...', '..##...', '..###..', '.#####.', '.##.##.', '.#...#.', '..###..'),
+    'gear': ('.#.#.#.', '#######', '.##.##.', '##...##', '.##.##.', '#######', '.#.#.#.'), 'key': ('.###.', '#...#', '.###.', '..#..', '..#..', '..##.', '..#..', '..##.'),
+    'cap': ('..###..', '.#####.', '#######', '#.#.#.#', '..###..', '..###..', '..###..'), 'note': ('...##', '...#.#', '...#..', '...#..', '.###..', '####..', '.##...'),
+    'sword': ('...#...', '...#...', '...#...', '...#...', '.#####.', '...#...', '...#...'), 'drop': ('...#...', '...#...', '..###..', '.#####.', '.#####.', '.#####.', '..###..'),
+    'paw': ('.#...#.', '##.#.##', '...#...', '.#####.', '#######', '.##.##.'), 'wheat': ('...#...', '.#.#.#.', '.#####.', '.#.#.#.', '.#####.', '...#...', '...#...'),
+    'hammer': ('.#####.', '.######', '.#####.', '...#...', '...#...', '...#...', '...#...'), 'coin': ('..###..', '.#...#.', '#..#..#', '#.###.#', '#..#..#', '.#...#.', '..###..'),
+    'fish': ('.......', '..###.#', '.######', '####.##', '.######', '..###.#'), 'bee': ('.#...#.', '#######', '.#.#.#.', '..###..', '..#.#..', '..###..', '...#...'),
+    'wing': ('#......', '##....#', '###..##', '#######', '.#####.', '..###..'), 'eye': ('...#...', '..###..', '.#...#.', '#..#..#', '.#...#.', '..###..', '...#...'),
+    'lamp': ('..###..', '.#...#.', '#######', '#..#..#', '#.###.#', '#######', '.#...#.'), 'fan': ('#..#..#', '#.###.#', '#######', '.#####.', '..###..', '...#...'),
+    'rune': ('#####', '#...#', '#.###', '#.#..', '###.#', '....#', '#####'), 'crown': ('#..#..#', '##.#.##', '#######', '#######', '.......', '#######'),
+    'dream': ('...#...', '..#.#..', '.#...#.', '#..#..#', '.#...#.', '..#.#..', '...#...'), 'feather': ('.....##', '....###', '..####.', '.####..', '.###...', '.#.....', '#......'),
+}
+
+
+def hem_cut(shape, W, panel):
+    """How much of the cloth's foot is cut away, column by column."""
+    u = np.arange(W); d = np.abs(u - (W - 1) / 2) / max(1.0, (W - 1) / 2)
+    if shape == 'point': return np.round(d * min(6, W * 0.5)).astype(int)
+    if shape == 'swallow': return np.round((1 - d) * min(6, W * 0.5)).astype(int)
+    if shape == 'step': return np.where(u < W / 2, 0, 3) if panel % 2 else np.where(u < W / 2, 3, 0)
+    if shape == 'tatter': return np.random.default_rng(panel * 77 + W).integers(0, 6, W)
+    return np.zeros(W, int)
+
+
 def soft_cloth(mat, f, s, ctx):
+    rgb, alpha, glow = soft_cloth0(mat, f, s, ctx)
+    info = s.info; H, W = f.H, f.W
+    shape = mat.get('hem_shape'); face = info.get('face', 'front')
+    if not (shape or mat.get('glyph')) or face not in ('front', 'back') or W < 5 or H < 7: return rgb, alpha, glow
+    acc = C(mat.get('frame_col') or mat.get('accent', '#caa050')); k = soft_k(f, info, mat)
+    cut = hem_cut(shape, W, int(info.get('panel', 0)))[None, :] if info.get('hem') else np.zeros((1, W), int)
+    vb = f.vb - cut
+    if info.get('hem') and shape:
+        alpha = np.where(vb < 0, 0.0, 1.0).astype(np.float32)
+        base = tint(C(mat['color']), k); low = (vb >= 0) & (vb <= 6); rgb[low] = base[low]            # the straight border goes: this one follows the cut
+        edge = acc if shape != 'tatter' else C(mat['color'])                                             # a torn hem has no gold left: it is dark and worn
+        for lo, hi, q in ((0, 1, 0.8 if shape != 'tatter' else 0.5), (1, 2, 1.12 if shape != 'tatter' else 0.66)): m = (vb >= lo) & (vb < hi); rgb[m] = tint(edge, k * q)[m]
+        m = vb == 2; rgb[m] = tint(C(mat['color']), k * 0.7)[m]
+    if mat.get('frame') and shape != 'tatter':
+        side = ((f.u == 0) | (f.u == W - 1)) & (vb >= 0); rgb[side] = tint(acc, k * 0.98)[side]
+        side = ((f.u == 1) | (f.u == W - 2)) & (vb > 2); rgb[side] = tint(C(mat['color']), k * 0.8)[side]
+    gl = GLYPH.get(mat.get('glyph'))
+    if gl and (info.get('panel', 0) % 2 == 0 or mat.get('glyph_all')) and info.get('hem'):
+        n = int(mat.get('glyph_scale', 1)); gh, gw = len(gl) * n, max(map(len, gl)) * n
+        if W >= gw + 2 and H >= gh + 8:
+            y0 = H - 1 - int(cut.min()) - 5 - gh - (int(cut.max() // 2) if shape == 'swallow' else 0); x0 = (W - gw) // 2; col = C(mat.get('glyph_col') or acc)
+            for r, row in enumerate(gl):
+                for q, ch in enumerate(row):
+                    if ch == '#': rgb[y0 + r * n:y0 + r * n + n, x0 + q * n:x0 + q * n + n] = np.clip(col * (1.1 - 0.05 * r), 0, 255)
+    return rgb, alpha, glow
+
+
+def soft_cloth0(mat, f, s, ctx):
     info = s.info
     base = C(mat['color'])
     acc = C(mat.get('accent', '#%02x%02x%02x' % shade(mat['color'], 0.7)))
