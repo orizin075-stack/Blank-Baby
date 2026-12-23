@@ -1109,9 +1109,9 @@ def villager_king_regal():
     bb.ccube(head, (0, top + 3.6, -HW / 2 - 0.12), (7.0, 1.1, 0.25), P['brow'], name='brow')
     for sgn in (-1, 1):
         # (r113, the user: "目は縦で") upright eyes: the white outside, the iris dark over light
-        bb.ccube(head, (sgn * 2.75, top + 5.3, -HW / 2 - 0.1), (0.65, 2.0, 0.2), M('cloth', '#f6f4ee', plain=True, stiff=True), name='eye_white')
-        bb.ccube(head, (sgn * 1.95, top + 4.7, -HW / 2 - 0.12), (1.0, 1.1, 0.2), M('cloth', '#0e3a1e', plain=True, stiff=True), name='eye_pupil')
-        bb.ccube(head, (sgn * 1.95, top + 5.8, -HW / 2 - 0.12), (1.0, 1.1, 0.2), M('gem', '#2a9a4a'), name='eye_green')
+        bb.ccube(head, (sgn * 2.75, top + 5.2, -HW / 2 - 0.1), (1.1, 2.2, 0.2), M('cloth', '#f6f6f8', plain=True, stiff=True, flat=True), name='eye_white')
+        bb.ccube(head, (sgn * 1.65, top + 4.65, -HW / 2 - 0.1), (1.1, 1.1, 0.2), M('cloth', '#123a1e', plain=True, stiff=True, flat=True), name='eye_pupil')
+        bb.ccube(head, (sgn * 1.65, top + 5.75, -HW / 2 - 0.1), (1.1, 1.1, 0.2), M('cloth', '#2a9a4a', plain=True, stiff=True, flat=True), name='eye_green')
     bb.ccube(head, (0, top + 9.6, -HW / 2 - 0.6), (8.4, 4.0, 1.6), P['beard'], name='beard')
     bb.ccube(head, (0, top + 12.6, -HW / 2 - 0.9), (6.0, 3.0, 1.4), P['beard'], name='beard_low')
     bb.ccube(head, (0, top + 14.8, -HW / 2 - 1.0), (3.4, 2.2, 1.2), P['beard'], name='beard_tip')

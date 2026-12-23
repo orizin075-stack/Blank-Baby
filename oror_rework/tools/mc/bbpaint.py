@@ -206,6 +206,7 @@ def soft_k(f, info, mat, folds=True):
     """Light over one face: from above, falling off to the hem; folds that wander."""
     H, W = f.H, f.W
     k = np.ones((H, W), np.float32)
+    if mat.get('flat'): return k
     if f.face == 'top': return k * 1.14
     if f.face == 'bottom': return k * 0.7
     v = f.v / max(1, H - 1)

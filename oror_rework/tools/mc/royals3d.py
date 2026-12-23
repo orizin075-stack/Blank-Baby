@@ -41,11 +41,11 @@ class K:
         b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
         b('head', (0, -5.45, -4.12), (6.8, 0.95, 0.5), C(brow, plain=True), 0.1, 'brow')
         for s in (-1, 1):
-            # (r113, the user: "目は縦で") upright: the white outside, the iris dark over light, a lid of the brow's colour
+            # (r113, the user: "目は縦で", "炬珀とかのデータ確認して") Kokuhaku's: two by two, the white outside, the iris dark over its colour, unlit
             ec = '#%02x%02x%02x' % tuple(int(int(eye[i:i + 2], 16) * 0.42) for i in (1, 3, 5))
-            b('head', (s * 2.65, -3.75, -4.02), (0.6, 1.9, 0.2), C('#f4f2ec', plain=True, stiff=True), 0.02, 'white')
-            b('head', (s * 1.9, -4.35, -4.04), (0.95, 1.1, 0.2), C(ec, plain=True, stiff=True), 0.02, 'pupil')
-            b('head', (s * 1.9, -3.3, -4.04), (0.95, 1.1, 0.2), M('gem', eye), 0.02, 'iris')
+            b('head', (s * 2.5, -3.9, -4.02), (1.0, 2.0, 0.2), C('#f6f6f8', plain=True, stiff=True, flat=True), 0.02, 'white')
+            b('head', (s * 1.5, -4.4, -4.02), (1.0, 1.0, 0.2), C(ec, plain=True, stiff=True, flat=True), 0.02, 'pupil')
+            b('head', (s * 1.5, -3.4, -4.02), (1.0, 1.0, 0.2), C(eye, plain=True, stiff=True, flat=True), 0.02, 'iris')
             b('head', (s * 4.05, -3.6, 0.2), (0.7, 2.2, 1.6), sk, 0.2, 'ear')
         if beard:
             m = M('fur', beard)

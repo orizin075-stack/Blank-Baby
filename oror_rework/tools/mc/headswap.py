@@ -51,6 +51,7 @@ EYE_SHAPE = {'normal': 'round', 'big': 'big', 'calm': 'calm', 'sharp': 'sharp', 
 # the outer corner), 'tall' (three tall: dark top, glint, light below)
 EYE_STYLE = None
 TIP = None
+EYE_BROWS = False
 DRAGON_GODS = {'hakyoku', 'huang_linghua', 'ouroboros'}
 
 
@@ -83,11 +84,7 @@ def face8(spec, skin, hair, build):
             q = 0.86 - max(0.0, lum(ic) - 0.55) * 0.9          # a very pale iris deeper still
             mid, dark = C(shade(ic, q)), C(mix(shade(ic, q * 0.56), '#1a0f1e', 0.25))
         lash = C(mix(shade(hair, 0.35), '#120a14', 0.6))
-        if man:
-            cells = {(y0, o): white, (y0, i): mid}
-            if shape == 'closed':
-                cells = {(y0, o): lash, (y0, i): lash}
-        elif shape == 'closed':
+        if shape == 'closed':
             cells = {(y0 + 1, o): lash, (y0 + 1, i): lash}
         elif shape == 'calm':                                   # half-lidded: the lid over the top row
             cells = {(y0, o): lash, (y0, i): lash, (y0 + 1, o): white, (y0 + 1, i): mid}
@@ -100,7 +97,7 @@ def face8(spec, skin, hair, build):
             cells = {(y0, o): white, (y0, i): dark, (y0 + 1, o): white, (y0 + 1, i): mid}
             if shape == 'sharp':
                 cells[(y0 - 1, 0 if side == 0 else 7)] = lash
-        if EYE_STYLE and not man and shape not in ('closed', 'void', 'calm'):
+        if EYE_STYLE and shape not in ('closed', 'void', 'calm'):
             light = C(mix(ic, '#ffffff', 0.3))
             glint = C(mix(ic, '#ffffff', 0.75))
             if EYE_STYLE == 'tlm':
@@ -115,7 +112,7 @@ def face8(spec, skin, hair, build):
             if (spec.get('glow_eyes') or EYE_STYLE == 'ender') and x in (o, i) and not np.allclose(col, lash) and not np.allclose(col, white):
                 g[y, x, :3], g[y, x, 3] = col, 255
         # (r94, the user: "ほっぺはいらない") no pink cheek
-    if man and not bare:
+    if man and not bare and EYE_BROWS:
         bc = C(mix(shade(hair, 0.55), '#1a1010', 0.3))
         f[3, 1:3] = f[3, 5:7] = bc                               # men's brows, right over the eyes
         if shape == 'sharp':
@@ -133,17 +130,13 @@ def face8(spec, skin, hair, build):
         gl = C(spec['glasses'])
         f[3, 0:4] = f[3, 4:8] = gl
         f[6, 1:3] = f[6, 5:7] = gl
-    if spec.get('monocle'):
-        mc = C(spec['monocle'])
-        f[3, 4:8] = mc                                           # a ring round the right eye, its chain down
-        f[5, 4:8] = mc
-        f[4, 4] = f[4, 7] = mc
+    # (r113) a monocle is a thing worn (Ferdinand's own, Kinsei's): not painted over the eye as well
     if spec.get('scar'):
         f[3, 2] = f[4, 1] = f[5, 1] = C(mix(skin, '#8a2a2a', 0.45))
     return f, g
 
 
-TALL = True
+TALL = False        # (r113, the user, of the tall lashed eyes: "目が怖いっす 炬珀とかのデータ確認して") off: Kokuhaku's own, two by two
 
 
 def face16(spec, skin, hair, build):
@@ -215,12 +208,6 @@ def head_fn(spec, skin, hair, build):
             c = np.zeros(face.shape[:2] + (4,), np.float32)
             c[..., :3], c[..., 3] = face, 255
             s.info['_glow8'] = fglow
-            if SOFT:                                          # the fringe's shade on the brow, the jaw's below
-                sk = np.all(np.abs(c[..., :3] - C(skin)) < 1, -1)
-                n = c.shape[0]
-                for y, q in ((slice(0, int(n * .45)), (0.88, 0.84, 0.88)), (slice(n - max(1, n // 8), n), (0.93, 0.88, 0.89))):
-                    m = np.zeros_like(sk); m[y] = True; m &= sk
-                    c[m, :3] *= np.array(q)
             return fit(c, W, H)
         c = np.zeros((H, W, 4), np.float32)
         c[..., :3] = C(hair) if face_name != 'bottom' else C(skin)
@@ -533,7 +520,7 @@ def prepare(r):
     spec = dict(spec)
     if not spec.get('veil') and spec.get('style') != 'void':
         spec['style'] = 'normal'
-        spec['glow_eyes'] = True
+        spec['glow_eyes'] = not getattr(r, 'mortal', False)       # (r113) the people of the realm have eyes, not lamps
     EYE_STYLE = 'ender' if r.key in DRAGON_GODS else None
     V = np.concatenate([np.asarray(s.V) for s in hs])
     lo, hi = V.min(0), V.max(0)

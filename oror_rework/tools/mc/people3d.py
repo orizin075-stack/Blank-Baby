@@ -26,7 +26,7 @@ def Me(c, **k): return M('metal', c, **k)
 
 
 def folk(id_, build, skin, top, bottom, legs, boots, arms=None, accent='#caa050', hands=None, collar=None, boots_h=4):
-    r = Rig(id_); r.palette = True; r.soft = True
+    r = Rig(id_); r.palette = True; r.soft = True; r.mortal = True
     h = Humanoid(r, build, skin=skin, accent=accent)
     h.body(top_mat=top, bottom_mat=bottom, legs_mat=legs, boots_mat=boots, arms_mat=arms or top, hands_mat=hands, collar_mat=collar, boots_h=max(5, boots_h) if boots_h != 2 else 2)
     return r, h
