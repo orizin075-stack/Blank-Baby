@@ -377,6 +377,19 @@ def portal(g, V):
                 if y > P:
                     for dz in (-1, 0, 1):
                         g.set(x, y, z + dz, T2['t'] if r > 11 or r < 10 else V['light'] if a % 30 < 4 and dz else t(x, y, z + dz))
+    # one does not walk round it: a wall on each side of the landing, and from the piers to it
+    for s in (-1, 1):
+        for zz in range(Z1 - 7, Z1 + 5):
+            for x in (SW + 3, SW + 4):
+                if g.solid(C + s * x, P, zz) or g.solid(C + s * x, P - 1, zz):
+                    for y in range(0, 8):
+                        g.set(C + s * x, P + y, zz, T['t'] if y in (1, 7) else t(C + s * x, P + y, zz, .3 + y / 14))
+                    if zz % 2 == 0:
+                        g.set(C + s * x, P + 8, zz, T['wa'])
+        for x in range(4, SW + 4):
+            for y in range(1, 8):
+                if not g.solid(C + s * x, P + y, z):
+                    g.set(C + s * x, P + y, z, T['t'] if y == 7 else t(C + s * x, P + y, z, .4))
     # the barrier
     for x in range(-3, 4):
         for y in range(1, 9):
