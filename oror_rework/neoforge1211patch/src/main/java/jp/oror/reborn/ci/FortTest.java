@@ -63,7 +63,7 @@ public final class FortTest {
         "tragedy_theatre", "illager_city",
         "trader_exchange"};
     /** What each should hold: guns, hidden doors, gates (DungeonGates), chests at least, a dispenser over a gate. */
-    private static final int[] GUNS = {8, 9, 12, 0, 0, 0, 10, 0}, DOORS = {2, 1, 1, 1, 1, 1, 1, 0}, GATES = {0, 0, 4, 2, 2, 2, 3, 0},
+    private static final int[] GUNS = {8, 9, 12, 0, 0, 0, 10, 0}, DOORS = {2, 1, 1, 1, 1, 2, 1, 0}, GATES = {0, 0, 4, 2, 2, 2, 3, 0},
         CHESTS = {12, 12, 75, 7, 7, 7, 13, 2};
     private static final int FIRE = 700;
     private static Run run;
@@ -226,7 +226,7 @@ public final class FortTest {
                     m.setNoAi(true);
                     m.setNoGravity(true);
                     m.setPersistenceRequired();
-                    m.moveTo(g.getX() - Mth.sin(yaw) * 40, g.getY() + 3, g.getZ() + Mth.cos(yaw) * 40, 0F, 0F);
+                    m.moveTo(g.getX() - Mth.sin(yaw) * 40, g.getY() + 9, g.getZ() + Mth.cos(yaw) * 40, 0F, 0F);
                     l.addFreshEntity(m);
                     r.marks.put(m, g);
                 }

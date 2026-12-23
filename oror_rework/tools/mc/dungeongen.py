@@ -432,32 +432,32 @@ def laboratory():
     secret(c, 29, A + 1, 13, 'south', 'west'); c.room(20, A + 1, 11, 25, A + 3, 16, 'sculk', 'sculk'); c.cut(26, A + 1, 13, 26, A + 2, 13)
     c.chest(20, A + 1, 13, 'east', 'fort_hidden'); c.chest(20, A + 1, 15, 'east', 'fort_armory'); c.set(23, A + 3, 13, 'soul_lantern[hanging=true]')
     # ---- second storey: the heart
-    c.room(m - 3, B + 1, m + 8, m + 3, B + 6, m + 16, None, floor)
+    c.room(m - 3, B + 1, m + 8, m + 3, B + 6, m + 12, None, floor)
     for x in range(m - 3, m + 4):
         for k in range(1, 7):
-            c.set(x, B + k, m + 12, 'waxed_cut_copper' if abs(x - m) > 1 or k > 4 else 'iron_block'); c.set(x, B + k, m + 13, 'waxed_cut_copper' if abs(x - m) > 1 or k > 4 else 'waxed_copper_block')
-    c.mark(m, B - 1, m + 12, {'Kind': 'seals', 'Levers': [*L1, *L2], 'Door': [m - 1, B + 1, m + 12, m + 1, B + 4, m + 13], 'Say': '隔離解除――炉心区画の隔壁が開いた'})
+            c.set(x, B + k, m + 9, 'waxed_cut_copper' if abs(x - m) > 1 or k > 4 else 'iron_block'); c.set(x, B + k, m + 10, 'waxed_cut_copper' if abs(x - m) > 1 or k > 4 else 'waxed_copper_block')
+    c.mark(m, B - 1, m + 9, {'Kind': 'seals', 'Levers': [*L1, *L2], 'Door': [m - 1, B + 1, m + 9, m + 1, B + 4, m + 10], 'Say': '隔離解除――炉心区画の隔壁が開いた'})
     hz = m + 27
-    c.round_room(m, 62, 15, B + 1, B + 8, lambda x, y, z: 'sculk' if math.sin(x * .8) + math.sin(z * .7 + y) > .9 else c.r.choice(WH), 'polished_deepslate', 0)
+    c.round_room(m, 65, 13, B + 1, B + 8, lambda x, y, z: 'sculk' if math.sin(x * .8) + math.sin(z * .7 + y) > .9 else c.r.choice(WH), 'polished_deepslate', 0)
     for x in range(m - 16, m + 17):
         for z in range(46, 79):
-            q = math.hypot(x - m, z - 62)
-            if q <= 14.6:
+            q = math.hypot(x - m, z - 65)
+            if q <= 12.7:
                 n = math.sin(x * .6) + math.sin(z * .7) + math.sin((x - z) * .3)
                 c.set(x, B, z, 'waxed_copper_grate' if 6 < q < 7.4 else 'verdant_froglight[axis=y]' if q < 2 else 'sculk' if n > .7 else 'polished_deepslate' if q < 6 else 'white_concrete')
                 if q < 14 and n > 1.5:
                     c.put(x, B + 1, z, 'sculk_vein[down=true]') if False else None
     for a in range(8):
         t = a * math.pi / 4 + .39
-        x, z = round(m + math.cos(t) * 13), round(62 + math.sin(t) * 13)
+        x, z = round(m + math.cos(t) * 11.4), round(65 + math.sin(t) * 11.4)
         c.fill(x, B + 1, z, x, B + 8, z, 'waxed_cut_copper'); c.set(x, B + 4, z, 'verdant_froglight[axis=y]')
-        x, z = round(m + math.cos(t) * 5), round(62 + math.sin(t) * 5)
+        x, z = round(m + math.cos(t) * 5), round(65 + math.sin(t) * 5)
         if a % 2 == 0:
             for y in range(B + 5, B + 9):
                 c.set(x, y, z, 'chain[axis=y]')
-    c.set(m, B + 1, 60, f'{NS}:laboratory_gate'); c.set(m, B + 1, 72, f'{NS}:forbidden_arcana_boss_seal')
-    c.minions(m - 11, B + 1, 62, KIND, 0, 5); c.minions(m + 11, B + 1, 62, KIND, 1, 5)
-    c.chest(m, B + 1, 75, 'north', 'relentless_research_tier3'); c.chest(m - 9, B + 1, 70, 'east', 'relentless_research_tier2')
+    c.set(m, B + 1, 64, f'{NS}:laboratory_gate'); c.set(m, B + 1, 72, f'{NS}:forbidden_arcana_boss_seal')
+    c.minions(m - 9, B + 1, 65, KIND, 0, 5); c.minions(m + 9, B + 1, 65, KIND, 1, 5)
+    c.chest(m, B + 1, 76, 'north', 'relentless_research_tier3'); c.chest(m - 8, B + 1, 71, 'east', 'relentless_research_tier2')
     age(c, {A, B}, set(WH) | {'white_concrete', 'light_gray_concrete'}, rubble='tuff_brick', p=.05)
     return c.close()
 

@@ -662,6 +662,9 @@ public final class EventsTest {
             return;
         }
         int alive = wanderers(r).size();
+        if (age % 100 == 50 && !wanderers(r).isEmpty()) {
+            trace(r, "feud", age);
+        }
         if (age < 1200 && alive > r.total / 2) {
             return;
         }
@@ -672,6 +675,18 @@ public final class EventsTest {
             v.discard();
         }
         next(r, r.blows > 0);
+    }
+
+    /** What keeps two at each other from blows: the nearest pair, seen as their own fighting AI sees them. */
+    private static void trace(Run r, String what, long age) {
+        Villager v = wanderers(r).get(0);
+        LivingEntity t = v.getTarget();
+        Villager foe = wanderers(r).stream().filter(x -> x.getPersistentData().hasUUID("OrorParty") && v.getPersistentData().hasUUID("OrorParty")
+            && !x.getPersistentData().getUUID("OrorParty").equals(v.getPersistentData().getUUID("OrorParty"))).min(java.util.Comparator.comparingDouble(v::distanceToSqr)).orElse(null);
+        LOG.info("EVENT-TRACE {} t={} at {} target {} foe {} away {} enemy {} side {} task {} hand {} moving {} noAi {} down {} asleep {}", what, age, v.blockPosition().toShortString(),
+            t == null ? "-" : t.getId() + (foe != null && t.getId() == foe.getId() ? " (foe)" : ""), foe == null ? "-" : foe.getId(), foe == null ? -1 : (int) v.distanceTo(foe),
+            foe != null && AdaptiveCombat.enemy(v, foe), foe == null ? "-" : jp.oror.reborn.combat.Sides.reason(v, foe), VillagerLife.data(v).getString("Task"), v.getMainHandItem(),
+            v.getNavigation().isInProgress(), v.isNoAi(), jp.oror.reborn.combat.MobDown.isDown(v), v.isSleeping());
     }
 
     @SubscribeEvent
@@ -723,7 +738,7 @@ public final class EventsTest {
             // struck by the player: true colours, the whole caravan's
             WanderingTrader v = t.get(0);
             r.player.moveTo(v.getX() + 4, v.getY(), v.getZ(), 0F, 0F);
-            v.hurt(l.damageSources().playerAttack(r.player), 1F);
+            r.note.put("hurt", v.hurt(l.damageSources().playerAttack(r.player), 1F) + " " + v.getHealth() + "/" + v.getMaxHealth());
             r.sub = 3;
             r.count = (int) age;
         } else if (r.sub == 3 && age > r.count + 60) {

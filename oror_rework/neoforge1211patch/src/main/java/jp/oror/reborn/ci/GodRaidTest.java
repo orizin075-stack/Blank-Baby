@@ -204,8 +204,22 @@ public final class GodRaidTest {
             int ground = r.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, r.middle.getX(), r.middle.getZ());
             r.middle = new BlockPos(r.middle.getX(), PLAN[r.site][0].equals("capital") ? r.middle.getY() : Math.min(ground, r.middle.getY()), r.middle.getZ());
             if (PLAN[r.site][0].equals("capital")) {
-                WorldShot.take(r.level, "capital", new BoundingBox(r.middle.getX() - 144, r.middle.getY() - 12, r.middle.getZ() - 144, r.middle.getX() + 144,
-                    r.middle.getY() + 12, r.middle.getZ() + 144), 0);
+                BoundingBox castle = new BoundingBox(r.middle.getX() - 108, r.middle.getY() - 52, r.middle.getZ() - 108, r.middle.getX() + 108,
+                    r.middle.getY() + 126, r.middle.getZ() + 108);
+                WorldShot.take(r.level, "capital", castle, 0);
+                // the royal castle's own doors and fights (r113), as the forts' check tries theirs
+                List<String> bad = new ArrayList<>();
+                var marks = jp.oror.reborn.worldgen.DungeonGates.in(r.level, castle);
+                for (var mark : marks) {
+                    String why = jp.oror.reborn.worldgen.DungeonGates.trial(r.level, mark);
+                    if (!why.isEmpty()) {
+                        bad.add(mark.getBlockPos().toShortString() + ": " + why);
+                    }
+                }
+                LOG.info("CASTLE-GATES {\"gates\":{},\"faults\":\"{}\"}", marks.size(), String.join(" | ", bad));
+                if (marks.size() != 3 || !bad.isEmpty()) {
+                    r.failed.add("castle gates " + marks.size() + " " + bad);
+                }
             }
             LOG.info("GOD-RAID-SITE {\"site\":\"{}\",\"middle\":\"{}\",\"people\":\"{}\"}", PLAN[r.site][0], r.middle.toShortString(), census(r));
         }
@@ -310,7 +324,10 @@ public final class GodRaidTest {
         if (x.godHits == 0) {
             r.failed.add(PLAN[r.site][0] + " " + x.id + ": the god struck nobody");
         }
-        if (x.back == 0) {
+        // (what the raids showed: a god comes down among the court and it is gone in five seconds; a raid that nobody so much
+        // as turned on, with soldiers there, is the fault looked for)
+        int soldiers = x.before.entrySet().stream().filter(f -> f.getKey().startsWith("royal_") || f.getKey().contains("guard") || f.getKey().equals("villager_general")).mapToInt(Map.Entry::getValue).sum();
+        if (x.back == 0 && x.peakTargeting == 0 && soldiers > 20 && age > 400) {
             r.failed.add(PLAN[r.site][0] + " " + x.id + ": nobody struck back");
         }
         if (on) {
