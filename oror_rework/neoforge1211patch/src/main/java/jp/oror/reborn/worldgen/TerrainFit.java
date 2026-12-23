@@ -71,7 +71,7 @@ public final class TerrainFit {
         MISSED = new java.util.concurrent.atomic.AtomicLong();
 
     /** The ground of the templates that have cellars: how high over the bottom of their box one stands. */
-    private static final java.util.Map<String, Integer> GROUND = java.util.Map.of("villager_fortress", 19, "illager_fortress", 19, "illager_city", 19,
+    private static final java.util.Map<String, Integer> GROUND = java.util.Map.of("villager_fortress", 19, "illager_fortress", 19, "illager_city", 31,
         "villager_kingdom", 53, "sword_sanctum", 31, "forbidden_laboratory", 31, "tragedy_theatre", 31);
     /** The structures of the set realm_settlements, found by the seed. */
     private static final java.util.Set<String> REALM = java.util.Set.of("villager_kingdom", "villager_fortress", "illager_fortress", "illager_city");

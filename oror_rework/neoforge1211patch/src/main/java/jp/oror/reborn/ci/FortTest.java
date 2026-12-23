@@ -60,10 +60,10 @@ public final class FortTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
     public static volatile boolean resultLogged;
     private static final String[] FORTS = {"villager_fortress", "illager_fortress", "villager_kingdom", "sword_sanctum", "forbidden_laboratory",
-        "tragedy_theatre"};
+        "tragedy_theatre", "illager_city"};
     /** What each should hold: guns, hidden doors, gates (DungeonGates), chests at least, a dispenser over a gate. */
-    private static final int[] GUNS = {8, 9, 12, 0, 0, 0}, DOORS = {2, 1, 1, 1, 1, 1}, GATES = {0, 0, 4, 2, 2, 2},
-        CHESTS = {12, 12, 75, 7, 7, 7};
+    private static final int[] GUNS = {8, 9, 12, 0, 0, 0, 10}, DOORS = {2, 1, 1, 1, 1, 1, 1}, GATES = {0, 0, 4, 2, 2, 2, 3},
+        CHESTS = {12, 12, 75, 7, 7, 7, 13};
     private static final int FIRE = 700;
     private static Run run;
 
@@ -217,7 +217,7 @@ public final class FortTest {
                 }
                 for (Entity g : r.guns) {
                     // a mark in the air before it: a husk for the kingdom's, a golem for the illagers'
-                    Mob m = (Mob) (r.fort != 1 ? EntityType.HUSK : EntityType.IRON_GOLEM).create(l);
+                    Mob m = (Mob) (r.fort != 1 && r.fort != 6 ? EntityType.HUSK : EntityType.IRON_GOLEM).create(l);
                     if (m == null) {
                         continue;
                     }
