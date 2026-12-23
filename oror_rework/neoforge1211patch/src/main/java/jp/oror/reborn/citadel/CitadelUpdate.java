@@ -823,6 +823,9 @@ public final class CitadelUpdate {
                         skipped++;
                         continue;
                     }
+                    if (level.getBlockEntity(p) instanceof Container had) {
+                        had.clearContent();              // (r113: the castle's own chests stand in this chunk now: their stock is no spill)
+                    }
                     level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
                     spoiled++;
                 }
