@@ -73,6 +73,7 @@ class Grid:
 
     # --- volumes
     def box(self, x0, y0, z0, x1, y1, z1, st, hollow=False, only_empty=False):
+        x0, y0, z0, x1, y1, z1 = (int(round(v)) for v in (x0, y0, z0, x1, y1, z1))
         for x in range(min(x0, x1), max(x0, x1) + 1):
             for y in range(min(y0, y1), max(y0, y1) + 1):
                 for z in range(min(z0, z1), max(z0, z1) + 1):
