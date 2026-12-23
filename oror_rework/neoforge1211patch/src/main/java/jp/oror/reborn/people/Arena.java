@@ -418,6 +418,10 @@ public final class Arena {
         }
     }
 
+    static Vec3 sand() {
+        return bout == null ? Vec3.ZERO : bout.mid;
+    }
+
     static UUID who() {
         return bout == null ? null : bout.p.getUUID();
     }

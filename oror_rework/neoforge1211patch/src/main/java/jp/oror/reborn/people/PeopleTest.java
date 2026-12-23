@@ -244,6 +244,8 @@ public final class PeopleTest {
                 }
                 r.p.setHealth(20);
                 Arena.start(r.p, 0, 2);
+                // (a made-up player is not moved by a teleport)
+                r.p.moveTo(Arena.sand().x, Arena.sand().y, Arena.sand().z, 0, 0);
                 r.since = now;
                 r.step = 6;
             }

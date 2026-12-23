@@ -352,7 +352,7 @@ public final class Guild {
             }
             return;
         }
-        if (q.getLong("Called") > l.getGameTime() - 1200 && q.getLong("Called") <= l.getGameTime()) {
+        if (q.contains("Called") && q.getLong("Called") > l.getGameTime() - 1200 && q.getLong("Called") <= l.getGameTime()) {
             return;
         }
         BlockPos at = PeopleKeeper.stand(l, l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(q.getInt("X"), 0, q.getInt("Z"))));
