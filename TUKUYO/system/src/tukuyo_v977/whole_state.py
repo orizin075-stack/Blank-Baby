@@ -102,7 +102,15 @@ def load_soul(data):
 #          the betrayal: the scar, as strong as the trust the doubt began with. Once the trust is back at BETRAYAL_TRUST
 #          the doubt is gone without a trace (the failure stays in the record of trust). No constant is new; scars of
 #          before stay
-LAWS=(1,2,3,4,5,6,7)
+#   law 8  (generation 4, r31; evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md) law 7, and whether it was a betrayal is told by
+#          the answers since the doubt began, not by all there ever were (the longer one was right, the longer the trust hid
+#          that they no longer are). While a doubt is open the soul keeps the odds that this one has changed (turned): at
+#          first what it did not trust them (1 - the trust the doubt began with, t); one who has not changed is right as
+#          often as t, one who has only as often as DOUBTED; every answer moves the odds by how much better the one fits it
+#          than the other. BETRAYAL_TRUST sure of it: the scar. The odds never fall below the first ones (old rights are not
+#          saved up against a new wrong). A doubt begins and goes as under law 7, and the trust below DOUBTED is still a
+#          betrayal. No constant is new; a doubt of law 7 goes on from where it is
+LAWS=(1,2,3,4,5,6,7,8)
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
@@ -213,7 +221,7 @@ def domain_trust_record(s,relation,domain):
     r=((s.get('trust_domain') or {}).get(relation) or {}).get(domain)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False,seven=False):
+def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False,seven=False,eight=False):
     # six: law 6 - the variables of how it takes what comes settle back, and near a bound move less
     def move(k,d):
         t=s.setdefault('temper',dict(TEMPER0))
@@ -257,10 +265,17 @@ def _law5(s,kind,v,imp,theme,relation,*,fine=False,six=False,seven=False):
             if seven:                                            # law 7: a doubt first; it is a betrayal when the trust is lost
                 t1=trust_record(s,rel);first=not helped and rel not in doubts and t0>=BETRAYAL_TRUST and t1<BETRAYAL_TRUST and not scarred
                 lost=not helped and rel in doubts and t1<DOUBTED and not scarred
+                if eight and (first or rel in doubts) and not scarred:   # law 8: has this one changed? the odds of it, from the answers since the doubt began
+                    b=doubts.get(rel,round(t0,6));never=(1-b)/b;odds=s.setdefault('turned',{})
+                    odds[rel]=round(max(never,odds.get(rel,never if first else DOUBTED/b)*(DOUBTED/b if helped else DOUBTED/(1-b))),6)   # (a doubt of law 7: one failure so far)
+                    lost=lost or not helped and not first and odds[rel]/(1+odds[rel])>=BETRAYAL_TRUST
                 if first:s.setdefault('doubts',{})[rel]=round(t0,6)
                 elif lost or helped and rel in doubts and t1>=BETRAYAL_TRUST:
                     betrayed=doubts.pop(rel)
                     if not doubts:s.pop('doubts',None)
+                    if eight and 'turned' in s:
+                        s['turned'].pop(rel,None)
+                        if not s['turned']:s.pop('turned')
             if (lost if seven else not helped and t0>=BETRAYAL_TRUST and not scarred):
                 sid=hashlib.sha256(f"betrayal:{rel}:{s['update_seq']}".encode()).hexdigest()[:16]
                 scars.append({'scar_id':sid,'kind':'betrayal','theme':base,'relation':rel,'strength':round(betrayed,6)});scar_now=True
@@ -328,7 +343,7 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
     if law==2:return _law2(s,kind,v,imp,theme,relation)
     if law==3:return _law3(s,kind,v,imp,theme,relation)
     if law==4:return _law4(s,kind,v,imp,theme,relation)
-    if law>=5:return _law5(s,kind,v,imp,theme,relation,fine=fine,six=law>=6,seven=law>=7)
+    if law>=5:return _law5(s,kind,v,imp,theme,relation,fine=fine,six=law>=6,seven=law>=7,eight=law>=8)
     if theme:
         t=s['themes'].setdefault(theme,{'weight':0.0,'encounters':0});t['encounters']+=1;t['weight']=round(max(-2,min(2,t['weight']+v*imp*0.25)),6)
     if kind in ('discovery','learning'):

@@ -47,7 +47,7 @@ from pathlib import Path
 from . import own
 
 THEME='g4:'
-LAW=7          # the soul law of generation-4 experiences (law 2 before the fourth round, 3 before r18, 4 before r19, 5 before r26, 6 before r30; every event records its law)
+LAW=8          # the soul law of generation-4 experiences (law 2 before the fourth round, 3 before r18, 4 before r19, 5 before r26, 6 before r30, 7 before r31; every event records its law)
 LESSON='lesson'   # its own answers as its lessons found them (tukuyo_v1022.lesson_outcome): kept apart from the ways of reading, so no answer waits on it
 RECOVERED=('recovered',0.4,0.3,'g4:recovered','')   # law 4: it finished a thought a stop had interrupted (survival grows)
 EPISODE='tukuyo.g4.episode/1'
@@ -579,6 +579,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
          'soul':{'core_values':s.get('core_values'),'vows':s.get('vows'),'g4_themes':{k:v for k,v in s.get('themes',{}).items() if k.startswith(THEME)}},
          'likes':[{'topic':k,'ja':TOPICS[k][0],'en':TOPICS[k][1],'how_much':round(v,4)} for k,v in likes(s).items() if v>0],     # r28: what it lived well (topics.py)
          **({'doubts':{k:v for k,v in s['doubts'].items()}} if s.get('doubts') else {}),     # r30 (soul law 7): whom it trusted, was failed by once, and is not sure of now
+         **({'turned':{k:round(v/(1+v),4) for k,v in s['turned'].items()}} if s.get('turned') else {}),     # r31 (soul law 8): how sure it is that they have changed (0 to 1)
          'heart':{'emotion':h.get('emotion'),'active_goal':(h.get('active_goal') or {}).get('goal')},
          'life_story':life_story(data),
          'self_knowledge':self_knowledge(data),

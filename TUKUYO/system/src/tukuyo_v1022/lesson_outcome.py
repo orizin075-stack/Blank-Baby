@@ -17,7 +17,7 @@ for nothing.
 from __future__ import annotations
 import re,unicodedata
 
-LAW=7      # 6 before r30: the same for a lesson; what it lives of a teacher's failure differs (law 7)
+LAW=8      # 6 before r30, 7 before r31: the same for a lesson; what it lives of a teacher's failures differs (laws 7 and 8)
 SKILL='lesson'
 RIGHT=('right','held')
 

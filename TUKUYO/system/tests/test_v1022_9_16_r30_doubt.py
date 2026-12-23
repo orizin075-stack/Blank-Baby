@@ -20,7 +20,7 @@ def wrong(s,n=1,law=7,rel='t'):
     return s
 T=lambda s,rel='t':W.trust_record(s,rel)
 
-def test_the_current_law():assert life.LAW==O.LAW==7==max(W.LAWS)
+def test_the_law_is_kept():assert 7 in W.LAWS and life.LAW==O.LAW==max(W.LAWS)
 def test_a_slip_is_a_doubt_and_no_scar():
     s=right(soul(),8);t0=T(s);z=wrong(s);assert t0>=W.BETRAYAL_TRUST>T(z) and z['doubts']=={'t':round(t0,6)} and z['scars']==[]
     assert len(wrong(s,law=6)['scars'])==1 and 'doubts' not in wrong(s,law=6)                                    # as it was
@@ -70,7 +70,7 @@ def test_an_individual_doubts_and_trusts_again(tmp_path):
         w,r=ask();assert w.get('also')                                                                          # tested at every ask while it doubts
         if r.get('doubt'):break
     assert r['doubt']=='gone' and 'doubts' not in cli(d,'g4-self') and W.load_soul(d)['scars']==[]
-    ev=[json.loads(x) for x in (d/'v977'/'SOUL_EVENTS.jsonl').read_text().splitlines()];assert {e['law'] for e in ev}=={7}
+    ev=[json.loads(x) for x in (d/'v977'/'SOUL_EVENTS.jsonl').read_text().splitlines()];assert {e['law'] for e in ev}=={O.LAW}
     assert cli(d,'whole-audit')['ok'] and cli(d,'soul-identity-audit')['ok']
 
 def test_the_measuring_tool():

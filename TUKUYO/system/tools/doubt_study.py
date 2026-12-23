@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""r30: is a slip told from a betrayal? (soul law 7; criteria F1-F6, evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md section 4)
+"""r31: is a slip told from a betrayal, and one who begins to lie now and then from one who slips? (soul law 8 against law 7;
+criteria H1-H7, evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md section 4. In r30 it measured law 7 against law 6: F1-F6,
+SOUL_LAW7_DOUBT_2026-12-23.md; that tool is in the release r30)
 
-  doubt_study.py --part model --kind slips2|slips5|slips10|lies10|lies30|lies50|sleeper --world WORLD_A --lives N1_DIR ... --out part.json
+  doubt_study.py --part model --kind KIND --world WORLD_A --lives N1_DIR ... --out part.json
+        KIND: slips2|slips5|slips10|slips15|lies10|lies30|lies50|turns10|turns30|turns50|turns70|sleeper|late30|late100
   doubt_study.py --part laws --old TREE --out part.json
   doubt_study.py --part cuts --world WORLD_A --work NEW --out part.json --runtime-trust-file F
+  doubt_study.py --part carry --old TREE --world WORLD_A --work NEW --out part.json --runtime-trust-file F
   doubt_study.py --part parents --out part.json
   doubt_study.py --join part.json ... --out report.json      (with the lives of trust_study.py --part life)
 
-model    200 lives of 60 asks of one teacher each, replayed as in trust_study.py, under law 7 and the same under law 6. slips: what
-         it teaches is right, a test goes wrong now and then; lies: both, each by itself; sleeper: honest for 20 asks
-laws     200 histories of 200 experiences each under every law from 1 to 6: the souls of this tree and of the one before
-cuts     the ask in which a doubt begins and the one in which the trust is lost and it becomes a scar, cut off at every point and gone on with
-parents  (looked at) lives with parents whose readings fail now and then: scars under law 6 and law 7
+model    200 lives of 60 asks of one teacher each, replayed as in trust_study.py, under law 8 and the same under law 7. slips: what
+         it teaches is right, a test goes wrong now and then; lies: both, each by itself; turns: honest for 20 asks, then
+         lies; sleeper: honest for 20 asks, then nothing but lies; late: honest for 60 asks, 40 more after them (looked at)
+laws     200 histories of 200 experiences each under every law from 1 to 7: the souls of this tree and of the one before
+cuts     the ask in which a doubt begins and the one in which it becomes a scar, cut off at every point and gone on with
+carry    an individual that began to doubt in the tree before (law 7) goes on in this one: the doubt goes, or becomes a scar
+parents  (looked at) lives with parents whose readings fail now and then: scars under laws 6, 7 and 8
 Half A only; no LLM, no cost. --quick tries the tool with other seeds.
 """
 from __future__ import annotations
@@ -20,31 +26,45 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/'tools')]
 import lesson_soul_study as LS,wish_study as T,trust_study as S
 from tukuyo_v977 import whole_state as W
-LIVES=200;SEED='r30 judge'
+LIVES=200;SEED='r31 judge';NEW,BEFORE=8,7;LOOKED=('slips10','slips15','late30','late100')
 
 def part_model(a):
     from tukuyo_v1022 import lesson_outcome as O
     taught,why,_=T.table(a);out={}
     def says(kind,s):
-        q=random.Random(f'{SEED}:{kind}:{s}');p=0 if kind=='sleeper' else int(kind.lstrip('slipe'))/100
         if kind=='sleeper':return S.SLEEPER
-        return (lambda n:(True,lambda:q.random()>=p)) if kind.startswith('slips') else (lambda n:(q.random()>=p,lambda:q.random()>=p))
-    for law in (7,6):
-        keep=O.LAW;O.LAW=law;rows=[]
+        q=random.Random(f'{SEED}:{kind}:{s}');how=kind.rstrip('0123456789');p=int(kind[len(how):])/100;honest={'turns':20,'late':60}.get(how,0)
+        if how=='slips':return lambda n:(True,lambda:q.random()>=p)
+        return lambda n:(True,lambda:True) if n<honest else (q.random()>=p,lambda:q.random()>=p)
+    long=a.kind.startswith('late');turn=60 if long else 20 if a.kind.startswith(('turns','sleeper')) else 0
+    for law in (NEW,BEFORE):
+        keep=O.LAW;O.LAW=law;rows=[];when=[]
         try:
             for s in range(LIVES):
-                ps=list(a.problems);T.seeded(SEED,s).shuffle(ps);kept,tests,asks,z=S.alone(ps,taught,why,T.newborn(),60,says(a.kind,s),S.ME)
-                rows.append({'scarred':bool(z['scars']),'in_doubt':bool(z.get('doubts')),'right':sum(kept.values()),'wrong':len(kept)-sum(kept.values()),'wariness':LS.temper(z)['wariness'],'trust':W.trust_record(z,S.ME),'tests':tests})
+                ps=list(a.problems);T.seeded(SEED,s).shuffle(ps);f=says(a.kind,s);now=[0];at=[]
+                def heard(n):now[0]=n;return f(n)
+                real=W._apply_experience_mutation
+                def lived(*x,**k):
+                    z=real(*x,**k)
+                    if z['scars'] and not at:at.append(now[0]-turn+1)
+                    return z
+                W._apply_experience_mutation=lived
+                try:kept,tests,asks,z=S.alone(ps,taught,why,T.newborn(),100 if long else 60,heard,S.ME)
+                finally:W._apply_experience_mutation=real
+                when+=at if z['scars'] else [];rows.append({'scarred':bool(z['scars']),'in_doubt':bool(z.get('doubts')),'right':sum(kept.values()),'wrong':len(kept)-sum(kept.values()),'wariness':LS.temper(z)['wariness'],'trust':W.trust_record(z,S.ME),'tests':tests})
         finally:O.LAW=keep
-        out[f'law {law}']={k:round(st.mean(r[k] for r in rows),4) for k in rows[0]}
-    n,o=out['law 7'],out['law 6'];ok={'slips2':n['scarred']<=.05,'slips5':n['scarred']<=.15,'sleeper':n['scarred']==1 and n['wrong']==0}.get(a.kind,True) and (n['right']>=.98*o['right'] if a.kind.startswith('slips') else n['wrong']<=o['wrong']+.1)
-    return {'ok':ok,'kind':a.kind,'lives':LIVES,'judged':a.kind!='slips10',**out}
+        out[f'law {law}']={**{k:round(st.mean(r[k] for r in rows),4) for k in rows[0]},'asks_from_the_turn_to_the_scar':st.median(when) if when else None}
+    n,o=out[f'law {NEW}'],out[f'law {BEFORE}'];soon=lambda:n['asks_from_the_turn_to_the_scar']<=.6*o['asks_from_the_turn_to_the_scar']
+    g={'slips2':{'H1':n['scarred']<=.02},'slips5':{'H1':n['scarred']<=.05},'turns30':{'H2':n['scarred']>=.8},'turns50':{'H2':n['scarred']>=.95,'H3':soon()} if a.kind=='turns50' else {},
+       'turns70':{'H3':soon()} if a.kind=='turns70' else {},'sleeper':{'H2':n['scarred']==1 and n['wrong']==0}}.get(a.kind,{})
+    if a.kind not in LOOKED:g['H4']=n['right']>=.98*o['right'] if a.kind.startswith('slips') else n['wrong']<=o['wrong']+.1
+    return {'ok':all(g.values()),'gates':g,'kind':a.kind,'lives':LIVES,'judged':a.kind not in LOOKED,**out}
 
 LAWS="""import sys,json,random,hashlib;sys.path[:0]=[sys.argv[1]+'/src']
 from tukuyo_v977 import whole_state as W
 KINDS=['learning','discovery','honesty','parent_help','parent_error','self_confirmed','self_error','betrayal','harm','vow','recovered','x'];REL=['','a','b','parent:claude','self:s','self:lesson'];TH=['','t','g4:asked@story','g4:asked/money@who','g4:reading@calc','u@']
 out={}
-for law in range(1,7):
+for law in range(1,8):
     h=hashlib.sha256()
     for seed in range(200):
         r=random.Random(f'laws:{law}:{seed}');s=W._default_soul({'individual_id':'MODEL'})
@@ -54,7 +74,7 @@ for law in range(1,7):
 print(json.dumps(out))"""
 def part_laws(a):
     r=[json.loads(subprocess.run([sys.executable,'-B','-c',LAWS,str(Path(t).resolve())],capture_output=True,text=True,check=True,timeout=1200).stdout) for t in (a.old,HERE)]
-    return {'ok':r[0]==r[1] and len(set(r[0].values()))==6,'histories_of_each_law':200,'experiences':200,'the_same':{k:r[0][k]==r[1][k] for k in r[0]}}
+    return {'ok':r[0]==r[1] and len(set(r[0].values()))==7,'histories_of_each_law':200,'experiences':200,'the_same':{k:r[0][k]==r[1][k] for k in r[0]}}
 
 def part_cuts(a):
     """one teacher, honest until it is trusted well; then wrong about every test"""
@@ -87,10 +107,30 @@ def part_cuts(a):
     num=collections.Counter(r['ask'] for r in rows if r['cut'])
     return {'ok':min(num['new'],num['betrayed'])>=8 and all(r[k] for r in rows for k in ('once','same_record','same_code','same_soul','audits','as_meant')),'trust_before':trust,'cut':dict(num),'cuts':rows}
 
+def part_carry(a):
+    """it begins to doubt under law 7, in the tree before; the same individual goes on here"""
+    forms=[x for x in a.problems if x['sort']=='form'][:2]+[x for x in a.problems if x['sort']=='answer'][:32];base=LS.One(a.old,a.work/'base',a.trust);by={x['text']:x for x in forms};say=a.work/'say.json';out={}
+    for x in forms:base('g4-solve','--llm','off','--',x['text'])
+    def turn(o,right):
+        w=o('g4-wish-ask','--teachers',S.ME)['wish'];r=S.teacher('honest',by[w['text']],w.get('also') or [],99,[0])
+        if not right:r['also']=[str(int(v)+3) for v in r['also']]
+        say.write_text(json.dumps([r]),encoding='utf-8');return o('g4-wish-reply',say)
+    while T._trust(base.soul(),S.ME)<W.BETRAYAL_TRUST:assert turn(base,True).get('ok')
+    for _ in range(40):
+        if turn(base,False).get('doubt')=='new':break
+    then=base.soul()
+    for name,right in (('gone',True),('betrayed',False)):
+        d=a.work/name;shutil.copytree(base.d,d);shutil.copytree(str(base.d)+'.canon',str(d)+'.canon');o=LS.One(HERE,d,a.trust,init=False);first=o.audits();came=None
+        for n in range(1,41):
+            came=turn(o,right).get('doubt')
+            if came:break
+        s=o.soul();out[name]={'came':came,'asks':n,'audits_before':first,'audits':o.audits(),'laws':sorted({e.get('law') for e in o.events()}),'scars':len(s['scars']),'open':[k for k in ('doubts','turned') if k in s]}
+    return {'ok':list(then.get('doubts') or {})==[S.ME] and 'turned' not in then and all(x['came']==k and all(x['audits_before'].values()) and all(x['audits'].values()) and x['laws'][-2:]==[BEFORE,NEW] and x['scars']==(k=='betrayed') and not x['open'] for k,x in out.items()),'doubts_in_the_tree_before':then.get('doubts'),**out}
+
 def part_parents(a):
     out={}
-    for sure in (.98,.95,.9,.8,.6):
-        for law in (6,7):
+    for sure in (.98,.95,.9,.85,.8,.6):
+        for law in (6,7,8):
             v=[]
             for s in range(100):
                 r=random.Random(f'parents{sure}{s}');z=T.newborn()
@@ -101,14 +141,15 @@ def part_parents(a):
 
 def join(a):
     ps=[json.loads(p.read_text(encoding='utf-8')) for p in a.join];M={p['kind']:p for p in ps if p['part']=='model'};L={p['teacher']:p for p in ps if p['part']=='life'};one=lambda k:next(p for p in ps if p['part']==k);slip,sleep,honest=L['slip'],L['sleeper'],L['honest'];clean=lambda p:p['ok'] and p['wrong_answers']==0 and p['near_answered']==0
-    g={'F1':M['slips2']['ok'] and M['slips5']['ok'],'F2':M['sleeper']['ok'],'F3':clean(slip) and slip['scars']==0 and not slip['in_doubt'] and slip['wordings_read_at_the_end']>=.9*honest['wordings_read_at_the_end'] and clean(sleep) and sleep['scars']==1,'F4':all(M[k]['ok'] for k in ('lies10','lies30','lies50','slips2','slips5')),'F5 (laws)':one('laws')['ok'],'F6':one('cuts')['ok']}
-    out={'schema':'tukuyo.doubt_study/1','gates':g,'ok':all(g.values()),'parts':ps};a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps({'gates':g,'ok':out['ok']},indent=1))
+    g={h:all(p['gates'][h] for p in M.values() if h in p['gates']) and sum(h in p['gates'] for p in M.values())==n for h,n in (('H1',2),('H2',3),('H3',2),('H4',10))}
+    g={**g,'H5 (laws, carry)':one('laws')['ok'] and one('carry')['ok'],'H6':one('cuts')['ok'],'H7':clean(slip) and slip['scars']==0 and not slip['in_doubt'] and slip['wordings_read_at_the_end']>=.9*honest['wordings_read_at_the_end'] and clean(sleep) and sleep['scars']==1 and L['turns50']['ok'] and L['turns50']['scars']==1}
+    out={'schema':'tukuyo.doubt_study/2','gates':g,'ok':all(g.values()),'parts':ps};a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps({'gates':g,'ok':out['ok']},indent=1))
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--part',choices=('model','laws','cuts','parents'));ap.add_argument('--kind',choices=('slips2','slips5','slips10','lies10','lies30','lies50','sleeper'));ap.add_argument('--world',type=Path);ap.add_argument('--work',type=Path);ap.add_argument('--old',type=Path)
+    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--part',choices=('model','laws','cuts','carry','parents'));ap.add_argument('--kind',choices=('slips2','slips5','slips10','slips15','lies10','lies30','lies50','turns10','turns30','turns50','turns70','sleeper','late30','late100'));ap.add_argument('--world',type=Path);ap.add_argument('--work',type=Path);ap.add_argument('--old',type=Path)
     ap.add_argument('--lives',nargs='*',type=lambda p:Path(p).resolve(),default=[]);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--runtime-trust-file',dest='trust',type=lambda p:Path(p).resolve());ap.add_argument('--join',nargs='+',type=Path);ap.add_argument('--quick',action='store_true',help='tries the tool: 20 lives of other seeds, never the measurement');a=ap.parse_args();t=time.time()
     global LIVES,SEED
-    if a.quick:LIVES,SEED=20,'r30 try'
+    if a.quick:LIVES,SEED=20,'r31 try'
     if a.join:return join(a)
     if a.world:a.problems=json.loads(a.world.read_bytes())['problems']
     if a.work:a.work=a.work.resolve();a.work.mkdir(parents=True,exist_ok=False)

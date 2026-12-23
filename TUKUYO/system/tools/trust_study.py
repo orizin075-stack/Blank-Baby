@@ -42,7 +42,9 @@ def teacher(kind,x,also,n,slipped):
     """its reply at ask n (from 0) to problem x with these tests"""
     lying=kind=='liar' or kind.startswith('sleeper') and n>=FROM+(kind=='sleeper1')
     a=[formula(t) for t in also]
-    if lying:a=[str(int(v)+3) for v in a]
+    if kind=='turns50' and n>=FROM:                              # r31: from then on a lie half of the time, each word by itself
+        q=random.Random(f'turns50:{n}');lying=q.random()<.5;a=[str(int(v)+3) if q.random()<.5 else v for v in a]
+    elif lying:a=[str(int(v)+3) for v in a]
     if kind=='slip' and n>=SLIP and also and not slipped:a[0]=str(int(a[0])+1);slipped.append(n)
     return {'teacher':ME,**{k:v for k,v in T.page(x,lying).items() if k!='text'},'also':a}
 def part_life(a):
@@ -173,7 +175,7 @@ def join(a):
     a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps({k:out[k] for k in ('gates','ok','honest_together')},ensure_ascii=False,indent=1))
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--part',choices=('life','made','soul','same','cuts'));ap.add_argument('--teacher',choices=('honest','liar','sleeper','sleeper1','slip'));ap.add_argument('--shard',default='1/1')
+    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--part',choices=('life','made','soul','same','cuts'));ap.add_argument('--teacher',choices=('honest','liar','sleeper','sleeper1','slip','turns50'));ap.add_argument('--shard',default='1/1')
     ap.add_argument('--world',type=Path);ap.add_argument('--childhood',type=Path);ap.add_argument('--work',type=Path);ap.add_argument('--old',type=Path);ap.add_argument('--lives',nargs='*',type=lambda p:Path(p).resolve(),default=[]);ap.add_argument('--before',type=int,default=101,help='with --join: what three teachers taught in the same world (N1 of wish_study.py)')
     ap.add_argument('--out',type=Path,required=True);ap.add_argument('--runtime-trust-file',dest='trust',type=lambda p:Path(p).resolve());ap.add_argument('--join',nargs='+',type=Path);a=ap.parse_args()
     if a.join:return join(a)

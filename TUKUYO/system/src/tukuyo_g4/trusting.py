@@ -76,7 +76,7 @@ def due(entries,soul,teacher):
     from tukuyo_v1022.lesson_outcome import relation
     s=standing(entries,teacher)
     if s['row']<NEED:return NEED-s['row']
-    # right again, but not trusted yet, or in doubt (soul law 7: it trusted them well, and they failed it): each ask is a chance
+    # right again, but not trusted yet, or in doubt (soul laws 7 and 8: it trusted them well, and they failed it): each ask is a chance
     if trust_record(soul,relation(teacher))<TRUSTED or relation(teacher) in (soul.get('doubts') or {}):return 1
     w=temper(soul)['wariness'];k=s['since']+1;return int(math.floor(w*k)>math.floor(w*(k-1)))
 
