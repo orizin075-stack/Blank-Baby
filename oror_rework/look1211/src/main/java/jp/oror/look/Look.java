@@ -1303,8 +1303,15 @@ public final class Look {
     private static int portraitScenes(Minecraft mc, int from) {
         int at = from;
         int k = 0;
+        java.util.List<String> all = new java.util.ArrayList<>();
         for (String id : godsWaza()) {
-            String character = id.substring(0, id.lastIndexOf('_'));
+            all.add(id.substring(0, id.lastIndexOf('_')));
+        }
+        // (r113) and the people of the realm and the king's court, redrawn as the gods were
+        all.addAll(java.util.List.of(("hanaen shirin qualia byakuto rurika grete juno leohart chiho lyselia fioretta shiori sephilia sakuma serephia orvio phronophoros "
+            + "axiom mangan verinoea metsuen mirei gozo noel togo tomari kinsei lunaria iroha homura genzo mitsuba sawarabi clemens kuro kingdom_guard imperial_guard "
+            + "royal_bodyguard royal_mage royal_archmage royal_sage villager_general villager_king").split(" ")));
+        for (String character : all) {
             int kk = k++;
             int t0 = at;
             PLAN.put(t0, () -> {
@@ -1591,7 +1598,10 @@ public final class Look {
             try {
                 java.util.Map<?, ?> types = (java.util.Map<?, ?>) Class.forName("jp.oror.reborn.OrorReborn").getField("TYPES").get(null);
                 Object holder = types.get(character);
-                net.minecraft.world.entity.EntityType<?> type = (net.minecraft.world.entity.EntityType<?>) holder.getClass().getMethod("get").invoke(holder);
+                // (r113) the realm's people and its court are not among the gods' types
+                net.minecraft.world.entity.EntityType<?> type = holder == null
+                    ? net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", character))
+                    : (net.minecraft.world.entity.EntityType<?>) holder.getClass().getMethod("get").invoke(holder);
                 Entity e = type.create(level);
                 if (e instanceof net.minecraft.world.entity.Mob m) {
                     m.moveTo(sx, (int) sy, sz + 10, 180F, 0F);
@@ -1600,9 +1610,11 @@ public final class Look {
                     m.setPersistenceRequired();
                     m.addTag("oror_look");
                     level.addFreshEntity(m);
-                    Class.forName("jp.oror.reborn.waza.WazaEngine").getMethod("testMode", Class.forName("jp.oror.reborn.SupremeEntity"), boolean.class)
-                        .invoke(null, m, true);
                     wazaCaster = m;
+                    Class<?> supreme = Class.forName("jp.oror.reborn.SupremeEntity");
+                    if (supreme.isInstance(m)) {
+                        Class.forName("jp.oror.reborn.waza.WazaEngine").getMethod("testMode", supreme, boolean.class).invoke(null, m, true);
+                    }
                 }
                 net.minecraft.world.entity.Mob d = net.minecraft.world.entity.EntityType.HUSK.create(level);
                 if (d != null) {
