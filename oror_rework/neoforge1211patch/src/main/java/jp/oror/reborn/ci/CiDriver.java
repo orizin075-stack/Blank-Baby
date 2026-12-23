@@ -108,6 +108,7 @@ public final class CiDriver {
                 case "realms" -> "oror realms test";
                 case "people" -> "oror people test";
                 case "domains" -> "oror domain test";
+                case "wildraid" -> "oror wildtest";
                 default -> null;
             };
             if (CHECKS.get(next).equals("idle")) {
@@ -197,6 +198,7 @@ public final class CiDriver {
             case "realms" -> jp.oror.reborn.realm.RealmTest.resultLogged;
             case "people" -> jp.oror.reborn.people.PeopleTest.resultLogged;
             case "domains" -> jp.oror.reborn.movie.DomainTest.resultLogged;
+            case "wildraid" -> WildRaidTest.resultLogged;
             default -> true;
         };
     }
