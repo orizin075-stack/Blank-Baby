@@ -762,21 +762,21 @@ def yggdrasil():
     for a, w, L in ((0.5, 5.0, 17), (2.0, 4.0, 14), (3.3, 5.4, 18), (4.4, 3.6, 13), (5.5, 4.4, 15)): x, z = math.cos(a) * 22.6, math.sin(a) * 22.6; CI.box(trunk, (x - w / 2, 21, z), (x + w / 2, 21 + L, z), water, rot=(0, math.pi / 2 - a, 0), pivot=(x, 0, z))
     crown = r.bone('crown', trunk, (0, -18, 0), anim='sway', ax=2, amp=0.012, speed=0.025)
     # boughs, each to its own cloud of leaves; nine worlds hang between them
-    BG = [(k * 2 * math.pi / 7 + 0.1, 23 + (k % 3) * 3, -31 - (k * 7 % 4) * 3.4) for k in range(7)] + [(k * 2 * math.pi / 4 + 0.7, 13, -46 - (k % 2) * 4) for k in range(4)]
+    BG = [(k * 2 * math.pi / 7 + 0.1, 25 + (k % 3) * 3, -27 - (k * 7 % 4) * 5.0) for k in range(7)] + [(k * 2 * math.pi / 4 + 0.7, 13, -49 - (k % 2) * 6) for k in range(4)]
     def boughs(P):
         d = None
         for a, R_, y in BG: e = path(P, [(0, -20, 0), (math.cos(a) * R_ * 0.4, (y - 20) / 2 - 1, math.sin(a) * R_ * 0.4), (math.cos(a) * R_ * 0.94, y + 1, math.sin(a) * R_ * 0.94)], (5.0, 3.2, 1.8)); d = e if d is None else su(d, e, 2)
         return d
     carve(crown, boughs, (-32, -56, -32), (32, -16, 32), 2.0, bark)
-    for k, (a, R_, y) in enumerate(BG + [(0, 0, -57)]):
-        c = V(math.cos(a) * R_, y, math.sin(a) * R_); q = (12.5, 6.2, 12.5) if k < 7 else (11, 6.6, 11) if k < 11 else (12, 7.4, 12)
+    for k, (a, R_, y) in enumerate(BG + [(0, 0, -62)]):
+        c = V(math.cos(a) * R_, y, math.sin(a) * R_); q = (10.4, 4.8, 10.4) if k < 7 else (9.4, 5.0, 9.4) if k < 11 else (9.6, 6.0, 9.6)
         carve(crown, lambda P: np.minimum(el(P, tuple(c), q), el(P, tuple(c + V(2.0, -4.0, 1.0)), (q[0] * 0.66, q[1] * 0.8, q[2] * 0.66))) + 3.4 * (vnoise(P, 4.0, 110 + k) - 0.5) + 2.0 * np.maximum(0, P[..., 1] - c[1] - 1) * 0.3, tuple(c - V(16, 14, 16)), tuple(c + V(16, 9, 16)), 2.25, leaf)
         for j in range(7 if k < 7 else 4):
             b = rng.uniform(0, 2 * math.pi); x, z = c[0] + math.cos(b) * q[0] * 0.74, c[2] + math.sin(b) * q[2] * 0.74; L = rng.uniform(7, 17); CI.box(crown, (x - 1.3, c[1] + 2, z), (x + 1.3, c[1] + 2 + L, z), vine, rot=(0, b, 0), pivot=(x, 0, z))
     WC = [('#ffd75e', '#fff3b8', '#c98a1e'), ('#4fb4f2', '#c8f0ff', '#2a6ac0'), ('#e07ad8', '#ffd0f4', '#9a3aa8'), ('#58c878', '#d8ffc8', '#2a8a4a'), ('#a9d8f8', '#ffffff', '#6a9ad0'), ('#8a7af0', '#d8d0ff', '#4a3ab0'), ('#ff9a5a', '#ffe0b0', '#c8502a'), ('#f0ece0', '#ffffff', '#b8b09a'), ('#ff7a8a', '#ffd0d0', '#b83a50')]
-    spots = [(0, -47, -22), (-20, -38, -19), (19, -40, -18), (-27, -24, -6), (26, -25, -8), (-13, -26, -23), (13, -27, -24), (-17, -34, 22), (18, -36, 20)]
+    spots = [(0, -53, -20), (-17, -46, -18), (17, -45, -19), (-29, -31, -13), (28, -30, -14), (-11, -30, -25), (12, -29, -25), (-17, -37, 24), (19, -39, 22)]
     for k, ((x, y, z), (c0, c1, c2)) in enumerate(zip(spots, WC)):
-        b = r.bone('world%d' % (k + 1), crown, (x, y, z), anim='pulse', amp=0.05, speed=0.05, phase=k); R_ = 5.6 if k == 0 else 4.7
+        b = r.bone('world%d' % (k + 1), crown, (x, y, z), anim='pulse', amp=0.05, speed=0.05, phase=k); R_ = 6.4 if k == 0 else 5.4
         def world(P, face, wn, c0=c0, c1=c1, c2=c2, k=k): s = blend(tile(P, c0), c1, (vnoise(P, 2.6, 130 + k) - 0.5) * 8); s = blend(s, c2, (vnoise(P, 2.2, 150 + k) - 0.6) * 9); return s, np.full(P.shape[:-1], 0.3)
         carve(b, lambda P: el(P, (x, y, z), (R_, R_, R_)), (x - R_ - 1, y - R_ - 1, z - R_ - 1), (x + R_ + 1, y + R_ + 1, z + R_ + 1), 1.0, field(world, c0, amp=0.12))
         for h in range(3):
