@@ -264,8 +264,15 @@ def face_gaia(spec, skin, hair, build):
     return f, g
 
 
+def face_void(spec, skin):
+    """Nobody in the clothes: darkness, and two soft lights where eyes would be."""
+    f = np.tile(C('#07060c'), (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); c = C(spec.get('lights', '#b99cf4'))
+    for x in (2, 5): f[4, x], f[5, x] = c * 0.62, c; g[4:6, x, :3], g[4:6, x, 3] = f[4:6, x], 150
+    return f, g
+
+
 def head_fn(spec, skin, hair, build):
-    face, fglow = face_own(spec['own'], skin) if spec.get('own') else (face8 if not SOFT else face_gaia if spec.get('veil') or EYE_SHAPE.get(spec.get('style', 'normal')) == 'void' else face_maid)(spec, skin, hair, build)
+    face, fglow = face_own(spec['own'], skin) if spec.get('own') else face_void(spec, skin) if SOFT and not spec.get('veil') and EYE_SHAPE.get(spec.get('style', 'normal')) == 'void' else (face8 if not SOFT else face_gaia if spec.get('veil') or EYE_SHAPE.get(spec.get('style', 'normal')) == 'void' else face_maid)(spec, skin, hair, build)
 
     def fn(face_name, W, H, s):
         if face_name == 'front':
@@ -630,18 +637,14 @@ def locks(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, 
 # ---------------------------------------------------------------------------- one face each (faces113.LOOK)
 def face_own(k, skin):
     """The face of the user's two pictures (face_maid), in its owner's own colours: see faces113."""
-    f = np.tile(C(skin), (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); white = C('#eceaf0' if lum(skin) > 0.45 else '#e2dcd8'); lid = k.get('lid'); dark = lum(skin) < 0.45
+    f = np.tile(C(skin), (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); white = C('#eeecf2') * 0.86 + C(skin) * 0.14 if lum(skin) > 0.62 else C('#e6e0de') * 0.72 + C(skin) * 0.28; lid = k.get('lid')      # ("怖い") the white a little into the skin: no stare
     for x, w, ic, side in ((2, 1, k['er'], 'r'), (5, 6, k['el'], 'l')):
         f[4, x], f[5, x] = C(ic[0]), C(ic[1]); f[4, w] = f[5, w] = white
-        if k.get('shut') == side: f[4, x] = f[4, w] = C(shade(skin, 0.9)); f[5, x] = f[5, w] = C(shade(skin, 0.42)); continue
-        if lid == 'half': f[4, w] = C(shade(skin, 0.84))
-        elif lid == 'droop': f[4, w] = f[4, w] * 0.35 + C(shade(skin, 0.94)) * 0.65
-        elif lid == 'sharp': f[5, w] = f[5, w] * 0.3 + C(shade(skin, 0.96)) * 0.7
+        if k.get('shut') == side: f[4, x] = f[4, w] = C(shade(skin, 0.94)); f[5, x] = f[5, w] = C(skin); continue      # the closed lid's line is laid on (orn 'shut')
+        if lid == 'droop': f[4, w] = f[4, w] * 0.6 + C(shade(skin, 0.94)) * 0.4
     if k.get('brow'):
-        kind, col = k['brow']; c = C(col); a = {'flat': ((1, 3), (2, 3), (5, 3), (6, 3)), 'thick': ((1, 3), (2, 3), (5, 3), (6, 3)), 'angry': ((1, 2), (2, 3), (5, 3), (6, 2)), 'sad': ((1, 3), (2, 2), (5, 2), (6, 3)),
-                                                'arch': ((2, 3), (5, 3)), 'raise': ((1, 3), (2, 3), (5, 2), (6, 2))}[kind]
-        for x, y in a: f[y, x] = c if kind == 'thick' else c * 0.78 + f[y, x] * 0.22
-        if kind == 'sad': f[3, 2] = f[3, 5] = C(skin); f[3, 1] = f[3, 6] = c * 0.8 + C(skin) * 0.2; f[2, 2] = f[2, 5] = c * 0.8 + C(skin) * 0.2
+        c = C(k['brow']) * 0.5 + C(skin) * 0.5                    # soft, a pixel high, only where the fringe is open
+        for x in (1, 2, 5, 6): f[3, x] = c
     for x, y, col, a in k.get('marks', ()): f[y, x] = f[y, x] * (1 - a) + C(col) * a
     return f, g
 
@@ -701,6 +704,8 @@ def own_hair(head, lo, hi, k, man, ears, seed, hooded=False):
     elif back == 'bun': bb.cube(head, (cx - 3.4, y0 + 5.0, zb - 0.4), (6.8, 2.2, 0.9), P(lambda f, W, H, s: base(f, W, H, s, 5, 12)), name='hair_fall', info=info)
     # what is worn in it
     fz = lo[2] - 0.35; bx = lambda c, sz, col, rot=(0, 0, 0), pv=None: bb.cube(head, tuple(np.array(c, float) - np.array(sz, float) / 2), sz, flat(col), rot=rot, pivot=pv or tuple(c), name='ornament', info=info)
+    if k.get('glint'):
+        for x in (2.5, 5.5): bx((lo[0] + x, y0 + 5.3, lo[2] - 0.02), (0.42, 0.42, 0.08), k['glint'])
     for o in k.get('orn', ()):
         kind, col = o[0], o[1]
         if kind == 'pin': bx((cx + 3.1, y0 + 2.4, fz), (1.9, 0.5, 0.35), col, (0, 0, 0.35)); bx((cx + 3.1, y0 + 3.3, fz), (1.5, 0.45, 0.35), shade_hex(col, 0.85), (0, 0, 0.35))
@@ -718,9 +723,10 @@ def own_hair(head, lo, hi, k, man, ears, seed, hooded=False):
             for sx in (-1, 1): bx((cx + sx * 4.5, y0 + 3.2, zb - 3.0), (0.35, 1.8, 0.35), '#5a9a3a', (0, 0, sx * 0.3)); bx((cx + sx * 5.2, y0 + 2.2, zb - 3.0), (1.6, 0.5, 0.9), col, (0, 0, sx * -0.4)); bx((cx + sx * 4.6, y0 + 1.8, zb - 2.7), (0.5, 1.3, 0.9), shade_hex(col, 0.88), (0, 0, sx * 0.5))
         elif kind == 'shroom': x = cx + o[2]; bx((x, y0 - 0.6, lo[2] + 3.0), (0.6, 1.3, 0.6), '#f0e6d0'); bx((x, y0 - 1.3, lo[2] + 3.0), (1.7, 0.8, 1.7), col); bx((x, y0 - 1.75, lo[2] + 3.0), (1.0, 0.4, 1.0), shade_hex(col, 1.12))
         elif kind == 'pencil': bx((cx + 4.45, y0 + 2.9, lo[2] + 4.6), (0.5, 0.5, 6.0), col, (0.22, 0, 0)); bx((cx + 4.45, y0 + 2.2, lo[2] + 7.8), (0.56, 0.56, 0.7), '#e07a8a', (0.22, 0, 0)); bx((cx + 4.45, y0 + 3.6, lo[2] + 1.4), (0.34, 0.34, 0.6), '#2a2a30', (0.22, 0, 0))
+        elif kind == 'line': x, y, w, h, t = o[2:7]; bx((lo[0] + x, y0 + y, lo[2] - 0.02), (w, h, 0.1), col, (0, 0, t))       # a fine line on the skin: an old scar, a closed lid
         elif kind == 'mole': bx((lo[0] + o[2], y0 + o[3], lo[2] - 0.02), (0.36, 0.36, 0.12), col)
         elif kind == 'closed':                                     # a second pair, shut
-            for sx in (-1, 1): bx((cx + sx * 2.0, y0 + 6.75, lo[2] - 0.02), (1.7, 0.26, 0.1), col); bx((cx + sx * 1.05, y0 + 6.6, lo[2] - 0.02), (0.3, 0.26, 0.1), col); bx((cx + sx * 2.95, y0 + 6.6, lo[2] - 0.02), (0.3, 0.26, 0.1), col)
+            for sx in (-1, 1): bx((cx + sx * 2.0, y0 + 6.75, lo[2] - 0.02), (1.3, 0.2, 0.1), col); bx((cx + sx * 1.3, y0 + 6.62, lo[2] - 0.02), (0.24, 0.2, 0.1), col); bx((cx + sx * 2.7, y0 + 6.62, lo[2] - 0.02), (0.24, 0.2, 0.1), col)
         elif kind == 'star':
             for sx in (-1, 1):
                 for sz in ((1.3, 0.4, 0.3), (0.4, 1.3, 0.31)): bx((cx + sx * 4.6, y0 + 6.9, lo[2] + 3.4), sz, col, (0, 0, 0.0))

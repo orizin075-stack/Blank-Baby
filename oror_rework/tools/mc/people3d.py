@@ -522,7 +522,7 @@ def sakuma():
     r, h = folk('sakuma', 'man', '#d8a884', C('#7a6a54', accent='#4a3e30', seam=True), C('#4a4238'), C('#4a4238'), C('#3a2e24'), C('#7a6a54', accent='#4a3e30', trim=1), '#a88a5a', boots_h=6)
     apron(r, h, C('#3a3630', accent='#5a5248', seam=True), 8); h.belt(C('#4a3424'), buckle=Me('#a89060'))
     h.head_cube({'iris': '#6a5a40', 'mouth': 'smile'}); h.hair('#7a6e60', style='short', length=4, side_locks=False)
-    box(h.head, (0, h.head_top + 7.9, -h.hs / 2 - 0.15), (3.2, 1.9, 0.7), C('#6a5e50', plain=True), 'beard'); box(h.head, (0.9, h.head_top + 8.75, -h.hs / 2 - 0.55), (1.0, 0.3, 0.12), C('#d8dee0', plain=True), 'hypha')
+    box(h.head, (0, h.head_top + 8.3, -h.hs / 2 + 0.5), (3.4, 1.3, 1.4), C('#84786a', plain=True), 'beard'); box(h.head, (0.6, h.head_top + 8.4, -h.hs / 2 - 0.25), (0.6, 1.0, 0.12), C('#d8dee0', plain=True), 'hypha')
     b = r.bone('backpack', h.torso, (0, h.top + 4, 2.4)); box(b, (0, h.top + 5, 4.6), (7, 7, 4.2), C('#a8854e', accent='#7a5e34', pattern='band'), 'basket')
     for x, z, c, s in ((-2, 4, '#c84a3a', 1.6), (1.6, 5, '#d8c8a0', 1.8), (0, 3.4, '#8a5a3a', 1.4)): box(b, (x, h.top + 0.8, z), (0.9, 2, 0.9), C('#f0e8d8'), 'stalk'); TK.sphere(b, (x, h.top - 0.4, z), s, C(c, accent='#f8f0e0', pattern='dots'), 'cap')
     return r
@@ -633,7 +633,7 @@ def gozo():
     # 豪蔵: the master of the arena; a great scarred man, a shaved head, a red sash, a champion's belt
     r, h = folk('gozo', 'man', '#c08a64', C('#c08a64', plain=True) if False else C('#8a2a24', accent='#e0b040', trim=2), C('#3a2a22'), C('#3a2a22'), C('#5a3a24', accent='#e0b040', trim=1), M('skin', '#c08a64'), '#e0b040', hands=C('#5a3a24'), boots_h=6)
     h.belt(C('#e0b040'), buckle=Me('#ffe08a')); h.shoulder_pads(Me('#8a8e98', accent='#e0b040', pattern='band'), 3.6); h.cape(C('#8a2a24', accent='#e0b040', trim=2), length=16)
-    h.head_cube({'iris': '#4a3020', 'mouth': 'grin'}); h.hair('#2a221e', style='short', length=2, side_locks=False, bangs='slick'); box(h.head, (-1.8, h.head_top + 4.4, -h.hs / 2 - 0.4), (0.35, 3.2, 0.15), C('#e0a890', plain=True), 'scar'); box(h.head, (0, h.head_top + 7.6, -h.hs / 2 - 0.3), (3.4, 1.8, 0.8), C('#2a221e'), 'beard')
+    h.head_cube({'iris': '#4a3020', 'mouth': 'grin'}); h.hair('#2a221e', style='short', length=2, side_locks=False, bangs='slick'); box(h.head, (0, h.head_top + 8.35, -h.hs / 2 + 0.5), (3.0, 1.3, 1.4), C('#2e2622', plain=True), 'beard')
     return r
 
 
@@ -712,7 +712,7 @@ def genzo():
     # 源蔵: an old angler; a straw hat, a white beard, a rod and a creel
     r, h = folk('genzo', 'man', '#c89a74', C('#4a6a7a', accent='#e8e0c8', trim=1), C('#5a5444'), C('#5a5444'), C('#3a3a34'), C('#4a6a7a', accent='#e8e0c8', trim=2), '#e8e0c8', boots_h=7)
     h.coat_tails(C('#4a6a7a', accent='#e8e0c8', trim=1), length=6); h.belt(C('#6a5030')); h.head_cube({'iris': '#5a7a8a', 'mouth': 'smile'}); h.hair('#e8e8e8', style='short', length=5, side_locks=False)
-    SC.sweep(h.head, [(0, h.head_top + 7.0, -h.hs / 2 - 0.1), (0, h.head_top + 10, -h.hs / 2 - 0.7), (0, h.head_top + 12.6, -h.hs / 2 + 0.2)], lambda t: 2.3 * (1 - 0.65 * t), 0.8, C('#f0f0f0'), k=6, name='beard', info={'hem': False}); hat(r, h, 3.4, 2.4, C('#d8ba70'), C('#5a7a8a'))
+    [box(h.head, (x, h.head_top + y, -h.hs / 2 - z), (w, t, 0.5), C(c, plain=True), 'beard') for x, y, z, w, t, c in ((0, 7.5, 0.05, 5.6, 1.0, '#e6e6e8'), (0, 8.6, 0.15, 4.4, 1.5, '#f0f0f0'), (0, 9.9, 0.2, 3.0, 1.5, '#e8e8ea'), (0, 11.1, 0.15, 1.6, 1.3, '#f4f4f4'))]; hat(r, h, 3.4, 2.4, C('#d8ba70'), C('#5a7a8a'))
     held(h, r, 'r', lambda b, at: (pole(b, at, 20, C('#a8803a')), SC.sweep(b, [(at[0], at[1], at[2] - 12), (at[0], at[1] + 9, at[2] - 13)], 0.08, 0.08, C('#f4f4f4', plain=True), k=4, name='line', info={'hem': False}), TK.sphere(b, (at[0], at[1] + 9, at[2] - 13), 0.5, C('#e04040', plain=True), 'float')))
     box(h.hips, (3.8, h.waist_y + 2.4, 0.4), (2.4, 4, 3.4), C('#b08a4a', accent='#7a5e30', pattern='band'), 'creel')
     return r
