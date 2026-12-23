@@ -85,6 +85,23 @@ PLAYER_BODY = {'woman': 'player_f', 'maiden': 'player_f', 'goddess': 'player_f',
 CHIBI_BUILDS = ('woman', 'youth', 'man', 'maiden', 'goddess', 'lord', 'youth2')
 
 
+def figure(T, build):
+    """(r113, beside the user's sheets and Grimoire of Gaia's mobs: "まだ箱") the player's height kept, the figure drawn in: legs that stand
+    apart, a waist, slimmer arms; a man's less so, the giants as they were."""
+    T = dict(T)
+    if build == 'player_l': return T
+    m = build == 'player_m'
+    k = dict(chest=0.97, waist=0.86, pelvis=0.95, arm=0.9, leg=0.86) if m else dict(chest=0.9, waist=0.72, pelvis=0.9, arm=0.8, leg=0.78)
+    for n in ('chest', 'waist', 'pelvis'):
+        w, h, d = T[n]; T[n] = (w * k[n], h, d * (k[n] * 0.4 + 0.6))
+    T['arm'] = (T['arm'][0] * k['arm'], T['arm'][1] * (k['arm'] * 0.5 + 0.5))
+    for n in ('thigh', 'shin'): T[n] = (T[n][0] * k['leg'], T[n][1] * (k['leg'] * 0.6 + 0.4))
+    w, h, d = T['foot']; T['foot'] = (w * (k['leg'] * 0.7 + 0.3), h, d)
+    T['sx'] = T['chest'][0] / 2 + T['arm'][0] / 2 + 0.02
+    T['lx'] = max(T['lx'] * 0.98, T['shin'][0] / 2 + 0.35)
+    return T
+
+
 def chibi(T):
     T = dict(T)
     body = 24 - (T['top'] + HS)                  # from the chin to the soles
@@ -117,6 +134,8 @@ class Humanoid(FG.Humanoid):
     def __init__(self, rig, build='woman', skin='#f3dfd7', outfit='#ffffff', accent='#cccccc', hover=0.0, chibi_body=True, **over):
         bb.enable()
         T = dict(TEMPLATES[PLAYER_BODY.get(build, build)])
+        if getattr(rig, 'soft', True):
+            T = figure(T, PLAYER_BODY.get(build, build))
         if CHIBI and chibi_body and build in CHIBI_BUILDS:          # (r94) the sheets drawn grown-up keep their figure
             T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
@@ -126,7 +145,10 @@ class Humanoid(FG.Humanoid):
         if rig.soft:
             import wear
             rig.wear = wear.WEAR.get(rig.key)
-        self.sc = SC.Sculpt(rig)
+        fine = getattr(rig, 'soft', True)                   # (r113, the user: "もうちょい細かくてもいい") three texels a pixel for the people and the gods
+        self.sc = SC.Sculpt(rig, td=3) if fine else SC.Sculpt(rig)
+        if fine:
+            rig.palette = True
         if lum(skin) > 0.9:
             skin = '#%02x%02x%02x' % mix(skin, '#f2cfc2', 0.35)
         self.skin_color = skin
@@ -636,7 +658,7 @@ class Humanoid(FG.Humanoid):
     def skirt(self, mat, length=9.0, flare=1.4, layers=1, top_y=None, tiers=2, name='skirt'):
         y0 = self.pelvis_top - 0.5 if top_y is None else top_y
         flare = min(float(flare), 0.6)                  # (r94) close to the body, as Kokuhaku's hakama; the length per design
-        ang = min(0.55, 0.16 + flare * 0.12)
+        ang = min(0.55, 0.16 + flare * 0.12) if not getattr(self.rig, 'soft', False) else min(0.62, 0.3 + flare * 0.16)
         L = max(4.0, length * 0.9)
         yb, a, b = self._band(mat, name + '_band', y0 - 0.25, y0 + 1.25)
         if tiers >= 2 and not getattr(self.rig, 'soft', False):
@@ -654,7 +676,7 @@ class Humanoid(FG.Humanoid):
         y0 = self.pelvis_top - 0.5
         L = (24 - y0 - 0.3) if length is None else length
         flare = float(flare)                                    # (r94, the sheets) the robe's spread per design
-        ang = math.atan2(flare * 0.6 + 0.6, L)
+        ang = math.atan2(flare * 0.6 + 0.6, L) if not getattr(self.rig, 'soft', False) else math.atan2(flare * 0.85 + 1.7, L)
         yb, a, b = self._band(mat, 'robe_band', y0 - 0.25, y0 + 1.25)
         kw = dict(start=0.5 + opening / 2, sweep=1.0 - opening) if split else {}      # (r94) the opening at the front (0.5)
         self.flare(self.hips, y0 + 0.6, a + 0.05, b + 0.05, L - 0.6, ang, dict(mat), name='robe', k=0.5, inner=0.1, panels=10, **kw)
@@ -666,7 +688,7 @@ class Humanoid(FG.Humanoid):
         # (r94, sheet 05: the coat open down the front) round the back and sides, theta 0.5 being the front
         y0 = self.waist_y1 - 0.2
         a, b = self.ring_at(y0 + 0.5, 0.35)
-        self.flare(self.hips, y0, a, b, float(length), 0.16, dict(mat), name='coat', k=0.6, start=0.6, sweep=0.8, panels=8, inner=0.08)
+        self.flare(self.hips, y0, a, b, float(length), 0.16 if not getattr(self.rig, 'soft', False) else 0.24, dict(mat), name='coat', k=0.6, start=0.6, sweep=0.8, panels=8, inner=0.08)
         return self
 
     def cape(self, mat, length=16.0, width=None, top=None):

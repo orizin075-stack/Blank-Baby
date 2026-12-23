@@ -957,6 +957,8 @@ def paint_surf(s, ctx):
     if SOFT:                                                  # (gaiapaint lays its own painters over these for the rest)
         fn = {'cloth': soft_cloth, 'metal': soft_metal, 'skin': m_skin, 'fur': soft_fur, 'hair': soft_hair}.get(mat.get('type'), fn)
     rgb, alpha, glow = fn(mat, f, s, ctx)
+    if SOFT and mat.get('type') == 'gem' and max(f.W, f.H) <= 4:          # a stud's stone is a stone: small lit squares read as holes of light
+        glow = None; mat = dict(mat, glow=None); rgb = np.asarray(rgb, np.float32) * 0.9
     rgb = np.asarray(rgb, np.float32)
     rgb, alpha = details(rgb, alpha, f, s, ctx)
     # contact shadow from the volumetric occlusion, in two crisp steps

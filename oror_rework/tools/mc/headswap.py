@@ -11,6 +11,7 @@ prepare(rig) after a recipe has built its figure and before the bake:
     locks down both sides of the face, the crown, the sides, the back;
   * long hair a sheet down the back to the waist, and for the long-haired a lock down each side to the shoulder.
 """
+import math
 import numpy as np
 import bb
 from paint import M
@@ -214,11 +215,11 @@ def face_gaia(spec, skin, hair, build):
     iris, iris_r = spec.get('iris', '#5a3a2a'), spec.get('heterochromia') or spec.get('iris', '#5a3a2a')
     lash = C(mix(shade(hair, 0.42 if lum(hair) > 0.25 else 0.6), '#1a0f14', 0.55))
     for side, ic in ((0, iris), (1, iris_r)):
-        o, n = (1, 2) if side == 0 else (6, 5)
-        q = 1.0 - max(0.0, lum(ic) - 0.55) * 0.75                 # a pale iris deep enough to be seen beside the white
-        f[4, o] = lash; f[5, o] = C('#f4f4f4')
-        f[4, n] = C(mix(shade(ic, q * 0.66), '#1a0f1e', 0.12)); f[5, n] = C(shade(ic, q * 1.0))
+        n = 2 if side == 0 else 5                                 # (the user: "目は縦二個にして") two squares one over the other, nothing beside them
+        q = 1.0 - max(0.0, lum(ic) - 0.5) * 0.8                   # a pale iris deep enough to stand on the skin without a white
+        f[4, n] = C(mix(shade(ic, q * 0.42), '#140c16', 0.35)); f[5, n] = C(shade(ic, q * 0.95))
         if EYE_STYLE == 'ender':                                  # the dragon gods: the Ender Dragon Girl's lit eyes
+            f[4, n] = C(shade(ic, q * 0.8))
             for y in (4, 5): g[y, n, :3], g[y, n, 3] = f[y, n], 255
     if spec.get('scar'):
         f[3, 2] = f[6, 1] = C(mix(skin, '#8a2a2a', 0.45))
@@ -515,9 +516,15 @@ def locks(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, 
         rows = ((0.0, 8.2, 5, 0.75, (1.05, 0.95, 1.1, 0.92, 1.02), None), (4.4, max(5.0, length * 0.72), 6, 0.6, (0.98, 0.88, 1.03, 0.9, 1.0, 0.86), tip), (5.0, max(6.0, length), 5, 0.1, (0.84, 0.92, 0.8, 0.9, 0.84), tip))
     for ri, (dy, ln, m, dz, tn, tp) in enumerate(rows):
         for k in range(m):
-            x = ((k + 0.5) / m - 0.5) * 8.6; l2 = ln * (1 - 0.13 * abs(x) / 4.3) + rng.uniform(-0.5, 0.5)
-            lk(cx + x, y0 + 0.2 + dy, hi[2] + 0.35 + dz, 8.6 / m + 0.35, l2, 0.85, tn[k], rot=(0.05 + 0.03 * (ri == 0), 0, -x * 0.012 * (1 + (ri == 2) * 1.6)), tp=tp)
-
+            x = ((k + 0.5) / m - 0.5) * (8.6 + 1.2 * (ri == 2)); l2 = ln * (1 - 0.13 * abs(x) / 4.3) + rng.uniform(-0.5, 0.5); fan = -x * 0.012 * (1 + (ri == 2) * 2.4)
+            y, z, lean = y0 + 0.2 + dy, hi[2] + 0.35 + dz, 0.05 + 0.03 * (ri == 0)
+            if ri == 0 or l2 < 7:
+                lk(cx + x, y, z, 8.6 / m + 0.35, l2, 0.85, tn[k], rot=(lean, 0, fan), tp=tp); continue
+            # two links: the first falls, the second swings out and back, a little wave from lock to lock
+            l1 = l2 * 0.55; lk(cx + x, y, z, 8.6 / m + 0.4, l1 + 0.3, 0.95, tn[k], rot=(lean, 0, fan), point=False)
+            ex, ey, ez = cx + x - math.sin(fan) * l1, y + math.cos(lean) * l1, z + math.sin(lean) * l1
+            f2 = fan * 2.2 + rng.uniform(-0.05, 0.05); lk(ex, ey - 0.2, ez, 8.6 / m + 0.15, l2 - l1 + 0.6, 0.8, tn[k] * 0.98, rot=(lean + 0.12 + 0.05 * (k % 2), 0, f2), tp=tp)
+            if tp is not None and k % 2 == 0: lk(ex + 0.5 * np.sign(x), ey + (l2 - l1) * 0.45, ez + 0.35, 1.0, (l2 - l1) * 0.8, 0.6, tn[k] * 1.04, rot=(lean + 0.2, 0, f2 * 1.5), tp=tp)
 
 def _side(fn):
     """The same lock seen from the side: its broad faces are left and right."""
@@ -641,7 +648,7 @@ def _finish(r, head, build):
     hk = getattr(r, 'head_scale', None)
     if hk is None:
         # (r94, the user: 0.85 for the gods; a child's a little larger)
-        hk = 0.92 if build in ('child', 'kid') else 0.85 if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
+        hk = (0.92 if not SOFT else 0.8) if build in ('child', 'kid') else (0.85 if not SOFT else 0.74) if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
     scale_head(r, float(hk))
     # (r94, "サイズとかもふさわしいのに") the body, to the top of the hair, is what fills the character's height: a crown,
     # horns or a hat stand above it instead of shrinking the body to make room
