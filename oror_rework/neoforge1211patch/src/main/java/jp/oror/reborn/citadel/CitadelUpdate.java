@@ -72,7 +72,8 @@ import org.slf4j.LoggerFactory;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class CitadelUpdate {
     /** The template's revision: worlds updated to an earlier one are updated again. */
-    public static final int REVISION = 64;   // r90: the camp tents closed and capped, hanging crenels and studs taken down, loose fixtures set right (loose.py)
+    public static final int REVISION = 65;   // r113: the royal castle anew (capitalgen.py, castle.py)
+    // 64, r90: the camp tents closed and capped, hanging crenels and studs taken down, loose fixtures set right (loose.py)
     private static final Logger LOG = LoggerFactory.getLogger("OROR Citadel");
     private static final String FILE = "/data/oror_supreme_bosses/citadel/v12/update.bin";
     /** Blocks looked at a tick. */
@@ -337,6 +338,9 @@ public final class CitadelUpdate {
                 ledger.setDirty();
                 chunksUpdated++;
                 blocksChanged += j.changed;
+                if (j.changed > 0) {
+                    free(level, j);
+                }
                 if (j.changed > 0 && (chunksUpdated % 50 == 1 || test != null)) {
                     LOG.info("CITADEL-UPDATE-CHUNK {\"chunk\":[{},{}],\"marked\":{},\"changed\":{},\"ms\":{},\"chunks\":{},\"blocks\":{}}", j.sx, j.sz,
                         j.patch.size(), j.changed, (System.nanoTime() - j.started) / 1000000, chunksUpdated, blocksChanged);
@@ -349,6 +353,33 @@ public final class CitadelUpdate {
         }
         if (test != null) {
             test.tick(level);
+        }
+    }
+
+    /**
+     * (r113) Those the new blocks were built round (the castle is another one than the one they stood in) are set in the
+     * nearest open place, with a floor under it; one who keeps a post there keeps it from the new place.
+     */
+    private static void free(ServerLevel level, Job j) {
+        AABB box = new AABB(j.cx * 16, level.getMinBuildHeight(), j.cz * 16, j.cx * 16 + 16, level.getMaxBuildHeight(), j.cz * 16 + 16);
+        for (net.minecraft.world.entity.LivingEntity e : level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box,
+                x -> x.isAlive() && !x.isSpectator() && !x.isPassenger() && !level.noCollision(x, x.getBoundingBox().deflate(0.1)))) {
+            BlockPos at = e.blockPosition(), best = null;
+            double least = Double.MAX_VALUE;
+            for (BlockPos q : BlockPos.betweenClosed(at.offset(-8, -4, -8), at.offset(8, 16, 8))) {
+                double d = q.distSqr(at);
+                if (d < least && level.isLoaded(q) && !level.getBlockState(q.below()).getCollisionShape(level, q.below()).isEmpty()
+                    && level.noCollision(e, e.getDimensions(e.getPose()).makeBoundingBox(q.getX() + 0.5, q.getY(), q.getZ() + 0.5))) {
+                    least = d;
+                    best = q.immutable();
+                }
+            }
+            if (best != null) {
+                e.teleportTo(best.getX() + 0.5, best.getY(), best.getZ() + 0.5);
+                if (e instanceof net.minecraft.world.entity.Mob m && m.hasRestriction() && m.getRestrictCenter().distSqr(at) < 64) {
+                    m.restrictTo(best, (int) m.getRestrictRadius());
+                }
+            }
         }
     }
 
