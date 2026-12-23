@@ -544,6 +544,7 @@ def rim(g, V):
 
 def tree(g, x, y, z, h, V):
     log, leaf = V.get('tree', ('oak_log[axis=y]', 'oak_leaves'))
+    leaf = leaf[0] if isinstance(leaf, tuple) else leaf
     for k in range(h):
         g.set(x, y + k, z, log)
     for dx in range(-3, 4):
@@ -604,3 +605,466 @@ def scatter(g, V):
         s = g.get(x, G, z)
         if s and ('grass_block' in s or 'moss' in s or 'podzol' in s) and not g.solid(x, G + 1, z) and not (abs(x - C) < 7 and z > Z1):
             g.set(x, G + 1, z, g.rng.choice(V.get('plants', ('short_grass', 'fern', 'short_grass', 'azalea'))))
+
+
+# ------------------------------------------------------------------------------------------------ behind the god
+def ring_at(g, cx, cy, z, r, w, mats, gaps=0, depth=1, y0=None):
+    """A standing ring facing south."""
+    for x in range(-int(r + w) - 1, int(r + w) + 2):
+        for y in range(-int(r + w) - 1, int(r + w) + 2):
+            d = math.hypot(x, y)
+            if abs(d - r) <= w / 2 and (y0 is None or cy + y >= y0):
+                a = math.degrees(math.atan2(y, x)) % 360
+                if gaps and int(a / gaps) % 2:
+                    continue
+                for k in range(depth):
+                    g.set(cx + x, cy + y, z + k, mats[int((d - r + w / 2) / w * (len(mats) - .01))])
+
+
+def back(g, V, y0):
+    T, T3, L = V['T'], V['T3'], V['light']
+    z = 7
+    for kind in V['back']:
+        name, *a = kind if isinstance(kind, tuple) else (kind,)
+        if name == 'halo':                                             # a wheel of light behind its head
+            cy = y0 + V['tall'] - (a[1] if len(a) > 1 else 9); r = a[0] if a else 15
+            ring_at(g, C, cy, z, r, 2.2, [T3['t'], T3['r'][-1], T3['t']], 0, 2)
+            ring_at(g, C, cy, z, r - 4, 1, [T3['t']], 15)
+            for i in range(24):
+                t = math.radians(i * 15 + 7)
+                for q in range(0, 7 if i % 2 else 4):
+                    g.set(C + math.cos(t) * (r + 1.5 + q), cy + math.sin(t) * (r + 1.5 + q), z, T3['t'] if q < 5 else L)
+        elif name == 'arch':                                           # the god stands in a great niche
+            hw, h = a if a else (14, V['tall'] + 8)
+            for x in range(-hw - 3, hw + 4):
+                for y in range(0, h + 4):
+                    top = h - 3 - (hw - math.sqrt(max(0, hw * hw - x * x))) * 1.0 if abs(x) <= hw else 0
+                    q = abs(x)
+                    for dz in range(-1, 4):
+                        zz = z - 1 + dz
+                        if q > hw:
+                            if y <= h - 2 - (q - hw):
+                                g.set(C + x, P + 1 + y, zz, T['t'] if y in (0, h - 6) or q == hw + 1 and dz == 3 else tone(g, T, C + x, P + y, zz, .25 + y / h * .7))
+                        elif y > top and y < h + 2 - abs(x) * .25:
+                            g.set(C + x, P + 1 + y, zz, T['t'] if y - top <= 1.2 or dz == 3 and y > h else tone(g, T, C + x, P + y, zz, .25 + y / h * .7))
+                        elif dz == -1:
+                            g.set(C + x, P + 1 + y, zz, tone(g, V.get('T4', T), C + x, P + y, zz, .1 + .6 * y / h))
+        elif name == 'spires':                                         # towers left and right, the outer lower
+            for s in (-1, 1):
+                for dx, zz, r, h in a[0] if a else ((19, 11, 3, 22), (26, 17, 2, 14)):
+                    tower(g, C + s * dx, P + 1, zz, r, h, V)
+        elif name == 'pillars':                                        # a broken colonnade in a half circle
+            for i in range(-4, 5):
+                t = math.radians(i * 19)
+                x, zz = round(C + math.sin(t) * 25), round(24 - math.cos(t) * 17)
+                h = 20 - abs(i) * 2 - (g.rng.randrange(7) if i % 2 else 0)
+                column(g, x, P + 1, zz, h, V)
+                if i % 2 == 0 and abs(i) < 4:
+                    pass
+        elif name == 'swords':                                         # great blades in the ground
+            for dx, zz, h, lean in a[0] if a else ((-19, 12, 30, -.12), (19, 12, 30, .12), (-26, 20, 21, -.2), (26, 20, 21, .2), (0, 5, 46, 0)):
+                sword(g, C + dx, P + 1, zz, h, lean, V)
+        elif name == 'wings':                                          # wings of stone opened on both sides
+            wings(g, V, y0 + int(V['tall'] * .55), *(a if a else (26, 5)))
+        elif name == 'trees':
+            for s in (-1, 1):
+                for dx, zz, h in ((20, 13, 11), (26, 22, 8)):
+                    bigtree(g, C + s * dx, P + 1, zz, h, V)
+        elif name == 'worldtree':
+            bigtree(g, C, P + 1, 7, 34, V, 4, 20)
+        elif name == 'crags':
+            for dx, zz, h, r in a[0] if a else ((-24, 12, 30, 8), (24, 13, 36, 8), (-13, 4, 20, 5), (14, 4, 17, 5), (-29, 26, 14, 6), (29, 27, 12, 6)):
+                crag(g, C + dx, P, zz, r, h, V)
+        elif name == 'moon':                                           # a crescent
+            r, cy = 17, y0 + V['tall'] - 10
+            for x in range(-r, r + 1):
+                for y in range(-r, r + 1):
+                    d, e = math.hypot(x, y), math.hypot(x - 5, y - 4)
+                    if d <= r and e > r - 3.4:
+                        for k in range(2):
+                            g.set(C + x, cy + y, z - k, T3['r'][int(min(len(T3['r']) - 1, (e - r + 3.4) * 1.2))] if d < r - .8 else T3['t'])
+        elif name == 'eye':
+            cy = y0 + V['tall'] + 10
+            for x in range(-13, 14):
+                for y in range(-8, 9):
+                    lid = 8 * math.cos(x / 13.5 * math.pi / 2) ** .8
+                    if abs(y) <= lid:
+                        d = math.hypot(x, y)
+                        m = T3['t'] if abs(y) > lid - 1.2 else 'black_concrete' if abs(x) < 1.2 and d < 5 else V['light'] if d < 2.6 else V['seal2'] if d < 5 else 'black_concrete' if d < 5.9 else tone(g, STONES['bone'], x, y, 0, .8)
+                        for k in range(2):
+                            g.set(C + x, cy + y, 9 - k, m)
+        elif name == 'gears':
+            for dx, cy, r, zz in ((-17, 16, 11, 6), (18, 22, 13, 5), (2, 36, 9, 4), (-25, 30, 6, 8)):
+                gear(g, C + dx, P + cy, zz, r, V)
+        elif name == 'stacks':
+            for s in (-1, 1):
+                for dx, zz, h in ((20, 10, 34), (27, 16, 22)):
+                    chimney(g, C + s * dx, P + 1, zz, h, V)
+        elif name == 'serpent':
+            serpent(g, V, y0)
+        elif name == 'waves':
+            for i, (zz, hh) in enumerate(((6, 30), (10, 21), (14, 13))):
+                for x in range(-30, 31):
+                    if abs(x) < 9 + i * 4:
+                        continue
+                    y1 = hh * (.55 + .45 * math.sin(x * .33 + i * 2)) * (1 - ((abs(x) - 12) / 22) ** 2 * .7)
+                    for y in range(int(max(0, y1)) + 1):
+                        for k in (0, 1):
+                            g.set(C + x, P + 1 + y, zz + k, ('white_concrete' if y > y1 - 1.6 else 'light_blue_stained_glass' if y > y1 - 4 else 'cyan_concrete_powder' if False else 'prismarine' if y > y1 * .5 else 'dark_prismarine'))
+        elif name == 'pagoda':
+            for s in (-1, 1):
+                pagoda(g, C + s * 22, P + 1, 13, V, 6, 4)
+        elif name == 'facade':                                         # a church's west front with its rose
+            facade(g, V)
+        elif name == 'castle':
+            for s in (-1, 1):
+                for dx, zz, r, h in ((11, 5, 3, 34), (19, 9, 4, 24), (27, 15, 3, 15)):
+                    tower(g, C + s * dx, P + 1, zz, r, h, V)
+            for x in range(-22, 23):
+                for y in range(0, 16 - (abs(x) > 14) * 4):
+                    for k in (4, 5, 6):
+                        g.set(C + x, P + 1 + y, k, tone(g, T, C + x, P + y, k, .3 + y / 26) if y < 15 - (abs(x) > 14) * 4 or x % 2 else AIR)
+        elif name == 'sun':
+            cy, r = y0 + V['tall'] - 6, 12
+            for x in range(-r, r + 1):
+                for y in range(-r, r + 1):
+                    if math.hypot(x, y) <= r:
+                        g.set(C + x, cy + y, z - 1, T3['r'][int(min(len(T3['r']) - 1, (1 - math.hypot(x, y) / r) * len(T3['r'])))])
+            for i in range(20):
+                t = math.radians(i * 18)
+                n = 13 if i % 2 == 0 else 8
+                for q in range(n):
+                    w = 1.5 * (1 - q / n)
+                    for e in (-1, 0, 1):
+                        if abs(e) <= w:
+                            g.set(C + math.cos(t) * (r + 1 + q) - math.sin(t) * e, cy + math.sin(t) * (r + 1 + q) + math.cos(t) * e, z - 1, T3['t'] if q < n - 2 else L)
+        elif name == 'bones':
+            for i in range(7):
+                zz = 6 + i * 6
+                for s in (-1, 1):
+                    for k in range(40):
+                        t = k / 39 * math.pi * .62
+                        x = C + s * (30 - 26 * (1 - math.cos(t)) * .5 - (8 if i in (0, 6) else 0)); y = P + 1 + math.sin(t) * (26 - abs(i - 3) * 2.5)
+                        for e in (0, 1):
+                            g.set(x, y + e, zz, tone(g, STONES['bone'], x, y, zz, .3 + t / 2)); g.set(x, y + e, zz + 1, tone(g, STONES['bone'], x, y, zz, .3 + t / 2))
+        elif name == 'crystals':
+            for i in range(16):
+                t = math.radians(180 + i * 12)
+                x, zz = C + math.cos(t) * (17 + i % 3 * 5), 21 + math.sin(t) * (11 + i % 2 * 4)
+                shard(g, x, P, zz, 10 + (i * 7) % 19, 1.6 + i % 3, math.cos(t) * .28, math.sin(t) * .16, V)
+        elif name == 'curtain':
+            for x in range(-24, 25):
+                for y in range(0, 40):
+                    f = 2.2 * math.sin(x * .8)
+                    if abs(x) > 6 + ((40 - y) / 40) ** 2 * 14:
+                        g.set(C + x, P + 1 + y, 7 + round(f * .5), V['cloth'][int(noise(x * .4, y * .1, 0) * 2.99)] if y < 38 else 'gold_block')
+        elif name == 'books':
+            for x in range(-25, 26):
+                for y in range(0, 34):
+                    if abs(x) < 10 or y > 34 - max(0, abs(x) - 12) * .8:
+                        continue
+                    m = T['t'] if y % 5 == 0 or (x + 25) % 6 == 0 else V['shelf'][(x * 7 + y * 3) % len(V['shelf'])]
+                    for k in (6, 7, 8) if y % 5 == 0 or (x + 25) % 6 == 0 else (6, 7):
+                        g.set(C + x, P + 1 + y, k, m)
+
+
+def column(g, x, y, z, h, V):
+    T = V['T']
+    for dx in (-2, -1, 0, 1, 2):
+        for dz in (-2, -1, 0, 1, 2):
+            g.set(x + dx, y, z + dz, T['t'])
+            for k in range(1, h):
+                if dx * dx + dz * dz <= 4.2 and (k < h - 2 or g.rng.random() < .6):
+                    g.set(x + dx, y + k, z + dz, T['pil'] if dx * dx + dz * dz == 4 and (dx == 0 or dz == 0) else tone(g, T, x + dx, y + k, z + dz, .3 + k / h * .6))
+
+
+def tower(g, x, y, z, r, h, V):
+    T = V['T']
+    for k in range(h):
+        q = r + (1 if k < 2 or k in (h - 2, h - 1) else 0)
+        for dx in range(-q, q + 1):
+            for dz in range(-q, q + 1):
+                d = math.hypot(dx, dz)
+                if d <= q + .4 and (d > q - 1.6 or k in (0, h - 1)):
+                    win = k % 9 in (5, 6) and (dx == 0 or dz == 0) and k < h - 3
+                    g.set(x + dx, y + k, z + dz, V['glass'] if win else T['t'] if k in (1, h - 2) or k % 9 == 0 else tone(g, T, x + dx, y + k, z + dz, .15 + .75 * k / h))
+    spire(g, x, y + h, z, r + 1, int(r * 3.4), V['roof3'] if 'roof3' in V else V['roof'], T)
+
+
+def sword(g, x, y, z, h, lean, V):
+    B1 = V.get('blade', ('polished_andesite', 'light_gray_concrete', 'iron_block', 'white_concrete'))
+    grip, guard = V.get('hilt', ('black_wool', 'gold_block'))
+    n = int(h * .72)
+    for k in range(-2, h + 1):
+        w = 2.4 if k < n else 0
+        cx, cy = x + lean * k, y + k
+        if k < n:
+            for e in range(-2, 3):
+                if k < 1 or abs(e) <= w:
+                    g.set(cx + e, cy, z, B1[3] if e in (-2, 2) else B1[0] if e == 0 else B1[1 if e < 0 else 2])
+        elif k < n + 2:
+            gw = 2 + h // 12
+            for e in range(-gw, gw + 1):
+                if k == n or abs(e) < gw - 1:
+                    g.set(cx + e, cy, z, guard); g.set(cx + e, cy, z + 1, guard)
+        elif k < h - 1:
+            for dz in (0, -1):
+                for e in (0, 1):
+                    g.set(cx + e, cy, z + dz, grip if k % 3 else guard)
+        else:
+            for e in (0, 1):
+                for dz in (-1, 0):
+                    g.set(cx + e, cy, z + dz, guard)
+
+
+def wings(g, V, y, span, rows):
+    M = V.get('feather', ('white_concrete', 'smooth_quartz', 'calcite', 'diorite'))
+    for s in (-1, 1):
+        for i in range(rows * 6):
+            f = i / (rows * 6 - 1)
+            a = math.radians(74 - f * 118)
+            n = span * (.62 + .38 * math.sin(f * math.pi * .8 + .5))
+            bx, by = 5 + 4 * math.sin(f * 3), 7 - f * 12
+            for q in range(int(n * 2)):
+                t = q / (n * 2)
+                w = 1.7 * math.sin(math.pi * min(1, t * 1.05 + .12))
+                for e in (-1, 0, 1):
+                    if abs(e) <= w:
+                        px = bx + math.cos(a) * q / 2 - math.sin(a) * e; py = by + math.sin(a) * q / 2 + math.cos(a) * e - t * t * 5
+                        if y + py > P:
+                            g.set(C + s * px, y + py, 6 - (i % 2), M[int(min(len(M) - 1, t * len(M) + (i % 2) * .5))])
+
+
+def bigtree(g, x, y, z, h, V, r=2, crown=9):
+    log, leaf = V.get('tree', ('oak_log[axis=y]', 'oak_leaves')); wood = log.replace('_log[axis=y]', '_wood[axis=y]').replace('_stem[axis=y]', '_hyphae[axis=y]')
+    lf = lambda: (leaf if not isinstance(leaf, tuple) else g.rng.choice(leaf))
+    st = lambda l: l + '[distance=1,persistent=true,waterlogged=false]' if l.endswith('leaves') else l
+    for k in range(-1, h):
+        q = r * (1.9 - k / h) * .62 + (1.6 if k < 3 else 0)
+        ox, oz = math.sin(k * .18) * 1.3, math.cos(k * .13) * .8
+        for dx in range(-6, 7):
+            for dz in range(-6, 7):
+                if math.hypot(dx, dz) <= q + .25 * math.sin(math.atan2(dz, dx) * 5):
+                    g.set(x + ox + dx, y + k, z + oz + dz, wood if abs(dx) + abs(dz) > q else log)
+    for i in range(max(5, crown // 2)):
+        t = i * 2.4
+        rr = crown * (.35 + .3 * (i % 3) / 2); bx, bz, by = x + math.cos(t) * rr, z + math.sin(t) * rr * .7, y + h - 2 + (i % 4) * crown * .16
+        for q in range(12):
+            f = q / 11
+            g.set(x + (bx - x) * f, y + h - 6 + (by - y - h + 6) * f, z + (bz - z) * f, wood)
+        s = crown * .42 + 1
+        for dx in range(-int(s) - 1, int(s) + 2):
+            for dy in range(-int(s * .6) - 1, int(s * .7) + 2):
+                for dz in range(-int(s) - 1, int(s) + 2):
+                    if dx * dx + dz * dz + dy * dy * 2.4 < s * s * (.75 + .45 * noise((bx + dx) / 2.0, dy / 2.0, (bz + dz) / 2.0, g.seed)) and not g.solid(bx + dx, by + dy, bz + dz):
+                        g.set(bx + dx, by + dy, bz + dz, st(lf()))
+
+
+def crag(g, x, y, z, r, h, V):
+    T = V.get('rock', V['T'])
+    for k in range(-1, h):
+        q = r * (1 - (max(0, k) / h) ** 1.5) + .6
+        for dx in range(-r - 3, r + 4):
+            for dz in range(-r - 3, r + 4):
+                d = math.hypot(dx, dz * 1.15) + (fbm((x + dx) / 4.0, k / 7.0, (z + dz) / 4.0, g.seed) - .5) * r * 1.1
+                if d <= q and z + dz >= 0:
+                    g.set(x + dx, y + k, z + dz, tone(g, T, x + dx, y + k, z + dz, .15 + .8 * k / h))
+    if V.get('cap'):
+        for dx in range(-r - 3, r + 4):
+            for dz in range(-r - 3, r + 4):
+                for k in range(h, 1, -1):
+                    if g.solid(x + dx, y + k, z + dz) and not g.solid(x + dx, y + k + 1, z + dz):
+                        if k > h * .35:
+                            g.set(x + dx, y + k, z + dz, V['cap'])
+                        break
+
+
+def shard(g, x, y, z, h, r, lx, lz, V):
+    M = V.get('crystal', ('amethyst_block', 'purple_stained_glass', 'magenta_stained_glass'))
+    for k in range(int(h)):
+        q = r * min(1, (h - k) / (h * .35))
+        for dx in range(-4, 5):
+            for dz in range(-4, 5):
+                if abs(dx) + abs(dz) <= q * 1.25:
+                    g.set(x + dx + lx * k, y + k, z + dz + lz * k, M[int(min(len(M) - 1, k / h * len(M) + noise(dx, k / 2.0, dz) * .8))])
+
+
+def gear(g, cx, cy, z, r, V):
+    M = V.get('metal', ('waxed_cut_copper', 'waxed_exposed_cut_copper', 'waxed_copper_block'))
+    for x in range(-r - 2, r + 3):
+        for y in range(-r - 2, r + 3):
+            d, a = math.hypot(x, y), math.degrees(math.atan2(y, x)) % 360
+            n = max(8, int(r * 1.4))
+            tooth = (a * n / 360) % 1 < .5
+            rim_ = r - 2.4 < d <= r + (1.6 if tooth else 0)
+            spoke = d < r - 2 and (abs((a % 60) - 30) * d * .0175 < 1.1)
+            if (rim_ or spoke or d < 2.4) and cy + y > P:
+                for k in (0, 1):
+                    g.set(cx + x, cy + y, z + k, M[1] if rim_ and d > r - .6 else M[2] if d < 2.4 else M[0])
+
+
+def chimney(g, x, y, z, h, V):
+    T = V['T']
+    for k in range(h):
+        q = 3.2 - 1.3 * k / h + (.8 if k > h - 3 or k < 3 else 0)
+        for dx in range(-4, 5):
+            for dz in range(-4, 5):
+                d = math.hypot(dx, dz)
+                if d <= q and (d > q - 1.5 or k < 2):
+                    g.set(x + dx, y + k, z + dz, V.get('metal', (T['t'],))[0] if k % 8 == 4 or k > h - 3 else tone(g, STONES['brick'], x + dx, y + k, z + dz, .7 - .5 * k / h))
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            g.set(x + dx, y + h - 2, z + dz, S('campfire', facing='north', lit='true', signal_fire='true', waterlogged='false') if (dx + dz) % 2 == 0 else T['t'])
+
+
+def serpent(g, V, y0):
+    M = V.get('scale', ('dark_prismarine', 'prismarine_bricks', 'prismarine')); belly = V.get('belly', 'smooth_quartz')
+    n = 420
+    for i in range(n):
+        t = i / (n - 1)
+        a = t * math.tau * 2.4 - .6
+        rr = 13 + 6 * math.sin(t * math.pi)
+        x, z, y = C + math.cos(a) * rr, 13 + math.sin(a) * rr * .42, P + 2 + t * (V['tall'] + 6)
+        w = 2.6 * min(1, .35 + t * 2.2) * (1 if t < .93 else 1.25)
+        for dx in range(-3, 4):
+            for dy in range(-3, 4):
+                for dz in range(-3, 4):
+                    if dx * dx + dy * dy + dz * dz <= w * w:
+                        g.set(x + dx, y + dy, max(0, z + dz), belly if dy < -w * .4 else M[int(noise((x + dx) / 2.0, (y + dy) / 2.0, i / 9.0) * len(M) * .99)])
+    for s in (-1, 1):
+        g.set(x + s * 2, y + 1, z + 3, V['light']); g.set(x + s * 1, y + 1, z + 3, 'black_concrete')
+        for k in range(5):
+            g.set(x + s * (2 + k * .6), y + 3 + k, z - k * .6, 'gold_block')
+
+
+def pagoda(g, x, y, z, V, w=9, floors=5):
+    T, T2 = V['T'], V['T2']
+    for lv in range(floors):
+        yy = y + lv * 8
+        q = w - lv
+        for dx in range(-q, q + 1):
+            for dz in range(-min(q, 6), min(q, 6) + 1):
+                if z + dz < 0: continue
+                e = abs(dx) == q or abs(dz) == min(q, 6)
+                for k in range(5):
+                    if e:
+                        g.set(x + dx, yy + k, z + dz, T2['t'] if (dx + q) % 4 == 0 or k in (0, 4) else V['glass'] if k in (2, 3) and (dx + q) % 4 in (2,) else tone(g, V.get('T4', T), x + dx, yy + k, z + dz, .7))
+        for k in range(3):
+            o = q + 3 - k
+            for dx in range(-o, o + 1):
+                for dz in range(-min(q, 6) - 3 + k, min(q, 6) + 4 - k):
+                    if z + dz < 0: continue
+                    if abs(dx) == o or abs(dz) == min(q, 6) + 3 - k or k == 2:
+                        up = 1 if k == 0 and abs(dx) == o and abs(dz) == min(q, 6) + 3 else 0
+                        f = 'west' if dx == o else 'east' if dx == -o else 'north' if dz > 0 else 'south'
+                        g.set(x + dx, yy + 5 + k + up, z + dz, stair(V['roof'][1], f) if k < 2 or lv == floors - 1 else V['roof'][0])
+    for k in range(9):
+        g.set(x, y + floors * 8 + k, z, 'gold_block' if k % 2 == 0 else S('lightning_rod', facing='up', powered='false', waterlogged='false'))
+
+
+def facade(g, V):
+    T, T3 = V['T'], V['T3']
+    h, hw = 40, 13
+    for x in range(-hw - 8, hw + 9):
+        for y in range(0, h + 16):
+            q = abs(x)
+            body = q <= hw and y < h - max(0, q - 1) * .95 + 6 if q <= hw else False
+            tw = hw < q <= hw + 8 and y < 34
+            if not (body or tw):
+                continue
+            for dz in range(0, 4):
+                z = 3 + dz
+                rose = math.hypot(x, y - 27)
+                m = None
+                if body and rose < 8.6:
+                    if dz < 2: m = (V['glass'], V['seal'], V['seal2'])[int((math.degrees(math.atan2(y - 27, x)) % 360) / 15 + rose / 3) % 3] if not (rose > 7.4 or int(rose) == 3) else T['t']
+                    if m is None: continue
+                elif tw and (q - hw) in (3, 4, 5, 6) and 9 < y < 28 - abs(q - hw - 4.5) * 2 and dz > 0:
+                    if dz == 1: m = V['glass']
+                    else: continue
+                elif dz == 3 and not ((q - hw) in (1, 8) or y % 12 == 0 or q in (0, 9) and y > 37):
+                    continue
+                g.set(C + x, P + 1 + y, z, m or (T['t'] if dz == 3 or y % 12 == 0 else tone(g, T, C + x, P + y, z, .2 + .7 * y / 50)))
+    for s in (-1, 1):
+        spire(g, C + s * (hw + 4.5), P + 35, 5, 5, 20, V['roof'], T)
+        for dx in (-4, 4):
+            spire(g, round(C + s * (hw + 4.5) + dx), P + 35, 7, 1, 7, V['roof'], T)
+
+
+# ------------------------------------------------------------------------------------------------ all of it
+def outside(g, V):
+    terrace(g, V); court(g, V); rim(g, V)
+    y0 = pedestal(g, V, *V.get('ped', (9, 5, 4, 10)))
+    V.setdefault('tall', 38)
+    back(g, V, y0)
+    st = V.get('statue', {})
+    statue.carve(g, C, y0 + st.get('up', 0), 10 + st.get('z', 0), V['key'], V['tall'], st.get('ramp', 'marble'), gold=st.get('gold', True), eyes=st.get('eyes', V['light']), skip=st.get('skip', ()), turn=st.get('turn', 0))
+    sides(g, V); grand_stair(g, V); portal(g, V); forecourt(g, V); scatter(g, V)
+
+
+# ------------------------------------------------------------------------------------------------ the terrace's two sides
+def sides(g, V):
+    T, T3, k = V['T'], V['T3'], V.get('sides', 'garden')
+    r = g.rng
+    for s in (-1, 1):
+        cells_ = [(C + s * dx, z) for dx in range(22, 30) for z in range(28, 52)]
+        free = lambda x, z, n=0: all(not g.solid(x + a, P + 1 + y, z + b) for a in range(-n, n + 1) for b in range(-n, n + 1) for y in (0, 1))
+        if k in ('garden', 'pond'):
+            for x, z in cells_:
+                if not free(x, z) or abs(x - C) in (22, 29) or z in (28, 51):
+                    continue
+                if k == 'pond' and abs(x - C - s * 25.5) < 3 and 33 < z < 47:
+                    g.set(x, P, z, 'water[level=0]'); g.set(x, P - 1, z, 'sand')
+                    if r.random() < .15: g.set(x, P + 1, z, 'lily_pad')
+                    continue
+                g.set(x, P, z, V.get('green', 'moss_block'))
+                if r.random() < .5: g.set(x, P + 1, z, r.choice(V.get('plants', ('short_grass', 'fern', 'azalea', 'flowering_azalea'))))
+            for z in (31, 41, 49):
+                if k == 'garden' and free(C + s * 25, z, 1):
+                    tree(g, C + s * 25, P + 1, z, 5 + r.randrange(3), V)
+        elif k == 'graves':
+            for z in range(30, 51, 4):
+                for dx in (23, 27):
+                    x = C + s * dx
+                    if free(x, z, 1):
+                        h = 1 + r.randrange(3)
+                        for y in range(h):
+                            g.set(x, P + 1 + y, z, tone(g, T, x, y, z, .4))
+                        g.set(x, P + 1 + h, z, slab(T['sl'])); g.set(x, P, z + 1, 'coarse_dirt'); g.set(x, P, z + 2, 'soul_soil')
+                        if r.random() < .5: g.set(x, P + 1, z + 1, r.choice(('wither_rose', 'candle[candles=3,lit=true,waterlogged=false]')))
+        elif k == 'stelae':
+            for z in range(31, 51, 6):
+                x = C + s * 25
+                if free(x, z, 1):
+                    for y in range(7):
+                        for e in (-1, 0, 1):
+                            g.set(x, P + 1 + y, z + e, T3['t'] if y in (1, 5) and e == 0 else V['light'] if y == 3 and e == 0 else T['t'] if y == 6 else tone(g, T, x, P + y, z + e, .5))
+                    g.set(x, P + 8, z, T['pil'])
+        elif k == 'arms':
+            for z in range(30, 51, 5):
+                x = C + s * (24 + (z // 5) % 2 * 2)
+                if free(x, z, 1):
+                    sword(g, x, P, z, 9, 0, dict(V, blade=V.get('blade', ('iron_block',) * 4))) if False else None
+                    for y in range(5):
+                        g.set(x, P + 1 + y, z, 'iron_bars' if y < 4 else T3['t'])
+                    g.set(x, P + 5, z - 1, T3['t']); g.set(x, P + 5, z + 1, T3['t']); g.set(x, P + 6, z, V.get('hilt', ('black_wool', 0))[0])
+        elif k == 'works':
+            for z in (32, 40, 48):
+                x = C + s * 25
+                if free(x, z, 2):
+                    for dx in (-2, -1, 0, 1, 2):
+                        for dz in (-2, -1, 0, 1, 2):
+                            for y in range(4):
+                                if math.hypot(dx, dz) < 2.5:
+                                    g.set(x + dx, P + 1 + y, z + dz, V.get('metal', (T['t'],))[y % 2] if len(V.get('metal', ())) > 1 else T['t'])
+                    pipe(g, x, P + 5, z, 4 + z % 5, V)
+        elif k == 'shards':
+            for z in range(30, 51, 4):
+                shard(g, C + s * (23 + z % 6), P, z, 4 + (z * 7) % 8, 1.2, s * .2, .1, V)
+        elif k == 'candles':
+            for _ in range(26):
+                x, z = C + s * r.randrange(22, 30), r.randrange(28, 52)
+                if free(x, z):
+                    q = r.randrange(3)
+                    for y in range(q): g.set(x, P + 1 + y, z, T['pil'])
+                    g.set(x, P + 1 + q, z, '%scandle[candles=%d,lit=true,waterlogged=false]' % (V.get('wax', ''), 1 + r.randrange(4)))

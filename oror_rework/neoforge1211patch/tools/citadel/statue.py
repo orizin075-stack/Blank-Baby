@@ -25,6 +25,11 @@ def rot(r):
 def mesh(key, pose=()):
     rig = json.load(open(os.path.join(A, 'rigs.json')))[key]
     T = np.asarray(Image.open(os.path.join(A, 'textures', 'entity', rig['texture'] + '.png')).convert('RGBA'), np.float32)
+    gl = os.path.join(A, 'textures', 'entity', rig['texture'] + '_glow.png')
+    if os.path.exists(gl):                                     # what glows is marked in the alpha: 200
+        Q = np.asarray(Image.open(gl).convert('RGBA'), np.float32)
+        if Q.shape == T.shape:
+            T = T.copy(); T[(Q[..., 3] > 90) & (Q[..., :3].max(-1) > 60) & (T[..., 3] > 100), 3] = 200
     d = open(os.path.join(A, 'meshes', key + '.bin'), 'rb').read()
     magic, n = struct.unpack_from('>ii', d, 0); o = 8
     pose = dict(pose)
@@ -69,9 +74,9 @@ def voxels(key, height, pose=(), skip=()):
         c = T[np.clip((uv[:, 1] * th).astype(int), 0, th - 1), np.clip((uv[:, 0] * tw).astype(int), 0, tw - 1)]
         ok = c[:, 3] > 100
         cell = np.floor(pts[ok] + np.array([.5, 0, .5])).astype(int)
-        for p, col, no in zip(map(tuple, cell), c[ok, :3], nn[ok]):
-            r = acc.setdefault(p, [0, np.zeros(3), np.zeros(3), name]); r[0] += 1; r[1] = r[1] + col; r[2] = r[2] + no
-    return {p: (r[1] / r[0], r[2] / r[0], r[0], r[3]) for p, r in acc.items() if r[0] >= 2}
+        for p, col, no in zip(map(tuple, cell), c[ok], nn[ok]):
+            r = acc.setdefault(p, [0, np.zeros(3), np.zeros(3), name, 0]); r[0] += 1; r[1] = r[1] + col[:3]; r[2] = r[2] + no; r[4] += col[3] == 200
+    return {p: (r[1] / r[0], r[2] / r[0], r[0], r[3], r[4] / r[0]) for p, r in acc.items() if r[0] >= 2}
 
 
 RAMPS = {   # dark to light
@@ -84,24 +89,60 @@ RAMPS = {   # dark to light
 }
 
 
-def carve(g, x0, y0, z0, key, height, ramp='marble', turn=0, gold=True, pose=(), skip=(), light=(-.45, .75, .5), clip=None):
+def whole(V):
+    """What floats loose about the living god (sparks, blades in the air) falls down in stone; its great parts stay; pinholes
+    are filled; it stands on the ground."""
+    left, parts = set(V), []
+    while left:
+        todo = [left.pop()]; part = set(todo)
+        while todo:
+            x, y, z = todo.pop()
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    for c in (-1, 0, 1):
+                        p = (x + a, y + b, z + c)
+                        if p in left:
+                            left.remove(p); part.add(p); todo.append(p)
+        parts.append(part)
+    most = max(map(len, parts))
+    best = set().union(*[p for p in parts if len(p) >= most * .12])
+    low = min(p[1] for p in best)
+    V = {(x, y - low, z): V[(x, y, z)] for x, y, z in best}
+    best = set(V)
+    out = {p: V[p] for p in best}
+    for p in list(out):
+        for a, b, c in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+            q = (p[0] + a, p[1] + b, p[2] + c)
+            if q not in out:
+                near = [n for n in ((q[0] + 1, q[1], q[2]), (q[0] - 1, q[1], q[2]), (q[0], q[1] + 1, q[2]), (q[0], q[1] - 1, q[2]), (q[0], q[1], q[2] + 1), (q[0], q[1], q[2] - 1)) if n in out]
+                if len(near) >= 4:
+                    out[q] = out[near[0]]
+    return out
+
+
+def carve(g, x0, y0, z0, key, height, ramp='marble', turn=0, gold=True, pose=(), skip=(), light=(-.45, .75, .5), clip=None, eyes=None):
     R = RAMPS[ramp] if isinstance(ramp, str) else ramp
     L = np.array(light) / np.linalg.norm(light)
-    V = voxels(key, height, pose, skip)
+    V = whole(voxels(key, height, pose, skip))
     lum = {p: float(v[0] @ (.3, .59, .11)) / 255 for p, v in V.items()}
     s = sorted(lum.values()); lo, hi = s[len(s) // 20], s[-len(s) // 20]
     out = 0
-    for (x, y, z), (c, n, k, name) in V.items():
+    hy = [p[1] for p, v in V.items() if v[3] in ('head', 'face')] or [height]
+    top_y = max(hy); face = max(1, top_y - min(hy))
+    for (x, y, z), (c, n, k, name, burn) in V.items():
         # the model's own light and dark, and the shade of its form
         n = np.array([n[0], -n[1], -n[2]]); ln = np.linalg.norm(n) or 1
         t = .55 * (lum[(x, y, z)] - lo) / max(.05, hi - lo) + .45 * (.5 + .5 * float(n @ L) / ln)
         r, gg, b = c
-        i = int(min(len(R) - 1, max(0, t * len(R) + (g.rng.random() - .5) * .5)))
+        i = int(min(len(R) - 1, max(0, t * len(R) + (g.rng.random() - .5) * .3)))
         st = R[i]
         if gold and r > 150 and gg > 105 and b < 120 and r - b > 70:
             st = 'gold_block' if t > .5 else 'raw_gold_block'
         u, w = [(x, z), (-z, x), (-x, -z), (z, -x)][turn]
         p = (x0 + u, y0 + y, z0 + w)
+        # a god's eyes burn
+        if eyes and burn > .45 and name in ('head', 'face') and n[2] / ln > .5 and .2 < (y - top_y + face) / face < .75:
+            st = eyes
         if clip and not clip(*p):
             continue
         g.set(*p, st); out += 1
