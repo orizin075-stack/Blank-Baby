@@ -1358,6 +1358,11 @@ public final class Look {
         float h = (wazaCaster == null ? 2F : wazaCaster.getBbHeight()) * big;
         float w = (wazaCaster == null ? 0.6F : wazaCaster.getBbWidth()) * big;
         double back = 0.8 + Math.max(h * 0.9, w * 1.0);        // the pack's wide field of view: close in so the figure fills the frame
+        // (r113) the long bodies reach far before their middle: the camera stood in Enkou's mouth
+        if (wazaCaster != null && java.util.Set.of("enkou", "bahamut", "kurma", "eomaia", "demiurgos", "teia", "hephaistos", "chaos")
+            .contains(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(wazaCaster.getType()).getPath())) {
+            back = 1.5 + Math.max(h, w) * 1.9;
+        }
         double eye = wazaCaster == null ? 1.6 : wazaCaster.getEyeHeight();
         // (r94) never below the ground (Mels, half a block high, had the camera in the floor): looking down at the small
         double dy = Math.max(0.0, h * 0.5 - 1.6 + 0.2);
