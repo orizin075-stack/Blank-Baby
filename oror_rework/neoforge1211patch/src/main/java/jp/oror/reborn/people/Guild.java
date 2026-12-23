@@ -298,7 +298,7 @@ public final class Guild {
             return;
         }
         if (!owner.isEmpty() && x.level() instanceof ServerLevel l) {
-            ServerPlayer o = l.getServer().getPlayerList().getPlayer(UUID.fromString(owner));
+            ServerPlayer o = p != null && p.getStringUUID().equals(owner) ? p : l.getServer().getPlayerList().getPlayer(UUID.fromString(owner));
             if (o != null && book(o).contains("Quest") && book(o).getCompound("Quest").getString("Kind").equals("wanted")) {
                 step(o, book(o).getCompound("Quest"), 1);
             }

@@ -220,7 +220,12 @@ public final class PeopleTest {
                         r.failed.add("the guild did not take the report");
                     }
                     r.step = 4;
-                } else if (now - r.since > 100) {
+                } else if (now - r.since < 160) {
+                    if (now % 10 == 0) {                               // (it guards and parries as any of them)
+                        l.getEntitiesOfClass(Mob.class, r.p.getBoundingBox().inflate(60), m -> m.isAlive() && m.getPersistentData().getString("OrorWanted").equals(r.p.getStringUUID()))
+                            .forEach(m -> m.hurt(l.damageSources().playerAttack(r.p), 100000));
+                    }
+                } else {
                     r.failed.add("the wanted one's fall was not counted");
                     r.step = 4;
                 }

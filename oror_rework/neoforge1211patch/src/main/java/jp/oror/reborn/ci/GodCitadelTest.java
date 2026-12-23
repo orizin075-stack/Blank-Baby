@@ -89,7 +89,7 @@ public final class GodCitadelTest {
         java.util.Map<BlockPos, Integer> spawnersAtPlacing = new java.util.LinkedHashMap<>();
         final List<String> failed = new ArrayList<>();
         final List<String> notMade = new ArrayList<>();
-        int made, naturals;
+        int made, naturals, rest;
         boolean natural;
         MinecraftServer server;
         long startedAt;
@@ -236,6 +236,13 @@ public final class GodCitadelTest {
                 if (s.natural) {
                     home.setStartForStructure(level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(key), start);
                     s.naturals++;
+                    // half of them left alone for two seconds first: the start's chunk is saved half made and read again, as at
+                    // the edge of what has been explored
+                    s.rest = s.index % 2 == 0 ? 40 : 0;
+                    if (s.rest == 0) {
+                        level.setChunkForced(start.getChunkPos().x, start.getChunkPos().z, true);
+                        level.getChunk(start.getChunkPos().x, start.getChunkPos().z);
+                    }
                 }
                 for (int x = (bb.minX() >> 4) - 2; x <= (bb.maxX() >> 4) + 2; x++) {
                     for (int z = (bb.minZ() >> 4) - 2; z <= (bb.maxZ() >> 4) + 2; z++) {
@@ -246,6 +253,10 @@ public final class GodCitadelTest {
                 s.phase = 1;
             }
             case 1 -> {
+                if (s.rest > 0) {
+                    s.rest--;
+                    return;
+                }
                 for (int i = 0; i < CHUNKS_PER_TICK && s.done < s.chunks.size(); i++, s.done++) {
                     ChunkPos p = s.chunks.get(s.done);
                     level.setChunkForced(p.x, p.z, true);
@@ -266,6 +277,18 @@ public final class GodCitadelTest {
                             new BoundingBox(cp.getMinBlockX(), level.getMinBuildHeight(), cp.getMinBlockZ(), cp.getMaxBlockX(), level.getMaxBuildHeight(), cp.getMaxBlockZ()), cp);
                     }
                 }
+                // where it was lost, if it was
+                Structure own = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(s.audit.current);
+                StructureStart kept = level.getChunk(start.getChunkPos().x, start.getChunkPos().z).getStartForStructure(own);
+                int refs = 0, of = 0;
+                for (int x = bb.minX() >> 4; x <= bb.maxX() >> 4; x++) {
+                    for (int z = bb.minZ() >> 4; z <= bb.maxZ() >> 4; z++) {
+                        of++;
+                        refs += level.getChunk(x, z).getReferencesForStructure(own).isEmpty() ? 0 : 1;
+                    }
+                }
+                LOG.info("GOD-NATURAL {\"id\":\"{}\",\"rested\":{},\"startKept\":{},\"pieces\":{},\"box\":\"{}\",\"wanted\":\"{}\",\"references\":{},\"of\":{}}", s.audit.current.location(), s.index % 2 == 0,
+                    kept != null && kept.isValid(), kept == null ? 0 : kept.getPieces().size(), kept == null || !kept.isValid() ? "-" : kept.getBoundingBox(), bb, refs, of);
                 s.placed++;
                 s.gapsAtPlacing = floorGaps(level, start);
                 s.spawnersAtPlacing = spawners(level, start.getBoundingBox());
