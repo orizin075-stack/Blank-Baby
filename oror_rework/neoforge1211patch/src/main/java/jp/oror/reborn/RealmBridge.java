@@ -79,6 +79,33 @@ public final class RealmBridge {
         return v == null ? 0 : VillageProgress.get(level).of(v).gunsMade;
     }
 
+    /** (r113) A gun made in the gunsmiths' own house, for a grown villager of the village without one: its name, or null. */
+    public static String smith(ServerLevel level, UUID id, BlockPos at, int tier) {
+        VillageLedger.Village v = village(level, id);
+        if (v == null || !VillageArms.present()) {
+            return null;
+        }
+        Villager who = level.getEntitiesOfClass(Villager.class, new net.minecraft.world.phys.AABB(at).inflate(96, 32, 96),
+                x -> x.isAlive() && !x.isBaby() && VillageLedger.of(x) == v && !VillageArms.armed(x) && !x.getPersistentData().getBoolean("OrorWanderer"))
+            .stream().max(java.util.Comparator.comparingInt((Villager x) -> VillageAI.strong(x) ? 1 : 0).thenComparingInt(VillageExpeditions::power)).orElse(null);
+        ItemStack gun = who == null ? ItemStack.EMPTY : VillageArms.gun(level, tier);
+        if (gun.isEmpty()) {
+            return null;
+        }
+        String name = gun.getHoverName().getString();
+        VillageProgress db = VillageProgress.get(level);
+        VillageProgress.Record r = db.of(v);
+        ItemStack rest = who.getInventory().addItem(gun);
+        if (!rest.isEmpty()) {
+            db.deliver(r, List.of(rest), level.registryAccess());
+        }
+        r.guns = true;
+        r.gunsMade++;
+        db.setDirty();
+        VillageProgress.announce(level, v, "銃工房で「" + name + "」を製作し、" + who.getName().getString() + "に持たせました", false);
+        return name;
+    }
+
     public static void deliver(ServerLevel level, UUID id, List<ItemStack> goods) {
         VillageLedger.Village v = village(level, id);
         if (v != null) {

@@ -94,6 +94,8 @@ public final class Realm {
     public int head;
     int empty, births;
     public int daughters, guns;
+    /** (r113) the villagers' guns counted at the last look, and how often in a row none was made. */
+    transient int smithed, idle;
     public boolean kingdom;
     long born, seen, nextGun, nextBirth, nextFound, nextTry;
     final List<Lot> lots = new ArrayList<>();

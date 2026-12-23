@@ -894,6 +894,8 @@ public final class KingStoryTest {
         Mob z = sturdy(spawn(r, EntityType.ZOMBIE, 1.5, -1.5));
         float zh = z.getHealth();
         r.keeper.ready();
+        r.keeper.setOnGround(true);                      // no critical blow in either: the two are compared
+        r.keeper.fallDistance = 0;
         r.keeper.attack(z);
         float took = zh - z.getHealth();
         z.discard();

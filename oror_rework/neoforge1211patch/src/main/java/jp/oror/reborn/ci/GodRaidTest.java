@@ -54,7 +54,7 @@ public final class GodRaidTest {
     public static volatile boolean resultLogged;
     private static final int TICKS = 2400, SETTLE = 600;
     private static final String[][] PLAN = {
-        {"kingdom", "angra_mainyu", "bahamut", "brutality"},
+        {"kingdom", "brutality", "angra_mainyu", "bahamut"},
         {"capital", "fallen_savior", "demiurgos"}
     };
     private static Run run;
@@ -322,7 +322,7 @@ public final class GodRaidTest {
             casts, x.firstTarget, x.godHits, x.firstGodHit, x.back, x.firstBack, x.backBy, x.backDamage, x.peakTargeting, x.lost, x.healed,
             x.blocks, x.blocks - blocks, x.sum / Math.max(1, x.n), x.worst));
         int there = x.before.values().stream().mapToInt(Integer::intValue).sum();
-        if (x.godHits == 0 && there < 12) {
+        if (x.godHits == 0 && (there < 12 || age < 60 && how.endsWith("ruined"))) {
             // (r113) the god before had left no kingdom to raid
             LOG.info("GOD-RAID-SKIPPED {\"site\":\"{}\",\"god\":\"{}\",\"left\":{}}", PLAN[r.site][0], x.id, there);
         } else if (x.godHits == 0) {

@@ -771,6 +771,26 @@ public final class Realms extends SavedData {
         if (!r.dark) {
             // the village's smiths make them from its chests (VillageArms); the gunsmiths' house brings in what they need
             RealmBridge.deliver(level, r.village, List.of(new ItemStack(Items.IRON_INGOT, 12), new ItemStack(Items.GUNPOWDER, 8), new ItemStack(Items.EMERALD, 8)));
+            int made = RealmBridge.gunsMade(level, r.village);
+            if (made > r.smithed) {
+                r.smithed = made;
+                r.idle = 0;
+            } else if (++r.idle >= 3) {
+                // (r113) no room for a workbench at the well, no smith by trade, no chest with room: the house has its own bench and hands
+                r.idle = 0;
+                for (Lot l : r.lots) {
+                    if (l.plan.equals("forge")) {
+                        String gun = RealmBridge.smith(level, r.village, l.middle(), Math.min(4, Math.max(0, r.stage() - 2) + made % 2));
+                        if (gun != null) {
+                            r.smithed = made + 1;
+                            level.playSound(null, l.middle(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8F, 1.2F);
+                            level.sendParticles(ParticleTypes.LARGE_SMOKE, l.middle().getX() + .5, l.y + 3, l.middle().getZ() + .5, 8, .6, .4, .6, 0.01);
+                        }
+                        LOG.info("REALM-GUN {\"place\":\"{}\",\"gun\":\"{}\",\"made\":{}}", name(level, r), gun, RealmBridge.gunsMade(level, r.village));
+                        break;
+                    }
+                }
+            }
             return;
         }
         Mob who = null;
