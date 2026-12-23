@@ -11,12 +11,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** (053) No villager huts in the capital, nor before doors and on paths in villages (BuildingGuard); (r84) a house under way kept with its builder's last step (HutKeeper). */
+/** (053) No villager huts in the capital, nor before doors and on paths in villages (BuildingGuard); (r113) nor where a place grows and has its homes built (Realms); (r84) a house under way kept with its builder's last step (HutKeeper). */
 @Mixin(value = VillagerLife.class, remap = false)
 public abstract class VillagerBuildMixin {
     @Inject(method = "startBuild", at = @At("HEAD"), cancellable = true, remap = false)
     private static void oror$site(Villager v, ServerLevel sl, BlockPos at, CallbackInfoReturnable<Boolean> cir) {
-        if (!BuildingGuard.hutMay(sl, at)) {
+        if (!BuildingGuard.hutMay(sl, at) || jp.oror.reborn.realm.Realms.builds(sl, at)) {
             cir.setReturnValue(false);
         }
     }

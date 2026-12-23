@@ -1,0 +1,128 @@
+package jp.oror.reborn;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** (r113) What the growing places (realm/Realms) need of the villages' own books, which are this package's. */
+public final class RealmBridge {
+    private RealmBridge() {
+    }
+
+    public static Collection<VillageLedger.Village> villages(ServerLevel level) {
+        return VillageLedger.get(level).villages.values();
+    }
+
+    public static VillageLedger.Village village(ServerLevel level, UUID id) {
+        return id == null ? null : VillageLedger.get(level).villages.get(id);
+    }
+
+    public static UUID register(ServerLevel level, BlockPos center) {
+        return VillageLedger.get(level).register(center).id;
+    }
+
+    public static UUID villageOf(Villager v) {
+        VillageLedger.Village own = VillageLedger.of(v);
+        return own == null ? null : own.id;
+    }
+
+    /** A village the world made as a kingdom already. */
+    public static boolean madeKingdom(ServerLevel level, UUID id) {
+        VillageLedger.Village v = village(level, id);
+        return v != null && VillageProgress.get(level).of(v).kingdom;
+    }
+
+    public static String name(ServerLevel level, UUID id) {
+        VillageLedger.Village v = village(level, id);
+        return v == null ? "名もない村" : VillageProgress.get(level).of(v).name();
+    }
+
+    public static void tell(ServerLevel level, UUID id, String text, boolean everyone) {
+        VillageLedger.Village v = village(level, id);
+        if (v != null) {
+            VillageProgress.announce(level, v, text, everyone);
+        }
+    }
+
+    /** The village's development (its expeditions, guns, vehicles go by it) follows what it has built. */
+    public static void stage(ServerLevel level, UUID id, int stage, boolean kingdom) {
+        VillageLedger.Village v = village(level, id);
+        if (v == null) {
+            return;
+        }
+        VillageProgress db = VillageProgress.get(level);
+        VillageProgress.Record r = db.of(v);
+        r.stage = Math.max(r.stage, stage);
+        r.kingdom |= kingdom;
+        db.setDirty();
+    }
+
+    /** The gunsmiths' house stands: guns are made here from now on. */
+    public static void gunsmiths(ServerLevel level, UUID id) {
+        VillageLedger.Village v = village(level, id);
+        if (v != null && VillageArms.present()) {
+            VillageProgress db = VillageProgress.get(level);
+            db.of(v).guns = true;
+            db.setDirty();
+        }
+    }
+
+    public static int gunsMade(ServerLevel level, UUID id) {
+        VillageLedger.Village v = village(level, id);
+        return v == null ? 0 : VillageProgress.get(level).of(v).gunsMade;
+    }
+
+    public static void deliver(ServerLevel level, UUID id, List<ItemStack> goods) {
+        VillageLedger.Village v = village(level, id);
+        if (v != null) {
+            VillageProgress db = VillageProgress.get(level);
+            db.deliver(db.of(v), goods, level.registryAccess());
+        }
+    }
+
+    public static ItemStack gun(ServerLevel level, int tier) {
+        return VillageArms.present() ? VillageArms.gun(level, tier) : ItemStack.EMPTY;
+    }
+
+    /** Stone and wood lying in the village's chests beyond a stack and a half go to the builders; returns what they are worth in blocks. */
+    public static int surplus(ServerLevel level, UUID id) {
+        VillageWork.Survey s = id == null ? null : VillageWork.cached(id);
+        if (s == null || village(level, id) == null) {
+            return 0;
+        }
+        int have = 0;
+        List<Container> boxes = VillageExpeditions.chests(level, s);
+        for (Container c : boxes) {
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                have += worth(c.getItem(i)) > 0 ? c.getItem(i).getCount() : 0;
+            }
+        }
+        int take = Math.min(64, have - 96), got = 0;
+        for (Container c : boxes) {
+            for (int i = 0; i < c.getContainerSize() && take > 0; i++) {
+                ItemStack st = c.getItem(i);
+                int w = worth(st);
+                if (w > 0) {
+                    int n = Math.min(take, st.getCount());
+                    st.shrink(n);
+                    take -= n;
+                    got += n * w;
+                    c.setChanged();
+                }
+            }
+        }
+        return got;
+    }
+
+    private static int worth(ItemStack st) {
+        return st.isEmpty() ? 0 : st.is(ItemTags.LOGS) ? 4 : st.is(ItemTags.PLANKS) || st.is(ItemTags.STONE_CRAFTING_MATERIALS) || st.is(ItemTags.STONE_BRICKS)
+            || st.is(Items.STONE) || st.is(Items.ANDESITE) || st.is(Items.DIORITE) || st.is(Items.GRANITE) || st.is(Items.TUFF) || st.is(Items.BRICKS) ? 1 : 0;
+    }
+}

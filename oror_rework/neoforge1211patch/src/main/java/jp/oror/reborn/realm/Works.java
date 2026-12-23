@@ -1,0 +1,417 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.List;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * (r113) A building going up: first its ground (trees felled whole, the floor's ground made level, the land round it
+ * sloped to it), then block after block. Made anew from its Lot when the land is loaded again.
+ */
+final class Works {
+    private record Op(BlockPos at, BlockState state) {
+    }
+
+    private final Lot lot;
+    private final Plan plan;
+    private final List<Op> earth = new ArrayList<>();
+    private int dug;
+    BlockPos last;
+
+    Works(ServerLevel l, Realm r, Lot lot, Plan plan) {
+        this.lot = lot;
+        this.plan = plan;
+        this.last = lot.middle();
+        if (plan != null && lot.step == 0) {
+            level(l, r);
+        }
+    }
+
+    static boolean loaded(ServerLevel l, Realm r, Lot lot) {
+        if (lot.plan.startsWith("run")) {
+            int h = r.half + 6;
+            return l.hasChunksAt(r.center.offset(-h, 0, -h), r.center.offset(h, 0, h));
+        }
+        return l.hasChunksAt(new BlockPos(lot.x - 6, lot.y, lot.z - 6), new BlockPos(lot.x + lot.w + 6, lot.y, lot.z + lot.d + 6));
+    }
+
+    // ------------------------------------------------------------------------------------- the ground
+    private void level(ServerLevel l, Realm r) {
+        BlockState base = (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.COBBLESTONE).defaultBlockState();
+        int f = lot.y;
+        List<Op> fill = new ArrayList<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int x = lot.x - 4; x < lot.x + lot.w + 4; x++) {
+            for (int z = lot.z - 4; z < lot.z + lot.d + 4; z++) {
+                int d = Math.max(Math.max(lot.x - x, x - (lot.x + lot.w - 1)), Math.max(Math.max(lot.z - z, z - (lot.z + lot.d - 1)), 0));
+                if (d > 0 && taken(r, x, z)) {
+                    continue;
+                }
+                int g = Land.ground(l, x, z);
+                if (g == Land.WET || g == Land.BUILT) {
+                    continue;
+                }
+                int top = d <= 1 ? f : f + d - 1, low = d <= 1 ? f : f - d + 1;
+                BlockState skin = l.getBlockState(m.set(x, g, z));
+                BlockState under = skin.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : skin;
+                if (d <= 1 || g > top || g < low) {
+                    int to = d <= 1 ? f + lot.h : Math.max(g, top) + 1;
+                    for (int y = to; y > Math.min(top, g); y--) {
+                        BlockState s = l.getBlockState(m.set(x, y, z));
+                        if (s.isAir()) {
+                            continue;
+                        }
+                        if (Land.tree(s)) {
+                            if (s.is(BlockTags.LOGS)) {
+                                Land.fell(l, m.immutable());
+                            } else {
+                                earth.add(new Op(m.immutable(), Blocks.AIR.defaultBlockState()));
+                            }
+                        } else if (Land.wild(s)) {
+                            earth.add(new Op(m.immutable(), Blocks.AIR.defaultBlockState()));
+                        }
+                    }
+                }
+                if (g > top) {
+                    fill.add(new Op(new BlockPos(x, top, z), skin));
+                } else if (g < low) {
+                    fill.add(new Op(new BlockPos(x, g, z), under));
+                    for (int y = g + 1; y < low; y++) {
+                        fill.add(new Op(new BlockPos(x, y, z), d == 0 ? base : under));
+                    }
+                    fill.add(new Op(new BlockPos(x, low, z), d == 0 ? base : skin));
+                }
+            }
+        }
+        earth.addAll(fill);
+    }
+
+    private boolean taken(Realm r, int x, int z) {
+        for (Lot o : r.lots) {
+            if (o != lot && !o.plan.startsWith("run") && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------------------------- block after block
+    /** Up to so many blocks; true when the building stands. */
+    boolean work(ServerLevel l, Realm r, int blocks, boolean seen) {
+        if (plan == null) {
+            return wall(l, r, blocks, seen);
+        }
+        for (int i = 0; i < blocks * 6 && dug < earth.size(); i++) {
+            Op o = earth.get(dug++);
+            if (o.state.isAir()) {
+                Land.air(l, o.at);
+            } else {
+                Land.put(l, o.at, o.state);
+            }
+            last = o.at;
+            if (seen && dug % 12 == 0) {
+                show(l, o.at, o.state.isAir() ? Blocks.DIRT.defaultBlockState() : o.state);
+            }
+        }
+        if (dug < earth.size()) {
+            return false;
+        }
+        while (blocks > 0 && lot.step < plan.parts.size()) {
+            Plan.Part p = plan.parts.get(lot.step);
+            BlockPos at = plan.at(p, lot.turn, lot.x, lot.y, lot.z);
+            BlockState s = Plan.turned(p.state(), lot.turn), here = l.getBlockState(at);
+            if (s.isAir()) {
+                lot.step++;
+                if (!here.isAir() && Land.wild(here)) {
+                    Land.air(l, at);
+                }
+                continue;
+            }
+            if (here != s && !s.getCollisionShape(l, at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(at)).isEmpty()) {
+                return false; // someone stands there: the builders wait
+            }
+            if (r.store < 1) {
+                return false;
+            }
+            lot.step++;
+            blocks--;
+            r.store--;
+            if (here == s) {
+                continue;
+            }
+            Land.put(l, at, s);
+            if (p.be() != null && r.dark && l.getBlockEntity(at) instanceof ChestBlockEntity c) {
+                c.setLootTable(BuiltInLootTables.PILLAGER_OUTPOST, l.random.nextLong());
+            }
+            last = at;
+            if (seen) {
+                show(l, at, s);
+            }
+        }
+        return lot.step >= plan.parts.size();
+    }
+
+    static void show(ServerLevel l, BlockPos at, BlockState s) {
+        var snd = s.getSoundType(l, at, null);
+        l.playSound(null, at, snd.getPlaceSound(), SoundSource.BLOCKS, 0.6F, snd.getPitch() * 0.85F);
+        l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .6, at.getZ() + .5, 4, .3, .2, .3, 0);
+    }
+
+    // ------------------------------------------------------------------------------------- the wall between gates and corner towers
+    private boolean wall(ServerLevel l, Realm r, int blocks, boolean seen) {
+        int side = lot.plan.charAt(4) - '0', n = 2 * r.half - 9;
+        int ox = side == 1 ? 1 : side == 3 ? -1 : 0, oz = side == 0 ? -1 : side == 2 ? 1 : 0;
+        boolean gate = false;
+        for (Lot g : r.lots) {
+            gate |= g.done && g.plan.equals("gate:" + side);
+        }
+        while (blocks > 0 && lot.step < n) {
+            if (r.store < 10) {
+                return false;
+            }
+            int o = lot.step - r.half + 5, i = lot.step++;
+            if (Math.abs(o) <= (gate ? 7 : 2)) {
+                continue;
+            }
+            int x = r.center.getX() + (ox != 0 ? ox * r.half : o), z = r.center.getZ() + (oz != 0 ? oz * r.half : o);
+            int used = column(l, r, x, z, ox, oz, i, o == (gate ? 8 : 3));
+            blocks -= Math.max(1, used);
+            r.store -= used;
+            if (used > 0) {
+                last = new BlockPos(x, lot.aux, z);
+                if (seen) {
+                    show(l, last, Blocks.STONE_BRICKS.defaultBlockState());
+                }
+            }
+        }
+        return lot.step >= n;
+    }
+
+    private int column(ServerLevel l, Realm r, int x, int z, int ox, int oz, int i, boolean ladder) {
+        int g = Land.ground(l, x, z);
+        if (g == Land.BUILT) {
+            return 0; // a house stands there: the wall ends at it
+        }
+        int foot = g;
+        if (g == Land.WET) {
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+            g = m.getY();
+            while (m.getY() > l.getMinBuildHeight() + 1 && g - m.getY() < 24 && !l.getBlockState(m).isCollisionShapeFullBlock(l, m)) {
+                m.move(0, -1, 0);
+            }
+            foot = m.getY();
+        }
+        int want = g + 6;
+        if (lot.aux == 0 || lot.aux < g + 5 || lot.aux > g + 8) {
+            lot.aux = want;
+        }
+        int top = lot.aux, used = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int k = 0; k <= 2; k++) {
+            for (int y = g + 1; y <= top + 3; y++) {
+                BlockState s = l.getBlockState(m.set(x - ox * k, y, z - oz * k));
+                if (s.is(BlockTags.LOGS)) {
+                    Land.fell(l, m.immutable());
+                } else if (!s.isAir() && Land.wild(s) && s.getFluidState().isEmpty()) {
+                    Land.air(l, m.immutable());
+                }
+            }
+        }
+        boolean post = Math.floorMod(i, 6) == 0;
+        for (int y = foot; y <= top; y++) {
+            used += lay(l, m.set(x, y, z), stone(l, r, y - g, post));
+        }
+        if (r.dark) {
+            used += lay(l, m.set(x, top + 1, z), (i % 2 == 0 ? Blocks.DARK_OAK_LOG : Blocks.DARK_OAK_FENCE).defaultBlockState());
+        } else if (post || i % 2 == 0) {
+            used += lay(l, m.set(x, top + 1, z), (post ? Blocks.STONE_BRICKS : Blocks.STONE_BRICK_WALL).defaultBlockState());
+        }
+        if (post) {                                                    // a buttress on the outside
+            int bg = Land.ground(l, x + ox, z + oz);
+            if (bg != Land.WET && bg != Land.BUILT) {
+                for (int y = bg; y < top - 1; y++) {
+                    used += lay(l, m.set(x + ox, y, z + oz), stone(l, r, y - bg, true));
+                }
+            }
+        }
+        // the walk behind the battlements, on posts
+        BlockState walk = (r.dark ? Blocks.DARK_OAK_SLAB : Blocks.SPRUCE_SLAB).defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP);
+        if (ladder) {
+            Direction in = Direction.fromDelta(-ox, 0, -oz);
+            for (int y = g + 1; y <= top - 1; y++) {
+                BlockState there = l.getBlockState(m.set(x - ox, y, z - oz));
+                if (there.isAir() || there.canBeReplaced()) {
+                    used += lay(l, m, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, in == null ? Direction.NORTH : in));
+                }
+            }
+        } else {
+            used += slab(l, m.set(x - ox, top - 1, z - oz), walk);
+        }
+        used += slab(l, m.set(x - ox * 2, top - 1, z - oz * 2), walk);
+        if (post) {
+            int ig = Land.ground(l, x - ox * 2, z - oz * 2);
+            if (ig != Land.WET && ig != Land.BUILT) {
+                for (int y = ig + 1; y < top - 1; y++) {
+                    used += lay(l, m.set(x - ox * 2, y, z - oz * 2), (r.dark ? Blocks.DARK_OAK_FENCE : Blocks.SPRUCE_FENCE).defaultBlockState());
+                }
+            }
+        }
+        if (Math.floorMod(i, 12) == 3 && !ladder) {
+            m.set(x - ox, top - 2, z - oz);
+            if (l.getBlockState(m).isAir()) {
+                used += lay(l, m, (r.dark ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState().setValue(LanternBlock.HANGING, true));
+            }
+        }
+        return used;
+    }
+
+    private static int slab(ServerLevel l, BlockPos p, BlockState s) {
+        return l.getBlockState(p).isAir() ? lay(l, p, s) : 0;
+    }
+
+    private static int lay(ServerLevel l, BlockPos p, BlockState s) {
+        if (l.getBlockState(p) == s) {
+            return 0;
+        }
+        Land.put(l, p.immutable(), s);
+        return 1;
+    }
+
+    private static BlockState stone(ServerLevel l, Realm r, int h, boolean post) {
+        int q = l.random.nextInt(10);
+        if (r.dark) {
+            return h > 2 ? Blocks.DARK_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
+                : (post ? Blocks.DEEPSLATE_BRICKS : q < 6 ? Blocks.COBBLED_DEEPSLATE : Blocks.TUFF).defaultBlockState();
+        }
+        return (post ? Blocks.STONE_BRICKS : h < 1 || q < 3 ? Blocks.COBBLESTONE : q < 5 ? Blocks.MOSSY_STONE_BRICKS : q < 6 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState();
+    }
+
+    // ------------------------------------------------------------------------------------- done
+    /** Before its door. */
+    static BlockPos door(Lot lot) {
+        return switch (lot.turn & 3) {
+            case 1 -> new BlockPos(lot.x - 1, lot.y, lot.z + lot.d / 2);
+            case 2 -> new BlockPos(lot.x + lot.w / 2, lot.y, lot.z - 1);
+            case 3 -> new BlockPos(lot.x + lot.w, lot.y, lot.z + lot.d / 2);
+            default -> new BlockPos(lot.x + lot.w / 2, lot.y, lot.z + lot.d);
+        };
+    }
+
+    /** Whoever was walled in comes out at the door; the path to the middle is laid. */
+    void finish(ServerLevel l, Realm r) {
+        if (plan == null) {
+            return;
+        }
+        BlockPos door = door(lot);
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, AABB.of(lot.box(0)), x -> !(x instanceof Player) && !x.isPassenger() && !l.noCollision(x))) {
+            int y = Land.ground(l, door.getX(), door.getZ());
+            if (y != Land.WET && y != Land.BUILT) {
+                e.teleportTo(door.getX() + .5, y + 1, door.getZ() + .5);
+            }
+        }
+        if (!lot.plan.equals("square") && !lot.plan.startsWith("corner")) {
+            road(l, r, door);
+        }
+    }
+
+    /** A path two wide from there to the middle, on natural ground only, round the other buildings; a lamp every ten steps. */
+    static void road(ServerLevel l, Realm r, BlockPos from) {
+        int x = from.getX(), z = from.getZ(), cx = r.center.getX(), cz = r.center.getZ();
+        for (int i = 0; i < 110 && Math.max(Math.abs(x - cx), Math.abs(z - cz)) > 6; i++) {
+            boolean alongX = Math.abs(x - cx) > Math.abs(z - cz);
+            for (int k = 0; k < 2; k++) {
+                path(l, r, x + (alongX ? 0 : k), z + (alongX ? k : 0));
+            }
+            if (i % 10 == 4) {
+                lamp(l, r, x + (alongX ? 0 : 2), z + (alongX ? 2 : 0));
+            }
+            int sx = Integer.signum(cx - x), sz = Integer.signum(cz - z);
+            if (sx == 0 && sz == 0) {
+                break;
+            }
+            if (alongX) {
+                if (!inLot(r, x + sx, z)) {
+                    x += sx;
+                } else {
+                    z += sz != 0 ? sz : 1;
+                }
+            } else if (!inLot(r, x, z + sz)) {
+                z += sz;
+            } else {
+                x += sx != 0 ? sx : 1;
+            }
+        }
+    }
+
+    private static boolean inLot(Realm r, int x, int z) {
+        for (Lot o : r.lots) {
+            if (!o.plan.startsWith("run") && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void path(ServerLevel l, Realm r, int x, int z) {
+        if (inLot(r, x, z) || !l.isLoaded(new BlockPos(x, 0, z))) {
+            return;
+        }
+        int g = Land.ground(l, x, z);
+        if (g == Land.WET || g == Land.BUILT) {
+            return;
+        }
+        BlockPos p = new BlockPos(x, g, z);
+        BlockState up = l.getBlockState(p.above());
+        if (up.is(BlockTags.LOGS)) {
+            Land.fell(l, p.above());
+        } else if (!up.isAir() && Land.wild(up)) {
+            Land.air(l, p.above());
+        }
+        int q = l.random.nextInt(10);
+        // no dirt path: it turns to dirt under a wall and to grief under a hoof; gravel would fall
+        Land.put(l, p, r.dark ? (q < 6 ? Blocks.COARSE_DIRT : q < 8 ? Blocks.COBBLED_DEEPSLATE : Blocks.PACKED_MUD).defaultBlockState()
+            : l.getBlockState(p.above()).isAir() && q < 7 ? Blocks.DIRT_PATH.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState());
+    }
+
+    private static void lamp(ServerLevel l, Realm r, int x, int z) {
+        if (inLot(r, x, z)) {
+            return;
+        }
+        int g = Land.ground(l, x, z);
+        if (g == Land.WET || g == Land.BUILT) {
+            return;
+        }
+        BlockPos p = new BlockPos(x, g + 1, z);
+        for (int y = 0; y < 4; y++) {
+            BlockState s = l.getBlockState(p.above(y));
+            if (!s.isAir() && !s.canBeReplaced()) {
+                return;
+            }
+        }
+        Block post = r.dark ? Blocks.DARK_OAK_FENCE : Blocks.OAK_FENCE;
+        Land.put(l, p, (r.dark ? Blocks.COBBLED_DEEPSLATE_WALL : Blocks.COBBLESTONE_WALL).defaultBlockState());
+        Land.put(l, p.above(), post.defaultBlockState());
+        Land.put(l, p.above(2), post.defaultBlockState());
+        Land.put(l, p.above(3), (r.dark ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState());
+    }
+}

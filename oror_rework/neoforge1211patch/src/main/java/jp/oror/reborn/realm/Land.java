@@ -1,0 +1,234 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Set;
+import jp.oror.reborn.realm.Realm.Lot;
+import jp.oror.reborn.village.BuildingGuard;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+
+/** (r113) The ground the growing places build on: only natural ground, never a field, a path or what someone has built. */
+final class Land {
+    static final int WET = Integer.MIN_VALUE, BUILT = Integer.MAX_VALUE;
+
+    private Land() {
+    }
+
+    static boolean earth(BlockState s) {
+        return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW_BLOCK)
+            || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.CALCITE) || s.is(Blocks.POWDER_SNOW);
+    }
+
+    /** What may be cleared away for a building: the ground, and what grows on it. */
+    static boolean wild(BlockState s) {
+        return earth(s) || tree(s) || s.is(Blocks.SNOW) || s.canBeReplaced() || s.is(BlockTags.FLOWERS) || s.is(BlockTags.SAPLINGS) || s.is(Blocks.SUGAR_CANE) || s.is(Blocks.CACTUS)
+            || s.is(Blocks.BAMBOO) || s.is(Blocks.BROWN_MUSHROOM) || s.is(Blocks.RED_MUSHROOM) || s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.RED_MUSHROOM_BLOCK) || s.is(Blocks.MUSHROOM_STEM)
+            || s.is(Blocks.SWEET_BERRY_BUSH) || s.is(Blocks.PUMPKIN) || s.is(Blocks.MELON) || s.is(BlockTags.COAL_ORES) || s.is(BlockTags.IRON_ORES) || s.is(BlockTags.COPPER_ORES);
+    }
+
+    static boolean tree(BlockState s) {
+        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES);
+    }
+
+    /** The height of the ground's top block, under trees and grass; WET or BUILT. */
+    static int ground(ServerLevel l, int x, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+        for (int i = 0; i < 48; i++) {
+            BlockState s = l.getBlockState(m);
+            if (!s.getFluidState().isEmpty()) {
+                return WET;
+            }
+            if (earth(s)) {
+                return m.getY();
+            }
+            if (!s.isAir() && !wild(s)) {
+                return BUILT;
+            }
+            m.move(0, -1, 0);
+        }
+        return BUILT;
+    }
+
+    /** A place for a building with its middle there: its floor's height, or WET if it cannot be. lot gets its box. */
+    static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance) {
+        lot.w = p.width(lot.turn);
+        lot.d = p.depth(lot.turn);
+        lot.h = p.h;
+        lot.x = cx - lot.w / 2;
+        lot.z = cz - lot.d / 2;
+        BlockPos a = new BlockPos(lot.x - 5, l.getMinBuildHeight(), lot.z - 5), b = new BlockPos(lot.x + lot.w + 5, l.getMinBuildHeight(), lot.z + lot.d + 5);
+        if (!l.hasChunksAt(a, b)) {
+            return false;
+        }
+        // nine points first, then every column
+        int[] some = new int[9];
+        int n = 0;
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                some[n] = ground(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
+                if (some[n] == WET || some[n] == BUILT) {
+                    return false;
+                }
+                n++;
+            }
+        }
+        java.util.Arrays.sort(some);
+        if (some[8] - some[0] > tolerance) {
+            return false;
+        }
+        lot.y = some[4];
+        for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
+            for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
+                int g = ground(l, x, z);
+                if (g == WET || g == BUILT || Math.abs(g - lot.y) > tolerance) {
+                    return false;
+                }
+            }
+        }
+        lot.aux = some[8] - some[0];
+        BoundingBox mine = lot.box(3);
+        for (Lot o : r.lots) {
+            if (!o.plan.startsWith("run") && meets(o.box(0), mine)) {
+                return false;
+            }
+        }
+        return !BuildingGuard.inCapital(new BlockPos(cx, lot.y, cz), 64);
+    }
+
+    private static boolean meets(BoundingBox a, BoundingBox b) {
+        return a.minX() <= b.maxX() && a.maxX() >= b.minX() && a.minZ() <= b.maxZ() && a.maxZ() >= b.minZ();
+    }
+
+    /** Which way a building looks that stands there: to the middle. */
+    static int facing(int dx, int dz) {
+        return Math.abs(dz) >= Math.abs(dx) ? dz <= 0 ? 0 : 2 : dx > 0 ? 1 : 3;
+    }
+
+    /** The best ground for a plan between two distances from the middle; null if there is none. */
+    static Lot find(ServerLevel l, Realm r, String name, Plan p, int near, int far, int tolerance) {
+        Lot best = null;
+        double least = Double.MAX_VALUE;
+        double turn = l.random.nextDouble() * Math.PI * 2;
+        BlockPos keep = name.equals("keep") ? null : keepGround(r);
+        for (int q = near; q <= far; q += 4) {
+            int n = Math.max(8, q * 6 / 7);
+            for (int i = 0; i < n; i++) {
+                double a = turn + Math.PI * 2 * i / n;
+                int dx = (int) Math.round(Math.cos(a) * q), dz = (int) Math.round(Math.sin(a) * q);
+                Lot t = new Lot();
+                t.plan = name;
+                t.turn = facing(dx, dz);
+                int hw = p.width(t.turn) / 2, hd = p.depth(t.turn) / 2;
+                // the four ways from the middle to the gates stay open
+                if (Math.abs(dx) <= hw + 2 && !name.equals("keep") || Math.abs(dz) <= hd + 2 && !name.equals("keep")) {
+                    continue;
+                }
+                if (Math.max(Math.abs(dx) + hw, Math.abs(dz) + hd) > r.half - 3) {
+                    continue;
+                }
+                int cx = r.center.getX() + dx, cz = r.center.getZ() + dz;
+                if (keep != null && Math.abs(cx - keep.getX()) <= 17 + hw && Math.abs(cz - keep.getZ()) <= 19 + hd) {
+                    continue;
+                }
+                if (!fits(l, r, t, p, cx, cz, tolerance) || Math.abs(t.y - r.center.getY()) > 14) {
+                    continue;
+                }
+                double score = (q - near) * 0.35 + t.aux * 5 + Math.abs(t.y - r.center.getY()) * 0.6 + l.random.nextDouble() * 3;
+                if (score < least) {
+                    least = score;
+                    best = t;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** The castle's ground, kept free from the start: north of the middle. */
+    static BlockPos keepGround(Realm r) {
+        return r.next >= Realm.WORKS.lastIndexOf("keep") + 1 ? null : r.center.offset(0, 0, -(r.half - 21));
+    }
+
+    // ------------------------------------------------------------------------------------- the map, before the land is there
+    /** How good a place for a new village the map shows there (0 best), or -1. */
+    static double promise(ServerLevel l, int x, int z) {
+        var gen = l.getChunkSource().getGenerator();
+        var random = l.getChunkSource().randomState();
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE, sum = 0;
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                int h = gen.getBaseHeight(x + i * 30, z + j * 30, Heightmap.Types.OCEAN_FLOOR_WG, l, random);
+                if (h <= l.getSeaLevel()) {
+                    return -1;
+                }
+                lo = Math.min(lo, h);
+                hi = Math.max(hi, h);
+                sum += h;
+            }
+        }
+        var biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(sum / 9), QuartPos.fromBlock(z), random.sampler());
+        if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) {
+            return -1;
+        }
+        return hi - lo > 16 ? -1 : hi - lo;
+    }
+
+    // ------------------------------------------------------------------------------------- trees
+    /** Takes a whole tree away, so that no crown is left hanging over a new roof. */
+    static void fell(ServerLevel l, BlockPos at) {
+        Set<BlockPos> logs = new HashSet<>();
+        ArrayDeque<BlockPos> todo = new ArrayDeque<>();
+        todo.add(at.immutable());
+        while (!todo.isEmpty() && logs.size() < 160) {
+            BlockPos p = todo.poll();
+            if (!l.isLoaded(p) || !l.getBlockState(p).is(BlockTags.LOGS) || !logs.add(p)) {
+                continue;
+            }
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, 0, -1), p.offset(1, 1, 1))) {
+                if (!logs.contains(q)) {
+                    todo.add(q.immutable());
+                }
+            }
+        }
+        // the posts of a house are logs too: a tree has leaves
+        Set<BlockPos> leaves = new HashSet<>();
+        for (BlockPos p : logs) {
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-3, -1, -3), p.offset(3, 3, 3))) {
+                if (l.isLoaded(q) && l.getBlockState(q).is(BlockTags.LEAVES)) {
+                    leaves.add(q.immutable());
+                }
+            }
+        }
+        if (leaves.size() < 6 && logs.size() > 3) {
+            return;
+        }
+        for (BlockPos p : logs) {
+            air(l, p);
+        }
+        for (BlockPos p : leaves) {
+            air(l, p);
+        }
+    }
+
+    static void air(ServerLevel l, BlockPos p) {
+        l.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        // snow or grass left without its ground
+        BlockPos up = p.above();
+        BlockState s = l.getBlockState(up);
+        if (!s.isAir() && !tree(s) && !s.canSurvive(l, up)) {
+            l.setBlock(up, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    static void put(ServerLevel l, BlockPos p, BlockState s) {
+        l.setBlock(p, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+}

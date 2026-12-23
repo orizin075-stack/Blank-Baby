@@ -1,0 +1,858 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import jp.oror.reborn.RealmBridge;
+import jp.oror.reborn.VillageLedger;
+import jp.oror.reborn.citadel.CitadelSites;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * (r113, the user: "村人や邪悪な村人はきちんと銃を作ったり建物建築したり新しい村の場所を探したりして建築する？ 王国の発展まで行ける？
+ * 検証して") Until now the villagers made guns, but built 5 x 5 houses only, founded nothing and never became a kingdom; the
+ * illagers did none of it. Now a village of the villagers, and a camp of the illagers, grows on its own:
+ * <ul>
+ * <li>its people bring in material (the more people, the more; stone and wood to spare in the village's chests goes in too)
+ * and build, block by block, in the order of Realm.WORKS: homes, fields, a store, the gunsmiths' house, a watch-tower, an
+ * inn, barracks, gates, walls, gun bastions, a castle; three of them walk to the work and build at it;</li>
+ * <li>its homes bring people: children in the villages, recruits in the camps;</li>
+ * <li>from the gunsmiths' house on they make guns: the villagers as before (VillageArms), the illagers for their own;</li>
+ * <li>as a town it sends four out to look for ground for a new village, 170 to 330 blocks away: they leave, and the new
+ * place stands there when its land is next in the world;</li>
+ * <li>with its castle built and a daughter village founded it proclaims itself a kingdom.</li>
+ * </ul>
+ * Nothing is built on fields, paths or anything someone has built, nor in the capital; nothing in land that is not loaded
+ * (the material gathers there, up to a limit). All of it stops with the game rule mobGriefing off.
+ */
+@EventBusSubscriber(modid = "oror_supreme_bosses")
+public final class Realms extends SavedData {
+    static final Logger LOG = LoggerFactory.getLogger("OROR Realms");
+    static final int MOST_FOLK = 8, MOST_DARK = 6, MOST_PEOPLE = 32, MOST_DARK_PEOPLE = 26;
+    static final String KEY = "OrorRealm";
+    /** The CI check's: everything at once. */
+    public static boolean hurry;
+
+    final List<Realm> all = new ArrayList<>();
+    private long nextCamp;
+    private transient Seek seek;
+
+    /** Looks over the map for a new place, one spot a tick. */
+    private static final class Seek {
+        Realm from;
+        boolean dark;
+        BlockPos round;
+        int i, near, far;
+        BlockPos best;
+        double least = Double.MAX_VALUE;
+    }
+
+    public static Realms get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Realms::new, Realms::load, null), "oror_realms");
+    }
+
+    private static Realms load(CompoundTag t, HolderLookup.Provider p) {
+        Realms db = new Realms();
+        for (Tag r : t.getList("Realms", Tag.TAG_COMPOUND)) {
+            db.all.add(Realm.load((CompoundTag) r));
+        }
+        db.nextCamp = t.getLong("NextCamp");
+        return db;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
+        ListTag l = new ListTag();
+        for (Realm r : all) {
+            l.add(r.save());
+        }
+        t.put("Realms", l);
+        t.putLong("NextCamp", nextCamp);
+        return t;
+    }
+
+    public List<Realm> all() {
+        return all;
+    }
+
+    public void remove(Realm r) {
+        all.remove(r);
+        setDirty();
+    }
+
+    /** VillagerBuildMixin: the villagers of a place that grows have their homes built; no 5 x 5 huts there. */
+    public static boolean builds(ServerLevel level, BlockPos p) {
+        if (level != level.getServer().overworld() || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+            return false;
+        }
+        for (Realm r : get(level).all) {
+            if (Math.abs(r.center.getX() - p.getX()) <= r.half + 8 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 8) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void stopped(ServerStoppedEvent e) {
+        Plan.forget();
+        hurry = false;
+    }
+
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post e) {
+        ServerLevel level = e.getServer().overworld();
+        if (level == null || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || !level.tickRateManager().runsNormally()) {
+            return;
+        }
+        Realms db = get(level);
+        long now = level.getGameTime();
+        for (int i = 0; i < db.all.size(); i++) {
+            Realm r = db.all.get(i);
+            boolean loaded = level.isLoaded(r.center);
+            if (loaded && r.settled) {
+                db.build(level, r, now);
+            }
+            if ((now + i * 7L) % 20 == 0) {
+                db.second(level, r, now, loaded);
+            }
+        }
+        if (db.seek != null) {
+            db.look(level, now);
+        }
+        if (now % 200 == 17) {
+            db.adopt(level, now);
+        }
+        if (now % 1200 == 31) {
+            db.camps(level, now);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- places that begin to grow
+    /** Villages of four and more take up the work; not the capital, nor those the world made as kingdoms. */
+    private void adopt(ServerLevel level, long now) {
+        if (count(false) >= MOST_FOLK) {
+            return;
+        }
+        for (VillageLedger.Village v : RealmBridge.villages(level)) {
+            if (!level.isLoaded(v.center) || !level.isPositionEntityTicking(v.center) || of(v.id) != null || near(v.center, 110) != null
+                || jp.oror.reborn.village.BuildingGuard.inCapital(v.center, 200) || RealmBridge.madeKingdom(level, v.id)) {
+                continue;
+            }
+            List<Villager> people = level.getEntitiesOfClass(Villager.class, new AABB(v.center).inflate(56, 32, 56), x -> x.isAlive() && !x.getPersistentData().contains("OrorSettlement"));
+            if (people.size() < 4) {
+                continue;
+            }
+            Realm r = new Realm(UUID.randomUUID(), false, v.center);
+            r.village = v.id;
+            r.next = Realm.STAGES[0];
+            r.settled = true;
+            r.half = 64;
+            r.head = people.size();
+            r.births = people.size();
+            r.born = r.seen = now;
+            r.nextFound = now + 48000;
+            all.add(r);
+            setDirty();
+            LOG.info("REALM-ADOPT {\"village\":\"{}\",\"at\":\"{}\",\"people\":{}}", RealmBridge.name(level, v.id), v.center.toShortString(), people.size());
+            return;
+        }
+    }
+
+    /** From the third day on, now and then, the illagers set up a camp somewhere beyond the players' sight. */
+    private void camps(ServerLevel level, long now) {
+        if (seek != null || level.getDayTime() < 48000 || now < nextCamp || count(true) >= MOST_DARK || level.players().isEmpty()) {
+            return;
+        }
+        nextCamp = now + 24000 + level.random.nextInt(24000);
+        setDirty();
+        ServerPlayer p = level.players().get(level.random.nextInt(level.players().size()));
+        if (p.isSpectator() || near(p.blockPosition(), 420, true) != null || level.random.nextInt(3) == 0) {
+            return;
+        }
+        seek(null, true, p.blockPosition(), 220, 420);
+    }
+
+    void seek(Realm from, boolean dark, BlockPos round, int near, int far) {
+        seek = new Seek();
+        seek.from = from;
+        seek.dark = dark;
+        seek.round = round;
+        seek.near = near;
+        seek.far = far;
+    }
+
+    boolean seeking() {
+        return seek != null;
+    }
+
+    private void look(ServerLevel level, long now) {
+        Seek s = seek;
+        if (s.i++ < 18) {
+            double a = level.random.nextDouble() * Math.PI * 2, d = s.near + level.random.nextDouble() * (s.far - s.near);
+            BlockPos p = s.round.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
+            if (near(p, 190) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || CitadelSites.nearest(p, 160) != null || village(level, p, 130)
+                || !level.getWorldBorder().isWithinBounds(p)) {
+                return;
+            }
+            double w = Land.promise(level, p.getX(), p.getZ());
+            if (w >= 0 && w < s.least) {
+                s.least = w;
+                s.best = new BlockPos(p.getX(), level.getSeaLevel() + 1, p.getZ());
+            }
+            return;
+        }
+        seek = null;
+        if (s.from != null && !all.contains(s.from)) {
+            return;
+        }
+        if (s.best == null) {
+            LOG.info("REALM-SEEK {\"from\":\"{}\",\"found\":false}", s.from == null ? "-" : name(level, s.from));
+            if (s.from != null) {
+                s.from.nextFound = now + 12000;
+                setDirty();
+            }
+            return;
+        }
+        if (s.from == null) {
+            Realm r = new Realm(UUID.randomUUID(), true, s.best);
+            r.born = r.seen = now;
+            r.nextFound = now + 48000;
+            for (int i = 0; i < 5; i++) {
+                Mob m = illager(level, r, s.best);
+                CompoundTag t = new CompoundTag();
+                if (m != null && m.save(t)) {
+                    r.arrivals.add(t);
+                }
+            }
+            all.add(r);
+            setDirty();
+            LOG.info("REALM-CAMP {\"at\":\"{}\"}", s.best.toShortString());
+            say(level, s.round, "§7【噂】" + way(s.round, s.best) + "のほうで、邪悪な村人たちが野営地を築きはじめたらしい", 160);
+            return;
+        }
+        Trek.leave(level, this, s.from, s.best, now);
+    }
+
+    private boolean village(ServerLevel level, BlockPos p, int within) {
+        for (VillageLedger.Village v : RealmBridge.villages(level)) {
+            if (Math.abs(v.center.getX() - p.getX()) < within && Math.abs(v.center.getZ() - p.getZ()) < within) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int count(boolean dark) {
+        int n = 0;
+        for (Realm r : all) {
+            n += r.dark == dark ? 1 : 0;
+        }
+        return n;
+    }
+
+    private Realm of(UUID village) {
+        for (Realm r : all) {
+            if (village.equals(r.village)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    private Realm near(BlockPos p, int within) {
+        Realm f = near(p, within, false);
+        return f != null ? f : near(p, within, true);
+    }
+
+    private Realm near(BlockPos p, int within, boolean dark) {
+        for (Realm r : all) {
+            if (r.dark == dark && Math.abs(r.center.getX() - p.getX()) < within && Math.abs(r.center.getZ() - p.getZ()) < within) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    /** The place that grows there, if any (the people, the compass). */
+    public Realm at(BlockPos p) {
+        for (Realm r : all) {
+            if (Math.abs(r.center.getX() - p.getX()) <= r.half + 6 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 6) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------------------------- the building
+    private void build(ServerLevel level, Realm r, long now) {
+        if (r.work == null) {
+            return;
+        }
+        if (r.site == null) {
+            if ((now & 15) != 0 || !Works.loaded(level, r, r.work)) {
+                return;
+            }
+            Plan p = r.work.plan.startsWith("run") ? null : Plan.of(level, r.dark, planName(r.work.plan));
+            if (p == null && !r.work.plan.startsWith("run")) {
+                r.work = null;
+                r.next++;
+                setDirty();
+                return;
+            }
+            r.site = new Works(level, r, r.work, p);
+        }
+        boolean seen = false;
+        for (ServerPlayer p : level.players()) {
+            seen |= p.blockPosition().distSqr(r.site.last) < 96 * 96;
+        }
+        int blocks;
+        if (hurry) {
+            blocks = 160;
+        } else if (seen) {
+            // before one's eyes: a block every other tick at most, and the villagers sleep at night
+            if ((now & 1) != 0 || !r.dark && level.isNight() || r.head < 1) {
+                return;
+            }
+            blocks = 1;
+        } else {
+            blocks = 4;
+        }
+        if ((now & 15) == 0 && !Works.loaded(level, r, r.work)) {
+            r.site = null;
+            return;
+        }
+        if (r.site.work(level, r, blocks, seen)) {
+            done(level, r, now);
+        }
+        r.lastWork = now;
+        setDirty();
+    }
+
+    private static String planName(String work) {
+        int k = work.indexOf(':');
+        String n = k < 0 ? work : work.substring(0, k);
+        return n.equals("corner") ? "tower" : n;
+    }
+
+    private void done(ServerLevel level, Realm r, long now) {
+        Lot lot = r.work;
+        lot.done = true;
+        r.lots.add(lot);
+        int before = r.stage();
+        r.site.finish(level, r);
+        r.site = null;
+        r.work = null;
+        r.next++;
+        r.tries = 0;
+        r.nextTry = now + (hurry ? 2 : 300);
+        LOG.info("REALM-BUILT {\"place\":\"{}\",\"dark\":{},\"what\":\"{}\",\"at\":\"{}\",\"stage\":\"{}\",\"people\":{}}", name(level, r), r.dark, lot.plan, lot.middle().toShortString(), r.title(), r.head);
+        String said = switch (planName(lot.plan)) {
+            case "home_1", "home_2", "home_3" -> r.dark ? "新しいねぐらが建ちました" : "新しい家が建ちました";
+            case "field" -> r.dark ? "獣の檻ができました" : "新しい畑ができました";
+            case "store" -> "倉庫が建ちました";
+            case "forge" -> "銃工房が建ちました。ここから銃を作りはじめます";
+            case "tower" -> lot.plan.equals("tower") ? "見張り塔が建ちました" : null;
+            case "tavern" -> r.dark ? "酒場が建ちました" : "宿屋が建ちました";
+            case "barracks" -> "兵舎が建ちました";
+            case "gate" -> "城門が建ちました";
+            case "bastion" -> "砲台が据えられました";
+            case "keep" -> "城が完成しました";
+            default -> lot.plan.equals("run:3") ? "城壁がつながりました" : null;
+        };
+        if (said != null) {
+            tell(level, r, said, false);
+        }
+        if (lot.plan.equals("forge") && !r.dark) {
+            RealmBridge.gunsmiths(level, r.village);
+        }
+        if (lot.plan.equals("bastion")) {
+            gunner(level, r, lot);
+        }
+        if (lot.plan.equals("store") && !r.dark) {
+            RealmBridge.deliver(level, r.village, List.of(new ItemStack(Items.BREAD, 32), new ItemStack(Items.WHEAT_SEEDS, 32), new ItemStack(Items.COAL, 16)));
+        }
+        if (r.stage() != before) {
+            grown(level, r);
+        }
+        setDirty();
+    }
+
+    private void grown(ServerLevel level, Realm r) {
+        LOG.info("REALM-STAGE {\"place\":\"{}\",\"dark\":{},\"stage\":\"{}\",\"people\":{},\"guns\":{},\"daughters\":{}}", name(level, r), r.dark, r.title(), r.head, guns(level, r), r.daughters);
+        if (!r.dark) {
+            RealmBridge.stage(level, r.village, new int[] {0, 1, 2, 3, 3, 4}[r.stage()], r.kingdom);
+        }
+        tell(level, r, r.dark ? "邪悪な村人の拠点が" + r.title() + "に育ちました" : r.title() + "に発展しました", false);
+        level.playSound(null, r.center, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2F, 1F);
+    }
+
+    /** The next work's ground. */
+    private void plan(ServerLevel level, Realm r, long now) {
+        if (r.work != null || now < r.nextTry) {
+            return;
+        }
+        if (r.next >= Realm.WORKS.size()) {
+            crown(level, r, now);
+            return;
+        }
+        // a town needs its people
+        int need = hurry ? 1 : new int[] {1, 3, 4, 7, 10, 10}[r.stage()];
+        if (r.head < need || r.store < (hurry ? 0 : 120)) {
+            return;
+        }
+        String w = Realm.WORKS.get(r.next), name = planName(w);
+        int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
+        if (name.equals("run")) {
+            Lot l = new Lot();
+            l.plan = w;
+            l.x = r.center.getX();
+            l.y = r.center.getY();
+            l.z = r.center.getZ();
+            l.w = l.h = l.d = 1;
+            if (Works.loaded(level, r, l)) {
+                r.work = l;
+                setDirty();
+            }
+            return;
+        }
+        Plan p = Plan.of(level, r.dark, name);
+        if (p == null) {
+            r.next++;
+            return;
+        }
+        if (!level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
+            r.nextTry = now + 100;
+            return;
+        }
+        Lot lot = switch (name) {
+            case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 9);
+            case "tower" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
+                : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 12);
+            case "keep" -> keep(level, r, p);
+            case "bastion" -> bastion(level, r, p);
+            case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
+            case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 4 + r.tries);
+            default -> Land.find(level, r, w, p, 11, r.half - 6, 4 + r.tries);
+        };
+        if (lot == null) {
+            // no ground for it: tried again wider, then left out
+            boolean once = name.equals("gate") || w.startsWith("corner");
+            r.nextTry = now + (hurry ? 2 : 600);
+            if (once || ++r.tries > 4) {
+                LOG.info("REALM-NO-GROUND {\"place\":\"{}\",\"what\":\"{}\"}", name(level, r), w);
+                int before = r.stage();
+                r.next++;
+                r.tries = 0;
+                if (r.stage() != before) {
+                    grown(level, r);
+                }
+            }
+            setDirty();
+            return;
+        }
+        lot.plan = w;
+        r.work = lot;
+        setDirty();
+    }
+
+    /** A gate or a corner stands where it must, or not at all. */
+    private static Lot edge(ServerLevel level, Realm r, Plan p, String w, int dx, int dz, int turn, int tolerance) {
+        Lot l = new Lot();
+        l.plan = w;
+        l.turn = turn;
+        return Land.fits(level, r, l, p, r.center.getX() + dx, r.center.getZ() + dz, tolerance) ? l : null;
+    }
+
+    /** The castle: on the ground kept for it, or another side's, or where there is room; the harder it is, the more earth is moved. */
+    private static Lot keep(ServerLevel level, Realm r, Plan p) {
+        Lot best = null;
+        int q = r.half - 21;
+        int[][] sides = {{0, -q, 0}, {q, 0, 1}, {-q, 0, 3}, {0, q, 2}, {0, -(r.half + 26), 0}, {r.half + 26, 0, 1}, {-(r.half + 26), 0, 3}, {0, r.half + 26, 2}};
+        for (int i = 0; i < sides.length; i++) {
+            for (int dx = -9; dx <= 9; dx += 3) {
+                for (int dz = -9; dz <= 9; dz += 3) {
+                    Lot l = new Lot();
+                    l.plan = "keep";
+                    l.turn = sides[i][2];
+                    if (Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 8 + r.tries * 4) && (best == null || l.aux < best.aux)) {
+                        best = l;
+                    }
+                }
+            }
+            if (best != null) {
+                return best;
+            }
+        }
+        return null;
+    }
+
+    /** A gun bastion just inside the wall, looking out. */
+    private static Lot bastion(ServerLevel level, Realm r, Plan p) {
+        int q = r.half - 8;
+        for (int i = 0; i < 40; i++) {
+            int side = level.random.nextInt(4), o = (12 + level.random.nextInt(r.half - 24)) * (level.random.nextBoolean() ? 1 : -1);
+            Lot l = new Lot();
+            l.plan = "bastion";
+            l.turn = new int[] {2, 3, 0, 1}[side];
+            int dx = side == 1 ? q : side == 3 ? -q : o, dz = side == 0 ? -q : side == 2 ? q : o;
+            if (Land.fits(level, r, l, p, r.center.getX() + dx, r.center.getZ() + dz, 6 + r.tries)) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------------------------- the people
+    private void second(ServerLevel level, Realm r, long now, boolean loaded) {
+        // what they bring in: five blocks a head and minute; half of it while no one is there to see, up to a limit
+        if (loaded || r.store < 3000) {
+            r.store += Math.max(1, r.head) * 5 / 60.0 * (loaded ? 1 : .5) * (hurry ? 100000 : 1);
+        }
+        if (!r.arrivals.isEmpty() || !r.settled) {
+            if (loaded && now >= r.arriveAt && level.isPositionEntityTicking(r.center) && level.hasChunksAt(r.center.offset(-50, 0, -50), r.center.offset(50, 0, 50))) {
+                Trek.arrive(level, this, r, now);
+            }
+            return;
+        }
+        if (r.trek != null) {
+            r.trek.second(level, this, r, now);
+        }
+        if (!loaded || !level.isPositionEntityTicking(r.center)) {
+            return;
+        }
+        plan(level, r, now);
+        if (now % 60 < 20 || hurry) {
+            census(level, r, now);
+        }
+        if (r.work != null && !hurry && !level.players().isEmpty()) {
+            workers(level, r);
+        }
+        if (!r.dark && now % 1200 < 20 && r.village != null) {
+            int got = RealmBridge.surplus(level, r.village);
+            if (got > 0) {
+                r.store += got;
+                tell(level, r, "倉の石と木を" + got + "ブロック分、建材に回しました", false);
+            }
+        }
+        if (now >= r.nextGun && r.has("forge")) {
+            r.nextGun = now + (hurry ? 100 : r.dark ? 2400 : 12000);
+            arm(level, r);
+        }
+        if (now >= r.nextFound && r.next >= Realm.STAGES[2] && r.head >= (hurry ? 4 : 8) && r.trek == null && seek == null) {
+            r.nextFound = now + (r.kingdom ? 144000 : 72000);
+            if (count(r.dark) < (r.dark ? MOST_DARK : MOST_FOLK)) {
+                seek(r, r.dark, r.center, 200, 340);
+            }
+        }
+        r.seen = now;
+        setDirty();
+    }
+
+    List<Mob> people(ServerLevel level, Realm r) {
+        AABB in = new AABB(r.center).inflate(r.half + 12, 48, r.half + 12);
+        List<Mob> out = new ArrayList<>();
+        if (r.dark) {
+            out.addAll(level.getEntitiesOfClass(Raider.class, in, x -> x.isAlive() && x.getPersistentData().hasUUID(KEY) && x.getPersistentData().getUUID(KEY).equals(r.id)));
+        } else {
+            out.addAll(level.getEntitiesOfClass(Villager.class, in, Villager::isAlive));
+        }
+        return out;
+    }
+
+    private void census(ServerLevel level, Realm r, long now) {
+        List<Mob> people = people(level, r);
+        r.head = people.size();
+        if (people.isEmpty()) {
+            // everyone is dead: after three minutes with the land there the place is given up
+            if (level.isPositionEntityTicking(r.center.offset(48, 0, 48)) && level.isPositionEntityTicking(r.center.offset(-48, 0, -48)) && ++r.empty > 60) {
+                LOG.info("REALM-FALLEN {\"place\":\"{}\",\"dark\":{},\"stage\":\"{}\"}", name(level, r), r.dark, r.title());
+                tell(level, r, r.dark ? r.darkName() + "は滅びました" : "住人がいなくなり、廃村になりました", true);
+                remove(r);
+            }
+            return;
+        }
+        r.empty = 0;
+        int homes = 0;
+        for (Lot l : r.lots) {
+            homes += l.plan.equals("home_1") ? 2 : l.plan.startsWith("home") ? 3 : l.plan.equals("tavern") || l.plan.equals("barracks") ? 4 : l.plan.equals("keep") ? 4 : 0;
+        }
+        if (r.dark) {
+            for (Mob m : people) {
+                m.restrictTo(r.center, r.half + 6);
+            }
+        }
+        int room = Math.min(r.dark ? MOST_DARK_PEOPLE : MOST_PEOPLE, (r.dark ? 5 : Math.max(4, r.births)) + homes);
+        if (now >= r.nextBirth && r.head < room && r.head >= 2) {
+            r.nextBirth = now + (hurry ? 40 : r.dark ? 3600 : 6000);
+            if (r.dark) {
+                Mob m = illager(level, r, r.center);
+                if (m != null && spot(level, r, m)) {
+                    level.addFreshEntity(m);
+                }
+            } else {
+                Villager child = EntityType.VILLAGER.create(level);
+                if (child != null && spot(level, r, child)) {
+                    child.finalizeSpawn(level, level.getCurrentDifficultyAt(r.center), MobSpawnType.SPAWN_EGG, null);
+                    if (!hurry) {
+                        child.setAge(-24000);
+                    }
+                    if (r.village != null) {
+                        child.getPersistentData().putUUID("OrorVillage", r.village);
+                    }
+                    level.addFreshEntity(child);
+                }
+            }
+        }
+    }
+
+    /** Somewhere open round the middle. */
+    static boolean spot(ServerLevel level, Realm r, Mob m) {
+        for (int i = 0; i < 24; i++) {
+            int x = r.center.getX() + level.random.nextInt(15) - 7, z = r.center.getZ() + level.random.nextInt(15) - 7;
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            m.moveTo(x + .5, y, z + .5, level.random.nextFloat() * 360, 0);
+            if (Math.abs(y - r.center.getY()) < 8 && level.noCollision(m) && level.getFluidState(BlockPos.containing(x, y - 1, z)).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** One of the camp's own: they stay, and are not the raid's or the patrol's. */
+    static Mob illager(ServerLevel level, Realm r, BlockPos at) {
+        int q = level.random.nextInt(20);
+        EntityType<? extends Mob> t = q < 10 ? EntityType.PILLAGER : q < 17 ? EntityType.VINDICATOR : q < 19 || r.stage() < 2 ? EntityType.WITCH : EntityType.EVOKER;
+        Mob m = t.create(level);
+        if (m == null) {
+            return null;
+        }
+        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, level.random.nextFloat() * 360, 0);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
+        m.setPersistenceRequired();
+        m.getPersistentData().putUUID(KEY, r.id);
+        if (m instanceof Raider x) {
+            x.setCanJoinRaid(false);
+        }
+        return m;
+    }
+
+    /** Three walk to the building and work at it. */
+    private static void workers(ServerLevel level, Realm r) {
+        if (r.site == null || level.getGameTime() - r.lastWork > 40) {
+            return;
+        }
+        BlockPos at = r.site.last;
+        List<Mob> near = new ArrayList<>(level.getEntitiesOfClass(Mob.class, new AABB(r.work.middle()).inflate(44, 24, 44), x -> x.isAlive() && !x.isNoAi() && !x.isPassenger() && x.getTarget() == null
+            && !x.isSleeping() && !x.isBaby() && (r.dark ? x instanceof Raider && x.getPersistentData().hasUUID(KEY) : x instanceof Villager v && !v.isTrading() && !v.getPersistentData().getBoolean("OrorWanderer"))));
+        near.sort(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(at.getX(), at.getY(), at.getZ())));
+        for (int i = 0; i < Math.min(3, near.size()); i++) {
+            Mob m = near.get(i);
+            BlockPos foot = beside(level, r.work, at, i);
+            if (m.distanceToSqr(foot.getX() + .5, m.getY(), foot.getZ() + .5) > 9) {
+                if (m instanceof Villager v) {
+                    v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(foot, 0.6F, 1));
+                } else {
+                    m.getNavigation().moveTo(foot.getX() + .5, foot.getY(), foot.getZ() + .5, 0.9);
+                }
+            } else {
+                m.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
+                m.swing(InteractionHand.MAIN_HAND, true);
+            }
+        }
+    }
+
+    /** On the ground outside the building's walls, as near the last block as can be. */
+    private static BlockPos beside(ServerLevel level, Lot lot, BlockPos at, int i) {
+        if (lot.plan.startsWith("run")) {
+            return new BlockPos(at.getX() + (i - 1) * 2, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX() + (i - 1) * 2, at.getZ() + 4), at.getZ() + 4);
+        }
+        int w = at.getX() - lot.x, e = lot.x + lot.w - 1 - at.getX(), n = at.getZ() - lot.z, s = lot.z + lot.d - 1 - at.getZ(), least = Math.min(Math.min(w, e), Math.min(n, s));
+        int x = at.getX(), z = at.getZ();
+        if (least == w) {
+            x = lot.x - 2;
+            z += i - 1;
+        } else if (least == e) {
+            x = lot.x + lot.w + 1;
+            z += i - 1;
+        } else if (least == n) {
+            z = lot.z - 2;
+            x += i - 1;
+        } else {
+            z = lot.z + lot.d + 1;
+            x += i - 1;
+        }
+        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+    }
+
+    // ------------------------------------------------------------------------------------- guns
+    private void arm(ServerLevel level, Realm r) {
+        if (!r.dark) {
+            // the village's smiths make them from its chests (VillageArms); the gunsmiths' house brings in what they need
+            RealmBridge.deliver(level, r.village, List.of(new ItemStack(Items.IRON_INGOT, 12), new ItemStack(Items.GUNPOWDER, 8), new ItemStack(Items.EMERALD, 8)));
+            return;
+        }
+        Mob who = null;
+        for (Mob m : people(level, r)) {
+            if (m instanceof Pillager && !m.getTags().contains("OrorHostileGun") && !m.isPassenger()) {
+                who = m;
+                break;
+            }
+        }
+        ItemStack gun = who == null || r.store < 60 ? ItemStack.EMPTY : RealmBridge.gun(level, Math.min(4, r.stage() - 1 + r.guns % 2));
+        if (gun.isEmpty()) {
+            return;
+        }
+        r.store -= 60;
+        r.guns++;
+        who.addTag("OrorHostileGun");
+        who.setItemInHand(InteractionHand.MAIN_HAND, gun);
+        who.setDropChance(EquipmentSlot.MAINHAND, 0.05F);
+        for (Lot l : r.lots) {
+            if (l.plan.equals("forge")) {
+                level.playSound(null, l.middle(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8F, 1.2F);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, l.middle().getX() + .5, l.y + 3, l.middle().getZ() + .5, 8, .6, .4, .6, 0.01);
+            }
+        }
+        LOG.info("REALM-GUN {\"place\":\"{}\",\"gun\":\"{}\",\"made\":{}}", name(level, r), BuiltInRegistries.ITEM.getKey(gun.getItem()), r.guns);
+    }
+
+    int guns(ServerLevel level, Realm r) {
+        return r.dark ? r.guns : RealmBridge.gunsMade(level, r.village);
+    }
+
+    /** The bastion's gun and the one who serves it (RoyalPilots.motorPool brings the gun out). */
+    private static void gunner(ServerLevel level, Realm r, Lot lot) {
+        EntityType<?> t = r.dark ? EntityType.PILLAGER : BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "kingdom_guard"));
+        if (!(t.create(level) instanceof Mob m)) {
+            return;
+        }
+        BlockPos at = new BlockPos(lot.x + lot.w / 2, lot.y + 10, lot.z + lot.d / 2);
+        float yaw = new float[] {0, 90, 180, 270}[lot.turn & 3];
+        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, yaw, 0);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
+        m.setPersistenceRequired();
+        CompoundTag d = m.getPersistentData();
+        d.putUUID(KEY, r.id);
+        d.putString("OrorMotor", "mle_1934");
+        d.putInt("OrorMotorSeats", 1);
+        d.putBoolean("OrorMotorStill", true);
+        d.putBoolean("OrorFortDepot", true);
+        d.putFloat("OrorMotorYaw", yaw);
+        if (m instanceof Raider x) {
+            x.setCanJoinRaid(false);
+        }
+        level.addFreshEntity(m);
+    }
+
+    // ------------------------------------------------------------------------------------- a kingdom
+    private void crown(ServerLevel level, Realm r, long now) {
+        if (r.kingdom || r.daughters < 1 || !r.has("keep") || r.head < (hurry ? 4 : 12)) {
+            return;
+        }
+        r.kingdom = true;
+        String was = name(level, r);
+        if (!r.dark) {
+            RealmBridge.stage(level, r.village, 4, true);
+        }
+        grown(level, r);
+        LOG.info("REALM-KINGDOM {\"place\":\"{}\",\"dark\":{},\"people\":{},\"guns\":{},\"daughters\":{},\"buildings\":{}}", name(level, r), r.dark, r.head, guns(level, r), r.daughters, r.lots.size());
+        for (ServerPlayer p : level.players()) {
+            p.sendSystemMessage(Component.literal(r.dark ? "§4【建国】" + was + "が「" + r.darkName() + "」を名乗りました" : "§6【建国】" + was + "が「" + name(level, r) + "」として独立を宣言しました"));
+        }
+        for (int i = 0; i < 12; i++) {
+            level.sendParticles(ParticleTypes.FIREWORK, r.center.getX() + level.random.nextInt(31) - 15, r.center.getY() + 18 + level.random.nextInt(10), r.center.getZ() + level.random.nextInt(31) - 15, 40, .4, .4, .4, .2);
+        }
+        EntityType<?> t = r.dark ? EntityType.VINDICATOR : BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "kingdom_guard"));
+        for (int i = 0; i < 4; i++) {
+            if (t.create(level) instanceof Mob m && spot(level, r, m)) {
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(r.center), MobSpawnType.EVENT, null);
+                m.setPersistenceRequired();
+                m.getPersistentData().putUUID(KEY, r.id);
+                m.restrictTo(r.center, r.half);
+                if (r.dark && i == 0) {
+                    m.setCustomName(Component.literal("闇の王"));
+                    m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_AXE));
+                    m.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.GOLDEN_HELMET));
+                    m.setDropChance(EquipmentSlot.MAINHAND, 0F);
+                    var hp = m.getAttribute(Attributes.MAX_HEALTH);
+                    if (hp != null) {
+                        hp.setBaseValue(160);
+                        m.setHealth(160);
+                    }
+                }
+                if (m instanceof Raider x) {
+                    x.setCanJoinRaid(false);
+                }
+                level.addFreshEntity(m);
+            }
+        }
+        setDirty();
+    }
+
+    // ------------------------------------------------------------------------------------- words
+    public static String name(ServerLevel level, Realm r) {
+        return r.dark ? r.darkName() : RealmBridge.name(level, r.village);
+    }
+
+    static void tell(ServerLevel level, Realm r, String text, boolean everyone) {
+        if (!r.dark) {
+            RealmBridge.tell(level, r.village, text, everyone);
+            return;
+        }
+        for (ServerPlayer p : level.players()) {
+            if (everyone || p.blockPosition().distSqr(r.center) < 200 * 200) {
+                p.sendSystemMessage(Component.literal("§8【" + r.darkName() + "】" + text));
+            }
+        }
+    }
+
+    private static void say(ServerLevel level, BlockPos at, String text, int within) {
+        for (ServerPlayer p : level.players()) {
+            if (p.blockPosition().distSqr(at) < (double) within * within) {
+                p.sendSystemMessage(Component.literal(text));
+            }
+        }
+    }
+
+    static String way(BlockPos a, BlockPos b) {
+        double t = Math.toDegrees(Math.atan2(b.getX() - a.getX(), -(b.getZ() - a.getZ())));
+        return new String[] {"北", "北東", "東", "南東", "南", "南西", "西", "北西"}[Math.floorMod((int) Math.round(t / 45), 8)];
+    }
+}

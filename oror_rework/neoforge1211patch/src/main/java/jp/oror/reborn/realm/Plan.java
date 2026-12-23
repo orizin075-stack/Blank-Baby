@@ -1,0 +1,120 @@
+package jp.oror.reborn.realm;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.BaseTorchBlock;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.BellBlock;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.BasePressurePlateBlock;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * (r113) A building the growing villages and camps put up, block by block (tools/mc/growthgen.py draws them): the layer 0
+ * is its floor, in the place of the ground's top blocks; its door looks south. The blocks that lean on others (doors, beds,
+ * torches, lanterns, crops) come last.
+ */
+final class Plan {
+    record Part(int x, int y, int z, BlockState state, CompoundTag be) {
+    }
+
+    private static final Rotation[] TURNS = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
+    private static final Map<String, Plan> READ = new HashMap<>();
+    final int w, h, d;
+    final List<Part> parts;
+
+    private Plan(int w, int h, int d, List<Part> parts) {
+        this.w = w;
+        this.h = h;
+        this.d = d;
+        this.parts = parts;
+    }
+
+    static void forget() {
+        READ.clear();
+    }
+
+    /** null if there is no such plan. */
+    static Plan of(ServerLevel level, boolean dark, String name) {
+        String key = (dark ? "dark/" : "folk/") + name;
+        if (READ.containsKey(key)) {
+            return READ.get(key);
+        }
+        Plan p = null;
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "structure/growth/" + key + ".nbt");
+        try (InputStream in = level.getServer().getResourceManager().open(id)) {
+            p = read(level, NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
+        } catch (Exception ex) {
+            Realms.LOG.error("REALM plan {} cannot be read", id, ex);
+        }
+        READ.put(key, p);
+        return p;
+    }
+
+    private static Plan read(ServerLevel level, CompoundTag t) {
+        ListTag pal = t.getList("palette", Tag.TAG_COMPOUND);
+        BlockState[] states = new BlockState[pal.size()];
+        var blocks = level.holderLookup(Registries.BLOCK);
+        for (int i = 0; i < states.length; i++) {
+            states[i] = NbtUtils.readBlockState(blocks, pal.getCompound(i));
+        }
+        List<Part> parts = new ArrayList<>();
+        for (Tag b : t.getList("blocks", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) b;
+            ListTag q = c.getList("pos", Tag.TAG_INT);
+            parts.add(new Part(q.getInt(0), q.getInt(1), q.getInt(2), states[c.getInt("state")], c.contains("nbt") ? c.getCompound("nbt") : null));
+        }
+        parts.sort(Comparator.comparingInt((Part p) -> leans(p.state) ? 1 : 0).thenComparingInt(Part::y));
+        ListTag s = t.getList("size", Tag.TAG_INT);
+        return new Plan(s.getInt(0), s.getInt(1), s.getInt(2), parts);
+    }
+
+    private static boolean leans(BlockState s) {
+        var b = s.getBlock();
+        return b instanceof DoorBlock || b instanceof BedBlock || b instanceof BaseTorchBlock || b instanceof LanternBlock || b instanceof BushBlock
+            || b instanceof LadderBlock || b instanceof CarpetBlock || b instanceof BellBlock || b instanceof BasePressurePlateBlock || b instanceof TrapDoorBlock
+            || !s.getFluidState().isEmpty();
+    }
+
+    int width(int turn) {
+        return (turn & 1) == 0 ? w : d;
+    }
+
+    int depth(int turn) {
+        return (turn & 1) == 0 ? d : w;
+    }
+
+    /** Where a part comes when the building is turned (0: its door south, 1: west, 2: north, 3: east). */
+    BlockPos at(Part p, int turn, int x0, int y0, int z0) {
+        return switch (turn & 3) {
+            case 1 -> new BlockPos(x0 + d - 1 - p.z, y0 + p.y, z0 + p.x);
+            case 2 -> new BlockPos(x0 + w - 1 - p.x, y0 + p.y, z0 + d - 1 - p.z);
+            case 3 -> new BlockPos(x0 + p.z, y0 + p.y, z0 + w - 1 - p.x);
+            default -> new BlockPos(x0 + p.x, y0 + p.y, z0 + p.z);
+        };
+    }
+
+    static BlockState turned(BlockState s, int turn) {
+        return s.rotate(TURNS[turn & 3]);
+    }
+}

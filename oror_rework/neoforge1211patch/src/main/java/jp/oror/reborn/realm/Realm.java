@@ -1,0 +1,206 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+
+/** (r113) One village of the villagers, or one camp of the illagers, that grows (Realms). */
+public final class Realm {
+    /** What is built, in this order. A number after a colon: which side or corner of the wall. */
+    static final List<String> WORKS = List.of(
+        "square", "home_1", "field",
+        "home_2", "store", "home_3",
+        "forge", "tower", "home_2", "tavern", "field", "home_3",
+        "barracks", "home_2", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "home_3", "home_1",
+        "bastion", "keep", "bastion");
+    /** How many of those make a village, a town, a castle town, a capital. */
+    static final int[] STAGES = {3, 6, 12, 28, WORKS.size()};
+    static final String[] FOLK = {"開拓地", "村", "町", "城下町", "都", "王国"};
+    static final String[] DARK = {"野営地", "集落", "砦町", "城塞都市", "闇の都", "闇の王国"};
+    private static final String[] DARK_NAMES = {"黒牙", "夜鴉", "骸谷", "血錆", "灰骨", "宵闇", "毒沼", "鉄棘", "狼煙", "亡霊坂", "赤月", "呪い森"};
+
+    /** A building's place: its low corner (y: its floor), the way it is turned, how far it has come. */
+    static final class Lot {
+        String plan;
+        int x, y, z, w, h, d, turn, step, aux;
+        boolean done;
+
+        BoundingBox box(int by) {
+            return new BoundingBox(x - by, y - 4, z - by, x + w - 1 + by, y + h, z + d - 1 + by);
+        }
+
+        BlockPos middle() {
+            return new BlockPos(x + w / 2, y + 1, z + d / 2);
+        }
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putString("Plan", plan);
+            t.putIntArray("At", new int[] {x, y, z, w, h, d, turn, step, aux});
+            t.putBoolean("Done", done);
+            return t;
+        }
+
+        static Lot load(CompoundTag t) {
+            Lot l = new Lot();
+            l.plan = t.getString("Plan");
+            int[] a = t.getIntArray("At");
+            if (a.length >= 9) {
+                l.x = a[0];
+                l.y = a[1];
+                l.z = a[2];
+                l.w = a[3];
+                l.h = a[4];
+                l.d = a[5];
+                l.turn = a[6];
+                l.step = a[7];
+                l.aux = a[8];
+            }
+            l.done = t.getBoolean("Done");
+            return l;
+        }
+    }
+
+    final UUID id;
+    final boolean dark;
+    public BlockPos center;
+    /** The villagers' own record of the place (VillageLedger), once there is one. */
+    UUID village;
+    UUID parent;
+    /** The next of WORKS; tried so many times without finding ground for it. */
+    public int next;
+    int tries;
+    /** The middle found on real ground (a new place is chosen from the map, before its land is there). */
+    boolean settled;
+    /** Half the wall's square. */
+    int half = 56;
+    double store;
+    public int head;
+    int empty, births;
+    public int daughters, guns;
+    public boolean kingdom;
+    long born, seen, nextGun, nextBirth, nextFound, nextTry;
+    final List<Lot> lots = new ArrayList<>();
+    Lot work;
+    /** People on their way here, come with the land. */
+    ListTag arrivals = new ListTag();
+    long arriveAt;
+    // while the world runs only
+    transient Works site;
+    transient Trek trek;
+    transient long lastWork;
+
+    Realm(UUID id, boolean dark, BlockPos center) {
+        this.id = id;
+        this.dark = dark;
+        this.center = center;
+    }
+
+    public UUID id() {
+        return id;
+    }
+
+    public boolean dark() {
+        return dark;
+    }
+
+    public int stage() {
+        if (kingdom) {
+            return 5;
+        }
+        int s = 0;
+        while (s < STAGES.length - 1 && next >= STAGES[s]) {
+            s++;
+        }
+        return Math.min(s, 4);
+    }
+
+    public String title() {
+        return (dark ? DARK : FOLK)[stage()];
+    }
+
+    String darkName() {
+        String n = DARK_NAMES[Math.floorMod(id.hashCode(), DARK_NAMES.length)];
+        return kingdom ? n + "の闇の王国" : n + "の" + title();
+    }
+
+    boolean has(String plan) {
+        for (Lot l : lots) {
+            if (l.done && l.plan.equals(plan)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    CompoundTag save() {
+        CompoundTag t = new CompoundTag();
+        t.putUUID("Id", id);
+        t.putBoolean("Dark", dark);
+        t.putLong("Center", center.asLong());
+        if (village != null) {
+            t.putUUID("Village", village);
+        }
+        if (parent != null) {
+            t.putUUID("Parent", parent);
+        }
+        t.putInt("Next", next);
+        t.putInt("Tries", tries);
+        t.putBoolean("Settled", settled);
+        t.putInt("Half", half);
+        t.putDouble("Store", store);
+        t.putInt("Head", head);
+        t.putInt("Births", births);
+        t.putInt("Daughters", daughters);
+        t.putInt("Guns", guns);
+        t.putBoolean("Kingdom", kingdom);
+        t.putLongArray("Times", new long[] {born, seen, nextGun, nextBirth, nextFound, nextTry, arriveAt});
+        ListTag all = new ListTag();
+        for (Lot l : lots) {
+            all.add(l.save());
+        }
+        t.put("Lots", all);
+        if (work != null) {
+            t.put("Work", work.save());
+        }
+        t.put("Arrivals", arrivals);
+        return t;
+    }
+
+    static Realm load(CompoundTag t) {
+        Realm r = new Realm(t.getUUID("Id"), t.getBoolean("Dark"), BlockPos.of(t.getLong("Center")));
+        r.village = t.hasUUID("Village") ? t.getUUID("Village") : null;
+        r.parent = t.hasUUID("Parent") ? t.getUUID("Parent") : null;
+        r.next = t.getInt("Next");
+        r.tries = t.getInt("Tries");
+        r.settled = t.getBoolean("Settled");
+        r.half = t.getInt("Half");
+        r.store = t.getDouble("Store");
+        r.head = t.getInt("Head");
+        r.births = t.getInt("Births");
+        r.daughters = t.getInt("Daughters");
+        r.guns = t.getInt("Guns");
+        r.kingdom = t.getBoolean("Kingdom");
+        long[] a = t.getLongArray("Times");
+        if (a.length >= 7) {
+            r.born = a[0];
+            r.seen = a[1];
+            r.nextGun = a[2];
+            r.nextBirth = a[3];
+            r.nextFound = a[4];
+            r.nextTry = a[5];
+            r.arriveAt = a[6];
+        }
+        for (Tag l : t.getList("Lots", Tag.TAG_COMPOUND)) {
+            r.lots.add(Lot.load((CompoundTag) l));
+        }
+        r.work = t.contains("Work") ? Lot.load(t.getCompound("Work")) : null;
+        r.arrivals = t.getList("Arrivals", Tag.TAG_COMPOUND);
+        return r;
+    }
+}
