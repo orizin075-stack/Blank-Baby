@@ -86,11 +86,11 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
     private static int drawn, last;
 
     /**
-     * (r113) In relief near by, as boxes farther off: 36 blocks where there are few of them, nearer in a crowd (each is a
-     * thousand faces or two).
+     * (r113) In relief near by, as boxes farther off: 40 blocks where there are few of them, nearer in a crowd (each is some
+     * hundreds of faces).
      */
     private boolean relief(RoyalMob mob) {
-        double d = this.entityRenderDispatcher.distanceToSqr(mob), most = last > 40 ? 12 : last > 24 ? 20 : 36;
+        double d = this.entityRenderDispatcher.distanceToSqr(mob), most = last > 60 ? 16 : last > 36 ? 24 : 40;
         if (d > most * most) {
             return false;
         }
