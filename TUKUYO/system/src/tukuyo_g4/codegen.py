@@ -159,7 +159,7 @@ def grow(data):
     All adopted/rejected proposals use the existing signed history.
     """
     import os
-    if os.name!='posix':return {'ok':False,'decision':'skipped','reason':'RESOURCE_LIMITS_UNAVAILABLE'}
+    if not S.limits():return {'ok':False,'decision':'skipped','reason':'RESOURCE_LIMITS_UNAVAILABLE'}
     entries=Unread(data).load()['entries']
     pending=[e for e in entries.values() if not e.get('grown') and e.get('text')]
     state=S.Store(data).load()['entries']

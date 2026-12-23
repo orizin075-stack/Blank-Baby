@@ -147,7 +147,7 @@ def test_the_conversation(born,tmp_path,monkeypatch):
     says={VAGUE:['決まらない'],P:['わからない']}
     for _ in range(2):
         t=Q.look(d,['先生'])['wish']['text'];it=iter(says[t]);hear_=lambda p:formula(told[-1][3:]) if re.match('（\\d）',told[-1]) else next(it);out=Q.conversation(d,hear_,told.append);assert out==Q.CAME['cannot_be_told' if t==VAGUE else 'nobody_knows']
-    assert first in told[0] and Q.conversation(d,hear,told.append)=='いま、教えてほしい問題はありません。'
+    assert first in told[1] and Q.conversation(d,hear,told.append)=='いま、教えてほしい問題はありません。'
 
 def test_what_is_a_problem_in_the_conversation():
     for t in (P,SARA[0][0],'りんごが5個、みかんが3個あります。あわせていくつ？'):assert Q.a_problem(t),t

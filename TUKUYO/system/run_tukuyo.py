@@ -9,6 +9,11 @@ import os
 from pathlib import Path
 import argparse,hashlib,json,sys,uuid
 sys.dont_write_bytecode=True
+if os.name=='nt':                                              # r33: what Windows lacks (tukuyo_common/windows.py)
+    sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))
+    from tukuyo_common import windows as _windows
+    if __name__=='__main__' and (_rc:=_windows.utf8_again([str(Path(__file__).resolve()),*sys.argv[1:]])) is not None:sys.exit(_rc)
+    _windows.install()
 if __name__=='__main__':
     # r22: the compiled code signed with the release, used only where it matches the signed tree (tukuyo_v977/code_bundle.py)
     sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))
@@ -445,6 +450,7 @@ def _build_parser(only=None):
     c.add_argument('replies',type=Path,nargs='?');c.add_argument('--teacher',default='');c.add_argument('--answer');c.add_argument('--example',action='append',default=[],metavar='"PROBLEM = ANSWER"')
     c.add_argument('--cannot-be-told',action='store_true');c.add_argument('--do-not-know',action='store_true')
     c.add_argument('--also',action='append',default=[],metavar='ANSWER',help='the answer of each problem that was asked along with it, in their order ("わからない" when not known)')
+    c=sub.add_parser('g4-teacher',help='r33: a person as its teacher: a menu in Japanese (the child asks, the person answers in their own words); --record: the folder of the record of what was said');c.add_argument('--record',type=Path,required=True)
     c=sub.add_parser('g4-beg',help='r27: one wish, asked and answered at once from teachers whose answers are in files (offline; schema tukuyo.teacher_notebook/1)');c.add_argument('notebooks',type=Path,nargs='+')
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
     sub.add_parser('g4-remembered',help='generation 4: answers its parents agreed on, remembered (not verified)')
@@ -1129,6 +1135,11 @@ def _main(argv=None):
                 _require_live(data)
                 from tukuyo_g4 import choose as g4_choose
                 res={'version':'gen4',**g4_choose.for_individual(data)}
+            elif args.cmd=='g4-teacher':
+                _require_live(data)
+                from tukuyo_g4 import person as g4_person
+                if args.record.resolve()==data.resolve() or data.resolve() in args.record.resolve().parents:raise ValueError('THE_RECORD_IS_KEPT_OUTSIDE_THE_INDIVIDUAL')
+                g4_person.session(data,input,print,args.record.resolve(),release_revision());return 0
             elif args.cmd in ('g4-wish','g4-wish-ask','g4-wish-reply','g4-beg'):
                 _require_live(data)
                 from tukuyo_g4 import wish as g4_wish

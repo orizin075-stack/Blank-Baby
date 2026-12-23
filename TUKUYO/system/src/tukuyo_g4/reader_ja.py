@@ -99,7 +99,7 @@ MINUS=r'(?:食べ|たべ|使い|使っ|つかい|つかっ|あげ|上げ(?!て?�
       r'飛んでいっ|とんでいっ|にげ|逃げ|降り|おり|われ|割れ|こわれ|壊れ|ぬき|抜き|出し|だし|配り|くばり|わたし|渡し|すて|捨て|へり|減り|へっ|減っ|' \
       r'取り出し|とりだし|返し|かえし|貸し|かし|散り|ちり|帰り|かえり|引い|ひい|ちぎっ|おろし|下ろし|切り取っ|あげ)'
 PLUS=r'(?:もらい|もらっ|貰い|買い|買っ|かい|かっ|拾い|拾っ|ひろい|ひろっ|ふえ|増え|もどってき|戻ってき|来|(?<=[てでがにもはへ、 ])き(?=て|ました)|乗り|のり|入り|はいり|' \
-     r'足し|たし|のび|伸び|上がり|あがり|つみ|摘み|作り|作っ|つくり|つくっ|焼き|焼い|やき|やい|生まれ|うまれ|咲き|さき|集め|あつめ|見つけ|みつけ|' \
+     r'足し|たし|のび|伸び|上がり|あがり|(?<!ず)つみ|摘み|作り|作っ|つくり|つくっ|焼き|焼い|やき|やい|生まれ|うまれ|咲き|さき|集め|あつめ|見つけ|みつけ|' \
      r'借り|かり|加え|くわえ|入れ|いれ|育ち|そだち|植え|うえ|とれ|取れ|当たっ|ため|貯め)'
 STATE=r'(?:あります|ありました|あった|います|いました|持っています|持っていました|もっています|もっていました|とまっています|とまっていました|' \
       r'入っています|入っていました|はいっています|はいっていました|乗っています|乗っていました|のっています|のっていました|さいています|' \
@@ -466,7 +466,10 @@ def _rate(t,stm,q):
         if not start:
             if not re.search(r'全部で|何|あわせて|合わせて',q):return None
             b.rel('total',au,f'{r} * {d}',sp_r,integer=False);return b.spec('total','rate')
-        if len(start)==1 and re.search(r'今|いま|何',q) and re.search(rf'{PLUS}|のび|伸び',s):
+        # r33: what grows is said with the rate, in its own sentence. ('3cmずつみじかくなります' had been read as つみ, picked; and
+        # a word of growing anywhere in the text was enough)
+        with_it=re.split(r'[。？?]',s[m.end():])[0]
+        if len(start)==1 and re.search(r'今|いま|何',q) and re.search(rf'{PLUS}|のび|伸び',with_it) and not re.search(MINUS,with_it):
             # round 10 (found on the round's held-out set after its one measurement): the start is an amount said as there
             # (ありました) or the one that grew (12cmの草が…のびました), never one eaten, sold or given ('うさぎが9本食べました'
             # was read as the start of 11本ずつ7列: 86 for 68)

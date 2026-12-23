@@ -15,8 +15,9 @@ A change (propose) goes through, in this order, and stops at the first step that
   3 trial    on a copy of the individual (a sandbox), in a process of its own: the problems of its own record it could
              not read (g4/unread.json) and an independent test set given by the caller (problems with their answers),
              each solved without and with the change. The changed code itself runs in a further process with limits
-             (CPU_SECONDS of CPU, MEMORY_BYTES of memory, no file written, WALL_SECONDS of time); a fault there stops the
-             trial. Readings of the changed code are consulted only when no reading of its own passed, and go through
+             (CPU_SECONDS of CPU, MEMORY_BYTES of memory, no file written, WALL_SECONDS of time; r33: on Windows the
+             limits of a job, which has none for files; on macOS, which refuses the limit of memory, the process
+             watches its own); a fault there stops the trial. Readings of the changed code are consulted only when no reading of its own passed, and go through
              the same solver, checker and guards as every reading.
   4 decide   adopted only when it reads at least one problem of its own record that it could not read (why it changes)
              and, on the test set, changes no answer it gave and gives no wrong answer (that it does no harm); since r27
@@ -106,14 +107,29 @@ def static_check(source):
     return sorted(set(errs))
 
 RUNNER=r'''
-import json,sys,resource
+import json,sys
 cfg=json.loads(sys.stdin.read())
 import re,math,fractions,builtins,types
 raw={'re':re,'math':math,'fractions':fractions}
 mods={name:types.SimpleNamespace(**{k:getattr(raw[name],k) for k in keys if hasattr(raw[name],k)}) for name,keys in cfg['exports'].items()}
-resource.setrlimit(resource.RLIMIT_CPU,(cfg['cpu'],cfg['cpu']+1))
-resource.setrlimit(resource.RLIMIT_AS,(cfg['mem'],cfg['mem']))
-resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
+def watch(usage,unit):
+    # macOS refuses a limit of memory: the process looks at what it has used, 50 times a second, and ends itself
+    import os,threading,time
+    def look():
+        while True:
+            if usage().ru_maxrss*unit>cfg['mem']:os.write(2,b'MemoryError: more than its limit\n');os._exit(1)
+            time.sleep(.02)
+    threading.Thread(target=look,daemon=True).start()
+if cfg['limits']!='job':                                        # on Windows it is in a job with its limits already
+    import resource
+    resource.setrlimit(resource.RLIMIT_CPU,(cfg['cpu'],cfg['cpu']+1))
+    try:
+        if cfg['limits']=='watch':raise ValueError
+        resource.setrlimit(resource.RLIMIT_AS,(cfg['mem'],cfg['mem']))
+    except (ValueError,OSError):
+        if cfg['limits']!='watch' and sys.platform!='darwin':raise
+        watch(lambda:resource.getrusage(resource.RUSAGE_SELF),1 if sys.platform=='darwin' else 1024)
+    resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
 def imp(name,g=None,l=None,fromlist=(),level=0):
     if level or name not in mods:raise ImportError(name)
     return mods[name]
@@ -130,12 +146,18 @@ for t in cfg['texts']:
 sys.stdout.write(json.dumps(out))
 '''
 
+def limits():
+    """how the changed code is held within its limits on this system: 'rlimit', 'job' (Windows), or None: not at all"""
+    return 'rlimit' if os.name=='posix' else 'job' if os.name=='nt' else None
+
 def run_reader(source,texts,wall=WALL_SECONDS):
     """the readings of source for texts, in a process of its own with limits: ([{'spec'|'error'}], fault or None)"""
     if static_check(source):return [],'STATIC_REFUSED'
     texts=list(texts)
-    if os.name!='posix':return [],'RESOURCE_LIMITS_UNAVAILABLE'
-    cfg={'source':source,'texts':texts,'cpu':CPU_SECONDS,'mem':MEMORY_BYTES,'builtins':list(ALLOWED_BUILTINS),'exports':MODULE_EXPORTS}
+    how=limits()
+    if not how:return [],'RESOURCE_LIMITS_UNAVAILABLE'
+    cfg={'limits':how,'source':source,'texts':texts,'cpu':CPU_SECONDS,'mem':MEMORY_BYTES,'builtins':list(ALLOWED_BUILTINS),'exports':MODULE_EXPORTS}
+    if how=='job':return _in_a_job(cfg,len(texts),wall)
     try:
         p=subprocess.run([sys.executable,'-I','-S','-B','-c',RUNNER],input=json.dumps(cfg),capture_output=True,text=True,
                          timeout=wall,env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'},cwd=tempfile.gettempdir())
@@ -146,10 +168,25 @@ def run_reader(source,texts,wall=WALL_SECONDS):
         if p.returncode in (-9,-24,137,152) or 'CPU' in err:return [],'CPU_LIMIT' if p.returncode in (-24,152) else 'KILLED'
         if 'MemoryError' in err:return [],'MEMORY_LIMIT'
         return [],'CRASH:'+(err.strip().splitlines() or ['?'])[-1][:120]
-    try:out=json.loads(p.stdout)
+    return _rows(p.stdout,len(texts))
+
+def _rows(text,n):
+    try:out=json.loads(text)
     except ValueError:return [],'NO_JSON'
-    if not isinstance(out,list) or len(out)!=len(texts):return [],'BAD_OUTPUT'
+    if not isinstance(out,list) or len(out)!=n:return [],'BAD_OUTPUT'
     return out,None
+
+def _in_a_job(cfg,n,wall):
+    """the same on Windows (r33): the interpreter itself, not the starter of a virtual environment, which would be two processes"""
+    from tukuyo_common.windows import limited
+    try:code,out,err,fault=limited([getattr(sys,'_base_executable',None) or sys.executable,'-I','-S','-B','-X','utf8','-c',RUNNER],json.dumps(cfg),cfg['cpu'],cfg['mem'],wall)
+    except OSError:return [],'PROCESS_START_FAILED'
+    if fault:return [],fault
+    if code:
+        if code==1816:return [],'CPU_LIMIT'                      # ERROR_NOT_ENOUGH_QUOTA: the time of the job
+        if 'MemoryError' in err:return [],'MEMORY_LIMIT'
+        return [],'CRASH:'+(err.strip().splitlines() or ['?'])[-1][:120]
+    return _rows(out,n)
 
 def _clean(spec,text,name):
     """a reading of the changed code as the solver takes it, or None"""
@@ -204,6 +241,7 @@ TRIAL_SCRIPT=r'''
 import json,sys
 cfg=json.loads(open(sys.argv[1],encoding='utf-8').read())
 sys.path.insert(0,cfg['src'])
+from tukuyo_common.windows import install;install()
 from tukuyo_g4 import api,self_code
 def answers(texts):
     out=[]

@@ -41,7 +41,7 @@ of it happened, or none. The answers are a teacher's: this is learning, not disc
 a problem it was taught.
 """
 from __future__ import annotations
-import math,re
+import math,re,unicodedata
 from fractions import Fraction
 from . import growth,self_code as S
 
@@ -403,34 +403,107 @@ CAME={'learned':'ありがとう。この言い方を読めるようになりま
       'no_examples':'ありがとう。答えはわかりました。読み方は、例がないとまだわかりません。','nobody_knows':'わかりました。また別のときに考えます。',
       'not_believed':'ありがとう。でも、この答えはまだ覚えないでおきます。',
       'one_word':'ありがとう。ほかの先生にも聞いてから、覚えます。','disagree':'先生どうしで答えが違いました。まだ覚えないでおきます。','not_learned':'ありがとう。でも、この例からは読み方をひとつに決められませんでした。'}
-def conversation(data,hear,say):
-    """/ねだる in the conversation: it asks, the person answers line by line; returns its last word"""
+# what a person writes for an answer that is not told, or not known
+NOT_TOLD=('決まらない','決まりません','決められない','きまらない','答えが決まらない');NOT_KNOWN=('わからない','わかりません','分からない','分かりません','知らない','しらない','?','？')
+def written(x):
+    """the number in an answer as a person writes it ('14こ', '１４個です', '1,400円', '答えは14'); None when there is none, or more than one"""
+    from .numbers import find
+    t=' '.join(unicodedata.normalize('NFKC',str(x)).split()).strip('。.、,!！ ')
+    v=value(t)
+    if v is not None:return v
+    if re.search('マイナス|あまり|余り',t):return None           # a sign or a rest in words: it asks again
+    ns=find(t);return str(ns[0].value) if len(ns)==1 else None
+
+# why three examples do not make a way of reading, said to a person (taught.why_not)
+WHY_NOT={'THREE_EXAMPLES_NEEDED':'例がもう少しいります。答えを教えてもらった問題のほかに、2つ以上おねがいします。','THE_SAME_EXAMPLE_TWICE':'同じ文が2回あります。数をかえてください。',
+         'NOT_ONE_LANGUAGE':'問題と例で、言葉（日本語・英語）がちがいます。','NOT_THE_SAME_AMOUNTS':'出てくる数の個数が、問題とちがう例があります。文はそのままで、数や名前だけをかえてください。',
+         'NOT_ONE_WORDING':'言い方がちがう例があります。文はそのままで、数や名前だけをかえてください。','A_PLACE_IS_EMPTY_IN_AN_EXAMPLE':'言葉がぬけている例があります。文はそのままで、数や名前だけをかえてください。',
+         'NO_EXPRESSION_GIVES_THE_ANSWERS':'どの例にも合う計算が、わたしには見つかりません。答えをたしかめてください。合っているなら、わたしにはまだむずかしい計算です。','AMBIGUOUS_MEANING':'合う計算がいくつもあって、ひとつに決められません。もっとちがう数の例を足してください。',
+         'DOES_NOT_CARRY_OVER':'もうひとつ例があると、たしかめられます。','ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE':'ほかの例と計算が合わない例があります。答えをたしかめてください。'}
+
+def _number(hear,say,prompt,blank=None):
+    """a number a person writes at this prompt: asked again until it can be read. NOT_TOLD, NOT_KNOWN: their first word; nothing: blank"""
+    while True:
+        x=hear(prompt).strip();t=x.strip('。.、 ')
+        if not t:return blank
+        if t in NOT_TOLD:return NOT_TOLD[0]
+        if t in NOT_KNOWN:return NOT_KNOWN[0]
+        v=written(x)
+        if v is not None:
+            if v!=value(x):say(f'{v} と受けとりました。')
+            return v
+        say('数が読みとれませんでした。数だけで書いてください（れい：14）。')
+
+def _examples(hear,say,text,answer):
+    """the examples a person gives, line by line; when no way of reading can be found in them it says why, and they can add to them"""
+    from .taught import why_not
+    say('同じ言い方の例を、1行に1つ「問題 = 答え」で書いてください（文はそのままで、数や名前だけをかえます。空の行で終わり）。');ex=[];told=None
+    while True:
+        while len(ex)<MAX_EXAMPLES:
+            x=hear('例 > ').strip()
+            if not x:break
+            if x in ('やりなおす','やり直す'):ex=[];say('例を、はじめから書いてください。');continue
+            t,eq,b=x.replace('＝','=').rpartition('=')
+            v=written(b) if eq and t.strip() else None
+            if v is None:
+                v=_number(hear,say,'その答え > ')
+                if v in (None,NOT_TOLD[0],NOT_KNOWN[0]):say('この例は使わないでおきます。');continue
+                t=x if not eq or not t.strip() else t
+            ex.append((t.strip(),v))
+        why=why_not([{'text':text,'answer':answer}]+[{'text':t,'answer':v} for t,v in ex]) if ex else None
+        if why is None or why==told and len(ex)==n or len(ex)>=MAX_EXAMPLES:return [f'{t} = {v}' for t,v in ex],why
+        told=why;n=len(ex)
+        say('この例からは、まだ読み方を決められません。'+WHY_NOT.get(why,'文はそのままで、数や名前だけをかえた例にしてください。')+'例を足すか、「やりなおす」と書いてください（空の行で、このまま終わり）。')
+
+def talk(data,hear,say):
+    """/ねだる in the conversation: it asks, the person answers line by line: {'said': its last word, 'took': what take gave or
+    None, 'typed': what it understood of what the person wrote, 'wish'}"""
     r=ask(data,known(data))
-    if not r.get('wish'):return 'いま、教えてほしい問題はありません。'
-    to=r['wish']['to'];tests=r['wish'].get('also') or [];say(r['wish']['words']['ja']);replies=[]
+    if not r.get('wish'):return {'said':'いま、教えてほしい問題はありません。','took':None,'typed':None,'wish':None}
+    to=r['wish']['to'];tests=r['wish'].get('also') or [];replies=[];typed=[];why=None
+    fond=r['wish']['words']['ja'].partition('の話が好きなので')
+    say(f"{'、'.join(map(called,to))}、この問題がひとりでは読めませんでした。{fond[0].rpartition('。')[2]+'の話が好きなので、読めるようになりたいです。' if fond[1] else ''}")
+    say('「'+r['wish']['text']+'」');say(f'答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。'+(f'そのあとで、ほかの問題の答えも{len(tests)}つ聞きます。' if tests else ''))
     for t in to:
         say((f'{called(t)}の' if len(to)>1 else '')+'答えを書いてください（決まらないなら「決まらない」、わからないなら「わからない」、あとにするなら空のまま）。')
-        a=hear('答え > ').strip();ex=[]
-        if not a:return 'わかりました。教えてもらえるまで待っています。'
-        cannot,unknown=a in ('決まらない','決まりません'),a in ('わからない','わかりません')
-        if not cannot and not unknown:
-            say('同じ言い方の例を、1行に1つ「問題 = 答え」で書いてください（空の行で終わり）。')
-            while len(ex)<MAX_EXAMPLES:
-                x=hear('例 > ').strip()
-                if not x:break
-                ex.append(x)
+        a=_number(hear,say,'答え > ');ex=[]
+        if a is None:return {'said':'わかりました。教えてもらえるまで待っています。','took':None,'typed':None,'wish':r['wish']}
+        cannot,unknown=a==NOT_TOLD[0],a==NOT_KNOWN[0]
+        if not cannot and not unknown:ex,why=_examples(hear,say,r['wish']['text'],a)
         also=[]
-        for i,x in enumerate(tests,1):say(f'（{i}）{x}');also.append(hear('答え > ').strip())
-        replies+=said(t,None if cannot or unknown else a,ex,cannot,unknown,also)
+        for i,x in enumerate(tests,1):
+            say(f'（{i}）{x}');v=_number(hear,say,'答え > ');also.append('' if v in (NOT_TOLD[0],NOT_KNOWN[0],None) else v)
+        replies+=said(t,None if cannot or unknown else a,ex,cannot,unknown,also);typed.append({'teacher':t,'answer':a,'examples':ex,'also':also})
     got=take(data,replies)
     from tukuyo_v977.whole_state import sync
     sync(data);out=CAME.get(got['came'],got['came'])
+    if got['came']=='not_learned' and why:out+=WHY_NOT.get(why,'')
+    if got['came']==NOT_BELIEVED and any(x.get('right') is None for x in got.get('tests') or []):out+='いっしょに聞いた問題の答えも教えてもらえたら、覚えます。'
     for x in got.get('tests') or []:
         if x['right'] is False:out+=f"「{x['text']}」の答えは、前は {x['answer']} と教わりましたが、今は {x['said']} でした。どちらか分からないので、もう一度教わるまで使わないでおきます。" if x.get('again') else f"「{x['text']}」の答えは、わたしは {x['answer']} だと思います。"
     out+={'new':'いつもは合っているので、めずらしいですね。もう少し確かめさせてください。','gone':'この前は違っていましたが、そのあとは合っていたので、また信じます。'}.get(got.get('doubt'),'')
     more=got.get('given_up',0)-got.get('contradicted',0)
     if more>0:out+=f"この前から教わったこと{more}つは、もう一度たしかめるまで使わないでおきます。"
-    return out
+    return {'said':out,'took':got,'typed':typed,'wish':r['wish']}
+
+def conversation(data,hear,say):
+    """/ねだる in the conversation; returns its last word"""
+    return talk(data,hear,say)['said']
+
+def not_yet(entries):
+    """what a teacher tried to teach it, and it did not learn: problems it would not ask about again"""
+    return [i for i,e in entries.items() if not e.get('grown') and (e.get('wish') or {}).get('came') in ('not_learned','no_examples','nobody_knows') and (e['wish'].get('turns') or [{}])[-1].get('of')==1]
+
+def once_more(data):
+    """the only teacher would like to try again: these are open again, as if not believed. How many"""
+    def _open(data):
+        u=growth.Unread(data);o=u.load();ids=not_yet(o['entries'])
+        for i in ids:o['entries'][i]['wish'].update(came=NOT_BELIEVED,said={})
+        if ids:u._save(o)
+        return {'ok':True,'open_again':len(ids)}
+    r=_together(data,_open)
+    from tukuyo_v977.whole_state import sync
+    sync(data);return r['open_again']
 
 # ----------------------------------------------------------------------------- teachers whose answers are in files
 NOTEBOOK='tukuyo.teacher_notebook/1'

@@ -243,6 +243,8 @@ def induce(examples):
             s=said(p,0)
             if p['t']=='place':return ['place',p['h']] if p['cls']=='thing' else None
             if ja:
+                m=re.match(r'(?:cm|mm|km|m|kg|mg|g|mL|dL|kL|L)(?![A-Za-z])',texts[0][p['at'][0][0]:])      # r33: a measure in letters ('何cm' had been read as counting what came before)
+                if m:return ['word',m.group(0)]
                 c=next((c for c in sorted(N.COUNTERS+('こ','さつ','まい','ほん','ひき','だい','ふくろ','はこ'),key=len,reverse=True) if texts[0].startswith(c,p['at'][0][0])),None)
                 return ['word',c] if c else None
             if not re.fullmatch(r'[a-z]+',s):return None
@@ -458,6 +460,19 @@ def altered(form,examples):
                 if any(p['h'] in s for s in form['same']):put('ほかのもの' if ja else 'umbrellas' if p['plural'] else 'umbrella')
         out+=[t+(' そのあと2つなくしました。' if ja else ' Then 2 more were lost.'),('きのうのことです。' if ja else 'It was not so. ')+t]
     return list(dict.fromkeys(out))
+
+def why_not(examples):
+    """why no way of reading can be found in these examples ([{'text','answer'}]), or None when one can (nothing is written or tried)"""
+    from . import api
+    examples=[{'text':' '.join(str(e['text']).split()),'answer':str(e['answer'])} for e in examples[:MAX_EXAMPLES]]
+    if len(examples)<MIN_EXAMPLES:return 'THREE_EXAMPLES_NEEDED'
+    try:induce(examples)
+    except Refused as e:return str(e)
+    for i,e in enumerate(examples):
+        try:f=_hearing(induce(examples[:i]+examples[i+1:]),e['text']);r=read_form(f,e['text']);ev=api.evaluate(r,'self') if r else None
+        except Refused:continue
+        if ev and ev['ok']:return None if S._same(ev['value'],e['answer']) else 'ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE'
+    return 'DOES_NOT_CARRY_OVER'
 
 def learn(data,examples,note=''):
     """a lesson: examples [{'text','answer'}] of one way of putting a problem. The caller holds the individual's lock"""

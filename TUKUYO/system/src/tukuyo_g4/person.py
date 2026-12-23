@@ -1,0 +1,116 @@
+"""A person as its teacher (r33; evidence_gen4/PERSON_AS_TEACHER_R33_2026-12-23.md): run_tukuyo.py ... g4-teacher
+
+Up to r32 every teacher was a program that answers in a fixed way. session() is what a person sees: a menu of numbers. The
+child asks for what it cannot read (wish.talk), the person answers in their own words; they can also try it with a problem
+of their own, look at how it is, and open again what it did not learn. A newborn has nothing to ask about, so it is shown a
+few problems first (FIRST: written for this, none of them from a test set), which it cannot read yet.
+
+What was said on both sides is kept in a file next to the individual, not in it: KIROKU.txt, every line as it was shown and
+typed, and under it the same as data. It stays on this computer; nobody gets it unless the person sends it.
+"""
+from __future__ import annotations
+import json,time
+from pathlib import Path
+from . import wish as Q,growth
+
+SCHEMA='tukuyo.person_lessons/1';FILE='KIROKU.txt';DATA_BELOW='---- ここから下は、機械が読むところです ----'
+# Problems of everyday life that it reads as wrongly or rightly as nothing: it holds them. The last two cannot be told.
+FIRST=('さらが4まいあります。1まいにりんごを3こずつのせると、2こあまりました。りんごは何こありますか。',
+       'バスていに、こどもが1れつにならんでいます。あきさんの前に6人、うしろに9人います。みんなで何人ならんでいますか。',
+       '72ページの本を、1日に8ページずつ読みます。5日読むと、のこりは何ページですか。',
+       '長さ90cmのテープから、12cmのテープを5本切り取りました。のこりは何cmですか。',
+       'おふろに水が40リットル入っています。1分に6リットルずつ、5分間入れました。水は何リットルになりましたか。',
+       'さいふに500円あります。80円のあめを3こ買ってから、おばあちゃんに200円もらいました。さいふは何円になりましたか。',
+       'お母さんは36才で、ゆうきさんはお母さんより28才年下です。妹はゆうきさんより3才年下です。妹は何才ですか。',
+       'クッキーが50まいあります。6まいずつふくろに入れて、ふくろを7つ作りました。ふくろに入っていないクッキーは何まいですか。',
+       'たろうさんは、おととい15分、きのうは10分さんぽをしました。きょうは、2日ぶんをあわせた時間より5分長くさんぽするつもりです。きょうは何分さんぽしますか。',
+       'ろうそくの長さは20cmです。1時間に3cmずつみじかくなります。4時間たつと何cmになりますか。',
+       '公園に犬が8ひきいます。そのうち3びきは白い犬です。ねこは何びきいますか。',
+       'ゆみさんはケーキを2こ買って、900円はらいました。おつりは何円ですか。')
+MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　0 おわる'
+
+def show(data,texts):
+    """problems it meets; those it cannot read it keeps, to ask about. How many it kept"""
+    from . import api,life
+    from tukuyo_v977.whole_state import sync
+    n=0
+    for t in texts:
+        r=api.solve(t,llm='off',data=data);life.record(data,r,t);n+=r.get('answer') is None
+    sync(data);return n
+
+def how_it_is(data):
+    """(lines a person can read, the same as data)"""
+    from tukuyo_v977.whole_state import load_soul,trust_record,temper
+    from tukuyo_v1022.lesson_outcome import relation
+    from .topics import likes,NAMES
+    es=growth.Unread(data).load()['entries'];s=load_soul(data);w=Q.status(data);who=Q.known(data)[0];rel=relation(who)
+    learned=[e['text'] for e in es.values() if e.get('grown') and (e.get('wish') or {}).get('came')==Q.LEARNED];left=[i for i,e in es.items() if Q.askable(e,[who],s)];again=Q.not_yet(es)
+    fond=[k for k,v in likes(s).items() if v>0][:3];x=w.get('lessons_asked_again') or {}
+    d={'wishes':w,'learned':len(learned),'left_to_ask':len(left),'not_learned':len(again),'trust':round(trust_record(s,rel),4),'in_doubt':rel in (s.get('doubts') or {}),'turned':(s.get('turned') or {}).get(rel),'scars':len(s.get('scars') or []),'temper':temper(s),'likes':fond}
+    t=d['trust'];feels='まだよく知りません' if not w['asks'] else 'とても信じています' if t>=.85 else 'だいたい信じています' if t>=.7 else 'まだ、たしかめているところです' if t>=.5 else '信じられなくなっています'
+    out=[f'教わって読めるようになった言い方：{len(learned)}']+['　・'+x[:46]+('…' if len(x)>46 else '') for x in learned]
+    out+=[f'これから聞きたい問題：{len(left)}　／　教わったけれど、まだ読めない問題：{len(again)}',f'{Q.called(who)}のことを：{feels}（信頼 {t:.2f}、0〜1）'+('。いまは、少しうたがっています' if d['in_doubt'] else '')+('。裏切られた傷があります' if d['scars'] else '')]
+    if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
+    if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
+    return out,d
+
+class Record:
+    """what was shown and typed, line by line, and the same as data"""
+    def __init__(s,folder,release,hear,say):
+        s.p=Path(folder)/FILE;s.lines=[];s.steps=[];s.release=release;s._hear,s._say=hear,say;s.t0=time.time();s.before=''
+        if s.p.is_file():
+            old=s.p.read_text(encoding='utf-8');s.before,_,data=old.partition('\n'+DATA_BELOW+'\n')
+            try:s.old=json.loads(data).get('sessions') or []
+            except ValueError:s.old=[]
+        else:s.old=[]
+    def say(s,x):s.lines.append('子　：'+x);s._say(x)
+    def hear(s,prompt):x=s._hear(prompt);s.lines.append('先生：'+x);return x
+    def step(s,kind,since,**k):s.steps.append({'kind':kind,'seconds':round(time.time()-since,1),**k})
+    def save(s,state):
+        when=time.strftime('%Y-%m-%d %H:%M',time.localtime(s.t0));me={'release':s.release,'started':when,'minutes':round((time.time()-s.t0)/60,1),'steps':s.steps,'at_the_end':state}
+        text=(s.before+'\n\n' if s.before else 'TUKUYO の記録。画面に出たことと、打ちこんだことが、そのまま入っています。このファイルは、あなたが送らないかぎり、だれにも届きません。\n\n')+f'==== {when}（{s.release}）====\n'+'\n'.join(s.lines)
+        from tukuyo_common.atomic_fs import atomic_write_text
+        s.p.parent.mkdir(parents=True,exist_ok=True);atomic_write_text(s.p,text+'\n'+DATA_BELOW+'\n'+json.dumps({'schema':SCHEMA,'sessions':[*s.old,me]},ensure_ascii=False)+'\n');return s.p
+
+def _teach(data,r):
+    t=time.time();x=Q.talk(data,r.hear,r.say);r.say(x['said']);g=x['took']
+    r.step('teach',t,asked=(x['wish'] or {}).get('text'),also=(x['wish'] or {}).get('also'),typed=x['typed'],took=g and {k:g.get(k) for k in ('came','tests','learned','doubt','given_up','contradicted')});return bool(g)
+
+def _try(data,r):
+    r.say('問題を1つ書いてください。数が2つ以上出てきて、最後に「何こですか」のようにたずねる文です。');text=' '.join(r.hear('問題 > ').split());t=time.time()
+    if not text:return
+    a=Q.met(data,text)
+    if a is None:r.say('これは、わたしには問題に見えませんでした。');r.step('try',t,text=text,answer=None,problem=False);return
+    if a.startswith('この問題は'):r.say('まだ、ひとりでは答えられません。「1 教える」で、あとで聞くかもしれません。');r.step('try',t,text=text,answer=None,problem=True);return
+    r.say(f'{a} だと思います。合っていますか（はい／いいえ）。');y=r.hear('> ').strip();right=None if not y else y.lower() in ('はい','合っている','合ってる','うん','y','yes','1');told=None
+    if right is False:
+        r.say('まちがえました。正しい答えを教えてください（わたしが今すぐ直すことはできませんが、記録に残ります）。');told=r.hear('答え > ').strip()
+    r.step('try',t,text=text,answer=a,problem=True,right=right,told=told)
+
+def session(data,hear,say,folder,release=''):
+    """the whole of it, until the person ends it; where the record is"""
+    r=Record(folder,release,hear,say);t=time.time()
+    if not growth.Unread(data).load()['entries']:
+        say('はじめまして。わたしは、文章題の読み方をおぼえている子です。はじめに、問題をいくつか見てみます。少し待ってください。')
+        n=show(data,FIRST);say(f'{len(FIRST)}問のうち、{n}問がひとりでは読めませんでした。教えてください。');r.step('first',t,shown=len(FIRST),kept=n)
+    while True:
+        say(MENU)
+        try:x=hear('番号 > ').strip().translate(str.maketrans('０１２３４','01234'))
+        except (EOFError,KeyboardInterrupt):x='0'
+        try:
+            if x=='0':break
+            if x=='1':
+                while _teach(data,r):
+                    r.save(how_it_is(data)[1])
+                    if r.hear('つづけて教えますか（はい／いいえ） > ').strip().lower() in ('いいえ','いや','やめる','n','no','0'):break
+            elif x=='2':_try(data,r)
+            elif x=='3':
+                for l in how_it_is(data)[0]:say(l)
+            elif x=='4':
+                t=time.time();n=Q.once_more(data);r.say(f'{n}問を、もう一度教えてもらえるようにしました。' if n else 'もう一度教えてもらう問題は、いまはありません。');r.step('once_more',t,open_again=n)
+            else:say('0 から 4 の番号を書いてください。')
+        except (EOFError,KeyboardInterrupt):say('ここでとめます。とちゅうのものは、おぼえていません。');break
+        except Exception as e:                                   # nothing half done is left (each step is one transaction); it is told, and kept in the record
+            say('うまくいきませんでした（'+type(e).__name__+'）。もう一度ためすか、記録を送ってください。');r.step('error',time.time(),error=type(e).__name__+': '+str(e)[:300])
+        r.save(how_it_is(data)[1])
+    p=r.save(how_it_is(data)[1]);say(f'ありがとうございました。記録はここにあります：{p}');return p
