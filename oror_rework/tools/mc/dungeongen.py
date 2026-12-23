@@ -691,6 +691,176 @@ def theatre():
     return c.close()
 
 
+# =============================================================================================== 商人の取引所
+def exchange():
+    """A caravanserai: a court of arcades with an inn over them, a great tiled gate, a domed market in the middle of it."""
+    c = Place('trader_exchange', 65, 74, 1144, ('smooth_sandstone', 'cut_sandstone', 'sandstone', 'smooth_sandstone'), ('sandstone', 'cut_sandstone', 'smooth_sandstone'), 'cut_sandstone', 'acacia_planks', 'acacia_log', 'acacia',
+              'sandstone_stairs', 'smooth_sandstone_slab', 'sandstone_wall', 'lantern', 'cyan', ('sandstone', 'cut_sandstone', 'smooth_sandstone', 'packed_mud'))
+    m = 32
+    tiles = ('cyan_terracotta', 'light_blue_glazed_terracotta', 'dark_prismarine', 'prismarine_bricks')
+    for x in range(65):                                             # trodden ground round it, square as it is, its edge broken
+        for z in range(65):
+            if min(x, z, 64 - x, 64 - z) >= 1.2 + math.sin(x * .7) + math.sin(z * .6 + 1):
+                n = math.sin(x * .33 + math.sin(z * .21) * 2) + math.sin(z * .29 - x * .13 + 1) + (c.r.random() - .5) * .9
+                c.set(x, G - 1, z, 'dirt'); c.set(x, G, z, ('coarse_dirt', 'packed_mud', 'gravel', 'grass_block', 'grass_block', 'grass_block')[min(5, max(0, int((n + 2.2) / 4.4 * 6)))])
+    a, b, i0, i1, H = 7, 57, 16, 48, 11
+    for x in range(a, b + 1):
+        for z in range(a, b + 1):
+            e = min(x - a, z - a, b - x, b - z)
+            c.set(x, G - 1, z, 'sandstone')
+            c.set(x, G, z, c.r.choice(('cut_sandstone', 'smooth_sandstone', 'packed_mud', 'mud_bricks')) if e > 8 else 'acacia_planks' if e < 6 else 'cut_sandstone')
+            for y in range(S, S + H + 1):
+                if e <= 1 or e == 8 and ((x - a) % 4 == 0 if z in (i0 - 1, i1 + 1) else (z - a) % 4 == 0) and y != S + 5:
+                    c.set(x, y, z, 'terracotta' if y in (S + 5,) and e == 0 else c.stone(x, y, z))
+                elif e == 5:
+                    c.set(x, y, z, 'white_terracotta' if y not in (S + 5, S + H) else 'cut_sandstone')
+            if e <= 8:
+                c.set(x, S + 5, z, 'acacia_planks' if 1 < e < 8 else 'cut_sandstone'); c.set(x, S + H, z, 'smooth_sandstone')
+            if e == 8 or e == 7:
+                if (x + z) % 4 != 1 and e == 8:
+                    c.set(x, S + 4, z, 'sandstone_stairs[facing=%s,half=top]' % ('north' if z in (i0 - 1,) else 'south' if z == i1 + 1 else 'west' if x < m else 'east')) if c.get(x, S + 4, z) is None else None
+                    c.set(x, S + 6, z, 'acacia_fence') if c.get(x, S + 6, z) is None else None
+    for i, (x, z) in enumerate(frame(a, a, b, b)):                   # the parapet, stepped; a band of blue under it
+        c.set(x, S + H + 1, z, 'cut_sandstone'); c.set(x, S + H - 1, z, tiles[i % 3])
+        if i % 4 < 2:
+            c.set(x, S + H + 2, z, 'smooth_sandstone_slab[type=bottom]' if i % 4 else 'cut_sandstone')
+    for x, z in frame(i0 - 1, i0 - 1, i1 + 1, i1 + 1):
+        c.set(x, S + H + 1, z, 'sandstone_wall[up=true]')
+    # the rooms: a wall and a door every bay
+    for k in range(a + 8, b - 7, 8):
+        for u0, u1 in ((a + 2, a + 4), (b - 4, b - 2)):
+            for y in list(range(S, S + 5)) + list(range(S + 6, S + H)):
+                for u in range(u0, u1 + 1):
+                    c.set(u, y, k, 'white_terracotta'); c.set(k, y, u, 'white_terracotta')
+    colours = ('red', 'yellow', 'lime', 'light_blue', 'orange', 'magenta', 'cyan', 'purple')
+    n = 0
+    for k in range(a + 11, b - 8, 8):
+        for w, (x, z), (ox, oz) in (('west', (a + 5, k), (1, 0)), ('east', (b - 5, k), (-1, 0)), ('north', (k, a + 5), (0, 1)), ('south', (k, b - 5), (0, -1))):
+            if w == 'south' and abs(k - m) < 5:
+                continue
+            for f in (S, S + 6):
+                for y in range(f, f + 3):
+                    for q in (0, 1) if f == S else (0,):
+                        c.cut(x + (q if oz else 0), y, z + (q if ox else 0), x + (q if oz else 0), y, z + (q if ox else 0))
+                bx, bz = x - ox * 3, z - oz * 3                       # the inner corner of the room
+                if f == S:
+                    c.put(bx, f, bz, 'barrel[facing=up]'); c.put(bx + (1 if oz else 0), f, bz + (1 if ox else 0), c.r.choice(('decorated_pot', 'composter', 'loom[facing=south]', 'cartography_table', 'barrel[facing=up]')))
+                else:
+                    c.bed(bx + (0 if oz else 0), f, bz, colours[n % 8], 'south' if not oz or oz > 0 else 'north') if c.get(bx, f, bz + (1 if not oz or oz > 0 else -1)) is None else None
+                    n += 1
+                c.put(bx + (-1 if oz else 0), f + (4 if f == S else 4), bz + (-1 if ox else 0), 'lantern[hanging=true]')
+            for y in (S + 7, S + 8):                                  # windows outward, with their lattice
+                o = (x - ox * 5, z - oz * 5); q = (x - ox * 4, z - oz * 4)
+                c.b.pop((o[0], y, o[1]), None); c.set(q[0], y, q[1], 'acacia_fence')
+            # an awning over each shop
+            if (k // 8) % 2 or w in ('west', 'east'):
+                for q in range(-1, 3):
+                    for d in (4, 5):
+                        c.put(x + ox * d + (q if oz else 0), S + 4 - (d - 4), z + oz * d + (q if ox else 0), f'{colours[(n + (0 if q % 2 else 3)) % 8]}_wool' if q % 2 else 'white_wool')
+    # corner towers with small domes
+    for x, z in ((a + 1, a + 1), (b - 1, a + 1), (a + 1, b - 1), (b - 1, b - 1)):
+        for y in range(G, S + H + 6):
+            c.disc(x, z, 4.3 if y < S + 3 else 3.9, y, y, lambda p, q, r: c.stone(p, q, r) if q != S + H + 3 else tiles[(p + r) % 3])
+        for p, q in c.ring(x, z, 4.6):
+            c.set(p, S + H + 5, q, 'cut_sandstone')
+        for k in range(0, 5):
+            c.disc(x, z, math.sqrt(max(0, 4.2 ** 2 - k * k)), S + H + 6 + k, S + H + 6 + k, lambda p, q, r: 'waxed_oxidized_cut_copper' if (p + r) % 5 else 'prismarine_bricks')
+        c.set(x, S + H + 11, z, 'gold_block'); c.set(x, S + H + 12, z, 'lightning_rod[facing=up]')
+    # the great gate: a tall face of tiles, a pointed arch deep in it
+    c.box(m - 8, G, b - 6, m + 8, S + 19, b + 2)
+    for x in range(m - 8, m + 9):
+        for y in range(S, S + 20):
+            u = abs(x - m)
+            if u > 5 or y > S + 14:
+                rim = u in (8, 6) or y in (S + 15, S + 19)
+                c.set(x, y, b + 2, 'cut_sandstone' if rim else tiles[(x * (1 if x < m else -1) + y) % 4])
+        if x % 2 == 0:
+            c.set(x, S + 20, b + 2, 'cut_sandstone'); c.set(x, S + 20, b - 6, 'cut_sandstone')
+    for d in range(0, 9):
+        z = b + 2 - d
+        w, h = (5, 13) if d < 4 else (2, 5)
+        for x in range(m - w, m + w + 1):
+            top = S + h - int(abs(x - m) ** 1.6 * (.62 if w == 5 else .5))
+            c.cut(x, S, z, x, top, z)
+        for x in range(m - 2, m + 3):
+            c.set(x, G, z, 'cut_sandstone' if abs(x - m) < 2 else 'prismarine_bricks')
+    for x in range(m - 4, m + 5):                                     # stalactites of plaster under the arch
+        for y in range(S + 8, S + 14):
+            if c.get(x, y, b - 1) is None and c.get(x, y + 1, b - 1):
+                c.set(x, y, b - 1, 'sandstone_stairs[facing=north,half=top]')
+    c.fill(m - 3, S + 7, b - 2, m + 3, S + 7, b - 2, tiles[1]); c.hang(m, S + 13, b, 4)
+    for x in (m - 8, m + 8):
+        c.disc(x, b - 2, 1.6, S + 20, S + 27, lambda p, q, r: tiles[q % 4] if q % 4 == 0 else 'smooth_sandstone'); c.disc(x, b - 2, 2.6, S + 28, S + 28, lambda p, q, r: 'cut_sandstone')
+        c.disc(x, b - 2, 1.3, S + 29, S + 31, lambda p, q, r: 'acacia_log[axis=y]' if q < S + 31 and (p, r) != (x, b - 2) else 'shroomlight' if q < S + 31 else 'waxed_oxidized_cut_copper'); c.set(x, S + 32, b - 2, 'lightning_rod[facing=up]')
+        c.torch(x + (3 if x < m else -3), S + 3, b + 2, 'south') if False else None
+        F.hanging(c, x - 1 + (1 if x < m else -1) * 0, S + 12, b + 3, 3, 8, 'cyan', 'yellow')
+    # the market in the middle: eight sides, a dome of copper, water under it
+    for k in range(8):
+        t = k * math.pi / 4 + math.pi / 8
+        x, z = round(m + math.cos(t) * 8.6), round(m + math.sin(t) * 8.6)
+        c.box(x, S, z, x, S + 7, z, 'smooth_sandstone'); c.set(x, S, z, 'chiseled_sandstone'); c.set(x, S + 6, z, 'chiseled_sandstone')
+    for x in range(m - 11, m + 12):
+        for z in range(m - 11, m + 12):
+            q = math.hypot(x - m, z - m)
+            if q <= 9.6:
+                c.set(x, G, z, tiles[2] if 7.4 < q <= 8.4 else 'smooth_sandstone' if (x + z) % 2 else 'cut_sandstone')
+            if 7.6 <= q <= 9.6:
+                c.set(x, S + 7, z, 'cut_sandstone'); c.set(x, S + 8, z, tiles[(x + z) % 3] if q > 8.7 else 'smooth_sandstone'); c.set(x, S + 9, z, 'smooth_sandstone_slab[type=bottom]')
+            for k in range(0, 10):
+                r0, r1 = math.sqrt(max(0, 8.8 ** 2 - (k * 1.0) ** 2)), math.sqrt(max(0, 8.8 ** 2 - ((k + 1) * 1.0) ** 2))
+                if r1 - 1.1 < q <= r0:
+                    c.set(x, S + 9 + k, z, 'waxed_oxidized_cut_copper' if abs(math.sin(4 * math.atan2(z - m, x - m))) > .2 else 'waxed_weathered_cut_copper')
+            if q <= 3.3:
+                c.set(x, G - 2, z, 'prismarine_bricks'); c.set(x, G - 1, z, 'prismarine_bricks' if q > 2.5 else 'sea_lantern' if q < 1 else 'prismarine')
+                c.set(x, G, z, 'water' if q <= 2.5 else tiles[2]); c.set(x, S, z, 'smooth_sandstone_slab[type=bottom]') if q > 2.5 else None
+    c.set(m, S + 19, m, 'gold_block'); c.set(m, S + 20, m, 'lightning_rod[facing=up]'); K.chandelier(c, m, S + 17, m, 2, 6)
+    # stalls between the dome and the arcades, the beasts' corner, goods in heaps
+    for i, (x, z) in enumerate(((19, 20), (19, 30), (19, 40), (43, 30), (43, 40), (29, 18))):
+        for p, q in ((0, 0), (4, 0), (0, 3), (4, 3)):
+            c.fill(x + p, S, z + q, x + p, S + 2, z + q, 'acacia_fence')
+        for p in range(-1, 6):
+            for q in range(-1, 5):
+                c.set(x + p, S + 3 + (0 < q < 3), z + q, f'{colours[i]}_wool' if p % 2 else 'white_wool')
+        c.fill(x + 1, S, z + 3, x + 3, S, z + 3, 'barrel[facing=up]'); c.set(x + 2, S + 1, z + 3, ('lantern[hanging=false]', 'decorated_pot', 'potted_cactus')[i % 3])
+        c.ents.append(((x + 2.5, float(S), z + 1.5), (x + 2, S, z + 1), {'id': 'minecraft:wandering_trader', 'DespawnDelay': Int(0), 'PersistenceRequired': Byte(1), 'NeoForgeData': {'OrorCaravan': IntArray([1869770610, 19968, 0, 0]), 'OrorExchange': Byte(1)}}))
+    for x in range(40, 49):
+        for z in range(17, 26):
+            c.set(x, G, z, c.r.choice(('coarse_dirt', 'packed_mud', 'hay_block[axis=x]') if (x + z) % 5 == 0 else ('coarse_dirt', 'packed_mud')))
+            if x == 40 or z == 25:
+                c.set(x, S, z, 'acacia_fence_gate[facing=%s,open=true,in_wall=false,powered=false]' % ('west' if x == 40 else 'south') if (x, z) in ((40, 21), (45, 25)) else 'acacia_fence')
+    c.set(47, S, 18, 'water_cauldron[level=3]'); c.fill(46, S, 23, 47, S, 24, 'hay_block[axis=y]')
+    for i, (x, z) in enumerate(((42, 18), (44, 18), (42, 20), (44, 20), (42, 22), (44, 22))):
+        c.ents.append(((x + .5, float(S), z + .5), (x, S, z), {'id': 'minecraft:trader_llama', 'Tame': Byte(1), 'Variant': Int(i % 4), 'DespawnDelay': Int(0), 'PersistenceRequired': Byte(1), 'NeoForgeData': {'OrorCaravan': IntArray([1869770610, 19968, 0, 0])}}))
+    guard = {'id': 'guardvillagers:guard', 'PersistenceRequired': Byte(1), 'HandItems': L(10, [item('diamond_sword', 1, {'sharpness': 3}), item('shield')]), 'ArmorItems': L(10, [item('diamond_boots'), item('diamond_leggings'), item('diamond_chestplate'), item('diamond_helmet')])}
+    for x, z in ((m - 4, b + 4), (m + 4, b + 4), (m - 5, i1 - 2), (m + 5, i1 - 2)):
+        c.ents.append(((x + .5, float(S), z + .5), (x, S, z), dict(guard)))
+    for x, z in ((26, 24), (38, 40)):
+        c.ents.append(((x + .5, float(S), z + .5), (x, S, z), {'id': 'minecraft:iron_golem', 'PlayerCreated': Byte(0), 'PersistenceRequired': Byte(1)}))
+    # stairs to the gallery over the arcade, ladders to the roof
+    for k in range(6):
+        c.set(i0, S + k, i0 + 8 - k, 'sandstone_stairs[facing=north,half=bottom]'); c.fill(i0, S, i0 + 8 - k, i0, S + k - 1, i0 + 8 - k, 'cut_sandstone') if k else None
+        c.set(i0 + 1, S + k, i0 + 8 - k, 'sandstone_stairs[facing=north,half=bottom]'); c.fill(i0 + 1, S, i0 + 8 - k, i0 + 1, S + k - 1, i0 + 8 - k, 'cut_sandstone') if k else None
+    c.cut(i0 - 1, S + 6, i0 + 1, i0 + 1, S + 8, i0 + 2); c.fill(i0, S + 5, i0 + 1, i0 + 1, S + 5, i0 + 2, 'cut_sandstone')
+    # under the gate's west shop: what is not on the stalls
+    c.room(a + 9, G - 8, b - 14, a + 24, G - 4, b - 4, None, 'packed_mud')
+    for z in range(b - 14, b - 3, 5):
+        c.fill(a + 9, G - 4, z, a + 24, G - 4, z, 'acacia_log[axis=x]')
+        for x in (a + 12, a + 20):
+            c.fill(x, G - 8, z, x, G - 5, z, 'acacia_log[axis=y]')
+    for y in range(G - 8, G + 1):
+        c.set(a + 9, y, b - 4, 'ladder[facing=north]')
+    c.cut(a + 9, G, b - 4, a + 9, G, b - 4); c.set(a + 9, S, b - 4, 'acacia_trapdoor[facing=south,half=bottom,open=false]')
+    c.set(a + 9, G, b - 4, 'ladder[facing=north]')
+    for i, x in enumerate(range(a + 13, a + 24, 2)):
+        c.set(x, G - 8, b - 14, 'barrel[facing=up]'); c.put(x, G - 7, b - 14, 'barrel[facing=south]') if i % 2 else None
+    c.set(a + 24, G - 8, b - 9, 'chest[facing=west,type=single]', {'id': 'minecraft:chest', 'LootTable': 'minecraft:chests/village/village_weaponsmith'})
+    c.chest(a + 24, G - 8, b - 7, 'west', 'fort_hidden'); c.hang(a + 16, G - 3, b - 9, 2)
+    for x, z in ((m - 6, b + 5), (m + 6, b + 5), (m - 6, i1 - 1), (m + 6, i1 - 1), (i0 + 2, m), (i1 - 2, m)):
+        if c.get(x, S, z) is None:
+            c.set(x, S, z, 'sandstone_wall[up=true]'); c.set(x, S + 1, z, 'sandstone_wall[up=true]'); c.set(x, S + 2, z, 'lantern[hanging=false]')
+    return c.close()
+
+
 JSON = {
     'type': 'minecraft:jigsaw', 'step': 'top_layer_modification', 'spawn_overrides': {}, 'terrain_adaptation': 'none', 'start_jigsaw_name': f'{NS}:realm_center', 'size': 1,
     'start_height': {'absolute': -G}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 116, 'use_expansion_hack': False}
@@ -699,10 +869,10 @@ JSON = {
 if __name__ == '__main__':
     out = sys.argv[1]
     base = os.path.join(out, 'data', NS)
-    for make in (lambda: sword_down(*sword()), laboratory, theatre):
+    for make in (lambda: sword_down(*sword()), laboratory, theatre, exchange):
         c = make()
         print(c.save(os.path.join(base, 'structure', c.name + '.nbt')))
-        for folder, body in (('structure', {**JSON, 'biomes': f'#{NS}:has_{c.name}', 'start_pool': f'{NS}:{c.name}/start_pool'}),
+        for folder, body in (('structure', {**JSON, **({'spawn_overrides': {'monster': {'bounding_box': 'piece', 'spawns': []}}} if c.name == 'trader_exchange' else {}), 'biomes': f'#{NS}:has_{c.name}', 'start_pool': f'{NS}:{c.name}/start_pool'}),
                              ('template_pool/' + c.name, {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element',
                               'location': f'{NS}:{c.name}', 'processors': f'{NS}:royal_clear', 'projection': 'rigid'}}]})):
             p = os.path.join(base, 'worldgen', folder, 'start_pool.json' if 'pool' in folder else c.name + '.json')
