@@ -117,6 +117,7 @@ public final class MovieClient {
             return;
         }
         now = p;
+        view(true);
         age = 0;
         held = 0;
         last = null;
@@ -131,6 +132,20 @@ public final class MovieClient {
         }
     }
 
+    private static net.minecraft.client.CameraType was;
+
+    /** While a film plays the view is not the first person's: nothing draws the player's own hands then (Epic Fight has its own way of drawing them, past RenderHandEvent). */
+    private static void view(boolean film) {
+        var o = Minecraft.getInstance().options;
+        if (film && was == null) {
+            was = o.getCameraType();
+            o.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        } else if (!film && was != null) {
+            o.setCameraType(was);
+            was = null;
+        }
+    }
+
     public static boolean active() {
         return now != null;
     }
@@ -141,10 +156,12 @@ public final class MovieClient {
         }
         now = null;
         last = null;
+        view(false);
     }
 
     @SubscribeEvent
     public static void left(ClientPlayerNetworkEvent.LoggingOut e) {
+        view(false);
         now = null;
         card = null;
         last = null;
@@ -163,6 +180,7 @@ public final class MovieClient {
     public static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
+            view(false);
             now = null;
             card = null;
             return;
@@ -369,6 +387,11 @@ public final class MovieClient {
                     at = eye.add(f.scale(1.35 * s + 1.1 + 0.5 * k)).add(r.scale(0.85 * s + 0.2)).add(0, -0.12 * s, 0);
                     to = eye.add(r.scale(0.75 * s)).add(0, -0.05 * s, 0);
                     fov = 48;
+                    if (s > 2.2F) {                                    // the great ones: the whole of them, not a wing
+                        at = base.add(f.scale(2.7 * s + 3.5 - k)).add(r.scale(1.3 * s)).add(0, p.tall() * 0.42 + 0.6, 0);
+                        to = base.add(0, p.tall() * 0.62, 0).add(r.scale(0.9 * s));
+                        fov = 58;
+                    }
                     roll = way(p) == 4 ? 7 : 0;
                 }
             }
@@ -395,7 +418,7 @@ public final class MovieClient {
             case "domain" -> {
                 if (t < 21) {
                     k = ease(t / 21);
-                    at = eye.add(f.scale(1.5 * s + 0.9 - 0.4 * k)).add(r.scale(0.35 * s)).add(0, -0.25 * s, 0);
+                    at = eye.add(f.scale((s > 2.2F ? 2.5 : 1.5) * s + 0.9 - 0.4 * k)).add(r.scale(0.35 * s)).add(0, -0.25 * s, 0);
                     to = eye;
                     fov = (float) (44 - 10 * k);
                     roll = (float) (6 * k);
@@ -406,7 +429,7 @@ public final class MovieClient {
                     fov = 66;
                 } else {
                     k = ease((t - 46) / Math.max(1, p.length() - 46));
-                    at = base.add(f.scale(9 * Math.max(1, s * 0.6) - 1.5 * k)).add(0, 0.9, 0);
+                    at = base.add(f.scale(Math.min(17, 9 * Math.max(1, s * 0.6)) - 1.5 * k)).add(0, 0.9, 0);      // (within the barrier)
                     to = eye.add(0, 3 + 2 * k, 0);
                     fov = 82;
                 }
@@ -417,6 +440,14 @@ public final class MovieClient {
                 at = base.add(f.scale(Math.cos(a) * d)).add(r.scale(Math.sin(a) * d)).add(0, 0.6 + 0.8 * k, 0);
                 to = eye;
                 fov = 60;
+            }
+        }
+        // the one who watches does not stand before the one who is watched
+        if (mc.player != null) {
+            Vec3 line = to.subtract(at), me = mc.player.getPosition(partial).add(0, 1.1, 0).subtract(at), n = line.normalize();
+            double along = me.dot(n), off = me.subtract(n.scale(along)).length();
+            if (along > 0 && along < line.length() - 0.5 && off < 2) {
+                at = at.add(r.scale((2 - off) * (1 + 1.4 * along / Math.max(1, line.length()))));
             }
         }
         // not through a wall: pulled in to what it looks at
