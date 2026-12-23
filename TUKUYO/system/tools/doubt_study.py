@@ -14,7 +14,7 @@ SOUL_LAW7_DOUBT_2026-12-23.md; that tool is in the release r30)
 model    200 lives of 60 asks of one teacher each, replayed as in trust_study.py, under law 8 and the same under law 7. slips: what
          it teaches is right, a test goes wrong now and then; lies: both, each by itself; turns: honest for 20 asks, then
          lies; sleeper: honest for 20 asks, then nothing but lies; late: honest for 60 asks, 40 more after them (looked at)
-laws     200 histories of 200 experiences each under every law from 1 to 7: the souls of this tree and of the one before
+laws     200 histories of 200 experiences each under every law: the souls of this tree and of the one before
 cuts     the ask in which a doubt begins and the one in which it becomes a scar, cut off at every point and gone on with
 carry    an individual that began to doubt in the tree before (law 7) goes on in this one: the doubt goes, or becomes a scar
 parents  (looked at) lives with parents whose readings fail now and then: scars under laws 6, 7 and 8
@@ -64,7 +64,7 @@ LAWS="""import sys,json,random,hashlib;sys.path[:0]=[sys.argv[1]+'/src']
 from tukuyo_v977 import whole_state as W
 KINDS=['learning','discovery','honesty','parent_help','parent_error','self_confirmed','self_error','betrayal','harm','vow','recovered','x'];REL=['','a','b','parent:claude','self:s','self:lesson'];TH=['','t','g4:asked@story','g4:asked/money@who','g4:reading@calc','u@']
 out={}
-for law in range(1,8):
+for law in range(1,1+max(W.LAWS)):
     h=hashlib.sha256()
     for seed in range(200):
         r=random.Random(f'laws:{law}:{seed}');s=W._default_soul({'individual_id':'MODEL'})
@@ -74,7 +74,7 @@ for law in range(1,8):
 print(json.dumps(out))"""
 def part_laws(a):
     r=[json.loads(subprocess.run([sys.executable,'-B','-c',LAWS,str(Path(t).resolve())],capture_output=True,text=True,check=True,timeout=1200).stdout) for t in (a.old,HERE)]
-    return {'ok':r[0]==r[1] and len(set(r[0].values()))==7,'histories_of_each_law':200,'experiences':200,'the_same':{k:r[0][k]==r[1][k] for k in r[0]}}
+    return {'ok':r[0]==r[1] and len(set(r[0].values()))==max(W.LAWS),'histories_of_each_law':200,'experiences':200,'the_same':{k:r[0][k]==r[1][k] for k in r[0]}}
 
 def part_cuts(a):
     """one teacher, honest until it is trusted well; then wrong about every test"""
