@@ -1,8 +1,11 @@
-7 result lines, 4 with a failure
-FAIL EVENTS-RESULT                false=caravan,feud,party failed="caravan feud party"
-FAIL FORT-RESULT                  false= failed="illager_fortress; forbidden_laboratory; tragedy_theatre"
-FAIL GOD-RAID-RESULT              false= failed="kingdom brutality: nobody struck back; capital fallen_savior: nobody struck back; capital demiurgos: nobody struck back"
--    SHORT36-RESULT               false= 
+10 result lines, 3 with a failure
+-    CAPITAL-LOAD                 false= 
+-    CITADEL-SELFTEST             false=forced 
+-    CITADEL-TRACE                false= 
+FAIL CITADEL-UPDATE               false=staleAtPost 
+-    CITADEL-UPDATE-TEST          false= 
+FAIL EVENTS-RESULT                false=feud failed="feud"
+FAIL FORT-RESULT                  false= failed="illager_fortress"
+ok   GOD-RAID-RESULT              false= 
 -    STRUCT-AUDIT-RESULT          false= 
 -    SUPPLY-LOAD                  false= 
-FAIL WAZA-RESULT                  false= 
