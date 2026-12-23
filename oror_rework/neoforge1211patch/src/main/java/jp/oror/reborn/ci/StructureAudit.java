@@ -488,6 +488,26 @@ public final class StructureAudit {
         r.indoorTotal += (int) indoor;
         r.darkTotal += (int) dark;
         BoundingBox bb = r.start.getBoundingBox();
+        // (r113) no building of the surface of another mod through ours, and none within ten blocks (worldgen.Apart)
+        int through = 0;
+        StringBuilder who = new StringBuilder();
+        var registry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (int cx = (bb.minX() >> 4) - 9; cx <= (bb.maxX() >> 4) + 9; cx++) {
+            for (int cz = (bb.minZ() >> 4) - 9; cz <= (bb.maxZ() >> 4) + 9; cz++) {
+                for (var en : level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS).getAllStarts().entrySet()) {
+                    var id = registry.getKey(en.getKey());
+                    if (id == null || id.getNamespace().equals("oror_supreme_bosses") || !en.getValue().isValid()
+                        || en.getKey().step() != net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES) {
+                        continue;
+                    }
+                    if (en.getValue().getPieces().stream().anyMatch(q -> r.start.getPieces().stream().anyMatch(o -> o.getBoundingBox().intersects(q.getBoundingBox())))) {
+                        through++;
+                        who.append(id).append(' ');
+                    }
+                }
+            }
+        }
+        LOG.info("STRUCT-AUDIT-FOREIGN {\"id\":\"{}\",\"through\":{},\"who\":\"{}\",\"notBegun\":{}}", r.current.location(), through, who.toString().trim(), jp.oror.reborn.worldgen.Apart.REFUSED.get());
         LOG.info(String.format(Locale.ROOT,
             "STRUCT-AUDIT {\"id\":\"%s\",\"found\":true,\"ground\":\"%s\",\"box\":[%d,%d,%d,%d,%d,%d],\"pieces\":%d,\"templatePieces\":%d,\"cells\":%d,"
                 + "\"missing\":%d,\"missingPct\":%.2f,\"missingTop\":\"%s\",\"missingAt\":\"%s\",\"intruding\":%d,\"intrudingTop\":\"%s\",\"intrudingAt\":\"%s\","
