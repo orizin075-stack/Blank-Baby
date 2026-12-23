@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r27",
+  "release_version": "v1022.8.7+gen4-r28",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2271,5 +2271,59 @@
       "no claim of consciousness or of a literal soul"
     ],
     "added_after_the_judgement": "a problem met in the conversation that nothing answered is kept, so that /ねだる can ask about it (tukuyo_g4.wish.met); asking and learning are as judged"
+  },
+  "v1022_8_7_gen4_r28": {
+    "classification": "round 28 (development): what a soul has lived shows in what it wants to learn; criteria M1-M8 written before building (evidence_gen4/SOUL_LIKES_R28_2026-12-22.md, dcc197b), judged once on half B of ASDiv dev (its third use, in counts only)",
+    "new": {
+      "tukuyo_g4/topics.py": "what a problem is about (a table of words a person wrote, eight topics) and what the soul likes (its themes; no new soul law, no new constant)",
+      "tukuyo_g4/wish.py": "of the problems nobody was asked about, the topic it longs for: exp(like x (1 - novelty) / novelty) x (1 + choices since it last heard of it); kinds and topics wait a bounded time",
+      "tools": [
+        "likes_study.py"
+      ]
+    },
+    "criteria": {
+      "M1": "met: five children, each more about its own topic than a newborn; 1.44 times in real lives, 1.45 over 20 orders",
+      "M2": "met: 1.00 with the likes taken out of the soul",
+      "M3": "met: 1.70 times as much learned of its own topic as the others learned of it",
+      "M4": "met: 98% of what the rule of r27 learns",
+      "M5": "met: 200 of 200 souls",
+      "M6": "met: 20 of 20 pairs of twins",
+      "M7": "met",
+      "M8": "met"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 1963,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r28_2026-12-23.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/likes_study_halfB_r28_2026-12-23.json",
+      "../evidence_gen4/data/wish_study_halfB_r28_2026-12-23.json",
+      "../evidence_gen4/data/realtime_kill40_r28_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r28_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r28_2026-12-23.json"
+    ],
+    "boundaries": [
+      "the difference is about 3 asks of 60; the rest is shared out alike",
+      "twins differ in the first 60 asks, not in the next 60 (5 of 20 pairs): a world that is not filled up again",
+      "temperament hardly differs between children who learned well",
+      "no claim of consciousness, feeling or of a literal soul"
+    ]
+  },
+  "realtime_72h": {
+    "first": {
+      "version": "v1022.8.7+gen4-r24",
+      "verdict": "not passed: G3 (stood still 11,507 s between two segments, then 30,147 s when the work environment stopped)",
+      "report": "../evidence_gen4/REALTIME_72H_2026-12-21.md"
+    },
+    "second": {
+      "version": "v1022.8.7+gen4-r27",
+      "verdict": "not passed: G3 (30,104 s when the work environment stopped)",
+      "report": "../evidence_gen4/REALTIME_72H_2_2026-12-22.md"
+    }
   }
 }
