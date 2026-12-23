@@ -444,10 +444,12 @@ public final class MovieClient {
         }
         // the one who watches does not stand before the one who is watched
         if (mc.player != null) {
-            Vec3 line = to.subtract(at), me = mc.player.getPosition(partial).add(0, 1.1, 0).subtract(at), n = line.normalize();
+            // (measured to its face, wherever the camera is turned: it comes to the face in the end)
+            Vec3 line = (p.kind().equals("gate") ? to : eye).subtract(at), me = mc.player.getPosition(partial).add(0, 1.1, 0).subtract(at), n = line.normalize();
             double along = me.dot(n), off = me.subtract(n.scale(along)).length();
-            if (along > 0 && along < line.length() - 0.5 && off < 2) {
-                at = at.add(r.scale((2 - off) * (1 + 1.4 * along / Math.max(1, line.length()))));
+            if (along > 0 && along < line.length() - 0.5 && off < 2.6) {
+                Vec3 by = r.scale((2.6 - off) * line.length() / Math.max(1.5, line.length() - along));
+                at = at.add(by.length() > 9 ? by.normalize().scale(9) : by);
             }
         }
         // not through a wall: pulled in to what it looks at
