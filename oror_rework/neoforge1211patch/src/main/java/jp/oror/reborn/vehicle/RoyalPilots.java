@@ -138,6 +138,13 @@ public final class RoyalPilots {
             return;
         }
         LivingEntity seen = target(v, p);
+        if (seen != null && !ANTI_AIR.contains(Supply.kind(v))) {
+            String kind = Sbw.engine(v);
+            if (kind.equals("FIXED") || kind.equals("EMPTY") || kind.isEmpty()) {
+                // (r113) a gun on its post takes one it can hit over one it cannot (GunSight)
+                seen = GunSight.sighted(v, p, seen, p.getBoolean(FortArms.SIDE) ? Math.min(96, FortArms.REACH) : 96, 64);
+            }
+        }
         // short of power or shells it breaks off for its post: its gunner still fires at what he sees on the way
         LivingEntity target = p.getBoolean("Resupply") ? null : seen;
         if (v.tickCount % 10 == 0) {
@@ -986,7 +993,7 @@ public final class RoyalPilots {
      * (r68) More than twelve blocks under the ground over it (in a cave): no gun of a vehicle reaches it, and the siege
      * check's AH-6 hung over a zombie at -46, 130 blocks under it, at the siege's end. A building's roof is not that deep.
      */
-    private static boolean buried(Entity t) {
+    static boolean buried(Entity t) {
         if (!(t.level() instanceof ServerLevel sl)) {
             return false;
         }

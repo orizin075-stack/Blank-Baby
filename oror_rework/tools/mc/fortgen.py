@@ -418,15 +418,33 @@ YAW = {'south': 0.0, 'west': 90.0, 'north': 180.0, 'east': -90.0}
 
 def gun(c, x, y, z, kind, way, crew, plinth=2):
     """A gun of Superb Warfare on a plinth, its gunner posted to it (FortArms, RoyalPilots.motorPool bring it out)."""
+    if kind == 'tow':
+        plinth = max(1, plinth)                      # its tube is a man's height: from the wall walk it saw the parapet's back
     if plinth:
         for dx in range(-plinth, plinth + 1):
             for dz in range(-plinth, plinth + 1):
                 c.set(x + dx, y, z + dz, c.trim if max(abs(dx), abs(dz)) == plinth else c.stones[0])
                 c.cut(x + dx, y + 1, z + dz, x + dx, y + 5, z + dz)
         y += 1
+    if kind != 'hpj_11':
+        embrasure(c, x, y if plinth else y + 1, z, way, kind == 'tow')
     c.ents.append(((x + .5, float(y), z + .5), (x, y, z), {'id': crew, 'PersistenceRequired': Byte(1), 'Rotation': L(5, [Float(YAW[way]), Float(0)]),
                    'NeoForgeData': {'OrorMotor': kind, 'OrorMotorSeats': Int(1), 'OrorMotorStill': Byte(1), 'OrorFortDepot': Byte(1)}}))
     c.guns = getattr(c, 'guns', 0) + 1
+
+
+def embrasure(c, x, y, z, way, low=False):
+    """(the forts' check: "砲台の前の壁消し切れてない") The parapet before a gun cut down to its foot, 35 degrees each side:
+    what stands no more than five over it; a tower or a roof there stays. low: its sill too, for a tube that looks 40 down."""
+    fx, fz = VEC[way]
+    for r in range(2, 12):
+        for s in range(-1 - r * 7 // 10, 2 + r * 7 // 10):
+            u, w = x + fx * r - fz * s, z + fz * r + fx * s
+            if c.get(u, y + 5, w) or c.get(u, y + 6, w):
+                continue
+            for k in range(-1 if low else 0, 5):
+                if c.get(u, y + k, w):
+                    c.b.pop((u, y + k, w), None)
 
 
 def secret(c, x, y, z, a, n):

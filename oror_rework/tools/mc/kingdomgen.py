@@ -1877,10 +1877,10 @@ def walls_of(c):
         c.set(x, G + 29, 238, 'stone_brick_wall[up=true]')
     for x in (122, 134):
         hanging(c, x - 1, G + 25, 249, 3, 16, 'blue', 'light_gray'); c.torch(x, S + 2, 249, 'south')
-    gun(c, 124, G + 29, 243, 'tow', 'south', GUARD, 1); gun(c, 132, G + 29, 243, 'tow', 'south', GUARD, 1)
     for x in range(125, 132, 2):
         F.murder(c, x, T - 1, 243, 'arrow'); c.cut(x, S + 8, 243, x, T - 2, 243)
     corbelled(c, [(x, 249) for x in range(119, 138)], G + 28, None, 2, 3, 3)
+    gun(c, 124, G + 29, 243, 'tow', 'south', GUARD, 1); gun(c, 132, G + 29, 243, 'tow', 'south', GUARD, 1)
     statue(c, 128, 249, G + 13, 'south', 'polished_diorite')
     for x, w in ((103, 'west'), (153, 'east')):
         c.steps(x, 240, w, 'north', T)

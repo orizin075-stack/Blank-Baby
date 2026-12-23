@@ -827,7 +827,9 @@ public final class CitadelUpdate {
                         had.clearContent();              // (r113: the castle's own chests stand in this chunk now: their stock is no spill)
                     }
                     level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                    spoiled++;
+                    if (!expected(site, data, patch.sy()[s], i).is(Blocks.STONE)) {
+                        spoiled++;                       // (r113) stone where the template has stone is nothing to put right
+                    }
                 }
             }
             // an old kingdom container, stocked, where the new template has something else
