@@ -1,271 +1,125 @@
-208 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-309 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-369 press selectWorld.create
-370 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-470 screenshot popup_ConfirmScreen
-470 press gui.yes
-471 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-502 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-502 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-502 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-502 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-502 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-502 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-503 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-505 chat: OrorTester has made the advancement [Suit Up]
-505 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-505 chat: OrorTester has made the advancement [Ice and Fire]
-556 screen none in LOADING
-565 chat: Your game mode has been updated to Creative Mode
-586 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-595 chat: 【桜の村】村が「村」に発展しました（村人17人）
-600 stage at 0 101 0
-756 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:bow]
-796 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-796 r113 only: planned to tick 9099
-856 screenshot r1_court_a
-886 screenshot r1_court_b
-916 screenshot r1_court_back
-918 swing row 0: 8
-918 chat: 【南沢】遠征隊（2名・戦力408）がダンジョンへの遠征の準備を始めました
-922 screenshot r1_court_swing_1
-927 screenshot r1_court_swing_2
-956 screenshot r1_court_far
-1011 screenshot r2_people_0
-1066 screenshot r2_people_1
-1121 screenshot r2_people_2
-1176 screenshot r2_people_3
-1201 talk with PersonEntity['Mirei'/1073, l='ClientLevel', x=-5.50, y=102.00, z=6.50]
-1202 screen jp.oror.reborn.people.client.TalkScreen in PLAY
-1247 screenshot r3_talk_0
-1258 screen none in PLAY
-1347 talk with PersonEntity['Gozo'/1074, l='ClientLevel', x=-3.50, y=102.00, z=6.50]
-1351 screen jp.oror.reborn.people.client.TalkScreen in PLAY
-1396 screenshot r3_talk_1
-1407 screen none in PLAY
-1493 talk with PersonEntity['Noel'/1075, l='ClientLevel', x=-1.50, y=102.00, z=6.50]
-1494 screen jp.oror.reborn.people.client.TalkScreen in PLAY
-1499 chat: 【南沢】遠征隊がダンジョンへ出発しました
-1539 screenshot r3_talk_2
-1550 screen none in PLAY
-1679 screenshot r2_people_4
-1727 screenshot r4_film_ain_sof_aur_0
-1755 screenshot r4_film_ain_sof_aur_1
-1783 screenshot r4_film_ain_sof_aur_2
-1811 screenshot r4_film_ain_sof_aur_3
-1839 screenshot r4_film_ain_sof_aur_4
-1888 chat: Ain Sof Aur「領域展開――無限光界」
-1911 screenshot r5_domain_ain_sof_aur_a
-1941 screenshot r5_domain_ain_sof_aur_b
-1993 screenshot r5_domain_ain_sof_aur_c
-2037 chat: Angra Mainyu「領域展開――悪徳全害」
-2063 screenshot r5_domain_angra_mainyu_a
-2093 screenshot r5_domain_angra_mainyu_b
-2145 screenshot r5_domain_angra_mainyu_c
-2189 chat: Arcana「領域展開――運命輪廻」
-2215 screenshot r5_domain_arcana_a
-2245 screenshot r5_domain_arcana_b
-2297 screenshot r5_domain_arcana_c
-2342 chat: Bahamut「領域展開――大海揺籃」
-2367 screenshot r5_domain_bahamut_a
-2397 screenshot r5_domain_bahamut_b
-2449 screenshot r5_domain_bahamut_c
-2507 screenshot r4_film_berit_0
-2535 screenshot r4_film_berit_1
-2563 screenshot r4_film_berit_2
-2591 screenshot r4_film_berit_3
-2619 screenshot r4_film_berit_4
-2665 chat: Berit「領域展開――錬成黄金律」
-2691 screenshot r5_domain_berit_a
-2721 screenshot r5_domain_berit_b
-2773 screenshot r5_domain_berit_c
-2817 chat: Brutality「領域展開――凄惨屠場」
-2843 screenshot r5_domain_brutality_a
-2873 screenshot r5_domain_brutality_b
-2925 screenshot r5_domain_brutality_c
-2971 chat: Chaos「領域展開――万象溶融」
-2995 screenshot r5_domain_chaos_a
-3025 screenshot r5_domain_chaos_b
-3077 screenshot r5_domain_chaos_c
-3123 chat: Cursed Love「領域展開――呪縛恋獄」
-3147 screenshot r5_domain_cursed_love_a
-3177 screenshot r5_domain_cursed_love_b
-3229 screenshot r5_domain_cursed_love_c
-3287 screenshot r4_film_demiurgos_0
-3315 screenshot r4_film_demiurgos_1
-3343 screenshot r4_film_demiurgos_2
-3371 screenshot r4_film_demiurgos_3
-3399 screenshot r4_film_demiurgos_4
-3445 chat: Demiurgos「領域展開――空創改竄」
-3471 screenshot r5_domain_demiurgos_a
-3501 screenshot r5_domain_demiurgos_b
-3553 screenshot r5_domain_demiurgos_c
-3597 chat: Elseria「領域展開――星脈天蓋」
-3623 screenshot r5_domain_elseria_a
-3653 screenshot r5_domain_elseria_b
-3705 screenshot r5_domain_elseria_c
-3751 chat: Enkou「領域展開――災極深海」
-3775 screenshot r5_domain_enkou_a
-3805 screenshot r5_domain_enkou_b
-3857 screenshot r5_domain_enkou_c
-3902 chat: Eomaia「領域展開――始祖原野」
-3927 screenshot r5_domain_eomaia_a
-3957 screenshot r5_domain_eomaia_b
-4009 screenshot r5_domain_eomaia_c
-4067 screenshot r4_film_fallen_savior_0
-4095 screenshot r4_film_fallen_savior_1
-4123 screenshot r4_film_fallen_savior_2
-4151 screenshot r4_film_fallen_savior_3
-4179 screenshot r4_film_fallen_savior_4
-4226 chat: Fallen Savior「領域展開――堕天墓標」
-4251 screenshot r5_domain_fallen_savior_a
-4281 screenshot r5_domain_fallen_savior_b
-4333 screenshot r5_domain_fallen_savior_c
-4377 chat: Ferdinand「領域展開――蒸気終日工廠」
-4403 screenshot r5_domain_ferdinand_a
-4433 screenshot r5_domain_ferdinand_b
-4485 screenshot r5_domain_ferdinand_c
-4531 chat: Forbidden Arcana「領域展開――外悪禁書界」
-4555 screenshot r5_domain_forbidden_arcana_a
-4585 screenshot r5_domain_forbidden_arcana_b
-4637 screenshot r5_domain_forbidden_arcana_c
-4681 chat: Gokuka「領域展開――呪禍千本獄」
-4707 screenshot r5_domain_gokuka_a
-4737 screenshot r5_domain_gokuka_b
-4789 screenshot r5_domain_gokuka_c
-4847 screenshot r4_film_hakyoku_0
-4875 screenshot r4_film_hakyoku_1
-4903 screenshot r4_film_hakyoku_2
-4931 screenshot r4_film_hakyoku_3
-4959 screenshot r4_film_hakyoku_4
-5006 chat: Hakyoku「領域展開――無窮覇道」
-5031 screenshot r5_domain_hakyoku_a
-5061 screenshot r5_domain_hakyoku_b
-5113 screenshot r5_domain_hakyoku_c
-5158 chat: Hephaistos「領域展開――典域大鍛炉」
-5183 screenshot r5_domain_hephaistos_a
-5213 screenshot r5_domain_hephaistos_b
-5265 screenshot r5_domain_hephaistos_c
-5309 chat: Huang Linghua「領域展開――黄天龍門」
-5335 screenshot r5_domain_huang_linghua_a
-5365 screenshot r5_domain_huang_linghua_b
-5417 screenshot r5_domain_huang_linghua_c
-5461 chat: Innocence「領域展開――無垢白界」
-5487 screenshot r5_domain_innocence_a
-5517 screenshot r5_domain_innocence_b
-5569 screenshot r5_domain_innocence_c
-5627 screenshot r4_film_kokuhaku_0
-5655 screenshot r4_film_kokuhaku_1
-5683 screenshot r4_film_kokuhaku_2
-5711 screenshot r4_film_kokuhaku_3
-5739 screenshot r4_film_kokuhaku_4
-5787 chat: Kokuhaku「領域展開――千刃無月」
-5811 screenshot r5_domain_kokuhaku_a
-5841 screenshot r5_domain_kokuhaku_b
-5893 screenshot r5_domain_kokuhaku_c
-5937 chat: Kurma「領域展開――嶺脈圧殺」
-5963 screenshot r5_domain_kurma_a
-5993 screenshot r5_domain_kurma_b
-6045 screenshot r5_domain_kurma_c
-6089 chat: Lucifara「領域展開――失楽聖堂」
-6115 screenshot r5_domain_lucifara_a
-6145 screenshot r5_domain_lucifara_b
-6197 screenshot r5_domain_lucifara_c
-6242 chat: Magna Mater「領域展開――始源胎内」
-6267 screenshot r5_domain_magna_mater_a
-6297 screenshot r5_domain_magna_mater_b
-6349 screenshot r5_domain_magna_mater_c
-6407 screenshot r4_film_mary_sue_0
-6435 screenshot r4_film_mary_sue_1
-6463 screenshot r4_film_mary_sue_2
-6491 screenshot r4_film_mary_sue_3
-6519 screenshot r4_film_mary_sue_4
-6566 chat: Mary Sue「領域展開――予定調和」
-6591 screenshot r5_domain_mary_sue_a
-6621 screenshot r5_domain_mary_sue_b
-6673 screenshot r5_domain_mary_sue_c
-6717 chat: Lv.5 Mels「領域展開――武極一如」
-6743 screenshot r5_domain_mels_a
-6773 screenshot r5_domain_mels_b
-6825 screenshot r5_domain_mels_c
-6871 chat: Merlinus「領域展開――魔導深淵図書」
-6895 screenshot r5_domain_merlinus_a
-6925 screenshot r5_domain_merlinus_b
-6977 screenshot r5_domain_merlinus_c
-7021 chat: Miyohime「領域展開――万律御世」
-7047 screenshot r5_domain_miyohime_a
-7077 screenshot r5_domain_miyohime_b
-7129 screenshot r5_domain_miyohime_c
-7187 screenshot r4_film_nortia_0
-7215 screenshot r4_film_nortia_1
-7243 screenshot r4_film_nortia_2
-7271 screenshot r4_film_nortia_3
-7299 screenshot r4_film_nortia_4
-7346 chat: Nortia「領域展開――無法遊園地」
-7371 screenshot r5_domain_nortia_a
-7401 screenshot r5_domain_nortia_b
-7453 screenshot r5_domain_nortia_c
-7497 chat: Nun「領域展開――原初大水」
-7523 screenshot r5_domain_nun_a
-7553 screenshot r5_domain_nun_b
-7605 screenshot r5_domain_nun_c
-7650 chat: Ouroboros「領域展開――無限円環」
-7675 screenshot r5_domain_ouroboros_a
-7705 screenshot r5_domain_ouroboros_b
-7757 screenshot r5_domain_ouroboros_c
-7802 chat: Relentless Research「領域展開――戒進実験室」
-7827 screenshot r5_domain_relentless_research_a
-7857 screenshot r5_domain_relentless_research_b
-7909 screenshot r5_domain_relentless_research_c
-7967 screenshot r4_film_riha_0
-7995 screenshot r4_film_riha_1
-8023 screenshot r4_film_riha_2
-8051 screenshot r4_film_riha_3
-8079 screenshot r4_film_riha_4
-8125 chat: Riha「領域展開――天冠聖歌」
-8151 screenshot r5_domain_riha_a
-8181 screenshot r5_domain_riha_b
-8233 screenshot r5_domain_riha_c
-8278 chat: Savior「領域展開――救世天門」
-8303 screenshot r5_domain_savior_a
-8333 screenshot r5_domain_savior_b
-8385 screenshot r5_domain_savior_c
-8430 chat: Shinra「領域展開――天敵食物連鎖」
-8455 screenshot r5_domain_shinra_a
-8485 screenshot r5_domain_shinra_b
-8537 screenshot r5_domain_shinra_c
-8582 chat: Sweet Pact「領域展開――甘契仙郷」
-8607 screenshot r5_domain_sweet_pact_a
-8637 screenshot r5_domain_sweet_pact_b
-8689 screenshot r5_domain_sweet_pact_c
-8747 screenshot r4_film_taika_0
-8775 screenshot r4_film_taika_1
-8803 screenshot r4_film_taika_2
-8831 screenshot r4_film_taika_3
-8859 screenshot r4_film_taika_4
-8906 chat: Taika「領域展開――超克闘獄」
-8931 screenshot r5_domain_taika_a
-8961 screenshot r5_domain_taika_b
-9013 screenshot r5_domain_taika_c
-9059 chat: Teia「領域展開――光越天路」
-9083 screenshot r5_domain_teia_a
-9113 screenshot r5_domain_teia_b
-9165 screenshot r5_domain_teia_c
-9211 chat: Tenki「領域展開――唯我独照」
-9235 screenshot r5_domain_tenki_a
-9265 screenshot r5_domain_tenki_b
-9317 screenshot r5_domain_tenki_c
-9362 chat: Valeria「領域展開――万機錬兵廠」
-9387 screenshot r5_domain_valeria_a
-9417 screenshot r5_domain_valeria_b
-9469 screenshot r5_domain_valeria_c
-9527 screenshot r4_film_yggdrasil_0
-9555 screenshot r4_film_yggdrasil_1
-9583 screenshot r4_film_yggdrasil_2
-9611 screenshot r4_film_yggdrasil_3
-9639 screenshot r4_film_yggdrasil_4
-9685 chat: Yggdrasil「領域展開――玖天世界樹」
-9711 screenshot r5_domain_yggdrasil_a
-9741 screenshot r5_domain_yggdrasil_b
-9793 screenshot r5_domain_yggdrasil_c
-9823 finished: complete (r113 only)
+292 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+393 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+453 press selectWorld.create
+454 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+554 screenshot popup_ConfirmScreen
+554 press gui.yes
+555 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+589 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+592 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+592 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+592 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+592 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+592 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+592 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+602 chat: OrorTester has made the advancement [Suit Up]
+602 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+602 chat: OrorTester has made the advancement [Ice and Fire]
+853 screen none in LOADING
+858 chat: Your game mode has been updated to Creative Mode
+883 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+1032 stage at -160 95 160
+1053 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1093 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_24, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
+1093 cues only: planned to tick 5957
+1158 waza ain_sof_aur_24 started on Ain Sof Aur
+1191 screenshot r6_cue_ain_sof_aur_0
+1218 screenshot r6_cue_ain_sof_aur_1
+1226 screenshot r6_cue_ain_sof_aur_2
+1253 screenshot r6_cue_ain_sof_aur_3
+1350 waza brutality_24 started on Brutality
+1383 screenshot r6_cue_brutality_0
+1411 screenshot r6_cue_brutality_1
+1419 screenshot r6_cue_brutality_2
+1450 screenshot r6_cue_brutality_3
+1548 waza enkou_24 started on Enkou
+1583 screenshot r6_cue_enkou_0
+1613 screenshot r6_cue_enkou_1
+1621 screenshot r6_cue_enkou_2
+1647 screenshot r6_cue_enkou_3
+1742 waza gokuka_24 started on Gokuka
+1776 screenshot r6_cue_gokuka_0
+1804 screenshot r6_cue_gokuka_1
+1812 screenshot r6_cue_gokuka_2
+1841 screenshot r6_cue_gokuka_3
+1943 waza kokuhaku_24 started on Lv.5 Kokuhaku
+1978 screenshot r6_cue_kokuhaku_0
+2007 screenshot r6_cue_kokuhaku_1
+2015 screenshot r6_cue_kokuhaku_2
+2045 screenshot r6_cue_kokuhaku_3
+2142 waza mels_24 started on Lv.5 Mels
+2175 screenshot r6_cue_mels_0
+2202 screenshot r6_cue_mels_1
+2210 screenshot r6_cue_mels_2
+2240 screenshot r6_cue_mels_3
+2343 waza ouroboros_24 started on Lv.5 Ouroboros
+2376 screenshot r6_cue_ouroboros_0
+2403 screenshot r6_cue_ouroboros_1
+2411 screenshot r6_cue_ouroboros_2
+2440 screenshot r6_cue_ouroboros_3
+2539 waza sweet_pact_24 started on Lv.5 Sweet Pact
+2572 screenshot r6_cue_sweet_pact_0
+2599 screenshot r6_cue_sweet_pact_1
+2607 screenshot r6_cue_sweet_pact_2
+2632 screenshot r6_cue_sweet_pact_3
+2730 waza yggdrasil_24 started on Lv.5 Yggdrasil
+2764 screenshot r6_cue_yggdrasil_0
+2792 screenshot r6_cue_yggdrasil_1
+2800 screenshot r6_cue_yggdrasil_2
+2825 screenshot r6_cue_yggdrasil_3
+3188 chat: 【ルクセリア王国】この地は村人の王国です
+3188 chat: 【ルクセリア王国】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+3276 chat: 【柊野】村が「村」に発展しました（村人13人）
+3276 chat: 【エルセン王国】この地は村人の王国です
+3515 chat: 【杉谷】村が「村」に発展しました（村人18人）
+3515 chat: 【ルクセリア王国】この地は村人の王国です
+3638 chat: 【風崎】村が「村」に発展しました（村人16人）
+3649 chat: 【ヨルムガ王国】この地は村人の王国です
+3661 chat: 【ヨルムガ王国】遠征隊（2名・戦力232）が「monastery」（dungeons_arise）への遠征の準備を始めました
+3751 mirei at 1090, 74, -322
+3780 screenshot r7_capital_0_mirei
+3838 chat: 【エルセン王国】遠征隊（3名・戦力548）が「graveyard」（iceandfire）への遠征の準備を始めました
+3838 chat: 【朝の村】村が「村」に発展しました（村人21人）
+3844 chat: 【グラナート王国】この地は村人の王国です
+4094 chat: 【西の里】村が「村」に発展しました（村人6人）
+4102 chat: 【ヨルムガ王国】この地は村人の王国です
+4210 screenshot r7_capital_1_gozo
+4226 gozo at 976, 74, -403
+4309 chat: 【柳崎】村が「村」に発展しました（村人6人）
+4315 chat: 【ドラヴィア王国】この地は村人の王国です
+4401 chat: 【グラナート王国】この地は村人の王国です
+4401 chat: 【グラナート王国】遠征隊（5名・戦力580）が「heavenly challenger」（dungeons_arise）への遠征の準備を始めました
+4468 chat: 【グラナート王国】この地は村人の王国です
+4611 hanaen at 1084, 74, -208
+4640 screenshot r7_capital_2_hanaen
+4896 chat: 【エルセン王国】この地は村人の王国です
+5032 chat: 【ベルニカ王国】この地は村人の王国です
+5040 clemens at 732, 76, -200
+5070 screenshot r7_capital_3_clemens
+5074 chat: 【ベルニカ王国】遠征隊（6名・戦力696）がダンジョンへの遠征の準備を始めました
+5315 chat: 【ルクセリア王国】この地は村人の王国です
+5471 mangan at 731, 74, -21
+5500 screenshot r7_capital_4_mangan
+5667 chat: 【グラナート王国】この地は村人の王国です
+5828 chat: 【カローネ王国】この地は村人の王国です
+5828 chat: 【カローネ王国】遠征隊（6名・戦力696）が「ferrocave」（alexscaves）への遠征の準備を始めました
+5845 chat: 【グラナート王国】この地は村人の王国です
+5845 chat: 【グラナート王国】遠征隊（2名・戦力232）が「desert temple」（cataclysm）への遠征の準備を始めました
+5921 noel at 923, 74, -81
+5930 screenshot r7_capital_5_noel
+6024 chat: 【ヨルムガ王国】遠征隊が集まらず、遠征を見送りました
+6024 chat: 【ヨルムガ王国】遠征隊（4名・戦力464）が「underground cabin」（alexscaves）への遠征の準備を始めました
+6047 chat: 【エルセン王国】遠征隊が集まらず、遠征を見送りました
+6047 chat: 【杉の村】村が「村」に発展しました（村人8人）
+6058 chat: 【グラナート王国】この地は村人の王国です
+6128 chat: 【ベルニカ王国】この地は村人の王国です
+6131 chat: 【アルデア王国】この地は村人の王国です
+6153 chat: 【ルクセリア王国】遠征隊が集まらず、遠征を見送りました
+6331 shirin at 1118, 74, -470
+6360 screenshot r7_capital_6_shirin
+6460 chat: 【ハイデン王国】この地は村人の王国です
+6522 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
+6526 chat: 【グラナート王国】この地は村人の王国です
+6760 sephilia at 670, 74, -84
+6790 screenshot r7_capital_7_sephilia
+6810 finished: complete (cues only)
