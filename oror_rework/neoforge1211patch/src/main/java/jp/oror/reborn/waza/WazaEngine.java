@@ -396,6 +396,20 @@ public final class WazaEngine {
         WazaNet.toWatchers(b, new WazaNet.Show(b.getId(), -1, 0, b.level().getGameTime(), -1, reason));
     }
 
+    /** (r113) A great technique's caster while it recovers: the opening after it (WazaCues shows it). */
+    public static boolean opening(LivingEntity e) {
+        Brain br = BRAINS.get(e.getId());
+        return br != null && br.cast != null && br.cast.b == e && br.cast.w.tier() >= 2 && br.cast.phase == Phase.RECOVERY;
+    }
+
+    /** A blow of a player's in the opening weighs a fifth more. */
+    @SubscribeEvent
+    public static void punished(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (e.getEntity() instanceof Mob m && e.getSource().getEntity() instanceof Player && !m.level().isClientSide && opening(m)) {
+            e.setAmount(e.getAmount() * 1.2F);
+        }
+    }
+
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
         if (e.getEntity() instanceof Mob b && !b.level().isClientSide && (b instanceof SupremeEntity || BRAINS.containsKey(b.getId()))) {

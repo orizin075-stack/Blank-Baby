@@ -256,12 +256,17 @@ public final class Realms extends SavedData {
         return seek != null;
     }
 
+    /** (CitadelSites.nearest gives the nearest however far it is.) */
+    private static boolean near(CitadelSites.Site s, BlockPos p) {
+        return s != null && Math.max(Math.abs(s.center().getX() - p.getX()), Math.abs(s.center().getZ() - p.getZ())) < jp.oror.reborn.citadel.CitadelData.HALF * 16 + 160;
+    }
+
     private void look(ServerLevel level, long now) {
         Seek s = seek;
         if (s.i++ < 18) {
             double a = level.random.nextDouble() * Math.PI * 2, d = s.near + level.random.nextDouble() * (s.far - s.near);
             BlockPos p = s.round.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
-            if (near(p, 190) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || CitadelSites.nearest(p, 160) != null || village(level, p, 130)
+            if (near(p, 190) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || near(CitadelSites.nearest(p, 0), p) || village(level, p, 130)
                 || !level.getWorldBorder().isWithinBounds(p)) {
                 return;
             }
@@ -280,6 +285,7 @@ public final class Realms extends SavedData {
             LOG.info("REALM-SEEK {\"from\":\"{}\",\"found\":false}", s.from == null ? "-" : name(level, s.from));
             if (s.from != null) {
                 s.from.nextFound = now + 12000;
+                s.from.farther = Math.min(8, s.from.farther + 1);
                 setDirty();
             }
             return;
@@ -337,7 +343,8 @@ public final class Realms extends SavedData {
 
     private Realm near(BlockPos p, int within, boolean dark) {
         for (Realm r : all) {
-            if (r.dark == dark && Math.abs(r.center.getX() - p.getX()) < within && Math.abs(r.center.getZ() - p.getZ()) < within) {
+            double x = r.center.getX() - p.getX(), z = r.center.getZ() - p.getZ();
+            if (r.dark == dark && x * x + z * z < (double) within * within) {
                 return r;
             }
         }
@@ -363,8 +370,8 @@ public final class Realms extends SavedData {
             if ((now & 15) != 0 || !Works.loaded(level, r, r.work)) {
                 return;
             }
-            Plan p = r.work.plan.startsWith("run") ? null : Plan.of(level, r.dark, planName(r.work.plan));
-            if (p == null && !r.work.plan.startsWith("run")) {
+            Plan p = r.work.bare() ? null : Plan.of(level, r.dark, planName(r.work.plan));
+            if (p == null && !r.work.bare()) {
                 r.work = null;
                 r.next++;
                 setDirty();
@@ -428,7 +435,7 @@ public final class Realms extends SavedData {
             case "gate" -> "城門が建ちました";
             case "bastion" -> "砲台が据えられました";
             case "keep" -> "城が完成しました";
-            default -> lot.plan.equals("run:3") ? "城壁がつながりました" : null;
+            default -> lot.plan.equals("run:3") ? "城壁がつながりました" : lot.plan.equals("clear:1") ? "町じゅうの木を切りひらきました" : null;
         };
         if (said != null) {
             tell(level, r, said, false);
@@ -473,7 +480,7 @@ public final class Realms extends SavedData {
         }
         String w = Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
-        if (name.equals("run")) {
+        if (Lot.bare(w)) {
             Lot l = new Lot();
             l.plan = w;
             l.x = r.center.getX();
@@ -505,6 +512,10 @@ public final class Realms extends SavedData {
             case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 4 + r.tries);
             default -> Land.find(level, r, w, p, 11, r.half - 6, 4 + r.tries);
         };
+        if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("keep")) {
+            // no room within the wall: before it
+            lot = Land.find(level, r, w, p, r.half + 8, r.half + 40, 5 + r.tries);
+        }
         if (lot == null) {
             // no ground for it: tried again wider, then left out
             boolean once = name.equals("gate") || w.startsWith("corner");
@@ -612,7 +623,7 @@ public final class Realms extends SavedData {
         if (now >= r.nextFound && r.next >= Realm.STAGES[2] && r.head >= (hurry ? 4 : 8) && r.trek == null && seek == null) {
             r.nextFound = now + (r.kingdom ? 144000 : 72000);
             if (count(r.dark) < (r.dark ? MOST_DARK : MOST_FOLK)) {
-                seek(r, r.dark, r.center, 200, 340);
+                seek(r, r.dark, r.center, 200, 340 + 90 * r.farther);
             }
         }
         r.seen = now;
@@ -620,7 +631,7 @@ public final class Realms extends SavedData {
     }
 
     List<Mob> people(ServerLevel level, Realm r) {
-        AABB in = new AABB(r.center).inflate(r.half + 12, 48, r.half + 12);
+        AABB in = new AABB(r.center).inflate(r.half + 24, 48, r.half + 24);
         List<Mob> out = new ArrayList<>();
         if (r.dark) {
             out.addAll(level.getEntitiesOfClass(Raider.class, in, x -> x.isAlive() && x.getPersistentData().hasUUID(KEY) && x.getPersistentData().getUUID(KEY).equals(r.id)));
@@ -734,7 +745,7 @@ public final class Realms extends SavedData {
 
     /** On the ground outside the building's walls, as near the last block as can be. */
     private static BlockPos beside(ServerLevel level, Lot lot, BlockPos at, int i) {
-        if (lot.plan.startsWith("run")) {
+        if (lot.bare()) {
             return new BlockPos(at.getX() + (i - 1) * 2, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX() + (i - 1) * 2, at.getZ() + 4), at.getZ() + 4);
         }
         int w = at.getX() - lot.x, e = lot.x + lot.w - 1 - at.getX(), n = at.getZ() - lot.z, s = lot.z + lot.d - 1 - at.getZ(), least = Math.min(Math.min(w, e), Math.min(n, s));

@@ -14,12 +14,12 @@ public final class Realm {
     /** What is built, in this order. A number after a colon: which side or corner of the wall. */
     static final List<String> WORKS = List.of(
         "square", "home_1", "field",
-        "home_2", "store", "home_3",
+        "home_2", "store", "clear:0", "home_3",
         "forge", "tower", "home_2", "tavern", "field", "home_3",
-        "barracks", "home_2", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "home_3", "home_1",
+        "clear:1", "barracks", "home_2", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "home_3", "home_1",
         "bastion", "keep", "bastion");
     /** How many of those make a village, a town, a castle town, a capital. */
-    static final int[] STAGES = {3, 6, 12, 28, WORKS.size()};
+    static final int[] STAGES = {3, 7, 13, 30, WORKS.size()};
     static final String[] FOLK = {"開拓地", "村", "町", "城下町", "都", "王国"};
     static final String[] DARK = {"野営地", "集落", "砦町", "城塞都市", "闇の都", "闇の王国"};
     private static final String[] DARK_NAMES = {"黒牙", "夜鴉", "骸谷", "血錆", "灰骨", "宵闇", "毒沼", "鉄棘", "狼煙", "亡霊坂", "赤月", "呪い森"};
@@ -29,6 +29,15 @@ public final class Realm {
         String plan;
         int x, y, z, w, h, d, turn, step, aux;
         boolean done;
+
+        /** Without a plan and without ground of its own: the wall between the gates, the felling of the trees. */
+        boolean bare() {
+            return bare(plan);
+        }
+
+        static boolean bare(String plan) {
+            return plan.startsWith("run") || plan.startsWith("clear");
+        }
 
         BoundingBox box(int by) {
             return new BoundingBox(x - by, y - 4, z - by, x + w - 1 + by, y + h, z + d - 1 + by);
@@ -75,6 +84,8 @@ public final class Realm {
     /** The next of WORKS; tried so many times without finding ground for it. */
     public int next;
     int tries;
+    /** How often no ground was found for a daughter: they look farther each time. */
+    int farther;
     /** The middle found on real ground (a new place is chosen from the map, before its land is there). */
     boolean settled;
     /** Half the wall's square. */

@@ -48,7 +48,7 @@ final class Works {
     }
 
     static boolean loaded(ServerLevel l, Realm r, Lot lot) {
-        if (lot.plan.startsWith("run")) {
+        if (lot.bare()) {
             int h = r.half + 6;
             return l.hasChunksAt(r.center.offset(-h, 0, -h), r.center.offset(h, 0, h));
         }
@@ -108,7 +108,7 @@ final class Works {
 
     private boolean taken(Realm r, int x, int z) {
         for (Lot o : r.lots) {
-            if (o != lot && !o.plan.startsWith("run") && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
+            if (o != lot && !o.bare() && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
                 return true;
             }
         }
@@ -119,7 +119,7 @@ final class Works {
     /** Up to so many blocks; true when the building stands. */
     boolean work(ServerLevel l, Realm r, int blocks, boolean seen) {
         if (plan == null) {
-            return wall(l, r, blocks, seen);
+            return lot.plan.startsWith("clear") ? clear(l, r, blocks, seen) : wall(l, r, blocks, seen);
         }
         for (int i = 0; i < blocks * 6 && dug < earth.size(); i++) {
             Op o = earth.get(dug++);
@@ -179,22 +179,27 @@ final class Works {
 
     // ------------------------------------------------------------------------------------- the wall between gates and corner towers
     private boolean wall(ServerLevel l, Realm r, int blocks, boolean seen) {
-        int side = lot.plan.charAt(4) - '0', n = 2 * r.half - 9;
+        int side = lot.plan.charAt(4) - '0', n = 2 * r.half + 1;
         int ox = side == 1 ? 1 : side == 3 ? -1 : 0, oz = side == 0 ? -1 : side == 2 ? 1 : 0;
-        boolean gate = false;
+        boolean gate = false, low = false, high = false;
         for (Lot g : r.lots) {
             gate |= g.done && g.plan.equals("gate:" + side);
+            // the corner towers at this wall's two ends (0 north-west, 1 north-east, 2 south-east, 3 south-west)
+            low |= g.done && g.plan.equals("corner:" + new int[] {0, 1, 3, 0}[side]);
+            high |= g.done && g.plan.equals("corner:" + new int[] {1, 2, 2, 3}[side]);
         }
+        // where no gate could stand: an opening on dry land, the wall closed over water
+        int way = gate ? 7 : Land.ground(l, r.center.getX() + ox * r.half, r.center.getZ() + oz * r.half) == Land.WET ? -1 : 2;
         while (blocks > 0 && lot.step < n) {
             if (r.store < 10) {
                 return false;
             }
-            int o = lot.step - r.half + 5, i = lot.step++;
-            if (Math.abs(o) <= (gate ? 7 : 2)) {
+            int o = lot.step - r.half, i = lot.step++;
+            if (Math.abs(o) <= way || o < -r.half + 5 && low || o > r.half - 5 && high) {
                 continue;
             }
             int x = r.center.getX() + (ox != 0 ? ox * r.half : o), z = r.center.getZ() + (oz != 0 ? oz * r.half : o);
-            int used = column(l, r, x, z, ox, oz, i, o == (gate ? 8 : 3));
+            int used = column(l, r, x, z, ox, oz, i, o == Math.max(way, 2) + 1);
             blocks -= Math.max(1, used);
             r.store -= used;
             if (used > 0) {
@@ -205,6 +210,38 @@ final class Works {
             }
         }
         return lot.step >= n;
+    }
+
+    /** The trees within the place felled, a row at a time (one in seven left standing): they are the wood for what comes next. */
+    private boolean clear(ServerLevel l, Realm r, int blocks, boolean seen) {
+        int h = lot.plan.endsWith("0") ? 28 : r.half + 5, n = 2 * h + 1;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int k = 0; k < blocks * 12 && lot.step < n * n; k++) {
+            int i = lot.step++, x = r.center.getX() - h + i % n, z = r.center.getZ() - h + i / n;
+            int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            for (int q = 0; q < 40; q++) {
+                BlockState s = l.getBlockState(m.set(x, y - q, z));
+                if (s.is(BlockTags.LOGS) && Land.earth(l.getBlockState(m.below()))) {
+                    if (Math.floorMod(x * 31 + z * 17, 7) != 0 || Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < 12) {
+                        BlockPos at = m.immutable();
+                        Land.fell(l, at);
+                        if (l.getBlockState(at).isAir()) {
+                            r.store += 8;
+                            last = at;
+                            blocks--;
+                            if (seen) {
+                                show(l, at, s);
+                            }
+                        }
+                    }
+                    break;
+                }
+                if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced()) {
+                    break;
+                }
+            }
+        }
+        return lot.step >= n * n;
     }
 
     private int column(ServerLevel l, Realm r, int x, int z, int ox, int oz, int i, boolean ladder) {
@@ -365,7 +402,7 @@ final class Works {
 
     private static boolean inLot(Realm r, int x, int z) {
         for (Lot o : r.lots) {
-            if (!o.plan.startsWith("run") && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
+            if (!o.bare() && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
                 return true;
             }
         }

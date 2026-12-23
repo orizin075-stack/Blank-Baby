@@ -40,6 +40,15 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
     public RoyalRenderer(Context context) {
         super(context, new RoyalModel(context.bakeLayer(LAYER)), 0.5F);
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
+        this.addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {
+            @Override
+            public void render(PoseStack pose, MultiBufferSource buffers, int light, RoyalMob mob, float swing, float amount, float partial, float age, float yaw, float pitch) {
+                RoyalMesh m = this.getParentModel().mesh;
+                if (m != null && m.shines && !mob.isInvisible()) {
+                    this.getParentModel().relief(pose, buffers.getBuffer(RenderType.eyes(m.glow)), 15728640, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, -1, true);
+                }
+            }
+        });
         this.kingForms = KingFormRenderer.create(context);
     }
 
@@ -49,6 +58,7 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
             this.shadowRadius = 0.9F * mob.getScale();
             this.kingForms.render(mob, yaw, partial, pose, buffers, light);
         } else {
+            this.model.mesh = this.relief(mob) ? RoyalMesh.of(mob.role()) : null;
             super.render(mob, yaw, partial, pose, buffers, light);
             // (059d) the casting roles' circles, light and sign (V20 07_royal_roles_8.md)
             try {
@@ -71,6 +81,21 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
                 LevelRenderer.renderLineBox(pose, buffers.getBuffer(RenderType.lines()), -w, -0.15, -w, w, hgt, w, 0.2F, 0.65F, 1.0F, 0.65F);
             }
         }
+    }
+
+    private static int drawn, last;
+
+    /**
+     * (r113) In relief near by, as boxes farther off: 36 blocks where there are few of them, nearer in a crowd (each is a
+     * thousand faces or two).
+     */
+    private boolean relief(RoyalMob mob) {
+        double d = this.entityRenderDispatcher.distanceToSqr(mob), most = last > 40 ? 12 : last > 24 ? 20 : 36;
+        if (d > most * most) {
+            return false;
+        }
+        drawn++;
+        return true;
     }
 
     /** (054) The villager king's forms, one for each return from death (KingForms): their skins. */
@@ -97,7 +122,16 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
         if (mob.role() == RoyalRole.KING && mob.lifePhase() > 0) {
             return KING_FORMS[Math.min(3, mob.lifePhase()) - 1];
         }
-        return SKINS.get(mob.role());
+        return this.model.mesh != null ? this.model.mesh.texture : SKINS.get(mob.role());
+    }
+
+    @EventBusSubscriber(modid = "oror_supreme_bosses", value = Dist.CLIENT)
+    public static class Frames {
+        @SubscribeEvent
+        public static void frame(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre event) {
+            last = drawn;
+            drawn = 0;
+        }
     }
 
     @EventBusSubscriber(modid = "oror_supreme_bosses", bus = Bus.MOD, value = Dist.CLIENT)

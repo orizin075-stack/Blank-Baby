@@ -25,10 +25,10 @@ class K:
         return SC.crbox(self.b[bone], c, s, mat, radius=rad, name=name, **kw)
 
     # ---------------------------------------------------------------- the villager
-    def face(self, skin='#c49474', eye='#2f8a4a', brow='#5a4030', beard=None, old=False):
+    def face(self, skin='#c49474', eye='#2f8a4a', brow='#5a4030', beard=None, old=False, top=10.0):
         sk, sd = M('skin', skin), M('skin', '#%02x%02x%02x' % tuple(int(int(skin[i:i + 2], 16) * 0.86) for i in (1, 3, 5)))
         b = self.box
-        b('head', (0, -5, 0), (8, 10, 8), sk, 0.5, 'skull')
+        b('head', (0, -top / 2, 0), (8, top, 8), sk, 0.5, 'skull')
         b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
         b('head', (0, -5.45, -4.12), (6.6, 0.95, 0.5), C(brow, plain=True), 0.1, 'brow')
         for s in (-1, 1):
@@ -153,7 +153,7 @@ def kingdom_guard():
     k = K('kingdom_guard'); b = k.box
     steel, iron, blue, gold = Me('#aeb6c2'), Me('#7f8896'), C('#2f55a8', accent='#e0b850', trim=1), Me('#d8aa48')
     mail, coat, leather = Me('#8d95a2', pattern='chain'), C('#cfc6b2'), M('cloth', '#5a3c26')
-    k.face(brow='#4a3426')
+    k.face(brow='#4a3426', top=8.6)
     b('head', (0, -5.6, 0.7), (8.9, 9.6, 8.2), mail, 0.6, 'coif', skip=())
     b('head', (0, 0.6, 0.4), (9.4, 1.8, 8.4), mail, 0.5, 'coif_low')
     b('head', (0, -8.0, 0), (13.4, 0.8, 13.4), steel, 0.35, 'brim')
@@ -175,7 +175,7 @@ def imperial_guard():
     k = K('imperial_guard'); b = k.box
     white, white2, gold = Me('#e6eaf2'), Me('#cdd4e0'), Me('#e2b344')
     blue, dark = C('#2447a6', accent='#e2b344', trim=1), Me('#5b6474')
-    k.face(brow='#7a5a3c')
+    k.face(brow='#7a5a3c', top=8.0)
     b('head', (0, -5.8, 0.6), (9.6, 10.2, 8.8), white, 1.0, 'helm'); b('head', (0, -10.9, 0.2), (6.8, 1.2, 7.6), white2, 0.5, 'helm_top')
     b('head', (0, -7.9, -4.2), (9.0, 3.2, 1.6), white2, 0.4, 'brow_plate'); b('head', (0, -6.3, -4.9), (9.4, 0.7, 0.9), gold, 0.15, 'brow_rim')
     for s in (-1, 1):
@@ -198,7 +198,7 @@ def royal_bodyguard():
     k = K('royal_bodyguard'); b = k.box
     blk, blk2, red = Me('#3a3c46'), Me('#2a2b33'), Me('#b8202c')
     cl, cr = C('#24242c', accent='#b8202c', trim=1), C('#a01c28')
-    k.face(eye='#d8402c', brow='#241c1a')
+    k.face(eye='#d8402c', brow='#241c1a', top=9.2)
     b('head', (0, -1.0, -4.3), (7.4, 3.8, 1.7), blk2, 0.5, 'mask'); b('head', (0, -1.4, -5.6), (2.4, 3.4, 1.5), blk, 0.5, 'mask_nose')
     for j in (-1, 0, 1): b('head', (j * 1.9, 0.2, -5.15), (0.5, 1.4, 0.3), red, 0.05, 'vent')
     b('head', (0, -6.4, 1.0), (9.6, 9.8, 8.4), cl, 1.1, 'hood'); b('head', (0, -10.9, -0.6), (8.2, 1.8, 9.2), cl, 0.7, 'hood_top')
@@ -251,8 +251,8 @@ def royal_mage():
     k, m, t, i = robes('royal_mage', '#2c50b4', '#bfe0ff', '#dbe8fa', '#57b8ff', hood=False, brow='#6a4a30'); b = k.box
     silver = Me('#c6d6ea')
     b('head', (0, -8.4, 0.2), (14.4, 0.9, 14.4), m, 0.4, 'brim')
-    for n in range(6): b('head', (0.25 * n * n / 5, -9.6 - n * 1.9, 0.2 + 0.18 * n * n), (9.4 - n * 1.5, 2.6, 9.4 - n * 1.5), m, 0.5, 'cone')
-    TK.star_plate(k.b['head'], (1.3, -20.6, 5.2), 1.6, Me('#ffe28a')); b('head', (0, -9.3, 0.2), (9.9, 1.3, 9.9), silver, 0.2, 'band'); b('head', (0, -9.3, -4.9), (2.6, 2.2, 0.6), Me('#ffe28a'), 0.2, 'buckle')
+    SC.sweep(k.b['head'], [(0, -8.8, 0.2), (0.1, -12.4, 0.5), (0.5, -16.0, 1.9), (1.4, -18.8, 4.2), (2.4, -19.0, 6.6)], lambda q: 4.7 * (1 - q) ** 0.8 + 0.35, None, m, k=10, up=(0, 0, -1), caps=('flat', 'round'), name='cone', info={'hem': False})
+    TK.star_plate(k.b['head'], (0, -13.2, -3.9), 1.5, Me('#ffe28a')); TK.sphere(k.b['head'], (2.5, -18.6, 7.2), 0.8, Me('#ffe28a')); b('head', (0, -9.3, 0.2), (9.9, 1.3, 9.9), silver, 0.2, 'band'); b('head', (0, -9.3, -4.9), (2.6, 2.2, 0.6), Me('#ffe28a'), 0.2, 'buckle')
     b('head', (0, -4.6, 3.6), (8.6, 8.0, 1.8), M('hair', '#6a4a30'), 0.5, 'hair')
     TK.book(k.b['body'], (4.9, 14.0, -0.6), C('#7a2a3a', accent='#ffe28a', trim=1), C('#f2ead2', plain=True), w=1.6, h=3.8, d=3.0)
     for n in range(3): SC.sweep(k.b['body'], [(-4.6, 12.6 + n * 0.2, -2.2 + n * 1.5), (-5.6, 16.0, -2.4 + n * 1.5)], 0.62, 0.62, C('#efe4c4', plain=True), k=8, caps=('flat', 'flat'), name='scroll', info={'hem': False})
@@ -286,7 +286,7 @@ def royal_sage():
     for n in range(8):
         a = n / 8 * math.tau; TK.crystal(k.b['head'], (math.cos(a) * 7.8, -7.4 + math.sin(a) * 7.8, 6.2), 0.5, M('energy', '#fff2c0'), long=1.7)
     for n in range(13):
-        a = math.pi * (n / 12); TK.sphere(k.b['body'], (math.cos(a) * 4.2, 4.2 + math.sin(a) * 6.4, -4.2 - 0.9 * math.sin(a)), 0.55, M('wood', '#6a3a22') if n % 4 else t, 'bead')
+        a = math.pi * (n / 12); TK.sphere(k.b['body'], (math.cos(a) * 3.4, 4.0 + math.sin(a) * 6.0, -4.9), 0.62, M('wood', '#6a3a22') if n % 4 else t, 'bead')
     return k.r
 
 
@@ -296,8 +296,8 @@ def villager_general():
     k = K('villager_general'); b = k.box
     st, st2, gold = Me('#5f6f92'), Me('#46546f'), Me('#e6b43c')
     red, blue, dark = C('#a51c24', accent='#e6b43c', trim=1), C('#22315f', accent='#e6b43c', trim=1), Me('#3a4252')
-    k.face(brow='#6a4424', beard='#7a4e2a', eye='#3a8a4a')
-    b('head', (0, -7.0, 0.5), (9.6, 7.8, 9.0), st, 1.1, 'helm'); b('head', (0, -11.1, 0.2), (7.2, 1.3, 7.8), st2, 0.5, 'helm_top')
+    k.face(brow='#6a4424', beard='#7a4e2a', eye='#3a8a4a', top=7.4)
+    b('head', (0, -8.6, 0.0), (9.6, 5.0, 9.4), st, 1.1, 'helm'); b('head', (0, -4.6, 2.2), (9.4, 8.2, 5.6), st, 0.6, 'helm_back'); b('head', (0, -11.1, 0.2), (7.2, 1.3, 7.8), st2, 0.5, 'helm_top')
     b('head', (0, -6.4, -4.6), (9.6, 1.1, 1.0), gold, 0.2, 'brow_rim'); b('head', (0, -4.2, -4.9), (1.0, 4.0, 0.6), gold, 0.2, 'nasal')
     for s in (-1, 1):
         b('head', (s * 4.4, -2.6, -1.6), (1.2, 5.4, 4.6), st, 0.4, 'cheek'); b('head', (s * 4.6, -0.2, -1.8), (1.2, 0.8, 4.6), gold, 0.2, 'cheek_rim')

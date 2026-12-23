@@ -76,6 +76,31 @@ public final class RoyalModel extends HierarchicalModel<RoyalMob> implements Arm
         return LayerDefinition.create(mesh, 128, 64);
     }
 
+    /** (r113) The role in relief for the one drawn now, or null for the boxes (RoyalRenderer sets it). */
+    RoyalMesh mesh;
+
+    @Override
+    public void renderToBuffer(com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer c, int light, int overlay, int color) {
+        if (this.mesh == null) {
+            super.renderToBuffer(pose, c, light, overlay, color);
+        } else {
+            this.relief(pose, c, light, overlay, color, false);
+        }
+    }
+
+    void relief(com.mojang.blaze3d.vertex.PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer c, int light, int overlay, int color, boolean glowing) {
+        RoyalMesh m = this.mesh;
+        pose.pushPose();
+        this.root.translateAndRotate(pose);
+        m.hang(RoyalMesh.HEAD, this.head, pose, c, light, overlay, color, glowing, RoyalMesh.CREST, this.crest);
+        m.hang(RoyalMesh.BODY, this.body, pose, c, light, overlay, color, glowing, RoyalMesh.CAPE, this.cape);
+        m.hang(RoyalMesh.RIGHT_ARM, this.rightArm, pose, c, light, overlay, color, glowing, 0, null);
+        m.hang(RoyalMesh.LEFT_ARM, this.leftArm, pose, c, light, overlay, color, glowing, 0, null);
+        m.hang(RoyalMesh.RIGHT_LEG, this.rightLeg, pose, c, light, overlay, color, glowing, 0, null);
+        m.hang(RoyalMesh.LEFT_LEG, this.leftLeg, pose, c, light, overlay, color, glowing, 0, null);
+        pose.popPose();
+    }
+
     @Override
     public ModelPart root() {
         return this.root;

@@ -97,7 +97,7 @@ final class Land {
         lot.aux = some[8] - some[0];
         BoundingBox mine = lot.box(3);
         for (Lot o : r.lots) {
-            if (!o.plan.startsWith("run") && meets(o.box(0), mine)) {
+            if (!o.bare() && meets(o.box(0), mine)) {
                 return false;
             }
         }
@@ -119,6 +119,7 @@ final class Land {
         double least = Double.MAX_VALUE;
         double turn = l.random.nextDouble() * Math.PI * 2;
         BlockPos keep = name.equals("keep") ? null : keepGround(r);
+        // four ways to turn it where it stands askew of the middle: a long house may lie along the slope
         for (int q = near; q <= far; q += 4) {
             int n = Math.max(8, q * 6 / 7);
             for (int i = 0; i < n; i++) {
@@ -132,7 +133,8 @@ final class Land {
                 if (Math.abs(dx) <= hw + 2 && !name.equals("keep") || Math.abs(dz) <= hd + 2 && !name.equals("keep")) {
                     continue;
                 }
-                if (Math.max(Math.abs(dx) + hw, Math.abs(dz) + hd) > r.half - 3) {
+                int reach = Math.max(Math.abs(dx) + hw, Math.abs(dz) + hd), least_ = Math.max(Math.abs(dx) - hw, Math.abs(dz) - hd);
+                if (reach > r.half - 3 && least_ < r.half + 4) {      // inside the wall or outside it, never on it
                     continue;
                 }
                 int cx = r.center.getX() + dx, cz = r.center.getZ() + dz;

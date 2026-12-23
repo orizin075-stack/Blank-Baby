@@ -360,6 +360,15 @@ public final class Look {
             guardScene(mc, t);
             return;
         }
+        if (ONLY.equals("r113") && t >= 240) {
+            // (r113) the court in relief, the people of the realm and a talk with them, films, every domain from within
+            if (t == 240) {
+                int end = r113Scenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (r113 only)"));
+                note("r113 only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("portraits") && t >= 240) {
             // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
             // front, its right front and behind, to set beside its design sheet
@@ -1077,6 +1086,129 @@ public final class Look {
             });
         });
         return t0 + 165;
+    }
+
+    private static final String[] PEOPLE = {"hanaen", "shirin", "qualia", "byakuto", "rurika", "grete", "juno", "leohart", "chiho", "lyselia", "fioretta", "shiori", "sephilia", "sakuma", "serephia", "orvio",
+        "phronophoros", "axiom", "mangan", "verinoea", "metsuen", "mirei", "gozo", "noel", "togo", "tomari", "kinsei", "lunaria", "iroha", "homura", "genzo", "mitsuba", "sawarabi", "clemens", "kuro"};
+
+    private static void plan(int t, Runnable r) {
+        PLAN.merge(t, r, (a, b) -> () -> {
+            a.run();
+            b.run();
+        });
+    }
+
+    private static int r113Scenes(Minecraft mc, int from) {
+        int at = from;
+        IntegratedServer server = mc.getSingleplayerServer();
+        // the court
+        plan(at, () -> {
+            mc.options.hideGui = true;
+            view(mc, -3.5, -0.2, 1.2, 0F, 6F);
+        });
+        plan(at + 40, () -> shot(mc, "r1_court_a"));
+        plan(at + 42, () -> view(mc, 4, -0.2, 1.2, 0F, 6F));
+        plan(at + 70, () -> shot(mc, "r1_court_b"));
+        plan(at + 72, () -> view(mc, 0, 0, 11, 180F, 4F));
+        plan(at + 100, () -> shot(mc, "r1_court_back"));
+        plan(at + 102, () -> {
+            view(mc, 0, 0, 0, 0F, 8F);
+            swing(mc, 0);
+        });
+        plan(at + 106, () -> shot(mc, "r1_court_swing_1"));
+        plan(at + 111, () -> shot(mc, "r1_court_swing_2"));
+        plan(at + 114, () -> view(mc, -20, 0, -20, -40F, 4F));
+        plan(at + 140, () -> shot(mc, "r1_court_far"));
+        at += 150;
+        // the people, seven at a time
+        for (int k = 0; k < PEOPLE.length; k += 7) {
+            int k0 = k;
+            plan(at, () -> server.execute(() -> {
+                command(server, "kill @e[tag=oror_look]");
+                for (int i = 0; i < 7 && k0 + i < PEOPLE.length; i++) {
+                    command(server, String.format(java.util.Locale.ROOT, "summon oror_supreme_bosses:%s %.1f %d %.1f {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"oror_look\"]}",
+                        PEOPLE[k0 + i], sx - 6 + i * 2, (int) sy, sz + 6));
+                }
+            }));
+            plan(at + 1, () -> view(mc, 0, 0, 0, 0F, 5F));
+            plan(at + 45, () -> shot(mc, "r2_people_" + k0 / 7));
+            if (k0 == 21) {
+                // a talk with the guild's desk, with the arena's master, with the inn
+                for (int i = 0; i < 3; i++) {
+                    int n = i;
+                    plan(at + 50 + i * 90, () -> {
+                        mc.options.hideGui = false;
+                        view(mc, -6 + n * 2, 0, 4, 0F, 5F);
+                    });
+                    plan(at + 70 + i * 90, () -> {
+                        Entity e = mc.level.getEntities(mc.player, mc.player.getBoundingBox().inflate(5)).stream().filter(x -> x instanceof LivingEntity).min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(mc.player))).orElse(null);
+                        note("talk with " + e);
+                        if (e != null) {
+                            screenDriver = q -> {
+                                if (q == 45) {
+                                    shot(mc, "r3_talk_" + n);
+                                } else if (q == 55 && mc.screen != null) {
+                                    mc.screen.onClose();
+                                }
+                            };
+                            mc.gameMode.interact(mc.player, e, InteractionHand.MAIN_HAND);
+                        }
+                    });
+                }
+                at += 280;
+            }
+            at += 55;
+        }
+        // films, then every domain
+        String[] gods = java.util.Arrays.stream(godsWaza()).map(x -> x.substring(0, x.lastIndexOf('_'))).distinct().toArray(String[]::new);
+        for (int k = 0; k < gods.length; k++) {
+            String g = gods[k];
+            int t0 = at;
+            boolean film = k % 4 == 0;
+            plan(t0, () -> wazaStage(mc, g));
+            plan(t0 + 6, () -> {
+                mc.options.hideGui = false;
+                view(mc, 0, 0.2, 0, 0F, 0F);
+                server.execute(() -> {
+                    if (wazaDummy != null) {
+                        wazaDummy.discard();
+                    }
+                    if (wazaCaster != null) {
+                        wazaCaster.setNoAi(true);
+                    }
+                });
+            });
+            int q = t0 + 24;
+            if (film) {
+                plan(q, () -> server.execute(() -> look(server, mc, "oror domain film intro")));
+                for (int i = 0; i < 5; i++) {
+                    int n = i;
+                    plan(q + 14 + i * 28, () -> shot(mc, "r4_film_" + g + "_" + n));
+                }
+                q += 172;
+            }
+            int q0 = q;
+            plan(q0, () -> server.execute(() -> look(server, mc, "oror domain open")));
+            plan(q0 + 26, () -> shot(mc, "r5_domain_" + g + "_a"));
+            plan(q0 + 56, () -> shot(mc, "r5_domain_" + g + "_b"));
+            plan(q0 + 82, () -> view(mc, 3, 0.6, -2, 8F, -4F));
+            plan(q0 + 108, () -> shot(mc, "r5_domain_" + g + "_c"));
+            plan(q0 + 112, () -> server.execute(() -> {
+                if (wazaCaster != null) {
+                    wazaCaster.discard();
+                }
+            }));
+            at = q0 + 128;
+        }
+        return at + 10;
+    }
+
+    /** A command as from where the player stands. */
+    private static void look(IntegratedServer server, Minecraft mc, String c) {
+        ServerPlayer p = server.getPlayerList().getPlayer(mc.player.getUUID());
+        if (p != null) {
+            server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), c);
+        }
     }
 
     /** (r94) Every god still on the stage, seen from the front, the right front and behind. */

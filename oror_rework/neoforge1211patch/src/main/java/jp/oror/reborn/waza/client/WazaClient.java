@@ -215,6 +215,7 @@ public final class WazaClient {
                 continue;
             }
             playTick(l, ent, p, t);
+            WazaCues.tick(l, ent, p, t);
         }
         for (Iterator<Map.Entry<Integer, Obj>> it = OBJS.entrySet().iterator(); it.hasNext(); ) {
             Obj o = it.next().getValue();
