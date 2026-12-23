@@ -143,6 +143,9 @@ public final class GodMotion {
         // (r94) the great beasts' size: BigGodScaleMixin, in the renderer
         Style style = STYLE.get(m.key);
         if (style == null) {
+            if (calm(e, amount) && jp.oror.reborn.waza.client.WazaClient.playing(e.getId()) == null) {
+                Stance.apply(parts(m), m.key, age, amount * 2.6F, e.getId());         // the World Tree's girl, Nun, the sorcery without
+            }
             return;
         }
         boolean armed = style.moves().length > 0;
@@ -208,8 +211,8 @@ public final class GodMotion {
         // standing, walking, running in the weapon's stance
         if (c == null) {
             // (r113) nothing to fight: they stand as each of them does, not in the weapon's stance
-            if (amount <= 0.12F && !e.isAggressive() && e.hurtTime == 0 && e.action() == 0) {
-                Stance.apply(P, m.key, age, amount, id);
+            if (calm(e, amount)) {
+                Stance.apply(P, m.key, age, amount * 2.6F, id);            // faded out by the pace at which the walk takes over
                 return;
             }
             String living = amount > 0.75F ? "run" : amount > 0.12F ? "walk" : "idle";
@@ -225,6 +228,11 @@ public final class GodMotion {
         if (moves != null) {
             rig(new EfMotion.Pose(moves, 1F, null), P);
         }
+    }
+
+    /** (r113) Standing about with nobody to fight. */
+    private static boolean calm(SupremeEntity e, float amount) {
+        return amount <= 0.12F && !e.isAggressive() && e.hurtTime == 0 && e.action() == 0 && e.motion() == 0;
     }
 
     private static boolean shown(jp.oror.reborn.show.TechniqueShow.Active a, long now, float partial) {
