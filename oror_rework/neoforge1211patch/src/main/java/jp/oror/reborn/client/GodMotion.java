@@ -123,11 +123,11 @@ public final class GodMotion {
         double a = rnd.nextDouble() * Math.PI * 2, rr = w * (0.6 + 0.5 * rnd.nextDouble());
         double x = e.getX() + Math.cos(a) * rr, y = e.getY() + rnd.nextDouble() * h * 0.9, z = e.getZ() + Math.sin(a) * rr;
         org.joml.Vector3f col = new org.joml.Vector3f(((c >> 16) & 255) / 255F, ((c >> 8) & 255) / 255F, (c & 255) / 255F);
-        e.level().addParticle(new net.minecraft.core.particles.DustParticleOptions(col, 0.9F), x, y, z, 0, 0.03, 0);
+        e.level().addParticle(new net.minecraft.core.particles.DustParticleOptions(col, 0.6F), x, y, z, 0, 0.03, 0);
         if (DARK.contains(m.key) && rnd.nextInt(3) == 0) {
             e.level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x, e.getY() + 0.1, z, 0, 0.02, 0);
         } else if (!DARK.contains(m.key) && rnd.nextInt(4) == 0) {
-            e.level().addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, x, y, z, 0, 0.015, 0);
+            e.level().addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1F, 1F, 0.96F), 0.45F), x, y, z, 0, 0.015, 0);        // (r113) a small spark: the end rod's white ball hid the face
         }
     }
 

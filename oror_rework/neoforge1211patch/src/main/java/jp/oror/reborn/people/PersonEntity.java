@@ -122,8 +122,8 @@ public class PersonEntity extends PathfinderMob {
             if (near == null) {
                 return;
             }
-            double x = this.getX() + this.getLookAngle().x * 0.7, y = this.getY() + 1.1, z = this.getZ() + this.getLookAngle().z * 0.7;
-            l.sendParticles(mote(), x, y, z, 5, 0.25, 0.25, 0.25, 0.02);
+            double x = this.getX() + this.getLookAngle().x * 0.7, y = this.getY() + 0.95, z = this.getZ() + this.getLookAngle().z * 0.7;
+            l.sendParticles(mote(), x, y, z, 2, 0.25, 0.12, 0.25, 0.01);          // (r113) at the hands, few and small: they hid the face
             SoundEvent s = sound();
             if (s != null && (this.tickCount / 50) % 3 == 0) {
                 l.playSound(null, this.blockPosition(), s, SoundSource.NEUTRAL, 0.5F, 0.9F + this.random.nextFloat() * 0.3F);
@@ -133,7 +133,7 @@ public class PersonEntity extends PathfinderMob {
 
     private ParticleOptions mote() {
         return switch (this.folk.work()) {
-            case "cook", "serve" -> ParticleTypes.CAMPFIRE_COSY_SMOKE;
+            case "cook", "serve" -> ParticleTypes.SMOKE;
             case "forge" -> ParticleTypes.LAVA;
             case "study", "screen", "seal" -> ParticleTypes.ENCHANT;
             case "heal", "pray" -> ParticleTypes.HAPPY_VILLAGER;
@@ -141,7 +141,7 @@ public class PersonEntity extends PathfinderMob {
             case "train", "guard" -> ParticleTypes.CRIT;
             case "farm", "bloom", "flower" -> ParticleTypes.COMPOSTER;
             case "sing" -> ParticleTypes.NOTE;
-            case "star", "dream" -> ParticleTypes.END_ROD;
+            case "star", "dream" -> new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1F, 0.95F, 0.75F), 0.6F);
             case "end" -> ParticleTypes.WHITE_ASH;
             case "fish" -> ParticleTypes.FISHING;
             case "bee" -> ParticleTypes.FALLING_HONEY;
