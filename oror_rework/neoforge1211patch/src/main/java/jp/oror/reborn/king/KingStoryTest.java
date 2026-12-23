@@ -1053,6 +1053,12 @@ public final class KingStoryTest {
             new AABB(r.at).inflate(96, 48, 96), x -> x.isAlive() && !r.made.contains(x) && !x.getPersistentData().getBoolean(DUMMY))) {
             m.discard();
         }
+        // (r113) nor any other beast set on him (a dragon is no Monster): the r113 run's king was 13 to 39 blocks off at 29 trials
+        for (Mob m : sl.getEntitiesOfClass(Mob.class, new AABB(r.at).inflate(96, 64, 96), x -> x.isAlive() && x != r.king && !r.made.contains(x)
+            && !x.getPersistentData().getBoolean(DUMMY) && (x.getTarget() == r.king || x.getTarget() != null && r.made.contains(x.getTarget())))) {
+            LOG.info("KING-STRAY {\"id\":\"{}\",\"off\":{}}", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()), Math.round(m.distanceTo(r.king)));
+            m.discard();
+        }
         if (r.king.getTarget() != null && !r.made.contains(r.king.getTarget())) {
             r.king.setTarget(null);
         }

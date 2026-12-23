@@ -46,8 +46,8 @@ public final class MelsCastle {
     public static Item CASTLE;
     static final ResourceLocation FORTRESS = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "villager_fortress");
 
-    /** The template's ground: one stands on it a block higher. */
-    static final int GROUND = 18;
+    /** The template's ground (the first fort, 64 by 64: rock, then its streets): one stands on it a block higher. */
+    static final int GROUND = 1;
 
     private MelsCastle() {
     }
@@ -113,8 +113,7 @@ public final class MelsCastle {
         Direction f = facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
         BlockPos floor = used.above();
         BlockPos centre = floor.relative(f, size.getZ() / 2 + 2);
-        // (r113) the template's ground is eighteen blocks up (its footing and cellars under it): set on the land by it. Placed
-        // by its foot, as the first, flat template was, the fort stood fifteen blocks over the ground on nothing
+        // (r113) its streets level with the land, not two steps over it
         BlockPos origin = centre.offset(-size.getX() / 2, -GROUND - 1, -size.getZ() / 2);
         BlockPos far = origin.offset(size.getX(), 0, size.getZ());
         if (!sl.hasChunksAt(origin, far) || origin.getY() + size.getY() >= sl.getMaxBuildHeight() || origin.getY() <= sl.getMinBuildHeight() + 2) {
