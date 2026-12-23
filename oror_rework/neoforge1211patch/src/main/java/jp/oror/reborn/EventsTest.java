@@ -680,7 +680,7 @@ public final class EventsTest {
     /** What keeps two at each other from blows: the nearest pair, seen as their own fighting AI sees them. */
     private static void trace(Run r, String what, long age) {
         Villager v = wanderers(r).get(0);
-        LivingEntity t = v.getTarget();
+        net.minecraft.world.entity.LivingEntity t = v.getTarget();
         Villager foe = wanderers(r).stream().filter(x -> x.getPersistentData().hasUUID("OrorParty") && v.getPersistentData().hasUUID("OrorParty")
             && !x.getPersistentData().getUUID("OrorParty").equals(v.getPersistentData().getUUID("OrorParty"))).min(java.util.Comparator.comparingDouble(v::distanceToSqr)).orElse(null);
         LOG.info("EVENT-TRACE {} t={} at {} target {} foe {} away {} enemy {} side {} task {} hand {} moving {} noAi {} down {} asleep {}", what, age, v.blockPosition().toShortString(),
