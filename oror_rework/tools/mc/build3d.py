@@ -2,6 +2,8 @@
 
 Usage: python3 build3d.py <out_dir> [names...]
   out_dir/rigs.json, out_dir/meshes/<key>.bin, out_dir/textures/<tex>.png (+ _glow), out_dir/preview/<key>.png"""
+from rig import bone_matrices
+import math
 import sys, os, json, math
 from paint import M
 import numpy as np
@@ -122,6 +124,14 @@ def sheet(r, tex, glow, path, title):
         x += v.width
     ImageDraw.Draw(out).text((8, 484), title, fill=(220, 220, 230))
     out.save(path)
+    b = next((x for x in r.bones.values() if x.name == 'head') if isinstance(r.bones, dict) else (x for x in r.bones if x.name == 'head'), None)
+    if b is not None and getattr(r, 'soft', False):                # the face from close by, as the user's sheets show it
+        m = bone_matrices(r, None)['head']; c = m[:3, :3] @ np.array([0, -4.0, 0]) + m[:3, 3]
+        o = Image.new('RGB', (880, 440))
+        for i, y in enumerate((0, 32)):
+            a = math.radians(y); X, Z = c[0], -c[2]
+            o.paste(SC.render(r, tex, glow, yaw=y, pitch=3, size=(440, 440), frame=(X * math.cos(a) + Z * math.sin(a), -c[1] + 0.3, 13.5)), (440 * i, 0))
+        o.save(path[:-4] + '_face.png')
 
 def main(outdir, names=None):
     allr = recipes()

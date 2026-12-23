@@ -271,6 +271,7 @@ final class WazaActs {
 
     static void during(WazaEngine.Cast c, int a) {
         Waza w = c.w;
+        MelsTricks.during(c, a);
         switch (w.behaviour()) {
             case MELEE -> meleeSweep(c, a);
             case BEAM -> beamHold(c, a);

@@ -28,6 +28,8 @@ def recipes():
     import dragons_sheet, seakings
     out.update(dragons_sheet.RECIPES)
     out.update(seakings.RECIPES)
+    import creatures_sheet                    # (r113) the ones who are no people, after the user's sheets
+    out.update(creatures_sheet.RECIPES)
     return out
 
 

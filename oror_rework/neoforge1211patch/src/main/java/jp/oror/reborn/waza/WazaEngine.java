@@ -102,7 +102,7 @@ public final class WazaEngine {
     /** What a character remembers between techniques. */
     static final class Brain {
         Cast cast;
-        final long[] ready = new long[25];
+        final long[] ready = new long[64];          // (r113) by the technique's number: Mels has thirty-six
         int last = -1;
         long lastEnd;
         long engagedAt = -1;

@@ -86,7 +86,7 @@ def _sign_huang(r, h):
 
 def _sign_ferdinand(r, h):
     # the monocle; small cogs turning about him
-    SC.torus(h.head, (-1.9, h.head_top + h.hs * 0.58, -h.hs / 2 - 0.35), 1.05, 0.14, M('metal', '#d8b050'), axis='z', k=6, n=20, name='monocle')
+    SC.torus(h.head, (-1.9, h.head_top + h.hs * 0.625, -h.hs / 2 - 0.35), 1.05, 0.14, M('metal', '#d8b050'), axis='z', k=6, n=20, name='monocle')
     _chain(r, h.head, (-2.9, h.head_top + h.hs * 0.62, -h.hs / 2 - 0.35), 5, '#d8b050', 'monocle_chain')
     orbiters(r, h.torso, (0, h.top + 1, 0), M('metal', '#b89a60', rivets=True), count=4, radius=8, size=1.4, speed=0.03, name='cogs')
 

@@ -80,7 +80,7 @@ public final class RoyalWazaTest {
                 level.setBlockAndUpdate(r.at.offset(x, -1, z), Blocks.STONE.defaultBlockState());
             }
         }
-        r.queue.addAll(Waza.ALL.subList(984, Waza.ALL.size()));
+        r.queue.addAll(Waza.ALL.stream().filter(w -> w.character().startsWith("king") || w.character().startsWith("azazel")).toList());
         run = r;
         LOG.info("ROYAL-WAZA-START {\"actions\":{}}", r.queue.size());
         src.sendSuccess(() -> Component.literal("royal waza test: " + r.queue.size()), false);

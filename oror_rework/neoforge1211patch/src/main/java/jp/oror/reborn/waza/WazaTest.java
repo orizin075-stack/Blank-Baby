@@ -98,7 +98,7 @@ public final class WazaTest {
     private static long started = -1;
 
     /** The 41 characters' techniques (the royal actions after them are RoyalWazaTest's). */
-    private static final int GODS = 984;
+    private static final int GODS = (int) Waza.ALL.stream().filter(w -> !royal(w.character())).count();
 
     private WazaTest() {
     }
@@ -242,7 +242,7 @@ public final class WazaTest {
             melsDone = mels(level, now);
             return;
         }
-        if (all || now - started > 12000) {
+        if (all || now - started > 15000) {
             finish(level, now);
         }
     }

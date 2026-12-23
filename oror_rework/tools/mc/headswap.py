@@ -12,6 +12,7 @@ prepare(rig) after a recipe has built its figure and before the bake:
   * long hair a sheet down the back to the waist, and for the long-haired a lock down each side to the shoulder.
 """
 import math
+import os
 import numpy as np
 import bb
 from paint import M
@@ -201,36 +202,70 @@ def face16(spec, skin, hair, build):
     return f, g
 
 
+MEN = ('man', 'large', 'player_m', 'player_l', 'lord', 'youth2')
+
+
+def face_maid(spec, skin, hair, build):
+    """(r113, the user's two pictures, "こういうのとか参考にしてください": Touhou Little Maid's maids and Waifucraft's Rem) copied texel for
+    texel: the eyes in the face's lower half; each two high, the white outside and the iris inside, the iris two
+    squares one over the other, dark over bright; two pixels of skin between them; plain skin, no lash, no line, no light."""
+    f = np.tile(C(skin), (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); y = 4
+    iris, iris_r = spec.get('iris', '#5a3a2a'), spec.get('heterochromia') or spec.get('iris', '#5a3a2a'); white = C('#eceaf0' if lum(skin) > 0.45 else '#e2dcd8')
+    for x, w, ic in ((2, 1, iris), (5, 6, iris_r)):
+        q = 1.0 - max(0.0, lum(ic) - 0.5) * 0.5
+        f[y, x], f[y + 1, x] = C(shade(ic, q * 0.55)), C(shade(ic, q)); f[y, w] = f[y + 1, w] = white
+        if EYE_STYLE == 'ender':                                  # the dragon gods' are lit
+            f[y, x] = C(shade(ic, q * 0.8)); g[y:y + 2, x, :3], g[y:y + 2, x, 3] = f[y:y + 2, x], 200
+    if spec.get('scar'): f[y - 1, 2] = f[y + 2 if y < 5 else 7, 1] = C(mix(skin, '#8a2a2a', 0.45))
+    if isinstance(spec.get('marks'), (list, tuple)): f[2, 3:5] = C(spec.get('iris2') or iris)
+    return f, g
+
+
 def face_gaia(spec, skin, hair, build):
-    """(r113, the user: "目が怖い", "顔なんか違う", "Touhou Little MaidとかGrimoire of Gaiaとか調べて参考にして") the face as Grimoire of
-    Gaia's textures, Touhou Little Maid and the user's own thirty-seven sheets all draw it: the eye two by two and upright - the outer
-    column a dark lash over the white, the inner one the iris, dark over bright; the skin warm in the fringe's shade, lighter about the
-    nose, a little darker at the jaw's corners. No nose, mouth, blush or light in the eye."""
-    if spec.get('veil') or EYE_SHAPE.get(spec.get('style', 'normal')) == 'void':
+    """(r113, the user: "目が怖い", "目は縦二個にして", "位置やデザインも工夫して ちょい違う", "もうちょい細かくてもいい") the face measured off the
+    user's own sheets, three texels a pixel: a thin lash a little wider than the eye, under it the white outside and the iris inside,
+    the iris in two blocks one over the other, dark over bright; the eyes well apart (a third of the face between them), their lower
+    edge a little over two pixels above the chin. A sharp one's lash lifts at the end, a calm one's lies lower. No nose, mouth, blush
+    or light in the eye."""
+    shape = EYE_SHAPE.get(spec.get('style', 'normal'))
+    if spec.get('veil') or shape == 'void':
         return face8(spec, skin, hair, build)
-    base = C(skin); dark_skin = lum(skin) < 0.45
-    warm = C(mix(shade(skin, 0.93), '#ffb27a' if not dark_skin else '#7a3c20', 0.16)); under = C(mix(shade(skin, 0.86), '#f09a6a' if not dark_skin else '#6a3018', 0.2)); light = C(mix(skin, '#ffffff', 0.3 if not dark_skin else 0.1))
-    f = np.tile(base, (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32)
-    f[:4] = under; f[4] = warm; f[6, 3:5] = light; f[5, 3:5] = C(mix(skin, '#ffffff', 0.12)); f[7, 0] = f[7, 7] = warm
+    n = 24; dark_skin = lum(skin) < 0.45
+    under = C(mix(shade(skin, 0.86), '#f09a6a' if not dark_skin else '#6a3018', 0.2)); warm = C(mix(shade(skin, 0.94), '#ffb27a' if not dark_skin else '#7a3c20', 0.12))
+    f = np.tile(C(skin), (n, n, 1)); g = np.zeros((n, n, 4), np.float32)
+    f[:9] = under; f[9:12] = warm; f[17:21, 9:15] = C(mix(skin, '#ffffff', 0.16 if not dark_skin else 0.06)); f[22:] = warm; f[18:, :2] = f[18:, -2:] = warm
     iris, iris_r = spec.get('iris', '#5a3a2a'), spec.get('heterochromia') or spec.get('iris', '#5a3a2a')
-    lash = C(mix(shade(hair, 0.42 if lum(hair) > 0.25 else 0.6), '#1a0f14', 0.55))
+    lash = C(mix(shade(hair, 0.4 if lum(hair) > 0.25 else 0.6), '#1a1016', 0.72))
+    white = C('#f4f1f2' if not dark_skin else '#e8e0da'); white_s = C(mix('#f4f1f2', '#8a86a8', 0.38))
+    low = shape == 'calm'
     for side, ic in ((0, iris), (1, iris_r)):
-        n = 2 if side == 0 else 5                                 # (the user: "目は縦二個にして") two squares one over the other, nothing beside them
-        q = 1.0 - max(0.0, lum(ic) - 0.5) * 0.8                   # a pale iris deep enough to stand on the skin without a white
-        f[4, n] = C(mix(shade(ic, q * 0.42), '#140c16', 0.35)); f[5, n] = C(shade(ic, q * 0.95))
-        if EYE_STYLE == 'ender':                                  # the dragon gods: the Ender Dragon Girl's lit eyes
-            f[4, n] = C(shade(ic, q * 0.8))
-            for y in (4, 5): g[y, n, :3], g[y, n, 3] = f[y, n], 255
+        X = (lambda x: x) if side == 0 else (lambda x: n - 1 - x)
+        q = 1.0 - max(0.0, lum(ic) - 0.55) * 0.7
+        top, bot = C(mix(shade(ic, q * 0.68), '#1c1630', 0.22)), C(mix(shade(ic, q), '#ffffff', 0.08))
+        y0, y1 = 11 + low, 17
+        for y in range(y0, y1):
+            for x in (2, 3): f[y, X(x)] = white if y > y0 else white_s
+            for x in (4, 5, 6, 7): f[y, X(x)] = top if y < 14 else bot
+        if shape == 'slit' or EYE_STYLE == 'ender':               # the dragons': a slit of the other colour down the iris, as Kokuhaku's sheet has it
+            sl = C(spec.get('iris2') or mix(shade(ic, 0.3), '#0c0814', 0.5))
+            for y in range(y0 + 1, y1): f[y, X(5)] = f[y, X(6)] = sl
+        for x in range(1, 8): f[y0 - 2, X(x)] = f[y0 - 1, X(x)] = lash
+        if shape != 'sharp': f[y0 - 2, X(1)] = f[y0 - 3, X(1)]    # rounded down at the outer end: a line lower at the nose looks angry
+        for y in range(y0, y0 + 3): f[y, X(1)] = lash             # and down the outer corner, so that the white stands off the skin
+        if shape == 'sharp': f[y0 - 3, X(1)] = f[y0 - 3, X(2)] = lash
+        if EYE_STYLE == 'ender':
+            for y in range(y0, y1):
+                for x in (4, 5, 6, 7): g[y, X(x), :3], g[y, X(x), 3] = f[y, X(x)], 255
     if spec.get('scar'):
-        f[3, 2] = f[6, 1] = C(mix(skin, '#8a2a2a', 0.45))
+        for k in range(9): f[7 + k + (k > 1) * 0, 1 + k // 3] = C(mix(skin, '#8a2a2a', 0.45))
     marks = spec.get('marks')
     if marks and isinstance(marks, (list, tuple)):
-        f[2, 3:5] = C(spec.get('iris2') or iris)
+        f[5:8, 11:13] = C(spec.get('iris2') or iris)
     return f, g
 
 
 def head_fn(spec, skin, hair, build):
-    face, fglow = (face_gaia if SOFT else face8)(spec, skin, hair, build)
+    face, fglow = (face8 if not SOFT else face_gaia if spec.get('veil') or EYE_SHAPE.get(spec.get('style', 'normal')) == 'void' else face_maid)(spec, skin, hair, build)
 
     def fn(face_name, W, H, s):
         if face_name == 'front':
@@ -452,6 +487,72 @@ def lock_fn(hair, tone, tip=None, point=True):
     return fn
 
 
+# (the user: "頭髪の部分が割合として多すぎます サイズはそのままでいいです") the hair three pixels of the face's eight, a gap over each iris, a
+# strand between the eyes, nothing beside the cheeks: the face is the larger part of the head
+FRINGE = {     # a character a pixel: '#' hair, '.' open
+    'bangs':  ('########', '########', '########', '##.##.##', '#..#...#', '........', '........', '........'),
+    'side':   ('########', '########', '########', '##.##.##', '#...#..#', '........', '........', '........'),
+    'parted': ('########', '########', '###..###', '##....##', '#......#', '........', '........', '........'),
+    'open':   ('########', '##....##', '#......#', '#......#', '#......#', '........', '........', '........'),
+    'swept':  ('########', '########', '########', '#####.##', '#..#...#', '........', '........', '........'),
+    'blunt':  ('########', '########', '########', '########', '#......#', '........', '........', '........'),
+    'messy':  ('########', '########', '########', '#.##.#.#', '#..#...#', '........', '........', '........'),
+    'short':  ('########', '########', '#.####.#', '#......#', '........', '........', '........', '........'),
+    'mshort': ('########', '########', '########', '#.##.#.#', '#......#', '........', '........', '........'),
+    'slick':  ('########', '##....##', '#......#', '#......#', '........', '........', '........', '........'),
+    'none':   ('########', '#......#', '#......#', '........', '........', '........', '........', '........')}
+
+
+def flat_hair(hair, tip, seed):
+    """Hair painted flat, a pixel at a time (Rem's, the maids'): every column its own slight shade, a soft light round the crown, darker
+    (or toward the tip's colour) as it falls."""
+    hair_c, tip_c = C(hair), C(tip) if tip else None; rng = np.random.default_rng(seed); tone = rng.choice([0.94, 0.98, 1.0, 1.04, 1.08], 64)
+    def paint(face, W, H, s, y0=0.0, total=None, cut=0, wpx=None):
+        td = max(1.0, H / max(1e-3, s.info['px'][1])) if 'px' in s.info else 3.0; u = (np.arange(W) / td).astype(int); v = (np.arange(H) / td).astype(int); off = {'front': 0, 'left': 9, 'right': 17, 'back': 25, 'top': 33, 'bottom': 41}[face]
+        k = np.tile(tone[(u + off) % 64], (H, 1)); y = y0 + v[:, None]; k = k * (1.05 - 0.013 * np.minimum(y, 14)) if face != 'top' else k * 1.05
+        if face != 'top': k = np.where((y == 1) | (y == 2) & (np.tile(u, (H, 1)) % 3 == 1), k * 1.06, k)
+        c = np.zeros((H, W, 4), np.float32); base = np.tile(hair_c, (H, W, 1))
+        if tip_c is not None and total: z = np.clip((y / total - 0.42) / 0.5, 0, 1); z = np.round(z * 5) / 5; base = base * (1 - z[..., None]) + tip_c * z[..., None]
+        if lum(hair) > 0.72: k = 1 - (1.06 - k) * 1.15; lo = base * np.power(np.clip(k, 0.6, 1), 1.25)[..., None] * np.array([0.965, 0.975, 1.02])
+        else: lo = base * np.minimum(k, 1)[..., None]
+        c[..., :3] = np.clip(np.where((k <= 1)[..., None], lo, base + (255 - base) * (np.maximum(k - 1, 0) * (1.5 if lum(hair) > 0.25 else 0.7))[..., None]), 0, 255); c[..., 3] = 255
+        if cut and face not in ('top', 'bottom'):                  # the ends in steps of a pixel
+            for x in range(W): n = (u[x] * 5 + seed) % 3; c[H - int(round(n * td * cut)) if n else H:, x, 3] = 0
+        return c
+    return paint
+
+
+def maid_hair(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, seed, hooded=False):
+    """(r113, the user's pictures) the hair as a fitted layer half a pixel out, painted flat, the face showing through its cut fringe; long
+    hair a few flat falls behind the shoulders. Nothing stands off it in tufts."""
+    key = 'mshort' if man and bangs in ('bangs', 'short', 'messy') else bangs if bangs in FRINGE else 'side' if seed % 2 and bangs == 'bangs' else 'bangs'
+    if man and key in ('parted', 'swept', 'blunt', 'open', 'side'): key = {'parted': 'short', 'swept': 'short'}.get(key, 'mshort')
+    if bangs == 'bangs' and not man and seed % 2: key = 'side'
+    fr = FRINGE[key]; paint = flat_hair(hair, tip if long_hair or length > 10 else None, seed); total = 8 + (length if long_hair else 0)
+    side = 8 if not man else 6
+    def shell(face, W, H, s):
+        c = paint(face, W, H, s, 0, total)
+        for y in range(8):
+            for x in range(8):
+                r = slice(int(round(y * H / 8)), int(round((y + 1) * H / 8))), slice(int(round(x * W / 8)), int(round((x + 1) * W / 8)))
+                if face == 'front' and fr[y][x] == '.': c[r[0], r[1], 3] = 0
+                elif face == 'bottom': c[r[0], r[1], 3] = 0
+                elif face in ('left', 'right'):
+                    near = (7 - x) if face == 'right' else x          # pixels from the face
+                    if y >= side or (man and near < 3 and y >= 5) or (ears and 3 <= x <= 4 and 3 <= y <= 5) or (key in ('none', 'slick', 'short') and near == 0 and y >= 5) or (near == 0 and y >= 5) or (near == 1 and y >= 6): c[r[0], r[1], 3] = 0
+                elif face == 'back' and man and y == 7: c[r[0], r[1], 3] = 0
+        return c
+    bb.cube(head, tuple(lo), tuple(hi - lo), P(shell), name='hair_layer', inflate=0.18, info={'ao': False})   # (the user: "頭デカすぎです 頭髪の部分が") close to the skull, no crown on top
+    if hooded: return
+    cx, y0, zb = (lo[0] + hi[0]) / 2, lo[1], hi[2]
+    if not long_hair: return
+    def fall(x, y, z, w, ln, d, rot):
+        bb.cube(head, (x - w / 2, y, z), (w, ln, d), P(lambda f, W, H, s: paint(f, W, H, s, y - y0, total, cut=1.0)), rot=rot, pivot=(x, y, z + d / 2), name='hair_fall', info={'ao': False})
+    L = length
+    fall(cx, y0 + 5.0, zb - 0.7, 7.2, L, 1.1, (0.06, 0, 0)); fall(cx, y0 + 4.0, zb + 0.1, 4.6, L * 0.86, 0.7, (0.08, 0, 0))
+    for sx in (-1, 1): fall(cx + sx * 3.3, y0 + 5.6, zb - 1.5, 1.7, L * 0.92, 1.5, (0.05, 0, -sx * 0.08)); fall(cx + sx * 3.7, y0 + 6.2, zb - 2.9, 1.1, L * 0.66, 1.3, (0.03, 0, -sx * 0.12))
+
+
 def locks(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, seed, hooded=False):
     """(r113) The hair as Touhou Little Maid builds it: a dark ground close to the skull, a rounded crown, and over it locks of three
     tones, each a little turned, of uneven length. Nothing in front of the ears (the user: "顔の横の髪はいらない")."""
@@ -591,7 +692,7 @@ def prepare(r):
         hatted = any(('hat' in b.name or 'hood' in b.name or 'beret' in b.name) for b in r.bones) or any(x.name.startswith('hood') for x in r.sculpt.surfs)
         hooded = any(x.name in ('hood', 'hood_rim') for x in r.sculpt.surfs) or any(b.name.startswith('hood') for b in r.bones)
         L = max(size[1] * 1.3, (back_end - lo[1]) - 5.0) if back_end is not None else size[1] * 1.3
-        if getattr(getattr(r, 'h', None), 'has_hair', True): locks(head, lo, hi, hair, TIP, bangs, build in ('man', 'large', 'player_m'), long_hair, L, ears, hatted, zlib.crc32(r.key.encode()) % 997, hooded)
+        if getattr(getattr(r, 'h', None), 'has_hair', True): maid_hair(head, lo, hi, hair, TIP, bangs, build in ('man', 'large', 'player_m'), long_hair, L, ears, hatted, zlib.crc32(r.key.encode()) % 997, hooded)
         long_hair, side_locks, soft_done = False, False, True
         _finish(r, head, build)
         return True
@@ -648,7 +749,7 @@ def _finish(r, head, build):
     hk = getattr(r, 'head_scale', None)
     if hk is None:
         # (r94, the user: 0.85 for the gods; a child's a little larger)
-        hk = (0.92 if not SOFT else 0.8) if build in ('child', 'kid') else (0.85 if not SOFT else 0.74) if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0
+        hk = (0.92 if not SOFT else 0.8) if build in ('child', 'kid') else (0.85 if not SOFT else 0.76) if build in ('woman', 'man', 'youth', 'large', 'maiden', 'goddess', 'lord', 'youth2') else 1.0 if not SOFT else 0.78
     scale_head(r, float(hk))
     # (r94, "サイズとかもふさわしいのに") the body, to the top of the hair, is what fills the character's height: a crown,
     # horns or a hat stand above it instead of shrinking the body to make room

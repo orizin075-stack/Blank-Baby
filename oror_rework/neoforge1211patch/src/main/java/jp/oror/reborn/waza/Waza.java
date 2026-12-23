@@ -110,6 +110,8 @@ public record Waza(int index, String id, String character, int n, String name, i
         }
         // (059c) the Villager King's four forms' and Azazel's V20 actions (tools/t984/v20_royal.py), after the 984
         load("waza_royal.json", all, by, ids, style, false);
+        // (r113) techniques past a character's twenty-four: Mels's bag of surprises (the user: "ほかにもびっくりギミックいっぱいに")
+        load("waza_extra.json", all, by, ids, style, false);
         ALL = Collections.unmodifiableList(all);
         BY_CHARACTER = Collections.unmodifiableMap(by);
         BY_ID = Collections.unmodifiableMap(ids);
