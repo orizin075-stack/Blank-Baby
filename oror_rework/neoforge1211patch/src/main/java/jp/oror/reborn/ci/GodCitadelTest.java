@@ -89,7 +89,8 @@ public final class GodCitadelTest {
         java.util.Map<BlockPos, Integer> spawnersAtPlacing = new java.util.LinkedHashMap<>();
         final List<String> failed = new ArrayList<>();
         final List<String> notMade = new ArrayList<>();
-        int made;
+        int made, naturals;
+        boolean natural;
         MinecraftServer server;
         long startedAt;
     }
@@ -141,8 +142,8 @@ public final class GodCitadelTest {
             boolean pass = s.made == s.keys.size() && s.placed == s.keys.size() && s.sealsRisen == s.keys.size() && a.floatingTotal == 0
                 && s.failed.isEmpty();
             LOG.info("GODS-RESULT {\"citadels\":{},\"made\":{},\"notMade\":\"{}\",\"placed\":{},\"sealsTried\":{},\"godsRisen\":{},\"missing\":{},\"intruding\":{},\"floatingColumns\":{},"
-                    + "\"indoor\":{},\"dark\":{},\"failed\":\"{}\",\"ticks\":{},\"pass\":{}}",
-                s.keys.size(), s.made, String.join("; ", s.notMade).replace('"', '\''), s.placed, s.sealsTried, s.sealsRisen, a.missingTotal, a.intrudingTotal, a.floatingTotal, a.indoorTotal, a.darkTotal,
+                    + "\"asTheWorldDoes\":{},\"indoor\":{},\"dark\":{},\"failed\":\"{}\",\"ticks\":{},\"pass\":{}}",
+                s.keys.size(), s.made, String.join("; ", s.notMade).replace('"', '\''), s.placed, s.sealsTried, s.sealsRisen, a.missingTotal, a.intrudingTotal, a.floatingTotal, s.naturals, a.indoorTotal, a.darkTotal,
                 String.join("; ", s.failed).replace('"', '\''), a.level.getGameTime() - s.startedAt, pass);
             resultLogged = true;
             state = null;
@@ -227,8 +228,17 @@ public final class GodCitadelTest {
                 StructureStart start = s.audit.start;
                 BoundingBox bb = start.getBoundingBox();
                 s.chunks.clear();
-                for (int x = (bb.minX() >> 4) - 1; x <= (bb.maxX() >> 4) + 1; x++) {
-                    for (int z = (bb.minZ() >> 4) - 1; z <= (bb.maxZ() >> 4) + 1; z++) {
+                // (r113) as the world does it: the start is in its chunk before the land is made, so that the land is made to
+                // fit it (TerrainFit) and the building comes with the chunks' own features; set down on land made
+                // without it, a holy ground stood in a gorge no real one has
+                var home = level.getChunk(start.getChunkPos().x, start.getChunkPos().z, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS);
+                s.natural = home != null && !home.getPersistedStatus().isOrAfter(net.minecraft.world.level.chunk.status.ChunkStatus.NOISE);
+                if (s.natural) {
+                    home.setStartForStructure(level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(key), start);
+                    s.naturals++;
+                }
+                for (int x = (bb.minX() >> 4) - 2; x <= (bb.maxX() >> 4) + 2; x++) {
+                    for (int z = (bb.minZ() >> 4) - 2; z <= (bb.maxZ() >> 4) + 2; z++) {
                         s.chunks.add(new ChunkPos(x, z));
                     }
                 }
@@ -249,7 +259,7 @@ public final class GodCitadelTest {
                 StructureStart start = s.audit.start;
                 ChunkGenerator gen = level.getChunkSource().getGenerator();
                 BoundingBox bb = start.getBoundingBox();
-                for (int x = bb.minX() >> 4; x <= bb.maxX() >> 4; x++) {
+                for (int x = bb.minX() >> 4; x <= bb.maxX() >> 4 && !s.natural; x++) {
                     for (int z = bb.minZ() >> 4; z <= bb.maxZ() >> 4; z++) {
                         ChunkPos cp = new ChunkPos(x, z);
                         start.placeInChunk(level, level.structureManager(), gen, level.getRandom(),
@@ -288,7 +298,7 @@ public final class GodCitadelTest {
                     LOG.info("GOD-SPAWNER-AREA {\"id\":\"{}\",\"lost\":\"{}\"}", s.audit.current.location(), lost);
                 }
                 StructureAudit.audit(s.audit);
-                WorldShot.take(level, s.audit.current.location().getPath(), s.audit.start.getBoundingBox(), 15);
+                WorldShot.take(level, s.audit.current.location().getPath(), s.audit.start.getBoundingBox(), 26);
                 seal(s);
                 release(s);
                 s.phase = 0;
