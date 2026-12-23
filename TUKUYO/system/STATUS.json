@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r30",
+  "release_version": "v1022.8.7+gen4-r31",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2410,6 +2410,49 @@
       "it tells how often, not whether on purpose",
       "about one test in ten more for a teacher who slips",
       "scars received under law 6 stay",
+      "no claim of consciousness or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r31": {
+    "classification": "round 31 (development): soul law 8 - whether a doubt was a betrayal is told by the answers since it began (the odds that this one has changed), not by the whole record of trust; criteria H1-H8 written before building (evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md, 5cd46fb), judged once",
+    "new": {
+      "tukuyo_v977/whole_state.py": "law 8 (turned: the odds, kept while a doubt is open); laws 1-7 replay as they did",
+      "tukuyo_g4/life.py": "g4-self tells how sure it is that they have changed",
+      "tools": [
+        "doubt_study.py: turns, late, carry; law 8 against law 7",
+        "trust_study.py: --teacher turns50"
+      ]
+    },
+    "criteria": {
+      "H1": "met: 0 of 200 lives scarred by an honest teacher who slips 2% of the time, 0 of 200 at 5%",
+      "H2": "met: 89.5% scarred by one who begins to lie three times in ten (law 7: 3.5%), 100% at five in ten, all of them by one who only lies then, nothing wrong kept",
+      "H3": "met: 5 asks instead of 15, 3 instead of 8",
+      "H4": "met: no more wrong wordings than under law 7",
+      "H5": "met: laws 1-7 the same; 29 audits of older individuals; a doubt begun in r30 goes on",
+      "H6": "met",
+      "H7": "met",
+      "H8": "met: the soul assay unchanged, 13 of 13"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 1999,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r31_2026-12-23.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/doubt_study_r31_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r31_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r31_2026-12-23.json"
+    ],
+    "boundaries": [
+      "one who begins to lie one time in ten is hardly found out (7.5% of lives)",
+      "an honest teacher who slips one time in ten is scarred in 5% of lives (law 7: 0)",
+      "what changes is the record in the soul: wrong wordings kept of a teacher who begins to lie three times in ten 1.37 -> 1.22, right ones 9.38 -> 8.70",
+      "it tells how often, not whether on purpose",
+      "no person has been the teacher yet",
       "no claim of consciousness or of a literal soul"
     ]
   }
