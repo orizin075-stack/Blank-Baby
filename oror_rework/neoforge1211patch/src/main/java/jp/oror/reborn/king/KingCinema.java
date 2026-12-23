@@ -74,6 +74,8 @@ public final class KingCinema {
     /** Starts the film of his return into the given form (KingForms.reborn). */
     public static void start(RoyalMob king, ServerLevel sl, int phase) {
         phase = Mth.clamp(phase, 1, 3);
+        // (r113) the camera too: each return seen as a film is
+        jp.oror.reborn.movie.Movies.film(sl, "king" + phase, "villager_king", king, king.position(), king.getYRot(), LENGTH[phase] * 6 / 10, false);   // over before his blow falls: one can stand up to it
         CompoundTag d = king.getPersistentData();
         if (d.getInt(CINE) > 0) {
             finish(king, sl, false);

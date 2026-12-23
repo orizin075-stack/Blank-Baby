@@ -659,9 +659,7 @@ public final class Trials {
         l.playSound(null, mark.getBlockPos(), g.getBoolean("Master") ? SoundEvents.END_PORTAL_SPAWN : SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.BLOCKS, 4F, 0.7F);
         DungeonGates.sayAll(l, mark, g.getString("Say"), ChatFormatting.GOLD);
         if (g.getBoolean("Master")) {
-            for (ServerPlayer p : in(l, new AABB(mark.getBlockPos()).inflate(64, 64, 64))) {
-                title(p, "神域の門", g.getString("Say"), ChatFormatting.GOLD);
-            }
+            jp.oror.reborn.movie.Movies.gate(l, mark, DungeonGates.box(mark, d, 0).getCenter());
         }
         DungeonGates.LOG.info("TRIAL marks {} open at {}", all, mark.getBlockPos().toShortString());
     }
