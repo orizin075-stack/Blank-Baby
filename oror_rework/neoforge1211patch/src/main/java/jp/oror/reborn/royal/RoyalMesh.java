@@ -51,7 +51,7 @@ final class RoyalMesh {
         this.texture = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "textures/entity/" + name + ".png");
         this.glow = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "textures/entity/" + name + "_glow.png");
         int lit = 0;
-        try (InputStream raw = RoyalMesh.class.getResourceAsStream("/assets/oror_supreme_bosses/meshes/" + name + ".bin")) {
+        try (InputStream raw = jp.oror.reborn.client.MeshPack.open(RoyalMesh.class.getResourceAsStream("/assets/oror_supreme_bosses/meshes/" + name + ".bin"))) {
             if (raw == null) {
                 throw new IOException("missing");
             }

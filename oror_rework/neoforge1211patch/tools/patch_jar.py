@@ -10,11 +10,18 @@ in neoforge.mods.toml get the new version. Files under the overlay dir (generate
 entries at the same paths, or are added. Every other entry is copied byte for byte, in the original order.
 """
 import json, os, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # (r113) run with -I: its own neighbour is not found otherwise
+import pack_mesh
 
 # (057) entries the shipped jar carries that nothing reads any more, left out to keep the import zip under 30 MB: the
 # 034 kingdom (four 848 KB pieces), replaced by royal036 (GrandRealmStructure names only royal036/kingdom_<x>_<z>; no
 # template pool, class or data file names royal034)
 DROPPED = ('data/oror_supreme_bosses/structure/royal034/',)
+
+
+def small(name, data):
+    """(r113) the rigs' meshes go in packed (pack_mesh.py; read back by client/MeshPack)."""
+    return pack_mesh.pack(data) if '/meshes/' in name and name.endswith('.bin') else data
 
 
 def main(base, classes, lang, out, old, new, overlay=None):
@@ -51,7 +58,7 @@ def main(base, classes, lang, out, old, new, overlay=None):
                 dropped.append(name)
                 continue
             if name in files:
-                dst.writestr(info, files.pop(name))
+                dst.writestr(info, small(name, files.pop(name)))
                 overlaid += 1
                 continue
             data = src.read(info)
@@ -65,11 +72,11 @@ def main(base, classes, lang, out, old, new, overlay=None):
                 if text.count(f'version="{old}"') != 2:
                     sys.exit(f'expected both mods at version {old} in neoforge.mods.toml')
                 data = text.replace(f'version="{old}"', f'version="{new}"').encode('utf-8')
-            dst.writestr(info, data)
+            dst.writestr(info, small(name, data))
         for name in sorted(compiled):
             dst.writestr(name, compiled[name])
         for name in sorted(files):
-            dst.writestr(name, files[name])
+            dst.writestr(name, small(name, files[name]))
             overlaid += 1
         for name, table in sorted(fragments.items()):
             dst.writestr(name, (json.dumps(table, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
