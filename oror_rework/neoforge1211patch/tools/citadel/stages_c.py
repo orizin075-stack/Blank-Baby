@@ -228,6 +228,9 @@ def ferdinand(g):
             g.set(x, y, z, 'polished_deepslate' if rib else 'waxed_exposed_cut_copper' if abs(u) > .3 else 'light_blue_stained_glass')
             if abs(u) > .85:
                 g.set(x, y - 1, z, 'polished_deepslate')
+            v = min(1, abs(u) + 2 / (ex1 - ex0))                       # no gap where the curve is steep
+            for yy in range(8 + int(round(math.sqrt(max(0, 1 - v * v * .92)) * 4)) + 1, y):
+                g.set(x, yy, z, 'polished_deepslate' if rib else 'waxed_exposed_cut_copper')
         if (z - 20) % 6 == 0 or z == 46:
             for x in (ex0, ex1):
                 for y in range(1, 9):
