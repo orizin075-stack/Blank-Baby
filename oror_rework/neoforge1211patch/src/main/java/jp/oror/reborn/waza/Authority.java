@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
  * are, not a technique they use. Only in a raid ({@link Raid}: a player's fight with a god), each small, each told to the one who meets it.
  * <ul>
  * <li>Hephaistos: a way of attack seen once is designed against: the same weapon again and again tells less and less (to -30%), another tells whole;</li>
- * <li>Arcana: now and then a blow is fated to miss; Ain Soph Aur: he takes the branch in which it did not land;</li>
+ * <li>Arcana: now and then a blow is fated to miss; Ain Soph Aur: he takes the branch in which it did not land (what missed is added to the next that lands);</li>
  * <li>Ouroboros: a shot's end is joined to its beginning, and it is the shooter's;</li>
  * <li>Angra Mainyu: the most murderous of the last five seconds is answered with a curse of the same;</li>
  * <li>Gokuka: whoever strikes it from near is stained: for five seconds healing takes by half;</li>
@@ -82,13 +82,19 @@ public final class Authority {
             }
             case "arcana" -> {
                 if (b.getRandom().nextInt(8) == 0) {
-                    miss(e, sl, b, by, "§e運命の糸が手繰られ、一撃は外れた");
+                    owe(b, by, e.getNewDamage());
+                    miss(e, sl, b, by, "§e運命の糸が手繰られ、一撃は外れた——その重みは次の一撃に乗る");
+                } else {
+                    paid(e, b, by);
                 }
             }
             case "ain_sof_aur" -> {
                 if (b.getRandom().nextInt(9) == 0) {
-                    miss(e, sl, b, by, "§d「当たらなかった世界」が選ばれた");
+                    owe(b, by, e.getNewDamage());
+                    miss(e, sl, b, by, "§d「当たらなかった世界」が選ばれた——次の一撃は、二つの世界の分だけ重い");
                     sl.sendParticles(ParticleTypes.REVERSE_PORTAL, b.getX(), b.getY(0.5), b.getZ(), 30, 0.5, 0.8, 0.5, 0.05);
+                } else {
+                    paid(e, b, by);
                 }
             }
             case "ouroboros" -> {
@@ -132,6 +138,21 @@ public final class Authority {
             }
             default -> {
             }
+        }
+    }
+
+    /** What a blow that was made to miss would have done: the next to land carries it (a fight of a quarter of an hour is not to grow longer by chance alone). */
+    private static final Map<SupremeEntity, Map<UUID, Float>> OWED = new WeakHashMap<>();
+
+    private static void owe(SupremeEntity b, LivingEntity by, float amount) {
+        OWED.computeIfAbsent(b, x -> new HashMap<>()).merge(by.getUUID(), amount, Float::sum);
+    }
+
+    private static void paid(LivingDamageEvent.Pre e, SupremeEntity b, LivingEntity by) {
+        Map<UUID, Float> m = OWED.get(b);
+        Float f = m == null ? null : m.remove(by.getUUID());
+        if (f != null) {
+            e.setNewDamage(e.getNewDamage() + f);
         }
     }
 

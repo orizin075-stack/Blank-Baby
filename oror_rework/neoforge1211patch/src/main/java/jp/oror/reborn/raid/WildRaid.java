@@ -37,19 +37,22 @@ import org.slf4j.LoggerFactory;
 /**
  * (r113, the user: "王都に野生の火竜とか複数体外部から襲撃させて防衛できるか知りたい") Wild beasts come at the capital from outside its walls:
  * /oror wildraid start [1-3] (an operator, anywhere): 1 three grown fire dragons, 2 six dragons of all three kinds, old ones
- * among them, 3 five of the oldest fire dragons with cyclopes and trolls on the ground. They are the wild ones Ice and Fire
- * makes, no stronger and no weaker; they are only shown the way (a resident as their prey when they have none). What the
+ * among them, 3 five of the oldest fire dragons with cyclopes on the ground. They are the wild ones Ice and Fire makes, no
+ * stronger and no weaker; they are only shown the way: flown over the walls (left to themselves they came down on the farms
+ * outside and ate the cattle), and there the nearest resident is their prey. What the
  * capital did about it is told at the end: who fell, who struck, how long it took. It never happens of itself.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class WildRaid {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
-    private static final int LIMIT = 7200, OUT = 230;
+    private static final int LIMIT = 7200;
+    /** Blocks from the castle: the town's third wall stands at about 335, the beasts come from beyond it; whom they may prey on. */
+    private static final int WALL = 335, OUT = 430, TOWN = 340;
     /** kind, how many, the age in days (a dragon's stage: 25 a stage, the fifth from 100). */
     private static final Object[][][] WAVES = {
         {{"iceandfire:fire_dragon", 3, 80}},
         {{"iceandfire:fire_dragon", 3, 100}, {"iceandfire:ice_dragon", 2, 90}, {"iceandfire:lightning_dragon", 1, 90}},
-        {{"iceandfire:fire_dragon", 5, 125}, {"iceandfire:cyclops", 3, 0}, {"iceandfire:troll", 8, 0}},
+        {{"iceandfire:fire_dragon", 5, 125}, {"iceandfire:cyclops", 4, 0}},          // no trolls: the day turns them to stone
     };
     public static volatile Raid now;
     /** The last raid's account (the check reads it). */
@@ -64,6 +67,8 @@ public final class WildRaid {
         public int wave, peak;
         public long since;
         public final List<Mob> beasts = new ArrayList<>();
+        /** Those that have reached the town and fight as they will. */
+        final java.util.Set<UUID> come = new java.util.HashSet<>();
         final Map<UUID, Float> life = new java.util.HashMap<>();
         public final Map<String, Integer> fallen = new TreeMap<>(), slain = new TreeMap<>(), slayers = new TreeMap<>();
         public final Map<String, Double> dealt = new TreeMap<>();
@@ -116,9 +121,11 @@ public final class WildRaid {
         for (Object[] k : WAVES[wave - 1]) {
             EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse((String) k[0])).orElse(null);
             for (int i = 0; t != null && i < (Integer) k[1]; i++, n++) {
-                double a = Math.PI * 2 * n / all + 0.4;
-                int age = (Integer) k[2], x = r.middle.getX() + (int) (Math.cos(a) * OUT), z = r.middle.getZ() + (int) (Math.sin(a) * OUT);
+                int age = (Integer) k[2];
+                double a = age > 0 ? Math.PI * 2 * n / all + 0.4 : Math.PI / 2 * (n % 4) + 0.02;          // on foot: up the roads to the four gates
+                int x = r.middle.getX() + (int) (Math.cos(a) * OUT), z = r.middle.getZ() + (int) (Math.sin(a) * OUT);
                 level.getChunk(x >> 4, z >> 4);
+                wake(level, new BlockPos(x, 64, z));
                 int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 if (!(t.create(level) instanceof Mob m)) {
                     continue;
@@ -127,6 +134,7 @@ public final class WildRaid {
                 m.finalizeSpawn(level, level.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.EVENT, null);
                 if (age > 0) {
                     call(m, "setAgeInDays", int.class, age);
+                    call(m, "growDragon", int.class, 0);                                   // its life and its strength reckoned from that age
                     call(m, "setHovering", boolean.class, true);
                     call(m, "setFlying", boolean.class, true);
                     m.setHealth(m.getMaxHealth());
@@ -156,6 +164,45 @@ public final class WildRaid {
         }
     }
 
+    /** The world about a beast moves though no player is near. */
+    private static void wake(ServerLevel l, BlockPos p) {
+        l.getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.PORTAL, new net.minecraft.world.level.ChunkPos(p), 6, p);
+    }
+
+    /** Still on its feet: a slain dragon lies there and says it is alive. */
+    public static boolean up(Mob b) {
+        return !b.isRemoved() && b.getHealth() > 0F;
+    }
+
+    private static boolean dragon(Mob b) {
+        return EntityType.getKey(b.getType()).getPath().endsWith("_dragon");
+    }
+
+    /** On the way to the town: a dragon keeps to the air and to its course, a beast on foot goes on step by step. */
+    private static void lead(Raid r, Mob b, double d, long age) {
+        double mx = r.middle.getX() + 0.5, mz = r.middle.getZ() + 0.5;
+        if (dragon(b)) {
+            if (b.getTarget() != null) {
+                b.setTarget(null);
+            }
+            try {
+                Object f = b.getClass().getField("flightManager").get(b);
+                f.getClass().getMethod("setFlightTarget", net.minecraft.world.phys.Vec3.class).invoke(f, new net.minecraft.world.phys.Vec3(mx, r.middle.getY() + 50, mz));
+            } catch (ReflectiveOperationException ex) {
+                if (age % 200 == 0) {
+                    LOG.warn("WILD-RAID flight {}", ex.toString());
+                }
+            }
+            if (age % 10 == 0) {
+                call(b, "setHovering", boolean.class, false);
+                call(b, "setFlying", boolean.class, true);
+            }
+        } else if (age % 20 == 0 && (b.getTarget() == null || b.getTarget().distanceToSqr(b) > 24 * 24)) {
+            double k = Math.min(1, 24 / Math.max(1, d)), x = b.getX() + (mx - b.getX()) * k, z = b.getZ() + (mz - b.getZ()) * k;
+            b.getNavigation().moveTo(x, r.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)), z, 1.1);
+        }
+    }
+
     private static String names(Raid r) {
         Map<String, Integer> m = new TreeMap<>();
         r.beasts.forEach(b -> m.merge(EntityType.getKey(b.getType()).getPath(), 1, Integer::sum));
@@ -163,7 +210,7 @@ public final class WildRaid {
     }
 
     public static List<LivingEntity> people(Raid r) {
-        return GodInvasion.residents(r.level, r.middle, 144);
+        return GodInvasion.residents(r.level, r.middle, TOWN);
     }
 
     private static int kings(Raid r) {
@@ -177,35 +224,53 @@ public final class WildRaid {
             return;
         }
         long age = r.level.getGameTime() - r.since;
-        if (age % 40 == 0) {
-            List<LivingEntity> prey = null;
-            for (Mob b : r.beasts) {
-                if (!b.isAlive() || b.isRemoved()) {
-                    continue;
+        List<LivingEntity> prey = null;
+        for (Mob b : r.beasts) {
+            if (!up(b)) {
+                continue;
+            }
+            double d = Math.hypot(b.getX() - r.middle.getX(), b.getZ() - r.middle.getZ());
+            r.nearest = Math.min(r.nearest, d);
+            if (age % 100 == 0) {
+                wake(r.level, b.blockPosition());
+            }
+            if (d < WALL - 90 || d < WALL + 40 && b.getLastHurtByMob() != null && b.tickCount - b.getLastHurtByMobTimestamp() < 60) {
+                if (r.come.add(b.getUUID())) {
+                    LOG.info("WILD-RAID-COME {\"t\":{},\"who\":\"{}\",\"at\":{}}", age, EntityType.getKey(b.getType()).getPath(), (int) d);
                 }
-                double d = Math.hypot(b.getX() - r.middle.getX(), b.getZ() - r.middle.getZ());
-                r.nearest = Math.min(r.nearest, d);
+            } else if (d > WALL + 60) {
+                r.come.remove(b.getUUID());
+            }
+            if (!r.come.contains(b.getUUID())) {
+                lead(r, b, d, age);
+            } else if (age % 40 == 0) {
+                if (prey == null) {
+                    prey = people(r);
+                }
                 LivingEntity t = b.getTarget();
-                if (t == null || !t.isAlive() || t.distanceToSqr(b) > 300 * 300) {
-                    if (prey == null) {
-                        prey = people(r);
-                    }
+                if (t == null || !t.isAlive() || !(prey.contains(t) || t instanceof net.minecraft.world.entity.player.Player)) {
                     // the nearest who stands under the sky: what a dragon coming over the wall would see first
                     prey.stream().filter(p -> r.level.canSeeSky(p.blockPosition().above())).min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(b))).ifPresent(b::setTarget);
+                }
+                // the alarm is raised (as when a god comes): who can fight and stands near turns on it
+                for (LivingEntity x : GodInvasion.residents(r.level, b.blockPosition(), 64)) {
+                    if (x instanceof Mob m && GodInvasion.defender(m) && !m.isNoAi() && (m.getTarget() == null || !m.getTarget().isAlive() || m.getTarget().getHealth() <= 0F) && m.canAttack(b)) {
+                        m.setTarget(b);
+                    }
                 }
             }
         }
         if (age % 200 == 0) {
             StringBuilder s = new StringBuilder();
             for (Mob b : r.beasts) {
-                s.append(String.format(Locale.ROOT, "%s%s %.0f/%.0f @%.0f y%.0f", s.isEmpty() ? "" : "; ", EntityType.getKey(b.getType()).getPath(), b.isAlive() ? b.getHealth() : 0, b.getMaxHealth(),
+                s.append(String.format(Locale.ROOT, "%s%s %.0f/%.0f @%.0f y%.0f", s.isEmpty() ? "" : "; ", EntityType.getKey(b.getType()).getPath(), up(b) ? b.getHealth() : 0, b.getMaxHealth(),
                     Math.hypot(b.getX() - r.middle.getX(), b.getZ() - r.middle.getZ()), b.getY()));
             }
             int on = (int) people(r).stream().filter(p -> p instanceof Mob m && m.getTarget() != null && m.getTarget().getTags().contains("oror_wildraid")).count();
             r.peak = Math.max(r.peak, on);
             LOG.info("WILD-RAID-STEP {\"t\":{},\"beasts\":\"{}\",\"aimedAtBy\":{},\"fallen\":\"{}\"}", age, s, on, r.fallen);
         }
-        if (r.beasts.stream().noneMatch(b -> b.isAlive() && !b.isRemoved())) {
+        if (r.beasts.stream().noneMatch(WildRaid::up)) {
             end(r, "すべて倒した");
         } else if (age >= LIMIT) {
             end(r, "時間切れ");
@@ -215,14 +280,14 @@ public final class WildRaid {
     private static void end(Raid r, String how) {
         now = null;
         long took = r.level.getGameTime() - r.since;
-        int left = (int) r.beasts.stream().filter(b -> b.isAlive() && !b.isRemoved()).count(), lost = r.fallen.values().stream().mapToInt(Integer::intValue).sum();
+        int left = (int) r.beasts.stream().filter(WildRaid::up).count(), lost = r.fallen.values().stream().mapToInt(Integer::intValue).sum();
         boolean held = left == 0 && kings(r) >= r.kingBefore;
         last = String.format(Locale.ROOT, "{\"wave\":%d,\"end\":\"%s\",\"held\":%b,\"ticks\":%d,\"beasts\":\"%s\",\"left\":%d,\"people\":%d,\"lost\":%d,\"fallen\":\"%s\",\"kingBefore\":%d,\"kingAfter\":%d,"
                 + "\"nearest\":%.0f,\"firstHit\":%d,\"firstDown\":%d,\"firstLoss\":%d,\"aimedAtBy\":%d,\"slayers\":\"%s\",\"dealt\":\"%s\"}", r.wave, how, held, took, names(r), left, r.before, lost, r.fallen,
             r.kingBefore, kings(r), r.nearest, r.firstHit, r.firstDown, r.firstLoss, r.peak, r.slayers, round(r.dealt));
         LOG.info("WILD-RAID {}", last);
         for (Mob b : r.beasts) {
-            if (b.isAlive() && !b.isRemoved()) {
+            if (up(b)) {
                 b.discard();
             }
         }
@@ -276,7 +341,7 @@ public final class WildRaid {
             if (r.firstDown < 0) {
                 r.firstDown = r.level.getGameTime() - r.since;
             }
-        } else if (RoyalMob.civilian(e.getEntity()) && e.getEntity().blockPosition().distSqr(r.middle) < 260 * 260) {
+        } else if (RoyalMob.civilian(e.getEntity()) && e.getEntity().blockPosition().distSqr(r.middle) < 460 * 460) {
             r.fallen.merge(name, 1, Integer::sum);
             if (r.firstLoss < 0) {
                 r.firstLoss = r.level.getGameTime() - r.since;

@@ -27,7 +27,7 @@ public final class WildRaidTest {
     private static final List<ChunkPos> CHUNKS = new ArrayList<>();
     private static final List<String> OUT = new ArrayList<>();
     private static int wave, held;
-    private static long at, blocks, t0;
+    private static long at, blocks, town, t0;
     private static double worst, sum;
     private static int n;
     private static boolean loaded;
@@ -56,8 +56,8 @@ public final class WildRaidTest {
         at = l.getGameTime();
         BlockPos m = s.center();
         ChunkPos c = new ChunkPos(m);
-        for (int dx = -15; dx <= 15; dx++) {
-            for (int dz = -15; dz <= 15; dz++) {
+        for (int dx = -18; dx <= 18; dx++) {
+            for (int dz = -18; dz <= 18; dz++) {
                 CHUNKS.add(new ChunkPos(c.x + dx, c.z + dz));
                 CitadelChunkLoading.force(l, c.x + dx, c.z + dz, true);
             }
@@ -65,9 +65,13 @@ public final class WildRaidTest {
         return 1;
     }
 
-    private static long count() {
+    private static long count(boolean town) {
         long k = 0;
+        CitadelSites.Site site = CitadelSites.capital();
         for (ChunkPos p : CHUNKS) {
+            if (town && !site.contains(p.x, p.z, 0)) {
+                continue;
+            }
             LevelChunk c = level.getChunkSource().getChunkNow(p.x, p.z);
             if (c == null) {
                 continue;
@@ -111,7 +115,7 @@ public final class WildRaidTest {
         if (n > 0) {                                              // one has just ended
             OUT.add(WildRaid.last);
             held += WildRaid.last.contains("\"held\":true") ? 1 : 0;
-            LOG.info(String.format(java.util.Locale.ROOT, "WILD-RAID-COST {\"wave\":%d,\"blocksLost\":%d,\"msAvg\":%.1f,\"msMax\":%.0f}", wave, blocks - count(), sum / n, worst));
+            LOG.info(String.format(java.util.Locale.ROOT, "WILD-RAID-COST {\"wave\":%d,\"blocksLost\":%d,\"townLost\":%d,\"msAvg\":%.1f,\"msMax\":%.0f}", wave, blocks - count(false), town - count(true), sum / n, worst));
             n = 0;
             sum = worst = 0;
             at = now + 400;
@@ -127,7 +131,8 @@ public final class WildRaidTest {
             resultLogged = true;
             return;
         }
-        blocks = count();
+        blocks = count(false);
+        town = count(true);
         wave++;
         if (WildRaid.begin(level, wave) == null) {
             LOG.info("WILD-RAID {\"wave\":{},\"end\":\"nothing came\"}", wave);
