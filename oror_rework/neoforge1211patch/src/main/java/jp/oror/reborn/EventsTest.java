@@ -389,6 +389,8 @@ public final class EventsTest {
             case 1 -> {
                 r.best = Math.max(r.best, r.raid.getTotalRaidersAlive());
                 if (!marked(r, "OrorMessenger").isEmpty()) {
+                    // (r113) the village's guards killed him before he was home: here his way home is what is looked at
+                    marked(r, "OrorMessenger").forEach(m -> m.setInvulnerable(true));
                     r.note.put("messengerAt", age);
                     r.sub = 2;
                 } else if (r.raid.isOver() || r.raid.isStopped() || age > 3000) {

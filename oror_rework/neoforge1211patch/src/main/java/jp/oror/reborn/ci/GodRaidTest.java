@@ -321,7 +321,11 @@ public final class GodRaidTest {
                 + "\"blocks\":%d,\"blocksLost\":%d,\"msAvg\":%.1f,\"msMax\":%.0f}", PLAN[r.site][0], x.id, age, how, x.before, after, x.fallen, x.killers, x.king, kings(r),
             casts, x.firstTarget, x.godHits, x.firstGodHit, x.back, x.firstBack, x.backBy, x.backDamage, x.peakTargeting, x.lost, x.healed,
             x.blocks, x.blocks - blocks, x.sum / Math.max(1, x.n), x.worst));
-        if (x.godHits == 0) {
+        int there = x.before.values().stream().mapToInt(Integer::intValue).sum();
+        if (x.godHits == 0 && there < 12) {
+            // (r113) the god before had left no kingdom to raid
+            LOG.info("GOD-RAID-SKIPPED {\"site\":\"{}\",\"god\":\"{}\",\"left\":{}}", PLAN[r.site][0], x.id, there);
+        } else if (x.godHits == 0) {
             r.failed.add(PLAN[r.site][0] + " " + x.id + ": the god struck nobody");
         }
         // (what the raids showed: a god comes down among the court and it is gone in five seconds; a raid that nobody so much

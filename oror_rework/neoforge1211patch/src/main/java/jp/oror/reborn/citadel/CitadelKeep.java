@@ -105,9 +105,18 @@ public final class CitadelKeep {
 
     private static List<Container> near(Kept k) {
         List<Container> out = new ArrayList<>();
-        for (BlockEntity be : k.level().getChunkAt(k.pos()).getBlockEntities().values()) {
-            if (be instanceof Container c && !be.getBlockPos().equals(k.pos()) && be.getBlockPos().distSqr(k.pos()) <= 144) {
-                out.add(c);
+        // (r113) the chunks round it too, and twenty-four blocks: where a hall's chests have moved next door nothing is set on the floor
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                net.minecraft.world.level.chunk.LevelChunk ch = k.level().getChunkSource().getChunkNow((k.pos().getX() >> 4) + dx, (k.pos().getZ() >> 4) + dz);
+                if (ch == null) {
+                    continue;
+                }
+                for (BlockEntity be : ch.getBlockEntities().values()) {
+                    if (be instanceof Container c && !be.getBlockPos().equals(k.pos()) && be.getBlockPos().distSqr(k.pos()) <= 576) {
+                        out.add(c);
+                    }
+                }
             }
         }
         out.sort(java.util.Comparator.comparingDouble(c -> ((BlockEntity) c).getBlockPos().distSqr(k.pos())));
