@@ -31,6 +31,8 @@ def recipes():
     out.update(seakings.RECIPES)
     import creatures_sheet                    # (r113) the ones who are no people, after the user's sheets
     out.update(creatures_sheet.RECIPES)
+    import creatures_sheet2                   # (r113) a second pass at those furthest from the sheets
+    out.update(creatures_sheet2.RECIPES)
     return out
 
 
