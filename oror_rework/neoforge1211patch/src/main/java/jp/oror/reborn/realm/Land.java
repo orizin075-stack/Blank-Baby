@@ -189,7 +189,7 @@ final class Land {
         Set<BlockPos> logs = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
         todo.add(at.immutable());
-        while (!todo.isEmpty() && logs.size() < 160) {
+        while (!todo.isEmpty() && logs.size() < 640) {
             BlockPos p = todo.poll();
             if (!l.isLoaded(p) || !l.getBlockState(p).is(BlockTags.LOGS) || !logs.add(p)) {
                 continue;
@@ -208,6 +208,10 @@ final class Land {
         // the posts of a house are logs too: a tree has leaves
         Set<BlockPos> leaves = new HashSet<>();
         for (BlockPos p : logs) {
+            // (inside a thick trunk there are none)
+            if (l.getBlockState(p.north()).is(BlockTags.LOGS) && l.getBlockState(p.south()).is(BlockTags.LOGS) && l.getBlockState(p.east()).is(BlockTags.LOGS)) {
+                continue;
+            }
             for (BlockPos q : BlockPos.betweenClosed(p.offset(-3, -1, -3), p.offset(3, 3, 3))) {
                 BlockState s = l.isLoaded(q) ? l.getBlockState(q) : Blocks.AIR.defaultBlockState();
                 // (leaves someone has set stay, and make no tree of a cabin)
@@ -224,6 +228,23 @@ final class Land {
         }
         for (BlockPos p : leaves) {
             air(l, p);
+        }
+        // what hung on it falls with it; the leaves beyond learn that their trunk is gone (and wither as the game has it)
+        leaves.addAll(logs);
+        for (BlockPos p : leaves) {
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                BlockPos q = p.relative(d);
+                BlockState s = l.isLoaded(q) ? l.getBlockState(q) : Blocks.AIR.defaultBlockState();
+                if (s.is(Blocks.VINE) || s.is(Blocks.COCOA)) {
+                    BlockPos.MutableBlockPos m = q.mutable();
+                    while (l.getBlockState(m).is(Blocks.VINE) || l.getBlockState(m).is(Blocks.COCOA)) {
+                        l.setBlock(m, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                        m.move(0, -1, 0);
+                    }
+                } else if (s.is(BlockTags.LEAVES)) {
+                    l.scheduleTick(q, s.getBlock(), 1);
+                }
+            }
         }
     }
 

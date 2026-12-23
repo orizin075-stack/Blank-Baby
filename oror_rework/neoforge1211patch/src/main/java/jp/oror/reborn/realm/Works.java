@@ -219,7 +219,7 @@ final class Works {
         for (int k = 0; k < blocks * 12 && lot.step < n * n; k++) {
             int i = lot.step++, x = r.center.getX() - h + i % n, z = r.center.getZ() - h + i / n;
             int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-            for (int q = 0; q < 40; q++) {
+            for (int q = 0; q < 48; q++) {
                 BlockState s = l.getBlockState(m.set(x, y - q, z));
                 if (s.is(BlockTags.LOGS) && Land.earth(l.getBlockState(m.below()))) {
                     if (Math.floorMod(x * 31 + z * 17, 7) != 0 || Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < 12) {
@@ -236,7 +236,7 @@ final class Works {
                     }
                     break;
                 }
-                if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced()) {
+                if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced() && !s.is(Blocks.VINE) && !s.is(Blocks.COCOA)) {
                     break;
                 }
             }
