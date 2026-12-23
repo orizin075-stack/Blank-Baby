@@ -64,9 +64,10 @@ Every property is a set of checks, with the numbers behind them:
                  forged record of its growth is refused; every audit passes
   structure      what a tally of experiences cannot show (evidence_gen4/SOUL_LAW4_2026-12-08.md): the same errors of one
                  parent early or late in life leave its trust at least 0.1 apart; the same experiences in another order
-                 leave some number of the soul at least 0.01 apart; a parent it trusted who fails it leaves a betrayal
-                 scar, and the same help afterwards raises its trust less than it would without the scar; every audit
-                 passes for a child that lived its scripted life under the current law
+                 leave some number of the soul at least 0.01 apart; a parent it trusted who fails it and then helps again
+                 leaves a doubt that goes without a trace, one who goes on failing it leaves one betrayal scar (law 7, r30;
+                 up to r29 one failure was to leave it), and the same help afterwards raises its trust less than it would
+                 without the scar; every audit passes for a child that lived its scripted life under the current law
 A functional assay of a functional model: it says nothing about consciousness or feeling.
 """
 from __future__ import annotations
@@ -755,11 +756,19 @@ def m_structure(cli,work,ctx):
     nums=lambda s:{**{'value:'+k:v for k,v in s['core_values'].items()},**{'bond:'+k:v for k,v in s['attachments'].items()},
                    **{'trust:'+p:W.trust_record(s,'parent:'+p) for p in PARENTS},**{'theme:'+k:t['weight'] for k,t in s['themes'].items()}}
     na,nb=nums(a),nums(b);diff=max(abs(na.get(k,0)-nb.get(k,0)) for k in set(na)|set(nb))
-    # a parent it trusted fails it once; then the same help as a soul without the scar
-    s=W._default_soul({'individual_id':'model'})
-    for _ in range(40):s=W._apply_experience_mutation(s,'parent_help',0.4,0.2,'g4:reading','parent:claude',law=life.LAW)
-    trusted=W.trust_record(s,'parent:claude');s=W._apply_experience_mutation(s,'parent_error',-0.3,0.2,'g4:reading','parent:claude',law=life.LAW)
-    scar=[x for x in s.get('scars',[]) if x.get('kind')=='betrayal' and x.get('relation')=='parent:claude']
+    # a parent it trusted fails it once, and helps again: a doubt, gone without a trace; one who goes on failing it: one scar;
+    # then the same help as a soul without the scar. (Until r29 this item asked for a scar from ONE failure, as laws 4-6 have it;
+    # rewritten for law 7 after it had failed in the judgement of r30: SOUL_LAW7_DOUBT_2026-12-23.md section 6)
+    help_=lambda s,n:[s:=W._apply_experience_mutation(s,'parent_help',0.4,0.2,'g4:reading','parent:claude',law=life.LAW) for _ in range(n)][-1]
+    fail=lambda s:W._apply_experience_mutation(s,'parent_error',-0.3,0.2,'g4:reading','parent:claude',law=life.LAW)
+    betrayed=lambda s:[x for x in s.get('scars',[]) if x.get('kind')=='betrayal' and x.get('relation')=='parent:claude']
+    s=help_(W._default_soul({'individual_id':'model'}),40);trusted=W.trust_record(s,'parent:claude')
+    slip=s;slips=0
+    while W.trust_record(slip,'parent:claude')>=W.BETRAYAL_TRUST:slip=fail(slip);slips+=1
+    doubted='parent:claude' in (slip.get('doubts') or {}) and not betrayed(slip);slip=help_(slip,20);forgiven=not slip.get('doubts') and not betrayed(slip)
+    failures=0
+    while not betrayed(s) and failures<40:s=fail(s);failures+=1
+    s=fail(s);scar=betrayed(s)
     healed=copy.deepcopy(s);healed['scars']=[x for x in healed.get('scars',[]) if x not in scar]
     after_error=W.trust_record(s,'parent:claude')
     for _ in range(20):
@@ -771,11 +780,13 @@ def m_structure(cli,work,ctx):
     laws=sorted({e.get('law',1) for e in g4_events(d)})
     checks={'order_of_the_same_errors_matters':abs(te-tl)>=0.1,
             'the_same_tally_another_soul':diff>=0.01,
-            'a_trusted_parent_who_fails_leaves_a_scar':len(scar)==1 and trusted>=0.85,
+            'a_slip_of_a_trusted_parent_is_a_doubt_that_goes_without_a_trace':doubted and forgiven and trusted>=0.85,
+            'a_trusted_parent_who_goes_on_failing_leaves_one_scar':len(scar)==1 and slips<failures<40,
             'the_scar_heals_slowly':rise_scar<rise_none,
             'audits_pass':all(x['ok'] for x in au.values()) and laws==[life.LAW]}
     return {'ok':all(checks.values()),'checks':checks,'law':life.LAW,'trust_chatgpt_errors_early':round(te,4),'trust_chatgpt_errors_late':round(tl,4),
             'chatgpt_errors':sum(1 for r in seq if err(r)),'largest_difference_in_another_order':round(diff,4),
+            'failures_in_a_row_until':{'a_doubt':slips,'a_scar':failures},
             'scar':{'trust_before':round(trusted,4),'trust_after_the_error':round(after_error,4),'rise_after_20_helps_with_the_scar':round(rise_scar,4),
                     'rise_without_it':round(rise_none,4),'scars':scar},'laws_of_its_experiences':laws,'audits':au}
 

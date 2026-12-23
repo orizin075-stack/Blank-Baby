@@ -344,7 +344,7 @@ def m7_toy(work,quick):
     shuffled=list(exs);random.Random(5).shuffle(shuffled)
     sc={'order_of_the_same_errors_matters':abs(t.trust('chatgpt',early)-t.trust('chatgpt',late))>=0.1,
         'the_same_tally_another_soul':tally_of(exs)!=tally_of(shuffled),
-        'a_trusted_parent_who_fails_leaves_a_scar':False,'the_scar_heals_slowly':False}
+        'a_slip_of_a_trusted_parent_is_a_doubt_that_goes_without_a_trace':False,'a_trusted_parent_who_goes_on_failing_leaves_one_scar':False,'the_scar_heals_slowly':False}
     res['structure']={'ok':all(sc.values()),'checks':sc}
     return {'passed':sum(1 for x in res.values() if x['ok']),'of':len(res),'measures':res}
 

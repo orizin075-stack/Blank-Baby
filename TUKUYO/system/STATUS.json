@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r29",
+  "release_version": "v1022.8.7+gen4-r30",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2367,6 +2367,49 @@
       "a teacher who is right about the tests only is not found out",
       "one slip of a teacher it trusted fully leaves a scar for good",
       "one notebook alone teaches nothing any more (g4-beg): it cannot answer problems that are new every time",
+      "no claim of consciousness or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r30": {
+    "classification": "round 30 (development): soul law 7 - a failure of one it trusted is a doubt first, gone without a trace when the trust is back, a scar only when the trust is lost; criteria F1-F7 written before building (evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md, 519afca), the design changed twice on other seeds before the judgement (section 5.5), judged once",
+    "new": {
+      "tukuyo_v977/whole_state.py": "law 7; laws 1-6 replay as they did",
+      "tukuyo_g4/trusting.py": "a lone teacher in doubt is tested at every ask",
+      "tukuyo_g4/wish.py": "says that it doubts, and that it believes again",
+      "tools": [
+        "doubt_study.py"
+      ]
+    },
+    "criteria": {
+      "F1": "met: 0% of lives scarred by an honest teacher who slips 2% or 5% of the time (law 6: 38% and 67%)",
+      "F2": "met: 200 of 200 scarred, nothing wrong kept",
+      "F3": "met",
+      "F4": "met: at most 0.05 more wrong wordings than under law 6",
+      "F5": "met: 200 histories of each of the laws 1-6 the same; 20 audits of older individuals",
+      "F6": "met",
+      "F7": "NOT met as written: the soul assay was 12 of 13 - its 13th item, written for law 4, asks for a scar from one failure, which F3 forbids (overlooked when the criteria were written); the item was rewritten for law 7 after the judgement and is met then"
+    },
+    "verdict": "F1-F6 met, F7 not met as written",
+    "full_suite": {
+      "passed": 1987,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r30_2026-12-23.txt"
+    },
+    "soul_assay": "12 of 13 as judged; 13 of 13 with the item structure rewritten for law 7",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/doubt_study_r30_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r30_as_judged_2026-12-23.json",
+      "../evidence_gen4/data/soul_assay_r30_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r30_2026-12-23.json"
+    ],
+    "boundaries": [
+      "a teacher trusted fully who then lies three times in ten leaves a scar in 5% of lives only (law 6: all); it stays in doubt (looked at after the judgement)",
+      "one who helped 40 times has to fail 16 times in a row before the scar (law 6: once)",
+      "it tells how often, not whether on purpose",
+      "about one test in ten more for a teacher who slips",
+      "scars received under law 6 stay",
       "no claim of consciousness or of a literal soul"
     ]
   }

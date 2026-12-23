@@ -33,6 +33,7 @@
 | `wish_study.py` | r27：自分から先生に頼んで学べるかを測る（条件 N1〜N9。記録は `../../evidence_gen4/SOUL_ASKS_R27_2026-12-22.md`）。半分 B は合計だけを見る。`--make --half pool` で、`realtime_life.py --beg-every` 用の先生のノートを作る |
 | `likes_study.py` | r28：生きてきた経験の違いが、頼む中身の違いになるかを測る（条件 M1〜M6。記録は `../../evidence_gen4/SOUL_LIKES_R28_2026-12-22.md`） |
 | `trust_study.py` | r29：先生が 1 人だけのとき、うそに気づけるかを測る（条件 T1〜T8。記録は `../../evidence_gen4/SOUL_TESTS_R29_2026-12-23.md`） |
+| `doubt_study.py` | r30：言いまちがいと裏切りを見分けるかを測る（条件 F1〜F6。記録は `../../evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md`） |
 | `form_study.py` | r25：3 つの例から自分で読み手を書けるかを測る（条件 L1〜L5。記録は `../../evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。半分 B は合計だけを見る |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |
