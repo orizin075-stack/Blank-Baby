@@ -86,8 +86,8 @@ def _sign_huang(r, h):
 
 def _sign_ferdinand(r, h):
     # the monocle; small cogs turning about him
-    SC.torus(h.head, (-1.9, h.head_top + h.hs * 0.625, -h.hs / 2 - 0.35), 1.05, 0.14, M('metal', '#d8b050'), axis='z', k=6, n=20, name='monocle')
-    _chain(r, h.head, (-2.9, h.head_top + h.hs * 0.62, -h.hs / 2 - 0.35), 5, '#d8b050', 'monocle_chain')
+    SC.torus(h.head, (-1.9, h.head_top + h.hs * 0.75, -h.hs / 2 - 0.35), 1.05, 0.14, M('metal', '#d8b050'), axis='z', k=6, n=20, name='monocle')
+    _chain(r, h.head, (-2.9, h.head_top + h.hs * 0.75, -h.hs / 2 - 0.35), 5, '#d8b050', 'monocle_chain')
     orbiters(r, h.torso, (0, h.top + 1, 0), M('metal', '#b89a60', rivets=True), count=4, radius=8, size=1.4, speed=0.03, name='cogs')
 
 
@@ -223,7 +223,8 @@ def ornaments(r, h, metal, gem, cloth):
 
 def recipe(fn):
     def made():
-        return _regalia(fn())
+        import fine113
+        return fine113.apply(_regalia(fn()))                  # (r113) the small things last of all
     made.__name__ = fn.__name__
     RECIPES[fn.__name__] = made
     return fn
@@ -1026,7 +1027,7 @@ def relentless_research():
     SC.crbox(h.torso, (-1.6, h.top + 1.8, h.front_at(h.top + 1.8, -1.6) - 0.35), (0.6, 0.9, 0.2), M('gem', '#8bdbc7'), radius=0.1, name='badge')
     h.head_cube({'iris': '#4a8a7a', 'style': 'calm', 'mouth': 'smile', 'glasses': '#d8b050'})
     h.hair('#dadee4', style='bob', length=6, bangs='swept')
-    z, y = -h.hs / 2 - 0.42, h.head_top + h.hs * 0.625      # (r113, the text) thin gold-rimmed spectacles, worn
+    z, y = -h.hs / 2 - 0.42, h.head_top + h.hs * 0.75      # (r113, the text) thin gold-rimmed spectacles, worn
     for s in (-1, 1):
         for dx, dy, w, t in ((0, -1.05, 2.4, 0.2), (0, 1.05, 2.4, 0.2), (-1.1, 0, 0.2, 2.2), (1.1, 0, 0.2, 2.2)): SC.crbox(h.head, (s * 1.95 + dx, y + dy, z), (w, t, 0.2), M('metal', '#d8b050'), radius=0.02, name='rim')
     SC.crbox(h.head, (0, y - 0.3, z), (1.5, 0.2, 0.2), M('metal', '#d8b050'), radius=0.02, name='bridge')

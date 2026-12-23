@@ -115,7 +115,12 @@ def build_one(name, fn, outdir, preview=True):
 
 def sheet(r, tex, glow, path, title):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    views = [SC.render(r, tex, glow, yaw=y, pitch=p, size=(360, 480)) for y, p in ((28, 8), (-35, 6), (180 + 25, 8))]
+    try:
+        import stance113
+        pose = {k: tuple(v) for k, v in stance113.STANCE[r.key][0].items()} if r.key in stance113.STANCE and getattr(r, 'soft', False) else None      # (r113) as they stand
+    except KeyError:
+        pose = None
+    views = [SC.render(r, tex, glow, yaw=y, pitch=p, size=(360, 480), pose=pose, bg=(142, 170, 214) if getattr(r, 'soft', False) else (46, 48, 58)) for y, p in ((28, 8), (-35, 6), (180 + 25, 8))]
     W = sum(v.width for v in views)
     out = Image.new('RGB', (W, 500), (40, 42, 52))
     x = 0
@@ -130,7 +135,7 @@ def sheet(r, tex, glow, path, title):
         o = Image.new('RGB', (880, 440))
         for i, y in enumerate((0, 32)):
             a = math.radians(y); X, Z = c[0], -c[2]
-            o.paste(SC.render(r, tex, glow, yaw=y, pitch=3, size=(440, 440), frame=(X * math.cos(a) + Z * math.sin(a), -c[1] + 0.3, 13.5)), (440 * i, 0))
+            o.paste(SC.render(r, tex, glow, yaw=y, pitch=3, size=(440, 440), bg=(142, 170, 214), frame=(X * math.cos(a) + Z * math.sin(a), -c[1] + 0.3, 13.5)), (440 * i, 0))
         o.save(path[:-4] + '_face.png')
 
 def main(outdir, names=None):

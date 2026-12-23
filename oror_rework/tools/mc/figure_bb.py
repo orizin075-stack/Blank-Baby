@@ -136,6 +136,14 @@ class Humanoid(FG.Humanoid):
         T = dict(TEMPLATES[PLAYER_BODY.get(build, build)])
         if getattr(rig, 'soft', True):
             T = figure(T, PLAYER_BODY.get(build, build))
+            import stance113                              # (r113, the user: "それぞれもっと個性") each one's own build
+            q = stance113.BUILD.get(rig.key)
+            if q:
+                for n_, k_ in (('chest', 'ch'), ('waist', 'wa'), ('pelvis', 'hip')): w_, h_, d_ = T[n_]; T[n_] = (w_ * q[k_], h_, d_ * q['d'])
+                T['arm'] = tuple(v * q['limb'] for v in T['arm']); T['thigh'] = tuple(v * q['leg'] for v in T['thigh']); T['shin'] = tuple(v * q['leg'] for v in T['shin'])
+                T['sx'] = (T['chest'][0] / 2 + T['arm'][0] / 2 + 0.02) * q['sh'] if q['sh'] < 1 else (T['chest'][0] / 2 + T['arm'][0] / 2 + 0.02) * (1 + (q['sh'] - 1) * 0.5); T['lx'] = max(T['lx'] * q['hip'], T['shin'][0] / 2 + 0.3)
+                if q.get('bust') is not None and T.get('bust'): T['bust'] = max(T['bust'], q['bust'])
+                if q.get('head'): rig.head_scale = q['head']
         if CHIBI and chibi_body and build in CHIBI_BUILDS:          # (r94) the sheets drawn grown-up keep their figure
             T = chibi(T)
         self.T, self.build, self.rig = T, build, rig
@@ -644,6 +652,7 @@ class Humanoid(FG.Humanoid):
             Lp, out = (L - (1.3 if i % 2 else 0.0), 0.16 * (i % 2)) if look and mat.get('hem_shape') else (L, 0.0)
             box(tb_, px - w / 2, y0, pz - thick - out, w, Lp, thick, dict(mat), name=name,
                 info={'hem': True, 'folds': True, 'hem_cut': hem_cut, 'panel': i})
+            if getattr(self.rig, 'soft', False): self.panels = getattr(self, 'panels', []); self.panels.append((tb_, px, y0, pz - thick - out, w, Lp, name))      # (r113) where a hem's small things are sewn
             if inner:
                 box(tb_, px - w / 2, y0 + 0.2, pz + 0.02, w, L - 0.4, 0.0, dict(mat, color='#%02x%02x%02x' % shade(mat['color'], 0.55),
                                                                                  pattern=None, trim=0),
@@ -815,7 +824,9 @@ class Humanoid(FG.Humanoid):
             else:
                 b = self.rig.bone(nm, self.head, (sgn * H * 0.55, top + 0.2, 0.3), rot=(-0.1, 0, sgn * 0.25), anim='sway', ax=2,
                                   amp=0.04, speed=0.11, phase=sgn)
-                box(b, sgn * H * 0.55 - 1.0, top - L, -0.1, 2.0, L + 0.4, 0.8, mat, name='ear')
+                x_ = sgn * H * 0.55                                 # a beast's ear: broad at the root, drawn to a point, soft inside
+                for y_, w_, h_ in ((0.4, 2.7, L * 0.5 + 0.2), (-L * 0.42, 2.0, L * 0.36), (-L * 0.72, 1.2, L * 0.32)): box(b, x_ - w_ / 2, top + y_ - h_, -0.2, w_, h_, 1.0, mat, name='ear')
+                in_ = M('cloth', '#f0cdbc', plain=True, stiff=True); box(b, x_ - 0.75, top - L * 0.42, -0.32, 1.5, L * 0.42, 0.16, in_, name='ear_in'); box(b, x_ - 0.4, top - L * 0.68, -0.31, 0.8, L * 0.28, 0.14, in_, name='ear_in')
         return self
 
     def horns(self, mat, kind='dragon', length=6.0, spread=0.35, base=1.5):

@@ -635,17 +635,29 @@ def locks(head, lo, hi, hair, tip, bangs, man, long_hair, length, ears, hatted, 
             if tp is not None and k % 2 == 0: lk(ex + 0.5 * np.sign(x), ey + (l2 - l1) * 0.45, ez + 0.35, 1.0, (l2 - l1) * 0.8, 0.6, tn[k] * 1.04, rot=(lean + 0.2, 0, f2 * 1.5), tp=tp)
 
 # ---------------------------------------------------------------------------- one face each (faces113.LOOK)
+def _vivid(c, sat=1.18, k=1.0):
+    """The colour, a little purer and lighter: the game's light on a front face takes a quarter away."""
+    c = np.asarray(c, np.float32); m = c.mean(-1, keepdims=True); return np.clip((m + (c - m) * sat) * k, 0, 255)
+
+
+VARIANT = os.environ.get('FACE', 'B')          # B: the eyes low, the fringe where it was; C: the fringe low as well (the user's picture)
+
+
 def face_own(k, skin):
-    """The face of the user's two pictures (face_maid), in its owner's own colours: see faces113."""
-    f = np.tile(C(skin), (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); white = C('#eeecf2') * 0.86 + C(skin) * 0.14 if lum(skin) > 0.62 else C('#e6e0de') * 0.72 + C(skin) * 0.28; lid = k.get('lid')      # ("怖い") the white a little into the skin: no stare
+    """(r113, the user, twice: "顔怖いです") the user's first picture measured again: the eyes in the sixth and seventh of the face's eight rows, the white clean
+    white, the iris full of colour (dark over bright), a breath of red on the cheek. What frightened: eyes a row too high, whites dulled with skin, dull irises."""
+    sk = _vivid(C(skin), 1.06, 1.05 if lum(skin) > 0.5 else 1.08); f = np.tile(sk, (8, 8, 1)); g = np.zeros((8, 8, 4), np.float32); y = 5
+    white = C('#fbfaff') if lum(skin) > 0.5 else C('#ece2da')
     for x, w, ic, side in ((2, 1, k['er'], 'r'), (5, 6, k['el'], 'l')):
-        f[4, x], f[5, x] = C(ic[0]), C(ic[1]); f[4, w] = f[5, w] = white
-        if k.get('shut') == side: f[4, x] = f[4, w] = C(shade(skin, 0.94)); f[5, x] = f[5, w] = C(skin); continue      # the closed lid's line is laid on (orn 'shut')
-        if lid == 'droop': f[4, w] = f[4, w] * 0.6 + C(shade(skin, 0.94)) * 0.4
+        f[y, x], f[y + 1, x] = _vivid(C(ic[0]), 1.15), _vivid(C(ic[1]), 1.25, 1.06); f[y, w] = f[y + 1, w] = white
+        if k.get('shut') == side: f[y, x] = f[y, w] = f[y + 1, x] = f[y + 1, w] = sk
+        elif k.get('lid') == 'droop': f[y, w] = white * 0.5 + sk * 0.5
+    if k.get('blush', 1):
+        for x, a in ((0, 0.10), (1, 0.30), (6, 0.30), (7, 0.10)): f[7, x] = f[7, x] * (1 - a * k.get('blush', 1)) + C('#ff7f86') * a * k.get('blush', 1)
     if k.get('brow'):
-        c = C(k['brow']) * 0.5 + C(skin) * 0.5                    # soft, a pixel high, only where the fringe is open
-        for x in (1, 2, 5, 6): f[3, x] = c
-    for x, y, col, a in k.get('marks', ()): f[y, x] = f[y, x] * (1 - a) + C(col) * a
+        c = C(k['brow']) * 0.5 + sk * 0.5
+        for x in (1, 2, 5, 6): f[y - 1, x] = c
+    for x, yy, col, a in k.get('marks', ()): f[yy, x] = f[yy, x] * (1 - a) + C(col) * a
     return f, g
 
 
@@ -653,6 +665,7 @@ def own_hair(head, lo, hi, k, man, ears, seed, hooded=False):
     """The hair of the user's two pictures (maid_hair: a fitted layer cut to a fringe, painted flat), each in its own cut: the
     fringe row by row, streaks, and what falls behind."""
     hair, tip, back, L = k['hair'], k.get('tip'), k.get('back', 'long'), float(k.get('len', 0)); fr = [k.get('r1' if y == 1 else 'r0', '########') if y < 2 else k.get('r%d' % y, '########' if y == 2 else '........') for y in range(8)]
+    if VARIANT == 'C': fr = ['########'] + fr[:7]                    # the fringe comes down with the eyes
     base = flat_hair(hair, tip if back != 'short' else None, seed); total = 8 + (L if back in ('long', 'tail', 'braid', 'twin') else 6 if back != 'short' or tip else 0)
     tips = flat_hair(hair, tip, seed) if tip else base; streak = {x: flat_hair(c, None, seed) for x, c in k.get('streak', {}).items()}
     def px(y, x, H, W): return slice(int(round(y * H / 8)), int(round((y + 1) * H / 8))), slice(int(round(x * W / 8)), int(round((x + 1) * W / 8)))
@@ -702,10 +715,40 @@ def own_hair(head, lo, hi, k, man, ears, seed, hooded=False):
             bb.cube(head, (x - 1.0, ty - 0.9, z - 0.3), (2.0, 1.8, 1.7), flat(tie), name='hair_tie', info=info)
             fall(x, ty - 0.5, z + 1.0, w, L * 0.62, 1.8, (0.16, 0, a), cut=0); fall(x + a * -4, ty - 0.5 + L * 0.5, z + 1.0 + L * 0.06, w * 0.82, L * 0.55, 1.4, (0.02, 0, a * 0.6))
     elif back == 'bun': bb.cube(head, (cx - 3.4, y0 + 5.0, zb - 0.4), (6.8, 2.2, 0.9), P(lambda f, W, H, s: base(f, W, H, s, 5, 12)), name='hair_fall', info=info)
+    # (r113, "もっと個性") the hair's own shape beyond the cube: spikes, waves, curls, a braid brought forward, a knot
+    def lump(c, sz, rot=(0, 0, 0), y=None, pv=None): bb.cube(head, tuple(np.array(c, float) - np.array(sz, float) / 2), sz, P(lambda f, W, H, s: base(f, W, H, s, max(0, (c[1] if y is None else y) - y0), total)), rot=rot, pivot=pv or tuple(c), name='hair_lump', info=info)
+    for sh in k.get('shape', '').split():
+        if sh == 'spiky':
+            for x, z, ln, rx, rz in ((-2.6, 1.0, 2.4, -0.5, -0.45), (0.2, 2.4, 2.9, -0.75, 0.05), (2.7, 1.2, 2.5, -0.5, 0.5), (-1.2, 3.6, 2.3, -1.15, -0.25), (1.6, 3.7, 2.4, -1.15, 0.3), (-0.8, -1.6, 1.7, -0.2, -0.2), (1.4, -1.0, 1.9, -0.25, 0.25)):
+                for t, w in ((0.3, 1.9), (0.72, 1.25), (1.05, 0.65)): d = np.array([math.sin(rz), -math.cos(rx) * math.cos(rz), -math.sin(rx)]); q = np.array([cx + x, y0 + 0.4, (lo[2] + hi[2]) / 2 + z]) + d * ln * t; lump(tuple(q), (w, ln * 0.5, w), (rx, 0, rz))
+            for sx in (-1, 1): lump((cx + sx * 3.6, y0 + 6.2, zb + 0.5), (1.6, 2.6, 1.6), (0.5, 0, -sx * 0.4)); lump((cx + sx * 1.5, y0 + 7.0, zb + 0.7), (1.6, 2.4, 1.5), (0.5, 0, -sx * 0.15))
+        elif sh == 'fluffy':
+            for i in range(5): a = (i - 2) * 0.62; lump((cx + math.sin(a) * 4.4, y0 + 6.8 + (i % 2) * 0.5, (lo[2] + hi[2]) / 2 + 0.6 + math.cos(a) * 3.8), (3.0, 3.2, 3.0), (0.1, a + 0.4, (i - 2) * -0.08))
+        elif sh == 'wavy':
+            yy = y0 + 8.4; n = max(3, int(L / 3.4))
+            for i in range(n):
+                for x in (-3.2, 0.0, 3.2): o = (0.7 if (i + (x == 0)) % 2 else -0.7) * (1 if x >= 0 else -1); lump((cx + x + o + x * 0.05 * i, yy + i * 3.2, zb + 0.5 + i * 0.2), (2.9 - 0.12 * i, 3.7, 1.6), (0.06, 0, -o * 0.24))
+        elif sh in ('frontbraid', 'fronttail'):
+            sx = 1; pts = [(cx + sx * 3.9, y0 + 7.4, zb - 2.4), (cx + sx * 4.1, y0 + 9.2, zb - 5.0), (cx + sx * 3.2, y0 + 11.2, lo[2] - 0.4), (cx + sx * 2.7, y0 + 13.6, lo[2] - 0.9), (cx + sx * 2.5, y0 + 16.0, lo[2] - 0.9), (cx + sx * 2.4, y0 + 18.2, lo[2] - 0.8)]
+            for i, q in enumerate(pts): w = 2.3 - 0.16 * i; lump(q, (w, 2.7, w * 0.95), (0.5 if i < 2 else 0.05, 0, (0.3 if i % 2 else -0.3) if sh == 'frontbraid' else -0.1 * (i < 2)))
+            q = pts[-1] if sh == 'frontbraid' else pts[2]; bb.cube(head, (q[0] - 1.1, q[1] + (1.0 if sh == 'frontbraid' else 0.6), q[2] - 1.1), (2.2, 0.9, 2.2), flat(tie), name='hair_tie', info=info)
+        elif sh == 'sidetail':
+            bb.cube(head, (cx + 3.6, y0 + 1.6, zb - 3.4), (1.5, 2.0, 2.0), flat(tie), name='hair_tie', info=info)
+            for i in range(5): lump((cx + 5.6 + 0.5 * i - 0.14 * i * i, y0 + 2.2 + i * 2.3, zb - 2.4), (2.6 - 0.26 * i, 2.8, 2.4 - 0.2 * i), (0, 0, -0.5 + 0.2 * i))
+        elif sh == 'drill':
+            for sx in (-1, 1):
+                for i in range(6): w = 3.0 - 0.36 * i; lump((cx + sx * (3.7 + 0.18 * i), y0 + 8.6 + i * 1.75, zb - 0.6), (w, 1.9, w), (0.12, 0.6 * i * sx, sx * 0.1))
+        elif sh == 'halfup': lump((cx, y0 + 2.2, zb + 0.9), (3.0, 2.6, 2.4), (0.2, 0, 0.785 * 0)); bb.cube(head, (cx - 2.0, y0 + 3.2, zb + 0.2), (4.0, 0.8, 1.4), flat(tie), name='hair_tie', info=info); lump((cx, y0 + 5.2, zb + 1.0), (2.6, 4.0, 1.4), (0.14, 0, 0))
+        elif sh == 'twinbun':
+            for sx in (-1, 1): lump((cx + sx * 2.9, y0 - 0.6, zb - 3.0), (2.6, 2.4, 2.6), (0.2, 0.4 * sx, 0.3 * sx)); bb.cube(head, (cx + sx * 2.9 - 1.0, y0 + 0.2, zb - 4.0), (2.0, 0.7, 2.0), flat(tie), name='hair_tie', info=info)
+        elif sh == 'cowlick': lump((cx + 0.8, y0 - 0.9, lo[2] + 2.6), (0.9, 2.2, 0.9), (-0.3, 0, 0.5)); lump((cx + 1.9, y0 - 1.7, lo[2] + 2.3), (0.7, 1.5, 0.7), (-0.3, 0, 1.2)); lump((cx - 1.6, y0 - 0.5, lo[2] + 4.6), (0.9, 1.5, 0.9), (-0.4, 0, -0.5))
+        elif sh == 'floaty':
+            for i, (x, a) in enumerate(((-4.2, 0.6), (4.2, -0.6), (-2.4, 0.35), (2.6, -0.4))):
+                for j in range(4): lump((cx + x + math.copysign(0.5 * j * j * 0.5, x), y0 + 9.0 + (L * 0.45 + j * 2.0) * (0.8 + 0.1 * i), zb + 1.0 + j * 0.8), (1.3 - 0.2 * j, 2.3, 0.9), (0.3, 0, a * (1 - 0.7 * j)))
     # what is worn in it
     fz = lo[2] - 0.35; bx = lambda c, sz, col, rot=(0, 0, 0), pv=None: bb.cube(head, tuple(np.array(c, float) - np.array(sz, float) / 2), sz, flat(col), rot=rot, pivot=pv or tuple(c), name='ornament', info=info)
     if k.get('glint'):
-        for x in (2.5, 5.5): bx((lo[0] + x, y0 + 5.3, lo[2] - 0.02), (0.42, 0.42, 0.08), k['glint'])
+        for x in (2.5, 5.5): bx((lo[0] + x, y0 + 6.3, lo[2] - 0.02), (0.42, 0.42, 0.08), k['glint'])
     for o in k.get('orn', ()):
         kind, col = o[0], o[1]
         if kind == 'pin': bx((cx + 3.1, y0 + 2.4, fz), (1.9, 0.5, 0.35), col, (0, 0, 0.35)); bx((cx + 3.1, y0 + 3.3, fz), (1.5, 0.45, 0.35), shade_hex(col, 0.85), (0, 0, 0.35))
@@ -726,7 +769,7 @@ def own_hair(head, lo, hi, k, man, ears, seed, hooded=False):
         elif kind == 'line': x, y, w, h, t = o[2:7]; bx((lo[0] + x, y0 + y, lo[2] - 0.02), (w, h, 0.1), col, (0, 0, t))       # a fine line on the skin: an old scar, a closed lid
         elif kind == 'mole': bx((lo[0] + o[2], y0 + o[3], lo[2] - 0.02), (0.36, 0.36, 0.12), col)
         elif kind == 'closed':                                     # a second pair, shut
-            for sx in (-1, 1): bx((cx + sx * 2.0, y0 + 6.75, lo[2] - 0.02), (1.3, 0.2, 0.1), col); bx((cx + sx * 1.3, y0 + 6.62, lo[2] - 0.02), (0.24, 0.2, 0.1), col); bx((cx + sx * 2.7, y0 + 6.62, lo[2] - 0.02), (0.24, 0.2, 0.1), col)
+            for sx in (-1, 1): bx((cx + sx * 2.0, y0 + 7.55, lo[2] - 0.02), (1.3, 0.2, 0.1), col); bx((cx + sx * 1.3, y0 + 7.42, lo[2] - 0.02), (0.24, 0.2, 0.1), col); bx((cx + sx * 2.7, y0 + 7.42, lo[2] - 0.02), (0.24, 0.2, 0.1), col)
         elif kind == 'star':
             for sx in (-1, 1):
                 for sz in ((1.3, 0.4, 0.3), (0.4, 1.3, 0.31)): bx((cx + sx * 4.6, y0 + 6.9, lo[2] + 3.4), sz, col, (0, 0, 0.0))

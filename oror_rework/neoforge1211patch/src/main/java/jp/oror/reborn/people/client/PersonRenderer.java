@@ -28,6 +28,7 @@ public final class PersonRenderer extends MobRenderer<PersonEntity, PersonRender
         @Override
         public void setupAnim(PersonEntity e, float swing, float amount, float age, float yaw, float pitch) {
             this.animate(e, swing, amount, age, yaw, pitch, 0, 0F, 0, 0);
+            jp.oror.reborn.client.GodMotion.stand(this, this.key, e, age, e.isSleeping() ? 1F : amount);        // (r113) as each of them stands
         }
     }
 

@@ -17,7 +17,7 @@ import org.joml.Quaternionf;
  * laid on the rig's own bones, which hang one from another (the head and arms from the torso, the forearms and shins
  * from the arms and thighs): each bone is given its joint's turn less its parent's.
  */
-final class GodMotion {
+public final class GodMotion {
     /**
      * A way of fighting: where its standing, walking and running are (the prefix and "idle", "walk", "run"), and its
      * attacks (a combo, the dash, the air slash). A style without attacks (the casters') only stands and walks so: their
@@ -78,6 +78,13 @@ final class GodMotion {
         }
     }
 
+    /** (r113) The stance of one drawn by its rig alone (the people of the realm). */
+    public static void stand(RigModel<?> m, String key, net.minecraft.world.entity.Entity e, float age, float moving) {
+        Map<String, ModelPart> p = parts(m);
+        Stance.near(p, e, 20);
+        Stance.apply(p, key, age, moving, e.getId());
+    }
+
     private static EfMotion.Clip clip(String id) {
         ResourceLocation r = ResourceLocation.tryParse(id);
         return r == null ? null : EfMotion.clip(r);
@@ -126,6 +133,7 @@ final class GodMotion {
 
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
         aura(m, e);
+        Stance.near(parts(m), e, 28);
         if ("mels".equals(m.key)) {
             Map<String, ModelPart> body = parts(m);                // (r94, r113) its limbs only for the instant of a blow
             if (body != null) {
@@ -199,6 +207,11 @@ final class GodMotion {
         }
         // standing, walking, running in the weapon's stance
         if (c == null) {
+            // (r113) nothing to fight: they stand as each of them does, not in the weapon's stance
+            if (amount <= 0.12F && !e.isAggressive() && e.hurtTime == 0 && e.action() == 0) {
+                Stance.apply(P, m.key, age, amount, id);
+                return;
+            }
             String living = amount > 0.75F ? "run" : amount > 0.12F ? "walk" : "idle";
             c = clip(style.living() + living);
             if (c == null) {

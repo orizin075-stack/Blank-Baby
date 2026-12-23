@@ -17,6 +17,7 @@ def recipe(f):
         r = f()
         if f.__name__ in FINERY: finery(r.h, **FINERY[f.__name__])
         if f.__name__ in TRINKETS: trinkets(r.h, FINERY.get(f.__name__, {}).get('trim', '#d8b050'), **TRINKETS[f.__name__])
+        import fine113; fine113.apply(r)                          # (r113, "こまごました装飾") the small things last of all
         return r
     R[f.__name__] = dressed
     return f
@@ -327,7 +328,7 @@ def flower(b, c, r, col, heart='#ffe08a'):
 
 def spectacles(h, col):
     b = h.head
-    z = -h.hs / 2 - 0.55; y = h.head_top + h.hs * 0.625
+    z = -h.hs / 2 - 0.55; y = h.head_top + h.hs * 0.75
     for s in (-1, 1):
         for dx, dy, w, t in ((0, -1.05, 2.4, 0.25), (0, 1.05, 2.4, 0.25), (-1.1, 0, 0.25, 2.2), (1.1, 0, 0.25, 2.2)):
             box(b, (s * 1.9 + dx, y + dy, z), (w, t, 0.25), Me(col), 'rim')
@@ -671,7 +672,7 @@ def kinsei():
     # 金成: the money changer; a thin man, slick hair, a purple coat, a monocle, a purse and scales
     r, h = folk('kinsei', 'man', '#ecd0b8', C('#4a2a5a', accent='#e8c050', trim=2), C('#2a2230'), C('#2a2230'), C('#1c1820'), C('#4a2a5a', accent='#e8c050', trim=2), '#e8c050', collar=C('#f4f0f8'))
     h.jacket(C('#4a2a5a', accent='#e8c050')); h.coat_tails(C('#4a2a5a', accent='#e8c050', trim=2), length=11); h.head_cube({'iris': '#c8902a', 'mouth': 'smirk'}); h.hair('#2a2430', style='short', length=4, side_locks=False, bangs='slick')
-    for dx, dy, w, t in ((0, -1.1, 2.4, 0.25), (0, 1.1, 2.4, 0.25), (-1.1, 0, 0.25, 2.2), (1.1, 0, 0.25, 2.2), (1.1, 2.6, 0.2, 3.0)): box(h.head, (1.9 + dx, h.head_top + 5.0 + dy, -h.hs / 2 - 0.5), (w, t, 0.25), Me('#e8c050'), 'monocle')
+    for dx, dy, w, t in ((0, -1.1, 2.4, 0.25), (0, 1.1, 2.4, 0.25), (-1.1, 0, 0.25, 2.2), (1.1, 0, 0.25, 2.2), (1.1, 2.6, 0.2, 3.0)): box(h.head, (1.9 + dx, h.head_top + 6.0 + dy, -h.hs / 2 - 0.5), (w, t, 0.25), Me('#e8c050'), 'monocle')
     hat(r, h, 1.0, 4.4, C('#2a2230'), C('#e8c050'))
     held(h, r, 'r', lambda b, at: (pole(b, at, 5, Me('#e8c050')), SC.sweep(b, [(at[0] - 3, at[1], at[2] - 3), (at[0] + 3, at[1], at[2] - 3)], 0.25, 0.25, Me('#e8c050'), k=5, name='beam', info={'hem': False}), [box(b, (at[0] + s * 3, at[1] + 2.4, at[2] - 3), (2.2, 0.5, 2.2), Me('#f0d070'), 'pan') for s in (-1, 1)]))
     return r
