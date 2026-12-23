@@ -19,7 +19,8 @@ import lights
 PREFIX = 'data/oror_supreme_bosses/structure/'
 
 
-DEEP = {'royal036/': 52}      # templates with their cellars written out (kingdomgen.py): the height of their ground
+# templates with their cellars written out (kingdomgen.py, dungeongen.py): the height of their ground
+DEEP = {'royal036/': 52, 'sword_sanctum': 30, 'forbidden_laboratory': 30, 'tragedy_theatre': 30}
 
 
 def state_key(p):

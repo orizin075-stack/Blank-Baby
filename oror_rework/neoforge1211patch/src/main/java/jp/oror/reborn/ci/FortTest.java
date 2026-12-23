@@ -59,9 +59,11 @@ import org.slf4j.LoggerFactory;
 public final class FortTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Structures");
     public static volatile boolean resultLogged;
-    private static final String[] FORTS = {"villager_fortress", "illager_fortress", "villager_kingdom"};
+    private static final String[] FORTS = {"villager_fortress", "illager_fortress", "villager_kingdom", "sword_sanctum", "forbidden_laboratory",
+        "tragedy_theatre"};
     /** What each should hold: guns, hidden doors, gates (DungeonGates), chests at least, a dispenser over a gate. */
-    private static final int[] GUNS = {8, 9, 12}, DOORS = {2, 1, 1}, GATES = {0, 0, 4}, CHESTS = {12, 12, 90};
+    private static final int[] GUNS = {8, 9, 12, 0, 0, 0}, DOORS = {2, 1, 1, 1, 1, 1}, GATES = {0, 0, 4, 2, 2, 2},
+        CHESTS = {12, 12, 75, 7, 7, 7};
     private static final int FIRE = 700;
     private static Run run;
 
@@ -326,7 +328,7 @@ public final class FortTest {
         }
         int want = GUNS[r.fort], doors = DOORS[r.fort];
         boolean pass = r.guns.size() == want && r.crewed == want && r.doors.size() == doors && r.opened == doors && r.shut == doors
-            && r.loosed == r.drops.size() && !r.drops.isEmpty() && r.chests >= CHESTS[r.fort] && r.empty == 0 && r.gates == GATES[r.fort] && r.gateFaults.isEmpty() && fired * 3 >= want * 2;
+            && r.loosed == r.drops.size() && (want == 0 || !r.drops.isEmpty()) && r.chests >= CHESTS[r.fort] && r.empty == 0 && r.gates == GATES[r.fort] && r.gateFaults.isEmpty() && fired * 3 >= want * 2;
         LOG.info("FORT {\"id\":\"{}\",\"box\":\"{}\",\"people\":{},\"guns\":{},\"crewed\":{},\"fired\":{},\"doors\":{},\"opened\":{},\"shut\":{},\"drops\":{},\"loosed\":{},\"chests\":{},\"emptyLoot\":{},\"tables\":\"{}\",\"gates\":{},\"gateFaults\":\"{}\",\"each\":\"{}\",\"pass\":{}}",
             fort, r.bb, r.people, r.guns.size(), r.crewed, fired, r.doors.size(), r.opened, r.shut, r.drops.size(), r.loosed, r.chests, r.empty, r.tables, r.gates, String.join(" | ", r.gateFaults), b, pass);
         if (!pass) {

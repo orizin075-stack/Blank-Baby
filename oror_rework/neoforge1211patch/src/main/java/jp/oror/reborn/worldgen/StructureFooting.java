@@ -227,6 +227,26 @@ public final class StructureFooting {
         return s;
     }
 
+    /**
+     * (r113) A deep footing is a crag, not a wall of one block: under the first two courses the rock of a cliff, in patches
+     * (the illagers' fortress on its hill stood on a sheer face of plain stone twenty blocks high).
+     */
+    private static BlockState rock(int x, int y, int z, BlockState foot) {
+        if (!foot.is(BlockTags.STONE_BRICKS) && !foot.is(BlockTags.BASE_STONE_OVERWORLD) && !foot.is(Blocks.COBBLESTONE) && !foot.is(Blocks.BLACKSTONE)
+            && !foot.is(Blocks.DEEPSLATE_BRICKS) && !foot.is(BlockTags.DIRT)) {
+            return foot;
+        }
+        double n = Math.sin(x * 0.31 + y * 0.17) + Math.sin(z * 0.27 - y * 0.23) + Math.sin((x + z) * 0.11 + y * 0.4);
+        int h = Math.floorMod((x * 73428767 ^ y * 912931 ^ z * 42317861) >>> 7, 100);
+        if (h < 14) {
+            return Blocks.COBBLESTONE.defaultBlockState();
+        }
+        if (h < 20) {
+            return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        }
+        return (n > 1.1 ? Blocks.ANDESITE : n < -1.2 ? Blocks.TUFF : Blocks.STONE).defaultBlockState();
+    }
+
     /** After the piece has placed its blocks in the chunk of box. */
     public static void after(PoolElementStructurePiece piece, WorldGenLevel level, BoundingBox box) {
         if (failed || !(piece.getElement() instanceof SinglePoolElement el)) {
@@ -346,7 +366,7 @@ public final class StructureFooting {
                         }
                         tell(THROUGH, under);
                     }
-                    level.setBlock(m, foot, 2);
+                    level.setBlock(m, d > 2 ? rock(w.getX(), y, w.getZ(), foot) : foot, 2);
                     footed++;
                 }
                 if (jp.oror.reborn.ci.FootWatch.ON && base + low - 1 >= minY) {

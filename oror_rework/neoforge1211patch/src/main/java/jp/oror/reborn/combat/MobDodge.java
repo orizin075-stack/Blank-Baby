@@ -250,7 +250,28 @@ public final class MobDodge {
         if (a.isAlliedTo(m) || m.isAlliedTo(a)) {
             return true;
         }
+        if (foes(a, m)) {
+            return false;
+        }
         return folk(a) && folk(m) || a instanceof RoyalMob && m instanceof RoyalMob;
+    }
+
+    /**
+     * (r113, the events' check: two rival expeditions "began to fight" and struck not one blow) Villagers who are at each
+     * other all the same: the members of two parties at feud (VillageFeuds, OrorRival), and a trader whose true face is
+     * out (WanderingTraders, OrorRevealed) against the village's folk. Taken for one side since r79, they were made to let go.
+     */
+    static boolean foes(LivingEntity a, LivingEntity b) {
+        if (!(a instanceof net.minecraft.world.entity.npc.AbstractVillager) && !(b instanceof net.minecraft.world.entity.npc.AbstractVillager)) {
+            return false;
+        }
+        var x = a.getPersistentData();
+        var y = b.getPersistentData();
+        if (x.hasUUID("OrorRival") && y.hasUUID("OrorParty") && x.getUUID("OrorRival").equals(y.getUUID("OrorParty"))
+            || y.hasUUID("OrorRival") && x.hasUUID("OrorParty") && y.getUUID("OrorRival").equals(x.getUUID("OrorParty"))) {
+            return true;
+        }
+        return x.getBoolean("OrorRevealed") != y.getBoolean("OrorRevealed");
     }
 
     private static boolean folk(Entity e) {

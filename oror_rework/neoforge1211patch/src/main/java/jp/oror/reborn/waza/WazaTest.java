@@ -659,7 +659,8 @@ public final class WazaTest {
     private static int solid(ServerLevel level, AABB box) {
         int n = 0;
         for (BlockPos p : BlockPos.betweenClosed((int) box.minX, (int) box.minY, (int) box.minZ, (int) box.maxX, (int) box.maxY, (int) box.maxZ)) {
-            if (!level.getBlockState(p).isAir()) {
+            // the castle's own stone: the hill it was set into is no measure (r113)
+            if (level.getBlockState(p).is(net.minecraft.tags.BlockTags.STONE_BRICKS)) {
                 n++;
             }
         }

@@ -45,6 +45,7 @@ import org.slf4j.LoggerFactory;
  * for the town's middle); whoever strikes it is still its first target, as always;</li>
  * <li>the guards, the king's people and the golems within 64 blocks who have no other enemy take up arms against it.</li>
  * </ul>
+ * It comes down in the streets, and one that gets stuck among the buildings is upon its foe from the sky (r113).
  * It ends when the god falls, when nobody is left within 96 blocks of the middle, or after ten minutes: the god leaves.
  * Kept with the god (OrorInvasion), so it goes on after a restart. Nothing here is looked at in a world without one.
  */
@@ -124,6 +125,11 @@ public final class GodInvasion {
                 return null;
             }
         }
+        // (r113) in the streets, not on a roof: from there a god the size of a house neither reached anyone nor was reached
+        BlockPos street = street(level, god, middle, null, 28, 60);
+        if (street != null) {
+            god.moveTo(street.getX() + 0.5, street.getY(), street.getZ() + 0.5, god.getYRot(), 0F);
+        }
         CompoundTag t = new CompoundTag();
         t.putLong("Middle", middle.asLong());
         t.putLong("Until", level.getGameTime() + LASTS);
@@ -182,6 +188,9 @@ public final class GodInvasion {
             return;
         }
         LivingEntity target = god.getTarget();
+        if (stuck(level, god, t, target)) {
+            target = god.getTarget();
+        }
         if (target == null || !god.validEnemy(target)) {
             LivingEntity near = null;
             double best = Double.MAX_VALUE;
@@ -212,6 +221,80 @@ public final class GodInvasion {
                 m.setTarget(god);
             }
         }
+    }
+
+    /**
+     * (r113, the raids' check: Bahamut, Brutality and the Fallen Savior stood where they had come down, wedged among the
+     * buildings, for two minutes, and nobody came to blows) A god that has not moved a block nor hurt anyone for eight
+     * seconds, its foe out of its reach, is upon him: it comes down in the open next to him, or next to someone who is in
+     * the open. True if it did.
+     */
+    private static boolean stuck(ServerLevel level, SupremeEntity god, CompoundTag t, LivingEntity target) {
+        double moved = god.position().distanceToSqr(t.getDouble("X"), t.getDouble("Y"), t.getDouble("Z"));
+        boolean busy = god.getLastHurtMob() != null && god.tickCount - god.getLastHurtMobTimestamp() < 60;
+        if (moved > 4 || busy) {
+            t.putDouble("X", god.getX());
+            t.putDouble("Y", god.getY());
+            t.putDouble("Z", god.getZ());
+            t.putInt("Still", 0);
+            return false;
+        }
+        int still = t.getInt("Still") + 1;
+        t.putInt("Still", still);
+        if (still < 8 || target != null && god.distanceTo(target) < god.getBbWidth() + 3 && god.hasLineOfSight(target)) {
+            return false;
+        }
+        t.putInt("Still", 0);
+        LivingEntity prey = target;
+        BlockPos to = prey == null ? null : street(level, god, prey.blockPosition(), prey, 0, 18);
+        if (to == null) {
+            List<LivingEntity> all = residents(level, middle(god), TOWN);
+            java.util.Collections.shuffle(all, new java.util.Random(level.random.nextLong()));
+            for (LivingEntity r : all.subList(0, Math.min(12, all.size()))) {
+                if (god.validEnemy(r) && (to = street(level, god, r.blockPosition(), r, 0, 18)) != null) {
+                    prey = r;
+                    break;
+                }
+            }
+        }
+        if (to == null) {
+            return false;
+        }
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, god.getX(), god.getY(0.5), god.getZ(), 80, 0.8, 1.2, 0.8, 0.2);
+        god.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, god.getX(), god.getY() + 0.5, god.getZ(), 1, 0, 0, 0, 0);
+        level.playSound(null, to, net.minecraft.sounds.SoundEvents.WARDEN_ROAR, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.7F);
+        god.setTarget(prey);
+        LOG.info("GOD-INVASION {} upon {} at {}", god.spec.id, prey.getName().getString(), to.toShortString());
+        return true;
+    }
+
+    /** Open ground under the sky with room for the god, no roof: at about the height of the one it is for (or of the middle's people). */
+    private static BlockPos street(ServerLevel level, SupremeEntity god, BlockPos about, LivingEntity prey, int from, int to) {
+        int height = about.getY();
+        if (prey == null) {
+            // the height most of the town's people stand at
+            int[] ys = residents(level, about, TOWN).stream().mapToInt(r -> r.blockPosition().getY()).sorted().toArray();
+            if (ys.length > 0) {
+                height = ys[ys.length / 2];
+            }
+        }
+        for (int i = 0; i < 48; i++) {
+            double a = level.random.nextDouble() * Math.PI * 2, d = from + (to - from) * Math.sqrt(level.random.nextDouble());
+            int x = about.getX() + (int) (Math.cos(a) * d), z = about.getZ() + (int) (Math.sin(a) * d);
+            if (!level.hasChunk(x >> 4, z >> 4)) {
+                continue;
+            }
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (Math.abs(y - height) > 3 || !level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty() && !god.spec.aquatic()) {
+                continue;
+            }
+            AABB body = god.getDimensions(god.getPose()).makeBoundingBox(x + 0.5, y + 0.05, z + 0.5);
+            if (level.noCollision(god, body)) {
+                return new BlockPos(x, y, z);
+            }
+        }
+        return null;
     }
 
     private static void end(SupremeEntity god, String how, String line) {
