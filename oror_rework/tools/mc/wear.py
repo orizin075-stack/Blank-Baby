@@ -19,12 +19,12 @@ WEAR = {
     'iroha': W('step', 'drop', '#f0c050', '#e05a8a'), 'homura': W('tatter', 'flame', '#f0a040'), 'genzo': W('point', 'fish', '#c8b080', '#f0f0f0'), 'mitsuba': W('point', 'bee', '#f0b030', '#4a3018'),
     'sawarabi': W('swallow', 'wing', '#f0c050', '#ffffff'), 'clemens': W('point', 'cross', '#d8b04a'), 'kuro': W('tatter', 'feather', '#c8a050'),
     # the gods, after their sheets
-    'kokuhaku': W('point', 'bloom', '#c8a050', '#d8b468'), 'riha': W('point', 'cross', '#d8b060'), 'tenki': W('point', 'cross', '#d8b050'), 'berit': W('swallow', 'gear', '#c8963c'),
+    'kokuhaku': dict(hem_shape='point'), 'riha': W('point', 'rune', '#e2c878'), 'tenki': W('point', 'cross', '#d8b050'), 'berit': W('swallow', 'gear', '#c8963c'),
     'elseria': W('point', 'dream', '#a8d8f0', '#ffffff'), 'valeria': W('step', 'gear', '#c88a3a'), 'huang_linghua': W('swallow', 'fan', '#e0b840'), 'ferdinand': W('step', 'gear', '#d0a040'),
-    'nortia': W('point', 'star', '#f0c850'), 'lucifara': W('point', 'cross', '#d8b050'), 'taika': W('tatter', 'flame', '#c8963c'), 'mary_sue': W('point', 'star', '#d8b050'), 'savior': W('swallow', 'cross', '#d8b878'),
-    'gokuka': W('tatter', 'bloom', '#8a5ad0'), 'merlinus': W('point', 'rune', '#d8a850', '#3ad8d8'), 'arcana': W('swallow', 'star', '#d8b050'), 'hakyoku': W('tatter', 'eye', '#8a5ae0'),
-    'shinra': W('point', 'bloom', '#8a2a3a'), 'ain_sof_aur': W('swallow', 'dream', '#d8b860', '#8ac8ff'), 'angra_mainyu': W('tatter', 'eye', '#8a6a4a', '#a060e0'), 'magna_mater': W('point', 'leaf', '#c8b060', '#6aa84a'),
-    'ouroboros': W('step', 'moon', '#d0b060'), 'miyohime': W('swallow', 'dream', '#d8c070', '#f0d8ff'), 'innocence': W('point', 'bloom', '#d8b060'), 'cursed_love': W('tatter', 'bloom', '#8a2038', '#e04a6a'),
+    'nortia': W('point', 'star', '#f0c850'), 'lucifara': W('point', 'cross', '#d8b050'), 'taika': dict(hem_shape='tatter'), 'mary_sue': W('point', 'star', '#d8b050'), 'savior': W('swallow', 'cross', '#d8b878'),
+    'gokuka': W('tatter', 'bloom', '#5a3a80'), 'merlinus': W('point', 'rune', '#d8a850', '#3ad8d8'), 'arcana': W('swallow', 'star', '#d8b050'), 'hakyoku': W('point', 'rune', '#c8ccdc', '#a890ff'),
+    'shinra': dict(hem_shape='step', glyph='bloom', glyph_col='#8a94b8'), 'ain_sof_aur': W('swallow', 'dream', '#d8b860', '#8ac8ff'), 'angra_mainyu': W('tatter', 'bloom', '#6e7280', '#8a8e9c'), 'magna_mater': W('swallow', 'leaf', '#dcc07a', '#8ab06a'),
+    'ouroboros': W('step', 'moon', '#d0b060'), 'miyohime': W('swallow', 'bloom', '#e8cc88', '#f29ab4'), 'innocence': W('point', 'bloom', '#d8b060'), 'cursed_love': W('tatter', 'bloom', '#8a2038', '#e04a6a'),
     'relentless_research': W('step', 'cross', '#5ac0b0'), 'fallen_savior': W('tatter', 'cross', '#c8a050'), 'sweet_pact': W('tatter', 'lamp', '#d8a850'), 'yggdrasil_avatar': W('point', 'leaf', '#a8c860'),
 }
 

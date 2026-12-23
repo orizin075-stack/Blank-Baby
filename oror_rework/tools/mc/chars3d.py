@@ -13,7 +13,7 @@ import trinkets as TK
 RECIPES = {}
 # (r94, the user: "装飾の作りこみ" after Kokuhaku) her clasp, cords and brooch on every robed god, in their own metal, gem and
 # cloth; Kokuhaku has hers, the brute and the bare-armed fighter wear none
-NO_REGALIA = {'kokuhaku', 'brutality', 'taika', 'yggdrasil_avatar'}
+NO_REGALIA = {'kokuhaku', 'brutality', 'taika', 'yggdrasil_avatar', 'riha', 'gokuka', 'shinra', 'miyohime', 'hakyoku', 'mary_sue'}   # (r113, the texts) plain, or with their own
 
 
 def _regalia(r):
@@ -113,8 +113,8 @@ def _sign_lucifara(r, h):
 def _sign_savior(r, h):
     # the blue banners hung from his halo, a white cross on each; wings of light
     for sx in (-1, 1):
-        b = r.bone('banner_' + ('r' if sx < 0 else 'l'), h.head, (sx * 5.2, h.head_top - 0.5, 2.5), anim='cape', amp=0.04, speed=0.06, phase=sx)
-        SC.crbox(b, (sx * 5.2, h.head_top + 3.5, 2.5), (1.4, 7.0, 0.25), M('cloth', '#2a4a9a', accent='#ffffff', trim=1, pattern='cross'),
+        b = r.bone('banner_' + ('r' if sx < 0 else 'l'), h.head, (sx * 5.0, h.head_top + 7.5, 6.2), anim='cape', amp=0.04, speed=0.06, phase=sx)
+        SC.crbox(b, (sx * 5.0, h.head_top + 11.5, 6.2), (1.6, 8.0, 0.25), M('cloth', '#2a4a9a', accent='#ffffff', trim=1, pattern='cross'),
                  radius=0.03, name='banner')
     for sx in (-1, 1):
         wing(r, h.torso, sx, (sx * 1.5, h.top + 3, 2.5), 'feather', M('feather', '#ffffff', tip='#fff4c0', glow=True), span=15, height=14, rest=0.5)
@@ -449,8 +449,8 @@ def berit():
     r = Rig('berit')
     h = Humanoid(r, 'woman', skin='#f4ddd2', accent='#d5a449')
     coat = M('cloth', '#f4f2ec', accent='#d5a449', trim=2, pattern='embroidery')
-    h.body(top_mat=M('cloth', '#2b2833', accent='#d5a449', pattern='circuit'), bottom_mat=M('cloth', '#2b2833'),
-           legs_mat=M('cloth', '#2b2833'), boots_mat=M('cloth', '#1b1a20', accent='#d5a449', trim=2), boots_h=5, arms_mat=coat,
+    h.body(top_mat=M('cloth', '#22305c', accent='#d5a449', pattern='circuit'), bottom_mat=M('cloth', '#22305c'),   # (r113, the text) dark navy
+           legs_mat=M('cloth', '#1c2748'), boots_mat=M('cloth', '#1b1a20', accent='#d5a449', trim=2), boots_h=5, arms_mat=coat,
            hands_mat=M('cloth', '#1e1c22', accent='#e2b34c', pattern='runes', pattern_glow=True), neck='round')
     h.jacket(M('cloth', '#eeeee9', accent='#d5a449'))
     h.coat_tails(coat, length=15)
@@ -1025,7 +1025,11 @@ def relentless_research():
     h.coat_tails(coat, length=13)
     SC.crbox(h.torso, (-1.6, h.top + 1.8, h.front_at(h.top + 1.8, -1.6) - 0.35), (0.6, 0.9, 0.2), M('gem', '#8bdbc7'), radius=0.1, name='badge')
     h.head_cube({'iris': '#4a8a7a', 'style': 'calm', 'mouth': 'smile', 'glasses': '#d8b050'})
-    h.hair('#dadee4', style='short', length=6, bangs='swept')
+    h.hair('#dadee4', style='bob', length=6, bangs='swept')
+    z, y = -h.hs / 2 - 0.42, h.head_top + h.hs * 0.625      # (r113, the text) thin gold-rimmed spectacles, worn
+    for s in (-1, 1):
+        for dx, dy, w, t in ((0, -1.05, 2.4, 0.2), (0, 1.05, 2.4, 0.2), (-1.1, 0, 0.2, 2.2), (1.1, 0, 0.2, 2.2)): SC.crbox(h.head, (s * 1.95 + dx, y + dy, z), (w, t, 0.2), M('metal', '#d8b050'), radius=0.02, name='rim')
+    SC.crbox(h.head, (0, y - 0.3, z), (1.5, 0.2, 0.2), M('metal', '#d8b050'), radius=0.02, name='bridge')
     b, at = P.hand(h, 'r', (0.6, 0, 0))
     P.flask(b, at, M('gem', '#e0fff4', glow=False), M('energy', '#8bdbc7'))
     orbiters(r, h.torso, (0, h.top + 7, 0), [M('gem', '#8bdbc7'), M('gem', '#e07a7a'), M('gem', '#c8e070')], count=3, radius=9,

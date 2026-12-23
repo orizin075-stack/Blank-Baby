@@ -19,6 +19,7 @@ import build3d as B3
 
 def recipes():
     import chars3d, creatures3d, creatures_sc, creatures_ia
+    import gods113                            # (r113) those whose look the new settings change; they lay themselves over chars3d's
     out = dict(chars3d.RECIPES)
     out.update(creatures3d.RECIPES)
     out.update(creatures_sc.RECIPES)

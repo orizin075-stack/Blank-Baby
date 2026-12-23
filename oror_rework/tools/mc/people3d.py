@@ -388,7 +388,6 @@ def byakuto():
     r, h = folk('byakuto', 'woman', '#f4ddd0', C(navy, accent='#e8dcb0'), C(navy), C('#e8e6ee'), C('#3a3a52'), C('#fafafc', accent=navy, trim=1), '#e8dcb0')
     h.skirt(C(navy, accent='#e8dcb0', trim=1), length=7, flare=-0.6); h.jacket(C('#fafafc', accent='#d8dce8')); h.coat_tails(C('#fafafc', accent='#26365e', trim=2), length=12)
     h.head_cube({'iris': '#f0d890', 'iris2': '#fff6d0', 'mouth': 'smile'}); h.hair('#2a3264', style='long', length=13, tip='#f0ecf4')
-    for s in (-1, 1): box(h.head, (s * 1.9, h.head_top + 2.6, -h.hs / 2 - 0.45), (1.6, 0.28, 0.12), C('#6a5a72', plain=True), 'closed_eye')
     for s in (-1, 1): SC.sweep(h.torso, [(s * 1.3, h.top + 0.5, -1.7), (s * 1.5, h.top + 3, -2.6), (0.4, h.top + 5.2, -2.9)], 0.22, 0.22, C('#3a3a4a', plain=True), k=5, name='tube', info={'hem': False})
     TK.sphere(h.torso, (0.4, h.top + 5.6, -3.0), 0.7, Me('#d0d6e0'), 'bell')
     def bag(b, at): box(b, (at[0], at[1] + 2.6, at[2]), (4.6, 3.4, 2.2), C('#8a5a3a', accent='#e8dcb0', trim=1), 'bag'); box(b, (at[0], at[1] + 2.6, at[2] - 1.2), (0.6, 1.8, 0.2), C('#e05050', plain=True), 'cross'); box(b, (at[0], at[1] + 2.6, at[2] - 1.2), (1.8, 0.6, 0.2), C('#e05050', plain=True), 'cross')
@@ -523,7 +522,7 @@ def sakuma():
     r, h = folk('sakuma', 'man', '#d8a884', C('#7a6a54', accent='#4a3e30', seam=True), C('#4a4238'), C('#4a4238'), C('#3a2e24'), C('#7a6a54', accent='#4a3e30', trim=1), '#a88a5a', boots_h=6)
     apron(r, h, C('#3a3630', accent='#5a5248', seam=True), 8); h.belt(C('#4a3424'), buckle=Me('#a89060'))
     h.head_cube({'iris': '#6a5a40', 'mouth': 'smile'}); h.hair('#7a6e60', style='short', length=4, side_locks=False)
-    box(h.head, (0, h.head_top + 7.6, -h.hs / 2 - 0.3), (6.4, 2.6, 0.9), C('#7a6e60'), 'beard'); box(h.head, (0, h.head_top + 5.5, -h.hs / 2 - 0.35), (4.2, 0.8, 0.5), C('#6a5e50'), 'moustache')
+    box(h.head, (0, h.head_top + 7.9, -h.hs / 2 - 0.15), (3.2, 1.9, 0.7), C('#6a5e50', plain=True), 'beard'); box(h.head, (0.9, h.head_top + 8.75, -h.hs / 2 - 0.55), (1.0, 0.3, 0.12), C('#d8dee0', plain=True), 'hypha')
     b = r.bone('backpack', h.torso, (0, h.top + 4, 2.4)); box(b, (0, h.top + 5, 4.6), (7, 7, 4.2), C('#a8854e', accent='#7a5e34', pattern='band'), 'basket')
     for x, z, c, s in ((-2, 4, '#c84a3a', 1.6), (1.6, 5, '#d8c8a0', 1.8), (0, 3.4, '#8a5a3a', 1.4)): box(b, (x, h.top + 0.8, z), (0.9, 2, 0.9), C('#f0e8d8'), 'stalk'); TK.sphere(b, (x, h.top - 0.4, z), s, C(c, accent='#f8f0e0', pattern='dots'), 'cap')
     return r
@@ -570,11 +569,11 @@ def phronophoros():
 
 @recipe
 def axiom():
-    # アクシオム: a boy; dark silver hair with a violet sheen, silver-blue eyes, navy-black lab clothes written over with formulae
+    # アクシオム: late teens; dark silver hair falling down the back with a violet sheen, silver-blue eyes, navy-black lab clothes written over with formulae
     k = '#1c2030'
-    r, h = folk('axiom', 'child', '#f2e2da', C(k, accent='#a8c8f0', pattern='marks'), C(k), C(k), C('#2a2e40'), C(k, accent='#a8c8f0', trim=2, pattern='marks'), '#a8c8f0')
+    r, h = folk('axiom', 'youth', '#f2e2da', C(k, accent='#a8c8f0', pattern='marks'), C(k), C(k), C('#2a2e40'), C(k, accent='#a8c8f0', trim=2, pattern='marks'), '#a8c8f0')
     h.robe(C('#262b40', accent='#a8c8f0', trim=2, pattern='marks'), length=12, flare=1.3, split=True)
-    h.head_cube({'iris': '#a8c8f0', 'iris2': '#f0f8ff', 'mouth': 'flat', 'glow_eyes': True}); h.hair('#6a6e84', style='short', length=6, tip='#9a86c0'); spectacles(h, '#c8d0e0')
+    h.head_cube({'iris': '#a8c8f0', 'iris2': '#f0f8ff', 'mouth': 'flat', 'glow_eyes': True}); h.hair('#6a6e84', style='very_long', length=14, tip='#9a86c0')
     orbiters(r, h.torso, (0, h.top + 2, 0), C('#d8ecff', accent='#5a8ae0', pattern='marks'), count=5, radius=8, speed=0.05, name='figures', shapes=[(2.4, 2.4, 0.3), (1.6, 1.6, 1.6), (3.0, 1.2, 0.3)])
     return r
 
@@ -713,7 +712,7 @@ def genzo():
     # 源蔵: an old angler; a straw hat, a white beard, a rod and a creel
     r, h = folk('genzo', 'man', '#c89a74', C('#4a6a7a', accent='#e8e0c8', trim=1), C('#5a5444'), C('#5a5444'), C('#3a3a34'), C('#4a6a7a', accent='#e8e0c8', trim=2), '#e8e0c8', boots_h=7)
     h.coat_tails(C('#4a6a7a', accent='#e8e0c8', trim=1), length=6); h.belt(C('#6a5030')); h.head_cube({'iris': '#5a7a8a', 'mouth': 'smile'}); h.hair('#e8e8e8', style='short', length=5, side_locks=False)
-    SC.sweep(h.head, [(0, h.head_top + 6.6, -h.hs / 2 - 0.2), (0, h.head_top + 11, -h.hs / 2 - 0.8), (0, h.head_top + 14, -h.hs / 2 + 0.2)], lambda t: 2.6 * (1 - 0.7 * t), 0.8, C('#f0f0f0'), k=6, name='beard', info={'hem': False}); hat(r, h, 3.4, 2.4, C('#d8ba70'), C('#5a7a8a'))
+    SC.sweep(h.head, [(0, h.head_top + 7.0, -h.hs / 2 - 0.1), (0, h.head_top + 10, -h.hs / 2 - 0.7), (0, h.head_top + 12.6, -h.hs / 2 + 0.2)], lambda t: 2.3 * (1 - 0.65 * t), 0.8, C('#f0f0f0'), k=6, name='beard', info={'hem': False}); hat(r, h, 3.4, 2.4, C('#d8ba70'), C('#5a7a8a'))
     held(h, r, 'r', lambda b, at: (pole(b, at, 20, C('#a8803a')), SC.sweep(b, [(at[0], at[1], at[2] - 12), (at[0], at[1] + 9, at[2] - 13)], 0.08, 0.08, C('#f4f4f4', plain=True), k=4, name='line', info={'hem': False}), TK.sphere(b, (at[0], at[1] + 9, at[2] - 13), 0.5, C('#e04040', plain=True), 'float')))
     box(h.hips, (3.8, h.waist_y + 2.4, 0.4), (2.4, 4, 3.4), C('#b08a4a', accent='#7a5e30', pattern='band'), 'creel')
     return r

@@ -203,37 +203,18 @@ def tint(base, k):
 
 
 def soft_k(f, info, mat, folds=True):
-    """Light over one face: from above, falling off to the hem; folds that wander."""
-    H, W = f.H, f.W
+    """(r113, the user: "体の質感とのバランスが変") the body painted as the face and the hair are, flat, a pixel at a time: every column of
+    pixels its own slight shade, a little darker at the foot, a pleat's line where cloth hangs loose. No folds, no grain, no gradient."""
+    H, W = f.H, f.W; td = max(1, int(round(f.td)))
     k = np.ones((H, W), np.float32)
     if mat.get('flat'): return k
-    if f.face == 'top': return k * 1.14
-    if f.face == 'bottom': return k * 0.7
-    v = f.v / max(1, H - 1)
-    chain = info.get('t_lo') is not None
-    k *= {'front': 1.03, 'back': 0.95, 'left': 0.93, 'right': 0.93}.get(f.face, 1.0)
-    if not chain and H >= 4:
-        k *= 1.07 - 0.2 * v ** 1.3
-        k[0] *= 1.07; k[-1] *= 0.86
-    if W >= 5 and not chain:
-        k[:, 0] *= 0.93; k[:, -1] *= 0.9; k[:, 1] *= 1.03
-    if folds and H >= 7 and W >= 5 and not mat.get('stiff') and not mat.get('plain'):
-        rng = np.random.default_rng(f.seed ^ 0x50f7)
-        loose = info.get('folds') or info.get('pleats') or info.get('hem') or H > 14
-        pale = float(np.dot(C(mat['color']), (0.299, 0.587, 0.114))) > 175
-        n = max(1, int(round(W / (7.0 if loose else 10.0))))
-        for i in range(n):
-            x0 = (i + 0.5 + rng.uniform(-0.3, 0.3)) * W / n; sl = rng.uniform(-0.22, 0.22); ph = rng.uniform(0, 6.3); a = rng.uniform(0.13, 0.2) * (0.6 if pale else 1.0)
-            x = x0 + sl * (f.v - H * 0.5) + np.sin(f.v * 0.33 + ph) * 0.8
-            grow = np.clip(v * 1.5 - 0.1, 0.0, 1.0) if loose else np.clip(1 - np.abs(v - 0.62) * 2.6, 0, 1)
-            d = f.u - x
-            k *= 1 - a * grow * np.exp(-(d / 0.8) ** 2)
-            k *= 1 + a * 0.75 * grow * np.exp(-((d - 1.7) / 0.9) ** 2)
-        if not loose:                                             # a sleeve's or a leg's creases at the bend
-            for i in range(2):
-                y = H * (0.72 + 0.13 * i) + (f.u - W / 2) * rng.choice([-0.35, 0.35])
-                k *= 1 - 0.13 * np.exp(-((f.v - y) / 0.6) ** 2) * (np.abs(f.u - W * rng.uniform(0.3, 0.7)) < W * 0.36)
-    return np.round(k / 0.06) * 0.06                            # (r113, Iron's Spells' robes) broad patches of few tones, no grain
+    if f.face == 'top': return k * 1.05
+    if f.face == 'bottom': return k * 0.82
+    x, y = f.u // td, f.v // td; n = max(1, H // td); chain = info.get('t_lo') is not None
+    k = np.array([0.975, 1.0, 1.02, 0.99, 1.01], np.float32)[(x * 7 + f.seed) % 5]
+    if not chain and n >= 4: k = k * (1.02 - 0.02 * np.minimum(4, y * 5 // n)); k = np.where(f.vb < td, k * 0.95, k)
+    if folds and (info.get('folds') or info.get('pleats') or info.get('hem')) and W >= 4 * td and n >= 5: k = np.where((x % 4 == 2) & (y > n * 0.3), k * 0.94, k)
+    return np.round(k / 0.02) * 0.02
 
 
 GLYPH = {
@@ -275,11 +256,11 @@ def soft_cloth(mat, f, s, ctx):
         alpha = np.where(vb < 0, 0.0, 1.0).astype(np.float32)
         base = tint(C(mat['color']), k); low = (vb >= 0) & (vb <= 6); rgb[low] = base[low]            # the straight border goes: this one follows the cut
         edge = acc if shape != 'tatter' else C(mat['color'])                                             # a torn hem has no gold left: it is dark and worn
-        for lo, hi, q in ((0, 1, 0.8 if shape != 'tatter' else 0.5), (1, 2, 1.12 if shape != 'tatter' else 0.66)): m = (vb >= lo) & (vb < hi); rgb[m] = tint(edge, k * q)[m]
-        m = vb == 2; rgb[m] = tint(C(mat['color']), k * 0.7)[m]
+        for lo, hi, q in ((0, 1, 0.92 if shape != 'tatter' else 0.72), (1, 2, 1.04 if shape != 'tatter' else 0.84)): m = (vb >= lo) & (vb < hi); rgb[m] = tint(edge, k * q)[m]
+        m = vb == 2; rgb[m] = tint(C(mat['color']), k * 0.86)[m]
     if mat.get('frame') and shape != 'tatter':
         side = ((f.u == 0) | (f.u == W - 1)) & (vb >= 0); rgb[side] = tint(acc, k * 0.98)[side]
-        side = ((f.u == 1) | (f.u == W - 2)) & (vb > 2); rgb[side] = tint(C(mat['color']), k * 0.8)[side]
+        side = ((f.u == 1) | (f.u == W - 2)) & (vb > 2); rgb[side] = tint(C(mat['color']), k * 0.9)[side]
     gl = GLYPH.get(mat.get('glyph'))
     if gl and (info.get('panel', 0) % 2 == 0 or mat.get('glyph_all')) and info.get('hem'):
         n = int(mat.get('glyph_scale', 1)); gh, gw = len(gl) * n, max(map(len, gl)) * n
@@ -311,11 +292,11 @@ def soft_cloth0(mat, f, s, ctx):
         w = min(3, tr)
         band = (f.vb >= 1) & (f.vb <= w)
         rgb[band] = tint(acc, k * 1.06)[band]
-        rgb[f.vb == 0] = tint(acc, k * 0.66)[f.vb == 0]
-        rgb[f.vb == w + 1] = tint(base, k * 0.72)[f.vb == w + 1]
+        rgb[f.vb == 0] = tint(acc, k * 0.84)[f.vb == 0]
+        rgb[f.vb == w + 1] = tint(base, k * 0.86)[f.vb == w + 1]
         if w >= 2:
             m = (f.vb == w) & (f.u % 5 != 2)
-            rgb[m] = tint(acc, k * 1.22)[m]
+            rgb[m] = tint(acc, k * 1.1)[m]
         if w >= 3:
             m = (f.vb == 2) & (f.u % 4 == 1)
             rgb[m] = tint(base, k * 0.85)[m]
@@ -502,9 +483,9 @@ def m_hair(mat, f, s, ctx):
 def soft_fur(mat, f, s, ctx):
     """Fur and beards in tufts: short locks of three tones, staggered row by row."""
     base = C(mat['color']); H, W = f.H, f.W
-    row = f.v // 4; col = (f.u + row * 2) // 3
-    k = np.array([1.0, 0.92, 1.07, 0.96], np.float32)[(col * 7 + row * 5 + f.seed) % 4] * np.where(f.v % 4 == 3, 0.88, 1.02)
-    k = k * ({'top': 1.1, 'bottom': 0.72}.get(f.face, 1.0)) * (1.05 - 0.16 * f.v / max(1, H - 1))
+    td = max(1, int(round(f.td))); row = f.v // (2 * td); col = (f.u + row * td) // td
+    k = np.array([1.0, 0.96, 1.04, 0.98], np.float32)[(col * 7 + row * 5 + f.seed) % 4]
+    k = k * ({'top': 1.05, 'bottom': 0.8}.get(f.face, 1.0)) * (1.02 - 0.06 * f.v / max(1, H - 1))
     return tint(base, np.round(k / 0.05) * 0.05), None, None
 
 
@@ -517,7 +498,7 @@ def soft_hair(mat, f, s, ctx):
         z = np.round(np.clip((t - 0.5) / 0.5, 0, 1) * 4) / 4
         base = base * (1 - z[..., None]) + C(tip) * z[..., None]
     x = (f.u - (W - 1) / 2) / max(1, W / 2)
-    k = (1.08 - 0.2 * x * x) * {'top': 1.1, 'bottom': 0.74}.get(f.face, 1.0) * np.where((f.u * 5 + f.seed) % 4 == 0, 0.9, 1.0) * (1.03 - 0.12 * t)
+    td = max(1, int(round(f.td))); k = np.array([0.95, 1.0, 1.05, 0.99], np.float32)[((f.u // td) * 5 + f.seed) % 4] * {'top': 1.05, 'bottom': 0.8}.get(f.face, 1.0) * (1.02 - 0.08 * t)
     return tint(base, np.round(k / 0.05) * 0.05), None, None
 
 
@@ -525,20 +506,12 @@ def soft_metal(mat, f, s, ctx):
     """Plate: light from above over a rounded belly, one slanting gleam, a bright upper edge, a dark lower one, a chased line inside."""
     H, W = f.H, f.W
     base = C(mat['color']); acc = C(mat.get('accent', '#%02x%02x%02x' % shade(mat['color'], 0.6)))
-    k = np.full((H, W), {'top': 1.16, 'bottom': 0.62, 'front': 1.0, 'back': 0.92}.get(f.face, 0.9), np.float32)
-    if s.info.get('t_lo') is not None and f.side:              # a link of a chain: no edges across it
-        x = (f.u - (W - 1) / 2) / max(1, W / 2); k *= 1.1 - 0.24 * x * x - 0.08 * (f.u > W * 0.6)
-    elif f.side:
-        v = f.v / max(1, H - 1); x = (f.u - (W - 1) / 2) / max(1, W / 2)
-        k *= 1.12 - 0.34 * v
-        if W >= 5: k *= 1.05 - 0.16 * x * x
-        if W >= 5 and H >= 4:
-            d = f.u + f.v * 0.7 - W * 0.42
-            k *= 1 + 0.26 * np.exp(-(d / 1.1) ** 2) + 0.12 * np.exp(-((d - 3) / 0.7) ** 2)
-        if H >= 3: k[0] = 1.3; k[-1] = 0.56
-        if W >= 6 and H >= 7 and not mat.get('plain'):
-            ring = ((f.u == 2) | (f.u == W - 3) | (f.v == 2) | (f.v == H - 3)) & (f.u >= 2) & (f.u <= W - 3) & (f.v >= 2) & (f.v <= H - 3)
-            k = np.where(ring, k * 0.8, k)
+    td = max(1, int(round(f.td))); k = np.full((H, W), {'top': 1.08, 'bottom': 0.76}.get(f.face, 1.0), np.float32)
+    if f.side:
+        x = f.u // td; k *= np.array([0.97, 1.0, 1.03, 1.0], np.float32)[(x * 3 + f.seed) % 4]
+        if s.info.get('t_lo') is None:
+            if H >= 3: k[:max(1, td // 2)] = 1.14; k[-max(1, td // 2):] = 0.8
+            if W >= 5 * td and H >= 3 * td: k = np.where((x == W // td // 3) & (f.v >= td) & (f.vb >= td), 1.14, k)
     k = np.round(k / 0.05) * 0.05
     rgb = tint(base, k)
     glow = None
@@ -964,7 +937,7 @@ def paint_surf(s, ctx):
     # contact shadow from the volumetric occlusion, in two crisp steps
     if s.info.get('ao', True) and mat.get('type') not in ('head', 'blink', 'hair_shell', 'energy', 'ring', 'eye', 'gel') and ctx.get('ao') is not None:
         a = ctx['ao']
-        k = np.where(a < 0.62, 0.8, np.where(a < 0.8, 0.9, 1.0)).astype(np.float32)
+        k = np.where(a < 0.62, 0.8, np.where(a < 0.8, 0.9, 1.0)).astype(np.float32) if not SOFT else np.where(a < 0.55, 0.9, 1.0).astype(np.float32)
         rgb = ramp(rgb, k)
     if getattr(s.bone.rig, 'snap', False) and mat.get('type') not in NO_SNAP:
         rgb = snap(rgb, mat)

@@ -146,7 +146,7 @@ class Humanoid(FG.Humanoid):
             import wear
             rig.wear = wear.WEAR.get(rig.key)
         fine = getattr(rig, 'soft', True)                   # (r113, the user: "もうちょい細かくてもいい") three texels a pixel for the people and the gods
-        self.sc = SC.Sculpt(rig, td=3) if fine else SC.Sculpt(rig)
+        self.sc = SC.Sculpt(rig, td=2) if fine else SC.Sculpt(rig)
         if fine:
             rig.palette = True
         if lum(skin) > 0.9:
@@ -339,6 +339,9 @@ class Humanoid(FG.Humanoid):
     def _soft_boot(self, shin, x, sw, sd, fw, fh, fd, h, mat):
         """(r113) a boot cut to the leg: the shaft, a turned-down top, a strap with its buckle, the foot on a dark sole."""
         c = mat['color']
+        if _is_skin(mat):                                        # barefoot
+            box(shin, x - fw / 2 + 0.1, self.ankle_y - 0.1, -fd + sd / 2 + 0.6, fw - 0.2, fh + 0.1, fd - 0.7, dict(mat), name='foot', info={'hem': False})
+            return
         dark = M('cloth', '#%02x%02x%02x' % shade(c, 0.55), stiff=True, plain=True)
         cuff = M('cloth', mat.get('accent') or self.accent, stiff=True, plain=True)
         y0 = self.ankle_y - h
@@ -351,7 +354,7 @@ class Humanoid(FG.Humanoid):
             box(shin, x - sw / 2 - 0.34, self.ankle_y - 1.7, -sd / 2 - 0.34, sw + 0.68, 0.6, sd + 0.68, dark, name='strap', faces={'bottom': None})
             box(shin, x - 0.5, self.ankle_y - 1.85, -sd / 2 - 0.55, 1.0, 0.9, 0.3, M('metal', '#d8b050'), name='buckle')
             if getattr(self.rig, 'wear', None):
-                gd = M('metal', getattr(self.rig, 'wear')['frame_col'], stiff=True)
+                gd = M('metal', (getattr(self.rig, 'wear', None) or {}).get('frame_col', '#5a4a3e'), stiff=True)
                 box(shin, x - fw / 2 - 0.14, self.ankle_y + 0.05, -fd + sd / 2 + 0.06, fw + 0.28, fh - 0.3, 1.0, gd, name='toe_cap')
                 if h >= 4.5 and self.rig.wear.get('greave'):     # a plate on the shin with its stud
                     box(shin, x - 0.9, self.ankle_y - h + 1.4, -sd / 2 - 0.45, 1.8, h - 3.2, 0.35, gd, name='shin_plate')
