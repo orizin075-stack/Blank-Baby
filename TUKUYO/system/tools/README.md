@@ -35,6 +35,7 @@
 | `trust_study.py` | r29：先生が 1 人だけのとき、うそに気づけるかを測る（条件 T1〜T8。記録は `../../evidence_gen4/SOUL_TESTS_R29_2026-12-23.md`） |
 | `doubt_study.py` | r30・r31：言いまちがいと裏切りを見分けるかを測る（今は法則 8 と 7 を比べる。条件 H1〜H7、記録は `../../evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md`。r30 の条件 F1〜F6 を測った形は、版 r30 に入っている） |
 | `again_study.py` | r32：教わったことをもう一度聞いて、まちがいに気づくかを測る（条件 J1〜J7。記録は `../../evidence_gen4/SOUL_ASKS_AGAIN_R32_2026-12-23.md`） |
+| `teach_me.py` | r33：先生になって教える人のための起動（`TEACH_TUKUYO.*` がこれを呼ぶ。説明は `../../OSHIEKATA.txt`） |
 | `form_study.py` | r25：3 つの例から自分で読み手を書けるかを測る（条件 L1〜L5。記録は `../../evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。半分 B は合計だけを見る |
 | `g4_contamination_probe.py` | 親が問題集を覚えていないかの探針（**親を呼ぶ。費用がかかる**） |
 | `llm_eval.py`、`llm_eval_sets.json`、`mock_llm_provider.py` | LLM が足すものを測る（patch1。模擬の LLM つき） |

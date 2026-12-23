@@ -23,7 +23,11 @@ def with_its_part(argv):
     if Path(sys.prefix)==box:print('部品（cryptography）が入りませんでした。インターネットにつながっているか、たしかめてください。');return 1
     if not py.is_file() or subprocess.run([str(py),'-c','import cryptography'],capture_output=True).returncode:
         print('はじめてなので、部品を1つ入れます（cryptography。1分ほど。インターネットを使います）。',flush=True)
-        import venv;venv.create(box,with_pip=True,clear=True);subprocess.run([str(py),'-m','pip','install','-q','--disable-pip-version-check','cryptography>=41'])
+        import venv
+        try:
+            venv.create(box,with_pip=True,clear=True);subprocess.run([str(py),'-m','pip','install','-q','--disable-pip-version-check','cryptography>=41'],check=True)
+        except (subprocess.CalledProcessError,OSError):
+            print('部品を入れられませんでした。インターネットにつながっているか、たしかめてください。だめなときは、つぎの 1 行をためしてから、もう一度開いてください。\n  '+sys.executable+' -m pip install --user cryptography');return 1
     return subprocess.call([str(py),'-X','utf8','-B',str(Path(__file__).resolve()),*argv])
 
 def main(argv):

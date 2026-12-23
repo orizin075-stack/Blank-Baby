@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r32",
+  "release_version": "v1022.8.7+gen4-r33",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2495,6 +2495,42 @@
       "which of the two answers was wrong is not known: about half of what it gives up was right, and has to be asked for again",
       "when nothing is left to ask for, lessons not yet asked again stay as they are (27 of 83 in the real lives, among them all 3 wrong ones)",
       "no person has been the teacher yet",
+      "no claim of consciousness or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r33": {
+    "classification": "round 33 (development): a person can be its teacher, on Windows too; no soul law and no rule of what it asks is changed; made to work, not measured against criteria (evidence_gen4/PERSON_AS_TEACHER_R33_2026-12-23.md)",
+    "new": {
+      "tukuyo_g4/person.py": "the teacher's screen (g4-teacher), the first problems, the record kept outside the individual",
+      "tukuyo_g4/wish.py": "numbers as people write them; why no way of reading is found, and another try",
+      "tukuyo_g4/taught.py": "why_not; measures in letters (cm, kg, mL) are units",
+      "tukuyo_common/windows.py": "what the old layers need that Windows lacks; limits by a job object",
+      "tools": [
+        "teach_me.py"
+      ]
+    },
+    "fixed": [
+      "up to r32 no command ran on Windows (import fcntl)",
+      "\"3cmずつみじかくなります\" was read as growing (32 for 8)",
+      "a learned reading could name the wrong unit (14時間 for 14cm)"
+    ],
+    "full_suite": {
+      "passed": 2017,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r33_2026-12-23.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "answers_to_the_480": "unchanged",
+    "reports": [
+      "../evidence_gen4/data/soul_assay_r33_2026-12-23.json",
+      "../evidence_gen4/data/contamination_assay_r33_2026-12-23.json"
+    ],
+    "boundaries": [
+      "tried with the Windows build of Python under Wine 9, not on a real Windows, nor on a Mac",
+      "Wine does not enforce the limits of time and memory of a job: that they hold on Windows is not verified (the 20 seconds of wall time do)",
+      "no person has taught it yet",
       "no claim of consciousness or of a literal soul"
     ]
   }
