@@ -1,4 +1,4 @@
-44 result lines, 6 with a failure
+47 result lines, 4 with a failure
 -    AA-RESULT                    false= 
 ok   BEHAVE-RESULT                false= 
 -    CAPITAL-LOAD                 false= 
@@ -12,16 +12,19 @@ ok   CREW-RESULT                  false=
 ok   DODGE-RESULT                 false= 
 ok   DUEL-RESULT                  false=godSealHasRaid 
 -    EFP-RESULT                   false= 
-FAIL FLIGHT-RESULT                false=heliOk 
+FAIL EVENTS-RESULT                false=raid failed="raid"
+ok   FLIGHT-RESULT                false= 
 FAIL FORT-RESULT                  false= failed="illager_fortress"
 ok   FUEL-RESULT                  false= 
--    GAMETEST-RESULT              false= failed=2
+-    GAMETEST-RESULT              false= 
+ok   GOD-BATTLE-RESULT            false= 
+FAIL GOD-RAID-RESULT              false= failed="kingdom bahamut: the god struck nobody; kingdom brutality: the god struck nobody"
 ok   GODS-RESULT                  false= 
 -    GUN-MOBS                     false= 
 ok   GUN-PARRY                    false= 
 ok   GUNPOST-RESULT               false= 
 ok   HUTS-RESULT                  false= 
-FAIL KING-STORY                   false=peaceHostile,rebelTradeMenu,breachedBefore,lordKingBlocking,godWeakenedEffect,certFriendBefore,passDeeds,passMoves 
+ok   KING-STORY                   false=peaceHostile,rebelTradeMenu,breachedBefore,lordKingBlocking,godWeakenedEffect,certFriendBefore 
 -    KINGSLAYER-TEST              false= 
 -    LANDING-FLIGHT               false= 
 -    LANDING-RESULT               false= 
@@ -41,5 +44,5 @@ ok   SWEEP-RESULT                 false=
 ok   VILLAGE-ARMS-RESULT          false=parkedDuringSortie 
 -    VILLAGE-FLIGHT               false= 
 -    WAR-RESULT                   false= 
-FAIL WAZA-RESULT                  false= 
+ok   WAZA-RESULT                  false= 
 ok   WORN-RESULT                  false= 
