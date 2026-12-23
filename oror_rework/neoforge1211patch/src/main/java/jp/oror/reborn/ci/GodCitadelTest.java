@@ -225,6 +225,7 @@ public final class GodCitadelTest {
                     s.index++;
                     return;
                 }
+                level = s.audit.level;                                 // (its own dimension: the End, the Nether)
                 StructureStart start = s.audit.start;
                 BoundingBox bb = start.getBoundingBox();
                 s.chunks.clear();
