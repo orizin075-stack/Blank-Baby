@@ -63,14 +63,19 @@ class Belt(T.Town):
             for z in range(z0, z1 + 1):
                 self.ground(x, z, 'cobblestone' if (x * 7 + z * 5) % 9 < 3 else 'stone_bricks' if (x + z) % 3 else 'andesite')
 
+    PLAIN = {GOLD: 'polished_andesite', 'smooth_quartz_slab': 'smooth_stone_slab', 'smooth_quartz': 'smooth_stone', 'quartz_bricks': 'stone_bricks', 'quartz_pillar[axis=y]': 'polished_andesite', 'quartz_stairs': 'stone_brick_stairs',
+             'chiseled_quartz_block': 'chiseled_stone_bricks', 'calcite': 'bricks', 'diorite_wall': 'stone_brick_wall', 'polished_diorite': 'stone_bricks'}
+
     def ungild(self, x0, z0, x1, z1):
-        """A store is no palace: no gold on it."""
-        i, j = self.b.ids.get(GOLD), None
-        if i is None:
-            return
-        self.b[(0, T.Y0, 0)] = ('polished_andesite', None); j = self.b.ids['polished_andesite']; self.b.pop((0, T.Y0, 0))
+        """A store is no palace: brick and grey stone for its white, and no gold."""
         a = self.b.a[x0 + T.LIM:x1 + T.LIM + 1, :, z0 + T.LIM:z1 + T.LIM + 1]
-        a[a == i] = j
+        for i, n in enumerate(list(self.b.names)):
+            if n is None or not (a == i).any():
+                continue
+            for k, v in self.PLAIN.items():
+                if n == k or n.split('[')[0] == k and '[' in n:
+                    self.b[(0, T.Y0, 0)] = (v + n[len(k):] if '[' not in k else v, None)
+                    a[a == i] = self.b.a[self.b.at((0, T.Y0, 0))]; self.b.pop((0, T.Y0, 0)); break
 
 
 class Way:
@@ -166,7 +171,7 @@ def stairwell(c, cx, cz, y0, y1, r=2.6):
 
 # ================================================================================================ the arsenals
 def shell(c, x0, z0, x1, z1, floors, fh, roof=8, wall='brick', bay=6):
-    P.pile(c, x0, z0, x1, z1, floors, fh, 'nsew', wall, bay, G)
+    P.pile(c, x0, z0, x1, z1, floors, fh, 'nsew', wall, bay, G, lit=floors > 1)
     P.mansard(c, x0, z0, x1, z1, G + floors * fh + 1, roof, bay, 'nsew', chim=True)
     c.ungild(x0 - 3, z0 - 3, x1 + 3, z1 + 3)
 
@@ -191,22 +196,22 @@ def arsenal(c, x0, z0, x1, z1, axis, tower=False):
         if 0 <= a <= La:
             for s in (-4, 4):
                 for y in range(S, S + 8):
-                    w.set(a, y, m + s, 'smooth_quartz' if a in (0, La) or a % 6 == 0 and False else 'bricks' if y > S + 1 else 'stone_bricks')
+                    w.set(a, y, m + s, 'bricks' if y > S + 1 else 'stone_bricks')
             if a % 7 == 3:
                 w.set(a, S + 6, m, 'lantern[hanging=true]')
     for a in (-1, La + 1):                                          # the arch' stones, a beam and hoist over it
         for b in range(-5, 6):
             if abs(b) in (4, 5):
-                w.fill(a, S, m + b, a, S + 7, m + b, 'smooth_quartz' if abs(b) == 4 else 'quartz_bricks')
-            w.set(a, S + 8, m + b, 'smooth_quartz')
-        w.set(a, S + 9, m, 'chiseled_quartz_block')
+                w.fill(a, S, m + b, a, S + 7, m + b, 'smooth_stone' if abs(b) == 4 else 'stone_bricks')
+            w.set(a, S + 8, m + b, 'smooth_stone')
+        w.set(a, S + 9, m, 'chiseled_stone_bricks')
         o = -1 if a < 0 else 1
         for k in range(0, 4):
             w.set(a + o * k, S + 16, m, 'dark_oak_log[axis=%s]' % w.ax('a'))
         w.fill(a + o * 3, S + 13, m, a + o * 3, S + 15, m, 'chain[axis=y]'); w.set(a + o * 3, S + 12, m, 'barrel[facing=up,open=false]')
     for s, b0, b1 in ((-1, 2, m - 5), (1, m + 5, Wb - 2)):          # the two sides
         for a in (La // 2 - 1, La // 2, La // 2 + 1):
-            w.cut(a, S, m + s * 4, a, S + 3, m + s * 4); w.set(a, S + 4, m + s * 4, 'smooth_quartz')
+            w.cut(a, S, m + s * 4, a, S + 3, m + s * 4); w.set(a, S + 4, m + s * 4, 'smooth_stone')
         inner, outer = (b1, b0) if s < 0 else (b0, b1)
         if s < 0:                                                    # shells and powder
             for b in range(b0, b1 + 1, 3):
@@ -283,8 +288,8 @@ def foundry(c, x0, z0, x1, z1, axis):
     for a in (0, La):                                                # great doors at both ends
         w.cut(a, S, m - 3, a, S + 7, m + 3); w.cut(a + (1 if a == 0 else -1), S, m - 3, a + (1 if a == 0 else -1), S + 7, m + 3); w.cut(a + (-1 if a == 0 else 1), S, m - 3, a + (-1 if a == 0 else 1), S + 7, m + 3)
         for b in (-4, 4):
-            w.fill(a, S, m + b, a, S + 8, m + b, 'smooth_quartz')
-        w.fill(a, S + 8, m - 4, a, S + 8, m + 4, 'smooth_quartz')
+            w.fill(a, S, m + b, a, S + 8, m + b, 'smooth_stone')
+        w.fill(a, S + 8, m - 4, a, S + 8, m + 4, 'smooth_stone')
         for b in range(-3, 4):
             w.set(a, G, m + b, 'stone_bricks'); w.set(a, S + 7, m + b, 'dark_oak_trapdoor[facing=%s,half=top,open=true]' % w.f('a+' if a else 'a-'))
     for a in range(2, La - 1):
@@ -521,7 +526,7 @@ def hangar(c, x0, z0, x1, z1, face):
                 w.set(a, y - 1 if y - 1 > S + 5 else y, b, 'polished_deepslate_slab[type=top]')
         for a in (0, La):                                               # the side walls, piers under the ribs
             if 0 <= b <= Wb:
-                for y in range(S, S + 7):
+                for y in range(S, prof(a)):
                     w.set(a, y, b, 'polished_deepslate' if rib else 'bricks' if y > S + 1 and y != S + 4 and y != S + 3 else 'glass' if y in (S + 3, S + 4) else 'stone_bricks')
                 if rib:
                     w.fill(-1 if a == 0 else La + 1, S, b, -1 if a == 0 else La + 1, S + 5, b, 'stone_bricks'); w.set(-1 if a == 0 else La + 1, S + 6, b, 'stone_brick_slab[type=bottom]')
