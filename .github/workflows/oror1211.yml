@@ -254,7 +254,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/pack053
-          key: pack053-${{ hashFiles('oror_rework/neoforge1211patch/pack/manifest-053.json') }}
+          key: pack053-server-${{ hashFiles('oror_rework/neoforge1211patch/pack/manifest-053.json') }}
       - name: The 053 pack's mods for the dedicated server (045's and six of the user's 学びパック)
         run: |
           # as the 045 tests did: the whole pack but the client-only Sodium, FancyToasts, ChatPlus and ExtraSounds
