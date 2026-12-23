@@ -106,8 +106,10 @@ public final class PeopleKeeper {
 
     /** The nearest place to stand on: a floor, two blocks of air over it. */
     public static BlockPos stand(ServerLevel level, BlockPos home) {
-        for (int r = 0; r <= 9; r++) {
-            for (int dy : new int[] {0, 1, -1, 2, -2, 3, 4, -3}) {
+        // on the same floor first, however far; a roof or a cellar only if there is no other
+        for (int k = 0; k < 30; k++) {
+            int r = k % 10;
+            for (int dy : k < 10 ? new int[] {0, 1, -1} : k < 20 ? new int[] {2, -2} : new int[] {3, 4, -3}) {
                 List<BlockPos> ring = new ArrayList<>();
                 for (int x = -r; x <= r; x++) {
                     for (int z = -r; z <= r; z++) {
