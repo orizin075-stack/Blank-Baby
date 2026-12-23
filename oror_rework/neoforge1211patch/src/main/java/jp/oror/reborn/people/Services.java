@@ -318,7 +318,7 @@ public final class Services {
                 q.buy(p, "鍛冶師の包み", "鉄インゴット16・金床1", 20, x -> { give(x, st(Items.IRON_INGOT, 16)); give(x, st(Items.ANVIL, 1)); });
             }
             case "qualia" -> q
-                .add("経験を瓶に詰める", "経験値レベル5ぶんを、経験値の瓶10本に（いまレベル" + p.experienceLevel + "）", p.experienceLevel >= 5, x -> { x.giveExperienceLevels(-5); give(x, st(Items.EXPERIENCE_BOTTLE, 10)); })
+                .add("経験を瓶に詰める", "経験値レベル5ぶんを、経験値の瓶10本に（レベル15以上。いまレベル" + p.experienceLevel + "）", p.experienceLevel >= 15, x -> { x.giveExperienceLevels(-5); give(x, st(Items.EXPERIENCE_BOTTLE, 10)); })
                 .buy(p, "研究成果の写し", "めずらしいエンチャントの本を一冊（何が出るかは彼女次第）", 18, x -> { give(x, book(x)); say(x, who, "当たりかはずれかは、使ってみてから……ふあ。"); })
                 .buy(p, "付呪の下ごしらえ", "ラピスラズリ24・本6", 6, x -> { give(x, st(Items.LAPIS_LAZULI, 24)); give(x, st(Items.BOOK, 6)); });
             case "byakuto" -> q
@@ -704,10 +704,11 @@ public final class Services {
             return 0;
         }
         String id = BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+        boolean many = s.getMaxStackSize() > 1;                        // (what comes in heaps is not worth its colour)
         double v = switch (s.getRarity()) {
-            case EPIC -> 26;
-            case RARE -> 9;
-            case UNCOMMON -> 3;
+            case EPIC -> many ? 18 : 26;
+            case RARE -> many ? 4 : 9;
+            case UNCOMMON -> many ? 0.4 : 3;
             default -> s.isDamageableItem() ? 0.6 + s.getMaxDamage() / 900.0 : 0.04;
         };
         for (var e : s.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).entrySet()) {
