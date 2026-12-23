@@ -471,6 +471,12 @@ public final class Domains {
         }
     }
 
+    /** (the check's) as if the one within had been hurt enough. */
+    static void wound(Domain d) {
+        d.hurt = d.owner.getMaxHealth();
+        shatter(d);
+    }
+
     // ------------------------------------------------------------------------------------- one against another
     private static void clash(Domain d) {
         Domain o = d.against;

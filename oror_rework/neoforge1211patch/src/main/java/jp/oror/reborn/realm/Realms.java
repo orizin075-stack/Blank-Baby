@@ -236,6 +236,13 @@ public final class Realms extends SavedData {
         return r;
     }
 
+    /** Material from outside (the master carpenter's). */
+    public static void help(ServerLevel level, Realm r, int blocks) {
+        r.store += blocks;
+        get(level).setDirty();
+        tell(level, r, "棟梁の藤吾から、木と人手が届きました（建材" + blocks + "ブロック分）", false);
+    }
+
     void seek(Realm from, boolean dark, BlockPos round, int near, int far) {
         seek = new Seek();
         seek.from = from;
