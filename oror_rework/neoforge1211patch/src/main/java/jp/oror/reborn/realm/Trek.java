@@ -125,7 +125,7 @@ final class Trek {
             var e = EntityType.loadEntityRecursive((CompoundTag) t, level, x -> x);
             if (e instanceof Mob m) {
                 if (!Realms.spot(level, r, m)) {
-                    m.moveTo(r.center.getX() + .5, r.center.getY() + 1, r.center.getZ() + .5, 0, 0);
+                    m.moveTo(r.center.getX() + 3.5, r.center.getY() + 1, r.center.getZ() + 3.5, 0, 0);   // (r114) beside what stands in the middle: a tree, a stone, a basin
                 }
                 if (r.dark) {
                     m.getPersistentData().putUUID(Realms.KEY, r.id);

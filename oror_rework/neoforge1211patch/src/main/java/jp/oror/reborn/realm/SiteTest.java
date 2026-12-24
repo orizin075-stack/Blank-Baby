@@ -256,7 +256,7 @@ public final class SiteTest {
         boolean stilts = Terrace.of(r.realm).stilts();
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
         BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
-        int reach = walk(l, r.realm.center, foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
+        int reach = walk(l, r.realm.center.offset(3, 0, 3), foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
         boolean ok = (hang == 0 || stilts) && enter >= 0;
         r.floating += stilts ? 0 : hang;
         r.unreached += enter < 0 ? 1 : 0;
