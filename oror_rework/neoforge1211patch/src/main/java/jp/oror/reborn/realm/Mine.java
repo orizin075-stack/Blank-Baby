@@ -250,6 +250,9 @@ final class Mine {
             }
             if (!held && best != null && (least < 0 || miners < Math.max(1, grown / 5)) && VillagerIndustry.hire(best, f, null)) {
                 n++;
+                if (best.getVillagerXp() < 1) {
+                    best.setVillagerXp(1);                              // (one with no work block of the common kind and nothing learnt forgets his trade the same minute)
+                }
                 Realms.LOG.info("REALM-MINER {\"at\":\"{}\",\"was\":{}}", f.toShortString(), least);
             }
         }

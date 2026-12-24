@@ -280,8 +280,11 @@ final class Works {
                 r.store -= plan.parts.size() > 25000 ? 0.12 : 1;               // (a castle's stone they cut themselves; the store gives the rest)
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
-                    if (p.be() != null && r.dark && l.getBlockEntity(s.at) instanceof ChestBlockEntity c) {
-                        c.setLootTable(BuiltInLootTables.PILLAGER_OUTPOST, l.random.nextLong());
+                    boolean castle = lot.plan.equals("keep");
+                    if (p.be() != null && (r.dark || castle) && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c && (castle || c instanceof ChestBlockEntity)) {
+                        // (r114) a castle's chests are worth the climb: the illagers' what their mansions hold, the villagers' what their smiths and priests lay by
+                        c.setLootTable(!castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
+                            BuiltInLootTables.VILLAGE_TEMPLE).get(l.random.nextInt(4)), l.random.nextLong());
                     }
                     last = s.at;
                     if (seen) {

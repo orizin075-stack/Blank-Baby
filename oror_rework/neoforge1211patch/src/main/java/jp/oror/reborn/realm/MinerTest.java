@@ -50,7 +50,8 @@ public final class MinerTest {
         final Map<UUID, BlockPos> last = new HashMap<>();
         final Map<Long, Integer> grass = new HashMap<>();
         final Map<BlockPos, BlockState> houses = new HashMap<>();
-        int asleep, stuck, deepest = 999;
+        int asleep, stuck, deepest = 999, broke, homeless;
+        final java.util.Set<BlockPos> known = new java.util.HashSet<>();
         final List<String> failed = new ArrayList<>();
     }
 
@@ -139,7 +140,7 @@ public final class MinerTest {
                     }
                     return;
                 }
-                String[] what = {"home_2", "home_3", "store", "mine"};
+                String[] what = {"home_2", "home_3", "store", "mine", "home_1", "home_1"};
                 if (r.n >= what.length) {
                     r.stage = 3;
                     r.since = now;
@@ -206,6 +207,24 @@ public final class MinerTest {
                 if (now % 20 == 0) {
                     watch(r, now);
                 }
+                if (now % 40 == 0 && r.broke < 6) {                     // the moment something of a house goes: what took it?
+                    for (var h : r.houses.entrySet()) {
+                        if (r.known.contains(h.getKey()) || l.getBlockState(h.getKey()).is(h.getValue().getBlock())) {
+                            continue;
+                        }
+                        r.known.add(h.getKey());
+                        r.broke++;
+                        int fire = 0;
+                        for (BlockPos q : BlockPos.betweenClosed(h.getKey().offset(-6, -4, -6), h.getKey().offset(6, 6, 6))) {
+                            fire += l.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock ? 1 : 0;
+                        }
+                        Realms.LOG.info("MINER-HOUSE {\"t\":{},\"was\":\"{}\",\"is\":\"{}\",\"at\":\"{}\",\"fires\":{},\"storm\":{},\"near\":\"{}\"}", now - r.began, h.getValue().getBlock(), l.getBlockState(h.getKey()).getBlock(), h.getKey().toShortString(), fire, l.isThundering(),
+                            l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(h.getKey()).inflate(8)).stream().map(x -> EntityType.getKey(x.getType()).getPath() + "/" + (x instanceof Villager v ? v.getVillagerData().getProfession() + ":" + v.getMainHandItem() : "")).toList());
+                        if (r.broke >= 6) {
+                            break;
+                        }
+                    }
+                }
                 if (now % 400 == 0) {
                     Mine.fuel(l, r.realm);
                 }
@@ -235,6 +254,7 @@ public final class MinerTest {
             String s = d.getString("State");
             r.did.computeIfAbsent(v.getUUID(), k -> new TreeMap<>()).merge(s.isEmpty() ? "-" : s, 1, Integer::sum);
             r.asleep += v.isSleeping() ? 1 : 0;
+            r.homeless += v.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).isEmpty() ? 1 : 0;
             r.deepest = Math.min(r.deepest, v.getBlockY());
             BlockPos b = v.blockPosition();
             int[] still = r.still.computeIfAbsent(v.getUUID(), k -> new int[1]);
@@ -320,7 +340,7 @@ public final class MinerTest {
         if (alive < r.people.size()) {
             r.failed.add((r.people.size() - alive) + " died");
         }
-        Realms.LOG.info("MINERS {\"miners\":{},\"alive\":{},\"ores\":{},\"blocks\":{},\"products\":{},\"asleepSeconds\":{},\"stuck\":{},\"deepest\":{},\"sunk\":{},\"broken\":{},\"chests\":\"{}\",\"where\":\"{}\"}", miners, alive, ores, blocks, goods, r.asleep, r.stuck,
+        Realms.LOG.info("MINERS {\"miners\":{},\"alive\":{},\"ores\":{},\"blocks\":{},\"products\":{},\"asleepSeconds\":{},\"withoutBed\":{},\"stuck\":{},\"deepest\":{},\"sunk\":{},\"broken\":{},\"chests\":\"{}\",\"where\":\"{}\"}", miners, alive, ores, blocks, goods, r.asleep, r.homeless, r.stuck,
             r.deepest - r.realm.center.getY(), sunk, broken, store, what.toString().trim());
         Lot o = r.realm.lots.get(3);
         WorldShot.take(l, "site_mine", new BoundingBox(o.x - 34, o.y - 40, o.z - 34, o.x + 46, o.y + 22, o.z + 46), 2);
