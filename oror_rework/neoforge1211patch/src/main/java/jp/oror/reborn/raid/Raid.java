@@ -333,10 +333,6 @@ public final class Raid {
             dmg = max;
         }
         boolean brk = now < t.getLong("BreakUntil");
-        boolean king = KingStand.his(e.getSource());
-        if (king) {
-            dmg = Math.max(dmg, max * 0.04F);                            // (r113) the king, with everything he has
-        }
         if (brk) {
             dmg *= BROKEN_DAMAGE;
         }
@@ -353,7 +349,7 @@ public final class Raid {
             }
         }
         float grp = group(b, now);
-        float room = max * secondShare(entry) * grp * (king ? KingStand.MIGHT : 1F) * (brk && !king ? BROKEN_CAPS : 1F) - used + jp.oror.reborn.waza.Authority.owedRoom(b);
+        float room = max * secondShare(entry) * grp * (brk ? BROKEN_CAPS : 1F) - used + jp.oror.reborn.waza.Authority.owedRoom(b);
         float before = dmg;
         dmg = Math.max(0F, Math.min(dmg, room));
         int[] left = TRACE.isEmpty() ? null : TRACE.get(b.getUUID());
@@ -371,7 +367,7 @@ public final class Raid {
         jp.oror.reborn.waza.Authority.roomTaken(b);
         // the guard takes half until it breaks
         float guard = t.getFloat("Guard");
-        if (guard > 0F && !brk && !king) {
+        if (guard > 0F && !brk) {
             float took = Math.min(guard, dmg * 0.5F);
             guard -= took;
             dmg -= took;
@@ -420,6 +416,51 @@ public final class Raid {
         keep(b, t);
         float target = shown(b, hp, max);
         e.setNewDamage(Math.max(0F, b.getHealth() - target));
+    }
+
+    /**
+     * (r113) A blow of the king in his stand (KingStand): so much of the raid health, whatever the god has learnt, foreseen or turned aside. As a blow like any other it was nothing
+     * to the seven: 戒進の研究 had grown used to it by the time half its strength was gone, and none of them ever fell to him. True when it is the last.
+     */
+    static boolean royal(SupremeEntity b, ServerLevel sl, net.minecraft.world.entity.LivingEntity king, float share) {
+        CompoundTag t = state(b);
+        long now = sl.getGameTime();
+        if (!t.getBoolean("On") || t.getBoolean("Final") || now < t.getLong("Untouchable") || !b.isAlive()) {
+            return false;
+        }
+        t.putLong("Fight", now);
+        float max = t.getFloat("Max"), hp = t.getFloat("Hp") - max * share;
+        t.putFloat("Dealt", t.getFloat("Dealt") + max * share);
+        if (hp <= 0F && IMMORTAL.contains(b.spec.id) && t.getInt("Rose") < 1) {
+            t.putInt("Rose", 1);
+            hp = max * REVIVE;
+            t.putFloat("Guard", t.getFloat("GuardMax"));
+            t.putLong("BreakUntil", 0L);
+            t.putLong("Untouchable", now + 60);
+            revived++;
+            sl.sendParticles(ParticleTypes.END_ROD, b.getX(), b.getY() + b.getBbHeight() * 0.5, b.getZ(), 40, 0.8, 1.0, 0.8, 0.15);
+            tell(b, sl, Component.literal("【第二段階】" + b.spec.name + "が再臨した").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        t.putFloat("Hp", Math.max(0F, hp));
+        t.putBoolean("Final", hp <= 0F);
+        keep(b, t);
+        DamageSource s = king.damageSources().mobAttack(king);
+        if (hp > 0F) {
+            b.setHealth(shown(b, hp, max));
+            sl.broadcastDamageEvent(b, s);
+            return false;
+        }
+        RECENT.remove(b.getUUID());
+        STRIKERS.remove(b.getUUID());
+        slain++;
+        tell(b, sl, Component.literal("【討伐】国王が" + b.spec.name + "を討ち果たした").withStyle(ChatFormatting.GOLD));
+        b.hurt(new DamageSource(sl.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL), king), Float.MAX_VALUE);
+        if (b.isAlive()) {
+            LOG.info("RAID: {} would not fall to the king's last blow", b.spec.id);
+            b.setHealth(0F);
+            b.die(s);
+        }
+        return true;
     }
 
     /** One for a single player, 20% more for each other player who struck in the last ten seconds (up to six). */

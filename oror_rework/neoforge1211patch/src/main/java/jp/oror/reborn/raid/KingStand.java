@@ -43,15 +43,15 @@ import org.slf4j.LoggerFactory;
  * (r113, the user: "国王も全力で応戦するしぎり倒せるかな？") The king stands up to the gods that come upon his kingdom (Calamity, GodAssault): he leaves his throne, comes down beside the nearest of them, and
  * goes from one to the next with everything he has, through all four of his lives. In every check before it he was dead in ten seconds or in twenty-five: a god's blow is
  * millions, and his own did nothing to one. While he stands, what he loses is reckoned by the second and not by the blow - a little for each god at him that plays, much more
- * for one in earnest (Whim) - and his blows tell on them as a raid's do (Raid), many times a player's. Against all seven it is a near thing. In everything else he is as he was.
+ * for one in earnest (Whim) - and each of his blows takes a set part of a god's strength, whatever it has learnt (Raid.royal). Against all seven it is a near thing. In everything else he is as he was.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Of one life, a second: to a god that plays, to one in earnest. */
     static double playing = 0.006, inEarnest = 0.02;
-    /** How many times a player's share of a god's strength he may take in a second. */
-    static final float MIGHT = 16F;
+    /** Of a god's strength, a blow of his (four in three seconds). */
+    static float blow = 0.04F;
     static KingStand now;
     static String last = "";
 
@@ -66,7 +66,7 @@ public final class KingStand {
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     private boolean mine;
     private SupremeEntity foe;
-    private int felled, life;
+    private int felled, life, blows, filmed;
     private double lost;
 
     private KingStand(ServerLevel level, RoyalMob king) {
@@ -149,6 +149,13 @@ public final class KingStand {
             Calamity.now.blood = t;
         }
         boolean film = KingCinema.playing(king);
+        filmed += film ? 1 : 0;
+        if ((t - since) % 200 < 5) {
+            long near = gods.stream().filter(g -> t - hitBy.getOrDefault(g.getUUID(), -1000L) <= 40 || g.distanceToSqr(king) < 12 * 12 && g.getTarget() == king).count();
+            LOG.info("KING-FIGHT {\"t\":{},\"foe\":\"{}\",\"foeLeft\":{},\"foeFar\":{},\"blows\":{},\"filmed\":{},\"atHim\":{},\"earnest\":{},\"gods\":{},\"life\":{},\"livesLost\":{}}", t - since, foe.spec.id,
+                Raid.active(foe) ? (int) (100 * Raid.health(foe) / Raid.max(foe)) : -1, (int) foe.distanceTo(king), blows, filmed * 5, near, gods.stream().filter(g -> !Whim.playing(g)).count(), gods.size(), life,
+                String.format(Locale.ROOT, "%.2f", lost));
+        }
         if (king.getTarget() != foe && !film) {
             king.setTarget(foe);
         }
@@ -175,8 +182,10 @@ public final class KingStand {
         }
         king.getLookControl().setLookAt(g, 180F, 90F);
         king.swing(InteractionHand.MAIN_HAND, true);
-        g.invulnerableTime = 0;
-        g.hurt(king.damageSources().mobAttack(king), 200F);
+        blows++;
+        if (Raid.royal(g, level, king, blow)) {
+            LOG.info("KING-FELLS {\"god\":\"{}\",\"t\":{},\"life\":{},\"livesLost\":{}}", g.spec.id, level.getGameTime() - since, king.lifePhase(), String.format(Locale.ROOT, "%.2f", lost));
+        }
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, g.getX(), g.getY(0.6), g.getZ(), 4, 0.6, 0.6, 0.6, 0);
         level.playSound(null, g.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.NEUTRAL, 2F, 0.7F);
         if (life >= 2) {
