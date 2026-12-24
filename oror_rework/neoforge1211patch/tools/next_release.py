@@ -116,6 +116,8 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             m['name'] = m['name'].replace(old, new)
             m['version'] = new
             data = (json.dumps(m, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+        elif n == 'overrides/config/fml.toml':                          # (r114) no asking after newer versions of 160 mods at every start, nor the warning screen about it
+            data = data.replace(b'versionCheck = true', b'versionCheck = false')
         elif n.endswith('.ps1') and (old + ' OROR JAR').encode() in data:
             data = data.replace((old + ' OROR JAR').encode(), (new + ' OROR JAR').encode())
         ni = zipfile.ZipInfo(name, date_time=info.date_time)
