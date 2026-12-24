@@ -43,6 +43,7 @@ public final class CalamityTest {
         BlockPos at;
         double sum, worst;
         long gc;
+        boolean capital;
         int before, kings, low = 1 << 30;
         final List<ChunkPos> chunks = new ArrayList<>();
         final List<String> failed = new ArrayList<>();
@@ -59,7 +60,14 @@ public final class CalamityTest {
             run = new Run();
             run.level = c.getSource().getServer().overworld();
             return 1;
-        })));
+        }).then(Commands.literal("capital").executes(c -> {
+            // the capital, with the tanks and the helicopters it has
+            resultLogged = false;
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            run.capital = true;
+            return 1;
+        }))));
     }
 
     @SubscribeEvent
@@ -88,6 +96,25 @@ public final class CalamityTest {
         ServerLevel l = r.level;
         switch (r.phase) {
             case 0 -> {
+                if (r.capital) {
+                    var s = jp.oror.reborn.citadel.CitadelSites.capital();
+                    if (s == null) {
+                        r.failed.add("no capital");
+                        finish(r, "{}");
+                        return;
+                    }
+                    r.at = s.center();
+                    ChunkPos m = new ChunkPos(r.at);
+                    for (int x = -27; x <= 27; x++) {
+                        for (int z = -27; z <= 27; z++) {
+                            r.chunks.add(new ChunkPos(m.x + x, m.z + z));
+                            jp.oror.reborn.citadel.CitadelChunkLoading.force(l, m.x + x, m.z + z, true);
+                        }
+                    }
+                    r.since = now;
+                    r.phase = 1;
+                    return;
+                }
                 Holder<Structure> h = l.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolderOrThrow(
                     ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "villager_kingdom")));
                 Pair<BlockPos, Holder<Structure>> at = l.getChunkSource().getGenerator().findNearestMapStructure(l, HolderSet.direct(h), BlockPos.ZERO, 48, false);
@@ -107,6 +134,14 @@ public final class CalamityTest {
                 r.phase = 1;
             }
             case 1 -> {
+                if (r.capital) {
+                    if (now % 20 == 0 && (r.chunks.stream().allMatch(p -> l.getChunkSource().getChunkNow(p.x, p.z) != null) || now - r.since > 6000)) {
+                        LOG.info("CALAMITY-CAPITAL-LOADED {\"ticks\":{}}", now - r.since);
+                        r.since = now;
+                        r.phase = 2;
+                    }
+                    return;
+                }
                 for (int i = 0; i < 4 && r.loaded < r.chunks.size(); i++) {
                     ChunkPos p = r.chunks.get(r.loaded++);
                     l.setChunkForced(p.x, p.z, true);
@@ -118,7 +153,7 @@ public final class CalamityTest {
                 }
             }
             case 2 -> {
-                if (now - r.since < 600) {
+                if (now - r.since < (r.capital ? 1200 : 600)) {
                     return;
                 }
                 int[] c = CalamityProbe.people(l, r.at);
@@ -185,13 +220,16 @@ public final class CalamityTest {
                 r.phase = 4;
             }
             default -> {
-                if (CalamityProbe.owed(l) > 0 && now - r.since < 2400) {
+                if ((CalamityProbe.owed(l) > 0 || CalamityProbe.machines(l) > 0) && now - r.since < 2400) {
                     return;
                 }
                 int[] c = CalamityProbe.people(l, r.at);
                 int owed = CalamityProbe.owed(l);
                 String back = "{\"after\":" + c[0] + ",\"kings\":" + c[1] + ",\"kingLivesSpent\":" + CalamityProbe.spent(l, r.at) + ",\"stillOwed\":" + owed + ",\"ticks\":" + (now - r.since) + "}";
                 LOG.info("CALAMITY-BACK {}", back);
+                if (CalamityProbe.machines(l) > 0) {
+                    r.failed.add("machines not made good");
+                }
                 if (owed > 0 || c[0] < r.before * 0.85 || c[1] < r.kings || CalamityProbe.spent(l, r.at) != 0) {
                     r.failed.add("not made good");
                 }
@@ -205,9 +243,13 @@ public final class CalamityTest {
         CalamityProbe.stop();
         CalamityProbe.done();
         for (ChunkPos p : r.chunks) {
-            r.level.setChunkForced(p.x, p.z, false);
+            if (r.capital) {
+                jp.oror.reborn.citadel.CitadelChunkLoading.force(r.level, p.x, p.z, false);
+            } else {
+                r.level.setChunkForced(p.x, p.z, false);
+            }
         }
-        LOG.info("CALAMITY-RESULT {\"battle\":{},\"back\":{},\"failed\":\"{}\",\"pass\":{}}", r.battle, back, String.join("; ", r.failed), r.failed.isEmpty());
+        LOG.info((r.capital ? "CALAMITY-CAPITAL-RESULT" : "CALAMITY-RESULT") + " {\"battle\":{},\"back\":{},\"failed\":\"{}\",\"pass\":{}}", r.battle, back, String.join("; ", r.failed), r.failed.isEmpty());
         resultLogged = true;
     }
 }

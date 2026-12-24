@@ -79,6 +79,15 @@ public final class RealmBridge {
         return v == null ? 0 : VillageProgress.get(level).of(v).gunsMade;
     }
 
+    /** Whether he has a gun, in his hand or in his pocket; and how many rounds he has fired. */
+    public static boolean hasGun(Villager v) {
+        return VillageArms.armed(v);
+    }
+
+    public static int shots(Villager v) {
+        return MobMind.data(v).getInt("GunShots");
+    }
+
     /** (r113) A gun made in the gunsmiths' own house, for a grown villager of the village without one: its name, or null. */
     public static String smith(ServerLevel level, UUID id, BlockPos at, int tier) {
         VillageLedger.Village v = village(level, id);

@@ -53,6 +53,10 @@ public final class RealmTest {
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>(), steps = new ArrayList<>();
         int stage;
+        // the town's defence (the villagers' only): do they draw the guns they made, and fire them?
+        long defendAt;
+        int withGuns, drawn, shotsBefore, shots, folk;
+        final List<Mob> foes = new ArrayList<>();
     }
 
     private RealmTest() {
@@ -180,8 +184,54 @@ public final class RealmTest {
         boolean gone = !Realms.get(level).all().contains(m);
         boolean whole = m.kingdom && r.child != null && r.child.next >= Realm.STAGES[0] && Realms.get(level).guns(level, m) > 0;
         if (whole || gone || now - r.began > LONGEST) {
+            if (!m.dark && !gone && !defence(r, m, now)) {
+                return;
+            }
             report(r, m, now, gone);
         }
+    }
+
+    /** (r113, the user: "村人に銃持たせる処理とかどうなったん") The guns are made, and lie in the villagers' pockets in peace: six husks come upon the town. True when it is over. */
+    private static boolean defence(Run r, Realm m, long now) {
+        ServerLevel l = r.level;
+        List<net.minecraft.world.entity.npc.Villager> folk = new ArrayList<>();
+        for (Mob x : Realms.get(l).people(l, m)) {
+            if (x instanceof net.minecraft.world.entity.npc.Villager v && !v.isBaby()) {
+                folk.add(v);
+            }
+        }
+        if (r.defendAt == 0) {
+            r.defendAt = now;
+            r.folk = folk.size();
+            r.withGuns = (int) folk.stream().filter(jp.oror.reborn.RealmBridge::hasGun).count();
+            r.shotsBefore = folk.stream().mapToInt(jp.oror.reborn.RealmBridge::shots).sum();
+            l.setDayTime(l.getDayTime() / 24000 * 24000 + 3000);
+            for (int i = 0; i < 6; i++) {
+                double a = i * Math.PI / 3;
+                int x = m.center.getX() + (int) (Math.cos(a) * 15), z = m.center.getZ() + (int) (Math.sin(a) * 15);
+                Mob h = net.minecraft.world.entity.EntityType.HUSK.create(l);
+                if (h != null) {
+                    h.moveTo(x + .5, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z + .5, 0, 0);
+                    h.setPersistenceRequired();
+                    l.addFreshEntity(h);
+                    r.foes.add(h);
+                }
+            }
+            return false;
+        }
+        r.drawn = Math.max(r.drawn, (int) folk.stream().filter(v -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(v.getMainHandItem().getItem()).getNamespace().equals("superbwarfare")).count());
+        r.shots = Math.max(r.shots, folk.stream().mapToInt(jp.oror.reborn.RealmBridge::shots).sum() - r.shotsBefore);
+        long left = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).count();
+        if (left > 0 && now - r.defendAt < 1200) {
+            return false;
+        }
+        boolean pass = r.withGuns == 0 || r.drawn > 0 && r.shots > 0;
+        Realms.LOG.info("REALM-DEFENCE {\"place\":\"{}\",\"villagers\":{},\"withGuns\":{},\"drawn\":{},\"rounds\":{},\"husks\":{},\"left\":{},\"ticks\":{},\"pass\":{}}", Realms.name(l, m), r.folk, r.withGuns, r.drawn, r.shots, r.foes.size(), left, now - r.defendAt, pass);
+        if (!pass) {
+            r.failed.add("the guns stay in their pockets");
+        }
+        r.foes.forEach(Entity::discard);
+        return true;
     }
 
     /**

@@ -53,11 +53,12 @@ import org.slf4j.LoggerFactory;
 
 /**
  * (r113, the user: "七禍戦だけど将軍とか村人とかも参加しての総力戦よ もちろんへりやせんしゃもさんかするよ") The seven upon a kingdom are met by all of it, not by its king alone: its
- * generals, every guard and mage, tanks and helicopters called in from without in wave after wave, and its villagers, who take up crossbows and guns.
+ * generals, every guard and mage, the tanks and helicopters it has ("あと戦車やヘリはもともとあるよね") and, where it has none or has lost them, some sent to its relief, and its villagers, who take up guns.
  * <ul>
  * <li>What each of them does to a god is a set part of its strength (Raid.royal), small for one and much for all: their blows as blows were nothing to it.</li>
  * <li>What a god's blows take from each in a second has a limit, while it plays and, higher, in earnest: a guard is not gone at the first sweep, a general stands for a minute.</li>
- * <li>When it is over those from without go home, and the villagers lay down what they were given. Who fell is brought back as after every such day (Calamity).</li>
+ * <li>When it is over those from without go home, and the villagers lay down what they were given. Who fell is brought back as after every such day (Calamity), and so is a
+ * tank or a helicopter of its own that was lost, with its crew.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
@@ -67,21 +68,28 @@ public final class AllOut {
     static final String TAG = "oror_allout", MILITIA = "oror_militia";
     private static final String HAND = "OrorMilitiaHand";
     private static final int WAVES = 6, EVERY = 560;
-    /** No god loses more than this to the army in half a second. */
-    static float most = 0.012F;
-    /** All of the army's parts at once (the check's tuning). */
-    static float might = 1F;
+    /** What a god, and what all of them together, lose to the army at most in half a second: the capital has twelve tanks and four helicopters, a small kingdom none. */
+    static float most = 0.008F, all = 0.010F;
     static AllOut now;
     static String last = "";
 
     private record Part(String kind, float share, int gap) {
     }
 
+    /** A tank or a helicopter of the kingdom's own: where it stood before it went out, and who is in it. */
+    private record Post(Entity v, String kind, Vec3 at, float yaw, CompoundTag key, List<UUID> crew) {
+    }
+
+    private final List<Post> posts = new ArrayList<>();
+
     private final ServerLevel level;
     private final Calamity.Place place;
     private final long since;
     private long next;
-    private int wave, machinesSent, relief, shots, most_;
+    private float told;
+    private int wave, machinesSent, relief, shots, rounds, arrows, guns, most_;
+    /** The villagers who are firing, and at whom: a burst of three. */
+    private final Map<Villager, Object[]> firing = new HashMap<>();
     private final List<Entity> machines = new ArrayList<>();
     private final List<Mob> men = new ArrayList<>();
     private final Map<UUID, General> generals = new LinkedHashMap<>();
@@ -97,12 +105,25 @@ public final class AllOut {
         this.place = place;
         this.since = level.getGameTime();
         this.next = this.since + 100;
+        for (Entity v : level.getEntities((Entity) null, box().inflate(230, 60, 230), x -> x.getTags().contains(RoyalPilots.CREWED) && !x.getTags().contains(TAG) && x.isAlive() && mobile(x) && !Sbw.wreck(x))) {
+            this.posts.add(new Post(v, BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath(), v.position(), v.getYRot(), v.getPersistentData().getCompound(RoyalPilots.KEY).copy(),
+                v.getPassengers().stream().map(Entity::getUUID).toList()));
+        }
+    }
+
+    private static boolean mobile(Entity v) {
+        String e = Sbw.vehicle(v) ? Sbw.engine(v) : "";
+        return !e.isEmpty() && !e.equals("FIXED") && !e.equals("EMPTY");
+    }
+
+    private static boolean fit(Entity v) {
+        return v.isAlive() && !v.isRemoved() && !Sbw.wreck(v) && !v.getPassengers().isEmpty();
     }
 
     static void rise(Calamity.Op o) {
         if (now == null) {
             now = new AllOut(o.level, o.place);
-            LOG.info("ALLOUT-RISES {\"place\":\"{}\"}", o.place.name());
+            LOG.info("ALLOUT-RISES {\"place\":\"{}\",\"ownTanks\":{},\"ownAircraft\":{}}", o.place.name(), now.posts.stream().filter(p -> !flies(p.v)).count(), now.posts.stream().filter(p -> flies(p.v)).count());
         }
     }
 
@@ -123,11 +144,13 @@ public final class AllOut {
                 g.tick(a.level, t);
             }
         }
-        if (t % 10 != 3) {
-            return;
-        }
         try {
-            a.step(t);
+            if (t % 3 == 0) {
+                a.fire(t);
+            }
+            if (t % 10 == 3) {
+                a.step(t);
+            }
         } catch (RuntimeException ex) {
             LOG.error("ALLOUT", ex);
             a.end();
@@ -144,6 +167,9 @@ public final class AllOut {
         }
         if (t - this.since >= 60 && t - this.since < 70) {
             say("§6§l総力戦", "§e王国の全軍、全村民が、武器を取る");
+            if (!this.posts.isEmpty()) {
+                crowd(Component.literal("§6【出撃】§f王国の戦車" + tanks() + "両、航空隊" + helis() + "機、出る！"));
+            }
             this.level.playSound(null, this.place.middle(), SoundEvents.RAID_HORN.value(), SoundSource.NEUTRAL, 16F, 1F);
         }
         if (t >= this.next && this.wave < WAVES) {
@@ -157,19 +183,26 @@ public final class AllOut {
                 }
             }
             soldiers(gods);
+            sortie(gods, t);
         } else {
             militia(gods, t);
+        }
+        float whole = 0;
+        for (float s : this.dealt.values()) {
+            whole += Math.min(most, s);
         }
         for (SupremeEntity g : gods) {
             Float s = this.dealt.remove(g.getUUID());
             LivingEntity by = this.hand.remove(g.getUUID());
             if (s != null && by != null && by.isAlive()) {
-                Raid.royal(g, this.level, by, Math.min(most, s * might));
+                float part = Math.min(most, s) * Math.min(1F, all / whole);
+                this.told += part;
+                Raid.royal(g, this.level, by, part);
             }
         }
         if ((t - this.since) % 200 < 10) {
-            LOG.info("ALLOUT-STEP {\"t\":{},\"wave\":{},\"tanks\":{},\"helis\":{},\"generals\":{},\"relief\":{},\"militia\":{},\"shots\":{},\"dealt\":\"{}\"}", t - this.since, this.wave, tanks(), helis(),
-                this.generals.values().stream().filter(g -> g.mob.isAlive()).count(), this.men.size(), this.most_, this.shots, parts());
+            LOG.info("ALLOUT-STEP {\"t\":{},\"wave\":{},\"tanks\":{},\"helis\":{},\"generals\":{},\"relief\":{},\"militia\":{},\"guns\":{},\"shots\":{},\"rounds\":{},\"arrows\":{},\"dealt\":\"{}\"}", t - this.since, this.wave, tanks(), helis(),
+                this.generals.values().stream().filter(g -> g.mob.isAlive()).count(), this.men.size(), this.most_, this.guns, this.shots, this.rounds, this.arrows, parts());
         }
     }
 
@@ -180,21 +213,21 @@ public final class AllOut {
     }
 
     private long tanks() {
-        return this.machines.stream().filter(v -> !heli(v)).count();
+        return this.machines.stream().filter(v -> !flies(v)).count() + this.posts.stream().filter(p -> fit(p.v) && !flies(p.v)).count();
     }
 
     private long helis() {
-        return this.machines.stream().filter(AllOut::heli).count();
+        return this.machines.stream().filter(AllOut::flies).count() + this.posts.stream().filter(p -> fit(p.v) && flies(p.v)).count();
     }
 
-    private static boolean heli(Entity v) {
-        return "HELICOPTER".equals(Sbw.engine(v));
+    private static boolean flies(Entity v) {
+        return "HELICOPTER".equals(Sbw.engine(v)) || "AIRCRAFT".equals(Sbw.engine(v));
     }
 
     /** (the bar) what stands of the army. */
     static String line() {
         AllOut a = now;
-        return a == null || a.wave == 0 ? "" : "　§6援軍 第" + a.wave + "陣　戦車" + a.tanks() + "　ヘリ" + a.helis();
+        return a == null ? "" : "　§6総力戦　戦車" + a.tanks() + "　ヘリ" + a.helis();
     }
 
     // ------------------------------------------------------------------------------------- from without
@@ -293,6 +326,95 @@ public final class AllOut {
     }
 
     // ------------------------------------------------------------------------------------- the town's own
+    /** Its own tanks drive in from their parks and its helicopters rise from their pads: each has the nearest god for its foe, or its place to go to. */
+    private void sortie(List<SupremeEntity> gods, long t) {
+        for (Post p : this.posts) {
+            if (!fit(p.v)) {
+                continue;
+            }
+            SupremeEntity g = nearest(p.v, gods);
+            double d = Math.sqrt(g.distanceToSqr(p.v));
+            CompoundTag k = p.v.getPersistentData().getCompound(RoyalPilots.KEY);
+            if (d < (flies(p.v) ? 215 : 90)) {
+                k.putUUID("Target", g.getUUID());
+                k.putLong("TargetSeen", t);
+                for (Entity r : p.v.getPassengers()) {
+                    if (r instanceof Mob m && !(m.getTarget() instanceof SupremeEntity) && m.canAttack(g)) {
+                        m.setTarget(g);
+                    }
+                }
+            } else {
+                k.putLong("Home", g.blockPosition().asLong());
+            }
+            p.v.getPersistentData().put(RoyalPilots.KEY, k);
+        }
+    }
+
+    /** The day is over: each back to its post; one that was lost is written down, and its crew with it (Calamity.mend). */
+    private void stand() {
+        Calamity.Memory m = Calamity.Memory.of(this.level);
+        int lost = 0;
+        for (Post p : this.posts) {
+            if (fit(p.v)) {
+                CompoundTag k = p.v.getPersistentData().getCompound(RoyalPilots.KEY);
+                k.remove("Target");
+                if (p.key.contains("Home")) {
+                    k.putLong("Home", p.key.getLong("Home"));
+                }
+                p.v.getPersistentData().put(RoyalPilots.KEY, k);
+                continue;
+            }
+            lost++;
+            for (UUID u : p.crew) {
+                if (this.level.getEntity(u) instanceof Mob x) {
+                    x.discard();                                        // he is in the new one
+                }
+                m.dead.removeIf(q -> q.hasUUID("UUID") && q.getUUID("UUID").equals(u));
+            }
+            if (!p.v.isRemoved()) {
+                p.v.discard();
+            }
+            CompoundTag q = new CompoundTag();
+            q.putString("Kind", p.kind);
+            q.putDouble("X", p.at.x);
+            q.putDouble("Y", p.at.y);
+            q.putDouble("Z", p.at.z);
+            q.putFloat("Yaw", p.yaw);
+            q.putInt("Seats", Math.max(1, p.crew.size()));
+            CompoundTag k = p.key.copy();
+            for (String s : new String[] {"Target", "TargetSeen", "StruckBy", "EndLogged", "FellLogged"}) {
+                k.remove(s);
+            }
+            q.put("Key", k);
+            m.machines.add(q);
+        }
+        if (lost > 0) {
+            m.setDirty();
+        }
+        LOG.info("ALLOUT-OWN {\"machines\":{},\"lost\":{}}", this.posts.size(), lost);
+    }
+
+    /** One of its own machines stands again where it stood; false: its ground is not there now. */
+    static boolean restore(ServerLevel l, CompoundTag q) {
+        Vec3 at = new Vec3(q.getDouble("X"), q.getDouble("Y"), q.getDouble("Z"));
+        if (!l.isPositionEntityTicking(BlockPos.containing(at))) {
+            return false;
+        }
+        Entity v = RoyalPilots.deploy(l, at, q.getFloat("Yaw"), q.getString("Kind"), q.getInt("Seats"), null);
+        if (v != null) {
+            CompoundTag k = v.getPersistentData().getCompound(RoyalPilots.KEY);
+            CompoundTag was = q.getCompound("Key");
+            for (String s : new String[] {"Home", "Heading", "RunwayY", "Rev"}) {
+                if (was.contains(s)) {
+                    k.put(s, was.get(s).copy());
+                }
+            }
+            v.getPersistentData().put(RoyalPilots.KEY, k);
+            l.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.x, at.y + 2, at.z, 20, 1.5, 1, 1.5, 0);
+        }
+        return true;
+    }
+
     /** Every soldier has a god to fight; a general cannot be kept from one. */
     private void soldiers(List<SupremeEntity> gods) {
         for (Mob m : this.level.getEntitiesOfClass(Mob.class, box(), x -> x.isAlive() && !x.isNoAi() && !x.isPassenger() && (x instanceof RoyalMob || x instanceof IronGolem || GodInvasion.defender(x)))) {
@@ -388,16 +510,33 @@ public final class AllOut {
         }
         v.addTag(MILITIA);
         ItemStack had = v.getMainHandItem();
-        if (MobEquipmentUse.supported(had)) {
-            return;                                                     // he has his own
+        if (gun(had)) {
+            this.guns++;
+            return;                                                     // his own, in his hand
         }
         CompoundTag k = new CompoundTag();
         if (!had.isEmpty()) {
             k.put("Item", had.save(this.level.registryAccess()));
         }
+        // his own out of his pocket (the village's gunsmith makes them: VillageArms), or one from the kingdom's armoury; a crossbow only where there are no guns in the world
+        ItemStack arms = ItemStack.EMPTY;
+        for (int i = 0; i < v.getInventory().getContainerSize() && arms.isEmpty(); i++) {
+            if (gun(v.getInventory().getItem(i))) {
+                arms = v.getInventory().removeItemNoUpdate(i);
+                k.putBoolean("Own", true);
+            }
+        }
+        if (arms.isEmpty()) {
+            arms = jp.oror.reborn.RealmBridge.gun(this.level, 1 + this.level.random.nextInt(4));
+        }
+        this.guns += arms.isEmpty() ? 0 : 1;
         v.getPersistentData().put(HAND, k);
-        v.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack((v.getId() >> 1) % 3 == 0 ? Items.BOW : Items.CROSSBOW));
+        v.setItemInHand(InteractionHand.MAIN_HAND, arms.isEmpty() ? new ItemStack(Items.CROSSBOW) : arms);
         v.setDropChance(EquipmentSlot.MAINHAND, 0F);
+    }
+
+    private static boolean gun(ItemStack s) {
+        return !s.isEmpty() && MobEquipmentUse.kind(s).equals("gun");
     }
 
     /** What he was given is laid down; what he had is his again. */
@@ -409,6 +548,9 @@ public final class AllOut {
         CompoundTag d = v.getPersistentData();
         if (d.contains(HAND)) {
             CompoundTag k = d.getCompound(HAND);
+            if (k.getBoolean("Own")) {
+                v.getInventory().addItem(v.getMainHandItem().copy());
+            }
             v.setItemInHand(InteractionHand.MAIN_HAND, k.contains("Item") ? ItemStack.parseOptional(v.level().registryAccess(), k.getCompound("Item")) : ItemStack.EMPTY);
             v.setDropChance(EquipmentSlot.MAINHAND, 0.085F);
             d.remove(HAND);
@@ -418,6 +560,13 @@ public final class AllOut {
     private void shoot(Villager v, SupremeEntity g) {
         v.getLookControl().setLookAt(g, 60F, 60F);
         v.swing(InteractionHand.MAIN_HAND, true);
+        this.shots++;
+        count(g, v, new Part("villagers", 0.0003F, 0));
+        if (gun(v.getMainHandItem())) {
+            this.firing.put(v, new Object[] {g, 3});
+            return;
+        }
+        this.arrows++;
         Arrow a = new Arrow(this.level, v, new ItemStack(Items.ARROW), new ItemStack(Items.CROSSBOW));
         a.pickup = AbstractArrow.Pickup.DISALLOWED;
         a.setBaseDamage(3);
@@ -425,8 +574,23 @@ public final class AllOut {
         a.shoot(to.x, to.y + to.horizontalDistance() * 0.08, to.z, 2.4F, 3F);
         this.level.addFreshEntity(a);
         this.level.playSound(null, v.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.NEUTRAL, 0.7F, 0.9F + this.level.random.nextFloat() * 0.3F);
-        this.shots++;
-        count(g, v, new Part("villagers", 0.0003F, 0));
+    }
+
+    /** The rounds of a burst, real ones: the gun's own sound, flash and bullets (MobEquipmentUse); its magazine is changed as it runs dry. */
+    private void fire(long t) {
+        this.firing.entrySet().removeIf(f -> {
+            Villager v = f.getKey();
+            SupremeEntity g = (SupremeEntity) f.getValue()[0];
+            int left = (int) f.getValue()[1];
+            if (left <= 0 || !v.isAlive() || v.isRemoved() || !g.isAlive() || g.isRemoved()) {
+                return true;
+            }
+            f.getValue()[1] = left - 1;
+            if (MobEquipmentUse.use(v, g, this.level, "gun")) {
+                this.rounds++;
+            }
+            return false;
+        });
     }
 
     // ------------------------------------------------------------------------------------- what they do to a god
@@ -524,7 +688,8 @@ public final class AllOut {
             x.discard();
         }
         this.level.getEntitiesOfClass(Villager.class, box(), v -> v.getTags().contains(MILITIA)).forEach(AllOut::disarm);
-        last = String.format(Locale.ROOT, "{\"waves\":%d,\"machines\":%d,\"relief\":%d,\"left\":%d,\"villagers\":%d,\"shots\":%d,\"dealt\":\"%s\"}", this.wave, this.machinesSent, this.relief, left, this.most_, this.shots, parts());
+        stand();
+        last = String.format(Locale.ROOT, "{\"waves\":%d,\"machines\":%d,\"relief\":%d,\"left\":%d,\"villagers\":%d,\"guns\":%d,\"shots\":%d,\"rounds\":%d,\"arrows\":%d,\"own\":%d,\"told\":%.0f,\"dealt\":\"%s\"}", this.wave, this.machinesSent, this.relief, left, this.most_, this.guns, this.shots, this.rounds, this.arrows, this.posts.size(), this.told * 100, parts());
         LOG.info("ALLOUT-END {}", last);
     }
 

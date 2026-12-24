@@ -136,7 +136,7 @@ public final class Calamity {
         boolean off;
         long next;
         String place = "";
-        final List<CompoundTag> dead = new ArrayList<>();
+        final List<CompoundTag> dead = new ArrayList<>(), machines = new ArrayList<>();
 
         static Memory of(ServerLevel l) {
             return l.getServer().overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Memory::new, Memory::load, null), "oror_calamity");
@@ -150,6 +150,9 @@ public final class Calamity {
             for (Tag x : t.getList("Dead", Tag.TAG_COMPOUND)) {
                 m.dead.add((CompoundTag) x);
             }
+            for (Tag x : t.getList("Machines", Tag.TAG_COMPOUND)) {
+                m.machines.add((CompoundTag) x);
+            }
             return m;
         }
 
@@ -161,6 +164,9 @@ public final class Calamity {
             ListTag l = new ListTag();
             l.addAll(this.dead);
             t.put("Dead", l);
+            ListTag v = new ListTag();
+            v.addAll(this.machines);
+            t.put("Machines", v);
             return t;
         }
     }
@@ -204,7 +210,7 @@ public final class Calamity {
             }
             if (wrath()) {
                 quiet = t;
-            } else if (t % (hurry ? 5 : 100) == 0 && t - quiet > (hurry ? 40 : 2400)) {
+            } else if (AllOut.now == null && t % (hurry ? 5 : 100) == 0 && t - quiet > (hurry ? 40 : 2400)) {
                 mend(l, t);
             }
             return;
@@ -523,6 +529,9 @@ public final class Calamity {
     // ------------------------------------------------------------------------------------- what is made good
     private static void mend(ServerLevel l, long t) {
         Memory m = Memory.of(l);
+        if (!m.machines.isEmpty() && AllOut.now == null && m.machines.removeIf(q -> AllOut.restore(l, q))) {
+            m.setDirty();
+        }
         if (m.dead.isEmpty()) {
             return;
         }

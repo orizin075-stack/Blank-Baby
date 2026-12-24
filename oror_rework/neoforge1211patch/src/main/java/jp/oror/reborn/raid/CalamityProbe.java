@@ -74,6 +74,11 @@ public final class CalamityProbe {
         return AllOut.last.isEmpty() ? "{}" : AllOut.last;
     }
 
+    /** Its own tanks and helicopters still to be stood up again. */
+    public static int machines(ServerLevel l) {
+        return Calamity.Memory.of(l).machines.size();
+    }
+
     public static boolean closing() {
         return KingStand.now != null || AllOut.now != null;
     }
