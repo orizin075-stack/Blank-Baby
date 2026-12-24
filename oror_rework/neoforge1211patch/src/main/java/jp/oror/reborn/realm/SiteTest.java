@@ -172,10 +172,11 @@ public final class SiteTest {
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
                     for (int i = -6; i <= 6; i++) {
-                        for (int j = -13; j <= 13; j++) {               // (r114) the castle lies without the wall, to the north or the south of it here
-                            ChunkPos p = new ChunkPos((x >> 4) + i, (z >> 4) + j);
-                            l.setChunkForced(p.x, p.z, true);
-                            r.forced.add(p);
+                        for (int j = -13; j <= 13; j++) {               // (r114) the castle lies without the wall, before one of the four gates
+                            for (ChunkPos p : j < -6 || j > 6 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
+                                l.setChunkForced(p.x, p.z, true);
+                                r.forced.add(p);
+                            }
                         }
                     }
                     r.since = now;

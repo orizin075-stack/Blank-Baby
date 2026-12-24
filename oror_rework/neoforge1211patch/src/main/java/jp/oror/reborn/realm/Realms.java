@@ -737,7 +737,9 @@ public final class Realms extends SavedData {
      */
     private static void survey(ServerLevel level, Realm r, Plan p, int side) {
         java.util.HashMap<Long, Integer> seen = new java.util.HashMap<>();
-        int turn = new int[] {0, 1, 2, 3}[side], range = 24 + 5 * r.tries, most = 20 + 5 * r.tries;
+        int turn = new int[] {0, 1, 2, 3}[side], range = 26 + 8 * r.tries, most = 22 + 6 * r.tries;
+        int[] why = new int[5];
+        int flattest = 999;
         for (int out = 0; out <= 16; out += 8) {
             for (int across = -20; across <= 20; across += 10) {
                 Lot l = new Lot();
@@ -773,11 +775,14 @@ public final class Realms extends SavedData {
                 }
                 int all = n + deep + built;
                 if (n < all * 3 / 4 || built > all / 25 || deep > all / 12 || !seaside && r.tries < 2 && sea > all / 4) {
+                    why[built > all / 25 ? 0 : 1]++;
                     continue;
                 }
                 java.util.Arrays.sort(g, 0, n);
                 int lo = g[n / 20], hi = g[n - 1 - n / 20], y = Math.max(g[n * 6 / 10], water == Integer.MIN_VALUE ? Integer.MIN_VALUE : water + 1);
+                flattest = Math.min(flattest, hi - lo);
                 if (hi - lo > range || Math.abs(y - r.center.getY()) > most || y + p.h > level.getMaxBuildHeight() - 4) {
+                    why[hi - lo > range ? 2 : 3]++;
                     continue;
                 }
                 l.y = y;
@@ -796,6 +801,7 @@ public final class Realms extends SavedData {
                     free &= q.bare() || b.minX() > mine.maxX() || b.maxX() < mine.minX() || b.minZ() > mine.maxZ() || b.maxZ() < mine.minZ();
                 }
                 if (!free || jp.oror.reborn.worldgen.Apart.near(level, m.getX(), m.getZ(), l.w / 2 + 30)) {
+                    why[4]++;
                     continue;
                 }
                 double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.12 + out * 0.25 + (side == 0 ? -2 : 0);
@@ -806,6 +812,8 @@ public final class Realms extends SavedData {
                 }
             }
         }
+        LOG.info("REALM-KEEP-SURVEY {\"place\":\"{}\",\"side\":{},\"tries\":{},\"flattest\":{},\"built\":{},\"water\":{},\"steep\":{},\"highOrLow\":{},\"taken\":{},\"best\":{}}", r.style, side, r.tries, flattest, why[0], why[1], why[2], why[3], why[4],
+            r.keepBest == null ? "null" : (int) r.keepScore);
     }
 
     /** (for the check) The castle in the water where there is some. */

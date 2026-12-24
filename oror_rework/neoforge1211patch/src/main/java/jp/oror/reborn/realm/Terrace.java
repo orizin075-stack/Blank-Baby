@@ -228,6 +228,27 @@ final class Terrace {
                 }
             }
         }
+        // (r114: a pool of lava, a shaft, a mushroom's foot under a castle's floor were nobody's ground, and it hung over them) whatever it is: down to what bears, forty at most
+        if (!stilts) {
+            Set<Long> done = new HashSet<>();
+            fill.forEach(o -> done.add(o.at.asLong()));
+            for (int i = 0; i < w; i++) {
+                for (int j = 0; j < d; j++) {
+                    if (far[i][j] != 0) {
+                        continue;
+                    }
+                    int x = x0 + i, z = z0 + j;
+                    for (int y = f - 1; y > f - 40; y--) {
+                        BlockPos q = new BlockPos(x, y, z);
+                        BlockState s = l.getBlockState(q);
+                        if (done.contains(q.asLong()) || s.getFluidState().isEmpty() && s.isCollisionShapeFullBlock(l, q) && !s.is(BlockTags.LEAVES)) {
+                            break;
+                        }
+                        fill.add(new Op(q, y > f - 4 ? k.at(x, y, z) : Blocks.STONE.defaultBlockState()));
+                    }
+                }
+            }
+        }
         fill.sort(java.util.Comparator.comparingInt(o -> o.at.getY()));
     }
 
