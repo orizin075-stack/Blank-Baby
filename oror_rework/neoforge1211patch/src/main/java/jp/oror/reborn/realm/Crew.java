@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 final class Crew {
-    private static final String MARK = "OrorCrewTool";
+    private static final String MARK = "OrorCrewTool", REST = "OrorCrewRest";
     private static final int MOST = 6, EVERY = 5;
     /** What was done by hand, for the check: blocks set, earth moved, trees cut, logs carried in, steps of path, and what no hand could reach. */
     static int laid, moved, felled, hauled, paved, gathered, afar;
@@ -54,6 +54,9 @@ final class Crew {
         /** The block he has taken on, and of which building. */
         Works.Step own;
         Works of;
+        /** Blocks he found no way to; how often in a row he found none. */
+        final java.util.Set<Integer> skip = new java.util.HashSet<>();
+        int tries;
 
         Hand(Mob mob) {
             this.mob = mob;
@@ -125,7 +128,7 @@ final class Crew {
             }
             if (s.kind() == Works.Kind.LAY) {                           // each a block of his own, the nearest: they stand all round the building
                 if (h.own == null || h.of != site || l.getBlockState(h.own.at()) == h.own.block()) {
-                    java.util.Set<Integer> taken = new java.util.HashSet<>();
+                    java.util.Set<Integer> taken = new java.util.HashSet<>(h.skip);
                     for (Hand q : hands) {
                         if (q != h && q.own != null && q.of == site) {
                             taken.add(q.own.part());
@@ -136,6 +139,7 @@ final class Crew {
                 }
                 if (h.own == null) {
                     h.wait = 10;
+                    h.skip.clear();
                     continue;
                 }
                 s = h.own;
@@ -162,10 +166,24 @@ final class Crew {
     }
 
     private void work(ServerLevel l, Realm r, Hand h, Works.Step s, int i, long now) {
-        BlockPos at = s.at(), foot = beside(l, r.work, r, at, i);
+        BlockPos at = s.at(), foot = beside(l, r.work, r, at, i, h.tries);
         tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
         if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 5.2 && Math.abs(h.mob.getY() - at.getY()) < 9)) {
             walk(h, foot);
+            if (h.lost > 140) {                                         // no way there: from another side, or another block; after five, another man
+                h.lost = 0;
+                h.tries++;
+                if (h.own != null) {
+                    h.skip.add(h.own.part());
+                    h.own = null;
+                }
+                if (h.mob instanceof Villager v) {
+                    v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+                }
+                if (h.tries >= 5) {
+                    h.mob.getPersistentData().putLong(REST, now + 1200);
+                }
+            }
             return;
         }
         h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
@@ -194,7 +212,8 @@ final class Crew {
         }
         if (took > 0) {
             stroke = now;
-            h.lost = 0;
+            h.lost = h.tries = 0;
+            h.skip.clear();
             h.wait = Math.max(EVERY, Math.min(60, took * 5 / 6));       // two blocks a second
         } else {
             h.wait = 20;
@@ -365,6 +384,9 @@ final class Crew {
         if (!m.isAlive() || m.isRemoved() || m.isNoAi() || m.isPassenger() || m.getTarget() != null || m.isSleeping() || m.isBaby() || m.hurtTime > 0) {
             return false;
         }
+        if (m.getPersistentData().getLong(REST) > m.level().getGameTime()) {
+            return false;                                               // he found no way to the work: another tries
+        }
         // the armed keep their arms and stand guard; the traders go on trading
         return r.dark ? m instanceof Raider : m instanceof Villager v && !v.isTrading() && !v.getPersistentData().getBoolean("OrorWanderer") && (m.getMainHandItem().isEmpty() || marked(m.getMainHandItem()));
     }
@@ -431,7 +453,7 @@ final class Crew {
     }
 
     /** On the ground outside the building's walls, as near the block as can be; along the wall, on its inside. */
-    static BlockPos beside(ServerLevel l, Lot lot, Realm r, BlockPos at, int i) {
+    static BlockPos beside(ServerLevel l, Lot lot, Realm r, BlockPos at, int i, int tries) {
         int off = i % 3 - 1;
         if (lot.bare()) {
             int dx = r.center.getX() - at.getX(), dz = r.center.getZ() - at.getZ();
@@ -444,7 +466,11 @@ final class Crew {
         if (ways[0][0] < -1) {                                          // the slope round it, or the path: by the place itself
             return ground(l, at.getX() + off, at.getZ() + 1);
         }
-        for (int[] q : ways) {
+        if (tries % 2 == 1 && at.getY() <= lot.y + 3) {                 // on the floor itself, next to it
+            return ground(l, at.getX() + (i % 2 == 0 ? 1 : -1), at.getZ() + (tries % 4 == 1 ? 1 : -1));
+        }
+        for (int k = 0; k < 4; k++) {
+            int[] q = ways[(k + tries / 2) % 4];
             int g = Land.ground(l, q[1], q[2]);
             if (g != Land.WET && g != Land.BUILT && Math.abs(g - lot.y) < 7) {
                 return new BlockPos(q[1], g + 1, q[2]);

@@ -222,7 +222,7 @@ public final class RealmTest {
             StringBuilder who = new StringBuilder();
             if (m.crew != null) {
                 for (Crew.Hand h : m.crew.hands) {
-                    who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : ""));
+                    who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : h.own != null ? "to " + h.own.at().toShortString() + " tries " + h.tries : ""));
                 }
             }
             Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
