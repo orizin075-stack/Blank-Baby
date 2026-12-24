@@ -72,6 +72,7 @@ final class Crew {
     final List<Hand> hands = new ArrayList<>();
     final Keeper keeper = new Keeper();
     private long stroke;
+    private Works at;
 
     // ------------------------------------------------------------------------------------- the day's work
     /** Every fifth tick. True when what was being built stands. */
@@ -87,6 +88,10 @@ final class Crew {
         }
         keeper.tick(l, r, this, now);
         Works site = r.site;
+        if (site == null || site != at) {                               // a work's first minute is its own: the rest between two of them was taken for being stuck, and the trees fell before anyone was there
+            at = site;
+            stroke = now;
+        }
         for (int i = 0; i < hands.size(); i++) {
             Hand h = hands.get(i);
             if (h == keeper.hand) {
