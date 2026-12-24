@@ -388,6 +388,15 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("castles") && t >= 240) {
+            // (r113) the castle of each country with some of its houses before it, and the king's own guards with their guns
+            if (t == 240) {
+                int end = castleScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (castles only)"));
+                note("castles only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("portraits") && t >= 240) {
             // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
             // front, its right front and behind, to set beside its design sheet
@@ -1158,6 +1167,72 @@ public final class Look {
     }
 
     /** (r113) 村人襲撃 ― 殲滅作戦, as one sees it. */
+    private static final String[][] COUNTRIES = {{"folk_kara", "grass_block"}, {"folk_wa", "grass_block"}, {"folk", "grass_block"}, {"folk_sand", "sand"}, {"folk_terra", "red_sand"},
+        {"folk_snow", "snow_block"}, {"folk_jungle", "grass_block"}, {"dark", "podzol"}, {"dark_ash", "basalt"}, {"dark_ice", "packed_ice"}};
+
+    private static int castleScenes(Minecraft mc, int from) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        double x0 = Math.floor(sx) + 2000.5, z0 = Math.floor(sz) + 2000.5;
+        int at = from;
+        for (int i = 0; i < COUNTRIES.length; i++) {
+            String style = COUNTRIES[i][0], ground = COUNTRIES[i][1];
+            double cx = x0 + i * 256;
+            plan(at, () -> server.execute(() -> {
+                sx = cx;
+                sy = 170;
+                sz = z0;
+                command(server, "time set 2500");
+                command(server, "weather clear 1000000");
+                command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f 0 24", mc.player.getGameProfile().getName(), sx, sy + 20, sz));
+            }));
+            plan(at + 60, () -> server.execute(() -> {
+                int x = (int) Math.floor(sx), y = 169, z = (int) Math.floor(sz);
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 50, y, z - 50, x + 50, y, z + 50, ground));
+                String[][] put = {{"keep", "-17", "-40"}, {"home_3", "-42", "10"}, {"tavern", "-22", "12"}, {"barracks", "3", "12"}, {"tower", "30", "14"}, {"home_2", "-44", "-20"}, {"forge", "26", "-18"}};
+                for (String[] b : put) {
+                    command(server, String.format("place template oror_supreme_bosses:growth/%s/%s %d %d %d", style, b[0], x + Integer.parseInt(b[1]), y, z + Integer.parseInt(b[2])));
+                }
+            }));
+            plan(at + 90, () -> view(mc, 40, 26, 52, 142F, 20F));
+            plan(at + 150, () -> shot(mc, "c_" + style + "_south"));
+            plan(at + 155, () -> view(mc, -38, 24, -66, -37F, 20F));
+            plan(at + 200, () -> shot(mc, "c_" + style + "_north"));
+            plan(at + 205, () -> view(mc, 6, 8, 40, 170F, 4F));
+            plan(at + 240, () -> shot(mc, "c_" + style + "_street"));
+            at += 250;
+        }
+        plan(at, () -> server.execute(() -> {
+            int x = (int) Math.floor(sx), z = (int) Math.floor(sz);
+            sz = z0 + 400;
+            command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f 0 10", mc.player.getGameProfile().getName(), sx, sy + 3, sz));
+        }));
+        plan(at + 60, () -> server.execute(() -> {
+            int x = (int) Math.floor(sx), z = (int) Math.floor(sz);
+            command(server, String.format("fill %d 169 %d %d 169 %d minecraft:grass_block", x - 24, z - 24, x + 24, z + 24));
+            command(server, String.format("fill %d 170 %d %d 171 %d minecraft:glass", x - 24, z - 24, x + 24, z + 24));
+            command(server, String.format("fill %d 170 %d %d 171 %d minecraft:air", x - 23, z - 23, x + 23, z + 23));
+            String[] who = {"kingdom_guard", "imperial_guard", "royal_bodyguard"};
+            for (int i = 0; i < 3; i++) {
+                command(server, String.format(java.util.Locale.ROOT, "summon oror_supreme_bosses:%s %.1f 170 %.1f {PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"oror_look\"]}", who[i], sx - 2.5 + i * 2.5, sz + 6));
+            }
+        }));
+        plan(at + 62, () -> view(mc, 0, 1.2, 1.2, 0F, 6F));
+        plan(at + 100, () -> shot(mc, "g_guards_rest"));
+        plan(at + 105, () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "summon minecraft:husk %.1f 170 %.1f {PersistenceRequired:1b,Tags:[\"oror_look\"]}", sx, sz + 16))));
+        plan(at + 106, () -> view(mc, -7, 3, 6, -50F, 14F));
+        for (int k = 0; k < 4; k++) {
+            int kk = k;
+            plan(at + 120 + k * 8, () -> shot(mc, "g_common_foe_" + kk));
+        }
+        plan(at + 200, () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "summon minecraft:ravager %.1f 170 %.1f {PersistenceRequired:1b,Tags:[\"oror_look\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000d}],Health:1000f}", sx + 6, sz + 20))));
+        plan(at + 202, () -> view(mc, -7, 3, 4, -45F, 12F));
+        for (int k = 0; k < 5; k++) {
+            int kk = k;
+            plan(at + 225 + k * 12, () -> shot(mc, "g_strong_foe_" + kk));
+        }
+        return at + 300;
+    }
+
     private static int purgeScenes(Minecraft mc, int from) {
         IntegratedServer server = mc.getSingleplayerServer();
         int at = from;
