@@ -66,7 +66,7 @@ def test_with_two_teachers_nothing_is_tested():
 def test_the_tests_are_nothing_to_practise():
     import inspect
     from tukuyo_g4 import choose
-    assert "dom=='known'" in inspect.getsource(choose.for_individual)
+    assert "dom in ('known','again')" in inspect.getsource(choose.for_individual)
 
 @posix
 def test_an_individual_finds_a_liar_out(tmp_path):

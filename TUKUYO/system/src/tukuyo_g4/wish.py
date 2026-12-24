@@ -37,6 +37,9 @@ it asks once more about something they taught it (r32): when they say another an
 has nothing left to ask for, it asks about the lessons it has not asked again (r34, a review). A problem they
 say cannot be told is never asked about again, and a reader that reads it is not adopted (self_code.py).
 
+While it is uneasy (r35, feeling.py: it was just failed by one it trusted) it tests more, wants more right answers before it
+believes one teacher, and leans to what it knows and likes; that fades with good experiences.
+
 A wish is kept with the problem it is about, in g4/unread.json. Learning, keeping and living it are one transaction: all
 of it happened, or none. The answers are a teacher's: this is learning, not discovery, and no 'discovery' is lived for
 a problem it was taught.
@@ -180,7 +183,8 @@ def pick(es,soul,teachers,reads=lambda text:False):
 
 def _pick(data,o,teachers):
     from tukuyo_v977.whole_state import load_soul
-    return pick(o['entries'],load_soul(data),teachers,lambda t:bool(growth.alone(data,t)))
+    from . import feeling
+    return pick(o['entries'],feeling.as_it_feels(load_soul(data),feeling.unease(data)),teachers,lambda t:bool(growth.alone(data,t)))
 
 def asked_now(e,r,n,teachers,tests=()):
     """the problem it asks about, marked: the wish waits. tests: what goes along with it, asked of a teacher who is the only one"""
@@ -206,9 +210,9 @@ def only_asks_again(data):
 def _review(data,o,teachers):
     """nothing is left to ask for: the lessons of the only teacher it has not asked again (trusting.review); the ask waits in o"""
     if len(teachers)!=1:return None
-    from . import trusting,own
+    from . import trusting,own,feeling
     from tukuyo_v977.whole_state import load_soul
-    x=trusting.review(o['entries'],load_soul(data),teachers[0])
+    x=trusting.review(o['entries'],load_soul(data),teachers[0],feeling.need(feeling.unease(data)))
     if not x:return None
     known,ls,eid=x;n=int(o['next']);o['next']=n+1;e=o['entries'][eid]
     e['wish']['review']={'seq':n,'kind':'review','to':list(teachers),'of':1,'review':True,'tests':trusting.tests(data,known,growth.JA.search(e['text']),own.individual(data) or '',n)+ls};return _review_said(eid,e)
@@ -242,9 +246,9 @@ def _ask(data,teachers):
         return v or r
     n=int(o['next']);o['next']=n+1;e=o['entries'][r['wish']['id']];also=[]
     if len(teachers)==1:
-        from . import trusting,own
+        from . import trusting,own,feeling
         from tukuyo_v977.whole_state import load_soul
-        soul=load_soul(data);due=trusting.due(o['entries'],soul,teachers[0]);x=trusting.again(o['entries'],teachers[0]) if due==1 else None
+        soul=load_soul(data);t=feeling.unease(data);need=feeling.need(t);due=trusting.due(o['entries'],feeling.as_it_feels(soul,t),teachers[0],need);x=trusting.again(o['entries'],teachers[0],need) if due==1 else None
         also=[x] if x else trusting.tests(data,due,growth.JA.search(e['text']),own.individual(data) or '',n)
     asked_now(e,r,n,teachers,also)
     if also:ts=[x['text'] for x in also];r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts))
@@ -275,11 +279,11 @@ def agreed(said,of):
     if len(top)>1 and len(votes[top[1]])==n or n<2 and max(of,len(said))>1:return None,votes
     return top[0],votes
 
-def heard(e,replies,soul,entries=None):
+def heard(e,replies,soul,entries=None,need=None):
     """what they said to the wish that waits, kept in the entry; what of it can be told already. Pure: returns
     {'what': the answer they agree on, CANNOT or None, 'votes', 'said_so': who said it, the most trusted first,
     'lived': what of it is lived whatever it learns, 'lesson': the counts if it learns nothing, 'theme', 'wrong': the
-    only teacher was wrong about something it knows, 'contradicted': the lessons of which they say something else now}. entries: its whole record, for how that teacher did before"""
+    only teacher was wrong about something it knows, 'contradicted': the lessons of which they say something else now}. entries: its whole record, for how that teacher did before; need: how many right answers in a row it wants now (feeling.need)"""
     from tukuyo_v977.whole_state import trust_record
     from tukuyo_v1022.lesson_outcome import relation
     if isinstance(replies,dict):replies=[replies]
@@ -296,7 +300,7 @@ def heard(e,replies,soul,entries=None):
     c={'problems':1,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':0,'still_not':1}
     if alone:
         from . import trusting
-        believed,wrong,lived=trusting.judge(entries if entries is not None else {'':e},turn,q['said'][turn['to'][0]],soul)
+        believed,wrong,lived=trusting.judge(entries if entries is not None else {'':e},turn,q['said'][turn['to'][0]],soul,need or trusting.NEED)
         if what is not None and not believed:what=None;q['came']=NOT_BELIEVED;q['said']={}
         elif what is None:q['came']='nobody_knows'
     if what is None:
@@ -325,10 +329,11 @@ def _take(data,replies):
     from tukuyo_common.atomic_fs import maybe_crash
     from tukuyo_v977.whole_state import load_soul
     from .topics import topic
+    from . import feeling
     u=growth.Unread(data);o=u.load();w=_waiting(o['entries']);v=_reviewing(o['entries'])
     if v:return _take_review(data,u,o,*v,replies)
     if not w:raise ValueError('NOTHING_WAS_ASKED')
-    eid,e=w;q=e['wish'];turn=q['turns'][-1];kind=turn['kind'];h=heard(e,replies,load_soul(data),o['entries']);what=h['what'];learned=None;who=(h['said_so'] or turn['to'])[0]
+    eid,e=w;q=e['wish'];turn=q['turns'][-1];kind=turn['kind'];h=heard(e,replies,load_soul(data),o['entries'],feeling.need(feeling.unease(data)));what=h['what'];learned=None;who=(h['said_so'] or turn['to'])[0]
     given_up=_give_up(data,u,o,turn['to'][0],h['wrong'],h['contradicted'])
     if what not in (None,CANNOT):
         for t in [t for t in h['said_so'] if q['said'][t].get('examples')]:
@@ -515,6 +520,9 @@ def talk(data,hear,say):
     r=ask(data,known(data))
     if not r.get('wish'):return {'said':'いま、教えてほしい問題はありません。','took':None,'typed':None,'wish':None}
     to=r['wish']['to'];tests=r['wish'].get('also') or [];replies=[];typed=[];why=None
+    from . import feeling
+    em=feeling.now(data)
+    if em['threat']>=feeling.A_LITTLE:say(feeling.words(em)[0]+'です。たしかめながら聞きます。')      # r35: how it is changes how it asks, so it says so
     def answers():
         also=[]
         for i,x in enumerate(tests,1):

@@ -24,7 +24,8 @@ A teacher who answers these rightly and lies about the rest is not found out; no
 from __future__ import annotations
 import hashlib,math,random
 
-NEED=2;KNOWN='@known';AGAIN='@again';LESSONS=3
+NEED=2            # right in a row before it learns on their word alone; more while it is uneasy (r35, feeling.need)
+KNOWN='@known';AGAIN='@again';LESSONS=3
 _N='Tom Ann Ben Mia Sam Lucy Jack Emma Leo Nina'.split();_T='apples pencils stickers marbles books coins shells cards'.split()
 _J='りんご みかん クッキー あめ ビー玉 シール カード えんぴつ'.split()
 # (the words, the amounts, the answer by the person who wrote them: only the measuring tools use the last)
@@ -83,21 +84,21 @@ def standing(entries,teacher):
         if t.get('tests'):again=any(x.get('again') for x in t['tests']);only=all(x.get('again') for x in t['tests'])
     return {'row':row,'since':since,'last_right':last,'asked':asked,'wrong':wrong,'again':again,'only_again':only}
 
-def due(entries,soul,teacher):
-    """how many go along with the next ask"""
+def due(entries,soul,teacher,need=NEED):
+    """how many go along with the next ask (never more than NEED at once)"""
     from tukuyo_v977.whole_state import temper,trust_record,TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
     s=standing(entries,teacher)
-    if s['row']<NEED:return NEED-s['row']
+    if s['row']<need:return min(NEED,need-s['row'])
     # right again, but not trusted yet, or in doubt (soul laws 7 and 8: it trusted them well, and they failed it): each ask is a chance
     if trust_record(soul,relation(teacher))<TRUSTED or relation(teacher) in (soul.get('doubts') or {}):return 1
     w=temper(soul)['wariness'];k=s['since']+1;return int(math.floor(w*k)>math.floor(w*(k-1)))
 
-def again(entries,teacher):
+def again(entries,teacher,need=NEED):
     """a lesson to ask about once more, where one test is due: {'text', 'answer' (as it was told), 'again': whose, 'verified'},
     or None: ask what it knows. Every second time, and never before NEED of what it knows were right in a row"""
     s=standing(entries,teacher)
-    if s['row']<NEED or s['again']:return None
+    if s['row']<need or s['again']:return None
     return next(iter(lessons(entries,teacher,s)),None)
 
 def lessons(entries,teacher,s=None):
@@ -106,7 +107,7 @@ def lessons(entries,teacher,s=None):
     ls=sorted((t(e)['seq'],i) for i,e in entries.items() if e.get('grown') and (e.get('wish') or {}).get('came')=='learned' and t(e).get('alone') and t(e)['to']==[teacher] and not t(e).get('again') and not t(e).get('not_said_again'))
     return [{'text':entries[i]['text'],'answer':entries[i]['wish']['said'][teacher]['answer'],'again':i,'verified':seq<=last} for seq,i in ls]
 
-def review(entries,soul,teacher):
+def review(entries,soul,teacher,need=NEED):
     """nothing is left to ask for: (how many problems it knows, which lessons) it asks this teacher about now; None when there
     is no need, when it does not trust them (they would take from it what it learned well), or when they just could not say
     what it knows"""
@@ -116,10 +117,10 @@ def review(entries,soul,teacher):
     if not ls or trust_record(soul,relation(teacher))<TRUSTED:return None
     before=_asked(entries,teacher)[-1]
     if before.get('review') and any(x.get('right') is None and not x.get('again') for x in before['tests']):return None
-    if s['row']<NEED:return NEED-s['row'],[],ls[0]['again']
+    if s['row']<need:return min(NEED,need-s['row']),[],ls[0]['again']
     now=ls[:LESSONS];return int(s['only_again'] or not all(x['verified'] for x in now)),now,ls[0]['again']
 
-def judge(entries,turn,said,soul):
+def judge(entries,turn,said,soul,need=NEED):
     """what it said to the tests of this ask, written into the turn. Returns (believed?, was it wrong about one?, what the
     soul lives of it)"""
     from tukuyo_v977.whole_state import trust_record,TRUSTED,_apply_experience_mutation
@@ -138,4 +139,4 @@ def judge(entries,turn,said,soul):
         lived.append(('parent_help',0.4,0.2,th,rel) if x['right'] else ('parent_error',-0.3,round(max(0.2,trust_record(z,rel)),6),th,rel))
         z=_apply_experience_mutation(z,*lived[-1],law=LAW);all_right&=x['right']
     turn['heard']=True
-    row=standing(entries,t)['row'];return all_right and row>=NEED and trust_record(z,rel)>=TRUSTED,any(x.get('right') is False and not x.get('again') for x in turn.get('tests') or []),lived
+    row=standing(entries,t)['row'];return all_right and row>=need and trust_record(z,rel)>=TRUSTED,any(x.get('right') is False and not x.get('again') for x in turn.get('tests') or []),lived

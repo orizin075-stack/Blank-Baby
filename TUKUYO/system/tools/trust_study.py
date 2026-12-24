@@ -69,6 +69,7 @@ def part_life(a):
     ask=[t for x in world for t in [x['text']]+[h['text'] for h in x.get('held',[])]+[z['text'] for z in x.get('near',[])]];ans=dict(zip(ask,T.reading(one.d,ask)));c=T.counts(world,asks,ans);s=one.soul()
     (a.work/'rows.json').write_text(json.dumps(asks),encoding='utf-8');early={q['id'] for q in asks[:FROM+(a.teacher=='sleeper1')] if q['came']=='learned'};reads=lambda x:T.same(ans[x['text']],x['answer']);took=('learned','no_examples','cannot_be_told','not_learned')
     return {'ok':all(one.audits().values()),'teacher':a.teacher,'shard':a.shard,'asks':len(asks),'counts':c,'came':dict(collections.Counter(q['came'] for q in asks)),'wrong_answers':sum(v for k,v in c.items() if 'wrong' in k),
+            'asked_in_order_sha256':hashlib.sha256(json.dumps([(q['id'],q['tests'],q['came']) for q in asks]).encode()).hexdigest(),
             'reviews':len(reviews),'asked_again_there':sum(q['tests'] for q in reviews),'found_there':sum(q['other'] for q in reviews),'not_asked_again':_unsure(one),
             **({'tree':json.loads((a.tree/'STATUS.json').read_text(encoding='utf-8'))['release_version']} if a.tree else {}),'wordings_read_wrong':sum(ans[x['text']] is not None and not reads(x) for x in world if x['sort']=='form'),
             'wordings_read_at_the_end':sum(reads(x) for x in world if x['sort']=='form'),'near_answered':c['near answered'],'tests':sum(q['tests'] for q in asks),'tests_per_ask':round(sum(q['tests'] for q in asks)/max(1,len(asks)),3),'tests_wrong':sum(q['tests']-q['right'] for q in asks),

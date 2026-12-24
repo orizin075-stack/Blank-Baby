@@ -7,6 +7,11 @@ from tukuyo_v977.whole_state import load_soul,experience as soul_experience,sha_
 ZERO='0'*64
 SCHEMA='tukuyo.v978.heart_state/1'
 EVENT_SCHEMA='tukuyo.v978.heart_events/1'
+# heart law 2 (r35; evidence_gen4/HEART_LAW2_R35_2026-12-24.md), for experiences of soul law HEART_LAW2_FROM and later: the
+# heart feels what the soul took. Before, it knew only the names of experiences: a child whose soul had lost its trust in a
+# teacher and kept a scar still felt trust 1 and threat 0. The events of before stay as they were felt.
+HEART_LAW2_FROM=8
+AT_FIRST={'valence':0.0,'arousal':0.15,'trust':0.5,'threat':0.0}
 
 def _read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def _write(p,o):
@@ -21,7 +26,7 @@ def event_head_path(data): return root(data)/'HEART_EVENT_HEAD.json'
 def _default(data):
     ident=_live_identity(data);s=load_soul(data)
     return {'schema':SCHEMA,'individual_id':ident['individual_id'],'seq':0,
-      'emotion':{'valence':0.0,'arousal':0.15,'trust':0.5,'threat':0.0},
+      'emotion':dict(AT_FIRST),
       'meaning_weights':{},'episodic_meanings':[],
       'self_model':{'traits':{'curious':s['core_values']['curiosity'],'truth_oriented':s['core_values']['truthfulness'],'integrity_oriented':s['core_values']['integrity']},'last_update_reason':'INIT'},
       'value_bias':{},'active_goal':None,'last_action':None,'last_feedback':None,
@@ -61,6 +66,28 @@ def _decision_core_values(data,soul):
         return effective_values(data,native=soul['core_values'])
     except Exception:
         return dict(soul['core_values'])
+
+def took(kind,valence,importance,relation,soul):
+    """what of this experience the heart feels under heart law 2, from the soul that has taken it in (soul: after it): how
+    good and how heavy it was; the soul's trust in the one it was with; how uneasy it makes; how much unease a calm one takes away"""
+    from tukuyo_v977.whole_state import trust_record
+    v,imp=float(valence),float(importance);other=bool(relation) and not str(relation).startswith('self:')
+    if kind in ('betrayal','harm'):return {'valence':v,'importance':imp,'hurt':True}                      # told so by name: as before
+    born=[x for x in soul.get('scars') or [] if x.get('relation')==relation and x.get('scar_id') in {hashlib.sha256(f"betrayal:{relation}:{n}".encode()).hexdigest()[:16] for n in (soul.get('update_seq',0),soul.get('update_seq',0)-1)}]
+    if born:v,imp=-float(born[0].get('strength',0)),1.0                                                     # the scar this experience left is what it feels
+    t=trust_record(soul,relation) if other else None;odds=(soul.get('turned') or {}).get(relation)
+    uneasy=1.0 if born else odds/(1+odds) if odds is not None else 1-t if kind=='parent_error' and other else 0.0
+    return {'valence':round(v,6),'importance':round(imp,6),'trust':None if t is None else round(t,6),'unease':round(uneasy,6),'ease':round(imp*0.12,6) if other and v>0 else 0.0 if kind=='parent_error' else 0.03}
+
+def step(emotion,x):
+    """heart law 2: the feeling after it, from the feeling before and what it took. Fast to rise, slow to fade"""
+    a=0.15+0.35*x['importance'];e=dict(emotion)
+    e['valence']=round(max(-1,min(1,e['valence']*(1-a)+x['valence']*a)),6);e['arousal']=round(max(0,min(1,e['arousal']*0.75+x['importance']*0.35)),6)
+    if x.get('hurt'):
+        e['trust']=round(max(0,e['trust']-x['importance']*abs(x['valence'])*0.25),6);e['threat']=round(min(1,e['threat']+x['importance']*abs(x['valence'])*0.35),6);return e
+    if x['trust'] is not None:e['trust']=round(e['trust']+a*(x['trust']-e['trust']),6)
+    e['threat']=round(e['threat']+a*(x['unease']-e['threat']) if x['unease']>e['threat'] else max(x['unease'],e['threat']-x['ease']),6)
+    return e
 
 def _derive_goal(soul,h,data=None):
     e=h['emotion'];v=_decision_core_values(data,soul) if data is not None else soul['core_values'];candidates={
@@ -138,7 +165,7 @@ def recover_pending(data):
                     return {'recovered':False,'reason':'HEART_EVENT_COUNT'}
                 _append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,
                     'relation':relation,'meaning':mem['meaning'],'emotion':dict(h['emotion']),'active_goal':h['active_goal'],
-                    'heart_sha256':sha_obj(h),'soul_event_sha256':e['event_sha256']})
+                    'heart_sha256':sha_obj(h),'soul_event_sha256':e['event_sha256'],**({'heart_law':2,'took':mem['took']} if 'took' in mem else {})})
                 durable_unlink(p);return {'recovered':True,'action':'RESTORED_MISSING_HEART_EVENT'}
         if felt(data,e):durable_unlink(p);return {'recovered':False,'reason':'ALREADY_FELT'}
         feel(data,kind,valence,importance,theme,relation,{'soul':load_soul(data),'event':e})
@@ -154,19 +181,24 @@ def felt(data,soul_event):
     # A matching materialized soul alone is not evidence of a durable heart event.
     return any(e.get('soul_event_sha256')==soul_event.get('event_sha256') for e in load_events(events_path(data))[-256:])
 
-def feel(data,kind,valence,importance,theme,relation,sr):
-    """the heart's part of an experience whose soul event is written (sr: the soul's result, {'soul','event'})"""
-    valence=float(valence);importance=float(importance)
-    soul=sr['soul'];h=load(data);h['seq']+=1
-    meaning=_meaning(kind,valence,importance,theme,relation)
-    em=h['emotion'];alpha=0.15+0.35*importance
+def _law1(em,alpha,kind,valence,importance,relation):
+    """the feeling of an experience of a soul law before HEART_LAW2_FROM: from its name, how good and how heavy it was"""
     em['valence']=round(max(-1,min(1,em['valence']*(1-alpha)+valence*alpha)),6)
     em['arousal']=round(max(0,min(1,em['arousal']*0.75+importance*0.35)),6)
     if kind in ('betrayal','harm'): em['trust']=round(max(0,em['trust']-importance*abs(valence)*0.25),6);em['threat']=round(min(1,em['threat']+importance*abs(valence)*0.35),6)
     elif relation and valence>0: em['trust']=round(min(1,em['trust']+importance*valence*0.18),6);em['threat']=round(max(0,em['threat']-importance*0.12),6)
     else: em['threat']=round(max(0,em['threat']-0.03),6)
+
+def feel(data,kind,valence,importance,theme,relation,sr):
+    """the heart's part of an experience whose soul event is written (sr: the soul's result, {'soul','event'})"""
+    valence=float(valence);importance=float(importance)
+    soul=sr['soul'];h=load(data);h['seq']+=1
+    meaning=_meaning(kind,valence,importance,theme,relation)
+    em=h['emotion'];alpha=0.15+0.35*importance;x=took(kind,valence,importance,relation,soul) if int(sr['event'].get('law',1))>=HEART_LAW2_FROM else None
+    if x:em=h['emotion']=step(em,x)
+    else:_law1(em,alpha,kind,valence,importance,relation)
     key=theme or meaning;h['meaning_weights'][key]=round(max(-3,min(3,h['meaning_weights'].get(key,0.0)+valence*importance)),6)
-    mem={'seq':h['seq'],'kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'valence':valence,'importance':importance}
+    mem={'seq':h['seq'],'kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'valence':valence,'importance':importance,**({'took':x} if x else {})}
     h['episodic_meanings']=(h['episodic_meanings']+[mem])[-128:]
     # Slow value bias from meaning rather than direct event labels.
     if meaning=='KNOWLEDGE_GAIN':h['value_bias']['curiosity']=round(min(0.35,h['value_bias'].get('curiosity',0)+max(0,valence)*importance*0.04),6)
@@ -174,7 +206,7 @@ def feel(data,kind,valence,importance,theme,relation,sr):
     h['self_model']={'traits':{'curious':round(min(1,soul['core_values']['curiosity']+h['value_bias'].get('curiosity',0)),6),'truth_oriented':soul['core_values']['truthfulness'],'integrity_oriented':round(min(1,soul['core_values']['integrity']+h['value_bias'].get('integrity',0)),6),'social_trust':em['trust']},'last_update_reason':meaning}
     h['active_goal']=_derive_goal(soul,h,data);h['soul_sha256']=sha_obj(soul)
     _write(state_path(data),h)
-    ev=_append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'emotion':dict(em),'active_goal':h['active_goal'],'heart_sha256':sha_obj(h),'soul_event_sha256':sr['event']['event_sha256']})
+    ev=_append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'emotion':dict(em),'active_goal':h['active_goal'],'heart_sha256':sha_obj(h),'soul_event_sha256':sr['event']['event_sha256'],**({'heart_law':2,'took':x} if x else {})})
     # Every canonical soul event advances the source journal observed by the
     # relation/peer caches, including non-social grounded experiences. Keep the
     # incremental heads current even when relation is empty.
@@ -286,6 +318,16 @@ def audit(data):
             q=dict(e);got=q.pop('event_sha256',None)
             if got!=sha_obj(q):errs.append('HEART_EVENT_HASH');break
             prev=got
+        # r35: every feeling of heart law 2 is felt again from the one before it and what it took; the heart feels the last one
+        em=dict(AT_FIRST);last=None
+        for e in load_events(p):
+            if e.get('type')!='EXPERIENCE_LOOP':continue
+            if e.get('heart_law')==2:
+                try:same=step(em,e['took'])==e.get('emotion')
+                except (KeyError,TypeError,ValueError):same=False
+                if not same:errs.append('HEART_FEELING_REPLAY');break
+            em=e.get('emotion') or em;last=e
+        if last and last.get('heart_law')==2 and h.get('emotion')!=last.get('emotion'):errs.append('HEART_STATE_FEELING')
     return {'ok':not errs,'version':'v978','errors':errs,'individual_id':h['individual_id'],'seq':h['seq'],'active_goal':h.get('active_goal'),'claim_boundary':h['claim_boundary']}
 
 def status(data):

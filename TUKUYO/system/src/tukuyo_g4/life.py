@@ -551,6 +551,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
     """how the child has grown: what it learned, from whom, how far it trusts each parent, and its soul and heart"""
     from tukuyo_v977.whole_state import load_soul
     from tukuyo_v978.heart_loop import load as load_heart,state_path as heart_state_path,_default as heart_default
+    from .feeling import words as feeling_words
     from .learn import Store
     from .topics import NAMES as TOPICS,likes
     from . import memory
@@ -580,7 +581,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
          'likes':[{'topic':k,'ja':TOPICS[k][0],'en':TOPICS[k][1],'how_much':round(v,4)} for k,v in likes(s).items() if v>0],     # r28: what it lived well (topics.py)
          **({'doubts':{k:v for k,v in s['doubts'].items()}} if s.get('doubts') else {}),     # r30 (soul law 7): whom it trusted, was failed by once, and is not sure of now
          **({'turned':{k:round(v/(1+v),4) for k,v in s['turned'].items()}} if s.get('turned') else {}),     # r31 (soul law 8): how sure it is that they have changed (0 to 1)
-         'heart':{'emotion':h.get('emotion'),'active_goal':(h.get('active_goal') or {}).get('goal')},
+         'heart':{'emotion':h.get('emotion'),'active_goal':(h.get('active_goal') or {}).get('goal'),'how_it_is_now':feeling_words(h['emotion'])[1] if h.get('emotion') else None},     # r35: a name for the four numbers (feeling.py)
          'life_story':life_story(data),
          'self_knowledge':self_knowledge(data),
          'recent_g4_experiences':[{k:m.get(k) for k in ('kind','theme','relation','meaning')} for m in mine[-8:]],

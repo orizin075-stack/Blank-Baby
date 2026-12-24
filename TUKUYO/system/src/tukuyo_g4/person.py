@@ -45,12 +45,14 @@ def how_it_is(data):
     from .topics import likes,NAMES
     es=growth.Unread(data).load()['entries'];s=load_soul(data);w=Q.status(data);who=Q.known(data)[0];rel=relation(who)
     learned=[e['text'] for e in es.values() if e.get('grown') and (e.get('wish') or {}).get('came')==Q.LEARNED];left=[i for i,e in es.items() if Q.askable(e,[who],s)];again=Q.not_yet(es)
-    fond=[k for k,v in likes(s).items() if v>0][:3];x=w.get('lessons_asked_again') or {}
+    from .feeling import now,words
+    em=now(data);fond=[k for k,v in likes(s).items() if v>0][:3];x=w.get('lessons_asked_again') or {}
     from .trusting import lessons
-    unsure=len(lessons(es,who));d={'wishes':w,'not_asked_again':unsure,'learned':len(learned),'left_to_ask':len(left),'not_learned':len(again),'trust':round(trust_record(s,rel),4),'in_doubt':rel in (s.get('doubts') or {}),'turned':(s.get('turned') or {}).get(rel),'scars':len(s.get('scars') or []),'temper':temper(s),'likes':fond}
+    unsure=len(lessons(es,who));d={'wishes':w,'not_asked_again':unsure,'learned':len(learned),'left_to_ask':len(left),'not_learned':len(again),'trust':round(trust_record(s,rel),4),'in_doubt':rel in (s.get('doubts') or {}),'turned':(s.get('turned') or {}).get(rel),'scars':len(s.get('scars') or []),'feels':em,'temper':temper(s),'likes':fond}
     t=d['trust'];feels='まだよく知りません' if not w['asks'] else 'とても信じています' if t>=.85 else 'だいたい信じています' if t>=.7 else 'まだ、たしかめているところです' if t>=.5 else '信じられなくなっています'
     out=[f'教わって読めるようになった言い方：{len(learned)}']+['　・'+x[:46]+('…' if len(x)>46 else '') for x in learned]
     out+=[f'これから聞きたい問題：{len(left)}　／　教わったけれど、まだ読めない問題：{len(again)}',f'{Q.called(who)}のことを：{feels}（信頼 {t:.2f}、0〜1）'+('。いまは、少しうたがっています' if d['in_doubt'] else '')+('。裏切られた傷があります' if d['scars'] else '')]
+    out.append(f"いまの気持ち：{words(em)[0]}（おびえ {em['threat']:.2f}、快 {em['valence']:+.2f}。数で表した働きです）")
     if unsure:out.append(f'教わったことのうち、まだもう一度たしかめていないもの：{unsure}')
     if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
     if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
