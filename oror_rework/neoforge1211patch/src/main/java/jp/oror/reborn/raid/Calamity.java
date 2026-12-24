@@ -284,6 +284,7 @@ public final class Calamity {
         }
         if (o.come < SEVEN.length && t >= o.first + (long) o.come * APART) {
             arrive(o, o.come++, t);
+            AllOut.rise(o);
             KingStand.rise(l, o.place.middle, o.place.reach + 80);          // at the first of them: with all seven there he was dead before he stood
         }
         o.gods.removeIf(g -> {
@@ -301,7 +302,7 @@ public final class Calamity {
             for (LivingEntity x : GodInvasion.residents(l, o.place.middle, o.place.reach + 60)) {
                 standing += o.homes.containsKey(x.getUUID()) ? 1 : 0;
             }
-            o.bar.setName(Component.literal("§4七禍来襲　―　" + o.place.name + "　残る者 " + standing + "／" + o.people + "　居座る禍 " + o.gods.size()));
+            o.bar.setName(Component.literal("§4七禍来襲　―　" + o.place.name + "　残る者 " + standing + "／" + o.people + "　居座る禍 " + o.gods.size() + AllOut.line()));
             o.bar.setProgress(Math.max(0F, Math.min(1F, standing / (float) Math.max(1, o.people))));
             List<ServerPlayer> seen = near(o);
             for (ServerPlayer p : List.copyOf(o.bar.getPlayers())) {
@@ -415,8 +416,11 @@ public final class Calamity {
         if (x.level() != o.level || !RoyalMob.civilian(x) || Math.hypot(x.getX() - o.place.middle.getX(), x.getZ() - o.place.middle.getZ()) > o.place.reach + 80) {
             return;
         }
-        o.lost++;
         o.blood = o.level.getGameTime();
+        if (x.getTags().contains(AllOut.TAG)) {
+            return;                                                     // of the relief: none of the town's
+        }
+        o.lost++;
         Entity by = e.getSource().getEntity();
         o.kills.merge(by instanceof SupremeEntity g ? g.spec.id : by == null ? e.getSource().getMsgId() : EntityType.getKey(by.getType()).getPath(), 1, Integer::sum);
         remember(o.level, x, o.homes.getOrDefault(x.getUUID(), x.position()));
@@ -428,6 +432,7 @@ public final class Calamity {
         if (!(x instanceof Mob) || "throne".equals(d.getString("OrorCitadelPost")) || d.contains("OrorMotor") || x.getTags().contains("oror_purge")) {
             return;
         }
+        AllOut.disarm(x);
         CompoundTag t = GodInvasion.king(x);                             // a king as he was before it, with all his lives
         if (t == null) {
             t = new CompoundTag();
@@ -582,7 +587,7 @@ public final class Calamity {
         }
     }
 
-    private static void title(ServerPlayer p, String big, String small) {
+    static void title(ServerPlayer p, String big, String small) {
         if (p.connection == null) {
             return;
         }

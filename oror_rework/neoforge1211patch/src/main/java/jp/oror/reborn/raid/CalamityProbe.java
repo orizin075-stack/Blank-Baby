@@ -69,6 +69,15 @@ public final class CalamityProbe {
         return at == null ? -1 : GodInvasion.residents(l, at.middle(), at.reach() + 60).stream().filter(x -> x instanceof RoyalMob m && m.role() == RoyalRole.KING).mapToInt(x -> ((RoyalMob) x).lifePhase()).sum();
     }
 
+    /** The army's part in it; and whether the king's or the army's day is still being closed. */
+    public static String army() {
+        return AllOut.last.isEmpty() ? "{}" : AllOut.last;
+    }
+
+    public static boolean closing() {
+        return KingStand.now != null || AllOut.now != null;
+    }
+
     public static int strayShells() {
         return jp.oror.reborn.vehicle.StrayShells.ended;
     }

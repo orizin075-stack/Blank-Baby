@@ -198,6 +198,7 @@ public final class Raid {
         }
         boolean raid = false;
         if (!b.level().isClientSide && b.level() instanceof ServerLevel sl && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            AllOut.struck(b, s);
             CompoundTag t = state(b);
             Player p = playerOf(s);
             if (t.getBoolean("On") && !enabled) {
@@ -453,7 +454,11 @@ public final class Raid {
         RECENT.remove(b.getUUID());
         STRIKERS.remove(b.getUUID());
         slain++;
-        tell(b, sl, Component.literal("【討伐】国王が" + b.spec.name + "を討ち果たした").withStyle(ChatFormatting.GOLD));
+        tell(b, sl, Component.literal("【討伐】" + (king instanceof jp.oror.reborn.royal.RoyalMob m ? switch (m.role()) {
+            case KING -> "国王が";
+            case GENERAL -> "村人将軍が";
+            default -> "王国軍が";
+        } : "村人たちが") + b.spec.name + "を討ち果たした").withStyle(ChatFormatting.GOLD));
         b.hurt(new DamageSource(sl.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL), king), Float.MAX_VALUE);
         if (b.isAlive()) {
             LOG.info("RAID: {} would not fall to the king's last blow", b.spec.id);

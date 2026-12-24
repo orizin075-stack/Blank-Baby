@@ -147,18 +147,23 @@ public final class CalamityTest {
                     r.low = Math.min(r.low, c[0]);
                     LOG.info("CALAMITY-STEP {\"t\":{},\"people\":{},\"kings\":{},\"gods\":\"{}\",\"msAvg\":{}}", now - r.since, c[0], c[1], CalamityProbe.gods(), String.format(Locale.ROOT, "%.0f", r.sum / r.n));
                 }
-                if (CalamityProbe.on() && now - r.since < 9000) {
+                if ((CalamityProbe.on() || CalamityProbe.closing()) && now - r.since < 9000) {
                     return;
                 }
                 int came = CalamityProbe.came();
                 CalamityProbe.stop();
-                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"strayShells\":%d,\"inEarnest\":%d,\"king\":%s,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.strayShells(), CalamityProbe.earnest(), CalamityProbe.king(), CalamityProbe.last());
+                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"strayShells\":%d,\"army\":%s,\"inEarnest\":%d,\"king\":%s,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.strayShells(), CalamityProbe.army(), CalamityProbe.earnest(), CalamityProbe.king(), CalamityProbe.last());
                 LOG.info("CALAMITY {}", r.battle);
                 if (came < 7) {
                     r.failed.add("not all seven came");
                 }
                 if (r.worst > 5000) {
                     r.failed.add("the server stood still");
+                }
+                for (String k : new String[] {"tanks=", "air=", "generals=", "soldiers=", "villagers="}) {
+                    if (!CalamityProbe.army().contains(k)) {
+                        r.failed.add("no part in it: " + k.replace("=", ""));
+                    }
                 }
                 if (!CalamityProbe.king().contains("felled")) {
                     r.failed.add("the king did not stand");
@@ -167,8 +172,8 @@ public final class CalamityTest {
                     var q = java.util.regex.Pattern.compile("\"end\":\"(\\w+)\",\"felled\":(\\d+),\"life\":(\\d+)").matcher(CalamityProbe.king());
                     if (!q.find()) {
                         r.failed.add("nothing known of the king");
-                    } else if (Integer.parseInt(q.group(2)) < 4) {
-                        r.failed.add("the king was no match for them");
+                    } else if (!CalamityProbe.last().matches(".*\"slain\":[4-7].*")) {
+                        r.failed.add("the kingdom was no match for them");
                     } else if (q.group(1).equals("won") && Integer.parseInt(q.group(3)) < 3) {
                         r.failed.add("the king had it easy");
                     }

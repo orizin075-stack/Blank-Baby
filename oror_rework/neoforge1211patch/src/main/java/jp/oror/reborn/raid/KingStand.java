@@ -51,7 +51,7 @@ public final class KingStand {
     /** Of one life, a second: to a god that plays, to one in earnest. */
     static double playing = 0.007, inEarnest = 0.0234;
     /** Of a god's strength, a blow of his (four in three seconds). */
-    static float blow = 0.04F;
+    static float blow = 0.03F;
     static KingStand now;
     static String last = "";
 
@@ -67,7 +67,7 @@ public final class KingStand {
     private boolean mine;
     private SupremeEntity foe;
     private int felled, life, blows, filmed, held;
-    private double lost;
+    private double lost, vigor = 1;
 
     private KingStand(ServerLevel level, RoyalMob king) {
         this.level = level;
@@ -136,6 +136,7 @@ public final class KingStand {
     private void fight(List<SupremeEntity> gods, long t) {
         if (king.lifePhase() != life) {
             life = king.lifePhase();
+            vigor = 1;
             LOG.info("KING-LIFE {\"form\":\"{}\",\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", king.getName().getString(), life, t - since, gods.size(), felled);
         }
         gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));
@@ -232,9 +233,9 @@ public final class KingStand {
             return;
         }
         lost += share;
-        float left = king.getHealth() - (float) (share * king.getMaxHealth());
-        if (left > 1F) {
-            king.sovereign().healTo(left);
+        vigor -= share;                                                 // (reckoned here: what his arts heal him of had given him two lives back in one fight and none in the next)
+        if (vigor > 0.0005) {
+            king.sovereign().healTo((float) (vigor * king.getMaxHealth()));
             return;
         }
         // the end of this life, as a blow of theirs would make it

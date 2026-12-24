@@ -30,10 +30,10 @@ import org.joml.Vector3f;
  * orders to the men about him) at the head of a purge: he goes in before his men, alone against all of them. He is what he always was, no
  * more and no less, and does two things besides that a sword like his does among many: he cuts down all about him, and he breaks through a line to the one he has chosen. Both are shown before they fall.
  */
-final class General {
+public final class General {
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(0.95F, 0.72F, 0.25F), 1.3F), RED = new DustParticleOptions(new Vector3f(0.9F, 0.12F, 0.1F), 1.3F);
-    final RoyalMob mob;
-    final ServerBossEvent bar = new ServerBossEvent(Component.literal("村人将軍"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
+    public final RoyalMob mob;
+    public final ServerBossEvent bar = new ServerBossEvent(Component.literal("村人将軍"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     /** Who has fallen by his hand, and how often he swept and broke through (the check). */
     int slain, sweeps, charges;
     private int act, left;
@@ -41,13 +41,13 @@ final class General {
     private Vec3 from, to;
     private final List<UUID> struck = new ArrayList<>();
 
-    General(RoyalMob mob) {
+    public General(RoyalMob mob) {
         this.mob = mob;
         this.bar.setDarkenScreen(false);
     }
 
-    /** Every tick while the purge goes on. */
-    void tick(ServerLevel l, Purge.Op op, long now) {
+    /** Every tick while the purge goes on (or the seven are upon the kingdom: AllOut). */
+    public void tick(ServerLevel l, long now) {
         this.bar.setProgress(Math.max(0F, Math.min(1F, this.mob.getHealth() / this.mob.getMaxHealth())));
         if (now % 20 == 0) {
             this.bar.setName(Component.literal("§6村人将軍§r　一騎当千" + (this.slain == 0 ? "" : "　―　" + this.slain + "人斬り")));
@@ -179,7 +179,7 @@ final class General {
         }
     }
 
-    void end() {
+    public void end() {
         this.bar.removeAllPlayers();
     }
 }

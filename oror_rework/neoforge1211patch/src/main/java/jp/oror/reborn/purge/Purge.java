@@ -308,7 +308,7 @@ public final class Purge {
     private static void fight(Op o, long t) {
         ServerLevel l = o.level;
         for (General g : o.generals) {
-            g.tick(l, o, t);
+            g.tick(l, t);
         }
         shells(o, t);
         if (t % 10 != 0) {
