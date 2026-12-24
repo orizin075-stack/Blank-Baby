@@ -344,7 +344,16 @@ final class Terrace {
             }
             cur += down ? -1 : 1;
         }
-        return c;
+        // before the last step, or the door itself, nothing hangs or grows in the way: a great oak's bough lay across a castle's gate
+        for (int i = 0; i < 4; i++) {
+            for (int q = -half - 1; q <= half + 1; q++) {
+                int x = c.getX() + out.getStepX() * i + side.getStepX() * q, z = c.getZ() + out.getStepZ() * i + side.getStepZ() * q, g = Land.ground(l, x, z);
+                if (g != Land.WET && g != Land.BUILT && !taken.test(x, z) && Math.abs(g - cur) < 6) {
+                    clear(l, x, z, g, g + 6, cut, trunks);
+                }
+            }
+        }
+        return c.atY(cur);
     }
 
     /** (after the world was left and come back to) The end of the steps that are there. */

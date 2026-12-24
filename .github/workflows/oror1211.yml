@@ -404,7 +404,7 @@ jobs:
           # (r113) the gods against each other and against the kingdom, and the events that need a player
           grep -aE 'FORT |FORT-|WARLORD|GOD-BATTLE|GOD-RAID|GOD-INVASION|EVENTS-|EVENT-STEP|EVENTS failed' "$RUNNER_TEMP/server/console.log" > out/events_log.txt || true
           # (r113) the places that grow on their own (RealmTest)
-          grep -aE 'OROR Realms|OROR People|OROR Domain|OROR Movie|GOD-TRIALS' "$RUNNER_TEMP/server/console.log" > out/realms_log.txt || true
+          grep -aE 'OROR Realms|OROR Castle|OROR People|OROR Domain|OROR Movie|GOD-TRIALS' "$RUNNER_TEMP/server/console.log" > out/realms_log.txt || true
           grep -E 'EFP|OROR EF Probe' "$RUNNER_TEMP/server/console.log" > out/efprobe.txt || true
           # every line of the pilots' flights (the console's tail keeps only the end of the run)
           grep -E 'PLANE-TRACK|PLANE-HURT|HELI-TRACK|VEHICLE-|SUPPLY-|FLIGHT-|LANDING-|AA-|GUNPOST-|TURRET-CREW' "$RUNNER_TEMP/server/console.log" > out/flight_log.txt || true

@@ -405,7 +405,7 @@ public final class RealmTest {
         for (int dx = -480; dx <= 480; dx += 80) {
             for (int dz = -480; dz <= 480; dz += 80) {
                 double w = Land.promise(l, x + dx, z + dz);
-                if (w >= 0 && w < least) {
+                if (w >= 0 && w < least && !jp.oror.reborn.worldgen.Apart.near(l, x + dx, z + dz, 110)) {
                     least = w;
                     best = new BlockPos(x + dx, l.getSeaLevel() + 1, z + dz);
                 }

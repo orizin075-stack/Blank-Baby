@@ -133,6 +133,8 @@ def jungle(P):
         for q in (-1, 0, 1):                                           # its hood
             for y in (2, 3, 4):
                 g.set(x + q, y, 45, 'chiseled_stone_bricks' if q == 0 and y == 3 else 'mossy_stone_bricks') if abs(q) + max(0, y - 3) < 2 or y == 2 and q == 0 else None
+    for s in (-1, 1):
+        h.gunstand(C + s * 8, 43, 1, 3)
     # what the wood has done with it
     for x, z, n in ((11, 40, 5), (43, 12, 7), (12, 7, 6)):
         pass
@@ -300,7 +302,7 @@ def dark(P):
                     if not ed:
                         g.set(x, y, z, 'dark_oak_planks' if y in (9, 18, 26) else AIR); continue
                     m = (x - cx) if b == 3 else (z - cz)
-                    st = T if cor or y in (1, 9, 18, 26) else V if abs(m) == 1 and (4 <= y <= 7 or 12 <= y <= 16) else 'iron_bars' if abs(m) == 1 and 20 <= y <= 24 else wall(y)
+                    st = T if cor or y in (1, 9, 18, 26) else V if abs(m) == 1 and (4 <= y <= 7 or 12 <= y <= 16) else AIR if abs(m) <= 1 and 20 <= y <= 22 else 'iron_bars' if abs(m) <= 1 and y == 23 else wall(y)
                     g.set(x, y, z, st)
         for a in (-1, 1):                                              # set-off buttresses at its corners
             for b in (-1, 1):
@@ -360,6 +362,8 @@ def dark(P):
     spire(C, cz, 4, 33, 17)
     for x, z in ((C - 1, cz), (C + 1, cz)):
         g.set(x, 31, z, 'soul_lantern[hanging=true,waterlogged=false]'); g.set(x, 32, z, 'dark_oak_planks')
+    for s in (-1, 1):
+        h.gunstand(C + s * 9, 44, 1, 2)
     # inside: a throne in the choir, pews, candles, a crypt
     for z in range(Z0 + 1, Z0 + 6):
         for x in range(X0 + 1, X1):
@@ -496,6 +500,8 @@ def ash(P):
         g.set(C + s * 4, 5, Z + 18, 'red_concrete'); g.set(C + s * 4, 4, Z + 18, 'red_concrete'); g.set(C + s * 4, 3, Z + 18, 'black_concrete')
         for k in range(5):                                             # tusks
             g.set(C + s * (5 + (k > 1)), 1 + k, Z + 18 + (k > 2), 'basalt[axis=y]')
+    for s in (-1, 1):
+        h.gunstand(C + s * 7, 44, 1, 2)
     # the hammer-hall within
     F = 0
     for x in range(C - 11, C + 12):
@@ -631,6 +637,13 @@ def ice(P):
     for y in range(F, F + 13):
         g.set(C + 5, y, Z - 1 if False else Z, S('ladder', facing='west', waterlogged='false')); g.set(C + 6, y, Z, 'packed_ice')
     g.set(C + 5, F + 12, Z, S('ladder', facing='west', waterlogged='false'))
+    for a in (90, 40, 140, 200, 340):                                  # windows cut through the ice: men stand at them when it is fought for
+        for r in range(9, 24):
+            x, z = K.pol(a, r / 2, C, Z)
+            for dx, dz in ((0, 0), (1, 0), (0, 1)):
+                for y in (F + 13, F + 14):
+                    if r / 2 > 4.4 and not g.empty(round(x) + dx, y, round(z) + dz) and 'ladder' not in g.get(round(x) + dx, y, round(z) + dz):
+                        g.set(round(x) + dx, y, round(z) + dz, AIR)
     for i in range(3):
         p.bed(C - 3 + i * 2, F + 12, Z - 2, 'north')
     p.chest(C - 4, F + 12, Z + 1, 'east'); h.shelves(C - 1, Z + 4, C + 1, Z + 4, F + 12, 2); p.chest(C + 2, F + 12, Z + 3, 'north')

@@ -101,6 +101,9 @@ public final class Realm {
     /** (r113) the villagers' guns counted at the last look, and how often in a row none was made. */
     transient int smithed, idle;
     public boolean kingdom;
+    /** (r114) The castle has had its men and guns (CastleWar); no siege before; its men come back after. */
+    boolean manned;
+    long nextSiege, shaken;
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
     long nextMade;
@@ -189,6 +192,8 @@ public final class Realm {
         t.putInt("Guns", guns);
         t.putBoolean("Kingdom", kingdom);
         t.putString("Style", style);
+        t.putBoolean("Manned", manned);
+        t.putLongArray("Siege", new long[] {nextSiege, shaken});
         t.putLong("NextMade", nextMade);
         t.putInt("Made", made);
         t.putInt("Bred", bred);
@@ -220,6 +225,12 @@ public final class Realm {
         r.guns = t.getInt("Guns");
         r.kingdom = t.getBoolean("Kingdom");
         r.style = t.getString("Style");
+        r.manned = t.getBoolean("Manned");
+        long[] s = t.getLongArray("Siege");
+        if (s.length >= 2) {
+            r.nextSiege = s[0];
+            r.shaken = s[1];
+        }
         r.nextMade = t.getLong("NextMade");
         r.made = t.getInt("Made");
         r.bred = t.getInt("Bred");

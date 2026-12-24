@@ -30,8 +30,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class SiteTest {
     public static volatile boolean resultLogged;
-    private static final String[] WHAT = {"keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "square", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
+    private static final String[] WHAT = {"square", "keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
         "bastion", "run:0", "run:1", "run:2", "run:3", "clear:1"};
+    /** (castlewar) What stands when the castle is fought for. */
+    private static final String[] FOR_WAR = {"square", "keep", "home_3", "tavern", "tower", "home_2"};
     private static Run run;
 
     private static final class Run {
@@ -46,6 +48,12 @@ public final class SiteTest {
         int built, wanted, floating, unreached;
         Works work;
         Lot lot;
+        // the castle's war
+        boolean war;
+        String[] what = WHAT;
+        CastleWar.Siege siege;
+        int fought;
+        long next;
     }
 
     private SiteTest() {
@@ -58,7 +66,17 @@ public final class SiteTest {
             run.level = c.getSource().getServer().overworld();
             resultLogged = false;
             return 1;
-        }))));
+        })).then(Commands.literal("war").requires(s -> s.hasPermission(2)).then(Commands.argument("lands", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+            // (r114, "castlewar") each of these countries' castles on its own land, its men in it, an army before it; the first of them once more without its men: it has to fall
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            run.war = true;
+            run.what = FOR_WAR;
+            List<String> lands = List.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "lands").split(" "));
+            run.styles.removeIf(x -> !lands.contains(x.id()));
+            resultLogged = false;
+            return 1;
+        })))));
     }
 
     @SubscribeEvent
@@ -81,11 +99,16 @@ public final class SiteTest {
         r.forced.clear();
         r.stage = 0;
         r.work = null;
+        if (r.realm != null) {
+            CastleWar.TRIED.remove(r.realm);
+            CastleWar.LIVE.remove(r.realm.id);
+        }
         r.realm = null;
+        r.siege = null;
         r.n = 0;
         if (++r.at >= r.styles.size()) {
             run = null;
-            Realms.LOG.info("SITES-RESULT {\"built\":{},\"wanted\":{},\"floating\":{},\"unreached\":{},\"failed\":\"{}\",\"pass\":{}}", r.built, r.wanted, r.floating, r.unreached, String.join("; ", r.failed), r.failed.isEmpty());
+            Realms.LOG.info((r.war ? "CASTLEWAR" : "SITES") + "-RESULT {\"built\":{},\"wanted\":{},\"floating\":{},\"unreached\":{},\"failed\":\"{}\",\"pass\":{}}", r.built, r.wanted, r.floating, r.unreached, String.join("; ", r.failed), r.failed.isEmpty());
             resultLogged = true;
         }
     }
@@ -172,13 +195,21 @@ public final class SiteTest {
                     }
                     return;
                 }
-                if (r.n >= WHAT.length) {
+                if (r.n >= r.what.length) {
                     BlockPos c = r.realm.center;
+                    if (r.war) {
+                        r.realm.settled = true;
+                        CastleWar.TRIED.add(r.realm);
+                        r.stage = 4;
+                        r.since = now;
+                        r.next = now + 200;
+                        return;
+                    }
                     WorldShot.take(l, "site_" + s.id(), new BoundingBox(c.getX() - 84, c.getY() - 4, c.getZ() - 84, c.getX() + 84, c.getY() + 50, c.getZ() + 84), 2);
                     next(r);
                     return;
                 }
-                String w = WHAT[r.n++], name = w.replaceAll(":.*", "");
+                String w = r.what[r.n++], name = w.replaceAll(":.*", "");
                 if (Lot.bare(w)) {
                     Lot run = new Lot();
                     run.plan = w;
@@ -225,8 +256,65 @@ public final class SiteTest {
                 r.lot = lot;
                 r.work = new Works(l, r.realm, lot, p);
             }
+            case 4 -> war(r, s, now);
             default -> next(r);
         }
+    }
+
+    /** Its men have taken their places: the army comes. Then once more, for the first of them, with nobody on the walls. */
+    private static void war(Run r, Style s, long now) {
+        CastleWar.Castle c = CastleWar.of(r.level, r.realm);
+        if (c == null) {
+            r.failed.add(s.id() + " no castle to fight for");
+            next(r);
+            return;
+        }
+        if (r.siege == null) {
+            if (now < r.next) {
+                return;
+            }
+            if (r.fought == 0 && c.men.size() < 6) {
+                r.failed.add(s.id() + " only " + c.men.size() + " men");
+            }
+            r.built++;
+            r.siege = CastleWar.begin(c, now);
+            return;
+        }
+        if (now % 200 == 0) {
+            StringBuilder b = new StringBuilder();
+            for (Mob m : r.siege.army) {
+                b.append(String.format(Locale.ROOT, " %s@%d,%d,%d/%d", EntityType.getKey(m.getType()).getPath().substring(0, 3), m.getBlockX() - c.mid.getX(), m.getBlockY() - c.mid.getY(), m.getBlockZ() - c.mid.getZ(), m.getPersistentData().getInt(CastleWar.WAY)));
+            }
+            CastleWar.LOG.info("CASTLE-STEP {\"style\":\"{}\",\"t\":{},\"wave\":{},\"army\":{},\"slain\":{},\"men\":{},\"gate\":{},\"broken\":{},\"hall\":{},\"where\":\"{}\"}", s.id(), (now - r.siege.began) / 20, r.siege.wave, r.siege.army.size(), r.siege.slain,
+                c.men.size(), (int) c.hp, c.broken, r.siege.taken, b.toString().trim());
+        }
+        if (r.siege.how == null) {
+            return;
+        }
+        String how = r.siege.how;
+        boolean empty = r.fought == 1;
+        if (c.closed == 0 && !empty) {
+            r.failed.add(s.id() + " its gate never fell");
+        }
+        if (c.pours == 0 && !empty) {
+            r.failed.add(s.id() + " nothing was poured");
+        }
+        if (r.siege.sentAll < 20 && !empty || how.equals("withdrawn") || empty && !how.equals("fallen")) {
+            r.failed.add(s.id() + (empty ? " without men " : " ") + how + " sent " + r.siege.sentAll);
+        }
+        r.siege = null;
+        r.next = now + 100;
+        if (r.at == 0 && r.fought == 0) {
+            r.fought = 1;
+            c.men.forEach(net.minecraft.world.entity.Entity::discard);
+            c.men = List.of();
+            c.r.shaken = Long.MAX_VALUE;                                // nobody comes in their place
+            c.broken = false;
+            c.hp = CastleWar.GATE;
+            return;
+        }
+        r.fought = 0;
+        next(r);
     }
 
     /** What stands there now: on what, and can one get in. */

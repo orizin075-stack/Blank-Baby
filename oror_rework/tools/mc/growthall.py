@@ -22,5 +22,10 @@ if __name__ == '__main__':
             rows.append((b.nm, b.p.save(out), note))
         for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), castlelook.ALL[n](P)):
             rows.append((p.n, p.save(out), []))
+            if p.n == 'keep':
+                import castlemarks, json
+                m, _ = castlemarks.marks(n, castlelook.ALL[n](P)); json.dump(m, open(os.path.join(out, 'growth', n, 'keep.json'), 'w'), separators=(',', ':'))
+                if len(m['posts']) < 4 or not m['gate'] or not m['throne']:
+                    rows[-1][2].append('marks: %s' % {k: len(v or ()) for k, v in m.items()})
         print(n, ' '.join('%s %dx%dx%d' % (q[0], *q[1][:3]) for q in rows)); [print('   ', q[0], '; '.join(q[2])) for q in rows if q[2]]; bad += sum(1 for q in rows if q[2])
     print('to look at:', bad)

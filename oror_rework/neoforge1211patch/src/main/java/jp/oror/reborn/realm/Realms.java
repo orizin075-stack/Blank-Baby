@@ -317,7 +317,7 @@ public final class Realms extends SavedData {
             double a = level.random.nextDouble() * Math.PI * 2, d = s.near + level.random.nextDouble() * (s.far - s.near);
             BlockPos p = s.round.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
             if (near(p, 190) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || near(CitadelSites.nearest(p, 0), p) || village(level, p, 130)
-                || !level.getWorldBorder().isWithinBounds(p)) {
+                || !level.getWorldBorder().isWithinBounds(p) || jp.oror.reborn.worldgen.Apart.near(level, p.getX(), p.getZ(), 110)) {
                 return;
             }
             double w = Land.promise(level, p.getX(), p.getZ());
@@ -656,6 +656,9 @@ public final class Realms extends SavedData {
                         continue;                                       // not in the ravine beside the town: it was forty-four down once
                     }
                     double score = seaside ? -wet(level, l) : l.aux - 1.1 * Math.max(-6, Math.min(12, l.y - r.center.getY())) + (Math.abs(dx) + Math.abs(dz)) * 0.1 + (i == 0 ? -2 : 0);
+                    // a forecourt between it and the square
+                    int gap = Math.max(Math.abs(sides[i][0] + dx) - l.w / 2, Math.abs(sides[i][1] + dz) - l.d / 2) - 7;
+                    score += gap < 7 && !seaside ? (7 - gap) * 1.5 : 0;
                     if (score < least) {
                         least = score;
                         best = l;
@@ -952,17 +955,6 @@ public final class Realms extends SavedData {
 
     /** The bastion's gun and the one who serves it (RoyalPilots.motorPool brings the gun out). */
     private static void gunner(ServerLevel level, Realm r, Lot lot) {
-        EntityType<?> t = r.dark ? EntityType.PILLAGER : BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "kingdom_guard"));
-        if (!(t.create(level) instanceof Mob m)) {
-            return;
-        }
-        BlockPos at = new BlockPos(lot.x + lot.w / 2, lot.y + 10, lot.z + lot.d / 2);
-        float yaw = new float[] {0, 90, 180, 270}[lot.turn & 3];
-        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, yaw, 0);
-        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
-        m.setPersistenceRequired();
-        CompoundTag d = m.getPersistentData();
-        d.putUUID(KEY, r.id);
         // (r113, the user: "大砲とかはもっと増やして") on each bastion another of the country's great guns
         String[] of = Style.of(r).cannons();
         int nth = (int) r.lots.stream().filter(x -> x.plan.equals("bastion")).count() - 1;
@@ -974,8 +966,22 @@ public final class Realms extends SavedData {
                 break;
             }
         }
-        d.putString("OrorMotor", gun);
         LOG.info("REALM-CANNON {\"place\":\"{}\",\"gun\":\"{}\",\"nth\":{}}", name(level, r), gun, nth + 1);
+        gun(level, r, new BlockPos(lot.x + lot.w / 2, lot.y + 10, lot.z + lot.d / 2), new float[] {0, 90, 180, 270}[lot.turn & 3], gun);
+    }
+
+    /** A gun at its place and the one who serves it. */
+    static void gun(ServerLevel level, Realm r, BlockPos at, float yaw, String gun) {
+        EntityType<?> t = r.dark ? EntityType.PILLAGER : BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "kingdom_guard"));
+        if (!jp.oror.reborn.vehicle.Sbw.has(gun) || !(t.create(level) instanceof Mob m)) {
+            return;
+        }
+        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, yaw, 0);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
+        m.setPersistenceRequired();
+        CompoundTag d = m.getPersistentData();
+        d.putUUID(KEY, r.id);
+        d.putString("OrorMotor", gun);
         d.putInt("OrorMotorSeats", 1);
         d.putBoolean("OrorMotorStill", true);
         d.putBoolean("OrorFortDepot", true);

@@ -200,6 +200,8 @@ def kara(P):
         for x in range(C + s * 12, C + s * 12 + s * 0 + (1 if s > 0 else -1), s):
             pass
         g.set(C + s * 3, 6, 45, 'red_wool'); g.set(C + s * 3, 5, 45, 'red_wool'); g.set(C + s * 3, 4, 45, 'yellow_wool')
+    for s in (-1, 1):
+        h.gunstand(C + s * 15, 44, 1, 2, mat='quartz_bricks')
     # lions, incense, a pine in a pot
     for s in (-1, 1):
         x = C + s * 6
@@ -424,6 +426,8 @@ def sand(P):
                 g.set(C + s * k, y, 17, AIR)
         for z in (11, 14):
             g.set(C + s * 5, F + 1, z, 'chiseled_sandstone'); g.set(C + s * 5, F + 2, z, lantern())
+    for s in (-1, 1):
+        h.gunstand(C + s * 12, 19, F + 9, 1)
     a = C - 16
     for y in range(F + 1, F + 9):
         g.set(a + 1, y, 9, S('ladder', facing='south', waterlogged='false')); g.set(C + 15, y, 9, S('ladder', facing='south', waterlogged='false'))
@@ -516,6 +520,7 @@ def terra(P):
     # towers
     tower(15, 11, 4, 1, 21, (9, 15)); tower(39, 11, 4, 1, 24, (10, 17)); tower(11, 34, 3, 1, 13, (6,)); tower(43, 33, 3, 1, 12, (6,)); tower(33, 14, 3, 19, 33, (25,))
     tower(21, 41, 3, 1, 14, (6,)); tower(33, 41, 3, 1, 15, (6,))
+    h.gunstand(21, 41, 14, 1); h.gunstand(33, 41, 15, 1)
     # the wall between, and the gate between two towers
     for a, b in (((13, 38), (18, 41)), ((36, 41), (42, 37))):
         n = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
@@ -620,7 +625,7 @@ def north(P):
         t = math.radians(a / 4); x, z = round(C + math.cos(t) * 18.4), round(26.5 + math.sin(t) * 19.4)
         if (x, z) in done or abs(x - C) <= 2 and z > 30:
             continue
-        done.add((x, z)); n = 6 + (x * 7 + z * 3) % 2
+        done.add((x, z)); n = 5 + (1 if (x * 7 + z * 3) % 3 == 0 else 0)
         g.set(x, 0, z, base()); g.set(x, 1, z, base())
         for y in range(2, n):
             g.set(x, y, z, log)
@@ -657,6 +662,8 @@ def north(P):
         g.set(C - 4, y, 42 - 0, S('ladder', facing='north', waterlogged='false')) if False else g.set(C - 4, y, 43, S('ladder', facing='north', waterlogged='false'))
         g.set(C - 4, y, 44, log)
     g.set(C - 4, 6, 43, S('ladder', facing='north', waterlogged='false')); g.set(C - 4, 7, 43, AIR)
+    for s in (-1, 1):                                                  # from the gate's deck along the wall
+        g.set(C + s * 4, 7, 42, AIR); g.set(C + s * 4, 8, 42, AIR); g.set(C + s * 5, 5, 42, 'spruce_planks'); g.set(C + s * 5, 6, 42, AIR); g.set(C + s * 5, 7, 42, AIR); g.set(C + s * 6, 4, 42, 'spruce_planks'); g.set(C + s * 6, 5, 42, AIR); g.set(C + s * 6, 6, 42, AIR)
     # the hall's foot of stone, with a gallery
     X0, X1, Z0, Z1 = 16, 38, 12, 31
     for x in range(X0 - 1, X1 + 2):
@@ -762,6 +769,10 @@ def north(P):
             g.set(41, y, z, 'spruce_log[axis=x]')
     for z in range(20, 24):
         g.set(12, 1, z, 'spruce_fence'); g.set(12, 2, z, 'spruce_fence' if z in (20, 23) else 'spruce_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]')
+    for x in (15, 39):
+        h.gunstand(x, 37, 1, 5, mat='spruce_log[axis=y]', edge='spruce_planks')
+        for y in range(1, 6):
+            g.set(x + (2 if x < C else -2), y, 37, S('ladder', facing='east' if x < C else 'west', waterlogged='false'))
     # within: the long fire, benches, the high seat, lofts with beds
     for x in range(a0 + 1, a1):
         for z in range(b0 + 1, b1):

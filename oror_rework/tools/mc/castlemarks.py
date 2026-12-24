@@ -36,10 +36,13 @@ def marks(n, p, posts=10):
         pick.append(best)
     seat = [c for c, s in g.c.items() if name(s) in ('gold_block', 'gilded_blackstone') and c[2] < 30 and any((c[0] + a, c[1] + d, c[2] + e) in R for a in range(-3, 4) for d in range(-5, 3) for e in range(0, 4))]
     thr = min((c for c in R if any(abs(c[0] - q[0]) <= 3 and abs(c[2] - q[2]) <= 4 and -5 <= c[1] - q[1] <= 2 for q in seat) and abs(c[0] - C) <= 1), key=lambda c: abs(c[0] - C) * 9 + min(abs(c[2] - q[2]) for q in seat), default=None)
+    if thr is None and seat:
+        thr = min((c for c in R if any(abs(c[0] - q[0]) <= 3 and 0 <= c[2] - q[2] <= 5 and -5 <= c[1] - q[1] <= 2 for q in seat)), key=lambda c: min(math.dist(c, q) for q in seat), default=None)
+    guns = getattr(p, 'guns', [])
     lo = [min(c[k] for c in g.c) for k in range(3)]; rel = lambda c: [int(c[k] - lo[k]) for k in range(3)]
-    return dict(gate=[rel(c) for c in bars], under=[rel((x, 1, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], posts=[rel(c) + list(max(w, key=lambda q: q[1])) for c, w in pick], throne=rel(thr) if thr else None), good
+    return dict(gate=[rel(c) for c in bars], under=[rel((x, 1, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], posts=[rel(c) + list(max(w, key=lambda q: q[1])) for c, w in pick], throne=rel(thr) if thr else None, guns=[rel(c) for c in guns], size=[max(c[k] for c in g.c) - lo[k] + 1 for k in range(3)]), good
 
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or GATE:
-        P = dict(castlelook.LAND[n]); P['dir'] = n; m, good = marks(n, castlelook.ALL[n](P)); print(n, 'gate', len(m['gate']), 'posts', len(m['posts']), 'of', len(good), 'throne', m['throne'], [q[:3] for q in m['posts']])
+        P = dict(castlelook.LAND[n]); P['dir'] = n; m, good = marks(n, castlelook.ALL[n](P)); print(n, 'gate', len(m['gate']), 'posts', len(m['posts']), 'of', len(good), 'throne', m['throne'], 'guns', m['guns'], [q[:3] for q in m['posts']])

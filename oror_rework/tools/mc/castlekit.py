@@ -296,6 +296,20 @@ class Hand:
                 for q in range(h):
                     self.g.set(x, y + q, z, 'bookshelf' if (x + z + q) % 7 else 'chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_2_occupied=false,slot_3_occupied=true,slot_4_occupied=false,slot_5_occupied=true]')
 
+    def gunstand(self, x, z, y0, tall, r=1, mat=None, edge=None):
+        """A place for a gun and the one who serves it: a block of masonry with a lip, a step up behind it; it stands where it sees over what is before it."""
+        g = self.g
+        for a in range(x - r, x + r + 1):
+            for b in range(z - r, z + r + 1):
+                if y0 <= 1:
+                    g.set(a, 0, b, self.trim)
+                for y in range(y0, y0 + tall):
+                    ed_ = abs(a - x) == r or abs(b - z) == r; g.set(a, y, b, (edge or self.trim) if y in (y0, y0 + tall - 1) or not ed_ else mat or self.wall(9))
+                for y in range(y0 + tall, min(63, y0 + tall + 6)):
+                    if not g.empty(a, y, b):
+                        g.set(a, y, b, AIR)
+        self.p.guns = getattr(self.p, 'guns', []) + [(x, y0 + tall, z)]
+
     def armoury(self, x, y, z, f='east'):
         g = self.g
         for i, s in enumerate(('smithing_table', 'anvil[facing=%s]' % ('north' if f in ('east', 'west') else 'east'), 'grindstone[face=floor,facing=%s]' % f, 'crafting_table')):

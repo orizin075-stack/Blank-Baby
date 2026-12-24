@@ -79,8 +79,14 @@ def west(P):
             g.set(36 + s, 1, z, stair('oak_stairs', 'south')); g.set(36 + s // 2, 1, z, stair('oak_stairs', 'south'))
     g.set(36, 1, 23, 'polished_andesite'); g.set(36, 2, 23, 'candle[candles=4,lit=true,waterlogged=false]'); g.set(35, 1, 23, 'gold_block'); g.set(37, 1, 23, 'gold_block'); h.chandelier(36, 9, 27, 3)
     # the corner towers of the yard
-    h.round(13, 36, 3.2, 0, 12, (8,), True, 7, 2, 'north', 'east'); h.cone(13, 36, 2.7, 13, 5, ('oak_fence',), 1.0, .2)
-    h.round(41, 34, 3.2, 0, 11, (8,), True, 7, 2, 'north', 'west'); h.cone(41, 34, 2.7, 12, 5, ('oak_fence',), 1.0, .2)
+    h.round(13, 36, 3.2, 0, 12, (8,), True, 7, 2, 'north', 'east'); h.gunstand(13, 36, 13, 1)
+    h.round(41, 34, 3.2, 0, 11, (8,), True, 7, 2, 'north', 'west'); h.gunstand(41, 34, 12, 1)
+    for cx, cz, y in ((13, 36, 12), (41, 34, 11)):
+        for x, z, d, a_ in cells(4.4, cx, cz):
+            if d > 2.2:
+                g.set(x, y + 2, z, AIR)
+                if not g.empty(x, y + 1, z):
+                    g.set(x, y + 1, z, SL(h.tb))
     # the gatehouse
     h.box(22, 34, 32, 41, 0, 11, 5, 0, belt=True, foot=False)
     for x in range(23, 32):
@@ -394,6 +400,8 @@ def wa(P):
     for x0, y0, r in ((36, 5, 2.2), (35, 6, 1.6), (38, 3, 1.4)):
         for x, z, d, a in cells(r, x0, 38):
             g.set(x, y0, z, 'spruce_leaves[distance=1,persistent=true,waterlogged=false]') if g.empty(x, y0, z) else None
+    for x in (15, 39):                                                 # gun platforms behind the outer wall's corners
+        h.gunstand(x, 40, 1, 6, mat='andesite')
     # inside: the hall of mats with the seat of honour, ladders up, stores in the foot
     for x in range(KX - 8, KX + 9):
         for z in range(KZ - 7, KZ + 8):
@@ -417,6 +425,8 @@ def wa(P):
     p.chest(18, 1, 12, 'south'); p.chest(24, 1, 12, 'south')
     for x, z in ((37, 10), (37, 30), (16, 30)):
         p.chest(x, 10, z, 'west' if x > 30 else 'north')
+    for x, y, z in [(x, 11, 31) for x in (28, 31)] + [(x, 11, 32) for x in (35, 38)] + [(41, 11, z) for z in (11, 13, 27, 30)] + [(x, 11, 8) for x in (18, 24, 36, 38)] + [(12, 11, z) for z in (13, 19)] + [(x, 11, 32) for x in (15, 18)]:   # loopholes
+        g.set(x, y, z, AIR)
     # from the galleries into the keep
     for y in (10, 11):
         g.set(KX + 9, y, 12, AIR); g.set(16, y, KZ + 8, AIR); g.set(16, y, KZ + 7, AIR) if False else None

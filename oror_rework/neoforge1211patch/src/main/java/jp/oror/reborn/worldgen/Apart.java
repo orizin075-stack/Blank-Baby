@@ -122,6 +122,35 @@ public final class Apart {
         return false;
     }
 
+    /** (r114) Whether one of ours stands, or will, within so many blocks of a place: the settlers put a village against the wall of an illagers' fortress. */
+    public static boolean near(ServerLevel sl, int x, int z, int blocks) {
+        ChunkGeneratorStructureState state = sl.getChunkSource().getGeneratorState();
+        ChunkPos pos = new ChunkPos(x >> 4, z >> 4);
+        for (Holder<StructureSet> h : state.possibleStructureSets()) {
+            ResourceLocation set = h.unwrapKey().map(ResourceKey::location).orElse(null);
+            if (set == null || !set.getNamespace().equals("oror_supreme_bosses") || !OURS.contains(set.getPath()) || !(h.value().placement() instanceof RandomSpreadStructurePlacement spread)) {
+                continue;
+            }
+            for (int i = -1; i <= 1; i++) {
+                for (int j = -1; j <= 1; j++) {
+                    ChunkPos at = spread.getPotentialStructureChunk(state.getLevelSeed(), pos.x + i * spread.spacing(), pos.z + j * spread.spacing());
+                    if (Math.abs(at.getMiddleBlockX() - x) > 230 + blocks || Math.abs(at.getMiddleBlockZ() - z) > 230 + blocks) {
+                        continue;
+                    }
+                    if (SITES.size() > 2048) {
+                        SITES.clear();
+                    }
+                    for (BoundingBox b : SITES.computeIfAbsent(sl.dimension().location() + "/" + state.getLevelSeed() + "/" + set.getPath() + "/" + at.toLong(), k -> site(sl, state, h.value(), at))) {
+                        if (x >= b.minX() - blocks && x <= b.maxX() + blocks && z >= b.minZ() - blocks && z <= b.maxZ() + blocks) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     /** The boxes of what a set of ours will build at one of its places: none if its ground or its neighbours forbid it. */
     private static BoundingBox[] site(ServerLevel sl, ChunkGeneratorStructureState state, StructureSet set, ChunkPos at) {
         var generator = sl.getChunkSource().getGenerator();
