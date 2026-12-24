@@ -21,6 +21,12 @@ public abstract class VillagerBrainThrottleMixin {
     @Inject(method = "customServerAiStep", at = @At("HEAD"), cancellable = true)
     private void oror$thinkLessFarAway(CallbackInfo ci) {
         Villager self = (Villager) (Object) this;
+        // (r113) while the seven are at a kingdom, a villager far from them and from every player thinks on one tick in six, frightened or not: four hundred of them were two fifths of the tick
+        if ((self.tickCount + self.getId()) % 6 != 0 && !self.isTrading() && !self.isPassenger() && jp.oror.reborn.raid.AllOut.away(self)) {
+            jp.oror.reborn.perf.VillagerThrottle.skipped++;
+            ci.cancel();
+            return;
+        }
         int why = (self.tickCount + self.getId()) % 3 == 0 ? 0
             : self.isTrading() ? 1
             : self.isPassenger() ? 2

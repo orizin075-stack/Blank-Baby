@@ -228,7 +228,7 @@ public final class KingStand {
                 break;
             }
             if (t - hitBy.getOrDefault(g.getUUID(), -1000L) <= 40 || g.distanceToSqr(king) < 12 * 12 && g.getTarget() == king) {
-                share += Whim.playing(g) ? playing : inEarnest;
+                share += Whim.playing(g) ? playing : inEarnest * (AllOut.now != null && AllOut.now.capital() ? 1.12 : 1);      // (the capital has the more to throw in: sixteen tanks, eight aircraft, the houses of the town)
                 by = g;
                 at++;
             }

@@ -289,6 +289,27 @@ public final class AllOut {
         return this.level.getEntitiesOfClass(RoyalMob.class, box(), m -> m.isAlive() && m.role() == role && !m.isNoAi()).size();
     }
 
+    boolean capital() {
+        return this.place.name().equals("王都");
+    }
+
+    /** How far from the gods the villagers who fight come from. */
+    private double front = 160;
+
+    /** (VillagerBrainThrottleMixin) One of the kingdom's who is neither in the fight nor near it, nor under a player's eyes. */
+    public static boolean away(Villager v) {
+        AllOut a = now;
+        if (a == null || v.level() != a.level || v.getTags().contains(MILITIA) || v.hurtTime > 0) {
+            return false;
+        }
+        for (SupremeEntity g : Calamity.now != null ? Calamity.now.gods : java.util.Set.copyOf(a.came)) {
+            if (g.isAlive() && g.distanceToSqr(v) < a.front * a.front) {
+                return false;
+            }
+        }
+        return a.level.getNearestPlayer(v, 48) == null;
+    }
+
     AABB box() {
         int r = this.place.reach() + 70;
         return new AABB(this.place.middle()).inflate(r, 110, r);
@@ -609,11 +630,20 @@ public final class AllOut {
     /** The villagers: who is near a god shoots, who is not comes nearer. Sixty at a time, each every other second. */
     private void militia(List<SupremeEntity> gods, long t) {
         int half = (int) (t / 20 % 2), n = 0, near = 0;
-        for (Villager v : this.level.getEntitiesOfClass(Villager.class, box(), x -> x.isAlive() && !x.isBaby() && !x.isNoAi() && !x.isPassenger())) {
+        // those nearest the gods first: the capital's sixty were whoever the list began with, streets away, and none of the two hundred with guns came near enough to fire
+        List<Villager> all = this.level.getEntitiesOfClass(Villager.class, box(), x -> x.isAlive() && !x.isBaby() && !x.isNoAi() && !x.isPassenger());
+        Map<Villager, Double> way = new java.util.IdentityHashMap<>();
+        all.forEach(v -> way.put(v, Math.sqrt(nearest(v, gods).distanceToSqr(v))));
+        all.sort(java.util.Comparator.comparingDouble(way::get));
+        this.front = Math.max(64, all.size() > 60 ? Math.min(160, way.get(all.get(60))) : 160);
+        for (Villager v : all) {
             SupremeEntity g = nearest(v, gods);
-            double d = Math.sqrt(g.distanceToSqr(v));
+            double d = way.get(v);
             near += d < 48 ? 1 : 0;
-            if ((v.getId() & 1) != half || n >= 60) {
+            if (n >= 60 || d > 160) {
+                break;
+            }
+            if ((v.getId() & 1) != half) {
                 continue;
             }
             n++;
@@ -621,10 +651,11 @@ public final class AllOut {
             if (v.isSleeping()) {
                 v.stopSleeping();
             }
-            if (d > 24) {
+            boolean clear = d < 48 && v.hasLineOfSight(g);
+            if ((d > 24 || !clear) && (v.getNavigation().isDone() || (v.getId() / 2 + t / 20) % 4 == 0)) {
                 v.getNavigation().moveTo(g, 0.8);
             }
-            if (d < 48 && v.hasLineOfSight(g)) {
+            if (clear) {
                 shoot(v, g);
             }
         }
