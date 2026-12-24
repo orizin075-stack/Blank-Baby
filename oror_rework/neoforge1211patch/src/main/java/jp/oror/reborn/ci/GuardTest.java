@@ -288,6 +288,23 @@ public final class GuardTest {
                 r.guard.setTarget(null);
                 if (t >= 40) {
                     r.stages.add("at rest: " + BuiltInRegistries.ITEM.getKey(r.guard.getMainHandItem().getItem()).getPath() + "+" + BuiltInRegistries.ITEM.getKey(r.guard.getOffhandItem().getItem()).getPath());
+                    next(r, r.royal == 0 ? "royal_stage" : "royal_weak");
+                }
+            }
+            case "royal_weak" -> {
+                // a common foe ten blocks off, alone, with a sword of his own: theirs, not the gun
+                var life = r.dummy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                if (t == 1) {
+                    life.setBaseValue(24);
+                    r.dummy.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+                }
+                r.dummy.moveTo(r.guard.getX() + 9, r.guard.getY(), r.guard.getZ(), 0, 0);
+                r.dummy.setHealth(r.dummy.getMaxHealth());
+                r.guard.setTarget(r.dummy);
+                if (t >= 60) {
+                    r.stages.add("a common foe, 9 blocks: " + BuiltInRegistries.ITEM.getKey(r.guard.getMainHandItem().getItem()).getPath() + " shots " + r.guard.getPersistentData().getInt("RoyalNativeShots"));
+                    life.setBaseValue(4000);
+                    r.dummy.setHealth(4000);
                     next(r, "royal_stage");
                 }
             }

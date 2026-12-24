@@ -40,7 +40,7 @@ public final class RoyalArmory {
 
     static final class State {
         Arm arm;
-        int swap, draw, bowDelay;
+        int swap, draw, bowDelay, gunUntil = -1;
         /** An imperial guard's or a bodyguard's own sword and what he has in the other hand. */
         ItemStack sword, off;
     }
@@ -189,8 +189,8 @@ public final class RoyalArmory {
     }
 
     /**
-     * They are swordsmen still: at rest and at a distance the gun, fired as they come on; within seven blocks the sword they had, as strong as it was. They keep no distance (a guard with a gun does)
-     * and leave none of their ground.
+     * (then: "剣も使うし不利や強敵相手には使うよ") They are swordsmen still. Against a common foe the sword they had, as strong as it was, from the first step; the gun is for a strong one, and for when
+     * things go against them: hurt, set upon by several, shot at from afar, or by one no sword reaches. Then they fire as they come on, and draw the sword at arm's length; badly hurt, they give ground and fire.
      */
     private static String elite(RoyalMob mob, RoyalGuns guns) {
         State s = STATES.computeIfAbsent(mob, k -> new State());
@@ -223,7 +223,17 @@ public final class RoyalArmory {
         LivingEntity t = mob.getTarget();
         boolean fighting = t != null && t.isAlive() && mob.canAttack(t) && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
         double far = fighting ? mob.distanceTo(t) - t.getBbWidth() * 0.5 : 0, reach = mob.role() == RoyalRole.IMPERIAL ? 64 : 32;
-        Arm want = fighting && far < (s.arm == Arm.MELEE ? 9 : 7) && Math.abs(t.getY() - mob.getY()) < 5 ? Arm.MELEE : Arm.RIFLE;
+        if (fighting && (mob.tickCount + mob.getId()) % 10 == 0) {
+            if (strong(mob, t) || pressed(mob, t, far)) {
+                s.gunUntil = mob.tickCount + 60;
+            }
+        }
+        boolean gunning = fighting && mob.tickCount < s.gunUntil, spent = mob.getHealth() < mob.getMaxHealth() * 0.35F;
+        double arms = spent ? 2.5 : s.arm == Arm.MELEE ? 6 : 4;
+        Arm want = fighting && (!gunning || far < arms && Math.abs(t.getY() - mob.getY()) < 4) ? Arm.MELEE : Arm.RIFLE;
+        if (gunning && spent && mob.tickCount % 5 == 0 && far < 10 && !RoyalWarOrders.charging(mob)) {
+            keep(mob, t, far, 10, 10);
+        }
         if (want != s.arm && s.swap <= 0) {
             if (want == Arm.MELEE) {
                 mob.setItemSlot(EquipmentSlot.MAINHAND, s.sword.copy());
@@ -242,6 +252,33 @@ public final class RoyalArmory {
             s.swap--;
         }
         return s.arm == Arm.RIFLE && s.swap <= 4 && fighting && far <= reach ? BuiltInRegistries.ITEM.getKey(eliteGun(mob.role())).toString() : "";
+    }
+
+    /** One no swordsman takes lightly: a god, a dragon, a lord of any kind, a man in a machine, a player in full armour, or whoever can take a great deal. */
+    private static boolean strong(RoyalMob mob, LivingEntity t) {
+        return t instanceof jp.oror.reborn.SupremeEntity || t instanceof RoyalMob || jp.oror.reborn.raid.WildFoe.dragon(t.getType()) || t.isPassenger() && !(t.getVehicle() instanceof LivingEntity)
+            || t instanceof Player p && p.getArmorValue() >= 14 || t.getMaxHealth() >= 150 || t.getMaxHealth() >= mob.getMaxHealth() * 0.4F;
+    }
+
+    /** Whether it goes against him. */
+    private static boolean pressed(RoyalMob mob, LivingEntity t, double far) {
+        if (mob.getHealth() < mob.getMaxHealth() * 0.5F) {
+            return true;
+        }
+        double dy = t.getY() - mob.getY();
+        if (Math.abs(dy) > 4 && far > 5) {
+            return true;                                                // on a wall, in the air: no sword reaches it
+        }
+        if (far > 10 && (t.getMainHandItem().getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem || jp.oror.reborn.combat.Guns.held(t.getMainHandItem()))) {
+            return true;                                                // it shoots, and he has the ground to cross
+        }
+        int at = 0;
+        for (net.minecraft.world.entity.Mob m : mob.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, mob.getBoundingBox().inflate(12, 5, 12), x -> x.isAlive() && x.getTarget() == mob)) {
+            if (++at >= 3) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void equip(RoyalMob mob, RoyalGuns guns, Arm arm, Item gun) {
