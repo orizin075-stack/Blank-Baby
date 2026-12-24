@@ -732,17 +732,17 @@ public final class AllOut {
         if (x instanceof RoyalMob m) {
             return switch (m.role()) {
                 case KING -> 1;
-                case GENERAL -> playing ? 0.012 : 0.022;
-                case BODYGUARD, SAGE -> playing ? 0.035 : 0.09;
-                case IMPERIAL, ARCHMAGE -> playing ? 0.045 : 0.12;
-                case MAGE -> playing ? 0.06 : 0.17;
-                case GUARD -> playing ? 0.07 : 0.2;
+                case GENERAL -> playing ? 0.005 : 0.012;
+                case BODYGUARD, SAGE -> playing ? 0.008 : 0.025;
+                case IMPERIAL, ARCHMAGE -> playing ? 0.01 : 0.03;
+                case MAGE -> playing ? 0.013 : 0.035;
+                case GUARD -> playing ? 0.015 : 0.04;
             };
         }
         if (x.getTags().contains(CHAMPION)) {
-            return playing ? 0.03 : 0.08;
+            return playing ? 0.008 : 0.02;
         }
-        return x instanceof IronGolem ? playing ? 0.06 : 0.16 : playing ? 0.1 : 0.3;
+        return x instanceof IronGolem ? playing ? 0.015 : 0.04 : playing ? 0.02 : 0.05;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -772,7 +772,7 @@ public final class AllOut {
     /** (OwnShellsMixin) A machine's plates hold as long as a man does: of its whole strength, so much a second. (The first helicopters were down before they had fired.) */
     public static float plates(Entity v, DamageSource s, float amount) {
         AllOut a = now;
-        if (a == null || !(s.getEntity() instanceof SupremeEntity g) || !GodInvasion.foe(g) || !v.getTags().contains(RoyalPilots.CREWED) || !(Sbw.call(v, "getMaxHealth") instanceof Number whole)) {
+        if (a == null || plating || !(s.getEntity() instanceof SupremeEntity g) || !GodInvasion.foe(g) || !v.getTags().contains(RoyalPilots.CREWED) || !(Sbw.call(v, "getMaxHealth") instanceof Number whole)) {
             return amount;
         }
         long t = a.level.getGameTime();
@@ -781,9 +781,20 @@ public final class AllOut {
             w[0] = t;
             w[1] = 0;
         }
-        float take = (float) Math.min(amount, Math.max(0, (Whim.playing(g) ? 0.03 : 0.08) * whole.floatValue() - w[1]));
+        float take = (float) Math.min(amount, Math.max(0, (Whim.playing(g) ? 0.012 : 0.03) * whole.floatValue() - w[1]));
         w[1] += take;
         return take;
+    }
+
+    private static boolean plating;
+
+    public static boolean through(Entity v, DamageSource s, float take) {
+        plating = true;
+        try {
+            return v.hurt(s, take);
+        } finally {
+            plating = false;
+        }
     }
 
     // ------------------------------------------------------------------------------------- how it ends

@@ -221,11 +221,16 @@ public final class KingStand {
     /** What a second at close quarters with them has cost him. */
     private void bleed(List<SupremeEntity> gods, long t) {
         double share = 0;
+        int at = 0;
         SupremeEntity by = null;
-        for (SupremeEntity g : gods) {
+        for (SupremeEntity g : gods) {                                  // (nearest first) three at a time can come at him; the rest have the others before them
+            if (at >= 3) {
+                break;
+            }
             if (t - hitBy.getOrDefault(g.getUUID(), -1000L) <= 40 || g.distanceToSqr(king) < 12 * 12 && g.getTarget() == king) {
                 share += Whim.playing(g) ? playing : inEarnest;
                 by = g;
+                at++;
             }
         }
         share = Math.min(0.05, share * luck);

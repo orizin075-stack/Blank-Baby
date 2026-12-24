@@ -19,14 +19,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity", remap = false)
 public abstract class OwnShellsMixin {
-    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"), argsOnly = true, remap = false, require = 0)
-    private float oror$plates(float amount, DamageSource source) {
-        return jp.oror.reborn.raid.AllOut.plates((Entity) (Object) this, source, amount);
-    }
-
     @Inject(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void oror$ownShells(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         Entity me = (Entity) (Object) this;
+        float take = jp.oror.reborn.raid.AllOut.plates(me, source, amount);
+        if (take < amount) {
+            // what its plates let through, and no more (a changed argument at the method's head did nothing here)
+            cir.setReturnValue(take > 0F && jp.oror.reborn.raid.AllOut.through(me, source, take));
+            return;
+        }
         jp.oror.reborn.vehicle.VehicleWatch.struck(me, source, amount);
         if (!(source.getEntity() instanceof Mob by) || !me.getTags().contains("oror_crewed")) {
             return;
