@@ -38,11 +38,67 @@ def marks(n, p, posts=10):
     thr = min((c for c in R if any(abs(c[0] - q[0]) <= 3 and abs(c[2] - q[2]) <= 4 and -5 <= c[1] - q[1] <= 2 for q in seat) and abs(c[0] - C) <= 1), key=lambda c: abs(c[0] - C) * 9 + min(abs(c[2] - q[2]) for q in seat), default=None)
     if thr is None and seat:
         thr = min((c for c in R if any(abs(c[0] - q[0]) <= 3 and 0 <= c[2] - q[2] <= 5 and -5 <= c[1] - q[1] <= 2 for q in seat)), key=lambda c: min(math.dist(c, q) for q in seat), default=None)
-    guns = getattr(p, 'guns', [])
+    guns = getattr(p, 'guns', []); mid = min((c for c in R if c[2] == z and c[1] <= y0 + 1), key=lambda c: abs(c[0] - C), default=b.start)
+    w = thr and (way(b, R, mid, thr, False) or way(b, R, mid, thr)) or []; lad = sum(1 for c in w if name(g.get(*c)) == 'ladder'); tr = traps(b, w)
+    for c in sorted((c for c, s in g.c.items() if name(s) in ('chest', 'barrel')), key=lambda c: -c[1])[:12]:  # and before what is worth taking: the highest first, two of them
+        near = min((q for q in R if abs(q[0] - c[0]) + abs(q[2] - c[2]) <= 2 and abs(q[1] - c[1]) <= 1), key=lambda q: math.dist(q, c), default=None); q = near and way(b, R, mid, near)
+        if q and len(tr) < 6 and len(q) > 12:
+            traps(b, q, 99, tr, len(q) - 7) if len(q) > 12 else None
     lo = [min(c[k] for c in g.c) for k in range(3)]; rel = lambda c: [int(c[k] - lo[k]) for k in range(3)]
-    return dict(gate=[rel(c) for c in bars], under=[rel((x, 1, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], posts=[rel(c) + list(max(w, key=lambda q: q[1])) for c, w in pick], throne=rel(thr) if thr else None, guns=[rel(c) for c in guns], size=[max(c[k] for c in g.c) - lo[k] + 1 for k in range(3)]), good
+    return dict(gate=[rel(c) for c in bars], under=[rel((x, 1, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], way=[rel(c) for i, c in enumerate(w) if i % 3 == 0 or i == len(w) - 1], ladders=lad, traps=[dict(at=rel(c), kind=k, src=[rel(q) for q in s]) for c, k, s in tr], posts=[rel(c) + list(max(w, key=lambda q: q[1])) for c, w in pick], throne=rel(thr) if thr else None, guns=[rel(c) for c in guns], size=[max(c[k] for c in g.c) - lo[k] + 1 for k in range(3)]), good
+
+
+def way(b, R, start, goal, ladders=True):
+    """On foot from the gate to the throne, step after step (the keep's own way: what an army has to come along)."""
+    g = b.g; lad = lambda c: name(g.get(*c)) == 'ladder' or name(g.get(c[0], c[1] - 1, c[2])) == 'ladder'
+    was = {start: None}; Q = [start]
+    while Q and goal not in was:
+        n = []
+        for c in Q:
+            x, y, z = c
+            for dx, dz in DIRS.values():
+                for dy in (0, 1, -1):
+                    d = (x + dx, y + dy, z + dz)
+                    if d in R and d not in was and (dy != 1 or is_open(g.get(x, y + 2, z))) and (ladders or not lad(d)):
+                        was[d] = c; n.append(d); break
+            if ladders:
+                for dy in (1, -1):
+                    d = (x, y + dy, z)
+                    if d in R and d not in was and (lad(c) or lad(d)):
+                        was[d] = c; n.append(d)
+        Q = n
+    if goal not in was:
+        return None
+    out = []; c = goal
+    while c:
+        out.append(c); c = was[c]
+    return out[::-1]
+
+
+def traps(b, w, most=4, out=None, first=5):
+    """Along that way, eight steps between any two: from the walls where they are near to either hand, from the ceiling where there is one, else out of the floor. (where, kind, out of which cells)"""
+    g = b.g; out = [] if out is None else out; last = first - 8; prev = out[-1][1] if out else None
+    for i in range(first, len(w) - 3):
+        x, y, z = w[i]
+        if i - last < 8 or b._low(w[i]) or 'ladder' in str(g.get(x, y, z)) or 'ladder' in str(g.get(x, y - 1, z)) or any(math.dist(w[i], o[0]) < 6 for o in out):
+            continue
+        got = []; dx, dz = w[i + 1][0] - x, w[i + 1][2] - z
+        for sx, sz in (((0, 1), (0, -1)) if dx else ((1, 0), (-1, 0))):
+            for k in range(1, 8):
+                if not is_open(g.get(x + sx * k, y + 1, z + sz * k)):
+                    if k > 1:
+                        got.append((x + sx * (k - 1), y + 1, z + sz * (k - 1)))
+                    break
+        up = next((k for k in range(2, 16) if not is_open(g.get(x, y + k, z))), 0)
+        kinds = (['darts'] if len(got) else []) + (['rocks'] if up >= 4 else []) + ['floor']
+        k = next((q for q in kinds if q != prev), kinds[0]); prev = k
+        src = got if k == 'darts' else [(x, y + up - 1, z)] if k == 'rocks' else [(x, y, z)]
+        out.append(((x, y, z), k, src)); last = i
+    while most < 99 and len(out) > most:                                             # the closest pair loses one
+        j = min(range(1, len(out)), key=lambda q: math.dist(out[q][0], out[q - 1][0])); out.pop(j)
+    return out
 
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or GATE:
-        P = dict(castlelook.LAND[n]); P['dir'] = n; m, good = marks(n, castlelook.ALL[n](P)); print(n, 'gate', len(m['gate']), 'posts', len(m['posts']), 'of', len(good), 'throne', m['throne'], 'guns', m['guns'], [q[:3] for q in m['posts']])
+        P = dict(castlelook.LAND[n]); P['dir'] = n; m, good = marks(n, castlelook.ALL[n](P)); print(n, 'way', len(m['way']) * 3, 'ladders', m['ladders'], 'traps', [(q['kind'], q['at']) for q in m['traps']], 'gate', len(m['gate']), 'posts', len(m['posts']), 'of', len(good), 'throne', m['throne'], 'guns', m['guns'], [q[:3] for q in m['posts']])

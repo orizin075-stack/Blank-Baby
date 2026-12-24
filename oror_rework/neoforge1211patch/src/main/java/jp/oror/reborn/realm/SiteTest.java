@@ -302,6 +302,9 @@ public final class SiteTest {
         if (r.siege.sentAll < 20 && !empty || how.equals("withdrawn") || empty && !how.equals("fallen")) {
             r.failed.add(s.id() + (empty ? " without men " : " ") + how + " sent " + r.siege.sentAll);
         }
+        if (empty && c.sprung == 0) {
+            r.failed.add(s.id() + " no trap went off on the way to the throne");
+        }
         r.siege = null;
         r.next = now + 100;
         if (r.at == 0 && r.fought == 0) {

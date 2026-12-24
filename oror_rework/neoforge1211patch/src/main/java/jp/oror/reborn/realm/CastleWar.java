@@ -78,7 +78,25 @@ public final class CastleWar {
     /** Attackers on their own (off: only by command). */
     static boolean enabled = true;
 
-    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[] throne, int[] size) {
+    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[] throne, int[] size, int[][] way, List<Trap> traps) {
+    }
+
+    /** darts, rocks, floor: the place one treads on, and the holes it comes out of. */
+    record Trap(String kind, int[] at, int[][] src) {
+    }
+
+    /** One of them in its castle. */
+    static final class Snare {
+        final String kind;
+        final BlockPos at;
+        final BlockPos[] src;
+        long fireAt, ready;
+
+        Snare(String kind, BlockPos at, BlockPos[] src) {
+            this.kind = kind;
+            this.at = at;
+            this.src = src;
+        }
     }
 
     private static final Map<String, Marks> READ = new HashMap<>();
@@ -96,7 +114,9 @@ public final class CastleWar {
             Marks m = null;
             try (var in = new InputStreamReader(l.getServer().getResourceManager().open(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "structure/growth/" + id + "/keep.json")), StandardCharsets.UTF_8)) {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
-                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")));
+                List<Trap> t = new ArrayList<>();
+                o.getAsJsonArray("traps").forEach(q -> t.add(new Trap(q.getAsJsonObject().get("kind").getAsString(), ints(q.getAsJsonObject().getAsJsonArray("at")), list(q.getAsJsonObject(), "src"))));
+                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")), list(o, "way"), t);
             } catch (Exception ex) {
                 LOG.error("CASTLE no marks for {}", id, ex);
             }
@@ -127,7 +147,8 @@ public final class CastleWar {
         final ServerLevel l;
         final Realm r;
         final Lot lot;
-        final BlockPos[] gate, posts, guns;
+        final BlockPos[] gate, posts, guns, way;
+        final List<Snare> snares = new ArrayList<>();
         final BlockPos throne, mid, front;
         final Direction out;
         final AABB under, all;
@@ -139,7 +160,7 @@ public final class CastleWar {
         long lastFoe = Long.MIN_VALUE / 2, pourAt, nextPour, nextMan, openTill, told = Long.MIN_VALUE / 2, mendAt;
         Siege siege;
         // for the check
-        int closed, brokenN, pours, poured, sent, fell;
+        int closed, brokenN, pours, poured, sent, fell, sprung, caught;
 
         Castle(ServerLevel l, Realm r, Lot lot, Plan p, Marks m) {
             this.l = l;
@@ -148,6 +169,8 @@ public final class CastleWar {
             this.gate = at(p, m.gate);
             this.posts = at(p, m.posts);
             this.guns = at(p, m.guns);
+            this.way = at(p, m.way);
+            m.traps.forEach(t -> snares.add(new Snare(t.kind, at(p, new int[][] {t.at})[0], at(p, t.src))));
             this.throne = at(p, new int[][] {m.throne})[0];
             this.out = Terrace.out(lot);
             int y = Integer.MAX_VALUE;
@@ -239,6 +262,7 @@ public final class CastleWar {
         }
         hold(c, now);
         pour(c, now);
+        traps(c, now);
         if (c.siege != null) {
             c.siege.tick(now);
         }
@@ -522,27 +546,36 @@ public final class CastleWar {
             float hurt = (float) Math.min(40, 7 + x.getMaxHealth() * 0.06);
             boolean hit = x.hurt(c.l.damageSources().magic(), hurt);
             c.poured += hit ? 1 : 0;
-            switch (id) {
-                case "folk", "dark_ash" -> x.igniteForSeconds(id.equals("folk") ? 5 : 8);
-                case "folk_wa" -> {
-                    x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
-                    x.push(c.out.getStepX() * .5, .15, c.out.getStepZ() * .5);
-                }
-                case "folk_kara" -> x.push(c.out.getStepX() * 1.1, .45, c.out.getStepZ() * 1.1);
-                case "folk_sand" -> {
-                    x.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
-                    x.igniteForSeconds(2);
-                }
-                case "folk_terra" -> x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 2));
-                case "folk_jungle" -> x.addEffect(new MobEffectInstance(MobEffects.POISON, 140, 1));
-                case "dark" -> x.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
-                default -> {                                            // the North, the ice
-                    x.setTicksFrozen(Math.max(x.getTicksFrozen(), 260));
-                    x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2));
-                }
+            bite(c, id, x);
+        }
+        c.l.playSound(null, c.mid, noise(id), SoundSource.HOSTILE, 2.4F, 0.7F);
+    }
+
+    /** What the country's own stuff does to one, over the hurt. */
+    private static void bite(Castle c, String id, LivingEntity x) {
+        switch (id) {
+            case "folk", "dark_ash" -> x.igniteForSeconds(id.equals("folk") ? 5 : 8);
+            case "folk_wa" -> {
+                x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
+                x.push(c.out.getStepX() * .5, .15, c.out.getStepZ() * .5);
+            }
+            case "folk_kara" -> x.push(c.out.getStepX() * 1.1, .45, c.out.getStepZ() * 1.1);
+            case "folk_sand" -> {
+                x.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
+                x.igniteForSeconds(2);
+            }
+            case "folk_terra" -> x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 2));
+            case "folk_jungle" -> x.addEffect(new MobEffectInstance(MobEffects.POISON, 140, 1));
+            case "dark" -> x.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
+            default -> {                                            // the North, the ice
+                x.setTicksFrozen(Math.max(x.getTicksFrozen(), 260));
+                x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2));
             }
         }
-        SoundEvent s = switch (id) {
+    }
+
+    private static SoundEvent noise(String id) {
+        return switch (id) {
             case "folk", "dark_ash" -> SoundEvents.FIRECHARGE_USE;
             case "folk_kara" -> SoundEvents.FIREWORK_ROCKET_LARGE_BLAST;
             case "folk_sand", "folk_terra" -> SoundEvents.SAND_BREAK;
@@ -550,7 +583,6 @@ public final class CastleWar {
             case "folk_jungle", "dark" -> SoundEvents.SPLASH_POTION_BREAK;
             default -> SoundEvents.GLASS_BREAK;
         };
-        c.l.playSound(null, c.mid, s, SoundSource.HOSTILE, 2.4F, 0.7F);
     }
 
     private static ParticleOptions drip(String id) {
@@ -564,6 +596,103 @@ public final class CastleWar {
             case "dark" -> ParticleTypes.WITCH;
             default -> ParticleTypes.SNOWFLAKE;
         };
+    }
+
+    // ------------------------------------------------------------------------------------- within: the traps
+    /** (the user: "トラップとかもね") On the way to the throne and before what is worth taking. They know their own; who goes crouching sees where they are and does not set them off. Half a second between the click and the blow. */
+    private static void traps(Castle c, long now) {
+        for (Snare t : c.snares) {
+            if (t.fireAt > 0) {
+                if (now >= t.fireAt) {
+                    t.fireAt = 0;
+                    t.ready = now + 200;
+                    spring(c, t);
+                }
+                continue;
+            }
+            if (now < t.ready) {
+                continue;
+            }
+            for (LivingEntity x : c.foes) {
+                double dx = x.getX() - t.at.getX() - .5, dz = x.getZ() - t.at.getZ() - .5;
+                if (!x.isAlive() || Math.abs(x.getY() - t.at.getY()) > 1.6) {
+                    continue;
+                }
+                boolean soft = x instanceof Player && x.isCrouching();
+                if (dx * dx + dz * dz < 1.6 * 1.6 && !soft) {
+                    t.fireAt = now + 10;
+                    c.l.playSound(null, t.at, SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.BLOCKS, 1.2F, 0.6F);
+                    break;
+                }
+                if (soft && dx * dx + dz * dz < 36 && x instanceof ServerPlayer p) {
+                    c.l.sendParticles(p, ParticleTypes.WAX_ON, false, t.at.getX() + .5, t.at.getY() + .1, t.at.getZ() + .5, 5, .35, .05, .35, 0);
+                    for (BlockPos q : t.src) {
+                        c.l.sendParticles(p, ParticleTypes.WAX_ON, false, q.getX() + .5, q.getY() + .5, q.getZ() + .5, 2, .2, .2, .2, 0);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void spring(Castle c, Snare t) {
+        String id = Style.of(c.r).id();
+        c.sprung++;
+        Vec3 to = Vec3.atBottomCenterOf(t.at);
+        switch (t.kind) {
+            case "darts" -> {
+                for (BlockPos q : t.src) {
+                    for (int i = 0; i < 4; i++) {
+                        net.minecraft.world.entity.projectile.Arrow a = new net.minecraft.world.entity.projectile.Arrow(c.l, q.getX() + .5, q.getY() + .3 - .25 * (i % 2), q.getZ() + .5, new ItemStack(Items.ARROW), null);
+                        a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+                        a.setBaseDamage(4);
+                        a.shoot(to.x - q.getX() - .5, 0.02, to.z - q.getZ() - .5, 1.9F, 5F);
+                        switch (id) {
+                            case "folk_jungle" -> a.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
+                            case "dark" -> a.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+                            case "dark_ash", "folk_kara" -> a.igniteForSeconds(6);
+                            case "dark_ice", "folk_snow" -> a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
+                            default -> {
+                            }
+                        }
+                        c.l.addFreshEntity(a);
+                    }
+                    c.l.playSound(null, q, SoundEvents.DISPENSER_LAUNCH, SoundSource.HOSTILE, 1.4F, 0.8F);
+                }
+            }
+            case "rocks" -> {
+                BlockState s = switch (id) {
+                    case "folk_snow" -> Blocks.SPRUCE_LOG.defaultBlockState();
+                    case "dark_ice" -> Blocks.PACKED_ICE.defaultBlockState();
+                    case "dark_ash" -> Blocks.MAGMA_BLOCK.defaultBlockState();
+                    default -> Terrace.of(c.r).mix()[0];
+                };
+                BlockPos q = t.src[0];
+                for (BlockPos b : List.of(q, q.north(), q.south(), q.east(), q.west())) {
+                    if (c.l.getBlockState(b).isAir()) {
+                        net.minecraft.world.entity.item.FallingBlockEntity f = net.minecraft.world.entity.item.FallingBlockEntity.fall(c.l, b, s);
+                        f.disableDrop();                                // it breaks where it lands; nothing is left lying in the hall
+                        f.setHurtsEntities(4F, 24);
+                    }
+                }
+                c.l.playSound(null, q, SoundEvents.GRINDSTONE_USE, SoundSource.HOSTILE, 1.4F, 0.5F);
+            }
+            default -> {
+                if (c.r.dark) {
+                    for (int i = 0; i < 9; i++) {
+                        c.l.addFreshEntity(new net.minecraft.world.entity.projectile.EvokerFangs(c.l, to.x + i % 3 - 1, to.y, to.z + i / 3 - 1, i, i % 4, null));
+                    }
+                }
+                c.l.sendParticles(drip(id), to.x, to.y + .6, to.z, 70, .8, .7, .8, 0.06);
+                c.l.playSound(null, t.at, noise(id), SoundSource.HOSTILE, 1.6F, 0.8F);
+                for (LivingEntity x : c.foes) {
+                    if (x.isAlive() && x.position().distanceToSqr(to) < 2.3 * 2.3 && x.hurt(c.l.damageSources().magic(), (float) Math.min(40, 5 + x.getMaxHealth() * 0.05))) {
+                        c.caught++;
+                        x.push(0, .35, 0);
+                        bite(c, id, x);
+                    }
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------- 攻城戦
@@ -713,7 +842,21 @@ public final class CastleWar {
                 if (t != null && t.distanceTo(m) < (shoots ? 14 : 8) && m.getSensing().hasLineOfSight(t) && (shoots ? m.tickCount % 80 < 40 : true)) {
                     continue;
                 }
-                BlockPos to = i < way.size() - 1 ? way.get(Math.min(way.size() - 1, i + 5)) : !c.broken && (c.down || !c.war) ? c.mid.relative(c.out, 1 + Math.floorMod(m.getId(), 3)) : c.throne;
+                BlockPos to;
+                if (i < way.size() - 1) {
+                    to = way.get(Math.min(way.size() - 1, i + 5));
+                } else if (!c.broken && (c.down || !c.war)) {
+                    to = c.mid.relative(c.out, 1 + Math.floorMod(m.getId(), 3));
+                } else {                                                // through the gate and up to the hall, by the way that was walked when it was drawn
+                    int k = d.getInt(WAY + "In");
+                    for (int q = k; q < c.way.length; q++) {
+                        if (flat(m, c.way[q]) < 2.6 && Math.abs(m.getY() - c.way[q].getY()) < 2) {
+                            k = q + 1;
+                        }
+                    }
+                    d.putInt(WAY + "In", k);
+                    to = k >= c.way.length - 1 ? c.throne : c.way[Math.min(c.way.length - 1, k + 1)];
+                }
                 m.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, m instanceof RoyalMob ? 1.0 : 1.15);
             }
         }
@@ -802,8 +945,8 @@ public final class CastleWar {
                     }
                 }
             }
-            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"menLeft\":{},\"gateLeft\":{}}", Style.of(c.r).id(), how,
-                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp);
+            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"traps\":{},\"caught\":{},\"menLeft\":{},\"gateLeft\":{}}", Style.of(c.r).id(), how,
+                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.sprung, c.caught, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp);
             army.clear();
             Realms.get(c.l).setDirty();
         }
