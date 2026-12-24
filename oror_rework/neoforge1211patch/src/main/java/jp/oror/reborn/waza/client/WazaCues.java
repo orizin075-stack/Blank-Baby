@@ -134,6 +134,12 @@ public final class WazaCues {
         int x = g.guiWidth() / 2, y = 62, half = 74;
         g.pose().pushPose();
         String name = "【" + Waza.TIER_NAMES[Math.min(3, w.tier())] + "】" + w.name();
+        // (r113) a dim band behind, dying away to either side: against a bright sky the gold and the white were weak
+        int wide = Math.max(half, mc.font.width(name) / 2) + 14;
+        for (int k = 0; k < 6; k++) {
+            int cut = wide * k / 9;
+            g.fill(x - wide + cut, y - 4, x + wide - cut, y + 29, a / 17 << 24);
+        }
         g.drawCenteredString(mc.font, name, x, y, a << 24 | 0xF4ECE0);
         String say = open ? "隙あり――いまだ" : answer(w);
         g.drawCenteredString(mc.font, say, x, y + 17, a << 24 | c);
