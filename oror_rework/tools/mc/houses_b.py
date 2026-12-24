@@ -386,7 +386,7 @@ def north(P):
             m = ((z0 + z1) // 2) if axis == 'x' else ((x0 + x1) // 2)
             for u, f in (((x0 - 1, 'west'), (x1 + 1, 'east')) if axis == 'x' else ((z0 - 1, 'north'), (z1 + 1, 'south'))):
                 dx, dz = DIRS[f]; x, z = (u, m) if axis == 'x' else (m, u)
-                b.g.set(x, top + 1, z, 'dark_oak_planks'); b.g.set(x + dx, top + 1, z + dz, stair('dark_oak_stairs', OPP[f], 'top')); b.g.set(x + dx, top + 2, z + dz, 'dark_oak_planks'); b.g.set(x + 2 * dx, top + 2, z + 2 * dz, stair('dark_oak_stairs', OPP[f], 'top')); b.g.set(x + dx, top + 3, z + dz, stair('dark_oak_stairs', OPP[f]))
+                b.g.set(x, top, z, 'dark_oak_planks'); b.g.set(x, top + 1, z, 'dark_oak_planks'); b.g.set(x + dx, top + 1, z + dz, stair('dark_oak_stairs', OPP[f], 'top')); b.g.set(x + dx, top + 2, z + dz, 'dark_oak_planks'); b.g.set(x + 2 * dx, top + 2, z + 2 * dz, stair('dark_oak_stairs', OPP[f], 'top')); b.g.set(x + dx, top + 3, z + dz, stair('dark_oak_stairs', OPP[f]))
         return top
     b = Home('home_1', P); logs(b, 10, 10, 18, 15, 0, 3, {('west', 0), ('east', 0), ('south', -3), ('north', 0)}); turf(b, 10, 10, 18, 15, 4, 'x'); b.door(15, 1, 15); b.smoke(12, 12, 6, 8, 'cobblestone'); g = b.g
     for z in (11, 12, 13):
