@@ -635,7 +635,7 @@ public final class AllOut {
         Map<Villager, Double> way = new java.util.IdentityHashMap<>();
         all.forEach(v -> way.put(v, Math.sqrt(nearest(v, gods).distanceToSqr(v))));
         all.sort(java.util.Comparator.comparingDouble(way::get));
-        this.front = Math.max(64, all.size() > 60 ? Math.min(160, way.get(all.get(60))) : 160);
+        this.front = Math.max(48, all.size() > 60 ? Math.min(96, way.get(all.get(60))) : 96);
         for (Villager v : all) {
             SupremeEntity g = nearest(v, gods);
             double d = way.get(v);
