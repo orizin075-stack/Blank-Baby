@@ -504,7 +504,7 @@ public final class Purge {
         jp.oror.reborn.MobLevels.set(m, Math.min(5, 2 + o.den.tier() + (o.hell ? 1 : 0)));
         var life = m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
         if (life != null && !life.hasModifier(GRIT)) {
-            life.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(GRIT, 1.0 + o.den.tier(), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            life.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(GRIT, 2.0 + 4.0 * o.den.tier(), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         }
         m.setHealth(m.getMaxHealth());
         m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 24000, o.hell ? 2 : 1, false, false));
@@ -564,6 +564,7 @@ public final class Purge {
             if (m.tickCount > 4 && m instanceof RoyalMob r && !m.getTags().contains("oror_purge_homed")) {
                 m.addTag("oror_purge_homed");
                 home(r, o.den.center().offset(l.random.nextInt(17) - 8, 0, l.random.nextInt(17) - 8));
+                marching(r);
             }
             if (m.isPassenger()) {
                 continue;
@@ -616,6 +617,24 @@ public final class Purge {
             }
         }
         return best;
+    }
+
+    /** What a man of the marching army can take at most: the emperor's own (4,680) and the bodyguards are not to be worn down by the raiders in a day. The general is as he is. */
+    private static void marching(RoyalMob m) {
+        double most = switch (m.role()) {
+            case GUARD -> 260;
+            case MAGE -> 320;
+            case IMPERIAL -> 1000;
+            case BODYGUARD -> 1200;
+            case ARCHMAGE, SAGE -> 1500;
+            default -> 0;
+        };
+        var life = m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (most > 0 && life != null && life.getValue() > most && !life.hasModifier(GRIT)) {
+            float share = m.getHealth() / m.getMaxHealth();
+            life.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(GRIT, most / life.getValue() - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            m.setHealth(m.getMaxHealth() * share);
+        }
     }
 
     private static Field home;
@@ -864,6 +883,18 @@ public final class Purge {
     }
 
     // ------------------------------------------------------------------------------------- what else hears of it
+    /** On this day the raiders strike as men do who have nowhere to run to: their blows, and those of the rebels' picked men, tell on the army's mail. */
+    @SubscribeEvent
+    public static void blow(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        Op o = now;
+        if (o == null || !o.on || !e.getEntity().getTags().contains(UNIT) || !(e.getSource().getEntity() instanceof LivingEntity by)) {
+            return;
+        }
+        if (by.getTags().contains(LEVY) || by instanceof Raider || by.getPersistentData().getBoolean(RebelPact.ALLY)) {
+            e.setAmount(e.getAmount() * (2F + o.den.tier()));
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent e) {
         Op o = now;
