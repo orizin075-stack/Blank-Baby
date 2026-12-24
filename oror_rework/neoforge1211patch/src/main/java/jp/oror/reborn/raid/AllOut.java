@@ -94,6 +94,8 @@ public final class AllOut {
     private final long since;
     private long next;
     private float told;
+    private boolean manned;
+    private int came_;
     private int wave, machinesSent, relief, shots, rounds, arrows, guns, most_;
     /** The villagers who are firing, and at whom: a burst of three. */
     private final Map<Villager, Object[]> firing = new HashMap<>();
@@ -399,9 +401,43 @@ public final class AllOut {
     // ------------------------------------------------------------------------------------- the town's own
     /** Its own tanks drive in from their parks and its helicopters rise from their pads: each has the nearest god for its foe, or its place to go to. */
     private void sortie(List<SupremeEntity> gods, long t) {
+        if (!this.manned) {
+            // half of the capital's stand in their hangars with no one in them: their crews run out
+            this.manned = true;
+            int n = 0;
+            for (Post p : this.posts) {
+                for (int i = 0; i < 2 && p.v.isAlive() && !Sbw.wreck(p.v) && p.crew.isEmpty() && this.level.isPositionEntityTicking(p.v.blockPosition()); i++) {
+                    RoyalMob m = RoyalRegistry.TYPES.get(i == 0 ? RoyalRole.IMPERIAL : RoyalRole.GUARD).create(this.level);
+                    if (m != null) {
+                        m.moveTo(p.v.getX(), p.v.getY(), p.v.getZ(), p.v.getYRot(), 0F);
+                        m.setPersistenceRequired();
+                        m.addTag(TAG);
+                        this.level.addFreshEntity(m);
+                        n += m.startRiding(p.v, true) ? 1 : 0;
+                    }
+                }
+            }
+            LOG.info("ALLOUT-CREWS {\"boarded\":{},\"fit\":{},\"of\":{}}", n, this.posts.stream().filter(p -> fit(p.v)).count(), this.posts.size());
+        }
+        int moved = 0;
         for (Post p : this.posts) {
             if (!fit(p.v)) {
                 continue;
+            }
+            // a hangar four hundred blocks from the square, with a town's streets between: where nobody is by to see it, it has come already
+            if (moved < 2 && t - this.since > 200 && !"AIRCRAFT".equals(Sbw.engine(p.v)) && nearest(p.v, gods).distanceToSqr(p.v) > 110 * 110 && this.level.getNearestPlayer(p.v, 60) == null) {
+                BlockPos at = open(gods, flies(p.v) ? 44 : 26, flies(p.v) ? 100 : 64, flies(p.v) ? 4 : 3);
+                if (at != null && this.level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 24, false) == null) {
+                    CompoundTag k = p.v.getPersistentData().getCompound(RoyalPilots.KEY);
+                    k.putLong("Home", at.asLong());
+                    k.putDouble("RunwayY", at.getY());
+                    k.putString("Mode", "ground");
+                    p.v.getPersistentData().put(RoyalPilots.KEY, k);
+                    p.v.setDeltaMovement(Vec3.ZERO);
+                    p.v.teleportTo(at.getX() + .5, at.getY(), at.getZ() + .5);
+                    moved++;
+                    this.came_++;
+                }
             }
             SupremeEntity g = nearest(p.v, gods);
             double d = Math.sqrt(g.distanceToSqr(p.v));
@@ -426,9 +462,19 @@ public final class AllOut {
         Calamity.Memory m = Calamity.Memory.of(this.level);
         int lost = 0;
         for (Post p : this.posts) {
-            if (fit(p.v)) {
+            if (fit(p.v) || p.crew.isEmpty() && p.v.isAlive() && !p.v.isRemoved() && !Sbw.wreck(p.v)) {
                 CompoundTag k = p.v.getPersistentData().getCompound(RoyalPilots.KEY);
                 k.remove("Target");
+                if (p.v.position().distanceToSqr(p.at) > 400 && this.level.isPositionEntityTicking(BlockPos.containing(p.at))) {
+                    p.v.setDeltaMovement(Vec3.ZERO);
+                    p.v.teleportTo(p.at.x, p.at.y, p.at.z);
+                    p.v.setYRot(p.yaw);
+                }
+                for (String s : new String[] {"RunwayY", "Mode", "Heading"}) {
+                    if (p.key.contains(s)) {
+                        k.put(s, p.key.get(s).copy());
+                    }
+                }
                 if (p.key.contains("Home")) {
                     k.putLong("Home", p.key.getLong("Home"));
                 }
@@ -451,7 +497,7 @@ public final class AllOut {
             q.putDouble("Y", p.at.y);
             q.putDouble("Z", p.at.z);
             q.putFloat("Yaw", p.yaw);
-            q.putInt("Seats", Math.max(1, p.crew.size()));
+            q.putInt("Seats", p.crew.size());
             CompoundTag k = p.key.copy();
             for (String s : new String[] {"Target", "TargetSeen", "StruckBy", "EndLogged", "FellLogged"}) {
                 k.remove(s);
@@ -462,7 +508,7 @@ public final class AllOut {
         if (lost > 0) {
             m.setDirty();
         }
-        LOG.info("ALLOUT-OWN {\"machines\":{},\"lost\":{}}", this.posts.size(), lost);
+        LOG.info("ALLOUT-OWN {\"machines\":{},\"lost\":{},\"cameFromAfar\":{}}", this.posts.size(), lost, this.came_);
     }
 
     /** One of its own machines stands again where it stood; false: its ground is not there now. */

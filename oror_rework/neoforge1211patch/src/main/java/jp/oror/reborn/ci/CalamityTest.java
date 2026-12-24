@@ -230,7 +230,8 @@ public final class CalamityTest {
                 if (CalamityProbe.machines(l) > 0) {
                     r.failed.add("machines not made good");
                 }
-                if (owed > 0 || c[0] < r.before * 0.85 || c[1] < r.kings || CalamityProbe.spent(l, r.at) != 0) {
+                if (owed > 0 || c[0] < r.before * 0.85 || c[1] < r.kings && !r.capital ||          // (the capital's king is his court's to bring back: CourtKeeper, five minutes)
+                     CalamityProbe.spent(l, r.at) != 0) {
                     r.failed.add("not made good");
                 }
                 finish(r, back);
