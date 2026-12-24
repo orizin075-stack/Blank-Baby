@@ -81,15 +81,15 @@ STANCE = {
     'mary_sue': (join(EASY, P(arm_r=(-.12, 0, .16), fore_r=(-.1, 0, 0), arm_l=(-2.55, 0, .6), fore_l=(-.15, 0, 0)), H(-.1, -.1, .05)), G(200, 40, P(torso=(0, 0, -.06)), arm_l=(2, .25, 3))),
     'savior': (join(P(arm_r=(-.45, 0, .55), fore_r=(-.4, 0, .1), arm_l=(-.45, 0, -.55), fore_l=(-.4, 0, -.1)), H(.12, 0, .05)), G(260, 70, P(arm_r=(-.6, 0, 0), arm_l=(-.6, 0, 0)))),    # hands held out
     'gokuka': (join(SHY, P(arm_r=(-.55, 0, .02), fore_r=(-.4, 0, -1.3), arm_l=(-.55, 0, -.02), fore_l=(-.4, 0, 1.3)), T(.12), H(.16, .1, .05)), G(280, 70, P(arm_l=(-.7, 0, -.4), fore_l=(-.2, 0, -1.0)))),   # holds its own arms; reaches, and draws back
-    'merlinus': (join(P(arm_r=(-1.7, 0, 1.15), fore_r=(-1.0, 0, -1.55)), HOLD_L, SHY, H(.04, 0, .1)), G(200, 50, T(.18))),       # a hand to the hat's brim
-    'arcana': (join(FLOAT, P(arm_r=(-.12, 0, .26), fore_r=(-.1, 0, 0), arm_l=(-.8, 0, -.25), fore_l=(-1.0, 0, .2)), H(.14, 0, -.05)), G(180, 80, P(), fore_l=(1, -.35, 3))),      # draws threads
+    'merlinus': (join(P(arm_r=(-.25, 0, .5), fore_r=(-.35, 0, -.7)), HOLD_L, SHY, H(.04, 0, .1)), G(200, 50, T(.18))),       # the staff upright at his side, the book open
+    'arcana': (join(FLOAT, P(arm_r=(-.15, 0, .5), fore_r=(-.1, 0, -.68), arm_l=(-.8, 0, -.25), fore_l=(-1.0, 0, .2)), H(.14, 0, -.05)), G(180, 80, P(), fore_l=(1, -.35, 3))),      # draws threads
     'hakyoku': (join(P(arm_r=(.08, 0, .28), arm_l=(.08, 0, -.28)), WIDE, H(0)), G(200, 30, H(0, .5, 0))),                            # a doll's straightness; the head turns
     'shinra': (join(SHY, HOLD_L, P(arm_r=(-.5, 0, -.05), fore_r=(-.95, 0, -.55)), H(.16, -.1, .06)), G(240, 60, T(.25))),
     'ain_sof_aur': (join(P(arm_l=(-.95, 0, -.1), fore_l=(-1.0, 0, 0), arm_r=(.2, 0, .1)), H(.1, -.15, 0)), G(280, 80, H(-.25, .3, 0))),
     'angra_mainyu': (join(P(arm_r=(-.12, 0, .16), fore_r=(-.1, 0, 0), arm_l=(-.6, 0, 0), fore_l=(-.8, 0, 1.0)), T(.08), H(.02, -.05, -.14)), G(260, 60, P(torso=(.25, 0, 0), arm_l=(0, 0, -.5)))),   # a bow, too polite
     'magna_mater': (join(P(arm_r=(-.55, 0, .7), fore_r=(-.5, 0, -.1), arm_l=(-.75, 0, -.1), fore_l=(-1.0, 0, .3)), H(.12, .08, .08)), G(260, 70, P(arm_r=(-.3, 0, -.6), fore_r=(-.4, 0, -.7)))),
     'ouroboros': (join(BACK, EASY, H(-.06, -.12, 0)), G(300, 70, P(arm_r=(-1.6, 0, .1), fore_r=(-.4, 0, .9)), arm_r=(2, .5, 1))),
-    'miyohime': (join(SEAT, P(arm_r=(-.05, 0, .8), fore_r=(0, 0, .1), arm_l=(-.6, 0, -.1), fore_l=(-1.4, 0, .2)), H(-.06, 0, .14)), G(100, 60, P(), shin_r=(0, .5, 3), shin_l=(0, -.5, 3))),  # sits on nothing, swings her feet
+    'miyohime': (join(SEAT, P(arm_r=(-.1, 0, .6), fore_r=(-.15, 0, -.85), arm_l=(-.6, 0, -.1), fore_l=(-1.4, 0, .2)), H(-.06, 0, .14)), G(100, 60, P(), shin_r=(0, .5, 3), shin_l=(0, -.5, 3))),  # sits on nothing, swings her feet
     'innocence': (join(P(torso=(.18, 0, 0), arm_r=(.35, 0, .1), fore_r=(0, 0, -.8), arm_l=(.35, 0, -.1), fore_l=(0, 0, .8)), H(-.2, 0, .24)), G(120, 50, P(root=(0, 0, 0, 0, -2, 0), head=(0, 0, -.48)))),    # leans in to look at you
     'brutality': (join(P(leg_r=(0, 0, .24), leg_l=(0, 0, -.24), torso=(.16, 0, 0), arm_r=(-.5, 0, .3), fore_r=(-1.1, 0, -.5), arm_l=(-.5, 0, -.3), fore_l=(-1.1, 0, .5)), H(-.1)), G(170, 40, P(arm_r=(-.2, 0, 0)), head=(2, .3, 2))),     # cracks his knuckles, his neck
     'cursed_love': (join(P(arm_r=(-.1, 0, .2), fore_r=(-.1, 0, 0), arm_l=(-.4, 0, 0), fore_l=(-.75, 0, .95)), SHY, H(.06, 0, -.22)), G(280, 80, P(arm_l=(-.5, 0, -.3), fore_l=(-.9, 0, -.3)))),  # a hand to her cheek
@@ -97,7 +97,7 @@ STANCE = {
     'fallen_savior': (join(T(.1), P(arm_r=(-.12, 0, .06), arm_l=(-.7, 0, .05), fore_l=(-1.0, 0, .8)), H(.26, 0, .04)), G(300, 80, H(-.4))),       # a hand on his heart, the head bowed
     'sweet_pact': (join(T(.12), P(arm_r=(-.95, 0, .25), fore_r=(-.5, 0, .2), arm_l=(-.4, 0, 0), fore_l=(-.8, 0, .9)), H(.05, 0, .16)), G(200, 60, P(arm_r=(-.2, 0, 0)))),    # an open palm
     'yggdrasil_avatar': (join(CLASP, SHY, H(.0, 0, .1)), G(200, 60, P(arm_r=(-.6, 0, 1.0), arm_l=(-.6, 0, -1.0), fore_r=(.4, 0, .8), fore_l=(.4, 0, -.8), head=(-.2, 0, 0)))),
-    'forbidden_arcana': (join(P(arm_r=(-.5, 0, .7), fore_r=(-.7, 0, 0), arm_l=(-.5, 0, -.7), fore_l=(-.7, 0, 0)), H(.1)), G(180, 60, P(arm_r=(-.4, 0, 0), arm_l=(-.4, 0, 0)))),
+    'forbidden_arcana': (join(P(arm_r=(-.35, 0, .6), fore_r=(-.35, 0, -.85), arm_l=(-.5, 0, -.7), fore_l=(-.7, 0, 0)), H(.1)), G(180, 60, P(arm_r=(-.4, 0, 0), arm_l=(-.4, 0, 0)))),
     'nun': (join(P(arm_r=(-.2, 0, .3), arm_l=(-.5, 0, -.5), fore_l=(-.6, 0, 0)), H(0, 0, .2)), G(160, 60, H(0, 0, -.5))),
 }
 
