@@ -59,8 +59,31 @@ final class Land {
         return BUILT;
     }
 
+    /** Where ground() is WET: {the water's top block, the ground under it}; null if it is no water, or deeper than sixteen, or what lies there is not the ground. */
+    static int[] water(ServerLevel l, int x, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+        int top = Integer.MIN_VALUE;
+        for (int i = 0; i < 48; i++) {
+            BlockState s = l.getBlockState(m);
+            if (s.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
+                top = top == Integer.MIN_VALUE ? m.getY() : top;
+            } else if (top != Integer.MIN_VALUE) {
+                return earth(s) && top - m.getY() <= 16 ? new int[] {top, m.getY()} : null;
+            } else if (!s.isAir() && !wild(s)) {
+                return null;
+            }
+            m.move(0, -1, 0);
+        }
+        return null;
+    }
+
     /** A place for a building with its middle there: its floor's height, or WET if it cannot be. lot gets its box. */
     static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance) {
+        return fits(l, r, lot, p, cx, cz, tolerance, false);
+    }
+
+    /** quay: it may stand in the water, on a quay they fill up themselves (Works.level); a village by a river or the sea had no ground for its castle, and so was never a kingdom. */
+    static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance, boolean quay) {
         lot.w = p.width(lot.turn);
         lot.d = p.depth(lot.turn);
         lot.h = p.h;
@@ -72,10 +95,15 @@ final class Land {
         }
         // nine points first, then every column
         int[] some = new int[9];
-        int n = 0;
+        int n = 0, sea = Integer.MIN_VALUE, wet = 0;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 some[n] = ground(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
+                int[] w = quay && some[n] == WET ? water(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2) : null;
+                if (w != null) {
+                    some[n] = w[0];
+                    sea = Math.max(sea, w[0]);
+                }
                 if (some[n] == WET || some[n] == BUILT) {
                     return false;
                 }
@@ -86,16 +114,24 @@ final class Land {
         if (some[8] - some[0] > tolerance) {
             return false;
         }
-        lot.y = some[4];
+        lot.y = Math.max(some[4], sea == Integer.MIN_VALUE ? some[4] : sea + 1);
         for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
             for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
                 int g = ground(l, x, z);
+                int[] w = quay && g == WET ? water(l, x, z) : null;
+                if (w != null) {
+                    if (w[0] > lot.y) {
+                        return false;
+                    }
+                    g = w[0];
+                    wet++;
+                }
                 if (g == WET || g == BUILT || Math.abs(g - lot.y) > tolerance) {
                     return false;
                 }
             }
         }
-        lot.aux = some[8] - some[0];
+        lot.aux = some[8] - some[0] + wet / 40;                         // (the less water the better)
         BoundingBox mine = lot.box(3);
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {

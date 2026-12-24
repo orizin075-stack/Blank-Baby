@@ -88,6 +88,17 @@ final class Works {
                     continue;
                 }
                 int g = Land.ground(l, x, z);
+                if (g == Land.WET && d <= 1) {
+                    // a quay: a wall of stone up from the bed all round, two courses under the floor, a pier every fifth block
+                    int[] w = Land.water(l, x, z);
+                    if (w != null) {
+                        boolean solid = d == 1 || Math.floorMod(x - lot.x, 5) == 2 && Math.floorMod(z - lot.z, 5) == 2;
+                        for (int y = solid ? w[1] + 1 : Math.max(w[1] + 1, f - 1); y <= f; y++) {
+                            fill.add(new Op(new BlockPos(x, y, z), base));
+                        }
+                    }
+                    continue;
+                }
                 if (g == Land.WET || g == Land.BUILT) {
                     continue;
                 }

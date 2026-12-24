@@ -514,12 +514,32 @@ public final class Realms extends SavedData {
         level.playSound(null, r.center, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2F, 1F);
     }
 
+    /** All else is built, and no ground was found for the castle: looked for again every other day, for without it they would never be a kingdom. */
+    private void again(ServerLevel level, Realm r, long now) {
+        Plan p = Plan.of(level, r.dark, "keep");
+        r.nextTry = now + (hurry ? 60 : 24000);
+        if (p == null || r.head < (hurry && !honest ? 1 : 10) || r.store < (hurry ? 0 : 120) || !level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
+            return;
+        }
+        r.tries = 4;
+        Lot lot = keep(level, r, p);
+        LOG.info("REALM-KEEP-AGAIN {\"place\":\"{}\",\"found\":{}}", name(level, r), lot != null);
+        if (lot != null) {
+            lot.plan = "keep";
+            r.work = lot;
+            setDirty();
+        }
+    }
+
     /** The next work's ground. */
     private void plan(ServerLevel level, Realm r, long now) {
         if (r.work != null || now < r.nextTry) {
             return;
         }
         if (r.next >= Realm.WORKS.size()) {
+            if (!r.has("keep")) {
+                again(level, r, now);
+            }
             crown(level, r, now);
             return;
         }
@@ -598,24 +618,38 @@ public final class Realms extends SavedData {
     /** The castle: on the ground kept for it, or another side's, or where there is room; the harder it is, the more earth is moved. */
     private static Lot keep(ServerLevel level, Realm r, Plan p) {
         Lot best = null;
-        int q = r.half - 21;
-        int[][] sides = {{0, -q, 0}, {q, 0, 1}, {-q, 0, 3}, {0, q, 2}, {0, -(r.half + 26), 0}, {r.half + 26, 0, 1}, {-(r.half + 26), 0, 3}, {0, r.half + 26, 2}};
-        for (int i = 0; i < sides.length; i++) {
+        int q = r.half - 21, o = r.half + 26, e = r.half + 34;
+        int[][] sides = {{0, -q, 0}, {q, 0, 1}, {-q, 0, 3}, {0, q, 2}, {0, -o, 0}, {o, 0, 1}, {-o, 0, 3}, {0, o, 2}, {-e, -e, 0}, {e, -e, 0}, {-e, e, 2}, {e, e, 2}, {0, -o - 20, 0}, {o + 20, 0, 1}, {-o - 20, 0, 3}, {0, o + 20, 2}};
+        boolean quay = r.tries >= 2 || seaside;                          // on dry land if there is any; else in the water, on a quay of their own
+        for (int i = 0; i < (quay ? sides.length : 8); i++) {
             for (int dx = -9; dx <= 9; dx += 3) {
                 for (int dz = -9; dz <= 9; dz += 3) {
                     Lot l = new Lot();
                     l.plan = "keep";
                     l.turn = sides[i][2];
-                    if (Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 8 + r.tries * 4) && (best == null || l.aux < best.aux)) {
+                    if (Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 8 + r.tries * 4, quay) && (best == null || (seaside ? wet(level, l) > wet(level, best) : l.aux < best.aux))) {
                         best = l;
                     }
                 }
             }
-            if (best != null) {
+            if (best != null && (!seaside || wet(level, best) > 40 || i == sides.length - 1)) {
+                LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"tries\":{},\"wetOf100\":{}}", name(level, r), i, best.middle().toShortString(), r.tries, wet(level, best));
                 return best;
             }
         }
-        return null;
+        return best;
+    }
+
+    /** (for the check) The castle in the water where there is some. */
+    static boolean seaside;
+
+    /** How many of a hundred points of its ground lie under water. */
+    static int wet(ServerLevel level, Lot l) {
+        int n = 0;
+        for (int i = 0; i < 100; i++) {
+            n += Land.ground(level, l.x + i % 10 * (l.w - 1) / 9, l.z + i / 10 * (l.d - 1) / 9) == Land.WET ? 1 : 0;
+        }
+        return n;
     }
 
     /** A gun bastion just inside the wall, looking out. */

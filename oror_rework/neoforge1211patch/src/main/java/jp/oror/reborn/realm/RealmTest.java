@@ -143,6 +143,7 @@ public final class RealmTest {
             BlockPos at = TestGround.dry(level, r.side == 0 ? -5200 : -5200, r.side == 0 ? 3400 : 6200, 56, 170);
             force(r, at, 6);
             Realms.hurry = true;
+            Realms.seaside = r.side == 0;                              // the villagers' castle in the water, if there is some by them
             r.realm = Realms.plant(level, r.side == 1, at, 8);
             r.child = null;
             r.sent = false;
@@ -372,7 +373,28 @@ public final class RealmTest {
             manned++;
         }
         int guns = Realms.get(level).guns(level, m);
-        boolean pass = !gone && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns > 0;
+        // the castle: does it stand on its quay, and is it dry within?
+        int flooded = 0, hollow = 0, sea = 0;
+        for (Realm.Lot l : m.lots) {
+            if (l.plan.equals("keep")) {
+                for (int x = l.x; x < l.x + l.w; x++) {
+                    for (int z = l.z; z < l.z + l.d; z++) {
+                        for (int y = l.y + 1; y <= l.y + 4; y++) {
+                            flooded += level.getFluidState(new BlockPos(x, y, z)).isEmpty() ? 0 : 1;
+                        }
+                        hollow += level.getBlockState(new BlockPos(x, l.y, z)).getFluidState().isEmpty() ? 0 : 1;
+                        boolean under = false;
+                        for (int y = l.y - 1; y > l.y - 14 && !under; y--) {
+                            under = !level.getFluidState(new BlockPos(x, y, z)).isEmpty();
+                        }
+                        sea += under ? 1 : 0;
+                    }
+                }
+                Realms.LOG.info("REALM-KEEP {\"side\":\"{}\",\"at\":\"{}\",\"columns\":{},\"overWater\":{},\"waterInside\":{},\"holesInFloor\":{}}", m.dark ? "dark" : "folk", l.middle().toShortString(), l.w * l.d, sea, flooded, hollow);
+            }
+        }
+        Realms.seaside = false;
+        boolean pass = !gone && flooded == 0 && hollow == 0 && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns > 0;
         String side = m.dark ? "dark" : "folk";
         Realms.LOG.info(String.format(Locale.ROOT, "REALMS {\"side\":\"%s\",\"name\":\"%s\",\"title\":\"%s\",\"ticks\":%d,\"steps\":\"%s\",\"built\":\"%s\",\"next\":%d,\"work\":\"%s\",\"people\":%d,\"guns\":%d,\"armed\":%d,\"manned\":%d,"
             + "\"daughters\":%d,\"child\":\"%s\",\"childBuilt\":%d,\"childPeople\":%d,\"gone\":%s,\"pass\":%s}", side, Realms.name(level, m), m.title(), now - r.began, String.join(", ", r.steps), built, m.next,
