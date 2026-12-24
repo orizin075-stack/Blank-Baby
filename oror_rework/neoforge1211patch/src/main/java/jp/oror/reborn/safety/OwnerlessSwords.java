@@ -188,6 +188,9 @@ public final class OwnerlessSwords {
             return;
         }
         boolean gone = testSword == null || testSword.isRemoved();
+        if (!gone && testLevel.getGameTime() - testAt < 600) {
+            return;                                                     // (r113) its chunk does not tick yet: it is seen on its first tick, whenever that is
+        }
         LOG.info(String.format(java.util.Locale.ROOT, "OWNERLESS-SWORD-TEST {\"present\":true,\"readable\":%b,\"joinedWithoutOwner\":%b,"
             + "\"secondRemoved\":%b,\"removed\":%d,\"pass\":%b}", !unusable, testJoinAdded, gone, removed, !testJoinAdded && gone));
         if (testChunk != null) {

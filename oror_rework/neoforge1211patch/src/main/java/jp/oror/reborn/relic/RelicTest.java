@@ -349,7 +349,11 @@ public final class RelicTest {
                     });
                 }
             }
-            case "focus" -> RelicArts.cast(j.id, l.p);
+            case "focus" -> {
+                // (r113) the lane's last relic may have laid the same punishment on this dummy: within its grace it is not laid twice, as it should not be
+                l.dummy.getPersistentData().remove("ororPunish_" + punishOf(j.id) + "Next");
+                RelicArts.cast(j.id, l.p);
+            }
             case "charm" -> {
                 // worn; then a blow that takes the wearer low
                 CompoundTag d = l.p.getPersistentData();
