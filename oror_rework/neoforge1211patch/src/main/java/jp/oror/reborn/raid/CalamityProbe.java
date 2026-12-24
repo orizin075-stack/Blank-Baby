@@ -69,6 +69,10 @@ public final class CalamityProbe {
         return at == null ? -1 : GodInvasion.residents(l, at.middle(), at.reach() + 60).stream().filter(x -> x instanceof RoyalMob m && m.role() == RoyalRole.KING).mapToInt(x -> ((RoyalMob) x).lifePhase()).sum();
     }
 
+    public static int strayShells() {
+        return jp.oror.reborn.vehicle.StrayShells.ended;
+    }
+
     public static int earnest() {
         return Whim.earnest;
     }

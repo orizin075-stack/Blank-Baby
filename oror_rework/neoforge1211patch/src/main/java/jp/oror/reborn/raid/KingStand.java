@@ -85,7 +85,7 @@ public final class KingStand {
 
     /** The king who lives within so many blocks of it, if none has stood up yet. */
     static void rise(ServerLevel l, BlockPos middle, int reach) {
-        if (now != null || !Raid.enabled()) {
+        if (now != null || !Raid.enabled() || Calamity.now != null && Calamity.now.kingFell) {
             return;
         }
         l.getEntitiesOfClass(RoyalMob.class, new AABB(middle).inflate(reach, 120, reach), m -> m.isAlive() && m.role() == RoyalRole.KING && !m.isNoAi() && m.sovereign() != null)
@@ -114,6 +114,9 @@ public final class KingStand {
             return;
         }
         if (gods.isEmpty()) {
+            if (Calamity.now != null && Calamity.now.come < Calamity.SEVEN.length) {
+                return;                                                 // more of them are coming
+            }
             s.end("won");
             return;
         }
@@ -269,6 +272,9 @@ public final class KingStand {
 
     private void end(String how) {
         now = null;
+        if (Calamity.now != null) {
+            Calamity.now.kingFell = true;
+        }
         bar.removeAllPlayers();
         double left = king.isAlive() ? 100.0 * king.getHealth() / king.getMaxHealth() : 0;
         if (how.equals("won")) {

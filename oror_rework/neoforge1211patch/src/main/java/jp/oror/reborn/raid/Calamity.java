@@ -122,6 +122,7 @@ public final class Calamity {
         Place place;
         long begun, first, blood;
         int come, slain, people, lost, spared;
+        boolean kingFell;
         final List<SupremeEntity> gods = new ArrayList<>();
         final Set<UUID> fighters = new HashSet<>();
         final Map<UUID, Vec3> homes = new HashMap<>();
@@ -283,9 +284,7 @@ public final class Calamity {
         }
         if (o.come < SEVEN.length && t >= o.first + (long) o.come * APART) {
             arrive(o, o.come++, t);
-            if (o.come == SEVEN.length) {
-                KingStand.rise(l, o.place.middle, o.place.reach + 80);
-            }
+            KingStand.rise(l, o.place.middle, o.place.reach + 80);          // at the first of them: with all seven there he was dead before he stood
         }
         o.gods.removeIf(g -> {
             if (g.isAlive() && !g.isRemoved()) {
