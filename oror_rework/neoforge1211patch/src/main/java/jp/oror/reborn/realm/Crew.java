@@ -176,10 +176,16 @@ final class Crew {
         return false;
     }
 
+    /** (r114) A castle of ninety thousand blocks: with cranes and carts, eight stones to a stroke, or it would take them a year. */
+    private static boolean big(Realm r) {
+        return r.work != null && r.work.plan.equals("keep") && r.work.w > 60;
+    }
+
     private void work(ServerLevel l, Realm r, Hand h, Works.Step s, int i, long now) {
+        boolean big = big(r);
         BlockPos at = s.at(), foot = beside(l, r.work, r, at, i, h.tries);
         tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
-        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 5.2 && Math.abs(h.mob.getY() - at.getY()) < 9)) {
+        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < (big ? 16 : 5.2) && Math.abs(h.mob.getY() - at.getY()) < (big ? 60 : 9))) {
             walk(h, foot);
             if (h.lost > 300) {                                         // not even by climbing: from another side, or another block
                 h.lost = 0;
@@ -201,7 +207,7 @@ final class Crew {
         }
         h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
         h.mob.swing(InteractionHand.MAIN_HAND, true);
-        int n = s.kind() == Works.Kind.EARTH || s.kind() == Works.Kind.ROAD ? 3 : 1, took = 0;
+        int n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH || s.kind() == Works.Kind.ROAD ? 3 : 1, took = 0;
         for (int k = 0; k < n && s != null && s.kind() != Works.Kind.LOOK && s.kind() != Works.Kind.FELL; k++) {
             int c = r.site.act(l, r, s, true);
             if (c < 0) {
@@ -216,10 +222,17 @@ final class Crew {
             }
             Works.Kind was = s.kind();
             if (was == Works.Kind.LAY) {
-                break;
+                if (!big) {
+                    break;
+                }
+                s = r.site.lay(net.minecraft.world.phys.Vec3.atCenterOf(at), java.util.Set.of());
+                if (s == null || s.at().distSqr(at) > 100) {
+                    break;
+                }
+                continue;
             }
             s = r.site.next(l, r);
-            if (s != null && (s.kind() != was || s.at().distSqr(at) > 36)) {
+            if (s != null && (s.kind() != was || s.at().distSqr(at) > (big ? 400 : 36))) {
                 break;
             }
         }
@@ -227,7 +240,7 @@ final class Crew {
             stroke = now;
             h.lost = h.tries = 0;
             h.skip.clear();
-            h.wait = Math.max(EVERY, Math.min(60, took * 5 / 6));       // two blocks a second
+            h.wait = big ? 20 : Math.max(EVERY, Math.min(60, took * 5 / 6));       // two blocks a second
         } else {
             h.wait = 20;
         }
@@ -380,12 +393,12 @@ final class Crew {
     private void muster(ServerLevel l, Realm r, boolean hours) {
         for (Iterator<Hand> it = hands.iterator(); it.hasNext(); ) {
             Hand h = it.next();
-            if (!hours || !fit(h.mob, r) || flat(h.mob, r.center) > r.half + 70) {
+            if (!hours || !fit(h.mob, r) || !r.about(h.mob.getX(), h.mob.getZ(), 70)) {
                 drop(l, r, h);
                 it.remove();
             }
         }
-        int want = hours ? Math.max(1, Math.min(MOST, (r.head + 1) / 2)) : 0;
+        int want = hours ? Math.max(1, Math.min(big(r) ? MOST + 4 : MOST, (r.head + 1) / 2)) : 0;
         if (hands.size() >= want) {
             return;
         }
@@ -533,6 +546,17 @@ final class Crew {
             int dx = r.center.getX() - at.getX(), dz = r.center.getZ() - at.getZ();
             boolean alongX = Math.abs(dz) >= Math.abs(dx);
             return ground(l, at.getX() + (alongX ? off : Integer.signum(dx) * 4), at.getZ() + (alongX ? Integer.signum(dz) * 4 : off));
+        }
+        if (lot.w > 60 && tries < 2) {                                  // a castle's yard: on its open floor, not far from the place
+            for (int q = 2; q <= 14; q += 3) {
+                for (int k = 0; k < 8; k++) {
+                    double a = (k + i) * Math.PI / 4;
+                    BlockPos g = ground(l, at.getX() + (int) Math.round(Math.cos(a) * q), at.getZ() + (int) Math.round(Math.sin(a) * q));
+                    if (Math.abs(g.getY() - lot.y - 1) <= 2 && l.getBlockState(g).getFluidState().isEmpty()) {
+                        return g;
+                    }
+                }
+            }
         }
         int w = at.getX() - lot.x, e = lot.x + lot.w - 1 - at.getX(), n = at.getZ() - lot.z, s = lot.z + lot.d - 1 - at.getZ();
         int[][] ways = {{w, lot.x - 2, at.getZ() + off}, {e, lot.x + lot.w + 1, at.getZ() + off}, {n, at.getX() + off, lot.z - 2}, {s, at.getX() + off, lot.z + lot.d + 1}};

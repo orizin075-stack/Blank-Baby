@@ -277,7 +277,7 @@ final class Works {
                 } else {
                     ahead.set(part);
                 }
-                r.store--;
+                r.store -= plan.parts.size() > 25000 ? 0.12 : 1;               // (a castle's stone they cut themselves; the store gives the rest)
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
                     if (p.be() != null && r.dark && l.getBlockEntity(s.at) instanceof ChestBlockEntity c) {

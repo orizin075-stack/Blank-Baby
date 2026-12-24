@@ -94,6 +94,14 @@ public final class SiteTest {
         }
     }
 
+    /** The town and its castle. */
+    private static BoundingBox box(Realm m) {
+        BlockPos c = m.center;
+        BoundingBox b = new BoundingBox(c.getX() - 74, c.getY() - 4, c.getZ() - 74, c.getX() + 74, c.getY() + 40, c.getZ() + 74);
+        Lot k = m.castle();
+        return k == null ? b : new BoundingBox(Math.min(b.minX(), k.x - 14), Math.min(b.minY(), k.y - 4), Math.min(b.minZ(), k.z - 14), Math.max(b.maxX(), k.x + k.w + 14), Math.max(b.maxY(), k.y + k.h + 2), Math.max(b.maxZ(), k.z + k.d + 14));
+    }
+
     private static void next(Run r) {
         r.forced.forEach(p -> r.level.setChunkForced(p.x, p.z, false));
         r.forced.clear();
@@ -164,7 +172,7 @@ public final class SiteTest {
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
                     for (int i = -6; i <= 6; i++) {
-                        for (int j = -6; j <= 6; j++) {
+                        for (int j = -13; j <= 13; j++) {               // (r114) the castle lies without the wall, to the north or the south of it here
                             ChunkPos p = new ChunkPos((x >> 4) + i, (z >> 4) + j);
                             l.setChunkForced(p.x, p.z, true);
                             r.forced.add(p);
@@ -189,7 +197,7 @@ public final class SiteTest {
             }
             case 3 -> {
                 if (r.work != null) {
-                    if (r.work.work(l, r.realm, 400, false)) {
+                    if (r.work.work(l, r.realm, 900, false)) {
                         look(r, s);
                         r.work = null;
                     }
@@ -205,7 +213,7 @@ public final class SiteTest {
                         r.next = now + 200;
                         return;
                     }
-                    WorldShot.take(l, "site_" + s.id(), new BoundingBox(c.getX() - 84, c.getY() - 4, c.getZ() - 84, c.getX() + 84, c.getY() + 50, c.getZ() + 84), 2);
+                    WorldShot.take(l, "site_" + s.id(), box(r.realm), 2);
                     next(r);
                     return;
                 }

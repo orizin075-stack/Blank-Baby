@@ -125,7 +125,7 @@ class Canvas:
                 for i in range(1, k):
                     self.b[(x, y + i, z)] = ('chain[axis=y]', None)
 
-    def save(self, path):
+    def save(self, path, dense=False):
         self.hang_up()
         palette, index, blocks = [], {}, []
         for (x, y, z), (s, nbt) in sorted(self.b.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
@@ -141,6 +141,21 @@ class Canvas:
             blocks.append(e)
         ents = [{'pos': L(6, [Double(p[0]), Double(p[1]), Double(p[2])]), 'blockPos': L(3, [Int(b[0]), Int(b[1]), Int(b[2])]), 'nbt': n}
                 for p, b, n in self.ents]
+        if dense:                                                        # (r114, castles of ninety thousand blocks) runs along x, then z, then y: how many times twelve bits, which of the palette from 1 on, 0 nothing
+            cell = {tuple(int(q) for q in e['pos'].items): int(e['state']) + 1 for e in blocks}; run, last, n = [], None, 0; assert len(palette) < 4095
+            for y in range(self.h):
+                for z in range(self.d):
+                    for x in range(self.w):
+                        v = cell.get((x, y, z), 0)
+                        if v == last and n < 500000: n += 1
+                        else:
+                            if n: run.append(n << 12 | last)
+                            last, n = v, 1
+            if last: run.append(n << 12 | last)
+            root = {'size': L(3, [Int(self.w), Int(self.h), Int(self.d)]), 'palette': L(10, palette), 'cells': IntArray(run), 'be': L(10, [{'pos': e['pos'], 'nbt': e['nbt']} for e in blocks if 'nbt' in e])}
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'wb') as f: f.write(nbt_bytes(root))
+            return len(blocks), len(ents)
         root = {'DataVersion': Int(DATA_VERSION), 'size': L(3, [Int(self.w), Int(self.h), Int(self.d)]),
                 'palette': L(10, palette), 'blocks': L(10, blocks), 'entities': L(10, ents)}
         os.makedirs(os.path.dirname(path), exist_ok=True)

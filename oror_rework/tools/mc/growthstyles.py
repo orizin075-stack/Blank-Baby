@@ -1,4 +1,4 @@
-"""growthstyles.py: the countries (r113; the user: "城や建物は国や地域ごとにレパートリーを"): the wood, stone and roofs of each land. What is built of them: castles_*.py, houses_*.py, squares.py; growthall.py writes them all; realm/Style.java says whose land is which."""
+"""growthstyles.py: the countries (r113; the user: "城や建物は国や地域ごとにレパートリーを"): the wood, stone and roofs of each land. What is built of them: grand_*.py, houses_*.py, squares.py; growthall.py writes them all; realm/Style.java says whose land is which."""
 import os
 import sys
 

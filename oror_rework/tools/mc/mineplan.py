@@ -53,8 +53,8 @@ def mine(P):
 
 if __name__ == '__main__':
     import os, subprocess, sys
-    import castlelook
+    import grandlook
     col, out = sys.argv[1:3]; a = []
-    for i, n in enumerate(castlelook.LAND):
-        P = dict(castlelook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); print(n, mine(P).save(out)); a.append('%s/growth/%s/mine.nbt@%d,0,%d' % (out, n, i % 5 * 17, i // 5 * 20))
+    for i, n in enumerate(grandlook.LAND):
+        P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); print(n, mine(P).save(out)); a.append('%s/growth/%s/mine.nbt@%d,0,%d' % (out, n, i % 5 * 17, i // 5 * 20))
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'neoforge1211patch', 'tools', 'worldshot', 'nbtshot.py'), col, out + '/mines.png', 'se:0.7'] + a + ['--size=1300x800'])

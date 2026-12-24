@@ -169,7 +169,7 @@ final class Land {
         Lot best = null;
         double least = Double.MAX_VALUE;
         double turn = l.random.nextDouble() * Math.PI * 2;
-        BlockPos keep = name.equals("keep") ? null : keepGround(r);
+        boolean ward = keepGround(r);
         // four ways to turn it where it stands askew of the middle: a long house may lie along the slope
         for (int q = near; q <= far; q += 4) {
             int n = Math.max(8, q * 6 / 7);
@@ -189,7 +189,7 @@ final class Land {
                     continue;
                 }
                 int cx = r.center.getX() + dx, cz = r.center.getZ() + dz;
-                if (keep != null && Math.abs(cx - keep.getX()) <= 17 + hw && Math.abs(cz - keep.getZ()) <= 19 + hd) {
+                if (ward && least_ >= r.half + 4 && Math.min(Math.abs(dx), Math.abs(dz)) <= 52 + Math.max(hw, hd)) {
                     continue;
                 }
                 if (!fits(l, r, t, p, cx, cz, tolerance) || Math.abs(t.y - r.center.getY()) > 14) {
@@ -205,9 +205,9 @@ final class Land {
         return best;
     }
 
-    /** The castle's ground, kept free from the start: north of the middle. */
-    static BlockPos keepGround(Realm r) {
-        return r.next >= Realm.WORKS.lastIndexOf("keep") + 1 ? null : r.center.offset(0, 0, -(r.half - 21));
+    /** (r114) Until the castle stands the ground before the four gates is kept free for it. */
+    static boolean keepGround(Realm r) {
+        return r.next <= Realm.WORKS.lastIndexOf("keep") || !r.has("keep");
     }
 
     // ------------------------------------------------------------------------------------- the map, before the land is there

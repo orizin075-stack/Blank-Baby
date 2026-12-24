@@ -32,7 +32,14 @@ def rd(f):
                 if k == 0: return o
                 n = r(struct.unpack('>H', r(2))[0]).decode(); o[n] = tag(k)
         n = struct.unpack('>i', r(4))[0]; return struct.unpack('>%d%s' % (n, 'i' if t == 11 else 'q'), r(n * (4 if t == 11 else 8)))
-    r(1); r(struct.unpack('>H', r(2))[0]); return tag(10)
+    r(1); r(struct.unpack('>H', r(2))[0]); o = tag(10)
+    if 'cells' in o:                                                    # the castles' own form (structgen, dense)
+        w, h, d = o['size']; o['blocks'] = []; i = 0
+        for v in o['cells']:
+            n, s = v >> 12, v & 4095
+            if s: o['blocks'] += [{'pos': (q % w, q // (w * d), q // w % d), 'state': s - 1} for q in range(i, i + n)]
+            i += n
+    return o
 
 
 LIGHT = {'lantern': 15, 'soul_lantern': 10, 'torch': 14, 'wall_torch': 14, 'soul_wall_torch': 10, 'soul_torch': 10, 'campfire': 15, 'soul_campfire': 10, 'glowstone': 15, 'sea_lantern': 15, 'shroomlight': 15, 'lava': 15, 'jack_o_lantern': 15,

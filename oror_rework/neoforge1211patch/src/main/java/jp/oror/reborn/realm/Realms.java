@@ -37,6 +37,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -142,7 +144,7 @@ public final class Realms extends SavedData {
             return false;
         }
         for (Realm r : get(level).all) {
-            if (Math.abs(r.center.getX() - p.getX()) <= r.half + 8 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 8) {
+            if (r.about(p.getX(), p.getZ(), 8)) {
                 return true;
             }
         }
@@ -316,7 +318,7 @@ public final class Realms extends SavedData {
         if (s.i++ < 18) {
             double a = level.random.nextDouble() * Math.PI * 2, d = s.near + level.random.nextDouble() * (s.far - s.near);
             BlockPos p = s.round.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
-            if (near(p, 190) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || near(CitadelSites.nearest(p, 0), p) || village(level, p, 130)
+            if (near(p, 270) != null || jp.oror.reborn.village.BuildingGuard.inCapital(p, 200) || near(CitadelSites.nearest(p, 0), p) || village(level, p, 130)
                 || !level.getWorldBorder().isWithinBounds(p) || jp.oror.reborn.worldgen.Apart.near(level, p.getX(), p.getZ(), 110)) {
                 return;
             }
@@ -419,7 +421,7 @@ public final class Realms extends SavedData {
 
     public Realm at(BlockPos p) {
         for (Realm r : all) {
-            if (Math.abs(r.center.getX() - p.getX()) <= r.half + 6 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 6) {
+            if (r.about(p.getX(), p.getZ(), 6)) {
                 return r;
             }
         }
@@ -437,6 +439,9 @@ public final class Realms extends SavedData {
         if (r.site != null && (r.work == null || !Works.loaded(level, r, r.work))) {
             r.site = null;
         }
+        if (r.work != null && r.site == null && r.work.plan.equals("keep")) {
+            land(level, r.work.middle(), 6);
+        }
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
             if (p == null && !r.work.bare()) {
@@ -451,6 +456,9 @@ public final class Realms extends SavedData {
                 return;
             }
             r.site = new Works(level, r, r.work, p);
+        }
+        if (r.work != null && r.work.plan.equals("keep") && now % 40 == 0 && level.isPositionEntityTicking(r.center)) {
+            land(level, r.work.middle(), 6);
         }
         if (hurry) {                                                    // the check's fast days: at once
             if (r.site != null) {
@@ -540,11 +548,15 @@ public final class Realms extends SavedData {
     private void again(ServerLevel level, Realm r, long now) {
         Plan p = Plan.of(level, r, "keep");
         r.nextTry = now + (hurry ? 60 : 24000);
-        if (p == null || r.head < (hurry && !honest ? 1 : 10) || r.store < (hurry ? 0 : 120) || !level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
+        if (p == null || r.head < (hurry && !honest ? 1 : 10) || r.store < (hurry ? 0 : 120)) {
             return;
         }
         r.tries = 4;
-        Lot lot = keep(level, r, p);
+        Lot lot = site(level, r, p);
+        if (lot == null && r.keepSide > 0) {
+            r.nextTry = now + (hurry ? 2 : 20);
+            return;
+        }
         LOG.info("REALM-KEEP-AGAIN {\"place\":\"{}\",\"found\":{}}", name(level, r), lot != null);
         if (lot != null) {
             lot.plan = "keep";
@@ -606,7 +618,7 @@ public final class Realms extends SavedData {
             case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 11);
             case "tower", "corner" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
                 : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 14);
-            case "keep" -> keep(level, r, p);
+            case "keep" -> site(level, r, p);
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
@@ -614,6 +626,10 @@ public final class Realms extends SavedData {
             case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 6 + 2 * r.tries);
             default -> Land.find(level, r, w, p, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
+        if (lot == null && r.keepSide > 0 && name.equals("keep")) {
+            r.nextTry = now + (hurry ? 2 : 20);                         // one side of the town after the other
+            return;
+        }
         if (mine && lot == null) {
             r.mineTries++;
             r.nextMine = now + (hurry ? 40 : 12000);
@@ -653,43 +669,138 @@ public final class Realms extends SavedData {
         return Land.fits(level, r, l, p, r.center.getX() + dx, r.center.getZ() + dz, tolerance) ? l : null;
     }
 
-    /** The castle: on the ground kept for it, or another side's, or where there is room; the harder it is, the more earth is moved. */
-    static Lot keep(ServerLevel level, Realm r, Plan p) {
-        Lot best = null;
-        int q = r.half - 21, o = r.half + 26, e = r.half + 34;
-        int[][] sides = {{0, -q, 0}, {q, 0, 1}, {-q, 0, 3}, {0, q, 2}, {0, -o, 0}, {o, 0, 1}, {-o, 0, 3}, {0, o, 2}, {-e, -e, 0}, {e, -e, 0}, {-e, e, 2}, {e, e, 2}, {0, -o - 20, 0}, {o + 20, 0, 1}, {-o - 20, 0, 3}, {0, o + 20, 2}};
-        boolean quay = r.tries >= 2 || seaside;                          // on dry land if there is any; else in the water, on a quay of their own
-        // (r113, "地形に合わせて") of the four sides within the wall the one where it would look out over the town: a rise of the ground is worth more to a castle than a level place. Then outside it
-        double least = Double.MAX_VALUE;
-        for (int i = 0; i < (quay ? sides.length : 8); i++) {
-            for (int dx = -10; dx <= 10; dx += 5) {
-                for (int dz = -10; dz <= 10; dz += 5) {
-                    Lot l = new Lot();
-                    l.plan = "keep";
-                    l.turn = sides[i][2];
-                    if (!Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 12 + r.tries * 3, quay)) {
-                        continue;
-                    }
-                    if (!seaside && Math.abs(l.y - r.center.getY()) > Math.min(28, 14 + 3 * r.tries)) {
-                        continue;                                       // not in the ravine beside the town: it was forty-four down once
-                    }
-                    double score = seaside ? -wet(level, l) : l.aux - 1.1 * Math.max(-6, Math.min(12, l.y - r.center.getY())) + (Math.abs(dx) + Math.abs(dz)) * 0.1 + (i == 0 ? -2 : 0);
-                    // a forecourt between it and the square
-                    int gap = Math.max(Math.abs(sides[i][0] + dx) - l.w / 2, Math.abs(sides[i][1] + dz) - l.d / 2) - 7;
-                    score += gap < 7 && !seaside ? (7 - gap) * 1.5 : 0;
-                    if (score < least) {
-                        least = score;
-                        best = l;
-                    }
-                }
-            }
-            if (best != null && (i >= 3 || seaside) && (!seaside || wet(level, best) > 40 || i == sides.length - 1)) {
-                LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"above\":{},\"slope\":{},\"tries\":{},\"wetOf100\":{}}", name(level, r), i, best.middle().toShortString(), best.y - r.center.getY(), best.aux,
-                    r.tries, wet(level, best));
-                return best;
-            }
+    /** Land the castle's builders need, there while someone is in the town (the pack's own five chunks do not reach that far); it goes again six seconds after the last asking. */
+    static final net.minecraft.server.level.TicketType<ChunkPos> LAND = net.minecraft.server.level.TicketType.create("oror_castle", java.util.Comparator.comparingLong(ChunkPos::toLong), 120);
+
+    static void land(ServerLevel level, BlockPos at, int by) {
+        ChunkPos p = new ChunkPos(at);
+        level.getChunkSource().addRegionTicket(LAND, p, by, p);
+    }
+
+    /** How far from the middle of the town the middle of its castle lies: before the gate, over a strip of open ground. */
+    private static BlockPos ward(Realm r, Plan p, int side, int across, int out) {
+        int q = r.half + 9 + p.d / 2 + out;
+        return r.center.offset(side == 0 ? across : side == 1 ? q : side == 2 ? -across : -q, 0, side == 0 ? -q : side == 1 ? across : side == 2 ? q : -across);
+    }
+
+    /** One side of the town at each call, as its land comes; when all four have been looked at, the best. null and r.keepSide 0: there is none. */
+    private static Lot site(ServerLevel level, Realm r, Plan p) {
+        if (r.keepSide == 0) {
+            r.keepBest = null;
+            r.keepScore = Double.MAX_VALUE;
+        }
+        int side = r.keepSide & 3;
+        BlockPos mid = ward(r, p, side, 0, 8);
+        land(level, mid, 5);
+        int h = Math.max(p.w, p.d) / 2 + 22;
+        if (!level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
+            r.keepSide |= 8;                                            // (it comes)
+            return null;
+        }
+        survey(level, r, p, side);
+        if (side < 3) {
+            r.keepSide = side + 1 | 8;
+            return null;
+        }
+        r.keepSide = 0;
+        Lot best = r.keepBest;
+        r.keepBest = null;
+        if (best != null) {
+            LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"above\":{},\"slope\":{},\"tries\":{},\"wetOf100\":{}}", name(level, r), best.turn, best.middle().toShortString(), best.y - r.center.getY(), best.aux,
+                r.tries, wet(level, best));
         }
         return best;
+    }
+
+    /** The same at once, for land that is there. */
+    static Lot keep(ServerLevel level, Realm r, Plan p) {
+        r.keepBest = null;
+        r.keepScore = Double.MAX_VALUE;
+        for (int side = 0; side < 4; side++) {
+            BlockPos mid = ward(r, p, side, 0, 8);
+            int h = Math.max(p.w, p.d) / 2 + 22;
+            if (level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
+                survey(level, r, p, side);
+            }
+        }
+        return r.keepBest;
+    }
+
+    /**
+     * (r114, the user: "サイズが小さいしチープすぎるんよ") A castle is ninety blocks wide now and stands without the wall, before the gate of one side, its own gate to the town's. Every fourth column of its ground is looked at: it lies on a rise if
+     * there is one, not in a gorge; what falls away under it gets a foot of masonry (Terrace), what rises is cut.
+     */
+    private static void survey(ServerLevel level, Realm r, Plan p, int side) {
+        java.util.HashMap<Long, Integer> seen = new java.util.HashMap<>();
+        int turn = new int[] {0, 1, 2, 3}[side], range = 24 + 5 * r.tries, most = 20 + 5 * r.tries;
+        for (int out = 0; out <= 16; out += 8) {
+            for (int across = -20; across <= 20; across += 10) {
+                Lot l = new Lot();
+                l.plan = "keep";
+                l.turn = turn;
+                l.w = p.width(turn);
+                l.d = p.depth(turn);
+                l.h = p.h;
+                BlockPos m = ward(r, p, side, across, out);
+                l.x = m.getX() - l.w / 2;
+                l.z = m.getZ() - l.d / 2;
+                int[] g = new int[(l.w / 4 + 1) * (l.d / 4 + 1)];
+                int n = 0, sea = 0, deep = 0, built = 0, water = Integer.MIN_VALUE;
+                for (int x = l.x; x < l.x + l.w; x += 4) {
+                    for (int z = l.z; z < l.z + l.d; z += 4) {
+                        int fx = x, fz = z;
+                        int v = seen.computeIfAbsent(BlockPos.asLong(x, 0, z), k -> Land.ground(level, fx, fz));
+                        if (v == Land.BUILT) {
+                            built++;
+                        } else if (v == Land.WET) {
+                            int[] w = Land.water(level, x, z);
+                            sea++;
+                            if (w == null) {
+                                deep++;
+                            } else {
+                                water = Math.max(water, w[0]);
+                                g[n++] = w[0];
+                            }
+                        } else {
+                            g[n++] = v;
+                        }
+                    }
+                }
+                int all = n + deep + built;
+                if (n < all * 3 / 4 || built > all / 25 || deep > all / 12 || !seaside && r.tries < 2 && sea > all / 4) {
+                    continue;
+                }
+                java.util.Arrays.sort(g, 0, n);
+                int lo = g[n / 20], hi = g[n - 1 - n / 20], y = Math.max(g[n * 6 / 10], water == Integer.MIN_VALUE ? Integer.MIN_VALUE : water + 1);
+                if (hi - lo > range || Math.abs(y - r.center.getY()) > most || y + p.h > level.getMaxBuildHeight() - 4) {
+                    continue;
+                }
+                l.y = y;
+                l.aux = hi - lo;
+                BoundingBox mine = l.box(4);
+                boolean free = !jp.oror.reborn.village.BuildingGuard.inCapital(m, 64 + l.w / 2);
+                for (Realm o : get(level).all) {
+                    for (Lot q : o.lots) {
+                        BoundingBox b = q.box(0);
+                        free &= q.bare() || b.minX() > mine.maxX() || b.maxX() < mine.minX() || b.minZ() > mine.maxZ() || b.maxZ() < mine.minZ();
+                    }
+                    free &= o == r || !o.about(m.getX(), m.getZ(), l.w / 2 + 10);
+                }
+                for (Lot q : r.lots) {
+                    BoundingBox b = q.box(0);
+                    free &= q.bare() || b.minX() > mine.maxX() || b.maxX() < mine.minX() || b.minZ() > mine.maxZ() || b.maxZ() < mine.minZ();
+                }
+                if (!free || jp.oror.reborn.worldgen.Apart.near(level, m.getX(), m.getZ(), l.w / 2 + 30)) {
+                    continue;
+                }
+                double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.12 + out * 0.25 + (side == 0 ? -2 : 0);
+                score += Terrace.approach(level, l, p) < 0 ? 12 : 0;
+                if (score < r.keepScore) {
+                    r.keepScore = score;
+                    r.keepBest = l;
+                }
+            }
+        }
     }
 
     /** (for the check) The castle in the water where there is some. */
@@ -785,7 +896,7 @@ public final class Realms extends SavedData {
     }
 
     List<Mob> people(ServerLevel level, Realm r) {
-        AABB in = new AABB(r.center).inflate(r.half + 24, 48, r.half + 24);
+        AABB in = r.land(24, 48);
         List<Mob> out = new ArrayList<>();
         if (r.dark) {
             out.addAll(level.getEntitiesOfClass(Raider.class, in, x -> x.isAlive() && x.getPersistentData().hasUUID(KEY) && x.getPersistentData().getUUID(KEY).equals(r.id)));
@@ -881,12 +992,12 @@ public final class Realms extends SavedData {
 
     /** (the hands' check: all eight of a camp had gone after something and not come back; the store stood half built for five minutes) Who is far out with no foe near the place comes home. */
     private static void strays(ServerLevel level, Realm r) {
-        int far = r.half + 24, h = r.half + 170;
+        int h = r.half + 230;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(r.center).inflate(h, 100, h), x -> x.isAlive() && !x.isPassenger() && !x.isNoAi() && x.getPersistentData().hasUUID(KEY)
-            && x.getPersistentData().getUUID(KEY).equals(r.id) && Math.max(Math.abs(x.getX() - r.center.getX()), Math.abs(x.getZ() - r.center.getZ())) > far)) {
+            && x.getPersistentData().getUUID(KEY).equals(r.id) && !r.about(x.getX(), x.getZ(), 24))) {
             LivingEntity t = m.getTarget();
             CompoundTag d = m.getPersistentData();
-            if (t != null && t.isAlive() && Math.max(Math.abs(t.getX() - r.center.getX()), Math.abs(t.getZ() - r.center.getZ())) < far + 16) {
+            if (t != null && t.isAlive() && r.about(t.getX(), t.getZ(), 40)) {
                 d.remove("OrorStray");
                 continue;
             }

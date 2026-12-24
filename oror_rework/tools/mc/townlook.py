@@ -1,7 +1,7 @@
 """townlook.py <colors.json> <out dir> [names...]: a country's houses in two rows, saved to a scratch folder and pictured."""
 import importlib, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from castlelook import LAND  # noqa: E402
+from grandlook import LAND  # noqa: E402
 TOWNS = {}
 for m in ('houses_a', 'houses_b', 'houses_c'):
     try: TOWNS.update(importlib.import_module(m).TOWNS)

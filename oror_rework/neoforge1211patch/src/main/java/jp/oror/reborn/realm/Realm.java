@@ -164,6 +164,40 @@ public final class Realm {
         return kingdom ? n + "の闇の王国" : n + "の" + title();
     }
 
+    /** (r114) The castle, standing or going up; it lies without the wall. */
+    Lot castle() {
+        if (work != null && work.plan.equals("keep")) {
+            return work;
+        }
+        for (Lot l : lots) {
+            if (l.done && l.plan.equals("keep")) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    /** Whether that is in the town or that near it, or by its castle. */
+    boolean about(double x, double z, int by) {
+        if (Math.abs(center.getX() - x) <= half + by && Math.abs(center.getZ() - z) <= half + by) {
+            return true;
+        }
+        Lot c = castle();
+        return c != null && x >= c.x - by - 6 && x <= c.x + c.w + by + 6 && z >= c.z - by - 6 && z <= c.z + c.d + by + 6;
+    }
+
+    /** All of that, for a look at who is there. */
+    net.minecraft.world.phys.AABB land(int by, int up) {
+        net.minecraft.world.phys.AABB a = new net.minecraft.world.phys.AABB(center).inflate(half + by, up, half + by);
+        Lot c = castle();
+        return c == null ? a : a.minmax(net.minecraft.world.phys.AABB.of(c.box(by)));
+    }
+
+    /** The four grounds a castle may have, looked at one after another (Realms.site); not kept. */
+    int keepSide;
+    Lot keepBest;
+    double keepScore;
+
     boolean has(String plan) {
         for (Lot l : lots) {
             if (l.done && l.plan.equals(plan)) {

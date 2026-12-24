@@ -30,7 +30,12 @@ final class Route {
 
     /** Cell after cell, from a place to within six of the middle; null if there is no way or none was found in time. */
     static List<int[]> find(ServerLevel l, Realm r, BlockPos from) {
-        int cx = r.center.getX(), cz = r.center.getZ(), reach = Math.max(Math.abs(from.getX() - cx), Math.abs(from.getZ() - cz)) + 30, gone = 0;
+        return find(l, r, from, r.center, 6);
+    }
+
+    /** The same to another place, to within so many of it. */
+    static List<int[]> find(ServerLevel l, Realm r, BlockPos from, BlockPos goal, int within) {
+        int cx = goal.getX(), cz = goal.getZ(), reach = Math.max(Math.abs(from.getX() - cx), Math.abs(from.getZ() - cz)) + 30, gone = 0;
         Map<Long, Cell> seen = new HashMap<>();
         Map<Long, Double> best = new HashMap<>();
         PriorityQueue<Node> open = new PriorityQueue<>(java.util.Comparator.comparingDouble(Node::full));
@@ -47,7 +52,7 @@ final class Route {
             if (n.cost > best.getOrDefault(key(c.x, c.z), 0.0) + 1.0E-6) {
                 continue;
             }
-            if (Math.max(Math.abs(c.x - cx), Math.abs(c.z - cz)) <= 6) {
+            if (Math.max(Math.abs(c.x - cx), Math.abs(c.z - cz)) <= within) {
                 List<int[]> out = new ArrayList<>();
                 for (Node q = n; q != null; q = q.from) {
                     out.add(0, new int[] {q.c.x, q.c.z});

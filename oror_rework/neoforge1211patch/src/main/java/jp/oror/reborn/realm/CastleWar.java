@@ -74,7 +74,7 @@ public final class CastleWar {
     static final Logger LOG = LoggerFactory.getLogger("OROR Castle");
     static final String MAN = "oror_keep_man", ARMY = "oror_siege", OF = "OrorKeepOf", POST = "OrorKeepPost", WAY = "OrorSiegeWay";
     private static final ResourceLocation GRIT = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "siege_grit");
-    static final int MEN = 8, GATE = 480;
+    static final int GATE = 900;
     /** Attackers on their own (off: only by command). */
     static boolean enabled = true;
 
@@ -314,14 +314,14 @@ public final class CastleWar {
     private static void garrison(Castle c, long now) {
         if (!c.r.manned) {
             c.r.manned = true;
-            for (int i = 0; i < Math.min(MEN, c.posts.length); i++) {
+            for (int i = 0; i < c.posts.length; i++) {
                 man(c, i);
             }
             float yaw = new float[] {0, 90, 180, 270}[c.lot.turn & 3];
             for (BlockPos g : c.guns) {
                 Realms.gun(c.l, c.r, g, yaw, "tow");
             }
-            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"gate\":{}}", Style.of(c.r).id(), Math.min(MEN, c.posts.length), c.guns.length, c.gate.length);
+            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"gate\":{}}", Style.of(c.r).id(), c.posts.length, c.guns.length, c.gate.length);
             Realms.get(c.l).setDirty();
             return;
         }
@@ -331,7 +331,7 @@ public final class CastleWar {
         c.nextMan = now + 1200;                                         // one in the place of one that fell, a minute each
         Set<Integer> held = new HashSet<>();
         c.men.forEach(m -> held.add(m.getPersistentData().getInt(POST)));
-        for (int i = 0; i < Math.min(MEN, c.posts.length); i++) {
+        for (int i = 0; i < c.posts.length; i++) {
             if (!held.contains(i)) {
                 man(c, i);
                 return;
@@ -964,34 +964,34 @@ public final class CastleWar {
         }
     }
 
-    /** The way they come: from without the town through a gate of its wall to its middle, and up the castle's road; or that road alone. */
+    /** The way they come: over the open ground between the town's wall and the castle, from the one side or the other, to its bridge; and in over it to the gate. */
     private static List<BlockPos> march(Castle c) {
         List<BlockPos> out = new ArrayList<>();
-        int far = c.r.half + 16, first = c.l.random.nextInt(4);
-        List<int[]> up = Route.find(c.l, c.r, c.front.atY(ground(c, c.front)));
-        for (int k = 0; k < 4 && out.isEmpty() && up != null; k++) {
-            int s = (first + k) & 3, x = c.r.center.getX() + new int[] {0, far, 0, -far}[s], z = c.r.center.getZ() + new int[] {-far, 0, far, 0}[s];
-            BlockPos from = new BlockPos(x, 0, z);
-            if (!c.l.isPositionEntityTicking(from) || c.all.inflate(30).contains(x, c.all.minY + 1, z)) {
-                continue;
-            }
-            int g = Land.ground(c.l, x, z);
-            List<int[]> in = g == Land.WET || g == Land.BUILT ? null : Route.find(c.l, c.r, from.atY(g));
-            if (in != null) {
-                in.forEach(q -> out.add(new BlockPos(q[0], ground(c, new BlockPos(q[0], 0, q[1])), q[1])));
+        // the edge of the castle's ground before the gate
+        BlockPos door = c.mid;
+        while (door.getX() >= c.lot.x && door.getX() < c.lot.x + c.lot.w && door.getZ() >= c.lot.z && door.getZ() < c.lot.z + c.lot.d) {
+            door = door.relative(c.out);
+        }
+        door = door.relative(c.out, 3);
+        Direction side = c.l.random.nextBoolean() ? c.out.getClockWise() : c.out.getCounterClockWise();
+        for (int far = 72; far >= 30 && out.isEmpty(); far -= 14) {
+            for (int k = 0; k < 2 && out.isEmpty(); k++, side = side.getOpposite()) {
+                BlockPos from = door.relative(side, far);
+                int g = c.l.isPositionEntityTicking(from) ? Land.ground(c.l, from.getX(), from.getZ()) : Land.WET;
+                List<int[]> in = g == Land.WET || g == Land.BUILT ? null : Route.find(c.l, c.r, from.atY(g), door, 2);
+                if (in != null) {
+                    in.forEach(q -> out.add(new BlockPos(q[0], ground(c, new BlockPos(q[0], 0, q[1])), q[1])));
+                }
             }
         }
-        if (up != null) {
-            for (int i = up.size() - 1; i >= 0; i--) {
-                out.add(new BlockPos(up.get(i)[0], ground(c, new BlockPos(up.get(i)[0], 0, up.get(i)[1])), up.get(i)[1]));
-            }
-        }
-        if (out.size() < 12) {                                          // the castle stands hard by the square: from thirty blocks before it
-            out.clear();
-            for (int i = 30; i > 0; i -= 3) {
-                BlockPos p = c.mid.relative(c.out, i);
+        if (out.isEmpty()) {                                            // no way along there: straight up to it
+            for (int i = 24; i > 0; i -= 3) {
+                BlockPos p = door.relative(c.out, i);
                 out.add(p.atY(ground(c, p)));
             }
+        }
+        for (BlockPos p = door; p.distManhattan(c.mid.atY(p.getY())) > 1 && out.size() < 400; p = p.relative(c.out.getOpposite())) {
+            out.add(p.atY(c.lot.y));
         }
         return out;
     }

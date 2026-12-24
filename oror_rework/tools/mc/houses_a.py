@@ -1,8 +1,76 @@
 """houses_a.py (r113): the towns of the West, of Wa, of Hua, of the Sands and of the red earth."""
 import math
 from housekit import *  # noqa: F401,F403
-from castles_a import tileroof, chidori
-from castles_b import yellowroof
+
+
+
+def yellowroof(h, x0, z0, x1, z1, y, out, up, wall_under='red'):
+    """A Hua roof of one storey: it sweeps, its corners fly up, brackets of blue and green under it."""
+    g = h.g; o = out; yy = y
+    for x in range(x0 - 1, x1 + 2):                                    # the brackets
+        for z in range(z0 - 1, z1 + 2):
+            if x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
+                k = x + z
+                g.set(x, y - 1, z, ('warped_planks' if k % 2 else 'cyan_terracotta') if g.empty(x, y - 1, z) else g.get(x, y - 1, z))
+    n = out + up
+    for i in range(n + 1):
+        o = out - i; l, r, t, b = x0 - o, x1 + o, z0 - o, z1 + o
+        if l > r or t > b:
+            break
+        yy = y + (0, 1, 1, 2)[min(i, 3)] + max(0, i - 3)
+        for x in range(l, r + 1):
+            for z in range(t, b + 1):
+                if x in (l, r) or z in (t, b):
+                    f = 'east' if x == l else 'west' if x == r else 'south' if z == t else 'north'; cor = x in (l, r) and z in (t, b)
+                    g.set(x, yy, z, SL(h.rb, 'top') if i == 0 else SL(h.rb) if i == 1 else h.roof if cor else stair(h.rs, f))
+                    if yy > y and g.empty(x, yy - 1, z) and x0 <= x <= x1 and z0 <= z <= z1:
+                        g.set(x, yy - 1, z, h.roof)
+                    if i == 0:                                         # the edge climbs to its corners
+                        near = min(min(x - l, r - x) if z in (t, b) else 99, min(z - t, b - z) if x in (l, r) else 99)
+                        if near == 1:
+                            g.set(x, yy + 1, z, SL(h.rb))
+                        elif near == 0:
+                            g.set(x, yy, z, AIR); g.set(x, yy + 1, z, h.roof if False else SL(h.rb, 'top')); g.set(x, yy + 1, z, stair(h.rs, {(1, 1): 'south', (0, 1): 'south', (1, 0): 'north', (0, 0): 'north'}[(int(x == l), int(z == t))], 'top'))
+    return yy
+
+def tileroof(h, x0, z0, x1, z1, y, out=2, up=2, close=False):
+    """The eaves of a storey: a shallow roof all round, its edge a slab lower and its corners lifted, white under it."""
+    g = h.g
+    for o in range(out, -up, -1):
+        yy = y + out - o if o < out else y
+        l, r, t, b = x0 - o, x1 + o, z0 - o, z1 + o
+        if l > r or t > b:
+            break
+        for x in range(l, r + 1):
+            for z in range(t, b + 1):
+                if x in (l, r) or z in (t, b):
+                    f = 'east' if x == l else 'west' if x == r else 'south' if z == t else 'north'; cor = x in (l, r) and z in (t, b)
+                    if o == out:
+                        g.set(x, y, z, SL(h.rb, 'top') if not cor else h.roof)
+                        if cor:
+                            g.set(x, y + 1, z, SL(h.rb))
+                    else:
+                        g.set(x, yy, z, h.roof if cor else stair(h.rs, f))
+                        if o > 0 and g.empty(x, yy - 1, z):
+                            g.set(x, yy - 1, z, 'white_concrete' if o == 1 else SL('dark_oak_slab', 'top')) if o == 1 else None
+
+
+def chidori(h, x, y, z, f, w, deep=3, gold=True, white='white_concrete'):
+    """A gable that stands on the slope of a roof and looks out: the three-cornered kind."""
+    g = h.g; dx, dz = DIRS[f]; sx, sz = abs(dz), abs(dx)
+    for k in range(0, deep + 1):
+        for q in range(-w, w + 1):
+            top = y + w - abs(q); a, b = x + sx * q - dx * k, z + sz * q - dz * k
+            if k == 0 and abs(q) < w:
+                for yy in range(y, top):
+                    g.set(a + dx * 0, yy, b, white if (q or yy != y + 1) else 'dark_oak_trapdoor[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % f if False else white)
+            for kk in ((-1, 0) if k == 0 else (0,)):
+                aa, bb = a - dx * kk * 1 + (0), b - dz * kk
+                g.set(aa, top, bb, stair(h.rs, ({1: ('west', 'east'), 0: ('north', 'south')}[sx][1 if q < 0 else 0])) if q else h.roof)
+                if q == 0:
+                    g.set(aa, top + 1, bb, SL(h.rb))
+    if gold:
+        g.set(x + dx, y + w - 1, z + dz, 'gold_block')
 
 
 def butts(b, xs, z):

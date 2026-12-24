@@ -219,6 +219,6 @@ final class Mine {
     }
 
     static List<Villager> people(ServerLevel l, Realm r) {
-        return l.getEntitiesOfClass(Villager.class, new AABB(r.center).inflate(r.half + 24, 60, r.half + 24), Villager::isAlive);
+        return l.getEntitiesOfClass(Villager.class, r.land(24, 60), Villager::isAlive);
     }
 }

@@ -2,7 +2,7 @@
 stair would be cut off by it."""
 from castlekit import *  # noqa: F401,F403
 
-OPEN = ('air', 'lantern', 'torch', 'carpet', 'ladder', 'campfire', 'banner', 'rod', 'chain', '_door', 'vine', 'flower', 'pressure', 'bell', 'candle', 'short_grass')
+OPEN = ('lantern', 'torch', 'carpet', 'ladder', 'campfire', 'banner', 'rod', 'chain', '_door', 'vine', 'flower', 'pressure', 'bell', 'candle', 'short_grass', 'petals', 'fern', 'tulip', 'poppy', 'allium', 'bluet', 'daisy', 'cornflower', 'dead_bush', 'hanging_roots')
 
 
 def name(s):
@@ -11,7 +11,7 @@ def name(s):
 
 def is_open(s):
     n = name(s)
-    return n is None or n in ('air', 'cave_air') or any(q in n for q in OPEN) and 'trapdoor' not in n and n not in ('sea_lantern', 'jack_o_lantern')
+    return n is None or n in ('air', 'cave_air', 'light') or n == 'snow' and any('layers=%d]' % q in s for q in (1, 2, 3, 4)) or any(q in n for q in OPEN) and 'trapdoor' not in n and n not in ('sea_lantern', 'jack_o_lantern')
 
 
 class Home:
@@ -98,14 +98,14 @@ class Home:
         return 'stairs' in s and 'half=bottom' in s or 'slab' in s and 'type=bottom' in s
 
     def reach(self, block=()):
-        a = self.start; seen = {a}; Q = [a]; lad = lambda c: name(self.g.get(*c)) == 'ladder'
+        a = self.start; seen = {a}; Q = [a]; lad = lambda c: name(self.g.get(*c)) == 'ladder'; L = getattr(self, 'lim', (3, 52))
         while Q:
             n = []
             for (x, y, z) in Q:
                 for dx, dz in DIRS.values():
                     for dy in (0, 1, -1):
                         c = (x + dx, y + dy, z + dz)
-                        if c in seen or c in block or not (3 <= c[0] <= 52 and 3 <= c[2] <= 52) or not self._stand(c):
+                        if c in seen or c in block or not (L[0] <= c[0] <= L[1] and L[0] <= c[2] <= L[1]) or not self._stand(c):
                             continue
                         if dy == 1 and not is_open(self.g.get(x, y + 2, z)):
                             continue

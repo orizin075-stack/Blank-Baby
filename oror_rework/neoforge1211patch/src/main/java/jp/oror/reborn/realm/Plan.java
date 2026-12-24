@@ -102,15 +102,31 @@ final class Plan {
             ListTag q = c.getList("pos", Tag.TAG_INT);
             parts.add(new Part(q.getInt(0), q.getInt(1), q.getInt(2), states[c.getInt("state")], c.contains("nbt") ? c.getCompound("nbt") : null));
         }
-        parts.sort(Comparator.comparingInt((Part p) -> leans(p.state) ? 1 : 0).thenComparingInt(Part::y));
         ListTag s = t.getList("size", Tag.TAG_INT);
+        if (t.contains("cells")) {                                      // (r114) the castles: runs along x, then z, then y (structgen.py, dense)
+            java.util.Map<Integer, CompoundTag> held = new HashMap<>();
+            int w = s.getInt(0), d = s.getInt(2), at = 0;
+            for (Tag b : t.getList("be", Tag.TAG_COMPOUND)) {
+                ListTag q = ((CompoundTag) b).getList("pos", Tag.TAG_INT);
+                held.put((q.getInt(1) * d + q.getInt(2)) * w + q.getInt(0), ((CompoundTag) b).getCompound("nbt"));
+            }
+            for (int v : t.getIntArray("cells")) {
+                int n = v >>> 12, k = v & 4095;
+                for (int i = at; k > 0 && i < at + n; i++) {
+                    parts.add(new Part(i % w, i / (w * d), i / w % d, states[k - 1], held.get(i)));
+                }
+                at += n;
+            }
+        }
+        parts.sort(Comparator.comparingInt((Part p) -> leans(p.state) ? 1 : 0).thenComparingInt(Part::y));
         return new Plan(s.getInt(0), s.getInt(1), s.getInt(2), parts);
     }
 
     private static boolean leans(BlockState s) {
         var b = s.getBlock();
         return b instanceof DoorBlock || b instanceof BedBlock || b instanceof BaseTorchBlock || b instanceof LanternBlock || b instanceof BushBlock
-            || b instanceof LadderBlock || b instanceof CarpetBlock || b instanceof BellBlock || b instanceof BasePressurePlateBlock || b instanceof TrapDoorBlock
+            || b instanceof LadderBlock || b instanceof CarpetBlock || b instanceof BellBlock || b instanceof BasePressurePlateBlock || b instanceof net.minecraft.world.level.block.VineBlock || b instanceof net.minecraft.world.level.block.SnowLayerBlock || b instanceof net.minecraft.world.level.block.AbstractCandleBlock
+            || b instanceof TrapDoorBlock
             || !s.getFluidState().isEmpty();
     }
 
