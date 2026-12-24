@@ -1,0 +1,64 @@
+package jp.oror.reborn.raid;
+
+import java.util.List;
+import jp.oror.reborn.royal.RoyalMob;
+import jp.oror.reborn.royal.RoyalRole;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+
+/** (r113) The calamity as its check sees it (ci.CalamityTest). */
+public final class CalamityProbe {
+    private CalamityProbe() {
+    }
+
+    /** How many live there, and how many kings; null if no kingdom is there. */
+    public static int[] people(ServerLevel l, BlockPos p) {
+        Calamity.Place at = Calamity.place(l, p);
+        if (at == null) {
+            return null;
+        }
+        List<LivingEntity> all = GodInvasion.residents(l, at.middle(), at.reach() + 60);
+        return new int[] {all.size(), (int) all.stream().filter(x -> x instanceof RoyalMob m && m.role() == RoyalRole.KING).count()};
+    }
+
+    public static boolean begin(ServerLevel l, BlockPos p) {
+        Calamity.hurry = true;
+        Calamity.Place at = Calamity.place(l, p);
+        return at != null && Calamity.begin(l, at, 40) != null;
+    }
+
+    public static boolean on() {
+        return Calamity.now != null;
+    }
+
+    public static int came() {
+        return Calamity.now == null ? Calamity.last.contains("\"came\":7") ? 7 : 0 : Calamity.now.come;
+    }
+
+    public static String gods() {
+        StringBuilder b = new StringBuilder();
+        if (Calamity.now != null) {
+            Calamity.now.gods.forEach(g -> b.append(b.isEmpty() ? "" : " ").append(g.spec.id).append('=').append(Calamity.now.kills.getOrDefault(g.spec.id, 0)));
+        }
+        return b.toString();
+    }
+
+    public static void stop() {
+        if (Calamity.now != null) {
+            Calamity.end(Calamity.now, "stopped");
+        }
+    }
+
+    public static int owed(ServerLevel l) {
+        return Calamity.Memory.of(l).dead.size();
+    }
+
+    public static String last() {
+        return Calamity.last.isEmpty() ? "{}" : Calamity.last;
+    }
+
+    public static void done() {
+        Calamity.hurry = false;
+    }
+}
