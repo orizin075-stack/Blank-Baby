@@ -78,7 +78,7 @@ public final class GuardTest {
         final Map<String, Object> result = new LinkedHashMap<>();
         Mob guard, villageGuard, dummy;
         int stage;
-        int royal;
+        int royal, casting, loading;
         int shotsBefore, arrowsBefore;
         /** (059g) what the village's people with guns dealt the dummy in a stage (it is made whole every tick) */
         float dealt;
@@ -318,6 +318,8 @@ public final class GuardTest {
                 r.dummy.setDeltaMovement(Vec3.ZERO);
                 r.dummy.setHealth(r.dummy.getMaxHealth());
                 r.guard.setTarget(r.dummy);
+                r.casting = t == 1 ? 0 : r.casting + (((RoyalMob) r.guard).isCasting() ? 1 : 0);
+                r.loading = t == 1 ? 0 : r.loading + (reloading(r.guard.getMainHandItem()) ? 1 : 0);
                 if (t == 1) {
                     CompoundTag d = r.guard.getPersistentData();
                     r.shotsBefore = d.getInt("RoyalNativeShots") + d.getInt("RoyalMeleeHits");
@@ -330,7 +332,7 @@ public final class GuardTest {
                         + BuiltInRegistries.ITEM.getKey(r.guard.getMainHandItem().getItem()).getPath() + "+"
                         + BuiltInRegistries.ITEM.getKey(r.guard.getOffhandItem().getItem()).getPath()
                         + " hits/shots " + (d.getInt("RoyalNativeShots") + d.getInt("RoyalMeleeHits") - r.shotsBefore)
-                        + " arrows " + arrows + " dist " + String.format("%.1f", r.guard.distanceTo(r.dummy)));
+                        + " arrows " + arrows + " casting " + r.casting + " reloading " + r.loading + " of 80 dist " + String.format("%.1f", r.guard.distanceTo(r.dummy)));
                     for (Arrow a : r.level.getEntitiesOfClass(Arrow.class, new AABB(r.guard.blockPosition()).inflate(60), a -> a.getOwner() == r.guard)) {
                         a.discard();
                     }
@@ -432,6 +434,10 @@ public final class GuardTest {
         LOG.info("GUARD-RESULT {}", json(r.result));
         run = null;
         resultLogged = true;
+    }
+
+    private static boolean reloading(ItemStack s) {
+        return s.getItem() instanceof com.atsuishio.superbwarfare.item.gun.GunItem && com.atsuishio.superbwarfare.data.gun.GunData.from(s).reloading();
     }
 
     private static String json(Object o) {
