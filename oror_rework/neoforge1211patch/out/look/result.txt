@@ -1,68 +1,104 @@
-526 screen dev.aika.smsn.client.gui.screen.VersionCheckWarningScreen in TITLE
-626 screenshot popup_VersionCheckWarningScreen
-626 press gui.proceed
-627 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-728 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-788 press selectWorld.create
-789 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-889 screenshot popup_ConfirmScreen
-889 press gui.yes
-890 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-925 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-925 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-925 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-925 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-925 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-926 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-926 chat: OrorTester has made the advancement [Suit Up]
-926 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-926 chat: OrorTester has made the advancement [Ice and Fire]
-926 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-977 screen none in LOADING
-986 chat: Your game mode has been updated to Creative Mode
-996 chat: Battle dimension backup completed.
-1007 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-1021 stage at -48 95 448
-1177 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-1217 castles only: planned to tick 3960
-1687 screenshot c_folk_kara_south
-1767 screenshot c_folk_kara_north
-1837 screenshot c_folk_kara_street
-1997 screenshot c_folk_wa_south
-2077 screenshot c_folk_wa_north
-2147 screenshot c_folk_wa_street
-2307 screenshot c_folk_south
-2387 screenshot c_folk_north
-2457 screenshot c_folk_street
-2617 screenshot c_folk_sand_south
-2697 screenshot c_folk_sand_north
-2767 screenshot c_folk_sand_street
-2927 screenshot c_folk_terra_south
-3007 screenshot c_folk_terra_north
-3077 screenshot c_folk_terra_street
-3237 screenshot c_folk_snow_south
-3317 screenshot c_folk_snow_north
-3387 screenshot c_folk_snow_street
-3547 screenshot c_folk_jungle_south
-3627 screenshot c_folk_jungle_north
-3697 screenshot c_folk_jungle_street
-3857 screenshot c_dark_south
-3937 screenshot c_dark_north
-4007 screenshot c_dark_street
-4167 screenshot c_dark_ash_south
-4247 screenshot c_dark_ash_north
-4317 screenshot c_dark_ash_street
-4477 screenshot c_dark_ice_south
-4557 screenshot c_dark_ice_north
-4627 screenshot c_dark_ice_street
-4727 screenshot g_guards_rest
-4757 screenshot g_common_foe_0
-4765 screenshot g_common_foe_1
-4773 screenshot g_common_foe_2
-4781 screenshot g_common_foe_3
-4862 screenshot g_strong_foe_0
-4874 screenshot g_strong_foe_1
-4886 screenshot g_strong_foe_2
-4898 screenshot g_strong_foe_3
-4910 screenshot g_strong_foe_4
-4937 finished: complete (castles only)
+221 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+322 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+382 press selectWorld.create
+383 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+483 screenshot popup_ConfirmScreen
+483 press gui.yes
+484 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+513 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+513 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+513 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+513 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+513 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+513 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+514 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+515 chat: OrorTester has made the advancement [Suit Up]
+515 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+515 chat: OrorTester has made the advancement [Ice and Fire]
+609 screen none in LOADING
+616 chat: Your game mode has been updated to Creative Mode
+639 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+653 stage at -16 112 48
+809 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air]
+849 castles only: planned to tick 9860
+1319 screenshot c_folk_kara_south
+1399 screenshot c_folk_kara_north
+1469 screenshot c_folk_kara_street
+1629 screenshot c_folk_wa_south
+1709 screenshot c_folk_wa_north
+1779 screenshot c_folk_wa_street
+1939 screenshot c_folk_south
+2019 screenshot c_folk_north
+2089 screenshot c_folk_street
+2249 screenshot c_folk_sand_south
+2329 screenshot c_folk_sand_north
+2399 screenshot c_folk_sand_street
+2559 screenshot c_folk_terra_south
+2639 screenshot c_folk_terra_north
+2709 screenshot c_folk_terra_street
+2869 screenshot c_folk_snow_south
+2949 screenshot c_folk_snow_north
+3019 screenshot c_folk_snow_street
+3179 screenshot c_folk_jungle_south
+3259 screenshot c_folk_jungle_north
+3329 screenshot c_folk_jungle_street
+3489 screenshot c_dark_south
+3569 screenshot c_dark_north
+3639 screenshot c_dark_street
+3799 screenshot c_dark_ash_south
+3879 screenshot c_dark_ash_north
+3949 screenshot c_dark_ash_street
+4109 screenshot c_dark_ice_south
+4189 screenshot c_dark_ice_north
+4259 screenshot c_dark_ice_street
+4599 screenshot k_folk_kara_1
+4689 screenshot k_folk_kara_2
+4759 screenshot k_folk_kara_3
+4849 screenshot k_folk_kara_4
+5189 screenshot k_folk_wa_1
+5279 screenshot k_folk_wa_2
+5349 screenshot k_folk_wa_3
+5439 screenshot k_folk_wa_4
+5779 screenshot k_folk_1
+5869 screenshot k_folk_2
+5939 screenshot k_folk_3
+6029 screenshot k_folk_4
+6369 screenshot k_folk_sand_1
+6459 screenshot k_folk_sand_2
+6529 screenshot k_folk_sand_3
+6619 screenshot k_folk_sand_4
+6959 screenshot k_folk_terra_1
+7049 screenshot k_folk_terra_2
+7119 screenshot k_folk_terra_3
+7209 screenshot k_folk_terra_4
+7549 screenshot k_folk_snow_1
+7639 screenshot k_folk_snow_2
+7709 screenshot k_folk_snow_3
+7799 screenshot k_folk_snow_4
+8139 screenshot k_folk_jungle_1
+8229 screenshot k_folk_jungle_2
+8299 screenshot k_folk_jungle_3
+8389 screenshot k_folk_jungle_4
+8729 screenshot k_dark_1
+8819 screenshot k_dark_2
+8889 screenshot k_dark_3
+8979 screenshot k_dark_4
+9319 screenshot k_dark_ash_1
+9409 screenshot k_dark_ash_2
+9479 screenshot k_dark_ash_3
+9569 screenshot k_dark_ash_4
+9909 screenshot k_dark_ice_1
+9999 screenshot k_dark_ice_2
+10069 screenshot k_dark_ice_3
+10159 screenshot k_dark_ice_4
+10259 screenshot g_guards_rest
+10289 screenshot g_common_foe_0
+10297 screenshot g_common_foe_1
+10305 screenshot g_common_foe_2
+10313 screenshot g_common_foe_3
+10394 screenshot g_strong_foe_0
+10406 screenshot g_strong_foe_1
+10418 screenshot g_strong_foe_2
+10430 screenshot g_strong_foe_3
+10442 screenshot g_strong_foe_4
+10469 finished: complete (castles only)
