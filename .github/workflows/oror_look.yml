@@ -91,6 +91,8 @@ jobs:
           G=$RUNNER_TEMP/game; mkdir -p $G/mods
           if [ -n "$OROR_PACK" ]; then
             # (r76) the user's crash at the loading screen: the import exactly, its 179 mods, configs and modified jars
+            # (r114) the files' names as they were found once: asking the site for each of 169 took over half an hour on a bad day
+            mkdir -p "$RUNNER_TEMP/pack$OROR_PACK"; [ -f "$RUNNER_TEMP/pack$OROR_PACK/index.json" ] || cp $P/pack/index-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK/index.json" 2>/dev/null || true
             python3 -I $P/tools/fetch_pack.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" > $OUT/pack_fetch.txt 2>&1 || true
             tail -3 $OUT/pack_fetch.txt
             cp "$RUNNER_TEMP"/pack$OROR_PACK/*.jar $G/mods/
@@ -103,6 +105,7 @@ jobs:
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then python3 -I $P/tools/setup_nightfall.py $P/pack/r$OROR_PACK/oror-install $G/mods | tee $OUT/setup_nightfall.txt; fi
             ls $G/mods | wc -l | tee $OUT/mods_count.txt
             ls $G/mods > $OUT/mods.txt
+            if [ "${{ github.event.inputs.setup }}" = 1 ]; then exit 0; fi      # (r114) the import itself is all that is asked
             # (r95) each mod of the import: its CurseForge summary and its own description, for the user's list
             python3 -I $P/tools/mod_info.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" $OUT/mod_info.json | tee $OUT/mod_info_log.txt || true
             # (r101, the user: "バグで重い部分とか極端な部分") 14 dropped items cost a twentieth of the server's tick: the mods'
