@@ -140,7 +140,7 @@ public final class BuildingGuard {
 
     /** May a villager's miner dig here (before its own rules)? */
     public static boolean minerMay(ServerLevel sl, BlockPos p) {
-        return !sl.canSeeSky(p.above()) && !inCapital(p, 3);
+        return !sl.canSeeSky(p.above()) && !inCapital(p, 3) && !jp.oror.reborn.realm.Realms.built(sl, p);   // (r114) nor under the houses their own town has built
     }
 
     private static boolean hostile(Entity e) {

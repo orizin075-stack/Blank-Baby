@@ -553,7 +553,7 @@ def terra(P):
             for y in (1, 2, 3):
                 if abs(dx) + abs(dz) + (y - 1) < 3:
                     g.set(33 + dx, y, 32 + dz, 'terracotta' if (dx or dz or y == 3) else AIR)
-    g.set(33, 1, 33, 'furnace[facing=south,lit=true]'); g.set(33, 4, 32, FIRE)
+    g.set(33, 1, 33, 'smoker[facing=south,lit=true]'); g.set(33, 4, 32, FIRE)
     g.set(20, 0, 26, 'sand'); [g.set(20, y, 26, 'cactus[age=0]') for y in (1, 2)]
     # stairs and ladders: from the court to the roofs, from roof to roof
     for q in (-1, 0, 1):                                               # the great house's door

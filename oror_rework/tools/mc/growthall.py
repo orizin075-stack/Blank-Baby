@@ -2,7 +2,7 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import castlelook, townlook, squares  # noqa: E402
+import castlelook, townlook, squares, mineplan  # noqa: E402
 
 if __name__ == '__main__':
     out = sys.argv[1]; bad = 0
@@ -20,7 +20,7 @@ if __name__ == '__main__':
                     if s.startswith(('minecraft:chest', 'minecraft:barrel')) and not any((x + dx, y + dy, z + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)) and b.nm != 'tower':
                         note.append('a chest out of reach at %d,%d,%d' % (x, y, z))
             rows.append((b.nm, b.p.save(out), note))
-        for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), castlelook.ALL[n](P)):
+        for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), castlelook.ALL[n](P)) + (() if P['dark'] else (mineplan.mine(P),)):
             rows.append((p.n, p.save(out), []))
             if p.n == 'keep':
                 import castlemarks, json

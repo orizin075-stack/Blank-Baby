@@ -1,0 +1,224 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.List;
+import jp.oror.reborn.VillagerIndustry;
+import jp.oror.reborn.realm.Realm.Lot;
+import jp.oror.reborn.realm.Terrace.Op;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.FurnaceBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * (r114, the user: "鉱夫っている？ きちんとした挙動してる？") The mine of a town that grows. The villagers' miners (採掘精錬師) work round a furnace: sixteen blocks about it and sixteen down. In the towns that furnace stood in a
+ * house on the grass, so they dug at the house's own floor, or stood before what they may not break. Now the town digs a mine: under a shed with its winding frame a stair goes down twenty, to a chamber with two
+ * furnaces, chests and a gallery to either hand; there two of its people are set to work, and come up to sleep.
+ */
+final class Mine {
+    static final int DEEP = 20, GALLERY = 10, MINERS = 2;
+
+    private Mine() {
+    }
+
+    /** The first step, and which way it goes down. */
+    private record Head(BlockPos top, Direction in, Direction side) {
+    }
+
+    private static Head head(Lot lot, Plan p) {
+        int z = -1;
+        for (Plan.Part q : p.parts) {
+            if (q.y() == 0 && q.state().isAir() && q.x() == p.w / 2) {
+                z = Math.max(z, q.z());
+            }
+        }
+        Direction in = Terrace.out(lot).getOpposite();
+        return new Head(p.at(new Plan.Part(p.w / 2, 0, Math.max(0, z), null, null), lot.turn, lot.x, lot.y, lot.z), in, in.getClockWise());
+    }
+
+    /** What is dug and set, step after step from the top: each stretch is made tight against water, sand and hollows before it is opened. */
+    static void shaft(ServerLevel l, Realm r, Lot lot, Plan p, List<Op> out) {
+        Terrace.Stones k = Terrace.of(r);
+        Head h = head(lot, p);
+        BlockState step = k.stair().defaultBlockState().setValue(StairBlock.FACING, h.in.getOpposite());
+        for (int i = 0; i < DEEP; i++) {
+            BlockPos c = h.top.relative(h.in, i).below(i);
+            for (int y = -1; y <= 4; y++) {
+                for (int s = -2; s <= 2; s++) {
+                    boolean inside = Math.abs(s) < 2 && y >= 0 && y < 4;
+                    if (!inside && (y < 4 || i > 5)) {
+                        tight(l, k, c.above(y).relative(h.side, s), i % 4 == 2 && Math.abs(s) == 2 && y >= 0 && i > 3, y == 4 && i % 4 == 2, out);
+                    }
+                }
+            }
+            for (int s = -1; s <= 1; s++) {
+                for (int y = 3; y >= 1; y--) {
+                    out.add(new Op(c.above(y).relative(h.side, s), Blocks.AIR.defaultBlockState()));
+                }
+                out.add(new Op(c.relative(h.side, s), step));
+            }
+            if (i % 5 == 4) {
+                out.add(new Op(c.above(2).relative(h.side), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, h.side.getOpposite())));
+            }
+        }
+        // the chamber
+        BlockPos b = h.top.relative(h.in, DEEP).below(DEEP);
+        room(l, k, b, h, 0, 6, -3, 3, 4, out);
+        for (int f : new int[] {0, 6}) {
+            for (int s : new int[] {-3, 3}) {
+                for (int y = 1; y <= 4; y++) {
+                    out.add(new Op(at(b, h, f, s, y), k.post().defaultBlockState()));
+                }
+            }
+        }
+        Direction face = h.in.getOpposite();
+        for (int s : new int[] {-1, 1}) {
+            out.add(new Op(at(b, h, 6, s, 1), Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING, face)));
+            out.add(new Op(at(b, h, 6, 2 * s, 1), Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, face)));
+            out.add(new Op(at(b, h, 0, 2 * s, 1), Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP)));
+            out.add(new Op(at(b, h, 6, 0, 3), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, face)));
+        }
+        out.add(new Op(at(b, h, 6, 0, 1), Blocks.CRAFTING_TABLE.defaultBlockState()));
+        // a gallery to either hand, timbered
+        for (int s : new int[] {-1, 1}) {
+            for (int g = 4; g < 4 + GALLERY; g++) {
+                room(l, k, b, h, 3, 3, s * g, s * g, 2, out);
+                if (g % 4 == 1) {
+                    out.add(new Op(at(b, h, 3, s * g, 3), k.post().defaultBlockState()));
+                }
+                if (g % 5 == 0) {
+                    out.add(new Op(at(b, h, 3, s * g, 2), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, face)));
+                }
+            }
+        }
+    }
+
+    private static BlockPos at(BlockPos b, Head h, int f, int s, int y) {
+        return b.relative(h.in, f).relative(h.side, s).above(y);
+    }
+
+    /** A hollow so high over its floor, everything about it tight; the ways into it from what is dug already stay open. */
+    private static void room(ServerLevel l, Terrace.Stones k, BlockPos b, Head h, int f0, int f1, int s0, int s1, int high, List<Op> out) {
+        int a = Math.min(s0, s1), z = Math.max(s0, s1);
+        for (int f = f0 - 1; f <= f1 + 1; f++) {
+            for (int s = a - 1; s <= z + 1; s++) {
+                for (int y = 0; y <= high + 1; y++) {
+                    boolean in = f >= f0 && f <= f1 && s >= a && s <= z && y > 0 && y <= high;
+                    BlockPos p = at(b, h, f, s, y);
+                    if (in) {
+                        continue;
+                    }
+                    if (y == 0 && f >= f0 && f <= f1 && s >= a && s <= z) {
+                        out.add(new Op(p, k.at(p.getX(), p.getY(), p.getZ())));
+                    } else {
+                        tight(l, k, p, false, false, out);
+                    }
+                }
+            }
+        }
+        for (int y = high; y >= 1; y--) {
+            for (int f = f0; f <= f1; f++) {
+                for (int s = a; s <= z; s++) {
+                    out.add(new Op(at(b, h, f, s, y), Blocks.AIR.defaultBlockState()));
+                }
+            }
+        }
+    }
+
+    private static void tight(ServerLevel l, Terrace.Stones k, BlockPos p, boolean post, boolean beam, List<Op> out) {
+        BlockState s = l.getBlockState(p);
+        for (int i = out.size() - 1; i >= 0 && i > out.size() - 1600; i--) {
+            if (out.get(i).at().equals(p)) {
+                return;                                                 // dug by them, or set already
+            }
+        }
+        if (post || beam) {
+            out.add(new Op(p, k.post().defaultBlockState()));
+        } else if (s.isAir() || !s.getFluidState().isEmpty() || s.canBeReplaced() || s.getBlock() instanceof FallingBlock) {
+            out.add(new Op(p, k.at(p.getX(), p.getY(), p.getZ())));
+        }
+    }
+
+    /** The two furnaces below. */
+    static List<BlockPos> furnaces(ServerLevel l, Realm r) {
+        List<BlockPos> out = new ArrayList<>();
+        for (Lot lot : r.lots) {
+            if (lot.done && lot.plan.equals("mine")) {
+                Plan p = Plan.of(l, r, "mine");
+                if (p != null && Rampart.fits(p, lot)) {
+                    Head h = head(lot, p);
+                    BlockPos b = h.top.relative(h.in, DEEP).below(DEEP);
+                    out.add(at(b, h, 6, -1, 1));
+                    out.add(at(b, h, 6, 1, 1));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Two of its people work there: first who mines already (up on the grass), then who has no trade, then who has learnt least of his. One in five at most. */
+    static int staff(ServerLevel l, Realm r, List<Villager> people) {
+        int n = 0;
+        for (BlockPos f : furnaces(l, r)) {
+            if (!l.isLoaded(f) || !(l.getBlockEntity(f) instanceof FurnaceBlockEntity)) {
+                continue;
+            }
+            boolean held = false;
+            Villager best = null;
+            int least = Integer.MAX_VALUE, miners = 0, grown = 0;
+            for (Villager v : people) {
+                if (!v.isAlive() || v.isBaby()) {
+                    continue;
+                }
+                grown++;
+                boolean miner = VillagerIndustry.miner(v);
+                miners += miner ? 1 : 0;
+                BlockPos s = miner ? VillagerIndustry.station(v) : null;
+                if (f.equals(s)) {
+                    held = true;
+                    break;
+                }
+                VillagerProfession of = v.getVillagerData().getProfession();
+                int worth = miner ? s != null && furnaces(l, r).contains(s) ? 9999 : -1 : of == VillagerProfession.NONE ? 0 : of == VillagerProfession.NITWIT || of == VillagerProfession.FARMER ? 9999 : 10 + v.getVillagerXp();
+                if (worth < least && worth < 60) {
+                    least = worth;
+                    best = v;
+                }
+            }
+            if (!held && best != null && (least < 0 || miners < Math.max(1, grown / 5)) && VillagerIndustry.hire(best, f, null)) {
+                n++;
+                Realms.LOG.info("REALM-MINER {\"at\":\"{}\",\"was\":{}}", f.toShortString(), least);
+            }
+        }
+        return n;
+    }
+
+    /** Whether a miner may not dig there: a building of the place, and four blocks under it. */
+    static boolean built(ServerLevel l, BlockPos p) {
+        Realm r = Realms.get(l).at(p);
+        if (r == null) {
+            return false;
+        }
+        for (Lot o : r.lots) {
+            if (!o.bare() && p.getY() >= o.y - 4 && p.getX() >= o.x - 1 && p.getX() <= o.x + o.w && p.getZ() >= o.z - 1 && p.getZ() <= o.z + o.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static List<Villager> people(ServerLevel l, Realm r) {
+        return l.getEntitiesOfClass(Villager.class, new AABB(r.center).inflate(r.half + 24, 60, r.half + 24), Villager::isAlive);
+    }
+}

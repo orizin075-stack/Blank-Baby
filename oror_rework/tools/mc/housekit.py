@@ -204,7 +204,7 @@ class Home:
         self.h.flag(x, y + n - 1, z, wool, 3, 2, way)
 
 
-SETS = {'home_1': [('bed', 'high', 2), ('chest', 'low', 1), ('craft', 'low', 1), ('furnace', 'low', 1)],
+SETS = {'home_1': [('bed', 'high', 2), ('chest', 'low', 1), ('craft', 'low', 1), ('smoker', 'low', 1)],
         'home_2': [('bed', 'high', 3), ('chest', 'low', 1), ('chest', 'high', 1), ('craft', 'low', 1), ('smoker', 'low', 1), ('shelf', 'low', 1)],
         'home_3': [('bed', 'high', 3), ('chest', 'low', 1), ('barrel', 'low', 1), ('craft', 'low', 1), ('smoker', 'low', 1), ('loom', 'low', 1)],
         'store': [('chest', 'low', 4), ('barrel', 'low', 4), ('hay', 'low', 5)],

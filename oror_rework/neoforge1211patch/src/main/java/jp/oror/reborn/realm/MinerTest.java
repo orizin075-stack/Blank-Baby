@@ -1,0 +1,331 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.UUID;
+import jp.oror.reborn.RealmBridge;
+import jp.oror.reborn.VillagerIndustry;
+import jp.oror.reborn.ci.WorldShot;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * CI check "miners" (/oror miners test, MINERS-RESULT), the user: "鉱夫っている？ きちんとした挙動してる？" On natural land a small town stands, its mine is dug, six villagers live there; two are set to the mine and three days go
+ * by. How much ore comes up, what of it is smelted and in the chests, what they do all day, whether they sleep in their beds, whether one is ever stuck; and whether the grass, the houses and the stair are whole after it.
+ */
+@EventBusSubscriber(modid = "oror_supreme_bosses")
+public final class MinerTest {
+    public static volatile boolean resultLogged;
+    private static final int LONG = 60000;
+    private static Run run;
+
+    private static final class Run {
+        ServerLevel level;
+        int stage, n, lands;
+        long since, began;
+        Realm realm;
+        Works work;
+        Lot lot;
+        final List<ChunkPos> forced = new ArrayList<>();
+        final List<Villager> people = new ArrayList<>();
+        final Map<UUID, Map<String, Integer>> did = new HashMap<>();
+        final Map<UUID, int[]> still = new HashMap<>();
+        final Map<UUID, BlockPos> last = new HashMap<>();
+        final Map<Long, Integer> grass = new HashMap<>();
+        final Map<BlockPos, BlockState> houses = new HashMap<>();
+        int asleep, stuck, deepest = 999;
+        final List<String> failed = new ArrayList<>();
+    }
+
+    private MinerTest() {
+    }
+
+    @SubscribeEvent
+    public static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("miners").then(Commands.literal("test").requires(s -> s.hasPermission(2)).executes(c -> {
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            resultLogged = false;
+            return 1;
+        }))));
+    }
+
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post e) {
+        Run r = run;
+        if (r == null) {
+            return;
+        }
+        try {
+            step(r, r.level.getGameTime());
+        } catch (RuntimeException ex) {
+            Realms.LOG.error("MINERS", ex);
+            r.failed.add(ex.toString().replace('"', '\''));
+            end(r);
+        }
+    }
+
+    private static void step(Run r, long now) {
+        ServerLevel l = r.level;
+        switch (r.stage) {
+            case 0 -> {
+                double least = Double.MAX_VALUE;
+                BlockPos best = null;
+                for (int x = -480; x <= 480; x += 96) {
+                    for (int z = -480; z <= 480; z += 96) {
+                        double w = Land.promise(l, 21000 + x, 9000 + z);
+                        if (w >= 0 && w < least && !jp.oror.reborn.worldgen.Apart.near(l, 21000 + x, 9000 + z, 110)) {
+                            least = w;
+                            best = new BlockPos(21000 + x, 70, 9000 + z);
+                        }
+                    }
+                }
+                if (best == null) {
+                    r.failed.add("no land");
+                    end(r);
+                    return;
+                }
+                r.realm = new Realm(UUID.randomUUID(), false, best);
+                r.realm.style = "folk";
+                r.realm.store = 1.0E9;
+                r.realm.next = Realm.WORKS.size();
+                for (int i = -5; i <= 5; i++) {
+                    for (int j = -5; j <= 5; j++) {
+                        ChunkPos p = new ChunkPos((best.getX() >> 4) + i, (best.getZ() >> 4) + j);
+                        l.setChunkForced(p.x, p.z, true);
+                        r.forced.add(p);
+                    }
+                }
+                r.since = now;
+                r.stage = 1;
+            }
+            case 1 -> {
+                if (r.forced.stream().allMatch(p -> l.getChunkSource().getChunkNow(p.x, p.z) != null) && now - r.since > 60) {
+                    int g = Land.ground(l, r.realm.center.getX(), r.realm.center.getZ());
+                    r.realm.center = r.realm.center.atY(g == Land.WET || g == Land.BUILT ? l.getSeaLevel() + 1 : g);
+                    r.realm.settled = true;
+                    r.realm.village = RealmBridge.register(l, r.realm.center);
+                    r.stage = 2;
+                } else if (now - r.since > 6000) {
+                    r.failed.add("its land did not come");
+                    end(r);
+                }
+            }
+            case 2 -> {
+                if (r.work != null) {
+                    if (r.work.work(l, r.realm, 400, false)) {
+                        r.lot.done = true;
+                        r.realm.lots.add(r.lot);
+                        r.work = null;
+                    }
+                    return;
+                }
+                String[] what = {"home_2", "home_3", "store", "mine"};
+                if (r.n >= what.length) {
+                    r.stage = 3;
+                    r.since = now;
+                    return;
+                }
+                String w = what[r.n++];
+                Plan p = Plan.of(l, r.realm, w);
+                Lot lot = null;
+                for (int t = 0; t < 5 && lot == null; t++) {
+                    lot = p == null ? null : Land.find(l, r.realm, w, p, 14, 48, 6 + 3 * t);
+                }
+                if (lot == null) {
+                    r.failed.add("no ground for " + w);
+                    end(r);
+                    return;
+                }
+                lot.plan = w;
+                r.lot = lot;
+                r.work = new Works(l, r.realm, lot, p);
+            }
+            case 3 -> {
+                // the people, by the houses; then a look at everything as it is
+                if (r.people.isEmpty()) {
+                    BlockPos at = Works.door(r.realm.lots.get(0));
+                    for (int i = 0; i < 6; i++) {
+                        Villager v = EntityType.VILLAGER.create(l);
+                        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX() + i % 3 - 1, at.getZ() + i / 3);
+                        v.moveTo(at.getX() + i % 3 - .5, y, at.getZ() + i / 3 + .5, 0, 0);
+                        v.setPersistenceRequired();
+                        l.addFreshEntity(v);
+                        r.people.add(v);
+                    }
+                    return;
+                }
+                if (now - r.since < 100) {
+                    return;
+                }
+                BlockPos c = r.realm.center;
+                for (int x = c.getX() - 64; x <= c.getX() + 64; x++) {
+                    for (int z = c.getZ() - 64; z <= c.getZ() + 64; z++) {
+                        r.grass.put(BlockPos.asLong(x, 0, z), l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z));
+                    }
+                }
+                for (Lot o : r.realm.lots) {
+                    Plan p = Plan.of(l, r.realm, o.plan);
+                    for (Plan.Part q : p.parts) {
+                        BlockPos b = p.at(q, o.turn, o.x, o.y, o.z);
+                        if (!q.state().isAir()) {
+                            r.houses.put(b, l.getBlockState(b));
+                        }
+                    }
+                }
+                int n = Mine.staff(l, r.realm, r.people);
+                Realms.LOG.info("MINERS-BEGIN {\"at\":\"{}\",\"mine\":\"{}\",\"hired\":{},\"furnaces\":\"{}\"}", c.toShortString(), r.realm.lots.get(3).middle().toShortString(), n, Mine.furnaces(l, r.realm));
+                if (n < 1) {
+                    r.failed.add("nobody was hired");
+                }
+                l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 500);
+                l.getServer().tickRateManager().requestGameToSprint(LONG + 400);
+                r.began = now;
+                r.stage = 4;
+            }
+            case 4 -> {
+                if (now % 20 == 0) {
+                    watch(r, now);
+                }
+                if (now % 4000 == 0) {
+                    Mine.staff(l, r.realm, r.people.stream().filter(Villager::isAlive).toList());
+                    for (Villager v : r.people) {
+                        if (v.isAlive() && VillagerIndustry.miner(v)) {
+                            Realms.LOG.info("MINER-STEP {\"t\":{},\"at\":\"{}\",\"status\":\"{}\"}", now - r.began, v.blockPosition().subtract(r.realm.center).toShortString(), VillagerIndustry.status(v).replace('"', '\'').replace('\n', ' '));
+                        }
+                    }
+                }
+                if (now - r.began > LONG) {
+                    judge(r);
+                    end(r);
+                }
+            }
+            default -> end(r);
+        }
+    }
+
+    private static void watch(Run r, long now) {
+        for (Villager v : r.people) {
+            if (!v.isAlive() || !VillagerIndustry.miner(v)) {
+                continue;
+            }
+            CompoundTag d = VillagerIndustry.data(v);
+            String s = d.getString("State");
+            r.did.computeIfAbsent(v.getUUID(), k -> new TreeMap<>()).merge(s.isEmpty() ? "-" : s, 1, Integer::sum);
+            r.asleep += v.isSleeping() ? 1 : 0;
+            r.deepest = Math.min(r.deepest, v.getBlockY());
+            BlockPos b = v.blockPosition();
+            int[] still = r.still.computeIfAbsent(v.getUUID(), k -> new int[1]);
+            boolean means = s.contains("移動") || s.contains("戻って") || s.contains("運んで") || s.contains("掘削できない");
+            if (means && b.equals(r.last.get(v.getUUID()))) {
+                if (++still[0] == 60) {                                 // a minute on one spot, and he wants to go somewhere
+                    r.stuck++;
+                    Realms.LOG.info("MINER-STUCK {\"t\":{},\"at\":\"{}\",\"from\":\"{}\",\"target\":\"{}\",\"state\":\"{}\",\"in\":\"{}\",\"under\":\"{}\"}", now - r.began, b.toShortString(), VillagerIndustry.station(v),
+                        d.contains("Target") ? BlockPos.of(d.getLong("Target")).toShortString() : "-", s, r.level.getBlockState(b).getBlock(), r.level.getBlockState(b.below()).getBlock());
+                }
+            } else {
+                still[0] = 0;
+            }
+            r.last.put(v.getUUID(), b);
+        }
+    }
+
+    private static void judge(Run r) {
+        ServerLevel l = r.level;
+        int ores = 0, blocks = 0, goods = 0, miners = 0, alive = 0;
+        for (Villager v : r.people) {
+            alive += v.isAlive() ? 1 : 0;
+            CompoundTag d = VillagerIndustry.data(v);
+            if (r.did.containsKey(v.getUUID())) {
+                miners++;
+                ores += d.getInt("OresMined");
+                blocks += d.getInt("BlocksMined");
+                goods += d.getInt("ProductsCollected");
+                Realms.LOG.info("MINER {\"alive\":{},\"ores\":{},\"blocks\":{},\"products\":{},\"did\":\"{}\"}", v.isAlive(), d.getInt("OresMined"), d.getInt("BlocksMined"), d.getInt("ProductsCollected"), r.did.get(v.getUUID()));
+            }
+        }
+        int sunk = 0, broken = 0;
+        StringBuilder what = new StringBuilder();
+        for (var g : r.grass.entrySet()) {
+            int x = BlockPos.getX(g.getKey()), z = BlockPos.getZ(g.getKey());
+            if (l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) < g.getValue() - 1) {
+                sunk++;
+                if (sunk <= 5) {
+                    what.append(" sunk@").append(x).append(',').append(z);
+                }
+            }
+        }
+        for (var h : r.houses.entrySet()) {
+            BlockState s = l.getBlockState(h.getKey());
+            if (!s.is(h.getValue().getBlock())) {
+                broken++;
+                if (broken <= 6) {
+                    what.append(' ').append(h.getValue().getBlock()).append('@').append(h.getKey().toShortString().replace(" ", ""));
+                }
+            }
+        }
+        Map<String, Integer> store = new TreeMap<>();
+        for (BlockPos f : Mine.furnaces(l, r.realm)) {
+            for (BlockPos p : BlockPos.betweenClosed(f.offset(-7, -2, -7), f.offset(7, 3, 7))) {
+                if (l.getBlockEntity(p) instanceof Container c && !(l.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.FurnaceBlockEntity)) {
+                    for (int i = 0; i < c.getContainerSize(); i++) {
+                        if (!c.getItem(i).isEmpty()) {
+                            store.put(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getItem(i).getItem()).getPath(), store.getOrDefault(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getItem(i).getItem()).getPath(), 0) + c.getItem(i).getCount());
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        if (ores < 10) {
+            r.failed.add("only " + ores + " ores");
+        }
+        if (goods < 5) {
+            r.failed.add("only " + goods + " products");
+        }
+        if (r.asleep < 60) {
+            r.failed.add("they do not sleep");
+        }
+        if (r.stuck > 2) {
+            r.failed.add("stuck " + r.stuck + " times");
+        }
+        if (sunk > 0) {
+            r.failed.add("the ground fell in at " + sunk);
+        }
+        if (broken > 0) {
+            r.failed.add("their houses are broken in " + broken + " places");
+        }
+        if (alive < r.people.size()) {
+            r.failed.add((r.people.size() - alive) + " died");
+        }
+        Realms.LOG.info("MINERS {\"miners\":{},\"alive\":{},\"ores\":{},\"blocks\":{},\"products\":{},\"asleepSeconds\":{},\"stuck\":{},\"deepest\":{},\"sunk\":{},\"broken\":{},\"chests\":\"{}\",\"where\":\"{}\"}", miners, alive, ores, blocks, goods, r.asleep, r.stuck,
+            r.deepest - r.realm.center.getY(), sunk, broken, store, what.toString().trim());
+        Lot o = r.realm.lots.get(3);
+        WorldShot.take(l, "site_mine", new BoundingBox(o.x - 34, o.y - 40, o.z - 34, o.x + 46, o.y + 22, o.z + 46), 2);
+    }
+
+    private static void end(Run r) {
+        r.forced.forEach(p -> r.level.setChunkForced(p.x, p.z, false));
+        r.people.forEach(net.minecraft.world.entity.Entity::discard);
+        run = null;
+        Realms.LOG.info("MINERS-RESULT {\"failed\":\"{}\",\"pass\":{}}", String.join("; ", r.failed), r.failed.isEmpty());
+        resultLogged = true;
+    }
+}

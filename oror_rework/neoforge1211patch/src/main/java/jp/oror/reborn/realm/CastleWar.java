@@ -406,7 +406,7 @@ public final class CastleWar {
         double blows = 0;
         Vec3 g = Vec3.atCenterOf(c.mid);
         for (LivingEntity x : c.foes) {
-            double d = x.distanceTo(new Near(g).get(x));
+            double d = x.position().distanceTo(new Near(g).get(x));
             near = Math.min(near, d);
             if (d < 5.2 && Math.abs(x.getY() - c.mid.getY()) < 4) {
                 blows += x instanceof net.minecraft.world.entity.monster.Ravager ? 22 : x instanceof RoyalMob ? 8 : x instanceof Player ? 0 : 5;

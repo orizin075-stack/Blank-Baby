@@ -57,7 +57,7 @@ def square(P):
                 for y in (1, 2):
                     if abs(dx) + abs(dz) + y < 4:
                         g.set(C + dx, y, C + dz, 'terracotta')
-        g.set(C, 1, C + 1, 'furnace[facing=south,lit=true]'); g.set(C, 3, C, FIRE); bench('acacia_stairs')
+        g.set(C, 1, C + 1, 'smoker[facing=south,lit=true]'); g.set(C, 3, C, FIRE); bench('acacia_stairs')
     elif d0 == 'folk_snow':                                            # a rune stone, a fire before it
         for y in range(1, 5):
             g.set(C, y, C, 'stone' if y in (1, 4) else 'chiseled_stone_bricks')

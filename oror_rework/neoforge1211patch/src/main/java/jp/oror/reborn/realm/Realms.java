@@ -412,6 +412,11 @@ public final class Realms extends SavedData {
         return m;
     }
 
+    /** Whether a building of a growing place stands there, or four blocks over it (the miners' guard). */
+    public static boolean built(ServerLevel l, BlockPos p) {
+        return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.built(l, p);
+    }
+
     public Realm at(BlockPos p) {
         for (Realm r : all) {
             if (Math.abs(r.center.getX() - p.getX()) <= r.half + 6 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 6) {
@@ -435,8 +440,8 @@ public final class Realms extends SavedData {
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
             if (p == null && !r.work.bare()) {
+                r.next += r.work.plan.equals("mine") ? 0 : 1;
                 r.work = null;
-                r.next++;
                 setDirty();
                 return;
             }
@@ -486,7 +491,7 @@ public final class Realms extends SavedData {
         r.site.finish(level, r);
         r.site = null;
         r.work = null;
-        r.next++;
+        r.next += lot.plan.equals("mine") ? 0 : 1;
         r.tries = 0;
         r.nextTry = now + (hurry ? 2 : 300);
         LOG.info("REALM-BUILT {\"place\":\"{}\",\"dark\":{},\"what\":\"{}\",\"at\":\"{}\",\"stage\":\"{}\",\"people\":{}}", name(level, r), r.dark, lot.plan, lot.middle().toShortString(), r.title(), r.head);
@@ -500,6 +505,7 @@ public final class Realms extends SavedData {
             case "barracks" -> "兵舎が建ちました";
             case "gate" -> "城門が建ちました";
             case "bastion" -> "砲台が据えられました";
+            case "mine" -> "坑道が掘られました。採掘精錬師が地下で働きはじめます";
             case "keep" -> "城が完成しました";
             default -> lot.plan.equals("run:3") ? "城壁がつながりました" : lot.plan.equals("clear:1") ? "町じゅうの木を切りひらきました" : null;
         };
@@ -559,7 +565,8 @@ public final class Realms extends SavedData {
             crown(level, r, now);
             return;
         }
-        if (r.next >= Realm.WORKS.size()) {
+        boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
+        if (r.next >= Realm.WORKS.size() && !mine) {
             return;
         }
         // a town needs its people
@@ -567,7 +574,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -584,7 +591,11 @@ public final class Realms extends SavedData {
         }
         Plan p = Plan.of(level, r, name);
         if (p == null) {
-            r.next++;
+            if (mine) {
+                r.mineTries = 99;
+            } else {
+                r.next++;
+            }
             return;
         }
         if (!level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
@@ -599,9 +610,16 @@ public final class Realms extends SavedData {
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
+            case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 6 + 2 * r.tries);
             default -> Land.find(level, r, w, p, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
+        if (mine && lot == null) {
+            r.mineTries++;
+            r.nextMine = now + (hurry ? 40 : 12000);
+            setDirty();
+            return;
+        }
         if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it
             lot = Land.find(level, r, w, p, r.half + 8, r.half + 40, 5 + r.tries);
@@ -728,6 +746,9 @@ public final class Realms extends SavedData {
         }
         plan(level, r, now);
         Arsenal.second(level, r, now);
+        if (!r.dark && now % 400 < 20 && r.has("mine")) {
+            Mine.staff(level, r, Mine.people(level, r));
+        }
         if (r.dark && now % 100 < 20) {
             strays(level, r);
         }

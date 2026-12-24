@@ -67,6 +67,9 @@ final class Works {
                 List<BlockPos> trunks = new ArrayList<>();
                 Terrace.shape(l, r, lot, plan, (x, z) -> taken(r, x, z), earth, fill, trunks, end);
                 earth.addAll(fill);
+                if (lot.plan.equals("mine")) {
+                    Mine.shaft(l, r, lot, plan, earth);
+                }
                 trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));
                 trees.addAll(new java.util.LinkedHashSet<>(trunks));
                 foot = end[0];

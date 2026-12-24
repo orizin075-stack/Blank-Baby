@@ -104,6 +104,9 @@ public final class Realm {
     /** (r114) The castle has had its men and guns (CastleWar); no siege before; its men come back after. */
     boolean manned;
     long nextSiege, shaken;
+    /** (r114) The mine is dug beside the list of WORKS: when it is next looked for, and how often no ground was found. */
+    long nextMine;
+    int mineTries;
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
     long nextMade;
@@ -193,7 +196,7 @@ public final class Realm {
         t.putBoolean("Kingdom", kingdom);
         t.putString("Style", style);
         t.putBoolean("Manned", manned);
-        t.putLongArray("Siege", new long[] {nextSiege, shaken});
+        t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries});
         t.putLong("NextMade", nextMade);
         t.putInt("Made", made);
         t.putInt("Bred", bred);
@@ -230,6 +233,10 @@ public final class Realm {
         if (s.length >= 2) {
             r.nextSiege = s[0];
             r.shaken = s[1];
+        }
+        if (s.length >= 4) {
+            r.nextMine = s[2];
+            r.mineTries = (int) s[3];
         }
         r.nextMade = t.getLong("NextMade");
         r.made = t.getInt("Made");
