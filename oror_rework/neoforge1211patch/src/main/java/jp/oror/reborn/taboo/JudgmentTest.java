@@ -92,24 +92,12 @@ public final class JudgmentTest {
         })));
     }
 
-    private static int traced;
-
-    /** Who takes their target from them: only the first of them ever had one. */
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
-    public static void aimed(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
-        if (run == null || run.phase < 3 || traced >= 60 || !e.getEntity().getTags().contains(Judgment.TAG)) {
-            return;
+    /** The tough one is never down, not for a moment: with his life put back at each tick's end he was dead to every god but the first that struck him, and they let go of him. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void light(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre e) {
+        if (e.getEntity() instanceof Stand s && s.tough) {
+            e.setNewDamage(Math.min(e.getNewDamage(), 1000F));
         }
-        traced++;
-        StringBuilder b = new StringBuilder();
-        for (StackTraceElement st : Thread.currentThread().getStackTrace()) {
-            String c = st.getClassName();
-            if (b.length() < 420 && !c.startsWith("java.") && !c.startsWith("jdk.") && !c.contains("eventbus") && !c.contains("JudgmentTest") && !c.contains("CommonHooks") && !c.contains("EventHooks")) {
-                b.append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(st.getMethodName()).append(':').append(st.getLineNumber()).append(" < ");
-            }
-        }
-        var to = e.getNewAboutToBeSetTarget();
-        Judgment.LOG.info("JUDGMENT-AIM {} -> {} canceled {} far {} by {}", ((jp.oror.reborn.SupremeEntity) e.getEntity()).spec.id, to == null ? "null" : to.getType().toShortString(), e.isCanceled(), run.p == null ? -1 : (int) run.p.distanceTo(e.getEntity()), b);
     }
 
     @SubscribeEvent
