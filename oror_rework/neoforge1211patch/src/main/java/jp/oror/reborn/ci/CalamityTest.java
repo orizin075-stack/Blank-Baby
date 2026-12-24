@@ -42,6 +42,7 @@ public final class CalamityTest {
         long since, t0;
         BlockPos at;
         double sum, worst;
+        long gc;
         int before, kings, low = 1 << 30;
         final List<ChunkPos> chunks = new ArrayList<>();
         final List<String> failed = new ArrayList<>();
@@ -135,6 +136,11 @@ public final class CalamityTest {
                 double ms = (System.nanoTime() - r.t0) / 1e6;
                 r.sum += ms;
                 r.n++;
+                long gc = java.lang.management.ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(b -> Math.max(0, b.getCollectionTime())).sum();
+                if (ms > 1500) {
+                    LOG.info(String.format(Locale.ROOT, "CALAMITY-STALL {\"t\":%d,\"ms\":%.0f,\"gc\":%d,\"tick\":%d}", now - r.since, ms, gc - r.gc, l.getServer().getTickCount() % 6000));
+                }
+                r.gc = gc;
                 r.worst = Math.max(r.worst, ms);
                 if (now % 200 == 0) {
                     int[] c = CalamityProbe.people(l, r.at);

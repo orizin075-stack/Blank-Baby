@@ -49,7 +49,7 @@ import org.slf4j.LoggerFactory;
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Of one life, a second: to a god that plays, to one in earnest. */
-    static double playing = 0.0075, inEarnest = 0.025;
+    static double playing = 0.007, inEarnest = 0.0234;
     /** Of a god's strength, a blow of his (four in three seconds). */
     static float blow = 0.04F;
     static KingStand now;
@@ -66,7 +66,7 @@ public final class KingStand {
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     private boolean mine;
     private SupremeEntity foe;
-    private int felled, life, blows, filmed;
+    private int felled, life, blows, filmed, held;
     private double lost;
 
     private KingStand(ServerLevel level, RoyalMob king) {
@@ -95,6 +95,15 @@ public final class KingStand {
                 now.say("§6§l国王、出陣", "§e「余の民に手を出したな。――神であろうと、容赦はせぬ」");
                 LOG.info("KING-STANDS {\"at\":\"{}\",\"life\":{},\"health\":{}}", k.blockPosition().toShortString(), k.lifePhase(), (int) k.getHealth());
             });
+    }
+
+    /** (EntityTickHub, before all else) Time stopped does not hold him in his stand: the god of the outer art had held him eighty seconds in the film of his first return. */
+    public static void free(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
+        KingStand s = now;
+        if (s != null && e.getEntity() == s.king && s.king.getPersistentData().contains("ororFreezeUntil")) {
+            s.king.getPersistentData().remove("ororFreezeUntil");
+            s.held++;
+        }
     }
 
     /** Whether the blow is his, in his stand. */
@@ -150,12 +159,16 @@ public final class KingStand {
         if (Calamity.now != null) {
             Calamity.now.blood = t;
         }
+        if (KingCinema.overdue(king)) {
+            LOG.info("KING-FILM-HELD {\"t\":{},\"ticking\":{},\"riding\":{}}", t - since, level.isPositionEntityTicking(king.blockPosition()), king.isPassenger());
+            KingCinema.cut(king, level);
+        }
         boolean film = KingCinema.playing(king);
         filmed += film ? 1 : 0;
         if ((t - since) % 200 < 5) {
             long near = gods.stream().filter(g -> t - hitBy.getOrDefault(g.getUUID(), -1000L) <= 40 || g.distanceToSqr(king) < 12 * 12 && g.getTarget() == king).count();
-            LOG.info("KING-FIGHT {\"t\":{},\"foe\":\"{}\",\"foeLeft\":{},\"foeFar\":{},\"blows\":{},\"filmed\":{},\"atHim\":{},\"earnest\":{},\"gods\":{},\"life\":{},\"livesLost\":{}}", t - since, foe.spec.id,
-                Raid.active(foe) ? (int) (100 * Raid.health(foe) / Raid.max(foe)) : -1, (int) foe.distanceTo(king), blows, filmed * 5, near, gods.stream().filter(g -> !Whim.playing(g)).count(), gods.size(), life,
+            LOG.info("KING-FIGHT {\"t\":{},\"foe\":\"{}\",\"foeLeft\":{},\"foeFar\":{},\"blows\":{},\"filmed\":{},\"held\":{},\"atHim\":{},\"earnest\":{},\"gods\":{},\"life\":{},\"livesLost\":{}}", t - since, foe.spec.id,
+                Raid.active(foe) ? (int) (100 * Raid.health(foe) / Raid.max(foe)) : -1, (int) foe.distanceTo(king), blows, filmed * 5, held, near, gods.stream().filter(g -> !Whim.playing(g)).count(), gods.size(), life,
                 String.format(Locale.ROOT, "%.2f", lost));
         }
         if (king.getTarget() != foe && !film) {

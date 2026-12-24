@@ -95,6 +95,17 @@ public final class KingCinema {
         LOG.info("KING-CINEMA {\"phase\":{},\"film\":\"{}\",\"ticks\":{}}", phase, ID[phase], LENGTH[phase]);
     }
 
+    /** Still in it long after its end: something keeps him from his tick. */
+    public static boolean overdue(RoyalMob king) {
+        CompoundTag d = king.getPersistentData();
+        int phase = d.getInt(CINE);
+        return phase > 0 && king.level().getGameTime() - d.getLong(AT) > LENGTH[Mth.clamp(phase, 1, 3)] + 20;
+    }
+
+    public static void cut(RoyalMob king, ServerLevel sl) {
+        finish(king, sl, false);
+    }
+
     private static void finish(RoyalMob king, ServerLevel sl, boolean whole) {
         CompoundTag d = king.getPersistentData();
         int phase = d.getInt(CINE);

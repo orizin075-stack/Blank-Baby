@@ -79,6 +79,7 @@ public final class EntityTickHub {
     }
 
     private static void preHighest(EntityTickEvent.Pre e) {
+        jp.oror.reborn.raid.KingStand.free(e);
         jp.oror.reborn.waza.MelsCastle.unarmedBefore(e);
         if (e.isCanceled()) {
             return;
