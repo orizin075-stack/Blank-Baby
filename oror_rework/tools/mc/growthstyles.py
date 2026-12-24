@@ -67,9 +67,9 @@ def land(first, /, **k):
 
 
 beam = lambda w: (lambda a: w + '[axis=%s]' % a)
-WA = land(G.FOLK, dir='folk_wa', base=('stone', 'andesite', 'cobblestone', 'polished_andesite'), wall='white_concrete', post='dark_oak_log[axis=y]', log='dark_oak_log', beam=beam('stripped_dark_oak_log'), plank='cherry_planks',
-          floor='bamboo_planks', trim='polished_andesite', roof='deepslate_tiles', roofst='deepslate_tile_stairs', roofslab='deepslate_tile_slab', glass='white_stained_glass_pane', fence='dark_oak_fence', door='cherry_door',
-          slab='dark_oak_slab', st='dark_oak_stairs', trap='cherry_trapdoor', wool=('red', 'white', 'pink', 'purple'), bed='white', stone='polished_andesite', stonest='andesite_stairs', stoneslab='andesite_slab',
+WA = land(G.FOLK, dir='folk_wa', base=('stone', 'andesite', 'cobblestone', 'polished_andesite'), wall='white_concrete', post='dark_oak_log[axis=y]', log='dark_oak_log', beam=beam('stripped_dark_oak_log'), plank='spruce_planks',
+          floor='bamboo_planks', trim='polished_andesite', roof='deepslate_tiles', roofst='deepslate_tile_stairs', roofslab='deepslate_tile_slab', glass='white_stained_glass_pane', fence='dark_oak_fence', door='spruce_door',
+          slab='dark_oak_slab', st='dark_oak_stairs', trap='spruce_trapdoor', wool=('red', 'white', 'pink', 'purple'), bed='white', stone='polished_andesite', stonest='andesite_stairs', stoneslab='andesite_slab',
           stonewall='andesite_wall', path='gravel', banner='red_wool', roofkind=eaves)
 KARA = land(G.FOLK, dir='folk_kara', base=('stone_bricks', 'polished_andesite', 'stone_bricks', 'stone'), wall='red_concrete', post='stripped_mangrove_log[axis=y]', log='stripped_mangrove_log', beam=beam('green_glazed_terracotta') if False else (lambda a: 'cyan_terracotta'),
             plank='mangrove_planks', floor='polished_granite', trim='stone_bricks', roof='bamboo_mosaic', roofst='bamboo_mosaic_stairs', roofslab='bamboo_mosaic_slab', glass='yellow_stained_glass_pane', fence='mangrove_fence', door='mangrove_door',
@@ -90,13 +90,13 @@ JUNGLE = land(G.FOLK, dir='folk_jungle', base=('mossy_cobblestone', 'mossy_stone
               plank='bamboo_planks', floor='jungle_planks', trim='mossy_stone_bricks', roof='mangrove_planks', roofst='mangrove_stairs', roofslab='mangrove_slab', glass='lime_stained_glass_pane', fence='jungle_fence',
               door='bamboo_door', slab='bamboo_slab', st='bamboo_stairs', trap='bamboo_trapdoor', wool=('green', 'lime', 'yellow', 'brown'), bed='green', stone='mossy_stone_bricks', stonest='mossy_stone_brick_stairs',
               stoneslab='mossy_stone_brick_slab', stonewall='mossy_cobblestone_wall', path='packed_mud', banner='green_wool')
-ASH = land(G.DARK, dir='dark_ash', dark=True, base=('blackstone', 'polished_blackstone_bricks', 'cracked_polished_blackstone_bricks', 'basalt[axis=y]'), wall='crimson_planks', post='crimson_stem[axis=y]', log='crimson_stem',
-           beam=beam('stripped_crimson_stem'), plank='crimson_planks', floor='crimson_planks', trim='polished_blackstone_bricks', roof='red_nether_bricks', roofst='red_nether_brick_stairs', roofslab='red_nether_brick_slab',
-           fence='crimson_fence', door='crimson_door', slab='crimson_slab', st='crimson_stairs', trap='crimson_trapdoor', wool=('red', 'black', 'orange', 'gray'), bed='red', lamp='lantern', stone='polished_blackstone_bricks',
+ASH = land(G.DARK, dir='dark_ash', dark=True, base=('blackstone', 'polished_blackstone_bricks', 'cracked_polished_blackstone_bricks', 'basalt[axis=y]'), wall='mangrove_planks', post='mangrove_log[axis=y]', log='mangrove_log',
+           beam=beam('stripped_mangrove_log'), plank='mangrove_planks', floor='mangrove_planks', trim='polished_blackstone_bricks', roof='red_nether_bricks', roofst='red_nether_brick_stairs', roofslab='red_nether_brick_slab',
+           fence='mangrove_fence', door='mangrove_door', slab='mangrove_slab', st='mangrove_stairs', trap='mangrove_trapdoor', wool=('red', 'black', 'orange', 'gray'), bed='red', lamp='lantern', stone='polished_blackstone_bricks',
            stonest='polished_blackstone_brick_stairs', stoneslab='polished_blackstone_brick_slab', stonewall='polished_blackstone_brick_wall', path='blackstone', banner='red_wool', cones=('red_nether_bricks', 'polished_blackstone'))
-ICE = land(G.DARK, dir='dark_ice', dark=True, base=('deepslate_bricks', 'packed_ice', 'cobbled_deepslate', 'deepslate_tiles'), wall='warped_planks', post='stripped_warped_stem[axis=y]', log='warped_stem', beam=beam('stripped_warped_stem'),
-           plank='warped_planks', floor='spruce_planks', trim='deepslate_tiles', roof='dark_prismarine', roofst='dark_prismarine_stairs', roofslab='dark_prismarine_slab', fence='warped_fence', door='warped_door', slab='warped_slab',
-           st='warped_stairs', trap='warped_trapdoor', wool=('light_blue', 'cyan', 'gray', 'black'), bed='cyan', path='snow_block', banner='cyan_wool', cones=('blue_ice', 'packed_ice'))
+ICE = land(G.DARK, dir='dark_ice', dark=True, base=('deepslate_bricks', 'cracked_deepslate_bricks', 'cobbled_deepslate', 'deepslate_tiles'), wall='spruce_planks', post='stripped_spruce_log[axis=y]', log='spruce_log', beam=beam('stripped_spruce_log'),
+           plank='spruce_planks', floor='spruce_planks', trim='deepslate_tiles', roof='dark_prismarine', roofst='dark_prismarine_stairs', roofslab='dark_prismarine_slab', fence='spruce_fence', door='spruce_door', slab='spruce_slab',
+           st='spruce_stairs', trap='spruce_trapdoor', wool=('light_blue', 'cyan', 'gray', 'black'), bed='cyan', path='snow_block', banner='cyan_wool', cones=('blue_ice', 'packed_ice'))
 
 
 # ================================================================================================ the castles

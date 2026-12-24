@@ -297,7 +297,9 @@ def tower(P):
                 if max(abs(x - C), abs(z - C)) == 4 - i:
                     g.set(x, 19 + i, z, P['roof'] if i == 4 else stair(P['roofst'], 'west' if x == C + 4 - i else 'east' if x == C - 4 + i else 'north' if z == C + 4 - i else 'south'))
     g.set(C, 24, C, P['fence'])
-    g.set(C + 1, 24, C, P['banner']); g.set(C + 2, 24, C, P['banner']); g.set(C, 25, C, P['fence']); g.set(C + 1, 25, C, P['banner'])
+    g.set(C, 25, C, P['fence'])
+    for k in (1, 2, 3):
+        g.set(C + k, 24, C, P['banner']); g.set(C + k, 25, C, P['banner'])
     g.set(C, 18, C, lantern(P['lamp'], True)); p.chest(C + 1, 1, C - 1, 'west'); g.set(C + 1, 13, C + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C, 5, C, lantern(P['lamp'], True)); g.set(C, 11, C, lantern(P['lamp'], True))
     return p
 
