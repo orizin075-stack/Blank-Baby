@@ -1,0 +1,222 @@
+window CAPITAL-LOAD-START -> CAPITAL-LOAD { None None
+server thread samples in the window 143595
+
+== packages anywhere in the stack (share of samples)
+100.0%  net.minecraft
+ 26.7%  net.neoforged
+ 18.6%  com.atsuishio
+ 18.6%  jp.oror
+  6.3%  io.redspace
+  1.1%  dev.shadowsoffire
+  0.9%  yesman.epicfight
+  0.1%  top.theillusivec4
+  0.0%  com.hm.efn
+  0.0%  com.github.alexthe666
+  0.0%  software.bernie
+
+== on top of the stack (self)
+100.0%  state = "STATE_RUNNABLE"
+
+== anywhere in the stack (inclusive), mods only
+100.0%  state = "STATE_RUNNABLE"
+  8.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+  5.3%  com.atsuishio.superbwarfare.entity.projectile.WireGuideMissileEntity.tick
+  5.3%  com.atsuishio.superbwarfare.entity.projectile.MissileProjectile.tick
+  5.1%  com.atsuishio.superbwarfare.entity.projectile.MissileProjectile.distractedByDecoy
+  5.1%  com.atsuishio.superbwarfare.tools.SeekTool.seekLivingEntities
+  5.1%  kotlin.sequences.SequencesKt___SequencesKt.toList
+  5.1%  com.atsuishio.superbwarfare.tools.SeekTool$Builder.build
+  5.1%  com.atsuishio.superbwarfare.entity.projectile.FastProjectileManualTicker.onServerTick
+  5.0%  kotlin.sequences.FilteringSequence$iterator$1.hasNext
+  5.0%  kotlin.sequences.FilteringSequence$iterator$1.calcNext
+  4.8%  com.atsuishio.superbwarfare.tools.SeekTool$Builder.evaluate$lambda$2
+  4.8%  io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.rideTick
+  4.5%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  3.9%  com.atsuishio.superbwarfare.tools.SeekTool$Builder.withinRange$lambda$9$lambda$8
+  3.6%  com.atsuishio.superbwarfare.client.ClientSyncedEntityHandler.getSyncedHostileEntities
+  3.2%  com.atsuishio.superbwarfare.data.gun.GunData.get
+  2.8%  com.atsuishio.superbwarfare.data.PMC.get
+  2.7%  jp.oror.reborn.perf.NearbyLiving.search
+  2.5%  jp.oror.reborn.combat.MobDodge.tick
+  2.1%  com.atsuishio.superbwarfare.init.ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1.copy
+  2.1%  com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
+  2.0%  jp.oror.reborn.royal.RoyalMob.battle
+  2.0%  jp.oror.reborn.royal.RoyalMob$1.tick
+  2.0%  com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
+  2.0%  com.atsuishio.superbwarfare.data.gun.GunData.copy
+  2.0%  com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
+  1.9%  com.atsuishio.superbwarfare.data.gun.GunData.<init>
+  1.8%  com.atsuishio.superbwarfare.data.Prop.getDefault
+  1.6%  jp.oror.reborn.vehicle.RoyalPilots.tick
+  1.6%  jp.oror.reborn.VillagerLife.tick
+  1.5%  com.atsuishio.superbwarfare.data.gun.GunProp.AMMO_CONSUMER$lambda$10
+  1.5%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+  1.4%  com.atsuishio.superbwarfare.data.gun.AmmoConsumer.init
+  1.2%  jp.oror.reborn.royal.RoyalGuns.tick
+  1.2%  io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile.tick
+  1.2%  jp.oror.reborn.siege.AzazelCapitalSiege.tick
+  1.1%  jp.oror.reborn.AdaptiveCombat.tick
+  1.0%  jp.oror.reborn.siege.SiegeMobWaypoints.moveTo
+  1.0%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
+  0.9%  com.mojang.serialization.Encoder.encodeStart
+  0.9%  com.mojang.serialization.Codec$2.encode
+  0.9%  com.mojang.serialization.Encoder$1.encode
+  0.9%  com.atsuishio.superbwarfare.data.gun.GunData.canShoot
+  0.9%  com.atsuishio.superbwarfare.item.gun.vehicle.VehicleGunItem.canShoot
+  0.8%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
+  0.8%  jp.oror.reborn.siege.AzazelCapitalSiege.guide
+  0.8%  jp.oror.reborn.siege.AzazelCapitalSiege.handler$bai000$oror_supreme_bosses$oror$guide
+  0.8%  jp.oror.reborn.siege.AzazelCapitalSiege.order
+  0.8%  com.atsuishio.superbwarfare.entity.projectile.IAdvancedHitDetection$DefaultImpls.findEntitiesOnPath
+  0.8%  jp.oror.reborn.siege.AzazelCapitalSiege.go
+  0.8%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.crushEntities
+  0.8%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
+  0.7%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vMove
+  0.7%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register
+  0.7%  io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile.canHitEntity
+  0.7%  jp.oror.reborn.VillagerLife.trade
+  0.7%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.tick
+  0.7%  stepsword.mahoutsukai.handlers.ServerHandler.livingEvent
+  0.7%  jp.oror.reborn.VillagerLife.tradeWith
+  0.7%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
+  0.7%  com.atsuishio.superbwarfare.data.gun.ammo_consumer_strategy.AmmoConsumeStrategy$Companion.match
+  0.7%  io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile.handleHitDetection
+  0.7%  dev.shadowsoffire.apotheosis.AdventureEvents.enchLevels
+  0.7%  io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile.raycastForEntitiesAlongPath
+  0.7%  jp.oror.reborn.vehicle.RoyalPilots.target
+  0.7%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vCollide
+  0.7%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.resolveObbWorldCollision
+  0.7%  com.iafenvoy.iceandfire.entity.DragonBaseEntity.tick
+  0.6%  jp.oror.reborn.perf.MapSearchCache.find
+
+== anywhere in the stack (inclusive), Minecraft
+ 98.3%  net.minecraft.server.MinecraftServer.runServer
+ 98.1%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 97.8%  net.minecraft.server.MinecraftServer.tickServer
+ 91.4%  net.minecraft.server.MinecraftServer.tickChildren
+ 91.3%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+ 89.8%  net.minecraft.server.level.ServerLevel.tick
+ 75.9%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+ 75.9%  net.minecraft.world.level.entity.EntityTickList.forEach
+ 75.4%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+ 75.4%  net.minecraft.world.level.Level.guardEntityTick
+ 51.0%  net.minecraft.world.entity.LivingEntity.tick
+ 50.9%  net.minecraft.world.entity.Mob.tick
+ 43.2%  net.minecraft.world.entity.Mob.aiStep
+ 42.3%  net.minecraft.world.entity.LivingEntity.aiStep
+ 30.8%  net.minecraft.world.entity.AgeableMob.aiStep
+ 28.8%  net.minecraft.world.entity.npc.Villager.tick
+ 27.1%  net.minecraft.world.entity.Mob.serverAiStep
+ 16.2%  net.minecraft.world.entity.npc.Villager.customServerAiStep
+ 16.0%  net.minecraft.world.entity.ai.Brain.tick
+ 14.6%  net.minecraft.world.entity.Entity.tick
+ 13.6%  net.minecraft.world.entity.ai.Brain.startEachNonRunningBehavior
+ 12.7%  net.minecraft.world.level.Level.getEntities
+ 12.1%  net.minecraft.world.entity.LivingEntity.travel
+ 11.3%  net.minecraft.server.level.ServerChunkCache.tick
+ 11.2%  net.minecraft.world.entity.Entity.move
+ 10.8%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
+  9.9%  net.minecraft.world.entity.ai.behavior.OneShot.tryStart
+  9.9%  net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$1.trigger
+  8.7%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+  8.4%  net.minecraft.world.level.pathfinder.PathFinder.findPath
+  8.2%  net.minecraft.world.entity.ai.behavior.AcquirePoi.lambda$create$6
+  7.9%  net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+  7.9%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors
+  7.9%  net.minecraft.server.level.ChunkMap.tick
+  7.7%  net.minecraft.world.level.ChunkPos$1.tryAdvance
+  7.3%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode
+  6.9%  net.minecraft.world.entity.Mob.redirect$cgd000$mahoutsukai$mahouTickGoals
+  6.7%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
+  6.7%  net.minecraft.world.level.chunk.PalettedContainer.get
+  6.6%  net.minecraft.world.entity.Entity.collide
+
+== what the busiest calls spend their time in (callee, share of all samples) and who calls them
+  2.0%  jp.oror.reborn.royal.RoyalMob.battle
+          1.9%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.1%  -> net.minecraft.world.entity.ai.sensing.Sensing.hasLineOfSight
+          0.0%  -> net.minecraft.world.entity.Mob.doHurtTarget
+          0.0%  -> jp.oror.reborn.royal.RoyalMob.canAttack
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  -> net.minecraft.world.entity.ai.control.LookControl.setLookAt
+          0.0%  -> jp.oror.reborn.royal.RoyalCoordination.destination
+          0.0%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.isCasting
+          0.0%  -> net.minecraft.world.entity.LivingEntity.isAlive
+          0.0%  -> jp.oror.reborn.royal.RoyalSpells.next
+          2.0%  <- jp.oror.reborn.royal.RoyalMob$1.tick
+  1.5%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+          1.2%  -> jp.oror.reborn.royal.RoyalGuns.tick
+          0.2%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.0%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.customServerAiStep
+          0.0%  -> jp.oror.reborn.royal.RoyalSovereign.tick
+          0.0%  -> jp.oror.reborn.royal.RoyalWarOrders.tick
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  -> jp.oror.reborn.royal.RoyalMob.kit
+          0.0%  -> jp.oror.reborn.royal.RoyalCoordination.command
+          0.0%  -> net.minecraft.world.level.EntityGetter.getEntitiesOfClass
+          0.0%  -> net.minecraft.world.entity.LivingEntity.isDeadOrDying
+          1.5%  <- net.minecraft.world.entity.Mob.serverAiStep
+  1.6%  jp.oror.reborn.VillagerLife.tick
+          0.7%  -> jp.oror.reborn.VillagerLife.trade
+          0.3%  -> jp.oror.reborn.VillageWork.chores
+          0.1%  -> jp.oror.reborn.VillageExpeditions.member
+          0.1%  -> jp.oror.reborn.VillagerLife.lumber
+          0.1%  -> jp.oror.reborn.VillagerLife.farm
+          0.1%  -> jp.oror.reborn.VillageWork.tidy
+          0.0%  -> jp.oror.reborn.VillageRaids.tick
+          0.0%  -> jp.oror.reborn.VillageWork.store
+          0.0%  -> jp.oror.reborn.VillagerLife.handler$znf000$oror_supreme_bosses$oror$road
+          0.0%  -> state = "STATE_RUNNABLE"
+          1.5%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+          0.0%  <- ?
+  8.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+          1.5%  -> com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
+          1.0%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
+          0.8%  -> net.minecraft.world.entity.Entity.baseTick
+          0.8%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
+          0.7%  -> com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
+          0.6%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
+          0.6%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.terrainCompact
+          0.4%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.travel
+          0.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.supportEntities
+          0.3%  -> state = "STATE_RUNNABLE"
+          4.0%  <- net.minecraft.world.entity.Entity.tick
+          2.0%  <- com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
+          2.0%  <- com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
+          0.1%  <- com.atsuishio.superbwarfare.entity.vehicle.TowEntity.baseTick
+  8.7%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          5.4%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          3.3%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  -> net.minecraft.world.entity.ai.navigation.WallClimberNavigation.createPath
+          4.6%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          3.3%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.8%  <- net.minecraft.world.entity.ai.behavior.AcquirePoi.findPathToPois
+          0.0%  <- net.minecraft.world.entity.ai.navigation.FlyingPathNavigation.createPath
+          0.0%  <- net.minecraft.world.entity.animal.Bee$BeeWanderGoal.start
+  0.0%  com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.setDimension
+          0.0%  -> java.lang.ThreadLocal.set
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  -> com.github.alexmodguy.alexscaves.server.level.biome.ACWorldSeedHolder.handler$zma000$oror_supreme_bosses$oror$same
+          0.0%  <- net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$bne000$alexscaves$ac_getNoiseBiomeCoords
+  0.3%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+          0.2%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
+          0.1%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+          0.0%  -> java.util.stream.ReferencePipeline.toList
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getEntityMagneticDirection
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getMagnetismStrengthMultiplier
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.3%  <- net.minecraft.world.entity.Entity.handler$bmi001$alexscaves$ac_tick
+  1.1%  jp.oror.reborn.AdaptiveCombat.tick
+          0.4%  -> jp.oror.reborn.VillageAI.tick
+          0.1%  -> jp.oror.reborn.MobLevels.initialize
+          0.1%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.1%  -> jp.oror.reborn.AdaptiveCombat.handler$zkl000$oror_supreme_bosses$oror$spreadIdleWork
+          0.1%  -> jp.oror.reborn.MobLevels.refresh
+          0.1%  -> jp.oror.reborn.MobMind.clock
+          0.0%  -> jp.oror.reborn.MobEquipmentUse.clock
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.drivenElsewhere
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.growth
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$zla000$oror_supreme_bosses$oror$nativeSwordAi
+          1.1%  <- net.neoforged.bus.ConsumerEventHandler.invoke
