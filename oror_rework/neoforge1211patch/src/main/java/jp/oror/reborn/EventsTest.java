@@ -761,6 +761,18 @@ public final class EventsTest {
         ServerLevel l = r.level;
         l.setDayTime(3000);
         if (r.sub == 0) {
+            // (r113, two checks in a row: he came, opened the chest and went with nothing, for the village had spent what lay in it) something to take
+            if (l.getBlockEntity(r.chest) instanceof ChestBlockEntity c) {
+                int worth = 0;
+                for (int i = 0; i < c.getContainerSize(); i++) {
+                    worth += c.getItem(i).is(Items.EMERALD) || c.getItem(i).is(Items.DIAMOND) || c.getItem(i).is(Items.IRON_INGOT) ? c.getItem(i).getCount() : 0;
+                }
+                r.note.put("worthBefore", worth);
+                c.setItem(0, new ItemStack(Items.EMERALD, 40));
+                c.setItem(1, new ItemStack(Items.DIAMOND, 12));
+            }
+            r.home.communal.clear();
+            r.home.communal.add(r.chest.asLong());
             r.trader = EntityType.WANDERING_TRADER.create(l);
             if (r.trader == null) {
                 next(r, false);
@@ -794,8 +806,7 @@ public final class EventsTest {
         r.note.put("alive", free);
         r.note.put("distance", (int) Math.sqrt(r.trader.blockPosition().distSqr(r.chest)));
         r.trader.discard();
-        // (r113) seen on his way and struck down by the guards: he was a thief all the same
-        next(r, loot > 0 || t.getBoolean("OrorRevealed") && !free);
+        next(r, loot > 0);
     }
 
     private static void finish(Run r) {

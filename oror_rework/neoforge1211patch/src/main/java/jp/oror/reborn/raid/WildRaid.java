@@ -70,6 +70,8 @@ public final class WildRaid {
         /** Those that have reached the town and fight as they will. */
         final java.util.Set<UUID> come = new java.util.HashSet<>();
         final Map<UUID, Float> life = new java.util.HashMap<>();
+        /** Since when a dragon has fought before the walls (or, on its way over them, until when). */
+        final Map<UUID, Long> stood = new java.util.HashMap<>();
         public final Map<String, Integer> fallen = new TreeMap<>(), slain = new TreeMap<>(), slayers = new TreeMap<>();
         public final Map<String, Double> dealt = new TreeMap<>();
         public double nearest = 1e9, hurt;
@@ -194,7 +196,11 @@ public final class WildRaid {
                 }
             }
             if (age % 10 == 0) {
-                call(b, "setHovering", boolean.class, false);
+                // from the ground it must first rise: hovering, with a beat of its wings
+                call(b, "setHovering", boolean.class, b.onGround());
+                if (b.onGround()) {
+                    b.setDeltaMovement(b.getDeltaMovement().add(0, 0.9, 0));
+                }
                 call(b, "setFlying", boolean.class, true);
             }
         } else if (age % 20 == 0 && (b.getTarget() == null || b.getTarget().distanceToSqr(b) > 24 * 24)) {
@@ -234,7 +240,19 @@ public final class WildRaid {
             if (age % 100 == 0) {
                 wake(r.level, b.blockPosition());
             }
-            if (d < WALL - 90 || d < WALL + 40 && b.getLastHurtByMob() != null && b.tickCount - b.getLastHurtByMobTimestamp() < 60) {
+            // (r113) the walls hold against a dragon now: one hurt before them fought from the ground outside for ever, out of every gun's sight. It fights
+            // back where it stands for ten seconds at most and then takes wing over the wall
+            boolean outside = dragon(b) && d > WALL - 30;
+            if (outside && r.come.contains(b.getUUID()) && age - r.stood.getOrDefault(b.getUUID(), age) > 200) {
+                r.come.remove(b.getUUID());
+                r.stood.put(b.getUUID(), age + 400);                                    // on its way for as long as it takes, whoever shoots
+                LOG.info("WILD-RAID-WING {\"t\":{},\"who\":\"{}\",\"at\":{}}", age, EntityType.getKey(b.getType()).getPath(), (int) d);
+            }
+            boolean underway = outside && r.stood.getOrDefault(b.getUUID(), -1L) > age;
+            if (d < WALL - 90 || !underway && d < WALL + 40 && b.getLastHurtByMob() != null && b.tickCount - b.getLastHurtByMobTimestamp() < 60) {
+                if (!r.come.contains(b.getUUID())) {
+                    r.stood.put(b.getUUID(), age);
+                }
                 if (r.come.add(b.getUUID())) {
                     LOG.info("WILD-RAID-COME {\"t\":{},\"who\":\"{}\",\"at\":{}}", age, EntityType.getKey(b.getType()).getPath(), (int) d);
                 }

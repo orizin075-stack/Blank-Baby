@@ -157,7 +157,7 @@ public final class WildRaidTest {
             return;
         }
         if (wave >= 3) {
-            LOG.info("WILD-RAID-RESULT {\"waves\":{},\"held\":{},\"pass\":{}}", wave, held, held > 0);
+            LOG.info("WILD-RAID-RESULT {\"waves\":{},\"held\":{},\"pass\":{}}", wave, held, held >= wave);
             CHUNKS.forEach(p -> CitadelChunkLoading.force(level, p.x, p.z, false));
             level = null;
             resultLogged = true;

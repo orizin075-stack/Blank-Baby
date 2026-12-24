@@ -22,6 +22,7 @@ public abstract class OwnShellsMixin {
     @Inject(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void oror$ownShells(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         Entity me = (Entity) (Object) this;
+        jp.oror.reborn.vehicle.VehicleWatch.struck(me, source, amount);
         if (!(source.getEntity() instanceof Mob by) || !me.getTags().contains("oror_crewed")) {
             return;
         }

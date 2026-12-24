@@ -36,6 +36,20 @@ public final class VehicleWatch {
     private VehicleWatch() {
     }
 
+    /** (r113, two flight checks in a row ended with the helicopter shot down and no word of whose shell it was) Who struck it last, from what, and on whose side he is. */
+    public static void struck(Entity v, net.minecraft.world.damagesource.DamageSource s, float amount) {
+        if (v.level().isClientSide || !v.getTags().contains("oror_crewed")) {
+            return;
+        }
+        Entity by = s.getEntity(), direct = s.getDirectEntity();
+        Entity crew = v.getFirstPassenger();
+        String side = by == null ? "nobody" : crew instanceof net.minecraft.world.entity.LivingEntity c && by instanceof net.minecraft.world.entity.LivingEntity b
+            ? jp.oror.reborn.combat.Sides.friends(c, b) ? "friend" : "foe" : "unknown";
+        v.getPersistentData().getCompound(RoyalPilots.KEY).putString("StruckBy", String.format(Locale.ROOT, "%s %s@%s by %s side %s %.0f at %s", s.getMsgId(),
+            direct == null ? "-" : id(direct), by == null || by.getVehicle() == null ? "-" : id(by.getVehicle()), by == null ? "-" : id(by), side, amount,
+            by == null ? "-" : by.blockPosition().toShortString()));
+    }
+
     @SubscribeEvent
     public static void blast(ExplosionEvent.Detonate e) {
         if (e.getLevel().isClientSide) {
@@ -91,9 +105,9 @@ public final class VehicleWatch {
             Vec3 m = v.getDeltaMovement();
             int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(v.getX()), (int) Math.floor(v.getZ()));
             LOG.info(String.format(Locale.ROOT, "VEHICLE-HURT {\"vehicle\":\"%s\",\"mode\":\"%s\",\"health\":%.3f,\"lost\":%.3f,\"y\":%.1f,\"aboveGround\":%.1f,"
-                    + "\"speed\":%.2f,\"vy\":%.2f,\"onGround\":%b,\"against\":%b,\"landedHard\":%b,\"inWater\":%b,\"crew\":%d,\"blasts\":[%s],\"projectiles\":%d}",
+                    + "\"speed\":%.2f,\"vy\":%.2f,\"onGround\":%b,\"against\":%b,\"landedHard\":%b,\"inWater\":%b,\"crew\":%d,\"blasts\":[%s],\"projectiles\":%d,\"struck\":\"%s\",\"at\":\"%s\"}",
                 id(v), p.getString("Mode"), health, before - health, v.getY(), v.getY() - ground, m.length(), m.y, v.onGround(), v.horizontalCollision,
-                v.verticalCollision && m.y < -0.3, v.isInWater(), crew, String.join(",", near), projectiles));
+                v.verticalCollision && m.y < -0.3, v.isInWater(), crew, String.join(",", near), projectiles, p.getString("StruckBy"), v.blockPosition().toShortString()));
         }
         if (!p.getBoolean("EndLogged") && (health <= 0F || Sbw.wreck(v) || !v.isAlive())) {
             p.putBoolean("EndLogged", true);
