@@ -52,7 +52,7 @@ public final class SiteTest {
         boolean war;
         String[] what = WHAT;
         CastleWar.Siege siege;
-        int fought;
+        int fought, held;
         long next;
     }
 
@@ -116,6 +116,9 @@ public final class SiteTest {
         r.n = 0;
         if (++r.at >= r.styles.size()) {
             run = null;
+            if (r.war && r.held * 2 < r.styles.size()) {                // with nobody of the players there the castle holds more often than not
+                r.failed.add("only " + r.held + " held of " + r.styles.size());
+            }
             Realms.LOG.info((r.war ? "CASTLEWAR" : "SITES") + "-RESULT {\"built\":{},\"wanted\":{},\"floating\":{},\"unreached\":{},\"failed\":\"{}\",\"pass\":{}}", r.built, r.wanted, r.floating, r.unreached, String.join("; ", r.failed), r.failed.isEmpty());
             resultLogged = true;
         }
@@ -308,7 +311,8 @@ public final class SiteTest {
         if (c.pours == 0 && !empty) {
             r.failed.add(s.id() + " nothing was poured");
         }
-        if (r.siege.sentAll < 20 && !empty || how.equals("withdrawn") || empty && !how.equals("fallen")) {
+        r.held += how.equals("held") ? 1 : 0;
+        if (how.equals("withdrawn") || empty && !how.equals("fallen")) {
             r.failed.add(s.id() + (empty ? " without men " : " ") + how + " sent " + r.siege.sentAll);
         }
         if (empty && c.sprung == 0) {

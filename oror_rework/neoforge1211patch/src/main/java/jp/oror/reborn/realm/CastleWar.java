@@ -359,8 +359,8 @@ public final class CastleWar {
                 m.setItemInHand(InteractionHand.MAIN_HAND, gun);
                 m.setDropChance(EquipmentSlot.MAINHAND, 0.02F);
             }
-            jp.oror.reborn.MobLevels.set(m, 3);
-            grit(m, 2.5);
+            jp.oror.reborn.MobLevels.set(m, 4);
+            grit(m, 4.5);
         }
         if (c.l.addFreshEntity(m)) {
             c.sent++;
@@ -704,8 +704,8 @@ public final class CastleWar {
         final List<BlockPos> way;
         final ServerBossEvent bar;
         final Set<UUID> helped = new HashSet<>();
-        int wave, sentAll, slain, taken, brave;
-        long nextWave;
+        int wave, sentAll, slain, taken, hauled, before;
+        long nextWave, lastFall;
         String how;
 
         Siege(Castle c, long now) {
@@ -731,6 +731,15 @@ public final class CastleWar {
                     end("held", now);
                     return;
                 }
+                if (slain != before) {
+                    before = slain;
+                    lastFall = now;
+                }
+                if (wave >= 3 && army.size() <= 3 && taken == 0 && now - lastFall > 1200) {
+                    say(c, 100, "§6【攻城戦】§e残った敵は武器を捨てて逃げ出した！");     // the last two or three do not take a castle
+                    end("held", now);
+                    return;
+                }
                 if (now - began > 20 * 60 * 12) {
                     end("withdrawn", now);
                     return;
@@ -748,7 +757,7 @@ public final class CastleWar {
         private void wave(long now) {
             wave++;
             nextWave = now + 600;
-            int n = 5 + 3 * wave;
+            int n = c.r.dark ? 3 + 2 * wave : 5 + 3 * wave;             // (the king's guards are worth two of the raiders)
             for (int i = 0; i < n; i++) {
                 soldier(i);
             }
@@ -857,6 +866,20 @@ public final class CastleWar {
                     d.putInt(WAY + "In", k);
                     to = k >= c.way.length - 1 ? c.throne : c.way[Math.min(c.way.length - 1, k + 1)];
                 }
+                // twenty-five seconds on one spot - beside the stair he fell from, a beast before a door too narrow for it - and the others haul him on
+                int still = Math.hypot(m.getX() - d.getDouble("OrorSiegeX"), m.getZ() - d.getDouble("OrorSiegeZ")) < 1.2 ? d.getInt("OrorSiegeStill") + 1 : 0;
+                if (still == 0) {
+                    d.putDouble("OrorSiegeX", m.getX());
+                    d.putDouble("OrorSiegeZ", m.getZ());
+                }
+                d.putInt("OrorSiegeStill", still);
+                boolean atGate = i >= way.size() - 1 && !c.broken && c.down;
+                if (still >= 50 && !atGate) {
+                    d.putInt("OrorSiegeStill", 0);
+                    BlockPos on = i < way.size() - 1 ? way.get(Math.min(way.size() - 1, i + 4)).above() : c.way[Math.min(c.way.length - 1, d.getInt(WAY + "In") + 2)];
+                    m.teleportTo(on.getX() + .5, on.getY(), on.getZ() + .5);
+                    hauled++;
+                }
                 m.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, m instanceof RoyalMob ? 1.0 : 1.15);
             }
         }
@@ -886,7 +909,7 @@ public final class CastleWar {
         private void bar() {
             int left = army.size();
             bar.setName(Component.literal("攻城戦　第" + Math.max(1, wave) + "波　敵 " + left + (c.broken ? "　城門：破られた" : "　城門 " + (int) Math.ceil(100 * c.hp / GATE) + "%") + (taken > 0 ? "　玉座 " + taken + "/15" : "")));
-            bar.setProgress((float) Math.max(0, Math.min(1, taken > 0 ? taken / 15.0 : wave == 0 ? 1 : left / (5.0 + 3 * wave))));
+            bar.setProgress((float) Math.max(0, Math.min(1, taken > 0 ? taken / 15.0 : wave == 0 ? 1 : left / (c.r.dark ? 3.0 + 2 * wave : 5.0 + 3 * wave))));
             for (ServerPlayer p : c.l.players()) {
                 if (p.distanceToSqr(Vec3.atCenterOf(c.mid)) < 110 * 110) {
                     bar.addPlayer(p);
@@ -945,8 +968,8 @@ public final class CastleWar {
                     }
                 }
             }
-            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"traps\":{},\"caught\":{},\"menLeft\":{},\"gateLeft\":{}}", Style.of(c.r).id(), how,
-                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.sprung, c.caught, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp);
+            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"traps\":{},\"caught\":{},\"hauled\":{},\"menLeft\":{},\"gateLeft\":{}}", Style.of(c.r).id(), how,
+                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.sprung, c.caught, hauled, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp);
             army.clear();
             Realms.get(c.l).setDirty();
         }
