@@ -43,15 +43,15 @@ import org.slf4j.LoggerFactory;
  * (r113, the user: "国王も全力で応戦するしぎり倒せるかな？") The king stands up to the gods that come upon his kingdom (Calamity, GodAssault): he leaves his throne, comes down beside the nearest of them, and
  * goes from one to the next with everything he has, through all four of his lives. In every check before it he was dead in ten seconds or in twenty-five: a god's blow is
  * millions, and his own did nothing to one. While he stands, what he loses is reckoned by the second and not by the blow - a little for each god at him that plays, much more
- * for one in earnest (Whim) - and his blows tell on them as a raid's do (Raid), ten times a player's. Against all seven it is a near thing. In everything else he is as he was.
+ * for one in earnest (Whim) - and his blows tell on them as a raid's do (Raid), many times a player's. Against all seven it is a near thing. In everything else he is as he was.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Of one life, a second: to a god that plays, to one in earnest. */
-    static double playing = 0.0045, inEarnest = 0.015;
+    static double playing = 0.006, inEarnest = 0.02;
     /** How many times a player's share of a god's strength he may take in a second. */
-    static final float MIGHT = 10F;
+    static final float MIGHT = 16F;
     static KingStand now;
     static String last = "";
 
@@ -65,6 +65,7 @@ public final class KingStand {
     private final Map<UUID, Long> hitBy = new HashMap<>();
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     private boolean mine;
+    private SupremeEntity foe;
     private int felled, life;
     private double lost;
 
@@ -129,7 +130,9 @@ public final class KingStand {
             LOG.info("KING-LIFE {\"form\":\"{}\",\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", king.getName().getString(), life, t - since, gods.size(), felled);
         }
         gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));
-        SupremeEntity foe = gods.get(0);
+        if (foe == null || !gods.contains(foe) || foe.distanceToSqr(king) > 140 * 140) {
+            foe = gods.get(0);                                          // one at a time, to its end (from the nearest to the nearest he brought none of them down)
+        }
         for (int i = 0; i < gods.size(); i++) {
             SupremeEntity g = gods.get(i);
             // none of them walks off from this; the nearest three have him before them
@@ -149,7 +152,7 @@ public final class KingStand {
         if (king.getTarget() != foe && !film) {
             king.setTarget(foe);
         }
-        if (!film && t % 30 < 5) {
+        if (!film && t % 15 < 5) {
             strike(foe);
         }
         if (t % 20 < 5) {

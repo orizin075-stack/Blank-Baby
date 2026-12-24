@@ -335,7 +335,7 @@ public final class Raid {
         boolean brk = now < t.getLong("BreakUntil");
         boolean king = KingStand.his(e.getSource());
         if (king) {
-            dmg = Math.max(dmg, max * 0.03F);                            // (r113) the king, with everything he has
+            dmg = Math.max(dmg, max * 0.04F);                            // (r113) the king, with everything he has
         }
         if (brk) {
             dmg *= BROKEN_DAMAGE;
@@ -371,7 +371,7 @@ public final class Raid {
         jp.oror.reborn.waza.Authority.roomTaken(b);
         // the guard takes half until it breaks
         float guard = t.getFloat("Guard");
-        if (guard > 0F && !brk) {
+        if (guard > 0F && !brk && !king) {
             float took = Math.min(guard, dmg * 0.5F);
             guard -= took;
             dmg -= took;

@@ -18,11 +18,12 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * (r113, the king against the seven: the kingdom's great guns fired on the gods over the roofs, and the server stood still for twenty-five seconds) Superb Warfare has a shell load the
  * land it flies into, thirty-two chunks a tick, so that artillery reaches what lies out of sight. For a player's gun that is as it should be; a soldier's shell that has missed
- * goes on over the hills with nobody to see it, and dozens of them had the world loading and saving round them. A mob's shell or round ends where the loaded land does.
+ * goes on over the hills with nobody to see it, and dozens of them had the world loading and saving round them. A mob's shell or round ends where the loaded land does, and
+ * two dozen blocks past what it was aimed at (it loads its own land ahead of itself: the loaded land alone never ended).
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class StrayShells {
-    private record Shot(Entity e, ServerLevel level) {
+    private record Shot(Entity e, ServerLevel level, Vec3 from, double reach) {
     }
 
     private static final List<Shot> FLYING = new ArrayList<>();
@@ -34,9 +35,10 @@ public final class StrayShells {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fired(EntityJoinLevelEvent e) {
-        if (e.getLevel() instanceof ServerLevel l && e.getEntity() instanceof Projectile p && p.getOwner() instanceof Mob
+        if (e.getLevel() instanceof ServerLevel l && e.getEntity() instanceof Projectile p && p.getOwner() instanceof Mob by
             && BuiltInRegistries.ENTITY_TYPE.getKey(p.getType()).getNamespace().equals("superbwarfare")) {
-            FLYING.add(new Shot(p, l));
+            var at = by.getTarget();
+            FLYING.add(new Shot(p, l, p.position(), at == null ? 128 : Math.hypot(at.getX() - p.getX(), at.getZ() - p.getZ()) + 24));
         }
     }
 
@@ -50,7 +52,7 @@ public final class StrayShells {
                 return true;
             }
             Vec3 to = s.e.position().add(s.e.getDeltaMovement().scale(2.5));
-            if (s.level.getChunkSource().hasChunk((int) Math.floor(to.x) >> 4, (int) Math.floor(to.z) >> 4)) {
+            if (Math.hypot(s.e.getX() - s.from.x, s.e.getZ() - s.from.z) < s.reach && s.level.getChunkSource().hasChunk((int) Math.floor(to.x) >> 4, (int) Math.floor(to.z) >> 4)) {
                 return false;
             }
             s.e.discard();
