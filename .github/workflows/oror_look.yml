@@ -94,7 +94,7 @@ jobs:
             python3 -I $P/tools/fetch_pack.py $P/pack/manifest-$OROR_PACK.json "$RUNNER_TEMP/pack$OROR_PACK" > $OUT/pack_fetch.txt 2>&1 || true
             tail -3 $OUT/pack_fetch.txt
             cp "$RUNNER_TEMP"/pack$OROR_PACK/*.jar $G/mods/
-            cp -r $P/pack/r76_overrides/* $G/
+            if [ -d $P/pack/r${OROR_PACK}_overrides ]; then cp -r $P/pack/r${OROR_PACK}_overrides/* $G/; else cp -r $P/pack/r76_overrides/* $G/; fi
             cp oror_rework/r60test/mods_r61/falchionmoveset-*.jar oror_rework/r60test/mods_r61/indestructible-*.jar $G/mods/
             NEW=$(sed -n 's/^release_version=//p' $P/gradle.properties)
             if ls $P/pack/r$OROR_PACK/oror_supreme_bosses-*.jar > /dev/null 2>&1; then cp $P/pack/r$OROR_PACK/oror_supreme_bosses-*.jar $G/mods/; else cp $P/out/oror_supreme_bosses-$NEW.jar $G/mods/; fi
