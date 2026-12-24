@@ -84,10 +84,25 @@ public final class RealmBridge {
         return VillageArms.armed(v);
     }
 
-    /** (VillageGunReachMixin) He has a gun and nothing else to see to: one called to the village's tank, its aircraft or its caravan goes there and does not stop for every shot on the way. */
-    public static boolean looksFar(Villager v) {
+    /**
+     * (VillageGunReachMixin) He has a gun and nothing else to see to: one called to the village's tank, its aircraft or its caravan goes there and does not stop for every shot on the way.
+     * Asked every tick, his pockets are gone through every two seconds.
+     */
+    public static boolean fights(Villager v) {
         net.minecraft.nbt.CompoundTag d = VillagerLife.data(v);
-        return hasGun(v) && !d.contains("Sortie") && !d.contains("Flight") && !d.contains("Trip");
+        if ((v.tickCount + v.getId()) % 40 == 0 || !d.contains("Gunner")) {
+            d.putBoolean("Gunner", !v.isBaby() && hasGun(v));
+        }
+        return d.getBoolean("Gunner") && !d.contains("Sortie") && !d.contains("Flight") && !d.contains("Trip");
+    }
+
+    /** For the checks: his trade, what he is about, and how he stands to a foe. */
+    public static String about(Villager v, net.minecraft.world.entity.Entity foe) {
+        net.minecraft.nbt.CompoundTag d = VillagerLife.data(v), m = MobMind.data(v);
+        return v.getVillagerData().getProfession().name() + (VillageAI.strong(v) ? "*" : "") + " " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(v.getMainHandItem().getItem()).getPath() + " fights=" + fights(v)
+            + " target=" + (v.getTarget() == null ? "-" : v.getTarget().getType().toShortString()) + (foe == null ? "" : " off " + (int) v.distanceTo(foe) + (v.hasLineOfSight(foe) ? " seen" : " unseen"))
+            + " hp " + (int) v.getHealth() + "/" + (int) v.getMaxHealth() + " task " + d.getString("Task") + (VillageAI.fleeing(v) ? " fleeing" : "") + (m.getString("EquipmentError").isEmpty() ? "" : " error " + m.getString("EquipmentError"))
+            + " shots " + shots(v);
     }
 
     public static int shots(Villager v) {

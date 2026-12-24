@@ -235,6 +235,12 @@ public final class RealmTest {
         r.drawn = Math.max(r.drawn, (int) folk.stream().filter(v -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(v.getMainHandItem().getItem()).getNamespace().equals("superbwarfare")).count());
         r.shots = Math.max(r.shots, folk.stream().mapToInt(jp.oror.reborn.RealmBridge::shots).sum() - r.shotsBefore);
         long left = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).count();
+        if ((now - r.defendAt) % 80 == 40) {
+            for (net.minecraft.world.entity.npc.Villager v : folk) {
+                Mob near = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).min(java.util.Comparator.comparingDouble(v::distanceToSqr)).orElse(null);
+                Realms.LOG.info("REALM-GUNNER {\"t\":{},\"who\":\"{}\"}", now - r.defendAt, jp.oror.reborn.RealmBridge.about(v, near));
+            }
+        }
         if (left > 0 && now - r.defendAt < 1200) {
             return false;
         }
