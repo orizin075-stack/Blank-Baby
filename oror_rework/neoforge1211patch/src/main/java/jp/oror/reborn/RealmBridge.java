@@ -91,7 +91,7 @@ public final class RealmBridge {
     public static boolean fights(Villager v) {
         net.minecraft.nbt.CompoundTag d = VillagerLife.data(v);
         if ((v.tickCount + v.getId()) % 40 == 0 || !d.contains("Gunner")) {
-            d.putBoolean("Gunner", !v.isBaby() && hasGun(v));
+            d.putBoolean("Gunner", !v.isBaby() && (hasGun(v) || v.getPersistentData().contains("OrorHolsteredGun")));    // (in his hand, his pocket, or at his belt while he has a blade out: Sidearm)
         }
         return d.getBoolean("Gunner") && !d.contains("Sortie") && !d.contains("Flight") && !d.contains("Trip");
     }
