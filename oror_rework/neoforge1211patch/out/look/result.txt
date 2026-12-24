@@ -1,364 +1,105 @@
-211 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-312 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-372 press selectWorld.create
-373 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-473 screenshot popup_ConfirmScreen
-473 press gui.yes
-474 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-495 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-495 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-495 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-495 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-495 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-495 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-496 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-500 chat: OrorTester has made the advancement [Suit Up]
-500 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-500 chat: OrorTester has made the advancement [Ice and Fire]
-608 screen none in LOADING
-614 chat: Your game mode has been updated to Creative Mode
-638 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-651 stage at 160 128 -192
-808 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-848 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_36, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-848 portraits planned to tick 9920
-848 portraits only: planned to tick 9930
-913 screenshot p_00_ain_sof_aur_front
-933 screenshot p_00_ain_sof_aur_side
-953 screenshot p_00_ain_sof_aur_back
-973 screenshot p_00_ain_sof_aur_face
-1028 screenshot p_01_angra_mainyu_front
-1048 screenshot p_01_angra_mainyu_side
-1068 screenshot p_01_angra_mainyu_back
-1088 screenshot p_01_angra_mainyu_face
-1143 screenshot p_02_arcana_front
-1163 screenshot p_02_arcana_side
-1183 screenshot p_02_arcana_back
-1203 screenshot p_02_arcana_face
-1258 screenshot p_03_bahamut_front
-1278 screenshot p_03_bahamut_side
-1298 screenshot p_03_bahamut_back
-1318 screenshot p_03_bahamut_face
-1373 screenshot p_04_berit_front
-1393 screenshot p_04_berit_side
-1413 screenshot p_04_berit_back
-1433 screenshot p_04_berit_face
-1488 screenshot p_05_brutality_front
-1508 screenshot p_05_brutality_side
-1528 screenshot p_05_brutality_back
-1548 screenshot p_05_brutality_face
-1603 screenshot p_06_chaos_front
-1623 screenshot p_06_chaos_side
-1643 screenshot p_06_chaos_back
-1663 screenshot p_06_chaos_face
-1718 screenshot p_07_cursed_love_front
-1738 screenshot p_07_cursed_love_side
-1758 screenshot p_07_cursed_love_back
-1778 screenshot p_07_cursed_love_face
-1833 screenshot p_08_demiurgos_front
-1853 screenshot p_08_demiurgos_side
-1873 screenshot p_08_demiurgos_back
-1893 screenshot p_08_demiurgos_face
-1948 screenshot p_09_elseria_front
-1968 screenshot p_09_elseria_side
-1988 screenshot p_09_elseria_back
-2008 screenshot p_09_elseria_face
-2063 screenshot p_10_enkou_front
-2083 screenshot p_10_enkou_side
-2103 screenshot p_10_enkou_back
-2123 screenshot p_10_enkou_face
-2178 screenshot p_11_eomaia_front
-2198 screenshot p_11_eomaia_side
-2218 screenshot p_11_eomaia_back
-2238 screenshot p_11_eomaia_face
-2293 screenshot p_12_fallen_savior_front
-2313 screenshot p_12_fallen_savior_side
-2333 screenshot p_12_fallen_savior_back
-2353 screenshot p_12_fallen_savior_face
-2408 screenshot p_13_ferdinand_front
-2428 screenshot p_13_ferdinand_side
-2448 screenshot p_13_ferdinand_back
-2468 screenshot p_13_ferdinand_face
-2523 screenshot p_14_forbidden_arcana_front
-2543 screenshot p_14_forbidden_arcana_side
-2563 screenshot p_14_forbidden_arcana_back
-2583 screenshot p_14_forbidden_arcana_face
-2638 screenshot p_15_gokuka_front
-2658 screenshot p_15_gokuka_side
-2678 screenshot p_15_gokuka_back
-2698 screenshot p_15_gokuka_face
-2753 screenshot p_16_hakyoku_front
-2773 screenshot p_16_hakyoku_side
-2793 screenshot p_16_hakyoku_back
-2813 screenshot p_16_hakyoku_face
-2868 screenshot p_17_hephaistos_front
-2888 screenshot p_17_hephaistos_side
-2908 screenshot p_17_hephaistos_back
-2928 screenshot p_17_hephaistos_face
-2983 screenshot p_18_huang_linghua_front
-3003 screenshot p_18_huang_linghua_side
-3023 screenshot p_18_huang_linghua_back
-3043 screenshot p_18_huang_linghua_face
-3098 screenshot p_19_innocence_front
-3118 screenshot p_19_innocence_side
-3138 screenshot p_19_innocence_back
-3158 screenshot p_19_innocence_face
-3213 screenshot p_20_kokuhaku_front
-3233 screenshot p_20_kokuhaku_side
-3253 screenshot p_20_kokuhaku_back
-3273 screenshot p_20_kokuhaku_face
-3328 screenshot p_21_kurma_front
-3348 screenshot p_21_kurma_side
-3368 screenshot p_21_kurma_back
-3388 screenshot p_21_kurma_face
-3443 screenshot p_22_lucifara_front
-3463 screenshot p_22_lucifara_side
-3483 screenshot p_22_lucifara_back
-3503 screenshot p_22_lucifara_face
-3558 screenshot p_23_magna_mater_front
-3578 screenshot p_23_magna_mater_side
-3598 screenshot p_23_magna_mater_back
-3618 screenshot p_23_magna_mater_face
-3673 screenshot p_24_mary_sue_front
-3693 screenshot p_24_mary_sue_side
-3713 screenshot p_24_mary_sue_back
-3733 screenshot p_24_mary_sue_face
-3788 screenshot p_25_mels_front
-3808 screenshot p_25_mels_side
-3828 screenshot p_25_mels_back
-3848 screenshot p_25_mels_face
-3903 screenshot p_26_merlinus_front
-3923 screenshot p_26_merlinus_side
-3943 screenshot p_26_merlinus_back
-3963 screenshot p_26_merlinus_face
-4018 screenshot p_27_miyohime_front
-4038 screenshot p_27_miyohime_side
-4058 screenshot p_27_miyohime_back
-4078 screenshot p_27_miyohime_face
-4111 chat: §6杉沢の遠征隊と石の村の遠征隊が鉢合わせし、争い始めた！
-4116 chat: §6石の村の遠征隊と杉沢の遠征隊が鉢合わせし、争い始めた！
-4133 screenshot p_28_nortia_front
-4153 screenshot p_28_nortia_side
-4173 screenshot p_28_nortia_back
-4193 screenshot p_28_nortia_face
-4248 screenshot p_29_nun_front
-4268 screenshot p_29_nun_side
-4288 screenshot p_29_nun_back
-4308 screenshot p_29_nun_face
-4363 screenshot p_30_ouroboros_front
-4383 screenshot p_30_ouroboros_side
-4403 screenshot p_30_ouroboros_back
-4423 screenshot p_30_ouroboros_face
-4478 screenshot p_31_relentless_research_front
-4498 screenshot p_31_relentless_research_side
-4518 screenshot p_31_relentless_research_back
-4538 screenshot p_31_relentless_research_face
-4593 screenshot p_32_riha_front
-4613 screenshot p_32_riha_side
-4633 screenshot p_32_riha_back
-4653 screenshot p_32_riha_face
-4708 screenshot p_33_savior_front
-4728 screenshot p_33_savior_side
-4748 screenshot p_33_savior_back
-4768 screenshot p_33_savior_face
-4823 screenshot p_34_shinra_front
-4843 screenshot p_34_shinra_side
-4863 screenshot p_34_shinra_back
-4883 screenshot p_34_shinra_face
-4938 screenshot p_35_sweet_pact_front
-4958 screenshot p_35_sweet_pact_side
-4978 screenshot p_35_sweet_pact_back
-4998 screenshot p_35_sweet_pact_face
-5053 screenshot p_36_taika_front
-5073 screenshot p_36_taika_side
-5093 screenshot p_36_taika_back
-5113 screenshot p_36_taika_face
-5168 screenshot p_37_teia_front
-5188 screenshot p_37_teia_side
-5208 screenshot p_37_teia_back
-5228 screenshot p_37_teia_face
-5283 screenshot p_38_tenki_front
-5303 screenshot p_38_tenki_side
-5323 screenshot p_38_tenki_back
-5343 screenshot p_38_tenki_face
-5398 screenshot p_39_valeria_front
-5418 screenshot p_39_valeria_side
-5438 screenshot p_39_valeria_back
-5458 screenshot p_39_valeria_face
-5513 screenshot p_40_yggdrasil_front
-5533 screenshot p_40_yggdrasil_side
-5553 screenshot p_40_yggdrasil_back
-5573 screenshot p_40_yggdrasil_face
-5628 screenshot p_41_hanaen_front
-5648 screenshot p_41_hanaen_side
-5668 screenshot p_41_hanaen_back
-5688 screenshot p_41_hanaen_face
-5743 screenshot p_42_shirin_front
-5763 screenshot p_42_shirin_side
-5783 screenshot p_42_shirin_back
-5803 screenshot p_42_shirin_face
-5858 screenshot p_43_qualia_front
-5878 screenshot p_43_qualia_side
-5898 screenshot p_43_qualia_back
-5918 screenshot p_43_qualia_face
-5973 screenshot p_44_byakuto_front
-5993 screenshot p_44_byakuto_side
-6013 screenshot p_44_byakuto_back
-6033 screenshot p_44_byakuto_face
-6088 screenshot p_45_rurika_front
-6108 screenshot p_45_rurika_side
-6128 screenshot p_45_rurika_back
-6148 screenshot p_45_rurika_face
-6203 screenshot p_46_grete_front
-6223 screenshot p_46_grete_side
-6243 screenshot p_46_grete_back
-6263 screenshot p_46_grete_face
-6318 screenshot p_47_juno_front
-6338 screenshot p_47_juno_side
-6358 screenshot p_47_juno_back
-6378 screenshot p_47_juno_face
-6433 screenshot p_48_leohart_front
-6453 screenshot p_48_leohart_side
-6473 screenshot p_48_leohart_back
-6493 screenshot p_48_leohart_face
-6548 screenshot p_49_chiho_front
-6568 screenshot p_49_chiho_side
-6588 screenshot p_49_chiho_back
-6608 screenshot p_49_chiho_face
-6663 screenshot p_50_lyselia_front
-6683 screenshot p_50_lyselia_side
-6703 screenshot p_50_lyselia_back
-6723 screenshot p_50_lyselia_face
-6778 screenshot p_51_fioretta_front
-6798 screenshot p_51_fioretta_side
-6818 screenshot p_51_fioretta_back
-6838 screenshot p_51_fioretta_face
-6893 screenshot p_52_shiori_front
-6913 screenshot p_52_shiori_side
-6933 screenshot p_52_shiori_back
-6953 screenshot p_52_shiori_face
-7008 screenshot p_53_sephilia_front
-7028 screenshot p_53_sephilia_side
-7048 screenshot p_53_sephilia_back
-7068 screenshot p_53_sephilia_face
-7123 screenshot p_54_sakuma_front
-7143 screenshot p_54_sakuma_side
-7163 screenshot p_54_sakuma_back
-7183 screenshot p_54_sakuma_face
-7238 screenshot p_55_serephia_front
-7258 screenshot p_55_serephia_side
-7278 screenshot p_55_serephia_back
-7298 screenshot p_55_serephia_face
-7353 screenshot p_56_orvio_front
-7373 screenshot p_56_orvio_side
-7393 screenshot p_56_orvio_back
-7413 screenshot p_56_orvio_face
-7468 screenshot p_57_phronophoros_front
-7488 screenshot p_57_phronophoros_side
-7508 screenshot p_57_phronophoros_back
-7528 screenshot p_57_phronophoros_face
-7583 screenshot p_58_axiom_front
-7603 screenshot p_58_axiom_side
-7623 screenshot p_58_axiom_back
-7643 screenshot p_58_axiom_face
-7698 screenshot p_59_mangan_front
-7718 screenshot p_59_mangan_side
-7738 screenshot p_59_mangan_back
-7758 screenshot p_59_mangan_face
-7813 screenshot p_60_verinoea_front
-7833 screenshot p_60_verinoea_side
-7853 screenshot p_60_verinoea_back
-7873 screenshot p_60_verinoea_face
-7928 screenshot p_61_metsuen_front
-7948 screenshot p_61_metsuen_side
-7968 screenshot p_61_metsuen_back
-7988 screenshot p_61_metsuen_face
-8043 screenshot p_62_mirei_front
-8063 screenshot p_62_mirei_side
-8083 screenshot p_62_mirei_back
-8103 screenshot p_62_mirei_face
-8158 screenshot p_63_gozo_front
-8178 screenshot p_63_gozo_side
-8198 screenshot p_63_gozo_back
-8218 screenshot p_63_gozo_face
-8273 screenshot p_64_noel_front
-8293 screenshot p_64_noel_side
-8313 screenshot p_64_noel_back
-8333 screenshot p_64_noel_face
-8388 screenshot p_65_togo_front
-8408 screenshot p_65_togo_side
-8428 screenshot p_65_togo_back
-8448 screenshot p_65_togo_face
-8503 screenshot p_66_tomari_front
-8523 screenshot p_66_tomari_side
-8543 screenshot p_66_tomari_back
-8563 screenshot p_66_tomari_face
-8618 screenshot p_67_kinsei_front
-8638 screenshot p_67_kinsei_side
-8658 screenshot p_67_kinsei_back
-8678 screenshot p_67_kinsei_face
-8733 screenshot p_68_lunaria_front
-8753 screenshot p_68_lunaria_side
-8773 screenshot p_68_lunaria_back
-8793 screenshot p_68_lunaria_face
-8848 screenshot p_69_iroha_front
-8868 screenshot p_69_iroha_side
-8888 screenshot p_69_iroha_back
-8908 screenshot p_69_iroha_face
-8963 screenshot p_70_homura_front
-8983 screenshot p_70_homura_side
-9003 screenshot p_70_homura_back
-9023 screenshot p_70_homura_face
-9078 screenshot p_71_genzo_front
-9098 screenshot p_71_genzo_side
-9118 screenshot p_71_genzo_back
-9138 screenshot p_71_genzo_face
-9193 screenshot p_72_mitsuba_front
-9213 screenshot p_72_mitsuba_side
-9233 screenshot p_72_mitsuba_back
-9253 screenshot p_72_mitsuba_face
-9308 screenshot p_73_sawarabi_front
-9328 screenshot p_73_sawarabi_side
-9348 screenshot p_73_sawarabi_back
-9368 screenshot p_73_sawarabi_face
-9423 screenshot p_74_clemens_front
-9443 screenshot p_74_clemens_side
-9463 screenshot p_74_clemens_back
-9483 screenshot p_74_clemens_face
-9538 screenshot p_75_kuro_front
-9558 screenshot p_75_kuro_side
-9578 screenshot p_75_kuro_back
-9598 screenshot p_75_kuro_face
-9653 screenshot p_76_kingdom_guard_front
-9673 screenshot p_76_kingdom_guard_side
-9693 screenshot p_76_kingdom_guard_back
-9713 screenshot p_76_kingdom_guard_face
-9768 screenshot p_77_imperial_guard_front
-9788 screenshot p_77_imperial_guard_side
-9808 screenshot p_77_imperial_guard_back
-9828 screenshot p_77_imperial_guard_face
-9883 screenshot p_78_royal_bodyguard_front
-9903 screenshot p_78_royal_bodyguard_side
-9923 screenshot p_78_royal_bodyguard_back
-9943 screenshot p_78_royal_bodyguard_face
-9998 screenshot p_79_royal_mage_front
-10018 screenshot p_79_royal_mage_side
-10038 screenshot p_79_royal_mage_back
-10058 screenshot p_79_royal_mage_face
-10113 screenshot p_80_royal_archmage_front
-10133 screenshot p_80_royal_archmage_side
-10153 screenshot p_80_royal_archmage_back
-10173 screenshot p_80_royal_archmage_face
-10228 screenshot p_81_royal_sage_front
-10248 screenshot p_81_royal_sage_side
-10268 screenshot p_81_royal_sage_back
-10288 screenshot p_81_royal_sage_face
-10343 screenshot p_82_villager_general_front
-10363 screenshot p_82_villager_general_side
-10383 screenshot p_82_villager_general_back
-10403 screenshot p_82_villager_general_face
-10458 screenshot p_83_villager_king_front
-10478 screenshot p_83_villager_king_side
-10498 screenshot p_83_villager_king_back
-10518 screenshot p_83_villager_king_face
-10538 finished: complete (portraits only)
+341 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+442 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+502 press selectWorld.create
+503 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+603 screenshot popup_ConfirmScreen
+603 press gui.yes
+604 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+640 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+640 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+640 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+640 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+640 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+640 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+641 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+643 chat: OrorTester has made the advancement [Suit Up]
+643 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+643 chat: OrorTester has made the advancement [Ice and Fire]
+879 screen none in LOADING
+884 chat: Your game mode has been updated to Creative Mode
+909 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+927 stage at 1088 88 -1008
+1079 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:fire_dragon -> com.iafenvoy.iceandfire.render.entity.DragonBaseEntityRenderer holding 0 minecraft:air]
+1119 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_36, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
+1119 cues only: planned to tick 5970
+1185 waza ain_sof_aur_24 started on Lv.5 Ain Sof Aur
+1217 screenshot r6_cue_ain_sof_aur_0
+1244 screenshot r6_cue_ain_sof_aur_1
+1252 screenshot r6_cue_ain_sof_aur_2
+1279 screenshot r6_cue_ain_sof_aur_3
+1376 waza brutality_24 started on Brutality
+1409 screenshot r6_cue_brutality_0
+1437 screenshot r6_cue_brutality_1
+1445 screenshot r6_cue_brutality_2
+1476 screenshot r6_cue_brutality_3
+1574 waza enkou_24 started on Lv.5 Enkou
+1609 screenshot r6_cue_enkou_0
+1639 screenshot r6_cue_enkou_1
+1647 screenshot r6_cue_enkou_2
+1673 screenshot r6_cue_enkou_3
+1768 waza gokuka_24 started on Gokuka
+1802 screenshot r6_cue_gokuka_0
+1830 screenshot r6_cue_gokuka_1
+1838 screenshot r6_cue_gokuka_2
+1867 screenshot r6_cue_gokuka_3
+1969 waza kokuhaku_24 started on Lv.5 Kokuhaku
+2004 screenshot r6_cue_kokuhaku_0
+2033 screenshot r6_cue_kokuhaku_1
+2041 screenshot r6_cue_kokuhaku_2
+2071 screenshot r6_cue_kokuhaku_3
+2168 waza mels_36 started on Mels
+2197 screenshot r6_cue_mels_0
+2220 screenshot r6_cue_mels_1
+2228 screenshot r6_cue_mels_2
+2279 screenshot r6_cue_mels_3
+2382 waza ouroboros_24 started on Ouroboros
+2415 screenshot r6_cue_ouroboros_0
+2442 screenshot r6_cue_ouroboros_1
+2450 screenshot r6_cue_ouroboros_2
+2479 screenshot r6_cue_ouroboros_3
+2578 waza sweet_pact_24 started on Sweet Pact
+2611 screenshot r6_cue_sweet_pact_0
+2638 screenshot r6_cue_sweet_pact_1
+2646 screenshot r6_cue_sweet_pact_2
+2671 screenshot r6_cue_sweet_pact_3
+2769 waza yggdrasil_24 started on Yggdrasil
+2803 screenshot r6_cue_yggdrasil_0
+2831 screenshot r6_cue_yggdrasil_1
+2839 screenshot r6_cue_yggdrasil_2
+2864 screenshot r6_cue_yggdrasil_3
+3228 chat: 【王都・北東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
+3248 chat: 【王都・東区】村が「村」に発展しました（村人13人）
+3494 chat: 【王都・北東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+3672 chat: 【王都・北東区】村が「村」に発展しました（村人16人）
+3789 mirei at 290, 72, -1106
+3819 screenshot r7_capital_0_mirei
+4247 gozo at 176, 72, -1187
+4249 screenshot r7_capital_1_gozo
+4279 chat: 【王都・東区】遠征隊（3名・戦力348）が「scorched mines」（dungeons_arise）への遠征の準備を始めました
+4456 chat: 【王都・南東区】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
+4456 chat: 【王都・東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+4595 chat: 【王都・南東区】遠征隊（4名・戦力464）が「ocean trench」（alexscaves）への遠征の準備を始めました
+4652 hanaen at 284, 72, -992
+4679 screenshot r7_capital_2_hanaen
+4680 chat: 【王都・北東区】遠征隊がダンジョンへ出発しました
+4694 chat: 【王都・東区】遠征隊（2名・戦力380）が「impaled icebreaker」（irons_spellbooks）への遠征の準備を始めました
+5079 clemens at -68, 74, -984
+5109 screenshot r7_capital_3_clemens
+5111 chat: 【王都・南西区】遠征隊（6名・戦力696）が「burning arena」（cataclysm）への遠征の準備を始めました
+5379 chat: 【王都・南西区】村が「村」に発展しました（村人4人）
+5509 mangan at -69, 72, -805
+5539 screenshot r7_capital_4_mangan
+5735 chat: 【王都・南区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+5839 chat: 【王都・南西区】村が「村」に発展しました（村人26人）
+5839 chat: 【王都・南区】遠征隊（6名・戦力767）がダンジョンへの遠征の準備を始めました
+5931 chat: 【王都・南東区】遠征隊（3名・戦力348）が「heavenly conqueror」（dungeons_arise）への遠征の準備を始めました
+5940 noel at 126, 72, -862
+5960 chat: 【王都・南区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+5969 screenshot r7_capital_5_noel
+6040 chat: 【王都・北東区】遠征隊（2名・戦力314）が「mossy temple」（legendary_monsters）への遠征の準備を始めました
+6369 shirin at 318, 72, -1254
+6399 screenshot r7_capital_6_shirin
+6800 sephilia at -131, 72, -872
+6804 chat: 【王都・西区】遠征隊（3名・戦力419）がダンジョンへの遠征の準備を始めました
+6829 screenshot r7_capital_7_sephilia
+6849 finished: complete (cues only)
