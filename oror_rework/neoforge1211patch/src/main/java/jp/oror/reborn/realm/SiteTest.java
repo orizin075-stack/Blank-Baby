@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SiteTest {
     public static volatile boolean resultLogged;
     private static final String[] WHAT = {"keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "square", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
-        "bastion", "run:0", "run:1", "run:2", "run:3"};
+        "bastion", "run:0", "run:1", "run:2", "run:3", "clear:1"};
     private static Run run;
 
     private static final class Run {

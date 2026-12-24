@@ -613,7 +613,7 @@ def north(P):
         for z in range(7, 46):
             if math.hypot((x - C) / 18.6, (z - 26.5) / 19.6) < 1.0:
                 w = abs(x - C) <= 1 and z > 30
-                g.set(x, 0, z, 'spruce_planks' if w and z % 3 else 'stripped_spruce_log[axis=x]' if w else g.rng.choice(('grass_block[snowy=false]', 'coarse_dirt', 'grass_block[snowy=false]', 'podzol[snowy=false]', 'cobblestone')))
+                g.set(x, 0, z, 'spruce_planks' if w and z % 3 else 'stripped_spruce_log[axis=x]' if w else g.rng.choice(('coarse_dirt', 'podzol[snowy=false]', 'coarse_dirt', 'rooted_dirt', 'coarse_dirt')))
     # the ring of logs on its bank
     done = set()
     for a in range(0, 1440):
