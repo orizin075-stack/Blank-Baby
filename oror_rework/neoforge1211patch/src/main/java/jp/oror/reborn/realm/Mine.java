@@ -167,6 +167,58 @@ final class Mine {
         return out;
     }
 
+    /** (r114: they stood on the grass over their furnace, for there they were nearest to it) The way down goes by the stair and nowhere else: to its head, down it by sixes, and from its foot on as they like; and so up again. */
+    static BlockPos toward(ServerLevel l, Villager v, BlockPos to) {
+        Realm r = Realms.get(l).at(v.blockPosition());
+        if (r == null || r.dark) {
+            return to;
+        }
+        for (Lot lot : r.lots) {
+            Plan p = lot.done && lot.plan.equals("mine") ? Plan.of(l, r, "mine") : null;
+            if (p == null || !Rampart.fits(p, lot)) {
+                continue;
+            }
+            Head h = head(lot, p);
+            BlockPos at = v.blockPosition(), foot = h.top.relative(h.in, DEEP).below(DEEP);
+            if (Math.max(Math.abs(to.getX() - foot.getX()), Math.abs(to.getZ() - foot.getZ())) > 40) {
+                continue;
+            }
+            int along = (at.getX() - h.top.getX()) * h.in.getStepX() + (at.getZ() - h.top.getZ()) * h.in.getStepZ();
+            int aside = Math.abs((at.getX() - h.top.getX()) * h.side.getStepX() + (at.getZ() - h.top.getZ()) * h.side.getStepZ());
+            boolean on = aside <= 2 && along >= -2 && along <= DEEP + 1 && Math.abs(h.top.getY() - Math.max(0, along) + 1 - at.getY()) <= 2;
+            boolean under = at.getY() < h.top.getY() - 3, down = to.getY() < h.top.getY() - 5;
+            if (on && along < DEEP - 1 && down) {
+                return step(h, Math.min(DEEP, Math.max(0, along) + 6));
+            }
+            if (on && along > 1 && !down) {
+                return step(h, Math.max(0, along - 6));
+            }
+            if (!on && !under && down) {
+                return h.top.relative(h.in.getOpposite(), 1).above();
+            }
+            if (!on && under && !down) {
+                return step(h, DEEP);
+            }
+            return to;
+        }
+        return to;
+    }
+
+    private static BlockPos step(Head h, int i) {
+        return h.top.relative(h.in, i).below(i).above();
+    }
+
+    /** (they waited for fuel all day) The town's charcoal for its two furnaces, out of its store of wood. */
+    static void fuel(ServerLevel l, Realm r) {
+        for (BlockPos f : furnaces(l, r)) {
+            if (l.isLoaded(f) && l.getBlockEntity(f) instanceof FurnaceBlockEntity o && o.getItem(1).isEmpty() && r.store > 60) {
+                o.setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHARCOAL, 8));
+                o.setChanged();
+                r.store -= 8;
+            }
+        }
+    }
+
     /** Two of its people work there: first who mines already (up on the grass), then who has no trade, then who has learnt least of his. One in five at most. */
     static int staff(ServerLevel l, Realm r, List<Villager> people) {
         int n = 0;

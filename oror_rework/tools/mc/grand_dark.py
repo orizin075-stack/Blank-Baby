@@ -12,7 +12,7 @@ def dark(P):
                base=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles polished_blackstone_bricks', dict(base=.3, cloud=.7, foot=8)),
                rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(base=.3, cloud=1., foot=6, scale=3.5)),
                trim=('polished_deepslate deepslate_tiles polished_blackstone_bricks', dict(base=.45, cloud=.5, foot=0, eave=.15)),
-               roof=('nether_bricks polished_blackstone_bricks polished_blackstone_bricks deepslate_tiles', dict(base=.45, cloud=.9, foot=0, scale=6, eave=.05)),
+               roof=('deepslate_bricks deepslate_tiles polished_blackstone_bricks polished_blackstone_bricks', dict(base=.45, cloud=.9, foot=0, scale=6, eave=.05)),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()),
                pave=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles blackstone', dict(base=.35, cloud=.9, foot=0, scale=4)))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); Y = 11; k.ball = 'amethyst_block'

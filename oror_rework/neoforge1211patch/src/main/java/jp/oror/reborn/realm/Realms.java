@@ -414,6 +414,11 @@ public final class Realms extends SavedData {
         return m;
     }
 
+    /** MinerGuardMixin: where a miner on his way to that place goes first. */
+    public static BlockPos toward(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos to) {
+        return l.dimension() == net.minecraft.world.level.Level.OVERWORLD ? Mine.toward(l, v, to) : to;
+    }
+
     /** Whether a building of a growing place stands there, or four blocks over it (the miners' guard). */
     public static boolean built(ServerLevel l, BlockPos p) {
         return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.built(l, p);
@@ -859,6 +864,7 @@ public final class Realms extends SavedData {
         Arsenal.second(level, r, now);
         if (!r.dark && now % 400 < 20 && r.has("mine")) {
             Mine.staff(level, r, Mine.people(level, r));
+            Mine.fuel(level, r);
         }
         if (r.dark && now % 100 < 20) {
             strays(level, r);

@@ -106,8 +106,10 @@ class Plan:
             self.g.set(x, y, z, S('ladder', facing=face, waterlogged='false'))
 
     def save(self, out):
-        g = self.g; connect(g)
-        ps = [p for p in g.c]
+        g = self.g
+        import dress
+        dress.dress(self)
+        connect(g); ps = [p for p in g.c]
         lo = [min(p[k] for p in ps) for k in range(3)]; hi = [max(p[k] for p in ps) for k in range(3)]
         c = SG.Canvas(self.n, hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1, 1)
         c.b = {(x - lo[0], y - lo[1], z - lo[2]): (s.replace('minecraft:', '', 1), g.be.get((x, y, z))) for (x, y, z), s in g.c.items()}

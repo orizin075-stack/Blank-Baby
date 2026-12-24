@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MinerTest {
     public static volatile boolean resultLogged;
-    private static final int LONG = 60000;
+    private static final int LONG = 41000;                  // (a check has forty-five thousand ticks)
     private static Run run;
 
     private static final class Run {
@@ -122,6 +122,8 @@ public final class MinerTest {
                     r.realm.center = r.realm.center.atY(g == Land.WET || g == Land.BUILT ? l.getSeaLevel() + 1 : g);
                     r.realm.settled = true;
                     r.realm.village = RealmBridge.register(l, r.realm.center);
+                    r.realm.nextFound = r.realm.nextBirth = Long.MAX_VALUE;
+                    Realms.get(l).all().add(r.realm);                   // one of the world's own, or the villages' book takes the place for another
                     r.stage = 2;
                 } else if (now - r.since > 6000) {
                     r.failed.add("its land did not come");
@@ -203,6 +205,9 @@ public final class MinerTest {
             case 4 -> {
                 if (now % 20 == 0) {
                     watch(r, now);
+                }
+                if (now % 400 == 0) {
+                    Mine.fuel(l, r.realm);
                 }
                 if (now % 4000 == 0) {
                     Mine.staff(l, r.realm, r.people.stream().filter(Villager::isAlive).toList());
@@ -324,6 +329,7 @@ public final class MinerTest {
     private static void end(Run r) {
         r.forced.forEach(p -> r.level.setChunkForced(p.x, p.z, false));
         r.people.forEach(net.minecraft.world.entity.Entity::discard);
+        Realms.get(r.level).all().remove(r.realm);
         run = null;
         Realms.LOG.info("MINERS-RESULT {\"failed\":\"{}\",\"pass\":{}}", String.join("; ", r.failed), r.failed.isEmpty());
         resultLogged = true;

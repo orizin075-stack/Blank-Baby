@@ -21,4 +21,10 @@ public abstract class MinerGuardMixin {
             cir.setReturnValue(false);
         }
     }
+
+    /** (r114) Down to a mine and up from it by its stair (Mine.toward). */
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "walk", at = @At("HEAD"), argsOnly = true, remap = false)
+    private static net.minecraft.core.BlockPos oror$stair(net.minecraft.core.BlockPos to, Villager v, net.minecraft.core.BlockPos same, float speed, int near) {
+        return v.level() instanceof ServerLevel l ? jp.oror.reborn.realm.Realms.toward(l, v, to) : to;
+    }
 }
