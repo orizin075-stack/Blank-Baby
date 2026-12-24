@@ -51,6 +51,7 @@ import org.slf4j.LoggerFactory;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GuardTest {
+    private static final String[] ROYALS = {"kingdom_guard", "imperial_guard", "royal_bodyguard"};
     private static final Logger LOG = LoggerFactory.getLogger("OROR Guard");
     public static volatile boolean resultLogged;
 
@@ -77,6 +78,7 @@ public final class GuardTest {
         final Map<String, Object> result = new LinkedHashMap<>();
         Mob guard, villageGuard, dummy;
         int stage;
+        int royal;
         int shotsBefore, arrowsBefore;
         /** (059g) what the village's people with guns dealt the dummy in a stage (it is made whole every tick) */
         float dealt;
@@ -267,7 +269,8 @@ public final class GuardTest {
             }
             case "royal" -> {
                 BlockPos b = floor(r.level, r.origin.offset(64, 0, 0));
-                r.guard = spawn(r, "oror_supreme_bosses:kingdom_guard", b, null, 0);
+                // (r113) the kingdom's guard, then the imperial guard and the bodyguard, who have guns too now
+                r.guard = spawn(r, "oror_supreme_bosses:" + ROYALS[r.royal], b, null, 0);
                 r.dummy = spawn(r, "minecraft:pillager", b.offset(0, 0, 2), null, 4000);
                 if (r.guard == null || r.dummy == null) {
                     r.result.put("royal", "no kingdom guard or no pillager");
@@ -276,7 +279,17 @@ public final class GuardTest {
                 }
                 r.dummy.setNoAi(true);
                 r.stage = 0;
-                next(r, "royal_stage");
+                r.stages.clear();
+                next(r, "royal_rest");
+            }
+            case "royal_rest" -> {
+                // what he holds with no enemy about
+                r.dummy.moveTo(r.guard.getX() + 90, r.guard.getY(), r.guard.getZ(), 0, 0);
+                r.guard.setTarget(null);
+                if (t >= 40) {
+                    r.stages.add("at rest: " + BuiltInRegistries.ITEM.getKey(r.guard.getMainHandItem().getItem()).getPath() + "+" + BuiltInRegistries.ITEM.getKey(r.guard.getOffhandItem().getItem()).getPath());
+                    next(r, "royal_stage");
+                }
             }
             case "royal_stage" -> {
                 double[][] at = {{2, 0}, {10, 0}, {26, 0}, {12, 12}};
@@ -306,11 +319,11 @@ public final class GuardTest {
                     }
                     r.stage++;
                     if (r.stage >= at.length) {
-                        r.result.put("royal", new ArrayList<>(r.stages));
-                        LOG.info("GUARD-ROYAL {}", json(Map.of("stages", r.stages)));
+                        r.result.put(r.royal == 0 ? "royal" : ROYALS[r.royal], new ArrayList<>(r.stages));
+                        LOG.info("GUARD-ROYAL {} {}", ROYALS[r.royal], json(Map.of("stages", r.stages)));
                         r.guard.discard();
                         r.dummy.discard();
-                        next(r, "village");
+                        next(r, ++r.royal < ROYALS.length ? "royal" : "village");
                     } else {
                         next(r, "royal_stage");
                     }

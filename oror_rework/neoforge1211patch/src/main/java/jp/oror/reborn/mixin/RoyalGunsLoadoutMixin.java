@@ -43,4 +43,19 @@ public abstract class RoyalGunsLoadoutMixin {
     private int oror$rifleRange(int range) {
         return "rifle".equals(RoyalArmory.arm(this.mob)) ? 72 : range;
     }
+
+    /** (r113) An imperial guard's and a bodyguard's guns work as a kingdom guard's do; which of them, and when, is RoyalArmory's to say. */
+    @Inject(method = "enabled", at = @At("HEAD"), cancellable = true, remap = false)
+    private void oror$elite(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        if (RoyalArmory.elite(this.mob)) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "equip", at = @At("HEAD"), cancellable = true, remap = false)
+    private void oror$eliteKit(CallbackInfo ci) {
+        if (RoyalArmory.elite(this.mob)) {
+            ci.cancel();
+        }
+    }
 }

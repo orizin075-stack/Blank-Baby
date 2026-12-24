@@ -41,6 +41,8 @@ public final class RoyalArmory {
     static final class State {
         Arm arm;
         int swap, draw, bowDelay;
+        /** An imperial guard's or a bodyguard's own sword and what he has in the other hand. */
+        ItemStack sword, off;
     }
 
     private static final Map<RoyalMob, State> STATES = new WeakHashMap<>();
@@ -92,6 +94,9 @@ public final class RoyalArmory {
      * with it (his guns shoot it).
      */
     public static String tick(RoyalMob mob, RoyalGuns guns) {
+        if (!mob.level().isClientSide && elite(mob)) {
+            return elite(mob, guns);
+        }
         if (mob.role() != RoyalRole.GUARD || mob.level().isClientSide) {
             return null;
         }
@@ -157,6 +162,86 @@ public final class RoyalArmory {
             mob.stopUsingItem();
         }
         return "";
+    }
+
+    private static final java.util.Map<RoyalRole, Item> ELITE = new java.util.EnumMap<>(RoyalRole.class);
+    private static final String SWORD = "OrorOwnSword";
+
+    /** (r113, the user: "近衛兵と側近にも銃") The imperial guards and the bodyguards: a gun of their own from the first, theirs whatever the country. */
+    public static boolean elite(RoyalMob mob) {
+        return (mob.role() == RoyalRole.IMPERIAL || mob.role() == RoyalRole.BODYGUARD) && eliteGun(mob.role()) != null;
+    }
+
+    /** A rifle for the imperial guards, a submachine gun for those who stand by the king; null without Superb Warfare. */
+    static Item eliteGun(RoyalRole r) {
+        if (!ELITE.containsKey(r)) {
+            Item g = null;
+            for (String id : r == RoyalRole.IMPERIAL ? new String[]{"hk_416", "m_4", "ak_47"} : new String[]{"vector", "mp_5", "m_4"}) {
+                Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("superbwarfare:" + id));
+                if (item instanceof com.atsuishio.superbwarfare.item.gun.GunItem) {
+                    g = item;
+                    break;
+                }
+            }
+            ELITE.put(r, g);
+        }
+        return ELITE.get(r);
+    }
+
+    /**
+     * They are swordsmen still: at rest and at a distance the gun, fired as they come on; within seven blocks the sword they had, as strong as it was. They keep no distance (a guard with a gun does)
+     * and leave none of their ground.
+     */
+    private static String elite(RoyalMob mob, RoyalGuns guns) {
+        State s = STATES.computeIfAbsent(mob, k -> new State());
+        ItemStack main = mob.getMainHandItem();
+        boolean armed = main.getItem() instanceof com.atsuishio.superbwarfare.item.gun.GunItem;
+        net.minecraft.nbt.CompoundTag d = mob.getPersistentData();
+        if (s.sword == null) {
+            if (!armed && !main.isEmpty()) {
+                s.sword = main.copy();
+                s.off = mob.getOffhandItem().copy();
+                net.minecraft.nbt.CompoundTag k = new net.minecraft.nbt.CompoundTag();
+                k.put("Main", s.sword.save(mob.registryAccess()));
+                if (!s.off.isEmpty()) {
+                    k.put("Off", s.off.save(mob.registryAccess()));
+                }
+                d.put(SWORD, k);
+            } else if (d.contains(SWORD)) {                             // saved with the gun in his hand
+                s.sword = ItemStack.parseOptional(mob.registryAccess(), d.getCompound(SWORD).getCompound("Main"));
+                s.off = ItemStack.parseOptional(mob.registryAccess(), d.getCompound(SWORD).getCompound("Off"));
+            } else if (mob.tickCount > 40) {
+                s.sword = new ItemStack(Items.DIAMOND_SWORD);
+                s.off = new ItemStack(Items.SHIELD);
+            } else {
+                return "";                                              // not dressed yet (RoyalMob.kit)
+            }
+        }
+        if (mob.isPassenger()) {
+            return "";
+        }
+        LivingEntity t = mob.getTarget();
+        boolean fighting = t != null && t.isAlive() && mob.canAttack(t) && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+        double far = fighting ? mob.distanceTo(t) - t.getBbWidth() * 0.5 : 0, reach = mob.role() == RoyalRole.IMPERIAL ? 64 : 32;
+        Arm want = fighting && far < (s.arm == Arm.MELEE ? 9 : 7) && Math.abs(t.getY() - mob.getY()) < 5 ? Arm.MELEE : Arm.RIFLE;
+        if (want != s.arm && s.swap <= 0) {
+            if (want == Arm.MELEE) {
+                mob.setItemSlot(EquipmentSlot.MAINHAND, s.sword.copy());
+                mob.setItemSlot(EquipmentSlot.OFFHAND, s.off.copy());
+            } else {
+                mob.setItemSlot(EquipmentSlot.MAINHAND, guns.make(eliteGun(mob.role())));
+                mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+            }
+            if (s.arm != null) {
+                mob.level().playSound(null, mob.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.HOSTILE, 0.6F, 1.1F);
+            }
+            s.arm = want;
+            s.swap = 10;
+        }
+        if (s.swap > 0) {
+            s.swap--;
+        }
+        return s.arm == Arm.RIFLE && s.swap <= 4 && fighting && far <= reach ? BuiltInRegistries.ITEM.getKey(eliteGun(mob.role())).toString() : "";
     }
 
     private static void equip(RoyalMob mob, RoyalGuns guns, Arm arm, Item gun) {
