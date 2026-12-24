@@ -122,6 +122,11 @@ public final class Realm {
         return dark;
     }
 
+    /** Half its square. */
+    public int reach() {
+        return half;
+    }
+
     public int stage() {
         if (kingdom) {
             return 5;

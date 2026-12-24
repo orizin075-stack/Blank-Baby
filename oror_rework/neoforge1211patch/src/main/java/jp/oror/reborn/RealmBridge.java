@@ -114,6 +114,10 @@ public final class RealmBridge {
         }
     }
 
+    public static ItemStack gun(ServerLevel level, String id, int rounds) {
+        return VillageArms.gun(id, rounds);
+    }
+
     public static ItemStack gun(ServerLevel level, int tier) {
         return VillageArms.present() ? VillageArms.gun(level, tier) : ItemStack.EMPTY;
     }

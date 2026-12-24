@@ -107,6 +107,22 @@ public final class Realms extends SavedData {
         return t;
     }
 
+    /** (r113, Purge) A camp of the illagers' has fallen to the kingdom: it is no more, and settlers of the villagers' come to its ground. */
+    public static boolean conquer(ServerLevel level, UUID id) {
+        Realms db = get(level);
+        for (Realm r : db.all) {
+            if (r.dark && r.id.equals(id)) {
+                LOG.info("REALM-CONQUERED {\"place\":\"{}\",\"stage\":\"{}\"}", name(level, r), r.title());
+                db.remove(r);
+                if (db.count(false) < MOST_FOLK) {
+                    plant(level, false, r.center, 5).arriveAt = level.getGameTime() + 1200;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
     public List<Realm> all() {
         return all;
     }

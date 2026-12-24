@@ -232,6 +232,21 @@ public final class VillageArms {
       return gun(sl, tier);
    }
 
+   /** (r113) That one, with so many rounds to spare; empty if there is none. */
+   static ItemStack gun(String id, int rounds) {
+      Item item = present() ? item("superbwarfare", id) : null;
+      if (item == null) {
+         return ItemStack.EMPTY;
+      }
+      try {
+         ItemStack gun = item.getDefaultInstance();
+         spare(gun, rounds);
+         return gun;
+      } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+         return ItemStack.EMPTY;
+      }
+   }
+
    static ItemStack gun(ServerLevel sl, int tier) {
       if (!present()) {
          return ItemStack.EMPTY;
