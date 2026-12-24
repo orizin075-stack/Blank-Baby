@@ -20,6 +20,7 @@ public abstract class VillageGunReachMixin {
 
     @ModifyConstant(method = "stand", constant = @Constant(doubleValue = 16.0), remap = false)
     private static double oror$stands(double reach, Villager v, ServerLevel level, CompoundTag data, long now) {
-        return jp.oror.reborn.RealmBridge.looksFar(v) ? 32.0 : reach;
+        // (asked every tick: his pockets are gone through only while he has a foe)
+        return v.getTarget() != null && jp.oror.reborn.RealmBridge.looksFar(v) ? 32.0 : reach;
     }
 }
