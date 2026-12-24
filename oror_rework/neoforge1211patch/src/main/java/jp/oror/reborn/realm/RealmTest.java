@@ -452,12 +452,19 @@ public final class RealmTest {
         int flooded = 0, hollow = 0, sea = 0;
         for (Realm.Lot l : m.lots) {
             if (l.plan.equals("keep")) {
+                java.util.Set<BlockPos> own = new java.util.HashSet<>();     // the pool, the well, the runnels of fire its builders have put there
+                Plan plan = Plan.of(level, m, "keep");
+                for (Plan.Part q : plan == null ? List.<Plan.Part>of() : plan.parts) {
+                    if (!q.state().getFluidState().isEmpty()) {
+                        own.add(plan.at(q, l.turn, l.x, l.y, l.z));
+                    }
+                }
                 for (int x = l.x; x < l.x + l.w; x++) {
                     for (int z = l.z; z < l.z + l.d; z++) {
                         for (int y = l.y + 1; y <= l.y + 4; y++) {
-                            flooded += level.getFluidState(new BlockPos(x, y, z)).isEmpty() ? 0 : 1;
+                            flooded += level.getFluidState(new BlockPos(x, y, z)).isEmpty() || own.contains(new BlockPos(x, y, z)) ? 0 : 1;
                         }
-                        hollow += level.getBlockState(new BlockPos(x, l.y, z)).getFluidState().isEmpty() ? 0 : 1;
+                        hollow += level.getBlockState(new BlockPos(x, l.y, z)).getFluidState().isEmpty() || own.contains(new BlockPos(x, l.y, z)) ? 0 : 1;
                         boolean under = false;
                         for (int y = l.y - 1; y > l.y - 14 && !under; y--) {
                             under = !level.getFluidState(new BlockPos(x, y, z)).isEmpty();
