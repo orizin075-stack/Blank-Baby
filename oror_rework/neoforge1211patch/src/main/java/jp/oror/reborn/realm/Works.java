@@ -17,11 +17,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
 
@@ -404,25 +401,31 @@ final class Works {
     private int wall(ServerLevel l, Realm r, boolean seen) {
         int side = lot.plan.charAt(4) - '0', n = 2 * r.half + 1;
         int ox = side == 1 ? 1 : side == 3 ? -1 : 0, oz = side == 0 ? -1 : side == 2 ? 1 : 0;
-        boolean gate = false, low = false, high = false;
+        boolean gate = false;
         for (Lot g : r.lots) {
             gate |= g.done && g.plan.equals("gate:" + side);
-            // the corner towers at this wall's two ends (0 north-west, 1 north-east, 2 south-east, 3 south-west)
-            low |= g.done && g.plan.equals("corner:" + new int[] {0, 1, 3, 0}[side]);
-            high |= g.done && g.plan.equals("corner:" + new int[] {1, 2, 2, 3}[side]);
+        }
+        if (filled == null) {
+            filled = Rampart.filled(l, r);
         }
         // where no gate could stand: an opening on dry land, the wall closed over water
-        int way = gate ? 7 : Land.ground(l, r.center.getX() + ox * r.half, r.center.getZ() + oz * r.half) == Land.WET ? -1 : 2;
+        int way = gate ? 2 : Land.ground(l, r.center.getX() + ox * r.half, r.center.getZ() + oz * r.half) == Land.WET ? -1 : 2;
         while (lot.step < n) {
             if (r.store < 10) {
                 return -1;
             }
             int o = lot.step - r.half, i = lot.step++;
-            if (Math.abs(o) <= way || o < -r.half + 5 && low || o > r.half - 5 && high) {
+            if (Math.abs(o) <= way) {
                 continue;
             }
             int x = r.center.getX() + (ox != 0 ? ox * r.half : o), z = r.center.getZ() + (oz != 0 ? oz * r.half : o);
-            int used = column(l, r, x, z, ox, oz, i, o == Math.max(way, 2) + 1);
+            if (filled.contains(BlockPos.asLong(x, 0, z))) {
+                continue;
+            }
+            Lot in = Rampart.at(r, x, z);
+            boolean ladder = in == null && o > way && !stairs;
+            int used = in != null ? gap(l, r, x, z, in, i) : column(l, r, x, z, ox, oz, i, ladder);
+            stairs |= ladder;
             r.store -= used;
             if (used > 0) {
                 last = new BlockPos(x, lot.aux, z);
@@ -435,7 +438,32 @@ final class Works {
         return 0;
     }
 
+    /** The columns the gates and the corner towers fill; whether this side's ladder to the walk is set. */
+    private java.util.Set<Long> filled;
+    private boolean stairs;
+
+    /** Beside a round tower, within its square: the wall closed up to its side, and nothing of the tower touched. */
+    private int gap(ServerLevel l, Realm r, int x, int z, Lot in, int i) {
+        if (!in.plan.startsWith("gate") && !in.plan.startsWith("corner")) {
+            return 0;                                                   // a house stands there: the wall ends at it
+        }
+        Rampart.Kind k = Rampart.of(r);
+        int top = lot.aux == 0 || Math.abs(lot.aux - in.y - 6) > 3 ? in.y + 6 : lot.aux, used = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int y = top + 1; y > in.y - 8; y--) {
+            BlockState s = l.getBlockState(m.set(x, y, z));
+            if (s.isAir() || s.canBeReplaced()) {
+                BlockState w = y > top ? Rampart.crest(k, i, false)[0] : Rampart.stone(l, k, y - in.y, top - in.y, false);
+                used += w == null ? 0 : lay(l, m, w);
+            } else if (y < in.y) {
+                break;
+            }
+        }
+        return used;
+    }
+
     private int column(ServerLevel l, Realm r, int x, int z, int ox, int oz, int i, boolean ladder) {
+        Rampart.Kind k = Rampart.of(r);
         int g = Land.ground(l, x, z);
         if (g == Land.BUILT) {
             return 0; // a house stands there: the wall ends at it
@@ -455,9 +483,12 @@ final class Works {
         }
         int top = lot.aux, used = 0;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int k = 0; k <= 2; k++) {
+        for (int q = 0; q <= 2; q++) {
+            if (q > 0 && inLot(r, x - ox * q, z - oz * q)) {
+                continue;
+            }
             for (int y = g + 1; y <= top + 3; y++) {
-                BlockState s = l.getBlockState(m.set(x - ox * k, y, z - oz * k));
+                BlockState s = l.getBlockState(m.set(x - ox * q, y, z - oz * q));
                 if (s.is(BlockTags.LOGS)) {
                     Land.fell(l, m.immutable());
                 } else if (!s.isAir() && Land.wild(s) && s.getFluidState().isEmpty()) {
@@ -467,23 +498,28 @@ final class Works {
         }
         boolean post = Math.floorMod(i, 6) == 0;
         for (int y = foot; y <= top; y++) {
-            used += lay(l, m.set(x, y, z), stone(l, r, y - g, post));
+            used += lay(l, m.set(x, y, z), Rampart.stone(l, k, y - g, top - g, post));
         }
-        if (r.dark) {
-            used += lay(l, m.set(x, top + 1, z), (i % 2 == 0 ? Blocks.DARK_OAK_LOG : Blocks.DARK_OAK_FENCE).defaultBlockState());
-        } else if (post || i % 2 == 0) {
-            used += lay(l, m.set(x, top + 1, z), (post ? Blocks.STONE_BRICKS : Blocks.STONE_BRICK_WALL).defaultBlockState());
+        BlockState[] crest = Rampart.crest(k, i, post);
+        for (int q = 0; q < 2; q++) {
+            if (crest[q] != null) {
+                used += lay(l, m.set(x, top + 1 + q, z), crest[q]);
+            }
+        }
+        if (k.crest() == 1) {                                          // the eaves of its roof
+            used += slab(l, m.set(x + ox, top + 1, z + oz), Rampart.eave(k, Direction.fromDelta(-ox, 0, -oz)));
+            used += slab(l, m.set(x - ox, top + 1, z - oz), Rampart.eave(k, Direction.fromDelta(ox, 0, oz)));
         }
         if (post) {                                                    // a buttress on the outside
             int bg = Land.ground(l, x + ox, z + oz);
             if (bg != Land.WET && bg != Land.BUILT) {
                 for (int y = bg; y < top - 1; y++) {
-                    used += lay(l, m.set(x + ox, y, z + oz), stone(l, r, y - bg, true));
+                    used += lay(l, m.set(x + ox, y, z + oz), Rampart.stone(l, k, y - bg, top - g, true));
                 }
             }
         }
         // the walk behind the battlements, on posts
-        BlockState walk = (r.dark ? Blocks.DARK_OAK_SLAB : Blocks.SPRUCE_SLAB).defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP);
+        BlockState walk = Rampart.walk(k);
         if (ladder) {
             Direction in = Direction.fromDelta(-ox, 0, -oz);
             for (int y = g + 1; y <= top - 1; y++) {
@@ -500,14 +536,14 @@ final class Works {
             int ig = Land.ground(l, x - ox * 2, z - oz * 2);
             if (ig != Land.WET && ig != Land.BUILT) {
                 for (int y = ig + 1; y < top - 1; y++) {
-                    used += lay(l, m.set(x - ox * 2, y, z - oz * 2), (r.dark ? Blocks.DARK_OAK_FENCE : Blocks.SPRUCE_FENCE).defaultBlockState());
+                    used += lay(l, m.set(x - ox * 2, y, z - oz * 2), k.stake().defaultBlockState());
                 }
             }
         }
         if (Math.floorMod(i, 12) == 3 && !ladder) {
             m.set(x - ox, top - 2, z - oz);
             if (l.getBlockState(m).isAir()) {
-                used += lay(l, m, (r.dark ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState().setValue(LanternBlock.HANGING, true));
+                used += lay(l, m, Terrace.of(r).lamp().defaultBlockState().setValue(LanternBlock.HANGING, true));
             }
         }
         return used;
@@ -523,15 +559,6 @@ final class Works {
         }
         Land.put(l, p.immutable(), s);
         return 1;
-    }
-
-    private static BlockState stone(ServerLevel l, Realm r, int h, boolean post) {
-        int q = l.random.nextInt(10);
-        if (r.dark) {
-            return h > 2 ? Blocks.DARK_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
-                : (post ? Blocks.DEEPSLATE_BRICKS : q < 6 ? Blocks.COBBLED_DEEPSLATE : Blocks.TUFF).defaultBlockState();
-        }
-        return (post ? Blocks.STONE_BRICKS : h < 1 || q < 3 ? Blocks.COBBLESTONE : q < 5 ? Blocks.MOSSY_STONE_BRICKS : q < 6 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState();
     }
 
     // ------------------------------------------------------------------------------------- done
@@ -631,10 +658,11 @@ final class Works {
                 return;
             }
         }
-        Block post = r.dark ? Blocks.DARK_OAK_FENCE : Blocks.OAK_FENCE;
-        Land.put(l, p, (r.dark ? Blocks.COBBLED_DEEPSLATE_WALL : Blocks.COBBLESTONE_WALL).defaultBlockState());
+        Terrace.Stones k = Terrace.of(r);
+        Block post = Rampart.of(r).stake();
+        Land.put(l, p, k.wall().defaultBlockState());
         Land.put(l, p.above(), post.defaultBlockState());
         Land.put(l, p.above(2), post.defaultBlockState());
-        Land.put(l, p.above(3), (r.dark ? Blocks.SOUL_LANTERN : Blocks.LANTERN).defaultBlockState());
+        Land.put(l, p.above(3), k.lamp().defaultBlockState());
     }
 }

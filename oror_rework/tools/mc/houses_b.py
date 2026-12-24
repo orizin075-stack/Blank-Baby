@@ -708,6 +708,24 @@ def jungle(P):
                 if d + abs(v) <= r and is_open(g.get(x, oy + v, z)):
                     g.set(x, oy + v, z, 'jungle_leaves[distance=1,persistent=true,waterlogged=false]')
     b.p.chest(C + 3, 8, C - 1, 'west'); g.set(C - 3, 15, C - 1, *BARREL); g.set(C + 2, 17, C + 2, lantern(hanging=True)) if False else None; b.start = (C, 1, C + 2); out.append((b, []))
+    # the wall's corners: a stone bud (the watch in the tree has no wall to join)
+    b = Home('corner', P); g = b.g; C = 20
+    for y in range(0, 12):
+        q = 4 if y < 2 else 3
+        for x in range(C - q, C + q + 1):
+            for z in range(C - q, C + q + 1):
+                ex, ez = abs(x - C) == q, abs(z - C) == q; k = x - C if ez else z - C
+                g.set(x, y, z, ('stone_bricks' if ex and ez or y in (1, 7, 11) else 'chiseled_stone_bricks' if y == 6 and k == 0 else 'iron_bars' if y in (4, 5, 9) and k == 0 else g.rng.choice(('mossy_stone_bricks', 'stone_bricks', 'mossy_cobblestone'))) if ex or ez or y == 0 else AIR)
+    y = 12
+    for r, n in ((4.2, 1), (3.4, 2), (2.6, 2), (1.7, 2), (.9, 1)):
+        for k in range(n):
+            for x in range(C - 4, C + 5):
+                for z in range(C - 4, C + 5):
+                    a_, c_ = abs(x - C), abs(z - C)
+                    if max(a_, c_) <= r and a_ + c_ <= r * 1.6 + .3:
+                        g.set(x, y, z, 'stone_bricks' if k == 0 else g.rng.choice(('mossy_stone_bricks', 'stone_bricks')))
+            y += 1
+    g.set(C, y, C, 'gold_block'); g.set(C, y + 1, C, 'lightning_rod[facing=up,powered=false,waterlogged=false]'); out.append((b, []))
     # the gate: a tower with a face on it, over a passage
     b = Home('gate', P); g = b.g; C = 20
     for x in range(C - 7, C + 8):

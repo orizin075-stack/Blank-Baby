@@ -30,7 +30,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class SiteTest {
     public static volatile boolean resultLogged;
-    private static final String[] WHAT = {"keep", "gate:0", "tower", "home_3", "tavern", "barracks", "home_2", "forge", "store", "home_1", "home_2", "bastion", "tower"};
+    private static final String[] WHAT = {"keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "square", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
+        "bastion", "run:0", "run:1", "run:2", "run:3"};
     private static Run run;
 
     private static final class Run {
@@ -178,17 +179,44 @@ public final class SiteTest {
                     return;
                 }
                 String w = WHAT[r.n++], name = w.replaceAll(":.*", "");
+                if (Lot.bare(w)) {
+                    Lot run = new Lot();
+                    run.plan = w;
+                    run.x = r.realm.center.getX();
+                    run.y = r.realm.center.getY();
+                    run.z = r.realm.center.getZ();
+                    run.w = run.h = run.d = 1;
+                    r.lot = run;
+                    r.work = new Works(l, r.realm, run, null);
+                    return;
+                }
+                if (w.equals("square")) {
+                    Lot mid = new Lot();
+                    mid.plan = w;
+                    Plan q = Plan.of(l, r.realm, w);
+                    mid.w = q.w;
+                    mid.h = q.h;
+                    mid.d = q.d;
+                    mid.x = r.realm.center.getX() - q.w / 2;
+                    mid.y = r.realm.center.getY();
+                    mid.z = r.realm.center.getZ() - q.d / 2;
+                    r.lot = mid;
+                    r.work = new Works(l, r.realm, mid, q);
+                    return;
+                }
                 Plan p = Plan.of(l, r.realm, name);
+                int side = w.charAt(w.length() - 1) - '0';
                 r.wanted++;
                 Lot lot = null;
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
-                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, 0, r.realm.half, 0, 9 + t)
+                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 9)
+                        : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 12)
                         : Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 5 + 2 * t);
                 }
                 if (lot == null) {
                     Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true}", s.id(), w);
-                    if (!name.equals("gate")) {
+                    if (!name.equals("gate") && !name.equals("corner")) {
                         r.failed.add(s.id() + " no ground for " + w);
                     }
                     return;
@@ -209,6 +237,9 @@ public final class SiteTest {
         r.realm.lots.add(lot);
         r.built++;
         String name = lot.plan.replaceAll(":.*", "");
+        if (lot.bare() || name.equals("square")) {
+            return;
+        }
         Plan p = Plan.of(l, r.realm, name);
         int hang = 0, under = 0, posts = 0;
         for (Plan.Part q : p.parts) {
@@ -225,7 +256,7 @@ public final class SiteTest {
         boolean stilts = Terrace.of(r.realm).stilts();
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
         BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
-        int reach = walk(l, r.realm.center, foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") ? sill.above() : in, 3);
+        int reach = walk(l, r.realm.center, foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
         boolean ok = (hang == 0 || stilts) && enter >= 0;
         r.floating += stilts ? 0 : hang;
         r.unreached += enter < 0 ? 1 : 0;

@@ -324,6 +324,21 @@ final class Keeper {
                 if (p == null) {
                     continue;
                 }
+                if (!Rampart.fits(p, lot)) {                            // built by an earlier version's plans: what stands in it, wherever
+                    for (int cx = lot.x >> 4; cx <= lot.x + lot.w - 1 >> 4; cx++) {
+                        for (int cz = lot.z >> 4; cz <= lot.z + lot.d - 1 >> 4; cz++) {
+                            var chunk = l.getChunkSource().getChunkNow(cx, cz);
+                            if (chunk != null) {
+                                chunk.getBlockEntities().forEach((at, be) -> {
+                                    if (lot.box(0).isInside(at) && be instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
+                                        out.add(c);
+                                    }
+                                });
+                            }
+                        }
+                    }
+                    continue;
+                }
                 for (Plan.Part q : p.parts) {
                     if (q.state().getBlock() instanceof ChestBlock || q.state().is(net.minecraft.world.level.block.Blocks.BARREL)) {
                         BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);

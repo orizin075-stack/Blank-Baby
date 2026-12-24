@@ -59,6 +59,10 @@ final class Plan {
     static Plan of(ServerLevel level, Realm r, String name) {
         String own = Style.of(r).id();
         Plan p = own.equals("folk") || own.equals("dark") ? null : of(level, own + "/" + name, true);
+        if (p == null && name.equals("corner")) {                       // the wall's corners are its watch towers, where the country has none of their own for that
+            p = of(level, own + "/corner", true);
+            return p != null ? p : of(level, r, "tower");
+        }
         return p != null ? p : of(level, r.dark, name);
     }
 

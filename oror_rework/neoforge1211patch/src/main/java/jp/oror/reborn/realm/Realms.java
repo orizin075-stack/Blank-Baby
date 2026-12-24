@@ -440,6 +440,11 @@ public final class Realms extends SavedData {
                 setDirty();
                 return;
             }
+            if (p != null && !Rampart.fits(p, r.work)) {                // begun by the plans of an earlier version: another place for it
+                r.work = null;
+                setDirty();
+                return;
+            }
             r.site = new Works(level, r, r.work, p);
         }
         if (hurry) {                                                    // the check's fast days: at once
@@ -470,7 +475,7 @@ public final class Realms extends SavedData {
     static String planName(String work) {
         int k = work.indexOf(':');
         String n = k < 0 ? work : work.substring(0, k);
-        return n.equals("corner") ? "tower" : n;
+        return n;
     }
 
     private void done(ServerLevel level, Realm r, long now) {
@@ -588,7 +593,7 @@ public final class Realms extends SavedData {
         }
         Lot lot = switch (name) {
             case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 9);
-            case "tower" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
+            case "tower", "corner" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
                 : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 12);
             case "keep" -> keep(level, r, p);
             case "bastion" -> bastion(level, r, p);
@@ -596,7 +601,7 @@ public final class Realms extends SavedData {
             case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 4 + r.tries);
             default -> Land.find(level, r, w, p, 11, r.half - 6, 4 + r.tries);
         };
-        if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("keep")) {
+        if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it
             lot = Land.find(level, r, w, p, r.half + 8, r.half + 40, 5 + r.tries);
         }
