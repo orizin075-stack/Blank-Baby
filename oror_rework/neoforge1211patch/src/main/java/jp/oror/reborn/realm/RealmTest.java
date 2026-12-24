@@ -43,7 +43,7 @@ public final class RealmTest {
         boolean sent;
         // the hands (first): the villagers', the illagers'
         int hands;
-        boolean stuffed, tidy;
+        boolean stuffed, tidy, wooded;
         Map<String, Integer> had;
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>(), steps = new ArrayList<>();
@@ -187,21 +187,24 @@ public final class RealmTest {
             level.setDayTime(level.getDayTime() / 24000 * 24000 + 1000);
             level.setWeatherParameters(24000, 0, false, false);
             r.realm = Realms.plant(level, dark, at, 8);
-            r.realm.next = Realm.WORKS.indexOf("store");
+            r.realm.next = Realm.WORKS.indexOf("store") - 1;                       // the square is laid out first, whatever comes
             r.realm.store = 1500;
             r.realm.nextFound = now + 100000;
-            r.stuffed = r.tidy = false;
+            r.stuffed = r.tidy = r.wooded = false;
             r.began = now;
             Crew.laid = Crew.moved = Crew.felled = Crew.hauled = Crew.paved = Crew.gathered = Crew.afar = Keeper.carried = Keeper.rounds = 0;
-            for (int i = 0; i < 7; i++) {
-                double a = i * 0.9;
-                tree(level, at.getX() + (int) (Math.cos(a) * 24), at.getZ() + (int) (Math.sin(a) * 24));
-            }
             Realms.LOG.info("REALM-HANDS-BEGIN {\"dark\":{},\"at\":\"{}\"}", dark, at.toShortString());
             return;
         }
         Realm m = r.realm;
         long t = now - r.began;
+        if (!r.wooded && m.settled) {
+            r.wooded = true;
+            for (int i = 0; i < 9; i++) {
+                double a = i * 0.7;
+                tree(level, m.center.getX() + (int) (Math.cos(a) * 25), m.center.getZ() + (int) (Math.sin(a) * 25));
+            }
+        }
         if (!r.stuffed && m.has("store")) {
             r.stuffed = true;
             var chests = Keeper.chests(level, m);
@@ -226,7 +229,7 @@ public final class RealmTest {
                 m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, (int) m.store, m.head, who);
         }
         boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
-        if (!all && t < 6000) {
+        if (!all && t < 9000) {
             return;
         }
         boolean tidy = dark || m.crew != null && Keeper.rounds > 0;

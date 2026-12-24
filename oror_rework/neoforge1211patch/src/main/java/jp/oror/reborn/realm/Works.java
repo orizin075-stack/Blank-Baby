@@ -39,7 +39,11 @@ final class Works {
         FELL, EARTH, LAY, WALL, ROAD, LOOK
     }
 
-    record Step(Kind kind, BlockPos at, BlockState block) {
+    /** part: which of the plan's blocks (one pair of hands has its own: lay), or -1: the next. */
+    record Step(Kind kind, BlockPos at, BlockState block, int part) {
+        Step(Kind kind, BlockPos at, BlockState block) {
+            this(kind, at, block, -1);
+        }
     }
 
     private final Lot lot;
@@ -47,6 +51,8 @@ final class Works {
     private final List<Op> earth = new ArrayList<>();
     private final java.util.ArrayDeque<BlockPos> trees = new java.util.ArrayDeque<>();
     private int dug, claimed, paved;
+    /** Blocks of the plan set out of their turn, beyond lot.step. */
+    private final java.util.BitSet ahead = new java.util.BitSet();
     /** The path to the door: where, and whether a lamp stands beside. */
     private List<int[]> way;
     BlockPos last;
@@ -187,6 +193,10 @@ final class Works {
             dug++;
         }
         while (lot.step < plan.parts.size()) {
+            if (ahead.get(lot.step)) {
+                lot.step++;
+                continue;
+            }
             Plan.Part p = plan.parts.get(lot.step);
             BlockPos at = plan.at(p, lot.turn, lot.x, lot.y, lot.z);
             BlockState s = Plan.turned(p.state(), lot.turn);
@@ -229,12 +239,17 @@ final class Works {
                 return 2;
             }
             case LAY -> {
-                Plan.Part p = plan.parts.get(lot.step);
+                int part = s.part < 0 ? lot.step : s.part;
+                Plan.Part p = plan.parts.get(part);
                 BlockState here = l.getBlockState(s.at);
                 if (r.store < 1 || here != s.block && !s.block.getCollisionShape(l, s.at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(s.at)).isEmpty()) {
                     return -1;                                         // no material; or someone stands there: the builders wait
                 }
-                lot.step++;
+                if (part == lot.step) {
+                    lot.step++;
+                } else {
+                    ahead.set(part);
+                }
                 r.store--;
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
@@ -269,6 +284,30 @@ final class Works {
                 return 12;
             }
         }
+    }
+
+    /** Of the course that is being laid, the block nearest to him that nobody else has taken on; null if the others have them all. */
+    Step lay(net.minecraft.world.phys.Vec3 from, java.util.Set<Integer> taken) {
+        if (plan == null || lot.step >= plan.parts.size()) {
+            return null;
+        }
+        int y = plan.parts.get(lot.step).y();
+        Step best = null;
+        double least = Double.MAX_VALUE;
+        for (int i = lot.step, n = 0; i < plan.parts.size() && n < 120 && plan.parts.get(i).y() == y; i++) {
+            Plan.Part p = plan.parts.get(i);
+            if (p.state().isAir() || ahead.get(i) || taken.contains(i)) {
+                continue;
+            }
+            n++;
+            BlockPos at = plan.at(p, lot.turn, lot.x, lot.y, lot.z);
+            double d = at.distToCenterSqr(from.x, at.getY() + .5, from.z);
+            if (d < least) {
+                least = d;
+                best = new Step(Kind.LAY, at, Plan.turned(p.state(), lot.turn), i);
+            }
+        }
+        return best;
     }
 
     // ------------------------------------------------------------------------------------- the trees

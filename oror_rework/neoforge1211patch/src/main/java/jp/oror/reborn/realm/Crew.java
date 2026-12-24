@@ -51,6 +51,9 @@ final class Crew {
         boolean out;                                                    // the tree is one beyond the wall, for its wood
         ItemStack load = ItemStack.EMPTY;
         BlockPos chest;
+        /** The block he has taken on, and of which building. */
+        Works.Step own;
+        Works of;
 
         Hand(Mob mob) {
             this.mob = mob;
@@ -120,6 +123,25 @@ final class Crew {
                 idle(l, r, h, true);
                 continue;
             }
+            if (s.kind() == Works.Kind.LAY) {                           // each a block of his own, the nearest: they stand all round the building
+                if (h.own == null || h.of != site || l.getBlockState(h.own.at()) == h.own.block()) {
+                    java.util.Set<Integer> taken = new java.util.HashSet<>();
+                    for (Hand q : hands) {
+                        if (q != h && q.own != null && q.of == site) {
+                            taken.add(q.own.part());
+                        }
+                    }
+                    h.own = site.lay(h.mob.position(), taken);
+                    h.of = site;
+                }
+                if (h.own == null) {
+                    h.wait = 10;
+                    continue;
+                }
+                s = h.own;
+            } else {
+                h.own = null;
+            }
             work(l, r, h, s, i, now);
         }
         // no way to it for a minute (an island, a pit): one of them does it from where he stands, a stroke a second, so that the place does not stop for ever
@@ -142,7 +164,7 @@ final class Crew {
     private void work(ServerLevel l, Realm r, Hand h, Works.Step s, int i, long now) {
         BlockPos at = s.at(), foot = beside(l, r.work, r, at, i);
         tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
-        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 4.6 && Math.abs(h.mob.getY() - at.getY()) < 7)) {
+        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 5.2 && Math.abs(h.mob.getY() - at.getY()) < 9)) {
             walk(h, foot);
             return;
         }
@@ -155,12 +177,16 @@ final class Crew {
                 break;
             }
             took += c;
+            h.own = null;
             switch (s.kind()) {
                 case EARTH -> moved++;
                 case ROAD -> paved++;
                 default -> laid++;
             }
             Works.Kind was = s.kind();
+            if (was == Works.Kind.LAY) {
+                break;
+            }
             s = r.site.next(l, r);
             if (s != null && (s.kind() != was || s.at().distSqr(at) > 36)) {
                 break;
