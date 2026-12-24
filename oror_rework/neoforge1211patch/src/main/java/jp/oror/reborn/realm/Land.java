@@ -253,6 +253,9 @@ final class Land {
             if (!l.isLoaded(p) || !l.getBlockState(p).is(BlockTags.LOGS) || !logs.add(p)) {
                 continue;
             }
+            if (Realms.built(l, p)) {
+                return ItemStack.EMPTY;                                // it leans on a house: the house's posts are not its own
+            }
             for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, 0, -1), p.offset(1, 1, 1))) {
                 if (!logs.contains(q)) {
                     BlockState s = l.getBlockState(q);
