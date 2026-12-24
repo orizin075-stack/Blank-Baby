@@ -476,7 +476,7 @@ jobs:
             O=oror_rework/neoforge1211patch/out; L=$O/lane_${{ inputs.lane }}; T=$(mktemp -d)
             find $O -maxdepth 1 -name '*.txt' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; ; find $O/worldshots -maxdepth 1 -name 'realm*' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; 2>/dev/null || true
             cp $O/worldshots/colors.json $T/ 2>/dev/null || true
-            git checkout -q -- $O; mkdir -p $L; cp $T/* $L/; git add -f $L
+            git checkout -q -- $O; git clean -fdq -- $O; mkdir -p $L; cp $T/* $L/; git add -f $L   # (what the run left untracked in out/ stopped the pull below once, and the result was lost)
           else
             git add -f oror_rework/neoforge1211patch/out
           fi
