@@ -207,10 +207,12 @@ public final class RealmTest {
         long t = now - r.began;
         if (!r.wooded && m.settled) {
             r.wooded = true;
-            for (int i = 0; i < 9; i++) {
-                double a = i * 0.7;
-                tree(level, m.center.getX() + (int) (Math.cos(a) * 25), m.center.getZ() + (int) (Math.sin(a) * 25));
+            int stood = 0;                                              // nine that stand there (on a river's bank seven of them had found no ground)
+            for (int i = 0; i < 90 && stood < 9; i++) {
+                double a = i * 0.7, d = 25 - i % 5 * 2;
+                stood += tree(level, m.center.getX() + (int) (Math.cos(a) * d), m.center.getZ() + (int) (Math.sin(a) * d)) ? 1 : 0;
             }
+            Realms.LOG.info("REALM-WOOD {\"side\":\"{}\",\"planted\":{}}", dark ? "dark" : "folk", stood);
         }
         if (!dark && r.pit == null && t > 700 && m.crew != null && !m.crew.hands.isEmpty()) {
             // one of them falls down a shaft that closes over him
@@ -310,10 +312,10 @@ public final class RealmTest {
     }
 
     /** An oak, so that there is one to cut. */
-    private static void tree(ServerLevel l, int x, int z) {
+    private static boolean tree(ServerLevel l, int x, int z) {
         int g = Land.ground(l, x, z);
-        if (g == Land.WET || g == Land.BUILT) {
-            return;
+        if (g == Land.WET || g == Land.BUILT || Works.trunk(l, x, z) != null || !l.getBlockState(new BlockPos(x + 1, g + 1, z)).getFluidState().isEmpty()) {
+            return false;
         }
         var leaf = net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 1);
         for (BlockPos p : BlockPos.betweenClosed(x - 2, g + 4, z - 2, x + 2, g + 6, z + 2)) {
@@ -324,6 +326,7 @@ public final class RealmTest {
         for (int y = 1; y <= 5; y++) {
             l.setBlock(new BlockPos(x, g + y, z), net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState(), 2);
         }
+        return true;
     }
 
     private static void report(Run r, Realm m, long now, boolean gone) {

@@ -266,6 +266,11 @@ final class Crew {
         BlockPos foot = at(l, h.tree);
         if (!there(h.mob, foot, 2.4)) {
             walk(h, foot);
+            if (h.lost == 300 && pull(l, h, foot)) {                    // on the far side of a stream, on a ledge: hauled over to it
+                pulled++;
+                h.lost = 0;
+                return;
+            }
             if (h.lost > 400) {                                         // no way there: it stays, or another finds one
                 if (h.out) {
                     h.tree = null;
