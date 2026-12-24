@@ -1,105 +1,64 @@
-341 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-442 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-502 press selectWorld.create
-503 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-603 screenshot popup_ConfirmScreen
-603 press gui.yes
-604 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-640 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-640 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-640 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-640 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-640 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-640 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-641 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-643 chat: OrorTester has made the advancement [Suit Up]
-643 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-643 chat: OrorTester has made the advancement [Ice and Fire]
-879 screen none in LOADING
-884 chat: Your game mode has been updated to Creative Mode
-909 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-927 stage at 1088 88 -1008
-1079 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:fire_dragon -> com.iafenvoy.iceandfire.render.entity.DragonBaseEntityRenderer holding 0 minecraft:air]
-1119 gods waza: 41 [ain_sof_aur_24, angra_mainyu_24, arcana_24, bahamut_24, berit_24, brutality_24, chaos_24, cursed_love_24, demiurgos_24, elseria_24, enkou_24, eomaia_24, fallen_savior_24, ferdinand_24, forbidden_arcana_24, gokuka_24, hakyoku_24, hephaistos_24, huang_linghua_24, innocence_24, kokuhaku_24, kurma_24, lucifara_24, magna_mater_24, mary_sue_24, mels_36, merlinus_24, miyohime_24, nortia_24, nun_24, ouroboros_24, relentless_research_24, riha_24, savior_24, shinra_24, sweet_pact_24, taika_24, teia_24, tenki_24, valeria_24, yggdrasil_24]
-1119 cues only: planned to tick 5970
-1185 waza ain_sof_aur_24 started on Lv.5 Ain Sof Aur
-1217 screenshot r6_cue_ain_sof_aur_0
-1244 screenshot r6_cue_ain_sof_aur_1
-1252 screenshot r6_cue_ain_sof_aur_2
-1279 screenshot r6_cue_ain_sof_aur_3
-1376 waza brutality_24 started on Brutality
-1409 screenshot r6_cue_brutality_0
-1437 screenshot r6_cue_brutality_1
-1445 screenshot r6_cue_brutality_2
-1476 screenshot r6_cue_brutality_3
-1574 waza enkou_24 started on Lv.5 Enkou
-1609 screenshot r6_cue_enkou_0
-1639 screenshot r6_cue_enkou_1
-1647 screenshot r6_cue_enkou_2
-1673 screenshot r6_cue_enkou_3
-1768 waza gokuka_24 started on Gokuka
-1802 screenshot r6_cue_gokuka_0
-1830 screenshot r6_cue_gokuka_1
-1838 screenshot r6_cue_gokuka_2
-1867 screenshot r6_cue_gokuka_3
-1969 waza kokuhaku_24 started on Lv.5 Kokuhaku
-2004 screenshot r6_cue_kokuhaku_0
-2033 screenshot r6_cue_kokuhaku_1
-2041 screenshot r6_cue_kokuhaku_2
-2071 screenshot r6_cue_kokuhaku_3
-2168 waza mels_36 started on Mels
-2197 screenshot r6_cue_mels_0
-2220 screenshot r6_cue_mels_1
-2228 screenshot r6_cue_mels_2
-2279 screenshot r6_cue_mels_3
-2382 waza ouroboros_24 started on Ouroboros
-2415 screenshot r6_cue_ouroboros_0
-2442 screenshot r6_cue_ouroboros_1
-2450 screenshot r6_cue_ouroboros_2
-2479 screenshot r6_cue_ouroboros_3
-2578 waza sweet_pact_24 started on Sweet Pact
-2611 screenshot r6_cue_sweet_pact_0
-2638 screenshot r6_cue_sweet_pact_1
-2646 screenshot r6_cue_sweet_pact_2
-2671 screenshot r6_cue_sweet_pact_3
-2769 waza yggdrasil_24 started on Yggdrasil
-2803 screenshot r6_cue_yggdrasil_0
-2831 screenshot r6_cue_yggdrasil_1
-2839 screenshot r6_cue_yggdrasil_2
-2864 screenshot r6_cue_yggdrasil_3
-3228 chat: 【王都・北東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-3248 chat: 【王都・東区】村が「村」に発展しました（村人13人）
-3494 chat: 【王都・北東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-3672 chat: 【王都・北東区】村が「村」に発展しました（村人16人）
-3789 mirei at 290, 72, -1106
-3819 screenshot r7_capital_0_mirei
-4247 gozo at 176, 72, -1187
-4249 screenshot r7_capital_1_gozo
-4279 chat: 【王都・東区】遠征隊（3名・戦力348）が「scorched mines」（dungeons_arise）への遠征の準備を始めました
-4456 chat: 【王都・南東区】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
-4456 chat: 【王都・東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-4595 chat: 【王都・南東区】遠征隊（4名・戦力464）が「ocean trench」（alexscaves）への遠征の準備を始めました
-4652 hanaen at 284, 72, -992
-4679 screenshot r7_capital_2_hanaen
-4680 chat: 【王都・北東区】遠征隊がダンジョンへ出発しました
-4694 chat: 【王都・東区】遠征隊（2名・戦力380）が「impaled icebreaker」（irons_spellbooks）への遠征の準備を始めました
-5079 clemens at -68, 74, -984
-5109 screenshot r7_capital_3_clemens
-5111 chat: 【王都・南西区】遠征隊（6名・戦力696）が「burning arena」（cataclysm）への遠征の準備を始めました
-5379 chat: 【王都・南西区】村が「村」に発展しました（村人4人）
-5509 mangan at -69, 72, -805
-5539 screenshot r7_capital_4_mangan
-5735 chat: 【王都・南区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-5839 chat: 【王都・南西区】村が「村」に発展しました（村人26人）
-5839 chat: 【王都・南区】遠征隊（6名・戦力767）がダンジョンへの遠征の準備を始めました
-5931 chat: 【王都・南東区】遠征隊（3名・戦力348）が「heavenly conqueror」（dungeons_arise）への遠征の準備を始めました
-5940 noel at 126, 72, -862
-5960 chat: 【王都・南区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-5969 screenshot r7_capital_5_noel
-6040 chat: 【王都・北東区】遠征隊（2名・戦力314）が「mossy temple」（legendary_monsters）への遠征の準備を始めました
-6369 shirin at 318, 72, -1254
-6399 screenshot r7_capital_6_shirin
-6800 sephilia at -131, 72, -872
-6804 chat: 【王都・西区】遠征隊（3名・戦力419）がダンジョンへの遠征の準備を始めました
-6829 screenshot r7_capital_7_sephilia
-6849 finished: complete (cues only)
+277 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+378 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+438 press selectWorld.create
+439 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+539 screenshot popup_ConfirmScreen
+539 press gui.yes
+540 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+568 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+568 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+568 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+568 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+568 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+568 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+569 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+570 chat: OrorTester has made the advancement [Suit Up]
+570 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+570 chat: OrorTester has made the advancement [Ice and Fire]
+715 screen none in LOADING
+721 chat: Your game mode has been updated to Creative Mode
+745 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+762 stage at -48 92 -144
+915 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:fox -> net.minecraft.client.renderer.entity.FoxRenderer holding 0 minecraft:air]
+955 castles only: planned to tick 3060
+1125 screenshot c_folk_kara_south
+1175 screenshot c_folk_kara_north
+1215 screenshot c_folk_kara_street
+1375 screenshot c_folk_wa_south
+1425 screenshot c_folk_wa_north
+1465 screenshot c_folk_wa_street
+1625 screenshot c_folk_south
+1675 screenshot c_folk_north
+1715 screenshot c_folk_street
+1875 screenshot c_folk_sand_south
+1925 screenshot c_folk_sand_north
+1965 screenshot c_folk_sand_street
+2125 screenshot c_folk_terra_south
+2175 screenshot c_folk_terra_north
+2215 screenshot c_folk_terra_street
+2375 screenshot c_folk_snow_south
+2425 screenshot c_folk_snow_north
+2465 screenshot c_folk_snow_street
+2625 screenshot c_folk_jungle_south
+2675 screenshot c_folk_jungle_north
+2715 screenshot c_folk_jungle_street
+2875 screenshot c_dark_south
+2925 screenshot c_dark_north
+2965 screenshot c_dark_street
+3125 screenshot c_dark_ash_south
+3175 screenshot c_dark_ash_north
+3215 screenshot c_dark_ash_street
+3375 screenshot c_dark_ice_south
+3425 screenshot c_dark_ice_north
+3465 screenshot c_dark_ice_street
+3575 screenshot g_guards_rest
+3595 screenshot g_common_foe_0
+3603 screenshot g_common_foe_1
+3611 screenshot g_common_foe_2
+3619 screenshot g_common_foe_3
+3700 screenshot g_strong_foe_0
+3712 screenshot g_strong_foe_1
+3724 screenshot g_strong_foe_2
+3736 screenshot g_strong_foe_3
+3748 screenshot g_strong_foe_4
+3775 finished: complete (castles only)
