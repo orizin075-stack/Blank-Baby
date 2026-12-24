@@ -49,7 +49,7 @@ import org.slf4j.LoggerFactory;
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Of one life, a second: to a god that plays, to one in earnest. */
-    static double playing = 0.006, inEarnest = 0.02;
+    static double playing = 0.0075, inEarnest = 0.025;
     /** Of a god's strength, a blow of his (four in three seconds). */
     static float blow = 0.04F;
     static KingStand now;
@@ -74,7 +74,7 @@ public final class KingStand {
         this.king = king;
         this.home = king.position();
         this.since = level.getGameTime();
-        this.luck = 0.85 + level.random.nextDouble() * 0.35;
+        this.luck = 0.9 + level.random.nextDouble() * 0.3;              // his last form is needed, and four times in five it is enough (measured)
         this.life = king.lifePhase();
         CompoundTag t = GodInvasion.king(king);
         if (t == null) {
@@ -189,6 +189,7 @@ public final class KingStand {
         king.swing(InteractionHand.MAIN_HAND, true);
         blows++;
         if (Raid.royal(g, level, king, blow)) {
+            felled++;
             LOG.info("KING-FELLS {\"god\":\"{}\",\"t\":{},\"life\":{},\"livesLost\":{}}", g.spec.id, level.getGameTime() - since, king.lifePhase(), String.format(Locale.ROOT, "%.2f", lost));
         }
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, g.getX(), g.getY(0.6), g.getZ(), 4, 0.6, 0.6, 0.6, 0);
@@ -251,13 +252,6 @@ public final class KingStand {
         if (s != null && !s.mine && e.getEntity() == s.king && e.getSource().getEntity() instanceof SupremeEntity g) {
             s.hitBy.put(g.getUUID(), s.level.getGameTime());
             e.setCanceled(true);
-        }
-    }
-
-    /** One of them is down while he stood (GodInvasion). */
-    static void down() {
-        if (now != null) {
-            now.felled++;
         }
     }
 

@@ -156,6 +156,16 @@ public final class CalamityTest {
                 }
                 if (!CalamityProbe.king().contains("felled")) {
                     r.failed.add("the king did not stand");
+                } else {
+                    // a near thing: most of them down before he falls, and if he wins it takes his last form
+                    var q = java.util.regex.Pattern.compile("\"end\":\"(\\w+)\",\"felled\":(\\d+),\"life\":(\\d+)").matcher(CalamityProbe.king());
+                    if (!q.find()) {
+                        r.failed.add("nothing known of the king");
+                    } else if (Integer.parseInt(q.group(2)) < 4) {
+                        r.failed.add("the king was no match for them");
+                    } else if (q.group(1).equals("won") && Integer.parseInt(q.group(3)) < 3) {
+                        r.failed.add("the king had it easy");
+                    }
                 }
                 if (CalamityProbe.killers() < 4) {
                     r.failed.add("only " + CalamityProbe.killers() + " of them killed");

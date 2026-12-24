@@ -254,7 +254,6 @@ public final class GodInvasion {
                     lastEnd = g.spec.id + " repelled";
                     tell(level, middle(g), "§6【神の襲撃】" + g.spec.name + "を討ち取った！");
                     spoils(level, g);
-                    KingStand.down();
                 }
             } else {
                 drive(level, g);
