@@ -238,6 +238,11 @@ public final class KingStand {
             king.sovereign().healTo((float) (vigor * king.getMaxHealth()));
             return;
         }
+        if (life >= 3 && AllOut.now != null && AllOut.now.stations.puts(king)) {
+            vigor = 0.35;                                               // one end put off (Stations)
+            king.sovereign().healTo((float) (vigor * king.getMaxHealth()));
+            return;
+        }
         // the end of this life, as a blow of theirs would make it
         mine = true;
         try {

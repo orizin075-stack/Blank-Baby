@@ -133,6 +133,22 @@ public final class Arena {
         q.add(o.label(), o.hint(), false, o.act());
     }
 
+    /** (r113) The champions from so many on, for the day the gods come (raid/Stations): on the town's side. */
+    public static List<Mob> champions(ServerLevel l, int from, int n) {
+        List<Mob> out = new ArrayList<>();
+        for (int i = from; i < Math.min(CHAMPION.length, from + n); i++) {
+            Mob m = Guild.foe(l, BlockPos.ZERO, CHAMPION[i]);
+            if (m != null) {
+                m.addTag(jp.oror.reborn.raid.AllOut.CHAMPION);
+                m.setCustomName(Component.literal("闘士・" + CHAMPION[i][1]).withStyle(ChatFormatting.GOLD));
+                Guild.set(m, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, m.getMaxHealth() * 4);
+                m.setHealth(m.getMaxHealth());
+                out.add(m);
+            }
+        }
+        return out;
+    }
+
     static void start(ServerPlayer p, int kind, int index) {
         CitadelSites.Site s = CitadelSites.capital();
         if (bout != null || s == null) {

@@ -129,6 +129,13 @@ public final class GodInvasion {
         return HOMES.getOrDefault(x.getUUID(), x.position());
     }
 
+    /** Those upon that place now. */
+    static List<SupremeEntity> gods(ServerLevel l, BlockPos middle, int r) {
+        List<SupremeEntity> x = new ArrayList<>(ACTIVE);
+        x.removeIf(g -> g.level() != l || g.blockPosition().distSqr(middle) > (double) r * r);
+        return x;
+    }
+
     static boolean raging() {
         return !ACTIVE.isEmpty();
     }

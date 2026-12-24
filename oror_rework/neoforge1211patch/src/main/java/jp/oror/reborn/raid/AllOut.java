@@ -65,7 +65,7 @@ import org.slf4j.LoggerFactory;
 public final class AllOut {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Those from without, and their machines; a villager under arms. */
-    static final String TAG = "oror_allout", MILITIA = "oror_militia";
+    public static final String TAG = "oror_allout", MILITIA = "oror_militia", ADVENTURER = "oror_adventurer", CHAMPION = "oror_champion";
     private static final String HAND = "OrorMilitiaHand";
     private static final int WAVES = 6, EVERY = 560;
     /** What a god, and what all of them together, lose to the army at most in half a second: the capital has twelve tanks and four helicopters, a small kingdom none. */
@@ -84,6 +84,13 @@ public final class AllOut {
 
     private final ServerLevel level;
     private final Calamity.Place place;
+    /** The seven (six waves of relief), or a god or two upon a whim (two waves). */
+    private final boolean seven;
+    final Stations stations;
+    /** The gods that came, and the players who stood up to them. */
+    private final java.util.Set<SupremeEntity> came = new java.util.HashSet<>();
+    private final java.util.Set<UUID> fighters = new java.util.HashSet<>();
+    private final java.util.Set<UUID> told_ = new java.util.HashSet<>();
     private final long since;
     private long next;
     private float told;
@@ -105,6 +112,8 @@ public final class AllOut {
         this.place = place;
         this.since = level.getGameTime();
         this.next = this.since + 100;
+        this.seven = Calamity.now != null;
+        this.stations = new Stations(level, this, place);
         for (Entity v : level.getEntities((Entity) null, box().inflate(230, 60, 230), x -> x.getTags().contains(RoyalPilots.CREWED) && !x.getTags().contains(TAG) && x.isAlive() && mobile(x) && !Sbw.wreck(x))) {
             this.posts.add(new Post(v, BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath(), v.position(), v.getYRot(), v.getPersistentData().getCompound(RoyalPilots.KEY).copy(),
                 v.getPassengers().stream().map(Entity::getUUID).toList()));
@@ -120,10 +129,10 @@ public final class AllOut {
         return v.isAlive() && !v.isRemoved() && !Sbw.wreck(v) && !v.getPassengers().isEmpty();
     }
 
-    static void rise(Calamity.Op o) {
-        if (now == null) {
-            now = new AllOut(o.level, o.place);
-            LOG.info("ALLOUT-RISES {\"place\":\"{}\",\"ownTanks\":{},\"ownAircraft\":{}}", o.place.name(), now.posts.stream().filter(p -> !flies(p.v)).count(), now.posts.stream().filter(p -> flies(p.v)).count());
+    static void rise(ServerLevel l, Calamity.Place place) {
+        if (now == null && place != null && Raid.enabled()) {
+            now = new AllOut(l, place);
+            LOG.info("ALLOUT-RISES {\"place\":\"{}\",\"ownTanks\":{},\"ownAircraft\":{}}", place.name(), now.posts.stream().filter(p -> !flies(p.v)).count(), now.posts.stream().filter(p -> flies(p.v)).count());
         }
     }
 
@@ -134,7 +143,7 @@ public final class AllOut {
         if (a == null) {
             return;
         }
-        if (Calamity.now == null) {
+        if (Calamity.now == null && (a.seven || a.gods().isEmpty() && a.level.getGameTime() - a.since > 40)) {
             a.end();
             return;
         }
@@ -157,9 +166,15 @@ public final class AllOut {
         }
     }
 
+    private List<SupremeEntity> gods() {
+        List<SupremeEntity> l = this.seven && Calamity.now != null ? new ArrayList<>(Calamity.now.gods) : GodInvasion.gods(this.level, this.place.middle(), this.place.reach() + 160);
+        l.removeIf(g -> !g.isAlive() || g.isRemoved());
+        return l;
+    }
+
     private void step(long t) {
-        List<SupremeEntity> gods = new ArrayList<>(Calamity.now.gods);
-        gods.removeIf(g -> !g.isAlive() || g.isRemoved());
+        List<SupremeEntity> gods = gods();
+        this.came.addAll(gods);
         this.machines.removeIf(v -> v.isRemoved() || !v.isAlive() || Sbw.wreck(v) || v.getPassengers().isEmpty());
         this.men.removeIf(m -> m.isRemoved() || !m.isAlive());
         if (gods.isEmpty()) {
@@ -172,7 +187,7 @@ public final class AllOut {
             }
             this.level.playSound(null, this.place.middle(), SoundEvents.RAID_HORN.value(), SoundSource.NEUTRAL, 16F, 1F);
         }
-        if (t >= this.next && this.wave < WAVES) {
+        if (t >= this.next && this.wave < (this.seven ? WAVES : 2)) {
             this.next = t + EVERY;
             wave(gods, ++this.wave);
         }
@@ -184,6 +199,8 @@ public final class AllOut {
             }
             soldiers(gods);
             sortie(gods, t);
+            this.stations.step(gods, t - this.since, this.place.name().equals("王都"));
+            notice(t);
         } else {
             militia(gods, t);
         }
@@ -195,14 +212,14 @@ public final class AllOut {
             Float s = this.dealt.remove(g.getUUID());
             LivingEntity by = this.hand.remove(g.getUUID());
             if (s != null && by != null && by.isAlive()) {
-                float part = Math.min(most, s) * Math.min(1F, all / whole);
+                float part = Math.min(most, s) * Math.min(1F, (this.seven ? all : all * 0.6F) / whole);
                 this.told += part;
                 Raid.royal(g, this.level, by, part);
             }
         }
         if ((t - this.since) % 200 < 10) {
-            LOG.info("ALLOUT-STEP {\"t\":{},\"wave\":{},\"tanks\":{},\"helis\":{},\"generals\":{},\"relief\":{},\"militia\":{},\"guns\":{},\"shots\":{},\"rounds\":{},\"arrows\":{},\"dealt\":\"{}\"}", t - this.since, this.wave, tanks(), helis(),
-                this.generals.values().stream().filter(g -> g.mob.isAlive()).count(), this.men.size(), this.most_, this.guns, this.shots, this.rounds, this.arrows, parts());
+            LOG.info("ALLOUT-STEP {\"t\":{},\"wave\":{},\"tanks\":{},\"helis\":{},\"generals\":{},\"relief\":{},\"militia\":{},\"guns\":{},\"shots\":{},\"rounds\":{},\"arrows\":{},\"dealt\":\"{}\",\"stations\":\"{}\"}", t - this.since, this.wave, tanks(), helis(),
+                this.generals.values().stream().filter(g -> g.mob.isAlive()).count(), this.men.size(), this.most_, this.guns, this.shots, this.rounds, this.arrows, parts(), this.stations.told());
         }
     }
 
@@ -257,7 +274,7 @@ public final class AllOut {
         return this.level.getEntitiesOfClass(RoyalMob.class, box(), m -> m.isAlive() && m.role() == role && !m.isNoAi()).size();
     }
 
-    private AABB box() {
+    AABB box() {
         int r = this.place.reach() + 70;
         return new AABB(this.place.middle()).inflate(r, 110, r);
     }
@@ -323,6 +340,57 @@ public final class AllOut {
         this.men.add(m);
         this.relief++;
         return m;
+    }
+
+    /** Every machine of the kingdom's that is in it. */
+    List<Entity> vehicles() {
+        List<Entity> l = new ArrayList<>(this.machines);
+        this.posts.stream().filter(p -> fit(p.v)).forEach(p -> l.add(p.v));
+        return l;
+    }
+
+    /** One who comes out of a house of the town to fight: at its door, or, if that is far from it all, where the gods are. */
+    RoyalMob join(RoyalRole role, BlockPos from, List<SupremeEntity> gods) {
+        RoyalMob m = RoyalRegistry.TYPES.get(role).create(this.level);
+        return m != null && join(m, from, gods) ? m : null;
+    }
+
+    boolean join(Mob m, BlockPos from, List<SupremeEntity> gods) {
+        BlockPos at = this.level.isPositionEntityTicking(from) && nearest(from, gods).blockPosition().closerThan(from, 90) ? jp.oror.reborn.people.PeopleKeeper.stand(this.level, from) : null;
+        at = at == null ? open(gods, 12, 30, 1) : at;
+        if (at == null) {
+            return false;
+        }
+        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, this.level.random.nextFloat() * 360F, 0F);
+        m.setPersistenceRequired();
+        m.addTag(TAG);
+        this.men.add(m);
+        this.relief++;
+        return this.level.addFreshEntity(m);
+    }
+
+    private static SupremeEntity nearest(BlockPos p, List<SupremeEntity> gods) {
+        return gods.stream().min(java.util.Comparator.comparingDouble(g -> g.blockPosition().distSqr(p))).orElseThrow();
+    }
+
+    /** One of the people strikes a god (Stations). */
+    void people(SupremeEntity g, float share) {
+        LivingEntity by = this.men.stream().filter(LivingEntity::isAlive).findFirst().map(x -> (LivingEntity) x).orElse(null);
+        if (by != null) {
+            count(g, by, new Part("people", share, 0));
+        }
+    }
+
+    /** The guild's one notice for every player there. */
+    private void notice(long t) {
+        if (!this.stations.has("guild") || t - this.since < 100) {
+            return;
+        }
+        for (ServerPlayer p : this.level.players()) {
+            if (!p.isSpectator() && p.blockPosition().distSqr(this.place.middle()) < 220 * 220 && this.told_.add(p.getUUID())) {
+                p.sendSystemMessage(Component.literal("§6【緊急依頼】§f神を退けよ　§7神に一撃でも当てて、討ち取られるのを見届ければ達成　報酬：1柱ごとにエメラルド40・功績30"));
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------- the town's own
@@ -417,7 +485,7 @@ public final class AllOut {
 
     /** Every soldier has a god to fight; a general cannot be kept from one. */
     private void soldiers(List<SupremeEntity> gods) {
-        for (Mob m : this.level.getEntitiesOfClass(Mob.class, box(), x -> x.isAlive() && !x.isNoAi() && !x.isPassenger() && (x instanceof RoyalMob || x instanceof IronGolem || GodInvasion.defender(x)))) {
+        for (Mob m : this.level.getEntitiesOfClass(Mob.class, box(), x -> x.isAlive() && !x.isNoAi() && !x.isPassenger() && (x instanceof RoyalMob || x instanceof IronGolem || x.getTags().contains(CHAMPION) || GodInvasion.defender(x)))) {
             if (m instanceof RoyalMob r && r.role() == RoyalRole.KING || m.getPersistentData().contains("OrorMotor")) {
                 continue;
             }
@@ -599,6 +667,12 @@ public final class AllOut {
             String e = Sbw.engine(v);
             return "HELICOPTER".equals(e) || "AIRCRAFT".equals(e) ? new Part("air", 0.003F, 20) : "FIXED".equals(e) || "EMPTY".equals(e) || e.isEmpty() ? new Part("guns", 0.002F, 40) : new Part("tanks", 0.006F, 40);
         }
+        if (by.getTags().contains(CHAMPION)) {
+            return new Part("champions", 0.004F, 20);
+        }
+        if (by.getTags().contains(ADVENTURER)) {
+            return new Part("adventurers", 0.002F, 15);
+        }
         if (by instanceof RoyalMob m) {
             return switch (m.role()) {
                 case GENERAL -> new Part("generals", 0.008F, 15);
@@ -615,7 +689,11 @@ public final class AllOut {
     static void struck(SupremeEntity g, DamageSource s) {
         AllOut a = now;
         Entity by = s.getEntity();
-        if (a == null || by == null || !g.getTags().contains(Calamity.TAG)) {
+        if (a == null || by == null || !GodInvasion.foe(g)) {
+            return;
+        }
+        if (by instanceof ServerPlayer p) {
+            a.fighters.add(p.getUUID());
             return;
         }
         Entity v = Sbw.vehicle(by) ? by : by.getVehicle() != null && Sbw.vehicle(by.getVehicle()) ? by.getVehicle() : null;
@@ -652,6 +730,9 @@ public final class AllOut {
                 case GUARD -> playing ? 0.3 : 0.8;
             };
         }
+        if (x.getTags().contains(CHAMPION)) {
+            return playing ? 0.08 : 0.2;
+        }
         return x instanceof IronGolem ? playing ? 0.25 : 0.6 : playing ? 0.45 : 1;
     }
 
@@ -659,8 +740,12 @@ public final class AllOut {
     public static void light(LivingDamageEvent.Pre e) {
         AllOut a = now;
         LivingEntity x = e.getEntity();
-        if (a == null || x.level() != a.level || !(e.getSource().getEntity() instanceof SupremeEntity g) || !g.getTags().contains(Calamity.TAG) || !(x instanceof Villager) && !GodInvasion.defender(x)
+        if (a == null || x.level() != a.level || !(e.getSource().getEntity() instanceof SupremeEntity g) || !GodInvasion.foe(g) || !(x instanceof Villager) && !GodInvasion.defender(x) && !x.getTags().contains(CHAMPION)
             || x instanceof RoyalMob m && m.role() == RoyalRole.KING) {
+            return;
+        }
+        if (x instanceof Villager v && v.isBaby() && a.stations.has("inn")) {
+            e.setNewDamage(0F);                                         // the children are under the inn's roof
             return;
         }
         long t = a.level.getGameTime();
@@ -681,6 +766,14 @@ public final class AllOut {
         for (General g : this.generals.values()) {
             g.end();
         }
+        int slain = (int) this.came.stream().filter(g -> !g.isAlive() && g.getHealth() <= 0F).count();
+        if (slain > 0 && this.stations.has("guild")) {
+            for (UUID u : this.fighters) {
+                if (this.level.getPlayerByUUID(u) instanceof ServerPlayer p) {
+                    jp.oror.reborn.people.Guild.emergency(p, slain);
+                }
+            }
+        }
         int left = 0;
         for (Entity x : this.level.getEntitiesOfClass(Entity.class, box().inflate(160, 200, 160), q -> q.getTags().contains(TAG))) {
             left++;
@@ -689,8 +782,31 @@ public final class AllOut {
         }
         this.level.getEntitiesOfClass(Villager.class, box(), v -> v.getTags().contains(MILITIA)).forEach(AllOut::disarm);
         stand();
-        last = String.format(Locale.ROOT, "{\"waves\":%d,\"machines\":%d,\"relief\":%d,\"left\":%d,\"villagers\":%d,\"guns\":%d,\"shots\":%d,\"rounds\":%d,\"arrows\":%d,\"own\":%d,\"told\":%.0f,\"dealt\":\"%s\"}", this.wave, this.machinesSent, this.relief, left, this.most_, this.guns, this.shots, this.rounds, this.arrows, this.posts.size(), this.told * 100, parts());
+        last = String.format(Locale.ROOT, "{\"waves\":%d,\"machines\":%d,\"relief\":%d,\"left\":%d,\"villagers\":%d,\"guns\":%d,\"shots\":%d,\"rounds\":%d,\"arrows\":%d,\"own\":%d,\"told\":%.0f,\"dealt\":\"%s\",\"stations\":\"%s\",\"slain\":%d}", this.wave, this.machinesSent, this.relief, left, this.most_, this.guns, this.shots, this.rounds, this.arrows, this.posts.size(), this.told * 100, parts(), this.stations.told(), slain);
         LOG.info("ALLOUT-END {}", last);
+    }
+
+    /** The arena's champions are what they are, illagers and worse: on this day they and the town let each other be, and they have eyes for the gods alone. */
+    @SubscribeEvent
+    public static void champion(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        LivingEntity to = e.getNewAboutToBeSetTarget();
+        if (to != null && (e.getEntity().getTags().contains(CHAMPION) && !GodInvasion.foe(to) || to.getTags().contains(CHAMPION) && !(e.getEntity() instanceof SupremeEntity))) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void champion(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (e.getSource().getEntity() instanceof LivingEntity by && (e.getEntity().getTags().contains(CHAMPION) && !(by instanceof SupremeEntity) || by.getTags().contains(CHAMPION) && !GodInvasion.foe(e.getEntity()))) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        if (e.getEntity().getTags().contains(TAG)) {
+            e.setCanceled(true);
+        }
     }
 
     /** What was left of it when the world was closed is not there when it opens again. */
@@ -719,7 +835,7 @@ public final class AllOut {
         }
     }
 
-    private void crowd(Component line) {
+    void crowd(Component line) {
         for (ServerPlayer p : this.level.players()) {
             if (p.blockPosition().distSqr(this.place.middle()) < 300 * 300) {
                 p.sendSystemMessage(line);

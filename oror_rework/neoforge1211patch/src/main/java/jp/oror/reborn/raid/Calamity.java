@@ -290,7 +290,7 @@ public final class Calamity {
         }
         if (o.come < SEVEN.length && t >= o.first + (long) o.come * APART) {
             arrive(o, o.come++, t);
-            AllOut.rise(o);
+            AllOut.rise(l, o.place);
             KingStand.rise(l, o.place.middle, o.place.reach + 80);          // at the first of them: with all seven there he was dead before he stood
         }
         o.gods.removeIf(g -> {
@@ -527,6 +527,41 @@ public final class Calamity {
     }
 
     // ------------------------------------------------------------------------------------- what is made good
+    /** While it goes on: so many of the fallen on their feet again at the infirmary (Stations). The king is not among them. */
+    static int recall(ServerLevel l, BlockPos at, int most) {
+        Memory m = Memory.of(l);
+        String king = EntityType.getKey(jp.oror.reborn.royal.RoyalRegistry.TYPES.get(jp.oror.reborn.royal.RoyalRole.KING)).toString();
+        int n = 0;
+        for (int i = 0; i < m.dead.size() && n < most; ) {
+            CompoundTag d = m.dead.get(i);
+            Vec3 home = new Vec3(d.getDouble("OrorHomeX"), d.getDouble("OrorHomeY"), d.getDouble("OrorHomeZ"));
+            BlockPos bed = l.isPositionEntityTicking(at) ? jp.oror.reborn.people.PeopleKeeper.stand(l, at) : null;
+            Vec3 to = bed != null ? Vec3.atBottomCenterOf(bed) : l.isPositionEntityTicking(BlockPos.containing(home)) ? home : null;
+            if (d.getString("id").equals(king) || to == null) {
+                i++;
+                continue;
+            }
+            m.dead.remove(i);
+            Entity x = EntityType.loadEntityRecursive(d, l, q -> {
+                q.moveTo(to.x, to.y, to.z, q.getYRot(), 0F);
+                return q;
+            });
+            if (x instanceof LivingEntity q) {
+                q.setHealth(q.getMaxHealth() * 0.7F);
+                q.setDeltaMovement(Vec3.ZERO);
+                q.fallDistance = 0F;
+                if (l.tryAddFreshEntityWithPassengers(q)) {
+                    n++;
+                    l.sendParticles(ParticleTypes.HAPPY_VILLAGER, to.x, to.y + 1, to.z, 12, 0.4, 0.8, 0.4, 0);
+                }
+            }
+        }
+        if (n > 0) {
+            m.setDirty();
+        }
+        return n;
+    }
+
     private static void mend(ServerLevel l, long t) {
         Memory m = Memory.of(l);
         if (!m.machines.isEmpty() && AllOut.now == null && m.machines.removeIf(q -> AllOut.restore(l, q))) {

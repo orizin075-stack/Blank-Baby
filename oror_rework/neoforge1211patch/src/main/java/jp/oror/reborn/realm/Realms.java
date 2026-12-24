@@ -401,6 +401,16 @@ public final class Realms extends SavedData {
     }
 
     /** The place that grows there, if any (the people, the compass). */
+    /** What stands in the village that has grown there: a plan's name and its middle (raid/Stations); empty if there is none. */
+    public static java.util.Map<String, BlockPos> houses(ServerLevel l, BlockPos p) {
+        java.util.Map<String, BlockPos> m = new java.util.HashMap<>();
+        Realm r = get(l).at(p);
+        if (r != null) {
+            r.lots.forEach(x -> m.putIfAbsent(x.plan, x.middle()));
+        }
+        return m;
+    }
+
     public Realm at(BlockPos p) {
         for (Realm r : all) {
             if (Math.abs(r.center.getX() - p.getX()) <= r.half + 6 && Math.abs(r.center.getZ() - p.getZ()) <= r.half + 6) {

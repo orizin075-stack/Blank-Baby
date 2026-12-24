@@ -168,6 +168,7 @@ public final class GodAssault {
         }
         last = List.copyOf(c.came);
         if (!c.came.isEmpty()) {
+            AllOut.rise(c.level, Calamity.place(c.level, c.middle));
             KingStand.rise(c.level, c.middle, 200);
         }
         LOG.info("GOD-ASSAULT-CAME {\"gods\":{},\"of\":{}}", c.came.size(), c.gods.size());

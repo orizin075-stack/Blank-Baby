@@ -263,6 +263,18 @@ public final class Guild {
         Services.say(p, who, "確かに承りました。報酬のエメラルド" + q.getInt("Pay") + "です。……ご無事で、本当によかった。");
     }
 
+    /** (r113) The one notice of the day the gods came (raid/AllOut): so many beaten back while he stood up to them. */
+    public static void emergency(ServerPlayer p, int slain) {
+        Services.give(p, new ItemStack(Items.EMERALD, Math.min(64, 40 * slain)));
+        if (slain > 1) {
+            Services.give(p, new ItemStack(Items.EMERALD_BLOCK, (40 * slain - Math.min(64, 40 * slain) + 8) / 9));
+        }
+        points(p, 30 * slain);
+        done++;
+        p.sendSystemMessage(Component.literal("§6【緊急依頼 達成】§fミレイ「" + slain + "柱……！　あなたのお名前は、ギルドの壁に刻まれます」"));
+        LOG.info("GUILD-EMERGENCY {} {}", p.getScoreboardName(), slain);
+    }
+
     // ------------------------------------------------------------------------------------- out in the field
     private static void step(ServerPlayer p, CompoundTag q, int n) {
         int have = Math.min(q.getInt("Need"), q.getInt("Have") + n);

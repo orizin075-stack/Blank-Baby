@@ -13,6 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class WildFoeMixin {
     @Inject(method = "hostile", at = @At("RETURN"), cancellable = true, remap = false)
     private static void oror$dragon(LivingEntity e, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValue() && e.getTags().contains(jp.oror.reborn.raid.AllOut.CHAMPION)) {
+            cir.setReturnValue(false);
+            return;
+        }
         if (!cir.getReturnValue() && (WildFoe.foe(e) || jp.oror.reborn.raid.GodInvasion.foe(e))) {
             cir.setReturnValue(true);
         }
