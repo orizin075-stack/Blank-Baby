@@ -210,9 +210,9 @@ public final class SiteTest {
                 Lot lot = null;
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
-                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 9)
-                        : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 12)
-                        : Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 5 + 2 * t);
+                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 11)
+                        : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 14)
+                        : Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t);
                 }
                 if (lot == null) {
                     Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true}", s.id(), w);
