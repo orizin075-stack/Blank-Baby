@@ -1191,7 +1191,7 @@ public final class Look {
                 command(server, "kill @e[type=minecraft:item]");
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 52, y + 1, z - 52, x + 52, y + 52, z + 52));
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 52, y, z - 52, x + 52, y, z + 52, ground));
-                String[][] put = {{"keep", "-20", "-46"}, {"home_3", "-46", "8"}, {"tavern", "-23", "8"}, {"barracks", "2", "8"}, {"tower", "32", "6"}, {"gate", "-9", "34"}, {"home_2", "-46", "-14"}, {"home_1", "28", "-12"}, {"store", "26", "-34"}, {"forge", "-42", "-34"}};
+                String[][] put = {{"home_3", "-46", "8"}, {"tavern", "-23", "8"}, {"barracks", "2", "8"}, {"tower", "32", "6"}, {"gate", "-9", "34"}, {"home_2", "-46", "-14"}, {"home_1", "28", "-12"}, {"store", "26", "-34"}, {"forge", "-42", "-34"}};
                 for (String[] b : put) {
                     command(server, String.format("place template oror_supreme_bosses:growth/%s/%s %d %d %d", style, b[0], x + Integer.parseInt(b[1]), y, z + Integer.parseInt(b[2])));
                 }
@@ -1204,7 +1204,31 @@ public final class Look {
             plan(at + 300, () -> shot(mc, "c_" + style + "_street"));
             at += 310;
         }
+        // (r114) the castles, ninety blocks wide: each by itself on a field of its own, put up by the mod's own command
+        for (int i = 0; i < COUNTRIES.length; i++) {
+            String style = COUNTRIES[i][0], ground = COUNTRIES[i][1];
+            plan(at, () -> server.execute(() -> {
+                int x = (int) Math.floor(sx), y = 205, z = (int) Math.floor(sz);   // (they are a hundred high, and the sky ends at 320)
+                sy = 206;
+                for (int q = 0; q < 6; q++) {
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 72, y + 1 + q * 19, z - 72, x + 72, Math.min(319, y + 19 + q * 19), z + 72));
+                }
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 72, y, z - 72, x + 72, y, z + 72, ground));
+                command(server, "kill @e[type=minecraft:item]");
+                command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 206 %.1f rotated 180 0 run oror castle %s", sx, sz + 62, style));
+            }));
+            plan(at + 60, () -> view(mc, 58, 46, 74, 142F, 20F));
+            plan(at + 330, () -> shot(mc, "k_" + style + "_1"));
+            plan(at + 335, () -> view(mc, -50, 26, 70, -144F, 6F));
+            plan(at + 420, () -> shot(mc, "k_" + style + "_2"));
+            plan(at + 425, () -> view(mc, 0, 4, 62, 180F, -14F));
+            plan(at + 490, () -> shot(mc, "k_" + style + "_3"));
+            plan(at + 495, () -> view(mc, 40, 60, -72, 30F, 28F));
+            plan(at + 580, () -> shot(mc, "k_" + style + "_4"));
+            at += 590;
+        }
         plan(at, () -> server.execute(() -> {
+            sy = 230;
             int x = (int) Math.floor(sx), z = (int) Math.floor(sz);
             command(server, String.format("fill %d 230 %d %d 281 %d minecraft:air", x - 52, z - 52, x + 52, z + 52));
             command(server, String.format("fill %d 229 %d %d 229 %d minecraft:grass_block", x - 52, z - 52, x + 52, z + 52));
