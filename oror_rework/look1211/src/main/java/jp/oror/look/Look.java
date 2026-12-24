@@ -379,6 +379,15 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("purge") && t >= 240) {
+            // (r113) the villagers' raid: a camp of raiders and the kingdom's army come down on it
+            if (t == 240) {
+                int end = purgeScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (purge only)"));
+                note("purge only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("portraits") && t >= 240) {
             // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
             // front, its right front and behind, to set beside its design sheet
@@ -1106,6 +1115,132 @@ public final class Look {
             a.run();
             b.run();
         });
+    }
+
+    /** What the purge has on the field: "machines", "army", or the general ("generals"); null before it begins. */
+    private static Entity purgeUnit(String what, java.util.function.Predicate<Entity> which) {
+        try {
+            java.lang.reflect.Field f = Class.forName("jp.oror.reborn.purge.Purge").getDeclaredField("now");
+            f.setAccessible(true);
+            Object op = f.get(null);
+            if (op == null) {
+                return null;
+            }
+            java.lang.reflect.Field g = op.getClass().getDeclaredField(what);
+            g.setAccessible(true);
+            for (Object o : new ArrayList<>((List<?>) g.get(op))) {
+                Object x = o;
+                if (what.equals("generals")) {
+                    java.lang.reflect.Field m = o.getClass().getDeclaredField("mob");
+                    m.setAccessible(true);
+                    x = m.get(o);
+                }
+                if (x instanceof Entity e && e.isAlive() && which.test(e)) {
+                    return e;
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            note("purge: " + ex);
+        }
+        return null;
+    }
+
+    /** The camera beside it, looking at it and past it to the camp. */
+    private static void beside(Minecraft mc, Entity e, double back, double up) {
+        if (e == null) {
+            view(mc, -26, 16, -30, -40F, 24F);
+            return;
+        }
+        double dx = e.getX() - sx, dz = e.getZ() - sz, d = Math.max(1, Math.hypot(dx, dz)), ux = dx / d, uz = dz / d;
+        double cx = dx + ux * back - uz * back * 0.7, cz = dz + uz * back + ux * back * 0.7, cy = e.getY() - sy + up;
+        double lx = dx - cx, lz = dz - cz, ly = e.getY() + e.getBbHeight() * 0.5 - sy - cy - 1.6;
+        view(mc, cx, cy, cz, (float) Math.toDegrees(Math.atan2(-lx, lz)), (float) -Math.toDegrees(Math.atan2(ly, Math.hypot(lx, lz))));
+    }
+
+    /** (r113) 村人襲撃 ― 殲滅作戦, as one sees it. */
+    private static int purgeScenes(Minecraft mc, int from) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        int at = from;
+        plan(at, () -> server.execute(() -> {
+            ServerLevel l = server.overworld();
+            BlockPos p = null;
+            try {
+                p = (BlockPos) Class.forName("jp.oror.reborn.ci.TestGround").getMethod("dry", ServerLevel.class, int.class, int.class, int.class, int.class).invoke(null, l, (int) sx + 900, (int) sz + 900, 56, 170);
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                note("no ground: " + ex);
+                return;
+            }
+            l.getChunk(p.getX() >> 4, p.getZ() >> 4);
+            sx = p.getX() + 0.5;
+            sz = p.getZ() + 0.5;
+            sy = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
+            command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f -40 24", mc.player.getGameProfile().getName(), sx - 26, sy + 16, sz - 30));
+            command(server, "time set 1000");
+            command(server, "weather clear 1000000");
+            note("purge at " + p.toShortString());
+        }));
+        // a camp: four tents of black and red about a fire
+        plan(at + 500, () -> server.execute(() -> {
+            ServerLevel l = server.overworld();
+            for (int[] t : new int[][] {{-9, -7}, {8, -8}, {-8, 8}, {9, 7}, {0, 0}}) {
+                int x = (int) Math.floor(sx) + t[0], z = (int) Math.floor(sz) + t[1], y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                if (t[0] == 0) {
+                    command(server, "setblock " + x + " " + y + " " + z + " minecraft:campfire");
+                    continue;
+                }
+                for (int k = 0; k < 4; k++) {
+                    String wool = k % 2 == 0 ? "black_wool" : "red_wool";
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 3 + k, y + k, z - 3, x - 3 + k, y + k, z + 3, wool));
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x + 3 - k, y + k, z - 3, x + 3 - k, y + k, z + 3, wool));
+                }
+            }
+            for (int i = 0; i < 14; i++) {
+                String who = i % 4 == 3 ? "vindicator" : i % 7 == 5 ? "witch" : "pillager";
+                double a = i * 0.9, r = 4 + i % 4 * 2;
+                command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f %.1f %.1f positioned over motion_blocking_no_leaves run summon minecraft:%s ~ ~ ~ {PersistenceRequired:1b}", sx + Math.cos(a) * r, sy, sz + Math.sin(a) * r, who));
+            }
+        }));
+        plan(at + 560, () -> {
+            mc.options.hideGui = false;
+            server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f %.1f %.1f run oror purge start", sx, sy, sz)));
+        });
+        plan(at + 640, () -> shot(mc, "q0_warning"));
+        // from now on the waves are not waited for
+        for (int k = 0; k < 40; k++) {
+            plan(at + 1000 + k * 40, () -> server.execute(() -> {
+                try {
+                    java.lang.reflect.Field f = Class.forName("jp.oror.reborn.purge.Purge").getDeclaredField("now");
+                    f.setAccessible(true);
+                    Object op = f.get(null);
+                    if (op != null) {
+                        java.lang.reflect.Field h = op.getClass().getDeclaredField("hell");
+                        h.setAccessible(true);
+                        h.setBoolean(op, true);
+                    }
+                } catch (ReflectiveOperationException | RuntimeException ex) {
+                    note("purge: " + ex);
+                }
+            }));
+        }
+        plan(at + 785, () -> shot(mc, "q1_first_wave"));
+        plan(at + 860, () -> beside(mc, purgeUnit("army", e -> true), 9, 4));
+        plan(at + 880, () -> shot(mc, "q2_soldiers"));
+        java.util.function.Predicate<Entity> flies = e -> net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath().matches("mi_28|ah_6");
+        for (int k = 0; k < 18; k++) {
+            int kk = k, t = at + 1000 + k * 170;
+            plan(t, () -> {
+                Entity g = purgeUnit("generals", e -> true), h = purgeUnit("machines", flies), v = purgeUnit("machines", flies.negate());
+                Entity e = kk % 3 == 0 && g != null ? g : kk % 3 == 1 && h != null ? h : v != null ? v : g;
+                beside(mc, e, e == g ? 6 : 11, e == g ? 2.5 : 4);
+                note("purge view " + kk + ": " + (e == null ? "the camp" : net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath()));
+            });
+            plan(t + 14, () -> shot(mc, String.format("q3_battle_%02d", kk)));
+            if (k % 3 == 2) {
+                plan(t + 80, () -> view(mc, -30, 20, -34, -41F, 26F));
+                plan(t + 100, () -> shot(mc, String.format("q4_wide_%02d", kk)));
+            }
+        }
+        return at + 1000 + 18 * 170 + 60;
     }
 
     private static int r113Scenes(Minecraft mc, int from) {
