@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 final class Crew {
-    private static final String MARK = "OrorCrewTool", REST = "OrorCrewRest";
+    private static final String MARK = "OrorCrewTool";
     private static final int MOST = 6, EVERY = 5;
     /** What was done by hand, for the check: blocks set, earth moved, trees cut, logs carried in, steps of path, and what no hand could reach. */
     static int laid, moved, felled, hauled, paved, gathered, afar;
@@ -57,6 +57,12 @@ final class Crew {
         /** Blocks he found no way to; how often in a row he found none. */
         final java.util.Set<Integer> skip = new java.util.HashSet<>();
         int tries;
+        /** Where he goes and how near he has come to it: only who comes no nearer is lost. */
+        BlockPos goal;
+        double best;
+        /** Up a bank or down it to there, where no path leads, and for how long already. */
+        BlockPos climb;
+        int climbed;
 
         Hand(Mob mob) {
             this.mob = mob;
@@ -170,7 +176,7 @@ final class Crew {
         tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
         if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 5.2 && Math.abs(h.mob.getY() - at.getY()) < 9)) {
             walk(h, foot);
-            if (h.lost > 140) {                                         // no way there: from another side, or another block; after five, another man
+            if (h.lost > 300) {                                         // not even by climbing: from another side, or another block
                 h.lost = 0;
                 h.tries++;
                 if (h.own != null) {
@@ -179,9 +185,6 @@ final class Crew {
                 }
                 if (h.mob instanceof Villager v) {
                     v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
-                }
-                if (h.tries >= 5) {
-                    h.mob.getPersistentData().putLong(REST, now + 1200);
                 }
             }
             return;
@@ -253,7 +256,7 @@ final class Crew {
         BlockPos foot = at(l, h.tree);
         if (!there(h.mob, foot, 2.4)) {
             walk(h, foot);
-            if (h.lost > 600) {                                         // no way there: it stays, or another finds one
+            if (h.lost > 400) {                                         // no way there: it stays, or another finds one
                 if (h.out) {
                     h.tree = null;
                 } else {
@@ -338,7 +341,7 @@ final class Crew {
         BlockPos foot = Keeper.front(l, h.chest);
         if (!there(h.mob, foot, 2.4)) {
             walk(h, foot);
-            if (h.lost > 900) {
+            if (h.lost > 500) {
                 r.store += h.load.getCount() * 4;
                 h.load = ItemStack.EMPTY;
                 h.lost = 0;
@@ -384,9 +387,6 @@ final class Crew {
         if (!m.isAlive() || m.isRemoved() || m.isNoAi() || m.isPassenger() || m.getTarget() != null || m.isSleeping() || m.isBaby() || m.hurtTime > 0) {
             return false;
         }
-        if (m.getPersistentData().getLong(REST) > m.level().getGameTime()) {
-            return false;                                               // he found no way to the work: another tries
-        }
         // the armed keep their arms and stand guard; the traders go on trading
         return r.dark ? m instanceof Raider : m instanceof Villager v && !v.isTrading() && !v.getPersistentData().getBoolean("OrorWanderer") && (m.getMainHandItem().isEmpty() || marked(m.getMainHandItem()));
     }
@@ -418,7 +418,25 @@ final class Crew {
     }
 
     static void walk(Hand h, BlockPos to) {
-        h.lost += EVERY;
+        double d = flat(h.mob, to) + Math.abs(h.mob.getY() - to.getY());
+        if (h.goal == null || !h.goal.closerThan(to, 3)) {
+            h.goal = to;
+            h.best = d;
+        }
+        if (d < h.best - 0.7) {                                         // on his way, however far it is
+            h.best = d;
+            h.lost = 0;
+        } else {
+            h.lost += EVERY;
+        }
+        if (h.climb != null) {
+            return;
+        }
+        if (h.lost >= 40 && h.lost % 100 == 40) {                       // two seconds no nearer: a bank, a ditch. Up it, or down
+            h.climb = to;
+            h.climbed = 0;
+            return;
+        }
         if (h.mob instanceof Villager v) {
             var had = v.getBrain().getMemory(MemoryModuleType.WALK_TARGET);
             if (had.isEmpty() || !had.get().getTarget().currentBlockPosition().closerThan(to, 1.5)) {
@@ -426,6 +444,30 @@ final class Crew {
             }
         } else if (h.mob.getNavigation().isDone() || h.lost % 40 == 0) {
             h.mob.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, 1.0);
+        }
+    }
+
+    /** Every tick: who found no path goes straight, climbing what is before him and letting himself down what is under him. */
+    void climb() {
+        for (Hand h : hands) {
+            if (h.climb == null) {
+                continue;
+            }
+            Mob m = h.mob;
+            double dx = h.climb.getX() + .5 - m.getX(), dz = h.climb.getZ() + .5 - m.getZ(), d = Math.hypot(dx, dz);
+            if (d < 1.2 || ++h.climbed > 160 || !m.isAlive()) {
+                h.climb = null;
+                continue;
+            }
+            m.getNavigation().stop();
+            if (m instanceof Villager v) {
+                v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+            }
+            m.getLookControl().setLookAt(h.climb.getX() + .5, h.climb.getY() + 1, h.climb.getZ() + .5);
+            double up = m.horizontalCollision ? 0.24 : m.isInWater() ? 0.12 : Math.max(-0.35, m.getDeltaMovement().y);
+            m.setDeltaMovement(dx / d * 0.17, up, dz / d * 0.17);
+            m.hasImpulse = true;
+            m.resetFallDistance();
         }
     }
 

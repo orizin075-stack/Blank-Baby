@@ -40,6 +40,7 @@ public final class RealmTest {
         int side = -1;
         long began;
         Realm realm, child;
+        BlockPos about;
         boolean sent;
         // the hands (first): the villagers', the illagers'
         int hands;
@@ -167,6 +168,10 @@ public final class RealmTest {
                 }
             }
         }
+        if (r.child != null && r.child.settled && !r.child.center.equals(r.about)) {
+            r.about = r.child.center;                                  // they settle where the ground is good, sixty blocks from where they were sent: the land about it too
+            force(r, r.about, 6);
+        }
         boolean gone = !Realms.get(level).all().contains(m);
         boolean whole = m.kingdom && r.child != null && r.child.next >= Realm.STAGES[0] && Realms.get(level).guns(level, m) > 0;
         if (whole || gone || now - r.began > LONGEST) {
@@ -222,14 +227,14 @@ public final class RealmTest {
             StringBuilder who = new StringBuilder();
             if (m.crew != null) {
                 for (Crew.Hand h : m.crew.hands) {
-                    who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : h.own != null ? "to " + h.own.at().toShortString() + " tries " + h.tries : ""));
+                    who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : h.climb != null ? "climbs to " + h.climb.toShortString() : h.own != null && h.lost > 0 ? "to " + h.own.at().toShortString() + " lost " + h.lost + " tries " + h.tries : ""));
                 }
             }
             Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
                 m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, (int) m.store, m.head, who);
         }
         boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
-        if (!all && t < 9000) {
+        if (!all && t < 11000) {
             return;
         }
         boolean tidy = dark || m.crew != null && Keeper.rounds > 0;

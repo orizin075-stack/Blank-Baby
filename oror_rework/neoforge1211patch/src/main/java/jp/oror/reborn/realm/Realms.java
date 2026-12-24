@@ -380,6 +380,9 @@ public final class Realms extends SavedData {
 
     // ------------------------------------------------------------------------------------- the building
     private void build(ServerLevel level, Realm r, long now) {
+        if (!hurry && r.crew != null) {
+            r.crew.climb();
+        }
         if (!hurry && now % 5 != 0) {
             return;
         }
