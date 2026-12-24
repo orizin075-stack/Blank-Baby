@@ -487,4 +487,8 @@ jobs:
             git checkout --theirs -- oror_rework/neoforge1211patch/out && git add -f oror_rework/neoforge1211patch/out
             GIT_EDITOR=true git rebase --continue
           fi
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # (r113) several runs at once, and my own pushes: one that lands between the pull and the push had the result thrown away
+          for i in 1 2 3 4 5 6; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 4)); git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort || true; }
+          done
