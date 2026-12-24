@@ -340,6 +340,12 @@ public final class RealmTest {
                 m.crew.keeper.next = 0;
             }
         }
+        if (dark && t % 20 == 0) {
+            // (r113, a village's guards from over the hill put all eight of them down at their work, as guards should) what is measured here is their hands
+            for (Mob g : level.getEntitiesOfClass(Mob.class, new AABB(m.center).inflate(128, 60, 128), x -> net.minecraft.world.entity.EntityType.getKey(x.getType()).toString().equals("guardvillagers:guard"))) {
+                g.discard();
+            }
+        }
         if (t % 600 == 0) {
             StringBuilder who = new StringBuilder();
             if (m.crew != null) {
