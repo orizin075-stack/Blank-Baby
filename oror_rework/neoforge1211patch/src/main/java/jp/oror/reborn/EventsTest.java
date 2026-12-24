@@ -796,7 +796,16 @@ public final class EventsTest {
             r.note.merge("phases", phase, (x, y) -> String.valueOf(x).endsWith(String.valueOf(y)) ? x : x + ">" + y);
         }
         int loot = t.getList("OrorLoot", 10).size();
-        if (loot == 0 && r.trader.isAlive() && age < 2400) {
+        if (loot == 0 && phase.equals("done") && r.trader.isAlive() && age < 7200) {
+            // (r113) seen on his way in, he ran with nothing in his bag, as he should: he tries again from the village's edge
+            t.remove("OrorThief");
+            t.remove("OrorThiefRolled");
+            r.trader.getNavigation().stop();
+            r.trader.moveTo(r.chest.getX() - 9.5, r.chest.getY(), r.chest.getZ() + 9.5, 0F, 0F);
+            r.note.merge("seenOff", 1, (x, y) -> (Integer) x + 1);
+            return;
+        }
+        if (loot == 0 && r.trader.isAlive() && age < 7200) {
             return;
         }
         r.note.put("rolls", r.tries);
