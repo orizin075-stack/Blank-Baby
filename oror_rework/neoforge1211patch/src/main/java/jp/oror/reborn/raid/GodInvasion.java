@@ -105,6 +105,26 @@ public final class GodInvasion {
     /** Where those of the town stood when it began (Calamity brings the slain back there). */
     private static final java.util.Map<UUID, net.minecraft.world.phys.Vec3> HOMES = new java.util.HashMap<>();
 
+    /** The kings as they were before it: their four forms and three returns are spent in such a fight, and given back after it. */
+    private static final java.util.Map<UUID, CompoundTag> KINGS = new java.util.HashMap<>();
+
+    static CompoundTag king(LivingEntity x) {
+        CompoundTag t = KINGS.get(x.getUUID());
+        return t == null ? null : t.copy();
+    }
+
+    /** Where everyone within so far of it stands, and how the king is. */
+    public static void note(ServerLevel level, BlockPos middle, int radius) {
+        for (LivingEntity r : residents(level, middle, radius)) {
+            HOMES.putIfAbsent(r.getUUID(), r.position());
+            if (r instanceof RoyalMob m && m.role() == jp.oror.reborn.royal.RoyalRole.KING && !KINGS.containsKey(m.getUUID())) {
+                CompoundTag t = new CompoundTag();
+                m.saveWithoutId(t);
+                KINGS.put(m.getUUID(), t);
+            }
+        }
+    }
+
     static net.minecraft.world.phys.Vec3 home(LivingEntity x) {
         return HOMES.getOrDefault(x.getUUID(), x.position());
     }
@@ -193,9 +213,7 @@ public final class GodInvasion {
         // in earnest: a guardian god spares villagers and players otherwise
         god.arena = true;
         god.setPersistenceRequired();
-        for (LivingEntity r : residents(level, middle, 160)) {
-            HOMES.putIfAbsent(r.getUUID(), r.position());
-        }
+        note(level, middle, 160);
         ACTIVE.add(god);
         lastEnd = "";
         tell(level, middle, "§4【神の襲撃】§c" + god.spec.name + "が襲ってきた！");
@@ -221,8 +239,9 @@ public final class GodInvasion {
             KingStand.tick(new ArrayList<>(ACTIVE), e.getServer().overworld().getGameTime());
         }
         if (ACTIVE.isEmpty() || e.getServer().getTickCount() % 20 != 0) {
-            if (ACTIVE.isEmpty() && !HOMES.isEmpty()) {
+            if (ACTIVE.isEmpty() && !HOMES.isEmpty() && !Calamity.wrath()) {
                 HOMES.clear();
+                KINGS.clear();
             }
             return;
         }

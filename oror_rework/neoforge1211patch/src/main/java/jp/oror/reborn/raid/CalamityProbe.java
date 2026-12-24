@@ -63,6 +63,12 @@ public final class CalamityProbe {
         return KingStand.last.isEmpty() ? "{}" : KingStand.last;
     }
 
+    /** The lives the kings there have spent (none, once it is over and made good). */
+    public static int spent(ServerLevel l, BlockPos p) {
+        Calamity.Place at = Calamity.place(l, p);
+        return at == null ? -1 : GodInvasion.residents(l, at.middle(), at.reach() + 60).stream().filter(x -> x instanceof RoyalMob m && m.role() == RoyalRole.KING).mapToInt(x -> ((RoyalMob) x).lifePhase()).sum();
+    }
+
     public static int earnest() {
         return Whim.earnest;
     }

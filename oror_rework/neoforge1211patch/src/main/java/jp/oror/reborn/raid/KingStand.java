@@ -13,6 +13,7 @@ import jp.oror.reborn.royal.RoyalMob;
 import jp.oror.reborn.royal.RoyalRole;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
@@ -58,6 +59,8 @@ public final class KingStand {
     private final RoyalMob king;
     private final Vec3 home;
     private final long since;
+    /** As he was: his four forms are for this fight, and are his again after it. */
+    private final CompoundTag before;
     private final double luck;
     private final Map<UUID, Long> hitBy = new HashMap<>();
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -72,6 +75,12 @@ public final class KingStand {
         this.since = level.getGameTime();
         this.luck = 0.85 + level.random.nextDouble() * 0.35;
         this.life = king.lifePhase();
+        CompoundTag t = GodInvasion.king(king);
+        if (t == null) {
+            t = new CompoundTag();
+            king.saveWithoutId(t);
+        }
+        this.before = t;
     }
 
     /** The king who lives within so many blocks of it, if none has stood up yet. */
@@ -114,7 +123,7 @@ public final class KingStand {
     private void fight(List<SupremeEntity> gods, long t) {
         if (king.lifePhase() != life) {
             life = king.lifePhase();
-            LOG.info("KING-LIFE {\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", life, t - since, gods.size(), felled);
+            LOG.info("KING-LIFE {\"form\":\"{}\",\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", king.getName().getString(), life, t - since, gods.size(), felled);
         }
         gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));
         SupremeEntity foe = gods.get(0);
@@ -265,14 +274,34 @@ public final class KingStand {
         if (how.equals("won")) {
             say("§6§l国王、勝利", felled > 0 ? "§e「……ふん。神も、存外もろいものよ」" : "§e「逃げたか。次は、無いぞ」");
             king.setTarget(null);
-            if (level.isPositionEntityTicking(BlockPos.containing(home))) {
-                king.teleportTo(home.x, home.y, home.z);
-            }
+            rest();
         } else {
             say("§4§l国王、倒れる", "§c" + felled + "柱を討ち取り、力尽きた");
         }
         last = String.format(Locale.ROOT, "{\"end\":\"%s\",\"felled\":%d,\"life\":%d,\"healthLeft\":%.0f,\"livesLost\":%.2f,\"seconds\":%d,\"luck\":%.2f}", how, felled, king.lifePhase(), left, lost, (level.getGameTime() - since) / 20, luck);
         LOG.info("KING-STOOD {}", last);
+    }
+
+    /** Back on his throne in his own shape, his returns unspent (he would have begun the next fight, a player's, in his last form). */
+    private void rest() {
+        BlockPos at = BlockPos.containing(home);
+        if (!level.isPositionEntityTicking(at)) {
+            return;
+        }
+        before.putString("id", EntityType.getKey(king.getType()).toString());
+        before.putFloat("Health", king.getMaxHealth());
+        king.discard();
+        net.minecraft.world.entity.Entity x = EntityType.loadEntityRecursive(before, level, q -> {
+            q.moveTo(home.x, home.y, home.z, q.getYRot(), 0F);
+            return q;
+        });
+        boolean back = x instanceof RoyalMob m && level.tryAddFreshEntityWithPassengers(m);
+        if (back) {
+            RoyalMob m = (RoyalMob) x;
+            m.sovereign().healTo(m.getMaxHealth());
+            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, home.x, home.y + 1, home.z, 40, 0.5, 1, 0.5, 0.2);
+        }
+        LOG.info("KING-RESTS {\"back\":{},\"life\":{},\"health\":{}}", back, back ? ((RoyalMob) x).lifePhase() : -1, back ? (int) ((RoyalMob) x).getHealth() : 0);
     }
 
     @SubscribeEvent

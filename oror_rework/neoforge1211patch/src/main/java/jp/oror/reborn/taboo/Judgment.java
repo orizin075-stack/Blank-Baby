@@ -297,6 +297,7 @@ public final class Judgment {
         if (o.gods.isEmpty()) {
             return false;
         }
+        GodInvasion.note(l, p.blockPosition(), 160);
         o.came = Math.max(o.came, o.gods.size());
         o.until = t + LASTS;
         o.waiting = false;

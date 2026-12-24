@@ -429,8 +429,11 @@ public final class Calamity {
         if (!(x instanceof Mob) || "throne".equals(d.getString("OrorCitadelPost")) || d.contains("OrorMotor") || x.getTags().contains("oror_purge")) {
             return;
         }
-        CompoundTag t = new CompoundTag();
-        x.saveWithoutId(t);
+        CompoundTag t = GodInvasion.king(x);                             // a king as he was before it, with all his lives
+        if (t == null) {
+            t = new CompoundTag();
+            x.saveWithoutId(t);
+        }
         t.putString("id", EntityType.getKey(x.getType()).toString());
         t.putFloat("Health", x.getMaxHealth());
         for (String k : new String[] {"DeathTime", "HurtTime", "HurtByTimestamp", "FallDistance", "Fire", "active_effects"}) {

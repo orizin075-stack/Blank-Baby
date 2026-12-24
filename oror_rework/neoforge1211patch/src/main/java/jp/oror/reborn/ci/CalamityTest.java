@@ -166,9 +166,9 @@ public final class CalamityTest {
                 }
                 int[] c = CalamityProbe.people(l, r.at);
                 int owed = CalamityProbe.owed(l);
-                String back = "{\"after\":" + c[0] + ",\"kings\":" + c[1] + ",\"stillOwed\":" + owed + ",\"ticks\":" + (now - r.since) + "}";
+                String back = "{\"after\":" + c[0] + ",\"kings\":" + c[1] + ",\"kingLivesSpent\":" + CalamityProbe.spent(l, r.at) + ",\"stillOwed\":" + owed + ",\"ticks\":" + (now - r.since) + "}";
                 LOG.info("CALAMITY-BACK {}", back);
-                if (owed > 0 || c[0] < r.before * 0.85 || c[1] < r.kings) {
+                if (owed > 0 || c[0] < r.before * 0.85 || c[1] < r.kings || CalamityProbe.spent(l, r.at) != 0) {
                     r.failed.add("not made good");
                 }
                 finish(r, back);
