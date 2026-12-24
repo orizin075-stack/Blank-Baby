@@ -51,9 +51,14 @@ public final class JudgmentTest {
             return false;
         }
 
+        /** The first is to die; the one who runs is to live long enough to run. */
+        boolean tough;
+
         @Override
         public void die(DamageSource s) {
-            CommonHooks.onLivingDeath(this, s);
+            if (!tough) {
+                CommonHooks.onLivingDeath(this, s);
+            }
         }
     }
 
@@ -93,6 +98,9 @@ public final class JudgmentTest {
         try {
             if (r.p != null) {
                 r.p.invulnerableTime = 0;                                // nobody ticks him
+                if (r.p.tough) {
+                    r.p.setHealth(r.p.getMaxHealth());
+                }
             }
             step(r, r.level.getGameTime());
         } catch (RuntimeException ex) {
@@ -192,6 +200,7 @@ public final class JudgmentTest {
                     }
                     r.p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1.0E6);
                     r.p.setHealth(1.0E6F);
+                    r.p.tough = true;
                     if (!TabooBook.open(l, r.p)) {
                         fail(r, "the book");
                         finish(r);

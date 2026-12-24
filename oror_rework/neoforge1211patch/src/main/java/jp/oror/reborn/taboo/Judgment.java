@@ -102,6 +102,7 @@ public final class Judgment {
         int rank, overtaken, hits, town;
         long begun, comes, until, away = -1, leaves = -1, moved;
         boolean waiting, sheltered;
+        float hardest, had;
         SupremeEntity mob;
         final Set<UUID> helpers = new HashSet<>();
         final ServerBossEvent bar = new ServerBossEvent(Component.literal("神罰"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
@@ -414,6 +415,10 @@ public final class Judgment {
             o.helpers.add(p.getUUID());
         } else if (e.getEntity().getUUID().equals(o.sinner) && e.getSource().getEntity() == o.mob) {
             o.hits++;
+            if (e.getNewDamage() > o.hardest) {
+                o.hardest = e.getNewDamage();
+                o.had = e.getEntity().getMaxHealth();
+            }
         }
     }
 
@@ -480,7 +485,7 @@ public final class Judgment {
             default -> {
             }
         }
-        last = String.format(java.util.Locale.ROOT, "{\"god\":\"%s\",\"sin\":\"%s\",\"rank\":%d,\"end\":\"%s\",\"ticks\":%d,\"hitsOnSinner\":%d,\"overtaken\":%d,\"town\":%d,\"helpers\":%d,\"boxes\":%d}", o.god, o.sin, o.rank, how, t - o.begun, o.hits, o.overtaken,
+        last = String.format(java.util.Locale.ROOT, "{\"god\":\"%s\",\"sin\":\"%s\",\"rank\":%d,\"end\":\"%s\",\"ticks\":%d,\"hitsOnSinner\":%d,\"hardest\":%.0f,\"ofHealth\":%.0f,\"overtaken\":%d,\"town\":%d,\"helpers\":%d,\"boxes\":%d}", o.god, o.sin, o.rank, how, t - o.begun, o.hits, o.hardest, o.had, o.overtaken,
             o.town, o.helpers.size(), boxes);
         LOG.info("JUDGMENT-END {}", last);
     }
