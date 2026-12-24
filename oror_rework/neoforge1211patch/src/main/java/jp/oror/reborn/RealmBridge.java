@@ -84,6 +84,12 @@ public final class RealmBridge {
         return VillageArms.armed(v);
     }
 
+    /** (VillageGunReachMixin) He has a gun and nothing else to see to: one called to the village's tank, its aircraft or its caravan goes there and does not stop for every shot on the way. */
+    public static boolean looksFar(Villager v) {
+        net.minecraft.nbt.CompoundTag d = VillagerLife.data(v);
+        return hasGun(v) && !d.contains("Sortie") && !d.contains("Flight") && !d.contains("Trip");
+    }
+
     public static int shots(Villager v) {
         return MobMind.data(v).getInt("GunShots");
     }

@@ -15,11 +15,11 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class VillageGunReachMixin {
     @ModifyConstant(method = "foe", constant = @Constant(doubleValue = 16.0), remap = false)
     private static double oror$sees(double reach, Villager v, ServerLevel level, CompoundTag data) {
-        return jp.oror.reborn.RealmBridge.hasGun(v) ? 32.0 : reach;
+        return jp.oror.reborn.RealmBridge.looksFar(v) ? 32.0 : reach;
     }
 
     @ModifyConstant(method = "stand", constant = @Constant(doubleValue = 16.0), remap = false)
     private static double oror$stands(double reach, Villager v, ServerLevel level, CompoundTag data, long now) {
-        return jp.oror.reborn.RealmBridge.hasGun(v) ? 32.0 : reach;
+        return jp.oror.reborn.RealmBridge.looksFar(v) ? 32.0 : reach;
     }
 }
