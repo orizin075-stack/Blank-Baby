@@ -223,6 +223,9 @@ public final class RealmTest {
                 if (h != null) {
                     h.moveTo(x + .5, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z + .5, 0, 0);
                     h.setPersistenceRequired();
+                    // hard ones: the town's gunners had put down six common husks in three seconds, before a villager had his gun up
+                    h.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(300);
+                    h.setHealth(300);
                     l.addFreshEntity(h);
                     r.foes.add(h);
                 }
@@ -456,7 +459,8 @@ public final class RealmTest {
         Realms.seaside = false;
         List<Entity> machines = gone ? List.of() : Arsenal.machines(level, m);
         java.util.List<String> cannons = new ArrayList<>();
-        for (Entity v : level.getEntitiesOfClass(Entity.class, in, x -> x.getTags().contains(jp.oror.reborn.vehicle.RoyalPilots.CREWED) && !x.getTags().contains(Arsenal.MACHINE))) {
+        // (the bastions stand where the ground lets them, round a castle on the water up to a hundred and fifty blocks out)
+        for (Entity v : level.getEntitiesOfClass(Entity.class, in.inflate(130, 40, 130), x -> x.getTags().contains(jp.oror.reborn.vehicle.RoyalPilots.CREWED) && !x.getTags().contains(Arsenal.MACHINE))) {
             cannons.add(net.minecraft.world.entity.EntityType.getKey(v.getType()).getPath() + (v.getPassengers().isEmpty() ? "(empty)" : ""));
         }
         Realms.LOG.info("REALM-ARSENAL {\"side\":\"{}\",\"style\":\"{}\",\"made\":{},\"machines\":\"{}\",\"bred\":{},\"beasts\":{},\"cannons\":\"{}\"}", m.dark ? "dark" : "folk", m.style, m.made,
