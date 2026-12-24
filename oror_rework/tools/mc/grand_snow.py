@@ -113,8 +113,6 @@ def tent(k, cx, cz, r, y0, h, rf, gate=False):
             for z in range(cz - r - 1, cz + r + 2): [g.set(cx + q, y0 + v, z, AIR) for v in range(1, 8 - (abs(q) == 2))]; g.set(cx + q, y0, z, '#pave')
         for q in range(-r, r + 1):                                      # a clockless face: the icon over the gate
             pass
-        for v in range(0, 5):
-            for q in (-1, 0, 1): g.set(cx + q, 11 + v, cz + r + 1, 'gold_block' if v in (0, 4) or q else 'blue_concrete' if v != 2 else 'white_concrete')
         g.set(cx, 7, cz, lantern(k.P['lamp'], True))
 
 
