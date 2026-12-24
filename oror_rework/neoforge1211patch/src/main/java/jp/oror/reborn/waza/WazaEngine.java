@@ -134,7 +134,7 @@ public final class WazaEngine {
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
         return (br.cast == null ? "idle next " + (br.nextAt - now) : br.cast.w.name() + " tier " + br.cast.w.tier() + " " + br.cast.phase + " at " + (now - br.cast.start) + "/" + br.cast.w.length())
-            + " noAi " + b.isNoAi() + " frozen " + (b.getPersistentData().getLong("ororFreezeUntil") > now) + " foe " + (t == null ? "-" : t.getType().toShortString() + "@" + (int) b.distanceTo(t)) + " hush " + br.test
+            + " noAi " + b.isNoAi() + " frozen " + (b.getPersistentData().getLong("ororFreezeUntil") > now) + " foe " + (t == null ? "-" : t.getType().toShortString() + "@" + (int) b.distanceTo(t)) + " hush " + br.test + (b instanceof SupremeEntity g ? " arena " + g.arena + " at " + b.blockPosition().toShortString() : "")
             + " move '" + b.getPersistentData().getString("ororMove") + "'";
     }
 
