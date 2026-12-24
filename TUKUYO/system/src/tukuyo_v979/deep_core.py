@@ -32,7 +32,7 @@ def consolidate(data):
 
 def forget_surface_memory(data):
     h=load_heart(data);before={'episodic_meanings':len(h.get('episodic_meanings',[])),'meaning_weights':len(h.get('meaning_weights',{})),'value_bias':dict(h.get('value_bias',{}))}
-    h['episodic_meanings']=[];h['meaning_weights']={};h['value_bias']={};h['last_feedback']=None
+    h['episodic_meanings']=[];h['meaning_weights']={};h['value_bias']={};h['last_feedback']=None;h['memory_from']=h['seq']        # r36: heart-audit knows from where on it remembers
     h['self_model']['last_update_reason']='SURFACE_MEMORY_LOSS_SIMULATION'
     _write(heart_state_path(data),h)
     return {'ok':True,'version':'v979','cleared':before,'preserved':['v977/SOUL_CORE.json','v979/DEEP_SOUL_CORE.json']}

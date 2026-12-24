@@ -328,6 +328,16 @@ def audit(data):
                 if not same:errs.append('HEART_FEELING_REPLAY');break
             em=e.get('emotion') or em;last=e
         if last and last.get('heart_law')==2 and h.get('emotion')!=last.get('emotion'):errs.append('HEART_STATE_FEELING')
+        # r36: what it remembers of its experiences moves what it asks about (g4 feeling.glad_of): it is what the record says
+        # (the last 128, or those since it lost them: v979 forget_surface_memory), and how good and heavy each was the soul's record
+        from tukuyo_v977.whole_state import event_path as soul_events_path
+        lived={e['seq']:e for e in load_events(p) if e.get('type')=='EXPERIENCE_LOOP' and e['seq']>int(h.get('memory_from') or 0)};mine=h.get('episodic_meanings') or []
+        soul={e.get('event_sha256'):e for e in load_events(soul_events_path(data))} if mine else {}
+        def remembered(m):
+            e=lived.get(m.get('seq'))
+            if not e or any(m.get(k)!=e.get(k) for k in ('kind','theme','relation','meaning','took')):return False
+            x=soul.get(e.get('soul_event_sha256'));return x is None or all(m.get(k)==x.get(k) for k in ('valence','importance'))
+        if [m.get('seq') for m in mine]!=sorted(lived)[-128:] or not all(map(remembered,mine)):errs.append('HEART_MEMORY')
     return {'ok':not errs,'version':'v978','errors':errs,'individual_id':h['individual_id'],'seq':h['seq'],'active_goal':h.get('active_goal'),'claim_boundary':h['claim_boundary']}
 
 def status(data):

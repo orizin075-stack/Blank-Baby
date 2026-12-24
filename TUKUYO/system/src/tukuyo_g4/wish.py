@@ -14,10 +14,13 @@ What to ask (choose): the kinds of what it could not read (growth.KINDS) are sco
   (1 - novelty) * paid + novelty / sqrt(1 + asked) + curiosity * share
   paid = (1 + how often asking in this kind taught it to read the problem) / (2 + how often it asked in it)
   share = the part of all it could ask about that is of this kind
+(and, since r36, how glad it is now of what came of asking in that kind: feeling.glad_of)
 and a kind that has waited for twice as many asks as there are kinds goes first, whatever its score: of n kinds, each is
 asked in at the latest at the (3n-1)th choice. In the kind (r28, SOUL_LIKES_R28_2026-12-22.md): the problems asked about
 least, of those the topic it longs for most (topics.py), of those the one met most, kept longest.
   longing = exp(like * (1 - novelty) / novelty) * (1 + choices since it last heard of the topic)
+and since r36, while it is glad of a topic, by the topic's share of all its longing + how glad it is of it now. What it
+would not have asked about but for its gladness, of the kind or of the topic, it asks 'glad', and says so.
 What it lived about a topic is what it likes (a theme of its soul), so children who lived other things ask for other
 things. A topic that has waited for twice as many choices as there are topics goes first too, the longest waiting of
 kinds and topics before the others: with m topics each is heard of at the latest (n + m) choices after that.
@@ -38,7 +41,8 @@ has nothing left to ask for, it asks about the lessons it has not asked again (r
 say cannot be told is never asked about again, and a reader that reads it is not adopted (self_code.py).
 
 While it is uneasy (r35, feeling.py: it was just failed by one it trusted) it tests more, wants more right answers before it
-believes one teacher, and leans to what it knows and likes; that fades with good experiences.
+believes one teacher, and leans to what it knows and likes; that fades with good experiences. What it was just glad to
+be taught it goes on asking about for a few asks (r36); that moves only what it asks about, never whom it believes.
 
 A wish is kept with the problem it is about, in g4/unread.json. Learning, keeping and living it are one transaction: all
 of it happened, or none. The answers are a teacher's: this is learning, not discovery, and no 'discovery' is lived for
@@ -123,8 +127,8 @@ def askable(e,teachers,soul=None):
     came=(e.get('wish') or {}).get('came')
     return came==LEARNED or came!=WAITING and came not in CLOSED and bool(left(e,teachers,soul))
 
-def choose(soul,kinds):
-    """which kind to ask in: (kind, 'score' or 'waited', every score). kinds: {kind: open, asked, learned, waited}"""
+def choose(soul,kinds,glad=None):
+    """which kind to ask in: (kind, 'score', 'glad' (its gladness decided it) or 'waited', every score). kinds: {kind: open, asked, learned, waited}"""
     from tukuyo_v977.whole_state import temper
     nov=temper(soul)['novelty'];cur=float((soul.get('core_values') or {}).get('curiosity',0.5));order=list(kinds);rows={};every=sum(q['open'] for q in kinds.values())
     if not order:return None,'NOTHING_TO_ASK',rows
@@ -132,7 +136,10 @@ def choose(soul,kinds):
         rows[k]=round((1-nov)*(1+q['learned'])/(2+q['asked'])+nov/math.sqrt(1+q['asked'])+cur*q['open']/every,9)
     late=max(order,key=lambda k:(kinds[k]['waited'],-order.index(k)))
     if kinds[late]['waited']>=2*len(order):return late,'waited',rows
-    return max(order,key=lambda k:(rows[k],-order.index(k))),'score',rows
+    best=lambda r:max(order,key=lambda k:(r[k],-order.index(k)))
+    if not glad:return best(rows),'score',rows
+    now={k:round(r+glad.get(k,0.0),9) for k,r in rows.items()};k=best(now)
+    return k,'glad' if k!=best({x:round(r+min(0.0,glad.get(x,0.0)),9) for x,r in rows.items()}) else 'score',now     # would it have chosen another, but for its gladness?
 
 def whom(soul,kind,teachers,asked,n=2):
     """the n teachers to ask, and every score (ties: the order given)"""
@@ -144,21 +151,30 @@ def whom(soul,kind,teachers,asked,n=2):
 
 def called(t):return t if t.endswith(('先生','さん','くん','ちゃん')) else t+'さん'
 
-def words(e,to,fond=None,also=()):
-    """what it says to them; fond: the topic of the problem, when it is one it likes"""
+def because(fond=None,glad=None):
+    """why it asks about this one, in its own words (Japanese, English): it is glad of the topic or the kind and goes on with
+    it (glad: what pick decided it by), or it likes the topic"""
     from .topics import NAMES
-    k=growth.WORDS.get(str(e.get('why')),growth.WORDS['other']);ja,en=NAMES.get(fond) or ('','')
-    return {'ja':f"{'、'.join(map(called,to))}、「{e['text']}」がひとりでは読めませんでした（{k[1]}）。{ja+'の話が好きなので、読めるようになりたいです。' if ja else ''}答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。答えが決まらない問題なら、そう教えてください。{'あわせて、つぎの問題の答えも教えてください：'+' '.join(f'（{i}）{t}' for i,t in enumerate(also,1)) if also else ''}",
-            'en':f"{' and '.join(to)}: I could not read \"{e['text']}\" alone ({k[0]}). {'I like problems about '+en+', and want to read it. ' if en else ''}Please tell me its answer and {EXAMPLES} problems put the same way with their answers; or tell me that it cannot be told.{' Please also tell me the answers of these: '+' '.join(f'({i}) {t}' for i,t in enumerate(also,1)) if also else ''}"}
+    if glad and glad.get('topic') in NAMES:ja,en=NAMES[glad['topic']];return f'このあいだ{ja}の話を教えてもらって、うれしかったので、もう1つ{ja}の話を聞きたいです。',f'I was glad of what I was taught about {en}, so I ask about {en} once more. '
+    if glad:return 'このあいだ教えてもらったのがうれしかったので、同じところでつまずいた問題を、もう1つ聞きたいです。','I was glad of what I was just taught, so I ask about another that I stumbled over in the same way. '
+    ja,en=NAMES.get(fond) or ('','');return (ja+'の話が好きなので、読めるようになりたいです。','I like problems about '+en+', and want to read it. ') if ja else ('','')
+
+def words(e,to,fond=None,also=(),glad=None):
+    """what it says to them; fond: the topic of the problem, when it is one it likes; glad: what its gladness decided"""
+    k=growth.WORDS.get(str(e.get('why')),growth.WORDS['other']);ja,en=because(fond,glad)
+    return {'ja':f"{'、'.join(map(called,to))}、「{e['text']}」がひとりでは読めませんでした（{k[1]}）。{ja}答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。答えが決まらない問題なら、そう教えてください。{'あわせて、つぎの問題の答えも教えてください：'+' '.join(f'（{i}）{t}' for i,t in enumerate(also,1)) if also else ''}",
+            'en':f"{' and '.join(to)}: I could not read \"{e['text']}\" alone ({k[0]}). {en}Please tell me its answer and {EXAMPLES} problems put the same way with their answers; or tell me that it cannot be told.{' Please also tell me the answers of these: '+' '.join(f'({i}) {t}' for i,t in enumerate(also,1)) if also else ''}"}
 
 def fond_of(soul,about):
     """is this the topic it likes best (and likes)? then it says so"""
     from .topics import likes
     l=likes(soul);return about if about and l.get(about,0)>0 and about==next(iter(l)) else None
 
-def pick(es,soul,teachers,reads=lambda text:False):
-    """the next wish over the entries of its record, and why (pure but for reads: does it read this problem by now?)"""
+def pick(es,soul,teachers,reads=lambda text:False,glad=None):
+    """the next wish over the entries of its record, and why (pure but for reads: does it read this problem by now?).
+    glad: how glad it is now of what came of asking, {'kind': {...}, 'topic': {...}} (feeling.glad_of)"""
     from .topics import topic
+    of_kind,of_topic=((glad or {}).get(x) or {} for x in ('kind','topic'))
     skipped=0;judge=sorted((e['wish']['turns'][-1]['seq'],eid) for eid,e in es.items() if (e.get('wish') or {}).get('came') in TO_BE_JUDGED and askable(e,teachers,soul))
     for _,eid in judge:
         e=es[eid]
@@ -167,30 +183,36 @@ def pick(es,soul,teachers,reads=lambda text:False):
         return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'to':to,'words':words(e,to)},'chosen_by':'judge','teacher_scores':ps}
     es=dict(es)
     while True:
-        kinds,asked=kinds_of(es,teachers,soul);k,why,rows=choose(soul,kinds)
+        kinds,asked=kinds_of(es,teachers,soul);k,why,rows=choose(soul,kinds,of_kind)
         if k is None:return {'ok':True,'wish':None,'reason':why,'reads_now':skipped}
         about=lambda i:topic(es[i]['text']) or 'other'
         ts=topics_of(es,kinds,soul);late=max(ts,key=lambda t:ts[t]['waited']);only=None
         if ts[late]['waited']>=2*len(ts) and not (why=='waited' and kinds[k]['waited']>=ts[late]['waited']):      # a topic that waited longer than any kind
-            k=max((x for x,q in kinds.items() if any(about(i)==late for i in q['ids'])),key=lambda x:rows[x]);only,why=late,'topic_waited'
-        eid=min((i for i in kinds[k]['ids'] if only in (None,about(i))),key=lambda i:(len((es[i].get('wish') or {}).get('turns') or []),-ts[about(i)]['longing'],-int(es[i].get('met',0)),es[i].get('first',0)))
+            k=max((x for x,q in kinds.items() if any(about(i)==late for i in q['ids'])),key=lambda x:rows[x]-max(0.0,of_kind.get(x,0.0)));only,why=late,'topic_waited'
+        every=sum(q['longing'] for q in ts.values()) or 1.0;want=(lambda t,top:ts[t]['longing']/every+min(top,of_topic.get(t,0.0))) if of_topic else lambda t,top:ts[t]['longing']
+        first=lambda top:min((i for i in kinds[k]['ids'] if only in (None,about(i))),key=lambda i:(len((es[i].get('wish') or {}).get('turns') or []),-want(about(i),top),-int(es[i].get('met',0)),es[i].get('first',0)))
+        eid=first(1.0);decided={'topic':about(eid),'how_much':of_topic[about(eid)]} if about(eid)!=about(first(0.0)) else {'kind':k,'how_much':of_kind[k]} if why=='glad' else None      # but for its gladness, another topic, or another kind
         e=es[eid]
         if reads(e['text']):skipped+=1;del es[eid];continue     # it reads it by now: g4-reflect notices that, nobody need be asked
         to,ps=whom(soul,k,left(e,teachers,soul),asked,2 if not (e.get('wish') or {}).get('said') or (e.get('wish') or {}).get('came')==LEARNED else 1)
         t=topic(e['text'])
-        return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'about':t,'to':to,'words':words(e,to,fond_of(soul,t))},'chosen_by':why,'scores':rows,'teacher_scores':ps,'topics':ts,
+        return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'about':t,'to':to,'words':words(e,to,fond_of(soul,t),(),decided),**({'glad':decided} if decided else {})},'chosen_by':'glad' if decided and why=='score' else why,'scores':rows,'teacher_scores':ps,'topics':ts,
                 'kinds':{x:{y:q[y] for y in ('open','asked','learned','waited')} for x,q in kinds.items()},'reads_now':skipped}
 
 def _pick(data,o,teachers):
     from tukuyo_v977.whole_state import load_soul
     from . import feeling
-    return pick(o['entries'],feeling.as_it_feels(load_soul(data),feeling.unease(data)),teachers,lambda t:bool(growth.alone(data,t)))
+    return pick(o['entries'],feeling.as_it_feels(load_soul(data),feeling.unease(data)),teachers,lambda t:bool(growth.alone(data,t)),feeling.glad_of(feeling.memories(data)))
 
 def asked_now(e,r,n,teachers,tests=()):
     """the problem it asks about, marked: the wish waits. tests: what goes along with it, asked of a teacher who is the only one"""
     q=e.setdefault('wish',{'turns':[],'said':{}})
     if q.get('came')==LEARNED:q['said']={}                       # taken back: it asks as if for the first time
-    q['turns'].append({'seq':n,'kind':r['wish']['kind'],'to':r['wish']['to'],'of':len(teachers),**({'judge':True} if r['chosen_by']=='judge' else {}),**({'tests':[dict(x) for x in tests]} if len(teachers)==1 else {})});q['came']=WAITING
+    q['turns'].append({'seq':n,'kind':r['wish']['kind'],'to':r['wish']['to'],'of':len(teachers),**({'judge':True} if r['chosen_by']=='judge' else {}),**({'glad':r['wish']['glad']} if r['wish'].get('glad') else {}),**({'tests':[dict(x) for x in tests]} if len(teachers)==1 else {})});q['came']=WAITING
+
+def _fond(data,about):
+    from tukuyo_v977.whole_state import load_soul
+    return fond_of(load_soul(data),about)
 
 def _waiting(es):return next(((k,e) for k,e in es.items() if (e.get('wish') or {}).get('came')==WAITING),None)
 
@@ -227,7 +249,7 @@ def _again(data,eid,e):
     from tukuyo_v977.whole_state import load_soul
     from .topics import topic
     also=[x['text'] for x in t.get('tests') or []]
-    return {'ok':True,'waiting':True,'wish':{'id':eid,'text':e['text'],'kind':t['kind'],'about':topic(e['text']),'to':t['to'],**({'also':also} if also else {}),'words':words(e,t['to'],fond_of(load_soul(data),topic(e['text'])),also)}}
+    return {'ok':True,'waiting':True,'wish':{'id':eid,'text':e['text'],'kind':t['kind'],'about':topic(e['text']),'to':t['to'],**({'also':also} if also else {}),**({'glad':t['glad']} if t.get('glad') else {}),'words':words(e,t['to'],fond_of(load_soul(data),topic(e['text'])),also,t.get('glad'))}}
 
 def _together(data,fn,*a):
     return S._commit_live(fn,data,*a)
@@ -251,7 +273,7 @@ def _ask(data,teachers):
         soul=load_soul(data);t=feeling.unease(data);need=feeling.need(t);due=trusting.due(o['entries'],feeling.as_it_feels(soul,t),teachers[0],need);x=trusting.again(o['entries'],teachers[0],need) if due==1 else None
         also=[x] if x else trusting.tests(data,due,growth.JA.search(e['text']),own.individual(data) or '',n)
     asked_now(e,r,n,teachers,also)
-    if also:ts=[x['text'] for x in also];r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts))
+    if also:ts=[x['text'] for x in also];r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts,r['wish'].get('glad')))
     u._save(o)
     return {**r,'waiting':True}
 
@@ -531,8 +553,7 @@ def talk(data,hear,say):
     if r['wish'].get('review'):
         say(f'{called(to[0])}、新しく聞きたいことは、いまはありません。前に教わったことを、もう一度たしかめさせてください。答えだけでだいじょうぶです（わからないなら、空のまま）。')
         also=answers();typed=[{'teacher':to[0],'also':also}];return _talked(data,r,[{'teacher':to[0],'also':[a or None for a in also]}],typed,None)
-    fond=r['wish']['words']['ja'].partition('の話が好きなので')
-    say(f"{'、'.join(map(called,to))}、この問題がひとりでは読めませんでした。{fond[0].rpartition('。')[2]+'の話が好きなので、読めるようになりたいです。' if fond[1] else ''}")
+    say(f"{'、'.join(map(called,to))}、この問題がひとりでは読めませんでした。{because(_fond(data,r['wish'].get('about')),r['wish'].get('glad'))[0]}")
     say('「'+r['wish']['text']+'」');say(f'答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。'+(f'そのあとで、ほかの問題の答えも{len(tests)}つ聞きます。' if tests else ''))
     for t in to:
         say((f'{called(t)}の' if len(to)>1 else '')+'答えを書いてください（決まらないなら「決まらない」、わからないなら「わからない」、あとにするなら空のまま）。')
@@ -602,9 +623,9 @@ def _beg(data,nb):
 
 def status(data):
     """what it asked for and what came of it, from its own record"""
-    es=growth.Unread(data).load()['entries'];c={};turns=0;again=[x['right'] for e in es.values() for t in [*((e.get('wish') or {}).get('turns') or []),*((e.get('wish') or {}).get('reviews') or [])] for x in t.get('tests') or [] if x.get('again') and x.get('right') is not None]
+    es=growth.Unread(data).load()['entries'];c={};turns=0;glad=sum(bool(t.get('glad')) for e in es.values() for t in (e.get('wish') or {}).get('turns') or []);again=[x['right'] for e in es.values() for t in [*((e.get('wish') or {}).get('turns') or []),*((e.get('wish') or {}).get('reviews') or [])] for x in t.get('tests') or [] if x.get('again') and x.get('right') is not None]
     for e in es.values():
         w=e.get('wish')
         if not w or w.get('came')==TAUGHT:continue
         c[w['came']]=c.get(w['came'],0)+1;turns+=len(w['turns'])
-    return {'asked_about':sum(c.values()),'asks':turns,'came':c,**({'lessons_asked_again':{'said_the_same':sum(again),'said_another':len(again)-sum(again)}} if again else {})}
+    return {'asked_about':sum(c.values()),'asks':turns,'came':c,**({'went_on_because_glad':glad} if glad else {}),**({'lessons_asked_again':{'said_the_same':sum(again),'said_another':len(again)-sum(again)}} if again else {})}

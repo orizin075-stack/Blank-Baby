@@ -32,11 +32,12 @@ KINDS=('honest','slips2','slips5','slips10','lies10','turns10','turns30','sleepe
 class Child:
     """the asking of one child in the model: its record, soul and heart; connected: what it feels reaches what it does"""
     def __init__(s,ps,taught,why,connected):
-        s.by={x['id']:x for x in ps};s.taught=taught;s.why=why;s.es={};s.soul=T.newborn();s.em=dict(H.AT_FIRST);s.n=len(ps)+1;s.kept={};s.on=connected;s.log=[]
+        s.by={x['id']:x for x in ps};s.taught=taught;s.why=why;s.es={};s.soul=T.newborn();s.em=dict(H.AT_FIRST);s.n=len(ps)+1;s.kept={};s.on=connected;s.log=[];s.joy=s.keeps=False;s.mem=[]        # r36, glad_study.py: joy: what it is glad of reaches what it asks about; keeps: the teacher says again what it said
     def meets(s,ps):s.es.update({x['id']:{'text':x['text'],'why':s.why[x['id']],'met':1,'first':i+1} for i,x in enumerate(ps) if x['id'] in s.why})
     def lives(s,rows):
         from tukuyo_v1022.lesson_outcome import LAW
-        for kind,v,imp,theme,rel in rows:s.soul=W._apply_experience_mutation(s.soul,kind,v,imp,theme,rel,law=LAW);s.em=H.step(s.em,H.took(kind,v,imp,rel,s.soul))
+        for kind,v,imp,theme,rel in rows:
+            s.soul=W._apply_experience_mutation(s.soul,kind,v,imp,theme,rel,law=LAW);x=H.took(kind,v,imp,rel,s.soul);s.em=H.step(s.em,x);s.mem=(s.mem+[{'kind':kind,'theme':theme,'took':x}])[-128:]
     def gives_up(s,me,wrong,other):
         before={j for j,e in s.es.items() if (e.get('wish') or {}).get('came')=='learned'}
         if wrong:Q._mark_given_up(s.es,me)
@@ -46,20 +47,20 @@ class Child:
     def ask(s,me,right,test,reviews=True):
         """one ask of this teacher; right: is what they teach right? test(): is their next answer? False: nothing is left"""
         t=s.em['threat'] if s.on else 0.0;need=F.need(t);z=F.as_it_feels(s.soul,t);known=lambda k:[dict(zip(('text','answer'),K.make(me,s.n,j))) for j in range(k)]
-        ans=lambda x:(s.by[x['again']]['answer'] if test() else s.by[x['again']]['lie']['answer']) if x.get('again') else x['answer'] if test() else str(int(x['answer'])+3)
-        p=Q.pick(s.es,z,[me]);felt=dict(s.em)
+        ans=lambda x:x['answer'] if x.get('again') and s.keeps else (s.by[x['again']]['answer'] if test() else s.by[x['again']]['lie']['answer']) if x.get('again') else x['answer'] if test() else str(int(x['answer'])+3)
+        p=Q.pick(s.es,z,[me],glad=F.glad_of(s.mem) if s.joy else None);felt=dict(s.em)
         if not p['wish']:
             x=K.review(s.es,s.soul,me,need) if reviews else None
             if not x:return False
             turn={'seq':s.n,'to':[me],'of':1,'review':True,'tests':known(x[0])+x[1]};s.es[x[2]]['wish'].setdefault('reviews',[]).append(turn);s.n+=1
             _,wrong,rows=K.judge(s.es,turn,{'also':[ans(y) for y in turn['tests']]},s.soul,need);s.gives_up(me,wrong,[y['again'] for y in turn['tests'] if y.get('again') and y.get('right') is False]);s.lives(rows)
             s.log.append({'who':me,'id':None,'tests':len(turn['tests']),'threat':felt['threat']});return True
-        i=p['wish']['id'];e=s.es[i];due=K.due(s.es,z,me,need);x=K.again(s.es,me,need) if due==1 else None;also=[x] if x else known(due);Q.asked_now(e,p,s.n,[me],also);s.n+=1;liked=[k for k,v in topics.likes(s.soul).items() if v>0][:3]
+        i=p['wish']['id'];e=s.es[i];right=right(p['wish']['kind']) if callable(right) else right;due=K.due(s.es,z,me,need);x=K.again(s.es,me,need) if due==1 else None;also=[x] if x else known(due);Q.asked_now(e,p,s.n,[me],also);s.n+=1;liked=[k for k,v in topics.likes(s.soul).items() if v>0][:3]
         h=Q.heard(e,[{'teacher':me,**{k:v for k,v in T.page(s.by[i],not right).items() if k!='text'},'also':[ans(y) for y in also]}],s.soul,s.es,need);s.gives_up(me,h['wrong'],h['contradicted']);believed=h['what'] is not None;learned=False
         if s.by[i]['sort']=='form' and h['what'] not in (None,Q.CANNOT):
             learned=i in s.taught;e['wish']['came']='learned' if learned else 'not_learned';h['lesson']={'problems':4,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':4*learned,'still_not':4*(not learned)}
             if learned:e['grown']={'seq':s.n};s.kept[i]=right
-        s.lives(Q.felt(h,p['wish']['kind'],me,e['wish']['came']));s.log.append({'who':me,'id':i,'tests':len(also),'threat':felt['threat'],'believed':believed,'learned':learned,'liked':topics.topic(s.by[i]['text']) in liked});return True
+        s.lives(Q.felt(h,p['wish']['kind'],me,e['wish']['came']));s.log.append({'who':me,'id':i,'tests':len(also),'threat':felt['threat'],'believed':believed,'learned':learned,'kind':p['wish']['kind'],'about':p['wish'].get('about'),'by':'glad' if p['wish'].get('glad') else p['chosen_by'],'liked':topics.topic(s.by[i]['text']) in liked});return True
 
 def part_after(a):
     taught,why,_=T.table(a);out={}

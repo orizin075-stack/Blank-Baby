@@ -11,6 +11,13 @@ is uneasy (threat t, 0 to 1), and only while it is, it goes about asking as if i
 
 The temper of the soul is not touched, and the soul reads nothing of the heart. At t = 0 nothing differs.
 
+What it is glad of (r36; evidence_gen4/GLADNESS_R36_2026-12-24.md). Its valence is an average in which every experience
+takes the place of 0.15 + 0.35 * importance of what was there before, so how much of it is left of each experience can be
+told exactly (sources), and by the kind of problem it asked about and its topic (glad_of). That much is added to the score
+of the kind, and to the topic's share of its longing, when it chooses what to ask next (wish.pick): what it was just glad
+of it goes on with, what came to nothing it leaves, and either fades as other things happen. Gladness moves what it wants to know and nothing else: not whom it
+asks, not how often it tests them, not when it believes them. One who makes it glad is not believed sooner for that.
+
 Functional: four numbers and what they change. That something is felt is not claimed.
 """
 from __future__ import annotations
@@ -34,6 +41,36 @@ def as_it_feels(soul,t):
 def need(t):
     from .trusting import NEED
     return NEED+int(t*NEED+0.5)
+
+def memories(data):
+    from tukuyo_v978.heart_loop import load,state_path
+    return list(load(data).get('episodic_meanings') or []) if state_path(data).is_file() else []
+
+def sources(memories):
+    """what its valence now is made of: [(kind of experience, theme, what is left of it)], the newest first"""
+    out=[];left=1.0
+    for m in reversed(memories):
+        x=m.get('took') or m;a=0.15+0.35*float(x['importance']);out.append((str(m.get('kind') or ''),str(m.get('theme') or ''),left*a*float(x['valence'])));left*=1-a
+    return out
+
+def glad_of(memories):
+    """how glad (below 0: how low) it is now of what came of asking: {'kind': {kind of problem: how much}, 'topic': {topic: how much}}"""
+    from .topics import NAMES
+    from .trusting import AGAIN,KNOWN
+    out={'kind':{},'topic':{}}
+    for _,theme,v in sources(memories):
+        base,_,kind=theme.partition('@');asked,_,about=base.partition('/')
+        if asked!='g4:asked' or not kind or '@'+kind in (KNOWN,AGAIN):continue
+        out['kind'][kind]=out['kind'].get(kind,0.0)+v
+        if about in NAMES:out['topic'][about]=out['topic'].get(about,0.0)+v
+    return {k:{x:round(v,6) for x,v in q.items()} for k,q in out.items()}
+
+def glad_about(memories):
+    """the same for a person to read: {'learned': of what it learned to read, 'right': of a teacher's right answers}; what is above 0"""
+    out={'learned':0.0,'right':0.0}
+    for what,theme,v in sources(memories):
+        if v>0 and what in ('learning','parent_help'):out['learned' if what=='learning' else 'right']+=v
+    return {k:round(v,6) for k,v in out.items() if v>0}
 
 def words(em):
     """(Japanese, English) for how it is now"""
