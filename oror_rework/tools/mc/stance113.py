@@ -97,7 +97,7 @@ STANCE = {
     'fallen_savior': (join(T(.1), P(arm_r=(-.12, 0, .06), arm_l=(-.7, 0, .05), fore_l=(-1.0, 0, .8)), H(.26, 0, .04)), G(300, 80, H(-.4))),       # a hand on his heart, the head bowed
     'sweet_pact': (join(T(.12), P(arm_r=(-.95, 0, .25), fore_r=(-.5, 0, .2), arm_l=(-.4, 0, 0), fore_l=(-.8, 0, .9)), H(.05, 0, .16)), G(200, 60, P(arm_r=(-.2, 0, 0)))),    # an open palm
     'yggdrasil_avatar': (join(CLASP, SHY, H(.0, 0, .1)), G(200, 60, P(arm_r=(-.6, 0, 1.0), arm_l=(-.6, 0, -1.0), fore_r=(.4, 0, .8), fore_l=(.4, 0, -.8), head=(-.2, 0, 0)))),
-    'forbidden_arcana': (join(P(arm_r=(-.35, 0, .6), fore_r=(-.35, 0, -.85), arm_l=(-.5, 0, -.7), fore_l=(-.7, 0, 0)), H(.1)), G(180, 60, P(arm_r=(-.4, 0, 0), arm_l=(-.4, 0, 0)))),
+    'forbidden_arcana': (join(P(arm_r=(-.35, 0, .6), fore_r=(-.2, 0, -1.15), arm_l=(-.5, 0, -.7), fore_l=(-.7, 0, 0)), H(.1)), G(180, 60, P(arm_r=(-.4, 0, 0), arm_l=(-.4, 0, 0)))),
     'nun': (join(P(arm_r=(-.2, 0, .3), arm_l=(-.5, 0, -.5), fore_l=(-.6, 0, 0)), H(0, 0, .2)), G(160, 60, H(0, 0, -.5))),
 }
 
