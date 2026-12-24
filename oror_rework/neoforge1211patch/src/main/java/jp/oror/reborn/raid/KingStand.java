@@ -130,7 +130,9 @@ public final class KingStand {
             LOG.info("KING-LIFE {\"form\":\"{}\",\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", king.getName().getString(), life, t - since, gods.size(), felled);
         }
         gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));
-        if (foe == null || !gods.contains(foe) || foe.distanceToSqr(king) > 140 * 140) {
+        if (foe == null || !gods.contains(foe)) {                       // (wherever it goes: he is beside it with a blow)
+            LOG.info("KING-FOE {\"t\":{},\"god\":\"{}\",\"instead\":\"{}\",\"why\":\"{}\"}", t - since, gods.get(0).spec.id, foe == null ? "" : foe.spec.id,
+                foe == null ? "first" : !foe.isAlive() ? "dead" : foe.isRemoved() ? "gone " + foe.getRemovalReason() : "far " + (int) foe.distanceTo(king));
             foe = gods.get(0);                                          // one at a time, to its end (from the nearest to the nearest he brought none of them down)
         }
         for (int i = 0; i < gods.size(); i++) {
@@ -158,6 +160,9 @@ public final class KingStand {
         }
         if (king.getTarget() != foe && !film) {
             king.setTarget(foe);
+        }
+        if (!Raid.active(foe)) {
+            Raid.begin(foe, level, true);
         }
         if (!film && t % 15 < 5) {
             strike(foe);
