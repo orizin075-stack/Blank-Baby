@@ -138,7 +138,7 @@ jobs:
           NEW=$(sed -n 's/^release_version=//p' $P/gradle.properties)
           cp $P/out/oror_supreme_bosses-$NEW.jar $G/mods/
           # (r113) the branch's own pictures and models over the last built jar's: a look at them needs no new build
-          (cd $P/overlay && zip -qr $G/mods/oror_supreme_bosses-$NEW.jar assets)
+          python3 -I $P/tools/overlay_into.py $P/overlay $G/mods/oror_supreme_bosses-$NEW.jar
           # (059e) the user's Duel Dominion, as the import zip has it
           cp $P/user_mods/*.jar $G/mods/
           curl -sSfL -o $G/mods/nightfall.jar "$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["nightfall"]["url"])' $P/pack/install-0.17.23.json)"
