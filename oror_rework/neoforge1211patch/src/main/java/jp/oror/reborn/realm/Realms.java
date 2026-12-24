@@ -622,7 +622,7 @@ public final class Realms extends SavedData {
     }
 
     /** A gate or a corner stands where it must, or not at all. */
-    private static Lot edge(ServerLevel level, Realm r, Plan p, String w, int dx, int dz, int turn, int tolerance) {
+    static Lot edge(ServerLevel level, Realm r, Plan p, String w, int dx, int dz, int turn, int tolerance) {
         Lot l = new Lot();
         l.plan = w;
         l.turn = turn;
@@ -630,24 +630,32 @@ public final class Realms extends SavedData {
     }
 
     /** The castle: on the ground kept for it, or another side's, or where there is room; the harder it is, the more earth is moved. */
-    private static Lot keep(ServerLevel level, Realm r, Plan p) {
+    static Lot keep(ServerLevel level, Realm r, Plan p) {
         Lot best = null;
         int q = r.half - 21, o = r.half + 26, e = r.half + 34;
         int[][] sides = {{0, -q, 0}, {q, 0, 1}, {-q, 0, 3}, {0, q, 2}, {0, -o, 0}, {o, 0, 1}, {-o, 0, 3}, {0, o, 2}, {-e, -e, 0}, {e, -e, 0}, {-e, e, 2}, {e, e, 2}, {0, -o - 20, 0}, {o + 20, 0, 1}, {-o - 20, 0, 3}, {0, o + 20, 2}};
         boolean quay = r.tries >= 2 || seaside;                          // on dry land if there is any; else in the water, on a quay of their own
+        // (r113, "地形に合わせて") of the four sides within the wall the one where it would look out over the town: a rise of the ground is worth more to a castle than a level place. Then outside it
+        double least = Double.MAX_VALUE;
         for (int i = 0; i < (quay ? sides.length : 8); i++) {
-            for (int dx = -9; dx <= 9; dx += 3) {
-                for (int dz = -9; dz <= 9; dz += 3) {
+            for (int dx = -10; dx <= 10; dx += 5) {
+                for (int dz = -10; dz <= 10; dz += 5) {
                     Lot l = new Lot();
                     l.plan = "keep";
                     l.turn = sides[i][2];
-                    if (Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 8 + r.tries * 4, quay) && (best == null || (seaside ? wet(level, l) > wet(level, best) : l.aux < best.aux))) {
+                    if (!Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 10 + r.tries * 3, quay)) {
+                        continue;
+                    }
+                    double score = seaside ? -wet(level, l) : l.aux - 1.1 * Math.max(-6, Math.min(12, l.y - r.center.getY())) + (Math.abs(dx) + Math.abs(dz)) * 0.1 + (i == 0 ? -2 : 0);
+                    if (score < least) {
+                        least = score;
                         best = l;
                     }
                 }
             }
-            if (best != null && (!seaside || wet(level, best) > 40 || i == sides.length - 1)) {
-                LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"tries\":{},\"wetOf100\":{}}", name(level, r), i, best.middle().toShortString(), r.tries, wet(level, best));
+            if (best != null && (i >= 3 || seaside) && (!seaside || wet(level, best) > 40 || i == sides.length - 1)) {
+                LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"above\":{},\"slope\":{},\"tries\":{},\"wetOf100\":{}}", name(level, r), i, best.middle().toShortString(), best.y - r.center.getY(), best.aux,
+                    r.tries, wet(level, best));
                 return best;
             }
         }

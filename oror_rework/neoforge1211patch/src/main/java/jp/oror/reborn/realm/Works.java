@@ -31,9 +31,6 @@ import net.minecraft.world.phys.AABB;
  * done all at once ({@link #work}). Made anew from its Lot when the land is loaded again.
  */
 final class Works {
-    private record Op(BlockPos at, BlockState state) {
-    }
-
     /** What a stroke is: a tree (each hand takes one of its own: claim), the ground, a block, a stretch of wall, a step of path, the eye going over the land. */
     enum Kind {
         FELL, EARTH, LAY, WALL, ROAD, LOOK
@@ -48,13 +45,16 @@ final class Works {
 
     private final Lot lot;
     private final Plan plan;
-    private final List<Op> earth = new ArrayList<>();
+    private final List<Terrace.Op> earth = new ArrayList<>();
     private final java.util.ArrayDeque<BlockPos> trees = new java.util.ArrayDeque<>();
     private int dug, claimed, paved;
     /** Blocks of the plan set out of their turn, beyond lot.step. */
     private final java.util.BitSet ahead = new java.util.BitSet();
     /** The path to the door: where, and whether a lamp stands beside. */
     private List<int[]> way;
+    /** The end of the steps before the door; how high the path is where it has got to, and where its other lane is. */
+    private BlockPos foot;
+    private int rise = Integer.MIN_VALUE, beside = Integer.MIN_VALUE;
     BlockPos last;
 
     Works(ServerLevel l, Realm r, Lot lot, Plan plan) {
@@ -62,7 +62,18 @@ final class Works {
         this.plan = plan;
         this.last = lot.middle();
         if (plan != null && lot.step == 0) {
-            level(l, r);
+            if (Terrace.soft(r, lot.plan)) {
+                level(l, r);
+            } else {
+                BlockPos[] end = new BlockPos[1];
+                List<Terrace.Op> fill = new ArrayList<>();
+                List<BlockPos> trunks = new ArrayList<>();
+                Terrace.shape(l, r, lot, plan, (x, z) -> taken(r, x, z), earth, fill, trunks, end);
+                earth.addAll(fill);
+                trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));
+                trees.addAll(new java.util.LinkedHashSet<>(trunks));
+                foot = end[0];
+            }
         }
     }
 
@@ -78,7 +89,7 @@ final class Works {
     private void level(ServerLevel l, Realm r) {
         BlockState base = (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.COBBLESTONE).defaultBlockState();
         int f = lot.y;
-        List<Op> fill = new ArrayList<>();
+        List<Terrace.Op> fill = new ArrayList<>();
         List<BlockPos> trunks = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = lot.x - 4; x < lot.x + lot.w + 4; x++) {
@@ -94,7 +105,7 @@ final class Works {
                     if (w != null) {
                         boolean solid = d == 1 || Math.floorMod(x - lot.x, 5) == 2 && Math.floorMod(z - lot.z, 5) == 2;
                         for (int y = solid ? w[1] + 1 : Math.max(w[1] + 1, f - 1); y <= f; y++) {
-                            fill.add(new Op(new BlockPos(x, y, z), base));
+                            fill.add(new Terrace.Op(new BlockPos(x, y, z), base));
                         }
                     }
                     continue;
@@ -118,21 +129,21 @@ final class Works {
                                     trunks.add(m.immutable());
                                 }
                             } else {
-                                earth.add(new Op(m.immutable(), Blocks.AIR.defaultBlockState()));
+                                earth.add(new Terrace.Op(m.immutable(), Blocks.AIR.defaultBlockState()));
                             }
                         } else if (Land.wild(s)) {
-                            earth.add(new Op(m.immutable(), Blocks.AIR.defaultBlockState()));
+                            earth.add(new Terrace.Op(m.immutable(), Blocks.AIR.defaultBlockState()));
                         }
                     }
                 }
                 if (g > top) {
-                    fill.add(new Op(new BlockPos(x, top, z), skin));
+                    fill.add(new Terrace.Op(new BlockPos(x, top, z), skin));
                 } else if (g < low) {
-                    fill.add(new Op(new BlockPos(x, g, z), under));
+                    fill.add(new Terrace.Op(new BlockPos(x, g, z), under));
                     for (int y = g + 1; y < low; y++) {
-                        fill.add(new Op(new BlockPos(x, y, z), d == 0 ? base : under));
+                        fill.add(new Terrace.Op(new BlockPos(x, y, z), d == 0 ? base : under));
                     }
-                    fill.add(new Op(new BlockPos(x, low, z), d == 0 ? base : skin));
+                    fill.add(new Terrace.Op(new BlockPos(x, low, z), d == 0 ? base : skin));
                 }
             }
         }
@@ -196,10 +207,10 @@ final class Works {
             return new Step(Kind.FELL, null, null);
         }
         while (dug < earth.size()) {
-            Op o = earth.get(dug);
-            BlockState here = l.getBlockState(o.at);
-            if (here != o.state && !(here.isAir() && o.state.isAir())) {
-                return new Step(Kind.EARTH, o.at, o.state.isAir() ? here : o.state);
+            Terrace.Op o = earth.get(dug);
+            BlockState here = l.getBlockState(o.at());
+            if (here != o.state() && !(here.isAir() && o.state().isAir())) {
+                return new Step(Kind.EARTH, o.at(), o.state().isAir() ? here : o.state());
             }
             dug++;
         }
@@ -221,7 +232,7 @@ final class Works {
             }
         }
         if (way == null) {
-            way = lot.plan.equals("square") || lot.plan.startsWith("corner") ? List.of() : road(l, r, door(lot));
+            way = lot.plan.equals("square") || lot.plan.startsWith("corner") ? List.of() : road(l, r, Terrace.soft(r, lot.plan) ? door(lot) : foot != null ? foot : Terrace.foot(l, lot, plan));
         }
         return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], lot.y, way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
     }
@@ -234,18 +245,18 @@ final class Works {
                 return 12;
             }
             case EARTH -> {
-                Op o = earth.get(dug++);
-                if (o.state.isAir()) {
+                Terrace.Op o = earth.get(dug++);
+                if (o.state().isAir()) {
                     if (s.block.is(BlockTags.BASE_STONE_OVERWORLD) || s.block.is(Blocks.SANDSTONE)) {
                         r.store += 0.5;                                // the stone they dig out is stone to build with
                     }
-                    Land.air(l, o.at);
+                    Land.air(l, o.at());
                 } else {
-                    Land.put(l, o.at, o.state);
+                    Land.put(l, o.at(), o.state());
                 }
-                last = o.at;
+                last = o.at();
                 if (seen && dug % 3 == 0) {
-                    show(l, o.at, s.block);
+                    show(l, o.at(), s.block);
                 }
                 return 2;
             }
@@ -283,7 +294,7 @@ final class Works {
                 if (c[2] != 0) {
                     lamp(l, r, c[0], c[1]);
                 } else {
-                    path(l, r, c[0], c[1]);
+                    path(l, r, c);
                 }
                 last = s.at;
                 if (seen && paved % 3 == 0) {
@@ -550,7 +561,7 @@ final class Works {
         for (int i = 0; i < 110 && Math.max(Math.abs(x - cx), Math.abs(z - cz)) > 6; i++) {
             boolean alongX = Math.abs(x - cx) > Math.abs(z - cz);
             for (int k = 0; k < 2; k++) {
-                out.add(new int[] {x + (alongX ? 0 : k), z + (alongX ? k : 0), 0});
+                out.add(new int[] {x + (alongX ? 0 : k), z + (alongX ? k : 0), 0, k, alongX ? cx > x ? 3 : 1 : cz > z ? 0 : 2, i});
             }
             if (i % 10 == 4) {
                 out.add(new int[] {x + (alongX ? 0 : 2), z + (alongX ? 2 : 0), 1});
@@ -583,25 +594,21 @@ final class Works {
         return false;
     }
 
-    private static void path(ServerLevel l, Realm r, int x, int z) {
-        if (inLot(r, x, z) || !l.isLoaded(new BlockPos(x, 0, z))) {
+    private void path(ServerLevel l, Realm r, int[] c) {
+        if (inLot(r, c[0], c[1]) || !l.isLoaded(new BlockPos(c[0], 0, c[1]))) {
+            if (c[3] == 0) {
+                beside = Integer.MIN_VALUE;
+            } else {
+                rise = Integer.MIN_VALUE;
+            }
             return;
         }
-        int g = Land.ground(l, x, z);
-        if (g == Land.WET || g == Land.BUILT) {
-            return;
+        int h = Terrace.path(l, r, c[0], c[1], rise, c[3] == 1 ? beside : Integer.MIN_VALUE, net.minecraft.core.Direction.from2DDataValue(c[4]), c[5]);
+        if (c[3] == 0) {
+            beside = h;
+        } else {
+            rise = h == Integer.MIN_VALUE ? beside : h;
         }
-        BlockPos p = new BlockPos(x, g, z);
-        BlockState up = l.getBlockState(p.above());
-        if (up.is(BlockTags.LOGS)) {
-            Land.fell(l, p.above());
-        } else if (!up.isAir() && Land.wild(up)) {
-            Land.air(l, p.above());
-        }
-        int q = l.random.nextInt(10);
-        // no dirt path: it turns to dirt under a wall and to grief under a hoof; gravel would fall
-        Land.put(l, p, r.dark ? (q < 6 ? Blocks.COARSE_DIRT : q < 8 ? Blocks.COBBLED_DEEPSLATE : Blocks.PACKED_MUD).defaultBlockState()
-            : l.getBlockState(p.above()).isAir() && q < 7 ? Blocks.DIRT_PATH.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState());
     }
 
     private static void lamp(ServerLevel l, Realm r, int x, int z) {

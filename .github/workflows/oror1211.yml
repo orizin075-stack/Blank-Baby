@@ -474,7 +474,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ -n "${{ inputs.lane }}" ]; then                       # (r113) a run beside another: only its words, in a place of its own
             O=oror_rework/neoforge1211patch/out; L=$O/lane_${{ inputs.lane }}; T=$(mktemp -d)
-            find $O -maxdepth 1 -name '*.txt' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; ; find $O/worldshots -maxdepth 1 -name 'realm*' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; 2>/dev/null || true
+            find $O -maxdepth 1 -name '*.txt' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; ; find $O/worldshots -maxdepth 1 \( -name 'realm*' -o -name 'site*' -o -name 'st_*' \) -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; 2>/dev/null || true
             cp $O/worldshots/colors.json $T/ 2>/dev/null || true
             git checkout -q -- $O; git clean -fdq -- $O; mkdir -p $L; cp $T/* $L/; git add -f $L   # (what the run left untracked in out/ stopped the pull below once, and the result was lost)
           else

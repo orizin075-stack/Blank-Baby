@@ -110,6 +110,23 @@ final class Plan {
             || !s.getFluidState().isEmpty();
     }
 
+    private int[] last;
+
+    /** How far toward its front the building stands on the ground in that column of the plan; -1: not at all. */
+    int last(int x) {
+        if (this.last == null) {
+            int[] n = new int[this.w];
+            java.util.Arrays.fill(n, -1);
+            for (Part p : this.parts) {
+                if (p.y == 0 && !p.state.isAir()) {
+                    n[p.x] = Math.max(n[p.x], p.z);
+                }
+            }
+            this.last = n;
+        }
+        return x < 0 || x >= this.w ? -1 : this.last[x];
+    }
+
     int width(int turn) {
         return (turn & 1) == 0 ? w : d;
     }

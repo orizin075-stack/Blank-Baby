@@ -1,0 +1,394 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+
+/**
+ * (r113, then "地形に合わせて生成されるようにして") How a building sits on ground that is not flat. The hill stays a hill: on its low side the building stands on a wall of the country's own stone that spreads
+ * as it goes down, with buttresses; on its high side a walk is cut round it and the hill held back by a wall as high as the hill is there; from the door steps go down, or up, to the ground as it
+ * was. Where the houses of the forest folk overhang, posts. Before, a flat place was made for each: earth heaped under it and the hill cut away in a slope of steps all round.
+ */
+final class Terrace {
+    /** What a country builds its foundations of. */
+    record Stones(BlockState[] mix, BlockState trim, Block stair, Block slab, Block wall, Block post, Block lamp, boolean stilts) {
+        BlockState at(int x, int y, int z) {
+            int q = Math.floorMod(x * 73 + y * 151 + z * 37 + (x ^ z) * 13, 17);
+            return this.mix[q < 8 ? 0 : q < 12 ? 1 % this.mix.length : q < 15 ? 2 % this.mix.length : 3 % this.mix.length];
+        }
+    }
+
+    private static Stones s(Block trim, Block stair, Block slab, Block wall, Block post, Block lamp, boolean stilts, Block... mix) {
+        BlockState[] m = new BlockState[mix.length];
+        for (int i = 0; i < m.length; i++) {
+            m[i] = mix[i].defaultBlockState();
+        }
+        return new Stones(m, trim.defaultBlockState(), stair, slab, wall, post, lamp, stilts);
+    }
+
+    private static final Map<String, Stones> ALL = Map.of(
+        "folk", s(Blocks.STONE_BRICKS, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.COBBLESTONE_WALL, Blocks.OAK_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE),
+        "folk_wa", s(Blocks.POLISHED_ANDESITE, Blocks.ANDESITE_STAIRS, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_WALL, Blocks.DARK_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.POLISHED_ANDESITE),
+        "folk_kara", s(Blocks.POLISHED_DIORITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.DIORITE_WALL, Blocks.STRIPPED_MANGROVE_LOG, Blocks.LANTERN, false, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.STONE, Blocks.STONE_BRICKS),
+        "folk_sand", s(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE_WALL, Blocks.STRIPPED_JUNGLE_LOG, Blocks.LANTERN, false, Blocks.SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE),
+        "folk_terra", s(Blocks.CUT_RED_SANDSTONE, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL, Blocks.STRIPPED_ACACIA_LOG, Blocks.LANTERN, false, Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.PACKED_MUD, Blocks.RED_SANDSTONE),
+        "folk_snow", s(Blocks.STONE_BRICKS, Blocks.COBBLESTONE_STAIRS, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.STONE, Blocks.COBBLESTONE),
+        "folk_jungle", s(Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_WALL, Blocks.JUNGLE_LOG, Blocks.LANTERN, true, Blocks.MOSSY_COBBLESTONE, Blocks.MOSSY_STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE),
+        "dark", s(Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_LOG, Blocks.SOUL_LANTERN, false, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.TUFF, Blocks.COBBLED_DEEPSLATE),
+        "dark_ash", s(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.BLACKSTONE),
+        "dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.COBBLED_DEEPSLATE));
+
+    static Stones of(Realm r) {
+        return ALL.getOrDefault(Style.of(r).id(), ALL.get(r.dark ? "dark" : "folk"));
+    }
+
+    private Terrace() {
+    }
+
+    /** The fields, the pens and the tents lie on earth, as they did. */
+    static boolean soft(Realm r, String plan) {
+        return r.dark && plan.equals("home_1") || plan.startsWith("field") || plan.startsWith("pen") || plan.startsWith("tent") || plan.startsWith("square");
+    }
+
+    /** What stands for show, or against guns. */
+    static boolean grand(String plan) {
+        return plan.startsWith("keep") || plan.startsWith("gate") || plan.startsWith("corner") || plan.startsWith("tower") || plan.startsWith("bastion");
+    }
+
+    // ------------------------------------------------------------------------------------- the way in
+    static Direction out(Lot lot) {
+        return new Direction[] {Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST}[lot.turn & 3];
+    }
+
+    /** The first open place before the door, on the floor's level: past the last of the building that is on the ground there. */
+    static BlockPos sill(Lot lot, Plan p) {
+        int dx = p.w / 2, edge = -1;
+        for (Plan.Part q : p.parts) {
+            if (q.state().getBlock() instanceof DoorBlock && q.state().getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER && q.y() <= 2 && q.z() > edge && p.last(q.x()) - q.z() <= 3) {
+                dx = q.x();
+                edge = q.z();
+            }
+        }
+        BlockPos in = at(lot, p, dx, Math.max(0, p.last(dx)));
+        return in.relative(out(lot));
+    }
+
+    /** Where a place of the plan's comes, as it is turned. */
+    private static BlockPos at(Lot lot, Plan p, int x, int z) {
+        return switch (lot.turn & 3) {
+            case 1 -> new BlockPos(lot.x + p.d - 1 - z, lot.y, lot.z + x);
+            case 2 -> new BlockPos(lot.x + p.w - 1 - x, lot.y, lot.z + p.d - 1 - z);
+            case 3 -> new BlockPos(lot.x + z, lot.y, lot.z + p.w - 1 - x);
+            default -> new BlockPos(lot.x + x, lot.y, lot.z + z);
+        };
+    }
+
+    /** How many steps from the door to the ground; -1 if it would be a cliff or a lake. */
+    static int approach(ServerLevel l, Lot lot, Plan p) {
+        BlockPos a = sill(lot, p);
+        Direction d = out(lot);
+        for (int i = 0; i <= 15; i++) {
+            int g = Land.ground(l, a.getX() + d.getStepX() * i, a.getZ() + d.getStepZ() * i);
+            if (g == Land.WET || g == Land.BUILT) {
+                return i > 0 && g == Land.BUILT ? i : -1;
+            }
+            if (Math.abs(g - lot.y) <= i) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // ------------------------------------------------------------------------------------- the ground
+    record Op(BlockPos at, BlockState state) {
+    }
+
+    /** What is to be dug and what set before the first course is laid. foot[0] gets the end of the steps. */
+    static void shape(ServerLevel l, Realm r, Lot lot, Plan p, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, BlockPos[] foot) {
+        Stones k = of(r);
+        boolean grand = grand(lot.plan), keep = lot.plan.startsWith("keep"), stilts = k.stilts && !grand && !lot.plan.equals("store") && !lot.plan.equals("forge") && !lot.plan.equals("barracks");
+        int f = lot.y, ring = keep ? 11 : grand ? 8 : 6, walk = keep ? 2 : 1, lean = keep ? 3 : 4, most = keep ? 4 : grand ? 2 : 1;
+        int w = lot.w + 2 * ring, d = lot.d + 2 * ring, x0 = lot.x - ring, z0 = lot.z - ring;
+        // how far each place is from the building as it stands on the ground (not from the square drawn round it)
+        int[][] far = new int[w][d];
+        for (int[] row : far) {
+            java.util.Arrays.fill(row, 99);
+        }
+        for (Plan.Part q : p.parts) {
+            if (q.y() == 0 && !q.state().isAir()) {
+                BlockPos b = p.at(q, lot.turn, lot.x, lot.y, lot.z);
+                far[b.getX() - x0][b.getZ() - z0] = 0;
+            }
+        }
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < d; j++) {
+                for (int[] o : new int[][] {{-1, 0}, {0, -1}, {-1, -1}, {-1, 1}}) {
+                    int a = i + o[0], b = j + o[1];
+                    if (a >= 0 && b >= 0 && b < d) {
+                        far[i][j] = Math.min(far[i][j], far[a][b] + 1);
+                    }
+                }
+            }
+        }
+        for (int i = w - 1; i >= 0; i--) {
+            for (int j = d - 1; j >= 0; j--) {
+                for (int[] o : new int[][] {{1, 0}, {0, 1}, {1, 1}, {1, -1}}) {
+                    int a = i + o[0], b = j + o[1];
+                    if (a < w && b >= 0 && b < d) {
+                        far[i][j] = Math.min(far[i][j], far[a][b] + 1);
+                    }
+                }
+            }
+        }
+        Set<Long> steps = new HashSet<>();
+        foot[0] = steps(l, lot, p, k, keep ? 2 : grand ? 2 : lot.plan.startsWith("home") ? 0 : 1, taken, cut, fill, trunks, steps, out(lot), sill(lot, p));
+        if (lot.plan.startsWith("gate")) {                               // one goes through it
+            Direction back = out(lot).getOpposite();
+            BlockPos in = at(lot, p, p.w / 2, 0).relative(back);
+            steps(l, lot, p, k, 2, taken, cut, fill, trunks, steps, back, in);
+        }
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < d; j++) {
+                int x = x0 + i, z = z0 + j, q = far[i][j];
+                if (q > ring || steps.contains(BlockPos.asLong(x, 0, z)) || q > 0 && taken.test(x, z)) {
+                    continue;
+                }
+                int g = Land.ground(l, x, z);
+                boolean edge = q == 0 && (i == 0 || j == 0 || i == w - 1 || j == d - 1 || far[i - 1][j] + far[i + 1][j] + far[i][j - 1] + far[i][j + 1] > 0);
+                if (g == Land.WET) {
+                    wet(l, k, x, z, f, q, lean, most, edge, stilts, fill);
+                    continue;
+                }
+                if (g == Land.BUILT) {
+                    continue;
+                }
+                BlockState skin = l.getBlockState(new BlockPos(x, g, z)), under = skin.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : skin;
+                if (q == 0) {
+                    clear(l, x, z, Math.min(f, g), f + lot.h, cut, trunks);
+                    if (g < f) {
+                        boolean post = stilts && f - g > 1;
+                        fill.add(new Op(new BlockPos(x, g, z), under));
+                        for (int y = g + 1; y < f; y++) {
+                            boolean beam = post && y == f - 1 && edge;
+                            if (!post || edge && Math.floorMod(x + z, 3) == 0 || Math.floorMod(x - lot.x, 4) == 1 && Math.floorMod(z - lot.z, 4) == 1) {
+                                fill.add(new Op(new BlockPos(x, y, z), post ? k.post.defaultBlockState() : edge ? k.at(x, y, z) : under));
+                            } else if (beam) {
+                                fill.add(new Op(new BlockPos(x, y, z), k.post.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
+                                    far[Math.max(0, i - 1)][j] > 0 || far[Math.min(w - 1, i + 1)][j] > 0 ? Direction.Axis.Z : Direction.Axis.X)));
+                            }
+                        }
+                    }
+                    continue;
+                }
+                if (g > f && q <= walk) {                                // the walk round it, cut into the hill
+                    clear(l, x, z, f, Math.max(g, f + (q == 1 ? 6 : 4)) + 1, cut, trunks);
+                    fill.add(new Op(new BlockPos(x, f, z), g - f > 2 ? k.at(x, f, z) : skin));
+                    continue;
+                }
+                if (g > f && q == walk + 1 && g - f >= 2) {              // what holds the hill back
+                    for (int y = f + 1; y <= g; y++) {
+                        fill.add(new Op(new BlockPos(x, y, z), y == g ? k.trim : k.at(x, y, z)));
+                    }
+                    if (g - f >= 4 && l.getBlockState(new BlockPos(x, g + 1, z)).canBeReplaced()) {
+                        fill.add(new Op(new BlockPos(x, g + 1, z), k.wall.defaultBlockState()));
+                    }
+                    continue;
+                }
+                if (g >= f || stilts) {
+                    continue;
+                }
+                // the foot, wider the deeper it goes; a buttress every sixth
+                boolean rib = grand && Math.floorMod(Math.abs(x - lot.x - lot.w / 2) + 0, 6) == 0 != (Math.floorMod(Math.abs(z - lot.z - lot.d / 2), 6) == 0);
+                int out = rib ? q - 1 : q, top = q > most + (rib ? 1 : 0) ? Integer.MIN_VALUE : f - lean * out - (rib ? 1 : 0);
+                if (top > g) {
+                    clear(l, x, z, g, top + 2, cut, trunks);
+                    fill.add(new Op(new BlockPos(x, g, z), under));
+                    for (int y = g + 1; y <= top; y++) {
+                        fill.add(new Op(new BlockPos(x, y, z), y == top && rib ? k.trim : k.at(x, y, z)));
+                    }
+                } else if (g < f - 1 && f - lean * (q - 1) > g && q <= most + 2 && l.random.nextInt(5) < 2) {
+                    // where the wall meets the grass the earth has heaped a little
+                    clear(l, x, z, g, g + 2, cut, trunks);
+                    fill.add(new Op(new BlockPos(x, g, z), under));
+                    fill.add(new Op(new BlockPos(x, g + 1, z), skin));
+                }
+            }
+        }
+        fill.sort(java.util.Comparator.comparingInt(o -> o.at.getY()));
+    }
+
+    /** In water: the walls stand on the bed; or posts do. */
+    private static void wet(ServerLevel l, Stones k, int x, int z, int f, int q, int lean, int most, boolean edge, boolean stilts, List<Op> fill) {
+        int[] w = Land.water(l, x, z);
+        if (w == null || q > most) {
+            return;
+        }
+        int top = q == 0 ? f - 1 : f - lean * q;
+        if (stilts) {
+            if (q == 0 && Math.floorMod(x + z, 3) == 0) {
+                for (int y = w[1] + 1; y <= top; y++) {
+                    fill.add(new Op(new BlockPos(x, y, z), k.post.defaultBlockState()));
+                }
+            }
+            return;
+        }
+        boolean solid = q > 0 || edge || Math.floorMod(x, 5) == 2 && Math.floorMod(z, 5) == 2;
+        for (int y = solid ? w[1] + 1 : Math.max(w[1] + 1, f - 2); y <= top; y++) {
+            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+        }
+    }
+
+    /** Everything that grows, and the earth, above a height. */
+    private static void clear(ServerLevel l, int x, int z, int from, int to, List<Op> cut, List<BlockPos> trunks) {
+        for (int y = to; y > from; y--) {
+            BlockPos b = new BlockPos(x, y, z);
+            BlockState s = l.getBlockState(b);
+            if (s.isAir()) {
+                continue;
+            }
+            if (s.is(BlockTags.LOGS)) {
+                if (!l.getBlockState(b.below()).is(BlockTags.LOGS)) {
+                    trunks.add(b);
+                }
+            } else if (Land.tree(s) || Land.wild(s)) {
+                cut.add(new Op(b, Blocks.AIR.defaultBlockState()));
+            }
+        }
+    }
+
+    /** From the floor before the door to the ground as it is there, a step a block, down or up. */
+    private static BlockPos steps(ServerLevel l, Lot lot, Plan p, Stones k, int half, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, Set<Long> own,
+                                  Direction out, BlockPos from) {
+        Direction side = out.getClockWise();
+        int cur = lot.y;
+        BlockPos c = from;
+        for (int i = 0; i < 18; i++, c = c.relative(out)) {
+            if (taken.test(c.getX(), c.getZ())) {
+                break;
+            }
+            int[] gs = new int[2 * half + 1];
+            int n = 0;
+            for (int q = -half; q <= half; q++) {
+                int g = Land.ground(l, c.getX() + side.getStepX() * q, c.getZ() + side.getStepZ() * q);
+                if (g != Land.WET && g != Land.BUILT) {
+                    gs[n++] = g;
+                }
+            }
+            if (n == 0) {
+                break;
+            }
+            java.util.Arrays.sort(gs, 0, n);
+            int g = gs[n / 2];
+            if (g == cur) {
+                break;
+            }
+            boolean down = g < cur;
+            int at = down ? cur : cur + 1;
+            BlockState step = k.stair.defaultBlockState().setValue(StairBlock.FACING, down ? out.getOpposite() : out);
+            for (int q = -half - 1; q <= half + 1; q++) {
+                int x = c.getX() + side.getStepX() * q, z = c.getZ() + side.getStepZ() * q;
+                boolean rail = Math.abs(q) > half;
+                if (taken.test(x, z) || rail && half == 0) {
+                    continue;
+                }
+                int h = Land.ground(l, x, z);
+                if (h == Land.WET || h == Land.BUILT) {
+                    continue;
+                }
+                own.add(BlockPos.asLong(x, 0, z));
+                clear(l, x, z, Math.min(at, h), Math.max(h, at + 4) + 1, cut, trunks);
+                for (int y = h + 1; y < at; y++) {
+                    fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                }
+                if (h > at) {
+                    for (int y = rail ? at : h; rail && y <= h; y++) {
+                        fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                    }
+                }
+                if (!rail) {
+                    fill.add(new Op(new BlockPos(x, at, z), step));
+                } else if (h <= at) {
+                    fill.add(new Op(new BlockPos(x, at, z), k.trim));
+                    fill.add(new Op(new BlockPos(x, at + 1, z), i % 4 == 0 ? k.trim : k.wall.defaultBlockState()));
+                    if (i % 4 == 0) {
+                        fill.add(new Op(new BlockPos(x, at + 2, z), k.lamp.defaultBlockState()));
+                    }
+                }
+            }
+            cur += down ? -1 : 1;
+        }
+        return c;
+    }
+
+    /** (after the world was left and come back to) The end of the steps that are there. */
+    static BlockPos foot(ServerLevel l, Lot lot, Plan p) {
+        BlockPos c = sill(lot, p);
+        for (int i = 0; i < 18 && Land.ground(l, c.getX(), c.getZ()) == Land.BUILT; i++) {
+            c = c.relative(out(lot));
+        }
+        return c;
+    }
+
+    // ------------------------------------------------------------------------------------- the paths
+    /** One step's breadth of a path: never more than a block up or down from the last, stairs where it is one, a deck on posts over water. last: how high it was a step ago; beside: how high its other lane is here. */
+    static int path(ServerLevel l, Realm r, int x, int z, int last, int beside, Direction way, int n) {
+        Stones k = of(r);
+        int g = Land.ground(l, x, z);
+        if (g == Land.BUILT) {
+            return Integer.MIN_VALUE;
+        }
+        if (g == Land.WET) {
+            int[] w = Land.water(l, x, z);
+            if (w == null) {
+                return Integer.MIN_VALUE;
+            }
+            int h = beside != Integer.MIN_VALUE ? beside : Math.max(w[0] + 1, last == Integer.MIN_VALUE ? w[0] + 1 : last - 1);
+            Land.put(l, new BlockPos(x, h, z), (r.dark ? Blocks.DARK_OAK_PLANKS : k.stilts ? Blocks.JUNGLE_PLANKS : Blocks.SPRUCE_PLANKS).defaultBlockState());
+            if (n % 4 == 0) {
+                for (int y = w[1] + 1; y < h; y++) {
+                    Land.put(l, new BlockPos(x, y, z), k.post.defaultBlockState());
+                }
+            }
+            return h;
+        }
+        int h = beside != Integer.MIN_VALUE ? beside : last == Integer.MIN_VALUE ? g : Math.max(last - 1, Math.min(last + 1, g));
+        BlockPos p = new BlockPos(x, h, z);
+        for (int y = Math.max(g, h) + 3; y > h; y--) {
+            BlockPos b = new BlockPos(x, y, z);
+            BlockState s = l.getBlockState(b);
+            if (s.is(BlockTags.LOGS)) {
+                Land.fell(l, b);
+            } else if (!s.isAir() && (Land.wild(s) || Land.tree(s))) {
+                Land.air(l, b);
+            }
+        }
+        for (int y = g + 1; y < h; y++) {
+            Land.put(l, new BlockPos(x, y, z), k.at(x, y, z));
+        }
+        int q = l.random.nextInt(10);
+        BlockState top = r.dark ? (q < 6 ? Blocks.COARSE_DIRT : q < 8 ? Blocks.COBBLED_DEEPSLATE : Blocks.PACKED_MUD).defaultBlockState() : q < 7 && l.getBlockState(p.above()).isAir() && l.getBlockState(p).is(BlockTags.DIRT)
+            ? Blocks.DIRT_PATH.defaultBlockState() : k.at(x, h, z);
+        if (last != Integer.MIN_VALUE && h > last) {
+            Land.put(l, p, k.stair.defaultBlockState().setValue(StairBlock.FACING, way));
+        } else {
+            Land.put(l, p, last != Integer.MIN_VALUE && h < last ? k.at(x, h, z) : top);
+            if (last != Integer.MIN_VALUE && h < last) {
+                Land.put(l, p.above(), k.stair.defaultBlockState().setValue(StairBlock.FACING, way.getOpposite()));
+            }
+        }
+        return h;
+    }
+}

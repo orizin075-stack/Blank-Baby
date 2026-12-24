@@ -115,6 +115,17 @@ final class Land {
             return false;
         }
         lot.y = Math.max(some[4], sea == Integer.MIN_VALUE ? some[4] : sea + 1);
+        boolean set = lot.plan != null && !Terrace.soft(r, lot.plan);
+        if (set && sea == Integer.MIN_VALUE) {
+            // (r113) the castle a little up the slope, on its wall; a house level with the ground at its door, if that is no far cry from the middle of it
+            if (Terrace.grand(lot.plan)) {
+                lot.y = some[lot.plan.startsWith("keep") ? 5 : 4];
+            } else {
+                BlockPos s = Terrace.sill(lot, p);
+                int g = ground(l, s.getX(), s.getZ());
+                lot.y = g == WET || g == BUILT ? some[4] : Math.max(some[2], Math.min(some[6], g));
+            }
+        }
         for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
             for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
                 int g = ground(l, x, z);
@@ -132,6 +143,9 @@ final class Land {
             }
         }
         lot.aux = some[8] - some[0] + wet / 40;                         // (the less water the better)
+        if (set && !quay && Terrace.approach(l, lot, p) < 0) {
+            return false;                                               // no way up to its door
+        }
         BoundingBox mine = lot.box(3);
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
@@ -181,7 +195,7 @@ final class Land {
                 if (!fits(l, r, t, p, cx, cz, tolerance) || Math.abs(t.y - r.center.getY()) > 14) {
                     continue;
                 }
-                double score = (q - near) * 0.35 + t.aux * 5 + Math.abs(t.y - r.center.getY()) * 0.6 + l.random.nextDouble() * 3;
+                double score = (q - near) * 0.35 + t.aux * 2.2 + Math.abs(t.y - r.center.getY()) * 0.6 + l.random.nextDouble() * 3;
                 if (score < least) {
                     least = score;
                     best = t;

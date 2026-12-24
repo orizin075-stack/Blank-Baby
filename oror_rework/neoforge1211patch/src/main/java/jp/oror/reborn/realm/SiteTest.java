@@ -1,0 +1,257 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+import jp.oror.reborn.ci.WorldShot;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.pathfinder.Path;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * CI check "sites" (/oror sites test, SITES-RESULT), the user: "実際にきちんと入るか確かめてあと地形に合わせて生成されるようにして". For each of the ten countries a stretch of its own land that is
+ * not flat; there its castle, its houses and its towers are sited and built as a growing town sites and builds them. Of each building: does it stand on something everywhere, and can one
+ * walk from the middle of the town to its door and in? Pictures of all ten are taken.
+ */
+@EventBusSubscriber(modid = "oror_supreme_bosses")
+public final class SiteTest {
+    public static volatile boolean resultLogged;
+    private static final String[] WHAT = {"keep", "gate:0", "tower", "home_3", "tavern", "barracks", "home_2", "forge", "store", "home_1", "home_2", "bastion", "tower"};
+    private static Run run;
+
+    private static final class Run {
+        ServerLevel level;
+        final List<Style> styles = new ArrayList<>(Style.ALL.values());
+        int at = -1, stage, tries, ring, n;
+        long since;
+        Realm realm;
+        BlockPos from;
+        final List<ChunkPos> forced = new ArrayList<>();
+        final List<String> failed = new ArrayList<>();
+        int built, wanted, floating, unreached;
+        Works work;
+        Lot lot;
+    }
+
+    private SiteTest() {
+    }
+
+    @SubscribeEvent
+    public static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("sites").then(Commands.literal("test").requires(s -> s.hasPermission(2)).executes(c -> {
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            resultLogged = false;
+            return 1;
+        }))));
+    }
+
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post e) {
+        Run r = run;
+        if (r == null) {
+            return;
+        }
+        try {
+            step(r, r.level.getGameTime());
+        } catch (RuntimeException ex) {
+            Realms.LOG.error("SITES", ex);
+            r.failed.add((r.at < 0 ? "-" : r.styles.get(r.at).id()) + " " + ex.getClass().getSimpleName());
+            next(r);
+        }
+    }
+
+    private static void next(Run r) {
+        r.forced.forEach(p -> r.level.setChunkForced(p.x, p.z, false));
+        r.forced.clear();
+        r.stage = 0;
+        r.work = null;
+        r.realm = null;
+        r.n = 0;
+        if (++r.at >= r.styles.size()) {
+            run = null;
+            Realms.LOG.info("SITES-RESULT {\"built\":{},\"wanted\":{},\"floating\":{},\"unreached\":{},\"failed\":\"{}\",\"pass\":{}}", r.built, r.wanted, r.floating, r.unreached, String.join("; ", r.failed), r.failed.isEmpty());
+            resultLogged = true;
+        }
+    }
+
+    private static void step(Run r, long now) {
+        ServerLevel l = r.level;
+        if (r.at < 0) {
+            next(r);
+            return;
+        }
+        Style s = r.styles.get(r.at);
+        switch (r.stage) {
+            case 0 -> {
+                r.from = new BlockPos(3000 * (r.at + 1), 64, -9000);
+                r.ring = 0;
+                r.stage = 1;
+            }
+            case 1 -> {
+                // land of its own kind that rises and falls eight to twenty-two blocks over the town
+                long t0 = System.nanoTime();
+                var gen = l.getChunkSource().getGenerator();
+                var rnd = l.getChunkSource().randomState();
+                UUID id = new UUID(0, 0);
+                while (System.nanoTime() - t0 < 30_000_000L) {
+                    int k = r.ring++, a = (int) (Math.sqrt(k) * 90);
+                    double way = k * 2.399963;
+                    int x = r.from.getX() + (int) (Math.cos(way) * a), z = r.from.getZ() + (int) (Math.sin(way) * a);
+                    String is = Style.at(l, new BlockPos(x, 80, z), s.dark(), id);
+                    boolean plain = !s.dark() && List.of("folk", "folk_wa", "folk_kara").contains(s.id());
+                    if (r.ring < 6000 && !(plain ? List.of("folk", "folk_wa", "folk_kara").contains(is) : is.equals(s.id()))) {
+                        continue;
+                    }
+                    int lo = 999, hi = -999, mid = 0;
+                    for (int i = -2; i <= 2 && lo > l.getSeaLevel(); i++) {
+                        for (int j = -2; j <= 2; j++) {
+                            int h = gen.getBaseHeight(x + i * 20, z + j * 20, Heightmap.Types.OCEAN_FLOOR_WG, l, rnd);
+                            lo = Math.min(lo, h);
+                            hi = Math.max(hi, h);
+                            mid = i == 0 && j == 0 ? h : mid;
+                        }
+                    }
+                    if (lo <= l.getSeaLevel() || hi - lo < 8 || hi - lo > (r.ring < 6000 ? 22 : 40)) {
+                        if (r.ring > 9000) {
+                            r.failed.add(s.id() + " no land");
+                            next(r);
+                            return;
+                        }
+                        continue;
+                    }
+                    Realms.LOG.info("SITE-LAND {\"style\":\"{}\",\"at\":\"{}, {}, {}\",\"from\":{},\"to\":{},\"looked\":{}}", s.id(), x, mid, z, lo, hi, r.ring);
+                    r.realm = new Realm(UUID.randomUUID(), s.dark(), new BlockPos(x, mid, z));
+                    r.realm.style = s.id();
+                    r.realm.store = 1.0E9;
+                    r.realm.next = Realm.WORKS.indexOf("keep") + 1;
+                    for (int i = -6; i <= 6; i++) {
+                        for (int j = -6; j <= 6; j++) {
+                            ChunkPos p = new ChunkPos((x >> 4) + i, (z >> 4) + j);
+                            l.setChunkForced(p.x, p.z, true);
+                            r.forced.add(p);
+                        }
+                    }
+                    r.since = now;
+                    r.stage = 2;
+                    return;
+                }
+            }
+            case 2 -> {
+                if (r.forced.stream().allMatch(p -> l.getChunkSource().getChunkNow(p.x, p.z) != null) && now - r.since > 60) {
+                    int g = Land.ground(l, r.realm.center.getX(), r.realm.center.getZ());
+                    if (g != Land.WET && g != Land.BUILT) {
+                        r.realm.center = r.realm.center.atY(g);
+                    }
+                    r.stage = 3;
+                } else if (now - r.since > 6000) {
+                    r.failed.add(s.id() + " its land did not come");
+                    next(r);
+                }
+            }
+            case 3 -> {
+                if (r.work != null) {
+                    if (r.work.work(l, r.realm, 400, false)) {
+                        look(r, s);
+                        r.work = null;
+                    }
+                    return;
+                }
+                if (r.n >= WHAT.length) {
+                    BlockPos c = r.realm.center;
+                    WorldShot.take(l, "site_" + s.id(), new BoundingBox(c.getX() - 84, c.getY() - 4, c.getZ() - 84, c.getX() + 84, c.getY() + 50, c.getZ() + 84), 2);
+                    next(r);
+                    return;
+                }
+                String w = WHAT[r.n++], name = w.replaceAll(":.*", "");
+                Plan p = Plan.of(l, r.realm, name.equals("home_1") && s.dark() ? "tent" : name);
+                r.wanted++;
+                Lot lot = null;
+                for (int t = 0; t < 4 && lot == null; t++) {
+                    r.realm.tries = t;
+                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, 0, r.realm.half, 0, 9 + t)
+                        : Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 5 + 2 * t);
+                }
+                if (lot == null) {
+                    Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true}", s.id(), w);
+                    if (!name.equals("gate")) {
+                        r.failed.add(s.id() + " no ground for " + w);
+                    }
+                    return;
+                }
+                lot.plan = w;
+                r.lot = lot;
+                r.work = new Works(l, r.realm, lot, p);
+            }
+            default -> next(r);
+        }
+    }
+
+    /** What stands there now: on what, and can one get in. */
+    private static void look(Run r, Style s) {
+        ServerLevel l = r.level;
+        Lot lot = r.lot;
+        lot.done = true;
+        r.realm.lots.add(lot);
+        r.built++;
+        String name = lot.plan.replaceAll(":.*", "");
+        Plan p = Plan.of(l, r.realm, name.equals("home_1") && s.dark() ? "tent" : name);
+        int hang = 0, under = 0, posts = 0;
+        for (Plan.Part q : p.parts) {
+            if (q.y() != 0 || q.state().isAir()) {
+                continue;
+            }
+            under++;
+            BlockPos b = p.at(q, lot.turn, lot.x, lot.y, lot.z).below();
+            BlockState o = l.getBlockState(b);
+            if (o.isAir() || !o.getFluidState().isEmpty() || o.canBeReplaced()) {
+                hang++;
+            }
+        }
+        boolean stilts = Terrace.of(r.realm).stilts();
+        BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
+        BlockPos foot = Terrace.soft(r.realm, lot.plan) ? Works.door(lot) : Terrace.foot(l, lot, p);
+        int reach = walk(l, r.realm.center, foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") ? sill.above() : in, 3);
+        boolean ok = (hang == 0 || stilts) && enter >= 0;
+        r.floating += stilts ? 0 : hang;
+        r.unreached += enter < 0 ? 1 : 0;
+        if (!ok) {
+            r.failed.add(s.id() + " " + lot.plan + (hang > 0 && !stilts ? " hangs " + hang : "") + (enter < 0 ? " no way in" : ""));
+        }
+        Realms.LOG.info(String.format(Locale.ROOT, "SITE {\"style\":\"%s\",\"what\":\"%s\",\"at\":\"%d, %d, %d\",\"turn\":%d,\"slope\":%d,\"above\":%d,\"ground\":%d,\"hangs\":%d,\"steps\":%d,\"toTheTown\":%d,\"in\":%d,\"ok\":%b}", s.id(), lot.plan, lot.x + lot.w / 2,
+            lot.y, lot.z + lot.d / 2, lot.turn, lot.aux, lot.y - r.realm.center.getY(), under, hang, foot.distManhattan(sill), reach, enter, ok));
+    }
+
+    /** How long a man's way is from one place to another; -1 if he finds none. */
+    private static int walk(ServerLevel l, BlockPos a, BlockPos b, int near) {
+        Mob m = EntityType.VINDICATOR.create(l);
+        if (m == null) {
+            return -1;
+        }
+        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, a.getX(), a.getZ());
+        m.moveTo(a.getX() + .5, y, a.getZ() + .5, 0, 0);
+        m.setOnGround(true);
+        m.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(160);
+        if (m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g) {
+            g.setCanOpenDoors(true);
+        }
+        m.getNavigation().setMaxVisitedNodesMultiplier(12F);
+        Path w = m.getNavigation().createPath(b, near);
+        m.discard();
+        return w != null && (w.canReach() || w.getEndNode() != null && w.getEndNode().asBlockPos().distManhattan(b) <= near + 1) ? w.getNodeCount() : -1;
+    }
+}

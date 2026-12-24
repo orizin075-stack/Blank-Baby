@@ -106,6 +106,7 @@ public final class CiDriver {
                 case "godbattle" -> "oror godbattle test";
                 case "godraid" -> "oror godraid test";
                 case "realms" -> "oror realms test";
+                case "sites" -> "oror sites test";
                 case "people" -> "oror people test";
                 case "domains" -> "oror domain test";
                 case "wildraid" -> "oror wildtest";
@@ -202,6 +203,7 @@ public final class CiDriver {
             case "godbattle" -> GodBattleTest.resultLogged;
             case "godraid" -> GodRaidTest.resultLogged;
             case "realms" -> jp.oror.reborn.realm.RealmTest.resultLogged;
+            case "sites" -> jp.oror.reborn.realm.SiteTest.resultLogged;
             case "people" -> jp.oror.reborn.people.PeopleTest.resultLogged;
             case "domains" -> jp.oror.reborn.movie.DomainTest.resultLogged;
             case "wildraid" -> WildRaidTest.resultLogged;
