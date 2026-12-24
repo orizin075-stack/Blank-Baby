@@ -77,6 +77,11 @@ final class Works {
         }
     }
 
+    /** Where the steps before the door end. */
+    BlockPos foot() {
+        return foot;
+    }
+
     static boolean loaded(ServerLevel l, Realm r, Lot lot) {
         if (lot.bare()) {
             int h = r.half + 6;

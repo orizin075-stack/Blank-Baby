@@ -411,9 +411,7 @@ def ash(P):
             d = max(abs(x - C) + max(0, abs(z - Z) - 13) * .8, abs(z - Z) + max(0, abs(x - C) - 13) * .8)
             if d <= 19.4:
                 ring = 16.2 < d <= 18.4 and not (abs(x - C) <= 2 and z > Z)
-                g.set(x, 0, z, 'lava[level=0]' if ring else 'blackstone' if d > 15 else 'polished_blackstone_bricks')
-                if ring and (x * 5 + z * 3) % 11 == 0:
-                    g.set(x, 0, z, 'magma_block')
+                g.set(x, 0, z, ('shroomlight' if (x * 5 + z * 3) % 7 == 0 else 'magma_block') if ring else 'blackstone' if d > 15 else 'polished_blackstone_bricks')   # (embers, not lava: lava sets trees and grass alight round it)
                 if 18.4 < d:
                     g.set(x, 1, z, 'polished_blackstone_brick_wall' if (x + z) % 4 else 'polished_blackstone_bricks') if not (abs(x - C) <= 2 and z > Z) else None
     # the mountain in four steps, each battered, fire in its seams
@@ -442,10 +440,12 @@ def ash(P):
                     if i < 3:
                         g.set(x, y1 + 1, z, 'polished_blackstone_bricks' if (x + z) % 3 else SL('polished_blackstone_brick_slab'))
     # the crown: horns, and the fire within
-    for a in range(0, 360, 45):
-        x, z = C + math.cos(math.radians(a)) * 4.2, Z + math.sin(math.radians(a)) * 4.2
-        for k in range(8):
-            t = k / 7; g.set(round(x + math.cos(math.radians(a)) * math.sin(t * 2.6) * 2.2), 30 + k, round(z + math.sin(math.radians(a)) * math.sin(t * 2.6) * 2.2), 'basalt[axis=y]' if k < 5 else 'polished_blackstone_brick_wall' if k < 7 else 'polished_blackstone_brick_wall')
+    for a in range(0, 360, 45):                                        # horns: out, up and in again, each block on the last
+        r = 4.2; y = 30; c, q = math.cos(math.radians(a)), math.sin(math.radians(a)); last = None
+        for k in range(24):
+            t = k / 23; rr = 4.0 + math.sin(t * 2.7) * 2.0; yy = 30 + t * 8.5; pt = (round(C + c * rr), round(yy), round(Z + q * rr))
+            if pt != last:
+                g.set(*pt, 'basalt[axis=y]' if t < .72 else 'polished_blackstone_brick_wall'); last = pt
     for x, z, d, a in cells(2.6, C, Z):
         g.set(x, 30, z, 'magma_block' if d > 1.8 else 'lava[level=0]'); g.set(x, 29, z, 'polished_blackstone_bricks'); g.set(x, 31, z, AIR)
         if 1.8 < d:
@@ -459,10 +459,10 @@ def ash(P):
                 for x, z, d, a in cells(r, cx, cz):
                     if d < r - 1.4 and y > 1:
                         g.set(x, y, z, 'magma_block' if y == top - 1 else AIR); continue
-                    s = 'red_nether_bricks' if y % 5 else T
+                    s = 'nether_bricks' if y % 5 else 'red_nether_bricks'
                     if y > 2 and y % 5 in (2, 3) and int(a / 45 + .5) * 45 % 90 == 0 and abs((a + 22.5) % 45 - 22.5) < 9:
                         s = 'orange_stained_glass' if y < 12 else s
-                    g.set(x, y, z, s if g.rng.random() > .1 else 'nether_bricks')
+                    g.set(x, y, z, s if g.rng.random() > .14 else 'cracked_nether_bricks')
             for dx, dz in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
                 g.set(cx + dx, top, cz + dz, FIRE.replace('signal_fire=false', 'signal_fire=true'))
     # pipes from furnace to mountain
@@ -493,7 +493,7 @@ def ash(P):
         g.set(C + q, 6, Z + 17, 'iron_bars')
     for s in (-1, 1):                                                  # eyes over the mouth
         g.set(C + s * 2, 8, Z + 17, 'shroomlight'); g.set(C + s * 1, 9, Z + 17, 'magma_block')
-        g.set(C + s * 4, 5, Z + 18, 'red_wool'); g.set(C + s * 4, 4, Z + 18, 'red_wool'); g.set(C + s * 4, 3, Z + 18, 'black_wool')
+        g.set(C + s * 4, 5, Z + 18, 'red_concrete'); g.set(C + s * 4, 4, Z + 18, 'red_concrete'); g.set(C + s * 4, 3, Z + 18, 'black_concrete')
         for k in range(5):                                             # tusks
             g.set(C + s * (5 + (k > 1)), 1 + k, Z + 18 + (k > 2), 'basalt[axis=y]')
     # the hammer-hall within
@@ -536,8 +536,10 @@ def ash(P):
         g.set(x, 7, Z + 0, lantern(hanging=True)); g.set(x, 7, Z + 6, lantern(hanging=True))
     for y in range(9, 17):                                             # up to the second step, where the store of guns lies
         g.set(C - 8, y, Z + 5, S('ladder', facing='east', waterlogged='false')); g.set(C - 9, y, Z + 5, wall(9))
-    g.set(C - 8, 17, Z + 5, AIR)
-    p.chest(C + 3, 17, Z - 4, 'south'); 
+    for x in (C - 8, C - 7, C - 6):
+        for y in (17, 18, 19):
+            g.set(x, y, Z + 5, AIR)
+    p.chest(C + 3, 17, Z - 4, 'south'); p.chest(C - 5, 17, Z + 2, 'east')
     return p
 
 

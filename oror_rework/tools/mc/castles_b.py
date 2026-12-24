@@ -557,17 +557,21 @@ def terra(P):
         g.set(C + q, 5, 22, beam + '[axis=x]')
     h.stair_up(28, 13, 21, 0, 'east', 1) if False else None
     def lad(x, z, a, b, f):
+        """A ladder on a wall, with a way through the parapet at its head."""
         dx, dz = DIRS[OPP[f]]
         for y in range(a, b + 1):
             g.set(x, y, z, S('ladder', facing=f, waterlogged='false'))
-            if g.empty(x + dx, y, z + dz):
+            if g.empty(x + dx, y, z + dz) and y < b:
                 g.set(x + dx, y, z + dz, wall(9))
-    lad(19, 24, 1, 9, 'south') if False else None
+        for y in (b, b + 1, b + 2):
+            g.set(x + dx, y, z + dz, AIR)
+        for y in (a, a + 1):
+            g.set(x - dx, y, z - dz, AIR) if g.get(x - dx, y, z - dz) and 'log' in g.get(x - dx, y, z - dz) else None
     lad(20, 23, 1, 13, 'south'); lad(34, 20, 13, 20, 'south'); lad(24, 18, 20, 26, 'south')
-    g.set(20, 13, 22, AIR); g.set(34, 20, 19, AIR); g.set(24, 26, 17, AIR)
-    lad(18, 14, 1, 11, 'east'); g.set(18, 12, 14, S('ladder', facing='east', waterlogged='false')); lad(20, 14, 13, 18, 'east'); g.set(20, 19, 14, S('ladder', facing='east', waterlogged='false')); g.set(20, 12, 14, 'acacia_planks')
+    for y in range(1, 13):                                             # and within, from the hall to the rooms above
+        g.set(35, y, 20, S('ladder', facing='west', waterlogged='false')); g.set(36, y, 20, wall(9))
     # doors into the smaller houses
-    for x, z in ((15, 30), (18, 34), (36, 33), (17, 26), (37, 25)):
+    for x, z in ((15, 30), (17, 26), (37, 24), (13, 20), (14, 19)):
         for y in (1, 2):
             g.set(x, y, z, AIR)
     for x, z, f in ((19, 34, 'e'), (35, 33, 'w')):
@@ -588,7 +592,10 @@ def terra(P):
     h.chandelier(C, 11, 15, 2, 2); p.chest(20, 1, 9, 'south'); p.chest(34, 1, 9, 'south'); g.set(35, 1, 9, *BARREL)
     h.dorm(22, 13, 11, 3); p.bed(31, 13, 11, 'north'); p.chest(33, 13, 10, 'south'); h.table(25, 15, 28, 15, 13)
     p.chest(23, 20, 11, 'south'); h.shelves(25, 11, 28, 11, 20, 2)
-    h.armoury(11 + 1, 1, 32); p.chest(13, 1, 37, 'north'); g.set(42, 1, 31, *BARREL); g.set(42, 1, 35, 'hay_block[axis=y]'); p.chest(41, 1, 36, 'north'); g.set(12, 1, 22, 'loom[facing=east]'); g.set(12, 1, 24, 'hay_block[axis=y]')
+    h.armoury(15, 1, 32); p.chest(17, 1, 37, 'north'); g.set(38, 1, 30, *BARREL); g.set(37, 1, 36, 'hay_block[axis=y]'); p.chest(38, 1, 36, 'north'); g.set(12, 1, 22, 'loom[facing=east]'); g.set(12, 1, 24, 'hay_block[axis=y]')
+    for x, y0, z in ((30, 13, 19), (27, 20, 17), (24, 13, 19)):        # from the terraces into the upper rooms
+        for y in (y0, y0 + 1):
+            g.set(x, y, z, AIR)
     p.bed(12, 1, 27, 'west') if False else None
     return p
 

@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
 from growthgen import Plan, K, cells, stair, lantern, AIR, OPP, DIRS, S  # noqa: E402
 
+TAU = 2 * math.pi
 CW = {'north': 'east', 'east': 'south', 'south': 'west', 'west': 'north'}
 SL = lambda b, t='bottom': '%s[type=%s,waterlogged=false]' % (b, t)
 TD = lambda b, f, o=True, h='bottom': '%s[facing=%s,half=%s,open=%s,powered=false,waterlogged=false]' % (b, f, h, str(o).lower())
@@ -340,8 +341,10 @@ class Hand:
                     if d <= rr * math.cos(k) + .35:
                         if hollow and d < rr * math.cos(k) - .85 and t < 1 - tip * .6:
                             g.set(a, y + i, b, AIR); continue
-                        s = mats[min(len(mats) - 1, int(t * len(mats) + g.rng.random() * .7 - .35) if t * len(mats) > .3 else 0)]
-                        g.set(a, y + i, b, s if isinstance(s, str) else g.rng.choice(s))
+                        # by its facets, not by chance: each side one ice, the light ones and the dark in turn, frost toward the tip
+                        side = int((an % TAU) / (2 * k)) if r > 1.3 else 0; ragged = ((side * 37 + int(d * 3)) % 5 - 2) * .02
+                        s = mats[max(0, min(len(mats) - 1, int((t + ragged) * len(mats))))]
+                        g.set(a, y + i, b, s if isinstance(s, str) else s[side % len(s)])
 
 
 WOOD = {w: dict(plank=w + '_planks', log=w + '_log', fence=w + '_fence', slab=w + '_slab', st=w + '_stairs', trap=w + '_trapdoor', door=w + '_door') for w in ('oak', 'spruce', 'dark_oak', 'jungle', 'acacia', 'mangrove', 'cherry', 'birch')}

@@ -178,6 +178,7 @@ final class Terrace {
                 BlockState skin = l.getBlockState(new BlockPos(x, g, z)), under = skin.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : skin;
                 if (q == 0) {
                     clear(l, x, z, Math.min(f, g), f + lot.h, cut, trunks);
+                    under(l, k, x, z, Math.min(f, g + 1), edge, fill);
                     if (g < f) {
                         boolean post = stilts && f - g > 1;
                         fill.add(new Op(new BlockPos(x, g, z), under));
@@ -228,6 +229,19 @@ final class Terrace {
             }
         }
         fill.sort(java.util.Comparator.comparingInt(o -> o.at.getY()));
+    }
+
+    /** The hollows close under the turf: a cave's roof is no ground for a house, and sand over one runs away as soon as it is touched. They are filled first. */
+    private static void under(ServerLevel l, Stones k, int x, int z, int top, boolean edge, List<Op> fill) {
+        for (int y = top - 1; y > top - 14; y--) {
+            BlockPos b = new BlockPos(x, y, z);
+            BlockState s = l.getBlockState(b);
+            if (s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty() || y > top - 4 && s.getBlock() instanceof net.minecraft.world.level.block.FallingBlock) {
+                if (y > top - 9 || edge) {
+                    fill.add(new Op(b, k.at(x, y, z)));
+                }
+            }
+        }
     }
 
     /** In water: the walls stand on the bed; or posts do. */

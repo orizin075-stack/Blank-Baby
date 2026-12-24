@@ -646,6 +646,9 @@ public final class Realms extends SavedData {
                     if (!Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 10 + r.tries * 3, quay)) {
                         continue;
                     }
+                    if (!seaside && Math.abs(l.y - r.center.getY()) > Math.min(28, 14 + 3 * r.tries)) {
+                        continue;                                       // not in the ravine beside the town: it was forty-four down once
+                    }
                     double score = seaside ? -wet(level, l) : l.aux - 1.1 * Math.max(-6, Math.min(12, l.y - r.center.getY())) + (Math.abs(dx) + Math.abs(dz)) * 0.1 + (i == 0 ? -2 : 0);
                     if (score < least) {
                         least = score;

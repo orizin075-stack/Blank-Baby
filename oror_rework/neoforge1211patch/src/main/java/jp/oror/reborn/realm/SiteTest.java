@@ -178,7 +178,7 @@ public final class SiteTest {
                     return;
                 }
                 String w = WHAT[r.n++], name = w.replaceAll(":.*", "");
-                Plan p = Plan.of(l, r.realm, name.equals("home_1") && s.dark() ? "tent" : name);
+                Plan p = Plan.of(l, r.realm, name);
                 r.wanted++;
                 Lot lot = null;
                 for (int t = 0; t < 4 && lot == null; t++) {
@@ -209,7 +209,7 @@ public final class SiteTest {
         r.realm.lots.add(lot);
         r.built++;
         String name = lot.plan.replaceAll(":.*", "");
-        Plan p = Plan.of(l, r.realm, name.equals("home_1") && s.dark() ? "tent" : name);
+        Plan p = Plan.of(l, r.realm, name);
         int hang = 0, under = 0, posts = 0;
         for (Plan.Part q : p.parts) {
             if (q.y() != 0 || q.state().isAir()) {
@@ -224,7 +224,7 @@ public final class SiteTest {
         }
         boolean stilts = Terrace.of(r.realm).stilts();
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
-        BlockPos foot = Terrace.soft(r.realm, lot.plan) ? Works.door(lot) : Terrace.foot(l, lot, p);
+        BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
         int reach = walk(l, r.realm.center, foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") ? sill.above() : in, 3);
         boolean ok = (hang == 0 || stilts) && enter >= 0;
         r.floating += stilts ? 0 : hang;

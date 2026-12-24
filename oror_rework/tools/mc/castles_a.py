@@ -79,8 +79,8 @@ def west(P):
             g.set(36 + s, 1, z, stair('oak_stairs', 'south')); g.set(36 + s // 2, 1, z, stair('oak_stairs', 'south'))
     g.set(36, 1, 23, 'polished_andesite'); g.set(36, 2, 23, 'candle[candles=4,lit=true,waterlogged=false]'); g.set(35, 1, 23, 'gold_block'); g.set(37, 1, 23, 'gold_block'); h.chandelier(36, 9, 27, 3)
     # the corner towers of the yard
-    h.round(13, 36, 3.2, 0, 12, (6,), True, 7, 2, 'north', 'east'); h.cone(13, 36, 2.7, 13, 5, ('oak_fence',), 1.0, .2)
-    h.round(41, 34, 3.2, 0, 10, (5,), True, 7, 2, 'north', 'west'); h.cone(41, 34, 2.7, 11, 5, ('oak_fence',), 1.0, .2)
+    h.round(13, 36, 3.2, 0, 12, (8,), True, 7, 2, 'north', 'east'); h.cone(13, 36, 2.7, 13, 5, ('oak_fence',), 1.0, .2)
+    h.round(41, 34, 3.2, 0, 11, (8,), True, 7, 2, 'north', 'west'); h.cone(41, 34, 2.7, 12, 5, ('oak_fence',), 1.0, .2)
     # the gatehouse
     h.box(22, 34, 32, 41, 0, 11, 5, 0, belt=True, foot=False)
     for x in range(23, 32):
@@ -138,8 +138,27 @@ def west(P):
                 g.set(17, y, z, 'oak_fence')
     h.armoury(14, 1, 24); g.set(14, 1, 29, 'blast_furnace[facing=east,lit=true]'); g.set(14, 1, 28, 'hay_block[axis=y]'); g.set(14, 1, 30, *BARREL); g.set(15, 3, 26, lantern(hanging=True)) if g.empty(15, 3, 26) else None
     h.stair_up(33, 1, 36, 7, 'east', 1) if False else None
-    for y in range(1, 9):                                              # to the wall
-        g.set(40, y, 29 - 0, S('ladder', facing='west', waterlogged='false')) if g.empty(40, y, 29) else None
+    for x, z0, z1 in ((13, 33, 34), (14, 32, 34)):                     # from the corner towers to the wall walk
+        for z in range(z0, z1 + 1):
+            for y in (9, 10):
+                g.set(x, y, z, AIR)
+    for z in (31, 32):
+        for x in (40, 41):
+            for y in (9, 10):
+                g.set(x, y, z, AIR)
+            g.set(x, 8, z, 'stone_bricks')
+    for s in (22, 32):                                                 # into the gate's turrets
+        for y in (1, 2):
+            g.set(s + (1 if s < C else -1), y, 39, AIR)
+    for x, z in ((37, 16), (38, 16), (37, 17), (38, 17), (38, 18)):    # from the great tower's third room to its stair turret, and up to the look-out
+        g.set(x, 20, z, 'oak_planks')
+        for y in (21, 22):
+            g.set(x, y, z, AIR)
+    for x in (38, 39, 40):
+        for z in (17, 18, 19):
+            if (x, z) != (39, 18) and x < 40:
+                g.set(x, 33, z, 'oak_planks')
+    p.chest(38, 34, 17, 'south')
     # within the palace: the hall, a gallery, the rooms above
     h.floor(15, 11, 31, 20, 0, 'polished_andesite', 'dark_oak_planks'); h.arch(24, 0, 21, 'south', 1, 4)
     for q in (-1, 0, 1):
