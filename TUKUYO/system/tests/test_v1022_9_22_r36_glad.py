@@ -64,6 +64,24 @@ def test_without_gladness_the_order_is_the_one_of_r35():
         q=random.Random(seed);es=story(*(q.choice(('りんご','犬','車','本','円','花'))+f'が{i}こ' for i in range(12)))
         for e in es.values():e['met']=q.randint(1,3);e['why']=q.choice(('older','story','who'))
         a,b=Q.pick(es,s,['t']),Q.pick(es,s,['t'],glad={'kind':{'older':0.0},'topic':{'food':0.0}});assert a['wish']==b['wish'] and a['chosen_by']==b['chosen_by']
+def test_it_says_so_when_and_only_when_that_changed_what_it_asks():
+    """over records of every shape, with some it reads by now: the same choice worked out without what it is glad of (the first judgement of r36 found one ask in 260 where it did not say so)"""
+    import random
+    changed=0;whys=set()
+    for seed in range(400):
+        q=random.Random(seed);es=story(*(q.choice(('りんご','犬','車','本','円','花','山田'))+f'が{i}こ' for i in range(q.randint(3,14))));n=20
+        for i,e in es.items():
+            e['met']=q.randint(1,2);e['why']=q.choice(('older','story','who','question'))
+            if q.random()<.35:e['wish']={'came':q.choice(('no_examples','cannot_be_told','learned')),'said':{},'turns':[{'seq':(n:=n+1),'kind':e['why'],'to':['t'],'of':1}]}
+            if (e.get('wish') or {}).get('came')=='learned':e['grown']={'seq':n}
+        s=W._default_soul({'individual_id':'MODEL'});s['temper']={'wariness':.5,'novelty':q.choice((.1,.5,.9)),'autonomy':.5};known={e['text'] for e in es.values() if q.random()<.15}
+        g={'kind':{k:q.uniform(-.1,.4) for k in q.sample(('older','story','who','question'),3)},'topic':{t:q.uniform(-.1,.4) for t in q.sample(('food','animals','travel','school','money','nature'),4)}};low={k:{x:min(0.0,v) for x,v in y.items()} for k,y in g.items()}
+        a,b=Q.pick(es,s,['t'],known.__contains__,g),Q.pick(es,s,['t'],known.__contains__,low);whys.add(a.get('chosen_by'))
+        if not a['wish']:assert not b['wish'];continue
+        w,o=a['wish'],b['wish'];other=(w['kind'],w['about'])!=(o['kind'],o['about']);assert other==('うれしかったので' in w['words']['ja'])==('glad' in w)==(a['chosen_by']=='glad') and 'glad' not in o;changed+=other
+        if other:x,=set(w['glad'])-{'how_much'};assert g[x][w['glad'][x]]>0 and w['glad'][x]==w['about' if x=='topic' else 'kind'] and w['glad'][x]!=o['about' if x=='topic' else 'kind']
+        else:assert w==o                                                                                             # and else it is the choice of r35
+    assert changed>60 and whys>={'glad','score','waited','topic_waited'}
 def test_one_who_makes_it_glad_is_not_believed_sooner():
     import inspect
     for f in (K.due,K.again,K.review,K.judge,K.standing,Q.whom,Q.left,Q.heard,F.as_it_feels,F.need):assert 'glad' not in inspect.getsource(f) and 'valence' not in inspect.getsource(f)
@@ -98,4 +116,4 @@ def test_the_screen_says_where_it_comes_from(glad):
     assert 'glad_of' not in cli(d,'g4-self')['heart'] or all(v>0 for q in cli(d,'g4-self')['heart']['glad_of'].values() for v in q.values())
 def test_the_measuring_tool():
     import glad_study as D
-    assert all('part_'+k in dir(D) for k in ('whole','after','life','ja','goes_on','memory')) and (D.WHOLE,D.AFTER,D.SEED)==(210,200,'r36 judge') and D.KINDS[-1]=='sweet'
+    assert all('part_'+k in dir(D) for k in ('whole','after','life','ja','goes_on','memory')) and (D.WHOLE,D.AFTER,D.SEED)==(210,200,'r36 judge 2') and D.KINDS[-1]=='sweet'

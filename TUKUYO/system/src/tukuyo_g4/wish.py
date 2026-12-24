@@ -170,34 +170,46 @@ def fond_of(soul,about):
     from .topics import likes
     l=likes(soul);return about if about and l.get(about,0)>0 and about==next(iter(l)) else None
 
-def pick(es,soul,teachers,reads=lambda text:False,glad=None):
-    """the next wish over the entries of its record, and why (pure but for reads: does it read this problem by now?).
-    glad: how glad it is now of what came of asking, {'kind': {...}, 'topic': {...}} (feeling.glad_of)"""
+def _select(es,soul,teachers,reads,of_kind,of_topic):
+    """the kind, and in it the problem: {'id', 'kind', 'about', 'why', 'scores', 'topics', 'kinds', 'asked', 'reads_now'}; 'id' None: nothing to ask"""
     from .topics import topic
-    of_kind,of_topic=((glad or {}).get(x) or {} for x in ('kind','topic'))
-    skipped=0;judge=sorted((e['wish']['turns'][-1]['seq'],eid) for eid,e in es.items() if (e.get('wish') or {}).get('came') in TO_BE_JUDGED and askable(e,teachers,soul))
-    for _,eid in judge:
-        e=es[eid]
-        if reads(e['text']):continue
-        k=e['wish']['turns'][-1]['kind'];to,ps=whom(soul,k,left(e,teachers,soul),kinds_of(es,teachers,soul)[1],1)
-        return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'to':to,'words':words(e,to)},'chosen_by':'judge','teacher_scores':ps}
-    es=dict(es)
+    es=dict(es);skipped=0;about=lambda i:topic(es[i]['text']) or 'other'
     while True:
         kinds,asked=kinds_of(es,teachers,soul);k,why,rows=choose(soul,kinds,of_kind)
-        if k is None:return {'ok':True,'wish':None,'reason':why,'reads_now':skipped}
-        about=lambda i:topic(es[i]['text']) or 'other'
+        if k is None:return {'id':None,'why':why,'reads_now':skipped}
         ts=topics_of(es,kinds,soul);late=max(ts,key=lambda t:ts[t]['waited']);only=None
-        if ts[late]['waited']>=2*len(ts) and not (why=='waited' and kinds[k]['waited']>=ts[late]['waited']):      # a topic that waited longer than any kind
-            k=max((x for x,q in kinds.items() if any(about(i)==late for i in q['ids'])),key=lambda x:rows[x]-max(0.0,of_kind.get(x,0.0)));only,why=late,'topic_waited'
-        every=sum(q['longing'] for q in ts.values()) or 1.0;want=(lambda t,top:ts[t]['longing']/every+min(top,of_topic.get(t,0.0))) if of_topic else lambda t,top:ts[t]['longing']
-        first=lambda top:min((i for i in kinds[k]['ids'] if only in (None,about(i))),key=lambda i:(len((es[i].get('wish') or {}).get('turns') or []),-want(about(i),top),-int(es[i].get('met',0)),es[i].get('first',0)))
-        eid=first(1.0);decided={'topic':about(eid),'how_much':of_topic[about(eid)]} if about(eid)!=about(first(0.0)) else {'kind':k,'how_much':of_kind[k]} if why=='glad' else None      # but for its gladness, another topic, or another kind
+        if ts[late]['waited']>=2*len(ts) and not (why=='waited' and kinds[k]['waited']>=ts[late]['waited']):      # a topic that waited longer than any kind: in the kind it would ask in whatever it feels
+            calm=choose(soul,kinds)[2];k=max((x for x,q in kinds.items() if any(about(i)==late for i in q['ids'])),key=lambda x:calm[x]);only,why=late,'topic_waited'
+        every=sum(q['longing'] for q in ts.values()) or 1.0;want=(lambda t:ts[t]['longing']/every+of_topic.get(t,0.0)) if of_topic else lambda t:ts[t]['longing']
+        eid=min((i for i in kinds[k]['ids'] if only in (None,about(i))),key=lambda i:(len((es[i].get('wish') or {}).get('turns') or []),-want(about(i)),-int(es[i].get('met',0)),es[i].get('first',0)))
+        if reads(es[eid]['text']):skipped+=1;del es[eid];continue     # it reads it by now: g4-reflect notices that, nobody need be asked
+        return {'id':eid,'kind':k,'about':topic(es[eid]['text']),'why':why,'scores':rows,'topics':ts,'kinds':kinds,'asked':asked,'reads_now':skipped}
+
+def pick(es,soul,teachers,reads=lambda text:False,glad=None):
+    """the next wish over the entries of its record, and why (pure but for reads: does it read this problem by now?).
+    glad: how glad it is now of what came of asking, {'kind': {...}, 'topic': {...}} (feeling.glad_of). It is chosen twice, with
+    what it is glad of (above 0) and without: when the first is of another topic or kind, and one it is glad of, it asks that,
+    'glad'; else the second, as if it had not been glad. So it says that it was glad when, and only when, that changed what it asks"""
+    judge=sorted((e['wish']['turns'][-1]['seq'],eid) for eid,e in es.items() if (e.get('wish') or {}).get('came') in TO_BE_JUDGED and askable(e,teachers,soul));known={}
+    def seen(text):
+        if text not in known:known[text]=bool(reads(text))
+        return known[text]
+    for _,eid in judge:
         e=es[eid]
-        if reads(e['text']):skipped+=1;del es[eid];continue     # it reads it by now: g4-reflect notices that, nobody need be asked
-        to,ps=whom(soul,k,left(e,teachers,soul),asked,2 if not (e.get('wish') or {}).get('said') or (e.get('wish') or {}).get('came')==LEARNED else 1)
-        t=topic(e['text'])
-        return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'about':t,'to':to,'words':words(e,to,fond_of(soul,t),(),decided),**({'glad':decided} if decided else {})},'chosen_by':'glad' if decided and why=='score' else why,'scores':rows,'teacher_scores':ps,'topics':ts,
-                'kinds':{x:{y:q[y] for y in ('open','asked','learned','waited')} for x,q in kinds.items()},'reads_now':skipped}
+        if seen(e['text']):continue
+        k=e['wish']['turns'][-1]['kind'];to,ps=whom(soul,k,left(e,teachers,soul),kinds_of(es,teachers,soul)[1],1)
+        return {'ok':True,'wish':{'id':eid,'text':e['text'],'kind':k,'to':to,'words':words(e,to)},'chosen_by':'judge','teacher_scores':ps}
+    of_kind,of_topic=(dict((glad or {}).get(x) or {}) for x in ('kind','topic'))
+    c=_select(es,soul,teachers,seen,*({x:min(0.0,v) for x,v in q.items()} for q in (of_kind,of_topic)));decided=None
+    if c['id'] is not None and any(v>0 for q in (of_kind,of_topic) for v in q.values()):
+        g=_select(es,soul,teachers,seen,of_kind,of_topic)
+        if g['about']!=c['about'] and of_topic.get(g['about'],0.0)>0:decided={'topic':g['about'],'how_much':of_topic[g['about']]}
+        elif g['kind']!=c['kind'] and of_kind.get(g['kind'],0.0)>0:decided={'kind':g['kind'],'how_much':of_kind[g['kind']]}
+        if decided:c=g
+    if c['id'] is None:return {'ok':True,'wish':None,'reason':c['why'],'reads_now':c['reads_now']}
+    e=es[c['id']];k,t=c['kind'],c['about'];to,ps=whom(soul,k,left(e,teachers,soul),c['asked'],2 if not (e.get('wish') or {}).get('said') or (e.get('wish') or {}).get('came')==LEARNED else 1)
+    return {'ok':True,'wish':{'id':c['id'],'text':e['text'],'kind':k,'about':t,'to':to,'words':words(e,to,fond_of(soul,t),(),decided),**({'glad':decided} if decided else {})},'chosen_by':'glad' if decided else 'score' if c['why']=='glad' else c['why'],'scores':c['scores'],'teacher_scores':ps,'topics':c['topics'],
+            'kinds':{x:{y:q[y] for y in ('open','asked','learned','waited')} for x,q in c['kinds'].items()},'reads_now':c['reads_now']}
 
 def _pick(data,o,teachers):
     from tukuyo_v977.whole_state import load_soul

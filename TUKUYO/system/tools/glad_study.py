@@ -30,7 +30,7 @@ HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/
 import again_study as G,heart_study as HS,lesson_soul_study as LS,trust_study as S,wish_study as T
 from tukuyo_g4 import feeling as F,topics,wish as Q
 from tukuyo_v977 import whole_state as W
-WHOLE,AFTER,SEED=210,200,'r36 judge'
+WHOLE,AFTER,SEED=210,200,'r36 judge 2'      # 'r36 judge': the first judgement (G7 not met), section 5.6
 KINDS=(*HS.KINDS,'sweet');SAYS='うれしかったので'
 
 # (topic, words, answer by the person who wrote them, amounts: one of them is asked about, the others are the examples)
