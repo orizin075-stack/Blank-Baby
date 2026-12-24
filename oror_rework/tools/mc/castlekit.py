@@ -308,6 +308,13 @@ class Hand:
                 for y in range(y0 + tall, min(63, y0 + tall + 6)):
                     if not g.empty(a, y, b):
                         g.set(a, y, b, AIR)
+        out = {(x + d * k, z + t): f for t in range(-r, r + 1) for k, f, d in ((-(r + 1), 'east', 1), (r + 1, 'west', 1))}
+        out.update({(x + t, z + k): f for t in range(-r, r + 1) for k, f in ((-(r + 1), 'south'), (r + 1, 'north'))})
+        for (a, b), f in out.items():                                  # a sloping foot where it stands on the ground, a moulding under the lip where it is tall
+            if y0 <= 1 and g.empty(a, 1, b) and not g.empty(a, 0, b):
+                g.set(a, 1, b, stair(self.ts, f))
+            if tall >= 4 and g.empty(a, y0 + tall - 1, b):
+                g.set(a, y0 + tall - 1, b, stair(self.ts, f, 'top'))
         self.p.guns = getattr(self.p, 'guns', []) + [(x, y0 + tall, z)]
 
     def armoury(self, x, y, z, f='east'):
