@@ -47,6 +47,8 @@ public final class RealmTest {
         // the hands (first): the villagers', the illagers'
         int hands;
         boolean stuffed, tidy, wooded;
+        final java.util.List<BlockPos> wood = new java.util.ArrayList<>();
+        int chores, vanished, counted;
         Map<String, Integer> had;
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>(), steps = new ArrayList<>();
@@ -198,6 +200,8 @@ public final class RealmTest {
             r.realm.store = 1500;
             r.realm.nextFound = now + 100000;
             r.stuffed = r.tidy = r.wooded = false;
+            r.wood.clear();
+            r.chores = r.vanished = 0;
             r.began = now;
             Crew.laid = Crew.moved = Crew.felled = Crew.hauled = Crew.paved = Crew.gathered = Crew.afar = Crew.pulled = Keeper.carried = Keeper.rounds = 0;
             Realms.LOG.info("REALM-HANDS-BEGIN {\"dark\":{},\"at\":\"{}\"}", dark, at.toShortString());
@@ -210,10 +214,33 @@ public final class RealmTest {
             int stood = 0;                                              // nine that stand there (on a river's bank seven of them had found no ground)
             for (int i = 0; i < 90 && stood < 9; i++) {
                 double a = i * 0.7, d = 25 - i % 5 * 2;
-                stood += tree(level, m.center.getX() + (int) (Math.cos(a) * d), m.center.getZ() + (int) (Math.sin(a) * d)) ? 1 : 0;
+                int x = m.center.getX() + (int) (Math.cos(a) * d), z = m.center.getZ() + (int) (Math.sin(a) * d);
+                if (tree(level, x, z)) {
+                    stood++;
+                    r.wood.add(Works.trunk(level, x, z));
+                }
             }
             Realms.LOG.info("REALM-WOOD {\"side\":\"{}\",\"planted\":{}}", dark ? "dark" : "folk", stood);
         }
+        // what became of each of the nine: the crew's axe, a villager's own chore (he fells what stands within five blocks of him), or neither
+        r.wood.removeIf(w -> {
+            if (w != null && level.getBlockState(w).is(net.minecraft.tags.BlockTags.LOGS)) {
+                return false;
+            }
+            if (w != null) {
+                var by = level.getNearestEntity(net.minecraft.world.entity.npc.AbstractVillager.class, net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().ignoreLineOfSight().ignoreInvisibilityTesting(), null, w.getX() + .5, w.getY(), w.getZ() + .5, new net.minecraft.world.phys.AABB(w).inflate(10));
+                boolean crew = Crew.felled > r.counted, near = by != null && by.distanceToSqr(w.getX() + .5, w.getY(), w.getZ() + .5) < 64;
+                if (!crew && near) {
+                    r.chores++;
+                } else if (!crew) {
+                    r.vanished++;
+                }
+                Realms.LOG.info("REALM-TREE {\"side\":\"{}\",\"t\":{},\"at\":\"{}\",\"by\":\"{}\",\"villager\":{}}", dark ? "dark" : "folk", t, w.toShortString(), crew ? "crew" : near ? "chore" : "nobody",
+                    by == null ? -1 : (int) by.distanceToSqr(w.getX() + .5, w.getY(), w.getZ() + .5));
+            }
+            return true;
+        });
+        r.counted = Crew.felled;
         if (!dark && r.pit == null && t > 700 && m.crew != null && !m.crew.hands.isEmpty()) {
             // one of them falls down a shaft that closes over him
             r.pit = m.crew.hands.get(0).mob;
@@ -253,7 +280,7 @@ public final class RealmTest {
             Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"pulled\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
                 m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, Keeper.rounds, (int) m.store, m.head, who);
         }
-        boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
+        boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled > 0 && Crew.felled + r.chores >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
         if (!all && t < 11000) {
             return;
         }
@@ -270,9 +297,9 @@ public final class RealmTest {
             }
             kinds = Math.max(kinds, in.size());
         }
-        boolean pass = (r.pit == null || r.freed) && Crew.laid > 200 && Crew.moved > 0 && Crew.felled >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
-        Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"pulledOut\":{},\"outOfThePit\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
-            dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, r.pit == null ? "-" : r.freed, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
+        boolean pass = (r.pit == null || r.freed) && Crew.laid > 200 && Crew.moved > 0 && Crew.felled > 0 && Crew.felled + r.chores >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
+        Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"asChores\":{},\"treesByNobody\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"pulledOut\":{},\"outOfThePit\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
+            dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, r.chores, r.vanished, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, r.pit == null ? "-" : r.freed, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
         if (!pass) {
             r.failed.add("hands " + (dark ? "dark" : "folk"));
         }
