@@ -1,0 +1,189 @@
+missing: CITADEL-SELFTEST {
+[14:54:44] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[14:54:46] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[14:54:46] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[14:54:46] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1548}
+[14:54:46] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[14:56:02] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-9783, 79, 4935","crew":"kingdom_guard","depot":"-9786, 79, 4932"}
+[14:56:13] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-9691, 75, 4831","crew":"kingdom_guard","depot":"none"}
+[14:57:10] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-9350, 151, 8959","crew":"kingdom_guard","depot":"-9353, 150, 8956"}
+[14:58:21] [Server thread/INFO] [OROR Realms/]: GROWTH-RESULT {"fromFour":{"pass":true,"ticks":1599,"title":"王国","people":30,"mostPeople":34,"buildings":26,"next":33,"daughters":1,"timesFull":3,"gone":false,"steps":"始まる@16, 村@17 住人4, 町@92 住人5, 城下町@292 住人8, 都@743 住人15, 王国@1599 住人30"},"underground":{"nothingBuilt":true,"told":true,"cellarWhole":true,"alive":4,"beginsAbove":true,"center":"-9260, 91, 8940","after":16},"failed":"","pass":true}
+[14:58:21] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=3 changedUnderWalk=0 reentries=0 active=true
+[14:58:21] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[14:58:21] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":3217}
+[m[33m[14:53:33.203] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[14:53:36.516] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[14:53:36.520] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[14:53:37.497] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[14:53:37.502] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[14:53:37.502] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[14:53:37.622] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[14:53:37.624] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[14:53:37.644] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[14:53:37.645] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[14:53:37.646] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[14:53:37.647] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[14:53:37.648] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[14:53:37.649] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[14:53:37.814] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[14:53:37.982] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[14:53:37.984] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[14:53:38.017] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[14:53:38.179] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[14:53:38.184] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[14:53:38.230] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[14:53:38.231] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[14:53:38.272] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[14:53:38.273] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[14:53:38.275] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[14:53:38.361] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[14:53:38.362] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[14:53:38.383] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[14:53:38.437] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[14:53:44] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+java.nio.file.NoSuchFileException: ./config/jupiter.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[14:53:45] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[14:53:56] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[14:54:06] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[14:54:07] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[14:54:17] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (9426 ms)
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[14:54:37] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[14:54:37] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[14:54:40] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
+[14:54:42] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[14:54:42] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[14:54:42] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[14:54:42] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[14:54:42] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[14:54:43] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[14:54:43] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[14:54:46] [Server thread/INFO] [OROR CI/]: CI checks: [growth]
+[14:54:48] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[14:54:51] [Server thread/INFO] [OROR CI/]: CI running /oror growthtest
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[14:55:26] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
+[14:55:32] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9770, 67, 4877","via":"-9770, 67, 4872","off":14.7}
+[14:55:42] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":225,"loadedChunks":2522,"manager":"chunkLoadStatuses=LOADED (of 410) chunkVisibility=TICKING (of 410) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[14:56:02] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-9783, 79, 4935","crew":"kingdom_guard","depot":"-9786, 79, 4932"}
+[14:56:03] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9746, 68, 4872","via":"-9743, 68, 4875","off":14.2}
+[14:56:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9746, 68, 4872","via":"-9743, 68, 4875","off":14.2}
+[14:56:10] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":7.53,"power":0.120,"vy":0.32}
+[14:56:12] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":133,"mode":"settle","y":79.7,"want":67.0,"ground":67,"dist":0.9,"err":-1,"speed":0.03,"vy":-0.19,"power":0.035,"pitch":1,"keys":"D","x":-9842.2,"z":4822.4,"targetDist":-1.0}
+[14:56:12] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":225,"loadedChunks":2522,"manager":"chunkLoadStatuses=LOADED (of 410) chunkVisibility=TICKING (of 410) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[14:56:13] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-9691, 75, 4831","crew":"kingdom_guard","depot":"none"}
+[14:56:14] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":173,"mode":"settle","y":69.0,"want":67.0,"ground":67,"dist":1.8,"err":-1,"speed":0.01,"vy":0.03,"power":0.112,"pitch":0,"keys":"D","x":-9841.4,"z":4822.9,"targetDist":-1.0}
+[14:56:21] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":23.16,"power":0.120,"vy":0.37}
+[14:56:22] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":93.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":0.20,"power":0.068,"pitch":2,"keys":"D","x":-9840.9,"z":4822.8,"targetDist":-1.0}
+[14:56:24] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":85.2,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.22,"power":0.120,"pitch":-0,"keys":"","x":-9841.0,"z":4822.8,"targetDist":-1.0}
+[14:56:24] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9756, 68, 4874","via":"-9760, 68, 4871","off":15.0}
+[14:56:26] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9776, 63, 4845","via":"-9774, 63, 4849","off":14.7}
+[14:56:26] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":82.0,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.33,"power":0.039,"pitch":2,"keys":"U","x":-9840.9,"z":4822.8,"targetDist":-1.0}
+[14:56:28] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":73.3,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.01,"power":0.063,"pitch":-0,"keys":"D","x":-9841.0,"z":4822.8,"targetDist":-1.0}
+[14:56:35] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":25.52,"power":0.120,"vy":0.37}
+[14:56:36] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":95.7,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":0.19,"power":0.068,"pitch":2,"keys":"D","x":-9841.2,"z":4823.0,"targetDist":-1.0}
+[14:56:38] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":87.5,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.27,"power":0.120,"pitch":-0,"keys":"","x":-9841.2,"z":4823.0,"targetDist":-1.0}
+[14:56:40] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":84.0,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.32,"power":0.038,"pitch":2,"keys":"U","x":-9841.2,"z":4823.1,"targetDist":-1.0}
+[14:56:42] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":75.0,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":-0,"keys":"D","x":-9841.2,"z":4823.0,"targetDist":-1.0}
+[14:56:42] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":225,"loadedChunks":2522,"manager":"chunkLoadStatuses=LOADED (of 410) chunkVisibility=TICKING (of 410) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[14:57:10] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-9350, 151, 8959","crew":"kingdom_guard","depot":"-9353, 150, 8956"}
+[14:57:14] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9366, 140, 8944","off":19.8}
+[14:57:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9366, 140, 8944","off":19.8}
+[14:57:16] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9372, 147, 8956","off":33.5}
+[14:57:16] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9371, 133, 8978","off":54.8}
+[14:57:16] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9366, 140, 8944","off":19.8}
+[14:57:17] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9366, 140, 8944","off":19.8}
+[14:57:17] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":24.20,"power":0.120,"vy":0.37}
+[14:57:18] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9369, 147, 8950","off":27.1}
+[14:57:18] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9366, 140, 8944","off":19.8}
+[14:57:18] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9364, 132, 8934","via":"-9368, 140, 8952","off":28.7}
+[14:57:18] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":94.4,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.02,"vy":0.20,"power":0.068,"pitch":2,"keys":"D","x":-9841.3,"z":4823.1,"targetDist":-1.0}
+[14:57:19] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9375, 147, 8952","off":32.1}
+[14:57:19] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9375, 140, 8946","off":27.6}
+[14:57:19] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9376, 141, 8952","off":31.3}
+[14:57:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9375, 147, 8951","off":31.5}
+[14:57:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9378, 140, 8945","off":25.3}
+[14:57:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9379, 141, 8949","off":27.9}
+[14:57:20] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":86.5,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.26,"power":0.120,"pitch":0,"keys":"","x":-9841.3,"z":4823.0,"targetDist":-1.0}
+[14:57:21] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9377, 147, 8949","off":28.1}
+[14:57:21] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9756, 68, 4874","via":"-9775, 67, 4880","off":30.4}
+[14:57:21] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9381, 140, 8947","off":24.5}
+[14:57:22] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9380, 147, 8946","off":24.9}
+[14:57:22] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":83.5,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.31,"power":0.038,"pitch":0,"keys":"U","x":-9841.3,"z":4823.1,"targetDist":-1.0}
+[14:57:22] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9756, 62, 4865","off":42.5}
+[14:57:22] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9757, 65, 4866","off":42.6}
+[14:57:23] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9756, 62, 4865","off":42.4}
+[14:57:24] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":74.5,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":2,"keys":"D","x":-9841.3,"z":4823.1,"targetDist":-1.0}
+[14:57:24] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9751, 67, 4868","off":37.1}
+[14:57:25] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9756, 68, 4874","via":"-9759, 62, 4867","off":17.5}
+[14:57:25] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9375, 142, 8957","off":36.8}
+[14:57:25] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9755, 62, 4865","off":41.5}
+[14:57:25] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9749, 68, 4870","off":34.6}
+[14:57:26] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9756, 68, 4874","via":"-9759, 62, 4867","off":17.3}
+[14:57:27] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9754, 62, 4865","off":40.6}
+[14:57:27] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9741, 68, 4875","off":25.0}
+[14:57:29] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9753, 62, 4865","off":39.8}
+[14:57:29] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9735, 68, 4882","off":15.3}
+[14:57:30] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9375, 142, 8958","off":37.7}
+[14:57:31] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9731, 80, 4886","via":"-9752, 62, 4865","off":39.6}
+[14:57:31] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":24.25,"power":0.120,"vy":0.37}
+[14:57:32] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-9388, 132, 8934","via":"-9378, 141, 8954","off":32.5}
+[14:57:32] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":94.4,"want":67.0,"ground":67,"dist":2.0,"err":0,"speed":0.02,"vy":0.20,"power":0.068,"pitch":2,"keys":"D","x":-9841.3,"z":4823.1,"targetDist":-1.0}
+[14:57:34] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":86.5,"want":67.0,"ground":67,"dist":1.9,"err":-1,"speed":0.00,"vy":-0.26,"power":0.120,"pitch":0,"keys":"","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:57:36] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":83.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.31,"power":0.038,"pitch":2,"keys":"U","x":-9840.9,"z":4822.7,"targetDist":-1.0}
+[14:57:38] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":74.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":-0,"keys":"D","x":-9840.9,"z":4822.7,"targetDist":-1.0}
+[14:57:40] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":450,"loadedChunks":4203,"manager":"chunkLoadStatuses=LOADED (of 771) chunkVisibility=TICKING (of 771) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[14:57:45] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":24.25,"power":0.120,"vy":0.37}
+[14:57:46] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":94.4,"want":67.0,"ground":67,"dist":2.0,"err":-1,"speed":0.02,"vy":0.20,"power":0.068,"pitch":2,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:57:48] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":86.5,"want":67.0,"ground":67,"dist":1.9,"err":-0,"speed":0.01,"vy":-0.26,"power":0.120,"pitch":0,"keys":"","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:57:50] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":83.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.31,"power":0.038,"pitch":0,"keys":"U","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:57:52] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":74.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":3,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:57:59] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":24.25,"power":0.120,"vy":0.37}
+[14:58:00] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":94.4,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.02,"vy":0.20,"power":0.068,"pitch":-1,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:58:02] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":86.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.26,"power":0.120,"pitch":0,"keys":"","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:58:04] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":83.5,"want":67.0,"ground":67,"dist":1.9,"err":-0,"speed":0.01,"vy":-0.31,"power":0.038,"pitch":0,"keys":"U","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:58:06] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":74.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":-0,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:58:10] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":450,"loadedChunks":4203,"manager":"chunkLoadStatuses=LOADED (of 771) chunkVisibility=TICKING (of 771) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[14:58:13] [Server thread/INFO] [OROR Vehicles/]: HELI-LIFT {"id":"mi_28","climbed":24.25,"power":0.120,"vy":0.37}
+[14:58:14] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":113,"mode":"settle","y":94.4,"want":67.0,"ground":67,"dist":2.0,"err":-1,"speed":0.02,"vy":0.20,"power":0.068,"pitch":2,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:58:16] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":153,"mode":"settle","y":86.5,"want":67.0,"ground":67,"dist":1.9,"err":-0,"speed":0.01,"vy":-0.26,"power":0.120,"pitch":0,"keys":"","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:58:18] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":193,"mode":"settle","y":83.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.31,"power":0.038,"pitch":0,"keys":"U","x":-9840.9,"z":4822.6,"targetDist":-1.0}
+[14:58:20] [Server thread/INFO] [OROR Vehicles/]: HELI-TRACK {"t":233,"mode":"settle","y":74.5,"want":67.0,"ground":67,"dist":2.0,"err":-0,"speed":0.01,"vy":-0.00,"power":0.067,"pitch":3,"keys":"D","x":-9840.8,"z":4822.6,"targetDist":-1.0}
+[14:58:21] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=3 changedUnderWalk=0 reentries=0 active=true
+[14:58:21] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[14:58:21] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":3217}
