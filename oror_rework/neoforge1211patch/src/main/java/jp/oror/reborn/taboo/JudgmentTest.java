@@ -253,6 +253,9 @@ public final class JudgmentTest {
                 r.worst = Math.max(r.worst, ms);
                 r.n++;
                 r.guards |= !l.getEntitiesOfClass(RoyalMob.class, r.p.getBoundingBox().inflate(80), m -> m.getTarget() != null && m.getTarget().getTags().contains(Judgment.TAG)).isEmpty();
+                if (now % 15 == 0 && now - r.since < 300) {
+                    o.gods.forEach(g -> Judgment.LOG.info("JUDGMENT-STATE {} {} {}", now - r.since, g.spec.id, jp.oror.reborn.waza.WazaEngine.state(g)));
+                }
                 if (now - r.since < 600 || o.gods.isEmpty()) {
                     return;
                 }

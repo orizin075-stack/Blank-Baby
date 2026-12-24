@@ -128,6 +128,16 @@ public final class WazaEngine {
     /** The finishing techniques begun in fury, for the check. */
     public static int furies;
 
+    /** What it is at, for the check of the punishment. */
+    public static String state(Mob b) {
+        Brain br = brain(b);
+        long now = b.level().getGameTime();
+        LivingEntity t = b.getTarget();
+        return (br.cast == null ? "idle next " + (br.nextAt - now) : br.cast.w.name() + " tier " + br.cast.w.tier() + " " + br.cast.phase + " at " + (now - br.cast.start) + "/" + br.cast.w.length())
+            + " noAi " + b.isNoAi() + " frozen " + (b.getPersistentData().getLong("ororFreezeUntil") > now) + " foe " + (t == null ? "-" : t.getType().toShortString() + "@" + (int) b.distanceTo(t)) + " hush " + br.test
+            + " move '" + b.getPersistentData().getString("ororMove") + "'";
+    }
+
     private static Waza finisher(Mob b, Brain br, LivingEntity t, List<Waza> list) {
         double dist = b.distanceTo(t);
         boolean los = b.hasLineOfSight(t);
