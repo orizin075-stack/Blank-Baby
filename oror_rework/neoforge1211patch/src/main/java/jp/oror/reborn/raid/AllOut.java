@@ -107,6 +107,7 @@ public final class AllOut {
     private final Map<UUID, Float> dealt = new HashMap<>();
     private final Map<UUID, LivingEntity> hand = new HashMap<>();
     private final Map<UUID, Long> struck = new HashMap<>();
+    private final Map<UUID, Integer> hitsBy = new HashMap<>();
     private final Map<UUID, double[]> losses = new HashMap<>();
     private final Map<String, Float> sum = new TreeMap<>();
 
@@ -225,6 +226,15 @@ public final class AllOut {
         if ((t - this.since) % 200 < 10) {
             LOG.info("ALLOUT-STEP {\"t\":{},\"wave\":{},\"tanks\":{},\"helis\":{},\"generals\":{},\"relief\":{},\"militia\":{},\"guns\":{},\"shots\":{},\"rounds\":{},\"arrows\":{},\"dealt\":\"{}\",\"stations\":\"{}\"}", t - this.since, this.wave, tanks(), helis(),
                 this.generals.values().stream().filter(g -> g.mob.isAlive()).count(), this.men.size(), this.most_, this.guns, this.shots, this.rounds, this.arrows, parts(), this.stations.told());
+            StringBuilder air = new StringBuilder();
+            for (Entity v : vehicles()) {
+                if (v.isAlive() && "HELICOPTER".equals(Sbw.engine(v))) {
+                    CompoundTag p = v.getPersistentData().getCompound(RoyalPilots.KEY);
+                    air.append(air.isEmpty() ? "" : "; ").append(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath()).append(' ').append(p.getString("Mode")).append(" laid=").append(p.getBoolean("Laid")).append(" pressed=").append(p.getInt("Strafed"))
+                        .append(" spent=").append(p.getInt("Spent")).append(" off=").append(p.getInt("StrafeOff0")).append('/').append(p.getInt("StrafeOff1")).append(" hits=").append(this.hitsBy.getOrDefault(v.getUUID(), 0));
+                }
+            }
+            LOG.info("ALLOUT-AIR {\"t\":{},\"each\":\"{}\"}", t - this.since, air);
         }
     }
 
@@ -765,6 +775,7 @@ public final class AllOut {
             return;
         }
         a.struck.put(key, t);
+        a.hitsBy.merge(key, 1, Integer::sum);
         a.count(g, who, p);
     }
 

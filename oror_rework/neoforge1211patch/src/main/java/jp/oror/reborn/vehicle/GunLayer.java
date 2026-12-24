@@ -201,6 +201,62 @@ final class GunLayer {
 
     static int loads;
 
+    /**
+     * (r113) A helicopter's crew: whoever's gun looks at the enemy (within four degrees) presses fire, at that gun's own rate.
+     */
+    static void strafe(Entity v, CompoundTag p, LivingEntity target) {
+        long now = v.level().getGameTime();
+        Vec3 mid = target.getBoundingBox().getCenter();
+        Method m = shoot(v);
+        if (m == null) {
+            return;
+        }
+        for (Entity r : v.getPassengers()) {
+            if (!(r instanceof Mob gunner)) {
+                continue;
+            }
+            int seat = Sbw.call(v, "getSeatIndex", gunner) instanceof Number n ? n.intValue() : 0;
+            String next = "StrafeNext" + seat;
+            if (now < p.getLong(next)) {
+                continue;
+            }
+            try {
+                Object way = v.getClass().getMethod("getShootVec", Entity.class, float.class).invoke(v, gunner, 1F);
+                Object from = v.getClass().getMethod("getShootPos", Entity.class, float.class).invoke(v, gunner, 1F);
+                if (!(way instanceof Vec3 w) || !(from instanceof Vec3 f) || w.lengthSqr() < 1.0E-4) {
+                    p.putLong(next, now + 20);
+                    continue;
+                }
+                double off = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, w.normalize().dot(mid.subtract(f).normalize())))));
+                p.putInt("StrafeOff" + seat, (int) off);
+                if (off > 4) {
+                    continue;
+                }
+                if (!Boolean.TRUE.equals(Sbw.call(v, "canShoot", gunner)) && !(load(v, p, gunner) && Boolean.TRUE.equals(Sbw.call(v, "canShoot", gunner)))) {
+                    p.putLong(next, now + 10);
+                    continue;
+                }
+                m.invoke(v, gunner, target.getUUID(), mid);
+                p.putInt("Strafed", p.getInt("Strafed") + 1);
+                p.putLong(next, now + Math.max(2, intervalOf(v, gunner)));
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                p.putLong(next, now + 100);
+                if (failures++ < 5) {
+                    LOG.warn("GUN-LAYER {} could not strafe: {}", Supply.kind(v), ex.toString());
+                }
+            }
+        }
+    }
+
+    /** The seat's weapon's own rate, unrounded; ten ticks if unknown. */
+    private static long intervalOf(Entity v, Mob gunner) {
+        try {
+            return v.getClass().getMethod("vehicleWeaponRpm", LivingEntity.class).invoke(v, gunner) instanceof Number n && n.intValue() > 0 ? (long) Math.ceil(1200.0 / n.intValue()) : 10;
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return 10;
+        }
+    }
+
     /** One of the gun's own rounds (its kind's load, Supply) out of the vehicle's hold. */
     private static boolean takeRound(Entity v) {
         Supply.Hold hold = Supply.hold(v);

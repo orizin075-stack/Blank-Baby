@@ -927,6 +927,18 @@ public final class RoyalPilots {
             wantSpeed = v.horizontalCollision ? -0.15 : 0;
         }
         float pitch = (float) Mth.clamp((wantSpeed - along) * 30, -14, 16);
+        // (r113) its guns and rockets look where its nose looks: flown level, twenty-two blocks over its enemy, every burst went over a god's head (the war of the seven: 0 of 100 from the air). Three seconds in
+        // five, with a clear line, the nose is laid on him, and it hangs and slides on it instead of running at him
+        boolean laid = false;
+        if (target != null && !settling && !walled && pos.y > ground + 6 && Math.abs(err) < 25 && (now + (v.getId() & 63)) % 100 < 60) {
+            Vec3 mark = target.getBoundingBox().getCenter().subtract(pos.add(0, v.getBbHeight() * 0.4, 0));
+            double h = mark.horizontalDistance();
+            if (h > 10 && h < 90 && (now % 5 != 0 && p.getBoolean("Laid") || lineOfFire(v, target))) {
+                laid = true;
+                pitch = (float) Mth.clamp(-Math.toDegrees(Math.atan2(mark.y, h)), -20, 50);
+            }
+        }
+        p.putBoolean("Laid", laid);
         v.setXRot(pitch);
         Sbw.call(v, "setZRot", 0F);
         Sbw.heliKeys(v, up, false, false, false, false, down);
@@ -964,6 +976,10 @@ public final class RoyalPilots {
         // only a sideways run takes it round him); up to half a block a tick
         double wantSlip = target != null && pos.y > ground + 6 ? Mth.clamp(flat.dot(side) * 0.04, -0.5, 0.5) : 0;
         m = m.add(side.scale((wantSlip - slip) * 0.15));
+        if (laid) {
+            m = m.add(heading.scale((Mth.clamp(wantSpeed, -0.1, 0.3) - m.dot(heading)) * 0.35));
+            GunLayer.strafe(v, p, target);
+        }
         // (r63) the height held steady: the collective answers late, so the keys alone overshot and it bobbed three blocks up
         // and down every four seconds over its target (CI 190: 79.9 to 85.7 for a hold at 85); near the height wanted, the
         // climb or sink is eased a quarter of the way to the one wanted each tick, as a stability system would
