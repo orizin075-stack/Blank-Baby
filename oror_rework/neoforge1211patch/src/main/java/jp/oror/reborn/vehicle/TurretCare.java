@@ -31,7 +31,7 @@ import org.slf4j.LoggerFactory;
  * minute, a new guard comes (once in two minutes at most).</li>
  * </ul>
  */
-final class TurretCare {
+public final class TurretCare {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Vehicles");
     /** A gunner given no mind of his own while he sits at his gun: he gets it back when he no longer does. */
     public static final String GUNNER = "oror_gunner";

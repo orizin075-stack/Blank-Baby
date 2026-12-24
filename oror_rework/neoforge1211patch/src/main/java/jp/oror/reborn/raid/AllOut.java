@@ -590,7 +590,7 @@ public final class AllOut {
         if (!had.isEmpty()) {
             k.put("Item", had.save(this.level.registryAccess()));
         }
-        // his own out of his pocket (the village's gunsmith makes them: VillageArms), or one from the kingdom's armoury; a crossbow only where there are no guns in the world
+        // his own out of his pocket (the village's gunsmith makes them: VillageArms), or one from an old kingdom's armoury
         ItemStack arms = ItemStack.EMPTY;
         for (int i = 0; i < v.getInventory().getContainerSize() && arms.isEmpty(); i++) {
             if (gun(v.getInventory().getItem(i))) {
@@ -599,9 +599,11 @@ public final class AllOut {
             }
         }
         if (arms.isEmpty()) {
+            // (the user: "銃も自分たちで作るよね") where the villagers have built the kingdom up themselves there are the guns their own smiths have made and no others: who has none yet takes a crossbow
             int tier = 1 + this.level.random.nextInt(4);
-            String[] own = jp.oror.reborn.realm.Realms.guns(this.level, this.place.middle(), tier);
-            arms = own == null ? jp.oror.reborn.RealmBridge.gun(this.level, tier) : jp.oror.reborn.RealmBridge.gun(this.level, own);
+            if (jp.oror.reborn.realm.Realms.guns(this.level, this.place.middle(), tier) == null) {
+                arms = jp.oror.reborn.RealmBridge.gun(this.level, tier);
+            }
         }
         this.guns += arms.isEmpty() ? 0 : 1;
         if (!arms.isEmpty()) {
