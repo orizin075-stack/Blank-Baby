@@ -81,7 +81,6 @@ final class Scouts {
         v.setDropChance(EquipmentSlot.MAINHAND, 1F);
         v.setPersistenceRequired();
         v.addTag(TAG);
-        v.getPersistentData().putBoolean("OrorWanderer", true);
         l.addFreshEntity(v);
         k.who = v;
         OUT.add(k);
@@ -106,12 +105,16 @@ final class Scouts {
                 OUT.remove(i);
                 last = "caught";
                 Purge.LOG.info("SCOUT-CAUGHT {\"den\":\"{}\",\"by\":\"{}\"}", k.den.name(), v.getLastDamageSource() == null ? "?" : v.getLastDamageSource().getMsgId());
+                if (v.getLastDamageSource() != null && v.getLastDamageSource().getEntity() instanceof ServerPlayer p && RebelPact.friend(p)) {
+                    RebelPact.addFavour(p, 3);
+                }
                 Purge.tell(l, k.den.center(), 160, "§8【偵察】王国の偵察兵は、戻らなかった。" + k.den.name() + "のことは、まだ王国に知られていない");
                 continue;
             }
             if (v.isRemoved() || now - k.since > 6000) {
                 OUT.remove(i);
                 last = "lost";
+                Purge.LOG.info("SCOUT-LOST {\"den\":\"{}\",\"removed\":\"{}\",\"post\":{},\"after\":{}}", k.den.name(), v.getRemovalReason(), k.post, now - k.since);
                 if (!v.isRemoved()) {
                     v.discard();
                 }

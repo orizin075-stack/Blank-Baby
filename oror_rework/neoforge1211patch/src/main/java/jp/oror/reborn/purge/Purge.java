@@ -343,6 +343,9 @@ public final class Purge {
         if (o.wave >= o.waves && o.army.isEmpty() && t > o.nextWave - 500) {
             end(o, "raiders");
         } else if (raiders.isEmpty() && !stand && o.wave < o.waves) {
+            if (t < o.nextWave - 200) {
+                return;                                                 // twenty seconds between two waves at the least
+            }
             wave(o, t);                                                 // to the last of them: the next comes at once, on whoever still crawls out
         } else if (raiders.isEmpty() && !stand) {
             if (o.quiet < 0) {
