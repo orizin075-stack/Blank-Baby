@@ -724,16 +724,16 @@ public final class AllOut {
             return switch (m.role()) {
                 case KING -> 1;
                 case GENERAL -> playing ? 0.012 : 0.022;
-                case BODYGUARD, SAGE -> playing ? 0.12 : 0.3;
-                case IMPERIAL, ARCHMAGE -> playing ? 0.15 : 0.4;
-                case MAGE -> playing ? 0.25 : 0.6;
-                case GUARD -> playing ? 0.3 : 0.8;
+                case BODYGUARD, SAGE -> playing ? 0.035 : 0.09;
+                case IMPERIAL, ARCHMAGE -> playing ? 0.045 : 0.12;
+                case MAGE -> playing ? 0.06 : 0.17;
+                case GUARD -> playing ? 0.07 : 0.2;
             };
         }
         if (x.getTags().contains(CHAMPION)) {
-            return playing ? 0.08 : 0.2;
+            return playing ? 0.03 : 0.08;
         }
-        return x instanceof IronGolem ? playing ? 0.25 : 0.6 : playing ? 0.45 : 1;
+        return x instanceof IronGolem ? playing ? 0.06 : 0.16 : playing ? 0.1 : 0.3;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -758,6 +758,23 @@ public final class AllOut {
         float take = (float) Math.min(e.getNewDamage(), room);
         w[1] += take;
         e.setNewDamage(take);
+    }
+
+    /** (OwnShellsMixin) A machine's plates hold as long as a man does: of its whole strength, so much a second. (The first helicopters were down before they had fired.) */
+    public static float plates(Entity v, DamageSource s, float amount) {
+        AllOut a = now;
+        if (a == null || !(s.getEntity() instanceof SupremeEntity g) || !GodInvasion.foe(g) || !v.getTags().contains(RoyalPilots.CREWED) || !(Sbw.call(v, "getMaxHealth") instanceof Number whole)) {
+            return amount;
+        }
+        long t = a.level.getGameTime();
+        double[] w = a.losses.computeIfAbsent(v.getUUID(), k -> new double[] {-1000, 0});
+        if (t - w[0] >= 20) {
+            w[0] = t;
+            w[1] = 0;
+        }
+        float take = (float) Math.min(amount, Math.max(0, (Whim.playing(g) ? 0.03 : 0.08) * whole.floatValue() - w[1]));
+        w[1] += take;
+        return take;
     }
 
     // ------------------------------------------------------------------------------------- how it ends

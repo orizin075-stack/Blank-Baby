@@ -19,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity", remap = false)
 public abstract class OwnShellsMixin {
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"), argsOnly = true, remap = false, require = 0)
+    private float oror$plates(float amount, DamageSource source) {
+        return jp.oror.reborn.raid.AllOut.plates((Entity) (Object) this, source, amount);
+    }
+
     @Inject(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void oror$ownShells(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         Entity me = (Entity) (Object) this;
