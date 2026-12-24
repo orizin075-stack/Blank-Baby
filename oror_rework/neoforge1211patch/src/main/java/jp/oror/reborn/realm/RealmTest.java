@@ -216,7 +216,8 @@ public final class RealmTest {
             // one of them falls down a shaft that closes over him
             r.pit = m.crew.hands.get(0).mob;
             BlockPos c = m.center.offset(22, 0, 22);
-            r.hole = new BlockPos(c.getX(), Math.max(level.getMinBuildHeight() + 8, Land.ground(level, c.getX(), c.getZ()) - 7), c.getZ());
+            int g = Land.ground(level, c.getX(), c.getZ());
+            r.hole = new BlockPos(c.getX(), (g == Land.WET || g == Land.BUILT ? m.center.getY() - 1 : g) - 7, c.getZ());
             for (BlockPos p : BlockPos.betweenClosed(r.hole.offset(-1, -1, -1), r.hole.offset(1, 2, 1))) {
                 boolean in = p.getX() == r.hole.getX() && p.getZ() == r.hole.getZ() && p.getY() >= r.hole.getY() && p.getY() < r.hole.getY() + 2;
                 level.setBlock(p, (in ? net.minecraft.world.level.block.Blocks.AIR : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
