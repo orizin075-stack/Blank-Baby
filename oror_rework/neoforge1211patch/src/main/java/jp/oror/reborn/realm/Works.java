@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
@@ -25,17 +26,29 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
 
 /**
- * (r113) A building going up: first its ground (trees felled whole, the floor's ground made level, the land round it
- * sloped to it), then block after block. Made anew from its Lot when the land is loaded again.
+ * (r113) A building going up: first its ground (the trees felled, the floor's ground made level, the land round it sloped to it), then block after block, then
+ * the path to its door. What comes next is asked for ({@link #next}) and done ({@link #act}) one stroke at a time, by whoever stands there (Crew); the check has it
+ * done all at once ({@link #work}). Made anew from its Lot when the land is loaded again.
  */
 final class Works {
     private record Op(BlockPos at, BlockState state) {
     }
 
+    /** What a stroke is: a tree (each hand takes one of its own: claim), the ground, a block, a stretch of wall, a step of path, the eye going over the land. */
+    enum Kind {
+        FELL, EARTH, LAY, WALL, ROAD, LOOK
+    }
+
+    record Step(Kind kind, BlockPos at, BlockState block) {
+    }
+
     private final Lot lot;
     private final Plan plan;
     private final List<Op> earth = new ArrayList<>();
-    private int dug;
+    private final java.util.ArrayDeque<BlockPos> trees = new java.util.ArrayDeque<>();
+    private int dug, claimed, paved;
+    /** The path to the door: where, and whether a lamp stands beside. */
+    private List<int[]> way;
     BlockPos last;
 
     Works(ServerLevel l, Realm r, Lot lot, Plan plan) {
@@ -60,6 +73,7 @@ final class Works {
         BlockState base = (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.COBBLESTONE).defaultBlockState();
         int f = lot.y;
         List<Op> fill = new ArrayList<>();
+        List<BlockPos> trunks = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = lot.x - 4; x < lot.x + lot.w + 4; x++) {
             for (int z = lot.z - 4; z < lot.z + lot.d + 4; z++) {
@@ -83,7 +97,9 @@ final class Works {
                         }
                         if (Land.tree(s)) {
                             if (s.is(BlockTags.LOGS)) {
-                                Land.fell(l, m.immutable());
+                                if (!l.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LOGS)) {
+                                    trunks.add(m.immutable());
+                                }
                             } else {
                                 earth.add(new Op(m.immutable(), Blocks.AIR.defaultBlockState()));
                             }
@@ -104,6 +120,8 @@ final class Works {
             }
         }
         earth.addAll(fill);
+        trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));
+        trees.addAll(trunks);
     }
 
     private boolean taken(Realm r, int x, int z) {
@@ -115,60 +133,198 @@ final class Works {
         return false;
     }
 
-    // ------------------------------------------------------------------------------------- block after block
-    /** Up to so many blocks; true when the building stands. */
+    // ------------------------------------------------------------------------------------- stroke after stroke
+    /** Everything at once, up to so many blocks (the check's fast days); true when the building stands. */
     boolean work(ServerLevel l, Realm r, int blocks, boolean seen) {
-        if (plan == null) {
-            return lot.plan.startsWith("clear") ? clear(l, r, blocks, seen) : wall(l, r, blocks, seen);
-        }
-        for (int i = 0; i < blocks * 6 && dug < earth.size(); i++) {
-            Op o = earth.get(dug++);
-            if (o.state.isAir()) {
-                Land.air(l, o.at);
-            } else {
-                Land.put(l, o.at, o.state);
+        int left = blocks * 12;
+        while (true) {
+            Step s = next(l, r);
+            if (s == null) {
+                return true;
             }
-            last = o.at;
-            if (seen && dug % 12 == 0) {
-                show(l, o.at, o.state.isAir() ? Blocks.DIRT.defaultBlockState() : o.state);
-            }
-        }
-        if (dug < earth.size()) {
-            return false;
-        }
-        while (blocks > 0 && lot.step < plan.parts.size()) {
-            Plan.Part p = plan.parts.get(lot.step);
-            BlockPos at = plan.at(p, lot.turn, lot.x, lot.y, lot.z);
-            BlockState s = Plan.turned(p.state(), lot.turn), here = l.getBlockState(at);
-            if (s.isAir()) {
-                lot.step++;
-                if (!here.isAir() && Land.wild(here)) {
-                    Land.air(l, at);
-                }
-                continue;
-            }
-            if (here != s && !s.getCollisionShape(l, at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(at)).isEmpty()) {
-                return false; // someone stands there: the builders wait
-            }
-            if (r.store < 1) {
+            if (left <= 0) {
                 return false;
             }
-            lot.step++;
-            blocks--;
-            r.store--;
-            if (here == s) {
+            if (s.kind == Kind.FELL) {
+                BlockPos t = claim(l);
+                if (t != null) {
+                    ItemStack wood = Land.fell(l, t);
+                    r.store += wood.isEmpty() ? 0 : 8;
+                    last = t;
+                }
+                gone();
+                left -= 12;
                 continue;
             }
-            Land.put(l, at, s);
-            if (p.be() != null && r.dark && l.getBlockEntity(at) instanceof ChestBlockEntity c) {
-                c.setLootTable(BuiltInLootTables.PILLAGER_OUTPOST, l.random.nextLong());
+            int c = act(l, r, s, seen);
+            if (c < 0) {
+                return false;
             }
-            last = at;
-            if (seen) {
-                show(l, at, s);
+            left -= c;
+        }
+    }
+
+    /** What is to be done next; null when the building stands and its path is laid. */
+    Step next(ServerLevel l, Realm r) {
+        if (plan == null) {
+            if (lot.plan.startsWith("clear")) {
+                int h = reach(r), n = 2 * h + 1;
+                return lot.step < n * n && trees.size() < 4 ? new Step(Kind.LOOK, null, null) : !trees.isEmpty() || claimed > 0 ? new Step(Kind.FELL, null, null) : null;
+            }
+            int n = 2 * r.half + 1, side = lot.plan.charAt(4) - '0', o = Math.min(lot.step, n - 1) - r.half;
+            int x = r.center.getX() + (side == 1 ? r.half : side == 3 ? -r.half : o), z = r.center.getZ() + (side == 0 ? -r.half : side == 2 ? r.half : o);
+            return lot.step >= n ? null : new Step(Kind.WALL, new BlockPos(x, lot.aux == 0 ? r.center.getY() : lot.aux - 3, z), (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.STONE_BRICKS).defaultBlockState());
+        }
+        if (!trees.isEmpty() || claimed > 0) {
+            return new Step(Kind.FELL, null, null);
+        }
+        while (dug < earth.size()) {
+            Op o = earth.get(dug);
+            BlockState here = l.getBlockState(o.at);
+            if (here != o.state && !(here.isAir() && o.state.isAir())) {
+                return new Step(Kind.EARTH, o.at, o.state.isAir() ? here : o.state);
+            }
+            dug++;
+        }
+        while (lot.step < plan.parts.size()) {
+            Plan.Part p = plan.parts.get(lot.step);
+            BlockPos at = plan.at(p, lot.turn, lot.x, lot.y, lot.z);
+            BlockState s = Plan.turned(p.state(), lot.turn);
+            if (!s.isAir()) {
+                return new Step(Kind.LAY, at, s);
+            }
+            lot.step++;
+            BlockState here = l.getBlockState(at);
+            if (!here.isAir() && Land.wild(here)) {
+                Land.air(l, at);
             }
         }
-        return lot.step >= plan.parts.size();
+        if (way == null) {
+            way = lot.plan.equals("square") || lot.plan.startsWith("corner") ? List.of() : road(l, r, door(lot));
+        }
+        return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], lot.y, way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
+    }
+
+    /** One stroke at what comes next. What it took (a block: 12), or -1: it cannot be done now (no material, or someone stands there). */
+    int act(ServerLevel l, Realm r, Step s, boolean seen) {
+        switch (s.kind) {
+            case LOOK -> {
+                look(l, r);
+                return 12;
+            }
+            case EARTH -> {
+                Op o = earth.get(dug++);
+                if (o.state.isAir()) {
+                    if (s.block.is(BlockTags.BASE_STONE_OVERWORLD) || s.block.is(Blocks.SANDSTONE)) {
+                        r.store += 0.5;                                // the stone they dig out is stone to build with
+                    }
+                    Land.air(l, o.at);
+                } else {
+                    Land.put(l, o.at, o.state);
+                }
+                last = o.at;
+                if (seen && dug % 3 == 0) {
+                    show(l, o.at, s.block);
+                }
+                return 2;
+            }
+            case LAY -> {
+                Plan.Part p = plan.parts.get(lot.step);
+                BlockState here = l.getBlockState(s.at);
+                if (r.store < 1 || here != s.block && !s.block.getCollisionShape(l, s.at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(s.at)).isEmpty()) {
+                    return -1;                                         // no material; or someone stands there: the builders wait
+                }
+                lot.step++;
+                r.store--;
+                if (here != s.block) {
+                    Land.put(l, s.at, s.block);
+                    if (p.be() != null && r.dark && l.getBlockEntity(s.at) instanceof ChestBlockEntity c) {
+                        c.setLootTable(BuiltInLootTables.PILLAGER_OUTPOST, l.random.nextLong());
+                    }
+                    last = s.at;
+                    if (seen) {
+                        show(l, s.at, s.block);
+                    }
+                }
+                return 12;
+            }
+            case WALL -> {
+                int used = wall(l, r, seen);
+                return used < 0 ? -1 : Math.max(2, used * 12);
+            }
+            case ROAD -> {
+                int[] c = way.get(paved++);
+                if (c[2] != 0) {
+                    lamp(l, r, c[0], c[1]);
+                } else {
+                    path(l, r, c[0], c[1]);
+                }
+                last = s.at;
+                if (seen && paved % 3 == 0) {
+                    show(l, new BlockPos(c[0], l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c[0], c[1]) - 1, c[1]), Blocks.DIRT_PATH.defaultBlockState());
+                }
+                return 2;
+            }
+            default -> {
+                return 12;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- the trees
+    /** A tree for one pair of hands; null: the others have what is left. gone() when it is down, or given up. */
+    BlockPos claim(ServerLevel l) {
+        while (!trees.isEmpty()) {
+            BlockPos t = trees.poll();
+            if (l.getBlockState(t).is(BlockTags.LOGS)) {
+                claimed++;
+                return t;
+            }
+        }
+        claimed++;
+        return null;
+    }
+
+    void gone() {
+        claimed = Math.max(0, claimed - 1);
+    }
+
+    /** Left standing by the one who had it: another takes it. */
+    void back(BlockPos t) {
+        gone();
+        trees.add(t);
+    }
+
+    private int reach(Realm r) {
+        return lot.plan.endsWith("0") ? 28 : r.half + 5;
+    }
+
+    /** The eye goes over the next rows of the land for trees (one in seven is left standing). */
+    private void look(ServerLevel l, Realm r) {
+        int h = reach(r), n = 2 * h + 1;
+        for (int k = 0; k < 160 && lot.step < n * n && trees.size() < 8; k++) {
+            int i = lot.step++, x = r.center.getX() - h + i % n, z = r.center.getZ() - h + i / n;
+            BlockPos t = trunk(l, x, z);
+            if (t != null && (Math.floorMod(x * 31 + z * 17, 7) != 0 || Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < 12)) {
+                trees.add(t);
+            }
+        }
+    }
+
+    /** The foot of the tree that stands there, or null. */
+    static BlockPos trunk(ServerLevel l, int x, int z) {
+        int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int q = 0; q < 48; q++) {
+            BlockState s = l.getBlockState(m.set(x, y - q, z));
+            if (s.is(BlockTags.LOGS) && Land.earth(l.getBlockState(m.below()))) {
+                return m.immutable();
+            }
+            if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced() && !s.is(Blocks.VINE) && !s.is(Blocks.COCOA)) {
+                return null;
+            }
+        }
+        return null;
     }
 
     static void show(ServerLevel l, BlockPos at, BlockState s) {
@@ -178,7 +334,8 @@ final class Works {
     }
 
     // ------------------------------------------------------------------------------------- the wall between gates and corner towers
-    private boolean wall(ServerLevel l, Realm r, int blocks, boolean seen) {
+    /** The next stretch of it: the blocks used, or -1 without material. */
+    private int wall(ServerLevel l, Realm r, boolean seen) {
         int side = lot.plan.charAt(4) - '0', n = 2 * r.half + 1;
         int ox = side == 1 ? 1 : side == 3 ? -1 : 0, oz = side == 0 ? -1 : side == 2 ? 1 : 0;
         boolean gate = false, low = false, high = false;
@@ -190,9 +347,9 @@ final class Works {
         }
         // where no gate could stand: an opening on dry land, the wall closed over water
         int way = gate ? 7 : Land.ground(l, r.center.getX() + ox * r.half, r.center.getZ() + oz * r.half) == Land.WET ? -1 : 2;
-        while (blocks > 0 && lot.step < n) {
+        while (lot.step < n) {
             if (r.store < 10) {
-                return false;
+                return -1;
             }
             int o = lot.step - r.half, i = lot.step++;
             if (Math.abs(o) <= way || o < -r.half + 5 && low || o > r.half - 5 && high) {
@@ -200,7 +357,6 @@ final class Works {
             }
             int x = r.center.getX() + (ox != 0 ? ox * r.half : o), z = r.center.getZ() + (oz != 0 ? oz * r.half : o);
             int used = column(l, r, x, z, ox, oz, i, o == Math.max(way, 2) + 1);
-            blocks -= Math.max(1, used);
             r.store -= used;
             if (used > 0) {
                 last = new BlockPos(x, lot.aux, z);
@@ -208,40 +364,9 @@ final class Works {
                     show(l, last, Blocks.STONE_BRICKS.defaultBlockState());
                 }
             }
+            return used;
         }
-        return lot.step >= n;
-    }
-
-    /** The trees within the place felled, a row at a time (one in seven left standing): they are the wood for what comes next. */
-    private boolean clear(ServerLevel l, Realm r, int blocks, boolean seen) {
-        int h = lot.plan.endsWith("0") ? 28 : r.half + 5, n = 2 * h + 1;
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int k = 0; k < blocks * 12 && lot.step < n * n; k++) {
-            int i = lot.step++, x = r.center.getX() - h + i % n, z = r.center.getZ() - h + i / n;
-            int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-            for (int q = 0; q < 48; q++) {
-                BlockState s = l.getBlockState(m.set(x, y - q, z));
-                if (s.is(BlockTags.LOGS) && Land.earth(l.getBlockState(m.below()))) {
-                    if (Math.floorMod(x * 31 + z * 17, 7) != 0 || Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < 12) {
-                        BlockPos at = m.immutable();
-                        Land.fell(l, at);
-                        if (l.getBlockState(at).isAir()) {
-                            r.store += 8;
-                            last = at;
-                            blocks--;
-                            if (seen) {
-                                show(l, at, s);
-                            }
-                        }
-                    }
-                    break;
-                }
-                if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced() && !s.is(Blocks.VINE) && !s.is(Blocks.COCOA)) {
-                    break;
-                }
-            }
-        }
-        return lot.step >= n * n;
+        return 0;
     }
 
     private int column(ServerLevel l, Realm r, int x, int z, int ox, int oz, int i, boolean ladder) {
@@ -354,7 +479,7 @@ final class Works {
         };
     }
 
-    /** Whoever was walled in comes out at the door; the path to the middle is laid. */
+    /** Whoever was walled in comes out at the door. */
     void finish(ServerLevel l, Realm r) {
         if (plan == null) {
             return;
@@ -366,21 +491,19 @@ final class Works {
                 e.teleportTo(door.getX() + .5, y + 1, door.getZ() + .5);
             }
         }
-        if (!lot.plan.equals("square") && !lot.plan.startsWith("corner")) {
-            road(l, r, door);
-        }
     }
 
-    /** A path two wide from there to the middle, on natural ground only, round the other buildings; a lamp every ten steps. */
-    static void road(ServerLevel l, Realm r, BlockPos from) {
+    /** A path two wide from there to the middle, on natural ground only, round the other buildings; a lamp every ten steps. {x, z, lamp} step by step. */
+    static List<int[]> road(ServerLevel l, Realm r, BlockPos from) {
+        List<int[]> out = new ArrayList<>();
         int x = from.getX(), z = from.getZ(), cx = r.center.getX(), cz = r.center.getZ();
         for (int i = 0; i < 110 && Math.max(Math.abs(x - cx), Math.abs(z - cz)) > 6; i++) {
             boolean alongX = Math.abs(x - cx) > Math.abs(z - cz);
             for (int k = 0; k < 2; k++) {
-                path(l, r, x + (alongX ? 0 : k), z + (alongX ? k : 0));
+                out.add(new int[] {x + (alongX ? 0 : k), z + (alongX ? k : 0), 0});
             }
             if (i % 10 == 4) {
-                lamp(l, r, x + (alongX ? 0 : 2), z + (alongX ? 2 : 0));
+                out.add(new int[] {x + (alongX ? 0 : 2), z + (alongX ? 2 : 0), 1});
             }
             int sx = Integer.signum(cx - x), sz = Integer.signum(cz - z);
             if (sx == 0 && sz == 0) {
@@ -398,6 +521,7 @@ final class Works {
                 x += sx != 0 ? sx : 1;
             }
         }
+        return out;
     }
 
     private static boolean inLot(Realm r, int x, int z) {

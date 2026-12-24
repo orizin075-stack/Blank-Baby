@@ -41,6 +41,10 @@ public final class RealmTest {
         long began;
         Realm realm, child;
         boolean sent;
+        // the hands (first): the villagers', the illagers'
+        int hands;
+        boolean stuffed, tidy;
+        Map<String, Integer> had;
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>(), steps = new ArrayList<>();
         int stage;
@@ -121,6 +125,10 @@ public final class RealmTest {
     private static void step(Run r) {
         ServerLevel level = r.level;
         long now = level.getGameTime();
+        if (r.hands < 2) {
+            hands(r, level, now);
+            return;
+        }
         if (r.realm == null) {
             r.side++;
             if (r.side > 1) {
@@ -163,6 +171,116 @@ public final class RealmTest {
         boolean whole = m.kingdom && r.child != null && r.child.next >= Realm.STAGES[0] && Realms.get(level).guns(level, m) > 0;
         if (whole || gone || now - r.began > LONGEST) {
             report(r, m, now, gone);
+        }
+    }
+
+    /**
+     * (r113, the user: "木の伐採や地面の整地とかきちんと自分で行うように 建築やチェスト整理とかできてる？") At their own pace, with material enough: eight of them build a store,
+     * cut the trees round their middle, carry the wood in, lay the path and put a jumble of things in the chests in order. How much of it was done by a hand that was there.
+     */
+    private static void hands(Run r, ServerLevel level, long now) {
+        boolean dark = r.hands == 1;
+        if (r.realm == null) {
+            BlockPos at = TestGround.dry(level, -5200, dark ? 11400 : 8800, 56, 170);
+            force(r, at, 6);
+            Realms.hurry = false;
+            level.setDayTime(level.getDayTime() / 24000 * 24000 + 1000);
+            level.setWeatherParameters(24000, 0, false, false);
+            r.realm = Realms.plant(level, dark, at, 8);
+            r.realm.next = Realm.WORKS.indexOf("store");
+            r.realm.store = 1500;
+            r.realm.nextFound = now + 100000;
+            r.stuffed = r.tidy = false;
+            r.began = now;
+            Crew.laid = Crew.moved = Crew.felled = Crew.hauled = Crew.paved = Crew.gathered = Crew.afar = Keeper.carried = Keeper.rounds = 0;
+            for (int i = 0; i < 7; i++) {
+                double a = i * 0.9;
+                tree(level, at.getX() + (int) (Math.cos(a) * 24), at.getZ() + (int) (Math.sin(a) * 24));
+            }
+            Realms.LOG.info("REALM-HANDS-BEGIN {\"dark\":{},\"at\":\"{}\"}", dark, at.toShortString());
+            return;
+        }
+        Realm m = r.realm;
+        long t = now - r.began;
+        if (!r.stuffed && m.has("store")) {
+            r.stuffed = true;
+            var chests = Keeper.chests(level, m);
+            String[] things = {"bread 5", "oak_log 10", "cobblestone 30", "iron_ingot 7", "bread 9", "stone 12", "iron_sword 1", "oak_planks 20", "iron_ingot 11", "wheat 8", "coal 6", "cobblestone 40", "arrow 16", "string 3", "iron_ingot 20", "arrow 9"};
+            for (int i = 0; i < things.length && !chests.isEmpty(); i++) {
+                String[] q = things[i].split(" ");
+                chests.get(i % Math.min(4, chests.size())).setItem(3 + i % 23, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(q[0])), Integer.parseInt(q[1])));
+            }
+            r.had = stock(level, m);
+            if (m.crew != null) {
+                m.crew.keeper.next = 0;
+            }
+        }
+        if (t % 600 == 0) {
+            StringBuilder who = new StringBuilder();
+            if (m.crew != null) {
+                for (Crew.Hand h : m.crew.hands) {
+                    who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : ""));
+                }
+            }
+            Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
+                m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, (int) m.store, m.head, who);
+        }
+        boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
+        if (!all && t < 6000) {
+            return;
+        }
+        boolean tidy = dark || m.crew != null && Keeper.rounds > 0;
+        Map<String, Integer> is = stock(level, m);
+        boolean kept = r.had != null && java.util.stream.Stream.of("iron_ingot", "iron_sword", "arrow", "string").allMatch(k -> r.had.getOrDefault(k, 0).equals(is.getOrDefault(k, 0)));
+        int kinds = 0;
+        for (var c : Keeper.chests(level, m)) {
+            java.util.Set<Keeper.Sort> in = new java.util.HashSet<>();
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                if (!c.getItem(i).isEmpty()) {
+                    in.add(Keeper.sort(c.getItem(i)));
+                }
+            }
+            kinds = Math.max(kinds, in.size());
+        }
+        boolean pass = Crew.laid > 200 && Crew.moved > 0 && Crew.felled >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
+        Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
+            dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
+        if (!pass) {
+            r.failed.add("hands " + (dark ? "dark" : "folk"));
+        }
+        Realms.get(level).people(level, m).forEach(Entity::discard);
+        Realms.get(level).remove(m);
+        release(r);
+        r.realm = null;
+        r.hands++;
+    }
+
+    private static Map<String, Integer> stock(ServerLevel level, Realm m) {
+        Map<String, Integer> o = new TreeMap<>();
+        for (var c : Keeper.chests(level, m)) {
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                if (!c.getItem(i).isEmpty()) {
+                    o.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getItem(i).getItem()).getPath(), c.getItem(i).getCount(), Integer::sum);
+                }
+            }
+        }
+        return o;
+    }
+
+    /** An oak, so that there is one to cut. */
+    private static void tree(ServerLevel l, int x, int z) {
+        int g = Land.ground(l, x, z);
+        if (g == Land.WET || g == Land.BUILT) {
+            return;
+        }
+        var leaf = net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 1);
+        for (BlockPos p : BlockPos.betweenClosed(x - 2, g + 4, z - 2, x + 2, g + 6, z + 2)) {
+            if (l.getBlockState(p).isAir()) {
+                l.setBlock(p, leaf, 2);
+            }
+        }
+        for (int y = 1; y <= 5; y++) {
+            l.setBlock(new BlockPos(x, g + y, z), net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState(), 2);
         }
     }
 

@@ -13,12 +13,16 @@ on:
         description: 'only these server tests (comma list; empty: all)'
         required: false
         default: ''
+      lane:
+        description: '(r113) a name: beside the run without one, its texts and world pictures in out/lane_<name>, no jar'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: oror1211-${{ github.ref }}
+  group: oror1211-${{ github.ref }}-${{ inputs.lane }}
   cancel-in-progress: true
 
 jobs:
@@ -468,7 +472,14 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f oror_rework/neoforge1211patch/out
+          if [ -n "${{ inputs.lane }}" ]; then                       # (r113) a run beside another: only its words, in a place of its own
+            O=oror_rework/neoforge1211patch/out; L=$O/lane_${{ inputs.lane }}; T=$(mktemp -d)
+            find $O -maxdepth 1 -name '*.txt' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; ; find $O/worldshots -maxdepth 1 -name 'realm*' -newer oror_rework/neoforge1211patch/build.gradle -exec cp {} $T/ \; 2>/dev/null || true
+            cp $O/worldshots/colors.json $T/ 2>/dev/null || true
+            git checkout -q -- $O; mkdir -p $L; cp $T/* $L/; git add -f $L
+          else
+            git add -f oror_rework/neoforge1211patch/out
+          fi
           git commit -m "OROR 1.21.1 patch build ${GITHUB_SHA::7}: ${{ job.status }} [skip ci]" || exit 0
           # another run's result landed first (a cancelled run's, say): this run's out/ wins (in a rebase "theirs" is
           # the commit being replayed); the result was lost to such a conflict once

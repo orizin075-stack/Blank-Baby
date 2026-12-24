@@ -51,7 +51,7 @@ import org.slf4j.LoggerFactory;
  * <ul>
  * <li>its people bring in material (the more people, the more; stone and wood to spare in the village's chests goes in too)
  * and build, block by block, in the order of Realm.WORKS: homes, fields, a store, the gunsmiths' house, a watch-tower, an
- * inn, barracks, gates, walls, gun bastions, a castle; three of them walk to the work and build at it;</li>
+ * inn, barracks, gates, walls, gun bastions, a castle; every stroke of it is done by one of them, there, with his tool (Crew), and one keeps the store in order (Keeper);</li>
  * <li>its homes bring people: children in the villages, recruits in the camps;</li>
  * <li>from the gunsmiths' house on they make guns: the villagers as before (VillageArms), the illagers for their own;</li>
  * <li>as a town it sends four out to look for ground for a new village, 170 to 330 blocks away: they leave, and the new
@@ -112,6 +112,7 @@ public final class Realms extends SavedData {
     }
 
     public void remove(Realm r) {
+        r.crew = null;
         all.remove(r);
         setDirty();
     }
@@ -363,13 +364,13 @@ public final class Realms extends SavedData {
 
     // ------------------------------------------------------------------------------------- the building
     private void build(ServerLevel level, Realm r, long now) {
-        if (r.work == null) {
+        if (!hurry && now % 5 != 0) {
             return;
         }
-        if (r.site == null) {
-            if ((now & 15) != 0 || !Works.loaded(level, r, r.work)) {
-                return;
-            }
+        if (r.site != null && (r.work == null || !Works.loaded(level, r, r.work))) {
+            r.site = null;
+        }
+        if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r.dark, planName(r.work.plan));
             if (p == null && !r.work.bare()) {
                 r.work = null;
@@ -379,34 +380,32 @@ public final class Realms extends SavedData {
             }
             r.site = new Works(level, r, r.work, p);
         }
-        boolean seen = false;
-        for (ServerPlayer p : level.players()) {
-            seen |= p.blockPosition().distSqr(r.site.last) < 96 * 96;
-        }
-        int blocks;
-        if (hurry) {
-            blocks = 160;
-        } else if (seen) {
-            // before one's eyes: a block every other tick at most, and the villagers sleep at night
-            if ((now & 1) != 0 || !r.dark && level.isNight() || r.head < 1) {
-                return;
+        if (hurry) {                                                    // the check's fast days: at once
+            if (r.site != null) {
+                if (r.site.work(level, r, 160, false)) {
+                    done(level, r, now);
+                }
+                setDirty();
             }
-            blocks = 1;
-        } else {
-            blocks = 4;
-        }
-        if ((now & 15) == 0 && !Works.loaded(level, r, r.work)) {
-            r.site = null;
             return;
         }
-        if (r.site.work(level, r, blocks, seen)) {
+        // (r113, "木の伐採や地面の整地とかきちんと自分で") by its people's own hands, or not at all
+        if (!level.isPositionEntityTicking(r.center)) {
+            r.crew = null;
+            return;
+        }
+        if (r.crew == null) {
+            r.crew = new Crew();
+        }
+        if (r.crew.tick(level, r, this, now) && r.site != null) {
             done(level, r, now);
         }
-        r.lastWork = now;
-        setDirty();
+        if (r.site != null) {
+            setDirty();
+        }
     }
 
-    private static String planName(String work) {
+    static String planName(String work) {
         int k = work.indexOf(':');
         String n = k < 0 ? work : work.substring(0, k);
         return n.equals("corner") ? "tower" : n;
@@ -606,9 +605,6 @@ public final class Realms extends SavedData {
         if (now % 60 < 20 || hurry) {
             census(level, r, now);
         }
-        if (r.work != null && !hurry && !level.players().isEmpty()) {
-            workers(level, r);
-        }
         if (!r.dark && now % 1200 < 20 && r.village != null) {
             int got = RealmBridge.surplus(level, r.village);
             if (got > 0) {
@@ -716,54 +712,6 @@ public final class Realms extends SavedData {
             x.setCanJoinRaid(false);
         }
         return m;
-    }
-
-    /** Three walk to the building and work at it. */
-    private static void workers(ServerLevel level, Realm r) {
-        if (r.site == null || level.getGameTime() - r.lastWork > 40) {
-            return;
-        }
-        BlockPos at = r.site.last;
-        List<Mob> near = new ArrayList<>(level.getEntitiesOfClass(Mob.class, new AABB(r.work.middle()).inflate(44, 24, 44), x -> x.isAlive() && !x.isNoAi() && !x.isPassenger() && x.getTarget() == null
-            && !x.isSleeping() && !x.isBaby() && (r.dark ? x instanceof Raider && x.getPersistentData().hasUUID(KEY) : x instanceof Villager v && !v.isTrading() && !v.getPersistentData().getBoolean("OrorWanderer"))));
-        near.sort(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(at.getX(), at.getY(), at.getZ())));
-        for (int i = 0; i < Math.min(3, near.size()); i++) {
-            Mob m = near.get(i);
-            BlockPos foot = beside(level, r.work, at, i);
-            if (m.distanceToSqr(foot.getX() + .5, m.getY(), foot.getZ() + .5) > 9) {
-                if (m instanceof Villager v) {
-                    v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(foot, 0.6F, 1));
-                } else {
-                    m.getNavigation().moveTo(foot.getX() + .5, foot.getY(), foot.getZ() + .5, 0.9);
-                }
-            } else {
-                m.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
-                m.swing(InteractionHand.MAIN_HAND, true);
-            }
-        }
-    }
-
-    /** On the ground outside the building's walls, as near the last block as can be. */
-    private static BlockPos beside(ServerLevel level, Lot lot, BlockPos at, int i) {
-        if (lot.bare()) {
-            return new BlockPos(at.getX() + (i - 1) * 2, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX() + (i - 1) * 2, at.getZ() + 4), at.getZ() + 4);
-        }
-        int w = at.getX() - lot.x, e = lot.x + lot.w - 1 - at.getX(), n = at.getZ() - lot.z, s = lot.z + lot.d - 1 - at.getZ(), least = Math.min(Math.min(w, e), Math.min(n, s));
-        int x = at.getX(), z = at.getZ();
-        if (least == w) {
-            x = lot.x - 2;
-            z += i - 1;
-        } else if (least == e) {
-            x = lot.x + lot.w + 1;
-            z += i - 1;
-        } else if (least == n) {
-            z = lot.z - 2;
-            x += i - 1;
-        } else {
-            z = lot.z + lot.d + 1;
-            x += i - 1;
-        }
-        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
     }
 
     // ------------------------------------------------------------------------------------- guns

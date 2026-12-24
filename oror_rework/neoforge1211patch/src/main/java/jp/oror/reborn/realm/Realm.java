@@ -106,7 +106,7 @@ public final class Realm {
     // while the world runs only
     transient Works site;
     transient Trek trek;
-    transient long lastWork;
+    transient Crew crew;
 
     Realm(UUID id, boolean dark, BlockPos center) {
         this.id = id;

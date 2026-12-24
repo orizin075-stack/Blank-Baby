@@ -1,0 +1,476 @@
+package jp.oror.reborn.realm;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+
+/**
+ * (r113, the user: "村人が王国作るときは木の伐採や地面の整地とかきちんと自分で行うように 建築やチェスト整理とかできてる？") The hands of a growing place. Until now three of
+ * its people walked to the building and swung their arms while the work went on by itself. Now it goes on by them alone: up to six leave what they were at, take the
+ * tool for it, walk there, and every stroke is one of theirs - the trees cut one by one and the wood carried to the store, the ground dug and filled, block set on
+ * block, the path laid; where nobody stands, nothing is built. Without material they go out beyond the wall for trees, and set a sapling for each. One of them keeps
+ * the store: he goes from chest to chest and puts like to like (Keeper). By day only, the villagers; the illagers whenever it suits them.
+ */
+@EventBusSubscriber(modid = "oror_supreme_bosses")
+final class Crew {
+    private static final String MARK = "OrorCrewTool";
+    private static final int MOST = 6, EVERY = 5;
+    /** What was done by hand, for the check: blocks set, earth moved, trees cut, logs carried in, steps of path, and what no hand could reach. */
+    static int laid, moved, felled, hauled, paved, gathered, afar;
+
+    /** One of them at work. */
+    static final class Hand {
+        final Mob mob;
+        BlockPos tree;
+        int bites, wait, lost;
+        boolean out;                                                    // the tree is one beyond the wall, for its wood
+        ItemStack load = ItemStack.EMPTY;
+        BlockPos chest;
+
+        Hand(Mob mob) {
+            this.mob = mob;
+        }
+    }
+
+    final List<Hand> hands = new ArrayList<>();
+    final Keeper keeper = new Keeper();
+    private long stroke;
+
+    // ------------------------------------------------------------------------------------- the day's work
+    /** Every fifth tick. True when what was being built stands. */
+    boolean tick(ServerLevel l, Realm r, Realms db, long now) {
+        boolean hours = r.dark || l.isDay();
+        Keeper.shut(l, now);
+        if (now % 40 < EVERY || !hours) {
+            muster(l, r, hours);
+        }
+        if (hands.isEmpty()) {
+            stroke = now;
+            return false;
+        }
+        keeper.tick(l, r, this, now);
+        Works site = r.site;
+        for (int i = 0; i < hands.size(); i++) {
+            Hand h = hands.get(i);
+            if (h == keeper.hand) {
+                continue;
+            }
+            if (h.wait > 0) {
+                h.wait -= EVERY;
+                continue;
+            }
+            if (!h.load.isEmpty()) {
+                haul(l, r, h);
+                continue;
+            }
+            if (h.tree != null) {
+                cut(l, r, h, now);
+                continue;
+            }
+            Works.Step s = site == null ? null : site.next(l, r);
+            for (int k = 0; k < 6 && s != null && s.kind() == Works.Kind.LOOK; k++) {
+                site.act(l, r, s, false);
+                s = site.next(l, r);
+            }
+            if (site != null && s == null) {
+                return true;
+            }
+            if (s == null || s.kind() == Works.Kind.LOOK) {
+                idle(l, r, h, s == null);
+                continue;
+            }
+            if (s.kind() == Works.Kind.FELL) {
+                BlockPos t = site.claim(l);
+                if (t == null) {
+                    site.gone();
+                    idle(l, r, h, false);
+                } else {
+                    h.tree = t;
+                    h.out = false;
+                    h.bites = h.lost = 0;
+                }
+                continue;
+            }
+            if (r.store < (s.kind() == Works.Kind.WALL ? 10 : 1) && s.kind() != Works.Kind.EARTH && s.kind() != Works.Kind.ROAD) {
+                idle(l, r, h, true);
+                continue;
+            }
+            work(l, r, h, s, i, now);
+        }
+        // no way to it for a minute (an island, a pit): one of them does it from where he stands, a stroke a second, so that the place does not stop for ever
+        if (site != null && now - stroke > 1200 && now % 20 < EVERY) {
+            Works.Step s = site.next(l, r);
+            if (s != null && s.kind() == Works.Kind.FELL) {
+                BlockPos t = site.claim(l);
+                if (t != null) {
+                    r.store += Land.fell(l, t).getCount() * 2;
+                }
+                site.gone();
+                afar++;
+            } else if (s != null && site.act(l, r, s, true) > 0) {
+                afar++;
+            }
+        }
+        return false;
+    }
+
+    private void work(ServerLevel l, Realm r, Hand h, Works.Step s, int i, long now) {
+        BlockPos at = s.at(), foot = beside(l, r.work, r, at, i);
+        tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
+        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < 4.6 && Math.abs(h.mob.getY() - at.getY()) < 7)) {
+            walk(h, foot);
+            return;
+        }
+        h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
+        h.mob.swing(InteractionHand.MAIN_HAND, true);
+        int n = s.kind() == Works.Kind.EARTH || s.kind() == Works.Kind.ROAD ? 3 : 1, took = 0;
+        for (int k = 0; k < n && s != null && s.kind() != Works.Kind.LOOK && s.kind() != Works.Kind.FELL; k++) {
+            int c = r.site.act(l, r, s, true);
+            if (c < 0) {
+                break;
+            }
+            took += c;
+            switch (s.kind()) {
+                case EARTH -> moved++;
+                case ROAD -> paved++;
+                default -> laid++;
+            }
+            Works.Kind was = s.kind();
+            s = r.site.next(l, r);
+            if (s != null && (s.kind() != was || s.at().distSqr(at) > 36)) {
+                break;
+            }
+        }
+        if (took > 0) {
+            stroke = now;
+            h.lost = 0;
+            h.wait = Math.max(EVERY, Math.min(60, took * 5 / 6));       // two blocks a second
+        } else {
+            h.wait = 20;
+        }
+    }
+
+    /** Nothing for these hands at the site: out for wood when it is short, else they stand by. */
+    private void idle(ServerLevel l, Realm r, Hand h, boolean wood) {
+        h.wait = 20;
+        if (!wood || r.store > 400 && r.site == null || r.store > 1500) {
+            return;
+        }
+        for (int k = 0; k < 24; k++) {
+            int d = r.half + 8 + l.random.nextInt(40), o = l.random.nextInt(2 * d + 1) - d, side = l.random.nextInt(4);
+            int x = r.center.getX() + (side == 0 ? d : side == 1 ? -d : o), z = r.center.getZ() + (side == 2 ? d : side == 3 ? -d : o);
+            if (!l.isPositionEntityTicking(new BlockPos(x, r.center.getY(), z))) {
+                continue;
+            }
+            BlockPos t = Works.trunk(l, x, z);
+            if (t != null && Math.abs(t.getY() - r.center.getY()) < 24 && hands.stream().noneMatch(q -> t.equals(q.tree))) {
+                h.tree = t;
+                h.out = true;
+                h.bites = h.lost = h.wait = 0;
+                return;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- the wood
+    private void cut(ServerLevel l, Realm r, Hand h, long now) {
+        BlockState s = l.getBlockState(h.tree);
+        if (!s.is(BlockTags.LOGS)) {
+            leave(r, h);
+            return;
+        }
+        tool(h.mob, new ItemStack(Items.IRON_AXE));
+        BlockPos foot = at(l, h.tree);
+        if (!there(h.mob, foot, 2.4)) {
+            walk(h, foot);
+            if (h.lost > 600) {                                         // no way there: it stays, or another finds one
+                if (h.out) {
+                    h.tree = null;
+                } else {
+                    r.store += Land.fell(l, h.tree).getCount() * 2;
+                    afar++;
+                    leave(r, h);
+                }
+                h.lost = 0;
+            }
+            return;
+        }
+        h.lost = 0;
+        h.mob.getLookControl().setLookAt(h.tree.getX() + .5, h.tree.getY() + 1, h.tree.getZ() + .5);
+        h.mob.swing(InteractionHand.MAIN_HAND, true);
+        l.playSound(null, h.tree, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9F, 0.8F);
+        Works.show(l, h.tree, s);
+        int need = 7;
+        l.destroyBlockProgress(h.mob.getId(), h.tree, Math.min(9, ++h.bites * 10 / need));
+        h.wait = 10;
+        stroke = now;
+        if (h.bites < need) {
+            return;
+        }
+        l.destroyBlockProgress(h.mob.getId(), h.tree, -1);
+        BlockPos t = h.tree;
+        ItemStack wood = Land.fell(l, t);
+        boolean out = h.out;
+        leave(r, h);
+        if (wood.isEmpty()) {
+            return;
+        }
+        felled++;
+        l.playSound(null, t, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.4F, 0.6F);
+        if (out) {
+            gathered++;
+            plant(l, t, s);
+        }
+        // half to the building, half on his shoulder to the store
+        int keep = wood.getCount() / 2;
+        r.store += (wood.getCount() - keep) * 4;
+        if (keep > 0) {
+            h.load = wood.copyWithCount(keep);
+            h.chest = null;
+            h.lost = 0;
+        }
+    }
+
+    private static void leave(Realm r, Hand h) {
+        if (!h.out && r.site != null && h.tree != null) {
+            r.site.gone();
+        }
+        h.tree = null;
+        h.bites = 0;
+    }
+
+    /** A sapling of the same wood where it stood. */
+    private static void plant(ServerLevel l, BlockPos at, BlockState log) {
+        String n = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(log.getBlock()).toString().replace("stripped_", "");
+        if (n.endsWith("_log")) {
+            BlockState s = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.parse(n.substring(0, n.length() - 4) + "_sapling")).orElse(Blocks.AIR).defaultBlockState();
+            if (!s.isAir() && l.getBlockState(at).isAir() && s.canSurvive(l, at)) {
+                l.setBlock(at, s, Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    private void haul(ServerLevel l, Realm r, Hand h) {
+        if (h.chest == null) {
+            for (RandomizableContainerBlockEntity c : Keeper.chests(l, r)) {
+                if (Keeper.room(c, h.load)) {
+                    h.chest = c.getBlockPos();
+                    break;
+                }
+            }
+            if (h.chest == null) {                                      // no store yet: it lies ready at the building
+                r.store += h.load.getCount() * 4;
+                h.load = ItemStack.EMPTY;
+                return;
+            }
+        }
+        tool(h.mob, h.load.copyWithCount(1));
+        BlockPos foot = Keeper.front(l, h.chest);
+        if (!there(h.mob, foot, 2.4)) {
+            walk(h, foot);
+            if (h.lost > 900) {
+                r.store += h.load.getCount() * 4;
+                h.load = ItemStack.EMPTY;
+                h.lost = 0;
+            }
+            return;
+        }
+        if (l.getBlockEntity(h.chest) instanceof RandomizableContainerBlockEntity c) {
+            int before = h.load.getCount();
+            Keeper.lid(l, h.chest, true);
+            h.load = net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, c, h.load, null);
+            hauled += before - h.load.getCount();
+            Keeper.lid(l, h.chest, false);
+        }
+        h.chest = null;                                                 // what found no room goes to the next
+        h.lost = 0;
+        h.wait = 15;
+        h.mob.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    // ------------------------------------------------------------------------------------- who, and how they go
+    private void muster(ServerLevel l, Realm r, boolean hours) {
+        for (Iterator<Hand> it = hands.iterator(); it.hasNext(); ) {
+            Hand h = it.next();
+            if (!hours || !fit(h.mob, r) || flat(h.mob, r.center) > r.half + 70) {
+                drop(l, r, h);
+                it.remove();
+            }
+        }
+        int want = hours ? Math.max(1, Math.min(MOST, (r.head + 1) / 2)) : 0;
+        if (hands.size() >= want) {
+            return;
+        }
+        BlockPos near = r.site == null ? r.center : r.site.last;
+        List<Mob> people = Realms.get(l).people(l, r);
+        people.removeIf(m -> !fit(m, r) || hands.stream().anyMatch(h -> h.mob == m));
+        people.sort(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(near.getX(), near.getY(), near.getZ())));
+        for (int i = 0; i < people.size() && hands.size() < want; i++) {
+            hands.add(new Hand(people.get(i)));
+        }
+    }
+
+    private static boolean fit(Mob m, Realm r) {
+        if (!m.isAlive() || m.isRemoved() || m.isNoAi() || m.isPassenger() || m.getTarget() != null || m.isSleeping() || m.isBaby() || m.hurtTime > 0) {
+            return false;
+        }
+        // the armed keep their arms and stand guard; the traders go on trading
+        return r.dark ? m instanceof Raider : m instanceof Villager v && !v.isTrading() && !v.getPersistentData().getBoolean("OrorWanderer") && (m.getMainHandItem().isEmpty() || marked(m.getMainHandItem()));
+    }
+
+    private void drop(ServerLevel l, Realm r, Hand h) {
+        if (h.tree != null) {
+            l.destroyBlockProgress(h.mob.getId(), h.tree, -1);
+            if (!h.out && r.site != null) {
+                r.site.back(h.tree);
+            }
+            h.tree = null;
+        }
+        if (!h.load.isEmpty()) {
+            r.store += h.load.getCount() * 4;
+            h.load = ItemStack.EMPTY;
+        }
+        if (keeper.hand == h) {
+            keeper.stop();
+        }
+        bare(h.mob);
+    }
+
+    /** The place is given up, or its land goes out of the world. */
+    void disband(ServerLevel l, Realm r) {
+        for (Hand h : hands) {
+            drop(l, r, h);
+        }
+        hands.clear();
+    }
+
+    static void walk(Hand h, BlockPos to) {
+        h.lost += EVERY;
+        if (h.mob instanceof Villager v) {
+            var had = v.getBrain().getMemory(MemoryModuleType.WALK_TARGET);
+            if (had.isEmpty() || !had.get().getTarget().currentBlockPosition().closerThan(to, 1.5)) {
+                v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(to, 0.75F, 0));
+            }
+        } else if (h.mob.getNavigation().isDone() || h.lost % 40 == 0) {
+            h.mob.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, 1.0);
+        }
+    }
+
+    static boolean there(Mob m, BlockPos p, double within) {
+        return flat(m, p) < within && Math.abs(m.getY() - p.getY()) < 4;
+    }
+
+    private static double flat(Mob m, BlockPos p) {
+        return Math.hypot(m.getX() - p.getX() - .5, m.getZ() - p.getZ() - .5);
+    }
+
+    /** Beside a trunk, on the ground. */
+    private static BlockPos at(ServerLevel l, BlockPos tree) {
+        BlockPos best = tree;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos p = tree.relative(d);
+            for (int y = 1; y >= -2; y--) {
+                BlockPos q = p.above(y);
+                if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty()) {
+                    return q;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** On the ground outside the building's walls, as near the block as can be; along the wall, on its inside. */
+    static BlockPos beside(ServerLevel l, Lot lot, Realm r, BlockPos at, int i) {
+        int off = i % 3 - 1;
+        if (lot.bare()) {
+            int dx = r.center.getX() - at.getX(), dz = r.center.getZ() - at.getZ();
+            boolean alongX = Math.abs(dz) >= Math.abs(dx);
+            return ground(l, at.getX() + (alongX ? off : Integer.signum(dx) * 4), at.getZ() + (alongX ? Integer.signum(dz) * 4 : off));
+        }
+        int w = at.getX() - lot.x, e = lot.x + lot.w - 1 - at.getX(), n = at.getZ() - lot.z, s = lot.z + lot.d - 1 - at.getZ();
+        int[][] ways = {{w, lot.x - 2, at.getZ() + off}, {e, lot.x + lot.w + 1, at.getZ() + off}, {n, at.getX() + off, lot.z - 2}, {s, at.getX() + off, lot.z + lot.d + 1}};
+        java.util.Arrays.sort(ways, java.util.Comparator.comparingInt(q -> q[0]));
+        if (ways[0][0] < -1) {                                          // the slope round it, or the path: by the place itself
+            return ground(l, at.getX() + off, at.getZ() + 1);
+        }
+        for (int[] q : ways) {
+            int g = Land.ground(l, q[1], q[2]);
+            if (g != Land.WET && g != Land.BUILT && Math.abs(g - lot.y) < 7) {
+                return new BlockPos(q[1], g + 1, q[2]);
+            }
+        }
+        return ground(l, ways[0][1], ways[0][2]);
+    }
+
+    private static BlockPos ground(ServerLevel l, int x, int z) {
+        return new BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+    }
+
+    // ------------------------------------------------------------------------------------- what they hold
+    private static ItemStack forBlock(BlockState s, Works.Kind k) {
+        return new ItemStack(k == Works.Kind.ROAD || s.is(BlockTags.MINEABLE_WITH_SHOVEL) ? Items.IRON_SHOVEL : s.is(BlockTags.MINEABLE_WITH_AXE) ? Items.IRON_AXE : Items.IRON_PICKAXE);
+    }
+
+    private static boolean marked(ItemStack st) {
+        CustomData d = st.get(DataComponents.CUSTOM_DATA);
+        return d != null && d.contains(MARK);
+    }
+
+    /** In the hand that is free; it is the village's, and drops from nobody. */
+    static void tool(Mob m, ItemStack st) {
+        EquipmentSlot slot = m.getMainHandItem().isEmpty() || marked(m.getMainHandItem()) ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        ItemStack had = m.getItemBySlot(slot);
+        if (!had.isEmpty() && !marked(had) || had.is(st.getItem())) {
+            return;
+        }
+        CompoundTag t = new CompoundTag();
+        t.putBoolean(MARK, true);
+        st.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+        m.setItemSlot(slot, st);
+        m.setDropChance(slot, 0F);
+        m.getPersistentData().putBoolean(MARK, true);
+    }
+
+    static void bare(Mob m) {
+        for (EquipmentSlot s : new EquipmentSlot[] {EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND}) {
+            if (marked(m.getItemBySlot(s))) {
+                m.setItemSlot(s, ItemStack.EMPTY);
+                m.setDropChance(s, 0.085F);
+            }
+        }
+        m.getPersistentData().remove(MARK);
+    }
+
+    /** Who went out of the world with the tool in hand comes back without it. */
+    @SubscribeEvent
+    public static void joined(EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide && e.getEntity() instanceof Mob m && m.getPersistentData().getBoolean(MARK)) {
+            bare(m);
+        }
+    }
+}

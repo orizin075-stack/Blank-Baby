@@ -10,6 +10,7 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -184,8 +185,8 @@ final class Land {
     }
 
     // ------------------------------------------------------------------------------------- trees
-    /** Takes a whole tree away, so that no crown is left hanging over a new roof. */
-    static void fell(ServerLevel l, BlockPos at) {
+    /** Takes a whole tree away, so that no crown is left hanging over a new roof; the logs that came of it (none: it was no tree, or part of a house). */
+    static ItemStack fell(ServerLevel l, BlockPos at) {
         Set<BlockPos> logs = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
         todo.add(at.immutable());
@@ -199,7 +200,7 @@ final class Land {
                     BlockState s = l.getBlockState(q);
                     if (!s.isAir() && !wild(s) && s.getFluidState().isEmpty() && !s.is(Blocks.VINE) && !s.is(Blocks.BEE_NEST) && !s.is(Blocks.COCOA)
                         && !s.is(BlockTags.LOGS) && s.isCollisionShapeFullBlock(l, q)) {
-                        return;                                        // planks, stone or glass at it: part of a house
+                        return ItemStack.EMPTY;                        // planks, stone or glass at it: part of a house
                     }
                     todo.add(q.immutable());
                 }
@@ -221,7 +222,20 @@ final class Land {
             }
         }
         if (leaves.size() < 6) {
-            return;
+            return ItemStack.EMPTY;
+        }
+        ItemStack wood = new ItemStack(l.getBlockState(at).getBlock(), Math.min(64, logs.size()));
+        // it comes down before one's eyes: the breaking of some of it
+        int seen = 0;
+        for (BlockPos p : logs) {
+            if (seen++ < 8) {
+                l.levelEvent(2001, p, Block.getId(l.getBlockState(p)));
+            }
+        }
+        for (BlockPos p : leaves) {
+            if (seen++ % 9 == 0) {
+                l.levelEvent(2001, p, Block.getId(l.getBlockState(p)));
+            }
         }
         for (BlockPos p : logs) {
             air(l, p);
@@ -246,6 +260,7 @@ final class Land {
                 }
             }
         }
+        return wood;
     }
 
     static void air(ServerLevel l, BlockPos p) {
