@@ -273,7 +273,7 @@ public final class Purge {
         o.on = true;
         o.begun = o.nextWave = t;
         sides(o, 60);
-        o.hell = !o.rebels.isEmpty();
+        o.hell |= !o.rebels.isEmpty();
         for (ServerPlayer p : l.players()) {
             if (o.den.within(p.blockPosition(), 120)) {
                 title(p, "§4§l殲滅作戦", o.rebels.contains(p.getUUID()) ? "§c王国軍が来る。" + o.den.name() + "を守り抜け" : "§e王国軍、" + o.den.name() + "へ突入");
@@ -318,7 +318,8 @@ public final class Purge {
                 o.generals.remove(i);
                 if (!g.mob.isAlive()) {
                     o.generalsSlain++;
-                    tell(l, o.den.center(), 200, "§6【討ち取った】§e村人将軍が倒れた！");
+                    tell(l, o.den.center(), 200, "§6【討ち取った】§e村人将軍が倒れた！　王国軍が浮き足立っている");
+                    rout(o);
                     horn(l, g.mob.blockPosition(), SoundEvents.WITHER_DEATH, 1.4F);
                 }
             }
@@ -370,8 +371,8 @@ public final class Purge {
         double side = Math.atan2(o.from.getZ() - o.den.center().getZ(), o.from.getX() - o.den.center().getX());
         int guards = Math.min(20, Math.round((3 + 2 * tier + w) * k)), imperial = Math.round((tier - 1 + w / 2) * k), mages = w >= 2 ? Math.min(4, tier + (o.hell ? 1 : 0)) : 0;
         int generals = lastOne ? Math.max(1, tier - 1) : tier >= 2 && w == o.waves - 2 ? 1 : 0;
-        int tanks = w < 2 ? 0 : Math.min(o.hell ? 4 : 3, 1 + (tier - 1) / 2 + (w >= 4 ? 1 : 0) + (o.hell ? 1 : 0)) - (int) o.machines.stream().filter(v -> !heli(v)).count();
-        int helis = w < 3 ? 0 : Math.min(o.hell ? 3 : 2, 1 + (tier >= 2 && lastOne ? 1 : 0) + (o.hell ? 1 : 0)) - (int) o.machines.stream().filter(Purge::heli).count();
+        int tanks = w < 2 ? 0 : Math.min(o.hell ? 5 : 4, tier + (w >= 4 ? 1 : 0) + (o.hell ? 1 : 0)) - (int) o.machines.stream().filter(v -> !heli(v)).count();
+        int helis = w < 3 ? 0 : Math.min(o.hell ? 4 : 3, (lastOne ? tier : Math.max(1, tier - 1)) + (o.hell ? 1 : 0)) - (int) o.machines.stream().filter(Purge::heli).count();
         o.sent = o.army.size();
         for (int i = 0; i < guards; i++) {
             soldier(o, RoyalRole.GUARD, side);
@@ -403,6 +404,12 @@ public final class Purge {
         for (int i = 0; i < called && have + i < 14 + 12 * tier; i++) {
             levy(o, i, w);
         }
+        for (UUID u : o.rebels) {                                       // the rebels' picked men stand by whoever stands by them
+            if (l.getPlayerByUUID(u) instanceof ServerPlayer p && p.isAlive() && o.den.within(p.blockPosition(), 40)) {
+                RebelPact.summon(p, l, w % 3 == 0 ? "ender" : w % 3 == 2 ? "piglin" : "illager");
+                Spoils.give(p, new ItemStack(Items.GOLDEN_APPLE, 2));
+            }
+        }
         String what = "第" + w + "波" + (tanks > 0 ? "　戦車" + tanks + "両" : "") + (helis > 0 ? "　ヘリ" + helis + "機" : "") + (generals > 0 ? "　§6村人将軍 出陣" : "");
         for (ServerPlayer p : l.players()) {
             if (o.den.within(p.blockPosition(), 120)) {
@@ -410,7 +417,7 @@ public final class Purge {
             }
         }
         horn(l, o.den.center(), SoundEvents.RAID_HORN.value(), 0.8F + 0.05F * w);
-        LOG.info("PURGE-WAVE {\"wave\":{},\"army\":{},\"tanks\":{},\"helis\":{},\"machines\":{},\"generals\":{},\"raiders\":{},\"hell\":{}}", w, o.army.size(), tanks, helis, o.machines.size(), generals, o.den.raiders(l).size(), o.hell);
+        LOG.info("PURGE-WAVE {\"wave\":{},\"army\":{},\"tanks\":{},\"helis\":{},\"machines\":{},\"generals\":{},\"raiders\":{},\"hell\":{},\"life\":\"{}\"}", w, o.army.size(), tanks, helis, o.machines.size(), generals, o.den.raiders(l).size(), o.hell, life(o));
     }
 
     static boolean heli(Entity v) {
@@ -493,6 +500,50 @@ public final class Purge {
         }
         m.addTag(LEVY);
         l.addFreshEntity(m);
+        // no rabble: those who come to die for the place are its best, and harder the greater it is
+        jp.oror.reborn.MobLevels.set(m, Math.min(5, 2 + o.den.tier() + (o.hell ? 1 : 0)));
+        var life = m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (life != null && !life.hasModifier(GRIT)) {
+            life.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(GRIT, 1.0 + o.den.tier(), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
+        m.setHealth(m.getMaxHealth());
+        m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 24000, o.hell ? 2 : 1, false, false));
+        m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 24000, o.hell ? 1 : 0, false, false));
+    }
+
+    private static final net.minecraft.resources.ResourceLocation GRIT = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "purge_levy");
+
+    /** (for the log) what a man of each side can take. */
+    private static String life(Op o) {
+        Map<String, String> m = new java.util.TreeMap<>();
+        for (Mob x : o.army) {
+            m.put(EntityType.getKey(x.getType()).getPath(), (int) x.getMaxHealth() + "hp");
+        }
+        for (Raider x : o.den.raiders(o.level)) {
+            if (x.getTags().contains(LEVY)) {
+                m.put(EntityType.getKey(x.getType()).getPath() + " levy", (int) x.getMaxHealth() + "hp");
+            }
+        }
+        return m.toString();
+    }
+
+    /** Their general is dead: a third of the men on foot throw down their arms and run, the others lose heart. */
+    private static void rout(Op o) {
+        ServerLevel l = o.level;
+        for (Mob m : new ArrayList<>(o.army)) {
+            if (m.isPassenger() || !m.isAlive()) {
+                continue;
+            }
+            if (l.random.nextInt(3) == 0 && !(m instanceof RoyalMob r && r.role() == RoyalRole.GENERAL)) {
+                l.sendParticles(ParticleTypes.POOF, m.getX(), m.getY(0.5), m.getZ(), 8, .3, .5, .3, 0.03);
+                o.army.remove(m);
+                o.fallenArmy++;
+                m.discard();
+            } else {
+                m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 1));
+                m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 1));
+            }
+        }
     }
 
     /** Everyone has someone to fight, and goes on until he finds him. */

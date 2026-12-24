@@ -8,7 +8,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,8 +18,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
@@ -30,11 +27,10 @@ import org.joml.Vector3f;
 
 /**
  * (r113, the user: "何なら将軍とかやってきて一騎当千されるからだいぶキツイ", "村人王国に将軍はいるよ 参考で見てみ") The kingdom's own general (RoyalRole.GENERAL: sword and shield, his spells, his
- * orders to the men about him) at the head of a purge: he goes in before his men, alone against all of them. What he always was, and for this day twice the life, and
- * two things a sword like his does among many: he cuts down all about him, and he breaks through a line to the one he has chosen. Both are shown before they fall.
+ * orders to the men about him) at the head of a purge: he goes in before his men, alone against all of them. He is what he always was, no
+ * more and no less, and does two things besides that a sword like his does among many: he cuts down all about him, and he breaks through a line to the one he has chosen. Both are shown before they fall.
  */
 final class General {
-    private static final ResourceLocation LIFE = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "purge_general");
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(0.95F, 0.72F, 0.25F), 1.3F), RED = new DustParticleOptions(new Vector3f(0.9F, 0.12F, 0.1F), 1.3F);
     final RoyalMob mob;
     final ServerBossEvent bar = new ServerBossEvent(Component.literal("村人将軍"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -48,11 +44,6 @@ final class General {
     General(RoyalMob mob) {
         this.mob = mob;
         this.bar.setDarkenScreen(false);
-        AttributeInstance a = mob.getAttribute(Attributes.MAX_HEALTH);
-        if (a != null && !a.hasModifier(LIFE)) {
-            a.addPermanentModifier(new AttributeModifier(LIFE, 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        }
-        mob.setHealth(mob.getMaxHealth());
     }
 
     /** Every tick while the purge goes on. */
