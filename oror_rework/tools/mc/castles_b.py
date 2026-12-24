@@ -460,7 +460,7 @@ def terra(P):
                     else:
                         g.set(x, y, z, floor if y == y0 and y0 > 1 else 'packed_mud' if y == y1 else AIR)
                 if ex or ez:                                           # a soft parapet, its corners up like horns
-                    g.set(x, y1 + 1, z, 'cut_red_sandstone' if not cor else 'cut_red_sandstone'); 
+                    g.set(x, y1 + 1, z, 'packed_mud' if not cor else 'mud_bricks'); 
                     if cor:
                         g.set(x, y1 + 2, z, SL('red_sandstone_slab'))
         if beams:

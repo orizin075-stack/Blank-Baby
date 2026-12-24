@@ -212,7 +212,7 @@ def dark(P):
     for x in range(11, 44):
         for z in range(5, 46):
             if z > 8 or abs(x - C) < 10:
-                g.set(x, 0, z, g.rng.choice(('cobbled_deepslate', 'gravel', 'coarse_dirt', 'cobbled_deepslate')) if abs(x - C) > 9 else 'deepslate_tiles')
+                g.set(x, 0, z, g.rng.choice(('cobbled_deepslate', 'cobbled_deepslate', 'tuff', 'deepslate_tiles')) if abs(x - C) > 9 else 'deepslate_tiles')
     X0, X1, Z0, Z1 = C - 5, C + 5, 10, 38                              # the nave
     H1, H2 = 9, 18                                                     # the aisle's eaves, the nave's
     def spire(cx, cz, r, y, hh):
@@ -288,7 +288,7 @@ def dark(P):
                 g.set(x, y, Z0, V if y < 12 else W2)
     top = h.gable(X0, Z0, X1, Z1, H2 + 1, 'z', lambda y: wall(9), 2, 1, False)
     for z in range(Z0 + 1, Z1, 3):
-        g.set(C, top + 1, z, 'polished_blackstone_brick_wall')
+        g.set(C, top, z, T); g.set(C, top + 1, z, 'polished_blackstone_brick_wall')
     # the two west towers (to the south: the door)
     for s in (-1, 1):
         cx = C + s * 8; cz = 38
