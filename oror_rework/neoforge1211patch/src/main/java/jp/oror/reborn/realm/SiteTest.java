@@ -273,7 +273,11 @@ public final class SiteTest {
         if (m == null) {
             return -1;
         }
-        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, a.getX(), a.getZ());
+        // on the ground there, not on the eaves over it
+        int y = a.getY() + 3;
+        while (y > a.getY() - 6 && !(l.getBlockState(new BlockPos(a.getX(), y, a.getZ())).getCollisionShape(l, a).isEmpty() && !l.getBlockState(new BlockPos(a.getX(), y - 1, a.getZ())).getCollisionShape(l, a).isEmpty())) {
+            y--;
+        }
         m.moveTo(a.getX() + .5, y, a.getZ() + .5, 0, 0);
         m.setOnGround(true);
         m.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(160);

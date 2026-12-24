@@ -592,14 +592,15 @@ public final class Realms extends SavedData {
             return;
         }
         Lot lot = switch (name) {
-            case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 9);
+            case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 11);
             case "tower", "corner" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
-                : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 12);
+                : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 14);
             case "keep" -> keep(level, r, p);
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
-            case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 4 + r.tries);
-            default -> Land.find(level, r, w, p, 11, r.half - 6, 4 + r.tries);
+            // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
+            case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 6 + 2 * r.tries);
+            default -> Land.find(level, r, w, p, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
         if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it
@@ -648,7 +649,7 @@ public final class Realms extends SavedData {
                     Lot l = new Lot();
                     l.plan = "keep";
                     l.turn = sides[i][2];
-                    if (!Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 10 + r.tries * 3, quay)) {
+                    if (!Land.fits(level, r, l, p, r.center.getX() + sides[i][0] + dx, r.center.getZ() + sides[i][1] + dz, 12 + r.tries * 3, quay)) {
                         continue;
                     }
                     if (!seaside && Math.abs(l.y - r.center.getY()) > Math.min(28, 14 + 3 * r.tries)) {
