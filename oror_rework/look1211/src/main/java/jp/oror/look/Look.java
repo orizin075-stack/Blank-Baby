@@ -1191,16 +1191,16 @@ public final class Look {
                 command(server, "kill @e[type=minecraft:item]");
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 52, y + 1, z - 52, x + 52, y + 52, z + 52));
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 52, y, z - 52, x + 52, y, z + 52, ground));
-                String[][] put = {{"keep", "-17", "-40"}, {"home_3", "-42", "10"}, {"tavern", "-22", "12"}, {"barracks", "3", "12"}, {"tower", "30", "14"}, {"home_2", "-44", "-20"}, {"forge", "26", "-18"}};
+                String[][] put = {{"keep", "-20", "-46"}, {"home_3", "-46", "8"}, {"tavern", "-23", "8"}, {"barracks", "2", "8"}, {"tower", "32", "6"}, {"gate", "-9", "34"}, {"home_2", "-46", "-14"}, {"home_1", "28", "-12"}, {"store", "26", "-34"}, {"forge", "-42", "-34"}};
                 for (String[] b : put) {
                     command(server, String.format("place template oror_supreme_bosses:growth/%s/%s %d %d %d", style, b[0], x + Integer.parseInt(b[1]), y, z + Integer.parseInt(b[2])));
                 }
             }));
-            plan(at + 20, () -> view(mc, 40, 26, 52, 142F, 20F));
+            plan(at + 20, () -> view(mc, 46, 34, 58, 142F, 22F));
             plan(at + 150, () -> shot(mc, "c_" + style + "_south"));
-            plan(at + 155, () -> view(mc, -38, 24, -66, -37F, 20F));
+            plan(at + 155, () -> view(mc, -40, 32, -74, -36F, 20F));
             plan(at + 230, () -> shot(mc, "c_" + style + "_north"));
-            plan(at + 235, () -> view(mc, 0, 7, 48, 180F, 2F));
+            plan(at + 235, () -> view(mc, 0, 6, 50, 180F, -4F));
             plan(at + 300, () -> shot(mc, "c_" + style + "_street"));
             at += 310;
         }
