@@ -49,7 +49,7 @@ import org.slf4j.LoggerFactory;
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     /** Of one life, a second: to a god that plays, to one in earnest. */
-    static double playing = 0.0051, inEarnest = 0.0171;
+    static double playing = 0.0051, inEarnest = 0.0165;
     /** Of a god's strength, a blow of his (four in three seconds). */
     static float blow = 0.03F;
     static KingStand now;
