@@ -460,8 +460,9 @@ public final class Raid {
             default -> "王国軍が";
         } : "村人たちが") + b.spec.name + "を討ち果たした").withStyle(ChatFormatting.GOLD));
         DamageSource last = new DamageSource(sl.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL), king);
-        b.hurt(last, Float.MAX_VALUE);
-        boolean stood = b.isAlive();
+        // (a blow of Float.MAX_VALUE, made more of on its way by whoever adds a tenth to a general's or a gunner's, was no number any more: its health was NaN, and the god neither alive nor dying)
+        b.hurt(last, 1.0E9F);
+        boolean stood = !(b.getHealth() <= 0F);
         if (stood) {
             LOG.info("RAID: {} would not fall to the last blow of {}", b.spec.id, king.getName().getString());
             b.setHealth(0F);
