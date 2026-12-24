@@ -862,7 +862,7 @@ class Castle:
             if s == AIR or thru(s) or 'leaves' in s: continue
             c = (x, y + 1, z)
             if free(c) and free((x, y + 2, z)) and L.get(c, 0) <= 1:
-                p = next((q for q in ((x + a, y + 2, z + b) for a, b in ((4, 0), (3, 3), (0, 4), (4, 4), (2, 0), (0, 2), (0, 0))) if free(q) and L.get(q, 0) < 6 and free((q[0], q[1] - 1, q[2]))), (x, y + 2, z)); g.c[p] = 'minecraft:light[level=%d,waterlogged=false]' % level; pour(p, level); n += 1
+                p = next((q for q in ((x + a, y + 2, z + b) for a, b in ((4, 0), (3, 3), (0, 4), (4, 4), (2, 0), (0, 2), (0, 0))) if free(q) and (q[0], 0, q[2]) in g.c and L.get(q, 0) < 6 and free((q[0], q[1] - 1, q[2]))), (x, y + 2, z)); g.c[p] = 'minecraft:light[level=%d,waterlogged=false]' % level; pour(p, level); n += 1
                 if L.get(c, 0) <= 1: g.c[(x, y + 2, z)] = 'minecraft:light[level=%d,waterlogged=false]' % level; pour((x, y + 2, z), level)
         self.lights = n
 
