@@ -1,6 +1,5 @@
 package jp.oror.reborn.mixin;
 
-import jp.oror.reborn.worldgen.StructureGuard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -21,7 +20,7 @@ public abstract class IafDestructionStageMixin {
     @Inject(method = "attackBlock(Lnet/minecraft/world/level/Level;Lcom/iafenvoy/iceandfire/entity/DragonBaseEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V",
         at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$attack(Level level, @org.spongepowered.asm.mixin.injection.Coerce Entity dragon, BlockPos pos, BlockState state, CallbackInfo ci) {
-        if (StructureGuard.insideOrUnder(level, pos)) {
+        if (jp.oror.reborn.village.BuildingGuard.spared(level, pos)) {
             jp.oror.reborn.village.BuildingGuard.dragonSpared(pos);
             ci.cancel();
         }
@@ -30,7 +29,7 @@ public abstract class IafDestructionStageMixin {
     @Inject(method = "attackBlock(Lnet/minecraft/world/level/Level;Lcom/iafenvoy/iceandfire/entity/DragonBaseEntity;Lnet/minecraft/core/BlockPos;)V",
         at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$attack2(Level level, @org.spongepowered.asm.mixin.injection.Coerce Entity dragon, BlockPos pos, CallbackInfo ci) {
-        if (StructureGuard.insideOrUnder(level, pos)) {
+        if (jp.oror.reborn.village.BuildingGuard.spared(level, pos)) {
             jp.oror.reborn.village.BuildingGuard.dragonSpared(pos);
             ci.cancel();
         }
@@ -40,7 +39,7 @@ public abstract class IafDestructionStageMixin {
     @Inject(method = "lambda$destroyBlocks$6(Lnet/minecraft/core/BlockPos;DLnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)V",
         at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$destroy(BlockPos centre, double radius, Level level, Entity dragon, BlockPos pos, CallbackInfo ci) {
-        if (StructureGuard.insideOrUnder(level, pos)) {
+        if (jp.oror.reborn.village.BuildingGuard.spared(level, pos)) {
             jp.oror.reborn.village.BuildingGuard.dragonSpared(pos);
             ci.cancel();
         }
@@ -49,7 +48,7 @@ public abstract class IafDestructionStageMixin {
     @Inject(method = "lambda$destroyAreaCharge$4(Lnet/minecraft/core/BlockPos;FLnet/minecraft/world/level/Level;Lcom/iafenvoy/iceandfire/entity/DragonBaseEntity;Lnet/minecraft/core/BlockPos;)V",
         at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$charge(BlockPos centre, float radius, Level level, @org.spongepowered.asm.mixin.injection.Coerce Entity dragon, BlockPos pos, CallbackInfo ci) {
-        if (StructureGuard.insideOrUnder(level, pos)) {
+        if (jp.oror.reborn.village.BuildingGuard.spared(level, pos)) {
             jp.oror.reborn.village.BuildingGuard.dragonSpared(pos);
             ci.cancel();
         }
@@ -58,7 +57,7 @@ public abstract class IafDestructionStageMixin {
     @Inject(method = "lambda$destroyAreaCharge$3(Lnet/minecraft/world/level/Level;Lcom/iafenvoy/iceandfire/entity/DragonBaseEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)V",
         at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void oror$charge2(Level level, @org.spongepowered.asm.mixin.injection.Coerce Entity dragon, BlockPos centre, BlockPos pos, CallbackInfo ci) {
-        if (StructureGuard.insideOrUnder(level, pos)) {
+        if (jp.oror.reborn.village.BuildingGuard.spared(level, pos)) {
             jp.oror.reborn.village.BuildingGuard.dragonSpared(pos);
             ci.cancel();
         }

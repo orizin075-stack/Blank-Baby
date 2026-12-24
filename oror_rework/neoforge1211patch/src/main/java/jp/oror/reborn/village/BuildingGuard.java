@@ -57,6 +57,29 @@ public final class BuildingGuard {
         return v != null && v.contains(p);
     }
 
+    private static final java.util.Map<Long, Boolean> SPARED = new java.util.HashMap<>();
+    private static long sparedAt;
+
+    /**
+     * (r113, the wild raid on the capital: 5,277 blocks of its walls and 15,000 in all gone under the dragons' feet and breath in half a minute) What a beast's body and
+     * breath leave whole: OROR's buildings and stages as before, and now the capital and the villages, as the guards' notes had long said.
+     */
+    public static boolean spared(net.minecraft.world.level.Level level, BlockPos pos) {
+        if (jp.oror.reborn.worldgen.StructureGuard.insideOrUnder(level, pos)) {
+            return true;
+        }
+        if (!(level instanceof ServerLevel sl) || !level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) {
+            return false;
+        }
+        long now = level.getGameTime();
+        if (now != sparedAt) {
+            sparedAt = now;
+            SPARED.clear();
+        }
+        // asked for every block about a dragon: once a tick for each chunk
+        return SPARED.computeIfAbsent(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4), k -> inCapital(new BlockPos(pos.getX(), 4096, pos.getZ()), 0) || inVillage(sl, pos));
+    }
+
     /** May villagers begin a 5 x 5 hut with this corner (before their own rules)? */
     public static boolean hutMay(ServerLevel sl, BlockPos corner) {
         if (inCapital(corner, 64)) {

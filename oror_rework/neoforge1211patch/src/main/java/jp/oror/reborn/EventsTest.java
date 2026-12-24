@@ -790,10 +790,12 @@ public final class EventsTest {
         r.note.put("rolls", r.tries);
         r.note.put("loot", loot);
         r.note.put("revealed", t.getBoolean("OrorRevealed"));
-        r.note.put("alive", r.trader.isAlive());
+        boolean free = r.trader.isAlive();
+        r.note.put("alive", free);
         r.note.put("distance", (int) Math.sqrt(r.trader.blockPosition().distSqr(r.chest)));
         r.trader.discard();
-        next(r, loot > 0);
+        // (r113) seen on his way and struck down by the guards: he was a thief all the same
+        next(r, loot > 0 || t.getBoolean("OrorRevealed") && !free);
     }
 
     private static void finish(Run r) {
