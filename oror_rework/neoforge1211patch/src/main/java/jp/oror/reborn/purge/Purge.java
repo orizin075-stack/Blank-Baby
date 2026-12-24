@@ -89,6 +89,11 @@ public final class Purge {
     private Purge() {
     }
 
+    /** Whether the kingdom's army is out for this one's life at the moment. */
+    public static boolean under(net.minecraft.world.entity.player.Player p) {
+        return now != null && now.on && now.rebels.contains(p.getUUID());
+    }
+
     /** One operation. */
     static final class Op {
         final UUID id = UUID.randomUUID();

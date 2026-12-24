@@ -110,6 +110,8 @@ public final class CiDriver {
                 case "domains" -> "oror domain test";
                 case "wildraid" -> "oror wildtest";
                 case "purge" -> "oror purgetest";
+                case "judgment" -> "oror judgmenttest";
+                case "growth" -> "oror growthtest";
                 default -> null;
             };
             if (CHECKS.get(next).equals("idle")) {
@@ -201,6 +203,8 @@ public final class CiDriver {
             case "domains" -> jp.oror.reborn.movie.DomainTest.resultLogged;
             case "wildraid" -> WildRaidTest.resultLogged;
             case "purge" -> jp.oror.reborn.purge.PurgeTest.resultLogged;
+            case "judgment" -> jp.oror.reborn.taboo.JudgmentTest.resultLogged;
+            case "growth" -> jp.oror.reborn.realm.GrowthTest.resultLogged;
             default -> true;
         };
     }

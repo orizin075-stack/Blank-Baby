@@ -169,7 +169,7 @@ public final class EventsTest {
      * (CI run 51024146704) A stand-in's connection has no channel, and a mod that greets who joins (TenshiLib) asks it what
      * its client can hear: the whole test ended there. While the test runs it has one that leads nowhere.
      */
-    private static void wire(ServerPlayer p, boolean on) {
+    public static void wire(ServerPlayer p, boolean on) {
         try {
             java.lang.reflect.Field f = net.minecraft.network.Connection.class.getDeclaredField("channel");
             f.setAccessible(true);

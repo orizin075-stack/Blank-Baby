@@ -25,6 +25,9 @@ import jp.oror.reborn.royal.RoyalRole;
  * kingdom's health too: the villager king 10,000, and below him five to ten times what it was, by rank: a general ten, the
  * imperial guard nine, a bodyguard eight, the sage seven, an archmage six, a court mage and a kingdom guard five. Their
  * blows are as they were.</p>
+ * <p>(r113, the user: "もうちょい衛兵関係の体力減らした方がいいかな？" - an imperial guard had come to stand as long as the general himself, 4,680 to
+ * 4,800) The guards less: an imperial guard four times his own (2,080), a bodyguard four (1,440), a kingdom guard three (240). The general, the king and the
+ * mages as they were.</p>
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GodStrength {
@@ -42,11 +45,11 @@ public final class GodStrength {
         return switch (r) {
             case KING -> 1.0;
             case GENERAL -> 10.0;
-            case IMPERIAL -> 9.0;
-            case BODYGUARD -> 8.0;
+            case IMPERIAL, BODYGUARD -> 4.0;
             case SAGE -> 7.0;
             case ARCHMAGE -> 6.0;
-            case MAGE, GUARD -> 5.0;
+            case MAGE -> 5.0;
+            case GUARD -> 3.0;
         };
     }
 

@@ -181,7 +181,15 @@ final class Land {
         if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) {
             return -1;
         }
-        return hi - lo > 16 ? -1 : hi - lo;
+        if (hi - lo > 16) {
+            return -1;
+        }
+        // (r113, "ちょうどよい土地を探したり") level first; then wood and grass about it rather than sand, ice or bare rock, and not up on a mountain
+        double w = hi - lo;
+        w -= biome.is(BiomeTags.IS_FOREST) || biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_PLAINS) ? 3 : 0;
+        w += biome.is(BiomeTags.IS_BADLANDS) || biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_DESERT) || biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_SNOWY) || biome.is(BiomeTags.IS_MOUNTAIN) ? 5 : 0;
+        w += sum / 9 > l.getSeaLevel() + 45 ? 3 : 0;
+        return Math.max(0, w + 3);
     }
 
     // ------------------------------------------------------------------------------------- trees

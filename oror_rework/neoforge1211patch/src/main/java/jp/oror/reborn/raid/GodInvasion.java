@@ -270,7 +270,7 @@ public final class GodInvasion {
     }
 
     /** Open ground under the sky with room for the god, no roof: at about the height of the one it is for (or of the middle's people). */
-    private static BlockPos street(ServerLevel level, SupremeEntity god, BlockPos about, LivingEntity prey, int from, int to) {
+    public static BlockPos street(ServerLevel level, SupremeEntity god, BlockPos about, LivingEntity prey, int from, int to) {
         int height = about.getY();
         if (prey == null) {
             // the height most of the town's people stand at

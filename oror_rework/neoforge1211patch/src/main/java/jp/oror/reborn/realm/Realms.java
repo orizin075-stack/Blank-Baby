@@ -68,6 +68,8 @@ public final class Realms extends SavedData {
     static final String KEY = "OrorRealm";
     /** The CI check's: everything at once. */
     public static boolean hurry;
+    /** (the check's) Fast hands and fast years, but as many people as it takes in earnest. */
+    static boolean honest;
 
     final List<Realm> all = new ArrayList<>();
     private long nextCamp;
@@ -149,7 +151,7 @@ public final class Realms extends SavedData {
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent e) {
         Plan.forget();
-        hurry = false;
+        hurry = honest = false;
     }
 
     @SubscribeEvent
@@ -176,6 +178,9 @@ public final class Realms extends SavedData {
         if (now % 200 == 17) {
             db.adopt(level, now);
         }
+        if (now % 600 == 137) {
+            db.gather(level, now);
+        }
         if (now % 1200 == 31) {
             db.camps(level, now);
         }
@@ -192,11 +197,23 @@ public final class Realms extends SavedData {
                 || jp.oror.reborn.village.BuildingGuard.inCapital(v.center, 200) || RealmBridge.madeKingdom(level, v.id)) {
                 continue;
             }
-            List<Villager> people = level.getEntitiesOfClass(Villager.class, new AABB(v.center).inflate(56, 32, 56), x -> x.isAlive() && !x.getPersistentData().contains("OrorSettlement"));
+            List<Villager> people = level.getEntitiesOfClass(Villager.class, new AABB(v.center).inflate(56, 64, 56), x -> x.isAlive() && !x.getPersistentData().contains("OrorSettlement"));
+            int all4 = people.size();
+            people.removeIf(x -> below(level, x));
             if (people.size() < 4) {
+                if (all4 >= 4) {
+                    buried(level, v.center, all4, now);
+                }
                 continue;
             }
-            Realm r = new Realm(UUID.randomUUID(), false, v.center);
+            // (r113, the user: "地下に置いたらどうなるのか") beds in a cellar: the town is laid out on the land over it
+            BlockPos middle = v.center;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middle.getX(), middle.getZ());
+            if (top - middle.getY() > DEEP) {
+                Villager one = people.get(0);
+                middle = one.blockPosition();
+            }
+            Realm r = new Realm(UUID.randomUUID(), false, middle);
             r.village = v.id;
             r.next = Realm.STAGES[0];
             r.settled = true;
@@ -208,6 +225,66 @@ public final class Realms extends SavedData {
             all.add(r);
             setDirty();
             LOG.info("REALM-ADOPT {\"village\":\"{}\",\"at\":\"{}\",\"people\":{}}", RealmBridge.name(level, v.id), v.center.toShortString(), people.size());
+            return;
+        }
+    }
+
+    /** So far under the open land that nothing can be built there. */
+    static final int DEEP = 8;
+    static final java.util.Map<Long, Long> TOLD = new java.util.HashMap<>();
+
+    static boolean below(ServerLevel level, Mob m) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, m.getBlockX(), m.getBlockZ()) - m.getBlockY() > DEEP;
+    }
+
+    /** Underground there is no ground to build on, and nobody's cellar is dug up for it: they wait for a way to the open. */
+    private static void buried(ServerLevel level, BlockPos at, int people, long now) {
+        if (TOLD.getOrDefault(at.asLong(), -1L) > now) {
+            return;
+        }
+        TOLD.put(at.asLong(), now + 24000);
+        LOG.info("REALM-BURIED {\"at\":\"{}\",\"people\":{}}", at.toShortString(), people);
+        say(level, at, "§7【村】地下の村人" + people + "人は、土地がないので村を広げられません。地上へ出られる道を作ると、上に村を築きはじめます", 64);
+    }
+
+    /**
+     * (r113, the user: "4人村人がいたらうまく王国まで発展するのか") Four and more in the open who have neither bed nor village: they look for level ground close by and begin a village of
+     * their own. (Before, nothing began until one of them had a bed.) Seen together twice, half a minute apart, so that none who are only being led past do.
+     */
+    void gather(ServerLevel level, long now) {
+        if (count(false) >= MOST_FOLK) {
+            return;
+        }
+        List<Villager> free = new ArrayList<>();
+        for (Villager v : level.getEntities(EntityType.VILLAGER, x -> x.isAlive() && !x.isBaby() && !x.isPassenger() && !x.isLeashed() && !x.isNoAi())) {
+            CompoundTag d = v.getPersistentData();
+            if (d.contains("OrorSettlement") || d.hasUUID("OrorParty") || d.getBoolean("OrorWanderer") || v.getBrain().hasMemoryValue(MemoryModuleType.HOME)
+                || d.hasUUID("OrorVillage") && RealmBridge.village(level, d.getUUID("OrorVillage")) != null || below(level, v)) {
+                d.remove("OrorHomeless");
+                continue;
+            }
+            d.putInt("OrorHomeless", d.getInt("OrorHomeless") + 1);
+            if (d.getInt("OrorHomeless") > 1) {
+                free.add(v);
+            }
+        }
+        for (Villager v : free) {
+            BlockPos at = v.blockPosition();
+            List<Villager> with = new ArrayList<>(free);
+            with.removeIf(x -> x.distanceToSqr(v) > 24 * 24);
+            if (with.size() < 4 || at(at) != null || near(at, 110) != null || village(level, at, 80) || jp.oror.reborn.village.BuildingGuard.inCapital(at, 200)) {
+                continue;
+            }
+            Realm r = new Realm(UUID.randomUUID(), false, at);
+            r.born = r.seen = now;
+            r.store = 200;
+            r.head = r.births = with.size();
+            r.nextFound = now + 48000;
+            r.round = at;
+            all.add(r);
+            setDirty();
+            LOG.info("REALM-GATHER {\"at\":\"{}\",\"people\":{}}", at.toShortString(), with.size());
+            say(level, at, "§a【村】行き場のない村人" + with.size() + "人が集まり、ここに村を作ろうとしています", 64);
             return;
         }
     }
@@ -492,7 +569,7 @@ public final class Realms extends SavedData {
             return;
         }
         // a town needs its people
-        int need = hurry ? 1 : new int[] {1, 3, 4, 7, 10, 10}[r.stage()];
+        int need = hurry && !honest ? 1 : new int[] {1, 3, 4, 7, 10, 10}[r.stage()];
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
@@ -635,7 +712,15 @@ public final class Realms extends SavedData {
             r.nextGun = now + (hurry ? 100 : r.dark ? 2400 : 12000);
             arm(level, r);
         }
-        if (now >= r.nextFound && r.next >= Realm.STAGES[2] && r.head >= (hurry ? 4 : 8) && r.trek == null && seek == null) {
+        // (r113, the user: "村が飽和したら放浪隊というか開拓隊がちょうどよい土地を探したり") every bed taken for five minutes: whoever finds no place sets out, without waiting for the year
+        if (r.full >= (hurry ? 3 : 300) && r.next >= Realm.STAGES[1] && r.head >= 8 && now < r.nextFound && now - r.sentAt > (hurry ? 400 : 36000)) {
+            r.nextFound = now;
+            LOG.info("REALM-FULL {\"place\":\"{}\",\"people\":{}}", name(level, r), r.head);
+            tell(level, r, "家がどこもいっぱいです。新しい土地を探しに出る人をつのっています", false);
+        }
+        if (now >= r.nextFound && (r.next >= Realm.STAGES[2] || r.full > 0 && r.next >= Realm.STAGES[1]) && r.head >= (hurry && !honest ? 4 : 8) && r.trek == null && seek == null) {
+            r.sentAt = now;
+            r.full = 0;
             r.nextFound = now + (r.kingdom ? 144000 : 72000);
             if (count(r.dark) < (r.dark ? MOST_DARK : MOST_FOLK)) {
                 seek(r, r.dark, r.center, 200, 340 + 90 * r.farther);
@@ -651,7 +736,7 @@ public final class Realms extends SavedData {
         if (r.dark) {
             out.addAll(level.getEntitiesOfClass(Raider.class, in, x -> x.isAlive() && x.getPersistentData().hasUUID(KEY) && x.getPersistentData().getUUID(KEY).equals(r.id)));
         } else {
-            out.addAll(level.getEntitiesOfClass(Villager.class, in, Villager::isAlive));
+            out.addAll(level.getEntitiesOfClass(Villager.class, in, x -> x.isAlive() && !below(level, x)));
         }
         return out;
     }
@@ -679,6 +764,7 @@ public final class Realms extends SavedData {
             }
         }
         int room = Math.min(r.dark ? MOST_DARK_PEOPLE : MOST_PEOPLE, (r.dark ? 5 : Math.max(4, r.births)) + homes);
+        r.full = r.head >= room ? r.full + (hurry ? 1 : 3) : 0;             // seconds: counted every three
         if (now >= r.nextBirth && r.head < room && r.head >= 2) {
             r.nextBirth = now + (hurry ? 40 : r.dark ? 3600 : 6000);
             if (r.dark) {
@@ -815,7 +901,7 @@ public final class Realms extends SavedData {
 
     // ------------------------------------------------------------------------------------- a kingdom
     private void crown(ServerLevel level, Realm r, long now) {
-        if (r.kingdom || r.daughters < 1 || !r.has("keep") || r.head < (hurry ? 4 : 12)) {
+        if (r.kingdom || r.daughters < 1 || !r.has("keep") || r.head < (hurry && !honest ? 4 : 12)) {
             return;
         }
         r.kingdom = true;

@@ -106,6 +106,10 @@ public final class Realm {
     // while the world runs only
     transient Works site;
     transient Trek trek;
+    /** Seconds with every bed taken; when a party last went out. Where they stood who found each other here (gather). */
+    transient int full;
+    transient long sentAt;
+    transient BlockPos round;
     transient Crew crew;
 
     Realm(UUID id, boolean dark, BlockPos center) {
