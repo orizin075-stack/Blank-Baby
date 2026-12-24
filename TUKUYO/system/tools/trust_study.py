@@ -25,7 +25,7 @@ from tukuyo_g4 import wish as Q,trusting as K
 ME='hana';FROM=30;SLIP=15;ASKS=60
 def _compile():
     out=[]
-    for words,_,by in K.MADE:
+    for words,_,by in [*K.MADE,*(m for ms in K.ABOUT_JA.values() for m in ms)]:
         seen=collections.Counter()
         def place(m):
             seen[m[1]]+=1;return '(?P<%s>%s)'%(m[1],r'\d+' if m[1] in 'ab' else r'[^\s\d]+?') if seen[m[1]]==1 else '(?P=%s)'%m[1]

@@ -44,6 +44,10 @@ While it is uneasy (r35, feeling.py: it was just failed by one it trusted) it te
 believes one teacher, and leans to what it knows and likes; that fades with good experiences. What it was just glad to
 be taught it goes on asking about for a few asks (r36); that moves only what it asks about, never whom it believes.
 
+And since r37 it asks its only teacher ahead: the answer of a problem it means to wish for next, among what goes along with this
+wish, when that would be of what it is gladdest of (ahead.py). When it wishes for it and they say another answer now, it
+believes neither, looks closer, and asks that one ahead once more.
+
 A wish is kept with the problem it is about, in g4/unread.json. Learning, keeping and living it are one transaction: all
 of it happened, or none. The answers are a teacher's: this is learning, not discovery, and no 'discovery' is lived for
 a problem it was taught.
@@ -113,7 +117,9 @@ def left(e,teachers,soul=None):
     """the teachers it could still ask about this problem"""
     from tukuyo_v977.whole_state import trust_record,domain_trust_record,DOUBTED,TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
+    from .ahead import differed
     w=e.get('wish') or {};came=w.get('came')
+    if len(teachers)==1 and differed(e,teachers[0])>1:return []       # they said two things about it, twice (r37)
     if came==NOT_BELIEVED and len(teachers)==1:                  # the only one, whom it did not believe: once more; as often as it needs once it trusts them
         alone=sum(1 for t in w.get('turns') or [] if t.get('of')==1 and t['to']==list(teachers))
         return list(teachers) if alone<2 or soul is not None and trust_record(soul,relation(teachers[0]))>=TRUSTED else []
@@ -211,16 +217,25 @@ def pick(es,soul,teachers,reads=lambda text:False,glad=None):
     return {'ok':True,'wish':{'id':c['id'],'text':e['text'],'kind':k,'about':t,'to':to,'words':words(e,to,fond_of(soul,t),(),decided),**({'glad':decided} if decided else {})},'chosen_by':'glad' if decided else 'score' if c['why']=='glad' else c['why'],'scores':c['scores'],'teacher_scores':ps,'topics':c['topics'],
             'kinds':{x:{y:q[y] for y in ('open','asked','learned','waited')} for x,q in c['kinds'].items()},'reads_now':c['reads_now']}
 
-def _pick(data,o,teachers):
+def _picks(data,teachers):
+    """what it would wish for next among some entries, as it is now: a function of the entries"""
     from tukuyo_v977.whole_state import load_soul
     from . import feeling
-    return pick(o['entries'],feeling.as_it_feels(load_soul(data),feeling.unease(data)),teachers,lambda t:bool(growth.alone(data,t)),feeling.glad_of(feeling.memories(data)))
+    soul=feeling.as_it_feels(load_soul(data),feeling.unease(data));glad=feeling.glad_of(feeling.memories(data));seen={}
+    def reads(t):
+        if t not in seen:seen[t]=bool(growth.alone(data,t))
+        return seen[t]
+    return lambda es:pick(es,soul,teachers,reads,glad)
 
-def asked_now(e,r,n,teachers,tests=()):
-    """the problem it asks about, marked: the wish waits. tests: what goes along with it, asked of a teacher who is the only one"""
+def _pick(data,o,teachers,p=None):
+    from . import ahead
+    return (p or _picks(data,teachers))(ahead.ready(o['entries'],teachers[0]) if len(teachers)==1 else o['entries'])
+
+def asked_now(e,r,n,teachers,tests=(),ahead=()):
+    """the problem it asks about, marked: the wish waits. tests: what goes along with it, asked of a teacher who is the only one; ahead: what it asks ahead (r37)"""
     q=e.setdefault('wish',{'turns':[],'said':{}})
     if q.get('came')==LEARNED:q['said']={}                       # taken back: it asks as if for the first time
-    q['turns'].append({'seq':n,'kind':r['wish']['kind'],'to':r['wish']['to'],'of':len(teachers),**({'judge':True} if r['chosen_by']=='judge' else {}),**({'glad':r['wish']['glad']} if r['wish'].get('glad') else {}),**({'tests':[dict(x) for x in tests]} if len(teachers)==1 else {})});q['came']=WAITING
+    q['turns'].append({'seq':n,'kind':r['wish']['kind'],'to':r['wish']['to'],'of':len(teachers),**({'judge':True} if r['chosen_by']=='judge' else {}),**({'glad':r['wish']['glad']} if r['wish'].get('glad') else {}),**({'tests':[dict(x) for x in tests]} if len(teachers)==1 else {}),**({'ahead':[dict(x) for x in ahead]} if ahead else {})});q['came']=WAITING
 
 def _fond(data,about):
     from tukuyo_v977.whole_state import load_soul
@@ -235,11 +250,25 @@ def look(data,teachers):
     o=growth.Unread(data).load();v=_reviewing(o['entries']);w=_waiting(o['entries'])
     if v:return _review_said(*v)
     if w:return _again(data,*w)
-    r=_pick(data,o,names(teachers));return r if r['wish'] else _review(data,o,names(teachers)) or r
+    ts=names(teachers);p=_picks(data,ts);r=_pick(data,o,ts,p);return r if r['wish'] else _ahead_alone(data,o,ts,p) or _review(data,o,ts) or r
 
 def only_asks_again(data):
     """is what waits for an answer a review? then the answers of its problems are all there is to say"""
     return _reviewing(growth.Unread(data).load()['entries']) is not None
+
+def _aim(data):
+    """the topic it is gladdest of now: what it knows is asked about that (r37)"""
+    from . import feeling
+    q=feeling.glad_of(feeling.memories(data))['topic'];return max(q,key=q.get) if q and max(q.values())>0 else None
+
+def _ahead_alone(data,o,teachers,p):
+    """it looks closer at its only teacher, who said two things about one problem: before it wishes for more it asks ahead, answers only (ahead.py)"""
+    if len(teachers)!=1:return None
+    from . import trusting,own,ahead
+    x=ahead.alone(o['entries'],teachers[0],lambda es:p(es)['wish'])
+    if not x:return None
+    eid,ids=x;n=int(o['next']);o['next']=n+1;e=o['entries'][eid];ja=growth.JA.search(o['entries'][ids[0]]['text'])
+    e['wish']['review']={'seq':n,'kind':'ahead','to':list(teachers),'of':1,'review':True,'tests':trusting.tests(data,1,ja,own.individual(data) or '',n,about=_aim(data)),'ahead':[{'id':i,'text':o['entries'][i]['text']} for i in ids]};return _review_said(eid,e)
 
 def _review(data,o,teachers):
     """nothing is left to ask for: the lessons of the only teacher it has not asked again (trusting.review); the ask waits in o"""
@@ -249,18 +278,21 @@ def _review(data,o,teachers):
     x=trusting.review(o['entries'],load_soul(data),teachers[0],feeling.need(feeling.unease(data)))
     if not x:return None
     known,ls,eid=x;n=int(o['next']);o['next']=n+1;e=o['entries'][eid]
-    e['wish']['review']={'seq':n,'kind':'review','to':list(teachers),'of':1,'review':True,'tests':trusting.tests(data,known,growth.JA.search(e['text']),own.individual(data) or '',n)+ls};return _review_said(eid,e)
+    e['wish']['review']={'seq':n,'kind':'review','to':list(teachers),'of':1,'review':True,'tests':trusting.tests(data,known,growth.JA.search(e['text']),own.individual(data) or '',n,about=_aim(data))+ls};return _review_said(eid,e)
 
+LOOK='前に聞いた答えと、ちがう答えになった問題がありました。もうすこし、たしかめさせてください。';REVIEW='新しく聞きたいことは、いまはありません。前に教わったことを、もう一度たしかめさせてください。'
 def _review_said(eid,e):
-    t=e['wish']['review'];also=[x['text'] for x in t['tests']];to=t['to'];each=' '.join(f'（{i}）{x}' for i,x in enumerate(also,1))
-    return {'ok':True,'waiting':True,'chosen_by':'review','wish':{'id':eid,'text':'','review':True,'kind':'review','to':to,'also':also,
-            'words':{'ja':f'{called(to[0])}、新しく聞きたいことは、いまはありません。前に教わったことを、もう一度たしかめさせてください。答えだけでだいじょうぶです：{each}','en':f"{to[0]}: I have nothing new to ask for now. May I check again what I was taught? The answers are enough: "+' '.join(f'({i}) {x}' for i,x in enumerate(also,1))}}}
+    from . import ahead
+    t=e['wish']['review'];also=ahead.texts(t);to=t['to'];look=t['kind']=='ahead';each=' '.join(f'（{i}）{x}' for i,x in enumerate(also,1))
+    return {'ok':True,'waiting':True,'chosen_by':'ahead' if look else 'review','wish':{'id':eid,'text':'','review':True,'kind':t['kind'],'to':to,'also':also,
+            'words':{'ja':f'{called(to[0])}、{LOOK if look else REVIEW}答えだけでだいじょうぶです：{each}','en':f"{to[0]}: "+('I was told two different answers to one problem. May I ask a few more things first? ' if look else 'I have nothing new to ask for now. May I check again what I was taught? ')+"The answers are enough: "+' '.join(f'({i}) {x}' for i,x in enumerate(also,1))}}}
 
 def _again(data,eid,e):
     t=e['wish']['turns'][-1]
     from tukuyo_v977.whole_state import load_soul
     from .topics import topic
-    also=[x['text'] for x in t.get('tests') or []]
+    from .ahead import texts
+    also=texts(t)
     return {'ok':True,'waiting':True,'wish':{'id':eid,'text':e['text'],'kind':t['kind'],'about':topic(e['text']),'to':t['to'],**({'also':also} if also else {}),**({'glad':t['glad']} if t.get('glad') else {}),'words':words(e,t['to'],fond_of(load_soul(data),topic(e['text'])),also,t.get('glad'))}}
 
 def _together(data,fn,*a):
@@ -273,19 +305,20 @@ def _ask(data,teachers):
     u=growth.Unread(data);o=u.load();w=_waiting(o['entries']);v=_reviewing(o['entries'])
     if v:return _review_said(*v)
     if w:return _again(data,*w)
-    r=_pick(data,o,teachers)
+    p=_picks(data,teachers);r=_pick(data,o,teachers,p)
     if not r['wish']:
-        v=_review(data,o,teachers)
+        v=_ahead_alone(data,o,teachers,p) or _review(data,o,teachers)
         if v:u._save(o)
         return v or r
-    n=int(o['next']);o['next']=n+1;e=o['entries'][r['wish']['id']];also=[]
+    n=int(o['next']);o['next']=n+1;e=o['entries'][r['wish']['id']];also=[];more=[]
     if len(teachers)==1:
-        from . import trusting,own,feeling
+        from . import trusting,own,feeling,ahead
         from tukuyo_v977.whole_state import load_soul
+        more=[{'id':i,'text':o['entries'][i]['text']} for i in ahead.also(o['entries'],teachers[0],r['wish']['id'],feeling.glad_of(feeling.memories(data)),lambda es:p(es)['wish'])]
         soul=load_soul(data);t=feeling.unease(data);need=feeling.need(t);due=trusting.due(o['entries'],feeling.as_it_feels(soul,t),teachers[0],need);x=trusting.again(o['entries'],teachers[0],need) if due==1 else None
-        also=[x] if x else trusting.tests(data,due,growth.JA.search(e['text']),own.individual(data) or '',n)
-    asked_now(e,r,n,teachers,also)
-    if also:ts=[x['text'] for x in also];r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts,r['wish'].get('glad')))
+        also=[x] if x else trusting.tests(data,due,growth.JA.search(e['text']),own.individual(data) or '',n,about=_aim(data))
+    asked_now(e,r,n,teachers,also,more)
+    if also or more:ts=ahead.texts(e['wish']['turns'][-1]);r['wish'].update(also=ts,words=words(e,r['wish']['to'],fond_of(soul,r['wish'].get('about')),ts,r['wish'].get('glad')))
     u._save(o)
     return {**r,'waiting':True}
 
@@ -335,7 +368,8 @@ def heard(e,replies,soul,entries=None,need=None):
     if alone:
         from . import trusting
         believed,wrong,lived=trusting.judge(entries if entries is not None else {'':e},turn,q['said'][turn['to'][0]],soul,need or trusting.NEED)
-        if what is not None and not believed:what=None;q['came']=NOT_BELIEVED;q['said']={}
+        two=_two_answers(e,turn,what,soul,lived,entries if entries is not None else {'':e})
+        if what is not None and (not believed or two):what=None;q['came']=NOT_BELIEVED;q['said']={}
         elif what is None:q['came']='nobody_knows'
     if what is None:
         if not alone:q['came']='disagree' if len(votes)>1 else 'one_word' if votes else 'nobody_knows'
@@ -351,6 +385,23 @@ def heard(e,replies,soul,entries=None,need=None):
         else:q['came']='no_examples'
     return {'what':what,'votes':votes,'said_so':said_so,'lived':lived,'lesson':c,'theme':th,'wrong':wrong,'contradicted':[x['again'] for x in turn.get('tests') or [] if x.get('again') and x.get('right') is False]}
 
+def _two_answers(e,turn,what,soul,lived,entries):
+    """what they say now against what they said when it was asked ahead (r37): kept in the turn; when it is another answer, True, and it is lived"""
+    from . import ahead
+    a=ahead.said(e,turn['to'][0])
+    if a is None or what is None:return False
+    looked=ahead.closer(entries,turn['to'][0]);e.pop('ahead')
+    if a['said'] is None:return False                            # they did not know then
+    same=what!=CANNOT and S._same(a['said'],what);turn['two_answers']={'before':a['said'],'now':None if what==CANNOT else what,'same':bool(same)}
+    from tukuyo_v977.whole_state import trust_record,_apply_experience_mutation
+    from tukuyo_v1022.lesson_outcome import relation,LAW
+    from .trusting import AGAIN
+    z=soul;rel=relation(turn['to'][0])
+    if same:turn['again']=turn['seq'];lived.append(('parent_help',0.4,0.2,THEME+AGAIN,rel));return False      # said the same twice, as a lesson asked again (trusting.judge)
+    if not looked and ahead.differed(e,turn['to'][0])<2:return True      # once: anybody may slip; it looks closer, and nobody is blamed
+    for x in lived:z=_apply_experience_mutation(z,*x,law=LAW)
+    lived.append(('parent_error',-0.3,round(max(0.2,trust_record(z,rel)),6),THEME+AGAIN,rel));return True
+
 def felt(h,kind,who,came):
     """the experiences of one ask: whom it can trust, and what the lesson changed; or that it held back"""
     from tukuyo_v1022.lesson_outcome import experiences
@@ -363,7 +414,7 @@ def _take(data,replies):
     from tukuyo_common.atomic_fs import maybe_crash
     from tukuyo_v977.whole_state import load_soul
     from .topics import topic
-    from . import feeling
+    from . import feeling,ahead
     u=growth.Unread(data);o=u.load();w=_waiting(o['entries']);v=_reviewing(o['entries'])
     if v:return _take_review(data,u,o,*v,replies)
     if not w:raise ValueError('NOTHING_WAS_ASKED')
@@ -379,7 +430,7 @@ def _take(data,replies):
     doubt=_live(data,lived,turn['to'][0])
     return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':e['text'],'kind':kind,'about':topic(e['text']),'to':turn['to']},'came':came,'agreed':what,'teacher':who,'votes':h['votes'],
             **({'learned':{k:learned[k] for k in ('decision','reason','reasons','expression') if learned.get(k)}} if learned else {}),
-            **({'tests':_tests_said(turn)} if turn.get('tests') else {}),**({'given_up':len(given_up)} if given_up else {}),**({'contradicted':len(h['contradicted'])} if h['contradicted'] else {}),
+            **({'tests':_tests_said(turn)} if turn.get('tests') else {}),**({'two_answers':{**turn['two_answers'],'times':ahead.differed(o['entries'][eid],turn['to'][0])}} if (turn.get('two_answers') or {}).get('same') is False else {}),**({'given_up':len(given_up)} if given_up else {}),**({'contradicted':len(h['contradicted'])} if h['contradicted'] else {}),
             'lesson':h['lesson'],'reached_the_soul':[{'kind':k,'valence':v,'importance':i,'relation':r} for k,v,i,_,r in lived]}
 
 def _tests_said(turn):return [{k:x.get(k) for k in ('text','answer','said','right')}|({'again':True} if x.get('again') else {}) for x in turn['tests']]
@@ -416,7 +467,7 @@ def _take_review(data,u,o,eid,e,replies):
     q.setdefault('reviews',[]).append(turn)
     _,wrong,lived=trusting.judge(o['entries'],turn,reply(replies[0]) if replies else {},load_soul(data));other=[x['again'] for x in turn['tests'] if x.get('again') and x.get('right') is False]
     given_up=_give_up(data,u,o,t,wrong,other);doubt=_live(data,lived,t)
-    return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':'','review':True,'kind':'review','to':turn['to']},'came':ASKED_AGAIN,'agreed':None,'teacher':t,'votes':{},'tests':_tests_said(turn),
+    return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':'','review':True,'kind':turn['kind'],'to':turn['to']},'came':ASKED_AGAIN,'agreed':None,'teacher':t,'votes':{},'tests':_tests_said(turn),
             **({'given_up':len(given_up)} if given_up else {}),**({'contradicted':len(other)} if other else {}),'reached_the_soul':[{'kind':k,'valence':v,'importance':i,'relation':r} for k,v,i,_,r in lived]}
 
 def _mark_given_up(entries,teacher,only=None):
@@ -563,7 +614,7 @@ def talk(data,hear,say):
             say(f'（{i}）{x}');v=_number(hear,say,'答え > ');also.append('' if v in (NOT_TOLD[0],NOT_KNOWN[0],None) else v)
         return also
     if r['wish'].get('review'):
-        say(f'{called(to[0])}、新しく聞きたいことは、いまはありません。前に教わったことを、もう一度たしかめさせてください。答えだけでだいじょうぶです（わからないなら、空のまま）。')
+        say(f"{called(to[0])}、{LOOK if r['wish']['kind']=='ahead' else REVIEW}答えだけでだいじょうぶです（わからないなら、空のまま）。")
         also=answers();typed=[{'teacher':to[0],'also':also}];return _talked(data,r,[{'teacher':to[0],'also':[a or None for a in also]}],typed,None)
     say(f"{'、'.join(map(called,to))}、この問題がひとりでは読めませんでした。{because(_fond(data,r['wish'].get('about')),r['wish'].get('glad'))[0]}")
     say('「'+r['wish']['text']+'」');say(f'答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。'+(f'そのあとで、ほかの問題の答えも{len(tests)}つ聞きます。' if tests else ''))
@@ -584,6 +635,8 @@ def _talked(data,r,replies,typed,why):
     sync(data);out=CAME.get(got['came'],got['came'])
     if got['came']=='not_learned' and why:out+=WHY_NOT.get(why,'')
     if got['came']==NOT_BELIEVED and any(x.get('right') is None for x in got.get('tests') or []):out+='いっしょに聞いた問題の答えも教えてもらえたら、覚えます。'
+    if got.get('two_answers'):
+        z=got['two_answers'];now='「決まらない」' if z['now'] is None else z['now'];out+=f"「{got['wish']['text']}」の答えは、前は {z['before']} と聞きましたが、今は {now} でした。"+('2回ちがったので、この問題は、もう聞かないでおきます。' if z['times']>1 else 'どちらか分からないので、もう一度聞いてから覚えます。')
     for x in got.get('tests') or []:
         if x['right'] is False:out+=f"「{x['text']}」の答えは、前は {x['answer']} と教わりましたが、今は {x['said']} でした。どちらか分からないので、もう一度教わるまで使わないでおきます。" if x.get('again') else f"「{x['text']}」の答えは、わたしは {x['answer']} だと思います。"
     out+={'new':'いつもは合っているので、めずらしいですね。もう少し確かめさせてください。','gone':'この前は違っていましたが、そのあとは合っていたので、また信じます。'}.get(got.get('doubt'),'')
@@ -597,13 +650,19 @@ def conversation(data,hear,say):
 
 def not_yet(entries):
     """what a teacher tried to teach it, and it did not learn: problems it would not ask about again"""
-    return [i for i,e in entries.items() if not e.get('grown') and (e.get('wish') or {}).get('came') in ('not_learned','no_examples','nobody_knows') and (e['wish'].get('turns') or [{}])[-1].get('of')==1]
+    return [i for i,e in entries.items() if not e.get('grown') and (e.get('wish') or {}).get('came') in ('not_learned','no_examples','nobody_knows') and (e['wish'].get('turns') or [{}])[-1].get('of')==1 or _twice(e)]
+
+def _twice(e):
+    from .ahead import differed
+    t=((e.get('wish') or {}).get('turns') or [{}])[-1];return not e.get('grown') and t.get('of')==1 and differed(e,t['to'][0])>1
 
 def once_more(data):
     """the only teacher would like to try again: these are open again, as if not believed. How many"""
     def _open(data):
         u=growth.Unread(data);o=u.load();ids=not_yet(o['entries'])
-        for i in ids:o['entries'][i]['wish'].update(came=NOT_BELIEVED,said={})
+        for i in ids:
+            o['entries'][i]['wish'].update(came=NOT_BELIEVED,said={})
+            for t in o['entries'][i]['wish']['turns']:t.get('two_answers',{}).update(let_go=True) if t.get('two_answers') else None
         if ids:u._save(o)
         return {'ok':True,'open_again':len(ids)}
     r=_together(data,_open)
@@ -635,9 +694,9 @@ def _beg(data,nb):
 
 def status(data):
     """what it asked for and what came of it, from its own record"""
-    es=growth.Unread(data).load()['entries'];c={};turns=0;glad=sum(bool(t.get('glad')) for e in es.values() for t in (e.get('wish') or {}).get('turns') or []);again=[x['right'] for e in es.values() for t in [*((e.get('wish') or {}).get('turns') or []),*((e.get('wish') or {}).get('reviews') or [])] for x in t.get('tests') or [] if x.get('again') and x.get('right') is not None]
+    es=growth.Unread(data).load()['entries'];two=[t['two_answers']['same'] for e in es.values() for t in (e.get('wish') or {}).get('turns') or [] if t.get('two_answers')];c={};turns=0;glad=sum(bool(t.get('glad')) for e in es.values() for t in (e.get('wish') or {}).get('turns') or []);again=[x['right'] for e in es.values() for t in [*((e.get('wish') or {}).get('turns') or []),*((e.get('wish') or {}).get('reviews') or [])] for x in t.get('tests') or [] if x.get('again') and x.get('right') is not None]
     for e in es.values():
         w=e.get('wish')
         if not w or w.get('came')==TAUGHT:continue
         c[w['came']]=c.get(w['came'],0)+1;turns+=len(w['turns'])
-    return {'asked_about':sum(c.values()),'asks':turns,'came':c,**({'went_on_because_glad':glad} if glad else {}),**({'lessons_asked_again':{'said_the_same':sum(again),'said_another':len(again)-sum(again)}} if again else {})}
+    return {'asked_about':sum(c.values()),'asks':turns,'came':c,**({'went_on_because_glad':glad} if glad else {}),**({'asked_ahead':{'said_the_same':sum(two),'said_another':len(two)-sum(two)}} if two else {}),**({'lessons_asked_again':{'said_the_same':sum(again),'said_another':len(again)-sum(again)}} if again else {})}

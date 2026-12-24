@@ -19,7 +19,9 @@ When nothing is left to ask for, it goes on with the lessons not yet asked again
   not right   the soul lives a parent_error as heavy as its trust was, and what the child learned on this teacher's word
               alone since the last time it was right is given up (wish.py takes it back)
 
-A teacher who answers these rightly and lies about the rest is not found out; nor is one who tells the same lie twice.
+A teacher who answers these rightly and lies about the rest is not found out by them; nor is one who tells the same lie twice.
+That is what asking ahead is for (r37, ahead.py): the answer of a problem it means to ask about later goes along too, and the
+problems it can answer itself are about the topic it is gladdest of (about; NOTICES_R37_2026-12-24.md).
 """
 from __future__ import annotations
 import hashlib,math,random
@@ -42,8 +44,24 @@ MADE=[
  ('1個{a}円の{t}を{b}個買いました。代金は何円ですか。',lambda r:(10*r(2,30),r(3,9)),lambda a,b:a*b),
  ('{t}が{a}個、{u}が{b}個あります。あわせて何個ですか。',lambda r:(r(3,89),r(3,89)),lambda a,b:a+b)]
 
-def make(*seed):
-    """a problem of its own: (text, the answer by the formula of the table). The same seed, the same problem"""
+# r37: the same about one topic (topics.py): in English other things in the same words, in Japanese words of their own
+ABOUT={'animals':'dogs cats birds ducks fish frogs'.split(),'travel':'cars trucks boats bikes tickets trains'.split(),'nature':'flowers leaves rocks shells seeds roses'.split(),'home':'chairs hats socks shirts baskets bags'.split(),
+       'food':'apples cookies oranges eggs carrots muffins'.split(),'play':'marbles stickers toys balls cards balloons'.split(),'school':'pencils books crayons pages notebooks erasers'.split(),'money':'coins quarters dimes pennies nickels dollars'.split()}
+_more=lambda r:(lambda b:(b+r(2,60),b))(r(2,40));_two=lambda r:(r(3,89),r(3,89));_few=lambda r:(r(3,24),r(3,19))
+_add,_less,_times=(lambda a,b:a+b),(lambda a,b:a-b),(lambda a,b:a*b)
+ABOUT_JA={
+ 'animals':[('犬が{a}ひき、ねこが{b}ひきいます。あわせて何びきですか。',_two,_add),('鳥が{a}わいます。{b}わとんでいきました。残りは何わですか。',_more,_less),('金魚が{a}ひきいます。{b}ひきもらいました。全部で何びきですか。',_two,_add)],
+ 'travel':[('電車に{a}人のっています。{b}人おりました。残りは何人ですか。',_more,_less),('バスに{a}人のっています。{b}人のってきました。全部で何人ですか。',_two,_add),('1台の車に{a}人のれます。{b}台では全部で何人のれますか。',_few,_times)],
+ 'nature':[('どんぐりが{a}個あります。{b}個あげました。残りは何個ですか。',_more,_less),('貝が{a}個、石が{b}個あります。あわせて何個ですか。',_two,_add),('花が{a}本、木が{b}本あります。あわせて何本ですか。',_two,_add)],
+ 'school':[('本が{a}さつあります。{b}さつかりました。全部で何さつですか。',_two,_add),('えんぴつが{a}本あります。{b}本あげました。残りは何本ですか。',_more,_less),('1箱にえんぴつが{a}本入っています。{b}箱では全部で何本ですか。',_few,_times)],
+ 'home':[('家にいすが{a}こあります。{b}こふえました。全部で何こですか。',_two,_add),('服が{a}まい、くつ下が{b}まいあります。あわせて何まいですか。',_two,_add)],
+ 'play':[('カードが{a}まいあります。{b}まいあげました。残りは何まいですか。',_more,_less),('ビー玉が{a}個、シールが{b}個あります。あわせて何個ですか。',_two,_add)],
+ 'food':[('りんごが{a}個あります。{b}個食べました。残りは何個ですか。',_more,_less),('みかんが{a}個、いちごが{b}個あります。あわせて何個ですか。',_two,_add)],
+ 'money':[('1個{a}円のけしゴムを{b}個買いました。代金は何円ですか。',lambda r:(10*r(2,30),r(3,9)),_times)]}
+
+def make(*seed,about=None,ja=False):
+    """a problem of its own: (text, the answer by the formula of the table). The same seed, the same problem. about: a topic (r37)"""
+    if about in ABOUT:return _make_about(about,ja,*seed)
     r=random.Random(int.from_bytes(hashlib.sha256(('tukuyo-r29:'+':'.join(map(str,seed))).encode()).digest()[:8],'big'))
     words,amounts,by=r.choice(MADE);ja=not words.isascii();n,m=r.sample(_N,2);t,u=r.sample(_J if ja else _T,2)
     if ja and '食べ' in words:t=r.choice(_J[:4])
@@ -51,13 +69,22 @@ def make(*seed):
     if a==b:a+=1
     return words.format(n=n,m=m,t=t,u=u,a=a,b=b),str(by(a,b))
 
-def tests(data,n,ja,*seed):
-    """n problems it can answer by a reading that is its own, in Japanese or in English: [{'text', 'answer'}]"""
+def _make_about(about,ja,*seed):
+    from .topics import topic
+    for k in range(40):
+        r=random.Random(int.from_bytes(hashlib.sha256(('tukuyo-r37:'+':'.join(map(str,(about,*seed,k)))).encode()).digest()[:8],'big'))
+        words,amounts,by=r.choice(ABOUT_JA[about] if ja else [m for m in MADE if m[0].isascii()]);n,m=r.sample(_N,2);a,b=amounts(r.randint);a+=a==b
+        x=words.format(n=n,m=m,t=r.choice(ABOUT[about]),a=a,b=b)
+        if topic(x)==about:break
+    return x,str(by(a,b))
+
+def tests(data,n,ja,*seed,about=None):
+    """n problems it can answer by a reading that is its own, in Japanese or in English: [{'text', 'answer'}]. about: of this topic (r37), as far as it can"""
     from . import growth
     out=[]
     for i in range(60*n):
         if len(out)==n:break
-        t,_=make(*seed,i)
+        t,_=make(*seed,i,about=about if i<20*n else None,ja=bool(ja))
         if bool(growth.JA.search(t))!=bool(ja):continue
         a=growth.alone(data,t)
         if a and a[1] in ('own','v1022') and t not in [x['text'] for x in out]:out.append({'text':t,'answer':a[0]})
@@ -127,7 +154,8 @@ def judge(entries,turn,said,soul,need=NEED):
     from tukuyo_v1022.lesson_outcome import relation,LAW
     from .self_code import _same
     import copy
-    t=turn['to'][0];rel=relation(t);also=list(said.get('also') or []);lived=[];z=copy.deepcopy(soul);all_right=True
+    from . import ahead
+    t=turn['to'][0];rel=relation(t);also=ahead.heard(entries,turn,said.get('also'));lived=[];z=copy.deepcopy(soul);all_right=True
     for i,x in enumerate(turn.get('tests') or []):
         a=also[i] if i<len(also) else None
         if a is None:

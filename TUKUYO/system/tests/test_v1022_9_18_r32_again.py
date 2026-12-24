@@ -68,7 +68,7 @@ def test_an_individual_asks_again(tmp_path):
     reads=lambda t:cli(d,'g4-solve','--llm','off','--no-learn','--no-soul','--',t)['answer']
     def hear(p):
         q=told[-1]
-        if q.startswith('（'):t=q[3:];return now.get(t) or (lessons[t][0][1] if t in lessons else formula(t))
+        if q.startswith('（'):t=q[3:];return now.get(t) or (lessons[t][0][1] if t in lessons else '17' if ' packed ' in t else formula(t))
         text=now['asked'];l=lessons.get(text)
         if p=='答え > ':now['n']=1;return l[0][1] if l else '17'
         if not l or now['n']>=len(l):return ''

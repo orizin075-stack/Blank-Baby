@@ -14,7 +14,7 @@ from pathlib import Path
 from . import wish as Q,growth
 
 SCHEMA='tukuyo.person_lessons/1';FILE='KIROKU.txt';DATA_BELOW='---- ここから下は、機械が読むところです ----'
-# Problems of everyday life that it reads as wrongly or rightly as nothing: it holds them. The last two cannot be told.
+# Problems of everyday life that it reads as wrongly or rightly as nothing: it holds them. Two of them cannot be told.
 FIRST=('さらが4まいあります。1まいにりんごを3こずつのせると、2こあまりました。りんごは何こありますか。',
        'バスていに、こどもが1れつにならんでいます。あきさんの前に6人、うしろに9人います。みんなで何人ならんでいますか。',
        '72ページの本を、1日に8ページずつ読みます。5日読むと、のこりは何ページですか。',
@@ -26,7 +26,14 @@ FIRST=('さらが4まいあります。1まいにりんごを3こずつのせる
        'たろうさんは、おととい15分、きのうは10分さんぽをしました。きょうは、2日ぶんをあわせた時間より5分長くさんぽするつもりです。きょうは何分さんぽしますか。',
        'ろうそくの長さは20cmです。1時間に3cmずつみじかくなります。4時間たつと何cmになりますか。',
        '公園に犬が8ひきいます。そのうち3びきは白い犬です。ねこは何びきいますか。',
-       'ゆみさんはケーキを2こ買って、900円はらいました。おつりは何円ですか。')
+       'ゆみさんはケーキを2こ買って、900円はらいました。おつりは何円ですか。',
+       # r37: one more of six topics, so that it can go on with what it was glad of, and ask ahead
+       'ジュースが900mLあります。1日に150mLずつ4日間のみました。のこりは何mLですか。',
+       'お金を300円持っています。120円のノートを4さつ買うには、あと何円いりますか。',
+       'クラスの生徒が、1つの長いすに4人ずつ7つにすわると、3人がすわれませんでした。生徒は何人ですか。',
+       '車で1時間に40kmずつ3時間走りました。目的地まではあと25kmです。ぜんぶで何kmの道のりですか。',
+       '金魚が6ひきいます。えさを1ぴきに4つぶずつやると、3つぶあまりました。えさは何つぶありましたか。',
+       'シールを36まい持っています。友だち5人に4まいずつあげます。シールは何まいのこりますか。')
 MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　0 おわる'
 
 def show(data,texts):
@@ -58,6 +65,8 @@ def how_it_is(data):
     if w.get('went_on_because_glad'):out.append(f"うれしくて、にた問題をつづけて聞いた回数：{w['went_on_because_glad']}")
     if unsure:out.append(f'教わったことのうち、まだもう一度たしかめていないもの：{unsure}')
     if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
+    y=w.get('asked_ahead')
+    if y:out.append(f"先に聞いておいた答えと、あとで教わった答えをくらべた回数：同じ {y['said_the_same']}、ちがう {y['said_another']}")
     if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
     return out,d
 

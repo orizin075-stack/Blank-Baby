@@ -45,7 +45,7 @@ def test_the_windows_part_does_nothing_elsewhere():
 LESSONS={r[0][0]:r for r in (DISH,CANDLE)}
 class Person:
     """answers by the prompt, as a person would; script: what is typed at the menu"""
-    def __init__(s,menu,tries=(),also=None):s.menu=iter(menu);s.tries=iter(tries);s.told=[];s.ex=None;s.also=also or (lambda t:LESSONS[t][0][1] if t in LESSONS else formula(t))
+    def __init__(s,menu,tries=(),also=None):s.menu=iter(menu);s.tries=iter(tries);s.told=[];s.ex=None;s.also=also or (lambda t:LESSONS[t][0][1] if t in LESSONS else '決まらない' if t in P.FIRST else formula(t))
     def say(s,x):s.told.append(x)
     def hear(s,p):
         t=s.told[-1]
