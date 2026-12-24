@@ -589,6 +589,25 @@ final class Works {
     /** A path two wide from there to the middle, on natural ground only, round the other buildings; a lamp every ten steps. {x, z, lamp} step by step. */
     static List<int[]> road(ServerLevel l, Realm r, BlockPos from) {
         List<int[]> out = new ArrayList<>();
+        List<int[]> found = Route.find(l, r, from);
+        if (found != null) {
+            for (int i = 0; i + 1 < found.size(); i++) {
+                int[] c = found.get(i), n = found.get(i + 1);
+                boolean alongX = n[0] != c[0];
+                int to = alongX ? n[0] > c[0] ? 3 : 1 : n[1] > c[1] ? 0 : 2;
+                for (int k = 0; k < 2; k++) {
+                    out.add(new int[] {c[0] + (alongX ? 0 : k), c[1] + (alongX ? k : 0), 0, k, to, i});
+                }
+                if (i > 0 && (found.get(i - 1)[0] != c[0]) != alongX) {  // the outer corner of a bend
+                    out.add(new int[] {c[0] + 1, c[1] + 1, 0, 1, to, i});
+                    out.add(new int[] {c[0] + (alongX ? 1 : 0), c[1] + (alongX ? 0 : 1), 0, 1, to, i});
+                }
+                if (i % 10 == 4) {
+                    out.add(new int[] {c[0] + (alongX ? 0 : 2), c[1] + (alongX ? 2 : 0), 1});
+                }
+            }
+            return out;
+        }
         int x = from.getX(), z = from.getZ(), cx = r.center.getX(), cz = r.center.getZ();
         for (int i = 0; i < 110 && Math.max(Math.abs(x - cx), Math.abs(z - cz)) > 6; i++) {
             boolean alongX = Math.abs(x - cx) > Math.abs(z - cz);

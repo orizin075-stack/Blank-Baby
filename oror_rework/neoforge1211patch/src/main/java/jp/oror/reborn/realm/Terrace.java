@@ -378,7 +378,11 @@ final class Terrace {
             }
             return h;
         }
-        int h = beside != Integer.MIN_VALUE ? beside : last == Integer.MIN_VALUE ? g : Math.max(last - 1, Math.min(last + 1, g));
+        if (beside != Integer.MIN_VALUE && Math.abs(g - beside) > 3) {
+            return Integer.MIN_VALUE;                                   // a drop beside the path: it is one broad there
+        }
+        // (r114) over a cliff no ramp of its own is built, fifteen high: the path breaks off and goes on below
+        int h = beside != Integer.MIN_VALUE ? beside : last == Integer.MIN_VALUE || Math.abs(g - last) > 7 ? g : Math.max(last - 1, Math.min(last + 1, g));
         BlockPos p = new BlockPos(x, h, z);
         for (int y = Math.max(g, h) + 3; y > h; y--) {
             BlockPos b = new BlockPos(x, y, z);
