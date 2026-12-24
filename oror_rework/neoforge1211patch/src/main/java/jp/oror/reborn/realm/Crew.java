@@ -41,7 +41,7 @@ final class Crew {
     private static final String MARK = "OrorCrewTool";
     private static final int MOST = 6, EVERY = 5;
     /** What was done by hand, for the check: blocks set, earth moved, trees cut, logs carried in, steps of path, and what no hand could reach. */
-    static int laid, moved, felled, hauled, paved, gathered, afar;
+    static int laid, moved, felled, hauled, paved, gathered, afar, pulled;
 
     /** One of them at work. */
     static final class Hand {
@@ -179,6 +179,11 @@ final class Crew {
             if (h.lost > 300) {                                         // not even by climbing: from another side, or another block
                 h.lost = 0;
                 h.tries++;
+                if (h.tries >= 3 && pull(l, h, foot)) {                 // in a pit under an overhang: the others haul him out by a rope, to where the work is
+                    pulled++;
+                    h.tries = 0;
+                    return;
+                }
                 if (h.own != null) {
                     h.skip.add(h.own.part());
                     h.own = null;
@@ -469,6 +474,23 @@ final class Crew {
             m.hasImpulse = true;
             m.resetFallDistance();
         }
+    }
+
+    /** To the work, if there is room to stand there. */
+    private static boolean pull(ServerLevel l, Hand h, BlockPos to) {
+        Mob m = h.mob;
+        for (int up = 0; up <= 2; up++) {
+            BlockPos p = to.above(up);
+            if (l.noCollision(m, m.getDimensions(m.getPose()).makeBoundingBox(p.getX() + .5, p.getY(), p.getZ() + .5)) && l.getFluidState(p).isEmpty()) {
+                h.climb = null;
+                m.getNavigation().stop();
+                m.teleportTo(p.getX() + .5, p.getY(), p.getZ() + .5);
+                m.resetFallDistance();
+                l.playSound(null, p, SoundEvents.LEASH_KNOT_PLACE, SoundSource.NEUTRAL, 1F, 1F);
+                return true;
+            }
+        }
+        return false;
     }
 
     static boolean there(Mob m, BlockPos p, double within) {

@@ -40,7 +40,9 @@ public final class RealmTest {
         int side = -1;
         long began;
         Realm realm, child;
-        BlockPos about;
+        BlockPos about, hole;
+        Mob pit;
+        boolean freed;
         boolean sent;
         // the hands (first): the villagers', the illagers'
         int hands;
@@ -186,7 +188,7 @@ public final class RealmTest {
     private static void hands(Run r, ServerLevel level, long now) {
         boolean dark = r.hands == 1;
         if (r.realm == null) {
-            BlockPos at = TestGround.dry(level, -5200, dark ? 11400 : 8800, 56, 170);
+            BlockPos at = level(level, -5200, dark ? 11400 : 8800);
             force(r, at, 6);
             Realms.hurry = false;
             level.setDayTime(level.getDayTime() / 24000 * 24000 + 1000);
@@ -197,7 +199,7 @@ public final class RealmTest {
             r.realm.nextFound = now + 100000;
             r.stuffed = r.tidy = r.wooded = false;
             r.began = now;
-            Crew.laid = Crew.moved = Crew.felled = Crew.hauled = Crew.paved = Crew.gathered = Crew.afar = Keeper.carried = Keeper.rounds = 0;
+            Crew.laid = Crew.moved = Crew.felled = Crew.hauled = Crew.paved = Crew.gathered = Crew.afar = Crew.pulled = Keeper.carried = Keeper.rounds = 0;
             Realms.LOG.info("REALM-HANDS-BEGIN {\"dark\":{},\"at\":\"{}\"}", dark, at.toShortString());
             return;
         }
@@ -209,6 +211,21 @@ public final class RealmTest {
                 double a = i * 0.7;
                 tree(level, m.center.getX() + (int) (Math.cos(a) * 25), m.center.getZ() + (int) (Math.sin(a) * 25));
             }
+        }
+        if (!dark && r.pit == null && t > 700 && m.crew != null && !m.crew.hands.isEmpty()) {
+            // one of them falls down a shaft that closes over him
+            r.pit = m.crew.hands.get(0).mob;
+            BlockPos c = m.center.offset(22, 0, 22);
+            r.hole = new BlockPos(c.getX(), Math.max(level.getMinBuildHeight() + 8, Land.ground(level, c.getX(), c.getZ()) - 7), c.getZ());
+            for (BlockPos p : BlockPos.betweenClosed(r.hole.offset(-1, -1, -1), r.hole.offset(1, 2, 1))) {
+                boolean in = p.getX() == r.hole.getX() && p.getZ() == r.hole.getZ() && p.getY() >= r.hole.getY() && p.getY() < r.hole.getY() + 2;
+                level.setBlock(p, (in ? net.minecraft.world.level.block.Blocks.AIR : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
+            }
+            r.pit.teleportTo(r.hole.getX() + .5, r.hole.getY(), r.hole.getZ() + .5);
+        }
+        if (r.pit != null && !r.freed && r.pit.isAlive() && r.pit.getY() > r.hole.getY() + 4) {
+            r.freed = true;
+            Realms.LOG.info("REALM-OUT-OF-THE-PIT {\"t\":{}}", t);
         }
         if (!r.stuffed && m.has("store")) {
             r.stuffed = true;
@@ -230,8 +247,8 @@ public final class RealmTest {
                     who.append(String.format(Locale.ROOT, "%s%s @%s %s", who.isEmpty() ? "" : "; ", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(h.mob.getMainHandItem().getItem()).getPath(), h.mob.blockPosition().toShortString(), h.tree != null ? "tree" : !h.load.isEmpty() ? "load" : h.climb != null ? "climbs to " + h.climb.toShortString() : h.own != null && h.lost > 0 ? "to " + h.own.at().toShortString() + " lost " + h.lost + " tries " + h.tries : ""));
                 }
             }
-            Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
-                m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, (int) m.store, m.head, who);
+            Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"pulled\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
+                m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, Keeper.rounds, (int) m.store, m.head, who);
         }
         boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
         if (!all && t < 11000) {
@@ -250,9 +267,9 @@ public final class RealmTest {
             }
             kinds = Math.max(kinds, in.size());
         }
-        boolean pass = Crew.laid > 200 && Crew.moved > 0 && Crew.felled >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
-        Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
-            dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
+        boolean pass = (r.pit == null || r.freed) && Crew.laid > 200 && Crew.moved > 0 && Crew.felled >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
+        Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"pulledOut\":{},\"outOfThePit\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
+            dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, r.pit == null ? "-" : r.freed, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
         if (!pass) {
             r.failed.add("hands " + (dark ? "dark" : "folk"));
         }
@@ -273,6 +290,22 @@ public final class RealmTest {
             }
         }
         return o;
+    }
+
+    /** The levelest land thereabouts, as a party of theirs would choose it (Land.promise). A mountain's flank had been taken for it, and half the crew sat in a gorge. */
+    private static BlockPos level(ServerLevel l, int x, int z) {
+        double least = Double.MAX_VALUE;
+        BlockPos best = null;
+        for (int dx = -480; dx <= 480; dx += 80) {
+            for (int dz = -480; dz <= 480; dz += 80) {
+                double w = Land.promise(l, x + dx, z + dz);
+                if (w >= 0 && w < least) {
+                    least = w;
+                    best = new BlockPos(x + dx, l.getSeaLevel() + 1, z + dz);
+                }
+            }
+        }
+        return best != null ? best : TestGround.dry(l, x, z, 56, 170);
     }
 
     /** An oak, so that there is one to cut. */
