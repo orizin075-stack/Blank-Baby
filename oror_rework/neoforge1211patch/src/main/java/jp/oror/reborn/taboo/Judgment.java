@@ -385,10 +385,10 @@ public final class Judgment {
         }
         boolean deep = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - p.getBlockY() > 8;
         for (SupremeEntity g : o.gods) {
-            if (!deep && g.distanceToSqr(p) > 56 * 56 && t - o.moved.getOrDefault(g.getUUID(), 0L) > 100) {
+            if (!deep && g.distanceToSqr(p) > 28 * 28 && t - o.moved.getOrDefault(g.getUUID(), 0L) > 60) {
                 o.moved.put(g.getUUID(), t);
                 o.overtaken++;
-                beside(o, g, p, 10, 24);
+                beside(o, g, p, 8, 18);
                 p.displayClientMessage(Component.literal("§4逃げられると思ったか"), true);
             }
             LivingEntity at = g.getTarget();

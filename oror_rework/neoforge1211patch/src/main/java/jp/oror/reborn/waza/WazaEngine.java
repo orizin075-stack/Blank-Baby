@@ -147,7 +147,7 @@ public final class WazaEngine {
             if (!fit.isEmpty()) {
                 return fit.get(b.getRandom().nextInt(fit.size()));
             }
-            if (tier == 2 && !any.isEmpty() && dist < 40) {
+            if (!any.isEmpty() && dist < (tier == 3 ? 30 : 40)) {           // out of its own reach, or sight: all the same
                 return any.get(b.getRandom().nextInt(any.size()));
             }
         }
@@ -338,6 +338,10 @@ public final class WazaEngine {
 
     private static Cast start(Mob b, Brain br, Waza w, LivingEntity target, long now, boolean forced) {
         long seed = b.getRandom().nextLong();
+        boolean fury = b.getTags().contains(FURY);
+        if (fury) {                                                      // half its gathering is done already, here and as it is shown: a second and a half's warning
+            now -= Math.max(0, w.windup() - 30);
+        }
         Cast c = new Cast(w, b, target, now, seed, forced);
         br.cast = c;
         br.count++;
@@ -384,7 +388,7 @@ public final class WazaEngine {
             }
             return;
         }
-        if (e < wu + al + rc) {
+        if (e < wu + al + rc && !c.b.getTags().contains(FURY)) {              // in fury the next follows at once
             if (c.phase != Phase.RECOVERY) {
                 c.phase = Phase.RECOVERY;
                 WazaActs.recover(c);

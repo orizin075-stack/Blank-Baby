@@ -264,7 +264,7 @@ public final class JudgmentTest {
                     g.remove(Entity.RemovalReason.KILLED);
                 }
                 r.two = "{\"overtaken\":" + over + ",\"hitHim\":" + hit + ",\"townWarned\":" + town + ",\"guardsStoodUp\":" + r.guards + ",\"finishersIn30s\":" + furies + String.format(java.util.Locale.ROOT, ",\"msAvg\":%.1f,\"msMax\":%.0f", r.sum / Math.max(1, r.n), r.worst);
-                if (!over || !hit || !town || !r.guards || furies < 10) {
+                if (!over || !hit || !town || !r.guards || furies < 20) {
                     fail(r, "the runner");
                 }
                 r.since = now;
