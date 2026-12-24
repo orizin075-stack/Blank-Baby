@@ -52,6 +52,12 @@ public final class Supply {
     static final Map<String, String[][]> LOAD = Map.ofEntries(
         Map.entry("m_1a_2", TANK), Map.entry("t_90a", TANK), Map.entry("ztz_99a", TANK),
         Map.entry("bmp_2", IFV), Map.entry("bradley", IFV),
+        // (r113) those the grown countries build for themselves (realm/Style)
+        Map.entry("lav_150", IFV), Map.entry("lav_25", IFV), Map.entry("yx_100", new String[][] {{"large_shell_he", "32"}, {"large_shell_gs", "16"}, {"small_shell_gs", "64"}, {"heavy_ammo", "64"}}),
+        Map.entry("lav_ad", new String[][] {{"small_shell_aa", "64"}, {"small_shell_aa", "64"}, {"medium_anti_air_missile", "4"}}),
+        Map.entry("plz_05", new String[][] {{"large_shell_he", "32"}, {"large_shell_cm", "8"}, {"heavy_ammo", "64"}}), Map.entry("fh_77bw", new String[][] {{"large_shell_he", "32"}, {"large_shell_cm", "8"}, {"heavy_ammo", "64"}}),
+        Map.entry("sodayo_pick_up_hmg", new String[][] {{"heavy_ammo", "64"}, {"heavy_ammo", "64"}}), Map.entry("sodayo_pick_up_rocket", new String[][] {{"medium_rocket_he", "24"}, {"medium_rocket_cm", "12"}}),
+        Map.entry("sodayo_pick_up_tow", TOW),
         Map.entry("mk_42", GUN), Map.entry("mle_1934", GUN), Map.entry("bl_132", GUN), Map.entry("hpj_11", CIWS), Map.entry("tow", TOW),
         Map.entry("a_10a", A10), Map.entry("ah_6", SCOUT), Map.entry("mi_28", GUNSHIP));
     private static final String[][] GROUND = {{"large_shell_he", "16"}, {"small_shell_he", "64"}, {"rifle_ammo", "64"}, {"heavy_ammo", "64"}};

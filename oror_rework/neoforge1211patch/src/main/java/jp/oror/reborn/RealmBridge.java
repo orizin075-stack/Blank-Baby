@@ -89,7 +89,7 @@ public final class RealmBridge {
     }
 
     /** (r113) A gun made in the gunsmiths' own house, for a grown villager of the village without one: its name, or null. */
-    public static String smith(ServerLevel level, UUID id, BlockPos at, int tier) {
+    public static String smith(ServerLevel level, UUID id, BlockPos at, String[] kinds) {
         VillageLedger.Village v = village(level, id);
         if (v == null || !VillageArms.present()) {
             return null;
@@ -97,7 +97,7 @@ public final class RealmBridge {
         Villager who = level.getEntitiesOfClass(Villager.class, new net.minecraft.world.phys.AABB(at).inflate(96, 32, 96),
                 x -> x.isAlive() && !x.isBaby() && VillageLedger.of(x) == v && !VillageArms.armed(x) && !x.getPersistentData().getBoolean("OrorWanderer"))
             .stream().max(java.util.Comparator.comparingInt((Villager x) -> VillageAI.strong(x) ? 1 : 0).thenComparingInt(VillageExpeditions::power)).orElse(null);
-        ItemStack gun = who == null ? ItemStack.EMPTY : VillageArms.gun(level, tier);
+        ItemStack gun = who == null ? ItemStack.EMPTY : gun(level, kinds);
         if (gun.isEmpty()) {
             return null;
         }
@@ -125,6 +125,15 @@ public final class RealmBridge {
 
     public static ItemStack gun(ServerLevel level, String id, int rounds) {
         return VillageArms.gun(id, rounds);
+    }
+
+    /** One of those, of them that there are; else any of the common ones. */
+    public static ItemStack gun(ServerLevel level, String[] kinds) {
+        if (!VillageArms.present()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack g = VillageArms.of(level, kinds);
+        return g.isEmpty() ? VillageArms.gun(level, 2) : g;
     }
 
     public static ItemStack gun(ServerLevel level, int tier) {

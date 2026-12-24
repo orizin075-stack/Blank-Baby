@@ -97,6 +97,7 @@ public final class AllOut {
     private int wave, machinesSent, relief, shots, rounds, arrows, guns, most_;
     /** The villagers who are firing, and at whom: a burst of three. */
     private final Map<Villager, Object[]> firing = new HashMap<>();
+    private final java.util.Set<Villager> gunners = new java.util.LinkedHashSet<>();
     private final List<Entity> machines = new ArrayList<>();
     private final List<Mob> men = new ArrayList<>();
     private final Map<UUID, General> generals = new LinkedHashMap<>();
@@ -153,6 +154,8 @@ public final class AllOut {
                 g.tick(a.level, t);
             }
         }
+        a.gunners.removeIf(v -> !v.isAlive() || v.isRemoved());
+        a.gunners.forEach(MobEquipmentUse::clock);                       // (their magazines change, their bolts work: twice in a hundred and ninety-two guns' bursts a round had been fired)
         try {
             if (t % 3 == 0) {
                 a.fire(t);
@@ -580,6 +583,7 @@ public final class AllOut {
         ItemStack had = v.getMainHandItem();
         if (gun(had)) {
             this.guns++;
+            this.gunners.add(v);
             return;                                                     // his own, in his hand
         }
         CompoundTag k = new CompoundTag();
@@ -595,9 +599,14 @@ public final class AllOut {
             }
         }
         if (arms.isEmpty()) {
-            arms = jp.oror.reborn.RealmBridge.gun(this.level, 1 + this.level.random.nextInt(4));
+            int tier = 1 + this.level.random.nextInt(4);
+            String[] own = jp.oror.reborn.realm.Realms.guns(this.level, this.place.middle(), tier);
+            arms = own == null ? jp.oror.reborn.RealmBridge.gun(this.level, tier) : jp.oror.reborn.RealmBridge.gun(this.level, own);
         }
         this.guns += arms.isEmpty() ? 0 : 1;
+        if (!arms.isEmpty()) {
+            this.gunners.add(v);
+        }
         v.getPersistentData().put(HAND, k);
         v.setItemInHand(InteractionHand.MAIN_HAND, arms.isEmpty() ? new ItemStack(Items.CROSSBOW) : arms);
         v.setDropChance(EquipmentSlot.MAINHAND, 0F);

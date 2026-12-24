@@ -145,7 +145,7 @@ final class Trek {
     /** The land is there: its middle is set on level natural ground, the people come. */
     static void arrive(ServerLevel level, Realms db, Realm r, long now) {
         if (!r.settled) {
-            Plan p = Plan.of(level, r.dark, "square");
+            Plan p = Plan.of(level, r, "square");
             Lot best = null;
             if (p != null) {
                 for (int tolerance = 2; tolerance <= 8 && best == null; tolerance += 3) {

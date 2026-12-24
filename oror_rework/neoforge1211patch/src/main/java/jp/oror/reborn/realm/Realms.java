@@ -23,6 +23,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -432,7 +433,7 @@ public final class Realms extends SavedData {
             r.site = null;
         }
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
-            Plan p = r.work.bare() ? null : Plan.of(level, r.dark, planName(r.work.plan));
+            Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
             if (p == null && !r.work.bare()) {
                 r.work = null;
                 r.next++;
@@ -526,7 +527,7 @@ public final class Realms extends SavedData {
 
     /** All else is built, and no ground was found for the castle: looked for again every other day, for without it they would never be a kingdom. */
     private void again(ServerLevel level, Realm r, long now) {
-        Plan p = Plan.of(level, r.dark, "keep");
+        Plan p = Plan.of(level, r, "keep");
         r.nextTry = now + (hurry ? 60 : 24000);
         if (p == null || r.head < (hurry && !honest ? 1 : 10) || r.store < (hurry ? 0 : 120) || !level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
             return;
@@ -546,11 +547,14 @@ public final class Realms extends SavedData {
         if (r.work != null || now < r.nextTry) {
             return;
         }
-        if (r.next >= Realm.WORKS.size()) {
+        if (r.next >= Realm.KINGDOM && !r.kingdom) {
             if (!r.has("keep")) {
                 again(level, r, now);
             }
             crown(level, r, now);
+            return;
+        }
+        if (r.next >= Realm.WORKS.size()) {
             return;
         }
         // a town needs its people
@@ -573,7 +577,7 @@ public final class Realms extends SavedData {
             }
             return;
         }
-        Plan p = Plan.of(level, r.dark, name);
+        Plan p = Plan.of(level, r, name);
         if (p == null) {
             r.next++;
             return;
@@ -696,7 +700,17 @@ public final class Realms extends SavedData {
         if (!loaded || !level.isPositionEntityTicking(r.center)) {
             return;
         }
+        if (r.style.isEmpty()) {
+            // whose country this is; one that had begun before there were any builds on as it began
+            r.style = r.lots.isEmpty() && r.work == null ? Style.at(level, r.center, r.dark, r.id) : r.dark ? "dark" : "folk";
+            LOG.info("REALM-STYLE {\"place\":\"{}\",\"style\":\"{}\"}", name(level, r), r.style);
+            setDirty();
+        }
         plan(level, r, now);
+        Arsenal.second(level, r, now);
+        if (r.dark && now % 100 < 20) {
+            strays(level, r);
+        }
         if (now % 60 < 20 || hurry) {
             census(level, r, now);
         }
@@ -818,6 +832,51 @@ public final class Realms extends SavedData {
         return m;
     }
 
+    /** The guns the smiths of the village there make at that tier; null if it is no realm's. */
+    public static String[] guns(ServerLevel level, BlockPos at, int tier) {
+        Realm r = get(level).at(at);
+        return r == null ? null : Style.of(r).tier(tier);
+    }
+
+    /** (the hands' check: all eight of a camp had gone after something and not come back; the store stood half built for five minutes) Who is far out with no foe near the place comes home. */
+    private static void strays(ServerLevel level, Realm r) {
+        int far = r.half + 24, h = r.half + 170;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(r.center).inflate(h, 100, h), x -> x.isAlive() && !x.isPassenger() && !x.isNoAi() && x.getPersistentData().hasUUID(KEY)
+            && x.getPersistentData().getUUID(KEY).equals(r.id) && Math.max(Math.abs(x.getX() - r.center.getX()), Math.abs(x.getZ() - r.center.getZ())) > far)) {
+            LivingEntity t = m.getTarget();
+            CompoundTag d = m.getPersistentData();
+            if (t != null && t.isAlive() && Math.max(Math.abs(t.getX() - r.center.getX()), Math.abs(t.getZ() - r.center.getZ())) < far + 16) {
+                d.remove("OrorStray");
+                continue;
+            }
+            m.setTarget(null);
+            m.getNavigation().moveTo(r.center.getX() + .5, r.center.getY() + 1, r.center.getZ() + .5, 1.1);
+            int n = d.getInt("OrorStray") + 1;
+            d.putInt("OrorStray", n);
+            if (n >= 12) {                                              // a minute on the way and no nearer than that: a river, a cliff
+                d.remove("OrorStray");
+                int x = r.center.getX() + level.random.nextInt(17) - 8, z = r.center.getZ() + level.random.nextInt(17) - 8;
+                if (level.isPositionEntityTicking(r.center)) {
+                    m.teleportTo(x + .5, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z + .5);
+                }
+            }
+        }
+    }
+
+    /** One of the illagers for a machine's seat. */
+    static Mob recruit(ServerLevel level, Realm r, BlockPos at) {
+        Mob m = EntityType.PILLAGER.create(level);
+        if (m == null) {
+            return null;
+        }
+        m.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
+        m.setPersistenceRequired();
+        m.getPersistentData().putUUID(KEY, r.id);
+        ((Raider) m).setCanJoinRaid(false);
+        return level.addFreshEntity(m) ? m : null;
+    }
+
     // ------------------------------------------------------------------------------------- guns
     private void arm(ServerLevel level, Realm r) {
         if (!r.dark) {
@@ -832,7 +891,7 @@ public final class Realms extends SavedData {
                 r.idle = 0;
                 for (Lot l : r.lots) {
                     if (l.plan.equals("forge")) {
-                        String gun = RealmBridge.smith(level, r.village, l.middle(), Math.min(4, Math.max(0, r.stage() - 2) + made % 2));
+                        String gun = RealmBridge.smith(level, r.village, l.middle(), Style.of(r).tier(Math.min(4, Math.max(0, r.stage() - 2) + made % 2)));
                         if (gun != null) {
                             r.smithed = made + 1;
                             level.playSound(null, l.middle(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8F, 1.2F);
@@ -852,7 +911,7 @@ public final class Realms extends SavedData {
                 break;
             }
         }
-        ItemStack gun = who == null || r.store < 60 ? ItemStack.EMPTY : RealmBridge.gun(level, Math.min(4, r.stage() - 1 + r.guns % 2));
+        ItemStack gun = who == null || r.store < 60 ? ItemStack.EMPTY : RealmBridge.gun(level, Style.of(r).tier(Math.min(4, r.stage() - 1 + r.guns % 2)));
         if (gun.isEmpty()) {
             return;
         }
@@ -887,7 +946,19 @@ public final class Realms extends SavedData {
         m.setPersistenceRequired();
         CompoundTag d = m.getPersistentData();
         d.putUUID(KEY, r.id);
-        d.putString("OrorMotor", "mle_1934");
+        // (r113, the user: "大砲とかはもっと増やして") on each bastion another of the country's great guns
+        String[] of = Style.of(r).cannons();
+        int nth = (int) r.lots.stream().filter(x -> x.plan.equals("bastion")).count() - 1;
+        String gun = "mle_1934";
+        for (int i = 0; i < of.length; i++) {
+            String g = of[Math.floorMod(nth + i, of.length)];
+            if (jp.oror.reborn.vehicle.Sbw.has(g)) {
+                gun = g;
+                break;
+            }
+        }
+        d.putString("OrorMotor", gun);
+        LOG.info("REALM-CANNON {\"place\":\"{}\",\"gun\":\"{}\",\"nth\":{}}", name(level, r), gun, nth + 1);
         d.putInt("OrorMotorSeats", 1);
         d.putBoolean("OrorMotorStill", true);
         d.putBoolean("OrorFortDepot", true);

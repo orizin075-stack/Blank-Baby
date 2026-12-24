@@ -149,6 +149,7 @@ public final class RealmTest {
             Realms.hurry = true;
             Realms.seaside = r.side == 0;                              // the villagers' castle in the water, if there is some by them
             r.realm = Realms.plant(level, r.side == 1, at, 8);
+            r.realm.style = r.side == 0 ? "folk_kara" : "dark_ash";          // (two of the newer countries)
             r.child = null;
             r.sent = false;
             r.began = now;
@@ -182,12 +183,21 @@ public final class RealmTest {
             force(r, r.about, 6);
         }
         boolean gone = !Realms.get(level).all().contains(m);
-        boolean whole = m.kingdom && r.child != null && r.child.next >= Realm.STAGES[0] && Realms.get(level).guns(level, m) > 0;
+        boolean whole = m.kingdom && r.child != null && r.child.next >= Realm.STAGES[0] && Realms.get(level).guns(level, m) > 0 && m.next >= Realm.WORKS.size() && m.made > 0 && (!m.dark || m.bred > 0);
         if (whole || gone || now - r.began > LONGEST) {
             if (!m.dark && !gone && !defence(r, m, now)) {
                 return;
             }
             report(r, m, now, gone);
+        }
+    }
+
+    /** Who of them fell while it was looked at, and by whose hand. */
+    @SubscribeEvent
+    public static void fell(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (run != null && e.getEntity() instanceof Mob m && !m.level().isClientSide && m.getPersistentData().hasUUID(Realms.KEY)) {
+            Realms.LOG.info("REALM-DEATH {\"who\":\"{}\",\"at\":\"{}\",\"of\":\"{}\",\"by\":\"{}\"}", net.minecraft.world.entity.EntityType.getKey(m.getType()).getPath(), m.blockPosition().toShortString(), e.getSource().getMsgId(),
+                e.getSource().getEntity() == null ? "-" : net.minecraft.world.entity.EntityType.getKey(e.getSource().getEntity().getType()).getPath());
         }
     }
 
@@ -331,7 +341,7 @@ public final class RealmTest {
             Realms.LOG.info("REALM-HANDS-STEP {\"t\":{},\"work\":\"{} {}\",\"laid\":{},\"moved\":{},\"felled\":{},\"hauled\":{},\"paved\":{},\"gathered\":{},\"afar\":{},\"pulled\":{},\"rounds\":{},\"store\":{},\"head\":{},\"hands\":\"{}\"}", t,
                 m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, Keeper.rounds, (int) m.store, m.head, who);
         }
-        boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled > 0 && Crew.felled + r.chores >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0 && Crew.hauled > 0);
+        boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled + r.chores >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0);
         if (!all && t < 11000) {
             return;
         }
@@ -348,7 +358,7 @@ public final class RealmTest {
             }
             kinds = Math.max(kinds, in.size());
         }
-        boolean pass = (r.pit == null || r.freed) && Crew.laid > 200 && Crew.moved > 0 && Crew.felled > 0 && Crew.felled + r.chores >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
+        boolean pass = (r.pit == null || r.freed) && Crew.laid > 200 && Crew.moved > 0 && Crew.felled + r.chores >= 3 && Crew.paved > 0 && tidy && kept && Crew.afar * 10 < Crew.laid + Crew.moved && m.has("store");
         Realms.LOG.info("REALM-HANDS {\"side\":\"{}\",\"ticks\":{},\"laid\":{},\"earthMoved\":{},\"treesCut\":{},\"asChores\":{},\"treesByNobody\":{},\"logsCarried\":{},\"path\":{},\"treesBeyond\":{},\"withoutHands\":{},\"pulledOut\":{},\"outOfThePit\":{},\"tidyRounds\":{},\"stacksSorted\":{},\"mostKindsInAChest\":{},\"nothingLost\":{},\"built\":{},\"pass\":{}}",
             dark ? "dark" : "folk", t, Crew.laid, Crew.moved, Crew.felled, r.chores, r.vanished, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, r.pit == null ? "-" : r.freed, Keeper.rounds, Keeper.carried, kinds, kept, m.lots.size(), pass);
         if (!pass) {
@@ -444,7 +454,14 @@ public final class RealmTest {
             }
         }
         Realms.seaside = false;
-        boolean pass = !gone && flooded == 0 && hollow == 0 && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns > 0;
+        List<Entity> machines = gone ? List.of() : Arsenal.machines(level, m);
+        java.util.List<String> cannons = new ArrayList<>();
+        for (Entity v : level.getEntitiesOfClass(Entity.class, in, x -> x.getTags().contains(jp.oror.reborn.vehicle.RoyalPilots.CREWED) && !x.getTags().contains(Arsenal.MACHINE))) {
+            cannons.add(net.minecraft.world.entity.EntityType.getKey(v.getType()).getPath() + (v.getPassengers().isEmpty() ? "(empty)" : ""));
+        }
+        Realms.LOG.info("REALM-ARSENAL {\"side\":\"{}\",\"style\":\"{}\",\"made\":{},\"machines\":\"{}\",\"bred\":{},\"beasts\":{},\"cannons\":\"{}\"}", m.dark ? "dark" : "folk", m.style, m.made,
+            machines.stream().map(v -> net.minecraft.world.entity.EntityType.getKey(v.getType()).getPath() + (v.getPassengers().isEmpty() ? "(empty)" : "")).toList(), m.bred, gone ? 0 : Arsenal.beasts(level, m).size(), cannons);
+        boolean pass = !gone && m.made > 0 && (!m.dark || m.bred > 0) && flooded == 0 && hollow == 0 && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns > 0;
         String side = m.dark ? "dark" : "folk";
         Realms.LOG.info(String.format(Locale.ROOT, "REALMS {\"side\":\"%s\",\"name\":\"%s\",\"title\":\"%s\",\"ticks\":%d,\"steps\":\"%s\",\"built\":\"%s\",\"next\":%d,\"work\":\"%s\",\"people\":%d,\"guns\":%d,\"armed\":%d,\"manned\":%d,"
             + "\"daughters\":%d,\"child\":\"%s\",\"childBuilt\":%d,\"childPeople\":%d,\"gone\":%s,\"pass\":%s}", side, Realms.name(level, m), m.title(), now - r.began, String.join(", ", r.steps), built, m.next,

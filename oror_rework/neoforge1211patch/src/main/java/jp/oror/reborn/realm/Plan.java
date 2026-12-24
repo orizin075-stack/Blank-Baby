@@ -55,8 +55,18 @@ final class Plan {
     }
 
     /** null if there is no such plan. */
+    /** As the realm's own country builds it; as the first of them did, if it has no way of its own for that. */
+    static Plan of(ServerLevel level, Realm r, String name) {
+        String own = Style.of(r).id();
+        Plan p = own.equals("folk") || own.equals("dark") ? null : of(level, own + "/" + name, true);
+        return p != null ? p : of(level, r.dark, name);
+    }
+
     static Plan of(ServerLevel level, boolean dark, String name) {
-        String key = (dark ? "dark/" : "folk/") + name;
+        return of(level, (dark ? "dark/" : "folk/") + name, false);
+    }
+
+    private static Plan of(ServerLevel level, String key, boolean quiet) {
         if (READ.containsKey(key)) {
             return READ.get(key);
         }
@@ -65,7 +75,11 @@ final class Plan {
         try (InputStream in = level.getServer().getResourceManager().open(id)) {
             p = read(level, NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
         } catch (Exception ex) {
-            Realms.LOG.error("REALM plan {} cannot be read", id, ex);
+            if (!quiet) {
+                Realms.LOG.error("REALM plan {} cannot be read", id, ex);
+            } else {
+                Realms.LOG.info("REALM plan {}: the common one", id);
+            }
         }
         READ.put(key, p);
         return p;

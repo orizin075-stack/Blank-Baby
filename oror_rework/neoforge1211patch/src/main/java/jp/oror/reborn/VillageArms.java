@@ -104,7 +104,7 @@ public final class VillageArms {
                   .orElse(null);
                if (who != null) {
                   int tier = Math.min(TIERS.length - 1, Math.max(0, r.stage - 2) + r.gunsMade % 2);
-                  ItemStack gun = gun(sl, tier);
+                  ItemStack gun = gun(sl, tier, s.village.center);
                   if (!gun.isEmpty()) {
                      VillageExpeditions.take(sl, s, "iron_ingot", 4);
                      VillageExpeditions.take(sl, s, "gunpowder", 2);
@@ -153,7 +153,7 @@ public final class VillageArms {
          return false;
       }
       int tier = Math.min(TIERS.length - 1, Math.max(0, r.stage - 2) + r.gunsMade % 2);
-      ItemStack gun = gun(sl, tier);
+      ItemStack gun = gun(sl, tier, s.village.center);
       if (gun.isEmpty()) {
          return false;
       }
@@ -245,6 +245,33 @@ public final class VillageArms {
       } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
          return ItemStack.EMPTY;
       }
+   }
+
+   /** (r113, the user: "銃もね") As the country's own smiths make them (realm/Style), if the village is one that has grown into something. */
+   static ItemStack gun(ServerLevel sl, int tier, BlockPos at) {
+      String[] own = jp.oror.reborn.realm.Realms.guns(sl, at, tier);
+      ItemStack g = own == null ? ItemStack.EMPTY : of(sl, own);
+      return g.isEmpty() ? gun(sl, tier) : g;
+   }
+
+   static ItemStack of(ServerLevel sl, String[] kinds) {
+      List<String> ids = new ArrayList<>(List.of(kinds));
+      Collections.shuffle(ids, new Random(sl.random.nextLong()));
+      for (String id : ids) {
+         Item item = present() ? item("superbwarfare", id) : null;
+         if (item != null) {
+            try {
+               ItemStack gun = item.getDefaultInstance();
+               if (MobEquipmentUse.kind(gun).equals("gun")) {
+                  spare(gun, magazine(gun) * 3);
+                  return gun;
+               }
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+               System.out.println("[OROR_VILLAGE_ARMS] " + id + ": " + ex);
+            }
+         }
+      }
+      return ItemStack.EMPTY;
    }
 
    static ItemStack gun(ServerLevel sl, int tier) {

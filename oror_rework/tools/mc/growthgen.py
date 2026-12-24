@@ -22,7 +22,8 @@ DARK = dict(base=('cobbled_deepslate', 'deepslate_bricks', 'cobbled_deepslate', 
 class Plan:
     def __init__(self, name, P, seed=0):
         self.n, self.P, self.g = name, P, Grid(seed=sum(map(ord, name)) + seed)
-        self.dark = P is DARK
+        self.dark = P.get('dark', P is DARK)
+        self.dir = P.get('dir', 'dark' if P is DARK else 'folk')
 
     def door(self, x, y, z, face, hinge='left'):
         for h, k in (('lower', 0), ('upper', 1)):
@@ -67,6 +68,8 @@ class Plan:
                 else:
                     g.set(x, y0, z, P['floor'] if floors > 1 or True else AIR)
         u0, u1, v0, v1 = (a0, a1, b0, b1) if axis == 'x' else (b0, b1, a0, a1)
+        if P.get('roofkind'):
+            return P['roofkind'](self, a0, b0, a1, b1, y0, axis, floors)
         m = (v0 + v1) / 2
         for v in range(v0 - 1, v1 + 2):
             d = min(v - v0, v1 - v); y = y0 + 1 + d
@@ -111,7 +114,7 @@ class Plan:
         lo = [min(p[k] for p in ps) for k in range(3)]; hi = [max(p[k] for p in ps) for k in range(3)]
         c = SG.Canvas(self.n, hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1, 1)
         c.b = {(x - lo[0], y - lo[1], z - lo[2]): (s.replace('minecraft:', '', 1), g.be.get((x, y, z))) for (x, y, z), s in g.c.items()}
-        d = os.path.join(out, 'growth', 'dark' if self.dark else 'folk'); os.makedirs(d, exist_ok=True)
+        d = os.path.join(out, 'growth', self.dir); os.makedirs(d, exist_ok=True)
         c.save(os.path.join(d, self.n + '.nbt'))
         return hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1, sum(1 for s, _ in c.b.values() if s != 'air')
 
@@ -397,7 +400,7 @@ def bastion(P):
     g.set(C + 2, 1, C + 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C + 2, 1, C + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C, 8, C, lantern(P['lamp'], True)); g.set(C, 4, C - 3, AIR) if False else None
     for y in (4, 5):
         for x, z in ((C - 4, C), (C + 4, C), (C, C + 4)):
-            g.set(x, y, z, P['glass'] if P is FOLK else 'iron_bars'); g.set(x + (1 if x < C else -1 if x > C else 0), y, z - (1 if z > C else 0), AIR)
+            g.set(x, y, z, P['glass'] if not p.dark else 'iron_bars'); g.set(x + (1 if x < C else -1 if x > C else 0), y, z - (1 if z > C else 0), AIR)
     return p
 
 
@@ -405,7 +408,7 @@ def keep(P):
     """The castle: a hall with a throne between four round towers, a square donjon behind it, its yard and stair before."""
     p = Plan('keep', P); g = p.g; C = 27
     body, trim = P['base'], P['trim']
-    r = {'folk': ('blue_terracotta', 'deepslate_tiles'), 'dark': ('black_concrete', 'polished_blackstone')}['dark' if p.dark else 'folk']
+    r = P.get('cones') or {'folk': ('blue_terracotta', 'deepslate_tiles'), 'dark': ('black_concrete', 'polished_blackstone')}['dark' if p.dark else 'folk']
     for x in range(C - 12, C + 13):
         for z in range(14, 41):
             g.set(x, 0, z, P['stone'] if (x + z) % 5 else M(g, body))
@@ -510,7 +513,7 @@ def keep(P):
     p.ladder(C + 5, 7, 1, 30, 'south')
     for q in (-1, 0, 1):
         for y in (1, 2, 3):
-            g.set(C - 4 + q * 0, y, 16, AIR if y < 3 else trim); g.set(C - 4, y, 17, AIR) if y < 3 and False else None
+            g.set(C - 5, y, 16, AIR if y < 3 else trim); g.set(C - 5, y, 17, AIR) if y < 3 else None
     for x in (C - 4, C - 3):
         p.bed(x, 9, 8, 'north'); 
     p.bed(C, 17, 8, 'north'); p.bed(C + 1, 17, 8, 'north'); p.chest(C - 5, 1, 7, 'south'); p.chest(C - 4, 1, 7, 'south'); p.chest(C - 5, 17, 7, 'south'); g.set(C + 3, 9, 7, 'bookshelf'); g.set(C + 2, 9, 7, 'bookshelf'); g.set(C + 1, 9, 7, 'lectern[facing=south,has_book=false,powered=false]'); g.set(C, 1, 7, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); g.set(C + 1, 1, 7, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})

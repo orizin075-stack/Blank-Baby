@@ -320,7 +320,7 @@ final class Keeper {
                 if (lot.bare() || lot.plan.equals("store") != (pass == 0) || !l.isLoaded(lot.middle())) {
                     continue;
                 }
-                Plan p = Plan.of(l, r.dark, Realms.planName(lot.plan));
+                Plan p = Plan.of(l, r, Realms.planName(lot.plan));
                 if (p == null) {
                     continue;
                 }

@@ -34,7 +34,7 @@ import org.slf4j.LoggerFactory;
 final class TurretCare {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Vehicles");
     /** A gunner given no mind of his own while he sits at his gun: he gets it back when he no longer does. */
-    static final String GUNNER = "oror_gunner";
+    public static final String GUNNER = "oror_gunner";
     static int resets, recrewed, floors, logged;
 
     private TurretCare() {
