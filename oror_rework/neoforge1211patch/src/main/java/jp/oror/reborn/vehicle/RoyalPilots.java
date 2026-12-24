@@ -817,7 +817,10 @@ public final class RoyalPilots {
         long now = v.level().getGameTime();
         Vec3 pos = v.position();
         Vec3 home = Vec3.atBottomCenterOf(BlockPos.of(p.getLong("Home")));
-        boolean onPad = v.onGround() && pos.subtract(home).horizontalDistance() < 4;
+        // (r113) down on its pad is down on its pad, whether or not it touches the ground this very tick: with its skids a tenth of a block up it was "not on it", and began its flight again, five seconds at full
+        // collective; the capital's helicopters went up thirty blocks and settled, up and settled, all day with no enemy about
+        boolean onPad = pos.subtract(home).horizontalDistance() < 4 && (v.onGround() || !p.contains("HeliStart") && target == null && Math.abs(pos.y - home.y) < 2.5
+            || p.contains("HeliStart") && now - p.getLong("HeliStart") > 160 && Math.abs(pos.y - home.y) < 0.4);
         if (target == null && onPad && !p.contains("HeliStart")) {
             // parked on its pad with nothing to do: the collective held down until the engine stops (an idling rotor
             // drinks the battery), while the pad's station charges it

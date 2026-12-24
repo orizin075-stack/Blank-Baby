@@ -292,11 +292,11 @@ public final class PilotTest {
             return;
         }
         long t = r.level.getGameTime() - r.started;
-        if (t % 40 == 0) {
+        if (t % 10 == 0) {
             // (r113, three checks in a row: the helicopter went for the illagers' fortress beside the test ground and a pillager at its great gun, a foe, shot it
             // down, as he should) what is measured here is the flight: the fortress' guns about the ground are taken away
             int gone = 0;
-            for (Entity g : r.level.getEntities((Entity) null, new net.minecraft.world.phys.AABB(r.origin).inflate(500, 250, 500),
+            for (Entity g : r.level.getEntities((Entity) null, new net.minecraft.world.phys.AABB(r.origin).inflate(800, 250, 800),
                 x -> x.getPersistentData().getCompound(RoyalPilots.KEY).getBoolean(FortArms.SIDE))) {
                 g.getPassengers().forEach(Entity::discard);
                 g.discard();
