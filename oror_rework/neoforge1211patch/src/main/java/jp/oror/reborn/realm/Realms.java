@@ -178,9 +178,6 @@ public final class Realms extends SavedData {
         if (now % 200 == 17) {
             db.adopt(level, now);
         }
-        if (now % 600 == 137) {
-            db.gather(level, now);
-        }
         if (now % 1200 == 31) {
             db.camps(level, now);
         }
@@ -245,48 +242,6 @@ public final class Realms extends SavedData {
         TOLD.put(at.asLong(), now + 24000);
         LOG.info("REALM-BURIED {\"at\":\"{}\",\"people\":{}}", at.toShortString(), people);
         say(level, at, "§7【村】地下の村人" + people + "人は、土地がないので村を広げられません。地上へ出られる道を作ると、上に村を築きはじめます", 64);
-    }
-
-    /**
-     * (r113, the user: "4人村人がいたらうまく王国まで発展するのか") Four and more in the open who have neither bed nor village: they look for level ground close by and begin a village of
-     * their own. (Before, nothing began until one of them had a bed.) Seen together twice, half a minute apart, so that none who are only being led past do.
-     */
-    void gather(ServerLevel level, long now) {
-        if (count(false) >= MOST_FOLK) {
-            return;
-        }
-        List<Villager> free = new ArrayList<>();
-        for (Villager v : level.getEntities(EntityType.VILLAGER, x -> x.isAlive() && !x.isBaby() && !x.isPassenger() && !x.isLeashed() && !x.isNoAi())) {
-            CompoundTag d = v.getPersistentData();
-            if (d.contains("OrorSettlement") || d.hasUUID("OrorParty") || d.getBoolean("OrorWanderer") || v.getBrain().hasMemoryValue(MemoryModuleType.HOME)
-                || d.hasUUID("OrorVillage") && RealmBridge.village(level, d.getUUID("OrorVillage")) != null || below(level, v)) {
-                d.remove("OrorHomeless");
-                continue;
-            }
-            d.putInt("OrorHomeless", d.getInt("OrorHomeless") + 1);
-            if (d.getInt("OrorHomeless") > 1) {
-                free.add(v);
-            }
-        }
-        for (Villager v : free) {
-            BlockPos at = v.blockPosition();
-            List<Villager> with = new ArrayList<>(free);
-            with.removeIf(x -> x.distanceToSqr(v) > 24 * 24);
-            if (with.size() < 4 || at(at) != null || near(at, 110) != null || village(level, at, 80) || jp.oror.reborn.village.BuildingGuard.inCapital(at, 200)) {
-                continue;
-            }
-            Realm r = new Realm(UUID.randomUUID(), false, at);
-            r.born = r.seen = now;
-            r.store = 200;
-            r.head = r.births = with.size();
-            r.nextFound = now + 48000;
-            r.round = at;
-            all.add(r);
-            setDirty();
-            LOG.info("REALM-GATHER {\"at\":\"{}\",\"people\":{}}", at.toShortString(), with.size());
-            say(level, at, "§a【村】行き場のない村人" + with.size() + "人が集まり、ここに村を作ろうとしています", 64);
-            return;
-        }
     }
 
     /** From the third day on, now and then, the illagers set up a camp somewhere beyond the players' sight. */

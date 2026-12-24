@@ -169,7 +169,7 @@ final class Trek {
                 // no ground here after all: they look on, 60 blocks away
                 Realms.LOG.info("REALM-MOVES-ON {\"dark\":{},\"at\":\"{}\"}", r.dark, r.center.toShortString());
                 double a = level.random.nextDouble() * Math.PI * 2;
-                r.center = r.round != null ? r.round.offset((int) (Math.cos(a) * 44), 0, (int) (Math.sin(a) * 44)) : r.center.offset((int) (Math.cos(a) * 64), 0, (int) (Math.sin(a) * 64));
+                r.center = r.center.offset((int) (Math.cos(a) * 64), 0, (int) (Math.sin(a) * 64));
                 r.arriveAt = now + 200;
                 if (++r.tries > 8) {
                     db.remove(r);
@@ -185,13 +185,7 @@ final class Trek {
                 r.village = RealmBridge.register(level, r.center);
             }
         }
-        boolean here = r.arrivals.isEmpty() && r.round != null;         // they are there already: they walk over
-        if (here && !r.dark && r.village != null) {
-            for (Mob m : db.people(level, r)) {
-                m.getPersistentData().putUUID("OrorVillage", r.village);
-            }
-        }
-        int n = here ? r.head : unpack(level, r, r.arrivals);
+        int n = unpack(level, r, r.arrivals);
         r.head = n;
         r.births = n;
         r.arrivals = new ListTag();

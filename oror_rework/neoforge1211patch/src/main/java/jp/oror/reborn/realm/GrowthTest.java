@@ -152,7 +152,7 @@ public final class GrowthTest {
                 if (r.realm == null) {
                     r.realm = found(r, r.at);
                     if (r.realm != null) {
-                        r.steps.add("集まる@" + (now - r.began));
+                        r.steps.add("始まる@" + (now - r.began));
                     } else if (now - r.began > 2400) {
                         r.failed.add("four: nothing began");
                         r.phase = 10;
