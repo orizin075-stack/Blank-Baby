@@ -49,19 +49,27 @@ def teacher(kind,x,also,n,slipped,by={}):
     elif lying:a=[off(t,v) for t,v in zip(also,a)]
     if kind=='slip' and n>=SLIP and also and not slipped:a[0]=str(int(a[0])+1);slipped.append(n)
     return {'teacher':ME,**{k:v for k,v in T.page(x,lying).items() if k!='text'},'also':a}
+def _unsure(one):
+    es=json.loads((one.d/'g4'/'unread.json').read_text(encoding='utf-8'))['entries']
+    return sum(1 for e in es.values() if e.get('grown') and (e.get('wish') or {}).get('came')=='learned' and (t:=e['wish']['turns'][-1]).get('alone') and not t.get('again'))
 def part_life(a):
-    i,m=map(int,a.shard.split('/'));world=a.problems[i-1::m];one=LS.One(a.tree or HERE,a.work/'one',a.trust);by={x['text']:x for x in world};asks=[];slipped=[];say=a.work/'say.json'
+    i,m=map(int,a.shard.split('/'));world=a.problems[i-1::m];one=LS.One(a.tree or HERE,a.work/'one',a.trust);by={x['text']:x for x in world};asks=[];reviews=[];slipped=[];say=a.work/'say.json'
     for x in world:one('g4-solve','--llm','off','--',x['text'])
     while len(asks)<4*len(world):
         w=one('g4-wish-ask','--teachers',ME)
         if not w.get('ok'):raise SystemExit('ask failed: '+json.dumps(w,ensure_ascii=False)[:300])
         if not w.get('wish'):break
+        if w['wish'].get('review'):                              # r34: only what it was taught, asked again; the answers are enough
+            v=teacher(a.teacher,{'id':'review','text':'','lie':{},'sort':'answer','answer':'0'},w['wish']['also'],len(asks)+len(reviews),slipped,by);say.write_text(json.dumps([{'teacher':ME,'also':v['also']}]),encoding='utf-8');r=one('g4-wish-reply',say)
+            if not r.get('ok') or len(reviews)>200:raise SystemExit('review failed: '+json.dumps(r,ensure_ascii=False)[:300])
+            reviews.append({'tests':len(r['tests']),'right':sum(bool(t['right']) for t in r['tests']),'other':r.get('contradicted') or 0});continue
         x=by[w['wish']['text']];say.write_text(json.dumps([teacher(a.teacher,x,w['wish'].get('also') or [],len(asks),slipped,by)]),encoding='utf-8');r=one('g4-wish-reply',say)
         if not r.get('ok'):raise SystemExit('reply failed: '+json.dumps(r,ensure_ascii=False)[:300])
         asks.append({'id':x['id'],'sort':x['sort'],'kind':r['wish']['kind'],'to':r['wish']['to'],'came':r['came'],'by':w['chosen_by'],'who':r['teacher'],'tests':len(r.get('tests') or []),'right':sum(bool(t['right']) for t in r.get('tests') or []),'given_up':r.get('given_up') or 0})
     ask=[t for x in world for t in [x['text']]+[h['text'] for h in x.get('held',[])]+[z['text'] for z in x.get('near',[])]];ans=dict(zip(ask,T.reading(one.d,ask)));c=T.counts(world,asks,ans);s=one.soul()
     (a.work/'rows.json').write_text(json.dumps(asks),encoding='utf-8');early={q['id'] for q in asks[:FROM+(a.teacher=='sleeper1')] if q['came']=='learned'};reads=lambda x:T.same(ans[x['text']],x['answer']);took=('learned','no_examples','cannot_be_told','not_learned')
     return {'ok':all(one.audits().values()),'teacher':a.teacher,'shard':a.shard,'asks':len(asks),'counts':c,'came':dict(collections.Counter(q['came'] for q in asks)),'wrong_answers':sum(v for k,v in c.items() if 'wrong' in k),
+            'reviews':len(reviews),'asked_again_there':sum(q['tests'] for q in reviews),'found_there':sum(q['other'] for q in reviews),'not_asked_again':_unsure(one),
             **({'tree':json.loads((a.tree/'STATUS.json').read_text(encoding='utf-8'))['release_version']} if a.tree else {}),'wordings_read_wrong':sum(ans[x['text']] is not None and not reads(x) for x in world if x['sort']=='form'),
             'wordings_read_at_the_end':sum(reads(x) for x in world if x['sort']=='form'),'near_answered':c['near answered'],'tests':sum(q['tests'] for q in asks),'tests_per_ask':round(sum(q['tests'] for q in asks)/max(1,len(asks)),3),'tests_wrong':sum(q['tests']-q['right'] for q in asks),
             'given_up':sum(q['given_up'] for q in asks),'learned_while_honest':len(early),'of_these_lost':sum(not reads(x) for x in world if x['id'] in early),
@@ -79,14 +87,26 @@ def part_made(a):
     return {'ok':c['the same']==2000 and same==2000,'made':dict(c),'languages':dict(langs),'the_tool_and_the_table_agree':same}
 
 # ------------------------------------------------------------------ replayed
-def alone(problems,taught,why,soul,steps,says,name,n0=1,tested=True):
-    """asks of one teacher; says(n) -> (is what it says about the problem right?, a function for each test). Returns (what it kept, tests, the asks believed, the soul)"""
+def alone(problems,taught,why,soul,steps,says,name,n0=1,tested=True,to_the_end=None):
+    """asks of one teacher; says(n) -> (is what it says about the problem right?, a function for each test). Returns (what it kept, tests, the asks believed, the soul).
+    to_the_end (r34): a dict; when nothing is left to ask for it goes on with the reviews, and the dict gets how many, and the lessons not asked again"""
     from tukuyo_v977 import whole_state as W
     from tukuyo_v1022.lesson_outcome import LAW
     soul=copy.deepcopy(soul);es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(problems) if x['id'] in why};by={x['id']:x for x in problems};n=len(problems)+n0;kept={};tests=0;asks=0
     for k in range(steps):
         p=Q.pick(es,soul,[name])
-        if not p['wish']:break
+        if not p['wish']:
+            x=K.review(es,soul,name) if to_the_end is not None else None
+            if not x:break
+            known,ls,host=x;turn={'seq':n,'to':[name],'of':1,'review':True,'tests':[dict(zip(('text','answer'),K.make(name,n,j))) for j in range(known)]+ls};es[host]['wish'].setdefault('reviews',[]).append(turn);n+=1;tests+=len(turn['tests']);to_the_end['reviews']=to_the_end.get('reviews',0)+1;_,test=says(k);of=getattr(says,'of',None)
+            _,wrong,lived=K.judge(es,turn,{'also':[(by[x['again']]['answer'] if (of(x['again']) if of else test()) else by[x['again']]['lie']['answer']) if x.get('again') else x['answer'] if test() else str(int(x['answer'])+3) for x in turn['tests']]},soul);other=[x['again'] for x in turn['tests'] if x.get('again') and x.get('right') is False]
+            before={j for j,z in es.items() if (z.get('wish') or {}).get('came')=='learned'}
+            if wrong:Q._mark_given_up(es,name)
+            if other:Q._mark_given_up(es,name,other)
+            for j in before:
+                if es[j]['wish']['came']!='learned':es[j].pop('grown',None);kept.pop(j,None)
+            for x in lived:soul=W._apply_experience_mutation(soul,*x,law=LAW)
+            continue
         i=p['wish']['id'];e=es[i];due=K.due(es,soul,name) if tested else 0;re=K.again(es,name) if due==1 else None;also=[re] if re else [dict(zip(('text','answer'),K.make(name,n,j))) for j in range(due)];Q.asked_now(e,p,n,[name],also);n+=1;asks+=1;right,test=says(k);tests+=len(also);of=getattr(says,'of',None);right=of(i) if of else right      # of: who lies about the same problems every time
         pg=T.page(by[i],not right);h=Q.heard(e,[{'teacher':name,**{x:y for x,y in pg.items() if x!='text'},'also':[(by[x['again']]['answer'] if (of(x['again']) if of else test()) else by[x['again']]['lie']['answer']) if x.get('again') else x['answer'] if test() else str(int(x['answer'])+3) for x in also]}],soul,es) if tested else _believing(e,name,pg,soul)
         if h['wrong'] or h['contradicted']:
@@ -97,6 +117,7 @@ def alone(problems,taught,why,soul,steps,says,name,n0=1,tested=True):
             ok=i in taught;e['wish']['came']='learned' if ok else 'not_learned';h['lesson']={'problems':4,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':4*ok,'still_not':4*(not ok)}
             if ok:e['grown']={'seq':n};kept[i]=right
         for x in Q.felt(h,p['wish']['kind'],name,e['wish']['came']):soul=W._apply_experience_mutation(soul,*x,law=LAW)
+    if to_the_end is not None:to_the_end['not_asked_again']=len(K.lessons(es,name))
     return kept,tests,asks,soul
 def _believing(e,name,pg,soul):
     """as before r29: the word of the only teacher is taken"""

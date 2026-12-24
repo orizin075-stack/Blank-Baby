@@ -9,6 +9,8 @@ One who is wrong now and then is not found out by that: it cannot be told from o
 something it was taught was wrong (r32; SOUL_ASKS_AGAIN_R32_2026-12-23.md): every second one of the tests of a teacher it
 believes is a problem that teacher has taught it, asked once more (again), the oldest first, each until it is said the
 same twice. Another answer than then: one of the two is wrong, and it gives that one lesson up and asks for it anew.
+When nothing is left to ask for, it goes on with the lessons not yet asked again, LESSONS at a time, of a teacher it trusts
+(r34, review; SOUL_ASKS_AGAIN_TO_THE_END_R34_2026-12-24.md): up to r33 they stayed as they were, and wrong ones among them.
 
   how often   until it was right about NEED of them in a row, nothing is learned on its word alone; then one goes along with
               as many of the asks as the soul is wary (wariness 0.5: every second one); one wrong answer, and it starts again
@@ -22,7 +24,7 @@ A teacher who answers these rightly and lies about the rest is not found out; no
 from __future__ import annotations
 import hashlib,math,random
 
-NEED=2;KNOWN='@known';AGAIN='@again'
+NEED=2;KNOWN='@known';AGAIN='@again';LESSONS=3
 _N='Tom Ann Ben Mia Sam Lucy Jack Emma Leo Nina'.split();_T='apples pencils stickers marbles books coins shells cards'.split()
 _J='りんご みかん クッキー あめ ビー玉 シール カード えんぴつ'.split()
 # (the words, the amounts, the answer by the person who wrote them: only the measuring tools use the last)
@@ -60,12 +62,15 @@ def tests(data,n,ja,*seed):
         if a and a[1] in ('own','v1022') and t not in [x['text'] for x in out]:out.append({'text':t,'answer':a[0]})
     return out
 
+def _asked(entries,teacher):
+    """the asks of this teacher alone that were answered, in their order: the wishes, and those that only ask again (r34)"""
+    return sorted((t for e in entries.values() for t in [*((e.get('wish') or {}).get('turns') or []),*((e.get('wish') or {}).get('reviews') or [])] if t.get('of')==1 and t['to']==[teacher] and 'heard' in t),key=lambda t:t['seq'])
+
 def standing(entries,teacher):
     """how this teacher did when it was the only one, from the record of the asks: right in a row, asks since then, the
     last time it was right, how many it was asked, was the last test a lesson asked again. One who only says again what it
     said is not shown to be right by that, but where the lesson is of a time that a test has closed (verified)"""
-    ts=sorted((t for e in entries.values() for t in (e.get('wish') or {}).get('turns') or [] if t.get('of')==1 and t['to']==[teacher] and 'heard' in t),key=lambda t:t['seq'])
-    row=since=asked=wrong=0;last=0;again=False
+    ts=_asked(entries,teacher);row=since=asked=wrong=0;last=0;again=only=False
     for t in ts:
         since+=row>=NEED;ok=True
         for x in t.get('tests') or []:
@@ -75,8 +80,8 @@ def standing(entries,teacher):
             if x['right']:row+=1
             else:row=since=0;ok=False;wrong+=1
         if t.get('tests') and ok:last=t['seq']
-        if t.get('tests'):again=any(x.get('again') for x in t['tests'])
-    return {'row':row,'since':since,'last_right':last,'asked':asked,'wrong':wrong,'again':again}
+        if t.get('tests'):again=any(x.get('again') for x in t['tests']);only=all(x.get('again') for x in t['tests'])
+    return {'row':row,'since':since,'last_right':last,'asked':asked,'wrong':wrong,'again':again,'only_again':only}
 
 def due(entries,soul,teacher):
     """how many go along with the next ask"""
@@ -93,9 +98,26 @@ def again(entries,teacher):
     or None: ask what it knows. Every second time, and never before NEED of what it knows were right in a row"""
     s=standing(entries,teacher)
     if s['row']<NEED or s['again']:return None
-    ls=[(q['turns'][-1]['seq'],i) for i,e in entries.items() if e.get('grown') and (q:=e.get('wish') or {}).get('came')=='learned' and q['turns'][-1].get('alone') and q['turns'][-1]['to']==[teacher] and not q['turns'][-1].get('again')]
-    if not ls:return None
-    seq,i=min(ls);e=entries[i];return {'text':e['text'],'answer':e['wish']['said'][teacher]['answer'],'again':i,'verified':seq<=s['last_right']}
+    return next(iter(lessons(entries,teacher,s)),None)
+
+def lessons(entries,teacher,s=None):
+    """what it learned on this teacher's word alone and has not asked again, the oldest first (not what they could not say when asked again)"""
+    last=(s or standing(entries,teacher))['last_right'];t=lambda e:e['wish']['turns'][-1]
+    ls=sorted((t(e)['seq'],i) for i,e in entries.items() if e.get('grown') and (e.get('wish') or {}).get('came')=='learned' and t(e).get('alone') and t(e)['to']==[teacher] and not t(e).get('again') and not t(e).get('not_said_again'))
+    return [{'text':entries[i]['text'],'answer':entries[i]['wish']['said'][teacher]['answer'],'again':i,'verified':seq<=last} for seq,i in ls]
+
+def review(entries,soul,teacher):
+    """nothing is left to ask for: (how many problems it knows, which lessons) it asks this teacher about now; None when there
+    is no need, when it does not trust them (they would take from it what it learned well), or when they just could not say
+    what it knows"""
+    from tukuyo_v977.whole_state import trust_record,TRUSTED
+    from tukuyo_v1022.lesson_outcome import relation
+    s=standing(entries,teacher);ls=lessons(entries,teacher,s)
+    if not ls or trust_record(soul,relation(teacher))<TRUSTED:return None
+    before=_asked(entries,teacher)[-1]
+    if before.get('review') and any(x.get('right') is None and not x.get('again') for x in before['tests']):return None
+    if s['row']<NEED:return NEED-s['row'],[],ls[0]['again']
+    now=ls[:LESSONS];return int(s['only_again'] or not all(x['verified'] for x in now)),now,ls[0]['again']
 
 def judge(entries,turn,said,soul):
     """what it said to the tests of this ask, written into the turn. Returns (believed?, was it wrong about one?, what the
@@ -107,7 +129,10 @@ def judge(entries,turn,said,soul):
     t=turn['to'][0];rel=relation(t);also=list(said.get('also') or []);lived=[];z=copy.deepcopy(soul);all_right=True
     for i,x in enumerate(turn.get('tests') or []):
         a=also[i] if i<len(also) else None
-        if a is None:x['right']=None;all_right=False;continue
+        if a is None:
+            x['right']=None;all_right=False
+            if x.get('again') in entries:entries[x['again']]['wish']['turns'][-1]['not_said_again']=turn['seq']      # not asked about it for ever
+            continue
         x['said']=a;x['right']=bool(_same(a,x['answer']));th='g4:asked'+(AGAIN if x.get('again') else KNOWN)
         if x.get('again') in entries and x['right']:entries[x['again']]['wish']['turns'][-1]['again']=turn['seq']      # said the same twice
         lived.append(('parent_help',0.4,0.2,th,rel) if x['right'] else ('parent_error',-0.3,round(max(0.2,trust_record(z,rel)),6),th,rel))

@@ -1149,7 +1149,7 @@ def _main(argv=None):
                 elif args.cmd=='g4-beg':res={'version':'gen4',**g4_wish.beg(data,[json.loads(f.read_text(encoding='utf-8')) for f in args.notebooks])}
                 else:
                     if args.replies:rs=json.loads(args.replies.read_text(encoding='utf-8'));rs=rs.get('replies',rs) if isinstance(rs,dict) else rs
-                    else:rs=g4_wish.said(args.teacher,args.answer,args.example,args.cannot_be_told,args.do_not_know,args.also)
+                    else:rs=g4_wish.said(args.teacher,args.answer,args.example,args.cannot_be_told,args.do_not_know or args.answer is None and g4_wish.only_asks_again(data),args.also)
                     res={'version':'gen4',**g4_wish.take(data,rs)}
                 if args.cmd!='g4-wish':
                     from tukuyo_v977.whole_state import sync as whole_sync
