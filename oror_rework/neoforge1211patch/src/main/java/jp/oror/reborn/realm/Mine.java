@@ -119,7 +119,7 @@ final class Mine {
                     if (in) {
                         continue;
                     }
-                    if (y == 0 && f >= f0 && f <= f1 && s >= a && s <= z) {
+                    if (y == 0 && f >= f0 && f <= f1 && s >= a && s <= z && high > 2) {
                         out.add(new Op(p, k.at(p.getX(), p.getY(), p.getZ())));
                     } else {
                         tight(l, k, p, false, false, out);
@@ -206,6 +206,32 @@ final class Mine {
 
     private static BlockPos step(Head h, int i) {
         return h.top.relative(h.in, i).below(i).above();
+    }
+
+    /** (r114: half his day a miner stood before the brick of his own gallery, for behind it lay the nearest ore) What he could not dig his way to he leaves for five minutes, and looks for another. */
+    private static final java.util.Map<java.util.UUID, java.util.Map<Long, Long>> REFUSED = new java.util.HashMap<>();
+
+    static void refused(ServerLevel l, Villager v, BlockPos at) {
+        net.minecraft.nbt.CompoundTag d = VillagerIndustry.data(v);
+        long ore = d.contains("Target") ? d.getLong("Target") : at.asLong();
+        if (REFUSED.size() > 400) {
+            REFUSED.clear();
+        }
+        REFUSED.computeIfAbsent(v.getUUID(), k -> new java.util.HashMap<>()).put(ore, l.getGameTime() + 6000);
+        d.remove("Target");
+    }
+
+    static boolean left(ServerLevel l, Villager v, BlockPos ore) {
+        java.util.Map<Long, Long> m = REFUSED.get(v.getUUID());
+        Long till = m == null ? null : m.get(ore.asLong());
+        if (till == null) {
+            return false;
+        }
+        if (l.getGameTime() > till) {
+            m.remove(ore.asLong());
+            return false;
+        }
+        return true;
     }
 
     /** (they waited for fuel all day) The town's charcoal for its two furnaces, out of its store of wood. */

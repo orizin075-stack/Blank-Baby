@@ -419,6 +419,14 @@ public final class Realms extends SavedData {
         return l.dimension() == net.minecraft.world.level.Level.OVERWORLD ? Mine.toward(l, v, to) : to;
     }
 
+    public static void refused(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos at) {
+        Mine.refused(l, v, at);
+    }
+
+    public static boolean left(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos ore) {
+        return Mine.left(l, v, ore);
+    }
+
     /** Whether a building of a growing place stands there, or four blocks over it (the miners' guard). */
     public static boolean built(ServerLevel l, BlockPos p) {
         return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.built(l, p);

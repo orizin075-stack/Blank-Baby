@@ -18,6 +18,7 @@ public abstract class MinerGuardMixin {
     @Inject(method = "excavate", at = @At("HEAD"), cancellable = true, remap = false)
     private static void oror$underground(Villager v, BlockPos p, SimpleContainer c, ServerLevel sl, ItemStack tool, CallbackInfoReturnable<Boolean> cir) {
         if (!BuildingGuard.minerMay(sl, p)) {
+            jp.oror.reborn.realm.Realms.refused(sl, v, p);
             cir.setReturnValue(false);
         }
     }
@@ -26,5 +27,20 @@ public abstract class MinerGuardMixin {
     @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "walk", at = @At("HEAD"), argsOnly = true, remap = false)
     private static net.minecraft.core.BlockPos oror$stair(net.minecraft.core.BlockPos to, Villager v, net.minecraft.core.BlockPos same, float speed, int near) {
         return v.level() instanceof ServerLevel l ? jp.oror.reborn.realm.Realms.toward(l, v, to) : to;
+    }
+
+    /** (r114) What he cannot get through to he leaves for a while (Mine.refused). */
+    @Inject(method = "excavate", at = @At("RETURN"), remap = false)
+    private static void oror$refused(Villager v, BlockPos p, SimpleContainer c, ServerLevel sl, ItemStack tool, CallbackInfoReturnable<Boolean> cir) {
+        if (!cir.getReturnValueZ() && !sl.getBlockState(p).isAir()) {
+            jp.oror.reborn.realm.Realms.refused(sl, v, p);
+        }
+    }
+
+    @Inject(method = "scan", at = @At("RETURN"), cancellable = true, remap = false)
+    private static void oror$other(Villager v, ServerLevel sl, CallbackInfoReturnable<BlockPos> cir) {
+        if (cir.getReturnValue() != null && jp.oror.reborn.realm.Realms.left(sl, v, cir.getReturnValue())) {
+            cir.setReturnValue(null);
+        }
     }
 }
