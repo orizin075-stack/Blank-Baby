@@ -181,14 +181,17 @@ public final class MinerTest {
                 BlockPos c = r.realm.center;
                 for (int x = c.getX() - 64; x <= c.getX() + 64; x++) {
                     for (int z = c.getZ() - 64; z <= c.getZ() + 64; z++) {
-                        r.grass.put(BlockPos.asLong(x, 0, z), l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z));
+                        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                        if (Land.earth(l.getBlockState(new BlockPos(x, y - 1, z)))) {  // (a trunk that is felled is no hole in the ground)
+                            r.grass.put(BlockPos.asLong(x, 0, z), y);
+                        }
                     }
                 }
                 for (Lot o : r.realm.lots) {
                     Plan p = Plan.of(l, r.realm, o.plan);
                     for (Plan.Part q : p.parts) {
                         BlockPos b = p.at(q, o.turn, o.x, o.y, o.z);
-                        if (!q.state().isAir()) {
+                        if (!q.state().isAir() && !(q.state().getBlock() instanceof net.minecraft.world.level.block.BushBlock) && !(q.state().getBlock() instanceof net.minecraft.world.level.block.FarmBlock)) {
                             r.houses.put(b, l.getBlockState(b));
                         }
                     }
