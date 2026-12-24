@@ -164,7 +164,7 @@ public final class Domains {
             return;
         }
         Cast.Role r = m instanceof SupremeEntity || m instanceof RoyalMob ? role(m) : null;
-        if (r == null || m.isNoAi() || !m.isAlive() || of(m) != null) {
+        if (r == null || m.isNoAi() || !m.isAlive() || of(m) != null || m.getTags().contains(jp.oror.reborn.waza.WazaEngine.PLAY)) {
             return;
         }
         LivingEntity foe = m.getTarget();

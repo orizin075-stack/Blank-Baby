@@ -113,6 +113,11 @@ public final class GodInvasion {
         return !ACTIVE.isEmpty();
     }
 
+    /** One that has come upon a town is its people's foe before it has hurt them (RoyalSovereign.hostile, by WildFoeMixin). */
+    public static boolean foe(LivingEntity e) {
+        return e instanceof SupremeEntity g && ACTIVE.contains(g);
+    }
+
     /** Two that have come together do not hurt each other, nor turn on each other (the seven's own word on it is Calamity's). */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
     public static void harm(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
@@ -212,6 +217,9 @@ public final class GodInvasion {
 
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
+        if (e.getServer().getTickCount() % 5 == 0 && KingStand.now != null) {
+            KingStand.tick(new ArrayList<>(ACTIVE), e.getServer().overworld().getGameTime());
+        }
         if (ACTIVE.isEmpty() || e.getServer().getTickCount() % 20 != 0) {
             if (ACTIVE.isEmpty() && !HOMES.isEmpty()) {
                 HOMES.clear();
@@ -227,6 +235,7 @@ public final class GodInvasion {
                     lastEnd = g.spec.id + " repelled";
                     tell(level, middle(g), "§6【神の襲撃】" + g.spec.name + "を討ち取った！");
                     spoils(level, g);
+                    KingStand.down();
                 }
             } else {
                 drive(level, g);
@@ -241,6 +250,7 @@ public final class GodInvasion {
     private static void drive(ServerLevel level, SupremeEntity god) {
         CompoundTag t = god.getPersistentData().getCompound(KEY);
         BlockPos middle = middle(god);
+        Whim.look(god);
         if (level.getGameTime() > t.getLong("Until")) {
             end(god, "left", "§e【神の襲撃】" + god.spec.name + "は飽きて去っていった");
             return;

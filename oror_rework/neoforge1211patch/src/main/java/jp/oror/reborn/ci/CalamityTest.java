@@ -141,17 +141,20 @@ public final class CalamityTest {
                     r.low = Math.min(r.low, c[0]);
                     LOG.info("CALAMITY-STEP {\"t\":{},\"people\":{},\"kings\":{},\"gods\":\"{}\",\"msAvg\":{}}", now - r.since, c[0], c[1], CalamityProbe.gods(), String.format(Locale.ROOT, "%.0f", r.sum / r.n));
                 }
-                if (CalamityProbe.on() && now - r.since < 3600) {
+                if (CalamityProbe.on() && now - r.since < 9000) {
                     return;
                 }
                 int came = CalamityProbe.came();
                 CalamityProbe.stop();
-                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.last());
+                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"inEarnest\":%d,\"king\":%s,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.earnest(), CalamityProbe.king(), CalamityProbe.last());
                 LOG.info("CALAMITY {}", r.battle);
                 if (came < 7) {
                     r.failed.add("not all seven came");
                 }
-                if (CalamityProbe.killers() < 6) {
+                if (!CalamityProbe.king().contains("felled")) {
+                    r.failed.add("the king did not stand");
+                }
+                if (CalamityProbe.killers() < 4) {
                     r.failed.add("only " + CalamityProbe.killers() + " of them killed");
                 }
                 r.since = now;

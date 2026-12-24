@@ -70,7 +70,7 @@ import org.slf4j.LoggerFactory;
 /**
  * (r113, the user: "神による突発的な王国襲撃も理不尽イベントとして 全能とかの７体がやってきて暴虐の限りを尽くす") 七禍来襲: for no reason at all, and with fifteen seconds' warning, the seven of the
  * last volume come upon a kingdom a player is in, one after another, each in a quarter of its own, and do as they please for five minutes (GodInvasion drives each of them).
- * They leave each other alone. One a player is fighting stays until it is done with. ("超低確率の激レアイベントで") Rarest of all: once in a hundred days or so spent in a kingdom, and never twice in thirty;
+ * They leave each other alone. One a player is fighting stays until it is done with. ("超低確率の激レアイベントで") Rarest of all: once in two hundred days or so spent in a kingdom, and never twice in sixty;
  * /oror calamity enabled false ends it for good.
  * <p>What it leaves is made good: the king of the capital comes back only if he has not died his last death, and the town's people are posted but once, so a whim of the gods
  * would have taken the king's story and the town from the world for ever. Everyone they slew is remembered, and brought back two minutes later, a few at a time.</p>
@@ -97,7 +97,7 @@ public final class Calamity {
         return "……";
     }
 
-    private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 720000;
+    private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 1440000;
     public static Op now;
     static String last = "";
     /** The check's: the dead are back at once. */
@@ -223,7 +223,7 @@ public final class Calamity {
     /** No reason. */
     private static void whim(ServerLevel l, long t) {
         Memory m = Memory.of(l);
-        if (m.off || t < m.next || l.getDayTime() < 7 * 24000L || !m.dead.isEmpty() || WildRaid.now != null || wrath() || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || l.random.nextInt(2000) != 0) {
+        if (m.off || t < m.next || l.getDayTime() < 7 * 24000L || !m.dead.isEmpty() || WildRaid.now != null || wrath() || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || l.random.nextInt(4000) != 0) {
             return;
         }
         List<ServerPlayer> all = new ArrayList<>(l.players());
@@ -283,6 +283,9 @@ public final class Calamity {
         }
         if (o.come < SEVEN.length && t >= o.first + (long) o.come * APART) {
             arrive(o, o.come++, t);
+            if (o.come == SEVEN.length) {
+                KingStand.rise(l, o.place.middle, o.place.reach + 80);
+            }
         }
         o.gods.removeIf(g -> {
             if (g.isAlive() && !g.isRemoved()) {
@@ -352,6 +355,7 @@ public final class Calamity {
             return;
         }
         g.addTag(TAG);
+        Whim.play(g);
         g.getPersistentData().getCompound(GodInvasion.KEY).putLong("Until", o.first + (long) SEVEN.length * APART + LASTS);
         o.gods.add(g);
         bolt(l, g.getX(), g.getZ());

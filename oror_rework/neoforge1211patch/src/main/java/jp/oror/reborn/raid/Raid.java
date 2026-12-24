@@ -208,6 +208,11 @@ public final class Raid {
                 begin(b, sl);
                 raid = true;
             }
+            if (raid && p == null && KingStand.his(s)) {
+                CompoundTag u = state(b);
+                u.putLong("Fight", sl.getGameTime());
+                keep(b, u);
+            }
             if (raid && p != null) {
                 CompoundTag u = state(b);
                 u.putLong("Fight", sl.getGameTime());
@@ -238,6 +243,11 @@ public final class Raid {
     }
 
     static void begin(SupremeEntity b, ServerLevel sl) {
+        begin(b, sl, false);
+    }
+
+    /** quiet: the king's own fight with them (KingStand), seven at a time. */
+    static void begin(SupremeEntity b, ServerLevel sl, boolean quiet) {
         RaidTable.Entry e = RaidTable.of(b.spec.id);
         CompoundTag t = state(b);
         float max = e.health();
@@ -258,7 +268,7 @@ public final class Raid {
         STRIKERS.remove(b.getUUID());
         show(b);
         started++;
-        tell(b, sl, Component.literal("【レイド戦開始】" + b.spec.name + "　レイド体力 " + whole(hp) + " / " + whole(max)).withStyle(ChatFormatting.RED));
+        if (!quiet) tell(b, sl, Component.literal("【レイド戦開始】" + b.spec.name + "　レイド体力 " + whole(hp) + " / " + whole(max)).withStyle(ChatFormatting.RED));
         LOG.info("RAID begins: {} {} / {} at {}", b.spec.id, whole(hp), whole(max), b.blockPosition().toShortString());
     }
 
@@ -323,6 +333,10 @@ public final class Raid {
             dmg = max;
         }
         boolean brk = now < t.getLong("BreakUntil");
+        boolean king = KingStand.his(e.getSource());
+        if (king) {
+            dmg = Math.max(dmg, max * 0.03F);                            // (r113) the king, with everything he has
+        }
         if (brk) {
             dmg *= BROKEN_DAMAGE;
         }
@@ -339,7 +353,7 @@ public final class Raid {
             }
         }
         float grp = group(b, now);
-        float room = max * secondShare(entry) * grp * (brk ? BROKEN_CAPS : 1F) - used + jp.oror.reborn.waza.Authority.owedRoom(b);
+        float room = max * secondShare(entry) * grp * (king ? KingStand.MIGHT : 1F) * (brk && !king ? BROKEN_CAPS : 1F) - used + jp.oror.reborn.waza.Authority.owedRoom(b);
         float before = dmg;
         dmg = Math.max(0F, Math.min(dmg, room));
         int[] left = TRACE.isEmpty() ? null : TRACE.get(b.getUUID());

@@ -58,6 +58,15 @@ public final class CalamityProbe {
         return Calamity.last.isEmpty() ? "{}" : Calamity.last;
     }
 
+    /** How the king did, and how many of them came to be in earnest. */
+    public static String king() {
+        return KingStand.last.isEmpty() ? "{}" : KingStand.last;
+    }
+
+    public static int earnest() {
+        return Whim.earnest;
+    }
+
     /** How many of the seven had blood on their hands in the last one. */
     public static int killers() {
         int n = 0;

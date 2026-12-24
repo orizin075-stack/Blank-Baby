@@ -123,6 +123,8 @@ public final class WazaEngine {
 
     /** (r113, the user: "禁忌は罰で何体もやってくるし最初っから必殺連打") One with this tag does nothing but its finishing techniques, from the first moment and without a pause between them. */
     public static final String FURY = "oror_fury";
+    /** (r113, "遊びだからね 本気は出さない ただし興味をひいたりしたら話は別") One that plays keeps to its common and special techniques; one in earnest has them all from the start (raid.Whim). */
+    public static final String PLAY = "oror_play", EARNEST = "oror_earnest";
     /** The finishing techniques begun in fury, for the check. */
     public static int furies;
 
@@ -496,6 +498,7 @@ public final class WazaEngine {
         float hp = b.getHealth() / Math.max(1, b.getMaxHealth());
         long battle = now - br.engagedAt;
         Waza lastW = br.last > 0 ? Waza.of(ch, br.last) : null;
+        boolean plays = b.getTags().contains(PLAY), earnest = b.getTags().contains(EARNEST);
         double total = 0;
         double[] weight = new double[list.size()];
         for (int i = 0; i < list.size(); i++) {
@@ -509,7 +512,7 @@ public final class WazaEngine {
                 case 2 -> battle >= 200 || hp < 0.75F;
                 default -> battle >= 500 || hp < 0.5F;
             };
-            if (!open) {
+            if (plays && w.tier() >= 2 || !open && !earnest) {
                 continue;
             }
             double f = fitness(b, w, t, dist, los, hp);

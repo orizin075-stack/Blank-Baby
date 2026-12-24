@@ -1,0 +1,282 @@
+package jp.oror.reborn.raid;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import jp.oror.reborn.SupremeEntity;
+import jp.oror.reborn.king.KingCinema;
+import jp.oror.reborn.royal.RoyalMob;
+import jp.oror.reborn.royal.RoyalRole;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * (r113, the user: "国王も全力で応戦するしぎり倒せるかな？") The king stands up to the gods that come upon his kingdom (Calamity, GodAssault): he leaves his throne, comes down beside the nearest of them, and
+ * goes from one to the next with everything he has, through all four of his lives. In every check before it he was dead in ten seconds or in twenty-five: a god's blow is
+ * millions, and his own did nothing to one. While he stands, what he loses is reckoned by the second and not by the blow - a little for each god at him that plays, much more
+ * for one in earnest (Whim) - and his blows tell on them as a raid's do (Raid), ten times a player's. Against all seven it is a near thing. In everything else he is as he was.
+ */
+@EventBusSubscriber(modid = "oror_supreme_bosses")
+public final class KingStand {
+    private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
+    /** Of one life, a second: to a god that plays, to one in earnest. */
+    static double playing = 0.0045, inEarnest = 0.015;
+    /** How many times a player's share of a god's strength he may take in a second. */
+    static final float MIGHT = 10F;
+    static KingStand now;
+    static String last = "";
+
+    private final ServerLevel level;
+    private final RoyalMob king;
+    private final Vec3 home;
+    private final long since;
+    private final double luck;
+    private final Map<UUID, Long> hitBy = new HashMap<>();
+    private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
+    private boolean mine;
+    private int felled, life;
+    private double lost;
+
+    private KingStand(ServerLevel level, RoyalMob king) {
+        this.level = level;
+        this.king = king;
+        this.home = king.position();
+        this.since = level.getGameTime();
+        this.luck = 0.85 + level.random.nextDouble() * 0.35;
+        this.life = king.lifePhase();
+    }
+
+    /** The king who lives within so many blocks of it, if none has stood up yet. */
+    static void rise(ServerLevel l, BlockPos middle, int reach) {
+        if (now != null || !Raid.enabled()) {
+            return;
+        }
+        l.getEntitiesOfClass(RoyalMob.class, new AABB(middle).inflate(reach, 120, reach), m -> m.isAlive() && m.role() == RoyalRole.KING && !m.isNoAi() && m.sovereign() != null)
+            .stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(Vec3.atCenterOf(middle)))).ifPresent(k -> {
+                now = new KingStand(l, k);
+                now.say("§6§l国王、出陣", "§e「余の民に手を出したな。――神であろうと、容赦はせぬ」");
+                LOG.info("KING-STANDS {\"at\":\"{}\",\"life\":{},\"health\":{}}", k.blockPosition().toShortString(), k.lifePhase(), (int) k.getHealth());
+            });
+    }
+
+    /** Whether the blow is his, in his stand. */
+    static boolean his(DamageSource s) {
+        return now != null && s.getEntity() == now.king;
+    }
+
+    /** Every fifth tick while gods are at large (GodInvasion); gods: those that have come. */
+    static void tick(List<SupremeEntity> gods, long t) {
+        KingStand s = now;
+        if (s == null) {
+            return;
+        }
+        gods = new ArrayList<>(gods);
+        gods.removeIf(g -> !g.isAlive() || g.isRemoved() || g.level() != s.level || g.distanceToSqr(s.king) > 300 * 300);
+        if (!s.king.isAlive() || s.king.isRemoved()) {
+            s.end(gods.isEmpty() ? "both" : "fell");
+            return;
+        }
+        if (gods.isEmpty()) {
+            s.end("won");
+            return;
+        }
+        s.fight(gods, t);
+    }
+
+    private void fight(List<SupremeEntity> gods, long t) {
+        if (king.lifePhase() != life) {
+            life = king.lifePhase();
+            LOG.info("KING-LIFE {\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", life, t - since, gods.size(), felled);
+        }
+        gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));
+        SupremeEntity foe = gods.get(0);
+        for (int i = 0; i < gods.size(); i++) {
+            SupremeEntity g = gods.get(i);
+            // none of them walks off from this; the nearest three have him before them
+            var k = g.getPersistentData().getCompound(GodInvasion.KEY);
+            k.putLong("Until", Math.max(k.getLong("Until"), t + 400));
+            if (i < 3 && g.distanceToSqr(king) < 40 * 40 && g.getTarget() != king && g.validEnemy(king)) {
+                g.setTarget(king);
+            }
+            if (!Raid.active(g) && g.distanceToSqr(king) < 48 * 48) {
+                Raid.begin(g, level, true);
+            }
+        }
+        if (Calamity.now != null) {
+            Calamity.now.blood = t;
+        }
+        boolean film = KingCinema.playing(king);
+        if (king.getTarget() != foe && !film) {
+            king.setTarget(foe);
+        }
+        if (!film && t % 30 < 5) {
+            strike(foe);
+        }
+        if (t % 20 < 5) {
+            if (!film) {
+                bleed(gods, t);
+            }
+            show(gods);
+        }
+    }
+
+    /** With all his might, wherever it is: beside it, and a blow. */
+    private void strike(SupremeEntity g) {
+        double near = 3 + g.getBbWidth();
+        if (king.distanceTo(g) > near + 2) {
+            BlockPos at = GodInvasion.street(level, g, g.blockPosition(), g, 0, (int) near + 4);
+            Vec3 to = at == null ? g.position() : Vec3.atBottomCenterOf(at);
+            level.sendParticles(ParticleTypes.FLASH, king.getX(), king.getY(0.5), king.getZ(), 1, 0, 0, 0, 0);
+            king.teleportTo(to.x, to.y, to.z);
+            king.resetFallDistance();
+        }
+        king.getLookControl().setLookAt(g, 180F, 90F);
+        king.swing(InteractionHand.MAIN_HAND, true);
+        g.invulnerableTime = 0;
+        g.hurt(king.damageSources().mobAttack(king), 200F);
+        level.sendParticles(ParticleTypes.SWEEP_ATTACK, g.getX(), g.getY(0.6), g.getZ(), 4, 0.6, 0.6, 0.6, 0);
+        level.playSound(null, g.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.NEUTRAL, 2F, 0.7F);
+        if (life >= 2) {
+            LightningBolt b = EntityType.LIGHTNING_BOLT.create(level);
+            if (b != null) {
+                b.moveTo(g.position());
+                b.setVisualOnly(true);
+                level.addFreshEntity(b);
+            }
+        }
+    }
+
+    /** What a second at close quarters with them has cost him. */
+    private void bleed(List<SupremeEntity> gods, long t) {
+        double share = 0;
+        SupremeEntity by = null;
+        for (SupremeEntity g : gods) {
+            if (t - hitBy.getOrDefault(g.getUUID(), -1000L) <= 40 || g.distanceToSqr(king) < 12 * 12 && g.getTarget() == king) {
+                share += Whim.playing(g) ? playing : inEarnest;
+                by = g;
+            }
+        }
+        share = Math.min(0.05, share * luck);
+        if (by == null || share <= 0) {
+            return;
+        }
+        lost += share;
+        float left = king.getHealth() - (float) (share * king.getMaxHealth());
+        if (left > 1F) {
+            king.sovereign().healTo(left);
+            return;
+        }
+        // the end of this life, as a blow of theirs would make it
+        mine = true;
+        try {
+            for (MobEffectInstance ef : List.copyOf(king.getActiveEffects())) {
+                var key = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(ef.getEffect().value());
+                if (key != null && (key.getPath().contains("evasion") || key.getPath().contains("abyssal_shroud") || key.getPath().equals("resistance"))) {
+                    king.removeEffect(ef.getEffect());
+                }
+            }
+            int before = king.lifePhase();
+            for (int i = 0; i < 3 && king.isAlive() && king.lifePhase() == before; i++) {
+                king.sovereign().healTo(1F);
+                king.sovereign().incoming(1.0E29F);
+                king.invulnerableTime = 0;
+                king.hurt(king.damageSources().mobAttack(by), 4000F);
+            }
+        } finally {
+            mine = false;
+        }
+    }
+
+    /** Their blows are counted, not taken. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void blow(LivingIncomingDamageEvent e) {
+        KingStand s = now;
+        if (s != null && !s.mine && e.getEntity() == s.king && e.getSource().getEntity() instanceof SupremeEntity g) {
+            s.hitBy.put(g.getUUID(), s.level.getGameTime());
+            e.setCanceled(true);
+        }
+    }
+
+    /** One of them is down while he stood (GodInvasion). */
+    static void down() {
+        if (now != null) {
+            now.felled++;
+        }
+    }
+
+    private void show(List<SupremeEntity> gods) {
+        long earnest = gods.stream().filter(g -> !Whim.playing(g)).count();
+        bar.setName(Component.literal("§6国王 応戦中　" + (life == 0 ? "" : "復活 " + life + "／3　") + "残る神 " + gods.size() + (earnest > 0 ? "　§4本気 " + earnest : "") + "　§e討ち取った神 " + felled));
+        bar.setProgress(Math.max(0F, Math.min(1F, king.getHealth() / king.getMaxHealth())));
+        for (ServerPlayer p : level.players()) {
+            if (p.distanceToSqr(king) < 200 * 200) {
+                bar.addPlayer(p);
+            } else {
+                bar.removePlayer(p);
+            }
+        }
+    }
+
+    private void say(String big, String small) {
+        for (ServerPlayer p : level.players()) {
+            if (p.distanceToSqr(king) < 220 * 220) {
+                p.sendSystemMessage(Component.literal(small));
+                if (p.connection != null) {
+                    p.connection.send(new ClientboundSetTitlesAnimationPacket(6, 60, 16));
+                    p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(small)));
+                    p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(big)));
+                }
+            }
+        }
+    }
+
+    private void end(String how) {
+        now = null;
+        bar.removeAllPlayers();
+        double left = king.isAlive() ? 100.0 * king.getHealth() / king.getMaxHealth() : 0;
+        if (how.equals("won")) {
+            say("§6§l国王、勝利", felled > 0 ? "§e「……ふん。神も、存外もろいものよ」" : "§e「逃げたか。次は、無いぞ」");
+            king.setTarget(null);
+            if (level.isPositionEntityTicking(BlockPos.containing(home))) {
+                king.teleportTo(home.x, home.y, home.z);
+            }
+        } else {
+            say("§4§l国王、倒れる", "§c" + felled + "柱を討ち取り、力尽きた");
+        }
+        last = String.format(Locale.ROOT, "{\"end\":\"%s\",\"felled\":%d,\"life\":%d,\"healthLeft\":%.0f,\"livesLost\":%.2f,\"seconds\":%d,\"luck\":%.2f}", how, felled, king.lifePhase(), left, lost, (level.getGameTime() - since) / 20, luck);
+        LOG.info("KING-STOOD {}", last);
+    }
+
+    @SubscribeEvent
+    public static void stopped(ServerStoppedEvent e) {
+        now = null;
+    }
+}

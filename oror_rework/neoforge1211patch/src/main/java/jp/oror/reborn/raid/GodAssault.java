@@ -157,6 +157,7 @@ public final class GodAssault {
                 continue;
             }
             g.getPersistentData().getCompound(GodInvasion.KEY).putLong("Until", t + LASTS);
+            Whim.play(g);
             c.came.add(g);
             String words = Calamity.words(id);
             for (ServerPlayer q : c.level.players()) {
@@ -166,6 +167,9 @@ public final class GodAssault {
             }
         }
         last = List.copyOf(c.came);
+        if (!c.came.isEmpty()) {
+            KingStand.rise(c.level, c.middle, 200);
+        }
         LOG.info("GOD-ASSAULT-CAME {\"gods\":{},\"of\":{}}", c.came.size(), c.gods.size());
     }
 
