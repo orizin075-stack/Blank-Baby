@@ -70,7 +70,7 @@ import org.slf4j.LoggerFactory;
 /**
  * (r113, the user: "神による突発的な王国襲撃も理不尽イベントとして 全能とかの７体がやってきて暴虐の限りを尽くす") 七禍来襲: for no reason at all, and with fifteen seconds' warning, the seven of the
  * last volume come upon a kingdom a player is in, one after another, each in a quarter of its own, and do as they please for five minutes (GodInvasion drives each of them).
- * They leave each other alone. One a player is fighting stays until it is done with. Rare: once in a fortnight or so spent in the kingdom, and never twice in ten days;
+ * They leave each other alone. One a player is fighting stays until it is done with. ("超低確率の激レアイベントで") Rarest of all: once in a hundred days or so spent in a kingdom, and never twice in thirty;
  * /oror calamity enabled false ends it for good.
  * <p>What it leaves is made good: the king of the capital comes back only if he has not died his last death, and the town's people are posted but once, so a whim of the gods
  * would have taken the king's story and the town from the world for ever. Everyone they slew is remembered, and brought back two minutes later, a few at a time.</p>
@@ -88,11 +88,18 @@ public final class Calamity {
         {"cursed_love", "まあ、こんなに愛し合っているのね。どこで壊れるのか、見せてちょうだい"},
         {"fallen_savior", "罪を犯す前に、救ってやる。……すまない"},
         {"brutality", "ハハハハハ！　硬いのはどいつだ。全員まとめて、かかって来い！"}};
-    private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 240000;
+    private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 720000;
     public static Op now;
     static String last = "";
     /** The check's: the dead are back at once. */
     static boolean hurry;
+    /** The last moment a god was at large among people (this, a raid, a judgment): what they broke is mended after it. */
+    private static long quiet;
+
+    /** Whether gods are at large among people: the seven, a raid, a judgment. */
+    public static boolean wrath() {
+        return now != null || GodInvasion.raging() || jp.oror.reborn.taboo.Judgment.raging();
+    }
 
     private Calamity() {
     }
@@ -117,7 +124,7 @@ public final class Calamity {
     /** When they may come again, and those to be brought back. */
     static final class Memory extends SavedData {
         boolean off;
-        long next, mend = -1;
+        long next;
         String place = "";
         final List<CompoundTag> dead = new ArrayList<>();
 
@@ -129,7 +136,6 @@ public final class Calamity {
             Memory m = new Memory();
             m.off = t.getBoolean("Off");
             m.next = t.getLong("Next");
-            m.mend = t.contains("Mend") ? t.getLong("Mend") : -1;
             m.place = t.getString("Place");
             for (Tag x : t.getList("Dead", Tag.TAG_COMPOUND)) {
                 m.dead.add((CompoundTag) x);
@@ -141,7 +147,6 @@ public final class Calamity {
         public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
             t.putBoolean("Off", this.off);
             t.putLong("Next", this.next);
-            t.putLong("Mend", this.mend);
             t.putString("Place", this.place);
             ListTag l = new ListTag();
             l.addAll(this.dead);
@@ -187,11 +192,14 @@ public final class Calamity {
             if (t % 1200 == 613) {
                 whim(l, t);
             }
-            if (t % (hurry ? 5 : 100) == 0) {
+            if (wrath()) {
+                quiet = t;
+            } else if (t % (hurry ? 5 : 100) == 0 && t - quiet > (hurry ? 40 : 2400)) {
                 mend(l, t);
             }
             return;
         }
+        quiet = t;
         if (t % 10 != 0) {
             return;
         }
@@ -206,7 +214,7 @@ public final class Calamity {
     /** No reason. */
     private static void whim(ServerLevel l, long t) {
         Memory m = Memory.of(l);
-        if (m.off || t < m.next || l.getDayTime() < 7 * 24000L || !m.dead.isEmpty() || WildRaid.now != null || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || l.random.nextInt(280) != 0) {
+        if (m.off || t < m.next || l.getDayTime() < 7 * 24000L || !m.dead.isEmpty() || WildRaid.now != null || wrath() || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || l.random.nextInt(2000) != 0) {
             return;
         }
         List<ServerPlayer> all = new ArrayList<>(l.players());
@@ -380,13 +388,29 @@ public final class Calamity {
     public static void fell(LivingDeathEvent e) {
         Op o = now;
         LivingEntity x = e.getEntity();
-        if (o == null || x.level() != o.level || !RoyalMob.civilian(x) || Math.hypot(x.getX() - o.place.middle.getX(), x.getZ() - o.place.middle.getZ()) > o.place.reach + 80) {
+        if (o == null) {
+            // in a raid of one god or two, or beside one who is judged: whom a god slew
+            if (x.level() instanceof ServerLevel l && RoyalMob.civilian(x) && l.dimension() == Level.OVERWORLD && wrath() && e.getSource().getEntity() instanceof SupremeEntity) {
+                remember(l, x, GodInvasion.home(x));
+                Memory m = Memory.of(l);
+                if (m.place.isEmpty() || m.place.startsWith("!")) {
+                    Place at = place(l, x.blockPosition());
+                    m.place = at == null ? "町" : at.name;
+                }
+            }
+            return;
+        }
+        if (x.level() != o.level || !RoyalMob.civilian(x) || Math.hypot(x.getX() - o.place.middle.getX(), x.getZ() - o.place.middle.getZ()) > o.place.reach + 80) {
             return;
         }
         o.lost++;
         o.blood = o.level.getGameTime();
         Entity by = e.getSource().getEntity();
         o.kills.merge(by instanceof SupremeEntity g ? g.spec.id : by == null ? e.getSource().getMsgId() : EntityType.getKey(by.getType()).getPath(), 1, Integer::sum);
+        remember(o.level, x, o.homes.getOrDefault(x.getUUID(), x.position()));
+    }
+
+    private static void remember(ServerLevel l, LivingEntity x, Vec3 home) {
         CompoundTag d = x.getPersistentData();
         // the throne's court is the court keeper's to bring back; a gunner's gun has its own keeper
         if (!(x instanceof Mob) || "throne".equals(d.getString("OrorCitadelPost")) || d.contains("OrorMotor") || x.getTags().contains("oror_purge")) {
@@ -399,11 +423,10 @@ public final class Calamity {
         for (String k : new String[] {"DeathTime", "HurtTime", "HurtByTimestamp", "FallDistance", "Fire", "active_effects"}) {
             t.remove(k);
         }
-        Vec3 home = o.homes.getOrDefault(x.getUUID(), x.position());
         t.putDouble("OrorHomeX", home.x);
         t.putDouble("OrorHomeY", home.y);
         t.putDouble("OrorHomeZ", home.z);
-        Memory m = Memory.of(o.level);
+        Memory m = Memory.of(l);
         m.dead.add(t);
         m.setDirty();
     }
@@ -448,7 +471,6 @@ public final class Calamity {
             }
         }
         Memory m = Memory.of(l);
-        m.mend = l.getGameTime() + (hurry ? 40 : 2400);
         m.place = o.place.name;
         m.setDirty();
         last = String.format(Locale.ROOT, "{\"place\":\"%s\",\"end\":\"%s\",\"ticks\":%d,\"came\":%d,\"slain\":%d,\"people\":%d,\"lost\":%d,\"toBringBack\":%d,\"kills\":\"%s\",\"spared\":%d,\"fighters\":%d}", o.place.name, how,
@@ -462,11 +484,7 @@ public final class Calamity {
             if (!(o.level.getPlayerByUUID(u) instanceof ServerPlayer p)) {
                 continue;
             }
-            ItemStack box = new ItemStack(Items.RED_SHULKER_BOX);
-            box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.NETHER_STAR, 2), new ItemStack(Items.NETHERITE_INGOT, 8), new ItemStack(Items.DIAMOND_BLOCK, 16),
-                new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 3), new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(Items.EXPERIENCE_BOTTLE, 64))));
-            box.set(DataComponents.CUSTOM_NAME, Component.literal("七禍の遺物 ― " + g.spec.name).withStyle(s -> s.withColor(ChatFormatting.RED).withItalic(false)));
-            give(p, box);
+            box(p, "七禍の遺物 ― " + g.spec.name);
             p.giveExperiencePoints(3000);
         }
         for (ServerPlayer p : near(o)) {
@@ -474,10 +492,18 @@ public final class Calamity {
         }
     }
 
+    static void box(ServerPlayer p, String name) {
+        ItemStack box = new ItemStack(Items.RED_SHULKER_BOX);
+        box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.NETHER_STAR, 2), new ItemStack(Items.NETHERITE_INGOT, 8), new ItemStack(Items.DIAMOND_BLOCK, 16),
+            new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 3), new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(Items.EXPERIENCE_BOTTLE, 64))));
+        box.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(s -> s.withColor(ChatFormatting.RED).withItalic(false)));
+        give(p, box);
+    }
+
     // ------------------------------------------------------------------------------------- what is made good
     private static void mend(ServerLevel l, long t) {
         Memory m = Memory.of(l);
-        if (m.dead.isEmpty() || m.mend < 0 || t < m.mend) {
+        if (m.dead.isEmpty()) {
             return;
         }
         int n = 0;
@@ -510,7 +536,7 @@ public final class Calamity {
             }
             if (m.dead.isEmpty()) {
                 tell(l, m, "【復興】" + m.place.replace("!", "") + "は、元の姿を取り戻した");
-                m.mend = -1;
+                m.place = "";
             }
             m.setDirty();
         }

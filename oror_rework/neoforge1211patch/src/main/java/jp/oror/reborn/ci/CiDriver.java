@@ -112,6 +112,7 @@ public final class CiDriver {
                 case "purge" -> "oror purgetest";
                 case "judgment" -> "oror judgmenttest";
                 case "calamity" -> "oror calamitytest";
+                case "assault" -> "oror assaulttest";
                 case "growth" -> "oror growthtest";
                 default -> null;
             };
@@ -205,6 +206,7 @@ public final class CiDriver {
             case "wildraid" -> WildRaidTest.resultLogged;
             case "purge" -> jp.oror.reborn.purge.PurgeTest.resultLogged;
             case "calamity" -> CalamityTest.resultLogged;
+            case "assault" -> jp.oror.reborn.raid.AssaultTest.resultLogged;
             case "judgment" -> jp.oror.reborn.taboo.JudgmentTest.resultLogged;
             case "growth" -> jp.oror.reborn.realm.GrowthTest.resultLogged;
             default -> true;

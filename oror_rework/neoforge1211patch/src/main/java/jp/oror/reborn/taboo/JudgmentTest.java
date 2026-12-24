@@ -32,8 +32,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * (r113) CI check "judgment" (/oror judgmenttest, JUDGMENT-RESULT): one who slaughters twenty villagers is found by himself, judged and killed; one who opens the book is
- * overtaken when he runs, the town he stands in takes up arms, and with the god dead the boxes are his; one under the ground is waited for, and the greater god comes.
+ * (r113) CI check "judgment" (/oror judgmenttest, JUDGMENT-RESULT): one who slaughters twenty villagers is found by himself, judged and killed; three come for
+ * him, and nothing but finishing techniques from the first; one who opens the book is overtaken when he runs, the town he stands in takes up arms, and with the gods dead a
+ * box for each is his; one under the ground is waited for, and five come the second time.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class JudgmentTest {
@@ -41,8 +42,8 @@ public final class JudgmentTest {
     private static Run run;
 
     /** One who can be hurt and die, though no one plays him. */
-    private static final class Stand extends FakePlayer {
-        Stand(ServerLevel level) {
+    public static final class Stand extends FakePlayer {
+        public Stand(ServerLevel level) {
             super(level, new GameProfile(UUID.nameUUIDFromBytes("oror-judgment-test".getBytes()), "[OROR Sinner]"));
         }
 
@@ -52,7 +53,7 @@ public final class JudgmentTest {
         }
 
         /** The first is to die; the one who runs is to live long enough to run. */
-        boolean tough;
+        public boolean tough;
 
         @Override
         public void die(DamageSource s) {
@@ -71,7 +72,9 @@ public final class JudgmentTest {
         String one = "", two = "", three = "";
         boolean guards;
         double nearest = 1e9;
-        int slain;
+        int slain, n;
+        long t0;
+        double sum, worst;
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>();
     }
@@ -87,6 +90,13 @@ public final class JudgmentTest {
             run.level = c.getSource().getServer().overworld();
             return 1;
         })));
+    }
+
+    @SubscribeEvent
+    public static void before(ServerTickEvent.Pre e) {
+        if (run != null) {
+            run.t0 = System.nanoTime();
+        }
     }
 
     @SubscribeEvent
@@ -121,7 +131,7 @@ public final class JudgmentTest {
 
     private static void fail(Run r, String why) {
         r.failed.add(why);
-        Judgment.LOG.info("JUDGMENT-FAILED {} op {}", why, Judgment.now == null ? "none, last " + Judgment.last : Judgment.now.god + " mob " + Judgment.now.mob + " waiting " + Judgment.now.waiting);
+        Judgment.LOG.info("JUDGMENT-FAILED {} op {}", why, Judgment.now == null ? "none, last " + Judgment.last : Judgment.now.sent + " there " + Judgment.now.gods.size() + " waiting " + Judgment.now.waiting);
     }
 
     private static void step(Run r, long now) {
@@ -182,17 +192,17 @@ public final class JudgmentTest {
                 r.phase = 2;
             }
             case 2 -> {                                                  // found by himself, judged, killed
-                if (o != null && o.mob == null && o.comes > now + 100) {
+                if (o != null && o.gods.isEmpty() && o.comes > now + 100) {
                     o.comes = now + 100;
                 }
-                if (o != null && o.mob != null) {
-                    r.nearest = Math.min(r.nearest, o.mob.distanceTo(r.p));
+                if (o != null) {
+                    o.gods.forEach(g -> r.nearest = Math.min(r.nearest, g.distanceTo(r.p)));
                 }
                 boolean done = o == null && Judgment.last.contains("\"end\":\"sinner\"");
                 if (done || now - r.since > 3600) {
                     boolean clean = Taboo.points(r.p) == 0;
                     r.one = "{\"slain\":" + r.slain + ",\"judged\":" + (Judgment.last.isEmpty() ? "{}" : Judgment.last) + ",\"nearest\":" + (int) r.nearest + ",\"after\":" + (now - r.since) + ",\"sinsGone\":" + clean + "}";
-                    if (!done || !clean || !Judgment.last.contains("savior")) {
+                    if (!done || !clean || !Judgment.last.contains("savior") || !Judgment.last.contains("\"came\":3")) {
                         fail(r, "the slaughterer");
                     }
                     if (o != null) {
@@ -217,7 +227,8 @@ public final class JudgmentTest {
                     finish(r);
                     return;
                 }
-                if (o.mob != null) {
+                if (!o.gods.isEmpty()) {
+                    jp.oror.reborn.waza.WazaEngine.furies = 0;
                     r.p.setHealth(r.p.getMaxHealth());
                     put(r, top(l, r.at.getX() + 100, r.at.getZ() + 40));
                     for (int i = 0; i < 9; i++) {
@@ -237,25 +248,23 @@ public final class JudgmentTest {
                     return;
                 }
                 r.p.setHealth(r.p.getMaxHealth());
-                if (o.mob != null) {
-                    var god = o.mob;
-                    r.guards |= !l.getEntitiesOfClass(RoyalMob.class, r.p.getBoundingBox().inflate(80), m -> m.getTarget() == god).isEmpty();
-                }
-                if (now - r.since < 600 || o.mob == null) {
+                double ms = (System.nanoTime() - r.t0) / 1e6;
+                r.sum += ms;
+                r.worst = Math.max(r.worst, ms);
+                r.n++;
+                r.guards |= !l.getEntitiesOfClass(RoyalMob.class, r.p.getBoundingBox().inflate(80), m -> m.getTarget() != null && m.getTarget().getTags().contains(Judgment.TAG)).isEmpty();
+                if (now - r.since < 600 || o.gods.isEmpty()) {
                     return;
                 }
+                int furies = jp.oror.reborn.waza.WazaEngine.furies;
                 boolean over = o.overtaken > 0, hit = o.hits > 0, town = o.sheltered;
                 o.helpers.add(r.p.getUUID());
-                for (int i = 0; i < 12 && o.mob.isAlive(); i++) {
-                    o.mob.setHealth(0F);
-                    o.mob.die(l.damageSources().playerAttack(r.p));
+                for (var g : List.copyOf(o.gods)) {                      // one that will not stay dead: that is Raid's matter, not this check's
+                    g.setHealth(0F);
+                    g.remove(Entity.RemovalReason.KILLED);
                 }
-                if (o.mob.isAlive()) {                                   // one that will not stay dead: that is Raid's matter, not this check's
-                    o.mob.setHealth(0F);
-                    o.mob.remove(Entity.RemovalReason.KILLED);
-                }
-                r.two = "{\"overtaken\":" + over + ",\"hitHim\":" + hit + ",\"townWarned\":" + town + ",\"guardsStoodUp\":" + r.guards;
-                if (!over || !hit || !town || !r.guards) {
+                r.two = "{\"overtaken\":" + over + ",\"hitHim\":" + hit + ",\"townWarned\":" + town + ",\"guardsStoodUp\":" + r.guards + ",\"finishersIn30s\":" + furies + String.format(java.util.Locale.ROOT, ",\"msAvg\":%.1f,\"msMax\":%.0f", r.sum / Math.max(1, r.n), r.worst);
+                if (!over || !hit || !town || !r.guards || furies < 10) {
                     fail(r, "the runner");
                 }
                 r.since = now;
@@ -269,7 +278,7 @@ public final class JudgmentTest {
                 for (ItemStack s : r.p.getInventory().items) {
                     boxes += s.is(Items.PURPLE_SHULKER_BOX) ? 1 : 0;
                 }
-                boolean won = Judgment.last.contains("\"end\":\"god\"") && boxes == 1 && Taboo.points(r.p) == 0 && Taboo.of(r.p).getInt("Judged") == 1;
+                boolean won = Judgment.last.contains("\"end\":\"gods\"") && boxes == 3 && Taboo.points(r.p) == 0 && Taboo.of(r.p).getInt("Judged") == 1;
                 r.two += ",\"won\":" + won + ",\"boxes\":" + boxes + ",\"end\":" + Judgment.last + "}";
                 if (!won) {
                     fail(r, "the spoils");
@@ -295,9 +304,9 @@ public final class JudgmentTest {
                 if (now - r.since < 200) {
                     return;
                 }
-                boolean waited = o != null && o.mob == null && o.waiting;
-                r.three = "{\"waitedFor\":" + waited + ",\"god\":\"" + (o == null ? "-" : o.god) + "\",\"greater\":" + (o != null && o.rank == 1);
-                if (!waited || o.rank != 1) {
+                boolean waited = o != null && o.gods.isEmpty() && o.waiting;
+                r.three = "{\"waitedFor\":" + waited + ",\"gods\":\"" + (o == null ? "-" : o.sent) + "\",\"five\":" + (o != null && o.sent.size() == 5);
+                if (!waited || o.sent.size() != 5) {
                     fail(r, "the burrower");
                 }
                 put(r, r.at);
@@ -306,7 +315,7 @@ public final class JudgmentTest {
             }
             default -> {
                 r.p.setHealth(r.p.getMaxHealth());
-                boolean came = o != null && o.mob != null;
+                boolean came = o != null && o.gods.size() >= 4;
                 if (!came && now - r.since < 300) {
                     return;
                 }

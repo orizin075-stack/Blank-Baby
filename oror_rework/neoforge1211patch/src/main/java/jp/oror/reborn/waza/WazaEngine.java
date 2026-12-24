@@ -121,6 +121,37 @@ public final class WazaEngine {
     private WazaEngine() {
     }
 
+    /** (r113, the user: "禁忌は罰で何体もやってくるし最初っから必殺連打") One with this tag does nothing but its finishing techniques, from the first moment and without a pause between them. */
+    public static final String FURY = "oror_fury";
+    /** The finishing techniques begun in fury, for the check. */
+    public static int furies;
+
+    private static Waza finisher(Mob b, Brain br, LivingEntity t, List<Waza> list) {
+        double dist = b.distanceTo(t);
+        boolean los = b.hasLineOfSight(t);
+        for (int tier = 3; tier >= 2; tier--) {
+            List<Waza> fit = new ArrayList<>(), any = new ArrayList<>();
+            for (Waza w : list) {
+                if (w.tier() == tier && w.behaviour().harms()) {
+                    any.add(w);
+                    if (fitness(b, w, t, dist, los, 1F) > 0) {
+                        fit.add(w);
+                    }
+                }
+            }
+            if (fit.size() > 1) {
+                fit.removeIf(w -> w.n() == br.last);                    // by turns
+            }
+            if (!fit.isEmpty()) {
+                return fit.get(b.getRandom().nextInt(fit.size()));
+            }
+            if (tier == 2 && !any.isEmpty() && dist < 40) {
+                return any.get(b.getRandom().nextInt(any.size()));
+            }
+        }
+        return null;
+    }
+
     static Brain brain(Mob b) {
         return BRAINS.computeIfAbsent(b.getId(), k -> new Brain());
     }
@@ -189,6 +220,14 @@ public final class WazaEngine {
         }
         br.oldTurn = false;
         CompoundTag d = b.getPersistentData();
+        if (b.getTags().contains(FURY)) {
+            Waza w = d.getLong("ororFreezeUntil") > now ? null : finisher(b, br, t, mine);
+            if (w != null) {
+                furies++;
+                start(b, br, w, t, now, false);
+                return;
+            }
+        }
         if (b.windup > 0 || b.action() != 0 || !d.getString("ororMove").isEmpty() || d.getLong("ororFreezeUntil") > now) {
             return;
         }
@@ -375,7 +414,7 @@ public final class WazaEngine {
             case 1 -> 12;
             default -> 20;
         };
-        br.nextAt = now + (Casters.lore(b) ? gap / 2 : gap);
+        br.nextAt = now + (b.getTags().contains(FURY) ? 2 : Casters.lore(b) ? gap / 2 : gap);
         LAST.put(b.getId(), c);
         WazaNet.toWatchers(b, new WazaNet.Show(b.getId(), -1, 0, now, -1, 0));
     }

@@ -94,7 +94,7 @@ public final class CourtKeeper {
             return 0;
         }
         Ledger ledger = Ledger.of(level);
-        if (!force && (now - ledger.lastRestore < 6000 || jp.oror.reborn.raid.Calamity.now != null)) {
+        if (!force && (now - ledger.lastRestore < 6000 || jp.oror.reborn.raid.Calamity.wrath())) {
             return 0;
         }
         checks++;
@@ -144,7 +144,7 @@ public final class CourtKeeper {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent e) {
         if (e.getEntity() instanceof RoyalMob m && m.role() == RoyalRole.KING && !m.level().isClientSide
-            && "throne".equals(m.getPersistentData().getString("OrorCitadelPost")) && jp.oror.reborn.raid.Calamity.now == null) {   // (r113) not for a whim of the gods
+            && "throne".equals(m.getPersistentData().getString("OrorCitadelPost")) && !jp.oror.reborn.raid.Calamity.wrath()) {   // (r113) not for a whim of the gods
             DYING.add(m.getUUID());
         }
     }

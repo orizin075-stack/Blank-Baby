@@ -93,13 +93,49 @@ public final class GodInvasion {
         int n = 0;
         for (SupremeEntity g : new ArrayList<>(ACTIVE)) {
             if (g.isAlive()) {
-                end(g, "stopped", "§e【神の襲来】" + g.spec.name + "は去っていった");
+                end(g, "stopped", "§e【神の襲撃】" + g.spec.name + "は去っていった");
                 n++;
             }
         }
         int k = n;
         src.sendSuccess(() -> Component.literal("神の襲来を止めました: " + k), true);
         return n;
+    }
+
+    /** Where those of the town stood when it began (Calamity brings the slain back there). */
+    private static final java.util.Map<UUID, net.minecraft.world.phys.Vec3> HOMES = new java.util.HashMap<>();
+
+    static net.minecraft.world.phys.Vec3 home(LivingEntity x) {
+        return HOMES.getOrDefault(x.getUUID(), x.position());
+    }
+
+    static boolean raging() {
+        return !ACTIVE.isEmpty();
+    }
+
+    /** One a player stands up to stays until it is done with; who did is remembered with the god. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void struck(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (e.getEntity() instanceof SupremeEntity g && ACTIVE.contains(g) && g.getPersistentData().contains(KEY) && e.getSource().getEntity() instanceof ServerPlayer p) {
+            CompoundTag t = g.getPersistentData().getCompound(KEY);
+            t.putLong("Until", Math.max(t.getLong("Until"), g.level().getGameTime() + 1200));
+            CompoundTag f = t.getCompound("Fighters");
+            f.putBoolean(p.getUUID().toString(), true);
+            t.put("Fighters", f);
+        }
+    }
+
+    /** What it leaves to those who fought it (the seven's own is Calamity's). */
+    private static void spoils(ServerLevel level, SupremeEntity g) {
+        if (g.getTags().contains(Calamity.TAG)) {
+            return;
+        }
+        for (String id : g.getPersistentData().getCompound(KEY).getCompound("Fighters").getAllKeys()) {
+            if (level.getPlayerByUUID(UUID.fromString(id)) instanceof ServerPlayer p) {
+                Calamity.box(p, "神の置き土産 ― " + g.spec.name);
+                p.giveExperiencePoints(3000);
+            }
+        }
     }
 
     /** The god comes down some 48 blocks from the middle; null if it finds no place at all. */
@@ -137,9 +173,12 @@ public final class GodInvasion {
         // in earnest: a guardian god spares villagers and players otherwise
         god.arena = true;
         god.setPersistenceRequired();
+        for (LivingEntity r : residents(level, middle, 160)) {
+            HOMES.putIfAbsent(r.getUUID(), r.position());
+        }
         ACTIVE.add(god);
         lastEnd = "";
-        tell(level, middle, "§4【神の襲来】§c" + god.spec.name + "が襲ってきた！ 衛兵は迎え撃て！");
+        tell(level, middle, "§4【神の襲撃】§c" + god.spec.name + "が襲ってきた！");
         LOG.info("GOD-INVASION {} at {} on {}", id, god.blockPosition().toShortString(), middle.toShortString());
         return god;
     }
@@ -159,6 +198,9 @@ public final class GodInvasion {
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
         if (ACTIVE.isEmpty() || e.getServer().getTickCount() % 20 != 0) {
+            if (ACTIVE.isEmpty() && !HOMES.isEmpty()) {
+                HOMES.clear();
+            }
             return;
         }
         for (SupremeEntity g : new ArrayList<>(ACTIVE)) {
@@ -168,7 +210,8 @@ public final class GodInvasion {
                 ACTIVE.remove(g);
                 if (!g.isAlive() && g.getRemovalReason() != net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK) {
                     lastEnd = g.spec.id + " repelled";
-                    tell(level, middle(g), "§6【神の襲来】" + g.spec.name + "を討ち取った！ 町は守られた");
+                    tell(level, middle(g), "§6【神の襲撃】" + g.spec.name + "を討ち取った！");
+                    spoils(level, g);
                 }
             } else {
                 drive(level, g);
@@ -184,7 +227,7 @@ public final class GodInvasion {
         CompoundTag t = god.getPersistentData().getCompound(KEY);
         BlockPos middle = middle(god);
         if (level.getGameTime() > t.getLong("Until")) {
-            end(god, "left", "§e【神の襲来】" + god.spec.name + "は飽きて去っていった");
+            end(god, "left", "§e【神の襲撃】" + god.spec.name + "は飽きて去っていった");
             return;
         }
         LivingEntity target = god.getTarget();
@@ -201,10 +244,19 @@ public final class GodInvasion {
                     near = r;
                 }
             }
+            if (near == null) {                                             // nobody of the town about: whoever else is there
+                for (ServerPlayer p : level.players()) {
+                    double d = p.distanceToSqr(god);
+                    if (d < best && d < TOWN * TOWN && god.validEnemy(p)) {
+                        best = d;
+                        near = p;
+                    }
+                }
+            }
             if (near != null) {
                 god.setTarget(near);
             } else if (residents(level, middle, TOWN).isEmpty()) {
-                end(god, "ruined", "§4【神の襲来】町に立っている者はもういない……" + god.spec.name + "は去っていった");
+                end(god, "ruined", "§4【神の襲撃】立っている者はもういない……" + god.spec.name + "は去っていった");
                 return;
             } else {
                 god.getNavigation().moveTo(middle.getX() + 0.5, middle.getY(), middle.getZ() + 0.5, 1.0);
