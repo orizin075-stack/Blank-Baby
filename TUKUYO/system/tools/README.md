@@ -34,6 +34,7 @@
 | `likes_study.py` | r28：生きてきた経験の違いが、頼む中身の違いになるかを測る（条件 M1〜M6。記録は `../../evidence_gen4/SOUL_LIKES_R28_2026-12-22.md`） |
 | `trust_study.py` | r29：先生が 1 人だけのとき、うそに気づけるかを測る（条件 T1〜T8。記録は `../../evidence_gen4/SOUL_TESTS_R29_2026-12-23.md`） |
 | `doubt_study.py` | r30・r31：言いまちがいと裏切りを見分けるかを測る（今は法則 8 と 7 を比べる。条件 H1〜H7、記録は `../../evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md`。r30 の条件 F1〜F6 を測った形は、版 r30 に入っている） |
+| `glad_study.py` | r36：うれしさが「何を聞くか」だけを、しばらく動かすか、理由を正しく言うかを測る（条件 G1〜G10。記録は `../../evidence_gen4/GLADNESS_R36_2026-12-24.md`） |
 | `heart_study.py` | r35：気持ちが魂についていくか、だまされたあとの行動が変わって元にもどるかを測る（条件 E1〜E8。記録は `../../evidence_gen4/HEART_LAW2_R35_2026-12-24.md`） |
 | `again_study.py` | r32・r34：教わったことをもう一度聞いて、まちがいに気づくかを測る（条件 J1〜J7 と K1〜K8。記録は `../../evidence_gen4/SOUL_ASKS_AGAIN_R32_2026-12-23.md` と `SOUL_ASKS_AGAIN_TO_THE_END_R34_2026-12-24.md`） |
 | `teach_me.py` | r33：先生になって教える人のための起動（`TEACH_TUKUYO.*` がこれを呼ぶ。説明は `../../OSHIEKATA.txt`） |
