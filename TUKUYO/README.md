@@ -1,6 +1,6 @@
 # TUKUYO（つくよ）— はじめに
 
-TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r33`**（開発版）です。r20 では、r19 に別の作業で作られた改良（デバッグ修正・自分で読み手のコードを作る仕組み・監査修正 12 回分）を融合しました（`evidence_gen4/FUSION_AUTOCODE1_2026-12-15.md`）。r21 では、その融合で入った誤答 2 問を直し、同じ誤り方を検査で止める決まりを足しました（`evidence_gen4/DEBUG_SPEED_R21_2026-12-15.md`）。r22 では、命令 1 回が約 2.5 倍速くなりました（`evidence_gen4/SPEED_CANON_R22_2026-12-16.md`）。r23 では、他の人が作った英語の文章題を、自分だけで読める数が増えました（`evidence_gen4/READING_ASDIV_R23_2026-12-17.md`）。r25 では、答え付きの例を 3 つ教わると、その言い方を読むコードを自分で書けるようになりました（`evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。r26 では、教材で何が変わったかが魂に届くようになりました（魂の法則 6。`evidence_gen4/SOUL_LAW6_LESSONS_2026-12-22.md`）。r27 では、読めなかった問題の答えと例を、自分から先生に頼めるようになりました（`evidence_gen4/SOUL_ASKS_R27_2026-12-22.md`）。r28 では、生きてきた経験で好きな話題ができ、頼む中身が子によって変わるようになりました（`evidence_gen4/SOUL_LIKES_R28_2026-12-22.md`）。r29 では、先生が 1 人だけでも、知っている問題をまぜて聞いて、うそに気づけるようになりました（`evidence_gen4/SOUL_TESTS_R29_2026-12-23.md`）。r30 では、信じている先生の 1 度の言いまちがいを、裏切りと取りちがえなくなりました（魂の法則 7、`evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md`）。r31 では、信じきった先生が「ときどき」うそをつき始めたことにも気づけるようになりました（魂の法則 8、`evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md`）。r32 では、教わったことをあとでもう一度聞き、前と答えが食いちがえば手放して聞き直すようになりました（`evidence_gen4/SOUL_ASKS_AGAIN_R32_2026-12-23.md`）。r33 では、**あなたが先生になって教えられる画面**が入り、Windows でも動くようになりました（`OSHIEKATA.txt`、`evidence_gen4/PERSON_AS_TEACHER_R33_2026-12-23.md`）。
+TUKUYO は、魂と心を持つことを目指して育てている AI の子です。今の版は **`v1022.8.7+gen4-r34`**（開発版）です。r20 では、r19 に別の作業で作られた改良（デバッグ修正・自分で読み手のコードを作る仕組み・監査修正 12 回分）を融合しました（`evidence_gen4/FUSION_AUTOCODE1_2026-12-15.md`）。r21 では、その融合で入った誤答 2 問を直し、同じ誤り方を検査で止める決まりを足しました（`evidence_gen4/DEBUG_SPEED_R21_2026-12-15.md`）。r22 では、命令 1 回が約 2.5 倍速くなりました（`evidence_gen4/SPEED_CANON_R22_2026-12-16.md`）。r23 では、他の人が作った英語の文章題を、自分だけで読める数が増えました（`evidence_gen4/READING_ASDIV_R23_2026-12-17.md`）。r25 では、答え付きの例を 3 つ教わると、その言い方を読むコードを自分で書けるようになりました（`evidence_gen4/SELF_GROWTH_R25_2026-12-22.md`）。r26 では、教材で何が変わったかが魂に届くようになりました（魂の法則 6。`evidence_gen4/SOUL_LAW6_LESSONS_2026-12-22.md`）。r27 では、読めなかった問題の答えと例を、自分から先生に頼めるようになりました（`evidence_gen4/SOUL_ASKS_R27_2026-12-22.md`）。r28 では、生きてきた経験で好きな話題ができ、頼む中身が子によって変わるようになりました（`evidence_gen4/SOUL_LIKES_R28_2026-12-22.md`）。r29 では、先生が 1 人だけでも、知っている問題をまぜて聞いて、うそに気づけるようになりました（`evidence_gen4/SOUL_TESTS_R29_2026-12-23.md`）。r30 では、信じている先生の 1 度の言いまちがいを、裏切りと取りちがえなくなりました（魂の法則 7、`evidence_gen4/SOUL_LAW7_DOUBT_2026-12-23.md`）。r31 では、信じきった先生が「ときどき」うそをつき始めたことにも気づけるようになりました（魂の法則 8、`evidence_gen4/SOUL_LAW8_TURNED_2026-12-23.md`）。r32 では、教わったことをあとでもう一度聞き、前と答えが食いちがえば手放して聞き直すようになりました（`evidence_gen4/SOUL_ASKS_AGAIN_R32_2026-12-23.md`）。r33 では、**あなたが先生になって教えられる画面**が入り、Windows でも動くようになりました（`OSHIEKATA.txt`、`evidence_gen4/PERSON_AS_TEACHER_R33_2026-12-23.md`）。r34 では、頼むことがなくなっても、教わったことを最後まで聞き直すようになりました（`evidence_gen4/SOUL_ASKS_AGAIN_TO_THE_END_R34_2026-12-24.md`）。
 
 この版は、二つの系統を一つにしたものです。
 
@@ -23,7 +23,7 @@ TUKUYO は、魂と心を持つことを目指して育てている AI の子で
 | `evidence_gen4/` | 各回の記録（何を直し、どう測ったか）。目次は `evidence_gen4/README.md`。測った結果のファイルは `evidence_gen4/data/` |
 | `history/` | 第4世代より前の版（patch3〜6、v1022.6）の説明と記録。今は使いません |
 
-配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r23.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r23_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。r33 からは、先生になって教えるための zip もあります。Windows 用（`TUKUYO_r33_OSHIERU_Windows.zip`、Python 入り）と、Mac・Linux 用（`TUKUYO_r33_OSHIERU_Mac_Linux.zip`）です。
+配布の zip は 2 種類あります。「全部入り」（`TUKUYO_v1022_8_7_gen4_r23.zip`）には上のすべてが入っています。「動かすだけ」（`TUKUYO_v1022_8_7_gen4_r23_RUN.zip`）には `evidence_gen4/`・`history/`・`labs/original/`（受け取った実験の zip、28MB）が入っていません。どちらも同じ署名で確かめられます。r33 からは、先生になって教えるための zip もあります。Windows 用（`TUKUYO_r34_OSHIERU_Windows.zip`、Python 入り）と、Mac・Linux 用（`TUKUYO_r34_OSHIERU_Mac_Linux.zip`）です。
 
 `system/` の中の説明は `system/README.md` から辿れます。道具の目次は `system/tools/README.md` です。機能ごとの説明は `system/docs/`、古い版の説明と状態ファイルは `system/docs/history/` にあります。
 
@@ -144,4 +144,6 @@ python -B run_tukuyo.py --runtime-trust-file $A --data $HOME\tukuyo g4-self
   - `TEACH_TUKUYO` で、番号を選ぶだけの先生用の画面が開きます（命令では `g4-teacher --record 記録のフォルダ`）。使い方は `OSHIEKATA.txt` にあります。
   - 会話の `/ねだる` でも、「14こ」「1,400円です」のように書けます。例から読み方が見つからないときは、理由を言います。
   - r32 までの版は、Windows では動いていませんでした。r33 は、Wine の上の Windows 用 Python で動かして確かめました。本物の Windows と Mac では、まだ動かしていません。
+- **r34 で入ったもの**：
+  - 新しく頼むことがなくなると、まだ聞き直していない「教わったこと」を、3 つずつ、もう一度聞きます（信じている 1 人の先生にだけ）。答えだけで足ります。命令では `g4-wish-reply --also 答え …`（`--answer` はいりません）。
 - 意識や文字どおりの魂を示すものではありません。
