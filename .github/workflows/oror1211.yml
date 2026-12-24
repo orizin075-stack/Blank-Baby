@@ -492,3 +492,4 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}" && break
             sleep $((i * 4)); git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort || true; }
           done
+          git fetch -q origin "${GITHUB_REF_NAME}" && git merge-base --is-ancestor HEAD FETCH_HEAD   # red if it did not get there after all
