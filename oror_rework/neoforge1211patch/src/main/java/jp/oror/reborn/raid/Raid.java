@@ -274,6 +274,26 @@ public final class Raid {
 
     // ------------------------------------------------------------------------------------------------- damage
 
+    /** What of a blow would tell now, were it to land: the cap on a blow and the second's room (Authority's misses are owed that much). */
+    public static float landable(SupremeEntity b, float dmg) {
+        RaidTable.Entry entry = b.spec == null ? null : RaidTable.of(b.spec.id);
+        if (entry == null || !active(b)) {
+            return 0F;
+        }
+        CompoundTag t = state(b);
+        long now = b.level().getGameTime();
+        float max = t.getFloat("Max"), used = 0F;
+        boolean brk = now < t.getLong("BreakUntil");
+        ArrayDeque<Hit> recent = RECENT.get(b.getUUID());
+        if (recent != null) {
+            for (Hit h : recent) {
+                used += now - h.at() >= 20 ? 0F : h.damage();
+            }
+        }
+        float room = max * secondShare(entry) * group(b, now) * (brk ? BROKEN_CAPS : 1F) - used;
+        return Math.max(0F, Math.min(Math.min(dmg * (brk ? BROKEN_DAMAGE : 1F), max * (brk ? HIT_CAP_BROKEN : HIT_CAP)), room));
+    }
+
     /** The blow's damage, after armour and every other change, becomes raid damage; the shown health follows. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void damage(LivingDamageEvent.Pre e) {
@@ -319,7 +339,7 @@ public final class Raid {
             }
         }
         float grp = group(b, now);
-        float room = max * secondShare(entry) * grp * (brk ? BROKEN_CAPS : 1F) - used;
+        float room = max * secondShare(entry) * grp * (brk ? BROKEN_CAPS : 1F) - used + jp.oror.reborn.waza.Authority.owedRoom(b);
         float before = dmg;
         dmg = Math.max(0F, Math.min(dmg, room));
         int[] left = TRACE.isEmpty() ? null : TRACE.get(b.getUUID());
@@ -334,6 +354,7 @@ public final class Raid {
             return;
         }
         recent.add(new Hit(now, dmg));
+        jp.oror.reborn.waza.Authority.roomTaken(b);
         // the guard takes half until it breaks
         float guard = t.getFloat("Guard");
         if (guard > 0F && !brk) {

@@ -65,6 +65,31 @@ public final class WildRaidTest {
         return 1;
     }
 
+    /** The blocks of the town by their kind. */
+    private static java.util.Map<String, Integer> kinds() {
+        java.util.Map<net.minecraft.world.level.block.Block, Integer> m = new java.util.HashMap<>();
+        for (ChunkPos p : CHUNKS) {
+            LevelChunk c = level.getChunkSource().getChunkNow(p.x, p.z);
+            if (c != null) {
+                for (LevelChunkSection s : c.getSections()) {
+                    if (!s.hasOnlyAir()) {
+                        s.getStates().count((state, q) -> m.merge(state.getBlock(), q, Integer::sum));
+                    }
+                }
+            }
+        }
+        java.util.Map<String, Integer> o = new java.util.HashMap<>();
+        m.forEach((b, q) -> o.put(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b).getPath(), q));
+        return o;
+    }
+
+    private static java.util.Map<String, Integer> was = java.util.Map.of();
+    private static long chunksWas;
+
+    private static long present() {
+        return CHUNKS.stream().filter(p -> level.getChunkSource().getChunkNow(p.x, p.z) != null).count();
+    }
+
     private static long count(boolean town) {
         long k = 0;
         CitadelSites.Site site = CitadelSites.capital();
@@ -116,6 +141,13 @@ public final class WildRaidTest {
             OUT.add(WildRaid.last);
             held += WildRaid.last.contains("\"held\":true") ? 1 : 0;
             LOG.info(String.format(java.util.Locale.ROOT, "WILD-RAID-COST {\"wave\":%d,\"blocksLost\":%d,\"townLost\":%d,\"msAvg\":%.1f,\"msMax\":%.0f}", wave, blocks - count(false), town - count(true), sum / n, worst));
+            java.util.Map<String, Integer> is = kinds();
+            StringBuilder d = new StringBuilder();
+            java.util.Set<String> all = new java.util.TreeSet<>(was.keySet());
+            all.addAll(is.keySet());
+            all.stream().sorted(java.util.Comparator.comparingInt(k -> -Math.abs(is.getOrDefault(k, 0) - was.getOrDefault(k, 0)))).limit(14)
+                .forEach(k -> d.append(d.isEmpty() ? "" : ", ").append(k).append(' ').append(is.getOrDefault(k, 0) - was.getOrDefault(k, 0)));
+            LOG.info("WILD-RAID-BLOCKS {\"wave\":{},\"chunks\":\"{} -> {}\",\"changed\":\"{}\"}", wave, chunksWas, present(), d);
             n = 0;
             sum = worst = 0;
             at = now + 400;
@@ -133,6 +165,8 @@ public final class WildRaidTest {
         }
         blocks = count(false);
         town = count(true);
+        was = kinds();
+        chunksWas = present();
         wave++;
         if (WildRaid.begin(level, wave) == null) {
             LOG.info("WILD-RAID {\"wave\":{},\"end\":\"nothing came\"}", wave);

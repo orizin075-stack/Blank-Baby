@@ -144,7 +144,22 @@ public final class Authority {
     /** What a blow that was made to miss would have done: the next to land carries it (a fight of a quarter of an hour is not to grow longer by chance alone). */
     private static final Map<SupremeEntity, Map<UUID, Float>> OWED = new WeakHashMap<>();
 
+    /** And the second's room that blow would have filled: the next has it over its own. */
+    private static final Map<SupremeEntity, Float> ROOM = new WeakHashMap<>();
+
+    public static float owedRoom(SupremeEntity b) {
+        return ROOM.getOrDefault(b, 0F);
+    }
+
+    public static void roomTaken(SupremeEntity b) {
+        ROOM.remove(b);
+    }
+
     private static void owe(SupremeEntity b, LivingEntity by, float amount) {
+        float told = Raid.landable(b, amount);
+        if (told > 0F) {
+            ROOM.merge(b, told, Float::sum);
+        }
         OWED.computeIfAbsent(b, x -> new HashMap<>()).merge(by.getUUID(), amount, Float::sum);
     }
 
