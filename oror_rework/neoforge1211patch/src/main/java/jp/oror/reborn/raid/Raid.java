@@ -459,12 +459,15 @@ public final class Raid {
             case GENERAL -> "村人将軍が";
             default -> "王国軍が";
         } : "村人たちが") + b.spec.name + "を討ち果たした").withStyle(ChatFormatting.GOLD));
-        b.hurt(new DamageSource(sl.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL), king), Float.MAX_VALUE);
-        if (b.isAlive()) {
-            LOG.info("RAID: {} would not fall to the king's last blow", b.spec.id);
+        DamageSource last = new DamageSource(sl.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL), king);
+        b.hurt(last, Float.MAX_VALUE);
+        boolean stood = b.isAlive();
+        if (stood) {
+            LOG.info("RAID: {} would not fall to the last blow of {}", b.spec.id, king.getName().getString());
             b.setHealth(0F);
-            b.die(s);
+            b.die(last);                                                // (an immortal's death by a common blow is no death: it rose whole)
         }
+        LOG.info("RAID-FELLED {\"god\":\"{}\",\"by\":\"{}\",\"health\":{},\"removed\":\"{}\"}", b.spec.id, net.minecraft.world.entity.EntityType.getKey(king.getType()).getPath(), b.getHealth(), b.getRemovalReason());
         return true;
     }
 
@@ -477,6 +480,11 @@ public final class Raid {
             n = m.size();
         }
         return 1F + 0.2F * (Math.max(1, Math.min(6, n)) - 1);
+    }
+
+    /** Its raid health is spent: it is slain, whatever its own health reads by now. */
+    static boolean spent(SupremeEntity b) {
+        return b.getHealth() <= 0F || state(b).getBoolean("Final");
     }
 
     static float shown(SupremeEntity b, float hp, float max) {

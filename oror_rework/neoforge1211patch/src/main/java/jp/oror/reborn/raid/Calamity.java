@@ -297,7 +297,9 @@ public final class Calamity {
             if (g.isAlive() && !g.isRemoved()) {
                 return false;
             }
-            if (g.getHealth() <= 0F) {
+            boolean slain = Raid.spent(g);
+            LOG.info("CALAMITY-GONE {\"god\":\"{}\",\"slain\":{},\"health\":{},\"removed\":\"{}\"}", g.spec.id, slain, g.getHealth(), g.getRemovalReason());
+            if (slain) {
                 o.slain++;
                 reward(o, g);
             }
