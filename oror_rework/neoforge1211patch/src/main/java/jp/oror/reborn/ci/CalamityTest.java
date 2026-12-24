@@ -151,6 +151,9 @@ public final class CalamityTest {
                 if (came < 7) {
                     r.failed.add("not all seven came");
                 }
+                if (CalamityProbe.killers() < 6) {
+                    r.failed.add("only " + CalamityProbe.killers() + " of them killed");
+                }
                 r.since = now;
                 r.phase = 4;
             }

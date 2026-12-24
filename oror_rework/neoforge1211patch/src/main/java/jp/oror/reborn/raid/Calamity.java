@@ -79,16 +79,16 @@ import org.slf4j.LoggerFactory;
 public final class Calamity {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     static final String TAG = "oror_seven";
-    /** In the order they come, and what each has to say to it. */
+    /** In the order they come, and what each has to say to it: the slow ones first, Brutality last (he had the town empty in half a minute, before the Omnipotent came to it). */
     static final String[][] SEVEN = {
-        {"brutality", "ハハハハハ！　硬いのはどいつだ。全員まとめて、かかって来い！"},
-        {"fallen_savior", "罪を犯す前に、救ってやる。……すまない"},
-        {"cursed_love", "まあ、こんなに愛し合っているのね。どこで壊れるのか、見せてちょうだい"},
-        {"relentless_research", "動かないで。大丈夫、いつか必ず、全員救いますから"},
-        {"forbidden_arcana", "観測を開始する。悲鳴も、記録に値する"},
+        {"innocence", "あそぼ！　こわれても、またなおしてあげるね"},
         {"sweet_pact", "もう頑張らなくていいんですよ。お代は、この国ひとつで結構です"},
-        {"innocence", "あそぼ！　こわれても、またなおしてあげるね"}};
-    private static final int OMEN = 300, APART = 160, LASTS = 6000, REST = 240000;
+        {"forbidden_arcana", "観測を開始する。悲鳴も、記録に値する"},
+        {"relentless_research", "動かないで。大丈夫、いつか必ず、全員救いますから"},
+        {"cursed_love", "まあ、こんなに愛し合っているのね。どこで壊れるのか、見せてちょうだい"},
+        {"fallen_savior", "罪を犯す前に、救ってやる。……すまない"},
+        {"brutality", "ハハハハハ！　硬いのはどいつだ。全員まとめて、かかって来い！"}};
+    private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 240000;
     public static Op now;
     static String last = "";
     /** The check's: the dead are back at once. */
@@ -104,7 +104,7 @@ public final class Calamity {
     public static final class Op {
         ServerLevel level;
         Place place;
-        long begun, first;
+        long begun, first, blood;
         int come, slain, people, lost, spared;
         final List<SupremeEntity> gods = new ArrayList<>();
         final Set<UUID> fighters = new HashSet<>();
@@ -292,6 +292,28 @@ public final class Calamity {
             }
             seen.forEach(o.bar::addPlayer);
         }
+        if (t % 20 < 10) {
+            // nobody of the town before it: whoever else is there will do
+            for (SupremeEntity g : o.gods) {
+                LivingEntity at = g.getTarget();
+                if (at == null || !g.validEnemy(at)) {
+                    ServerPlayer p = null;
+                    for (ServerPlayer q : l.players()) {
+                        if (g.validEnemy(q) && q.distanceToSqr(g) < 96 * 96 && (p == null || q.distanceToSqr(g) < p.distanceToSqr(g))) {
+                            p = q;
+                        }
+                    }
+                    if (p != null && GodInvasion.residents(l, g.blockPosition(), 32).isEmpty()) {
+                        g.setTarget(p);
+                        o.blood = Math.max(o.blood, t - 400);
+                    }
+                }
+            }
+        }
+        if (o.come >= SEVEN.length && t - Math.max(o.blood, o.first) > 900) {
+            end(o, "bored");                                             // three quarters of a minute without anyone to break
+            return;
+        }
         if (o.come >= SEVEN.length && o.gods.isEmpty()) {
             end(o, o.slain >= SEVEN.length ? "beaten" : "left");
         } else if (t - o.first > 48000) {
@@ -301,7 +323,7 @@ public final class Calamity {
 
     private static void arrive(Op o, int i, long t) {
         ServerLevel l = o.level;
-        double a = Math.PI * 2 * i / SEVEN.length, d = i == SEVEN.length - 1 ? 0 : Math.max(0, o.place.reach - 60) * 0.7;
+        double a = Math.PI * 2 * i / SEVEN.length, d = i == 0 ? 0 : Math.max(0, o.place.reach - 60) * 0.7;
         BlockPos quarter = o.place.middle.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
         if (GodInvasion.residents(l, quarter, 96).isEmpty()) {
             quarter = o.place.middle;
@@ -318,7 +340,9 @@ public final class Calamity {
         bolt(l, g.getX(), g.getZ());
         l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, g.getX(), g.getY() + 0.5, g.getZ(), 1, 0, 0, 0, 0);
         for (ServerPlayer p : near(o)) {
-            title(p, "§4§l" + who, "§7第" + "一二三四五六七".charAt(i) + "の禍");
+            if (i == 0) {
+                title(p, "§4§l七柱、降臨", "§c暴虐の限りを尽くす");
+            }
             p.sendSystemMessage(Component.literal("§4" + who + "：§f「" + SEVEN[i][1] + "」"));
         }
         LOG.info("CALAMITY-ARRIVES {\"god\":\"{}\",\"t\":{},\"at\":\"{}\"}", SEVEN[i][0], t - o.begun, g.blockPosition().toShortString());
@@ -347,6 +371,7 @@ public final class Calamity {
             now.fighters.add(p.getUUID());
             CompoundTag k = g.getPersistentData().getCompound(GodInvasion.KEY);
             k.putLong("Until", Math.max(k.getLong("Until"), g.level().getGameTime() + 1200));
+            now.blood = g.level().getGameTime();
         }
     }
 
@@ -359,6 +384,7 @@ public final class Calamity {
             return;
         }
         o.lost++;
+        o.blood = o.level.getGameTime();
         Entity by = e.getSource().getEntity();
         o.kills.merge(by instanceof SupremeEntity g ? g.spec.id : by == null ? e.getSource().getMsgId() : EntityType.getKey(by.getType()).getPath(), 1, Integer::sum);
         CompoundTag d = x.getPersistentData();

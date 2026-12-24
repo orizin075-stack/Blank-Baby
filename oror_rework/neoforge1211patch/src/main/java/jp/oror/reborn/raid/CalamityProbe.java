@@ -58,6 +58,15 @@ public final class CalamityProbe {
         return Calamity.last.isEmpty() ? "{}" : Calamity.last;
     }
 
+    /** How many of the seven had blood on their hands in the last one. */
+    public static int killers() {
+        int n = 0;
+        for (String[] s : Calamity.SEVEN) {
+            n += Calamity.last.contains(s[0] + "=") ? 1 : 0;
+        }
+        return n;
+    }
+
     public static void done() {
         Calamity.hurry = false;
     }
