@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * (r113) CI check "assault" (/oror assaulttest, ASSAULT-RESULT): two gods come at random to a player in a hamlet of ten: both are there, the people fall, then he is struck
+ * (r113) CI check "assault" (/oror assaulttest, ASSAULT-RESULT): two of the seven come at random to a player in a hamlet of ten: both are there, the people fall, then he is struck
  * himself; the gods down, a box for each is his, and the slain are back.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
@@ -143,6 +143,9 @@ public final class AssaultTest {
                 GodAssault.last = List.of();
                 GodAssault.Coming c = GodAssault.begin(l, r.p, 2, 60);
                 r.gods = c == null ? "none" : c.gods.toString();
+                if (c == null || c.gods.size() != 2 || !c.gods.stream().allMatch(id -> java.util.Arrays.stream(Calamity.SEVEN).anyMatch(s -> s[0].equals(id)))) {
+                    r.failed.add("not two of the seven");
+                }
                 r.since = now;
                 r.phase = 2;
             }

@@ -6,10 +6,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 import jp.oror.reborn.CharacterSpec;
 import jp.oror.reborn.SupremeEntity;
-import jp.oror.reborn.movie.Cast;
 import jp.oror.reborn.worldgen.StructureGuard;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -37,16 +35,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * (r113, the user: "神の襲撃はランダムに一体か二体が襲ってくるイベント") 神の襲撃: at random, one god or two come to where a player is and attack - the town he is in, or himself where there is
- * none. It is nobody's punishment (that is taboo.Judgment) and not the seven's whim (Calamity). Twenty seconds' warning; five minutes, or as long as it is fought; GodInvasion
+ * (r113, the user: "神の襲撃はランダムに一体か二体が襲ってくるイベント", "七禍来襲の内から選んでね") 神の襲撃: at random, one or two of the seven come to where a player is and attack - the town he is in, or himself where there is
+ * none. It is nobody's punishment (that is taboo.Judgment) and not all the seven at once (Calamity). Twenty seconds' warning; five minutes, or as long as it is fought; GodInvasion
  * drives each of them. /oror godraid enabled false ends it for good.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class GodAssault {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     private static final int OMEN = 400, LASTS = 6000, REST = 72000;
-    /** The seven have an event of their own. */
-    private static final Set<String> SEVEN = Set.of("innocence", "brutality", "cursed_love", "relentless_research", "forbidden_arcana", "fallen_savior", "sweet_pact");
 
     static final class Coming {
         ServerLevel level;
@@ -126,8 +122,10 @@ public final class GodAssault {
         if (now != null) {
             return null;
         }
-        List<String> ids = new ArrayList<>(CharacterSpec.ALL.keySet());
-        ids.removeIf(id -> SEVEN.contains(id) || CharacterSpec.ALL.get(id).aquatic());
+        List<String> ids = new ArrayList<>();
+        for (String[] s : Calamity.SEVEN) {
+            ids.add(s[0]);
+        }
         Collections.shuffle(ids, new Random(l.random.nextLong()));
         Coming c = new Coming();
         c.level = l;
@@ -160,10 +158,10 @@ public final class GodAssault {
             }
             g.getPersistentData().getCompound(GodInvasion.KEY).putLong("Until", t + LASTS);
             c.came.add(g);
-            Cast.Role r = Cast.of(id);
+            String words = Calamity.words(id);
             for (ServerPlayer q : c.level.players()) {
-                if (r != null && q.blockPosition().closerThan(c.middle, 200)) {
-                    q.sendSystemMessage(Component.literal("§5" + g.spec.name + "：§f「" + r.line() + "」"));
+                if (q.blockPosition().closerThan(c.middle, 200)) {
+                    q.sendSystemMessage(Component.literal("§5" + g.spec.name + "：§f「" + words + "」"));
                 }
             }
         }

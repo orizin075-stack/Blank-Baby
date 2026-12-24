@@ -88,6 +88,15 @@ public final class Calamity {
         {"cursed_love", "まあ、こんなに愛し合っているのね。どこで壊れるのか、見せてちょうだい"},
         {"fallen_savior", "罪を犯す前に、救ってやる。……すまない"},
         {"brutality", "ハハハハハ！　硬いのはどいつだ。全員まとめて、かかって来い！"}};
+    static String words(String id) {
+        for (String[] s : SEVEN) {
+            if (s[0].equals(id)) {
+                return s[1];
+            }
+        }
+        return "……";
+    }
+
     private static final int OMEN = 300, APART = 25, LASTS = 6000, REST = 720000;
     public static Op now;
     static String last = "";

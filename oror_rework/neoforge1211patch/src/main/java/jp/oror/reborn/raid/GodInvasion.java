@@ -113,6 +113,21 @@ public final class GodInvasion {
         return !ACTIVE.isEmpty();
     }
 
+    /** Two that have come together do not hurt each other, nor turn on each other (the seven's own word on it is Calamity's). */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void harm(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (Calamity.now == null && ACTIVE.size() > 1 && e.getEntity() instanceof SupremeEntity a && e.getSource().getEntity() instanceof SupremeEntity b && a != b && ACTIVE.contains(a) && ACTIVE.contains(b)) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void aim(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (ACTIVE.size() > 1 && e.getEntity() instanceof SupremeEntity a && e.getNewAboutToBeSetTarget() instanceof SupremeEntity b && ACTIVE.contains(a) && ACTIVE.contains(b)) {
+            e.setCanceled(true);
+        }
+    }
+
     /** One a player stands up to stays until it is done with; who did is remembered with the god. */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void struck(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
