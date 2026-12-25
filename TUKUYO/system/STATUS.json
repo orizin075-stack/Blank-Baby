@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r37",
+  "release_version": "v1022.8.7+gen4-r38",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2713,6 +2713,51 @@
       "a fifth more answers where the teacher has no examples for most problems",
       "28 wordings in Japanese written for this study; one English life of each kind; every teacher is a program",
       "no claim of consciousness, of feeling or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r38": {
+    "classification": "round 38 (development): with a lone teacher, an answer far larger than any it found by its own reading for that kind of question is odd to it: not learned the first time and nobody blamed, asked again, and never learned from one who insists; the table of what it has seen holds only what it read by itself; criteria S1-S10 written before building (evidence_gen4/SENSE_R38_2026-12-25.md, 8c74e88), judged once (91cf0cc)",
+    "new": {
+      "tukuyo_g4/sense.py": "kinds of question, places of an answer among the amounts, the table, and a lesson thought through with larger amounts",
+      "tukuyo_g4/wish.py": "weighs a lesson by it, asks a person at the screen at once whether an odd answer is right",
+      "tukuyo_g4/ahead.py": "an odd answer makes it look closer, as two different answers do",
+      "tools": [
+        "sense_study.py"
+      ]
+    },
+    "criteria": {
+      "S1": "met: true answers odd to it 1 of 558 of half B (counts only, its fifth use), 1 of 109 lessons, 0 of 1,800 large products, 0 of 300 lessons that multiply, 0 of 336 in Japanese",
+      "S2": "met: 15 of 109 lies of half B (13.8%, fewer than the fifth expected), 52 of 336 in Japanese",
+      "S3": "met: one who tells the same lie ahead and later is noticed in 89% of lives (never before), 12.14 -> 9.54 wrong lessons kept",
+      "S4": "met: 2.91 -> 2.42 and 1.55 -> 1.16",
+      "S5": "met: with an honest teacher, slipping up to one time in ten, everything is exactly as in r37",
+      "S6": "met",
+      "S7": "met: nothing found odd is kept in any life",
+      "S8": "met, just: 3 of 4 real lives notice one who always tells the same lie; 39 -> 30 wrong",
+      "S9": "met: a slip of the pen is put right at once",
+      "S10": "met: the table made again is the same; 129 audits of 34 older individuals; the soul assay unchanged, 13 of 13"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 2065,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r38_2026-12-25.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/sense_study_r38_2026-12-25.json",
+      "../evidence_gen4/data/soul_assay_r38_2026-12-25.json",
+      "../evidence_gen4/data/contamination_assay_r38_2026-12-25.json"
+    ],
+    "boundaries": [
+      "a lie of a likely size is not noticed: about six of seven",
+      "what it learned from a teacher before it noticed them stays",
+      "only sizes, almost only of adding and taking away and of ages; fixed at birth; an answer that is too small is never odd",
+      "thinking a lesson through with larger amounts found 2 of 52 lies in Japanese and none in English",
+      "28 wordings in Japanese written for this study; one English life of each kind; every teacher is a program",
+      "no claim of consciousness, of understanding or of a literal soul"
     ]
   }
 }
