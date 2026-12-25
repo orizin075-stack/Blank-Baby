@@ -187,6 +187,12 @@ final class Mine {
             int aside = Math.abs((at.getX() - h.top.getX()) * h.side.getStepX() + (at.getZ() - h.top.getZ()) * h.side.getStepZ());
             boolean on = aside <= 2 && along >= -2 && along <= DEEP + 1 && Math.abs(h.top.getY() - Math.max(0, along) + 1 - at.getY()) <= 2;
             boolean under = at.getY() < h.top.getY() - 3, down = to.getY() < h.top.getY() - 5;
+            if (!on && under && lost(l, v, to)) {                       // fallen into a cave under his own gallery: the others let a rope down
+                BlockPos up = step(h, DEEP);
+                v.teleportTo(up.getX() + .5, up.getY(), up.getZ() + .5);
+                v.getNavigation().stop();
+                return to;
+            }
             if (on && along < DEEP - 1 && down) {
                 return step(h, Math.min(DEEP, Math.max(0, along) + 6));
             }
@@ -202,6 +208,39 @@ final class Mine {
             return to;
         }
         return to;
+    }
+
+    /** Where each was when he set out, and when; so long as he asks his way and comes no further. */
+    private static final java.util.Map<java.util.UUID, long[]> SET_OUT = new java.util.HashMap<>();
+
+    /** Whether he has walked at one spot for half a minute, and is not there. */
+    private static boolean lost(ServerLevel l, Villager v, BlockPos to) {
+        long now = l.getGameTime();
+        BlockPos at = v.blockPosition();
+        if (SET_OUT.size() > 400) {
+            SET_OUT.clear();
+        }
+        long[] o = SET_OUT.get(v.getUUID());
+        if (o == null || now - o[2] > 100 || BlockPos.of(o[0]).distSqr(at) > 9 || at.distSqr(to) < 9) {
+            SET_OUT.put(v.getUUID(), new long[] {at.asLong(), now, now});
+            return false;
+        }
+        o[2] = now;
+        if (now - o[1] < 600) {
+            return false;
+        }
+        SET_OUT.remove(v.getUUID());
+        return true;
+    }
+
+    /** (r114) A miner is so long below that he never finds a bed of his own: the town gives him one. */
+    private static void bed(ServerLevel l, Realm r, Villager v) {
+        var home = net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME;
+        if (v.getBrain().getMemory(home).isPresent()) {
+            return;
+        }
+        l.getPoiManager().take(t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), (t, p) -> p.getY() > r.center.getY() - 16, r.center, 72)
+            .ifPresent(p -> v.getBrain().setMemory(home, net.minecraft.core.GlobalPos.of(l.dimension(), p)));
     }
 
     private static BlockPos step(Head h, int i) {
@@ -264,6 +303,7 @@ final class Mine {
                 miners += miner ? 1 : 0;
                 BlockPos s = miner ? VillagerIndustry.station(v) : null;
                 if (f.equals(s)) {
+                    bed(l, r, v);
                     held = true;
                     break;
                 }
@@ -276,6 +316,7 @@ final class Mine {
             }
             if (!held && best != null && (least < 0 || miners < Math.max(1, grown / 5)) && VillagerIndustry.hire(best, f, null)) {
                 n++;
+                bed(l, r, best);
                 if (best.getVillagerXp() < 1) {
                     best.setVillagerXp(1);                              // (one with no work block of the common kind and nothing learnt forgets his trade the same minute)
                 }

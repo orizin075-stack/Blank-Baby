@@ -165,10 +165,18 @@ public final class MinerTest {
                 // the people, by the houses; then a look at everything as it is
                 if (r.people.isEmpty()) {
                     BlockPos at = Works.door(r.realm.lots.get(0));
+                    List<BlockPos> room = new ArrayList<>();            // on the grass by the door, not on the lamp beside it
+                    for (BlockPos q : BlockPos.betweenClosed(at.offset(-8, 0, -8), at.offset(8, 0, 8))) {
+                        int g = Land.ground(l, q.getX(), q.getZ());
+                        if (g != Land.WET && g != Land.BUILT && Math.abs(g - at.getY()) < 4 && l.getHeight(Heightmap.Types.MOTION_BLOCKING, q.getX(), q.getZ()) == g + 1) {
+                            room.add(new BlockPos(q.getX(), g + 1, q.getZ()));
+                        }
+                    }
+                    room.sort(java.util.Comparator.comparingDouble(q -> q.distSqr(at)));
                     for (int i = 0; i < 6; i++) {
                         Villager v = EntityType.VILLAGER.create(l);
-                        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX() + i % 3 - 1, at.getZ() + i / 3);
-                        v.moveTo(at.getX() + i % 3 - .5, y, at.getZ() + i / 3 + .5, 0, 0);
+                        BlockPos q = room.isEmpty() ? at.above() : room.get(i % room.size());
+                        v.moveTo(q.getX() + .5, q.getY(), q.getZ() + .5, 0, 0);
                         v.setPersistenceRequired();
                         l.addFreshEntity(v);
                         r.people.add(v);

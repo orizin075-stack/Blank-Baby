@@ -364,12 +364,26 @@ public final class SiteTest {
         boolean ok = (hang == 0 || stilts) && enter >= 0;
         r.floating += stilts ? 0 : hang;
         r.unreached += enter < 0 ? 1 : 0;
+        if (enter < 0) {                                                // where the way ends, and what stands about it
+            StringBuilder b = new StringBuilder();
+            for (int f = -2; f <= 6; f++) {
+                b.append(f).append('[');
+                for (int y = -2; y <= 5; y++) {
+                    BlockState o = l.getBlockState(sill.relative(Terrace.out(lot), f).above(y));
+                    b.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(o.getBlock()).getPath()).append(' ');
+                }
+                b.append("] ");
+            }
+            Realms.LOG.info("SITE-SHUT {\"style\":\"{}\",\"what\":\"{}\",\"foot\":\"{}\",\"sill\":\"{}\",\"way\":\"{}\",\"before\":\"{}\"}", s.id(), lot.plan, foot.toShortString(), sill.toShortString(), lastWay, b);
+        }
         if (!ok) {
             r.failed.add(s.id() + " " + lot.plan + (hang > 0 && !stilts ? " hangs " + hang : "") + (enter < 0 ? " no way in" : ""));
         }
         Realms.LOG.info(String.format(Locale.ROOT, "SITE {\"style\":\"%s\",\"what\":\"%s\",\"at\":\"%d, %d, %d\",\"turn\":%d,\"slope\":%d,\"above\":%d,\"ground\":%d,\"hangs\":%d,\"steps\":%d,\"toTheTown\":%d,\"in\":%d,\"ok\":%b}", s.id(), lot.plan, lot.x + lot.w / 2,
             lot.y, lot.z + lot.d / 2, lot.turn, lot.aux, lot.y - r.realm.center.getY(), under, hang, foot.distManhattan(sill), reach, enter, ok));
     }
+
+    private static String lastWay = "";
 
     /** How long a man's way is from one place to another; -1 if he finds none. */
     private static int walk(ServerLevel l, BlockPos a, BlockPos b, int near) {
@@ -391,6 +405,7 @@ public final class SiteTest {
         m.getNavigation().setMaxVisitedNodesMultiplier(12F);
         Path w = m.getNavigation().createPath(b, near);
         m.discard();
+        lastWay = "from " + a.getX() + " " + y + " " + a.getZ() + (w == null ? " none" : " " + w.getNodeCount() + " to " + (w.getEndNode() == null ? "nowhere" : w.getEndNode().asBlockPos().toShortString()));
         return w != null && (w.canReach() || w.getEndNode() != null && w.getEndNode().asBlockPos().distManhattan(b) <= near + 1) ? w.getNodeCount() : -1;
     }
 }

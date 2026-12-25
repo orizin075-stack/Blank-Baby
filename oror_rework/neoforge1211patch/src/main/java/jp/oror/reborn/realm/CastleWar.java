@@ -876,7 +876,16 @@ public final class CastleWar {
                 boolean atGate = i >= way.size() - 1 && !c.broken && c.down;
                 if (still >= 50 && !atGate) {
                     d.putInt("OrorSiegeStill", 0);
-                    BlockPos on = i < way.size() - 1 ? way.get(Math.min(way.size() - 1, i + 4)).above() : c.way[Math.min(c.way.length - 1, d.getInt(WAY + "In") + 2)];
+                    BlockPos on;
+                    if (i < way.size() - 1) {
+                        int to2 = Math.min(way.size() - 1, i + 4);
+                        d.putInt(WAY, to2);                             // (or he went back to where he had stood)
+                        on = way.get(to2).above();
+                    } else {
+                        int in = Math.min(c.way.length - 1, d.getInt(WAY + "In") + 2);
+                        d.putInt(WAY + "In", in);
+                        on = c.way[in];
+                    }
                     m.teleportTo(on.getX() + .5, on.getY(), on.getZ() + .5);
                     hauled++;
                 }
