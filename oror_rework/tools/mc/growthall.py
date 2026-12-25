@@ -2,7 +2,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import grandlook, grandmarks, townlook, squares, mineplan  # noqa: E402
+import gardens, grandlook, grandmarks, townlook, squares, mineplan  # noqa: E402
 
 def country(a):
     """All of one country's plans; what is said about them."""
@@ -20,6 +20,7 @@ def country(a):
             beds = {(x, y, z) for (x, y, z), s in b.g.c.items() if '_bed[' in s}
             if any(not any((x + dx, y + dy, z + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)) for x, y, z in beds): note.append('a bed out of reach')
         rows.append((b.nm, b.p.save(out), note))
+    for k in gardens.gardens(P): rows.append((k.nm, k.save(out), []))
     for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), grandlook.ALL[n](P)) + (() if P['dark'] else (mineplan.mine(P),)):
         rows.append((p.n, p.save(out), []))
         if p.n == 'keep':

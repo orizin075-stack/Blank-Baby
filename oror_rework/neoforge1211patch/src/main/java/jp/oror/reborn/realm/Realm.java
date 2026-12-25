@@ -107,6 +107,23 @@ public final class Realm {
     /** (r114) The mine is dug beside the list of WORKS: when it is next looked for, and how often no ground was found. */
     long nextMine;
     int mineTries;
+    /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
+    transient int gardenAt = -1, gardenMiss;
+    transient long nextGarden;
+
+    /** How many of the finished ones are gardens. */
+    int gardens() {
+        int n = 0;
+        for (Lot o : lots) {
+            n += o.plan.startsWith("garden") ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** Built beside the list of WORKS, not one of it. */
+    static boolean aside(String plan) {
+        return plan.equals("mine") || plan.startsWith("garden");
+    }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
     long nextMade;

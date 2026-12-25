@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class TownRaise {
     /** The great ones first, for they need the most room. */
     private static final String[] WHAT = {"square", "clear:1", "tavern", "store", "barracks", "forge", "tower", "home_3", "home_2", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_2", "bastion",
-        "bastion", "field", "field", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3"};
+        "bastion", "field", "field", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3",
+        "garden_1", "garden_2", "garden_3", "garden_1", "garden_2", "garden_3", "garden_1", "garden_2", "garden_3", "garden_1", "garden_2", "garden_3"};
 
     private static final class Going {
         ServerLevel l;

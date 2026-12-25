@@ -153,7 +153,7 @@ final class Land {
         if (set && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
             return false;                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
+        BoundingBox mine = lot.box(lot.plan.startsWith("garden") ? 1 : set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
                 return false;

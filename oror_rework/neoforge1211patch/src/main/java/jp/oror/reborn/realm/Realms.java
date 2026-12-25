@@ -458,7 +458,7 @@ public final class Realms extends SavedData {
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
             if (p == null && !r.work.bare()) {
-                r.next += r.work.plan.equals("mine") ? 0 : 1;
+                r.next += Realm.aside(r.work.plan) ? 0 : 1;
                 r.work = null;
                 setDirty();
                 return;
@@ -512,7 +512,7 @@ public final class Realms extends SavedData {
         r.site.finish(level, r);
         r.site = null;
         r.work = null;
-        r.next += lot.plan.equals("mine") ? 0 : 1;
+        r.next += Realm.aside(lot.plan) ? 0 : 1;
         r.tries = 0;
         r.nextTry = now + (hurry ? 2 : 300);
         LOG.info("REALM-BUILT {\"place\":\"{}\",\"dark\":{},\"what\":\"{}\",\"at\":\"{}\",\"stage\":\"{}\",\"people\":{}}", name(level, r), r.dark, lot.plan, lot.middle().toShortString(), r.title(), r.head);
@@ -591,7 +591,10 @@ public final class Realms extends SavedData {
             return;
         }
         boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
-        if (r.next >= Realm.WORKS.size() && !mine) {
+        // (r114, seen in the game: bare lawns between the houses) after each other work a garden in a gap of the streets, so many for the size of the town
+        int laid = r.gardens(), others = r.lots.size() - laid;
+        boolean garden = !mine && laid < new int[] {0, 0, 2, 5, 9, 12}[r.stage()] && (others > r.gardenAt || r.next >= Realm.WORKS.size()) && r.gardenMiss < 5 && now >= r.nextGarden;
+        if (r.next >= Realm.WORKS.size() && !mine && !garden) {
             return;
         }
         // a town needs its people
@@ -599,7 +602,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : garden ? "garden_" + (1 + laid % 3) : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -618,6 +621,8 @@ public final class Realms extends SavedData {
         if (p == null) {
             if (mine) {
                 r.mineTries = 99;
+            } else if (garden) {
+                r.gardenMiss = 99;
             } else {
                 r.next++;
             }
@@ -635,6 +640,7 @@ public final class Realms extends SavedData {
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
+            case "garden_1", "garden_2", "garden_3" -> Land.row(level, r, w, p, 3 + r.gardenMiss);
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
             default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
@@ -648,6 +654,15 @@ public final class Realms extends SavedData {
             r.nextMine = now + (hurry ? 40 : 12000);
             setDirty();
             return;
+        }
+        if (garden) {
+            r.gardenAt = others;
+            if (lot == null) {
+                r.gardenMiss++;
+                r.nextGarden = now + (hurry ? 40 : 6000);
+                return;
+            }
+            r.gardenMiss = 0;
         }
         if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it
