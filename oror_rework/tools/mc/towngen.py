@@ -293,6 +293,11 @@ def lamps(c):
             c.ground(x, z, 'rooted_dirt'); K.tree(c, x, z, S, h, kind)
             for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 c.put(x + a, S, z + b, 'spruce_trapdoor[facing=%s,half=bottom,open=true]' % {(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(a, b)])
+    def planter(x, z):                                           # (r114, the user: "木が多すぎじゃない？") where every second tree stood: flowers in a frame, nothing that hides the houses
+        if c.ok(x, S, z) and c.get(x, S, z) is None:
+            c.ground(x, z, 'rooted_dirt'); c.put(x, S, z, 'flowering_azalea' if (x + z) % 2 else 'azalea')
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                c.put(x + a, S, z + b, 'spruce_trapdoor[facing=%s,half=bottom,open=true]' % {(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(a, b)])
     def lamp(x, z):
         if c.ok(x, S, z) and all(c.get(x + a, y, z) is None for a in (-1, 0, 1) for y in (S, S + 2, S + 3, S + 4)):
             P.lampost(c, x, z, S)
@@ -302,12 +307,12 @@ def lamps(c):
                 f = tree if (q // 7) % 2 else None
                 for x, z in ((t * 11, s * q), (s * q, t * 11)):
                     if f:
-                        tree(x, z, 6, 'oak')
+                        tree(x, z, 6, 'oak') if (q // 7) % 6 == 1 else planter(x, z)
                     else:
                         lamp(x, z)
             for q in range(24, 140, 9):                              # promenade by the moat
                 for x, z in ((t * q, s * 145), (s * 145, t * q)):
-                    (tree(x, z, 5, 'cherry') if q % 2 else lamp(x, z))
+                    ((tree(x, z, 5, 'cherry') if (q // 9) % 4 != 3 else planter(x, z)) if q % 2 else lamp(x, z))
                 for x, z, w in ((t * q + 4, s * 145, 'north' if s > 0 else 'south'), (s * 145, t * q + 4, 'west' if s > 0 else 'east')):
                     for e in (0, 1):
                         p = (x + e, z) if w in ('north', 'south') else (x, z + e)
@@ -315,7 +320,7 @@ def lamps(c):
             for q in range(18, 200, 6):                              # boulevard's middle
                 for x, z in ((t * q, s * 212), (s * 212, t * q)):
                     if c.get(x, G, z) == 'grass_block':
-                        tree(x, z, 6, 'birch') if (q // 6) % 2 else lamp(x, z)
+                        (tree(x, z, 6, 'birch') if (q // 6) % 8 == 1 else planter(x, z)) if (q // 6) % 2 else lamp(x, z)
             for q in range(24, 270, 12):                             # along the wall
                 for x, z in ((t * q, s * 274), (s * 274, t * q)):
                     lamp(x, z)
@@ -357,7 +362,7 @@ def garden(c, x0, z0, x1, z1, kind=0):
             K.fountain(c, mx, mz, 2, G, 3)
     for a, b in ((x0 + 2, z0 + 2), (x1 - 2, z0 + 2), (x0 + 2, z1 - 2), (x1 - 2, z1 - 2)):
         if free(a - 2, b - 2, a + 2, b + 2):
-            if r.random() < .5:
+            if r.random() < .22:
                 c.b.pop((a, S, b), None); K.tree(c, a, b, S, r.choice((4, 5, 6)), r.choice(('oak', 'birch', 'cherry', 'oak')))
             else:
                 for x in range(a - 1, a + 2):
@@ -1126,7 +1131,7 @@ def greens(c):
                 k = r.random()
                 if k < .14:
                     c.put(x, S, z, r.choice(('short_grass', 'fern', 'dandelion', 'oxeye_daisy', 'poppy', 'azure_bluet')))
-                elif k < .165 and all(c.get(x + u, y, z + v) is None for u in (-3, 0, 3) for v in (-3, 0, 3) for y in (S + 2, S + 5)):
+                elif k < .147 and all(c.get(x + u, y, z + v) is None for u in (-3, 0, 3) for v in (-3, 0, 3) for y in (S + 2, S + 5)):
                     c.b.pop((x, S, z), None); K.tree(c, x, z, S, r.choice((5, 6, 7)), r.choice(('oak', 'birch', 'cherry')))
 
 
@@ -1139,7 +1144,12 @@ def by_the_wall(c):
                 if not c.ok(x, S, z) or min(abs(x), abs(z)) < 16:
                     continue
                 k = (q // 6) % 7
-                if k in (0, 2, 3, 5):
+                if k in (2, 3, 5):                                       # (once a row of trees, that hid what stands behind it) beds of flowers in a frame
+                    if c.get(x, S, z) is None:
+                        c.ground(x, z, 'rooted_dirt'); c.put(x, S, z, ('flowering_azalea', 'azalea', 'flowering_azalea')[k % 3])
+                        for a, b, f in ((1, 0, 'east'), (-1, 0, 'west'), (0, 1, 'south'), (0, -1, 'north')):
+                            c.put(x + a, S, z + b, 'spruce_trapdoor[facing=%s,half=bottom,open=true]' % f)
+                elif k == 0:
                     if all(c.get(x + u, y, z + v) is None for u in (-2, 0, 2) for v in (-2, 0, 2) for y in (S, S + 3)):
                         K.tree(c, x, z, S, r.choice((6, 7)), 'oak' if k % 2 else 'birch')
                 elif k == 1:                                             # a shed of stores
