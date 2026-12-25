@@ -245,6 +245,8 @@ final class Terrace {
         if (!stilts) {
             Set<Long> done = new HashSet<>();
             fill.forEach(o -> done.add(o.at.asLong()));
+            Set<Long> gone = new HashSet<>();                           // (a trunk that is still to be felled bears nothing)
+            cut.forEach(o -> gone.add(o.at.asLong()));
             for (int i = 0; i < w; i++) {
                 for (int j = 0; j < d; j++) {
                     if (far[i][j] != 0) {
@@ -254,7 +256,7 @@ final class Terrace {
                     for (int y = f - 1; y > f - 40; y--) {
                         BlockPos q = new BlockPos(x, y, z);
                         BlockState s = l.getBlockState(q);
-                        if (done.contains(q.asLong()) || s.getFluidState().isEmpty() && s.isCollisionShapeFullBlock(l, q) && !s.is(BlockTags.LEAVES)) {
+                        if (done.contains(q.asLong()) || s.getFluidState().isEmpty() && s.isCollisionShapeFullBlock(l, q) && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !gone.contains(q.asLong())) {
                             break;
                         }
                         fill.add(new Op(q, y > f - 4 ? k.at(x, y, z) : Blocks.STONE.defaultBlockState()));
