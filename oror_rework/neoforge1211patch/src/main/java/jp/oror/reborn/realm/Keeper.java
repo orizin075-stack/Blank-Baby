@@ -84,6 +84,7 @@ final class Keeper {
             }
             moved = 0;
             hand.lost = 0;
+            route(hand.mob.blockPosition());
         }
         if (hand.wait > 0) {
             hand.wait -= 5;
@@ -104,8 +105,8 @@ final class Keeper {
         BlockPos to = picked || e.from.equals(e.to) ? e.to : e.from, foot = front(l, to);
         if (!Crew.there(hand.mob, foot, 2.4)) {
             Crew.walk(hand, foot);
-            if (hand.lost > 600) {                                      // no way to that chest: it stays as it is
-                errands.poll();
+            if (hand.lost > 300) {                                      // no way to that chest: it stays as it is, and he does not try it again this round
+                errands.removeIf(x -> x.from.equals(to) || x.to.equals(to));
                 picked = false;
                 hand.lost = 0;
             }
@@ -189,6 +190,26 @@ final class Keeper {
         }
         for (BlockPos p : touched) {
             errands.add(new Errand(p, p, null));
+        }
+    }
+
+    /** (r114, the houses are four times as large) He takes what is nearest next, not what comes first in the list: first all that has to be carried, then the putting in order. */
+    private void route(BlockPos at) {
+        List<Errand> left = new ArrayList<>(errands);
+        errands.clear();
+        while (!left.isEmpty()) {
+            Errand best = null;
+            double far = Double.MAX_VALUE;
+            for (Errand e : left) {
+                double d = Math.abs(e.from.getX() - at.getX()) + Math.abs(e.from.getZ() - at.getZ()) + 4.0 * Math.abs(e.from.getY() - at.getY()) + (e.from.equals(e.to) ? 100000 : 0);
+                if (d < far) {
+                    far = d;
+                    best = e;
+                }
+            }
+            errands.add(best);
+            left.remove(best);
+            at = best.to;
         }
     }
 
