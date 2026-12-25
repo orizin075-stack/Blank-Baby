@@ -2,6 +2,7 @@ package jp.oror.reborn.realm;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import jp.oror.reborn.realm.Realm.Lot;
 import jp.oror.reborn.village.BuildingGuard;
