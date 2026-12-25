@@ -1,120 +1,127 @@
-265 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-366 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-426 press selectWorld.create
-427 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-527 screenshot popup_ConfirmScreen
-527 press gui.yes
-528 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-558 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-558 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-558 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-558 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-558 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-558 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-559 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-562 chat: OrorTester has made the advancement [Suit Up]
-562 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-562 chat: OrorTester has made the advancement [Ice and Fire]
-609 screen none in LOADING
-618 chat: Your game mode has been updated to Creative Mode
-639 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-654 stage at -32 93 -32
-809 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:chicken -> net.minecraft.client.renderer.entity.ChickenRenderer holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:bow, minecraft:bee -> net.minecraft.client.renderer.entity.BeeRenderer holding 0 minecraft:air]
-849 castles only: planned to tick 18160
-1269 screenshot g_guards_1
-1339 screenshot g_guards_2
-2269 screenshot t_folk_kara_1
-2339 screenshot t_folk_kara_2
-2409 screenshot t_folk_kara_3
-2479 screenshot t_folk_kara_4
-2664 chat: 【灯崎】遠征隊（2名・戦力511）がダンジョンへの遠征の準備を始めました
-3389 screenshot t_folk_wa_1
-3459 screenshot t_folk_wa_2
-3529 screenshot t_folk_wa_3
-3599 screenshot t_folk_wa_4
-3946 chat: 【灯崎】遠征隊が集まらず、遠征を見送りました
-4509 screenshot t_folk_1
-4579 screenshot t_folk_2
-4649 screenshot t_folk_3
-4719 screenshot t_folk_4
-5629 screenshot t_folk_sand_1
-5699 screenshot t_folk_sand_2
-5769 screenshot t_folk_sand_3
-5839 screenshot t_folk_sand_4
-6749 screenshot t_folk_terra_1
-6819 screenshot t_folk_terra_2
-6889 screenshot t_folk_terra_3
-6959 screenshot t_folk_terra_4
-7869 screenshot t_folk_snow_1
-7939 screenshot t_folk_snow_2
-8009 screenshot t_folk_snow_3
-8079 screenshot t_folk_snow_4
-8989 screenshot t_folk_jungle_1
-9059 screenshot t_folk_jungle_2
-9129 screenshot t_folk_jungle_3
-9199 screenshot t_folk_jungle_4
-10109 screenshot t_dark_1
-10179 screenshot t_dark_2
-10249 screenshot t_dark_3
-10319 screenshot t_dark_4
-10434 chat: 【灯崎】遠征隊（2名・戦力527）がダンジョンへの遠征の準備を始めました
-11229 screenshot t_dark_ash_1
-11299 screenshot t_dark_ash_2
-11369 screenshot t_dark_ash_3
-11439 screenshot t_dark_ash_4
-11709 chat: 【灯崎】遠征隊が集まらず、遠征を見送りました
-12349 screenshot t_dark_ice_1
-12419 screenshot t_dark_ice_2
-12489 screenshot t_dark_ice_3
-12559 screenshot t_dark_ice_4
-12899 screenshot k_folk_kara_1
-12989 screenshot k_folk_kara_2
-13059 screenshot k_folk_kara_3
-13149 screenshot k_folk_kara_4
-13489 screenshot k_folk_wa_1
-13579 screenshot k_folk_wa_2
-13649 screenshot k_folk_wa_3
-13739 screenshot k_folk_wa_4
-14079 screenshot k_folk_1
-14169 screenshot k_folk_2
-14239 screenshot k_folk_3
-14329 screenshot k_folk_4
-14669 screenshot k_folk_sand_1
-14759 screenshot k_folk_sand_2
-14829 screenshot k_folk_sand_3
-14919 screenshot k_folk_sand_4
-15259 screenshot k_folk_terra_1
-15349 screenshot k_folk_terra_2
-15419 screenshot k_folk_terra_3
-15509 screenshot k_folk_terra_4
-15849 screenshot k_folk_snow_1
-15939 screenshot k_folk_snow_2
-16009 screenshot k_folk_snow_3
-16099 screenshot k_folk_snow_4
-16439 screenshot k_folk_jungle_1
-16529 screenshot k_folk_jungle_2
-16599 screenshot k_folk_jungle_3
-16689 screenshot k_folk_jungle_4
-17029 screenshot k_dark_1
-17119 screenshot k_dark_2
-17189 screenshot k_dark_3
-17279 screenshot k_dark_4
-17619 screenshot k_dark_ash_1
-17709 screenshot k_dark_ash_2
-17779 screenshot k_dark_ash_3
-17869 screenshot k_dark_ash_4
-18209 screenshot k_dark_ice_1
-18299 screenshot k_dark_ice_2
-18369 screenshot k_dark_ice_3
-18459 screenshot k_dark_ice_4
-18559 screenshot g_guards_rest
-18589 screenshot g_common_foe_0
-18597 screenshot g_common_foe_1
-18605 screenshot g_common_foe_2
-18613 screenshot g_common_foe_3
-18694 screenshot g_strong_foe_0
-18706 screenshot g_strong_foe_1
-18718 screenshot g_strong_foe_2
-18730 screenshot g_strong_foe_3
-18742 screenshot g_strong_foe_4
-18769 finished: complete (castles only)
+244 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+345 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+405 press selectWorld.create
+406 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+506 screenshot popup_ConfirmScreen
+506 press gui.yes
+507 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+533 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+533 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+533 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+533 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+533 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+533 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+534 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+536 chat: OrorTester has made the advancement [Suit Up]
+536 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+536 chat: OrorTester has made the advancement [Ice and Fire]
+674 screen none in LOADING
+683 chat: Your game mode has been updated to Creative Mode
+704 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+714 stage at 160 147 128
+874 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+914 castles only: planned to tick 22160
+1124 chat: 【杉ヶ原】遠征隊（2名・戦力252）がダンジョンへの遠征の準備を始めました
+1334 screenshot g_guards_1
+1404 screenshot g_guards_2
+1624 chat: 【岩崎】村が「村」に発展しました（村人4人）
+2734 screenshot t_folk_kara_1
+2804 screenshot t_folk_kara_2
+2874 screenshot t_folk_kara_3
+2944 screenshot t_folk_kara_4
+4254 screenshot t_folk_wa_1
+4324 screenshot t_folk_wa_2
+4394 screenshot t_folk_wa_3
+4464 screenshot t_folk_wa_4
+5774 screenshot t_folk_1
+5844 screenshot t_folk_2
+5914 screenshot t_folk_3
+5984 screenshot t_folk_4
+6723 chat: 【岩崎】【杉ヶ原】の行商隊が到着し、取引しました　納品：Arrow×27　支払い：エメラルド×1
+6723 chat: 【岩崎】Lv.3 Villagerが【杉ヶ原】から移り住みました
+7274 chat: 【岩崎】遠征隊（2名・戦力445）がダンジョンへの遠征の準備を始めました
+7294 screenshot t_folk_sand_1
+7364 screenshot t_folk_sand_2
+7434 screenshot t_folk_sand_3
+7504 screenshot t_folk_sand_4
+8551 chat: 【岩崎】遠征隊が集まらず、遠征を見送りました
+8814 screenshot t_folk_terra_1
+8884 screenshot t_folk_terra_2
+8954 screenshot t_folk_terra_3
+9024 screenshot t_folk_terra_4
+9281 chat: 【岩崎】倉の石と木を216ブロック分、建材に回しました
+9293 chat: 【岩崎】【岩崎】の行商隊（2人）が【王都】へ出発しました　荷：Spruce Log×96　（国境を越える旅です）
+10334 screenshot t_folk_snow_1
+10404 screenshot t_folk_snow_2
+10474 screenshot t_folk_snow_3
+10544 screenshot t_folk_snow_4
+11854 screenshot t_folk_jungle_1
+11924 screenshot t_folk_jungle_2
+11994 screenshot t_folk_jungle_3
+12064 screenshot t_folk_jungle_4
+13374 screenshot t_dark_1
+13444 screenshot t_dark_2
+13514 screenshot t_dark_3
+13584 screenshot t_dark_4
+14894 screenshot t_dark_ash_1
+14960 chat: 【杉ヶ原】遠征隊がダンジョンから帰還しました（全員無事）　近くのダンジョン（15, 26, 68）を攻略してスポナーを破壊、宝箱1個を回収　持ち帰り：Bone×27、String×12、Gunpowder×21、Iron Ingot×16、Gold Ingot×10、Coal×8、Redstone Dust×15、Emerald×4、Obsidian×6、Flint×2 ほか
+14964 screenshot t_dark_ash_2
+15034 screenshot t_dark_ash_3
+15104 screenshot t_dark_ash_4
+16414 screenshot t_dark_ice_1
+16484 screenshot t_dark_ice_2
+16554 screenshot t_dark_ice_3
+16624 screenshot t_dark_ice_4
+16964 screenshot k_folk_kara_1
+17054 screenshot k_folk_kara_2
+17124 screenshot k_folk_kara_3
+17214 screenshot k_folk_kara_4
+17554 screenshot k_folk_wa_1
+17644 screenshot k_folk_wa_2
+17714 screenshot k_folk_wa_3
+17804 screenshot k_folk_wa_4
+18144 screenshot k_folk_1
+18234 screenshot k_folk_2
+18304 screenshot k_folk_3
+18394 screenshot k_folk_4
+18734 screenshot k_folk_sand_1
+18824 screenshot k_folk_sand_2
+18894 screenshot k_folk_sand_3
+18984 screenshot k_folk_sand_4
+19324 screenshot k_folk_terra_1
+19414 screenshot k_folk_terra_2
+19484 screenshot k_folk_terra_3
+19574 screenshot k_folk_terra_4
+19914 screenshot k_folk_snow_1
+20004 screenshot k_folk_snow_2
+20074 screenshot k_folk_snow_3
+20164 screenshot k_folk_snow_4
+20406 chat: 【杉ヶ原】【杉ヶ原】の行商隊（6人）が【岩崎】へ出発しました　Unemployedは向こうに移り住みます
+20504 screenshot k_folk_jungle_1
+20594 screenshot k_folk_jungle_2
+20664 screenshot k_folk_jungle_3
+20754 screenshot k_folk_jungle_4
+21094 screenshot k_dark_1
+21184 screenshot k_dark_2
+21254 screenshot k_dark_3
+21344 screenshot k_dark_4
+21684 screenshot k_dark_ash_1
+21774 screenshot k_dark_ash_2
+21844 screenshot k_dark_ash_3
+21934 screenshot k_dark_ash_4
+22274 screenshot k_dark_ice_1
+22364 screenshot k_dark_ice_2
+22434 screenshot k_dark_ice_3
+22524 screenshot k_dark_ice_4
+22624 screenshot g_guards_rest
+22654 screenshot g_common_foe_0
+22662 screenshot g_common_foe_1
+22670 screenshot g_common_foe_2
+22678 screenshot g_common_foe_3
+22759 screenshot g_strong_foe_0
+22764 chat: 【岩崎】【杉ヶ原】の行商隊が到着し、取引しました　納品：なし　支払い：エメラルド×0
+22771 screenshot g_strong_foe_1
+22783 screenshot g_strong_foe_2
+22795 screenshot g_strong_foe_3
+22807 screenshot g_strong_foe_4
+22834 finished: complete (castles only)
