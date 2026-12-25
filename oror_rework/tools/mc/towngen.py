@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fortgen as F  # noqa: E402
 import kingdomgen as K  # noqa: E402
 import capitalgen as P  # noqa: E402
+import royalty as Y  # noqa: E402
 from fortgen import VEC, RIGHT, frame, hanging  # noqa: E402
 from structgen import OPP, Int  # noqa: E402
 
@@ -87,6 +88,15 @@ class Grid:
 KEEP = [(-281, -255, -252, -211), (212, -281, 252, -253), (212, 263, 252, 281), (-281, 212, -253, 252), (-21, -254, -10, -236), (10, 236, 22, 254), (-251, -8, -232, 12), (232, -8, 251, 12)]
 
 
+class Hung:
+    """What capitalgen's helpers want hung on a building by the kit: here at once."""
+    def __init__(self, c):
+        self.c = c
+
+    def append(self, f):
+        Y.hang(self.c, f)
+
+
 class Town(K.City):
     def __init__(self):
         super().__init__('town', 9, 192, 9, 1789, ('stone_bricks', 'andesite', 'stone_bricks', 'cracked_stone_bricks'), ('stone_bricks', 'cobblestone', 'andesite'), 'polished_andesite', 'spruce_planks', 'dark_oak_log', 'dark_oak',
@@ -96,6 +106,7 @@ class Town(K.City):
         self.roof = self.roof2 = 'deepslate_tiles'
         self.roofs = 'deepslate_tile'
         self.stock, self.posts, self.beds = [], [], 0
+        self.jobs = Hung(self)
         self.taken = np.zeros((2 * LIM + 1, 2 * LIM + 1), bool)
         for x0, z0, x1, z1 in KEEP:
             self.take(x0, z0, x1, z1)
@@ -113,8 +124,7 @@ class Town(K.City):
         return -LIM <= x0 and x1 <= LIM and -LIM <= z0 and z1 <= LIM and not self.taken[x0 + LIM:x1 + LIM + 1, z0 + LIM:z1 + LIM + 1].any()
 
     def pale(self, x, y, z):
-        n = math.sin(x * .19 + y * .07) + math.sin(z * .17 - y * .09 + 1.3)
-        return 'polished_diorite' if y < G + 3 else 'smooth_quartz' if n > .9 else 'calcite'
+        return 'quartz_bricks' if y < G + 3 or (y - G) % 6 == 0 else 'smooth_quartz'      # (r114) one stone, a course of another
 
     def chest(self, x, y, z, facing, table=None, trapped=False):
         self.keep('home', x, y, z, facing)
@@ -168,6 +178,8 @@ class Homes(K.Town):
     def folk(self, x, y, z, job):
         self.c.posts.append((x, y, z)); self.spots += 1
 
+    main = 0
+
     def put(self, x0, z0, w, d, side, storeys, styles):
         c = self.c
         if w < 7 or d < 7 or not c.clear(x0, z0, x0 + w - 1, z0 + d - 1):
@@ -176,7 +188,7 @@ class Homes(K.Town):
         self.r.shuffle(self.bag)
         self.jobs = [self.bag[0]] * 4; self.homes = 0
         keep = K.STYLES[:]; K.STYLES[:] = styles
-        self.house(x0, z0, w, d, side, storeys, self.r.randrange(len(styles)))
+        self.house(x0, z0, w, d, side, storeys, self.main % len(styles) if self.r.random() < .7 else self.r.randrange(len(styles)))        # (r114) a quarter has a face of its own: seven houses in ten alike
         K.STYLES[:] = keep
         self.count += 1
         n = 0                                                           # what a household keeps: a barrel or two more
@@ -332,6 +344,7 @@ def insula(c, h, x0, z0, x1, z1, styles, tall, depth=10, kind=0):
     """A block of the town: houses on its four fronts, a garden in the middle."""
     if x1 - x0 < 17 and z1 - z0 < 17:
         return
+    h.main += 1
     if z1 - z0 >= 2 * depth + 2:
         h.edge(x0, x1, z0, 'north', depth, tall, styles); h.edge(x0, x1, z1, 'south', depth, tall, styles)
         if x1 - x0 >= 2 * depth + 4:
@@ -427,11 +440,11 @@ def cathedral(c, blocks):
     # there x 64..128, z 19..94, the terrace at 35, the front to the south; here the front looks north to the avenue
     flip = {'north': 'south', 'south': 'north'}
     ox, front = -178, 38
-    swap = {'polished_blackstone_bricks': 'calcite', 'cracked_polished_blackstone_bricks': 'calcite', 'deepslate_bricks': 'smooth_quartz', 'polished_deepslate': 'polished_diorite', 'blackstone': 'andesite', 'polished_blackstone': 'polished_andesite', 'chiseled_polished_blackstone': 'chiseled_stone_bricks',
+    swap = {'polished_blackstone_bricks': 'smooth_quartz', 'cracked_polished_blackstone_bricks': 'smooth_quartz', 'deepslate_bricks': 'quartz_bricks', 'polished_deepslate': 'quartz_bricks', 'blackstone': 'quartz_bricks', 'polished_blackstone': 'polished_andesite', 'chiseled_polished_blackstone': 'chiseled_stone_bricks',
             'red_nether_bricks': 'polished_granite', 'gilded_blackstone': GOLD, 'red_stained_glass': 'blue_stained_glass', 'red_stained_glass_pane': 'blue_stained_glass_pane', 'purple_stained_glass_pane': 'light_blue_stained_glass_pane', 'purple_stained_glass': 'light_blue_stained_glass', 'orange_stained_glass': 'yellow_stained_glass',
-            'soul_lantern': 'lantern', 'soul_campfire': 'sea_lantern', 'crying_obsidian': 'smooth_quartz', 'red_carpet': 'blue_carpet', 'black_carpet': 'yellow_carpet', 'polished_blackstone_brick_wall': 'stone_brick_wall', 'polished_blackstone_brick_stairs': 'stone_brick_stairs', 'polished_blackstone_brick_slab': 'stone_brick_slab',
+            'soul_lantern': 'lantern', 'soul_campfire': 'sea_lantern', 'crying_obsidian': 'smooth_quartz', 'red_carpet': 'blue_carpet', 'black_carpet': 'yellow_carpet', 'polished_blackstone_brick_wall': 'diorite_wall', 'polished_blackstone_brick_stairs': 'smooth_quartz_stairs', 'polished_blackstone_brick_slab': 'smooth_quartz_slab',
             'red_wall_banner': 'blue_wall_banner', 'black_wall_banner': 'yellow_wall_banner', 'red_wool': 'blue_wool', 'black_wool': 'yellow_wool', 'polished_basalt': 'quartz_pillar', 'deepslate_tiles': 'deepslate_tiles', 'magma_block': 'polished_andesite', 'chiseled_deepslate': 'chiseled_stone_bricks', 'bone_block': 'quartz_pillar',
-            'cracked_deepslate_tiles': 'stone_bricks', 'cracked_deepslate_bricks': 'calcite', 'cobbled_deepslate': 'andesite'}
+            'cracked_deepslate_tiles': 'deepslate_tiles', 'cracked_deepslate_bricks': 'quartz_bricks', 'cobbled_deepslate': 'deepslate_tiles'}
     skip = ('wither_skeleton_skull', 'chest', 'jigsaw', 'command_block')
     c.take(ox - 32, front - 6, ox + 32, front + 76)
     for x in range(ox - 32, ox + 33):                               # the square before it
@@ -443,14 +456,18 @@ def cathedral(c, blocks):
         n = s.split('[')[0]
         if n in skip or z > 94:
             continue
+        if y > 35 + 51 and 86 <= x <= 106 and 40 <= z <= 60 or y > 35 + 54 and 73 <= z <= 88:      # (r114) its spires are new
+            continue
         # lower by the terrace: two steps of it are left
         yy = y - 35 + G + 2
         if yy < G:
             continue
         roof = y > 35 + 30
         m = swap.get(n, n)
-        if n == 'deepslate_tiles' and y == 35:
-            m = 'polished_andesite'
+        if n in ('deepslate_tiles', 'polished_deepslate') and y == 35:
+            m = 'polished_andesite' if n == 'deepslate_tiles' else 'smooth_quartz'
+        if n == 'polished_deepslate' and roof:
+            m = 'deepslate_tiles'
         s = m + s[len(n):] if m not in ('sea_lantern', GOLD) else m
         for a, b in flip.items():
             if f'facing={a}' in s:
@@ -466,6 +483,20 @@ def cathedral(c, blocks):
                 if abs(x - ox) <= 13 and k < 2:
                     c.fill(x, S, z, x, S + 1 - k - 1, z, 'smooth_quartz') if 1 - k > 0 else None
                     c.set(x, S + 1 - k, z, 'quartz_stairs[facing=south,half=bottom]')
+    def spires(k):
+        """(r114) Over the crossing a spire in two stages, an open lantern between; one like it on either tower; needles round them, a gallery under them."""
+        lift = lambda y: y - 35 + G + 2
+        at = lambda x, z: (x - 96 + ox, front + 94 - z)
+        for (x, z), r_, h, y in ((at(96, 50), 8, 46, lift(35 + 53)), (at(83, 80), 5, 30, lift(35 + 56)), (at(108, 80), 5, 30, lift(35 + 56))):
+            for v in (0, 1):
+                for a in range(-r_ - 1, r_ + 2):
+                    for b in range(-r_ - 1, r_ + 2):
+                        k.g.set(x + a, y - 1 - v, z + b, '#trim')
+            for a in (-1, 1):
+                for b in (-1, 1):
+                    k.needle(x + a * (r_ + 1), z + b * (r_ + 1), y, 9 if r_ > 6 else 7, 'trim', GOLD)
+            k.lanterned(x, z, r_, y, h, 'roof' if r_ > 6 else 'roof', 'trim', needles=0)
+    Y.hang(c, spires, roof=('waxed_oxidized_cut_copper', dict()))
     people(c, ox - 5, front + 12, ox + 5, front + 60, 14, S + 2)
     for z in (22, 30):
         for x in (ox - 20, ox + 20):

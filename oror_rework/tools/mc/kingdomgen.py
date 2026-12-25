@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fortgen as F  # noqa: E402
+import royalty as Y  # noqa: E402
 from fortgen import VEC, RIGHT, NS, frame, hanging, gun, secret, brazier, trap, flamer  # noqa: E402
 from structgen import Byte, Double, Float, Int, IntArray, L, OPP, item  # noqa: E402
 
@@ -59,7 +60,12 @@ class City(F.Fort):
             self.set(x, y, z, s, nbt)
 
     def pale(self, x, y, z):
-        """Weathered limestone: grey and coarse at the foot, paler with the height, stained in streaks down the wall."""
+        """Limestone, one colour to a face (r114; it was stained in streaks of six stones), rough at the foot; painted by royalty.py."""
+        if self.kit:
+            if y < TR + 3:
+                return 'stone_bricks'
+            self.walls.add((int(x), int(y), int(z)))
+            return 'calcite'
         streak = math.sin(x * 1.9 + z * 2.3) * .5 + math.sin(x * .31 - z * .27) * .5
         t = (y - TR) / 26 + streak * .16 + (self.r.random() - .5) * .34
         if t < .10:
@@ -154,8 +160,8 @@ def suit(m, ench=2):
 
 # ------------------------------------------------------------------------------------------------ the palace's parts
 def slate(c, x, y, z):
-    k = c.r.random()
-    return 'deepslate_tiles' if k < .80 else 'cracked_deepslate_tiles' if k < .90 else 'polished_deepslate' if k < .96 else 'cobbled_deepslate'
+    c.r.random()
+    return 'deepslate_tiles'
 
 
 def gable(c, x0, z0, x1, z1, y, ridge, steep=1.5, over=1, wall=None, crest=True):
@@ -192,6 +198,11 @@ def gable(c, x0, z0, x1, z1, y, ridge, steep=1.5, over=1, wall=None, crest=True)
 
 def cone(c, cx, cz, r, y, h, tip=2):
     """A slender spire of slate: r at the foot, h high, flared at its eaves."""
+    if getattr(c, 'kit', False):                                  # (r114) the kit's: a needle, or from five up one of two stages with an open lantern
+        q = max(1, int(round(r)) - 1) if r < 4.5 else int(round(r)) - 1
+        most = c.h - 5 - y
+        c.jobs.append(lambda k: k.lanterned(int(cx), int(cz), q + 1, y, min(most, h + 6), 'spire', 'trim', needles=0) if r >= 5 else k.spire(int(cx), int(cz), q, y, h, 'spire', p=1.55, flare=1.2, lucarne=False, tip=('gold_block', 'lightning_rod[facing=up,powered=false,waterlogged=false]')))
+        return y + h + tip
     for k in range(h + 1):
         t = k / h
         q = r * (1 - t) ** .92 + (.9 if k == 0 else .4 if k == 1 else 0)
@@ -2066,10 +2077,33 @@ def garrison(c):
     print('  guns', guns, n)
 
 
+def finery(c):
+    """(r114, the user: "既存の王国も含めて作り直していってね") The palace in the kit's hands: walls of one white stone with dressed courses, blue-green spires with open lanterns, gables of stone before the great roofs, needles, bays hung out over the garden."""
+    k = Y.adopt(c, 'kingdom', roof=lambda x, y, z: 'roof' if z < 125 and y > TR + 8 else 'roof' if y > G + 12 else None, floor=lambda x, z: TR if 56 <= x <= 200 and 20 <= z <= 122 else G,
+                wall=('quartz_bricks smooth_quartz', dict(vary=.08, course=6)), trim=('polished_diorite', dict()), spire=('dark_prismarine warped_planks', dict(course=4)), purpur=('purpur_block', dict()), tuff=('tuff_bricks', dict()))
+    for j in c.jobs:
+        j(k)
+    H = TR + 26
+    for x, f in ((110, 'west'), (146, 'east')):                     # the great hall: gables of stone over every other bay
+        for z in (53, 67, 81):
+            k.stonegable(x, H, z + 4, f, 2, 7)
+    for m in (0, 1):
+        X = (lambda x: x) if not m else (lambda x: 256 - x)
+        for x in (90, 100):                                          # the wings: a bay on the garden's side, a gable over it
+            k.stonegable(X(x), TR + 23, 86, 'south', 2, 6)
+        for x in (71,):
+            k.oriel(X(x), TR + 9, 92, 'south', 2, 4, floors=2)
+        o = 'west' if not m else 'east'
+        for z in (68, 78):
+            k.oriel(X(60), TR + 9, z, o, 1, 4, floors=2)
+    n = Y.release(k, c)
+    print('  finery', n)
+
+
 def kingdom():
     c = City('kingdom', 256, 158, 256, 1132, ('stone_bricks', 'cracked_stone_bricks', 'andesite', 'mossy_stone_bricks'), ('cobblestone', 'stone_bricks', 'mossy_cobblestone'),
              'polished_andesite', 'dark_oak_planks', 'dark_oak_log', 'dark_oak', 'stone_brick_stairs', 'stone_brick_slab', 'stone_brick_wall', 'lantern', 'blue')
-    c.roof, c.roof2, c.roofs = 'deepslate_tiles', 'cracked_deepslate_tiles', 'deepslate_tile'
+    c.roof, c.roof2, c.roofs = 'deepslate_tiles', 'cracked_deepslate_tiles', 'deepslate_tile'; c.kit = True
     c.pane, c.fence, c.stripped, c.weight, c.fire, c.gild, c.rail = 'light_blue_stained_glass_pane', 'dark_oak_fence', 'stripped_dark_oak_log', 'cobblestone', 'campfire', 'gold_block', 'stone_brick_wall[up=true]'
     kept = json.load(open(os.path.join(HERE, 'kingdom_vault.json')))
     for f in (terrace, great_hall, front_towers, kings_tower, wings, chapel, library, gardens, dungeon):
@@ -2078,6 +2112,7 @@ def kingdom():
     walls_of(c)
     c.roofs = 'dark_oak'
     quarters(c)
+    finery(c)
     # the forbidden vault as it was, block for block, in its own rock
     for x in range(65, 112):
         for z in range(169, 216):

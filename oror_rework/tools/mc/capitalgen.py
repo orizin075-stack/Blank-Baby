@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fortgen as F  # noqa: E402
 import kingdomgen as K  # noqa: E402
+import royalty as Y  # noqa: E402
 from fortgen import VEC, RIGHT, NS, frame, hanging, secret, flamer  # noqa: E402
 from structgen import Byte, Double, Float, Int, IntArray, L, OPP, item  # noqa: E402
 
@@ -43,16 +44,17 @@ class Castle(K.City):
         self.roof = self.roof2 = 'deepslate_tiles'
         self.roofs = 'deepslate_tile'
         self.stock, self.posts = [], []
+        self.walls, self.jobs = set(), []             # (r114) the cells of its pale stone; what the kit hangs on it once it stands (royalty.py)
 
     def ok(self, x, y, z):
         return abs(x) <= R and abs(z) <= R and YB <= y <= YT
 
     def pale(self, x, y, z):
-        """Dressed limestone: one stone in broad courses, a paler one in long patches; no speckle."""
+        """Dressed limestone, one colour to a face (r114); painted by royalty.py."""
         if y < G + 3:
             return 'polished_diorite' if y < G + 2 else 'smooth_quartz'
-        n = math.sin(x * .19 + y * .07) + math.sin(z * .17 - y * .09 + 1.3)
-        return 'smooth_quartz' if (y - G) % 12 == 0 or n > .9 else 'calcite'
+        self.walls.add((int(x), int(y), int(z)))
+        return 'calcite'
 
     def keep(self, theme, x, y, z, facing, kind='chest'):
         """A place for the old castle's stock."""
@@ -76,7 +78,7 @@ def urn(c, x, y, z, kind=0):
     elif kind % 3 == 1:
         c.set(x, y, z, 'smooth_quartz'); c.set(x, y + 1, z, GOLD); c.set(x, y + 2, z, 'end_rod[facing=up]')
     else:
-        c.set(x, y, z, 'chiseled_quartz_block'); c.set(x, y + 1, z, 'polished_diorite'); c.set(x, y + 2, z, 'polished_diorite'); c.set(x, y + 3, z, 'diorite_wall[up=true]')
+        c.set(x, y, z, 'chiseled_quartz_block'); c.set(x, y + 1, z, 'smooth_quartz'); c.set(x, y + 2, z, 'flowering_azalea_leaves[persistent=true]')
 
 
 def sides(x0, z0, x1, z1, which):
@@ -153,7 +155,7 @@ def pile(c, x0, z0, x1, z1, floors, fh, which='nsew', wall='brick', bay=6, y=G, 
                     else:
                         c.set(x + dx, y + k, z + dz, 'chiseled_quartz_block' if k in (fh + 1, h - 2) else 'quartz_pillar[axis=y]')
                 if floors > 1 and edge > 1:
-                    c.set(x + dx, y + h - 1, z + dz, GOLD if e == half else 'smooth_quartz')
+                    c.set(x + dx, y + h - 1, z + dz, 'chiseled_quartz_block' if e == half else 'smooth_quartz')
             for f in range(1, floors):
                 c.put(x + dx, y + f * fh, z + dz, 'smooth_quartz' if f == 1 else 'smooth_quartz_slab[type=top]')
             if cornice:
@@ -198,7 +200,7 @@ def mansard(c, x0, z0, x1, z1, y, h=8, bay=6, which='nsew', hidden=(), chim=True
             c.set(x, y + k, z, 'spruce_planks')
     i = (h - 2) // 3 + 1
     for x, z in frame(x0 + i - 1, z0 + i - 1, x1 - i + 1, z1 - i + 1):
-        c.set(x, y + h, z, GOLD if (x + z) % 4 == 0 else 'smooth_quartz')
+        c.set(x, y + h, z, GOLD if x in (x0 + i - 1, x1 - i + 1) and z in (z0 + i - 1, z1 - i + 1) else 'smooth_quartz')
     j = 0
     while x0 + i + j <= x1 - i - j and z0 + i + j <= z1 - i - j:
         for x, z in frame(x0 + i + j, z0 + i + j, x1 - i - j, z1 - i - j) if x0 + i + j < x1 - i - j and z0 + i + j < z1 - i - j else [(x, z) for x in range(x0 + i + j, x1 - i - j + 1) for z in range(z0 + i + j, z1 - i - j + 1)]:
@@ -258,8 +260,7 @@ def stack(c, x, z, y0, y1):
 
 
 def cone(c, cx, cz, r, y, h):
-    K.cone(c, cx, cz, r, y, h, 1)
-    c.set(cx, y + h + 1, cz, GOLD); c.set(cx, y + h + 2, cz, GOLD); c.set(cx, y + h + 3, cz, 'lightning_rod[facing=up]')
+    c.jobs.append(lambda k: k.spire(cx, cz, int(r), y, h, 'dome', p=1.55 if r < 5 else 1.0, flare=1.0 if r < 4 else 1.6, lucarne=r > 5, tip=(GOLD, GOLD, Y.ROD)))
 
 
 def drum(c, cx, cz, r, y0, top, spire, floors=(), stair=None, doors=(), slits=6, start=0.0, head=4):
@@ -272,24 +273,14 @@ def drum(c, cx, cz, r, y0, top, spire, floors=(), stair=None, doors=(), slits=6,
                 q = math.hypot(x - cx, z - cz)
                 if q <= rr:
                     if q > r - 2:
-                        band = any(yy in (f, f - 1) for f in floors)
-                        rib = abs(math.sin(4 * math.atan2(z - cz, x - cx) + .4)) < .2 and q > r - .9
-                        c.set(x, yy, z, 'smooth_quartz' if band else 'quartz_pillar[axis=y]' if rib else c.pale(x, yy, z) if q > r - .9 else 'white_terracotta')
+                        c.set(x, yy, z, 'stone_bricks' if k < 3 else 'smooth_quartz' if yy in floors else c.pale(x, yy, z) if q > r - .9 else 'white_terracotta')
                     else:
                         c.b.pop((x, yy, z), None)
     for f in [y0] + list(floors) + [top]:
         c.disc(cx, cz, r - 1.7, f, f, lambda x, y, z: 'smooth_quartz' if f == top else 'calcite' if f == y0 and (x + z) % 2 else 'polished_andesite' if f == y0 else 'spruce_planks')
-    lv = [y0] + list(floors)
-    for f in lv:
-        for a in range(8):
-            t = a * math.pi / 4 + .39
-            for q in (r + .3, r - .6, r - 1.5):
-                x, z = round(cx + math.cos(t) * q), round(cz + math.sin(t) * q)
-                for k in range(3, 7):
-                    if f + k < top - 2 and c.get(x, f + k, z):
-                        c.b.pop((x, f + k, z), None)
-                        if q < r - 1:
-                            c.set(x, f + k, z, c.pane)
+    a, b = (1 if cx < 0 else -1), (1 if cz < KC[1] else -1)          # (which way the keep lies: no window there)
+    within = lambda an: (math.cos(math.radians(an)) * a > .2 and math.sin(math.radians(an)) * b > -.45) or (math.sin(math.radians(an)) * b > .2 and math.cos(math.radians(an)) * a > -.45)
+    c.jobs.append(lambda k: Y.twelve(k, cx, cz, r, y0, floors, top, within))
     for q in (r + 1.3,):
         for i, (x, z) in enumerate(c.ring(cx, cz, q)):
             c.set(x, top, z, 'smooth_quartz'); c.set(x, top - 1, z, 'quartz_bricks' if i % 2 else 'diorite_wall[up=true]'); c.set(x, top - 2, z, 'diorite_wall[up=true]') if i % 2 else None
@@ -300,20 +291,24 @@ def drum(c, cx, cz, r, y0, top, spire, floors=(), stair=None, doors=(), slits=6,
         c.fill(cx, y0 + 1, cz, cx, top + 1, cz, 'quartz_pillar[axis=y]')
         for y in range(y0 + 5, top - 2, 7):
             c.set(cx, y, cz, 'pearlescent_froglight[axis=y]')
-    if spire:                                                    # a drum on the walk, the cone on that
+    if spire:                                                    # on the walk a drum with windows; on that a spire in two stages, an open lantern between them
         w = r - 2
-        for yy in range(top + 1, top + 5):
+        for yy in range(top + 1, top + 7):
             for x in range(cx - w - 1, cx + w + 2):
                 for z in range(cz - w - 1, cz + w + 2):
                     q = math.hypot(x - cx, z - cz)
                     if w - 1 < q <= w + .3:
-                        c.set(x, yy, z, c.pale(x, yy, z) if yy < top + 4 else 'smooth_quartz')
+                        c.set(x, yy, z, c.pale(x, yy, z) if yy < top + 6 else 'smooth_quartz')
                     elif q <= w - 1 and not c.get(x, yy, z):
                         c.b.pop((x, yy, z), None)
-        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        for p, q_ in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+            for v in (top + 3, top + 4):
+                x, z = cx + round(p * w * .72), cz + round(q_ * w * .72)
+                c.set(x, v, z, c.pane)
+        for p, q_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             for q in (w, w - 1):
-                c.cut(cx + a * q, top + 1, cz + b * q, cx + a * q, top + 2, cz + b * q)
-        cone(c, cx, cz, w + 1.2, top + 5, spire)
+                c.cut(cx + p * q, top + 1, cz + q_ * q, cx + p * q, top + 2, cz + q_ * q)
+        c.jobs.append(lambda k: k.lanterned(cx, cz, w + 1, top + 7, spire, 'dome', 'trim', needles=0))
     for way, y in doors:
         dx, dz = VEC[way]
         ax, az = abs(dz), abs(dx)
@@ -468,19 +463,27 @@ def courts(c):
         c.set(a, S + 2, 72 + b, 'waxed_cut_copper'); c.set(a * 3, S + 1, 72 + b * 3, GOLD); c.set(a * 5, G, 72 + b * 5, 'sea_lantern')
     for s in (-1, 1):
         for z in (66, 78):
-            horse(c, s * 26, z, s)
+            obelisk(c, s * 26, z)
         for x, z in ((16, 65), (16, 79), (34, 65), (34, 79)):
             lampost(c, s * x, z)
 
 
-def horse(c, x, z, s):
-    """A rider in bronze on a high plinth, before the wings."""
-    c.fill(x - 1, S, z - 2, x + 1, S + 2, z + 2, 'smooth_quartz'); c.fill(x - 1, S + 3, z - 2, x + 1, S + 3, z + 2, 'smooth_quartz_slab[type=bottom]')
-    m = 'waxed_cut_copper'
-    for dz in (-1, 1):
-        c.set(x, S + 3, z + dz, 'waxed_cut_copper'); c.set(x, S + 4, z + dz, m)
-    c.fill(x, S + 5, z - 1, x, S + 5, z + 1, 'waxed_copper_block'); c.set(x, S + 6, z + 1, m); c.set(x, S + 7, z + 1, m); c.set(x, S + 7, z + 2, 'waxed_cut_copper_slab[type=top]')
-    c.set(x, S + 6, z, GOLD); c.set(x, S + 7, z, GOLD); c.set(x, S + 8, z, 'lightning_rod[facing=up]')
+def obelisk(c, x, z):
+    """A bed of flowers round a needle of white stone."""
+    for a in range(-3, 4):
+        for b in range(-3, 4):
+            q = max(abs(a), abs(b))
+            if abs(a) + abs(b) > 5:
+                continue
+            c.set(x + a, G, z + b, 'grass_block' if q < 3 and abs(a) + abs(b) < 5 else 'smooth_quartz')
+            if q == 3 or abs(a) + abs(b) == 5:
+                c.set(x + a, S, z + b, 'smooth_quartz_slab[type=bottom]')
+            elif q == 2:
+                c.set(x + a, S, z + b, ('white_tulip', 'red_tulip', 'cornflower')[(a + b) % 3])
+    for a in range(-1, 2):
+        for b in range(-1, 2):
+            c.set(x + a, S, z + b, 'chiseled_quartz_block' if a and b else 'smooth_quartz'); c.set(x + a, S + 1, z + b, 'smooth_quartz_slab[type=bottom]')
+    c.set(x, S + 1, z, GOLD); c.fill(x, S + 2, z, x, S + 8, z, 'quartz_pillar[axis=y]'); c.set(x, S + 9, z, GOLD); c.set(x, S + 10, z, 'lightning_rod[facing=up]')
 
 
 def lampost(c, x, z, y=S):
@@ -641,7 +644,7 @@ def front(c):
             if q < 1.8 or abs(math.sin(a * 4)) < .3 and q < 4.2:
                 c.set(x, y, z + 2, GOLD)
     for x in (-17, -11, 11, 17):
-        figure(c, x, G + 36, z + 3)
+        urn(c, x, G + 36, z + 3, 1)
 
 
 def figure(c, x, y, z):
@@ -672,8 +675,8 @@ def ranges(c):
         p0, p1 = sorted((X(43), X(61)))
         pile(c, p0, 68, p1, 88, 2, 9, 'nsew', 'white', 6)
         baluster(c, p0 - 1, 67, p1 + 1, 89, G + 19, 'nsew', 6)
-        K.hip(c, p0 + 2, 70, p1 - 2, 86, G + 19, 1.3, 0, flat=5)
         cx = (p0 + p1) // 2
+        c.jobs.append(lambda k, a=p0, b=p1: Y.squaredome(k, a + 2, 70, b - 2, 86, G + 20, 11))
         for k in range(7):                                         # its pediment, south
             w = 8 - k
             c.fill(cx - w, G + 20 + k, 88, cx + w, G + 20 + k, 89, 'smooth_quartz'); c.set(cx - w - 1, G + 20 + k, 89, GOLD); c.set(cx + w + 1, G + 20 + k, 89, GOLD)
@@ -926,7 +929,7 @@ def keep(c):
     for i, (x, z) in enumerate(towers):
         s, q = (1 if x < 0 else -1), (1 if z < cz else -1)
         fl = [G + fh * f for f in range(1, n + 1)]
-        drum(c, x, z, 8, G, T + 5, 20, fl, None, (), start=0)
+        drum(c, x, z, 8, G, T + 5, 30, fl, None, (), start=0)
         for f in range(n):                                       # out of each hall into the tower's round room
             y = S + fh * f
             for k in range(1, 9):
@@ -1128,7 +1131,7 @@ def lantern(c, cx, cz, T):
     for a in range(-1, 2):
         for b in range(-1, 2):
             c.set(cx + a, top + 8, cz + b, 'pearlescent_froglight[axis=y]' if (a, b) != (0, 0) else GOLD)
-    cone(c, cx, cz, 5.4, top + 13, min(YT - top - 17, 18))
+    cone(c, cx, cz, 5, top + 13, min(YT - top - 17, 18))
     c.chest(cx + 3, y + 18, cz + 1, 'west', 'fort_hidden')
     c.set(cx - 3, y + 18, cz, 'lectern[facing=east]')
 
@@ -1652,12 +1655,59 @@ def court(c):
                     c.cut(s * x + a, 75, z + b, s * x + a, 80, z + b); c.set(s * x + a, 74, z + b, 'light_gray_concrete' if max(abs(a), abs(b)) < 2 else 'smooth_quartz')
 
 
+def finery(c):
+    """(r114) What the kit hangs on it: a dome over the hall of the throne, gables of stone before the great roof, two stair turrets in the corners of the marble court, a rose window for the chapel, needles on the keep's parapet."""
+    k = Y.adopt(c, roof=lambda x, y, z: None if y < G + 7 else 'dome' if abs(x) > 72 and abs(z) > 70 or abs(x) < 24 and z > 78 else 'roof', floor=lambda x, z: G if max(abs(x), abs(z)) <= 91 else 64)
+    for j in c.jobs:
+        j(k)
+    H = G + 32
+    ridge = max(y for y in range(H, YT) if c.get(0, y, 0))
+    # the dome over the hall, on its drum
+    for x in range(-11, 12):
+        for z in range(-9, 14):
+            q, e = max(abs(x), abs(z - 2)), abs(x) + abs(z - 2)
+            for y in range(ridge - 5, ridge + 1):
+                if q <= 11 and e <= 17 and (q == 11 or e in (16, 17) or y == ridge): k.g.set(x, y, z, '#trim' if y in (ridge, ridge - 5) or q == 11 and e in (16, 17) else '#wall')
+    Y.drumwall(k, 0, 2, 9, ridge + 1, ridge + 10, 12, a0=math.pi / 12)
+    Y.dome(k, 0, 2, 9, ridge + 11, 11, n=12)
+    for x, z in ((-11, -3), (11, -3), (-11, 7), (11, 7), (-5, -9), (5, -9), (-5, 13), (5, 13)):
+        k.needle(x, z, ridge + 1, 5, 'trim', GOLD)
+    # gables of stone before the great roof, between the round windows
+    for s, f in ((-1, 'west'), (1, 'east')):
+        for z in (-17, 7, 31):
+            k.stonegable(s * 18, H + 1, z, f, 3, 8)
+    # turrets in the corners of the marble court: they hang from the first floor, one goes in under them
+    for s in (-1, 1):
+        x, z = s * 19, 49
+        for i in range(0, 5):
+            q = .4 + i * .42
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    if math.hypot(dx, dz) <= q + .32:
+                        k.g.put(x + dx, G + 9 + i, z + dz, '#trim|st|%s|top' % Y.OPP[Y.outward(dx, dz)] if math.hypot(dx, dz) > q - .5 and (dx or dz) else '#trim')
+        k.tower(x, z, 2, G + 14, G + 40, belts=(0, 12), foot=0, head=0, headh=0, win=6, roof=None, crown=False, n=8, wh=3, floors=(), ribs=0)
+        k.lanterned(x, z, 3, G + 41, 16, 'dome', 'trim', needles=0)
+    # the keep: needles along its parapet, a gable to each side that looks out
+    T = G + 48
+    for x, z, f in ((0, K0, 'north'), (-17, KC[1], 'west'), (17, KC[1], 'east')):
+        for q in (-6, 6):
+            k.stonegable(x + (q if f == 'north' else 0), T + 1, z + (0 if f == 'north' else q), f, 2, 6)
+    # the chapel: a rose in its gable, needles at its corners
+    Y.rose(k, 52, G + 30, -27, 'south', 3)
+    for x in (43, 61):
+        k.needle(x, -27, G + 26, 8, 'trim', GOLD)
+    n = Y.release(k, c)
+    print('finery', n)
+
+
 def castle():
     c = Castle()
     terrace(c)
     audience(c); ranges(c); mirrors(c); keep(c); front(c); rooms(c)
     gate(c); courts(c); gardens(c); battlefield(c)
-    zc = below(c); out(c, zc); court(c)
+    zc = below(c); out(c, zc)
+    finery(c)
+    court(c)
     return c
 
 

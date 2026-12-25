@@ -29,6 +29,7 @@ class Fort(Canvas):
     def __init__(self, name, w, h, d, seed, stones, base, trim, plank, log, wood, stair, slab, wall, lamp, banner):
         super().__init__(name, w, h, d, seed)
         self.stones, self.base, self.trim = stones, base, trim
+        self.walls, self.jobs, self.kit = set(), [], False           # (r114) kit: its spires are the kit's (royalty.py), put up once all stands
         self.plank, self.log, self.wood, self.stair, self.slab, self.wallb, self.lamp, self.ban = plank, log, wood, stair, slab, wall, lamp, banner
 
     # ------------------------------------------------------------------------------------------ stuff
@@ -36,9 +37,9 @@ class Fort(Canvas):
         """The masonry: weathered in patches, coarser near the ground."""
         n = math.sin(x * .55 + y * .23) + math.sin(z * .47 - y * .31) + math.sin((x + z) * .21)
         k = self.r.random() + n * .09
-        if y < G + 4 and self.r.random() < .55 - (y - G) * .1:
-            return self.base[0 if k < .5 else 1 if k < .85 else -1]
-        return self.stones[0 if k < .72 else 1 if k < .84 else 2 if k < .95 else -1]
+        if y < G + 4:
+            self.r.random()
+        return self.base[0] if y < G + 3 else self.stones[1 if k > .97 else 0]      # (r114) one stone to a face, another at its foot; it was strewn with four
 
     def box(self, x0, y0, z0, x1, y1, z1, s=None):
         self.fill(x0, y0, z0, x1, y1, z1, s or self.stone)
@@ -185,6 +186,10 @@ class Fort(Canvas):
 
     def spire(self, cx, cz, r, y, steep, tip=True):
         """A pointed roof, steep blocks up for each one in."""
+        if self.kit:
+            q, h, role = max(2, int(round(r))), int((r + 1.2) * steep * 1.35), 'roof' if self.roof == 'deepslate_tiles' else self.roof.split('_')[0]
+            self.jobs.append(lambda k: k.lanterned(int(cx), int(cz), q, y, h + 5, role, 'trim', needles=0) if q >= 6 else k.spire(int(cx), int(cz), q, y, h, role))
+            return
         q, h = r + 1.2, y
         while q > .4:
             for x in range(int(cx - q) - 1, int(cx + q) + 2):
@@ -283,22 +288,51 @@ def frame(x0, z0, x1, z1):
 
 
 def hall(c, x0, z0, x1, z1, storeys, ridge, doors, wallmat=None, light=6, bay=4, chimney=None, eaves=None):
-    """A long building of the camp: a stone lower storey, timbered ones over it, a gabled roof along the ridge ('x' or 'z')."""
-    h = 5
+    """A long building: a stone lower storey, timbered ones over it, a roof along the ridge ('x' or 'z').
+    (r114, the user: "既存の王国も含めて作り直していってね") As a carpenter and a mason would leave it: a plinth and dressed corners, windows in frames with shutters and a shelf of flowers, posts, beams and their ends, a bay hung out over the door or a small roof
+    over it, bargeboards or a stepped gable, windows in the roof, a chimney of brick with a head. Within everything is where it was."""
+    h, W, r = 5, wallmat or c.plank, c.r
+    logx, sill = f'{c.log}[axis=%s]', f'{c.wood}_trapdoor[facing=%s,half=top,open=false]'
+    free = lambda x, y, z: c.get(x, y, z) is None
+    front = {side for _, _, side in doors}
+    stepped = W in ('bricks', 'smooth_sandstone', 'pink_terracotta', 'light_blue_terracotta') and storeys > 1 and min(x1 - x0, z1 - z0) >= 6 and (x0 * 7 + z0 * 3) % 10 < 4
+    sides = (('north', [(x, z0) for x in range(x0, x1 + 1)]), ('south', [(x, z1) for x in range(x0, x1 + 1)]), ('west', [(x0, z) for z in range(z0, z1 + 1)]), ('east', [(x1, z) for z in range(z0, z1 + 1)]))
     for s in range(storeys):
         y = G + s * h
-        for x, z in frame(x0, z0, x1, z1):
-            for k in range(1, h + 1):
-                post = (x in (x0, x1) and z in (z0, z1)) or ((x - x0) % bay == 0 and z in (z0, z1)) or ((z - z0) % bay == 0 and x in (x0, x1))
-                if s == 0:
-                    c.set(x, y + k, z, c.stone(x, y + k, z) if k < h else c.trim)
+        stone = s == 0 and (storeys > 1 or not wallmat)
+        for side, cells in sides:
+            dx, dz = VEC[side]; ax = 'x' if dz else 'z'; n = len(cells) - 1
+            for i, (x, z) in enumerate(cells):
+                corner = i in (0, n); post = corner or i % bay == 0
+                for k in range(1, h + 1):
+                    if k == h:
+                        m = c.trim if stone else logx % ax
+                    elif k == 1 and s == 0:
+                        m = c.base[-1]
+                    elif stone:
+                        m = c.trim if corner and (k + s) % 2 == 0 else c.stone(x, y + k, z)
+                    else:
+                        m = logx % 'y' if post else W
+                    c.set(x, y + k, z, m)
+                if corner and not stone:                          # the ends of the beams
+                    c.put(x + dx, y + h, z + dz, logx % ('z' if dz else 'x'))
+            for i, (x, z) in enumerate(cells):
+                if i % bay != 2 or i in (0, n) or i + 1 == n and bay > 3:
+                    continue
+                for k in (2, 3):
+                    c.set(x, y + k, z, c.pane)
+                ox, oz = x + dx, z + dz
+                a, b = (1, 0) if dz else (0, 1)
+                if stone:                                          # a stone frame: a sill that throws the water off, a stone over it
+                    c.set(x, y + 4, z, c.trim); c.put(ox, y + 1, oz, f'{c.stair}[facing={OPP[side]},half=top]')
                 else:
-                    c.set(x, y + k, z, f'{c.log}[axis=y]' if post else (f'{c.log}[axis={"x" if z in (z0, z1) else "z"}]' if k == h else wallmat or c.plank))
-            mid = ((x - x0) % bay == 2 and z in (z0, z1)) or ((z - z0) % bay == 2 and x in (x0, x1))
-            if mid:
-                c.set(x, y + 3, z, 'iron_bars' if s == 0 else c.pane)
-                if s:
-                    c.set(x, y + 2, z, c.pane)
+                    c.put(ox, y + 1, oz, sill % side)
+                    if side in front or r.random() < .3:
+                        c.put(ox, y + 2, oz, r.choice(('potted_poppy', 'potted_cornflower', 'potted_allium', 'potted_red_tulip', 'potted_oxeye_daisy', 'potted_azalea_bush')))
+                if not stone or side in front:
+                    for q in (-1, 1):
+                        for k in (2, 3):
+                            c.put(ox + a * q, y + k, oz + b * q, f'{c.wood}_trapdoor[facing={side},half=bottom,open=true]')
         c.cut(x0 + 1, y + 1, z0 + 1, x1 - 1, y + h, z1 - 1)
         c.fill(x0 + 1, y + (h if s < storeys - 1 else 0), z0 + 1, x1 - 1, y + (h if s < storeys - 1 else 0), z1 - 1, c.plank)
         if s == storeys - 1 and s:
@@ -308,38 +342,108 @@ def hall(c, x0, z0, x1, z1, storeys, ridge, doors, wallmat=None, light=6, bay=4,
     # the roof
     lo, hi = (z0, z1) if ridge == 'x' else (x0, x1)
     a0, a1 = (x0, x1) if ridge == 'x' else (z0, z1)
+    P = (lambda a, q: (a, q)) if ridge == 'x' else (lambda a, q: (q, a))
+    F_ = ('south', 'north') if ridge == 'x' else ('east', 'west')       # which way the two slopes' stairs look
     half = (hi - lo) // 2 + 1
+    ends = (a0, a1) if stepped else (a0 - 1, a1 + 1)
     for k in range(half + 1):
-        l, r = lo - 1 + k, hi + 1 - k
-        if l > r:
+        l, rr = lo - 1 + k, hi + 1 - k
+        if l > rr:
             break
-        for a in range(a0 - 1, a1 + 2):
-            for q, f in ((l, 'south' if ridge == 'x' else 'east'), (r, 'north' if ridge == 'x' else 'west')):
-                x, z = (a, q) if ridge == 'x' else (q, a)
-                c.set(x, y + k - 1, z, f'{c.roofs}_stairs[facing={f},half=bottom]' if l != r else f'{c.roofs}_slab[type=bottom]')
+        for a in range(ends[0], ends[1] + 1):
+            rim = a in ends and not stepped
+            for q, f in ((l, F_[0]), (rr, F_[1])):
+                x, z = P(a, q)
+                n = c.wood if rim else c.roofs                       # bargeboards of plain wood
+                c.set(x, y + k - 1, z, f'{n}_stairs[facing={f},half=bottom]' if l != rr else f'{n}_slab[type=bottom]')
+                if rim and k and l != rr:
+                    c.put(x, y + k - 2, z, f'{c.wood}_stairs[facing={OPP[f]},half=top]')
             if a in (a0, a1):
-                for q in range(l + 1, r):
-                    x, z = (a, q) if ridge == 'x' else (q, a)
+                for q in range(l + 1, rr):
+                    x, z = P(a, q); mid = abs(q - (lo + hi) / 2)
                     if k:
-                        c.set(x, y + k - 1, z, wallmat or c.plank)
+                        c.set(x, y + k - 1, z, W if stepped or not (mid < 1 or k % 4 == 0) else logx % ('y' if mid < 1 else 'z' if ridge == 'x' else 'x'))
+    if stepped:                                                       # a gable that goes up in steps, over the roof behind it
+        for a in (a0, a1):
+            for q in range(lo, hi + 1):
+                d = min(q - lo, hi - q); t = (d // 2) * 2 + 2; x, z = P(a, q)
+                for v in range(-1, t):
+                    if v >= d:
+                        c.set(x, y + v, z, W)
+                c.set(x, y + t, z, 'smooth_quartz_slab[type=bottom]' if d != (hi - lo) // 2 else 'quartz_bricks')
+            x, z = P(a, (lo + hi) // 2)
+    top = y + half - 1
+    if half >= 5:                                                     # a window in each gable
+        for a, f in ((a0, 'west' if ridge == 'x' else 'north'), (a1, 'east' if ridge == 'x' else 'south')):
+            for q in {(lo + hi) // 2, (lo + hi + 1) // 2}:
+                x, z = P(a, q)
+                for v in (1, 2):
+                    c.set(x, y + v, z, c.pane)
+                c.set(x, y + 3, z, c.trim if stepped else logx % ('z' if ridge == 'x' else 'x')); c.put(x + VEC[f][0], y, z + VEC[f][1], sill % f)
+        n = max(1, (a1 - a0) // 8)                                     # and small ones that stand out of its slopes
+        for i in range(n):
+            a = a0 + round((a1 - a0) * (i + .5) / n)
+            if not a0 + 2 <= a <= a1 - 2:
+                continue
+            for q0, d, f in ((lo, 1, OPP[F_[0]]), (hi, -1, OPP[F_[1]])):
+                if f not in front and r.random() < .5 or chimney and any(abs(chimney[0] + u - P(a, q0 + d * 2)[0]) <= 1 and abs(chimney[1] + u - P(a, q0 + d * 2)[1]) <= 1 for u in (0, 1)):
+                    continue
+                for b in range(0, 4):
+                    q = q0 + d * (1 + b)
+                    for u in (-1, 0, 1):
+                        x, z = P(a + u, q)
+                        for v in (1, 2, 3):
+                            if v >= b + (2 if u == 0 else 1) - (b == 0) * 1:
+                                c.set(x, y + v, z, (c.pane if v < 3 else W) if u == 0 and b == 0 else W) if u or b == 0 else c.b.pop((x, y + v, z), None)
+                        if u:
+                            c.set(x, y + 3, z, f'{c.roofs}_stairs[facing={(F_[0] if ridge == "z" else ("east" if u < 0 else "west")) if ridge == "x" else ("south" if u < 0 else "north")},half=bottom]')
+                        else:
+                            c.set(x, y + 4, z, f'{c.roofs}_slab[type=bottom]')
+                            if b:
+                                c.set(x, y + 3, z, W)
     # tie beams and their lanterns, every other bay
     for a in range(a0 + 2, a1 - 1, light):
-        x, z = (a, (lo + hi) // 2) if ridge == 'x' else ((lo + hi) // 2, a)
+        x, z = P(a, (lo + hi) // 2)
         for q in range(lo + 1, hi):
-            xx, zz = (a, q) if ridge == 'x' else (q, a)
+            xx, zz = P(a, q)
             c.set(xx, y - 1, zz, f'{c.log}[axis={"z" if ridge == "x" else "x"}]')
         c.hang(x, y - 1, z, 1)
         for s in range(storeys - 1):
             c.hang(x, G + (s + 1) * h, z, 1)
     for x, z, side in doors:
         dx, dz = VEC[side]
+        a, b = (1, 0) if dz else (0, 1)
+        for w in (-1, 0, 1, 2):                                       # its frame
+            for v in (0, 1, 2):
+                if w in (-1, 2):
+                    c.set(x + a * w, S + v, z + b * w, logx % 'y' if storeys == 1 and wallmat else c.trim)
+            c.cut(x + a * w + dx, S, z + b * w + dz, x + a * w + dx, S + 2, z + b * w + dz) if w in (0, 1) else None
         for w in (0, 1):
             xx, zz = x + (w if dz else 0), z + (w if dx else 0)
             c.set(xx, S, zz, f'{c.wood}_door[facing={OPP[side]},half=lower,hinge={"right" if w else "left"},open=false]')
             c.set(xx, S + 1, zz, f'{c.wood}_door[facing={OPP[side]},half=upper,hinge={"right" if w else "left"},open=false]')
             c.set(xx, S + 2, zz, c.trim)
-            c.cut(xx + dx, S, zz + dz, xx + dx, S + 2, zz + dz)
-        for w in (-1, 2):
+        out = [(x + a * w + dx, z + b * w + dz) for w in (-1, 0, 1, 2)]
+        inn = (z0, z1) if dx else (x0, x1)
+        bayed = storeys > 1 and wallmat and all(inn[0] < (p[1] if dx else p[0]) < inn[1] for p in out) and all(free(*p[:1], S + 3, p[1]) for p in out) and r.random() < .7
+        if bayed:                                                    # a bay hung out over the door, through the storeys above
+            for i, (p, q) in enumerate(out):
+                for v in range(S + 3, y):
+                    if v > S + 4:
+                        c.b.pop((p, v, q), None)
+                c.set(p, G + h, q, f'{c.wood}_stairs[facing={OPP[side]},half=top]')
+                for s in range(1, storeys):
+                    yy = G + s * h
+                    for k in range(1, h + 1):
+                        c.set(p, yy + k, q, logx % ('x' if dz else 'z') if k == h else logx % 'y' if i in (0, 3) else c.pane if k in (2, 3) else W)
+                if stepped or (ridge == 'x') == bool(dx):             # under a gable: a roof of its own
+                    c.set(p, y, q, f'{c.roofs}_stairs[facing={OPP[side]},half=bottom]')
+        else:                                                        # a small roof over it on two brackets
+            for i, (p, q) in enumerate(out):
+                c.put(p, S + 3, q, f'{c.roofs}_stairs[facing={OPP[side]},half=bottom]')
+                if i in (0, 3):
+                    c.put(p, S + 2, q, f'{c.wood}_stairs[facing={OPP[side]},half=top]')
+        for w in (-2, 3):
             c.torch(x + dx + (w if dz else 0), S + 2, z + dz + (w if dx else 0), side)
     if storeys > 1:
         lx, lz = x0 + 1, z0 + 1
@@ -347,9 +451,11 @@ def hall(c, x0, z0, x1, z1, storeys, ridge, doors, wallmat=None, light=6, bay=4,
             c.set(lx, yy, lz, 'ladder[facing=south]')
     if chimney:
         x, z = chimney
-        c.box(x, S, z, x + 1, y + half + 2, z + 1)
-        c.set(x, y + half + 3, z, 'campfire[lit=true,signal_fire=false]')
-        c.set(x + 1, y + half + 3, z + 1, f'{c.wallb}[up=true]')
+        c.box(x, S, z, x + 1, y - 1, z + 1)
+        c.fill(x, y, z, x, top + 1, z + 1, 'bricks')                   # over the roof it is slender
+        for b in (0, 1):
+            c.set(x, top + 2, z + b, c.trim)
+        c.set(x, top + 3, z, 'brick_wall[up=true]'); c.set(x, top + 3, z + 1, 'campfire[lit=true,signal_fire=false]')
 
 
 def trebuchet(c, x, z, way):

@@ -135,7 +135,7 @@ def walls(c):
 def cathedral(c):
     """Black, sharp and too tall: a nave of six bays between aisles, transepts, a lantern tower with a spire, twin towers."""
     k = c.r
-    st = lambda x, y, z: k.choice(('polished_blackstone_bricks', 'polished_blackstone_bricks', 'deepslate_bricks', 'cracked_polished_blackstone_bricks', 'polished_deepslate'))
+    st = lambda x, y, z: ('deepslate_bricks' if (y - A) % 6 == 0 else 'polished_blackstone_bricks', k.random())[0]      # (r114) one stone in courses; it was strewn with four
     tile = lambda x, y, z: 'polished_blackstone' if (x // 2 + z // 2) % 2 else 'red_nether_bricks' if (x + z) % 9 == 0 else 'deepslate_tiles'
     # the terrace, a battered wall round it, the flight up to it
     for x in range(64, 129):
@@ -144,7 +144,7 @@ def cathedral(c):
             if q:
                 continue
             c.box(x, G - 2, z, x, A, z) if min(x - 64, 128 - x, z - 19, 89 - z) < 2 else (c.fill(x, G - 2, z, x, A - 1, z, 'blackstone'))
-            c.set(x, A, z, k.choice(('deepslate_tiles', 'cracked_deepslate_tiles', 'polished_deepslate')))
+            c.set(x, A, z, 'polished_deepslate' if (x - M) % 5 == 0 or (z - 54) % 5 == 0 else 'deepslate_tiles')
     c.merlons([p for p in frame(64, 19, 128, 89) if not (p[1] == 89 and abs(p[0] - M) < 12)], A + 1, 4, 2)
     for i in range(5):
         for x in range(M - 11, M + 12):
@@ -628,11 +628,13 @@ def horde(c, T):
     return m
 
 
-def city():
+def city(only=False):
     c = Place('illager_city', 192, 128, 1150, ('deepslate_bricks', 'cracked_deepslate_bricks', 'polished_blackstone_bricks', 'cobbled_deepslate'), ('cobbled_deepslate', 'blackstone', 'polished_blackstone_bricks'), 'polished_blackstone',
               'dark_oak_planks', 'dark_oak_log', 'dark_oak', 'deepslate_brick_stairs', 'deepslate_brick_slab', 'polished_blackstone_brick_wall', 'lantern', 'red', ('deepslate_bricks', 'cracked_deepslate_bricks', 'polished_blackstone_bricks', 'cobbled_deepslate'))
     c.spiked = True
     c.roof, c.roof2, c.roofs, c.pane, c.fence, c.stripped, c.weight, c.fire = 'deepslate_tiles', 'cracked_deepslate_tiles', 'deepslate_tile', 'iron_bars', 'dark_oak_fence', 'stripped_dark_oak_log', 'blackstone', 'campfire'
+    if only:
+        cathedral(c); return c
     ground(c); T = walls(c); cathedral(c); pit(c); foundry(c); town(c); catacombs(c)
     for i in range(24, 168, 2):                                      # stakes and heads on the bank outside
         for x, z in ((i, 7), (7, i), (184, i), (i, 184)):
@@ -654,6 +656,8 @@ def city():
     return c
 
 
+if __name__ == '__main__' and sys.argv[1] == '--cathedral':          # for the capital's town (towngen.py): its cathedral, in white
+    json.dump([[x, y, z, q[0]] for (x, y, z), q in sorted(city(True).b.items()) if q[0] and y >= A and 64 <= x <= 128 and 19 <= z <= 94], open(sys.argv[2], 'w')); sys.exit()
 if __name__ == '__main__':
     out = sys.argv[1]
     base = os.path.join(out, 'data', NS)
