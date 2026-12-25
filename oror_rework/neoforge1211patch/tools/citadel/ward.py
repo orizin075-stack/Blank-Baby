@@ -1,28 +1,29 @@
 """ward.py <template dir> <ward.json>: (r114) the wall of the castle's ward (tools/mc/wardgen.py) put into the capital's template in the place of the old one, whose black towers hid the palace. Run after castle.py, before town.py.
 
-What the old wall's chests held (1,200 stacks) is kept: put together like with like and shared out over the new towers' chests. The charging stands stay where they are, or step out of the new wall; the guards and tanks of the ward too."""
+What the old wall's chests held (1,200 stacks) is kept: put together like with like and shared out over the new towers' chests. The wall of the town (axis 303) by the same way. The charging stands stay where they are, or step out of the new wall; the guards and tanks of the ward too."""
 import collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import template_io, castle
 from anvil import Typed, val
 
 OLD = ('polished_blackstone', 'deepslate', 'stone_brick', 'chain', 'lantern', 'gilded_blackstone', 'iron_bars', 'ladder', 'planks', 'fence', 'torch', 'chest', 'light')
-IN, OUT, G = 104, 125, 64
+HARD = ('polished_blackstone', 'deepslate', 'stone_brick', 'gilded_blackstone', 'iron_bars', 'ladder', 'chain')             # of these the old walls were; the lamps by the avenue are not
+G = 64
 
 
 def main():
     t = template_io.Template(sys.argv[1]); J = json.load(open(sys.argv[2])); cells = {(x, y + G, z): s for x, y, z, s in J['cells']}; stats = collections.Counter()
-    ring = [(x, z) for x in range(-133, 134) for z in range(-133, 134) if max(abs(x), abs(z)) >= 100]      # (the old towers' heads stood out over the moat as far as 130)
+    AX, MOAT = J.get('axis', 115), J.get('moat', 122); IN, OUT = AX - 11, AX + 10; lim = AX + 18; ring = [(x, z) for x in range(-lim, lim + 1) for z in range(-lim, lim + 1) if max(abs(x), abs(z)) >= AX - 15]      # (the old towers' heads stood out over the moat as far as 130)
     block = lambda *p: t.get(*p).split('[')[0].split(':')[1]
     # ---- the stands: pad, station, hopper, chest
-    stands = [(x, z) for x, y, z, be in t.block_entities_in(-127, 127, 60, 80, -127, 127) if 'charging_station' in be['id'] and max(abs(x), abs(z)) >= 94 and 'charging' in t.get(x, y, z)]
-    bes = {(x, y, z): be for x, y, z, be in t.block_entities_in(-127, 127, 60, 140, -127, 127) if max(abs(x), abs(z)) >= 94}
+    stands = [(x, z) for x, y, z, be in t.block_entities_in(-lim, lim, 60, 80, -lim, lim) if 'charging_station' in be['id'] and max(abs(x), abs(z)) >= AX - 21 and 'charging' in t.get(x, y, z)]
+    bes = {(x, y, z): be for x, y, z, be in t.block_entities_in(-lim, lim, 60, 140, -lim, lim) if max(abs(x), abs(z)) >= AX - 21}
     taken = {(x, z) for (x, y, z), s in cells.items() if G + 1 < y < G + 6 and s != 'minecraft:air'}; hold = {(x, z): [(t.get(x, y, z), bes.get((x, y, z))) for y in range(G + 1, G + 6)] for x, z in stands}; own = {(x, z) for x, z in stands}
     # ---- the old stock
     old = []
     for (x, y, z), be in bes.items():
         m = max(abs(x), abs(z))
-        if m < 100 or y <= G or (x, z) in own: continue
+        if m < AX - 15 or m > AX + 12 or y <= G or (x, z) in own: continue
         if be.get('Items'): old += [i for i in be['Items'] if val(i['count']) > 0]; stats['old chests'] += 1
     want = collections.Counter()
     for i in old: want[i['id']] += val(i['count'])
@@ -30,12 +31,12 @@ def main():
     # ---- the old wall goes, grass and water where it stood
     for x, z in ring:
         m, n = max(abs(x), abs(z)), min(abs(x), abs(z)); whole = IN <= m <= OUT
-        for y in range(G + 1 if m <= 127 else G + 4, G + 70):
+        for y in range(G + 1 if m <= AX + 12 else G + 4, G + 70):
             s = block(x, y, z)
-            if s != 'air' and (whole or any(k in s for k in OLD)) and not ((x, z) in own and y < G + 6): t.set(x, y, z, 'minecraft:air'); stats['taken away'] += 1
-        if (x, z) in own or m > 127: continue
+            if s != 'air' and (whole or any(k in s for k in (OLD if m > OUT else HARD))) and not ((x, z) in own and y < G + 6): t.set(x, y, z, 'minecraft:air'); stats['taken away'] += 1
+        if (x, z) in own or m > AX + 12: continue
         s = block(x, G, z)
-        if any(k in s for k in OLD) or s == 'air': t.set(x, G, z, 'minecraft:water[level=0]' if m >= 122 and n > 14 else 'minecraft:grass_block[snowy=false]' if n > 14 else 'minecraft:polished_andesite'); stats['ground mended'] += 1
+        if any(k in s for k in (OLD if m >= IN else HARD)) or s == 'air': t.set(x, G, z, 'minecraft:water[level=0]' if m >= MOAT and n > 14 else 'minecraft:grass_block[snowy=false]' if n > 14 else 'minecraft:polished_andesite'); stats['ground mended'] += 1
     # ---- the new one
     for (x, y, z), s in cells.items():
         if (x, z) in own and (x, z) not in taken and G < y < G + 6: continue
@@ -48,7 +49,7 @@ def main():
         spot = (x, z)
         near = lambda a, b: any((a + i, b + j) in taken for i in (-1, 0, 1) for j in (-1, 0, 1))
         if near(x, z):
-            spot = min(((a - x) ** 2 + (b - z) ** 2, a, b) for a, b in ring if 100 <= max(abs(a), abs(b)) <= 110 and min(abs(a), abs(b)) > 11 and not near(a, b) and (a, b) not in own)[1:]; own.add(spot); stats['stands moved'] += 1; print('stand', (x, z), '->', spot)
+            spot = min(((a - x) ** 2 + (b - z) ** 2, a, b) for a, b in ring if AX - 15 <= max(abs(a), abs(b)) <= AX - 5 and min(abs(a), abs(b)) > 11 and not near(a, b) and (a, b) not in own)[1:]; own.add(spot); stats['stands moved'] += 1; print('stand', (x, z), '->', spot)
         for i, (s, be) in enumerate(hold[(x, z)]):
             if spot != (x, z) and (x, G + 1 + i, z) not in cells: t.set(x, G + 1 + i, z, 'minecraft:air')
             if spot != (x, z) and s != 'minecraft:air':
@@ -67,7 +68,7 @@ def main():
     gp = os.path.join(sys.argv[1], 'garrison.json'); g = json.load(open(gp)); solid = castle.solid; free = lambda x, y, z: not solid(t.get(x, y, z)) and not solid(t.get(x, y + 1, z)) and solid(t.get(x, y - 1, z))
     for e in g['entries']:
         x, y, z = e['x'], e['y'], e['z']; m = max(abs(x), abs(z))
-        if not 98 <= m <= 130: continue
+        if not AX - 17 <= m <= AX + 15: continue
         r = 2 if e.get('post') == 'casemate' else 4 if e.get('vehicle') or e['role'] == 'TANK' else 0
         ok = lambda a, b, c: free(a, b, c) if not r else all(not solid(t.get(a + i, b + v, c + j)) for i in range(-r, r + 1) for j in range(-r, r + 1) for v in (0, 1, 2)) and all('water' not in t.get(a + i, b - 1, c + j) and solid(t.get(a + i, b - 1, c + j)) for i in range(-r, r + 1, 2) for j in range(-r, r + 1, 2))
         if ok(x, y, z): continue
