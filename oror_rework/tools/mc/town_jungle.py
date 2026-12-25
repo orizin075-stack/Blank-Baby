@@ -7,8 +7,8 @@ JL, SJ = 'jungle_log', 'stripped_jungle_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=JL, st='jungle_stairs', slab='jungle_slab', plank='jungle_planks', trap='jungle_trapdoor', fence='jungle_fence', door='jungle_door', flowers=('fern', 'orange_tulip', 'blue_orchid', 'bamboo'), bush='flowering_azalea_leaves', weed='fern', bloom=('fern', 'blue_orchid', 'fern', 'short_grass'), yard=('moss_block', 'grass_block[snowy=false]', 'podzol'), pile='jungle_log'); P.update(k)
-    return House(nm, P, seed, fine='stonew', work='lintel frieze blind', frieze=('chiseled_stone_bricks chiseled_sandstone', dict(lay='two')), wall=('bamboo_planks', dict()), panel=('jungle_planks', dict()), stonew=('stone_bricks cracked_stone_bricks andesite mossy_stone_bricks', dict(vary=.2, foot=2)),
-                 base=('stone_bricks mossy_stone_bricks', dict(foot=2)), trim=('polished_andesite andesite', dict()), roof=('acacia_planks mangrove_planks', dict(course=4)),
+    return House(nm, P, seed, fine='stonew', work='lintel frieze blind', frieze=('chiseled_stone_bricks chiseled_sandstone', dict(lay='two')), wall=('bamboo_planks', dict()), panel=('jungle_planks', dict()), stonew=('stone_bricks mossy_stone_bricks', dict(foot=2)),
+                 base=('stone_bricks mossy_stone_bricks', dict(foot=2)), trim=('polished_tuff', dict()), roof=('acacia_planks mangrove_planks', dict(course=4)),
                  thatch=('spruce_planks', dict()), ridge=('dark_prismarine', dict(foot=0)), green=('dark_prismarine', dict()), gold=('gold_block', dict()), floor=('jungle_planks', dict(foot=0)), glass=('lime_stained_glass_pane', dict()),
                  flue=('mud_bricks', dict()), pave=('polished_andesite mossy_stone_bricks', dict(lay='tile')))
 

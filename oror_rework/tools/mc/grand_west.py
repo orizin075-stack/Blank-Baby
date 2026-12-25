@@ -9,13 +9,13 @@ C = 50
 
 def west(P):
     k = Castle('keep', P, 11, frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')),
-               wall=('quartz_bricks smooth_quartz polished_diorite', dict(vary=.2, course=6)),
-               base=('stone_bricks cracked_stone_bricks', dict(vary=.1)),
-               trim=('polished_diorite diorite', dict()),
-               brick=('bricks granite', dict(vary=.12)), roof=('dark_prismarine warped_planks', dict(course=4)),
+               wall=('smooth_quartz quartz_bricks', dict(course=6)),
+               base=('tuff_bricks', dict()),
+               trim=('polished_tuff', dict()),
+               brick=('bricks', dict()), roof=('dark_prismarine warped_planks', dict(course=4)),
                floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
                pave=('polished_andesite stone_bricks', dict(lay='tile')))
-    k.slim = (1.3, 1.0) 
+    k.slim = (1.3, 1.0); k.post = 'diorite_wall'
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); IN = 9                        # the inner ward lies so high
     # ------------------------------------------------------------------------------------ the ground: the ward, the moat, the bridge
     k.pave(10, 52, 90, 88, 0, '#pave')
@@ -32,7 +32,7 @@ def west(P):
     H = 13
     k.curtain(8, 89, 92, 89, 0, H, 'south', bay=9, stairs=((14, 1), (70, -1)))
     k.curtain(8, 52, 8, 89, 0, H, 'west', bay=9); k.curtain(92, 89, 92, 52, 0, H, 'east', bay=9)
-    for x, h, rf in ((9, 22, 22), (91, 25, 25)): t = k.tower(x, 88, 5, 0, h, shape='round', belts=(13,), roof=None, crown=False, n=4, ribs=0, floors=(7, 13, 19), a0=30, door='east' if x < C else 'west'); k.lanterned(x, 88, 6, t, rf)
+    for x, h, rf in ((9, 27, 21), (91, 31, 23)): t = k.tower(x, 88, 4, 0, h, shape='round', belts=(13,), roof=None, crown=False, n=6, ribs=0, floors=(7, 13, 19, 25), a0=30, foot=1.8, wh=4, door='east' if x < C else 'west'); k.lanterned(x, 88, 5, t, rf)
     for x, h, rf in ((26, 16, 0), (74, 16, 0)): k.tower(x, 90, 3, 0, h, belts=(9,), headh=4, roof=rf or None, n=3, a0=40, floors=(7, 13), head=1, door='north')
     for x, h, rf in ((8, 20, 15), (92, 19, 15)): k.tower(x, 66, 4, 0, h, belts=(12,), headh=5, roof=rf, n=4, a0=0, floors=(7, 13), door='east' if x < C else 'west')
     # the gatehouse: two towers, a house between them, the way through under three arches one within another
@@ -79,13 +79,13 @@ def west(P):
         if abs(q) <= 5: g.set(C + q, 22, 50, T.b if q % 2 else T.sb()); g.set(C + q, 22, 49, T.b if q % 2 else T.sb())
     # ------------------------------------------------------------------------------------ the palace
     Y = IN
-    top = k.hall(26, 11, 74, 29, Y, (8, 6, 6, 5), bay=6, wide=2, plinth=2)
+    top = k.hall(26, 11, 74, 29, Y, (8, 9, 8), bay=8, wide=2, plinth=2)
     k.roof(26, 11, 74, 29, top + 1, 'x', 1.75, 1, chim=((33, 1), (44, -1), (58, -1), (67, 1)))
-    for x in (33, 40, 60, 67):                                          # each second bay one axis from the walk to the gable: a bay window of two floors, over it a gable of stone before the roof
-        k.oriel(x, Y + 9, 29, 'south', 1, 4, floors=2); k.stonegable(x, top + 1, 29, 'south', 2, 6)
-    for x in (33, 43, 57, 67): k.stonegable(x, top + 1, 11, 'north', 2, 6); k.stepped(x + 4, 11, 'north', Y + 1, top - 3)
+    for x in (38, 62):                                                  # one bay to either hand one axis from the walk to the gable: a bay window of two floors, over it a gable of stone before the roof
+        k.oriel(x, Y + 11, 29, 'south', 1, 4, floors=2); k.stonegable(x, top + 1, 29, 'south', 2, 6)
+    for x in (30, 46, 54, 70): k.stonegable(x, top + 1, 11, 'north', 2, 6)
     k.crested(26, 11, 74, 29, top + 1, 'ns', 7, 4)
-    t2 = k.hall(C - 7, 27, C + 7, 34, Y, (8, 6, 6, 5, 4), bay=7, wide=3, sides='sew', plinth=2)        # its front, that comes out
+    t2 = k.hall(C - 7, 27, C + 7, 34, Y, (8, 9, 8, 6), bay=8, wide=3, sides='sew', plinth=2)        # its front, that comes out
     k.roof(C - 7, 22, C + 7, 34, t2 + 1, 'z', 2.0, 2, ends=(False, True))
     k.arch(C, Y, 34, 'south', 2, 6, 4, orders=1)
     for q in range(-1, 2):
@@ -136,7 +136,7 @@ def inside(k, P, Y):
     for x in (39, 51, 63): k.chandelier(x, Y + 7, 20, 2)
     for x in (36, 48, 60): k.banner(x, Y + 6, 28, 'north', long=4, w=0); k.banner(x, Y + 6, 12, 'south', long=4, w=0)
     # a stair at the east end, up through the floors
-    for s, (y0, n) in enumerate(((Y, 8), (Y + 8, 6), (Y + 14, 6))):
+    for s, (y0, n) in enumerate(((Y, 8), (Y + 8, 9), (Y + 17, 8))):
         z0 = 14 if s % 2 == 0 else 25; f = 'west'
         for i in range(n):
             for q in (0, 1):
@@ -145,18 +145,18 @@ def inside(k, P, Y):
     a = Y + 8                                                           # the ballroom over it
     for x in range(29, 62):
         for z in range(13, 28): g.set(x, a, z, '#floor' if (x + z) % 6 else 'dark_oak_planks')
-    for x in (34, 44, 54): k.chandelier(x, a + 5, 20, 1, 2)
+    for x in (34, 44, 54): k.chandelier(x, a + 8, 20, 2, 3)
     k.table(34, 16, 46, 17, a + 1); k.table(34, 23, 46, 24, a + 1); k.chest(30, a + 1, 13, 'south')
-    a = Y + 14                                                          # bedrooms, the library
+    a = Y + 17                                                          # bedrooms, the library
     for x in (38, 48, 58):
         for z in range(13, 28):
-            for h in range(1, 6): g.set(x, a + h, z, '#wall' if z not in (19, 20, 21) or h > 3 else AIR)
+            for h in range(1, 8): g.set(x, a + h, z, '#wall' if z not in (19, 20, 21) or h > 3 else AIR)
     for x in (31, 41): k.bed(x + 1, a + 1, 14, 'north'); k.chest(x + 3, a + 1, 13, 'south'); g.set(x, a + 1, 13, 'bookshelf'); g.set(x, a + 2, 13, lantern(P['lamp'])); k.carpet(x, 16, x + 4, 24, a + 1)
     k.shelves(49, 13, 56, 13, a + 1, 4); k.shelves(49, 27, 56, 27, a + 1, 4); k.table(51, 19, 54, 20, a + 1); g.set(53, a + 1, 16, 'enchanting_table', {'id': 'minecraft:enchanting_table'})
-    for x in (34, 44, 53, 64): k.chandelier(x, a + 5, 20, 1)
-    a = Y + 20
+    for x in (34, 44, 53, 64): k.chandelier(x, a + 7, 20, 1, 3)
+    a = Y + 25
     for x, z in ((30, 14), (31, 26), (70, 14)): k.chest(x, a + 1, z, 'south')
-    for x in range(32, 70, 6): g.set(x, a + 1, 27, '%s' % BARREL[0], BARREL[1])
+    for x in (32, 44, 50, 56, 68): g.set(x, a + 1, 27, '%s' % BARREL[0], BARREL[1])
     for x in (36, 48, 60): g.set(x, a + 4, 20, lantern(P['lamp'], True)) if not g.empty(x, a + 5, 20) else None
 
 

@@ -9,14 +9,17 @@ DK = 'dark_oak_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=DK, st='dark_oak_stairs', slab='dark_oak_slab', plank='dark_oak_planks', trap='dark_oak_trapdoor', fence='dark_oak_fence', door='dark_oak_door', flowers=('wither_rose', 'dead_bush', 'crimson_fungus'), bush=None, weed='dead_bush', bloom=('dead_bush', 'wither_rose'), yard=('coarse_dirt', 'podzol', 'gravel'), pile=DK, lamp='soul_lantern'); P.update(k)
-    k = House(nm, P, seed, fine='stonew', frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')), wall=('tuff_bricks', dict()), stonew=('deepslate_bricks cracked_deepslate_bricks tuff_bricks', dict(vary=.2, course=6)),
+    k = House(nm, P, seed, fine='stonew', frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')), wall=('tuff_bricks', dict()), stonew=('deepslate_bricks deepslate_tiles', dict(course=6)),
               base=('deepslate_tiles', dict()), trim=('polished_blackstone_bricks', dict()), roof=('deepslate_tiles polished_blackstone_bricks', dict(course=4)),
               ridge=('polished_blackstone_bricks', dict(foot=0)), hide=('brown_wool', dict()), floor=('dark_oak_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()), flue=('deepslate_bricks', dict()), crystal=('amethyst_block', dict(foot=0)),
               pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
     k.ball = 'amethyst_block'; return k
 
 
-def thorn(k, x, z, y, h=5, a=0): k.horn([(x, y, z), (x + math.cos(a) * h * .3, y + h * .6, z + math.sin(a) * h * .3), (x + math.cos(a) * h * .9, y + h, z + math.sin(a) * h * .9)], 'trim', 1.0, .3)
+def thorn(k, x, z, y, h=5, a=0):
+    """A pinnacle on a roof; on the ground a pier with a lantern on it."""
+    if y > 0: k.needle(x, z, y, h); return
+    g = k.g; g.set(x, 0, z, '#base'); g.set(x, 1, z, '#base'); g.set(x, 2, z, '#trim|wl'); g.set(x, 3, z, '#trim'); g.set(x, 4, z, lantern('soul_lantern'))
 
 
 def cage(k, x, y, z, drop=2):
@@ -27,7 +30,7 @@ def cage(k, x, y, z, drop=2):
         for dz in (-1, 0, 1):
             g.put(x + dx, b, z + dz, 'dark_oak_slab[type=bottom,waterlogged=false]'); g.put(x + dx, b - 3, z + dz, 'dark_oak_slab[type=top,waterlogged=false]')
             for v in (1, 2): g.put(x + dx, b - v, z + dz, 'iron_bars' if dx or dz else AIR)
-    g.set(x, b - 2, z, 'skeleton_skull[powered=false,rotation=4]', {'id': 'minecraft:skull'})
+    g.set(x, b - 2, z, lantern('soul_lantern'))
 
 
 def lampon(k, x, y, z, f, n=1):
@@ -63,7 +66,6 @@ def home_1(P):
         for z in (z0, (z0 + z1) // 2, z1): t = math.ceil(H_[(cx, z)]) - 1; g.set(cx, t + 1, z, DK + '[axis=z]'); [g.set(cx, y, z, 'dark_oak_fence') for y in range(1, t)] if z == z1 and False else None
         for z in range(z0 - 1, z1 + 2): g.set(cx, math.ceil(H_[(cx, min(z1, max(z0, z)))]), z, DK + '[axis=z]')
         for s in (-1, 1): t = math.ceil(H_[(cx, z1)]); g.set(cx + s, t + 1, z1 + 1, DK + '[axis=y]'); g.set(cx + 2 * s, t + 2, z1 + 1, DK + '[axis=y]')
-    g.set(35, 3, 25, 'skeleton_skull[powered=false,rotation=8]', {'id': 'minecraft:skull'}) if False else None
     for x in range(20, 42):
         for z in range(25, 32):
             if math.hypot((x - 30) / 9, (z - 27) / 5) < 1: g.put(x, 0, z, '#pave')
@@ -94,11 +96,11 @@ def home_3(P):
 
 
 def store(P):
-    k = H('store', P, 84); g = k.g                                      # where the plunder lies: a black barn, its ridge set with thorns, chains and a hoist
+    k = H('store', P, 84); g = k.g                                      # where the plunder lies: a black barn, its ridge set with finials, chains and a hoist
     k.plinth(19, 13, 41, 26, 3); k.timber(19, 13, 41, 26, 3, 5, 4, brace=False, box=False, shut=False, sunk=True, tall=2); k.saddle(19, 13, 41, 26, 8, 'x', 1.5, 2, 1, flare=1); k.gablet(30, 25, 'south', 2, 4, 7)
     for x in range(27, 34): [g.set(x, y, 26, DK + '[axis=y]' if x in (27, 33) else DK + '[axis=x]' if y == 7 else AIR) for y in range(1, 8)]; g.set(x, 0, 26, '#pave'); [g.set(x, y, 27, AIR) for y in (1, 2)]; g.set(x, 0, 27, '#pave')
     for x in (28, 32): [g.set(x, y, 26, 'iron_bars') for y in (4, 5, 6)]
-    for x in range(21, 41, 4): thorn(k, x, 19, k.last['top'] - 1 if False else 19, 4, 1.6 if x % 8 else -1.6)
+    for x in range(21, 41, 4): v = max(v for v in range(8, 40) if not g.empty(x, v, 19)); g.set(x, v, 19, '#ridge'); k.needle(x, 19, v + 1, 4)
     k.start = (30, 1, 23); k.pavement(17, 28, 43, 34); k.barrels(20, 30, n=4); k.barrels(37, 30, n=4); g.put(25, 1, 31, 'chiseled_deepslate'); g.put(26, 1, 31, 'gold_block'); lampon(k, 26, 7, 26, 'south'); lampon(k, 34, 7, 26, 'south'); k.up(21, 15, 0, 8, 'south')
     [g.set(35, y, 32, DK + '[axis=y]') for y in range(1, 8)]; g.set(35, 0, 32, '#base'); [g.set(x, 8, 32, DK + '[axis=x]') for x in range(32, 37)]; cage(k, 32, 7, 32, 1); return k, k.furnish()
 
@@ -139,20 +141,20 @@ def tavern(P):
 
 
 def barracks(P):
-    k = H('barracks', P, 87); g = k.g                                   # the band's hall: ribs of black stone, a gate like a mouth, spears about the yard
+    k = H('barracks', P, 87); g = k.g                                   # the band's hall: ribs of black stone, a deep gate between buttresses, a paling about the yard
     t = k.hall(17, 13, 43, 23, 0, (6, 4), 5, role='stonew', plinth=2, kind='arch'); k.saddle(17, 13, 43, 23, t, 'x', 2., 1, 1, flare=1, frame=False)
     for x in (17, 23, 37, 43): k.pinnacle(x, 25, 0, 14, trim='trim') if False else [g.set(x, y, 25, '#trim') for y in range(0, 12)] and k.pinnacle(x, 25, 12, 5)
     k.arch(30, 0, 23, 'south', 1, 4, 3, orders=1, pointed=True)
-    for s in (-1, 1): thorn(k, 30 + s * 3, 25, 0, 8, math.pi / 2 - s * .5)
+    for s in (-1, 1): k.stepped(30 + s * 3, 24, 'south', 0, 7, n=2)
     k.start = (30, 1, 20); k.stairs(20, 15, 0, 6, 'east'); k.up(41, 15, 6, 10, 'south'); k.pavement(14, 26, 46, 35); lampon(k, 26, 5, 24, 'south'); lampon(k, 34, 5, 24, 'south')
     for x in range(14, 47, 3):
-        if not 25 < x < 35: [g.set(x, y, 35, 'dark_oak_fence') for y in (1, 2, 3)]; g.set(x, 4, 35, 'pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]')
+        if not 25 < x < 35: [g.set(x, y, 35, 'dark_oak_fence') for y in (1, 2, 3)]; g.set(x, 4, 35, 'iron_bars')
     [(g.put(x, 1, 31, 'hay_block[axis=y]'), g.put(x, 2, 31, 'target')) for x in (18, 21)]; [(g.put(x, 1, 31, k.wsb('top')), g.put(x, 2, 31, 'iron_bars')) for x in (38, 39, 41)]
     [g.set(24, y, 31, DK + '[axis=y]') for y in range(1, 8)]; [g.set(x, 8, 31, DK + '[axis=x]') for x in (24, 25, 26)]; cage(k, 26, 7, 31, 1); k.banner(27, 9, 23, 'south', 'black_wool', 6, 0); k.banner(33, 9, 23, 'south', 'black_wool', 6, 0); return k, k.furnish()
 
 
 def tower(P):
-    k = H('tower', P, 88); g = k.g                                      # the crooked tower: each stage a little aside of the one below, a moon of amethyst between two horns
+    k = H('tower', P, 88); g = k.g                                      # the crooked tower: each stage a little aside of the one below, an open lantern on it with a crystal for its light
     y = 0; at = ((30, 24, 5, 9), (30, 24, 4, 8), (31, 24, 4, 8), (31, 23, 4, 7)); fl = [0]
     for i, (cx, cz, r, h) in enumerate(at):
         k.tower(cx, cz, r, y, y + h, role='stonew', trim='trim', belts=(h,), foot=1.8 if i == 0 else 0, footh=6, head=0, win=4, floors=(), crown=False, wh=3, n=4, a0=45 * (i % 2)); y += h; fl.append(y)
@@ -167,24 +169,25 @@ def tower(P):
             if math.hypot(dx, dz) < 3.6: g.set(cx + dx, y + 6, cz + dz, '#floor'); [g.set(cx + dx, y + v, cz + dz, AIR) for v in range(1, 6)] if math.hypot(dx, dz) < 3 else None
     for i in range(4): cx_ = (at[i][0] + (at[i + 1][0] if i < 3 else 31)) // 2; k.up(cx_ + (1 if i % 2 else -1), 24 - 2 if i < 3 else 21, fl[i], fl[i + 1], 'south')
     k.up(cx - 1, cz - 2, y, y + 6, 'south'); Y = y + 7
-    for s in (-1, 1): k.horn([(cx + s * 4, Y, cz), (cx + s * 9, Y + 7, cz), (cx + s * 4, Y + 15, cz), (cx + s * 1.5, Y + 16, cz)], 'trim', 1.5, .4)
-    for dx in range(-3, 4):
-        for dy in range(-3, 4):
-            for dz in range(-3, 4):
-                d = math.sqrt(dx * dx + dy * dy + dz * dz)
-                if d <= 2.7: g.set(cx + dx, Y + 9 + dy, cz + dz, '#crystal' if d > 1.6 else 'shroomlight' if d < 1 else 'purple_stained_glass')
+    for i in range(8):                                                  # an open lantern: eight posts, a point over them, the crystal's light within
+        a = math.pi * (i + .5) / 4; x, z = cx + round(3 * math.cos(a)), cz + round(3 * math.sin(a)); [g.set(x, Y + v, z, '#trim|wl' if 0 < v < 5 else '#trim') for v in range(0, 6)]
+    for dx in range(-1, 2):
+        for dz in range(-1, 2): [g.set(cx + dx, Y + v, cz + dz, '#trim' if v == 0 else '#crystal' if (dx == 0 or dz == 0) else AIR) for v in (0,)]
+    [g.set(cx, Y + v, cz, '#crystal' if v != 2 else 'shroomlight') for v in (1, 2, 3)]; [g.set(cx + a, Y + 2, cz + b, '#crystal') for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]; g.set(cx, Y + 4, cz, 'amethyst_cluster[facing=up,waterlogged=false]')
+    k.spire(cx, cz, 4, Y + 6, 15, flare=1.2)
     k.chains((cx - 7, Y + 6, cz), (cx, Y + 6, cz), 1) if False else None; lampon(k, 30, 8, 29, 'south', 1); lampon(k, 35, 16, 24, 'east', 3); cage(k, 26 - 2, 15, 24, 1) if False else None; k.pavement(22, 31, 38, 35); thorn(k, 23, 33, 0, 6, 2.6); thorn(k, 37, 33, 0, 6, .5); return k, k.furnish()
 
 
 def gate(P):
-    k = H('gate', P, 89); g = k.g                                       # a mouth of black stone between two spires; bars like teeth, chains
+    k = H('gate', P, 89); g = k.g                                       # a deep arch of black stone between two spires, a portcullis in it, buttresses, a gable
     k.hall(22, 18, 38, 26, 0, (9, 5), 6, role='stonew', plinth=2, pier=False, wide=2, kind='arch'); k.saddle(22, 18, 38, 26, 14, 'x', 2., 1, 0, flare=1, frame=False, ends=(False, False))
     for s in (-1, 1): k.tower(30 + s * 9, 23, 4, 0, 21, role='stonew', trim='trim', belts=(9, 15), foot=1.8, footh=7, headh=5, n=5, a0=90, floors=(9, 15), crown=False, win=6); k.spire(30 + s * 9, 23, 5, 22, 19, flare=1.2)
     for z in range(15, 31):
         for q in range(-2, 3): g.set(30 + q, 0, z, '#pave'); [g.set(30 + q, y, z, AIR) for y in range(1, 8 - (abs(q) == 2) - (abs(q) > 0))]
     k.arch(30, 0, 27, 'south', 2, 7, 2, orders=1, pointed=True); k.arch(30, 0, 18, 'north', 2, 7, 2, orders=1, pointed=True)
-    for q in range(-2, 3): g.set(30 + q, 8 - abs(q), 25, 'iron_bars'); g.set(30 + q, 7 - abs(q), 25, 'pointed_dripstone[thickness=tip,vertical_direction=down,waterlogged=false]')
-    for s in (-1, 1): k.horn([(30 + s * 4, 9, 28), (30 + s * 7, 13, 30), (30 + s * 3, 18, 31)], 'trim', 1.3, .4); lampon(k, 30 + s * 4, 7, 27, 'south', 1)
+    for q in range(-2, 3): g.set(30 + q, 8 - abs(q), 25, 'iron_bars')
+    for s in (-1, 1): k.stepped(30 + s * 4, 26, 'south', 0, 14, n=3); lampon(k, 30 + s * 5, 7, 27, 'south', 1)
+    k.stonegable(30, 14, 26, 'south', 2, 6)
     k.banner(30, 13, 26, 'south', 'purple_wool', 4, 0); k.start = (30, 1, 26); return k, k.furnish([])
 
 

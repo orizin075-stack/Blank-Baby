@@ -295,6 +295,12 @@ final class Works {
                         c.setLootTable(!castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
                             BuiltInLootTables.VILLAGE_TEMPLE).get(l.random.nextInt(4)), l.random.nextLong());
                     }
+                    if (p.be() != null && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.BannerBlockEntity b) {
+                        // (r114) the braces of a timber front are cloth: their pattern comes with the plan
+                        b.loadWithComponents(p.be(), l.registryAccess());
+                        b.setChanged();
+                        l.sendBlockUpdated(s.at, s.block, s.block, 2);
+                    }
                     last = s.at;
                     if (seen) {
                         show(l, s.at, s.block);

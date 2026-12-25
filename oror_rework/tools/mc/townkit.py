@@ -83,15 +83,23 @@ class House(Castle, Home):
                 if brace and m >= 2 and h >= 4:
                     for q, s in ((lo, CCW[inn]), (hi, CW[inn])):
                         if deep: x, z = at(q, 0); g.set(x, y0 + h - 1, z, self.wst(s, 'top'))
-                if not deep and stud and h >= 4 and m >= 2:             # a rail under the windows in the end bays: the frame's own drawing
+                fach = self.P.get('fach') and fill == '#wall'
+                if not deep and stud and h >= 4 and m >= 2 and not fach:             # a rail under the windows in the end bays: the frame's own drawing
                     if i in (0, len(P_) - 2):
                         for q in range(lo, hi + 1): x, z = at(q, 0); g.set(x, y0 + 1, z, self.log(ax, w))
                 if low:
                     for q in range(lo, hi + 1): x, z = at(q, -deep); g.set(x, y0 + 1, z, low)
                 if (f[0], i) in skip or win != '*' and (f[0], i) not in win: continue
-                self.casement(at, lo, hi, y0, h, f, tall, box, shut, glass, -deep)
+                self.casement(at, lo, hi, y0, h, f, tall, box, shut, glass, -deep, y0 in self.brace_at and f == 'south' if fach else False)
 
-    def casement(self, at, lo, hi, y0, h, f, tall=2, box=True, shut=True, glass='#glass', back=-1):
+    brace_at = ()                                                       # on which floors the street front has its braces drawn (banners: they are few, for they cost)
+    FACH = ('brown', dict(l=('border', 'stripe_downright'), r=('border', 'stripe_downleft'), x=('border', 'cross')))
+
+    def brace(self, x, y, z, f, how):
+        """A panel of timber framing two high: white cloth, a frame and a brace across it in brown (the third video: "木骨を旗で")."""
+        col, W_ = self.FACH; self.g.set(x, y, z, 'white_wall_banner[facing=%s]' % f, {'id': 'minecraft:banner', 'patterns': [{'pattern': 'minecraft:' + q, 'color': col} for q in W_[how]]})
+
+    def casement(self, at, lo, hi, y0, h, f, tall=2, box=True, shut=True, glass='#glass', back=-1, brace=False):
         """A window: the glass back in the wall, a sill on which flowers stand, shutters laid open against the wall."""
         g, R = self.g, self.g.rng; m = hi - lo + 1; wd = 1 if m in (1, 3) else 2 if m in (2, 4) else 3; a = lo + (m - wd) // 2; tall = min(tall, h - 3); green = box and self.P.get('bush') and self.P.get('flowers') and R.random() < .35; y1 = y0 + (2 if h > 3 else 1)
         for q in range(a, a + wd):
@@ -102,7 +110,12 @@ class House(Castle, Home):
                 if g.empty(x, y1 - 1, z): g.set(x, y1 - 1, z, self.leaf(self.P['bush']) if green else self.tr(f, 'top', False))
         if box and not green and self.P.get('flowers') and R.random() < .5:
             for q in range(a, a + wd): x, z = at(q, back + 1); g.put(x, y1, z, 'potted_' + R.choice(self.P['flowers']))
-        if shut and m >= 3 and wd < 3:
+        if self.P.get('fach') and tall >= 1:                            # the cross of mullion and transom before the glass: a trapdoor of pale wood laid flat against it
+            for q in range(a, a + wd):
+                for y in range(y1, y1 + max(1, tall)): x, z = at(q, back + 1); g.set(x, y, z, self.tr(f, w='oak_trapdoor')) if g.empty(x, y, z) or 'potted' in (g.get(x, y, z) or '') else None
+        if brace and m >= 3 and wd < 3 and tall == 2:
+            for q, how in ((a - 1, 'l'), (a + wd, 'r')): x, z = at(q, back + 1); self.brace(x, y1 + 1, z, f, how) if g.empty(x, y1, z) and g.empty(x, y1 + 1, z) else None
+        elif shut and m >= 3 and wd < 3:
             for q in (a - 1, a + wd):
                 for y in range(y1, y1 + max(1, tall)): x, z = at(q, back + 1); g.put(x, y, z, self.tr(f))
 
@@ -195,7 +208,7 @@ class House(Castle, Home):
             for u in range(e0, e1 + 1):
                 if hip and (min(u - e0, e1 - u) * hip) < (v1 - v0) / 2 + over: continue
                 for v in {math.floor(m), math.ceil(m)}:
-                    q = max((q for q in range(top - 3, top + 2) if not g.empty(*self._p(P, u, v, q))), default=top); g.set(*self._p(P, u, v, q + 1), T.sb())
+                    q = max((q for q in range(top - 3, top + 2) if not g.empty(*self._p(P, u, v, q))), default=top); c = self._p(P, u, v, q); g.set(*c, R.b) if '|sb|bottom' in (g.get(*c) or '') else pl and '_slab[type=bottom' in (g.get(*c) or '') and g.set(*c, pl); g.set(*self._p(P, u, v, q + 1), T.sb())
             for u in (e0, e1):
                 if hip: continue
                 q = max((q for q in range(top - 3, top + 3) if not g.empty(*self._p(P, u, math.floor(m), q))), default=top)

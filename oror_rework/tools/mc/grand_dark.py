@@ -9,10 +9,10 @@ GL = ('purple', 'magenta', 'black', 'purple', 'blue')
 
 def dark(P):
     k = Castle('keep', P, 81, frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')),
-               wall=('deepslate_bricks cracked_deepslate_bricks tuff_bricks', dict(vary=.2, course=6)),
+               wall=('deepslate_bricks deepslate_tiles', dict(course=6)),
                base=('deepslate_tiles', dict()),
                rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(wild=True, base=.3, cloud=1., foot=6, scale=3.5)),
-               trim=('polished_andesite andesite', dict()),
+               trim=('polished_tuff', dict()),
                roof=('polished_blackstone_bricks deepslate_tiles', dict(course=4)),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()),
                pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
@@ -33,7 +33,7 @@ def dark(P):
         for z in range(87, 99): [g.set(C + q, y, z, AIR) for y in range(1, 9 - abs(q))]; g.set(C + q, 0, z, '#pave')
     k.arch(C, 0, 95, 'south', 2, 7, 3, orders=1, pointed=True); k.lancet(C, 11, 95, 'south', 1, 4, GL)
     for q in range(-4, 5): h = 4 - abs(q); [g.set(C + q, 16 + v, 95, T.b if v == h else W.b) for v in range(0, h + 1)]
-    k.pinnacle(C, 95, 21, 4); [k.horn([(C + s * 3, 9, 95), (C + s * 5, 12, 98), (C + s * 3, 17, 98)], 'trim', .9, .3) for s in (-1, 1)]
+    k.pinnacle(C, 95, 21, 4); [k.stepped(C + s * 4, 95, 'south', 0, 14, n=2) for s in (-1, 1)]
     for a, b in ((8, 1), (92, -1)):                                     # it runs back along the sides and dies into the rock
         for z in range(62, 93):
             t = H - max(0, (76 - z)) * .55

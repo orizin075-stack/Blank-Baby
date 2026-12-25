@@ -325,8 +325,8 @@ def dark_ash_2(k):
 def dark_ash_3(k):
     bed(k, 'soul_soil', None, None, 1); g = k.g
     for b in (-4, -1, 2):
-        for s in (-1, 1): post(k, s * 3, b, 3, 'bone_block[axis=y]'); g.set(C + s * 2, 4, Z + b, 'bone_block[axis=x]'); g.set(C + s * 1, 5, Z + b, 'bone_block[axis=x]')
-        g.set(C, 5, Z + b, 'bone_block[axis=x]'); g.set(C, 4, Z + b, lantern('lantern', True))
+        for s in (-1, 1): post(k, s * 3, b, 3, 'polished_basalt[axis=y]'); g.set(C + s * 2, 4, Z + b, 'polished_basalt[axis=x]'); g.set(C + s * 1, 5, Z + b, 'polished_basalt[axis=x]')
+        g.set(C, 5, Z + b, 'polished_basalt[axis=x]'); g.set(C, 4, Z + b, lantern('lantern', True))
     for a in (-1, 0, 1): [g.set(C + a, 0, Z + b, '#pave') for b in range(-4, 0)]
     for s in (-1, 1): [plant(k, s * a, b, 'warped_roots' if (a + b) % 2 else 'nether_sprouts') for a in (4, 5) for b in range(-4, 5) if (a * b) % 3]
     k.bench(C - 1, Z - 4, 'south', 3)

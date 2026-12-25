@@ -156,5 +156,5 @@ def pen(P):
             g.set(x, y, 20, 'dark_oak_fence_gate[facing=south,in_wall=false,open=false,powered=false]')
     for x in (12, 13, 14):
         g.set(x, 1, 11, 'hay_block[axis=x]')
-    g.set(18, 1, 11, 'water_cauldron[level=3]'); g.set(19, 1, 11, 'water_cauldron[level=3]'); g.set(15, 1, 12, 'bone_block[axis=x]')
+    g.set(18, 1, 11, 'water_cauldron[level=3]'); g.set(19, 1, 11, 'water_cauldron[level=3]'); g.set(15, 1, 12, 'hay_block[axis=x]')
     return p

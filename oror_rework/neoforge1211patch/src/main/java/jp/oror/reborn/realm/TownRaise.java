@@ -102,7 +102,7 @@ public final class TownRaise {
             r.settled = g.settled = true;
         }
         if (g.work != null) {
-            if (g.work.work(l, r, 700, false)) {
+            if (g.work.work(l, r, 1400, false)) {
                 g.work.lot().done = true;
                 r.lots.add(g.work.lot());
                 g.work = null;

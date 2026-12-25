@@ -127,9 +127,10 @@ def dark(k):
 
 
 def dark_ash(k):
-    g = k.g; disc(k, 6, 0, '#pave', '#base'); disc(k, 3, 0, '#fire', '#trim'); disc(k, 2, 1, '#trim', kind='oct'); disc(k, 1, 2, '#trim'); disc(k, 2, 3, '#trim', kind='oct'); disc(k, 1, 3, '#fire', kind='sq')                     # a bowl of fire in the claws of a beast
+    g = k.g; disc(k, 6, 0, '#pave', '#base'); disc(k, 3, 0, '#fire', '#trim'); disc(k, 2, 1, '#trim', kind='oct'); disc(k, 1, 2, '#trim'); disc(k, 2, 3, '#trim', kind='oct'); disc(k, 1, 3, '#fire', kind='sq')                     # a bowl of fire under a crown of four ribs
     g.set(C, 4, Z, 'campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]')
-    for a in range(4): an = a * math.pi / 2 + math.pi / 4; k.horn([(C + 4 * math.cos(an), 0, Z + 4 * math.sin(an)), (C + 7 * math.cos(an), 6, Z + 7 * math.sin(an)), (C + 2.2 * math.cos(an), 10, Z + 2.2 * math.sin(an))], 'horn', 1.1, .3)
+    from town_ash import crown
+    crown(k, C, Z, 5, 1, 9)
     seats(k, 5)
 
 

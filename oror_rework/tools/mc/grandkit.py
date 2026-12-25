@@ -169,6 +169,9 @@ class Castle:
     # ================================================================================================ houses of stone
     def bays(self, n, bay):
         """Where the piers stand along a wall of n: the same from both ends."""
+        if bay >= 7 and n >= 2 * bay - 2:                                # broad bays all of one even width, so that each window is in the middle of its own; what is over goes to the two at the ends
+            best = min(((abs(g - bay) * 2 + abs(e - g) + (e % 2) * 3 + (e < 6) * 9, m, g, e) for m in range(2, n // 5 + 2) for g in (6, 8, 10) for e in [(n - (m - 2) * g) / 2] if e == int(e) and e >= 5), default=None)
+            if best: _, m, g, e = best; e = int(e); return [0] + [e + g * i for i in range(m - 1)] + [n]
         m = max(1, round((n - 2) / bay)); b = [0] * (m + 1)
         for i in range(m // 2 + 1):
             b[i] = round(1 + (n - 2) * i / m); b[m - i] = n - b[i]
@@ -187,12 +190,13 @@ class Castle:
         for f, n, at in self.sides(x0, z0, x1, z1, sides):
             inn = OPP[f]; b = self.bays(n, bay)
             for s, h in enumerate(st):
-                a, e = Y[s] + (2 if s or low else 3), Y[s + 1] - 2
+                a, e = Y[s] + (2 if s or low else 3), Y[s + 1] - (4 if bay >= 7 and s == 1 and h >= 9 else 2)
                 if f[0] in blind and s == 0: a = e + 1
                 for i in range(len(b) - 1):
                     lo, hi = b[i] + 2, b[i + 1] - 2
                     if hi < lo or e - a < 1: continue
                     if hi - lo >= 6: lo += 1; hi -= 1
+                    if bay >= 7 and kind != 'rect' and hi - lo >= 2: c2 = (lo + hi) // 2; lo, hi = c2 - 1, c2 + 1 + (lo + hi) % 2      # three broad, quiet wall to either hand
                     for k in range(lo, hi + 1):
                         for y in range(a, e + 1):
                             x, z = at(k, 0); g.set(x, y, z, AIR)
@@ -201,24 +205,25 @@ class Castle:
                     if hi > lo and kind != 'rect':
                         for k, w in ((lo, CCW[inn]), (hi, CW[inn])):
                             x, z = at(k, 0); g.set(x, e, z, T.st(w if f in ('south', 'north', 'east', 'west') else w, 'top'))
-                    m = hi - lo + 1; w = min(m, max(wide, 1)); w -= (m - w) % 2; w = max(w, 1 if m % 2 else 2 if m > 1 else 1); q0 = lo + (m - w) // 2
+                    m = hi - lo + 1; w = m if bay >= 7 else min(m, max(wide, 1)); w -= (m - w) % 2; w = max(w, 1 if m % 2 else 2 if m > 1 else 1); q0 = lo + (m - w) // 2
                     for k in range(q0, q0 + w):
                         for y in range(a + 1, e + (1 if w == 1 or 0 < k - q0 < w - 1 else 0)):
                             x, z = at(k, -1); g.set(x, y, z, glass)
                     if w > 1:
                         for k, ww in ((q0, CCW[inn]), (q0 + w - 1, CW[inn])):
                             x, z = at(k, -1); g.set(x, e, z, T.st(ww, 'top'))
+                    if kind != 'rect' and bay >= 7 and m >= 3 and e - a >= 2: self.casing(at, lo, hi, a, e, inn, f, T, h >= 8 and s == 1)
                 if s:
                     for k in range(-1, n + 2):
-                        x, z = at(k, 1); g.put(x, Y[s], z, T.up(inn)); x, z = at(k, 0); g.set(x, Y[s], z, T.b) if 0 <= k <= n else None
+                        x, z = at(k, 1); g.put(x, Y[s], z, T.up(inn)); x, z = at(k, 0); g.set(x, Y[s], z, T.b) if 0 <= k <= n and bay < 7 else None
             if pier:
                 for i, k in enumerate(b):
                     if i in (0, len(b) - 1): continue
                     for y in range(y0, top - 1):
-                        x, z = at(k, 1); g.set(x, y, z, T.b if (y - y0) in (0,) or y in Y else W.b)
+                        x, z = at(k, 1); g.set(x, y, z, T.b if (y - y0) in (0,) or y in Y and bay < 7 else W.b)
                     x, z = at(k, 1); g.set(x, top - 1, z, T.st(inn))
-                    for y in range(y0, y0 + min(st[0], 6)):
-                        x, z = at(k, 2); g.set(x, y, z, BS.b) if y < y0 + min(st[0], 6) - 1 else g.set(x, y, z, T.st(inn))
+                    for y in range(y0, y0 + min(st[0], 6 if bay < 7 else 4)):
+                        x, z = at(k, 2); g.set(x, y, z, BS.b) if y < y0 + min(st[0], 6 if bay < 7 else 4) - 1 else g.set(x, y, z, T.st(inn))
                 for k in (0, n):                                       # the corners, clasped
                     for q, o in ((0, 1), (1 if k == 0 else -1, 1)):
                         for y in range(y0, top - 1):
@@ -230,10 +235,33 @@ class Castle:
             for p in range(plinth):
                 for k in range(-1, n + 2):
                     x, z = at(k, 1); g.put(x, y0 + p, z, BS.b if p < plinth - 1 else BS.st(inn))
-            if cornice:
-                for k in range(-1, n + 2):
-                    x, z = at(k, 1); g.put(x, top - 1, z, T.up(inn)) if k % 2 == 0 else None; g.set(x, top, z, T.b)
+            if cornice:                                                # in layers, each a little farther out: a carved band, teeth, a shelf, its lip
+                for k in range(-2, n + 3):
+                    x, z = at(k, 1)
+                    if -1 <= k <= n + 1: g.put(x, top - 1, z, T.up(inn)) if k % 2 == 0 else None; g.set(x, top, z, T.b)
+                    x, z = at(k, 2); g.put(x, top, z, T.sb('top'))
+                    if 0 < k < n and 'frieze' in self.roles:
+                        x, z = at(k, 0)
+                        if g.get(x, top - 2, z) == W.b and g.empty(*(lambda p: (p[0], top - 2, p[1]))(at(k, 1))): g.set(x, top - 2, z, '#frieze')
         return top
+
+    post = None                                                         # the thin posts of its windows, where the wall's own stone has none
+
+    def casing(self, at, lo, hi, a, e, inn, f, T, rich):
+        """What stands in a window and round it (the third video: a dark ground, before it tracery; each piece there for something): a mullion and a transom before the glass, a shelf under it, all in the wall's own stone, so that the light draws them and no line does; on the
+        chief floor a pediment. Between two of them the wall is left in peace."""
+        g = self.g; W = Mat('case' if 'case' in self.roles else 'wall'); m = hi - lo + 1; put = lambda k, o, y, s: g.put(*(lambda p: (p[0], y, p[1]))(at(k, o)), s); fix = lambda k, o, y, s: g.set(*(lambda p: (p[0], y, p[1]))(at(k, o)), s); lft, rgt = CCW[inn], CW[inn]; P_ = self.post or T.wl
+        if m % 2: [fix((lo + hi) // 2, 0, y, P_) for y in range(a + 1, e + 1)]
+        if e - a >= 4: [fix(k, 0, e - 2, W.sb('top')) for k in range(lo, hi + 1)]
+        for k in range(lo, hi + 1): fix(k, 0, a, W.st(inn))
+        for k in range(lo - 1, hi + 2): fix(k, 1, a - 1, W.up(inn))
+        if rich:
+            for k in range(lo - 1, hi + 2): put(k, 1, e + 1, W.sb('top'))
+            mid = (lo + hi) / 2
+            for k in range(lo - 1, hi + 2):
+                d = abs(k - mid); q = m / 2 + .5 - d
+                if q >= 0: put(k, 1, e + 2, W.st(rgt if k < mid else lft) if q < 1 else W.b)
+                if q >= 1.4: put(k, 1, e + 3, W.sb() if d < .6 and m % 2 or q >= 2 else W.st(rgt if k < mid else lft))
 
     # ================================================================================================ roofs
     def field(self, H, role='roof', y=0, thick=1.0, under=None):

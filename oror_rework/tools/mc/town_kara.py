@@ -237,17 +237,23 @@ def barracks(P):
 
 
 def tower(P):
-    k = H('tower', P, 38); g = k.g                                      # the drum tower: a red foot with ways through it, two golden-roofed floors over it
+    k = H('tower', P, 38); g = k.g                                      # the drum tower (after Xi'an's): a foot of grey brick with a way through it, sunk panels between its pilasters, battlements, two golden-roofed floors over it
     for y in range(0, 13):
         o = (12 - y) // 5
         for x in range(22 - o, 39 + o):
             for z in range(16 - o, 33 + o):
                 d = min(x - 22 + o, 38 + o - x, z - 16 + o, 32 + o - z); inn = 25 <= x <= 35 and 19 <= z <= 29
                 if y < 12 and inn: g.set(x, y, z, '#floor' if y in (0, 6) else AIR)
-                else: g.set(x, y, z, '#base' if y < 2 else '#quartz' if y == 12 and d < 1 else '#floor' if y == 12 else '#red')
+                else: g.set(x, y, z, '#base' if y < 2 else '#quartz' if y == 12 and d < 1 else '#floor' if y == 12 else '#base')
                 k.floors[(x, z)] = 0
     for f, n, at in k.sides(22, 16, 38, 32):
-        for q in range(-1, n + 2): x, z = at(q, 0 if 0 <= q <= n else 1); g.set(x, 13, z, 'diorite_wall') if 0 <= q <= n else None; x, z = at(q, 1); g.put(x, 11, z, Mat('quartz').up(OPP[f]))
+        for q in range(-1, n + 2): x, z = at(q, 0 if 0 <= q <= n else 1); g.set(x, 13, z, '#base') if 0 <= q <= n else None; g.set(x, 14, z, '#base' if q % 4 < 2 else '#base|sb|bottom') if 0 <= q <= n else None; x, z = at(q, 1); g.put(x, 11, z, Mat('quartz').up(OPP[f]))
+        for a, b in ((1, 4), (n - 4, n - 1)) + (((6, n - 6),) if f != 'south' else ()):   # the panels: a frame a block out, within it a window of lattice under a slab
+            for y in range(3, 10):
+                o = 1 + (12 - y) // 5
+                for q in range(a - 1, b + 2):
+                    if q in (a - 1, b + 1) or y in (3, 9): x, z = at(q, o); g.set(x, y, z, '#base')
+                    else: x, z = at(q, o - 1); g.set(x, y, z, '#red')
     for z in range(29, 36):
         for q in range(-2, 3): g.set(30 + q, 0, z, '#pave'); [g.set(30 + q, y, z, AIR) for y in range(1, 6 - (abs(q) == 2))] if z < 35 else None
     for q in range(-3, 4):

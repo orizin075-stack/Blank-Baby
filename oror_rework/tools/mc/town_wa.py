@@ -10,7 +10,7 @@ DO = 'dark_oak_fence'
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('poppy', 'red_tulip', 'bamboo', 'azalea_bush'), bush=None, weed='fern', bloom=('fern', 'moss_carpet', 'pink_petals[facing=north,flower_amount=3]'), yard=('moss_block', 'moss_block', 'gravel', 'grass_block[snowy=false]'), pile='spruce_log'); P.update(k)
     return House(nm, P, seed, fine='wall', work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None), wall=('smooth_quartz', dict()),
-                 base=('polished_andesite andesite stone', dict(vary=.55)), trim=('polished_deepslate', dict()),
+                 base=('polished_andesite', dict()), trim=('polished_deepslate', dict()),
                  quoin=('smooth_stone polished_andesite', dict()), roof=('deepslate_tiles polished_deepslate', dict(course=3)), ridge=('polished_deepslate', dict()),
                  thatch=('mud_bricks', dict()), wood=('dark_oak_planks', dict()), boards=('spruce_planks', dict()),
                  beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()), flue=('andesite', dict()), pave=('light_gray_concrete_powder smooth_stone', dict(lay='tile')))
@@ -142,7 +142,7 @@ def kura(k, x0, z0, x1, z1, h=8, door='south'):
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1):
             d = min(x - x0, x1 - x, z - z0, z1 - z)
-            for y in range(2, h + 1): g.set(x, y, z, ('white_concrete' if y == 5 else 'deepslate_tiles' if (x + z + y) % 3 else 'white_concrete') if d == 0 and y < 6 else '#wall' if d == 0 else AIR)
+            for y in range(2, h + 1): g.set(x, y, z, ('deepslate_tiles' if y < 5 else 'smooth_quartz') if d == 0 and y < 6 else '#wall' if d == 0 else AIR)
             if d: g.set(x, 1, z, '#floor'); g.set(x, 5, z, '#floor') if False else None
     m = (x0 + x1) // 2
     for f, zz, dz in (('south', z1, 1),):

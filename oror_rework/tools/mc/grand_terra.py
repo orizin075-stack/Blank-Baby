@@ -8,7 +8,7 @@ C = 50
 
 def terra(P):
     k = Castle('keep', P, 51, work='lintel bracket frieze blind', frieze=('white_terracotta mud_bricks', dict(lay='two')),
-               wall=('packed_mud mud_bricks', dict(vary=.2)),
+               wall=('packed_mud mud_bricks', dict(foot=2)),
                red=('orange_terracotta mud_bricks', dict(foot=2)),
                lime=('white_terracotta smooth_sandstone', dict()), teal=('oxidized_cut_copper', dict()),
                base=('mud_bricks', dict()),

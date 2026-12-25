@@ -270,7 +270,7 @@ def dark_5(k):
     k.barrels(C + 4, Z + 4)
 
 
-def dark_6(k): market(k, (('purple_wool', 'black_wool'), ('gray_wool', 'black_wool'), ('red_wool', 'black_wool')), ('barrel[facing=up,open=false]', 'bone_block[axis=y]', 'red_mushroom_block', 'cobweb' if False else 'crying_obsidian', 'coal_block', 'brown_mushroom_block'))
+def dark_6(k): market(k, (('purple_wool', 'black_wool'), ('gray_wool', 'black_wool'), ('red_wool', 'black_wool')), ('barrel[facing=up,open=false]', 'amethyst_block', 'red_mushroom_block', 'cobweb' if False else 'crying_obsidian', 'coal_block', 'brown_mushroom_block'))
 
 
 # ==================================================================================================== the ashes: the first anvil, a ring for wrestlers, iron and embers
@@ -279,7 +279,7 @@ def dark_ash_4(k):
     for q in round_(3, 0, -1): g.set(C + q[0], 1, Z + q[1], '#base')
     for q in round_(2, 0, -1): g.set(C + q[0], 2, Z + q[1], '#trim' if q not in round_(1, 0, -1) else '#fire')
     [g.set(C, v, Z - 1, 'polished_blackstone') for v in (3,)]; g.set(C, 4, Z - 1, 'anvil[facing=east]')
-    for a, b in ((-4, -4), (4, -4), (-4, 2), (4, 2)): post(k, a, b, 5, 'polished_basalt[axis=y]', 'shroomlight'); g.set(C + a, 7, Z + b, 'bone_block[axis=y]')
+    for a, b in ((-4, -4), (4, -4), (-4, 2), (4, 2)): post(k, a, b, 5, 'polished_basalt[axis=y]', 'shroomlight'); g.set(C + a, 7, Z + b, 'polished_blackstone_slab[type=bottom,waterlogged=false]')
 
 
 def dark_ash_5(k):
@@ -294,7 +294,7 @@ def dark_ash_5(k):
     for s in (-1, 1): k.bench(C + s * 5, Z + 4, 'north', 1)
 
 
-def dark_ash_6(k): market(k, (('red_wool', 'black_wool'), ('orange_wool', 'black_wool'), ('brown_wool', 'red_wool')), ('raw_iron_block', 'coal_block', 'magma_block', 'bone_block[axis=y]', 'raw_copper_block', 'anvil[facing=north]'))
+def dark_ash_6(k): market(k, (('red_wool', 'black_wool'), ('orange_wool', 'black_wool'), ('brown_wool', 'red_wool')), ('raw_iron_block', 'coal_block', 'magma_block', 'iron_block', 'raw_copper_block', 'anvil[facing=north]'))
 
 
 # ==================================================================================================== the ice: a ring of stones that sing, figures cut in ice, seal-lamps and pelts

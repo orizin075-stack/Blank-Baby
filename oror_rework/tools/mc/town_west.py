@@ -5,17 +5,17 @@ from townkit import *  # noqa: F401,F403
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(post='dark_oak_log[axis=y]', log='dark_oak_log', plank='dark_oak_planks', st='dark_oak_stairs', slab='dark_oak_slab', trap='spruce_trapdoor', fence='dark_oak_fence', door='spruce_door', pile='oak_log',
-                          flowers=('poppy', 'allium', 'pink_tulip', 'red_tulip', 'azure_bluet', 'cornflower'), bush='flowering_azalea_leaves'); P.update(k)
+                          flowers=('poppy', 'allium', 'pink_tulip', 'red_tulip', 'azure_bluet', 'cornflower'), bush='flowering_azalea_leaves', fach=True); P.update(k)
     return House(nm, P, seed, fine='stonew', frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')), wall=('smooth_quartz', dict()),
-                 stonew=('quartz_bricks smooth_quartz polished_diorite', dict(vary=.2, course=6)),
-                 base=('stone_bricks cracked_stone_bricks', dict(vary=.1)), trim=('polished_diorite diorite', dict()),
+                 stonew=('smooth_quartz quartz_bricks', dict(course=6)),
+                 base=('stone_bricks', dict()), trim=('polished_tuff', dict()),
                  ridge=('dark_oak_planks', dict(foot=0)), flue=('bricks', dict()), roof=('bricks mangrove_planks', dict(course=4)), slate=('dark_prismarine warped_planks', dict(course=4)),
                  thatch=('spruce_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('glass_pane', dict()),
                  pave=('polished_andesite stone_bricks', dict(lay='tile')))
 
 
 def home_1(P):
-    k = H('home_1', P, 1); g = k.g
+    k = H('home_1', P, 1); g = k.g; k.brace_at = (1,)
     k.plinth(24, 19, 36, 28); k.timber(24, 19, 36, 28, 1, 4, 4, skip={('s', 1)}, sunk=True); k.entry(30, 27)
     k.saddle(24, 19, 36, 28, 5, 'x', 1.25, 2, 1); k.gablet(33, 28, 's', 0, 3, 5) if False else None; k.gablet(33, 26, 'south', 1, 2, 5); k.gablet(27, 26, 'south', 1, 2, 5)
     k.stack(37, 23, 0, 15, (1, 2), taper=5)
@@ -25,7 +25,7 @@ def home_1(P):
 
 
 def home_2(P):
-    k = H('home_2', P, 2); g = k.g; T = Mat('trim')                     # a merchant's: his shop below, two floors and a loft with its hoist
+    k = H('home_2', P, 2); g = k.g; k.brace_at = (5,); T = Mat('trim')                     # a merchant's: his shop below, two floors and a loft with its hoist
     k.plinth(25, 15, 35, 28, 5); k.arcade(25, 35, 28, 0, 4, 5, 'base')
     for x in range(26, 35):
         for y in range(1, 5): g.set(x, y, 27, '#base' if y == 1 and x != 30 or x == 30 and y > 2 else 'glass_pane' if x != 30 and y < 4 else '#base')
@@ -41,7 +41,7 @@ def home_2(P):
 
 
 def home_3(P):
-    k = H('home_3', P, 3); g = k.g                                      # a well-to-do family's: a long house, a wing to the street, a round stair tower in the angle
+    k = H('home_3', P, 3); g = k.g; k.brace_at = (5,)                                      # a well-to-do family's: a long house, a wing to the street, a round stair tower in the angle
     k.plinth(20, 14, 38, 23, 1); k.plinth(30, 23, 39, 31, 1); k.timber(20, 14, 38, 23, 1, 4, 4, sunk=True, skip={('s', 0), ('s', 1), ('s', 2), ('s', 3)}); k.timber(30, 22, 39, 31, 1, 4, 4, sunk=True, skip={('n', 0), ('n', 1), ('s', 1)}, sides='sew')
     for y in range(1, 5):
         for x in range(32, 38): [g.set(x, y, z, AIR) for z in (21, 22, 23, 24)]
@@ -91,7 +91,7 @@ def store(P):
 
 
 def forge(P):
-    k = H('forge', P, 5); g = k.g                                       # the gunsmiths': a stone workshop under a dwelling, a yard under an open roof, the great flue
+    k = H('forge', P, 5); g = k.g; k.brace_at = (5,)                                       # the gunsmiths': a stone workshop under a dwelling, a yard under an open roof, the great flue
     k.plinth(18, 14, 30, 27, 4); k.jetty(18, 14, 30, 27, 5, 4, sides='sw'); k.timber(17, 14, 30, 28, 5, 4, 4); k.saddle(17, 14, 30, 28, 9, 'z', 1.25, 2, 1)
     for x in range(20, 24):
         for y in (2, 3): g.set(x, y, 27, 'iron_bars')
@@ -116,7 +116,7 @@ def forge(P):
 
 
 def tavern(P):
-    k = H('tavern', P, 6); g = k.g                                      # the inn: three floors, a gallery along the front, a round corner tower
+    k = H('tavern', P, 6); g = k.g; k.brace_at = (6,)                                      # the inn: three floors, a gallery along the front, a round corner tower
     k.plinth(18, 13, 40, 27, 1); k.timber(18, 13, 40, 27, 1, 5, 4, sunk=True, tall=3, skip={('s', 2), ('s', 3)}); k.entry(29, 26, two=True, deep=1)
     k.jetty(18, 13, 40, 27, 6, 4, sides='sw'); k.timber(17, 13, 40, 28, 6, 4, 4); k.jetty(17, 13, 40, 28, 10, 4, sides='s'); k.timber(17, 13, 40, 29, 10, 4, 4); k.saddle(17, 13, 40, 29, 14, 'x', 1.0, 2, 1)
     for x in (22, 28, 34): k.gablet(x, 27, 'south', 1, 2, 6)

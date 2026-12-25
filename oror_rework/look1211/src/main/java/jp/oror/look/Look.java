@@ -1213,14 +1213,14 @@ public final class Look {
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 230 %.1f run oror town %s", sx, sz, style));
             }));
             plan(at + 40, () -> view(mc, 88, 60, 104, 142F, 24F));
-            plan(at + 900, () -> shot(mc, "t_" + style + "_1"));
-            plan(at + 905, () -> view(mc, 0, 3, 54, 180F, -3F));
-            plan(at + 970, () -> shot(mc, "t_" + style + "_2"));
-            plan(at + 975, () -> view(mc, 40, 30, 44, 138F, 22F));
-            plan(at + 1040, () -> shot(mc, "t_" + style + "_3"));
-            plan(at + 1045, () -> view(mc, 0, 3, -44, 0F, -3F));
-            plan(at + 1110, () -> shot(mc, "t_" + style + "_4"));
-            at += 1120;
+            plan(at + 1300, () -> shot(mc, "t_" + style + "_1"));
+            plan(at + 1305, () -> view(mc, 0, 3, 54, 180F, -3F));
+            plan(at + 1370, () -> shot(mc, "t_" + style + "_2"));
+            plan(at + 1375, () -> view(mc, 40, 30, 44, 138F, 22F));
+            plan(at + 1440, () -> shot(mc, "t_" + style + "_3"));
+            plan(at + 1445, () -> view(mc, 0, 3, -44, 0F, -3F));
+            plan(at + 1510, () -> shot(mc, "t_" + style + "_4"));
+            at += 1520;
         }
         // (r114) the castles, ninety blocks wide: each by itself on a field of its own, put up by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {

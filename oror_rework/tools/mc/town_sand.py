@@ -5,7 +5,7 @@ from townkit import *  # noqa: F401,F403
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(bush=None, weed='dead_bush', bloom=('dead_bush',), yard='sand', pile='stripped_jungle_log', log='stripped_jungle_log'); P.update(k)
-    return House(nm, P, seed, fine='wall', work='lintel blind', wall=('smooth_sandstone cut_sandstone sandstone', dict(vary=.2, course=5)), base=('cut_sandstone sandstone', dict()),
+    return House(nm, P, seed, fine='wall', work='lintel blind', wall=('smooth_sandstone cut_sandstone', dict(course=6)), base=('cut_sandstone sandstone', dict()),
                  trim=('smooth_quartz diorite', dict()), roof=('smooth_sandstone sandstone', dict()), tile=('prismarine_bricks light_blue_concrete', dict(lay='star')), blue=('lapis_block', dict()),
                  ridge=('smooth_sandstone', dict(foot=0)), floor=('terracotta', dict(foot=0)), glass=('orange_stained_glass_pane', dict()), flue=('mud_bricks', dict()), pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
 
