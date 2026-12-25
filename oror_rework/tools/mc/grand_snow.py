@@ -1,6 +1,7 @@
 """grand_snow.py (r114): the North's kremlin after Moscow, St Basil's and Kizhi: a wall of brick with swallow-tailed merlons and towers under green tents, and in it on a white foot the cathedral of nine domes, no two alike, galleries and a porch about
 it; the prince's timber palace, a bell tower, snow on everything that faces up."""
 from grandkit import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 
@@ -24,7 +25,7 @@ def snow(P):
     # towers: round and square, tents of green tile
     tent(k, C, 88, 7, 0, 26, 26, gate=True)
     for x, z, r, h, rf, kd in ((10, 88, 5, 21, 19, 'round'), (90, 88, 5, 23, 21, 'round'), (10, 10, 5, 20, 18, 'round'), (90, 10, 5, 21, 19, 'round')):
-        k.tower(x, z, r, 0, h, belts=(10,), headh=5, win=6, n=4, a0=20, foot=2, floors=(6, 12, 17), rolef='base'); k.spire(x, z, r - .6, h + 3, rf, shape='oct', flare=.8); [g.set(x + dx, y, z + dz, W.b) for y in (h + 1, h + 2) for dx in range(-r, r + 1) for dz in range(-r, r + 1) if r - 2.2 < math.hypot(dx, dz) <= r - .6]; star(k, x, h + rf + 4, z)
+        k.tower(x, z, r, 0, h, belts=(10,), headh=5, win=6, n=4, a0=20, foot=2, floors=(6, 12, 17), rolef='base'); k.lanterned(x, z, 4, h + 3, rf + 2, needles=0); k.tentgables(x, z, 4, h + 3, 2); [g.set(x + dx, y, z + dz, W.b) for y in (h + 1, h + 2) for dx in range(-r, r + 1) for dz in range(-r, r + 1) if r - 2.2 < math.hypot(dx, dz) <= r - .6]; star(k, x, h + rf + 4, z)
     for x, z in ((29, 88), (71, 88), (10, 46), (90, 46), (50, 10)): tent(k, x, z, 4, 0, 17, 15)
     # ------------------------------------------------------------------------------------ the cathedral on its white foot
     F = 7; cx, cz = C, 38; k.podium(cx - 21, cz - 19, cx + 21, cz + 19, 0, F, role='white', lean=9, rib=7, top='#pave')
@@ -104,10 +105,14 @@ def tent(k, cx, cz, r, y0, h, rf, gate=False):
                 for s in ((-2, 2) if r > 5 else (0,)):
                     x, z = at(m + s, 0); x2, z2 = at(m + s, -1); [(g.set(x, y + v, z, AIR), g.set(x2, y + v, z2, '#glass')) for v in (0, 1, 2)]; g.set(x, y - 1, z, T.b); g.set(x, y + 3, z, T.b); [g.set(*(lambda p: (p[0], y + v, p[1]))(at(m + s + o, 0)), T.b) for o in (-1, 1) for v in range(-1, 4)]
     cube(r, y0, y0 + h, True); y = y0 + h
+    if gate:                                                            # its corners in framed tiles, tall windows between
+        for s in (-1, 1):
+            for f, z in (('south', cz + r), ('north', cz - r)): k.panels(cx + s * (r - 1), 5, y - 3, z, f, 5)
+        for z, f in ((cz + r, 'south'), (cz - r, 'north')): [k.grandwindow(cx + s * 3, 13, z, f, 1, 8, 'ogee') for s in (-1, 1)]
     for f, n, at in k.sides(cx - r, cz - r, cx + r, cz + r):             # a crown of white points
         for q in range(0, n + 1): x, z = at(q, 0); g.set(x, y + 1, z, T.b if q % 2 == 0 else T.sb()); g.set(x, y + 2, z, 'diorite_wall') if q % 2 == 0 else None
     q = r - 2; cube(q, y + 1, y + 7, True); y += 8
-    k.spire(cx, cz, q, y, rf, shape='oct', flare=1.0, lucarne=q > 3); star(k, cx, y + rf + 1, cz)
+    top = k.lanterned(cx, cz, q, y, rf + 4, needles=0) if gate else k.spire(cx, cz, q, y, rf, shape='oct', flare=1.0, lucarne=False); k.tentgables(cx, cz, q, y, 2 if q > 2 else 1); star(k, cx, top + 1, cz)
     if gate:
         for f, z in (('south', cz + r), ('north', cz - r)): k.arch(cx, y0, z, f, 2, 7, 3, orders=1)
         for q in range(-2, 3):

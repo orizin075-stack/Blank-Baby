@@ -1,6 +1,7 @@
 """grand_wa.py (r114): the East's castle after Himeji: over a moat a wall of stone in the curve of a fan, the great gate, two yards one above the other with pines and cherry trees, and on the third foot the keep of five roofs with three lesser
 ones about it, joined by galleries."""
 from grandeast import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 
@@ -53,7 +54,7 @@ def wa(P):
     for x, z, h, r in ((27, 71, 7, 5), (76, 66, 8, 5), (60, 74, 6, 4), (17, 66, 7, 4)): k.tree(x, z, A, 'pine', h, r)
     for x, z in ((36, 73), (80, 74), (62, 64), (20, 58)): k.tree(x, z, A, 'cherry', 6, 4)
     for x, z in ((44, 74), (56, 74), (44, 66), (56, 66), (44, 58)): toro(k, x, z, A)
-    storehouse(k, 14, 58, A)
+    storehouse(k, 14, 58, A); stage(k, 82, 67, A)
     # ------------------------------------------------------------------------------------ the second foot: the upper yard; its stair turns
     k.ishi(14, 14, 86, 52, A, B2, 4, corner='quoin')
     k.flight(66, A, 60, B2 - A, 'north', 3, role='quoin')
@@ -94,7 +95,10 @@ def yagura(k, cx, cz, a, b, y, n):
     k.ishi(cx - a - 1, cz - b - 1, cx + a + 1, cz + b + 1, y, y + 3, 1, corner='quoin'); y += 3
     for i in range(n):
         p, q = a - i, b - i; t = k.storey(cx - p, cz - q, cx + p, cz + q, y, 5 if i == 0 else 4, 1, 2, 4)
-        if i < n - 1: k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=.8, top=3, reach=5); y = t + 2
+        if i < n - 1:
+            k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=.8, top=3, reach=5); y = t + 2
+            for f, (dx, dz) in DIRS.items(): k.hafu(cx + dx * (p + 1), t + 1, cz + dz * (q + 1), f, 2, 3) if i == 0 and min(a, b) > 3 else None
+            for u, w in [(u, w) for u in range(-p, p + 1) for w in range(-q, q + 1) if max(abs(u) - p, abs(w) - q) == 0] if i == n - 2 else []: g_ = k.g; g_.put(cx + u, y, cz + w, 'mangrove_slab[type=top,waterlogged=false]'); g_.put(cx + u, y + 1, cz + w, 'mangrove_fence')      # a red rail about the topmost floor
         else: r = k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=1., gable='x' if a >= b else 'z', reach=5); shachi(k, cx - p + 3, r + 1, cz, -1); shachi(k, cx + p - 3, r + 1, cz, 1)
     return r
 
@@ -176,6 +180,25 @@ def pond(k, cx, cz, y):
 
 def toro(k, x, z, y):
     g = k.g; g.set(x, y + 1, z, 'polished_andesite'); g.set(x, y + 2, z, 'andesite_wall'); g.set(x, y + 3, z, lantern(k.P['lamp'])); g.set(x, y + 4, z, 'smooth_stone_slab[type=top,waterlogged=false]') if False else None
+
+
+def stage(k, cx, cz, y):
+    """The noh stage over against the pond: a floor of cypress on stones, four posts, an old pine painted on the back wall, a roof of its own, the bridge the players come by."""
+    g = k.g; D = Mat('wood')
+    for a in range(-3, 4):
+        for b in range(-3, 4):
+            g.set(cx + a, y, cz + b, 'gravel'); g.set(cx + a, y + 1, cz + b, 'bamboo_mosaic' if max(abs(a), abs(b)) < 3 else D.sb('top')); [g.set(cx + a, y + v, cz + b, AIR) for v in range(2, 7)]
+    for a in (-3, 3):
+        for b in (-3, 3): [g.set(cx + a, y + v, cz + b, 'stripped_spruce_log[axis=y]') for v in range(1, 6)]
+    for b in range(-2, 3):
+        for v in range(2, 6): g.set(cx + 3, y + v, cz + b, 'green_terracotta' if (b, v) in ((0, 4), (-1, 4), (1, 4), (0, 5), (-2, 3), (2, 3), (1, 3)) else 'brown_terracotta' if b == 0 and v < 4 else 'birch_planks')
+    for a in range(-3, 4):
+        for b in range(-3, 4): g.put(cx + a, y + 6, cz + b, D.b if max(abs(a), abs(b)) == 3 else 'spruce_planks')
+    r = k.sweep(cx - 3, cz - 3, cx + 3, cz + 3, y + 6, 2, curl=1., gable='x', reach=5); k.hafu(cx - 4, y + 7, cz, 'west', 2, 3)
+    g.set(cx, y + 5, cz, lantern(k.P['lamp'], True))
+    for b in range(4, 8):
+        for a in (1, 2): g.put(cx + a, y + 1, cz + b, D.sb('top')) if g.empty(cx + a, y + 1, cz + b) else None
+    for s in (-1, 1): g.put(cx - 4, y + 1, cz + s, D.st('east'))
 
 
 def storehouse(k, x0, z0, y):

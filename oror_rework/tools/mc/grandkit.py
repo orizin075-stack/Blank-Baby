@@ -113,11 +113,11 @@ class Castle:
     def __init__(self, name, P, seed=0, **roles):
         self.n, self.P, self.dir, self.dark = name, P, P['dir'], P.get('dark', False); self.g = Big(seed); self.roles = {}; self.floors = {}; self.guns = []; self.seed = seed; self.gate = None; self.start = None; self.ball = 'gold_block'
         for k, v in roles.items():
-            if k in ('work', 'bracket', 'niche', 'fine', 'frame'): setattr(self, k, v); continue
+            if k in ('work', 'bracket', 'niche', 'fine', 'frame', 'rims'): setattr(self, k, v); continue
             pal, opt = v if isinstance(v, tuple) else (v, {}); self.roles[k] = (pal.split() if isinstance(pal, str) else pal, dict(opt))
 
     M = staticmethod(Mat)
-    slim = (1.0, 1.0)
+    slim, rims = (1.0, 1.0), {}
     mid = (50, 50)                                                      # the flagstones are laid from here
 
     # ================================================================================================ the ground
@@ -331,6 +331,13 @@ class Castle:
                 if d > cap: continue
                 c = max(0., 1 - max(a, b) / reach) if d < 4 else 0; H[(x, z)] = 1 + up(d) + curl * c * c * max(0, 1 - d / 5)
         self.field(H, role, y)
+        if role in self.rims:                                           # the eaves' edge in tiles of another colour
+            m = self.rims[role]
+            for (x, z) in H:
+                if min(x - X0, X1 - x, z - Z0, Z1 - z) == 0:
+                    for v in range(0, 7):
+                        s = g.get(x, y + v, z)
+                        if s and s.startswith('#' + role): g.set(x, y + v, z, '#' + m + s[len(role) + 1:])
         for x in range(X0 + 1, X1):                                     # rafters' ends under the eaves
             for z in range(Z0 + 1, Z1):
                 a, b = min(x - X0, X1 - x), min(z - Z0, Z1 - z)

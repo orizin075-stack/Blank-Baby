@@ -1,6 +1,7 @@
 """grand_sand.py (r114): the palace of the desert after the Taj Mahal, the Registan and the Alhambra: a tall portal set with blue tiles, a court with a long pool between palms and arcades, a great turquoise dome over the hall of the throne, lesser
 domes about it, four minarets."""
 from grandkit import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 TILE = ('lapis_block', 'cyan_terracotta', 'light_blue_terracotta', 'prismarine_bricks', 'yellow_terracotta', 'white_terracotta')
@@ -44,6 +45,8 @@ def sand(P):
         for z in range(80, 91):
             for y in range(F + 1, F + 8): g.set(C + q, y, z, AIR)
     for s in (-1, 1): shaft(k, C + s * 13, 88, 2, F, F + 33, dome=True); k.chattri(C + s * 7, 84, F + 25, 2, 4)
+    for s in (-1, 1):                                                   # kiosks along the walls
+        for z in (32, 50, 68): k.chattri(C + s * 37, z, F + H, 2, 4)
     # ------------------------------------------------------------------------------------ four minarets
     for x, z, h in ((13, 85, 44), (87, 85, 44), (13, 15, 58), (87, 15, 58)): minaret(k, x, z, 4, F, F + h)
     # ------------------------------------------------------------------------------------ the court: a long pool, palms, beds of flowers

@@ -2,6 +2,7 @@
 broad stair the inner court, the palace across the back of it, five floors under steep roofs, the great stair tower at its side, the square keep, the chapel with its flying buttresses."""
 import math
 from grandkit import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 
@@ -31,12 +32,12 @@ def west(P):
     H = 13
     k.curtain(8, 89, 92, 89, 0, H, 'south', bay=9, stairs=((14, 1), (70, -1)))
     k.curtain(8, 52, 8, 89, 0, H, 'west', bay=9); k.curtain(92, 89, 92, 52, 0, H, 'east', bay=9)
-    for x, h, rf in ((9, 22, 17), (91, 25, 19)): k.tower(x, 88, 5, 0, h, shape='round', belts=(13,), roof=rf, n=4, ribs=0, floors=(7, 13, 19), a0=30, door='east' if x < C else 'west')
+    for x, h, rf in ((9, 22, 22), (91, 25, 25)): t = k.tower(x, 88, 5, 0, h, shape='round', belts=(13,), roof=None, crown=False, n=4, ribs=0, floors=(7, 13, 19), a0=30, door='east' if x < C else 'west'); k.lanterned(x, 88, 6, t, rf)
     for x, h, rf in ((26, 16, 0), (74, 16, 0)): k.tower(x, 90, 3, 0, h, belts=(9,), headh=4, roof=rf or None, n=3, a0=40, floors=(7, 13), head=1, door='north')
     for x, h, rf in ((8, 20, 15), (92, 19, 15)): k.tower(x, 66, 4, 0, h, belts=(12,), headh=5, roof=rf, n=4, a0=0, floors=(7, 13), door='east' if x < C else 'west')
     # the gatehouse: two towers, a house between them, the way through under three arches one within another
     k.hall(C - 7, 80, C + 7, 90, 0, (9, 6, 5), bay=7, wide=2, plinth=2, pier=False, open_=())
-    k.roof(C - 7, 80, C + 7, 90, 20, 'x', 1.6, 1, ends=(False, False), dormers=2)
+    k.roof(C - 7, 80, C + 7, 90, 20, 'x', 1.6, 1, ends=(False, False)); k.stonegable(C, 20, 90, 'south', 2, 5, needles=False); k.stonegable(C, 20, 80, 'north', 2, 5, needles=False)
     for s in (-1, 1): k.tower(C + s * 8, 89, 4, 0, 27, belts=(9, 16), headh=6, roof=17, n=4, a0=90, floors=(9, 15, 21), door='north')
     for q in range(-2, 3):
         for y in range(1, 9):
@@ -52,12 +53,9 @@ def west(P):
     for s in (-1, 1): k.banner(C + s * 5, 18, 90, 'south', long=7, w=0)
     k.banner(C, 18, 90, 'south', long=6, w=1)
     # ------------------------------------------------------------------------------------ the lower ward
-    k.lawn(14, 58, 38, 78, 0, gap={(26, 58), (26, 78), (14, 68), (38, 68), (38, 67), (38, 69)}); k.lawn(62, 58, 86, 78, 0, gap={(74, 58), (74, 78), (62, 68), (62, 67), (62, 69)})
-    for x0 in (14, 62):
-        for q in range(25): g.set(x0 + q, 0, 68, '#pave'); g.set(x0 + q, 1, 68, AIR)
-        for q in range(21): g.set(x0 + 12, 0, 58 + q, '#pave'); g.set(x0 + 12, 1, 58 + q, AIR)
-        for dx, dz in ((4, 4), (20, 4), (4, 16), (20, 16)): k.tree(x0 + dx, 58 + dz, 0, 'cypress', 9, 2)
-        for dx, dz in ((8, 8), (16, 8), (8, 13), (16, 13)): g.set(x0 + dx, 1, 58 + dz, 'rose_bush[half=lower]'); g.set(x0 + dx, 2, 58 + dz, 'rose_bush[half=upper]')
+    for x0 in (14, 62):                                                 # two gardens in a pattern
+        k.parterre(x0, 58, x0 + 24, 78, 0)
+        for dx, dz in ((4, 4), (20, 4), (4, 16), (20, 16)): k.tree(x0 + dx, 58 + dz, 0, 'cypress', 8, 2)
     k.fountain(26, 68, 0, 4)
     for x in range(71, 78):                                             # opposite it an arbour
         for z in range(65, 72): g.set(x, 0, z, '#pave'); g.set(x, 1, z, AIR)
@@ -81,7 +79,11 @@ def west(P):
     # ------------------------------------------------------------------------------------ the palace
     Y = IN
     top = k.hall(26, 11, 74, 29, Y, (8, 6, 6, 5), bay=6, wide=2, plinth=2)
-    k.roof(26, 11, 74, 29, top + 1, 'x', 1.75, 2, dormers=6, chim=((33, 1), (44, -1), (58, -1), (67, 1)))
+    k.roof(26, 11, 74, 29, top + 1, 'x', 1.75, 1, chim=((33, 1), (44, -1), (58, -1), (67, 1)))
+    for x in (33, 40, 60, 67):                                          # each second bay one axis from the walk to the gable: a bay window of two floors, over it a gable of stone before the roof
+        k.oriel(x, Y + 9, 29, 'south', 1, 4, floors=2); k.stonegable(x, top + 1, 29, 'south', 2, 6)
+    for x in (33, 43, 57, 67): k.stonegable(x, top + 1, 11, 'north', 2, 6); k.stepped(x + 4, 11, 'north', Y + 1, top - 3)
+    k.crested(26, 11, 74, 29, top + 1, 'ns', 7, 4)
     t2 = k.hall(C - 7, 27, C + 7, 34, Y, (8, 6, 6, 5, 4), bay=7, wide=3, sides='sew', plinth=2)        # its front, that comes out
     k.roof(C - 7, 22, C + 7, 34, t2 + 1, 'z', 2.0, 2, ends=(False, True))
     k.arch(C, Y, 34, 'south', 2, 6, 4, orders=1)
@@ -95,11 +97,14 @@ def west(P):
     for s in (-1, 1):                                                   # corner turrets of the front, hung out from it
         k.turret(C + s * 8, 35, 2, Y + 16, t2 + 5, 12)
     for x, z, h, rf in ((26, 11, 38, 18), (74, 11, 34, 17), (26, 29, 35, 17)): k.tower(x, z, 3, Y, Y + h - 6, belts=(8, 14, 20), headh=5, roof=rf, n=4, foot=1.4, footh=6, floors=())
+    for a, b in ((29, 42), (58, 71)): k.cloister(a, 33, b, 33, Y, 'south', 4, 4, wide=3)                     # a walk on columns along the front
     # the great stair tower
-    top3 = k.tower(75, 30, 5, 0, 62, belts=(9, 17, 29, 41), headh=7, roof=24, n=4, foot=2.4, spiral=True, ribs=0, a0=45, wh=3, win=7, door=None)
-    k.arch(75 - 8, Y, 30, 'west', 0, 3, 7); k.ring(75, 30, 6, 41, 5)
+    top3 = k.tower(75, 30, 5, 0, 62, belts=(9, 17, 29, 41), headh=7, roof=None, crown=False, n=4, foot=2.4, spiral=True, ribs=0, a0=45, wh=3, win=7, door=None); k.lanterned(75, 30, 6, top3, 32, needles=6)
+    k.arch(75 - 8, Y, 30, 'west', 0, 3, 7); k.ring(75, 30, 6, 41, 5); [k.turret(75 + dx * 6, 30 + dz * 6, 2, 46, 53, 8) for dx, dz in ((1, 0), (0, -1), (0, 1))]
     # the square keep
     k.tower(20, 34, 6, 0, 46, shape='sq', belts=(9, 19, 31), headh=6, head=1, roof=None, crown=True, n=4, foot=1.8, floors=(9, 16, 23, 31, 40), wh=4, win=8)
+    for x in (16, 24): k.stepped(x, 40, 'south', IN + 1, 34)
+    for z in (30, 38): k.stepped(14, z, 'west', IN + 1, 34)
     for a in (-1, 1):
         for b in (-1, 1): k.turret(20 + a * 7, 34 + b * 7, 2, 38, 49, 9)
     k.spire(20, 34, 4, 47, 15, shape='sq', flare=1.2); k.arch(26, Y, 34, 'east', 0, 3, 4); k.flag(20, 66, 34, 5, 6)
@@ -112,6 +117,9 @@ def west(P):
     for x, z in ((43, 38), (57, 38), (43, 48), (57, 48)): k.lamp(x, z, Y)
     # ------------------------------------------------------------------------------------ within
     inside(k, P, Y)
+    for x in (17, 34, 66, 83): k.turret(x, 91, 2, H + 2, H + 7, 8)              # sentry boxes hung out over the moat
+    for s_ in (-1, 1): k.oriel(C + s_ * 8, 11, 93, 'south', 0, 3, tip=False)
+    k.urns([(C + s_ * 6, z) for s_ in (-1, 1) for z in (53, 61)], 1)
     k.gate = dict(z=89, half=2, y=(1, 6), under=(91, 97), x=C); k.start = (C, 1, 98)
     k.gunstand(26, 16, 90); k.gunstand(74, 16, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
     return k

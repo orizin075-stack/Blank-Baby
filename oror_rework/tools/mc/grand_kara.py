@@ -1,18 +1,19 @@
 """grand_kara.py (r114): the palace of the bamboo country after the Forbidden City: the U of the noon gate with its five towers, a court with a bow-shaped stream and marble bridges, and on three terraces of white marble the hall of the throne
 under two roofs of yellow tiles; halls to either side, pavilions at the corners."""
 from grandeast import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 
 
 def kara(P):
-    k = Castle('keep', P, 31, work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', 'dark_prismarine'), frieze=('blue_glazed_terracotta dark_prismarine', dict(lay='two')),
+    k = Castle('keep', P, 31, rims={'roof': 'ridge'}, work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', 'dark_prismarine'), frieze=('blue_glazed_terracotta dark_prismarine', dict(lay='two')),
                wall=('red_concrete', dict()),
                red=('red_concrete red_nether_bricks', dict(eave=1)),
                base=('stone_bricks', dict()),
                trim=('smooth_quartz diorite', dict()),
                roof=('bamboo_mosaic bamboo_planks', dict(course=3)),
-               ridge=('bamboo_planks', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')),
+               ridge=('dark_prismarine', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')),
                wood=('mangrove_planks', dict()), floor=('polished_granite', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()),
                pave=('smooth_stone polished_andesite', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof')
@@ -84,6 +85,9 @@ def kara(P):
         x = 19 if s < 0 else 81
         pav(k, x, 40, 0, 3, 5, foot=2); k.tree(x, 30, 0, 'cherry', 6, 4); k.tree(x, 48, 0, 'cherry', 6, 3)
     k.lawn(16, 15, 84, 15 + 0, 0, hedge=False) if False else None
+    k.pailou(C, 95, 0)
+    for a, f in ((17, 'east'), (83, 'west')):                          # red walks along the walls of the court
+        for z0, z1 in ((16, 28), (52, 74)): k.cloister(a, z0, a, z1, 0, f, 5, 4, 'trim', 'roof', 2, post='stripped_mangrove_log[axis=y]', beam='beam')
     k.gate = dict(z=88, half=2, y=(1, 7), under=(89, 96), x=C); k.start = (C, 1, 97)
     k.gunstand(20, H, 82); k.gunstand(80, H, 82); k.gunstand(33, H + 1, 96) if False else None
     inside(k, P)

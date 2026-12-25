@@ -1,6 +1,7 @@
 """grand_dark.py (r114): the illagers' cathedral-castle after Notre-Dame, Cologne and every count's castle on its rock: a bridge of steps up to a crag, two towers with needles, a rose of purple glass, a nave held up by flying buttresses, the
 highest needle over the crossing; below it a wall of spikes, dead trees, graves."""
 from granddark import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 GL = ('purple', 'magenta', 'black', 'purple', 'blue')
@@ -25,7 +26,7 @@ def dark(P):
     for x in range(8, 93):
         for z in range(84, 97): g.put(x, 0, z, '#pave'); k.floors[(x, z)] = 0
     k.curtain(8, 93, C - 6, 93, 0, H, 'south', bay=8, stairs=((26, 1),)); k.curtain(C + 6, 93, 92, 93, 0, H, 'south', bay=8, stairs=((12, -1),))
-    for x, h, r, rf in ((10, 25, 5, 24), (90, 29, 5, 26), (29, 16, 3, None), (71, 16, 3, None)): k.tower(x, 92, r, 0, h, shape='oct', belts=(9, 17) if h > 20 else (9,), headh=5, roof=rf, n=4, a0=0, foot=2, floors=(6, 11, 17), door='north')
+    for x, h, r, rf in ((10, 25, 5, 24), (90, 29, 5, 26), (29, 16, 3, None), (71, 16, 3, None)): t = k.tower(x, 92, r, 0, h, shape='oct', belts=(9, 17) if h > 20 else (9,), headh=5, roof=None, crown=not rf, n=4, a0=0, foot=2, floors=(6, 11, 17), door='north'); k.lanterned(x, 92, r + 1, t, rf, light='soul_lantern[hanging=false,waterlogged=false]') if rf else None
     for s in (-1, 1): k.tower(C + s * 7, 92, 4, 0, 21, shape='oct', belts=(8, 15), headh=5, roof=13, n=4, a0=0, foot=1.6, floors=(8, 15), door='north')
     g.box(C - 4, 1, 89, C + 4, 15, 95, W.b)
     for q in range(-2, 3):
@@ -38,6 +39,7 @@ def dark(P):
             t = H - max(0, (76 - z)) * .55
             for o in range(0, 3): [g.put(a + b * o, y, z, W.b if y > 2 else BS.b) for y in range(0, int(t) + 1)]
             if z % 4 < 2: g.put(a, int(t) + 1, z, T.b); g.put(a, int(t) + 2, z, T.st('east' if b > 0 else 'west'))
+    for s in (-1, 1): k.oriel(C + s * 7, 12, 96, 'south', 0, 3, tip=False)
     # ------------------------------------------------------------------------------------ the steps up the rock, on arches
     for i in range(Y):
         z = 86 - i

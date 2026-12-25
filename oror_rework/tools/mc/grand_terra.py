@@ -1,6 +1,7 @@
 """grand_terra.py (r114): the red land's citadel after Aït Benhaddou, the mosque of Djenné and Taos: a hill of mud houses stepped one over another behind a wall of tapering towers, rows of beams standing out of them, points along every top;
 above them all the three towers of the great hall; alleys, awnings, a well under acacias, granaries like beehives."""
 from grandkit import *  # noqa: F401,F403
+import grandparts  # noqa: F401
 
 C = 50
 
@@ -135,6 +136,38 @@ def kasbah(k, cx, cz, a, b, y0, h, carve=False, role='wall'):
                     g.put(x, v, z, 'stripped_acacia_log[axis=%s]' % ('z' if dz else 'x'))
     for s in (-1, 1):
         for t in (-1, 1): [g.set(cx + s * p, top + v, cz + t * q, W.b) for v in (1, 2)]; g.set(cx + s * p, top + 3, cz + t * q, 'mud_brick_wall'); g.set(cx + s * p, top + 4, cz + t * q, 'mud_brick_wall') if h > 18 else None
+    if h > 14: aloft(k, cx, cz, top, 2 if p > 3 else 1, 'dome' if role == 'red' or (cx + cz) % 3 == 0 else 'step')
+
+
+def aloft(k, cx, cz, y, r, kind):
+    """What stands on a tower's roof: a white dome on four arches where one sits in the evening, or a room that steps in to a point."""
+    g = k.g; L, W, T = Mat('lime'), Mat('wall'), Mat('trim'); wood = 'stripped_acacia_log[axis=%s]'
+    if kind == 'dome':
+        for v in range(1, 5):
+            for a in range(-r, r + 1):
+                for b in range(-r, r + 1):
+                    e = max(abs(a), abs(b)) == r; post = abs(a) == r and abs(b) == r
+                    if v == 4: g.set(cx + a, y + v, cz + b, L.b)
+                    elif post: g.set(cx + a, y + v, cz + b, L.b)
+                    elif e and v == 3: g.set(cx + a, y + v, cz + b, T.up(OPP[outward(a, b)]))
+        for a in range(-r - 1, r + 2):
+            for b in range(-r - 1, r + 2):
+                if max(abs(a), abs(b)) == r + 1 and (a + b) % 2 == 0: g.put(cx + a, y + 4, cz + b, wood % ('x' if abs(a) > abs(b) else 'z'))
+        N = [r, r, max(1, r - 1), 0, -1]
+        for i in range(4):
+            up = k.disc(N[i + 1]) if N[i + 1] >= 0 else set()
+            for q in k.disc(N[i]): g.set(cx + q[0], y + 5 + i, cz + q[1], L.b if q in up or not up else T.st(OPP[outward(*q)]))
+        g.set(cx, y + 9, cz, 'mud_brick_wall'); g.set(cx, y + 10, cz, 'white_terracotta'); g.set(cx, y + 3, cz, lantern('lantern', True))
+    else:
+        for i, (q, h) in enumerate(((r, 3), (r - 1, 2))):
+            if q < 0: continue
+            b0 = y + 1 + i * 3
+            for a in range(-q, q + 1):
+                for b in range(-q, q + 1):
+                    for v in range(h + 1): g.set(cx + a, b0 + v, cz + b, W.b if v < h else T.b if i == 0 else W.b)
+                    if abs(a) == q and abs(b) == q: g.set(cx + a, b0 + h + 1, cz + b, 'mud_brick_wall') if i == 0 else None
+            for f, (dx, dz) in DIRS.items(): g.put(cx + dx * (q + 1), b0 + 1, cz + dz * (q + 1), wood % ('x' if dx else 'z')); g.set(cx + dx * q, b0 + 1, cz + dz * q, '#pale') if q else None
+        t = y + 1 + 3 + 3; g.set(cx, t, cz, 'mud_brick_wall'); g.set(cx, t + 1, cz, 'mud_brick_wall'); g.set(cx, t + 2, cz, 'white_terracotta')
 
 
 def wallrun(k, a, b, out, y0, h):
