@@ -99,16 +99,18 @@ def folk_snow(k):
 
 
 def folk_jungle(k):
-    g = k.g; disc(k, 6, 0, '#pave', '#base', kind='sq'); disc(k, 3, 0, 'water[level=0]', '#base', kind='sq')                                                      # four stone faces that look down the four avenues, out of a pool
+    g = k.g; disc(k, 6, 0, '#pave', '#base', kind='sq'); disc(k, 3, 0, 'water[level=0]', '#base', kind='sq')                                                      # a little temple tower in a pool, a light to each of the four avenues
     for y in range(0, 9):
         r = 2 if y < 7 else 1
         for dx in range(-r, r + 1):
             for dz in range(-r, r + 1):
                 if abs(dx) + abs(dz) < 2 * r + (y < 2 or r < 2): g.set(C + dx, y, Z + dz, '#stonew')
-    for f, (dx, dz) in DIRS.items():
-        sx, sz = abs(dz), abs(dx)
-        for q in (-1, 1): g.set(C + dx * 2 + sx * q, 5, Z + dz * 2 + sz * q, '#trim|st|%s|top' % OPP[f])                                                           # brows over closed eyes
-        g.set(C + dx * 3, 4, Z + dz * 3, '#stonew'); g.set(C + dx * 3, 3, Z + dz * 3, '#trim|sb|top'); [g.set(C + dx * 2 + sx * q, 2, Z + dz * 2 + sz * q, '#trim|sb|bottom') for q in (-1, 0, 1)]; [g.set(C + dx * 3 + sx * q, 1, Z + dz * 3 + sz * q, '#trim|sb|bottom') for q in (-1, 0, 1)]
+    for f, (dx, dz) in DIRS.items():                                    # in each side a niche with a light, a small pediment over it
+        sx, sz = abs(dz), abs(dx); a_, b_ = ('east', 'west') if dz else ('south', 'north')
+        for v in (3, 4): g.set(C + dx * 2, v, Z + dz * 2, 'air')
+        g.set(C + dx * 2, 3, Z + dz * 2, lantern(k.P['lamp'])); g.set(C + dx * 2, 2, Z + dz * 2, '#trim'); g.set(C + dx * 3, 2, Z + dz * 3, '#trim|sb|top')
+        for q in (-1, 1): g.set(C + dx * 3 + sx * q, 5, Z + dz * 3 + sz * q, '#trim|st|%s|bottom' % (a_ if q < 0 else b_)); g.set(C + dx * 3 + sx * q, 4, Z + dz * 3 + sz * q, '#trim|st|%s|top' % OPP[f])
+        g.set(C + dx * 3, 5, Z + dz * 3, '#trim'); g.set(C + dx * 3, 6, Z + dz * 3, '#trim|sb|bottom')
     g.set(C, 9, Z, '#gold'); g.set(C, 10, Z, 'lightning_rod[facing=up,powered=false,waterlogged=false]'); seats(k, 5); lamps(k, [(-5, 5), (5, 5)]) if False else None
     g.set(C - 5, 1, Z + 5, '#base'); g.set(C - 5, 2, Z + 5, lantern()); g.set(C + 5, 1, Z - 5, '#base'); g.set(C + 5, 2, Z - 5, BELL % 'floor'); [g.set(C + x, 1, Z + z, 'lily_pad') for x, z in ((3, 3), (-3, -2))] if False else None
 

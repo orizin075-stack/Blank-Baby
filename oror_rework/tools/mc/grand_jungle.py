@@ -1,4 +1,4 @@
-"""grand_jungle.py (r114): the temple of the jungle after Angkor Wat and the Bayon: a causeway between rails of stone over a broad moat, a gate with four faces, three galleries one above another, steep stairs, and on top five towers like buds of
+"""grand_jungle.py (r114): the temple of the jungle after Angkor Wat and the Bayon: a causeway between rails of stone over a broad moat, a gate under a tower, three galleries one above another, steep stairs, and on top five towers like buds of
 the lotus; the wood has begun to take it back - roots over the walls, moss in the joints, vines."""
 from grandkit import *  # noqa: F401,F403
 
@@ -33,12 +33,12 @@ def jungle(P):
             for a in range(-w, w + 1):
                 for b in range(-w, w + 1): g.set(C + s * 6 + a, y, 97 + b, (T.b if y < 2 else T.up(OPP[outward(a, b)]) if (a or b) else T.b)) if not (w and y == 5 and abs(a) + abs(b) == 2) else None
         g.set(C + s * 6, 6, 97, T.b); g.set(C + s * 6, 7, 97, 'gold_block'); g.set(C + s * 6, 8, 97, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
-    # ------------------------------------------------------------------------------------ the gate of faces, the outer gallery
+    # ------------------------------------------------------------------------------------ the gate, the outer gallery
     A = 3
     for a, b, c, d in ((17, 80, 83, 86), (17, 12, 23, 86), (77, 12, 83, 86)): gallery(k, a, b, c, d, 0, A, 7)
-    face(k, C, 83, 0, 6, 26, gate=True)
+    gopura(k, C, 83, 0, 6, 26, gate=True)
     for x, z in ((20, 83), (80, 83)): bud(k, x, z, 4, 0, 7, 16)
-    for x, z in ((20, 48), (80, 48)): face(k, x, z, 0, 4, 18, gate=False)
+    for x, z in ((20, 48), (80, 48)): gopura(k, x, z, 0, 4, 18, gate=False)
     # ------------------------------------------------------------------------------------ the first court: two libraries, two pools
     for s in (-1, 1):
         pool(k, C + s * 16, 71, 6, 4); library(k, C + s * 17, 60, s) if False else None
@@ -183,8 +183,8 @@ def bud(k, cx, cz, r, y, h, t, great=False):
     g.set(cx, top + 3, cz, 'gold_block'); g.set(cx, top + 4, cz, 'gold_block' if great else 'lightning_rod[facing=up,powered=false,waterlogged=false]'); g.set(cx, top + 5, cz, 'lightning_rod[facing=up,powered=false,waterlogged=false]') if great else None
 
 
-def face(k, cx, cz, y, r, h, gate):
-    """A tower with four faces that smile with closed eyes (Bayon), a lotus on its head."""
+def gopura(k, cx, cz, y, r, h, gate):
+    """A tower over a gate: on each side a balustered window under a pediment, a lotus on its head."""
     g = k.g; W, T = Mat('wall'), Mat('trim')
     for v in range(1 if y == 0 else 0, h + 1):
         q = r + (1 if v < 3 else 0) - (1 if v > h - 3 else 0)
@@ -197,19 +197,16 @@ def face(k, cx, cz, y, r, h, gate):
         m = n // 2
         def put(q, v, o, s):
             x, z = at(m + q, o); g.set(x, fy + v, z, s)
-        w = 3 if r > 5 else 2
-        for v in range(0, 11):                                          # the head comes out of the wall, rounded
-            hw = (w - 1 if v == 0 else w if v < 9 else w - 1)
-            for q in range(-hw, hw + 1): put(q, v, 1, W.b if v not in (9, 10) else T.b)
-            for q in range(-hw + 1, hw): put(q, v, 2, W.b) if 0 < v < 8 else None
-        for q in range(-w - 1, w + 2): put(q, 10, 1, T.b); put(q, 11, 1, T.st(OPP[f])) if abs(q) <= w else None   # the diadem
-        for s in (-1, 1):
-            e = 1 if w == 2 else 2
-            put(s * e, 6, 2, 'mossy_stone_brick_stairs[facing=%s,half=top,shape=straight,waterlogged=false]' % OPP[f]); put(s * e, 7, 2, T.b)     # brows, closed lids
-            put(s, 6, 2, 'stone_brick_slab[type=top,waterlogged=false]') if w > 2 else None
-            put(s * (w + 1), 5, 1, T.b); put(s * (w + 1), 4, 1, T.b); put(s * (w + 1), 3, 1, 'gold_block')
-            put(s, 2, 2, T.up(OPP[f]) if w > 2 else T.b)
-        put(0, 5, 3, W.b); put(0, 4, 3, T.st(OPP[f], 'top') if False else W.b); put(0, 6, 2, W.b); put(0, 2, 2, T.b); put(0, 1, 2, W.b); put(0, 2, 3, 'mossy_stone_brick_slab[type=bottom,waterlogged=false]')
+        w = 3 if r > 5 else 2; a_, b_ = (('east', 'west') if f in ('north', 'south') else ('south', 'north'))
+        for v in range(0, 8):                                           # a window with stone balusters between two pilasters (as in every gallery at Angkor)
+            for q in range(-w, w + 1):
+                if abs(q) == w: put(q, v, 1, T.b if v in (0, 1, 7) else W.b)
+                elif v in (0, 7): put(q, v, 1, T.b)
+                elif abs(q) < w: put(q, v, 0, T.b if v in (1, 6) else 'stone_brick_wall'); put(q, v, -1, W.b) if 1 < v < 6 else None
+        for q in range(-w - 1, w + 2): put(q, 8, 1, T.b); put(q, 8, 2, T.sb('top')); put(q, 0, 2, T.up(OPP[f]))
+        for v, hw in ((9, w), (10, w - 1), (11, max(0, w - 2)), (12, 0)):    # the pediment over it, its sides rising to a point, a gilded boss in the middle
+            for q in range(-hw, hw + 1): put(q, v, 1, (T.st(a_ if q < 0 else b_) if hw else T.sb()) if abs(q) == hw and (q or not hw) else W.b)
+        put(0, 9, 2, 'gold_block'); put(-w - 1, 9, 1, T.sb()); put(w + 1, 9, 1, T.sb())
     top = y + h
     for i, q in enumerate((r, r - 1, r - 1, r - 2, r - 3, r - 4)):
         for dx in range(-r, r + 1):
