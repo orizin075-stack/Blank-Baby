@@ -101,7 +101,7 @@ class Home:
         return 'stairs' in s and 'half=bottom' in s or 'slab' in s and 'type=bottom' in s
 
     def reach(self, block=()):
-        a = self.start; seen = {a}; Q = [a]; lad = lambda c: name(self.g.get(*c)) == 'ladder'; L = getattr(self, 'lim', (3, 52))
+        a = self.start; seen = {a}; Q = [a]; lad = lambda c: not self.feet and name(self.g.get(*c)) == 'ladder'; L = getattr(self, 'lim', (3, 52))
         while Q:
             n = []
             for (x, y, z) in Q:
@@ -120,6 +120,11 @@ class Home:
             Q = n
         return seen
 
+    feet = False
+
+    def _walled(self, c):
+        return all(any(not is_open(self.g.get(c[0] + dx * q, c[1] + 1, c[2] + dz * q)) for q in range(1, 20)) for dx, dz in DIRS.values())
+
     def _roofed(self, c):
         return any(not is_open(self.g.get(c[0], y, c[2])) for y in range(c[1] + 2, min(64, c[1] + 16)))
 
@@ -128,6 +133,7 @@ class Home:
         g, P = self.g, self.P; left = []
         R = self.reach(); room = {c for c in R if self._roofed(c) and not self._low(c) and (box is None or box[0] <= c[0] <= box[2] and box[1] <= c[2] <= box[3])}; used = set()
         free = lambda c: c in room and c not in used and c not in self.keepoff and name(g.get(*c)) in (None, 'air') and not self._low((c[0], c[1] - 1, c[2])) and name(g.get(c[0], c[1] - 1, c[2])) != 'ladder'
+        self.feet = True; onfoot = self.reach({q for q, v in g.c.items() if v and '_door[' in v}) & room; onfoot = onfoot if len(onfoot) > 12 else self.reach(); self.feet = False       # (r114) where a villager comes to: he climbs no ladder, and stood under his bed all night; and within doors: two beds had been made on a chimney's shoulder
         ys = sorted({c[1] for c in room}); floors = [y for y in ys if sum(1 for c in room if c[1] == y) >= 5]
         if not floors:
             return ['no room at all from %s' % (self.start,)]
@@ -138,8 +144,8 @@ class Home:
         for what, where, many in items:
             for _ in range(many):
                 fl = floors[0] if where == 'low' else floors[-1]; order = [y for y in ([fl] + [f for f in (floors if where == 'low' else floors[::-1]) if f != fl])]; done = False
-                for y in order:
-                    cs = [c for c in room if c[1] == y and free(c)]
+                for y, walk in [(y, w) for w in ((2, 1, 0) if what == 'bed' else (0,)) for y in order]:
+                    cs = [c for c in room if c[1] == y and free(c) and (not walk or c in onfoot and (walk == 1 or self._walled(c)))]
                     if what == 'bed':
                         op = []
                         for c in cs:

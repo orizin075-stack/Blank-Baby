@@ -386,7 +386,7 @@ class House(Castle, Home):
         """Where one comes to on foot from the start, on its own ground and a step beyond. Whether a place can be stood on is asked once, not for each thing that is to be put somewhere (it took a minute)."""
         g = self.g.c; n = len(g)
         if getattr(self, '_n', None) != n or not self.fitting: self._n, self._ok, self._box = n, {}, (min(k[0] for k in g) - 1, max(k[0] for k in g) + 1, min(k[2] for k in g) - 1, max(k[2] for k in g) + 1)
-        ok, (x0, x1, z0, z1) = self._ok, self._box; lad = lambda c: (g.get(c) or '').startswith('minecraft:ladder'); a = self.start; seen = {a}; Q = [a]
+        ok, (x0, x1, z0, z1) = self._ok, self._box; lad = lambda c: not self.feet and (g.get(c) or '').startswith('minecraft:ladder'); a = self.start; seen = {a}; Q = [a]
         def stand(c):
             v = ok.get(c)
             if v is None: v = ok[c] = self._stand(c)
