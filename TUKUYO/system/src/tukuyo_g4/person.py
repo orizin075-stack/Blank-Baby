@@ -67,6 +67,8 @@ def how_it_is(data):
     if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
     y=w.get('asked_ahead')
     if y:out.append(f"先に聞いておいた答えと、あとで教わった答えをくらべた回数：同じ {y['said_the_same']}、ちがう {y['said_another']}")
+    z=w.get('found_odd')
+    if z:out.append(f"変だと思った教え：{z['times']}（そのうち、2回言われたもの：{z['insisted_on']}）")
     if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
     return out,d
 

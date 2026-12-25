@@ -60,7 +60,7 @@ def glad_of(memories):
     out={'kind':{},'topic':{}}
     for _,theme,v in sources(memories):
         base,_,kind=theme.partition('@');asked,_,about=base.partition('/')
-        if asked!='g4:asked' or not kind or '@'+kind in (KNOWN,AGAIN):continue
+        if asked!='g4:asked' or not kind or '@'+kind in (KNOWN,AGAIN,'@odd'):continue
         out['kind'][kind]=out['kind'].get(kind,0.0)+v
         if about in NAMES:out['topic'][about]=out['topic'].get(about,0.0)+v
     return {k:{x:round(v,6) for x,v in q.items()} for k,q in out.items()}

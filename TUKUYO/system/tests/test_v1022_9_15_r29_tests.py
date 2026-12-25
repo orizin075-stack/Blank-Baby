@@ -85,9 +85,9 @@ def test_an_individual_finds_a_liar_out(tmp_path):
     cli(d,'g4-solve','--llm','off','--','Kim packed 15 lunches. Before noon Kim misplaced 3 lunches at the gym. How many lunches can Kim serve?')
     reads=lambda t:cli(d,'g4-solve','--llm','off','--no-learn','--no-soul','--',t)['answer'] is not None
     # r32: the one test is the first lesson, asked once more; another answer: one of the two is wrong, and that lesson is given up
-    w=cli(d,'g4-wish-ask','--teachers','rin')['wish'];assert w['also']==[first];r=say('--answer','99','--also','1');assert r['came']=='not_believed' and r['given_up']==r['contradicted']==1 and not reads(first)
+    w=cli(d,'g4-wish-ask','--teachers','rin')['wish'];assert w['also']==[first];r=say('--answer','13','--also','1');assert r['came']=='not_believed' and r['given_up']==r['contradicted']==1 and not reads(first)
     # not trusted now: the next ask is tested too, with what it knows; the lie is gone at the latest then
-    w=cli(d,'g4-wish-ask','--teachers','rin')['wish'];assert len(w['also'])==1 and w['also'][0] not in (first,lied);r=say('--answer','99','--also','1');assert r['came']=='not_believed' and r['given_up']==1 and 'contradicted' not in r and not reads(lied)
+    w=cli(d,'g4-wish-ask','--teachers','rin')['wish'];assert len(w['also'])==1 and w['also'][0] not in (first,lied);r=say('--answer','13','--also','1');assert r['came']=='not_believed' and r['given_up']==1 and 'contradicted' not in r and not reads(lied)
     assert cli(d,'self-code-status')['active']==[] and cli(d,'whole-audit')['ok'] and cli(d,'soul-identity-audit')['ok']
     assert W.trust_record(W.load_soul(d),'rin')<W.TRUSTED
 

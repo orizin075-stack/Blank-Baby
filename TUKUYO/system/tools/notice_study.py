@@ -71,7 +71,7 @@ class Teacher:
 class Child:
     """the asking of one child in the model, with the functions it asks with; new: r37 (it asks ahead, and its tests are of the topic it is gladdest of), or as r36"""
     def __init__(s,ps,taught,why,new):
-        s.by={x['id']:x for x in ps};s.taught=taught;s.es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(ps) if x['id'] in why};s.soul=T.newborn();s.em=dict(H.AT_FIRST);s.mem=[];s.n=len(ps)+1;s.kept={};s.new=new;s.log=[]
+        s.by={x['id']:x for x in ps};s.taught=taught;s.es={x['id']:{'text':x['text'],'why':why[x['id']],'met':1,'first':i+1} for i,x in enumerate(ps) if x['id'] in why};s.soul=T.newborn();s.em=dict(H.AT_FIRST);s.mem=[];s.n=len(ps)+1;s.kept={};s.new=new;s.log=[];s.sense=None                # sense (r38, sense_study.py): what finds a lesson odd
     def lives(s,rows):
         from tukuyo_v1022.lesson_outcome import LAW
         for kind,v,imp,theme,rel in rows:s.soul=W._apply_experience_mutation(s.soul,kind,v,imp,theme,rel,law=LAW);x=H.took(kind,v,imp,rel,s.soul);s.em=H.step(s.em,x);s.mem=(s.mem+[{'kind':kind,'theme':theme,'took':x}])[-128:]
@@ -98,11 +98,11 @@ class Child:
             _,wrong,rows=K.judge(s.es,turn,says(turn),s.soul,need);bad=[q['again'] for q in turn['tests'] if q.get('again') and q.get('right') is False];s.gives_up(me,wrong,bad);s.lives(rows);s.log.append({'id':None,'answers':len(turn['tests'])+len(turn.get('ahead') or []),'found':bool(wrong or bad)});return True
         i=w['wish']['id'];e=s.es[i];x=s.by[i];right=tc.teaches(x,w['wish']['kind']);due=K.due(s.es,z,me,need);q=K.again(s.es,me,need) if due==1 else None
         more=[{'id':j,'text':s.es[j]['text']} for j in AH.also(s.es,me,i,glad,lambda es:p(es)['wish'])] if s.new else [];Q.asked_now(e,w,s.n,[me],[q] if q else known(due),more);s.n+=1;turn=e['wish']['turns'][-1]
-        h=Q.heard(e,[{'teacher':me,**{k:v for k,v in T.page(x,not right).items() if k!='text'},**says(turn)}],s.soul,s.es,need);s.gives_up(me,h['wrong'],h['contradicted']);learned=False
+        h=Q.heard(e,[{'teacher':me,**{k:v for k,v in T.page(x,not right).items() if k!='text'},**says(turn)}],s.soul,s.es,need,s.sense);s.gives_up(me,h['wrong'],h['contradicted']);learned=False
         if x['sort']=='form' and h['what'] not in (None,Q.CANNOT):
             learned=i in s.taught;e['wish']['came']='learned' if learned else 'not_learned';h['lesson']={'problems':4,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':4*learned,'still_not':4*(not learned)}
             if learned:e['grown']={'seq':s.n};s.kept[i]=right
-        two=(turn.get('two_answers') or {}).get('same') is False;s.lives(Q.felt(h,w['wish']['kind'],me,e['wish']['came']));s.log.append({'id':i,'answers':1+len(turn['tests'])+len(more),'found':bool(h['wrong'] or h['contradicted'] or two),'two':two,'learned':learned,'believed':h['what'] is not None});return True
+        two=(turn.get('two_answers') or {}).get('same') is False;s.lives(Q.felt(h,w['wish']['kind'],me,e['wish']['came']));s.log.append({'id':i,'answers':1+len(turn['tests'])+len(more),'found':bool(h['wrong'] or h['contradicted'] or two or turn.get('odd')),'two':two,'odd':bool(turn.get('odd')),'wrongly_taught':not right,'learned':learned,'believed':h['what'] is not None});return True
 
 def part_whole(a):
     taught,why,_=T.table(a);out={};k=a.kind;G.SEED=SEED;ps0=[x for x in a.problems if x['sort']=='form'] if a.all_taught else a.problems
@@ -118,6 +118,7 @@ def part_whole(a):
         out[name]={x:round(st.mean(r[x] for r in rows),4) for x in rows[0]}
     return {'kind':k,'all_taught':a.all_taught,'lives':LIVES,**out}
 
+TEACHER=Teacher                                                  # sense_study.py has one more
 def _world_ja(shard):
     f=lambda t,n:t.format(**dict(zip('abc',n)));out=[];q=T.seeded(SEED,'ja',shard)
     for i,(_,t,by,ns) in enumerate([*X.JA,*JA_MORE]):
@@ -141,16 +142,17 @@ def part_life(a):
     """a real individual and one teacher, until nothing is left (--ja: 28 wordings in Japanese, honest for 8 asks; else a third of half A, 20)"""
     i,m=map(int,a.shard.split('/'));world=_world_ja(a.shard) if a.ja else a.problems[i-1::m];by={x['text']:x for x in world};o=LS.One(a.tree or HERE,a.work/'one',a.trust);say=a.work/'say.json';log=[]
     for x in world:o('g4-solve','--llm','off','--',x['text'])
-    tc=Teacher(a.kind,a.shard,8 if a.ja else 20);seconds=[];true=[]
+    tc=TEACHER(a.kind,a.shard,8 if a.ja else 20);tc.kinds={x['id']:e.get('why') for e in _record(o).values() for x in [by.get(e['text'])] if x};seconds=[];true=[];odd={}
     while len(log)<5*len(world):
         t=time.time();quick=dict(tc.quick);w=o('g4-wish-ask','--teachers',S.ME)['wish']
         if not w:break
         reply=_says(tc,by,S.ME,w,F.memories(o.d),len(log));say.write_text(json.dumps([reply]),encoding='utf-8');r=o('g4-wish-reply',say);assert r.get('ok'),r;seconds.append(time.time()-t)
+        if r.get('odd'):odd.setdefault(w['text'],[]).append(reply.get('answer'))
         z=r.get('two_answers');true.append(not z or (z['before'],z['now'])==(quick.get(w['text']),reply.get('answer')) and z['before']!=z['now'])      # what it says of the two answers is what was said
-        log.append({'taught':not w.get('review'),'answers':(not w.get('review'))+len(w.get('also') or []),'noticed':bool(r.get('two_answers') or r.get('contradicted') or any(x.get('right') is False for x in r.get('tests') or [])),'two':bool(r.get('two_answers')),'closer':w['kind']=='ahead','came':r['came']})
+        log.append({'taught':not w.get('review'),'answers':(not w.get('review'))+len(w.get('also') or []),'odd':bool(r.get('odd')),'noticed':bool(r.get('odd') or r.get('two_answers') or r.get('contradicted') or any(x.get('right') is False for x in r.get('tests') or [])),'two':bool(r.get('two_answers')),'closer':w['kind']=='ahead','came':r['came']})
     ans=dict(zip(by,T.reading(o.d,list(by))));at=next((k for k,x in enumerate(log) if x['noticed'] and k>=tc.honest),None);soul=o.soul()
     return {'ok':all(X._audits(o).values()) and all(true),**({'tree':json.loads((a.tree/'STATUS.json').read_text(encoding='utf-8'))['release_version']} if a.tree else {}),'kind':a.kind,'ja':a.ja,'shard':a.shard,'asks':len(log),'taught':sum(x['taught'] for x in log),'answers':sum(x['answers'] for x in log),'noticed_at':at,'lies_told':sum(not v for v in tc.told.values()),
-            'two_answers':sum(x['two'] for x in log),'closer':sum(x['closer'] for x in log),'forms':sum(x['sort']=='form' for x in world),'right':sum(T.same(ans[x['text']],x['answer']) for x in world if x['sort']=='form'),'wrong':sum(ans[x['text']] is not None and not T.same(ans[x['text']],x['answer']) for x in world),
+            'two_answers':sum(x['two'] for x in log),'closer':sum(x['closer'] for x in log),'odd':sum(x['odd'] for x in log),'odd_and_kept':sum(any(T.same(ans[t],y) for y in ys) for t,ys in odd.items()),'forms':sum(x['sort']=='form' for x in world),'right':sum(T.same(ans[x['text']],x['answer']) for x in world if x['sort']=='form'),'wrong':sum(ans[x['text']] is not None and not T.same(ans[x['text']],x['answer']) for x in world),
             'trust':T._trust(soul,S.ME),'scars':len(soul['scars']),'heart':X._emotion(o)['emotion'],'status':Q.status(o.d),'seconds_per_ask':round(st.mean(seconds),2)}
 
 def _wait(o,by,say,limit=60):

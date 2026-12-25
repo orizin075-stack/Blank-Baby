@@ -22,13 +22,20 @@ from __future__ import annotations
 
 AT_ONCE=2         # asked ahead alone, with one it knows
 
+def _bad(t):return (t.get('two_answers') or {}).get('same') is False or bool(t.get('odd'))      # another answer than before, or an odd one (r38, sense.py)
+def _let_go(t):return bool(t.get('let_go') or (t.get('two_answers') or {}).get('let_go'))       # the person wanted to try again (wish.once_more)
+
 def compared(entries,teacher):
-    """the comparisons of what this teacher said ahead and later, in their order: [(seq, the same?)]"""
-    return sorted((t['seq'],t['two_answers']['same']) for e in entries.values() for t in (e.get('wish') or {}).get('turns') or [] if t.get('two_answers') and t['to']==[teacher])
+    """the comparisons of what this teacher said ahead and later, and the odd answers (r38), in their order: [(seq, the same?)]"""
+    return sorted((t['seq'],not _bad(t)) for e in entries.values() for t in (e.get('wish') or {}).get('turns') or [] if (t.get('two_answers') or t.get('odd')) and t['to']==[teacher])
 
 def differed(e,teacher):
-    """how often this teacher said two things about this problem"""
-    return sum(not t['two_answers']['same'] and not t['two_answers'].get('let_go') for t in (e.get('wish') or {}).get('turns') or [] if t.get('two_answers') and t['to']==[teacher])
+    """how often this teacher said two things about this problem, or an odd one"""
+    return sum(_bad(t) and not _let_go(t) for t in (e.get('wish') or {}).get('turns') or [] if t['to']==[teacher])
+
+def odd(e,teacher):
+    """how often this teacher taught it something odd about this problem (r38)"""
+    return sum(bool(t.get('odd')) and not _let_go(t) for t in (e.get('wish') or {}).get('turns') or [] if t['to']==[teacher])
 
 def closer(entries,teacher):
     """is it looking closer at this teacher? since they said two things, until NEED comparisons in a row were the same"""
@@ -65,7 +72,7 @@ def alone(entries,teacher,pick):
         n=pick(rest)
         if not n:break
         out.append(n['id']);rest.pop(n['id'])
-    keeps=[(t['seq'],i) for i,e in entries.items() for t in (e.get('wish') or {}).get('turns') or [] if t.get('two_answers') and not t['two_answers']['same'] and t['to']==[teacher]]
+    keeps=[(t['seq'],i) for i,e in entries.items() for t in (e.get('wish') or {}).get('turns') or [] if _bad(t) and t['to']==[teacher]]
     return (max(keeps)[1],out) if out and keeps else None
 
 def order(turn):
