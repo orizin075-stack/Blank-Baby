@@ -6,12 +6,12 @@ C = 50
 
 
 def kara(P):
-    k = Castle('keep', P, 31,
+    k = Castle('keep', P, 31, work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', 'dark_prismarine'), frieze=('blue_glazed_terracotta dark_prismarine', dict(lay='two')),
                wall=('red_concrete', dict()),
                red=('red_concrete red_nether_bricks', dict(eave=1)),
                base=('stone_bricks', dict()),
                trim=('smooth_quartz diorite', dict()),
-               roof=('bamboo_mosaic', dict()),
+               roof=('bamboo_mosaic bamboo_planks', dict(course=3)),
                ridge=('bamboo_planks', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')),
                wood=('mangrove_planks', dict()), floor=('polished_granite', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()),
                pave=('smooth_stone polished_andesite', dict(lay='tile')))

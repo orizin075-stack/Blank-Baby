@@ -6,11 +6,11 @@ C = 50
 
 
 def ash(P):
-    k = Castle('keep', P, 91,
-               wall=('polished_blackstone_bricks', dict()),
+    k = Castle('keep', P, 91, work='lintel bracket frieze blind', frieze=('chiseled_polished_blackstone gilded_blackstone', dict(lay='two')),
+               wall=('polished_blackstone_bricks cracked_polished_blackstone_bricks', dict(vary=.2)),
                base=('polished_blackstone polished_blackstone_bricks', dict()), rock=('smooth_basalt basalt[axis=y] blackstone blackstone polished_blackstone', dict(wild=True, base=.35, cloud=1., foot=5, scale=4)),
                trim=('red_nether_bricks', dict()), horn=('bone_block[axis=y] smooth_sandstone', dict()),
-               roof=('nether_bricks', dict()), fire=('shroomlight magma_block magma_block', dict(wild=True, base=.45, cloud=1.2, foot=0, scale=1.7, eave=0)),
+               roof=('nether_bricks red_nether_bricks', dict(course=4)), fire=('shroomlight magma_block magma_block', dict(wild=True, base=.45, cloud=1.2, foot=0, scale=1.7, eave=0)),
                floor=('polished_blackstone', dict(foot=0)), beam=('mangrove_planks', dict()), glass=('orange_stained_glass_pane', dict()),
                pave=('polished_deepslate polished_blackstone_bricks', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); k.ball = 'shroomlight'

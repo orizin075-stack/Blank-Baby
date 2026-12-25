@@ -12,8 +12,8 @@ def ogive(q, w, h):
 
 
 def sand(P):
-    k = Castle('keep', P, 41,
-               wall=('smooth_sandstone sandstone', dict()),
+    k = Castle('keep', P, 41, work='lintel frieze blind', niche=(None, '#tile'), frieze=('cyan_glazed_terracotta prismarine_bricks', dict(lay='two')),
+               wall=('smooth_sandstone cut_sandstone sandstone', dict(vary=.2, course=5)),
                base=('cut_sandstone sandstone', dict()),
                trim=('smooth_quartz', dict()),
                roof=('prismarine_bricks', dict()),

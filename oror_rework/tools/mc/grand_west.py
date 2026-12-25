@@ -7,11 +7,11 @@ C = 50
 
 
 def west(P):
-    k = Castle('keep', P, 11,
-               wall=('calcite', dict()),
-               base=('stone_bricks', dict()),
-               trim=('smooth_quartz diorite', dict()),
-               roof=('dark_prismarine', dict()),
+    k = Castle('keep', P, 11, frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')),
+               wall=('quartz_bricks calcite polished_diorite', dict(vary=.3, course=6)),
+               base=('stone_bricks cracked_stone_bricks andesite', dict(vary=.18)),
+               trim=('polished_diorite diorite', dict()),
+               roof=('dark_prismarine warped_planks', dict(course=4)),
                floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
                pave=('polished_andesite stone_bricks', dict(lay='tile')))
     k.slim = (1.3, 1.0) 

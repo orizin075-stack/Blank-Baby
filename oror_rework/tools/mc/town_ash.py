@@ -7,8 +7,8 @@ ML, SM = 'mangrove_log', 'stripped_mangrove_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=ML, st='mangrove_stairs', slab='mangrove_slab', plank='mangrove_planks', trap='mangrove_trapdoor', fence='nether_brick_fence', door='mangrove_door', flowers=None, bush=None, weed='crimson_roots', bloom=('crimson_roots', 'crimson_fungus'), yard=('blackstone', 'smooth_basalt', 'gravel'), pile=ML, lamp='lantern'); P.update(k)
-    k = House(nm, P, seed, wall=('polished_blackstone_bricks', dict()), base=('polished_blackstone polished_blackstone_bricks', dict()),
-              trim=('nether_bricks', dict()), roof=('red_nether_bricks', dict()), ridge=('polished_blackstone_bricks', dict(foot=0)), horn=('bone_block[axis=y] smooth_sandstone', dict()),
+    k = House(nm, P, seed, fine='wall', work='lintel bracket frieze', frieze=('chiseled_polished_blackstone gilded_blackstone', dict(lay='two')), wall=('polished_blackstone_bricks cracked_polished_blackstone_bricks', dict(vary=.2)), base=('polished_blackstone polished_blackstone_bricks', dict()),
+              trim=('nether_bricks', dict()), roof=('red_nether_bricks nether_bricks', dict(course=4)), ridge=('polished_blackstone_bricks', dict(foot=0)), horn=('bone_block[axis=y] smooth_sandstone', dict()),
               fire=('shroomlight magma_block magma_block', dict(wild=True, base=.45, cloud=1.2, foot=0, scale=1.7, eave=0)), clay=('terracotta red_terracotta', dict()), floor=('polished_blackstone', dict(foot=0)), beam=('mangrove_planks', dict()), glass=('orange_stained_glass_pane', dict()), flue=('nether_bricks', dict()),
               pave=('polished_deepslate polished_blackstone_bricks', dict(lay='tile')))
     k.ball = 'shroomlight'; return k

@@ -7,12 +7,12 @@ GL = ('purple', 'magenta', 'black', 'purple', 'blue')
 
 
 def dark(P):
-    k = Castle('keep', P, 81,
-               wall=('deepslate_bricks', dict()),
+    k = Castle('keep', P, 81, frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')),
+               wall=('deepslate_bricks cracked_deepslate_bricks tuff_bricks', dict(vary=.2, course=6)),
                base=('deepslate_tiles', dict()),
                rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(wild=True, base=.3, cloud=1., foot=6, scale=3.5)),
                trim=('polished_andesite andesite', dict()),
-               roof=('polished_blackstone_bricks', dict()),
+               roof=('polished_blackstone_bricks deepslate_tiles', dict(course=4)),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()),
                pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
     k.slim = (1.12, 1.0)

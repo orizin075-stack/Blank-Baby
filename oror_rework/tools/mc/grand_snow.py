@@ -6,12 +6,12 @@ C = 50
 
 
 def snow(P):
-    k = Castle('keep', P, 61,
-               wall=('bricks', dict()),
+    k = Castle('keep', P, 61, frieze=('blue_glazed_terracotta smooth_quartz', dict(lay='two')),
+               wall=('bricks granite', dict(vary=.15)),
                white=('smooth_quartz calcite', dict(eave=1)),
                base=('stone_bricks', dict()),
                trim=('smooth_quartz diorite', dict()),
-               roof=('dark_prismarine', dict()),
+               roof=('dark_prismarine warped_planks', dict(course=4)),
                timber=('stripped_spruce_log[axis=x] spruce_planks', dict()), wood=('dark_oak_planks', dict()),
                red=('red_concrete red_nether_bricks', dict()), white2=('smooth_quartz', dict(foot=0)), blue=('blue_concrete', dict()), sky=('light_blue_concrete', dict(foot=0)), green=('green_concrete dark_prismarine', dict()),
                gold=('gold_block', dict()), yellow=('yellow_concrete', dict(foot=0)), orange=('orange_concrete', dict(foot=0)), teal=('oxidized_cut_copper', dict(foot=0)), purple=('purple_concrete', dict(foot=0)),

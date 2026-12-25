@@ -6,7 +6,7 @@ C = 50
 
 
 def ice(P):
-    k = Castle('keep', P, 101,
+    k = Castle('keep', P, 101, work='lintel frieze blind', niche=(None, 'blue_ice'), frieze=('chiseled_quartz_block light_blue_concrete', dict(lay='two')),
                wall=('packed_ice blue_ice', dict(foot=6)),
                crys=('packed_ice', dict()), deep=('blue_ice', dict(foot=0)),
                base=('dark_prismarine', dict()), rock=('snow_block cobbled_deepslate deepslate deepslate_tiles', dict(wild=True, base=.4, cloud=.9, foot=5, scale=4)),

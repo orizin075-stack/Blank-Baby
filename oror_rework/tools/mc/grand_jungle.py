@@ -6,8 +6,8 @@ C = 50
 
 
 def jungle(P):
-    k = Castle('keep', P, 71,
-               wall=('stone_bricks mossy_stone_bricks', dict(foot=3)),
+    k = Castle('keep', P, 71, work='lintel bracket frieze blind', niche=('sandstone_wall', None), frieze=('chiseled_stone_bricks chiseled_sandstone', dict(lay='two')),
+               wall=('stone_bricks cracked_stone_bricks andesite mossy_stone_bricks', dict(vary=.2, foot=3)),
                base=('stone_bricks mossy_stone_bricks', dict(foot=2)),
                trim=('smooth_sandstone sandstone', dict()),
                roof=('tuff_bricks', dict()),

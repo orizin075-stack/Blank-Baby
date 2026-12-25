@@ -6,12 +6,12 @@ C = 50
 
 
 def wa(P):
-    k = Castle('keep', P, 21,
+    k = Castle('keep', P, 21, work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None),
                wall=('smooth_quartz calcite', dict(eave=1)),
                base=('polished_andesite andesite stone', dict(vary=.55)),
                trim=('polished_deepslate', dict()),
                quoin=('smooth_stone polished_andesite', dict()),
-               roof=('deepslate_tiles', dict()),
+               roof=('deepslate_tiles polished_deepslate', dict(course=3)),
                wood=('dark_oak_planks', dict()), beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()),
                pave=('light_gray_concrete_powder smooth_stone', dict(lay='tile')))
     g = k.g; W, T, BS, R, D = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'), Mat('wood'); A, B2, K = 5, 13, 22    # the lower yard, the upper one, the keep's foot

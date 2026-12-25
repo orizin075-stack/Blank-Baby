@@ -113,6 +113,7 @@ class Castle:
     def __init__(self, name, P, seed=0, **roles):
         self.n, self.P, self.dir, self.dark = name, P, P['dir'], P.get('dark', False); self.g = Big(seed); self.roles = {}; self.floors = {}; self.guns = []; self.seed = seed; self.gate = None; self.start = None; self.ball = 'gold_block'
         for k, v in roles.items():
+            if k in ('work', 'bracket', 'niche', 'fine', 'frame'): setattr(self, k, v); continue
             pal, opt = v if isinstance(v, tuple) else (v, {}); self.roles[k] = (pal.split() if isinstance(pal, str) else pal, dict(opt))
 
     M = staticmethod(Mat)
@@ -342,7 +343,7 @@ class Castle:
                 for i in range(0, n + 1):
                     x, z = (X1 - i if sx else X0 + i), (Z1 - i if sz else Z0 + i); t = H.get((x, z))
                     if t is None: continue
-                    yy = math.ceil(round(t * 2) / 2) + y; g.set(x, yy, z, T.sb())
+                    t = round(t * 2) / 2; g.set(x, y + math.ceil(t) - (t != int(t)), z, T.sb() if t == int(t) else T.b)      # (on a half block the ridge fills the other half: a slab over it hung in the air)
         if gable:
             lo, hi = (X0 + gi, X1 - gi) if gable == 'x' else (Z0 + gi, Z1 - gi); m = ((Z0 + Z1) if gable == 'x' else (X0 + X1)) / 2; half = (D_ if gable == 'x' else W_) / 2
             for u, du in ((lo, -1), (hi, 1)):
@@ -372,7 +373,7 @@ class Castle:
         return {(a, b) for a in range(-n, n + 1) for b in range(-n, n + 1) if abs(a) + abs(b) <= m} if shape in ('oct', 'spire') else {(a, b) for a in range(-n, n + 1) for b in range(-n, n + 1) if math.hypot(a, b) <= n + .35}
 
     def spire(self, cx, cz, r, y, h, role='roof', shape='round', flare=1.3, p=1.0, tip=None, lucarne=True, trim='trim', ball=None):
-        """A steep roof on a tower: rings of eight straight sides, each drawn in by one block over the last and rounded off with stairs, eased out at the eaves; hollow, a ball and a point. (No little windows: on so small a roof they were lumps.)
+        """A steep roof on a tower: rings of eight straight sides, each drawn in by one block over the last and rounded off with stairs, eased out at the eaves; hollow, a ball and a point.
         slim: how much taller, and how far it is drawn in between eaves and point (a needle, not a cone)."""
         if r >= 3: h = int(h * self.slim[0]); p = self.slim[1] if p == 1.0 else p
         g, R, T = self.g, Mat(role), Mat(trim); e = max(1, int(round(r + flare))); r0 = max(1, int(math.floor(r + .5))); kind = 'sq' if shape == 'sq' else 'spire'; m = lambda n: int(1.414 * n + .5)
@@ -388,6 +389,13 @@ class Castle:
                 elif q in inn: g.set(*c, AIR)
                 else: g.set(*c, R.b)
         for q in ring(2 * e) - self.disc(r0, kind): g.put(cx + q[0], y - 1, cz + q[1], T.up(OPP[outward(*q)]))        # what the eaves rest on
+        if lucarne and r >= 4 and h >= 11 and kind != 'sq':              # to each side a small window in the slope, its hood of tiles
+            n = (N[3] + 1) // 2
+            for f, (dx, dz) in DIRS.items():
+                x, z = cx + dx * n, cz + dz * n
+                g.set(x, y + 3, z, '#glass'); g.set(x, y + 4, z, '#glass'); g.set(x + dx, y + 2, z + dz, T.sb('top')); g.set(x + dx, y + 5, z + dz, R.st(OPP[f])); g.set(x, y + 5, z, R.b)
+                for q in (-1, 1):
+                    for v in (3, 4): g.set(x + abs(dz) * q, y + v, z + abs(dx) * q, R.b)
         for k, s in enumerate(tip or (T.b, ball or self.ball, 'lightning_rod[facing=up,powered=false,waterlogged=false]')): g.set(cx, y + h + 1 + k, cz, s)
         return y + h
 
@@ -870,10 +878,108 @@ class Castle:
                 for q in range(1, 7): g.set(a, y + q, b, AIR) if not g.empty(a, y + q, b) else None
         self.guns.append((x, y + 1, z))
 
+    # ================================================================================================ the mason's finish
+    fine = 'wall stonew red lime white brick pale'                      # the faces that are worked
+    work = 'quoin lintel bracket blind frieze'                          # what is done to them in this country
+    bracket, niche, frame = 'trim', (None, None), 'trim'                # of what its brackets are; what stands in a blind window, and what is behind it; what frames a window
+
+    def dress(self):
+        """(The user, of the clean walls: "なんというかのっぺりしてる": clean, yes, but flat.) What a mason does to a face once it stands, everywhere by the same rules: long and short stones up its corners; a lintel and a sill to each window; a row of small brackets
+        under what juts out, a carved band under each belt; and wherever a great piece of wall is left with nothing on it, blind windows set back in it, storey over storey, a string between them. Only outside, only where the sky is, never where one walks."""
+        g = self.g; T = Mat('trim'); L_ = Mat(self.frame) if self.frame in self.roles else T; C_ = g.c; plain = {'#' + r for r in self.fine.split() if r in self.roles}; H = {}
+        if 'trim' not in self.roles: return
+        solid = lambda s: s is not None and s != AIR
+        for (x, y, z), s in C_.items():
+            if solid(s) and y > H.get((x, z), -99): H[(x, z)] = y
+        fl = {}
+        for (x, z), y in self.floors.items(): fl[(x, z)] = max(y, fl.get((x, z), -99))
+        free = lambda x, y, z: not solid(C_.get((x, y, z)))
+        def out(x, y, z, dx, dz):                                       # does the face look into the open
+            for d in range(1, 6):
+                if not free(x + dx * d, y, z + dz * d): return False
+                if H.get((x + dx * d, z + dz * d), -99) < y: return True
+            return False
+        def high(x, y, z): return y - max((fl.get((x + a, z + b), 0) for a in (-1, 0, 1) for b in (-1, 0, 1) if fl.get((x + a, z + b), 0) <= y), default=0)
+        F = {f: {k for k, s in C_.items() if s in plain and out(*k, *d)} for f, d in DIRS.items()}; do = {}
+        # ------------------------------------------------ long and short work
+        for f1, f2 in () if 'quoin' not in self.work else (('north', 'east'), ('east', 'south'), ('south', 'west'), ('west', 'north')):
+            (ax, az), (bx, bz) = DIRS[f1], DIRS[f2]
+            for (x, y, z) in F[f1] & F[f2]:
+                if not all((x - bx * i, y, z - bz * i) in F[f1] or C_.get((x - bx * i, y, z - bz * i), '') in ('#trim', '#glass') for i in range(1, 4)) or not all((x - ax * i, y, z - az * i) in F[f2] or C_.get((x - ax * i, y, z - az * i), '') in ('#trim', '#glass') for i in range(1, 4)): continue
+                do[(x, y, z)] = T.b
+                if y % 4 < 2: do[(x - bx, y, z - bz)] = T.b if (x - bx, y, z - bz) in F[f1] else do.get((x - bx, y, z - bz)); do[(x - ax, y, z - az)] = T.b if (x - ax, y, z - az) in F[f2] else do.get((x - ax, y, z - az))
+        # ------------------------------------------------ lintels and sills
+        for (x, y, z), s in list(C_.items()):
+            if s != '#glass' or 'lintel' not in self.work: continue
+            for f, (dx, dz) in DIRS.items():
+                if not out(x, y, z, dx, dz): continue
+                if C_.get((x, y + 1, z)) in plain: do[(x, y + 1, z)] = L_.b
+                if C_.get((x, y - 1, z)) in plain: do[(x, y - 1, z)] = L_.b
+        # ------------------------------------------------ the carved band under a belt
+        if 'frieze' in self.work and 'frieze' in self.roles:
+            for f in DIRS:
+                for (x, y, z) in F[f]:
+                    if C_.get((x, y + 1, z)) in ('#trim', '#beam') and (x, y, z) not in do and all(C_.get((x, y - i, z)) in plain for i in (1, 2, 3)) and high(x + DIRS[f][0], y, z + DIRS[f][1]) >= 4: do[(x, y, z)] = '#frieze'
+        # ------------------------------------------------ brackets under what juts out
+        B_ = Mat(self.bracket) if self.bracket in self.roles else T
+        for f, (dx, dz) in DIRS.items():
+            for (x, y, z) in F[f] if 'bracket' in self.work else ():
+                p = (x + dx, y, z + dz); u = C_.get((x + dx, y + 1, z + dz))
+                if u is None or u[0] != '#' or not (u.startswith('#roof') or u in ('#trim', '#wood', '#beam', '#slate', '#tile', '#gold', '#green')) or (x * abs(dz) + z * abs(dx)) % 2 or high(*p) < 5: continue
+                if not free(p[0], y - 1, p[2]): continue
+                do[p] = B_.up(OPP[f])
+        # ------------------------------------------------ blind windows in bare walls
+        for f, (dx, dz) in DIRS.items():
+            sx, sz = abs(dz), abs(dx); planes = {}
+            for (x, y, z) in F[f]:
+                if (x, y, z) in do or not free(x + dx * 2, y, z + dz * 2) or high(x + dx, y, z + dz) < 2: continue
+                thin = free(x - dx, y, z - dz)
+                if thin and (x, y, z) in F[OPP[f]] or not thin and C_.get((x - dx, y, z - dz)) not in plain: continue
+                planes.setdefault((x * abs(dx) + z * abs(dz), thin), set()).add((x * sx + z * sz, y))
+            for (c, thin), M in planes.items() if 'blind' in self.work else ():
+                for _ in range(60):
+                    R = self._bare(M)
+                    if not R: break
+                    u0, v0, w, h = R; M -= {(u0 + i, v0 + j) for i in range(w) for j in range(h)}; at = lambda u, v, o=0: (u * sx + (c + dx * o) * abs(dx), v, u * sz + (c + dz * o) * abs(dz))
+                    nb = max(1, int(round(w / 5.5))); ns = max(1, h // 8); hs = h / ns
+                    for j in range(ns):
+                        lo, hi = v0 + int(round(j * hs)), v0 + int(round((j + 1) * hs)) - 1
+                        if j:
+                            for i in range(w): do[at(u0 + i, lo)] = T.b
+                            lo += 1
+                        n_ = hi - lo + 1; nh = min(5, n_ - 3)
+                        if nh < 2: continue
+                        a = lo + (n_ - nh) // 2
+                        for i in range(nb):
+                            b0, b1 = u0 + int(round(i * w / nb)), u0 + int(round((i + 1) * w / nb)) - 1; bw = b1 - b0 + 1; nw = 2 if bw % 2 == 0 else 1 if bw < 7 else 3; q0 = b0 + (bw - nw) // 2
+                            for q in range(q0, q0 + nw):
+                                for v in range(a, a + nh):
+                                    do[at(q, v)] = self.niche[0] or ('#glass' if thin and 'glass' in self.roles else 'iron_bars' if thin else AIR)       # (a wall of one block: a real window)
+                                    if not thin: do[at(q, v, -1)] = self.niche[1] or C_.get(at(q, v, -1))
+                                do[at(q, a)] = L_.st(OPP[f]); do[at(q, a - 1)] = L_.b; do[at(q, a + nh)] = L_.b; do[at(q, a + nh - 1)] = L_.up(OPP[f])
+        for k, s in do.items():
+            if s is not None: g.set(*k, s)
+
+    @staticmethod
+    def _bare(M):
+        """The greatest bare rectangle, five wide and six high at the least: (u, v, w, h)."""
+        if len(M) < 30: return None
+        u0, u1 = min(p[0] for p in M), max(p[0] for p in M); v0, v1 = min(p[1] for p in M), max(p[1] for p in M); H = [0] * (u1 - u0 + 2); best = (0, None)
+        for v in range(v0, v1 + 1):
+            for i in range(u1 - u0 + 1): H[i] = H[i] + 1 if (u0 + i, v) in M else 0
+            st = []
+            for i, h in enumerate(H):
+                j = i
+                while st and st[-1][1] >= h:
+                    j, q = st.pop(); w = i - j
+                    if w >= 5 and q >= 6 and w * min(q, 40) > best[0]: best = (w * q, (u0 + j, v - q + 1, w, q))
+                st.append((j, h))
+        return best[1]
+
     # ================================================================================================ paint
     def paint(self):
         """Every stand-in gets its stone: one colour to a face, straight courses at the foot and under the eaves, floors in a pattern; only rock and fire go in clouds."""
-        g = self.g; K = [k for k, s in g.c.items() if s[0] == '#']
+        g = self.g; self.dress(); K = [k for k, s in g.c.items() if s[0] == '#']
         if not K: return
         lo = [min(k[i] for k in g.c) - 6 for i in range(3)]; hi = [max(k[i] for k in g.c) + 7 for i in range(3)]; O = np.zeros([hi[i] - lo[i] + 1 for i in range(3)], bool); W_ = np.zeros_like(O)
         for (x, y, z), s in g.c.items():
@@ -890,12 +996,15 @@ class Castle:
             if o['wild']:                                                  # rock and fire: as they grew
                 s = o.get('base', .3) + o.get('cloud', .9) * (cloud(L1, x, y, z, o.get('scale', 4)) * .68 + cloud(L2, x, y, z, o.get('scale', 4) * .45) * .32 - .5) + (H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] - .5) * .8 / N
                 i = np.clip((np.clip(s, 0, .999) * N).astype(int), 0, N - 1)
-            if o['vary']: i = np.where(H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] < o['vary'], 1 + (H[(x * 3 + y) & 63, (y * 5 + z * 2) & 63, (z + x * 7) & 63] * (N - 1)).astype(int).clip(0, N - 2), 0)   # hewn stones of one colour, no two alike
+            nv = max(1, N - 1 - bool(o.get('course') or o['foot']))          # (the last stone is kept for the courses)
+            if o['vary']: i = np.where(H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] < o['vary'], 1 + (H[(x * 3 + y) & 63, (y * 5 + z * 2) & 63, (z + x * 7) & 63] * nv).astype(int).clip(0, nv - 1), 0)   # hewn stones of one colour, no two alike
             if o['foot']:                                                  # the courses at the foot, straight and level
                 base = np.array([min((fl[(a + p, c + q)] for p in (-3, -1, 0, 1, 3) for q in (-3, -1, 0, 1, 3) if (a + p, c + q) in fl and fl[(a + p, c + q)] <= b), default=-99) for a, b, c in ks]); i = np.where(y - base <= o['foot'], N - 1, i)
             if o['eave']:                                                  # one course in the shade of what juts out
-                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): i = np.where(~O[X + dx, Y, Z + dz] & O[X + dx, Y + 1, Z + dz], 1, i)
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): i = np.where(~O[X + dx, Y, Z + dz] & O[X + dx, Y + 1, Z + dz] & ~O[X + 2 * dx, Y, Z + 2 * dz] & ~O[X + 3 * dx, Y, Z + 3 * dz] & ~O[X + 4 * dx, Y, Z + 4 * dz], 1, i)
+            if o.get('course'): i = np.where(y % o['course'] == 0, o.get('of', N - 1), i)                                                                        # courses of another stone
             if o['lay'] == 'tile': cx, cz = self.mid; i = np.where(((x - cx) % 5 == 0) | ((z - cz) % 5 == 0), 1, i)                                                       # flagstones in a grid, from the middle out
+            elif o['lay'] == 'two': i = np.where((x + z) % 2 == 1, 1, i)                                                                                                # one and one
             elif o['lay'] == 'alt': i = np.where((x + z) % 3 == 1, 1, i)                                                                                                # painted beams: two and one
             elif o['lay'] == 'star': u = x + z; i = np.where((u + y) % 4 == 0, N - 1, np.where((u - y) % 4 == 0, 1, i))                                                    # tiles that cross
             near = {}
