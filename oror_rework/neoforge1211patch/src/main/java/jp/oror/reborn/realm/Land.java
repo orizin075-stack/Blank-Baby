@@ -104,6 +104,16 @@ final class Land {
         return fits(l, r, lot, p, cx, cz, tolerance, false);
     }
 
+    /** (r114, seen: the footpaths of the first houses ran across every free place of a hilly town, and four others found no ground) After the third search a trodden path is ground like any other; it is dug over (Works). */
+    private static int site(ServerLevel l, Realm r, int x, int z) {
+        int g = ground(l, x, z);
+        if (g == BUILT && r.tries >= 2) {
+            int y = l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            return l.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIRT_PATH) ? y : g;
+        }
+        return g;
+    }
+
     /** quay: it may stand in the water, on a quay they fill up themselves (Works.level); a village by a river or the sea had no ground for its castle, and so was never a kingdom. */
     static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance, boolean quay) {
         lot.w = p.width(lot.turn);
@@ -120,7 +130,7 @@ final class Land {
         int n = 0, sea = Integer.MIN_VALUE, wet = 0;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                some[n] = ground(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
+                some[n] = site(l, r, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
                 int[] w = quay && some[n] == WET ? water(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2) : null;
                 if (w != null) {
                     some[n] = w[0];
@@ -144,13 +154,13 @@ final class Land {
                 lot.y = some[lot.plan.startsWith("keep") ? 5 : 4];
             } else {
                 BlockPos s = Terrace.sill(lot, p);
-                int g = ground(l, s.getX(), s.getZ());
+                int g = site(l, r, s.getX(), s.getZ());
                 lot.y = g == WET || g == BUILT ? some[4] : Math.max(some[2], Math.min(some[6], g));
             }
         }
         for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
             for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
-                int g = ground(l, x, z);
+                int g = site(l, r, x, z);
                 int[] w = quay && g == WET ? water(l, x, z) : null;
                 if (w != null) {
                     if (w[0] > lot.y) {

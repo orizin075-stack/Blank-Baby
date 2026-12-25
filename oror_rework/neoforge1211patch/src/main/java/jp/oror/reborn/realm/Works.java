@@ -59,6 +59,14 @@ final class Works {
         this.plan = plan;
         this.last = lot.middle();
         if (plan != null && lot.step == 0) {
+            for (int x = lot.x - 2; x < lot.x + lot.w + 2; x++) {       // a footpath that ran here is earth again
+                for (int z = lot.z - 2; z < lot.z + lot.d + 2; z++) {
+                    BlockPos p = new BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+                    if (l.getBlockState(p).is(Blocks.DIRT_PATH)) {
+                        Land.put(l, p, Blocks.DIRT.defaultBlockState());
+                    }
+                }
+            }
             if (Terrace.soft(r, lot.plan)) {
                 level(l, r);
             } else {
