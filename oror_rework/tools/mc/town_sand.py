@@ -6,7 +6,7 @@ from townkit import *  # noqa: F401,F403
 def H(nm, P, seed, **k):
     P = dict(P); P.update(bush=None, weed='dead_bush', bloom=('dead_bush',), yard='sand', pile='stripped_jungle_log', log='stripped_jungle_log'); P.update(k)
     return House(nm, P, seed, fine='wall', work='lintel blind', wall=('smooth_sandstone cut_sandstone', dict(course=6)), base=('cut_sandstone sandstone', dict()),
-                 trim=('smooth_quartz diorite', dict()), roof=('smooth_sandstone sandstone', dict()), tile=('light_blue_glazed_terracotta prismarine_bricks', dict()), blue=('lapis_block', dict()),
+                 trim=('smooth_quartz diorite', dict()), roof=('smooth_sandstone sandstone', dict()), tile=('light_blue_glazed_terracotta prismarine_bricks', dict()), cup=('prismarine_bricks', dict()), blue=('lapis_block', dict()),
                  ridge=('smooth_sandstone', dict(foot=0)), floor=('terracotta', dict(foot=0)), glass=('orange_stained_glass_pane', dict()), flue=('mud_bricks', dict()), pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
 
 
@@ -59,7 +59,7 @@ def dome(k, x, z, r, y, role='wall', h=None):
         up = k.disc(N[i + 1]) if N[i + 1] >= 0 else set(); inn = k.disc(min(N[i], N[i + 1]) - 1) if min(N[i], N[i + 1]) >= 1 else set()
         for q in k.disc(N[i]):
             c = (x + q[0], y + i, z + q[1]); k.g.set(*c, M.st(OPP[outward(*q)]) if q not in up and up else M.b if q not in inn or i == 0 else AIR)
-    t = y + h + 1; k.g.set(x, t, z, '#trim|sb|bottom' if role != 'tile' else 'gold_block'); k.g.set(x, t + 1, z, 'lightning_rod[facing=up,powered=false,waterlogged=false]') if role == 'tile' else None
+    t = y + h + 1; k.g.set(x, t, z, '#trim|sb|bottom' if role != 'cup' else 'gold_block'); k.g.set(x, t + 1, z, 'lightning_rod[facing=up,powered=false,waterlogged=false]') if role == 'cup' else None
     return t
 
 
@@ -208,7 +208,7 @@ def tavern(P):
     for z in range(26, 33):
         for x in (28, 29, 30, 31, 32): [g.set(x, y, z, AIR) for y in range(1, 5)]; g.set(x, 0, z, '#floor')
     for x in (26, 34): [g.set(x, y, z, '#wall') for z in range(27, 31) for y in range(1, 5)]
-    for s in (-1, 1): k.tower(30 + s * 14, 31, 2, 0, 15, role='wall', trim='trim', belts=(10,), foot=.6, footh=3, head=0, win=0, floors=(), crown=False); dome(k, 30 + s * 14, 31, 2, 16, 'tile')
+    for s in (-1, 1): k.tower(30 + s * 14, 31, 2, 0, 15, role='wall', trim='trim', belts=(10,), foot=.6, footh=3, head=0, win=0, floors=(), crown=False); dome(k, 30 + s * 14, 31, 2, 16, 'cup')
     k.fountain(30, 20, 0, 2); [k.tree(x, z, 0, 'palm', 7, 3) for x, z in ((25, 18), (35, 22))]; k.table(24, 23, 26, 23, 1); k.table(34, 17, 36, 17, 1)
     k.stairs(18, 12, 0, 5, 'south'); k.stairs(42, 27, 5, 10, 'north') if False else None; k.start = (30, 1, 28)
     k.pavement(16, 33, 44, 36); k.lamp(24, 35, 0); k.lamp(36, 35, 0); return k, k.furnish()
@@ -245,7 +245,7 @@ def tower(P):
                 d = math.hypot(dx, dz)
                 if r - .68 < d <= r + .32 and not g.empty(30 + dx, y, 24 + dz) and 'ladder' not in g.get(30 + dx, y, 24 + dz): g.set(30 + dx, y, 24 + dz, '#blue' if (dx + dz + y) % 3 == 0 else '#tile')
     k.merlons([(30 + dx, 24 + dz, outward(dx, dz)) for dx in range(-6, 7) for dz in range(-6, 7) if 4.32 < math.hypot(dx, dz) <= 5.32], 27, 30, 24, 'trim')
-    k.tower(30, 24, 2, 26, 34, role='wall', trim='trim', belts=(4,), foot=0, head=0, win=0, floors=(), crown=False); [g.set(30 + dx * 2, y, 24 + dz * 2, AIR) for dx, dz in DIRS.values() for y in (28, 29, 32, 33)]; k.onion(30, 24, 3, 35, 6, 'tile', neck=.8)
+    k.tower(30, 24, 2, 26, 34, role='wall', trim='trim', belts=(4,), foot=0, head=0, win=0, floors=(), crown=False); [g.set(30 + dx * 2, y, 24 + dz * 2, AIR) for dx, dz in DIRS.values() for y in (28, 29, 32, 33)]; k.onion(30, 24, 3, 35, 6, 'cup', neck=.8)
     for x in (29, 30, 31): [g.set(x, y, z, AIR) for z in range(27, 31) for y in (1, 2, 3)]; [g.set(x, 0, z, '#floor') for z in range(27, 31)]
     iwan(k, 30, 31, 1, 4, 0, 1)
     for y in range(1, 7): 
@@ -268,13 +268,13 @@ def gate(P):
     for q in range(-3, 4): [g.set(30 + q, y, 24, '#trim') for y in range(1, 8) if abs(q) == 3 or y == 7 or abs(q) == 2 and y == 6]
     for q in range(-3, 4): [g.set(30 + q, y, 18, '#trim') for y in range(1, 8) if abs(q) == 3 or y == 7 or abs(q) == 2 and y == 6]
     for s in (-1, 1):
-        k.tower(30 + s * 11, 23, 4, 0, 14, role='wall', trim='trim', belts=(8,), foot=1.4, footh=6, headh=4, n=5, a0=90, win=5, floors=(7,), crown=True, wh=2); dome(k, 30 + s * 11, 23, 3, 15, 'tile')
+        k.tower(30 + s * 11, 23, 4, 0, 14, role='wall', trim='trim', belts=(8,), foot=1.4, footh=6, headh=4, n=5, a0=90, win=5, floors=(7,), crown=True, wh=2); dome(k, 30 + s * 11, 23, 3, 15, 'cup')
     g.set(30, 6, 22, lantern('lantern', True)); k.start = (30, 1, 26); return k, k.furnish([])
 
 
 def corner(P):
     k = H('corner', P, 50); g = k.g
-    k.tower(30, 24, 5, 0, 13, role='wall', trim='trim', belts=(7,), foot=2, footh=7, headh=4, n=6, win=5, floors=(6,), wh=2, door='south'); dome(k, 30, 24, 3, 14, 'tile')
+    k.tower(30, 24, 5, 0, 13, role='wall', trim='trim', belts=(7,), foot=2, footh=7, headh=4, n=6, win=5, floors=(6,), wh=2, door='south'); dome(k, 30, 24, 3, 14, 'cup')
     k.start = (30, 1, 26); return k, k.furnish(FULL['tower'])
 
 
