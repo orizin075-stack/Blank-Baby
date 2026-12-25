@@ -46,13 +46,17 @@ def wagon(k, x, z, y, r=2, load='hay_block[axis=x]'):
 def basin(k, x, z, y, r=3): k.fountain(x, z, y, r)
 
 
-def booth(k, x, z, y, r=2, name='folk'):
-    """A trader's booth, its cover after the custom of the country."""
-    g = k.g; canopy.cover(k, x - 2, z - 1, x + 2, z + 1, y + 4, name) if False else None
-    for a in (-2, 2): [[g.set(x + a, y + v, z + b, 'spruce_fence') for v in (1, 2, 3)] for b in (-1, 1)]
-    for a in (-1, 0, 1): g.set(x + a, y + 1, z + 1, ('barrel[facing=up,open=false]', 'spruce_slab[type=top,waterlogged=false]')[a % 2]) if a % 2 else g.set(x + a, y + 1, z + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
+def booth(k, x, z, y, r=2, name=None):
+    """A trader's booth, its cover after the custom of the country (canopy.py), what is sold there on its counter."""
+    g = k.g; top, under = canopy.sell(k); post = k.P.get('fence', 'spruce_fence')
+    for a in (-2, 2): [[g.set(x + a, y + v, z + b, post) for v in (1, 2, 3)] for b in (-1, 1)]
+    for a in (-1, 0, 1):
+        s = under[(a + x) % len(under)]; g.set(x + a, y + 1, z + 1, s, {'id': 'minecraft:barrel'} if s.startswith('barrel') else None)
+        if a: g.set(x + a, y + 2, z + 1, top[(a + 1) % len(top)], {'id': 'minecraft:decorated_pot'} if top[(a + 1) % len(top)].startswith('decorated_pot') else None)
     for a in range(-2, 3):
-        for b in (-1, 0, 1): g.set(x + a, y + 4, z + b, '%s_wool' % (k.stains[0] if a % 2 else 'white'))
+        for b in (-1, 0): g.set(x + a, y + 4, z + b, canopy.cover(k, a + 2, 5, False, (k.P.get('banner', 'red_wool'), 'white_wool')))
+        if canopy.plain(k): g.set(x + a, y + 4, z + 1, canopy.cover(k, a + 2, 5, False)); g.set(x + a, y + 3, z + 2, canopy.cover(k, a + 2, 5, True)) if False else None
+        else: g.set(x + a, y + 4, z + 1, canopy.cover(k, a + 2, 5, True, (k.P.get('banner', 'red_wool'), 'white_wool')))
 
 
 def stores(k, x, z, y, r=2):
