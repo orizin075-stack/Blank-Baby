@@ -182,7 +182,7 @@ final class Terrace {
                 int g = Land.ground(l, x, z);
                 boolean edge = q == 0 && (i == 0 || j == 0 || i == w - 1 || j == d - 1 || far[i - 1][j] + far[i + 1][j] + far[i][j - 1] + far[i][j + 1] > 0);
                 if (g == Land.WET) {
-                    wet(l, k, x, z, f, q, lean, most, edge, stilts, fill);
+                    wet(l, k, x, z, f, q, walk, lean, most, edge, stilts, fill);
                     continue;
                 }
                 if (g == Land.BUILT) {
@@ -279,14 +279,14 @@ final class Terrace {
     }
 
     /** In water: the walls stand on the bed; or posts do. */
-    private static void wet(ServerLevel l, Stones k, int x, int z, int f, int q, int lean, int most, boolean edge, boolean stilts, List<Op> fill) {
+    private static void wet(ServerLevel l, Stones k, int x, int z, int f, int q, int walk, int lean, int most, boolean edge, boolean stilts, List<Op> fill) {
         int[] w = Land.water(l, x, z);
         if (w == null || q > most) {
             return;
         }
-        // (r114, seen: a pond that lay a block higher than the castle's floor ran in when the bank was dug away) a dike of stone round it as high as the water, and the water within is let out
+        // (r114, seen: a pond that lay a block higher than the castle's floor ran in when the bank was dug away) a dike of stone round it as high as the water - and beyond the walk that is cut round it, for a pond three away came in over that - and the water within is let out
         boolean high = w[0] >= f && !stilts;
-        int top = q == 0 ? f - 1 : high && q == 1 ? w[0] : f - lean * q;
+        int top = q == 0 ? f - 1 : high && q <= walk + 1 ? w[0] : f - lean * q;
         if (high && q == 0) {
             for (int y = f; y <= w[0]; y++) {
                 fill.add(new Op(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState()));
