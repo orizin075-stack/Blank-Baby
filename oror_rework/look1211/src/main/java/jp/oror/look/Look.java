@@ -221,6 +221,31 @@ public final class Look {
             tourScene(mc, t);
             return;
         }
+        if (ONLY.equals("royal") && t >= 240) {
+            // (r114) the capital as rebuilt: the palace over its new wall, its gate, its court, the cathedral, the streets, the hall of the throne
+            if (t == 240) {
+                int at = 260;
+                Object[][] tour = {
+                    {"r01_capital_south", 60, 125, 235, 160F, 22F}, {"r02_capital_gate_s", 6, 72, 158, 178F, -6F}, {"r03_capital_gate_low", -30, 68, 150, -150F, -14F},
+                    {"r04_capital_ward", 40, 84, 108, 150F, 6F}, {"r05_capital_court", 0, 78, 78, 180F, -6F}, {"r06_capital_garden", 78, 92, 70, 160F, 24F},
+                    {"r07_capital_north", -70, 130, -190, -20F, 24F}, {"r08_capital_wall_walk", 60, 81, 116, 90F, 8F}, {"r09_capital_casemate", 30, 68, 108, 0F, 4F},
+                    {"r10_capital_throne", 0, 81, -15, 180F, 8F}, {"r11_capital_hall", 0, 80, 38, 180F, 6F}, {"r12_capital_cathedral", -150, 80, -8, 23F, -8F},
+                    {"r13_capital_street_s", 14, 70, 215, 175F, -4F}, {"r14_capital_street_e", 190, 70, 12, 92F, -4F}, {"r15_capital_roofs_w", -230, 115, 120, -120F, 22F}, {"r16_capital_top", 0, 260, 60, 180F, 70F}};
+                for (Object[] v : tour) {
+                    int dx = (Integer) v[1], y = (Integer) v[2], dz = (Integer) v[3];
+                    float yaw = (Float) v[4], pitch = (Float) v[5];
+                    String name = (String) v[0];
+                    PLAN.put(at, () -> atCapital(mc, dx, y - 65, dz, yaw, pitch));
+                    int from = at + 80, deadline = at + 560;
+                    PLAN.put(from, () -> shotWhenDrawn(name, from, deadline));
+                    at += 580;
+                }
+                int end = at + 20;
+                PLAN.put(end, () -> finish(mc, "complete (royal only)"));
+                note("royal only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("palace") && t >= 240) {
             // (059) the rebuilt palace: its stairs from the town, the audience hall and the throne with the court, the
             // rooms and floors over it (template coordinates less the ground: the capital's centre is at y 65)
