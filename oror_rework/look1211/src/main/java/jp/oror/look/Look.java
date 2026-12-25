@@ -1184,25 +1184,28 @@ public final class Look {
             command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f 0 24", mc.player.getGameProfile().getName(), sx, sy + 20, sz));
         }));
         at += 300;
+        // (r114) a town of each country, a hundred and forty-five blocks wide, laid out by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {
-            String style = COUNTRIES[i][0], ground = COUNTRIES[i][1];
+            String style = COUNTRIES[i][0], ground = COUNTRIES[i][1].equals("basalt") ? "tuff" : COUNTRIES[i][1];
             plan(at, () -> server.execute(() -> {
                 int x = (int) Math.floor(sx), y = 229, z = (int) Math.floor(sz);
+                sy = 230;
                 command(server, "kill @e[type=minecraft:item]");
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 52, y + 1, z - 52, x + 52, y + 52, z + 52));
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 52, y, z - 52, x + 52, y, z + 52, ground));
-                String[][] put = {{"home_3", "-46", "8"}, {"tavern", "-23", "8"}, {"barracks", "2", "8"}, {"tower", "32", "6"}, {"gate", "-9", "34"}, {"home_2", "-46", "-14"}, {"home_1", "28", "-12"}, {"store", "26", "-34"}, {"forge", "-42", "-34"}};
-                for (String[] b : put) {
-                    command(server, String.format("place template oror_supreme_bosses:growth/%s/%s %d %d %d", style, b[0], x + Integer.parseInt(b[1]), y, z + Integer.parseInt(b[2])));
+                for (int q = 0; q < 4; q++) {
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 88, y - 5 + q * 22, z - 88, x + 88, Math.min(319, y + 16 + q * 22), z + 88));
                 }
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 86, y, z - 86, x + 86, y, z + 86, ground));
+                command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 230 %.1f run oror town %s", sx, sz, style));
             }));
-            plan(at + 20, () -> view(mc, 46, 34, 58, 142F, 22F));
-            plan(at + 150, () -> shot(mc, "c_" + style + "_south"));
-            plan(at + 155, () -> view(mc, -40, 32, -74, -36F, 20F));
-            plan(at + 230, () -> shot(mc, "c_" + style + "_north"));
-            plan(at + 235, () -> view(mc, 0, 6, 50, 180F, -4F));
-            plan(at + 300, () -> shot(mc, "c_" + style + "_street"));
-            at += 310;
+            plan(at + 40, () -> view(mc, 78, 58, 92, 142F, 26F));
+            plan(at + 900, () -> shot(mc, "t_" + style + "_1"));
+            plan(at + 905, () -> view(mc, -4, 9, 60, 176F, 2F));
+            plan(at + 970, () -> shot(mc, "t_" + style + "_2"));
+            plan(at + 975, () -> view(mc, 26, 20, 30, 128F, 14F));
+            plan(at + 1040, () -> shot(mc, "t_" + style + "_3"));
+            plan(at + 1045, () -> view(mc, 2, 3, -16, 8F, -6F));
+            plan(at + 1110, () -> shot(mc, "t_" + style + "_4"));
+            at += 1120;
         }
         // (r114) the castles, ninety blocks wide: each by itself on a field of its own, put up by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {

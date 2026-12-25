@@ -843,7 +843,7 @@ public final class Realms extends SavedData {
     }
 
     /** A gun bastion just inside the wall, looking out. */
-    private static Lot bastion(ServerLevel level, Realm r, Plan p) {
+    static Lot bastion(ServerLevel level, Realm r, Plan p) {
         int q = r.half - 8;
         for (int i = 0; i < 40; i++) {
             int side = level.random.nextInt(4), o = (12 + level.random.nextInt(r.half - 24)) * (level.random.nextBoolean() ? 1 : -1);
