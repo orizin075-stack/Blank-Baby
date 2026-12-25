@@ -22,8 +22,8 @@ final class Infill {
      * (r114, the user: "街だけど木が多すぎじゃない？　もっといろいろ建物を置いた方がいいと思う") What a town builds besides the list of its needs, along its streets (tools/mc/shops.py): shops, each with the bench of its trade, a covered market, a house of
      * prayer, a school, baths, a granary, and houses for those who work there. Marked ":9".
      */
-    private static final String[] MORE = {"shop_1", "home_2", "hall_4", "shop_2", "hall_2", "home_3", "shop_3", "shop_4", "home_1", "hall_1", "shop_5", "home_2", "hall_3", "home_3", "hall_5", "shop_1", "home_1", "shop_3", "home_2", "shop_2",
-        "home_3", "home_1", "shop_4", "home_2", "home_3", "shop_5", "home_1", "home_2", "shop_1", "home_1", "home_3", "shop_2", "home_1", "home_2", "home_1", "home_1"};
+    private static final String[] MORE = {"hall_4", "shop_2", "hall_2", "home_2", "shop_3", "hall_1", "home_3", "shop_1", "home_1", "home_2", "shop_4", "home_3", "shop_2", "hall_3", "home_1", "shop_3", "home_2", "hall_5", "home_3", "shop_1",
+        "home_1", "shop_5", "home_2", "home_3", "shop_4", "home_1", "home_2", "shop_2", "home_1", "home_3", "shop_3", "home_1", "home_2", "shop_1", "home_1", "home_1"};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
     static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7, SPAN = 8, RUNNEL = 9;
 
@@ -305,6 +305,7 @@ final class Infill {
 
     /** All that is left of a quarter of the town, when nothing more finds room in it: alleys along what stands there, and where the land has left more, beds between alleys, a tree in each. */
     static List<int[]> yard(Realm r, int q) {
+        boolean east = Style.of(r).id().equals("folk_wa") || Style.of(r).id().equals("folk_heian") || Style.of(r).id().equals("folk_kara");       // (no beds within clipped hedges there)
         List<int[]> way = new ArrayList<>();
         boolean[][] t = taken(r, 0);
         int h = r.half, cx = r.center.getX(), cz = r.center.getZ(), n = 2 * h + 1;
@@ -325,7 +326,7 @@ final class Infill {
                 if (!near && u == 0 && v == 0) {
                     way.add(new int[] {cx + x, cz + z, 1});
                 }
-                way.add(new int[] {cx + x, cz + z, near || u == 0 || v == 0 ? ALLEY : pattern(k, u, v)});
+                way.add(new int[] {cx + x, cz + z, near || u == 0 || v == 0 ? ALLEY : pattern(east && (k == 0 || k == 6 || k % 8 == 3) ? 2 : k, u, v)});
             }
         }
         if (q == 0 && watered(r)) {
@@ -346,13 +347,13 @@ final class Infill {
     /** In the villages of Huizhou the lanes follow the water, and in many a post town of Wa it runs beside the street. */
     private static boolean watered(Realm r) {
         String id = Style.of(r).id();
-        return id.equals("folk_kara") || id.equals("folk_wa");
+        return id.equals("folk_heian") || id.equals("folk_wa");
     }
 
     /** Trees in the street: a thing of promenades and of warm lands; the old towns of the west, of the north and of the red earth had none. */
     static boolean shaded(Realm r) {
         String id = Style.of(r).id();
-        return id.equals("folk_wa") || id.equals("folk_jungle") || id.equals("folk_sand");
+        return id.equals("folk_heian") || id.equals("folk_wa") || id.equals("folk_jungle") || id.equals("folk_sand");
     }
 
     /** Where something stands over a street, counted from the middle: over an avenue the older, inner gate, before the lane that crosses; over a lane one at each end of a quarter - and in the Sands a room every few steps, for the shade. */
@@ -470,7 +471,7 @@ final class Infill {
             case HEDGE -> {
                 if (p != null && l.getBlockState(p.above()).isAir()) {
                     BlockState leaf = (switch (id) {
-                        case "folk_wa", "folk_kara" -> Blocks.AZALEA_LEAVES;
+                        case "folk_wa", "folk_heian", "folk_kara" -> Blocks.AZALEA_LEAVES;
                         case "folk_sand", "folk_jungle" -> Blocks.JUNGLE_LEAVES;
                         case "folk_terra" -> Blocks.ACACIA_LEAVES;
                         case "folk_snow", "dark_ice" -> Blocks.SPRUCE_LEAVES;
@@ -500,7 +501,7 @@ final class Infill {
         }
         String id = Style.of(r).id();
         Block soil = switch (id) {
-            case "folk_wa" -> Blocks.MOSS_BLOCK;
+            case "folk_wa", "folk_heian" -> Blocks.MOSS_BLOCK;
             case "folk_terra" -> Blocks.COARSE_DIRT;
             case "folk_snow", "dark", "dark_ice" -> Blocks.PODZOL;
             case "dark_ash" -> Blocks.CRIMSON_NYLIUM;
@@ -508,7 +509,7 @@ final class Infill {
         };
         Block[] of = switch (id) {
             case "folk" -> new Block[] {Blocks.RED_TULIP, Blocks.ALLIUM, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.PINK_TULIP};
-            case "folk_wa" -> new Block[] {Blocks.PINK_TULIP, Blocks.LILY_OF_THE_VALLEY, Blocks.AZURE_BLUET, Blocks.FERN};
+            case "folk_wa", "folk_heian" -> new Block[] {Blocks.FERN, Blocks.AZALEA, Blocks.LILY_OF_THE_VALLEY, Blocks.FERN};
             case "folk_kara" -> new Block[] {Blocks.RED_TULIP, Blocks.ORANGE_TULIP, Blocks.PINK_TULIP, Blocks.ALLIUM};
             case "folk_sand" -> new Block[] {Blocks.ORANGE_TULIP, Blocks.DANDELION, Blocks.POPPY, Blocks.FERN};
             case "folk_terra" -> new Block[] {Blocks.ORANGE_TULIP, Blocks.DANDELION, Blocks.POPPY, Blocks.DEAD_BUSH};

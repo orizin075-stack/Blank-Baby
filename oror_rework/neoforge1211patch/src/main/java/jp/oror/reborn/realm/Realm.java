@@ -19,7 +19,7 @@ public final class Realm {
         "clear:1", "barracks", "home_2", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "home_3", "home_1",
         "bastion", "keep", "bastion",
         // (a kingdom goes on: more guns on its walls, each of another kind)
-        "bastion", "tower", "bastion", "field", "bastion", "home_1", "home_2", "home_3", "home_1", "home_2", "home_1");
+        "bastion", "tower", "bastion", "field", "bastion", "shop_1", "shop_4", "hall_3", "home_2", "shop_5", "hall_5");
     /** So many of them, and it may be a kingdom. */
     static final int KINGDOM = 33;
     /** How many of those make a village, a town, a castle town, a capital. */

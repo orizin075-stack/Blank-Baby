@@ -1,9 +1,10 @@
 """shops.py (r114, the user: "街だけど木が多すぎじゃない？　もっといろいろ建物を置いた方がいいと思う"): thirteen buildings more for each of the ten countries, in its own way of building (the walls and roofs of town_*.py): a baker's, a weaver's and
 dyer's, an apothecary's, a mason's and carpenter's yard, a tanner's stable; a school with its library, a house of prayer, baths, a covered market, a granary; and three small ones for the ground behind the houses. Each has the bench of its
 trade in it, so that a villager takes it up and trades. No beasts, no idols, no clocks."""
-import town_ash as AS, town_dark as DA, town_ice as IC, town_jungle as JU, town_kara as KA, town_sand as SA, town_snow as SN, town_terra as TE, town_wa as WA, town_west as WE
+import town_heian as HE, town_ash as AS, town_dark as DA, town_ice as IC, town_jungle as JU, town_kara as KA, town_sand as SA, town_snow as SN, town_terra as TE, town_wa as WA, town_west as WE
 from townkit import *  # noqa: F401,F403
 import townkit
+import canopy
 
 ITEMS = {'shop_1': [('smoker', 'low', 2), ('compost', 'low', 1), ('barrel', 'low', 3), ('craft', 'low', 1), ('chest', 'low', 1), ('bed', 'high', 1), ('chest', 'high', 1), ('pot', 'low', 1)],
          'shop_2': [('loom', 'low', 3), ('wool', 'low', 3), ('chest', 'low', 1), ('barrel', 'low', 1), ('bed', 'high', 2), ('shelf', 'high', 1), ('chest', 'high', 1)],
@@ -15,10 +16,13 @@ ITEMS = {'shop_1': [('smoker', 'low', 2), ('compost', 'low', 1), ('barrel', 'low
          'hall_3': [('barrel', 'low', 2), ('pot', 'low', 3), ('chest', 'low', 1), ('cauldron', 'low', 1)],
          'hall_4': [], 'hall_5': [('barrel', 'low', 8), ('hay', 'low', 5), ('chest', 'low', 4), ('barrel', 'high', 3), ('hay', 'high', 4), ('compost', 'low', 1)],
          'cot_1': [('bed', 'low', 1), ('chest', 'low', 1), ('smoker', 'low', 1), ('pot', 'low', 1)], 'cot_2': [('fletch', 'low', 1), ('craft', 'low', 1), ('barrel', 'low', 2), ('carto', 'low', 1)], 'cot_3': [('barrel', 'low', 4), ('hay', 'low', 2), ('chest', 'low', 1)]}
-COL = {'folk': ('red', 'white', 'blue', 'yellow', 'green'), 'folk_wa': ('blue', 'white', 'red', 'purple', 'green'), 'folk_kara': ('red', 'yellow', 'green', 'orange', 'light_blue'), 'folk_sand': ('orange', 'white', 'light_blue', 'magenta', 'yellow'),
-       'folk_terra': ('red', 'yellow', 'cyan', 'orange', 'lime'), 'folk_snow': ('red', 'white', 'light_blue', 'yellow', 'green'), 'folk_jungle': ('green', 'yellow', 'orange', 'pink', 'cyan'), 'dark': ('purple', 'black', 'magenta', 'gray', 'red'),
-       'dark_ash': ('red', 'orange', 'black', 'yellow', 'brown'), 'dark_ice': ('cyan', 'white', 'light_blue', 'blue', 'light_gray')}
-MOD = {'folk': WE, 'folk_wa': WA, 'folk_kara': KA, 'folk_sand': SA, 'folk_terra': TE, 'folk_snow': SN, 'folk_jungle': JU, 'dark': DA, 'dark_ash': AS, 'dark_ice': IC}
+# a country's few colours of cloth: the first is its own; no more than three beside white and black (the user: "微妙に統一感が無い")
+COL = {'folk': ('red', 'white', 'blue', 'yellow', 'green'), 'folk_wa': ('blue', 'white', 'blue', 'brown', 'blue'), 'folk_heian': ('white', 'purple', 'white', 'red', 'white'), 'folk_kara': ('red', 'yellow', 'red', 'blue', 'red'), 'folk_sand': ('orange', 'white', 'light_blue', 'blue', 'white'),
+       'folk_terra': ('red', 'white', 'orange', 'cyan', 'red'), 'folk_snow': ('red', 'white', 'blue', 'red', 'green'), 'folk_jungle': ('green', 'yellow', 'orange', 'green', 'white'), 'dark': ('purple', 'black', 'gray', 'purple', 'red'),
+       'dark_ash': ('red', 'orange', 'black', 'red', 'brown'), 'dark_ice': ('cyan', 'white', 'light_blue', 'blue', 'white')}
+MOD = {'folk': WE, 'folk_wa': WA, 'folk_heian': HE, 'folk_kara': KA, 'folk_sand': SA, 'folk_terra': TE, 'folk_snow': SN, 'folk_jungle': JU, 'dark': DA, 'dark_ash': AS, 'dark_ice': IC}
+
+EAST = ('folk_wa', 'folk_heian', 'folk_kara')
 
 
 def ring(r): return [(a, b) for a in range(-4, 5) for b in range(-4, 5) if math.hypot(a, b) <= r + .35]
@@ -27,6 +31,7 @@ def ring(r): return [(a, b) for a in range(-4, 5) for b in range(-4, 5) if math.
 def board(k, A, x, z, block):
     """What he sells, hung out on a beam over the street."""
     g = k.g; y = 4 + A.f0; w = k.P.get('log') or k.W
+    if A.n in EAST: return                                              # (there the name stands on the little roof, or hangs before the front: machiya and the like)
     for d in (1, 2): g.set(x, y + 1, z + d, k.log('z')) if g.empty(x, y + 1, z + d) or d == 2 else None
     g.set(x, y, z + 2, 'chain[axis=y,waterlogged=false]'); g.set(x, y - 1, z + 2, block)
 
@@ -78,7 +83,7 @@ class Folk:
                     if 0 < q + d < n: x, z = at(q + d, 0); g.put(x, h - 1, z, Mat('beam').up({'south': ('east' if d < 0 else 'west'), 'north': ('west' if d < 0 else 'east'), 'east': ('north' if d < 0 else 'south'), 'west': ('south' if d < 0 else 'north')}[f]) if 'beam' in k.roles else k.wst({'south': ('east' if d < 0 else 'west'), 'north': ('west' if d < 0 else 'east'), 'east': ('north' if d < 0 else 'south'), 'west': ('south' if d < 0 else 'north')}[f], 'top'))
         return self.roof(k, a, h, axis, role)
 
-    def tone(self): return ('roof', 'slate')
+    def tone(self): return ('roof', 'roof')
 
     def cot(self, k, a, dx, axis, role): self.house(k, a, 1, dx, axis, role)
 
@@ -110,68 +115,92 @@ def altar(k, x, z, s='#trim', y=1, cloth='white_carpet'):
 
 class Wa(Folk):
     def house(self, k, a, fl, dx, axis='z', role='roof'):
-        x0, z0, x1, z1 = a; WA.machiya(k, x0, x1, z0, z1, 5, 4 if fl > 1 else 3, dx < 30, self.col); k.stairs(x1 - 2, z0 + 2, 0, 6, 'west'); return 9, z1
+        x0, z0, x1, z1 = a; WA.machiya(k, x0, x1, z0, z1, 3, 2, True, self.col, d=max(x0 + 2, min(x1 - 3, dx))); k.stairs(x1 - 2, z0 + 1, 0, 4, 'west'); return 7, z1 + 1
 
-    def roof(self, k, a, y, axis='z', role='roof'): return k.saddle(*a, y, axis, .75, 2, 1, role, flare=3, edge='deepslate_tile_stairs', frame=False)
-    def tone(self): return ('roof', 'thatch')
+    def roof(self, k, a, y, axis='z', role='roof'): return k.kiri(*a, y + 1, axis, 2, 1, role)
+    def tone(self): return ('roof', 'shake')
 
     def cot(self, k, a, dx, axis, role):
         x0, z0, x1, z1 = a; k.plinth(*a, 1, batter=False); k.timber(*a, 1, 4, 3, fill='#boards', brace=False, stud=False, box=False, shut=False, sunk=True, skip={('s', i) for i in bay_of(k, x1 - x0, dx - x0, 3)}); k.entry(dx, z1, deep=0, hood=False, lamp=False)
-        k.saddle(*a, 5, axis, 1.5 if role == 'thatch' else .75, 1, 1, role, flare=1, edge='mud_brick_stairs' if role == 'thatch' else 'deepslate_tile_stairs', frame=False, fill='#boards')
+        k.kiri(*a, 5, axis, 1, 1, role, fill='#boards')
 
-    def temple(self, k):                                                # a shrine's hall: steps, a rail of vermilion, a roof that sweeps; the gate before it
-        g = k.g; R = 'red_concrete'
+    def temple(self, k):                                                # a temple's hall on its stone foot: posts and shutters of dark wood, a veranda round it, a roof that sweeps; before it the little gate, beside it the bell
+        g = k.g; L = k.log()
         for x in range(22, 39):
-            for z in range(11, 25): g.set(x, 0, z, '#base'); g.set(x, 1, z, '#base' if x in (22, 38) or z in (11, 24) else '#floor'); k.floors[(x, z)] = 1
-        for x in range(23, 38):
-            if x in (23, 26, 29, 31, 34, 37): [g.set(x, y, z, 'stripped_mangrove_log[axis=y]') for y in range(2, 7) for z in (12, 21)]
+            for z in range(11, 25): g.set(x, 0, z, '#base'); g.set(x, 1, z, '#wood' if x in (22, 38) or z in (11, 24) else '#floor'); k.floors[(x, z)] = 1
+        for x in (23, 26, 29, 31, 34, 37): [g.set(x, y, z, L) for y in range(2, 7) for z in (12, 21)]
         for z in range(12, 22):
-            for x in (23, 37): [g.set(x, y, z, 'stripped_mangrove_log[axis=y]' if z in (12, 15, 18, 21) else '#wall' if y < 6 else k.log('z')) for y in range(2, 7)]
+            for x in (23, 37): [g.set(x, y, z, L if z in (12, 15, 18, 21) else '#wall' if y < 6 else k.log('z')) for y in range(2, 7)]
         for x in range(24, 37):
             [g.set(x, y, 12, '#wall' if y < 6 else k.log('x')) for y in range(2, 7) if x not in (26, 29, 31, 34)]
-            if not 29 <= x <= 31: [g.set(x, y, 21, '#boards' if y < 3 else 'dark_oak_fence' if y < 6 else k.log('x')) for y in range(2, 7) if x not in (26, 34)]
+            if not 29 <= x <= 31: [g.set(x, y, 21, '#boards' if y < 3 else 'white_stained_glass_pane' if y < 5 else 'dark_oak_fence' if y < 6 else k.log('x')) for y in range(2, 7) if x not in (26, 34)]
             else: g.set(x, 6, 21, k.log('x'))
-        k.sweep(23, 12, 37, 23, 7, 3, rise=.75, curl=1.6, gable='x' if False else None, reach=5, ridge='ridge', role='roof', fill='#wall')
-        for x in range(22, 39): g.set(x, 2, 24, 'mangrove_fence') if abs(x - 30) > 2 else None
-        for i in (0,):
-            for q in range(-2, 3): g.set(30 + q, 1, 25, Mat('base').st('north')); g.set(30 + q, 0, 25, '#base')
-        k.start = (30, 2, 22); altar(k, 30, 13, 'gold_block', 2, 'red_carpet')
-        for x in (26, 34): [g.set(x, y, 32, R) for y in range(1, 8)]; g.set(x, 0, 32, '#base')                       # the gate
-        for x in range(23, 38): g.set(x, 8, 32, R); g.set(x, 9, 32, 'polished_blackstone_slab[type=bottom,waterlogged=false]' if 24 < x < 36 else 'polished_blackstone_slab[type=top,waterlogged=false]')
-        for x in range(25, 36): g.set(x, 6, 32, R)
-        g.set(30, 7, 32, 'gold_block'); k.pavement(28, 26, 32, 34); [WA.lamp(k, x, 28) for x in (25, 35)]
-        for x in (27, 29, 31, 33): g.put(x, 5, 32, 'white_wool' if False else 'chain[axis=y,waterlogged=false]')
-        for q in range(-1, 2): g.set(30 + q, 6, 22, 'white_wall_banner[facing=south]', {'id': 'minecraft:banner'})
+        k.sweep(23, 12, 37, 23, 7, 3, rise=.75, curl=1.2, gable='x', reach=5, ridge='ridge', role='roof', fill='#wall')
+        for x in range(22, 39): g.set(x, 2, 24, 'dark_oak_fence') if abs(x - 30) > 2 else None
+        for q in range(-2, 3): g.set(30 + q, 1, 25, Mat('base').st('north')); g.set(30 + q, 0, 25, '#base')
+        k.start = (30, 2, 22); altar(k, 30, 13, 'gold_block', 2, 'purple_carpet')
+        k.pavement(21, 26, 39, 34); [g.set(x, 0, z, '#quoin') for x in (29, 30, 31) for z in range(26, 35)]
+        for x in (27, 33): [g.set(x, y, z, L) for y in range(1, 6) for z in (31, 33)]; g.set(x, 5, 32, k.log('z'))                      # the gate
+        for x in range(26, 35): g.set(x, 5, 31, k.log('x')); g.set(x, 5, 33, k.log('x')); g.set(x, 6, 32, '#wood')
+        for x in range(25, 36): g.set(x, 6, 31, '#roof|st|south|bottom'); g.set(x, 6, 33, '#roof|st|north|bottom'); g.set(x, 5, 30, '#roof|st|south|bottom') ; g.set(x, 5, 34, '#roof|st|north|bottom'); g.set(x, 7, 32, '#roof'); g.set(x, 8, 32, '#roof|sb|bottom')
+        for x in (37, 40):                                              # the bell under its own roof
+            for z in (28, 31): [g.set(x, y, z, L) for y in range(1, 5)]
+        for x in range(36, 42):
+            for z in range(27, 33):
+                d = min(x - 36, 41 - x, z - 27, 32 - z); f = 'east' if x - 36 == d else 'west' if 41 - x == d else 'south' if z - 27 == d else 'north'; g.set(x, 5 + d, z, '#roof|st|%s|bottom' % f if d < 2 else '#roof')
+        g.set(38, 5, 29, k.log('x')); g.set(38, 4, 29, 'bell[attachment=ceiling,facing=north,powered=false]'); [WA.lamp(k, x, 28) for x in (25, 35)]
+
+
+class Heian(Folk):
+    def house(self, k, a, fl, dx, axis='z', role='roof'):
+        x0, z0, x1, z1 = a; HE.cho(k, x0, x1, z0, z1, 4, 2 if fl > 1 else 0, k.nm.startswith('shop'), self.col if self.col in ('white', 'purple', 'red') else 'white', d=max(x0 + 2, min(x1 - 3, dx)), fill='#boards' if k.nm in ('shop_3', 'hall_1', 'hall_5') else '#wick')
+        if fl > 1: k.stairs(x1 - 2, z0 + 1, 0, 4, 'west')
+        return 7 if fl > 1 else 5, z1 + 1
+
+    def roof(self, k, a, y, axis='z', role='roof'): return k.kiri(*a, y + 1, axis, 2, 1, role)
+    def pillar(self, k): return HE.oak()
+    def tone(self): return ('roof', 'roof')
+    def cot(self, k, a, dx, axis, role): x0, z0, x1, z1 = a; HE.cho(k, x0, x1, z0, z1, 4, 0, False, 'white', d=dx, fill='#wick' if k.nm != 'cot_3' else '#boards')
+
+    def temple(self, k):                                                # a small square hall of worship under a pyramid of bark (after the golden hall at Hiraizumi and the hall of Amida at Uji): vermilion without, all gilt within, water before it
+        g = k.g; Q = Mat('quoin')
+        for x in range(21, 40):
+            for z in range(9, 34): g.set(x, 0, z, 'gravel'); k.floors[(x, z)] = 0
+        for x in range(23, 38):
+            for z in range(10, 25): e = max(abs(x - 30), abs(z - 17)) == 7; g.set(x, 1, z, '#quoin' if e else '#floor'); k.floors[(x, z)] = 1
+        for f, n, at in k.sides(25, 12, 35, 22):
+            P_ = (0, 3, 7, 10)
+            for q in range(n + 1): x, z = at(q, 0); [g.set(x, 1 + v, z, HE.red() if q in P_ else HE.red('x' if f in ('north', 'south') else 'z') if v == 5 else '#wall' if v in (1, 4) or f == 'north' else HE.GR) for v in range(1, 6)]
+        for q in (-1, 0, 1): [g.set(30 + q, y, 22, AIR) for y in (2, 3, 4, 5)]; g.set(30 + q, 1, 25, Q.st('north')); g.set(30 + q, 0, 25, '#base')
+        HE.eaves(k, 25, 12, 35, 22, 7); t = k.sweep(25, 12, 35, 22, 8, 3, rise=.62, curl=.8, reach=5, ridge='ridge'); g.set(30, t + 1, 17, 'gold_block'); g.set(30, t + 2, 17, 'gold_block'); HE.rail(k, 23, 10, 37, 24, 1, {(30 + q, 24) for q in (-1, 0, 1)})
+        for x in range(26, 35): [g.set(x, y, 13, 'gold_block' if (x + y) % 2 else 'yellow_terracotta') for y in (2, 3, 4, 5)]
+        k.start = (30, 2, 20); altar(k, 30, 14, 'gold_block', 2, 'white_carpet')
+        for x in range(22, 39):
+            for z in range(27, 33): d = ((x - 30) / 8.6) ** 2 + ((z - 29.6) / 2.9) ** 2; g.set(x, 0, z, 'water[level=0]') if d < .9 else g.set(x, 0, z, 'moss_block') if d < 1.2 else None; g.put(x, 1, z, 'lily_pad') if d < .8 and (x * 3 + z) % 5 == 0 else None
+        for z in range(26, 34): [g.set(30 + q, 0, z, '#red') for q in (-1, 0, 1)]; [g.set(30 + q, 1, z, AIR) for q in (-1, 0, 1)]
+        HE.lantern_(k, 26, 26); HE.lantern_(k, 34, 26); k.pavement(28, 34, 32, 35)
 
 
 class Kara(Folk):
     def house(self, k, a, fl, dx, axis='z', role='roof'):
-        x0, z0, x1, z1 = a; h = 4 * fl + 1 if fl > 1 else 5; g = k.g; W = [('s', u, v) for v in ([3] if fl < 2 else [3, 7]) for u in even(x1 - x0, dx - x0 if v == 3 else None, 5, 2)] + [(s, u, v) for s in 'ew' for v in ([3] if fl < 2 else [7]) for u in even(z1 - z0, None, 5, 2)]
-        KA.block(k, *a, h, W, floors=(4,) if fl > 1 else ()); KA.low(k, *a, h, role=role)
-        for x in (x0 - 1, x1 + 1): KA.horse(k, x, z0 - 1, z1 + 1, 1, h + 4, 3)
-        KA.portal(k, dx, z1, 0, 0); k.door(dx, 1, z1, 'south', False); g.set(dx, 3, z1, '#trim'); k.start = (dx, 1, z1 - 2)
-        if fl > 1: k.stairs(x0 + 2, z0 + 1, 0, 4, 'east')
-        return h, z1
+        x0, z0, x1, z1 = a; KA.shopfront(k, x0, z0, x1, z1, 4, fl > 1 and k.nm != 'shop_1', k.nm == 'shop_1', d=max(2, min(x1 - x0 - 2, dx - x0)))
+        if fl > 1 and k.nm != 'shop_1': k.stairs(x1 - 2, z0 + 1, 0, 4, 'west'); return 9, z1 + 2
+        return 5, z1 + (4 if k.nm == 'shop_1' else 1)
 
-    def roof(self, k, a, y, axis='x', role='roof'): return k.sweep(a[0], a[1], a[2], a[3], y + 1, 2, rise=.6, curl=1.1, reach=4, ridge='gridge' if role == 'gold' else 'ridge', role=role, fill='#red')
-    def pillar(self, k): return KA.RD + '[axis=y]'
-    def tone(self): return ('roof', 'green')
+    def roof(self, k, a, y, axis='x', role='roof'): return k.kiri(*a, y + 1, axis, 1, 1, role)
+    def pillar(self, k): return KA.red()
+    def tone(self): return ('roof', 'roof')
+    def cot(self, k, a, dx, axis, role): x0, z0, x1, z1 = a; KA.fang(k, x0, z0, x1, z1, 'south', 4, d=dx - x0, front='wall' if k.nm == 'cot_3' else 'lattice'); k.start = (dx, 1, z1 - 2)
 
-    def cot(self, k, a, dx, axis, role):
-        x0, z0, x1, z1 = a; KA.block(k, *a, 5, [('e', 3, 3), ('w', 2, 3)]); KA.low(k, *a, 5, ax='x', role=role); k.door(dx, 1, z1, 'south', False); k.g.set(dx, 3, z1, '#trim'); k.start = (dx, 1, z1 - 2); [k.g.set(dx + q, 3, z1 + 1, lantern('lantern', True)) or k.g.set(dx + q, 4, z1 + 1, '#trim') for q in (-1, 1)]; k.g.set(dx, 0, z1 + 1, '#base')
-
-    def temple(self, k):                                                # a hall of prayer on a terrace of white stone, two roofs of gold
-        g = k.g
+    def temple(self, k):                                                # a hall of prayer on a terrace of white stone behind its gate of honour, red walls under a roof edged in green
+        g = k.g; k.rims = {'roof': 'green'}
         for x in range(21, 40):
-            for z in range(11, 27): e = x in (21, 39) or z in (11, 26); g.set(x, 0, z, '#base'); g.set(x, 1, z, '#quartz'); k.floors[(x, z)] = 1; g.set(x, 2, z, 'diorite_wall') if e and not (z == 26 and abs(x - 30) < 3) else None
-        KA.pavilion(k, 23, 13, 37, 23, 1, 6, 'gold', 2, open_=('s',), top=(27, 16, 33, 20) if False else None); 
-        for x in range(24, 37):
-            if abs(x - 30) > 2 and x % 4 != 1: [g.put(x, y, 23, 'mangrove_fence') for y in (2,)]
-        for q in range(-2, 3): g.set(30 + q, 1, 27, 'smooth_quartz_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]'); g.set(30 + q, 0, 27, '#base')
-        k.start = (30, 2, 22); altar(k, 30, 14, 'gold_block', 2, 'yellow_carpet'); k.pavement(25, 28, 35, 33)
-        for x in (26, 34): g.set(x, 1, 30, '#base'); g.set(x, 2, 30, '#trim|wl'); g.set(x, 3, 30, lantern('lantern'))
-        for a in (-1, 0, 1): g.set(30 + a, 1, 30, '#trim' if a else 'cauldron'); g.set(30, 0, 30, '#base')            # the great burner of incense
-        g.set(30, 1, 30, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
+            for z in range(11, 27): e = x in (21, 39) or z in (11, 26); g.set(x, 0, z, '#base'); g.set(x, 1, z, '#quartz' if e else '#pave'); k.floors[(x, z)] = 1; g.set(x, 2, z, 'diorite_wall') if e and not (z == 26 and abs(x - 30) < 3) else None
+        KA.gallery(k, 23, 13, 37, 23, 1, 6, 'roof', 3, gable='x', rail=False, bay=3, wall='#red', rise=.6, solid='nwe')
+        for q in range(-2, 3): g.set(30 + q, 1, 27, 'smooth_quartz_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]'); g.set(30 + q, 0, 27, '#base'); [g.set(30 + q, y, 23, AIR) for y in (2, 3, 4)] if abs(q) < 2 else None
+        k.start = (30, 2, 21); altar(k, 30, 14, 'gold_block', 2, 'yellow_carpet'); k.pavement(22, 28, 38, 35)
+        for a in (-1, 0, 1): g.set(30 + a, 1, 30, 'waxed_cut_copper' if not a else 'waxed_cut_copper_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]' % ('east' if a < 0 else 'west')) if False else None
+        g.set(27, 1, 30, '#base'); g.set(27, 2, 30, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]'); [KA.sign(k, x, 29, 4, 2) for x in ()]; KA.posts_(k, 25, 35, 33, 3, 4)
 
 
 class Sand(Folk):
@@ -359,7 +388,7 @@ class Ice(Folk):
         IC.ices(k, (22, 26, 1.6, 15, (.05, 0)), (38, 26, 1.6, 15, (-.05, 0)), (21, 19, 1.3, 10, (.05, 0)), (39, 19, 1.3, 10, (-.05, 0)), (22, 12, 1.4, 12, (.05, .02)), (38, 12, 1.4, 12, (-.05, .02))); k.start = (30, 1, 22); pews(k, 25, 35, 15, 21, 30); altar(k, 30, 12, 'sea_lantern', 1, 'cyan_carpet'); k.pavement(26, 27, 34, 32); [IC.post(k, x, 31) for x in (26, 34)]
 
 
-OF = {'folk': Folk, 'folk_wa': Wa, 'folk_kara': Kara, 'folk_sand': Sand, 'folk_terra': Terra, 'folk_snow': Snow, 'folk_jungle': Jungle, 'dark': Dark, 'dark_ash': Ash, 'dark_ice': Ice}
+OF = {'folk': Folk, 'folk_wa': Wa, 'folk_heian': Heian, 'folk_kara': Kara, 'folk_sand': Sand, 'folk_terra': Terra, 'folk_snow': Snow, 'folk_jungle': Jungle, 'dark': Dark, 'dark_ash': Ash, 'dark_ice': Ice}
 
 
 # ==================================================================================================== what each of them is
@@ -381,7 +410,7 @@ def sheets(k, x0, x1, z, y, cols, posts=True):
 def shop_1(A):
     k = A.H('shop_1', 501); A.col = A.c[0]; a = (25, 14, 35, 24); y, b = A.house(k, a, 2, 28, 'x', A.tone()[0]); z = b + 1; f = A.f0; A.chimney(k, 36, 17, 0, y + 7) if f < 3 else None
     k.pavement(23, z, 38, z + 5); q = 3 if f == 3 else 0; oven(k, 37, z + 2, 0); zz = z + 1 + q; T = [(31 + i, zz + (1 if q else 1)) for i in range(4)]
-    for i, (x, t) in enumerate(T): k.g.put(x, 1, t + 1, k.wsb('top')); k.g.put(x, 2, t + 1, ('cake[bites=0]', 'potted_dandelion', 'cake[bites=2]', 'candle[candles=2,lit=false,waterlogged=false]')[i])
+    for i, (x, t) in enumerate(T): k.g.put(x, 1, t + 1, k.wsb('top')); k.g.put(x, 2, t + 1, (canopy.sell(k)[0] * 2)[i])
     k.awning(30, 35, zz, 4, 3, (A.c[0] + '_wool', A.c[1] + '_wool')) if f < 3 else None; k.barrels(24, z + 3, n=3); k.g.put(24, 1, z + 5, 'hay_block[axis=x]'); k.g.put(23, 1, z + 5, 'hay_block[axis=z]'); board(k, A, 26, b, 'hay_block[axis=y]'); return k
 
 
@@ -395,10 +424,10 @@ def shop_2(A):
 
 def shop_3(A):
     k = A.H('shop_3', 503); A.col = A.c[4]; a = (25, 14, 34, 23); y, b = A.house(k, a, 2, 30, 'z', A.tone()[0]); z = b + 1; o = 4 if A.f0 == 3 else 0
-    k.pavement(23, z, 37, z + 5 + o // 2); board(k, A, 33, b, 'emerald_block' if not A.P.get('dark') else 'amethyst_block')
+    k.pavement(23, z, 37, z + 5 + o // 2); board(k, A, 33, b, 'stripped_spruce_wood[axis=y]' if A.n in EAST else 'emerald_block' if not A.P.get('dark') else 'amethyst_block')
     for x0, x1 in ((23, 27), (33, 37)):                                 # her herbs, bed by bed
         for x in range(x0, x1 + 1):
-            for t in range(z + 2, z + 5): k.g.set(x, 0, t, 'podzol' if A.P.get('dark') else 'grass_block[snowy=false]'); k.g.put(x, 1, t, (('crimson_roots', 'dead_bush', 'crimson_fungus') if A.n == 'dark_ash' else ('allium', 'fern', 'brown_mushroom', 'dead_bush') if A.P.get('dark') else ('allium', 'azure_bluet', 'blue_orchid', 'lily_of_the_valley', 'poppy'))[(x + t) % (3 if A.n == 'dark_ash' else 4)] if A.n != 'dark_ash' else 'dead_bush') if A.n not in ('dark_ash',) else k.g.set(x, 0, t, 'crimson_nylium') or k.g.put(x, 1, t, ('crimson_roots', 'crimson_fungus')[(x + t) % 2])
+            for t in range(z + 2, z + 5): k.g.set(x, 0, t, 'podzol' if A.P.get('dark') else 'grass_block[snowy=false]'); k.g.put(x, 1, t, (('crimson_roots', 'dead_bush', 'crimson_fungus') if A.n == 'dark_ash' else ('allium', 'fern', 'brown_mushroom', 'dead_bush') if A.P.get('dark') else ('fern', 'lily_of_the_valley', 'azalea', 'fern', 'allium') if A.n in EAST else ('allium', 'azure_bluet', 'blue_orchid', 'lily_of_the_valley', 'poppy'))[(x + t) % (3 if A.n == 'dark_ash' else 4)] if A.n != 'dark_ash' else 'dead_bush') if A.n not in ('dark_ash',) else k.g.set(x, 0, t, 'crimson_nylium') or k.g.put(x, 1, t, ('crimson_roots', 'crimson_fungus')[(x + t) % 2])
     k.g.put(29, 1, z + 4 + o // 2, 'decorated_pot[cracked=false,facing=south,waterlogged=false]'); k.g.put(31, 1, z + 4 + o // 2, 'decorated_pot[cracked=false,facing=south,waterlogged=false]'); return k
 
 
@@ -452,11 +481,11 @@ def hall_3(A):
 
 
 def hall_4(A):
-    k = A.H('hall_4', 509); g = k.g; a = (21, 13, 39, 25); A.open(k, a, 6, 'x', A.tone()[1], 6); C_ = A.c; goods = ('melon', 'pumpkin', 'hay_block[axis=y]', 'barrel[facing=up,open=false]', 'red_wool', 'decorated_pot[cracked=false,facing=south,waterlogged=false]', 'honeycomb_block', 'moss_block')
-    for i, (x, t) in enumerate(((23, 15), (29, 15), (35, 15), (23, 21), (29, 21), (35, 21))):                                # six stalls, each its colour
-        c = C_[i % 5]
-        for q in range(3): g.put(x + q, 1, t + 1, k.wsb('top')); g.put(x + q, 2, t + 1, ('potted_poppy', 'cake[bites=0]', 'candle[candles=3,lit=false,waterlogged=false]', 'potted_cactus', 'decorated_pot[cracked=false,facing=south,waterlogged=false]')[(i + q) % 5]); g.put(x + q, 1, t - 1, goods[(i * 3 + q) % 8]); g.put(x + q, 4, t, c + '_wool'); g.put(x + q, 4, t + 1, 'white_wool' if c != 'white' else 'light_gray_wool')
-        for q in (-1, 3): [g.put(x + q, v, t, k.P['fence'] if 'fence' in k.P else 'oak_fence') for v in (1, 2, 3)]; g.put(x + q, 4, t, c + '_wool')
+    k = A.H('hall_4', 509); g = k.g; a = (21, 13, 39, 25); A.open(k, a, 6, 'x', A.tone()[1], 6); C_ = A.c; on, goods = canopy.sell(k)
+    for i, (x, t) in enumerate(((23, 15), (29, 15), (35, 15), (23, 21), (29, 21), (35, 21))):                                # six stalls of the country's own kind
+        for q in range(3): g.put(x + q, 1, t + 1, k.wsb('top')); g.put(x + q, 2, t + 1, on[(i + q) % len(on)]); g.put(x + q, 1, t - 1, goods[(i * 3 + q) % len(goods)])
+        for q in range(-1, 4): g.put(x + q, 4, t, canopy.cover(k, q + 1, 5, False, (C_[i % 5] + '_wool', 'white_wool'))); g.put(x + q, 4, t + 1, canopy.cover(k, q + 1, 5, True, (C_[i % 5] + '_wool', 'white_wool')))
+        for q in (-1, 3): [g.put(x + q, v, t, k.P['fence'] if 'fence' in k.P else 'oak_fence') for v in (1, 2, 3)]
     k.pavement(19, 11, 41, 29); k.start = (33, 1, 19); [k.lamp(x, 28, 0) for x in (20, 40)]; k.barrels(37, 27, n=3); k.barrels(22, 27, n=2); k.stall(29, 28, 4, (C_[0] + '_wool', C_[1] + '_wool')); return k
 
 
@@ -466,7 +495,7 @@ def hall_5(A):
         for x, t, h in ((24, 15, 7), (31, 14, 9), (38, 16, 7), (27, 22, 6)): TE.granary(k, x, t, h)
         a = (31, 20, 38, 26); A.cot(k, a, 35, 'x', 'roof'); k.pavement(22, 12, 41, 30); TE.jars(k, (29, 27), (28, 27), (40, 24)); return k
     a = (24, 13, 35, 24); y, b = A.house(k, a, 2, 30, 'z', A.tone()[1]); z = b + 1; o = 4 if A.f0 == 3 else 0; k.pavement(21, z, 39, z + 5 + o // 2)
-    if A.f0 < 3:
+    if A.f0 < 3 and A.n not in EAST:
         for v in range(2): g.put(27, y + 2, b + 2 + v, k.log('z'))                                       # the hoist
         g.set(27, y + 2, b, k.log('z')) if not g.empty(27, y + 2, b) else None; g.set(27, y + 2, b + 1, k.log('z')); [g.set(27, v, b + 3, 'chain[axis=y,waterlogged=false]') for v in range(y - 2, y + 2)]; g.set(27, y - 3, b + 3, 'hay_block[axis=y]')
     for i, (x, t) in enumerate(((22, 3), (23, 3), (22, 4), (36, 3), (37, 3), (37, 4), (38, 4))): g.put(x, 1, z + t + o // 2, ('hay_block[axis=x]', 'barrel[facing=up,open=false]', 'hay_block[axis=z]')[i % 3])

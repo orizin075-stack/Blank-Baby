@@ -26,7 +26,7 @@ public final class CastleRaise {
     static final Map<String, String> NAMES = new LinkedHashMap<>();
 
     static {
-        String[] n = {"西", "folk", "和", "folk_wa", "華", "folk_kara", "砂", "folk_sand", "赤土", "folk_terra", "北", "folk_snow", "密林", "folk_jungle", "闇", "dark", "灰", "dark_ash", "氷", "dark_ice"};
+        String[] n = {"西", "folk", "和", "folk_wa", "江戸", "folk_wa", "雅", "folk_heian", "平安", "folk_heian", "華", "folk_kara", "砂", "folk_sand", "赤土", "folk_terra", "北", "folk_snow", "密林", "folk_jungle", "闇", "dark", "灰", "dark_ash", "氷", "dark_ice"};
         for (int i = 0; i < n.length; i += 2) {
             NAMES.put(n[i], n[i + 1]);
         }

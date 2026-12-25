@@ -19,7 +19,7 @@ import net.minecraft.world.item.component.CustomData;
  */
 public final class Livery {
     private static final String KEY = "OrorCountry";
-    private static final List<String> COUNTRIES = List.of("folk_wa", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle");
+    private static final List<String> COUNTRIES = List.of("folk_wa", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle");
     private static final Map<String, ResourceLocation> SKINS = new HashMap<>();
 
     private Livery() {

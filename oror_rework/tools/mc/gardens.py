@@ -99,7 +99,7 @@ def folk_wa_1(k):
 
 def folk_wa_2(k):
     bed(k, 'moss_block', None, None, 1, None); g = k.g; W = round_(2, -1, -1) | round_(2, 2, 0) | {(0, 1)}; pool(k, W, 'andesite')
-    for a in range(-3, 4): g.set(C + a, 1, Z, 'mangrove_slab[type=bottom,waterlogged=false]' if abs(a) == 3 else 'mangrove_slab[type=top,waterlogged=false]')
+    for a in range(-3, 4): g.set(C + a, 1, Z, 'spruce_slab[type=bottom,waterlogged=false]' if abs(a) == 3 else 'spruce_slab[type=top,waterlogged=false]')
     for a in (-2, 0, 2): g.put(C + a, 2, Z - 1, 'mangrove_fence') if False else None
     k.tree(C - 4, Z - 4, 0, 'cherry', 4, 3); rock(k, 4, -3, 2, ('stone', 'andesite')); rock(k, -4, 3, 1, ('andesite',)); [g.set(C + a, 0, Z + b, 'smooth_stone') for a, b in ((0, 5), (0, 3), (-2, 4), (4, 1), (4, 4))]
     for y, s in ((1, 'polished_andesite'), (2, 'andesite_wall'), (3, lantern())): g.set(C + 3, y, Z + 4, s)
@@ -116,6 +116,46 @@ def folk_wa_3(k):
             for y in range(1, h + 1): g.set(C + a, y, Z + b, 'bamboo[age=1,leaves=%s,stage=0]' % ('large' if y >= h - 1 else 'small' if y == h - 2 else 'none'))
     k.bench(C, Z - 4, 'south', 2)
     for a, b in ((2, 4), (-2, -3)): [g.set(C + a, y, Z + b, s) for y, s in ((1, 'polished_andesite'), (2, 'andesite_wall'), (3, lantern()))]
+
+
+# ---------------------------------------------------------------------------------------------------- the court: a stream that winds for the feast of cups, an island with its bow of a bridge, a trellis of wisteria
+def folk_heian_1(k):
+    import heiankit as HK
+    bed(k, 'moss_block', None, None, 1, None); g = k.g
+    for a in range(-5, 6):
+        c = round(2.4 * math.sin(a * .75)); g.set(C + a, 0, Z + c, 'water[level=0]')
+        n = round(2.4 * math.sin((a + 1) * .75))
+        for b in range(min(c, n), max(c, n) + 1): g.set(C + a, 0, Z + b, 'water[level=0]') if a < 5 else None
+    for a in range(-5, 6):
+        for b in range(-5, 6):
+            if 'water' in g.get(C + a, 0, Z + b): continue
+            near = any('water' in (g.get(C + a + i, 0, Z + b + j) or '') for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if near and (a * 3 + b) % 4 == 0: g.set(C + a, 1, Z + b, ('andesite_slab[type=bottom,waterlogged=false]', 'stone_slab[type=bottom,waterlogged=false]')[(a + b) % 2])
+            elif not near and (a * 5 + b * 3) % 6 == 0: g.set(C + a, 1, Z + b, ('fern', 'azalea', 'lily_of_the_valley', 'bush' if False else 'fern')[(a + b) % 4])
+    for b in range(3, 6): g.set(C, 0, Z + b, 'smooth_stone'); g.set(C, 1, Z + b, AIR)
+    HK.lantern_(k, C - 4, Z + 4); k.tree(C + 3, Z - 3, 0, 'pine', 4, 2)
+
+
+def folk_heian_2(k):
+    import heiankit as HK
+    bed(k, 'gravel', None, None, 1, None); g = k.g; W = round_(4, 0, -1); pool(k, W, 'mossy_cobblestone', pads=.1)
+    for q in round_(1, 1, -2): g.set(C + q[0], 0, Z + q[1], 'moss_block'); g.set(C + q[0], 1, Z + q[1], AIR)
+    k.tree(C + 1, Z - 2, 0, 'cherry', 4, 2)
+    for b in range(-1, 5): h = 1 if b in (1, 2, 3) else 0; [g.set(C - 1 + q, h, Z + b, 'acacia_planks') for q in (0, 1)]; [g.set(C - 1 + q, h + 1, Z + b, AIR) for q in (0, 1)]
+    for s in (-2, 1): [g.set(C + s, 1 + (b in (1, 2, 3)), Z + b, 'acacia_fence') for b in (1, 2, 3)]; [g.set(C + s, 1, Z + b, 'acacia_planks') for b in (1, 2, 3)]
+    HK.lantern_(k, C + 4, Z + 4); g.set(C - 4, 1, Z + 4, 'azalea')
+
+
+def folk_heian_3(k):
+    import heiankit as HK
+    bed(k, 'moss_block', None, None, 1, 'gravel'); g = k.g; L = k.log()
+    for a in (-4, 0, 4):
+        for b in (-4, 1): [g.set(C + a, v, Z + b, L) for v in (1, 2, 3)]
+    for a in range(-5, 6):
+        for b in range(-5, 3):
+            if b in (-4, 1) or a in (-4, 0, 4): g.set(C + a, 4, Z + b, k.log('x') if b in (-4, 1) else k.log('z'))
+            elif (a + b) % 2: g.set(C + a, 4, Z + b, k.leaf('flowering_azalea_leaves')); g.set(C + a, 3, Z + b, k.leaf('flowering_azalea_leaves')) if (a * 3 + b) % 4 == 0 else None
+    k.bench(C - 3, Z - 3, 'south', 2); k.bench(C + 2, Z - 3, 'south', 2); HK.lantern_(k, C - 3, Z + 4); HK.lantern_(k, C + 3, Z + 4)
 
 
 # ---------------------------------------------------------------------------------------------------- the middle kingdom: a rock in a pond behind a moon gate, peonies, a stone table

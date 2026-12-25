@@ -3,13 +3,15 @@ five across: a tree in its frame, a bed of flowers with a lamp, the winter's woo
 import importlib
 from townkit import *  # noqa: F401,F403
 from squares import MOD
+import canopy
 from culture import hut
 from gardens import GRASS
 
 Z = 24
 OF = {  # tree, its height, flowers, crops, bed of earth, cloths
     'folk': ('oak', 5, ('red_tulip', 'allium', 'oxeye_daisy', 'cornflower', 'pink_tulip'), ('wheat[age=7]', 'carrots[age=7]', 'beetroots[age=3]'), GRASS, ('red_wool', 'white_wool')),
-    'folk_wa': ('cherry', 5, ('pink_tulip', 'azure_bluet', 'lily_of_the_valley', 'red_tulip'), ('potatoes[age=7]', 'wheat[age=7]', 'carrots[age=7]'), 'moss_block', ('blue_wool', 'white_wool')),
+    'folk_wa': ('pine', 6, ('azalea', 'fern', 'lily_of_the_valley', 'fern'), ('potatoes[age=7]', 'wheat[age=7]', 'carrots[age=7]'), 'moss_block', ('blue_wool', 'white_wool')),
+    'folk_heian': ('cherry', 5, ('lily_of_the_valley', 'fern', 'cornflower', 'allium'), ('wheat[age=7]', 'potatoes[age=7]', 'wheat[age=7]'), 'moss_block', ('white_wool', 'purple_wool')),
     'folk_kara': ('cherry', 5, ('red_tulip', 'orange_tulip', 'pink_tulip', 'allium'), ('wheat[age=7]', 'potatoes[age=7]', 'beetroots[age=3]'), GRASS, ('red_wool', 'yellow_wool')),
     'folk_sand': ('palm', 7, ('orange_tulip', 'dandelion', 'poppy'), ('wheat[age=7]', 'beetroots[age=3]', 'carrots[age=7]'), GRASS, ('orange_wool', 'white_wool')),
     'folk_terra': ('acacia', 5, ('orange_tulip', 'dandelion', 'poppy'), ('potatoes[age=7]', 'wheat[age=7]', 'beetroots[age=3]'), 'coarse_dirt', ('red_wool', 'yellow_wool')),
@@ -18,6 +20,12 @@ OF = {  # tree, its height, flowers, crops, bed of earth, cloths
     'dark': ('dark_oak', 5, ('allium', 'crimson_roots', 'dead_bush'), ('beetroots[age=3]', 'potatoes[age=7]', 'beetroots[age=3]'), 'podzol', ('purple_wool', 'black_wool')),
     'dark_ash': ('crimson', 5, ('crimson_fungus', 'crimson_roots'), ('beetroots[age=3]', 'potatoes[age=7]', 'beetroots[age=3]'), 'crimson_nylium', ('red_wool', 'orange_wool')),
     'dark_ice': ('spruce', 7, ('blue_orchid', 'white_tulip'), ('potatoes[age=7]', 'beetroots[age=3]', 'potatoes[age=7]'), 'snow_block', ('cyan_wool', 'white_wool'))}
+
+EAST = ('folk_wa', 'folk_heian')
+
+
+def lantern_of_stone(n, a, b):
+    for y, s in ((1, 'polished_andesite'), (2, 'andesite_wall'), (3, lantern()), (4, 'smooth_stone_slab[type=bottom,waterlogged=false]')): n.at(a, y, b, s)
 
 
 class Nook:
@@ -62,7 +70,7 @@ class Nook:
 
 
 def nook_1(n):                                                         # a kitchen garden: beds in rows, water between, a fence with its gate to the south
-    n.bed(-2, -2, 2, 1, n.crops, 1.0); F = n.P['fence']
+    n.bed(-2, -2, 2, 1, n.crops, 1.0); F = 'bamboo_fence' if n.P['dir'] in EAST else n.P['fence']
     for b in range(-2, 2): n.at(0, 0, b, 'water[level=0]'); n.at(0, 1, b, AIR)
     for a in range(-3, 4):
         for b in range(-3, 4):
@@ -78,14 +86,16 @@ def nook_2(n):                                                         # a shed
 
 
 def nook_3(n):                                                         # a stall: a counter under striped cloth, its goods
-    k = n.k; P = n.P
+    k = n.k; P = n.P; W = canopy.ROOF.get(P['dir'])
+    roof = lambda a, b: n.cl[(a + 3) % 2] if P['dir'] == 'folk' else canopy.cover(k, a + 3, 7, b in (-3, 2)) if not W else '%s_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]' % (W, 'south' if b < 0 else 'north')
     for a in (-2, 2):
         for b in (-2, 1): [n.at(a, y, b, P['fence']) for y in (1, 2, 3)]
     for a in range(-3, 4):
-        for b in range(-3, 3): n.at(a, 4 if b in (-3, 2) else 5 if b in (-2, 1) else 6, b, n.cl[(a + 3) % 2])
-    for a in range(-1, 2): n.at(a, 1, 1, k.wsb('top')); n.at(a, 2, 1, ('potted_red_tulip', 'cake[bites=0]', 'potted_cactus')[a + 1])
-    for a, y, b, s in ((-1, 1, -2, 'hay_block[axis=y]'), (0, 1, -2, 'melon'), (1, 1, -2, 'pumpkin'), (1, 2, -2, 'pumpkin')): n.at(a, y, b, s)
-    n.at(2, 1, -1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(-2, 1, -1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(0, 5, -1, lantern(P['lamp'], True)); n.at(0, 6, -1, n.cl[1])
+        for b in range(-3, 3): n.at(a, 4 if b in (-3, 2) else 5 if b in (-2, 1) else 6, b, roof(a, b))
+        if canopy.plain(k): n.at(a, 3, 2, canopy.cover(k, a + 3, 7, True))
+    for a in range(-1, 2): n.at(a, 1, 1, k.wsb('top')); n.at(a, 2, 1, canopy.sell(k)[0][a + 1])
+    for a, y, b, s in [(-1, 1, -2, canopy.sell(k)[1][0]), (0, 1, -2, canopy.sell(k)[1][1]), (1, 1, -2, canopy.sell(k)[1][2]), (1, 2, -2, canopy.sell(k)[1][3])]: n.at(a, y, b, s)
+    n.at(2, 1, -1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(-2, 1, -1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(0, 5, -1, lantern(P['lamp'], True)); n.at(0, 6, -1, n.cl[1] if not W else roof(0, -1))
 
 
 def nook_4(n):                                                         # a well: a kerb, a roof on two posts, the bucket
@@ -99,8 +109,21 @@ def nook_4(n):                                                         # a well:
     n.at(2, 1, 2, 'water_cauldron[level=3]'); n.at(-2, 1, 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.lamp(-2, -2)
 
 
+def court(n):                                                          # (a little garden of the east: raked gravel round two mossy rocks, stepping stones to a lantern, a stand of bamboo behind a low fence)
+    g = n.g; R = 'stone', 'andesite', 'mossy_cobblestone'
+    for a in range(-3, 4):
+        for b in range(-3, 4): n.at(a, 0, b, 'gravel' if max(abs(a), abs(b)) < 3 else '#quoin' if n.P['dir'] == 'folk_wa' else '#pave')
+    for a, b, h in ((-1, -1, 2), (-2, -1, 1), (-1, 0, 1), (2, 1, 1)):
+        for v in range(1, h + 1): n.at(a, v, b, R[(a + b + v) % 3])
+    for a, b in ((-2, -2), (-1, -2), (-2, 0), (0, -1), (0, 0), (-1, 1), (2, 2), (1, 1)): n.at(a, 0, b, 'moss_block')
+    for a in range(-2, 3): n.at(a, 0, -3, 'moss_block'); n.at(a, 1, -3, 'bamboo_fence' if a % 2 else 'azalea')
+    n.at(-2, 1, -2, 'fern'); n.at(0, 1, -1, 'moss_carpet'); lantern_of_stone(n, 2, -1)
+    for a, b in ((0, 3), (0, 2), (1, 0), (1, 1)): n.at(a, 0, b, 'smooth_stone')
+
+
 def nook_5(n):                                                         # a little square: four beds, a lamp in the middle, seats
     k = n.k
+    if n.P['dir'] in EAST: return court(n)
     for s in (-1, 1):
         for t in (-1, 1): n.bed(*(sorted((s * 1, s * 3))[0], sorted((t * 1, t * 3))[0], sorted((s * 1, s * 3))[1], sorted((t * 1, t * 3))[1]), n.fl, .9)
     n.at(0, 1, 0, '#trim'); n.at(0, 2, 0, '#trim|wl' if n.k.roles['trim'][0][0] in WALLS else n.P['fence']); n.at(0, 3, 0, lantern(n.P['lamp']))
@@ -123,6 +146,9 @@ def mini_1(n): n.at(-1, 0, 0, n.soil); [n.at(a, 0, b, n.soil) for a in (-1, 0, 1
 
 
 def mini_2(n):
+    if n.P['dir'] in EAST:
+        for a in (-1, 0, 1): [n.at(a, 0, b, 'moss_block') for b in (-1, 0, 1)]
+        lantern_of_stone(n, 0, -1); [n.at(a, 1, b, s) for a, b, s in ((-1, 0, 'azalea'), (1, 0, 'fern'), (1, 1, 'fern'), (-1, -1, 'fern'))]; n.at(1, 1, -1, 'andesite'); n.at(0, 0, 1, 'smooth_stone'); return
     T = Mat('trim'); n.bed(-1, -1, 1, 1, n.fl, 1.0); n.at(0, 0, 0, '#trim'); n.lamp(0, 0)
     for a in (-2, 2):
         for b in (-2, 2): n.at(a, 1, b, T.b)

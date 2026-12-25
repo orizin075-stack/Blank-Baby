@@ -49,44 +49,47 @@ def glass(a, *bs): return [{a + t: b + t for t in ('_stained_glass_pane', '_stai
 N = {}
 panel = lambda s, c: fam('white_concrete', s) | {'white_wall_banner': c + '_wall_banner'}                 # (the braces of a timber front are cloth in the colour of its plaster)
 LOGS = lambda b: {'stripped_spruce_log': 'stripped_' + b}                                   # (the laid logs of a painted house; its corners stay as they grew)
+# (the user, of the first of these: "なんかごっちゃになってる　微妙に統一感が無い") A town has ONE roof, and one more for every fourth or fifth house; plasters of one family with one that stands out; its timber is the same wood all over; two
+# or three colours of cloth. What gives a street its colour are the plasters of the west, the domes of the Sands, the vermilion of the court: not everything at once.
 DYES = {
-    # the Alsace of the half-timbered towns: sky blue, golden yellow, ochre, rose; red tiles, slate, green glaze
-    'folk': [[N, fam('white_concrete', 'smooth_sandstone'), panel('yellow_terracotta', 'yellow'), panel('cherry_planks', 'pink'), panel('light_blue_terracotta', 'light_gray'), panel('pink_terracotta', 'red')],
-             [N, N, many(('bricks', 'deepslate_tiles'), ('mangrove_planks', 'polished_deepslate')), many(('bricks', 'dark_prismarine'), ('mangrove_planks', 'warped_planks')), many(('bricks', 'polished_granite'), ('mangrove_planks', 'bricks'))],
-             [N, *shutters('spruce', 'warped', 'crimson', 'birch', 'mangrove', 'jungle')],
-             [N, *cloth('green', 'red', 'blue', 'yellow', 'cyan', 'orange', 'magenta')],
-             [N, N, wood('dark_oak', 'spruce'), wood('dark_oak', 'mangrove')],
-             [N, *pots('red_tulip', 'allium', 'orange_tulip', 'pink_tulip', 'cornflower', 'white_tulip')]],
-    # white plaster, the ochre of Juraku clay, benigara red; grey tiles, green copper, the red tiles of the San'in coast; dyed curtains
-    'folk_wa': [[N, N, fam('white_concrete', 'smooth_sandstone'), fam('white_concrete', 'red_terracotta'), fam('white_concrete', 'yellow_terracotta')],
-                [N, N, many(('deepslate_tiles', 'waxed_oxidized_cut_copper'), ('polished_deepslate', 'dark_prismarine')), many(('deepslate_tiles', 'bricks'), ('polished_deepslate', 'granite'))],
-                [N, *cloth('blue', 'red', 'purple', 'green', 'orange', 'cyan')],
-                [N, N, wood('dark_oak', 'mangrove'), wood('dark_oak', 'spruce')]],
-    'folk_kara': [[N, N, fam('white_concrete', 'light_gray_terracotta'), fam('white_concrete', 'smooth_sandstone'), fam('white_concrete', 'red_terracotta')],
-                  [N, many(('deepslate_tiles', 'dark_prismarine'), ('polished_deepslate', 'warped_planks')), many(('deepslate_tiles', 'prismarine_bricks'), ('polished_deepslate', 'dark_prismarine'))],
-                  [N, *cloth('red', 'yellow', 'magenta', 'light_blue')],
-                  [N, N, N, wood('mangrove', 'dark_oak', trap=False)]],
-    'folk_sand': [[N, fam('smooth_sandstone', 'white_terracotta') | {'cut_sandstone': 'smooth_sandstone'}, {'smooth_sandstone': 'terracotta'}, fam('smooth_sandstone', 'smooth_quartz') | {'cut_sandstone': 'smooth_quartz'}, {'smooth_sandstone': 'yellow_terracotta'}],
-                  [N, {'light_blue_glazed_terracotta': 'blue_glazed_terracotta'}, {'light_blue_glazed_terracotta': 'green_glazed_terracotta'}, {'light_blue_glazed_terracotta': 'orange_glazed_terracotta'}, {'light_blue_glazed_terracotta': 'cyan_glazed_terracotta'}],
-                  [N, *cloth('red', 'orange', 'cyan', 'magenta', 'lime', 'blue')], [N, *cloth('orange', 'purple', 'green', 'yellow', 'light_blue')],
-                  [N, *glass('orange', 'cyan', 'red', 'lime', 'magenta')]],
-    'folk_terra': [[N, {'orange_terracotta': 'terracotta'}, {'orange_terracotta': 'yellow_terracotta'}, {'orange_terracotta': 'pink_terracotta'}, {'orange_terracotta': 'red_terracotta'}, {'orange_terracotta': 'white_terracotta'}],
-                   [N, *cloth('red', 'blue', 'green', 'purple')], [N, *cloth('yellow', 'cyan', 'orange', 'lime')],
-                   [N, *({'orange_glazed_terracotta': c + '_glazed_terracotta'} for c in ('yellow', 'red', 'light_blue', 'lime', 'white', 'cyan'))]],
-    'folk_snow': [[N, LOGS('warped_stem') | fam('spruce_planks', 'warped_planks'), LOGS('mangrove_log') | fam('spruce_planks', 'mangrove_planks'), LOGS('bamboo_block') | fam('spruce_planks', 'bamboo_planks'), LOGS('birch_log') | fam('spruce_planks', 'birch_planks'), LOGS('crimson_stem') | fam('spruce_planks', 'crimson_planks')],
-                  [N, many(('dark_oak_planks', 'dark_prismarine')), many(('dark_oak_planks', 'crimson_planks')), many(('dark_oak_planks', 'deepslate_tiles')), many(('dark_oak_planks', 'mangrove_planks'))],
-                  [N, *shutters('birch', 'warped', 'mangrove', 'crimson')]],
-    'folk_jungle': [[N, N, many(('acacia_planks', 'dark_prismarine'), ('mangrove_planks', 'warped_planks'), ('dark_prismarine', 'mangrove_planks')), many(('acacia_planks', 'mangrove_planks'), ('mangrove_planks', 'crimson_planks')), many(('acacia_planks', 'bamboo_mosaic'), ('mangrove_planks', 'acacia_planks'))],
-                    [N, *glass('lime', 'yellow', 'orange', 'light_blue', 'pink')], [N, *cloth('green', 'orange', 'red', 'purple', 'blue')], [N, N, fam('bamboo_planks', 'cherry_planks'), fam('bamboo_planks', 'birch_planks')]],
-    'dark': [[N, N, {'tuff_bricks': 'purple_terracotta'}, {'tuff_bricks': 'gray_terracotta'}, {'tuff_bricks': 'red_terracotta'}, {'tuff_bricks': 'cyan_terracotta'}],
-             [N, many(('deepslate_tiles', 'crimson_planks')), many(('deepslate_tiles', 'nether_bricks')), many(('deepslate_tiles', 'warped_planks'))],
-             [N, *glass('purple', 'magenta', 'red', 'cyan', 'lime')]],
-    'dark_ash': [[N, N, {'polished_blackstone_bricks': 'red_terracotta'}, {'polished_blackstone_bricks': 'black_terracotta'}, {'polished_blackstone_bricks': 'orange_terracotta'}],
-                 [N, many(('red_nether_bricks', 'waxed_cut_copper'), ('nether_bricks', 'red_nether_bricks')), many(('red_nether_bricks', 'deepslate_tiles')), many(('red_nether_bricks', 'crimson_planks'))],
-                 [N, *glass('orange', 'red', 'yellow')]],
-    'dark_ice': [[N, fam('prismarine_bricks', 'purpur_block'), fam('prismarine_bricks', 'smooth_quartz'), {'prismarine_bricks': 'light_blue_concrete'}, {'prismarine_bricks': 'cyan_terracotta'}],
-                 [N, many(('dark_prismarine', 'purpur_block'), ('warped_planks', 'crimson_planks')), many(('dark_prismarine', 'waxed_oxidized_cut_copper'), ('warped_planks', 'prismarine_bricks')), many(('dark_prismarine', 'prismarine_bricks'), ('warped_planks', 'dark_prismarine'))],
-                 [N, *glass('light_blue', 'magenta', 'purple', 'cyan', 'pink', 'blue')]]}
+    # the half-timbered towns of Alsace: cream, golden yellow, rose, sky blue under red tiles; now and then slate
+    'folk': [[N, fam('white_concrete', 'smooth_sandstone'), panel('yellow_terracotta', 'yellow'), N, panel('cherry_planks', 'pink'), panel('light_blue_terracotta', 'light_gray')],
+             [N, N, N, many(('bricks', 'deepslate_tiles'), ('mangrove_planks', 'polished_deepslate'))],
+             [N, *shutters('spruce', 'warped', 'mangrove')],
+             [N, *cloth('green', 'red', 'blue')],
+             [N, *pots('red_tulip', 'pink_tulip', 'white_tulip')]],
+    # Edo: black tiles, white plaster; the clay of Juraku, the black plaster of Kawagoe's storehouses, dark boards; indigo, one persimmon
+    'folk_wa': [[N, fam('white_concrete', 'smooth_sandstone'), N, {'white_concrete': 'gray_concrete', 'smooth_quartz': 'gray_concrete'}, N, fam('white_concrete', 'spruce_planks')],
+                [N, N, *cloth('blue', 'brown')]],
+    # the court's city: bark and shingles, white and vermilion; what differs is the wickerwork, the clay and the blinds
+    'folk_heian': [[N, {'bamboo_mosaic': 'white_terracotta', 'white_concrete': 'white_terracotta'}, {'bamboo_mosaic': 'spruce_planks'}, fam('white_concrete', 'smooth_sandstone')],
+                   [N, N, *cloth('purple', 'red', 'green')]],
+    # Peking: grey brick, grey tiles, red posts; nothing differs from house to house but the cloth
+    'folk_kara': [[N, N, *cloth('red', 'yellow')]],
+    # Yazd: clay beside clay, some whitewashed; every tile blue
+    'folk_sand': [[N, N, fam('smooth_sandstone', 'white_terracotta') | {'cut_sandstone': 'smooth_sandstone'}, N, fam('smooth_sandstone', 'smooth_quartz') | {'cut_sandstone': 'smooth_quartz'}],
+                  [N, {'light_blue_glazed_terracotta': 'blue_glazed_terracotta'}, {'light_blue_glazed_terracotta': 'cyan_glazed_terracotta'}],
+                  [N, *cloth('red', 'orange')], [N, *cloth('orange', 'light_blue')],
+                  [N, *glass('orange', 'light_blue')]],
+    # the pueblos: earth in its three shades, one house in white; turquoise at the doors
+    'folk_terra': [[N, N, {'orange_terracotta': 'terracotta'}, N, {'orange_terracotta': 'red_terracotta'}, {'orange_terracotta': 'white_terracotta'}],
+                   [N, *cloth('red', 'orange')], [N, *cloth('yellow', 'white')],
+                   [N, {'orange_glazed_terracotta': 'light_blue_glazed_terracotta'}]],
+    # Suzdal: dark logs with white lace; some painted green or red; roofs of dark boards, some of green tin
+    'folk_snow': [[N, N, LOGS('warped_stem') | fam('spruce_planks', 'warped_planks'), N, LOGS('mangrove_log') | fam('spruce_planks', 'mangrove_planks')],
+                  [N, N, many(('dark_oak_planks', 'dark_prismarine'))],
+                  [N, *shutters('birch', 'warped')]],
+    # Lan Na: tiles of burnt orange edged in green; thatch on the small ones
+    'folk_jungle': [[N, *glass('lime', 'yellow')], [N, *cloth('green', 'orange')], [N, N, fam('bamboo_planks', 'birch_planks')]],
+    'dark': [[N, N, {'tuff_bricks': 'gray_terracotta'}, {'tuff_bricks': 'purple_terracotta'}],
+             [N, N, N, many(('deepslate_tiles', 'nether_bricks'))],
+             [N, *glass('purple', 'magenta')]],
+    'dark_ash': [[N, N, N, {'polished_blackstone_bricks': 'red_terracotta'}],
+                 [N, N, N, many(('red_nether_bricks', 'deepslate_tiles'))],
+                 [N, *glass('orange', 'red')]],
+    'dark_ice': [[N, N, {'prismarine_bricks': 'light_blue_concrete'}, fam('prismarine_bricks', 'smooth_quartz')],
+                 [N, N, N, many(('dark_prismarine', 'prismarine_bricks'), ('warped_planks', 'dark_prismarine'))],
+                 [N, *glass('light_blue', 'cyan')]]}
 
 
 def pick(c, n):

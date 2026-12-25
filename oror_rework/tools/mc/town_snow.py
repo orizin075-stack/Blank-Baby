@@ -7,7 +7,7 @@ LG, ST_ = 'spruce_log', 'stripped_spruce_log'
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('white_tulip', 'blue_orchid', 'fern'), bush=None, weed='fern', bloom=('fern',), yard=('snow_block', 'snow_block', 'podzol'), pile='spruce_log', st='spruce_stairs', slab='spruce_slab'); P.update(k)
     return House(nm, P, seed, fine='white brick', work='quoin lintel frieze', frieze=('blue_glazed_terracotta smooth_quartz', dict(lay='two')), wall=('spruce_planks', dict(foot=0)), white=('smooth_quartz', dict()), brick=('bricks', dict()),
-                 base=('stone_bricks', dict()), trim=('smooth_quartz diorite', dict()), roof=('dark_oak_planks spruce_planks', dict(course=4)),
+                 base=('stone_bricks', dict()), trim=('smooth_quartz diorite', dict()), roof=('dark_oak_planks deepslate_tiles', dict(course=4)),
                  tile=('dark_prismarine warped_planks', dict(course=4)), ridge=('smooth_quartz', dict()), blue=('blue_concrete', dict()), sky=('light_blue_concrete', dict(foot=0)), red=('red_concrete red_nether_bricks', dict()), gold=('gold_block', dict()),
                  floor=('spruce_planks', dict(foot=0)), glass=('light_blue_stained_glass_pane', dict()), flue=('bricks', dict()), pave=('smooth_stone polished_andesite', dict(lay='tile')))
 

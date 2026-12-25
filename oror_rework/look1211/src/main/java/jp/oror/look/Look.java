@@ -1193,7 +1193,7 @@ public final class Look {
     }
 
     /** (r113) 村人襲撃 ― 殲滅作戦, as one sees it. */
-    private static final String[][] COUNTRIES = {{"folk_kara", "grass_block"}, {"folk_wa", "grass_block"}, {"folk", "grass_block"}, {"folk_sand", "sand"}, {"folk_terra", "red_sand"},
+    private static final String[][] COUNTRIES = {{"folk_kara", "grass_block"}, {"folk_wa", "grass_block"}, {"folk_heian", "grass_block"}, {"folk", "grass_block"}, {"folk_sand", "sand"}, {"folk_terra", "red_sand"},
         {"folk_snow", "snow_block"}, {"folk_jungle", "grass_block"}, {"dark", "podzol"}, {"dark_ash", "basalt"}, {"dark_ice", "packed_ice"}};
 
     private static int castleScenes(Minecraft mc, int from) {
@@ -1212,7 +1212,7 @@ public final class Look {
         at += 300;
         // (r114) the castles' men in their countries' clothes, near by and from where they are drawn as boxes
         plan(at, () -> server.execute(() -> {
-            String[] who = {"", "folk_wa", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle"};
+            String[] who = {"", "folk_wa", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle"};
             for (int i = 0; i < who.length; i++) {
                 command(server, String.format(java.util.Locale.ROOT, "summon oror_supreme_bosses:kingdom_guard %.1f 230 %.1f {NoAI:1b,PersistenceRequired:1b,Tags:[\"livery\"],Rotation:[0f,0f]%s}", sx + (i - 3) * 1.7, sz,
                     who[i].isEmpty() ? "" : ",ArmorItems:[{id:\"minecraft:paper\",count:1,components:{\"minecraft:custom_data\":{OrorCountry:\"" + who[i] + "\"}}},{},{},{}]"));

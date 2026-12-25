@@ -68,6 +68,17 @@ def wa(P):
     u.lamp(0, 4); return s, u
 
 
+def heian(P):
+    s = Span(P, 'span_5', 3, 1); RD = 'stripped_acacia_log[axis=%s]'                     # a gate of the city's wards: vermilion posts, white between the beams, bark over it
+    for a in (-3, 3): [s.at(a, y, 0, RD % 'y') for y in range(1, 8)]; [s.at(a, y, b, RD % 'y') for y in range(1, 5) for b in (-1, 1)]
+    for a in range(-3, 4): s.at(a, 6, 0, RD % 'x'); s.at(a, 7, 0, '#wall' if abs(a) % 2 == 0 and abs(a) < 3 else RD % 'x'); s.at(a, 8, 0, RD % 'x'); s.at(a, 9, 0, '#roof'); s.at(a, 8, 1, '#roof|st|north|bottom'); s.at(a, 8, -1, '#roof|st|south|bottom'); s.at(a, 10, 0, '#ridge|sb|bottom')
+    s.lamp(0, 5)
+    u = Span(P, 'span_3', 2, 1)                                         # over a lane a plain one, as between two walls of earth
+    for a in (-2, 2): [u.at(a, y, 0, s.k.log()) for y in range(1, 6)]
+    for a in range(-2, 3): u.at(a, 5, 0, s.k.log('x')); u.at(a, 7, 0, '#roof'); u.at(a, 6, 0, '#wood'); u.at(a, 6, 1, '#roof|st|north|bottom'); u.at(a, 6, -1, '#roof|st|south|bottom'); u.at(a, 8, 0, '#ridge|sb|bottom')
+    u.lamp(0, 4); return s, u
+
+
 def kara(P):
     s = Span(P, 'span_5', 3, 1); RD = 'stripped_mangrove_log[axis=y]'
     for a in (-3, 3): [s.at(a, y, 0, RD if y > 1 else '#base') for y in range(1, 9)]; [s.at(a, y, b, '#base' if y < 2 else '#base|sb|bottom') for y in (1, 2) for b in (-1, 1)]
@@ -169,7 +180,7 @@ def ice(P):
     u.lamp(0, 4); return s, u
 
 
-OF = {'folk': west, 'folk_wa': wa, 'folk_kara': kara, 'folk_sand': sand, 'folk_terra': terra, 'folk_snow': snow, 'folk_jungle': jungle, 'dark': dark, 'dark_ash': ash, 'dark_ice': ice}
+OF = {'folk': west, 'folk_wa': wa, 'folk_heian': heian, 'folk_kara': kara, 'folk_sand': sand, 'folk_terra': terra, 'folk_snow': snow, 'folk_jungle': jungle, 'dark': dark, 'dark_ash': ash, 'dark_ice': ice}
 
 
 def spans(P): return [s.done() for s in OF[P['dir']](P)]

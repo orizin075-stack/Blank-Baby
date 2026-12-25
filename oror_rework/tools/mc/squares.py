@@ -2,7 +2,7 @@
 import importlib
 from townkit import *  # noqa: F401,F403
 
-MOD = {'folk': 'town_west', 'folk_wa': 'town_wa', 'folk_kara': 'town_kara', 'folk_sand': 'town_sand', 'folk_terra': 'town_terra', 'folk_snow': 'town_snow', 'folk_jungle': 'town_jungle', 'dark': 'town_dark', 'dark_ash': 'town_ash', 'dark_ice': 'town_ice'}
+MOD = {'folk': 'town_west', 'folk_wa': 'town_wa', 'folk_heian': 'town_heian', 'folk_kara': 'town_kara', 'folk_sand': 'town_sand', 'folk_terra': 'town_terra', 'folk_snow': 'town_snow', 'folk_jungle': 'town_jungle', 'dark': 'town_dark', 'dark_ash': 'town_ash', 'dark_ice': 'town_ice'}
 Z = 24
 BELL = 'bell[attachment=%s,facing=north,powered=false]'
 
@@ -42,15 +42,42 @@ def folk(k):
 
 
 def folk_wa(k):
-    g = k.g; disc(k, 6, 0, '#pave', '#quoin', kind='sq'); disc(k, 3, 0, 'moss_block'); disc(k, 2, 1, 'moss_block', cx=C - 1, cz=Z - 1)      # an old cherry on a mound, lanterns of stone, a red torii before it
-    k.tree(C - 1, Z - 1, 1, 'cherry', 6, 4)
-    for x in (-1, 1): [g.set(C + x * 2, y, Z + 4, 'stripped_mangrove_log[axis=y]') for y in range(1, 5)]
-    for x in range(-3, 4): g.set(C + x, 5, Z + 4, 'mangrove_planks'); g.set(C + x, 6, Z + 4, 'polished_blackstone_slab[type=bottom,waterlogged=false]')
-    for x in (-1, 0, 1): g.set(C + x, 4, Z + 4, 'stripped_mangrove_log[axis=x]'); 
-    for x, z in ((-4, 4), (4, 4), (-5, -5), (5, -5)): g.set(C + x, 1, Z + z, 'polished_andesite'); g.set(C + x, 2, Z + z, 'andesite_wall'); g.set(C + x, 3, Z + z, lantern())
-    for x in (3, 5): [g.set(C + x, y, Z - 2, 'dark_oak_fence') for y in (1, 2)]
-    for x in range(2, 7): [g.set(C + x, 3 + (z == 0), Z - 2 + z, '#roof|st|%s|bottom' % ('south' if z < 0 else 'north') if z else '#roof|sb|bottom') for z in (-1, 0, 1)]
-    g.set(C + 4, 3, Z - 2, k.log('x')); g.set(C + 4, 2, Z - 2, BELL % 'ceiling'); k.bench(C - 5, Z + 1, 'east', 2)
+    g = k.g; disc(k, 6, 0, '#pave', '#quoin', kind='sq'); disc(k, 2, 0, 'moss_block', cx=C - 3, cz=Z - 3); L = k.log()                # where two streets cross: the fire-watch's ladder tower with its bell, the board with the lord's orders under its roof, a well, a cherry
+    disc(k, 1, 1, 'moss_block', cx=C - 3, cz=Z - 3); k.tree(C - 3, Z - 3, 1, 'cherry', 5, 3)
+    for v in range(-6, 7): g.set(C, 0, Z + v, '#quoin'); g.set(C + v, 0, Z, '#quoin')
+    x0, z0 = C + 2, Z - 5                                               # the tower
+    for x in (x0, x0 + 3):
+        for z in (z0, z0 + 3): g.set(x, 0, z, '#base'); [g.set(x, y, z, L) for y in range(1, 11)]
+    for y in (3, 6): [g.set(x0 + a, y, z0 + b, k.log('x') if b in (0, 3) else k.log('z')) for a in range(4) for b in range(4) if (a in (0, 3)) != (b in (0, 3))]
+    for a in range(-1, 5):
+        for b in range(-1, 5):
+            e = a in (-1, 4) or b in (-1, 4); g.set(x0 + a, 8, z0 + b, '#boards'); g.set(x0 + a, 9, z0 + b, k.P['fence']) if e else None
+            d = min(a + 1, 4 - a, b + 1, 4 - b); f = 'east' if a + 1 == d else 'west' if 4 - a == d else 'south' if b + 1 == d else 'north'; g.set(x0 + a, 11 + d, z0 + b, '#roof|st|%s|bottom' % f if d < 2 else '#roof')
+    for y in range(1, 9): g.set(x0 + 1, y, z0 + 3, k.log() if False else 'ladder[facing=south,waterlogged=false]'); g.set(x0 + 1, y, z0 + 2, '#boards')
+    g.set(x0 + 1, 9, z0 + 3, AIR); g.set(x0 + 2, 11, z0 + 1, k.log('x')); g.set(x0 + 2, 10, z0 + 1, BELL % 'ceiling'); g.set(x0 + 2, 1, z0 + 4, 'polished_andesite'); g.set(x0 + 2, 2, z0 + 4, BELL % 'floor')
+    for a in (-5, -4, -3, -2): g.set(C + a, 0, Z + 3, '#base'); g.set(C + a, 1, Z + 3, '#base'); [g.set(C + a, y, Z + 3, '#boards' if a in (-4, -3) else L) for y in (2, 3)]; [g.set(C + a, 4, Z + 3 + b, '#roof|st|%s|bottom' % ('south' if b < 0 else 'north') if b else k.log('x')) for b in (-1, 0, 1)]; g.set(C + a, 5, Z + 3, '#roof|sb|bottom')       # the board
+    for a in (-4, -3): g.set(C + a, 3, Z + 4, 'white_wall_banner[facing=south]', {'id': 'minecraft:banner'})
+    for a in (-1, 0, 1):                                                # the well
+        for b in (-1, 0, 1): c = a == b == 0; g.set(C + 4 + a, 0, Z + 4 + b, 'water[level=0]' if c else '#base'); g.set(C + 4 + a, 1, Z + 4 + b, AIR if c else k.wsb('bottom', 'spruce_slab') if False else '#quoin' if a and b else '#quoin|sb|bottom')
+    for x, z in ((-5, 5), (5, -6 + 12 - 4)): g.set(C + x, 1, Z + z, 'polished_andesite'); g.set(C + x, 2, Z + z, 'andesite_wall'); g.set(C + x, 3, Z + z, lantern())
+    k.bench(C - 6, Z - 1, 'east', 1)
+
+
+def folk_heian(k):                                                    # where the avenue of willows is crossed: the high stage of the court's dances with its rail, the two great drums, a well under its roof
+    import heiankit as HK
+    g = k.g; disc(k, 6, 0, '#pave', '#quoin', kind='sq')
+    for a in range(-2, 3):
+        for b in range(-2, 3): g.set(C + a, 1, Z + b, 'green_wool' if max(abs(a), abs(b)) < 2 else '#red')
+    for a in range(-2, 3):
+        for b in range(-2, 3):
+            if max(abs(a), abs(b)) == 2 and not (a == 0 or b == 0): g.set(C + a, 2, Z + b, HK.RF if abs(a) != abs(b) else HK.red())
+    for f, (dx, dz) in DIRS.items(): g.set(C + dx * 3, 1, Z + dz * 3, Mat('quoin').st(OPP[f]))
+    for s in (-1, 1): HK.willow(k, C + s * 5, Z + 5 * s, 0, 6, 2)
+    x, z = C + 4, Z - 4                                                 # the well
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1): g.set(x + a, 0, z + b, 'water[level=0]' if a == b == 0 else '#base'); g.set(x + a, 1, z + b, AIR if a == b == 0 else '#quoin|sb|bottom' if a == 0 or b == 0 else '#quoin'); 
+    for a in (-1, 1): [g.set(x + a, y, z + b, k.log()) for y in (2, 3) for b in (-1, 1)]
+    k.kiri(x - 1, z - 1, x + 1, z + 1, 4, 'x', 1, 1); g.set(C - 4, 1, Z - 4, '#quoin'); g.set(C - 4, 2, Z - 4, BELL % 'floor'); HK.lantern_(k, C - 5, Z + 4); HK.lantern_(k, C + 5, Z - 1 + 3)
 
 
 def folk_kara(k):

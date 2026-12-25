@@ -79,4 +79,20 @@ def dobei(self, x0, z0, x1, z1, y, out, foot=0, h=4, role='wall', loops=4):
         for s, f in ((1, out), (-1, OPP[out])): g.put(x + dx * s, y + h + 1, z + dz * s, R.st(OPP[f]))
 
 
-Castle.ishi, Castle.storey, Castle.hafu, Castle.climb, Castle.dobei = ishi, storey, hafu, climb, dobei
+def kiri(self, x0, z0, x1, z1, y, axis='x', over=2, end=1, role='roof', ridge='ridge', fill='#wall', cap=True, steep=99, under=None):
+    """A plain roof of two sides (切妻), as on the town houses of Kyoto and Takayama: half a block to the step (their tiles lie at four and a half in ten), thin at the eaves and the verge, one low course of ridge. y: over the wall's head. end: how
+    far out over the gables, or (at the low end, at the high end). steep: from so many steps in, a whole block to the step (thatch: 1). Returns the ridge's height."""
+    g, R, T = self.g, Mat(role), Mat(ridge); u0, u1, v0, v1 = (x0, x1, z0, z1) if axis == 'x' else (z0, z1, x0, x1); e0, e1 = end if isinstance(end, tuple) else (end, end); m = (v0 + v1) / 2; at = (lambda u, v, q: (u, q, v)) if axis == 'x' else (lambda u, v, q: (v, q, u))
+    lo, hi = ('south', 'north') if axis == 'x' else ('east', 'west'); n = (v1 - v0) / 2 + over; hh = lambda d: .5 + min(d, steep) * .5 + max(0, d - steep) * 1.; py = 0
+    for u in range(u0 - e0, u1 + e1 + 1):
+        for v in range(v0 - over, v1 + over + 1):
+            d = n - abs(v - m); t = hh(math.floor(d) if d == int(d) else math.floor(d)); iy = math.ceil(t) - 1; mid = abs(v - m) < .6; inn = d >= over and u0 <= u <= u1; py = max(py, iy)
+            g.set(*at(u, v, y + iy), R.sb() if t != int(t) else R.b if mid else R.st(lo if v < m else hi))
+            if inn or (t == int(t) and False): g.put(*at(u, v, y + iy - 1), R.b if t != int(t) or mid else R.b) if iy > 0 and g.empty(*at(u, v, y + iy - 1)) and (u not in (u0, u1)) and False else None
+            if u in (u0, u1) and v0 <= v <= v1: [g.set(*at(u, v, y + q), fill) for q in range(0, iy)]
+            elif v in (v0, v1) and u0 <= u <= u1: [g.set(*at(u, v, y + q), fill) for q in range(0, iy)]
+            if cap and mid: g.set(*at(u, v, y + iy + (1 if t == int(t) else 0)), T.sb() if t == int(t) else T.b)
+    return y + py + 1
+
+
+Castle.ishi, Castle.storey, Castle.hafu, Castle.climb, Castle.dobei, Castle.kiri = ishi, storey, hafu, climb, dobei, kiri

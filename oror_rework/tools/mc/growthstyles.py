@@ -18,8 +18,13 @@ def land(first, /, **k):
 beam = lambda w: (lambda a: w + '[axis=%s]' % a)
 WA = land(G.FOLK, dir='folk_wa', base=('stone', 'andesite', 'cobblestone', 'polished_andesite'), wall='white_concrete', post='dark_oak_log[axis=y]', log='dark_oak_log', beam=beam('stripped_dark_oak_log'), plank='spruce_planks',
           floor='bamboo_planks', trim='polished_andesite', roof='deepslate_tiles', roofst='deepslate_tile_stairs', roofslab='deepslate_tile_slab', glass='white_stained_glass_pane', fence='dark_oak_fence', door='spruce_door',
-          slab='dark_oak_slab', st='dark_oak_stairs', trap='spruce_trapdoor', wool=('red', 'white', 'pink', 'purple'), bed='white', stone='polished_andesite', stonest='andesite_stairs', stoneslab='andesite_slab',
-          stonewall='andesite_wall', path='gravel', banner='red_wool')
+          slab='dark_oak_slab', st='dark_oak_stairs', trap='spruce_trapdoor', wool=('blue', 'white', 'blue', 'brown'), bed='white', stone='polished_andesite', stonest='andesite_stairs', stoneslab='andesite_slab',
+          stonewall='andesite_wall', path='gravel', banner='blue_wool')
+# the court of Heian: pale cypress as it is, white plaster, bark on the roofs; vermilion for what is the emperor's
+HEIAN = land(G.FOLK, dir='folk_heian', base=('polished_andesite', 'smooth_stone', 'stone', 'polished_andesite'), wall='white_concrete', post='stripped_oak_log[axis=y]', log='stripped_oak_log', beam=beam('stripped_oak_log'), plank='oak_planks',
+             floor='birch_planks', trim='smooth_stone', roof='spruce_planks', roofst='spruce_stairs', roofslab='spruce_slab', glass='white_stained_glass_pane', fence='oak_fence', door='birch_door',
+             slab='oak_slab', st='oak_stairs', trap='dark_oak_trapdoor', wool=('purple', 'white', 'red', 'green'), bed='purple', stone='polished_andesite', stonest='polished_andesite_stairs', stoneslab='polished_andesite_slab',
+             stonewall='andesite_wall', path='gravel', banner='purple_wool', finial='gold_block')
 KARA = land(G.FOLK, dir='folk_kara', base=('stone_bricks', 'polished_andesite', 'stone_bricks', 'stone'), wall='red_concrete', post='stripped_mangrove_log[axis=y]', log='stripped_mangrove_log', beam=beam('green_glazed_terracotta') if False else (lambda a: 'cyan_terracotta'),
             plank='mangrove_planks', floor='polished_granite', trim='stone_bricks', roof='bamboo_mosaic', roofst='bamboo_mosaic_stairs', roofslab='bamboo_mosaic_slab', glass='yellow_stained_glass_pane', fence='mangrove_fence', door='mangrove_door',
             slab='mangrove_slab', st='mangrove_stairs', trap='mangrove_trapdoor', wool=('red', 'yellow', 'orange', 'white'), bed='red', stone='polished_diorite', stonest='polished_diorite_stairs', stoneslab='polished_diorite_slab',
@@ -50,4 +55,4 @@ ICE = land(G.DARK, dir='dark_ice', dark=True, base=('deepslate_bricks', 'cracked
 
 
 
-LANDS = (WA, KARA, SAND, TERRA, SNOW, JUNGLE, ASH, ICE)
+LANDS = (WA, HEIAN, KARA, SAND, TERRA, SNOW, JUNGLE, ASH, ICE)

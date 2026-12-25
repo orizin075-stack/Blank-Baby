@@ -27,7 +27,9 @@ def battery(P):
         if gate(a, b): continue
         x, z = X + a, Z_ + b; port = b < 0 and any(abs(a - q[0]) <= 1 and b < q[2] - 2 for q in GUNS[:2]) or b < 0 and abs(a) <= 1
         g.set(x, 1, z, F.b); g.set(x, 2, z, T.sb() if port else W.b)
-        if not port: g.set(x, 3, z, T.b if i % 4 < 2 else T.sb()); g.set(x, 4, z, T.sb()) if i % 4 < 2 else None
+        if port: continue
+        if P['dir'] in ('folk_wa', 'folk_heian'): g.set(x, 3, z, '#roof|sb|bottom')       # (a wall under tiles: no teeth in Wa)
+        else: g.set(x, 3, z, T.b if i % 4 < 2 else T.sb()); g.set(x, 4, z, T.sb()) if i % 4 < 2 else None
     for a, b in step:                                                   # the firing step behind it
         if b < B - 1 and not any(abs(a - q[0]) <= 2 and abs(b - q[2]) <= 2 for q in GUNS[:2]) and abs(a) > 1: g.set(X + a, 1, Z_ + b, T.sb('bottom') if (a, b) in {(s * (A - 1), 2) for s in (-1, 1)} else F.b)
     for s in (-1, 1):                                                   # the two pads

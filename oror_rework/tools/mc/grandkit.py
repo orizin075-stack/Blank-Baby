@@ -347,58 +347,62 @@ class Castle:
         g.set(x + dx, y + 6, z + dz, T.sb()); g.put(x + dx, y - 1, z + dz, T.up(inn)); g.put(x + dx, y, z + dz, T.sb('bottom'))
 
     def sweep(self, x0, z0, x1, z1, y, over=4, rise=.52, curl=2.5, bend=.03, role='roof', gable=None, ridge='trim', fill='#wall', top=None, reach=8, under='#beam'):
-        """An eastern roof: it hollows towards the eaves and lifts at the corners. gable = 'x'/'z': above so much in from the eaves two gables stand (入母屋). Returns how high its ridge is."""
-        g, T = self.g, Mat(ridge); X0, Z0, X1, Z1 = x0 - over, z0 - over, x1 + over, z1 + over; H = {}; W_, D_ = X1 - X0, Z1 - Z0; ax = gable or ('x' if W_ >= D_ else 'z'); cap = top if top is not None else 99
-        up = lambda d: rise * d + bend * d * d
-        gi = over + 3                                                   # how far in the gable's wall stands
+        """An eastern roof, drawn after sections and elevations of real ones (the restoration of the palace gate at Nara, town houses at Kyoto and Takayama; the user: "なんというかエセ日本とか似非中華を見てる気分"): thin at the eaves, flat there and steeper
+        towards the ridge, the eaves a straight line that lifts by half a block at its very ends (a whole one where curl is over 1.2: the middle kingdom), the hips a line in the sheet, no row of lumps; one course of ridge.
+        gable = 'x'/'z': two gables stand on it (入母屋), a pace back under their verge. Returns the ridge's own height."""
+        g, T, R = self.g, Mat(ridge), Mat(role); X0, Z0, X1, Z1 = x0 - over, z0 - over, x1 + over, z1 + over; W_, D_ = X1 - X0, Z1 - Z0; cap = top if top is not None else 99
+        r_ = min(.6, max(.4, rise * .85)); up = lambda d: r_ * d + bend * d * d; half = (D_ if gable != 'z' else W_) / 2 if gable else min(W_, D_) / 2
+        gi = over + 1 if min(W_, D_) > 9 else over; far = 1.2 < curl; H = {}
+        hs = [.5]                                                       # half a block a step, a whole one where the true curve has run ahead: never a flat between two jumps
+        for d in range(1, int(max(W_, D_) / 2) + 3): hs.append(hs[-1] + (1. if .5 + up(d) - hs[-1] >= 1 else .5))
+        hh = lambda d: hs[int(d)] if d == int(d) else (hs[int(d)] + hs[int(d) + 1]) / 2 // .5 * .5
         for x in range(X0, X1 + 1):
             for z in range(Z0, Z1 + 1):
                 a, b = min(x - X0, X1 - x), min(z - Z0, Z1 - z); d = min(a, b)
                 if gable == 'x' and a >= gi: d = b
                 if gable == 'z' and b >= gi: d = a
                 if d > cap: continue
-                c = max(0., 1 - max(a, b) / reach) if d < 4 else 0; H[(x, z)] = 1 + up(d) + curl * c * c * max(0, 1 - d / 5)
-        self.field(H, role, y)
-        if role in self.rims:                                           # the eaves' edge in tiles of another colour
-            m = self.rims[role]
-            for (x, z) in H:
-                if min(x - X0, X1 - x, z - Z0, Z1 - z) == 0:
-                    for v in range(0, 7):
-                        s = g.get(x, y + v, z)
-                        if s and s.startswith('#' + role): g.set(x, y + v, z, '#' + m + s[len(role) + 1:])
-        for x in range(X0 + 1, X1):                                     # rafters' ends under the eaves
-            for z in range(Z0 + 1, Z1):
-                a, b = min(x - X0, X1 - x), min(z - Z0, Z1 - z)
-                if min(a, b) == 1 and max(a, b) > 3 and under and (x + z) % 2 == 0:
-                    f = 'east' if a == 1 and x - X0 == 1 else 'west' if a == 1 else 'south' if z - Z0 == 1 else 'north'; g.put(x, y, z, Mat(under[1:]).up(f) if under[0] == '#' else under)
-        inner = min(W_, D_) // 2; peak = y + math.ceil(round((1 + up(min(inner, cap))) * 2) / 2); hy = lambda d: int(math.ceil(1 + up(d)) + y)
-        for sx in (0, 1):                                               # the hips, down to a curled end
+                e = max(a, b); H[(x, z)] = (hh(d), d, a, b, (1. if e < 1 else .5 if e < 3 else 0.) if far and d < 2 else 0.)
+        lines = {}
+        n = gi if gable else int(min(min(W_, D_) // 2, cap))
+        for sx in (0, 1):                                               # the hips
             for sz in (0, 1):
-                n = gi if gable else int(min(inner, cap))
-                for i in range(0, n + 1):
-                    x, z = (X1 - i if sx else X0 + i), (Z1 - i if sz else Z0 + i); t = H.get((x, z))
-                    if t is None: continue
-                    t = round(t * 2) / 2; g.set(x, y + math.ceil(t) - (t != int(t)), z, T.sb() if t == int(t) else T.b)      # (on a half block the ridge fills the other half: a slab over it hung in the air)
+                for i in range(0, n + 1): lines[(X1 - i if sx else X0 + i, Z1 - i if sz else Z0 + i)] = 1
+        t_ = {q: v[0] + v[4] for q, v in H.items()}
+        for (x, z), t in t_.items():
+            _, d, a, b, _l = H[(x, z)]; M = Mat(self.rims[role]) if d == 0 and role in self.rims else R; nb = {f: t_.get((x + dx, z + dz)) for f, (dx, dz) in DIRS.items()}; ns = [v for v in nb.values() if v is not None]
+            low = min([v for v in ns if v < t] + [t - (.5 if min(a, b) < over else 1.)]); iy = math.ceil(t) - 1
+            for q in range(max(math.floor(low + .001), iy - 40), iy): g.set(x, y + q, z, R.b)
+            if t != int(t): g.set(x, y + iy, z, M.sb())
+            else:
+                hi = max(nb, key=lambda f: -99 if nb[f] is None else nb[f]); back = nb[OPP[hi]]; fx = 'east' if x - X0 == a else 'west'; inn = t_.get((x + DIRS[fx][0], z + (1 if z - Z0 == b else -1)))
+                if (x, z) in lines and a == b and inn is not None and inn > t: g.set(x, y + iy, z, M.st(fx))                    # (on the hip it is the cell across the corner that lies higher)
+                else: g.set(x, y + iy, z, M.st(hi) if nb[hi] is not None and nb[hi] > t and (back is None or back < t) else M.b)
+        if under:                                                       # rafters' ends under the eaves
+            for (x, z), t in t_.items():
+                a, b = H[(x, z)][2:4]; e = min(a, b)
+                if 0 < e < over and max(a, b) > over and (x if b == e else z) % 2 == 0 and t > .5: v = y + math.ceil(t) - 2 + (t != int(t)) * 0; g.put(x, v, z, Mat(under[1:]).sb('top') if under[0] == '#' else under) if v >= y - 1 and e == over - 1 else None
+        peak = max(t_.values()); py = y + math.ceil(peak) - 1
         if gable:
-            lo, hi = (X0 + gi, X1 - gi) if gable == 'x' else (Z0 + gi, Z1 - gi); m = ((Z0 + Z1) if gable == 'x' else (X0 + X1)) / 2; half = (D_ if gable == 'x' else W_) / 2
+            lo, hi = (X0 + gi, X1 - gi) if gable == 'x' else (Z0 + gi, Z1 - gi); m = ((Z0 + Z1) if gable == 'x' else (X0 + X1)) / 2; at = (lambda u, v, q: (u, q, v)) if gable == 'x' else (lambda u, v, q: (v, q, u)); s0, s1 = ('south', 'north') if gable == 'x' else ('east', 'west')
             for u, du in ((lo, -1), (hi, 1)):
                 for v in range(math.ceil(m - half), math.floor(m + half) + 1):
                     d = half - abs(v - m)
-                    if d < gi - 1: continue
-                    a, b = int(y + math.ceil(1 + up(gi - 1))), int(y + math.ceil(1 + up(d)))
-                    for q in range(a, b - 1):                            # (the sheet's own top block stays: else white shows along the slope)
-                        p = (u, q, v) if gable == 'x' else (v, q, u); g.set(*p, fill)
-                    for o in (1,):                                       # the bargeboard over it
-                        p = (u + du * o, b - 1, v) if gable == 'x' else (v, b - 1, u + du * o); g.set(*p, T.b); p = (p[0], p[1] - 1, p[2]); g.put(*p, T.b)
+                    if d < gi: continue
+                    t = hh(d); iy = math.ceil(t) - 1; base = math.ceil(hh(gi - 1))
+                    for q in range(base, iy - 1): g.set(*at(u, v, y + q), fill)                    # the gable's own wall
+                    for o in (1,):                                      # its verge, a pace out
+                        nx = hh(d + 1) if abs(v - m) >= 1 else t; c = at(u + du * o, v, y + iy)
+                        g.set(*c, T.sb() if t != int(t) else T.st(s0 if v < m else s1) if nx > t else T.b); g.put(*at(u + du * o, v, y + iy - 1), T.up(s1 if v < m else s0)) if t != int(t) and abs(v - m) >= 1 else None
             for u in range(lo - 1, hi + 2):
-                for v in {math.floor(m), math.ceil(m)}:
-                    for q in range(0, 2):
-                        p = (u, int(math.ceil(peak)) + q, v) if gable == 'x' else (v, int(math.ceil(peak)) + q, u); g.set(*p, T.b if q == 0 else T.sb())
-                    for q in range(1, 6):                                # down to the sheet: no sky under the ridge
-                        p = (u, int(math.ceil(peak)) - q, v) if gable == 'x' else (v, int(math.ceil(peak)) - q, u)
-                        if not g.empty(*p): break
-                        g.set(*p, T.b)
-        return int(math.ceil(peak))
+                for v in {math.floor(m), math.ceil(m)}: c = at(u, v, py); was = g.get(*c) or ''; slab = '|sb|' in was; g.set(*c, T.b); g.set(*at(u, v, py + 1), T.sb()) if half >= 6 else None
+            return py + (half >= 6)
+        if top is None:                                                 # a hipped ridge, or a point
+            ax = 'x' if W_ >= D_ else 'z'; k = min(W_, D_) // 2; a0, a1 = (X0 + k, X1 - k) if ax == 'x' else (Z0 + k, Z1 - k); ms = {math.floor((Z0 + Z1) / 2), math.ceil((Z0 + Z1) / 2)} if ax == 'x' else {math.floor((X0 + X1) / 2), math.ceil((X0 + X1) / 2)}
+            for u in range(a0, a1 + 1):
+                for v in ms: c = (u, py, v) if ax == 'x' else (v, py, u); g.set(*c, T.b); g.set(c[0], py + 1, c[2], T.sb()) if k >= 6 else None
+            return py + (k >= 6)
+        return y + math.ceil(hh(min(half, cap)))
 
     @staticmethod
     def disc(n, shape='round'):

@@ -2,7 +2,7 @@
 import importlib, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from grandlook import LAND  # noqa: E402
-MODS = ('town_west', 'town_wa', 'town_kara', 'town_sand', 'town_terra', 'town_snow', 'town_jungle', 'town_dark', 'town_ash', 'town_ice'); TOWNS = {}
+MODS = ('town_west', 'town_wa', 'town_heian', 'town_kara', 'town_sand', 'town_terra', 'town_snow', 'town_jungle', 'town_dark', 'town_ash', 'town_ice'); TOWNS = {}
 for m in MODS:
     if os.path.exists(os.path.join(HERE, m + '.py')): TOWNS.update(importlib.import_module(m).TOWNS)
 if __name__ == '__main__':

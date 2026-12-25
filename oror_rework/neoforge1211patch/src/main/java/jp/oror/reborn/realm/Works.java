@@ -763,6 +763,7 @@ final class Works {
         Block[] w = switch (id) {
             case "folk" -> new Block[] {Blocks.OAK_LOG, Blocks.OAK_LEAVES};
             case "folk_wa" -> new Block[] {Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES};
+            case "folk_heian" -> new Block[] {Blocks.OAK_LOG, Blocks.AZALEA_LEAVES};       // (willows)
             case "folk_kara" -> new Block[] {Blocks.OAK_LOG, Blocks.FLOWERING_AZALEA_LEAVES};
             case "folk_sand", "folk_jungle" -> new Block[] {Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES};
             case "folk_terra" -> new Block[] {Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES};

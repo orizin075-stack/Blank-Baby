@@ -380,6 +380,30 @@ def guard_folk_wa():
 
 
 @recipe
+def guard_folk_heian():
+    """The court: a guard of the imperial escort (随身) as the scrolls show him: a cap of black gauze with its tail rolled up, fans of horsehair at the ears, a robe of deep red over white, wide white trousers tied under the knee, on the back a flat quiver of arrows."""
+    k = K('guard_folk_heian'); b = k.box; blk, gauze, gold = Me('#22222c'), C('#2c2a36'), Me('#d8a840'); robe, robe2, white, lace, straw, wood = C('#8e2436', accent='#d8a840', trim=1), C('#6e1a2a'), C('#f0ece0'), C('#d8a840'), C('#c8a860'), Me('#7a4a2a')
+    k.face(eye='#4a3426', brow='#241c1a', top=8.4)
+    b('head', (0, -8.6, .3), (9.2, 2.2, 9.0), gauze, 0.9, 'cap'); b('head', (0, -10.6, 1.6), (6.0, 2.6, 5.4), gauze, 1.0, 'crown'); b('head', (0, -7.7, .1), (9.5, .6, 9.4), blk, 0.15, 'band'); b('head', (0, -10.8, 4.4), (2.2, 3.8, .8), blk, 0.4, 'koji')
+    SC.sweep(k.b['crest'], [(0, -11.6, 4.9), (0, -14.4, 5.8), (0, -15.6, 4.6), (0, -14.2, 3.8)], 1.1, .28, gauze, k=6, caps=('round', 'round'), name='ei', info={'hem': False})
+    for s in (-1, 1):                                                     # 緌: a half disc of horsehair at each ear, the cords under the chin
+        for i in range(5): an = -.9 + i * .45; SC.sweep(k.b['head'], [(s * 5.0, -5.0, -.2), (s * 5.4, -5.0 - 3.0 * math.cos(an), -.2 - 3.0 * math.sin(an))], lambda t: .35 + .35 * t, .22, blk, k=5, caps=('flat', 'round'), name='oikake', info={'hem': False})
+        b('head', (s * 4.6, -2.6, -.6), (.4, 5.2, .5), lace, 0.1, 'cord')
+    b('head', (0, .1, -3.6), (3.0, .6, .6), lace, 0.12, 'cord_knot')
+    k.torso(robe, white, gold); b('body', (0, .6, 0), (7.4, 1.4, 6.4), white, 0.5, 'collar'); b('body', (0, 1.4, -3.3), (6.4, .8, .8), robe2, 0.3, 'collar_edge'); k.skirt(robe, lace, y1=17.8, flare=1.3)
+    for s in (-1, 1): b('body', (s * 2.3, 5.2, -3.55), (2.6, 2.6, .35), lace, 1.1, 'roundel'); b('body', (s * 2.3, 5.2, -3.7), (1.3, 1.3, .3), robe2, 0.5, 'roundel_in')
+    k.limbs(robe, lace, white, white, blk, wide=1.6)
+    for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')):
+        b(a, (s * 6.0, 9.4, 0), (5.8, 3.8, 5.8), robe, 0.7, 'sleeve_mouth'); b(a, (s * 6.0, 11.1, 0), (6.0, .5, 6.0), lace, 0.1, 'sleeve_cord'); b(a, (s * 6.1, .3, 0), (4.9, 1.4, 4.9), white, 0.5, 'shoulder_slit')
+        b(l, (s * 2.0, 16.6, 0), (4.8, 5.4, 5.2), white, 0.8, 'hakama'); b(l, (s * 2.0, 19.2, 0), (4.3, .6, 4.5), lace, 0.15, 'knee_cord')
+    b('cape', (.6, 6.4, 4.6), (4.6, 9.6, 1.6), wood, 0.4, 'quiver'); b('cape', (.6, 10.6, 4.7), (5.2, .8, 2.0), gold, 0.15, 'quiver_foot'); b('cape', (.6, 3.0, 4.7), (5.0, .6, 1.8), gold, 0.12, 'quiver_band')
+    for i in range(5):                                                    # the arrows stand up like a fan
+        x = -1.2 + i * .9; SC.sweep(k.b['cape'], [(x, 2.4, 4.7), (x * 1.9 - .5, -6.2, 5.0)], .2, .2, straw, k=5, caps=('flat', 'flat'), name='shaft', info={'hem': False}); b('cape', (x * 1.8 - .45, -4.9, 5.0), (.3, 2.6, 1.0), white if i % 2 else robe2, 0.1, 'fletch')
+    SC.sweep(k.b['body'], [(5.0, 10.6, -5.2), (5.4, 11.6, 0), (5.6, 13.0, 6.2)], .5, .36, blk, k=8, caps=('flat', 'round'), name='saya', info={'hem': False}); b('body', (4.9, 10.2, -6.5), (.8, .9, 2.4), white, 0.2, 'tsuka'); b('body', (4.95, 10.4, -5.2), (1.5, 1.5, .4), gold, 0.3, 'tsuba')
+    return k.r
+
+
+@recipe
 def guard_folk_kara():
     """The middle kingdom: a coat of small plates lacquered red and gold, a round mirror on either breast, a helmet with a tall red tassel, a blue scarf."""
     k = K('guard_folk_kara'); b = k.box; gold, steel, red = Me('#d9a83c'), Me('#9aa3b2'), C('#a8261e', accent='#e0b850', trim=1); scale, blue, dark, cream = Me('#c23a2a', pattern='scales'), C('#2f6fb4'), C('#2a2630'), C('#efe6cf'); lam = Me('#cfa24a', pattern='scales')

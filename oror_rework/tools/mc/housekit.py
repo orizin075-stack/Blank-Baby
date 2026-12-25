@@ -174,6 +174,7 @@ class Home:
                     if not self._walled(c) and (outs >= 2 or abs(c[0] - self.start[0]) + abs(c[2] - self.start[2]) > 6): continue   # (seen in the finished towns: a string of lanterns under every eave) out of doors two by the door; elsewhere a light that is not seen (lit)
                     if all(abs(c[0] - q[0]) + abs(c[2] - q[2]) >= 7 for q in hung):
                         up = next((v for v in range(y + 1, y + 9) if not is_open(g.get(c[0], v, c[2]))), None)
+                        if up and up > y + 4 and (not self._walled(c) or not all(any(not is_open(g.get(c[0] + dx * q, y + 1, c[2] + dz * q)) for q in range(1, 14)) for dx, dz in DIRS.values())): continue                             # (under a high eave a lamp hung on a long chain like a pipe)
                         if up and any(name(g.get(c[0], v, c[2])) == 'ladder' for v in range(y, up)):
                             continue                                    # (a lamp on its chain cut the ladder)
                         if up and up - 1 >= y + 2 and name(g.get(c[0], up - 1, c[2])) in (None, 'air') and not ('stairs' in g.get(c[0], up, c[2]) and 'half=bottom' not in g.get(c[0], up, c[2]) and False):

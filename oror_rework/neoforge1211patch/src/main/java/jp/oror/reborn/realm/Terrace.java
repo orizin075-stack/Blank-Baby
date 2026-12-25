@@ -39,23 +39,32 @@ final class Terrace {
         return new Stones(m, trim.defaultBlockState(), stair, slab, wall, post, lamp, stilts);
     }
 
-    private static final Map<String, Stones> ALL = Map.of(
-        "folk", s(Blocks.STONE_BRICKS, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.COBBLESTONE_WALL, Blocks.OAK_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE),
-        "folk_wa", s(Blocks.POLISHED_ANDESITE, Blocks.ANDESITE_STAIRS, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_WALL, Blocks.DARK_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.POLISHED_ANDESITE),
-        "folk_kara", s(Blocks.POLISHED_DIORITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.DIORITE_WALL, Blocks.STRIPPED_MANGROVE_LOG, Blocks.LANTERN, false, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.STONE, Blocks.STONE_BRICKS),
-        "folk_sand", s(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE_WALL, Blocks.STRIPPED_JUNGLE_LOG, Blocks.LANTERN, false, Blocks.SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE),
-        "folk_terra", s(Blocks.CUT_RED_SANDSTONE, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL, Blocks.STRIPPED_ACACIA_LOG, Blocks.LANTERN, false, Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.PACKED_MUD, Blocks.RED_SANDSTONE),
-        "folk_snow", s(Blocks.STONE_BRICKS, Blocks.COBBLESTONE_STAIRS, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.STONE, Blocks.COBBLESTONE),
-        "folk_jungle", s(Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_WALL, Blocks.JUNGLE_LOG, Blocks.LANTERN, true, Blocks.MOSSY_COBBLESTONE, Blocks.MOSSY_STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE),
-        "dark", s(Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_LOG, Blocks.SOUL_LANTERN, false, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.TUFF, Blocks.COBBLED_DEEPSLATE),
-        "dark_ash", s(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.BLACKSTONE),
-        "dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.COBBLED_DEEPSLATE));
+    private static final Map<String, Stones> ALL = Map.ofEntries(
+        Map.entry("folk", s(Blocks.STONE_BRICKS, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.COBBLESTONE_WALL, Blocks.OAK_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE)),
+        Map.entry("folk_wa", s(Blocks.POLISHED_ANDESITE, Blocks.ANDESITE_STAIRS, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_WALL, Blocks.DARK_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.POLISHED_ANDESITE)),
+        Map.entry("folk_heian", s(Blocks.SMOOTH_STONE, Blocks.STONE_STAIRS, Blocks.SMOOTH_STONE_SLAB, Blocks.ANDESITE_WALL, Blocks.STRIPPED_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.POLISHED_ANDESITE, Blocks.ANDESITE, Blocks.STONE)),
+        Map.entry("folk_kara", s(Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.TUFF_BRICK_WALL, Blocks.STRIPPED_MANGROVE_LOG, Blocks.LANTERN, false, Blocks.TUFF_BRICKS, Blocks.TUFF_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.TUFF_BRICKS)),
+        Map.entry("folk_sand", s(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE_WALL, Blocks.STRIPPED_JUNGLE_LOG, Blocks.LANTERN, false, Blocks.SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE)),
+        Map.entry("folk_terra", s(Blocks.CUT_RED_SANDSTONE, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL, Blocks.STRIPPED_ACACIA_LOG, Blocks.LANTERN, false, Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.PACKED_MUD, Blocks.RED_SANDSTONE)),
+        Map.entry("folk_snow", s(Blocks.STONE_BRICKS, Blocks.COBBLESTONE_STAIRS, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.STONE, Blocks.COBBLESTONE)),
+        Map.entry("folk_jungle", s(Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_WALL, Blocks.JUNGLE_LOG, Blocks.LANTERN, true, Blocks.MOSSY_COBBLESTONE, Blocks.MOSSY_STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE)),
+        Map.entry("dark", s(Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_LOG, Blocks.SOUL_LANTERN, false, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.TUFF, Blocks.COBBLED_DEEPSLATE)),
+        Map.entry("dark_ash", s(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.BLACKSTONE)),
+        Map.entry("dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.COBBLED_DEEPSLATE)));
 
-    /** What a country's streets are paved with, and their kerbs. */
-    private static final Map<String, Block[]> PAVE = Map.of("folk", new Block[] {Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICKS}, "folk_wa", new Block[] {Blocks.SMOOTH_STONE, Blocks.POLISHED_ANDESITE},
-        "folk_kara", new Block[] {Blocks.SMOOTH_STONE, Blocks.STONE_BRICKS}, "folk_sand", new Block[] {Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE}, "folk_terra", new Block[] {Blocks.PACKED_MUD, Blocks.MUD_BRICKS},
-        "folk_snow", new Block[] {Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE}, "folk_jungle", new Block[] {Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS}, "dark", new Block[] {Blocks.DEEPSLATE_BRICKS, Blocks.POLISHED_DEEPSLATE},
-        "dark_ash", new Block[] {Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE}, "dark_ice", new Block[] {Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE});
+    /** What a country's streets are paved with, and their kerbs. (The streets of Edo and of the court's city were of beaten earth between gutters of stone.) */
+    private static final Map<String, Block[]> PAVE = Map.ofEntries(
+        Map.entry("folk", new Block[] {Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICKS}),
+        Map.entry("folk_wa", new Block[] {Blocks.PACKED_MUD, Blocks.POLISHED_ANDESITE}),
+        Map.entry("folk_heian", new Block[] {Blocks.PACKED_MUD, Blocks.SMOOTH_STONE}),
+        Map.entry("folk_kara", new Block[] {Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICKS}),
+        Map.entry("folk_sand", new Block[] {Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE}),
+        Map.entry("folk_terra", new Block[] {Blocks.PACKED_MUD, Blocks.MUD_BRICKS}),
+        Map.entry("folk_snow", new Block[] {Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE}),
+        Map.entry("folk_jungle", new Block[] {Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS}),
+        Map.entry("dark", new Block[] {Blocks.DEEPSLATE_BRICKS, Blocks.POLISHED_DEEPSLATE}),
+        Map.entry("dark_ash", new Block[] {Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE}),
+        Map.entry("dark_ice", new Block[] {Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE}));
 
     static Block[] pave(Realm r) {
         return PAVE.getOrDefault(Style.of(r).id(), PAVE.get(r.dark ? "dark" : "folk"));

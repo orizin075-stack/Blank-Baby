@@ -565,7 +565,7 @@ public final class CastleWar {
     private static void bite(Castle c, String id, LivingEntity x) {
         switch (id) {
             case "folk", "dark_ash" -> x.igniteForSeconds(id.equals("folk") ? 5 : 8);
-            case "folk_wa" -> {
+            case "folk_wa", "folk_heian" -> {
                 x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
                 x.push(c.out.getStepX() * .5, .15, c.out.getStepZ() * .5);
             }
@@ -589,7 +589,7 @@ public final class CastleWar {
             case "folk", "dark_ash" -> SoundEvents.FIRECHARGE_USE;
             case "folk_kara" -> SoundEvents.FIREWORK_ROCKET_LARGE_BLAST;
             case "folk_sand", "folk_terra" -> SoundEvents.SAND_BREAK;
-            case "folk_wa" -> SoundEvents.STONE_BREAK;
+            case "folk_wa", "folk_heian" -> SoundEvents.STONE_BREAK;
             case "folk_jungle", "dark" -> SoundEvents.SPLASH_POTION_BREAK;
             default -> SoundEvents.GLASS_BREAK;
         };
@@ -598,7 +598,7 @@ public final class CastleWar {
     private static ParticleOptions drip(String id) {
         return switch (id) {
             case "folk", "dark_ash" -> ParticleTypes.FLAME;
-            case "folk_wa" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
+            case "folk_wa", "folk_heian" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
             case "folk_kara" -> ParticleTypes.FIREWORK;
             case "folk_sand" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
             case "folk_terra" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState());

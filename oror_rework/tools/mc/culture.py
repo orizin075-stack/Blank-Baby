@@ -2,6 +2,7 @@
 those of the world's own towns (a wayside chapel, a fox-less row of red gates, a drinking-fountain kiosk, a palaver house, a log chapel, a bell-shaped reliquary ...), the use is the villagers'."""
 from gardens import *  # noqa: F401,F403
 from gardens import bed, plant, rows, pool, round_, post, rock, GRASS, Z, R_
+import canopy
 import grandparts  # noqa: F401
 
 POT = 'decorated_pot[cracked=false,facing=south,waterlogged=false]'
@@ -66,7 +67,8 @@ def market(k, cols, goods, ground='#pave', post_=None, lamps=True):
             if b0 == 3 and s < 0: k.barrels(C - 5, Z + 3); g.set(C - 4, 1, Z + 4, goods[0]); continue
             for b in range(3):
                 g.set(C + s * 3, 1, Z + b0 + b, goods[(n + b) % len(goods)]) if b0 + b <= 5 else None
-                for a in (3, 4, 5): g.set(C + s * a, 4 if a > 3 else 3, Z + b0 + b, (c1 if b % 2 else c2)) if b0 + b <= 5 else None
+                for a in (3, 4, 5): g.set(C + s * a, 4 if a > 3 else 3, Z + b0 + b, canopy.cover(k, b, 3, a == 3, (c2, c1))) if b0 + b <= 5 else None
+                if canopy.plain(k) and b0 + b <= 5: g.set(C + s * 3, 4, Z + b0 + b, canopy.cover(k, b, 3, False))
             for b in (0, 2): [g.set(C + s * 5, v, Z + b0 + b, k.P['fence']) for v in (1, 2, 3)]; [g.set(C + s * 3, v, Z + b0 + b, k.P['fence']) for v in (2,)]
     if lamps: g.set(C, 5, Z, lantern(k.P['lamp'], True)); string(k, (-3, 0), (3, 0), 6, 0, 9)
 
@@ -113,8 +115,37 @@ def folk_wa_5(k):
     for v in range(1, 4): g.set(C, v, Z - 4, 'ladder[facing=north,waterlogged=false]')
 
 
-def folk_wa_6(k):
-    market(k, (('red_wool', 'white_wool'), ('blue_wool', 'white_wool'), ('purple_wool', 'white_wool')), ('barrel[facing=up,open=false]', 'bamboo_mosaic', 'dried_kelp_block', 'white_wool', 'smooth_quartz', POT)); gate_(k, 5, 2, 5)
+def folk_wa_6(k):                                                      # the market street on its day: boards over the counters, indigo at their edges
+    market(k, (('blue_wool', 'white_wool'),), ('barrel[facing=up,open=false]', 'bamboo_mosaic', 'dried_kelp_block', 'white_wool', 'smooth_quartz', POT))
+
+
+# ==================================================================================================== the court: a shrine of vermilion with its gate, the shed of the ox-carts, the market of the east
+def folk_heian_4(k):
+    import heiankit as HK
+    bed(k, 'gravel', None, None, 1, '#pave'); g = k.g
+    for a in range(-3, 4):
+        for b in range(-5, 0): g.set(C + a, 1, Z + b, '#floor' if abs(a) < 3 and b < -1 else '#red')
+    for a in (-2, 2):
+        for b in (-5, -2): [g.set(C + a, v, Z + b, HK.red()) for v in (2, 3, 4)]
+    for a in (-1, 0, 1): [g.set(C + a, v, Z - 5, '#wall') for v in (2, 3, 4)]
+    for b in (-4, -3): [g.set(C + s, v, Z + b, '#wall' if v != 3 else HK.GR) for s in (-2, 2) for v in (2, 3, 4)]
+    g.set(C, 2, Z - 4, 'gold_block'); g.set(C, 3, Z - 4, 'white_candle[candles=2,lit=true,waterlogged=false]'); g.set(C, 1, Z, k.wst('north')); g.set(C - 1, 1, Z, k.wst('north')); g.set(C + 1, 1, Z, k.wst('north'))
+    k.kiri(C - 2, Z - 5, C + 2, Z - 2, 5, 'x', 1, 1)
+    for s in (-1, 1): [g.set(C + s * 2, v, Z + 3, HK.red()) for v in (1, 2, 3, 4)]; HK.lantern_(k, C + s * 4, Z + 1)
+    for a in range(-3, 4): g.set(C + a, 5, Z + 3, HK.red('x')); g.set(C + a, 6, Z + 3, 'spruce_slab[type=bottom,waterlogged=false]')
+    for a in (-1, 0, 1): g.set(C + a, 3, Z + 3, HK.red('x'))
+
+
+def folk_heian_5(k):
+    import town_heian as TH
+    bed(k, '#pave', None, None, 1, '#pave'); g = k.g
+    for a in (-4, 4):
+        for b in (-5, 1): [g.set(C + a, v, Z + b, k.log()) for v in range(1, 7)]
+    k.kiri(C - 4, Z - 5, C + 4, Z + 1, 7, 'x', 1, 1, fill='#wick'); TH.wagon(k, C, Z - 2)
+    g.put(C - 4, 1, Z + 3, 'hay_block[axis=y]'); g.put(C - 3, 1, Z + 4, 'hay_block[axis=x]'); g.put(C + 4, 1, Z + 3, 'water_cauldron[level=3]')
+
+
+def folk_heian_6(k): market(k, (('white_wool', 'purple_wool'),), ('barrel[facing=up,open=false]', 'hay_block[axis=y]', 'white_wool', POT, 'bamboo_block[axis=y]', 'purple_wool'))
 
 
 # ==================================================================================================== the middle kingdom: a small temple with its urn, an opera stage under red lamps, tea and silk

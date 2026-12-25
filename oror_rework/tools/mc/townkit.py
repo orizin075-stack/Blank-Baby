@@ -7,6 +7,7 @@ What was read, and where it is in here:
 - the ground before a house belongs to the house: paving, a fence, a tree, what they work with (yard and the little things).
 - a street is narrow, its houses close to one another and turned to it, and at its end something high is seen (realm/Land.java, street).
 A house is painted first (Castle.paint) and furnished after (furnish), for what stands in it leans on real blocks."""
+import canopy
 import math
 from grandkit import *  # noqa: F401,F403
 from grandkit import ODD, Castle, Mat, AIR, OPP, DIRS, CW, CCW, stair, lantern, S, connect  # noqa: F401
@@ -336,21 +337,23 @@ class House(Castle, Home):
                     if a * a + b * b + q * q * 1.3 <= r * r + .6 and self.g.empty(x + a, y + q, z + b) and (q == 0 or R.random() < .7): self.g.set(x + a, y + q, z + b, self.leaf(L))
 
     def awning(self, x0, x1, z, y, out=2, cols=('red_wool', 'white_wool'), posts=True, f='south'):
-        """Striped cloth on two poles before a shop: along a wall that looks south (or north)."""
-        g = self.g; s = 1 if f == 'south' else -1
+        """What shades a shop's front, on two poles: along a wall that looks south (or north). Of what: canopy.py."""
+        g = self.g; s = 1 if f == 'south' else -1; n = x1 - x0 + 1; flat = canopy.plain(self)
         for x in range(x0, x1 + 1):
-            for k_ in range(out + 1): g.put(x, y - (1 if k_ == out else 0), z + s * k_, cols[(x - x0) % 2].replace('_wool', '_carpet') if False else cols[(x - x0) % 2])
+            for k_ in range(out + 1): g.put(x, y - (1 if k_ == out else 0), z + s * k_, canopy.cover(self, x - x0, n, k_ == out, cols))
+            if flat: g.put(x, y, z + s * out, canopy.cover(self, x - x0, n, False))
         if posts:
             for x in (x0, x1):
                 for q in range(1, y - 1): g.put(x, q, z + s * out, self.P['fence'])
 
-    def stall(self, x, z, n=4, cols=None, goods=('hay_block[axis=y]', 'melon', 'pumpkin', 'barrel[facing=up,open=false]')):
-        """A market stall: a counter, goods, a striped roof."""
-        g, R = self.g, self.g.rng; c = cols or tuple(q + '_wool' for q in self.P['wool'][:2])
+    def stall(self, x, z, n=4, cols=None, goods=None):
+        """A market stall: a counter, goods, the country's cover."""
+        g, R = self.g, self.g.rng; c = cols or tuple(q + '_wool' for q in self.P['wool'][:2]); flat = canopy.plain(self)
         for a in range(n + 1):
             for b in (0, 1, 2):
-                g.put(x + a, 0, z + b, '#pave'); g.put(x + a, 4, z + b, c[a % 2]) if b < 2 else g.put(x + a, 3, z + b, c[a % 2])
-            g.put(x + a, 1, z + 1, self.wsb('top') if a % 2 else R.choice(goods)) if 0 < a < n else None
+                g.put(x + a, 0, z + b, '#pave'); g.put(x + a, 4 if b < 2 else 3, z + b, canopy.cover(self, a, n + 1, b == 2, c))
+            if flat: g.put(x + a, 4, z + 2, canopy.cover(self, a, n + 1, False))
+            g.put(x + a, 1, z + 1, self.wsb('top') if a % 2 else R.choice(goods or canopy.sell(self)[1])) if 0 < a < n else None
         for a in (0, n):
             for y in (1, 2, 3): g.put(x + a, y, z, self.P['fence']); g.put(x + a, min(y, 2), z + 2, self.P['fence'])
 
@@ -449,7 +452,7 @@ class House(Castle, Home):
     fitting = False
 
 
-def bastion(k, shape='round', role='stonew', trim='trim', base='base', extra=None):
+def bastion(k, shape='round', role='stonew', trim='trim', base='base', extra=None, crown='merlons'):
     """A gun's tower: the deck nine up and thirteen across, open to the front; one comes in from the town's side and climbs within. A rack of shells, the country's cloth."""
     g = k.g; W, T, B_ = Mat(role), Mat(trim), Mat(base); D = metric(shape); cx, cz = 30, 24
     for y in range(0, 10):
@@ -465,7 +468,9 @@ def bastion(k, shape='round', role='stonew', trim='trim', base='base', extra=Non
                 elif y < 7 and d > nx + .3: g.set(cx + dx, y, cz + dz, B_.st(f))
                 else: g.set(cx + dx, y, cz + dz, B_.b if y < 3 else T.b if y == 5 and d > 5.2 else W.b)
     ring = sorted(((dx, dz) for dx in range(-7, 8) for dz in range(-7, 8) if 5.95 < D(dx, dz) <= 6.95 and not (dz > 2 and abs(dx) <= 4)), key=lambda q: math.atan2(q[1], q[0]))
-    for i, (dx, dz) in enumerate(ring): g.set(cx + dx, 10, cz + dz, T.b if i % 4 < 2 else T.sb()); g.set(cx + dx, 11, cz + dz, T.sb()) if i % 4 < 2 else None
+    for i, (dx, dz) in enumerate(ring):
+        if crown == 'wall': g.set(cx + dx, 10, cz + dz, '#wall' if i % 5 else AIR if False else '#wall'); g.set(cx + dx, 11, cz + dz, '#roof|sb|bottom')                       # (in the east no teeth: a low plastered wall under tiles)
+        else: g.set(cx + dx, 10, cz + dz, T.b if i % 4 < 2 else T.sb()); g.set(cx + dx, 11, cz + dz, T.sb()) if i % 4 < 2 else None
     for z in range(cz - 9, cz - 2):                                     # the way in, from behind
         for q in (-1, 0, 1): [g.set(cx + q, y, z, AIR if y < 3 and q == 0 else None) for y in (1, 2, 3)]
         g.set(cx, 0, z, '#floor') if D(0, z - cz) < 8.2 else None

@@ -148,8 +148,8 @@ public final class SiteTest {
                     double way = k * 2.399963;
                     int x = r.from.getX() + (int) (Math.cos(way) * a), z = r.from.getZ() + (int) (Math.sin(way) * a);
                     String is = Style.at(l, new BlockPos(x, 80, z), s.dark(), id);
-                    boolean plain = !s.dark() && List.of("folk", "folk_wa", "folk_kara").contains(s.id());
-                    if (r.ring < 6000 && !(plain ? List.of("folk", "folk_wa", "folk_kara").contains(is) : is.equals(s.id()))) {
+                    boolean plain = !s.dark() && List.of("folk", "folk_wa", "folk_heian", "folk_kara").contains(s.id());
+                    if (r.ring < 6000 && !(plain ? List.of("folk", "folk_wa", "folk_heian", "folk_kara").contains(is) : is.equals(s.id()))) {
                         continue;
                     }
                     int lo = 999, hi = -999, mid = 0;

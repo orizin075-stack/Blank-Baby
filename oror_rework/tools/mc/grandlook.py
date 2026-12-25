@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G, growthstyles as Y  # noqa: E402
 LAND = {P['dir']: P for P in Y.LANDS}; LAND['folk'] = G.FOLK; LAND['dark'] = G.DARK
 ALL = {}
-for m in ('grand_west', 'grand_wa', 'grand_kara', 'grand_sand', 'grand_terra', 'grand_snow', 'grand_jungle', 'grand_dark', 'grand_ash', 'grand_ice'):
+for m in ('grand_west', 'grand_wa', 'grand_heian', 'grand_kara', 'grand_sand', 'grand_terra', 'grand_snow', 'grand_jungle', 'grand_dark', 'grand_ash', 'grand_ice'):
     if os.path.exists(os.path.join(HERE, m + '.py')): ALL.update(importlib.import_module(m).CASTLES)
 
 

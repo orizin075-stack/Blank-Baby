@@ -29,6 +29,9 @@ record Style(String id, String name, String[][] guns, String[] cannons, String[]
             "mle_1934 hpj_11 mk_42 tow bl_132", "m_1a_2 bradley lav_25 fh_77bw", "ah_6", "");
         s("folk_wa", "和の国", new String[][] {{"m_1911", "marlin", "hunting_rifle"}, {"k_98", "m_1897", "mp_5"}, {"mk_14", "m_4", "k_98"}, {"awm", "sentinel", "m_98b"}, {"m_60", "ntw_20", "devotion"}},
             "mk_42 hpj_11 tow mle_1934 bl_132", "lav_ad yx_100 fh_77bw", "ah_6", "");
+        // (r114, the user: "和風やるんだったらできれば江戸と平安両方作ってほしいかな") the realm of the isles is Edo's; this one the court's
+        s("folk_heian", "雅の国", new String[][] {{"m_1911", "hunting_rifle", "marlin"}, {"k_98", "hunting_rifle", "mp_5"}, {"k_98", "mk_14", "m_4"}, {"sentinel", "awm", "m_98b"}, {"ntw_20", "m_60", "devotion"}},
+            "hpj_11 mk_42 mle_1934 tow bl_132", "yx_100 lav_ad fh_77bw", "ah_6", "");
         s("folk_kara", "華の国", new String[][] {{"homemade_shotgun", "hanyang_88", "glock_17"}, {"hanyang_88", "sks", "mp_5"}, {"qbz_95", "hanyang_88_re", "ak_47"}, {"qbz_191", "svd", "qbz_95"}, {"rpk", "ql_1031", "minigun"}},
             "hpj_11 bl_132 mk_42 tow mle_1934", "ztz_99a plz_05 yx_100", "mi_28", "");
         s("folk_sand", "砂の国", new String[][] {{"mp_443", "homemade_shotgun", "glock_18"}, {"ak_47", "sks", "m_870"}, {"ak_47", "rpk", "m_79"}, {"svd", "ak_12", "rpg"}, {"rpk", "m_2_hb", "minigun"}},
@@ -82,9 +85,9 @@ record Style(String id, String name, String[][] guns, String[] cannons, String[]
             return "folk_kara";
         }
         if (n.contains("cherry") || n.contains("blossom") || n.contains("sakura") || n.contains("maple")) {
-            return "folk_wa";
+            return Math.floorMod(id.hashCode(), 2) == 0 ? "folk_heian" : "folk_wa";
         }
-        return List.of("folk", "folk_wa", "folk_kara", "folk", "folk_wa", "folk_kara", "folk").get(Math.floorMod(id.hashCode(), 7));
+        return List.of("folk", "folk_wa", "folk_kara", "folk_heian", "folk", "folk_wa", "folk_kara", "folk_heian", "folk").get(Math.floorMod(id.hashCode(), 9));
     }
 
     String[] tier(int t) {
