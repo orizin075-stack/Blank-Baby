@@ -245,10 +245,10 @@ final class Land {
         lot.aux = some[8] - some[0] + wet / 40;                         // (the less water the better)
         // (r114) a house may have a puddle under it, which is filled up; it does not stand in a lake
         boolean house = quay && !lot.plan.startsWith("keep");
-        if (house && wet * 6 > lot.w * lot.d) {
+        if (house && wet * (edge ? 3 : 12) > lot.w * lot.d * 2) {
             return no(4);
         }
-        if (set && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
+        if (set && !edge && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
             return no(5);                                               // no way up to its door
         }
         BoundingBox mine = lot.box(Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 3 ? 1 : 2 : 3);           // (r114) in a street they stand close
@@ -261,7 +261,9 @@ final class Land {
     }
 
     private static int lies(ServerLevel l, Realm r, Lot lot, int x, int z) {
-        return Infill.any(lot.plan) ? plot(l, r, x, z) : site(l, r, x, z);
+        int g = Infill.any(lot.plan) ? plot(l, r, x, z) : site(l, r, x, z);
+        // (r114, seen: the gate before the castle was never built, for the castle's own road and its steps lay there) a gate stands over the road
+        return g == BUILT && edge(lot.plan) ? Terrace.trodden(l, r, x, z) : g;
     }
 
     /** The plans that have one place in the wall and no other. */

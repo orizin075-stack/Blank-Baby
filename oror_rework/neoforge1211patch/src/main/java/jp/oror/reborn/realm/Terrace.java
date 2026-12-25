@@ -413,6 +413,10 @@ final class Terrace {
     }
 
     /** What lies there of an earlier path, that a street now goes over; or BUILT. */
+    static int trodden(ServerLevel l, Realm r, int x, int z) {
+        return trodden(l, r, of(r), x, z);
+    }
+
     private static int trodden(ServerLevel l, Realm r, Stones k, int x, int z) {
         int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
         BlockState s = l.getBlockState(new BlockPos(x, y, z));
