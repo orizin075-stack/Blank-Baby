@@ -109,7 +109,7 @@ public final class CiDriver {
                 case "sites" -> "oror sites test";
                 case "miners" -> "oror miners test";
                 case "castlewara" -> "oror sites war folk folk_wa folk_kara folk_sand";
-                case "castlewarb" -> "oror sites war folk_terra folk_snow folk_jungle";
+                case "castlewarb" -> "oror sites war folk_terra folk_snow folk_jungle folk_heian";
                 case "castlewarc" -> "oror sites war dark dark_ash dark_ice";
                 case "people" -> "oror people test";
                 case "domains" -> "oror domain test";
