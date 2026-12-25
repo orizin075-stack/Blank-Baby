@@ -484,7 +484,7 @@ public final class Realms extends SavedData {
             r.site = null;
         }
         if (r.work != null && r.site == null && r.work.plan.equals("keep")) {
-            land(level, r.work.middle(), 6);
+            land(level, r.work.middle(), Math.max(6, wide(r.work.w, r.work.d)));
         }
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
@@ -502,11 +502,11 @@ public final class Realms extends SavedData {
             r.site = new Works(level, r, r.work, p);
         }
         if (r.work != null && r.work.plan.equals("keep") && now % 40 == 0 && level.isPositionEntityTicking(r.center)) {
-            land(level, r.work.middle(), 6);
+            land(level, r.work.middle(), Math.max(6, wide(r.work.w, r.work.d)));
         }
         if (hurry) {                                                    // the check's fast days: at once
             if (r.site != null) {
-                if (r.site.work(level, r, 160, false)) {
+                if (r.site.work(level, r, Math.max(160, r.site.size() / 500), false)) {
                     done(level, r, now);
                 }
                 setDirty();
@@ -596,6 +596,8 @@ public final class Realms extends SavedData {
     private void again(ServerLevel level, Realm r, long now) {
         Plan p = Plan.of(level, r, "keep");
         r.nextTry = now + (hurry ? 60 : 24000);
+        r.grand = false;
+        p = Plan.of(level, r, "keep");
         if (p == null || r.head < (hurry && !honest ? 1 : 10) || r.store < (hurry ? 0 : 120)) {
             return;
         }
@@ -654,6 +656,9 @@ public final class Realms extends SavedData {
                 setDirty();
             }
             return;
+        }
+        if (name.equals("keep")) {                                      // the great castle where there is ground for it, on whatever side; if not, the lesser
+            r.grand = r.tries < 2 && Plan.grand(level, r);
         }
         Plan p = Plan.of(level, r, name);
         if (p == null) {
@@ -755,6 +760,11 @@ public final class Realms extends SavedData {
         level.getChunkSource().addRegionTicket(LAND, p, by, p);
     }
 
+    /** So many chunks about the middle of a castle, and there is land under all of it and round it. */
+    static int wide(int w, int d) {
+        return (Math.max(w, d) / 2 + 22 + 15) / 16;
+    }
+
     /** How far from the middle of the town the middle of its castle lies: before the gate, over a strip of open ground. */
     private static BlockPos ward(Realm r, Plan p, int side, int across, int out) {
         int q = r.half + 9 + p.d / 2 + out;
@@ -769,7 +779,7 @@ public final class Realms extends SavedData {
         }
         int side = r.keepSide & 3;
         BlockPos mid = ward(r, p, side, 0, 8);
-        land(level, mid, 5);
+        land(level, mid, wide(p.w, p.d));
         int h = Math.max(p.w, p.d) / 2 + 22;
         if (!level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
             r.keepSide |= 8;                                            // (it comes)

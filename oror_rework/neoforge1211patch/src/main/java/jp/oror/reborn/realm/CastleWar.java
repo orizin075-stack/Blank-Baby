@@ -109,10 +109,10 @@ public final class CastleWar {
 
     // ------------------------------------------------------------------------------------- where all that is
     private static Marks marks(ServerLevel l, Realm r) {
-        String id = Style.of(r).id();
+        String id = Style.of(r).id() + (r.grand ? "/castle" : "/keep");
         if (!READ.containsKey(id)) {
             Marks m = null;
-            try (var in = new InputStreamReader(l.getServer().getResourceManager().open(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "structure/growth/" + id + "/keep.json")), StandardCharsets.UTF_8)) {
+            try (var in = new InputStreamReader(l.getServer().getResourceManager().open(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "structure/growth/" + id + ".json")), StandardCharsets.UTF_8)) {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 List<Trap> t = new ArrayList<>();
                 o.getAsJsonArray("traps").forEach(q -> t.add(new Trap(q.getAsJsonObject().get("kind").getAsString(), ints(q.getAsJsonObject().getAsJsonArray("at")), list(q.getAsJsonObject(), "src"))));

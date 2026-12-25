@@ -371,7 +371,7 @@ class Castle:
         t_ = {q: v[0] + v[4] for q, v in H.items()}
         for (x, z), t in t_.items():
             _, d, a, b, _l = H[(x, z)]; M = Mat(self.rims[role]) if d == 0 and role in self.rims else R; nb = {f: t_.get((x + dx, z + dz)) for f, (dx, dz) in DIRS.items()}; ns = [v for v in nb.values() if v is not None]
-            low = min([v for v in ns if v < t] + [t - (.5 if min(a, b) < over else 1.)]); iy = math.ceil(t) - 1
+            low = min([v for v in ns if v < t] + [t - (.5 if min(a, b) < over and not _l else 1.)]); iy = math.ceil(t) - 1
             for q in range(max(math.floor(low + .001), iy - 40), iy): g.set(x, y + q, z, R.b)
             if t != int(t): g.set(x, y + iy, z, M.sb())
             else:

@@ -174,9 +174,9 @@ public final class SiteTest {
                     r.realm.style = s.id();
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
-                    for (int i = -7; i <= 7; i++) {
-                        for (int j = -15; j <= 15; j++) {               // (r114) the castle lies without the wall, before one of the four gates
-                            for (ChunkPos p : j < -7 || j > 7 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
+                    for (int i = -8; i <= 8; i++) {
+                        for (int j = -20; j <= 20; j++) {               // (r114) the castle lies without the wall, before one of the four gates
+                            for (ChunkPos p : j < -8 || j > 8 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
                                 l.setChunkForced(p.x, p.z, true);
                                 r.forced.add(p);
                             }
@@ -269,6 +269,9 @@ public final class SiteTest {
                     r.work = new Works(l, r.realm, mid, q);
                     return;
                 }
+                if (name.equals("keep")) {
+                    r.realm.grand = Plan.grand(l, r.realm);
+                }
                 Plan p = Plan.of(l, r.realm, name);
                 int side = w.charAt(w.length() - 1) - '0';
                 r.wanted++;
@@ -276,6 +279,11 @@ public final class SiteTest {
                 Land.why();
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
+                    if (name.equals("keep") && t == 2 && r.realm.grand) {   // (as Realms does: the great one, else the lesser)
+                        Realms.LOG.info("SITE-SMALL {\"style\":\"{}\",\"why\":\"no ground for the great castle\"}", s.id());
+                        r.realm.grand = false;
+                        p = Plan.of(l, r.realm, name);
+                    }
                     lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
                         : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);

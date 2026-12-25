@@ -62,12 +62,23 @@ final class Plan {
     /** As the realm's own country builds it; as the first of them did, if it has no way of its own for that. */
     static Plan of(ServerLevel level, Realm r, String name) {
         String own = Style.of(r).id();
+        if (r.grand && name.equals("keep")) {
+            Plan g = of(level, own + "/castle", true);
+            if (g != null) {
+                return g;
+            }
+        }
         Plan p = own.equals("folk") || own.equals("dark") ? null : of(level, own + "/" + name, true);
         if (p == null && name.equals("corner")) {                       // the wall's corners are its watch towers, where the country has none of their own for that
             p = of(level, own + "/corner", true);
             return p != null ? p : of(level, r, "tower");
         }
         return p != null ? p : of(level, r.dark, name);
+    }
+
+    /** Whether the realm's country has a great castle of its own. */
+    static boolean grand(ServerLevel level, Realm r) {
+        return of(level, Style.of(r).id() + "/castle", true) != null;
     }
 
     static Plan of(ServerLevel level, boolean dark, String name) {

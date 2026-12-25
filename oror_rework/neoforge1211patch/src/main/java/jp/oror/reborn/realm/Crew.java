@@ -208,7 +208,8 @@ final class Crew {
         h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
         h.mob.swing(InteractionHand.MAIN_HAND, true);
         Works.Kind first = s.kind();
-        int many = big ? 8 : r.site.stones(), n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH ? 8 * many : s.kind() == Works.Kind.ROAD ? 5 : many, took = 0;
+        int crane = Math.max(8, Math.min(40, r.site.size() / 11000));               // (a palace four times as large is not four times as long in building)
+        int many = big ? crane : r.site.stones(), n = big ? s.kind() == Works.Kind.EARTH ? 3 * crane : crane : s.kind() == Works.Kind.EARTH ? 8 * many : s.kind() == Works.Kind.ROAD ? 5 : many, took = 0;
         for (int k = 0; k < n && s != null && s.kind() != Works.Kind.LOOK && s.kind() != Works.Kind.FELL; k++) {
             int c = r.site.act(l, r, s, true);
             if (c < 0) {

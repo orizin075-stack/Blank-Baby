@@ -2,7 +2,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import battery, dyes, gardens, grandlook, grandmarks, townlook, squares, mineplan, nooks, shops, spans  # noqa: E402
+import battery, dyes, gardens, grandlook, great, grandmarks, townlook, squares, mineplan, nooks, shops, spans  # noqa: E402
 
 def country(a):
     """All of one country's plans; what is said about them."""
@@ -22,11 +22,11 @@ def country(a):
         rows.append((b.nm, b.p.save(out), note))
     for k in gardens.gardens(P) + nooks.nooks(P) + spans.spans(P): rows.append((k.nm, k.save(out), []))
     dyes.save(out, n); k = battery.battery(P); rows.append((k.nm, k.save(out), battery.check(k))); json.dump(battery.marks(k), open(os.path.join(out, 'growth', n, 'battery.json'), 'w'), separators=(',', ':'))
-    for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), grandlook.ALL[n](P)) + (() if P['dark'] else (mineplan.mine(P),)):
-        m, wrong, _ = grandmarks.marks(p) if p.n == 'keep' else (None, (), None)                             # (it puts the chests into the castle: before it is written)
+    for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), grandlook.ALL[n](P)) + ((great.ALL[n](P),) if n in great.ALL else ()) + (() if P['dark'] else (mineplan.mine(P),)):
+        m, wrong, _ = grandmarks.marks(p) if p.n in ('keep', 'castle') else (None, (), None)                             # (it puts the chests into the castle: before it is written)
         rows.append((p.n, p.save(out), []))
-        if p.n == 'keep':
-            rows[-1][2].extend(wrong); json.dump(m, open(os.path.join(out, 'growth', n, 'keep.json'), 'w'), separators=(',', ':'))
+        if p.n in ('keep', 'castle'):
+            rows[-1][2].extend(wrong); json.dump(m, open(os.path.join(out, 'growth', n, p.n + '.json'), 'w'), separators=(',', ':'))
             if len(m['posts']) < 4 or not m['gate'] or not m['throne']: rows[-1][2].append('marks: %s' % {k: len(v or ()) for k, v in m.items()})
     say.append(n + ' ' + ' '.join('%s %dx%dx%d' % (q[0], *q[1][:3]) for q in rows)); say += ['    %s %s' % (q[0], '; '.join(q[2])) for q in rows if q[2]]
     return say, sum(1 for q in rows if q[2])

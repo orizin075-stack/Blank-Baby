@@ -68,11 +68,14 @@ def stores(k, R, w, posts, want=26):
         for f, (dx, dz) in DIRS.items():
             fr = [(x + dx + dz * q, y, z + dz + dx * q) for q in (-1, 0, 1)] + [(x + dx * 2, y, z + dz * 2)]
             if full((x - dx, y, z - dz)) and all(q in R and g.empty(*q) for q in fr): can.append((c, f)); break
-    got = list(have)
-    while can and len(got) < want:
-        d = [min([math.dist(c, q) for q in got] + [99]) for c, _ in can]; i = max(range(len(can)), key=lambda q: d[q])
-        if d[i] < 3: break
-        c, f = can.pop(i); k.chest(*c, f); R.discard(c); got.append(c)
+    import numpy as np
+    got = list(have); A = np.array([c for c, _ in can], dtype=float).reshape(-1, 3); near_ = np.full(len(can), 99.)
+    for q in got: near_ = np.minimum(near_, np.linalg.norm(A - np.array(q, dtype=float), axis=1)) if len(can) else near_
+    while len(can) and len(got) < want:
+        i = int(near_.argmax())
+        if near_[i] < 3: break
+        c, f = can[i]; k.chest(*c, f); R.discard(c); got.append(c); near_ = np.minimum(near_, np.linalg.norm(A - np.array(c, dtype=float), axis=1))
+
 
 
 def arms(k, R, w, posts, top, looks=4, big=3):
@@ -84,20 +87,24 @@ def arms(k, R, w, posts, top, looks=4, big=3):
         if (x, z) in near or any(math.dist((x, y, z), q) < 4.5 for q in posts): continue
         if all(ok(x + i, y, z + j) for i in range(-2, 3) for j in range(-2, 3)): can.append((x, y, z))
     less = [(x, y, z) for x, y, z in sorted(R) if (x, z) not in near and all(math.dist((x, y, z), q) >= 3.5 for q in posts) and all(ok(x + i, y, z + j) for i in range(-1, 2) for j in range(-1, 2))]      # (the close-in gun wants three across)
-    out = ([], [])
+    import numpy as np
+    out = ([], []); far = lambda cs: np.array(cs, dtype=float).reshape(-1, 3); K = [far(can + less), far(can)]; L_ = [can + less, can]; M_ = [np.full(len(v), 60.) for v in L_]
+    for q in at: M_ = [np.minimum(m, np.linalg.norm(v - np.array(q, dtype=float), axis=1)) if len(v) else m for m, v in zip(M_, K)]
     for n in range(looks + big):
         a = n % 2 if len(out[1]) < big and len(out[0]) < looks else int(len(out[0]) >= looks)
-        c = max((c for c in (can if a else can + less) if all(math.dist(c, q) >= (11 if a else 9) for q in at)), key=lambda c: min([math.dist(c, q) for q in at] + [60]) + c[1] * (.8 if not a else .3), default=None)
-        if not c: continue
-        out[a].append(c); at.append(c)
+        if not len(L_[a]): continue
+        v = np.where(M_[a] >= (11 if a else 9), M_[a] + K[a][:, 1] * (.8 if not a else .3), -1.); i = int(v.argmax())
+        if v[i] < 0: continue
+        c = L_[a][i]; out[a].append(c); at.append(c); M_ = [np.minimum(m, np.linalg.norm(w_ - np.array(c, dtype=float), axis=1)) if len(w_) else m for m, w_ in zip(M_, K)]
     return out
 
 
 def walker(k):
-    b = Home.__new__(Home); b.p, b.g, b.P = k, k.g, k.P; b.start = k.start; b.lim = (0, 120); return b
+    b = Home.__new__(Home); b.p, b.g, b.P = k, k.g, k.P; b.start = k.start; b.lim = (-2, 280); return b
 
 
 def marks(k, posts=12):
+    great = k.n == 'castle'; posts = 20 if great else posts                 # (r114) the great castles: more men, more guns, more chests
     k.finish(); g = k.g; b = walker(k); R = b.reach(); G = k.gate; C = G['x']; z, half, (y0, y1) = G['z'], G['half'], G['y']; bad = []
     solid = [q for q, s in g.c.items() if s != 'minecraft:air']; lo, hi = k.bounds(); rel = lambda c: [int(c[i] - lo[i]) for i in range(3)]
     bars = [(x, y, z) for x in range(C - half, C + half + 1) for y in range(y0, y1 + 1) if is_open(g.get(x, y, z)) and 'lantern' not in str(g.get(x, y, z))]
@@ -113,7 +120,7 @@ def marks(k, posts=12):
     seat = k.seat; thr = min((c for c in R if math.dist(c, seat) <= 7 and c[1] <= seat[1] + 1), key=lambda c: abs(math.dist(c, seat) - 4), default=None)
     if not thr: bad.append('no way to the throne %s' % (seat,))
     high = [c for c in R if c[1] >= y0 + 4 and not b._low(c) and name(g.get(*c)) != 'ladder' and 24 < c[2]]; good = [(c, w) for c in high for w in [looks(c)] if w]; fr = [q for q in good if any(w[1] > 0 for w in q[1])]; pick = []
-    pool = [q for q in fr if q[0][2] > z - 46] or fr or good
+    pool = [q for q in fr if q[0][2] > z - (110 if great else 46)] or fr or good
     while pool and len(pick) < posts - 4:
         q = min(pool, key=lambda q: abs(q[0][0] - C) + abs(q[0][2] - z)) if not pick else max(good if len(pick) % 4 == 3 else pool, key=lambda q: min(math.dist(q[0], o[0]) for o in pick) - max(0, math.dist(q[0], mid) - 48))
         if pick and min(math.dist(q[0], o[0]) for o in pick) < 3: break
@@ -124,8 +131,8 @@ def marks(k, posts=12):
         while near and len(guard) < 4:
             q = max(near, key=lambda c: min([math.dist(c, o) for o in guard] + [math.dist(c, thr) + 1])); guard.append(q); near.remove(q)
     w = thr and (way(b, R, mid, thr, False) or way(b, R, mid, thr)) or []; tr = traps(b, w) if w else []
-    stores(k, R, set(w), [c for c, _ in pick] + guard + ([thr] if thr else [])); aa, great = arms(k, R, w, [c for c, _ in pick], top)
-    if len(aa) + len(great) < 4: bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(great)))
+    stores(k, R, set(w), [c for c, _ in pick] + guard + ([thr] if thr else []), 64 if great else 26); aa, big_ = arms(k, R, w, [c for c, _ in pick], top, *((6, 5) if great else (4, 3)))
+    if len(aa) + len(big_) < (10 if great else 4): bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(big_)))
     chests = [c for c, s in g.c.items() if name(s) in ('chest', 'barrel')]; miss = []
     for c in sorted(chests, key=lambda c: -c[1]):
         q = min((q for q in R if abs(q[0] - c[0]) + abs(q[2] - c[2]) <= 2 and abs(q[1] - c[1]) <= 1), key=lambda q: math.dist(q, c), default=None)
@@ -140,7 +147,7 @@ def marks(k, posts=12):
     if not any(g.get(C, 0, hi[2] - q) for q in (0, 1)): bad.append('nothing before its gate at the edge')
     if not bars: bad.append('nothing for the portcullis to fall into')
     m = dict(gate=[rel(c) for c in bars], under=[rel((x, y0, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], way=[rel(c) for i, c in enumerate(w) if i % 3 == 0 or i == len(w) - 1], ladders=lad,
-             traps=[dict(at=rel(c), kind=q, src=[rel(e) for e in s]) for c, q, s in tr], posts=[rel(c) + list(max(v, key=lambda q: q[1])) for c, v in pick] + [rel(c) + [0, 1] for c in guard], guard=len(guard), throne=rel(thr) if thr else None, aa=[rel(c) for c in aa], great=[rel(c) for c in great], guns=[rel(c) for c in k.guns], size=[hi[i] - lo[i] + 1 for i in range(3)])
+             traps=[dict(at=rel(c), kind=q, src=[rel(e) for e in s]) for c, q, s in tr], posts=[rel(c) + list(max(v, key=lambda q: q[1])) for c, v in pick] + [rel(c) + [0, 1] for c in guard], guard=len(guard), throne=rel(thr) if thr else None, aa=[rel(c) for c in aa], great=[rel(c) for c in big_], guns=[rel(c) for c in k.guns], size=[hi[i] - lo[i] + 1 for i in range(3)])
     return m, bad, R
 
 

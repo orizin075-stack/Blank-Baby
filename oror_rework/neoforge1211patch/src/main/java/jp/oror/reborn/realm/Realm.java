@@ -129,6 +129,8 @@ public final class Realm {
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
+    /** (r114, the user: "お城とかも大きくしたいならもっと大きくしていいよ　紫禁城とか江戸城とか") Its castle is the great one of the country (growth/&lt;country&gt;/castle.nbt), for which it found ground; else the lesser (keep.nbt). */
+    boolean grand;
     long nextMade;
     int made, bred;
     long born, seen, nextGun, nextBirth, nextFound, nextTry;
@@ -284,6 +286,7 @@ public final class Realm {
         t.putInt("Guns", guns);
         t.putBoolean("Kingdom", kingdom);
         t.putString("Style", style);
+        t.putBoolean("Grand", grand);
         t.putBoolean("Manned", manned);
         t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries});
         t.putLong("NextMade", nextMade);
@@ -317,6 +320,7 @@ public final class Realm {
         r.guns = t.getInt("Guns");
         r.kingdom = t.getBoolean("Kingdom");
         r.style = t.getString("Style");
+        r.grand = t.getBoolean("Grand");
         r.manned = t.getBoolean("Manned");
         long[] s = t.getLongArray("Siege");
         if (s.length >= 2) {

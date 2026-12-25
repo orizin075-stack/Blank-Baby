@@ -90,6 +90,10 @@ final class Works {
     }
 
     /** (r114) How many blocks one stroke sets: the houses have four and five times the blocks they had, and are built in the time they took (seen: a store of 2,600 blocks was six minutes' work for four). */
+    int size() {
+        return plan == null ? 1 : plan.parts.size();
+    }
+
     int stones() {
         return plan == null ? 1 : Math.max(Infill.any(lot.plan) ? 3 : 1, Math.min(16, plan.parts.size() / 200));
     }

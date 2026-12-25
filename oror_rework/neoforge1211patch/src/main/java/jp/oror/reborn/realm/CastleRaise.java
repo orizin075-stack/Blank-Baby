@@ -61,6 +61,7 @@ public final class CastleRaise {
         Realm r = new Realm(UUID.randomUUID(), style.startsWith("dark"), at);
         r.style = style;
         r.store = 1.0E9;
+        r.grand = Plan.grand(l, r);
         Plan p = Plan.of(l, r, "keep");
         if (p == null) {
             s.sendFailure(Component.literal("設計図が読めませんでした"));
@@ -82,7 +83,7 @@ public final class CastleRaise {
         lot.x = mid.getX() - lot.w / 2;
         lot.z = mid.getZ() - lot.d / 2;
         if (!l.hasChunksAt(new BlockPos(lot.x - 14, 0, lot.z - 14), new BlockPos(lot.x + lot.w + 14, 0, lot.z + lot.d + 14))) {
-            Realms.land(l, mid, 6);
+            Realms.land(l, mid, Math.max(6, Realms.wide(p.w, p.d) + 1));
             s.sendFailure(Component.literal("その先の土地を読み込んでいます。数秒待ってから、もう一度実行してください"));
             return 0;
         }
