@@ -72,7 +72,7 @@ import org.slf4j.LoggerFactory;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class CitadelUpdate {
     /** The template's revision: worlds updated to an earlier one are updated again. */
-    public static final int REVISION = 65;   // r113: the royal castle anew (capitalgen.py, castle.py)
+    public static final int REVISION = 66;   // r114: the castle and the town anew once more, by the new castles' kit (capitalgen.py, towngen.py, royalty.py)
     // 64, r90: the camp tents closed and capped, hanging crenels and studs taken down, loose fixtures set right (loose.py)
     private static final Logger LOG = LoggerFactory.getLogger("OROR Citadel");
     private static final String FILE = "/data/oror_supreme_bosses/citadel/v12/update.bin";

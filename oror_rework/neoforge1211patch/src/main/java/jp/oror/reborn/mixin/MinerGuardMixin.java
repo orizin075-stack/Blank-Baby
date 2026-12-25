@@ -20,6 +20,8 @@ public abstract class MinerGuardMixin {
         if (!BuildingGuard.minerMay(sl, p)) {
             jp.oror.reborn.realm.Realms.refused(sl, v, p);
             cir.setReturnValue(false);
+        } else {
+            jp.oror.reborn.realm.Realms.plug(sl, p);
         }
     }
 
@@ -33,6 +35,7 @@ public abstract class MinerGuardMixin {
     @Inject(method = "excavate", at = @At("RETURN"), remap = false)
     private static void oror$refused(Villager v, BlockPos p, SimpleContainer c, ServerLevel sl, ItemStack tool, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() && !sl.getBlockState(p).isAir()) {
+            jp.oror.reborn.realm.Realms.why(sl, v, p, tool);
             jp.oror.reborn.realm.Realms.refused(sl, v, p);
         }
     }

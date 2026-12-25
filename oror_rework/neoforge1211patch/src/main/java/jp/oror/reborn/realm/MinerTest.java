@@ -62,6 +62,7 @@ public final class MinerTest {
     public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("miners").then(Commands.literal("test").requires(s -> s.hasPermission(2)).executes(c -> {
             run = new Run();
+            said = 0;
             run.level = c.getSource().getServer().overworld();
             resultLogged = false;
             return 1;
@@ -254,6 +255,33 @@ public final class MinerTest {
             }
             default -> end(r);
         }
+    }
+
+    private static int said;
+
+    /** While the test runs: what he could not dig, and why (the base's own questions, one by one). */
+    static void why(ServerLevel l, Villager v, BlockPos p, net.minecraft.world.item.ItemStack tool) {
+        if (run == null || said >= 60) {
+            return;
+        }
+        said++;
+        BlockState s = l.getBlockState(p);
+        StringBuilder w = new StringBuilder();
+        w.append(jp.oror.reborn.village.BuildingGuard.minerMay(l, p) ? "" : "guarded ");
+        w.append(v.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(p)) > 12.25 ? "far " : "");
+        w.append(l.getBlockEntity(p) != null ? "holds something " : "");
+        w.append(!s.getFluidState().isEmpty() ? "is wet " : "");
+        w.append(jp.oror.reborn.VillageReputation.villageOwned(l, p) ? "the village's " : "");
+        w.append(tool.isCorrectToolForDrops(s) ? "" : "wrong tool " + tool + " ");
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            w.append(l.getFluidState(p.relative(d)).isEmpty() ? "" : "wet beside ");
+        }
+        net.minecraft.world.SimpleContainer c = VillagerIndustry.cargo(v);
+        int full = 0;
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            full += c.getItem(i).isEmpty() ? 0 : 1;
+        }
+        Realms.LOG.info("MINER-NO {\"at\":\"{}\",\"block\":\"{}\",\"why\":\"{}\",\"cargo\":\"{}/{}\",\"ore\":{}}", p.toShortString(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()), w.toString().trim(), full, c.getContainerSize(), VillagerIndustry.ore(s));
     }
 
     private static void watch(Run r, long now) {

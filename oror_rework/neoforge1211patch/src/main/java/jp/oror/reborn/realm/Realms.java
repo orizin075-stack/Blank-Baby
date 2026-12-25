@@ -422,6 +422,16 @@ public final class Realms extends SavedData {
         Mine.refused(l, v, at);
     }
 
+    public static void plug(ServerLevel l, BlockPos p) {
+        if (l.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+            Mine.plug(l, p);
+        }
+    }
+
+    public static void why(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos p, net.minecraft.world.item.ItemStack tool) {
+        MinerTest.why(l, v, p, tool);
+    }
+
     public static boolean left(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos ore) {
         return Mine.left(l, v, ore);
     }

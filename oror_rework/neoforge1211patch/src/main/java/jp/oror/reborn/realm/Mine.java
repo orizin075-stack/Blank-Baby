@@ -275,6 +275,26 @@ final class Mine {
         d.remove("Target");
     }
 
+    /** (r114, seen: "掘削できない障害物" half the day) Water or lava beside what he is to dig stops him for good: under the ground of his own town he stops it up with stone first, as any miner does. */
+    static void plug(ServerLevel l, BlockPos p) {
+        Realm r = Realms.get(l).at(p);
+        if (r == null || r.dark || p.getY() > r.center.getY() - 8) {
+            return;
+        }
+        BlockState stone = (p.getY() < 4 ? Blocks.COBBLED_DEEPSLATE : Blocks.COBBLESTONE).defaultBlockState();
+        for (Direction d : Direction.values()) {
+            BlockPos q = p.relative(d);
+            BlockState s = l.getBlockState(q);
+            if (s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock || !s.getFluidState().isEmpty() && s.getCollisionShape(l, q).isEmpty()) {
+                l.setBlock(q, stone, 2);
+            }
+        }
+        BlockState at = l.getBlockState(p);
+        if (at.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) {
+            l.setBlock(p, stone, 2);
+        }
+    }
+
     static boolean left(ServerLevel l, Villager v, BlockPos ore) {
         java.util.Map<Long, Long> m = REFUSED.get(v.getUUID());
         Long till = m == null ? null : m.get(ore.asLong());
