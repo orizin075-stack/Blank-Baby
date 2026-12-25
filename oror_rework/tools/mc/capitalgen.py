@@ -1696,8 +1696,9 @@ def finery(c):
     Y.rose(k, 52, G + 30, -27, 'south', 3)
     for x in (43, 61):
         k.needle(x, -27, G + 26, 8, 'trim', GOLD)
+    k.hangs = (14, 'blue_wool', 'yellow_wool', 'gold_block', 3, 9)
     n = Y.release(k, c)
-    print('finery', n)
+    print('finery', n, 'leaded', Y.leaded(c))
 
 
 def castle():

@@ -79,6 +79,9 @@ class Grid:
         else:
             self.n.pop(p, None)
 
+    def back(self, q):
+        return int(q[0]) - LIM, int(q[1]) + Y0, int(q[2]) - LIM
+
     def pop(self, p, d=None):
         if self.ok(p):
             self.a[self.at(p)] = 0; self.n.pop(p, None)
@@ -167,6 +170,18 @@ CRAFT = [
     ('bricks', ('cobblestone', 'stone_bricks', 'cobbled_deepslate', 'bricks'), 'deepslate_tile', 'dark_oak_log', 'spruce_planks', 'spruce')]
 
 
+PLASTER = {  # (the user: "色彩豊かにすべきところは豊かに") what else a house of that wall may be plastered in; the roofs stay one to a quarter
+    'calcite': ('calcite', 'calcite', 'smooth_sandstone', 'white_terracotta', 'cherry_planks', 'light_blue_terracotta'),
+    'white_terracotta': ('white_terracotta', 'yellow_terracotta', 'smooth_sandstone', 'pink_terracotta', 'calcite', 'light_blue_terracotta'),
+    'smooth_sandstone': ('smooth_sandstone', 'yellow_terracotta', 'white_terracotta', 'cherry_planks', 'calcite'),
+    'bricks': ('bricks', 'bricks', 'pink_terracotta', 'orange_terracotta', 'white_terracotta'),
+    'packed_mud': ('packed_mud', 'terracotta', 'orange_terracotta', 'yellow_terracotta', 'white_terracotta'),
+    'terracotta': ('terracotta', 'yellow_terracotta', 'pink_terracotta', 'smooth_sandstone'),
+    'mud_bricks': ('mud_bricks', 'white_terracotta', 'yellow_terracotta')}
+QUAY = ('orange_terracotta', 'pink_terracotta', 'yellow_terracotta', 'light_blue_terracotta', 'cherry_planks', 'smooth_sandstone', 'lime_terracotta', 'white_terracotta', 'magenta_terracotta')      # by the canals every house its own, as at Burano
+SHUTTERS = ('warped', 'crimson', 'mangrove', 'birch', 'cherry', 'acacia', 'dark_oak', 'spruce')
+
+
 class Homes(K.Town):
     """The kingdom's house builder set to this town: its lots, its trades, its people."""
     def __init__(self, c, seed):
@@ -184,12 +199,12 @@ class Homes(K.Town):
         c = self.c
         if w < 7 or d < 7 or not c.clear(x0, z0, x0 + w - 1, z0 + d - 1):
             return False
-        c.take(x0, z0, x0 + w - 1, z0 + d - 1)
+        c.take(x0, z0, x0 + w - 1, z0 + d - 1); box = slice(max(0, x0 - 3 + LIM), x0 + w + 3 + LIM), slice(None), slice(max(0, z0 - 3 + LIM), z0 + d + 3 + LIM); was = c.b.a[box].copy()
         self.r.shuffle(self.bag)
         self.jobs = [self.bag[0]] * 4; self.homes = 0
         keep = K.STYLES[:]; K.STYLES[:] = styles
-        self.house(x0, z0, w, d, side, storeys, self.main % len(styles) if self.r.random() < .7 else self.r.randrange(len(styles)))        # (r114) a quarter has a face of its own: seven houses in ten alike
-        K.STYLES[:] = keep
+        i = self.main % len(styles) if self.r.random() < .7 else self.r.randrange(len(styles)); self.house(x0, z0, w, d, side, storeys, i)        # (r114) a quarter has a face of its own: seven houses in ten alike
+        K.STYLES[:] = keep; self.dye(c.b, box, was, styles[i], styles is CANAL)
         self.count += 1
         n = 0                                                           # what a household keeps: a barrel or two more
         for y in ([S + 5, S] if storeys > 1 else [S]):
@@ -198,6 +213,18 @@ class Homes(K.Town):
                         and not any((c.get(x + a, y, z + b) or '').find('door') >= 0 for a in (-1, 0, 1) for b in (-1, 0, 1)):
                     c.keep('home', x, y, z, 'south', 'barrel'); n += 1; break
         return True
+
+    def dye(self, b, box, was, style, quay):
+        """This house's own plaster and shutters: not those of the one before it."""
+        r = random.Random(box[0].start * 7919 + box[2].start * 104729); a = b.a[box]; new = a != was; wall, wood = style[0], style[5]
+        of = [q for q in (QUAY if quay or wall not in PLASTER else PLASTER[wall]) if q != getattr(self, 'last', None)]; to = self.last = r.choice(of); sh = r.choice([q for q in SHUTTERS if q != getattr(self, 'lastly', None)]); self.lastly = sh
+        for i in np.unique(a[new]):
+            n = b.names[i]
+            if not n: continue
+            t = to if n == wall else sh + n[len(wood):] if n.startswith(wood + '_trapdoor') else None
+            if t and t != n:
+                if t not in b.ids: b.ids[t] = len(b.names); b.names.append(t)
+                a[new & (a == i)] = b.ids[t]
 
     def edge(self, a0, a1, at, side, depth, tall, styles, gap=.25):
         """Houses along a street from a0 to a1, their fronts at the line, side the way they look."""
@@ -1140,7 +1167,7 @@ def town(cath):
     barracks(c, h); canals(c, h); park(c); oldtown(c, h); quarters(c, h); corners_inner(c, h)
     fill_in(c, h, -270, -270, -149, -149, OLD, (1, 2, 2, 3), 3000, 3); fill_in(c, h, 149, 149, 270, 270, CANAL, (2, 3), 3000, 4)
     fill_in(c, h, 149, -270, 270, -149, GUILD, (2, 2), 900, 5); fill_in(c, h, -270, -148, -218, 148, CRAFT, (1, 2), 500, 6); fill_in(c, h, 218, -148, 270, 148, CRAFT, (1, 2), 500, 8)
-    lamps(c); by_the_wall(c); greens(c)
+    lamps(c); by_the_wall(c); greens(c); print('leaded', Y.leaded(c))
     return c, h
 
 

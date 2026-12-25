@@ -217,6 +217,13 @@ public final class SiteTest {
                         r.next = now + 200;
                         return;
                     }
+                    r.work = Infill.finish(l, r.realm);                 // (r114, "余白多すぎん") what is bare between them
+                    if (r.work != null) {
+                        r.lot = r.work.lot();
+                        return;
+                    }
+                    Realms.LOG.info("SITE-FILLED {\"style\":\"{}\",\"gardens\":{},\"nooks\":{},\"minis\":{}}", s.id(), r.realm.lots.stream().filter(q -> q.plan.startsWith("garden")).count(),
+                        r.realm.lots.stream().filter(q -> q.plan.startsWith("nook")).count(), r.realm.lots.stream().filter(q -> q.plan.startsWith("mini")).count());
                     WorldShot.take(l, "site_" + s.id(), box(r.realm), 2);
                     next(r);
                     return;
@@ -342,7 +349,7 @@ public final class SiteTest {
         r.realm.lots.add(lot);
         r.built++;
         String name = lot.plan.replaceAll(":.*", "");
-        if (lot.bare() || name.equals("square")) {
+        if (lot.bare() || name.equals("square") || Infill.any(name)) {
             return;
         }
         Plan p = Plan.of(l, r.realm, name);

@@ -111,6 +111,7 @@ def ward(axis=115):
     for x in range(-axis - 10, axis + 11):
         for z in range(-axis - 10, axis + 11):
             if max(abs(x), abs(z)) > axis - 17: k.floors[(x, z)] = 0
+    k.hangs = (20 if E == 0 else 36, 'blue_wool', 'yellow_wool', 'gold_block', 3, 24 if E == 0 else 34, 'north south east west')
     k.paint(); k.turn_corners(); connect(k.g); return k, sorted(set(stock))
 
 

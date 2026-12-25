@@ -58,6 +58,34 @@ def hang(c, fn, work='', **roles):
         c.b.pop(q, None) if s == AIR else c.set(*q, s[10:] if s.startswith('minecraft:') else s, k.g.be.get(q))
 
 
+def leaded(c, least=16, border='light_blue', cross='yellow', heart='red', pane='glass_pane', box=None):
+    """(r114, "色彩豊かにすべきところは豊かに") The great windows of a palace or a church: the light clear in the field, a border of colour, lozenges that cross in it, a heart where they meet. c: a canvas of fortgen's or the town's grid."""
+    b = c.b; grid = hasattr(b, 'a')
+    if grid:
+        import numpy as np
+        i = b.ids.get(pane); lo = [None] * 3
+        cells = set() if i is None else {b.back(q) for q in np.argwhere(b.a == i)}
+    else: cells = {q for q, (s, _n) in b.items() if s == pane}
+    if box: cells = {q for q in cells if box[0] <= q[0] <= box[1] and box[2] <= q[2] <= box[3]}
+    name = lambda q: (lambda v: v[0] if v else None)(b.get(q)); hard = lambda q: name(q) not in (None, 'air', pane); left = set(cells); n = 0
+    while left:
+        a = left.pop(); x, y, z = a; ax = 0 if not (hard((x, y, z - 1)) or hard((x, y, z + 1))) else 2; W = {a}; Q = [a]
+        while Q:
+            p = Q.pop()
+            for d in ((1, 0, 0) if ax == 0 else (0, 0, 1), (0, 1, 0)):
+                for s in (-1, 1):
+                    q = tuple(p[j] + d[j] * s for j in range(3))
+                    if q in left: left.discard(q); W.add(q); Q.append(q)
+        if len(W) < least: continue
+        P2 = {(p[ax], p[1]) for p in W}; u0, u1, v0, v1 = min(u for u, v in P2), max(u for u, v in P2), min(v for u, v in P2), max(v for u, v in P2); m = (u0 + u1) / 2; wide = u1 - u0
+        for p in W:
+            u, v = p[ax], p[1]; r = abs(u - m); t = v - v0; k_ = 4 if wide < 6 else 6; e = any(q not in P2 for q in ((u + 1, v), (u - 1, v), (u, v + 1), (u, v - 1)))
+            c1, c2 = int(r + t) % k_ == 0, int(r - t) % k_ == 0
+            s = heart if c1 and c2 else border if e else cross if c1 or c2 else None
+            if s: b[p] = ('%s_stained_%s' % (s, pane), None); n += 1
+    return n
+
+
 # ------------------------------------------------------------------------------------------------ pieces of a palace
 def dome(k, cx, cz, r, y, h, role='dome', rib='gild', n=8, lamp=True, foot='trim'):
     """A dome in the round, ribs of gold that run together under a lantern of columns."""

@@ -941,11 +941,11 @@ class Castle:
                 else: c = A if e else C_ if int(r * 2 + t * 2) % 6 == 0 else D if int(r * 2 - t * 2) % 6 == 0 else B
                 g.c[p] = say(c)
 
-    def hang(self, n, cloth, stripe, head, wide=3):
+    def hang(self, n, cloth, stripe, head, wide=3, gap=7, faces='south east west'):
         """Long cloths of the country's colours down its great bare walls, a stripe in the middle, a head of gold, the end in a point; the front first."""
         g = self.g; got = []; solid = lambda *p: not g.empty(*p)
         for f, (dx, dz) in DIRS.items():
-            if f == 'north': continue
+            if f not in faces: continue
             sx, sz = abs(dz), abs(dx); planes = {}
             for (x, y, z), s in g.c.items():
                 if s in ('#wall', '#red') and not solid(x + dx, y, z + dz) and not solid(x + dx * 2, y, z + dz * 2) and not solid(x + dx * 4, y, z + dz * 4): planes.setdefault(x * abs(dx) + z * abs(dz), set()).add((x * sx + z * sz, y))
@@ -961,7 +961,7 @@ class Castle:
             dx, dz = DIRS[f]; sx, sz = abs(dz), abs(dx); hw = wide // 2 if w >= wide + 2 else 0; H = min(h - 2, 11); top = v0 + h - 2
             for u in ({u0 + w // 2} if w < 16 else {u0 + w // 4, u0 + w - 1 - w // 4}):
                 at = lambda q, y: ((u + q) * sx + (c + dx) * abs(dx), y, (u + q) * sz + (c + dz) * abs(dz))
-                if any(math.dist(at(0, top), o) < 7 for o in used): continue
+                if any(math.dist(at(0, top), o) < gap for o in used): continue
                 used.append(at(0, top))
                 for q in range(-hw, hw + 1):
                     for i in range(H):

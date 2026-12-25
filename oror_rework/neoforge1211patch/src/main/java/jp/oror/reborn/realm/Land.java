@@ -109,7 +109,11 @@ final class Land {
         int g = ground(l, x, z);
         if (g == BUILT && r.tries >= 2) {
             int y = l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-            return l.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIRT_PATH) ? y : g;
+            return l.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIRT_PATH) ? y : Infill.alley(l, r, new BlockPos(x, y, z)) ? y : g;
+        }
+        if (g == BUILT) {                                               // (the paving about the houses is taken up again for a new one)
+            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            return Infill.alley(l, r, new BlockPos(x, y, z)) ? y : g;
         }
         return g;
     }
@@ -183,7 +187,7 @@ final class Land {
         if (set && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
             return no(5);                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(lot.plan.startsWith("garden") ? 1 : set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
+        BoundingBox mine = lot.box(Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 3 ? 1 : 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
                 return no(6);
@@ -282,7 +286,12 @@ final class Land {
                             continue;
                         }
                         int gap = s[0] == 0 ? Math.max(oz - (z0 + d), z0 - (oz + o.d)) : Math.max(ox - (x0 + w), x0 - (ox + o.w));
-                        score -= gap >= 2 && gap <= 4 ? 9 - gap : 0;
+                        score += gap < 1 || gap > 6 ? 0 : gap <= 2 ? -10 : gap == 3 ? -5 : 4;       // (r114, "余白多すぎん") wall to wall, or room enough between for something
+                    }
+                    int c1 = s[0] == 0 ? n[2] : n[0], c2 = s[0] == 0 ? n[3] : n[1], e = a + along - 1;       // the ends of the block: the streets that cross
+                    for (int[] c : new int[][] {{0, 3}, {c1, 2}, {c2, 2}}) {
+                        int to = a > c[0] ? a - c[0] - c[1] - 1 : c[0] - c[1] - 1 - e;
+                        score += to < 0 || to > 6 ? 0 : to <= 1 ? -5 : 3;
                     }
                     all.add(new Try(cx, cz, turn, score));
                 }

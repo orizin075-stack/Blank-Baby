@@ -62,7 +62,7 @@ final class Works {
             for (int x = lot.x - 2; x < lot.x + lot.w + 2; x++) {       // a footpath that ran here is earth again
                 for (int z = lot.z - 2; z < lot.z + lot.d + 2; z++) {
                     BlockPos p = new BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
-                    if (l.getBlockState(p).is(Blocks.DIRT_PATH)) {
+                    if (l.getBlockState(p).is(Blocks.DIRT_PATH) || Infill.alley(l, r, p) && Math.max(Math.max(lot.x - x, x - lot.x - lot.w + 1), Math.max(lot.z - z, z - lot.z - lot.d + 1)) <= Infill.by(lot) && !taken(r, x, z)) {
                         Land.put(l, p, Blocks.DIRT.defaultBlockState());
                     }
                 }
@@ -91,7 +91,7 @@ final class Works {
 
     /** (r114) How many blocks one stroke sets: the houses have four and five times the blocks they had, and are built in the time they took (seen: a store of 2,600 blocks was six minutes' work for four). */
     int stones() {
-        return plan == null ? 1 : Math.max(1, Math.min(16, plan.parts.size() / 200));
+        return plan == null ? 1 : Math.max(Infill.any(lot.plan) ? 3 : 1, Math.min(16, plan.parts.size() / 200));
     }
 
     /** Where the steps before the door end. */
@@ -221,9 +221,26 @@ final class Works {
                 int h = reach(r), n = 2 * h + 1;
                 return lot.step < n * n && trees.size() < 4 ? new Step(Kind.LOOK, null, null) : !trees.isEmpty() || claimed > 0 ? new Step(Kind.FELL, null, null) : null;
             }
+            if (lot.plan.startsWith("yard")) {
+                if (way == null) {
+                    way = Infill.yard(r, lot.plan.charAt(5) - '0');
+                }
+                return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], r.center.getY(), way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
+            }
             int n = 2 * r.half + 1, side = lot.plan.charAt(4) - '0', o = Math.min(lot.step, n - 1) - r.half;
             int x = r.center.getX() + (side == 1 ? r.half : side == 3 ? -r.half : o), z = r.center.getZ() + (side == 0 ? -r.half : side == 2 ? r.half : o);
-            return lot.step >= n ? null : new Step(Kind.WALL, new BlockPos(x, lot.aux == 0 ? r.center.getY() : lot.aux - 3, z), (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.STONE_BRICKS).defaultBlockState());
+            if (lot.step >= n) {
+                if (way == null) {                                      // (r114, seen in the pictures: a gate that found no ground, and its avenue was never paved) the wall's builders lay it, and the lane of a tower that is not there
+                    way = new ArrayList<>();
+                    for (String w : new String[] {"gate:" + side, "corner:" + side}) {
+                        if (r.lots.stream().noneMatch(q -> q.plan.equals(w))) {
+                            way.addAll(street(l, r, w));
+                        }
+                    }
+                }
+                return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], r.center.getY(), way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
+            }
+            return new Step(Kind.WALL, new BlockPos(x, lot.aux == 0 ? r.center.getY() : lot.aux - 3, z), (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.STONE_BRICKS).defaultBlockState());
         }
         if (!trees.isEmpty() || claimed > 0) {
             return new Step(Kind.FELL, null, null);
@@ -254,7 +271,13 @@ final class Works {
             }
         }
         if (way == null) {
-            way = lot.plan.equals("square") ? List.of() : lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:") ? street(l, r, lot.plan) : road(l, r, Terrace.soft(r, lot.plan) ? door(lot) : foot != null ? foot : Terrace.foot(l, lot, plan));
+            way = new ArrayList<>();
+            if (lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:")) {
+                way.addAll(street(l, r, lot.plan));
+            } else if (!lot.plan.equals("square") && !Infill.any(lot.plan)) {
+                way.addAll(road(l, r, Terrace.soft(r, lot.plan) ? door(lot) : foot != null ? foot : Terrace.foot(l, lot, plan)));
+            }
+            Infill.apron(r, lot, way);                                  // (r114, "余白多すぎん") and the ground about it
         }
         return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], lot.y, way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
     }
@@ -294,7 +317,7 @@ final class Works {
                 } else {
                     ahead.set(part);
                 }
-                r.store -= plan.parts.size() > 25000 ? 0.12 : Math.min(1, 650.0 / plan.parts.size());    // (a castle's stone they cut themselves; the store gives the rest)
+                r.store -= plan.parts.size() > 25000 ? 0.12 : Infill.any(lot.plan) ? 0.25 : Math.min(1, 650.0 / plan.parts.size());    // (a castle's stone they cut themselves; the store gives the rest)
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
                     boolean castle = lot.plan.equals("keep");
@@ -322,10 +345,18 @@ final class Works {
             }
             case ROAD -> {
                 int[] c = way.get(paved++);
-                if (c[2] == 2) {
+                if (c[2] == Infill.ALLEY || c[2] == Infill.BED) {
+                    if (!inLot(r, c[0], c[1]) && r.street(c[0] - r.center.getX(), c[1] - r.center.getZ()) == 0) {
+                        if (c[2] == Infill.BED) {
+                            Infill.bed(l, r, c[0], c[1]);
+                        } else {
+                            Infill.pave(l, r, c[0], c[1]);
+                        }
+                    }
+                } else if (c[2] == 2) {
                     tree(l, r, c[0], c[1]);
                 } else if (c[2] != 0) {
-                    lamp(l, r, c[0], c[1], lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:"));
+                    lamp(l, r, c[0], c[1], lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:") || lot.plan.startsWith("run:"));
                 } else {
                     path(l, r, c);
                 }
@@ -765,6 +796,12 @@ final class Works {
         return false;
     }
 
+    /** (r114) A path from a door that runs along a street to be is paved as the street will be: 1 its stone, 2 its kerb, 0 no street. */
+    private static int paving(Realm r, int dx, int dz) {
+        int s = r.street(dx, dz), a = Math.min(Math.abs(dx), Math.abs(dz));
+        return s == 0 ? 0 : s == 2 && a == 2 ? 2 : 1;
+    }
+
     private void path(ServerLevel l, Realm r, int[] c) {
         boolean street = c.length > 6;
         if (street && c[3] == 0) {
@@ -779,7 +816,7 @@ final class Works {
             }
             return;
         }
-        int h = Terrace.path(l, r, c[0], c[1], rise, c[3] != 0 ? beside : Integer.MIN_VALUE, net.minecraft.core.Direction.from2DDataValue(c[4]), c[5], street ? c[6] : 0);
+        int h = Terrace.path(l, r, c[0], c[1], rise, c[3] != 0 ? beside : Integer.MIN_VALUE, net.minecraft.core.Direction.from2DDataValue(c[4]), c[5], street ? c[6] : paving(r, c[0] - r.center.getX(), c[1] - r.center.getZ()));
         if (c[3] == 0) {
             beside = h;
             next = street ? h : next;

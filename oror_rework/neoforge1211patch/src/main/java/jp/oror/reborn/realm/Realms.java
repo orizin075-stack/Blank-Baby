@@ -626,13 +626,13 @@ public final class Realms extends SavedData {
             return;
         }
         boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
-        // (r114, seen in the game: bare lawns between the houses; the user: "街並みや文化も") after each other work a garden in a gap of the streets, so many for the size of the town:
-        // the market first, then by turns a garden, their place of worship, the ground of their feasts
-        int laid = r.gardens(), others = r.lots.size() - laid;
-        boolean garden = !mine && laid < new int[] {0, 0, 2, 5, 9, 12}[r.stage()] && (others > r.gardenAt || r.next >= Realm.WORKS.size()) && r.gardenMiss < 5 && now >= r.nextGarden;
+        // (r114, the user: "なんか余白多すぎん") what lies bare between the houses is filled as the town grows: gardens, then the small things of a town, in every gap (Infill); when nothing more finds room, the rest is paved and planted
+        String gap = mine ? null : Infill.next(r, r.main(), now);
+        boolean garden = gap != null, whole = r.next >= Realm.WORKS.size();
+        String yard = mine || garden || !whole ? null : java.util.stream.Stream.of("yard:0", "yard:1", "yard:2", "yard:3").filter(q -> !r.has(q)).findFirst().orElse(null);
         // (r114) and before the walls the batteries, one after the other as the town grows
         boolean battery = !mine && !garden && now >= r.nextBattery && r.batteryMiss < 6 && Battery.built(r) < Battery.wanted(r) && jp.oror.reborn.vehicle.Sbw.present();
-        if (r.next >= Realm.WORKS.size() && !mine && !garden && !battery) {
+        if (whole && !mine && !garden && !battery && yard == null) {
             return;
         }
         // a town needs its people
@@ -640,7 +640,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : battery ? "battery" : garden ? "garden_" + new int[] {6, 1, 4, 5, 2, 3}[laid % 6] : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -660,7 +660,7 @@ public final class Realms extends SavedData {
             if (mine) {
                 r.mineTries = 99;
             } else if (garden) {
-                r.gardenMiss = 99;
+                r.gardenMiss = r.nookMiss = r.miniMiss = 99;
             } else if (battery) {
                 r.batteryMiss = 99;
             } else {
@@ -673,7 +673,7 @@ public final class Realms extends SavedData {
             r.nextTry = now + 40;
             return;
         }
-        Lot lot = switch (name) {
+        Lot lot = garden ? Infill.place(level, r, w, p, r.gardenMiss) : switch (name) {
             case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 16);
             case "tower", "corner" -> w.equals("tower") ? street(level, r, w, p, 5 + r.tries, 18, r.half - 6, 5)
                 : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 18);
@@ -681,7 +681,6 @@ public final class Realms extends SavedData {
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
-            case "garden_1", "garden_2", "garden_3", "garden_4", "garden_5", "garden_6" -> Land.row(level, r, w, p, 3 + r.gardenMiss);
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "battery" -> Battery.place(level, r, p, r.batteryMiss);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
@@ -705,13 +704,10 @@ public final class Realms extends SavedData {
             }
         }
         if (garden) {
-            r.gardenAt = others;
+            Infill.tried(r, w, lot != null, now, hurry);
             if (lot == null) {
-                r.gardenMiss++;
-                r.nextGarden = now + (hurry ? 40 : 6000);
                 return;
             }
-            r.gardenMiss = 0;
         }
         if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it

@@ -74,7 +74,7 @@ final class Route {
                 if ((to.built || c.built && n.from != null) && rise > 1) {
                     continue;                                           // a lamp post, the wall, a house's side
                 }
-                double cost = n.cost + (to.paved ? 0.55 : r.street(x - r.center.getX(), z - r.center.getZ()) > 0 ? 0.7 : 1) + (rise == 0 ? 0 : rise == 1 ? 0.7 : rise == 2 ? 7 : 9 * rise) + (to.wet ? 3.5 : 0) + (n.dir >= 0 && n.dir != d ? 0.45 : 0);
+                double cost = n.cost + (to.paved ? 0.55 : r.street(x - r.center.getX(), z - r.center.getZ()) > 0 ? 0.6 : Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < r.half ? 2.4 : 1) + (rise == 0 ? 0 : rise == 1 ? 0.7 : rise == 2 ? 7 : 9 * rise) + (to.wet ? 3.5 : 0) + (n.dir >= 0 && n.dir != d ? 0.45 : 0);
                 if (cost + 1.0E-9 < best.getOrDefault(k, Double.MAX_VALUE)) {
                     best.put(k, cost);
                     open.add(new Node(to, cost, cost + (Math.abs(x - cx) + Math.abs(z - cz)) * 0.55, n, d));
@@ -122,7 +122,7 @@ final class Route {
                 air++;
                 continue;
             }
-            boolean path = s.is(Blocks.DIRT_PATH);
+            boolean path = s.is(Blocks.DIRT_PATH) || Infill.alley(l, r, m);
             if (y == top && path || air >= 3 && (path || Land.earth(s))) {
                 return new Cell(x, z, y, true, false, path);
             }

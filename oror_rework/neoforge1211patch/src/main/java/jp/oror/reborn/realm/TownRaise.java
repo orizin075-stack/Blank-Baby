@@ -22,8 +22,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class TownRaise {
     /** The great ones first, for they need the most room. */
     private static final String[] WHAT = {"square", "clear:1", "tavern", "store", "barracks", "forge", "tower", "home_3", "home_2", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_2", "bastion",
-        "bastion", "field", "field", "battery", "battery", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3",
-        "garden_6", "garden_1", "garden_4", "garden_5", "garden_2", "garden_3", "garden_6", "garden_1", "garden_5", "garden_2", "garden_4", "garden_3"};
+        "bastion", "field", "field", "battery", "battery", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "home_1", "home_2", "home_1", "run:0", "run:1", "run:2", "run:3"};
 
     private static final class Going {
         ServerLevel l;
@@ -113,8 +112,9 @@ public final class TownRaise {
             }
             return false;
         }
-        if (g.n >= WHAT.length) {
-            return true;
+        if (g.n >= WHAT.length) {                                       // (r114, "余白多すぎん") and then whatever is bare between them
+            g.work = Infill.finish(l, r);
+            return g.work == null;
         }
         String w = WHAT[g.n++], name = Realms.planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';

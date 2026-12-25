@@ -19,7 +19,7 @@ public final class Realm {
         "clear:1", "barracks", "home_2", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "home_3", "home_1",
         "bastion", "keep", "bastion",
         // (a kingdom goes on: more guns on its walls, each of another kind)
-        "bastion", "tower", "bastion", "field", "bastion");
+        "bastion", "tower", "bastion", "field", "bastion", "home_1", "home_2", "home_3", "home_1", "home_2", "home_1");
     /** So many of them, and it may be a kingdom. */
     static final int KINGDOM = 33;
     /** How many of those make a village, a town, a castle town, a capital. */
@@ -40,7 +40,7 @@ public final class Realm {
         }
 
         static boolean bare(String plan) {
-            return plan.startsWith("run") || plan.startsWith("clear");
+            return plan.startsWith("run") || plan.startsWith("clear") || plan.startsWith("yard");
         }
 
         BoundingBox box(int by) {
@@ -111,21 +111,21 @@ public final class Realm {
     long nextMine;
     int mineTries;
     /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
-    transient int gardenAt = -1, gardenMiss, batteryMiss;
+    transient int gardenAt = -1, gardenMiss, nookMiss, miniMiss, filled, batteryMiss;
     transient long nextGarden, nextBattery;
 
-    /** How many of the finished ones are gardens. */
-    int gardens() {
+    /** How many of the finished ones are of the list of WORKS. */
+    int main() {
         int n = 0;
         for (Lot o : lots) {
-            n += o.plan.startsWith("garden") ? 1 : 0;
+            n += aside(o.plan) ? 0 : 1;
         }
         return n;
     }
 
     /** Built beside the list of WORKS, not one of it. */
     static boolean aside(String plan) {
-        return plan.equals("mine") || plan.equals("battery") || plan.startsWith("garden");
+        return plan.equals("mine") || plan.equals("battery") || Infill.any(plan) || plan.startsWith("yard");
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
