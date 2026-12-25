@@ -1194,16 +1194,17 @@ public final class Look {
                 for (int q = 0; q < 4; q++) {
                     command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 88, y - 5 + q * 22, z - 88, x + 88, Math.min(319, y + 16 + q * 22), z + 88));
                 }
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 86, y - 2, z - 86, x + 86, y - 1, z + 86));      // (sand and red sand fell through the clouds)
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 86, y, z - 86, x + 86, y, z + 86, ground));
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 230 %.1f run oror town %s", sx, sz, style));
             }));
             plan(at + 40, () -> view(mc, 78, 58, 92, 142F, 26F));
             plan(at + 900, () -> shot(mc, "t_" + style + "_1"));
-            plan(at + 905, () -> view(mc, -4, 9, 60, 176F, 2F));
+            plan(at + 905, () -> view(mc, 0, 3, 54, 180F, -3F));
             plan(at + 970, () -> shot(mc, "t_" + style + "_2"));
-            plan(at + 975, () -> view(mc, 26, 20, 30, 128F, 14F));
+            plan(at + 975, () -> view(mc, 40, 30, 44, 138F, 22F));
             plan(at + 1040, () -> shot(mc, "t_" + style + "_3"));
-            plan(at + 1045, () -> view(mc, 2, 3, -16, 8F, -6F));
+            plan(at + 1045, () -> view(mc, 0, 3, -44, 0F, -3F));
             plan(at + 1110, () -> shot(mc, "t_" + style + "_4"));
             at += 1120;
         }
@@ -1216,6 +1217,7 @@ public final class Look {
                 for (int q = 0; q < 6; q++) {
                     command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 72, y + 1 + q * 19, z - 72, x + 72, Math.min(319, y + 19 + q * 19), z + 72));
                 }
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 72, y - 1, z - 72, x + 72, y - 1, z + 72));
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 72, y, z - 72, x + 72, y, z + 72, ground));
                 command(server, "kill @e[type=minecraft:item]");
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 206 %.1f rotated 180 0 run oror castle %s", sx, sz + 62, style));
