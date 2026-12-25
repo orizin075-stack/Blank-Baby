@@ -266,7 +266,7 @@ final class Works {
             }
             lot.step++;
             BlockState here = l.getBlockState(at);
-            if (!here.isAir() && Land.wild(here)) {
+            if (!here.isAir() && (Land.wild(here) || Land.edge(lot.plan) && !here.hasBlockEntity())) {
                 Land.air(l, at);
             }
         }

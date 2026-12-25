@@ -226,11 +226,12 @@ public final class Look {
             if (t == 240) {
                 int at = 260;
                 Object[][] tour = {
-                    {"r01_capital_south", 60, 125, 235, 160F, 22F}, {"r02_capital_gate_s", 6, 72, 158, 178F, -6F}, {"r03_capital_gate_low", -30, 68, 150, -150F, -14F},
-                    {"r04_capital_ward", 40, 84, 108, 150F, 6F}, {"r05_capital_court", 0, 78, 78, 180F, -6F}, {"r06_capital_garden", 78, 92, 70, 160F, 24F},
-                    {"r07_capital_north", -70, 130, -190, -20F, 24F}, {"r08_capital_wall_walk", 60, 81, 116, 90F, 8F}, {"r09_capital_casemate", 30, 68, 108, 0F, 4F},
+                    {"r01_capital_south", 60, 125, 235, 160F, 22F}, {"r02_capital_gate_s", 6, 72, 158, 178F, -6F}, {"r03_capital_gate_low", -13, 72, 160, -165F, -12F},
+                    {"r04_capital_ward", -60, 78, 102, 90F, 14F}, {"r05_capital_court", 0, 88, 94, 180F, -2F}, {"r06_capital_garden", 78, 92, 70, 160F, 24F},
+                    {"r07_capital_north", -70, 130, -190, -20F, 24F}, {"r08_capital_wall_walk", 60, 85, 123, 90F, 12F}, {"r09_capital_casemate", 30, 68, 108, 0F, 4F},
                     {"r10_capital_throne", 0, 81, -15, 180F, 8F}, {"r11_capital_hall", 0, 80, 38, 180F, 6F}, {"r12_capital_cathedral", -150, 80, -8, 23F, -8F},
-                    {"r13_capital_street_s", 14, 70, 215, 175F, -4F}, {"r14_capital_street_e", 190, 70, 12, 92F, -4F}, {"r15_capital_roofs_w", -230, 115, 120, -120F, 22F}, {"r16_capital_top", 0, 260, 60, 180F, 70F}};
+                    {"r13_capital_street_s", 14, 70, 215, 175F, -4F}, {"r14_capital_street_e", 190, 70, 12, 92F, -4F}, {"r15_capital_roofs_w", -230, 115, 120, -120F, 22F}, {"r16_capital_top", 0, 260, 60, 180F, 70F},
+                    {"r17_capital_camp_w", -290, 76, -200, 180F, 12F}, {"r18_capital_camp_n", 150, 84, -292, 90F, 18F}, {"r19_capital_avenue_w", -270, 72, 0, -90F, 2F}, {"r20_capital_camp_s", 240, 92, 290, 90F, 18F}};
                 for (Object[] v : tour) {
                     int dx = (Integer) v[1], y = (Integer) v[2], dz = (Integer) v[3];
                     float yaw = (Float) v[4], pitch = (Float) v[5];
@@ -3634,6 +3635,9 @@ public final class Look {
     private static void atCapital(Minecraft mc, int dx, int dy, int dz, float yaw, float pitch) {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
+        mc.player.getAbilities().flying = true;                    // (r114: he fell on the roofs below, and the picture was of tiles)
+        mc.player.onUpdateAbilities();
+        mc.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         server.execute(() -> {
             try {
                 Class<?> sites = Class.forName("jp.oror.reborn.citadel.CitadelSites");

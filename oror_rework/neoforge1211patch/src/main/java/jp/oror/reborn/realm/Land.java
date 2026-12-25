@@ -28,14 +28,50 @@ final class Land {
     static boolean earth(BlockState s) {
         return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW_BLOCK)
             || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.CALCITE) || s.is(Blocks.POWDER_SNOW)
-            || s.is(Blocks.PACKED_ICE);                                 // (r114) the frozen peaks are made of it, and no castle of ice found room there
+            || s.is(Blocks.PACKED_ICE) || natural().contains(s.getBlock());                                 // (r114) the frozen peaks are made of it, and no castle of ice found room there
+    }
+
+    private static java.util.Set<Block> natural, grown;
+
+    private static void names() {
+        java.util.Set<Block> n = new java.util.HashSet<>(List.of(Blocks.DRIPSTONE_BLOCK, Blocks.SUSPICIOUS_GRAVEL, Blocks.SUSPICIOUS_SAND, Blocks.MAGMA_BLOCK, Blocks.INFESTED_STONE, Blocks.SMOOTH_BASALT));
+        java.util.Set<Block> g = new java.util.HashSet<>(List.of(Blocks.BEE_NEST, Blocks.COCOA, Blocks.MOSS_CARPET, Blocks.LILY_PAD, Blocks.BIG_DRIPLEAF, Blocks.BIG_DRIPLEAF_STEM, Blocks.SMALL_DRIPLEAF, Blocks.POINTED_DRIPSTONE,
+            Blocks.AZALEA, Blocks.FLOWERING_AZALEA, Blocks.BAMBOO_SAPLING, Blocks.COBWEB));
+        for (Block b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
+            String at = id.getNamespace(), p = id.getPath();
+            if (at.equals("iceandfire") && (p.matches("(frozen|chared|crackled)_(dirt|grass|stone|gravel|cobblestone|dirt_path|grass_path)") || p.equals("ash")) || at.equals("create") && p.matches("limestone|ochrum|veridium|crimsite|scoria|scorchia|asurine")
+                || p.endsWith("_ore")) {
+                n.add(b);
+            } else if (at.equals("iceandfire") && p.matches("pixie_house_.*|(fire|frost|lightning)_lily|dragon_ice_spikes")) {
+                g.add(b);
+            }
+        }
+        natural = n;
+        grown = g;
+    }
+
+    /** (r114, seen: of four gates a town had one, for want of ground) The stone and the scorched and frozen earth that the other mods lay into the land, and the ores: ground like any other. */
+    private static java.util.Set<Block> natural() {
+        if (natural == null) {
+            names();
+        }
+        return natural;
+    }
+
+    /** What else grows or hangs in a wood: a bees' nest in its oak was a house to the surveyors. */
+    private static java.util.Set<Block> grown() {
+        if (grown == null) {
+            names();
+        }
+        return grown;
     }
 
     /** What may be cleared away for a building: the ground, and what grows on it. */
     static boolean wild(BlockState s) {
         return earth(s) || tree(s) || s.is(Blocks.SNOW) || s.canBeReplaced() || s.is(BlockTags.FLOWERS) || s.is(BlockTags.SAPLINGS) || s.is(Blocks.SUGAR_CANE) || s.is(Blocks.CACTUS)
             || s.is(Blocks.BAMBOO) || s.is(Blocks.BROWN_MUSHROOM) || s.is(Blocks.RED_MUSHROOM) || s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.RED_MUSHROOM_BLOCK) || s.is(Blocks.MUSHROOM_STEM)
-            || s.is(Blocks.SWEET_BERRY_BUSH) || s.is(Blocks.PUMPKIN) || s.is(Blocks.MELON) || s.is(Blocks.ICE) || s.is(BlockTags.COAL_ORES) || s.is(BlockTags.IRON_ORES) || s.is(BlockTags.COPPER_ORES);
+            || s.is(Blocks.SWEET_BERRY_BUSH) || s.is(Blocks.PUMPKIN) || s.is(Blocks.MELON) || s.is(Blocks.ICE) || s.is(BlockTags.COAL_ORES) || s.is(BlockTags.IRON_ORES) || s.is(BlockTags.COPPER_ORES) || grown().contains(s.getBlock());
     }
 
     static boolean tree(BlockState s) {
@@ -54,12 +90,18 @@ final class Land {
                 return m.getY();
             }
             if (!s.isAir() && !wild(s)) {
+                met = s.getBlock();
                 return BUILT;
             }
             m.move(0, -1, 0);
         }
+        met = Blocks.AIR;
         return BUILT;
     }
+
+    /** What it was that ground() last took for built; how often each has been the reason (why). */
+    private static Block met = Blocks.AIR;
+    private static final java.util.Map<Block, Integer> MET = new java.util.HashMap<>();
 
     /** Where ground() is WET: {the water's top block, the ground under it}; null if it is no water, or deeper than sixteen, or what lies there is not the ground. */
     static int[] water(ServerLevel l, int x, int z) {
@@ -84,6 +126,9 @@ final class Land {
 
     private static boolean no(int why) {
         NO[why]++;
+        if (why == 2) {
+            MET.merge(met, 1, Integer::sum);
+        }
         return false;
     }
 
@@ -96,6 +141,8 @@ final class Land {
                 NO[i] = 0;
             }
         }
+        MET.entrySet().stream().sorted((p, q) -> q.getValue() - p.getValue()).limit(4).forEach(e -> b.append("; ").append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(e.getKey()).getPath()).append(' ').append(e.getValue()));
+        MET.clear();
         return b.toString();
     }
 
@@ -131,7 +178,8 @@ final class Land {
         }
         // nine points first, then every column
         int[] some = new int[9];
-        int n = 0, sea = Integer.MIN_VALUE, wet = 0;
+        int n = 0, sea = Integer.MIN_VALUE, wet = 0, odd = 0;
+        boolean edge = edge(lot.plan) && r.tries >= 2;                   // (r114) a gate has one place only: a boulder or an old path is no reason to leave the wall without it
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 some[n] = site(l, r, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
@@ -139,6 +187,9 @@ final class Land {
                 if (w != null) {
                     some[n] = w[0];
                     sea = Math.max(sea, w[0]);
+                }
+                if (some[n] == BUILT && edge && !own(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2) && odd++ < 3 && n > 0) {
+                    some[n] = some[n - 1];
                 }
                 if (some[n] == WET || some[n] == BUILT) {
                     return no(some[n] == WET ? 1 : 2);
@@ -173,6 +224,9 @@ final class Land {
                     g = w[0];
                     wet++;
                 }
+                if (g == BUILT && edge && odd++ < lot.w * lot.d / 7 && !own(l, x, z)) {
+                    continue;
+                }
                 if (g == WET || g == BUILT || Math.abs(g - lot.y) > tolerance) {
                     return no(g == WET ? 1 : g == BUILT ? 2 : 3);
                 }
@@ -194,6 +248,23 @@ final class Land {
             }
         }
         return !BuildingGuard.inCapital(new BlockPos(cx, lot.y, cz), 64);
+    }
+
+    /** The plans that have one place in the wall and no other. */
+    static boolean edge(String plan) {
+        return plan != null && (plan.startsWith("gate") || plan.startsWith("corner"));
+    }
+
+    /** Whether something of somebody's stands there: a chest, a furnace, a bed, whatever keeps something. */
+    private static boolean own(ServerLevel l, int x, int z) {
+        int top = l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+        for (int y = top; y > top - 8; y--) {
+            BlockPos p = new BlockPos(x, y, z);
+            if (l.getBlockState(p).hasBlockEntity() || l.getBlockState(p).is(BlockTags.BEDS) || l.getBlockState(p).is(BlockTags.DOORS)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean meets(BoundingBox a, BoundingBox b) {

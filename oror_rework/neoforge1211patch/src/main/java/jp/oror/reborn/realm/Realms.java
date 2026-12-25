@@ -715,10 +715,9 @@ public final class Realms extends SavedData {
         }
         if (lot == null) {
             // no ground for it: tried again wider, then left out
-            boolean once = name.equals("gate") || w.startsWith("corner");
             r.nextTry = now + (hurry ? 2 : 600);
-            if (once || ++r.tries > 4) {
-                LOG.info("REALM-NO-GROUND {\"place\":\"{}\",\"what\":\"{}\"}", name(level, r), w);
+            if (++r.tries > (Land.edge(w) ? 3 : 4)) {
+                LOG.info("REALM-NO-GROUND {\"place\":\"{}\",\"what\":\"{}\",\"why\":\"{}\"}", name(level, r), w, Land.why());
                 int before = r.stage();
                 r.next++;
                 r.tries = 0;
