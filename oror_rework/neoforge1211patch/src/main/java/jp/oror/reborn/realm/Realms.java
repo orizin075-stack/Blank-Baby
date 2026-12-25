@@ -432,6 +432,28 @@ public final class Realms extends SavedData {
         return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.built(l, p);
     }
 
+    /** (r114, seen: a villager cut down a tree that touched a house, and the pack's Tree Harvester, which takes a tree whole, took the house's posts with it) Whether the wood there hangs together with a building's. */
+    public static boolean leans(ServerLevel l, BlockPos p) {
+        if (l.dimension() != net.minecraft.world.level.Level.OVERWORLD || get(l).at(p) == null) {
+            return false;
+        }
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>(java.util.Set.of(p.immutable()));
+        java.util.ArrayDeque<BlockPos> next = new java.util.ArrayDeque<>(seen);
+        while (!next.isEmpty() && seen.size() < 240) {
+            BlockPos q = next.poll();
+            if (Mine.built(l, q)) {
+                return true;
+            }
+            for (BlockPos o : BlockPos.betweenClosed(q.offset(-1, -1, -1), q.offset(1, 1, 1))) {
+                if (!seen.contains(o) && l.isLoaded(o) && l.getBlockState(o).is(net.minecraft.tags.BlockTags.LOGS)) {
+                    seen.add(o.immutable());
+                    next.add(o.immutable());
+                }
+            }
+        }
+        return false;
+    }
+
     public Realm at(BlockPos p) {
         for (Realm r : all) {
             if (r.about(p.getX(), p.getZ(), 6)) {

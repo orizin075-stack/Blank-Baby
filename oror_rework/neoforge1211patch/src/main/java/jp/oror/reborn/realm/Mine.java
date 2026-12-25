@@ -180,7 +180,8 @@ final class Mine {
             }
             Head h = head(lot, p);
             BlockPos at = v.blockPosition(), foot = h.top.relative(h.in, DEEP).below(DEEP);
-            if (Math.max(Math.abs(to.getX() - foot.getX()), Math.abs(to.getZ() - foot.getZ())) > 40) {
+            // (r114, seen: in the greater towns his bed lay more than forty blocks off, nobody showed him the stair, and he dug his own way up through the lawn) the way up is the stair wherever he is going
+            if (to.getY() < h.top.getY() - 5 && Math.max(Math.abs(to.getX() - foot.getX()), Math.abs(to.getZ() - foot.getZ())) > 40) {
                 continue;
             }
             int along = (at.getX() - h.top.getX()) * h.in.getStepX() + (at.getZ() - h.top.getZ()) * h.in.getStepZ();
@@ -222,7 +223,7 @@ final class Mine {
             SET_OUT.clear();
         }
         long[] o = SET_OUT.get(v.getUUID());
-        if (o == null || now - o[2] > 100 || BlockPos.of(o[0]).distSqr(at) > 9 || at.distSqr(to) < 9) {
+        if (o == null || now - o[2] > 400 || BlockPos.of(o[0]).distSqr(at) > 9 || at.distSqr(to) < 9) {
             SET_OUT.put(v.getUUID(), new long[] {at.asLong(), now, now});
             return false;
         }
@@ -240,7 +241,20 @@ final class Mine {
         if (v.getBrain().getMemory(home).isPresent()) {
             return;
         }
-        l.getPoiManager().take(t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), (t, p) -> p.getY() > r.center.getY() - 16, r.center, 72)
+        // the nearest to his stair, not any in the town
+        BlockPos from = r.center;
+        for (Lot lot : r.lots) {
+            Plan p = lot.done && lot.plan.equals("mine") ? Plan.of(l, r, "mine") : null;
+            if (p != null && Rampart.fits(p, lot)) {
+                from = head(lot, p).top;
+            }
+        }
+        BlockPos near = l.getPoiManager().findClosest(t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), p -> p.getY() > r.center.getY() - 16, from, 96,
+            net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.HAS_SPACE).orElse(null);
+        if (near == null) {
+            return;
+        }
+        l.getPoiManager().take(t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), (t, p) -> p.equals(near), near, 1)
             .ifPresent(p -> v.getBrain().setMemory(home, net.minecraft.core.GlobalPos.of(l.dimension(), p)));
     }
 

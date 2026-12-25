@@ -23,7 +23,7 @@ public abstract class VillagerAxeGuardMixin {
 
     @Inject(method = "naturalTree", at = @At("HEAD"), cancellable = true, remap = false)
     private static void oror$house(ServerLevel l, BlockPos p, CallbackInfoReturnable<Boolean> cir) {
-        if (Realms.built(l, p)) {
+        if (Realms.built(l, p) || l.getBlockState(p).is(BlockTags.LOGS) && Realms.leans(l, p)) {
             cir.setReturnValue(false);
         }
     }
