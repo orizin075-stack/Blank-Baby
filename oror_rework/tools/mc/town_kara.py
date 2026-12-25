@@ -215,8 +215,8 @@ def tavern(P):
         pavilion(k, 30 - a, 18 - b, 30 + a, 18 + b, y, h, 'gold', 3 if i < 2 else 3, rail=i > 0, gable='x' if last else None, top=None if last else 3 + min(a - na, b - nb) - 1, bay=4 if i < 2 else 3, rise=.55 if not last else .7); y += h + (2 if not last else 0)
     for i in range(2): (k.stairs(22, 13, fl[0], fl[1], 'east') if i == 0 else k.stairs(37, 15, fl[1], fl[2], 'west'))
     for x in range(28, 33): [g.set(x, q, 25, AIR) for q in (2, 3, 4)]; g.set(x, 1, 29, Q.st('north')); g.set(x, 0, 29, '#base')
-    for s in (-1, 1):                                                   # lions
-        g.set(30 + s * 5, 1, 30, '#quartz'); g.set(30 + s * 5, 2, 30, 'polished_andesite'); g.set(30 + s * 5, 3, 30, 'polished_andesite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]'); g.set(30 + s * 5, 0, 30, '#base')
+    for s in (-1, 1):                                                   # the drum stones at the door
+        g.set(30 + s * 5, 1, 30, '#quartz'); g.set(30 + s * 5, 2, 30, 'chiseled_stone_bricks'); g.set(30 + s * 5, 3, 30, 'smooth_stone_slab[type=bottom,waterlogged=false]'); g.set(30 + s * 5, 0, 30, '#base')
     k.start = (30, 2, 22); k.pavement(16, 29, 44, 35); k.table(24, 32, 27, 32, 1); k.table(34, 32, 37, 32, 1); k.lamp(18, 33, 0); k.lamp(42, 33, 0); k.table(26, 19, 32, 19, 2); return k, k.furnish()
 
 

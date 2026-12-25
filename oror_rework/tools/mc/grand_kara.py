@@ -55,14 +55,14 @@ def kara(P):
                     for y in range(0, h): g.set(x + q, y, zc + u, T.b) if abs(u) > 2 else None
                     g.set(x + q, h, zc + u, T.b if abs(u) < 2 else T.st('north' if u > 0 else 'south')); g.set(x + q, 0, zc + u, 'smooth_quartz') if abs(u) == 5 else None
                     [g.set(x + q, y, zc + u, AIR) for y in range(h + 1, h + 4)]
-    for s in (-1, 1):                                                   # lions, lamps, trees, two pillars with clouds
-        lion(k, C + s * 6, 61, 0); hua(k, C + s * 10, 96, 0) if False else hua(k, C + s * 15, 63, 0)
+    for s in (-1, 1):                                                   # censers, lamps, trees, two pillars with clouds
+        censer(k, C + s * 6, 61, 0); hua(k, C + s * 10, 96, 0) if False else hua(k, C + s * 15, 63, 0)
         for x, z in ((C + s * 28, 64), (C + s * 28, 74), (C + s * 22, 58)): k.tree(x, z, 0, 'pine', 7, 4)
         for z in (72, 60, 54): k.lamp(C + s * 4, z, 0)
     # ------------------------------------------------------------------------------------ three terraces of marble, the hall on them
     ys = (3, 6, 9)
     for i, (m, y) in enumerate(zip((34, 30, 26), ys)): terrace(k, C - m, 20 - (2 - i) * 2 - 2, C + m, 50 - i * 4, y - 3, y)
-    for i, y in enumerate(ys):                                          # up in the middle and at the sides, the dragon's slab between
+    for i, y in enumerate(ys):                                          # up in the middle and at the sides, a carved slab between
         z = 53 - i * 4
         for s, w in ((0, 4), (-20, 1), (20, 1)):
             for q in range(-w - 1, w + 2):
@@ -149,13 +149,13 @@ def big(k, x0, z0, x1, z1, y, h, deep=3, double=True, hall=False):
             for q in range(n + 1): x, z = at(q, 0); [g.set(x, v, z, 'red_concrete' if q % 5 == 0 else Mat('red').b if v < yb + 1 else 'mangrove_trapdoor[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % f) for v in range(yy - 1, yb + 2)]
         bracket(k, u0, w0, u1, w1, yb + 2)
         top = k.sweep(u0, w0, u1, w1, yb + 3, a + 1, rise=.62, bend=.04, curl=1.8, gable=None if hall else 'x', reach=9, ridge='ridge', fill='#red')
-        beasts(k, u0 - a - 1, w0 - a - 1, u1 + a + 1, w1 + a + 1, yb + 3, top)
+        ridgeends(k, u0 - a - 1, w0 - a - 1, u1 + a + 1, w1 + a + 1, yb + 3, top)
     else: top = k.sweep(x0, z0, x1, z1, yy - 1, a, rise=.6, bend=.04, curl=1.4, gable='x', reach=7, ridge='ridge', fill='#red')
     return top
 
 
-def beasts(k, X0, Z0, X1, Z1, y, top):
-    """What sits on the ridge: at its ends the dragons that swallow it."""
+def ridgeends(k, X0, Z0, X1, Z1, y, top):
+    """The ridge, and the gilded end tiles that turn up at either end of it."""
     g = k.g; m = (Z0 + Z1) // 2; r = (Z1 - Z0) // 2
     for x in (X0 + r, X1 - r):
         yy = max((q for q in range(top - 4, top + 5) if not g.empty(x, q, m)), default=top)
@@ -231,8 +231,11 @@ def side(k, x, z, s):
     bracket(k, x0, z0, x1, z1, y + 6); k.sweep(x0, z0, x1, z1, y + 7, 3, rise=.62, curl=1.2, gable='z', reach=6, ridge='ridge', fill='#red'); k.chest(x, y + 1, z0 + 2, 'south'); k.chest(x, y + 1, z1 - 2, 'north'); k.table(x + s, z - 5, x + s, z - 2, y + 1); g.set(x, y + 5, z, lantern(k.P['lamp'], True)); g.set(x, y + 6, z, 'red_concrete')
 
 
-def lion(k, x, z, y):
-    g = k.g; T = Mat('trim'); [g.set(x + a, y + 1, z + b, T.b) for a in (-1, 0, 1) for b in (-1, 0, 1)]; g.set(x, y + 2, z, 'waxed_cut_copper'); g.set(x, y + 3, z, 'waxed_cut_copper'); g.set(x, y + 2, z - 1, 'waxed_cut_copper_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'); g.set(x, y + 4, z, 'gold_block'); g.set(x, y + 2, z + 1, 'waxed_cut_copper_slab[type=bottom,waterlogged=false]')
+def censer(k, x, z, y):
+    """A bronze censer on a white stone foot, a small roof on it, embers within."""
+    g = k.g; T = Mat('trim'); [g.set(x + a, y + 1, z + b, T.b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+    g.set(x, y + 2, z, 'waxed_cut_copper'); g.set(x, y + 3, z, 'lantern[hanging=false,waterlogged=false]'); [g.set(x + a, y + 2, z + b, 'waxed_cut_copper_slab[type=top,waterlogged=false]') for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    [g.set(x + a, y + v, z + b, 'waxed_copper_grate') if False else None for v in (3,) for a, b in ((1, 0),)]
 
 
 def hua(k, x, z, y):

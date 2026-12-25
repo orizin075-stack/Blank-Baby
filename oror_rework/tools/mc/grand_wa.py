@@ -42,7 +42,7 @@ def wa(P):
             for h in range(1, 7): g.set(C + q - (1 if q > 0 else -1), h, z, 'spruce_trapdoor[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % ('west' if q > 0 else 'east'))
     yy = 8
     k.storey(C - 10, 82, C + 10, 90, yy, 5, 2, 2, 5); ry = k.sweep(C - 10, 82, C + 10, 90, yy + 5, 3, curl=0.5, gable='x')
-    k.hafu(C, yy + 6, 92, 'south', 4, 5, kara=True, gold='#trim'); shachi(k, C - 8, ry + 1, 86, -1); shachi(k, C + 8, ry + 1, 86, 1)
+    k.hafu(C, yy + 6, 92, 'south', 4, 5, kara=True, gold='#trim'); finial(k, C - 8, ry + 1, 86, -1); finial(k, C + 8, ry + 1, 86, 1)
     # within the gate a stair up to the lower yard
     k.flight(C, 0, 80, A, 'north', 3, role='quoin'); [g.set(C + q, y, z, AIR) for q in range(-3, 4) for z in range(72, 77) for y in range(A + 1, A + 6)]
     # walls along the edge, turrets at the corners
@@ -84,8 +84,8 @@ def wa(P):
     return k
 
 
-def shachi(k, x, y, z, s):
-    """The gilded fish on the ridge's end, tail up."""
+def finial(k, x, y, z, s):
+    """The gilded finial on the ridge's end."""
     g = k.g; g.set(x, y, z, 'gold_block'); g.set(x, y + 1, z, 'gold_block'); g.set(x + s, y + 2, z, 'gold_block') if False else g.set(x, y + 2, z, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
 
 
@@ -98,7 +98,7 @@ def yagura(k, cx, cz, a, b, y, n):
             k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=0.28, top=3, reach=5); y = t + 2
             for f, (dx, dz) in DIRS.items(): k.hafu(cx + dx * (p + 1), t + 1, cz + dz * (q + 1), f, 3, 3, gold='#trim') if i == 0 and min(a, b) > 3 else None
             for u, w in [(u, w) for u in range(-p, p + 1) for w in range(-q, q + 1) if max(abs(u) - p, abs(w) - q) == 0] if i == n - 2 else []: g_ = k.g; g_.put(cx + u, y, cz + w, 'dark_oak_slab[type=top,waterlogged=false]'); g_.put(cx + u, y + 1, cz + w, 'dark_oak_fence')      # a rail about the topmost floor
-        else: r = k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=0.35, gable='x' if a >= b else 'z', reach=5); shachi(k, cx - p + 3, r + 1, cz, -1); shachi(k, cx + p - 3, r + 1, cz, 1)
+        else: r = k.sweep(cx - p, cz - q, cx + p, cz + q, t, 2, curl=0.35, gable='x' if a >= b else 'z', reach=5); finial(k, cx - p + 3, r + 1, cz, -1); finial(k, cx + p - 3, r + 1, cz, 1)
     return r
 
 
@@ -151,7 +151,7 @@ def tenshu(k, cx, cz, y, P):
         else:
             r = k.sweep(cx - a, cz - b, cx + a, cz + b, t, 3, curl=.5, bend=.03, gable='x', reach=5, rise=.62, under='#wall')
             for s, f in ((1, 'south'), (-1, 'north')): k.hafu(cx, t + 1, cz + s * (b + 2), f, 3, 3, kara=True, **no)
-            for s in (-1, 1): shachi(k, cx + s * (a - 2), r + 1, cz, s)
+            for s in (-1, 1): finial(k, cx + s * (a - 2), r + 1, cz, s)
     for i in range(4):                                                  # stairs, now along one wall, now along the other
         n = fl[i + 1] - fl[i]; a, b = dims[i + 1]; w = -1 if i % 2 else 1
         k.climb(cx - w * (n // 2), fl[i], cz + w * (b - 2) - (1 if w > 0 else 0), n, 'east' if w > 0 else 'west')
@@ -176,7 +176,7 @@ def goten(k, x0, z0, y, P):
             if q % 4: [g.set(at(q, 0)[0], y + 1 + h, at(q, 0)[1], 'white_stained_glass_pane') for h in (1, 2, 3)]
     for q in (-1, 0, 1): [g.set((x0 + x1) // 2 + q, y + 1 + h, z1, AIR) for h in (1, 2, 3)]
     g.set((x0 + x1) // 2, y + 1, z1 + 3, D.st('north')); [g.set((x0 + x1) // 2 + q, y + 1, z1 + 3, D.st('north')) for q in (-1, 1)]
-    r = k.sweep(x0, z0, x1, z1, t, 4, curl=0.5, gable='x', reach=7); k.hafu((x0 + x1) // 2, t + 1, z1 + 3, 'south', 4, 5, kara=True); shachi(k, x0 + 3, r + 1, (z0 + z1) // 2, -1); shachi(k, x1 - 3, r + 1, (z0 + z1) // 2, 1)
+    r = k.sweep(x0, z0, x1, z1, t, 4, curl=0.5, gable='x', reach=7); k.hafu((x0 + x1) // 2, t + 1, z1 + 3, 'south', 4, 5, kara=True); finial(k, x0 + 3, r + 1, (z0 + z1) // 2, -1); finial(k, x1 - 3, r + 1, (z0 + z1) // 2, 1)
     for x in range(x0 + 5, x1, 5):
         for z in (z0 + 5, z0 + 10): [g.set(x, y + 1 + h, z, D.b) for h in range(1, 5)]
     for x in (x0 + 3, x0 + 8, x0 + 13): k.bed(x, y + 2, z0 + 2, 'north'); k.chest(x + 1, y + 2, z0 + 1)

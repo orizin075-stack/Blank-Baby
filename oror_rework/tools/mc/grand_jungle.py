@@ -1,4 +1,4 @@
-"""grand_jungle.py (r114): the temple of the jungle after Angkor Wat and the Bayon: a causeway with serpents for rails over a broad moat, a gate with four faces, three galleries one above another, steep stairs, and on top five towers like buds of
+"""grand_jungle.py (r114): the temple of the jungle after Angkor Wat and the Bayon: a causeway between rails of stone over a broad moat, a gate with four faces, three galleries one above another, steep stairs, and on top five towers like buds of
 the lotus; the wood has begun to take it back - roots over the walls, moss in the joints, vines."""
 from grandkit import *  # noqa: F401,F403
 
@@ -23,14 +23,16 @@ def jungle(P):
                 if d == 0 and (x + z) % 4 == 0: g.set(x, 1, z, T.b)
                 if 1 < d < 7 and (x * 7 + z * 13) % 23 == 0: g.set(x, 1, z, 'lily_pad')
             elif d >= 9: g.set(x, 0, z, '#pave'); k.floors[(x, z)] = 0
-    for z in range(86, 100):                                            # the causeway, two serpents its rails
+    for z in range(86, 100):                                            # the causeway, a rail of stone to either hand
         for q in range(-4, 5):
             g.set(C + q, 0, z, '#pave'); k.floors[(C + q, z)] = 0
             if abs(q) == 4: g.set(C + q, 1, z, T.b if z % 3 == 0 else T.wl if False else 'mossy_stone_brick_wall'); g.set(C + q, 2, z, T.b)
-    for s in (-1, 1):                                                   # the seven heads
-        for a, h in ((0, 6), (1, 5), (-1, 5), (2, 4), (-2, 4)):
-            for y in range(1, h + 1): g.set(C + s * 5 + a, y, 98 - (y < 3), T.b if y < h else T.st('north'))
-        g.set(C + s * 5, 5, 99, 'gold_block')
+    for s in (-1, 1):                                                   # at its head two pillars with a lotus bud on each
+        for y in range(0, 7):
+            w = 1 if y in (0, 1, 5) else 0
+            for a in range(-w, w + 1):
+                for b in range(-w, w + 1): g.set(C + s * 6 + a, y, 97 + b, (T.b if y < 2 else T.up(OPP[outward(a, b)]) if (a or b) else T.b)) if not (w and y == 5 and abs(a) + abs(b) == 2) else None
+        g.set(C + s * 6, 6, 97, T.b); g.set(C + s * 6, 7, 97, 'gold_block'); g.set(C + s * 6, 8, 97, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
     # ------------------------------------------------------------------------------------ the gate of faces, the outer gallery
     A = 3
     for a, b, c, d in ((17, 80, 83, 86), (17, 12, 23, 86), (77, 12, 83, 86)): gallery(k, a, b, c, d, 0, A, 7)
@@ -106,7 +108,7 @@ def step(k, x0, z0, x1, z1, y0, y1, n):
 
 
 def stair(k, x, z, y, n, f, half):
-    """Steep, between stepped cheeks with lions on them."""
+    """Steep, between stepped cheeks with a cap on each step."""
     g = k.g; T, W = Mat('trim'), Mat('wall'); s = 1 if f == 'south' else -1
     for i in range(n):
         for q in range(-half - 1, half + 2):
