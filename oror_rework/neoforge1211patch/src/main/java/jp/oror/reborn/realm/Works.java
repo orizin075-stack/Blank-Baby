@@ -51,7 +51,7 @@ final class Works {
     private List<int[]> way;
     /** The end of the steps before the door; how high the path is where it has got to, and where its other lane is. */
     private BlockPos foot;
-    private int rise = Integer.MIN_VALUE, beside = Integer.MIN_VALUE;
+    private int rise = Integer.MIN_VALUE, beside = Integer.MIN_VALUE, next = Integer.MIN_VALUE;
     BlockPos last;
 
     Works(ServerLevel l, Realm r, Lot lot, Plan plan) {
@@ -75,6 +75,11 @@ final class Works {
                 foot = end[0];
             }
         }
+    }
+
+    /** (r114) How many blocks one stroke sets: the houses have four times the blocks they had, and are built in the time they took. */
+    int stones() {
+        return plan == null ? 1 : Math.max(1, Math.min(6, plan.parts.size() / 500));
     }
 
     /** Where the steps before the door end. */
@@ -237,7 +242,7 @@ final class Works {
             }
         }
         if (way == null) {
-            way = lot.plan.equals("square") || lot.plan.startsWith("corner") ? List.of() : road(l, r, Terrace.soft(r, lot.plan) ? door(lot) : foot != null ? foot : Terrace.foot(l, lot, plan));
+            way = lot.plan.equals("square") ? List.of() : lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:") ? street(l, r, lot.plan) : road(l, r, Terrace.soft(r, lot.plan) ? door(lot) : foot != null ? foot : Terrace.foot(l, lot, plan));
         }
         return paved < way.size() ? new Step(Kind.ROAD, new BlockPos(way.get(paved)[0], lot.y, way.get(paved)[1]), Blocks.COBBLESTONE.defaultBlockState()) : null;
     }
@@ -277,7 +282,7 @@ final class Works {
                 } else {
                     ahead.set(part);
                 }
-                r.store -= plan.parts.size() > 25000 ? 0.12 : 1;               // (a castle's stone they cut themselves; the store gives the rest)
+                r.store -= plan.parts.size() > 25000 ? 0.12 : Math.min(1, 650.0 / plan.parts.size());    // (a castle's stone they cut themselves; the store gives the rest)
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
                     boolean castle = lot.plan.equals("keep");
@@ -299,7 +304,9 @@ final class Works {
             }
             case ROAD -> {
                 int[] c = way.get(paved++);
-                if (c[2] != 0) {
+                if (c[2] == 2) {
+                    tree(l, r, c[0], c[1]);
+                } else if (c[2] != 0) {
                     lamp(l, r, c[0], c[1]);
                 } else {
                     path(l, r, c);
@@ -642,6 +649,89 @@ final class Works {
         return out;
     }
 
+    /**
+     * (r114, "街も同じ感じで作っていって") With each gate its avenue is paved, five broad from the gate to the square, a kerb to either hand, lamps and trees by turns; with each corner tower one of the lanes, three broad. {x, z, what, lane, to, i, 1 or 2: the kerb}
+     */
+    static List<int[]> street(ServerLevel l, Realm r, String plan) {
+        List<int[]> out = new ArrayList<>();
+        int n = plan.charAt(plan.length() - 1) - '0', cx = r.center.getX(), cz = r.center.getZ();
+        if (plan.startsWith("gate")) {
+            int ox = new int[] {0, 1, 0, -1}[n], oz = new int[] {-1, 0, 1, 0}[n];
+            for (int i = 0, q = r.half - 9; q >= 7; q--, i++) {
+                for (int k : new int[] {0, 1, -1, 2, -2}) {
+                    out.add(new int[] {cx + ox * q + (ox == 0 ? k : 0), cz + oz * q + (oz == 0 ? k : 0), 0, k, n, i, Math.abs(k) == 2 ? 2 : 1});
+                }
+                for (int s = -1; s <= 1 && q > 9 && i % 5 == 2; s += 2) {
+                    out.add(new int[] {cx + ox * q + (ox == 0 ? 3 * s : 0), cz + oz * q + (oz == 0 ? 3 * s : 0), i % 10 == 2 ? 1 : 2});
+                }
+            }
+            return out;
+        }
+        int at = r.lanes()[n];
+        for (int i = 0, q = -r.half + 8; q <= r.half - 8; q++, i++) {
+            for (int k : new int[] {0, 1, -1}) {
+                out.add(new int[] {n < 2 ? cx + at + k : cx + q, n < 2 ? cz + q : cz + at + k, 0, k, n < 2 ? 0 : 3, i, k == 0 ? 1 : 2});
+            }
+            if (i % 11 == 5) {
+                int s = i % 22 == 5 ? 2 : -2;
+                out.add(new int[] {n < 2 ? cx + at + s : cx + q, n < 2 ? cz + q : cz + at + s, 1});
+            }
+        }
+        return out;
+    }
+
+    /** Whether one comes out of a door there. */
+    private static boolean doorway(ServerLevel l, Realm r, int x, int z) {
+        for (Lot o : r.lots) {
+            if (o.bare() || Math.abs(x - o.x - o.w / 2) > o.w / 2 + 4 || Math.abs(z - o.z - o.d / 2) > o.d / 2 + 4) {
+                continue;
+            }
+            Plan p = Plan.of(l, r, Realms.planName(o.plan));
+            if (p != null && Rampart.fits(p, o)) {
+                BlockPos s = Terrace.sill(o, p);
+                if (Math.max(Math.abs(s.getX() - x), Math.abs(s.getZ() - z)) <= 3) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** A slender tree by the street, in a frame of stone, as the country has them. */
+    private static void tree(ServerLevel l, Realm r, int x, int z) {
+        String id = Style.of(r).id();
+        Block[] w = switch (id) {
+            case "folk" -> new Block[] {Blocks.OAK_LOG, Blocks.OAK_LEAVES};
+            case "folk_wa" -> new Block[] {Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES};
+            case "folk_kara" -> new Block[] {Blocks.OAK_LOG, Blocks.FLOWERING_AZALEA_LEAVES};
+            case "folk_sand", "folk_jungle" -> new Block[] {Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES};
+            case "folk_terra" -> new Block[] {Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES};
+            case "folk_snow" -> new Block[] {Blocks.SPRUCE_LOG, Blocks.SPRUCE_LEAVES};
+            default -> null;
+        };
+        int g = Land.ground(l, x, z);
+        if (w == null || inLot(r, x, z) || g == Land.WET || g == Land.BUILT || doorway(l, r, x, z)) {
+            return;
+        }
+        for (int y = 1; y < 8; y++) {
+            BlockState s = l.getBlockState(new BlockPos(x, g + y, z));
+            if (!s.isAir() && !s.canBeReplaced()) {
+                return;
+            }
+        }
+        Land.put(l, new BlockPos(x, g, z), Terrace.of(r).trim());
+        for (int y = 1; y < 7; y++) {
+            BlockPos p = new BlockPos(x, g + y, z);
+            BlockState leaf = w[1].defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
+            Land.put(l, p, y < 5 ? w[0].defaultBlockState() : leaf);
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                if (y >= 3 && y < 6 && l.getBlockState(p.relative(d)).isAir()) {
+                    Land.put(l, p.relative(d), leaf);
+                }
+            }
+        }
+    }
+
     private static boolean inLot(Realm r, int x, int z) {
         for (Lot o : r.lots) {
             if (!o.bare() && x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d) {
@@ -652,24 +742,30 @@ final class Works {
     }
 
     private void path(ServerLevel l, Realm r, int[] c) {
+        boolean street = c.length > 6;
+        if (street && c[3] == 0) {
+            rise = next;                                                // (five abreast: the middle one says how high the others lie, and is a step behind for the next)
+            next = Integer.MIN_VALUE;
+        }
         if (inLot(r, c[0], c[1]) || !l.isLoaded(new BlockPos(c[0], 0, c[1]))) {
             if (c[3] == 0) {
                 beside = Integer.MIN_VALUE;
-            } else {
+            } else if (!street) {
                 rise = Integer.MIN_VALUE;
             }
             return;
         }
-        int h = Terrace.path(l, r, c[0], c[1], rise, c[3] == 1 ? beside : Integer.MIN_VALUE, net.minecraft.core.Direction.from2DDataValue(c[4]), c[5]);
+        int h = Terrace.path(l, r, c[0], c[1], rise, c[3] != 0 ? beside : Integer.MIN_VALUE, net.minecraft.core.Direction.from2DDataValue(c[4]), c[5], street ? c[6] : 0);
         if (c[3] == 0) {
             beside = h;
-        } else {
+            next = street ? h : next;
+        } else if (!street) {
             rise = h == Integer.MIN_VALUE ? beside : h;
         }
     }
 
     private static void lamp(ServerLevel l, Realm r, int x, int z) {
-        if (inLot(r, x, z)) {
+        if (inLot(r, x, z) || doorway(l, r, x, z)) {
             return;
         }
         int g = Land.ground(l, x, z);

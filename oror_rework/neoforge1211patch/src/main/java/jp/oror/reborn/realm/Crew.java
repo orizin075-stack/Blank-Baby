@@ -207,7 +207,8 @@ final class Crew {
         }
         h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
         h.mob.swing(InteractionHand.MAIN_HAND, true);
-        int n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH || s.kind() == Works.Kind.ROAD ? 3 : 1, took = 0;
+        Works.Kind first = s.kind();
+        int many = big ? 8 : r.site.stones(), n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH ? 3 * many : s.kind() == Works.Kind.ROAD ? 5 : many, took = 0;
         for (int k = 0; k < n && s != null && s.kind() != Works.Kind.LOOK && s.kind() != Works.Kind.FELL; k++) {
             int c = r.site.act(l, r, s, true);
             if (c < 0) {
@@ -222,11 +223,11 @@ final class Crew {
             }
             Works.Kind was = s.kind();
             if (was == Works.Kind.LAY) {
-                if (!big) {
+                if (many < 2) {
                     break;
                 }
                 s = r.site.lay(net.minecraft.world.phys.Vec3.atCenterOf(at), java.util.Set.of());
-                if (s == null || s.at().distSqr(at) > 100) {
+                if (s == null || s.at().distSqr(at) > (big ? 100 : 30)) {
                     break;
                 }
                 continue;
@@ -240,7 +241,7 @@ final class Crew {
             stroke = now;
             h.lost = h.tries = 0;
             h.skip.clear();
-            h.wait = big ? 20 : Math.max(EVERY, Math.min(60, took * 5 / 6));       // two blocks a second
+            h.wait = big ? 20 : Math.max(EVERY, Math.min(60, took * 5 / 6 / (first == Works.Kind.ROAD ? 1 : many)));       // two blocks a second
         } else {
             h.wait = 20;
         }

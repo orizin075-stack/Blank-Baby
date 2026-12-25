@@ -147,7 +147,7 @@ final class Land {
         if (set && !quay && Terrace.approach(l, lot, p) < 0) {
             return false;                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(3);
+        BoundingBox mine = lot.box(set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
                 return false;
@@ -181,8 +181,8 @@ final class Land {
                 t.plan = name;
                 t.turn = facing(dx, dz);
                 int hw = p.width(t.turn) / 2, hd = p.depth(t.turn) / 2;
-                // the four ways from the middle to the gates stay open
-                if (Math.abs(dx) <= hw + 2 && !name.equals("keep") || Math.abs(dz) <= hd + 2 && !name.equals("keep")) {
+                // the ways from the middle to the gates stay open, and the lanes
+                if (!name.equals("keep") && r.across(dx - hw, dz - hd, dx - hw + p.width(t.turn) - 1, dz - hd + p.depth(t.turn) - 1)) {
                     continue;
                 }
                 int reach = Math.max(Math.abs(dx) + hw, Math.abs(dz) + hd), least_ = Math.max(Math.abs(dx) - hw, Math.abs(dz) - hd);
@@ -201,6 +201,73 @@ final class Land {
                     least = score;
                     best = t;
                 }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * (r114, "街も同じ感じで作っていって") A place in a street: its front to the avenue or the lane, a step back from it, close by the next house in the same row. (They stood about on the grass, each for itself, all looking
+     * to the middle.) What is nearer the middle is built first; the inn and the store want the avenue, the smiths' smoke a lane.
+     */
+    static Lot row(ServerLevel l, Realm r, String name, Plan p, int tolerance) {
+        int[] n = r.lanes();
+        int[][] streets = {{0, 0, 3}, {1, 0, 3}, {0, n[0], 2}, {0, n[1], 2}, {1, n[2], 2}, {1, n[3], 2}};
+        record Try(int dx, int dz, int turn, double score) {
+        }
+        List<Try> all = new java.util.ArrayList<>();
+        for (int[] s : streets) {
+            for (int side = -1; side <= 1; side += 2) {
+                int turn = s[0] == 0 ? side > 0 ? 1 : 3 : side > 0 ? 2 : 0, w = p.width(turn), d = p.depth(turn), deep = s[0] == 0 ? w : d, along = s[0] == 0 ? d : w;
+                int low = side > 0 ? s[1] + s[2] + 1 : s[1] - s[2] - deep;          // where it begins, across the street
+                if (Math.max(Math.abs(low), Math.abs(low + deep - 1)) > r.half - 4) {
+                    continue;
+                }
+                for (int a = -r.half + 5; a + along - 1 <= r.half - 5; a++) {
+                    int x0 = s[0] == 0 ? low : a, z0 = s[0] == 0 ? a : low;
+                    if (r.across(x0, z0, x0 + w - 1, z0 + d - 1)) {
+                        continue;
+                    }
+                    int cx = x0 + w / 2, cz = z0 + d / 2;
+                    double score = Math.hypot(cx, cz) * 0.3 + l.random.nextDouble() * 5;
+                    boolean avenue = s[2] == 3;
+                    score += switch (name) {
+                        case "tavern", "store" -> avenue ? -8 : 0;
+                        case "forge" -> avenue ? 8 : 0;
+                        case "tower" -> avenue ? -4 : 0;
+                        default -> 0;
+                    };
+                    for (Lot o : r.lots) {                              // a neighbour in the row
+                        int ox = o.x - r.center.getX(), oz = o.z - r.center.getZ();
+                        if (o.bare() || o.turn != turn || !(s[0] == 0 ? side > 0 ? ox == x0 : ox + o.w == x0 + w : side > 0 ? oz == z0 : oz + o.d == z0 + d)) {
+                            continue;
+                        }
+                        int gap = s[0] == 0 ? Math.max(oz - (z0 + d), z0 - (oz + o.d)) : Math.max(ox - (x0 + w), x0 - (ox + o.w));
+                        score -= gap >= 2 && gap <= 4 ? 9 - gap : 0;
+                    }
+                    all.add(new Try(cx, cz, turn, score));
+                }
+            }
+        }
+        all.sort(java.util.Comparator.comparingDouble(Try::score));
+        Lot best = null;
+        double least = Double.MAX_VALUE;
+        int looked = 0;
+        for (Try t : all) {
+            if (t.score >= least || looked > 260) {
+                break;
+            }
+            Lot o = new Lot();
+            o.plan = name;
+            o.turn = t.turn;
+            looked++;
+            if (!fits(l, r, o, p, r.center.getX() + t.dx, r.center.getZ() + t.dz, tolerance) || Math.abs(o.y - r.center.getY()) > 14) {
+                continue;
+            }
+            double score = t.score + o.aux * 2.2 + Math.abs(o.y - r.center.getY()) * 0.6;
+            if (score < least) {
+                least = score;
+                best = o;
             }
         }
         return best;

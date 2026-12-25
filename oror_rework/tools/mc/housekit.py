@@ -1,14 +1,17 @@
 """housekit.py (r113): a house in the making: walls by a rule, a door, floors, ladders; and what stands in it is put where it stands in nobody's way (fit): against a wall, never where a room or a
 stair would be cut off by it."""
+import functools
 from castlekit import *  # noqa: F401,F403
 
 OPEN = ('lantern', 'torch', 'carpet', 'ladder', 'campfire', 'banner', 'rod', 'chain', '_door', 'vine', 'flower', 'pressure', 'bell', 'candle', 'short_grass', 'petals', 'fern', 'tulip', 'poppy', 'allium', 'bluet', 'daisy', 'cornflower', 'dead_bush', 'hanging_roots')
 
 
+@functools.lru_cache(maxsize=None)
 def name(s):
     return None if s is None else s.split('[')[0].replace('minecraft:', '')
 
 
+@functools.lru_cache(maxsize=None)
 def is_open(s):
     n = name(s)
     return n is None or n in ('air', 'cave_air', 'light') or n == 'snow' and any('layers=%d]' % q in s for q in (1, 2, 3, 4)) or any(q in n for q in OPEN) and 'trapdoor' not in n and n not in ('sea_lantern', 'jack_o_lantern')
@@ -163,6 +166,8 @@ class Home:
                 for c in sorted((c for c in room if c[1] == y), key=lambda c: (len(sides(c)), c)):
                     if all(abs(c[0] - q[0]) + abs(c[2] - q[2]) >= 7 for q in hung):
                         up = next((v for v in range(y + 1, y + 9) if not is_open(g.get(c[0], v, c[2]))), None)
+                        if up and any(name(g.get(c[0], v, c[2])) == 'ladder' for v in range(y, up)):
+                            continue                                    # (a lamp on its chain cut the ladder)
                         if up and up - 1 >= y + 2 and name(g.get(c[0], up - 1, c[2])) in (None, 'air') and not ('stairs' in g.get(c[0], up, c[2]) and 'half=bottom' not in g.get(c[0], up, c[2]) and False):
                             v = up - 1
                             while v > y + 3:

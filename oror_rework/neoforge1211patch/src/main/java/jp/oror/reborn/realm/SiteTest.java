@@ -174,9 +174,9 @@ public final class SiteTest {
                     r.realm.style = s.id();
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
-                    for (int i = -6; i <= 6; i++) {
-                        for (int j = -13; j <= 13; j++) {               // (r114) the castle lies without the wall, before one of the four gates
-                            for (ChunkPos p : j < -6 || j > 6 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
+                    for (int i = -7; i <= 7; i++) {
+                        for (int j = -14; j <= 14; j++) {               // (r114) the castle lies without the wall, before one of the four gates
+                            for (ChunkPos p : j < -7 || j > 7 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
                                 l.setChunkForced(p.x, p.z, true);
                                 r.forced.add(p);
                             }
@@ -255,7 +255,7 @@ public final class SiteTest {
                     r.realm.tries = t;
                     lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 11)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 14)
-                        : Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t);
+                        : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
                 if (lot == null) {
                     Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true}", s.id(), w);

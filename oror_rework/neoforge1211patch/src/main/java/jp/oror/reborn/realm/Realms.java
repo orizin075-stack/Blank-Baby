@@ -217,7 +217,7 @@ public final class Realms extends SavedData {
             r.village = v.id;
             r.next = Realm.STAGES[0];
             r.settled = true;
-            r.half = 64;
+            r.half = 78;
             r.head = people.size();
             r.births = people.size();
             r.born = r.seen = now;
@@ -629,15 +629,15 @@ public final class Realms extends SavedData {
         }
         Lot lot = switch (name) {
             case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 11);
-            case "tower", "corner" -> w.equals("tower") ? Land.find(level, r, w, p, 18, r.half - 6, 5)
+            case "tower", "corner" -> w.equals("tower") ? street(level, r, w, p, 5 + r.tries, 18, r.half - 6, 5)
                 : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 14);
             case "keep" -> site(level, r, p);
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
-            case "store", "forge", "tavern" -> Land.find(level, r, w, p, 11, r.half - 12, 6 + 2 * r.tries);
-            default -> Land.find(level, r, w, p, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
+            case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
+            default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
         if (lot == null && r.keepSide > 0 && name.equals("keep")) {
             r.nextTry = now + (hurry ? 2 : 20);                         // one side of the town after the other
@@ -672,6 +672,12 @@ public final class Realms extends SavedData {
         lot.plan = w;
         r.work = lot;
         setDirty();
+    }
+
+    /** A place in a street; where the land allows none, the nearest to level there is. */
+    static Lot street(ServerLevel level, Realm r, String w, Plan p, int steep, int near, int far, int tolerance) {
+        Lot l = Land.row(level, r, w, p, steep);
+        return l != null || r.tries < 1 ? l : Land.find(level, r, w, p, near, far, tolerance);
     }
 
     /** A gate or a corner stands where it must, or not at all. */

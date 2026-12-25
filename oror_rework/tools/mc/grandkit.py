@@ -347,7 +347,7 @@ class Castle:
                     d = half - abs(v - m)
                     if d < gi - 1: continue
                     a, b = int(y + math.ceil(1 + up(gi - 1))), int(y + math.ceil(1 + up(d)))
-                    for q in range(a, b):
+                    for q in range(a, b - 1):                            # (the sheet's own top block stays: else white shows along the slope)
                         p = (u, q, v) if gable == 'x' else (v, q, u); g.set(*p, fill)
                     for o in (1,):                                       # the bargeboard over it
                         p = (u + du * o, b - 1, v) if gable == 'x' else (v, b - 1, u + du * o); g.set(*p, T.b); p = (p[0], p[1] - 1, p[2]); g.put(*p, T.b)
@@ -355,6 +355,7 @@ class Castle:
                 for v in {math.floor(m), math.ceil(m)}:
                     for q in range(0, 2):
                         p = (u, int(math.ceil(peak)) + q, v) if gable == 'x' else (v, int(math.ceil(peak)) + q, u); g.set(*p, T.b if q == 0 else T.sb())
+                    p = (u, int(math.ceil(peak)) - 1, v) if gable == 'x' else (v, int(math.ceil(peak)) - 1, u); g.put(*p, T.b)
         return int(math.ceil(peak))
 
     def spire(self, cx, cz, r, y, h, role='roof', shape='round', flare=1.3, p=1.0, tip=None, lucarne=True, trim='trim', ball=None):
@@ -380,7 +381,7 @@ class Castle:
             for f, (dx, dz) in DIRS.items():
                 x, z = cx + dx * q, cz + dz * q; g.set(x, y + i, z, T.b); g.set(x, y + i + 1, z, '#glass'); g.set(x, y + i + 2, z, R.b); sx, sz = abs(dz), abs(dx)
                 for s in (-1, 1):
-                    for hh in (0, 1): g.set(x + sx * s, y + i + hh, z + sz * s, T.b)
+                    for hh in (0, 1): g.set(x + sx * s, y + i + hh, z + sz * s, R.b)    # (in white stone they looked like eyes)
                     g.set(x + sx * s, y + i + 2, z + sz * s, R.st('east' if (sx and s < 0) else 'west' if sx else 'south' if s < 0 else 'north'))
                 g.set(x, y + i + 3, z, R.sb()); g.put(x + dx, y + i, z + dz, T.sb())
         for k, s in enumerate(tip or (T.b if r < 3 else T.wl if False else T.b, ball or self.ball, 'lightning_rod[facing=up,powered=false,waterlogged=false]')): g.set(cx, y + h + 1 + k, cz, s)
@@ -889,5 +890,6 @@ class Castle:
         self.finish(); g = self.g; col = {(x, z) for (x, y, z), s in g.c.items() if y == 0 and s != AIR}; keep = {k: s for k, s in g.c.items() if s != AIR or k[1] == 0 or (k[0], k[2]) not in col}; lo, hi = self.bounds()
         c = SG.Canvas(self.n, hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1, 1)
         c.b = {(x - lo[0], y - lo[1], z - lo[2]): (s.replace('minecraft:', '', 1), g.be.get((x, y, z))) for (x, y, z), s in keep.items() if all(lo[i] <= v <= hi[i] for i, v in enumerate((x, y, z)))}
+        c.door = None if getattr(self, 'way_in', None) is None else self.way_in - lo[0]
         d = os.path.join(out, 'growth', self.dir); os.makedirs(d, exist_ok=True); c.save(os.path.join(d, self.n + '.nbt'), dense=True)
         return hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1, sum(1 for s in keep.values() if s != AIR)

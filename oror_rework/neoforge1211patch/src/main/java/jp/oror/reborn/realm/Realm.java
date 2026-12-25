@@ -92,8 +92,8 @@ public final class Realm {
     int farther;
     /** The middle found on real ground (a new place is chosen from the map, before its land is there). */
     boolean settled;
-    /** Half the wall's square. */
-    int half = 56;
+    /** Half the wall's square (r114: the houses are twice as broad as they were; the older towns keep theirs of 56). */
+    int half = 72;
     double store;
     public int head;
     int empty, births;
@@ -175,6 +175,37 @@ public final class Realm {
             }
         }
         return null;
+    }
+
+    /** (r114, the user: "街も同じ感じで作っていって") Where the lanes run, from the middle: two from north to south (their x), two from west to east (their z); each town's a little otherwise. */
+    int[] lanes() {
+        long h = id.getMostSignificantBits() ^ id.getLeastSignificantBits();
+        int m = half / 2;
+        return new int[] {-m - (int) (h & 3) + 1, m + (int) (h >> 2 & 3) - 1, -m - (int) (h >> 4 & 3) + 1, m + (int) (h >> 6 & 3) - 1};
+    }
+
+    /** What street that is, so far from the middle: 2 an avenue from the square to a gate, 1 a lane, 0 none. */
+    int street(int dx, int dz) {
+        if (Math.max(Math.abs(dx), Math.abs(dz)) >= half - 2) {
+            return 0;
+        }
+        if (Math.abs(dx) <= 2 || Math.abs(dz) <= 2) {
+            return 2;
+        }
+        int[] n = lanes();
+        return Math.abs(dx - n[0]) <= 1 || Math.abs(dx - n[1]) <= 1 || Math.abs(dz - n[2]) <= 1 || Math.abs(dz - n[3]) <= 1 ? 1 : 0;
+    }
+
+    /** Whether a building that lies there would stand in a street. */
+    boolean across(int x0, int z0, int x1, int z1) {
+        if (x0 <= 3 && x1 >= -3 || z0 <= 3 && z1 >= -3) {
+            return true;
+        }
+        if (Math.min(Math.abs(x0), Math.abs(x1)) > half || Math.min(Math.abs(z0), Math.abs(z1)) > half) {
+            return false;
+        }
+        int[] n = lanes();
+        return x0 <= n[0] + 2 && x1 >= n[0] - 2 || x0 <= n[1] + 2 && x1 >= n[1] - 2 || z0 <= n[2] + 2 && z1 >= n[2] - 2 || z0 <= n[3] + 2 && z1 >= n[3] - 2;
     }
 
     /** Whether that is in the town or that near it, or by its castle. */

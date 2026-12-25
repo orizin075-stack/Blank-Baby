@@ -76,7 +76,10 @@ final class Terrace {
     /** The first open place before the door, on the floor's level: past the last of the building that is on the ground there. */
     static BlockPos sill(Lot lot, Plan p) {
         int dx = p.w / 2, edge = -1;
-        for (Plan.Part q : p.parts) {
+        if (p.door >= 0) {
+            dx = p.door;
+        }
+        for (Plan.Part q : p.door >= 0 ? List.<Plan.Part>of() : p.parts) {
             if (q.state().getBlock() instanceof DoorBlock && q.state().getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER && q.y() <= 2 && q.z() > edge && p.last(q.x()) - q.z() <= 3) {
                 dx = q.x();
                 edge = q.z();
@@ -389,8 +392,27 @@ final class Terrace {
     // ------------------------------------------------------------------------------------- the paths
     /** One step's breadth of a path: never more than a block up or down from the last, stairs where it is one, a deck on posts over water. last: how high it was a step ago; beside: how high its other lane is here. */
     static int path(ServerLevel l, Realm r, int x, int z, int last, int beside, Direction way, int n) {
+        return path(l, r, x, z, last, beside, way, n, 0);
+    }
+
+    /** What lies there of an earlier path, that a street now goes over; or BUILT. */
+    private static int trodden(ServerLevel l, Stones k, int x, int z) {
+        int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+        BlockState s = l.getBlockState(new BlockPos(x, y, z));
+        boolean ours = s.is(Blocks.DIRT_PATH) || s.is(k.stair) || s.is(k.trim.getBlock());
+        for (BlockState m : k.mix) {
+            ours |= s.is(m.getBlock());
+        }
+        return ours && Land.earth(l.getBlockState(new BlockPos(x, y - 1, z))) ? y : Land.BUILT;
+    }
+
+    /** street: 0 a path, 1 a paved street, 2 its kerb. */
+    static int path(ServerLevel l, Realm r, int x, int z, int last, int beside, Direction way, int n, int street) {
         Stones k = of(r);
         int g = Land.ground(l, x, z);
+        if (street > 0 && g == Land.BUILT) {
+            g = trodden(l, k, x, z);
+        }
         if (g == Land.BUILT) {
             return Integer.MIN_VALUE;
         }
@@ -432,6 +454,9 @@ final class Terrace {
         int q = l.random.nextInt(10);
         BlockState top = r.dark ? (q < 6 ? Blocks.COARSE_DIRT : q < 8 ? Blocks.COBBLED_DEEPSLATE : Blocks.PACKED_MUD).defaultBlockState() : q < 7 && l.getBlockState(p.above()).isAir() && l.getBlockState(p).is(BlockTags.DIRT)
             ? Blocks.DIRT_PATH.defaultBlockState() : k.at(x, h, z);
+        if (street > 0) {
+            top = street == 2 ? k.trim : k.at(x, h, z);
+        }
         if (last != Integer.MIN_VALUE && h > last) {
             Land.put(l, p, k.stair.defaultBlockState().setValue(StairBlock.FACING, way));
         } else {

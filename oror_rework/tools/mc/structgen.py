@@ -153,6 +153,7 @@ class Canvas:
                             last, n = v, 1
             if last: run.append(n << 12 | last)
             root = {'size': L(3, [Int(self.w), Int(self.h), Int(self.d)]), 'palette': L(10, palette), 'cells': IntArray(run), 'be': L(10, [{'pos': e['pos'], 'nbt': e['nbt']} for e in blocks if 'nbt' in e])}
+            if getattr(self, 'door', None) is not None: root['door'] = Int(self.door + 1)          # which column of it the way in is in (Terrace.sill)
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, 'wb') as f: f.write(nbt_bytes(root))
             return len(blocks), len(ents)

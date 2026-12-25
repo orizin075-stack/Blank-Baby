@@ -42,6 +42,8 @@ final class Plan {
     private static final Map<String, Plan> READ = new HashMap<>();
     final int w, h, d;
     final List<Part> parts;
+    /** (r114) The column its way in is in, where the plan says so; -1: it does not (the older plans: Terrace.sill looks for the door). */
+    int door = -1;
 
     private Plan(int w, int h, int d, List<Part> parts) {
         this.w = w;
@@ -119,7 +121,9 @@ final class Plan {
             }
         }
         parts.sort(Comparator.comparingInt((Part p) -> leans(p.state) ? 1 : 0).thenComparingInt(Part::y));
-        return new Plan(s.getInt(0), s.getInt(1), s.getInt(2), parts);
+        Plan p = new Plan(s.getInt(0), s.getInt(1), s.getInt(2), parts);
+        p.door = t.getInt("door") - 1;
+        return p;
     }
 
     private static boolean leans(BlockState s) {

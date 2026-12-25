@@ -191,6 +191,7 @@ final class Mine {
                 BlockPos up = step(h, DEEP);
                 v.teleportTo(up.getX() + .5, up.getY(), up.getZ() + .5);
                 v.getNavigation().stop();
+                refused(l, v, to);                                      // (else he went back to the same place, all day)
                 return to;
             }
             if (on && along < DEEP - 1 && down) {
