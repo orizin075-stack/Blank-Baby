@@ -70,7 +70,7 @@ final class Terrace {
 
     /** The fields, the pens and the tents lie on earth, as they did. */
     static boolean soft(Realm r, String plan) {
-        return r.dark && plan.equals("home_1") || plan.startsWith("field") || Infill.any(plan) || plan.startsWith("pen") || plan.startsWith("tent") || plan.startsWith("square");
+        return r.dark && plan.startsWith("home_1") || plan.startsWith("field") || Infill.any(plan) || plan.startsWith("pen") || plan.startsWith("tent") || plan.startsWith("square");
     }
 
     /** What stands for show, or against guns. */

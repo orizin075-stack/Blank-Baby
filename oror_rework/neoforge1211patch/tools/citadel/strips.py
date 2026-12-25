@@ -36,7 +36,7 @@ def load(folder):
     out = {}
     for f in glob.glob(os.path.join(folder, 'growth', 'folk', '*_*.nbt')):
         n = os.path.basename(f)[:-4]
-        if not n.startswith(('yard_', 'court_', 'nook_', 'mini_')): continue
+        if not n.startswith(('yard_', 'court_', 'nook_', 'mini_', 'out_')): continue
         d = nbtshot.rd(f); pal = [p['Name'] + ('[' + ','.join('%s=%s' % v for v in sorted(p['Properties'].items())) + ']' if p.get('Properties') else '') for p in d['palette']]
         out[n] = (d['size'], [(*b['pos'], pal[b['state']], (b.get('nbt') or {}).get('id')) for b in d['blocks']])
     return out
@@ -84,6 +84,7 @@ class Strips(Ways):
                 x, z = a - R, b - R; k = 2 if abs(z) >= abs(x) and z > 0 else 0 if abs(z) >= abs(x) else 3 if x < 0 else 1   # its front to the town's middle
                 self.set(names[i % len(names)], x, z, size, k, rnd); i += 1
                 free[a - gap:a + size + gap, b - gap:b + size + gap] = False; self.used[a:a + size, b:b + size] = True; self.done[names[0].split('_')[0] + str(size)] += 1
+        if pave is None: return                                             # (in the country the grass between them stays)
         left = self.top & inside & ~self.used & self.open
         for a, b in np.argwhere(left):
             x, z = int(a) - R, int(b) - R; edge = self.used[max(0, a - 1):a + 2, max(0, b - 1):b + 2].any(); s = kerb if edge else pave[0] if (x // 2 + z // 2) % 2 else pave[1]
@@ -101,7 +102,7 @@ class Strips(Ways):
             if f[a:a + size, b:b + size].all():
                 f[a - gap:a + size + gap, b - gap:b + size + gap] = False; yield int(a), int(b)
 
-    def set(self, name, x, z, size, k, rnd):
+    def set(self, name, x, z, size, k, rnd, low=0):
         (w, h, d), blocks = self.plans[name]; ox, oz = (size - w) // 2, (size - d) // 2; m = size - 1
         for i in range(size):
             for j in range(size):
@@ -109,9 +110,9 @@ class Strips(Ways):
                     if self.name(x + i, y, z + j) not in ('air', 'light'): self.put(x + i, y, z + j, 'air')
         for a, y, b, s, be in sorted(blocks, key=lambda q: q[1]):
             a, b = a + ox, b + oz
-            if s == 'minecraft:air' and y > 2: continue
+            if s == 'minecraft:air' and y + low > 2: continue
             for _ in range(k): a, b = m - b, a
-            p = x + a, G + y, z + b; self.put(*p, turned(s, k))
+            p = x + a, G + y + low, z + b; self.put(*p, turned(s, k))
             if be:
                 n = {'id': be, 'keepPacked': Typed(1, 0)}
                 if 'barrel' in be or 'chest' in be: n['Items'] = slots([stack(i, rnd.randint(lo, hi)) for i, lo, hi in rnd.sample(SOLDIER if name.startswith('yard') else HOUSE, rnd.randint(3, 6))]); self.done['stocked'] += 1

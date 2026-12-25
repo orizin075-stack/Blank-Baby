@@ -189,6 +189,21 @@ public final class SiteTest {
             }
             case 2 -> {
                 if (r.forced.stream().allMatch(p -> l.getChunkSource().getChunkNow(p.x, p.z) != null) && now - r.since > 60) {
+                    // (r114, seen from above: a fortress of the illagers stood in the middle of a town of the test's, and its houses found no ground) other land, where nothing of anybody's stands
+                    int stands = 0, all = 0;
+                    for (int x = -r.realm.half; x <= r.realm.half; x += 6) {
+                        for (int z = -r.realm.half; z <= r.realm.half; z += 6, all++) {
+                            stands += Land.ground(l, r.realm.center.getX() + x, r.realm.center.getZ() + z) == Land.BUILT ? 1 : 0;
+                        }
+                    }
+                    if (stands * 12 > all && r.ring < 9000) {
+                        Realms.LOG.info("SITE-TAKEN {\"style\":\"{}\",\"at\":\"{}\",\"built\":{},\"of\":{}}", s.id(), r.realm.center.toShortString(), stands, all);
+                        r.forced.forEach(p -> l.setChunkForced(p.x, p.z, false));
+                        r.forced.clear();
+                        r.realm = null;
+                        r.stage = 1;
+                        return;
+                    }
                     int g = Land.ground(l, r.realm.center.getX(), r.realm.center.getZ());
                     if (g != Land.WET && g != Land.BUILT) {
                         r.realm.center = r.realm.center.atY(g);

@@ -19,7 +19,9 @@ final class Infill {
     private static final int[] GARDENS = {0, 0, 3, 7, 11, 20}, NOOKS = {0, 2, 6, 14, 26, 70}, MINIS = {0, 0, 4, 12, 24, 70};
     private static final int[] TURNS = {6, 1, 4, 5, 2, 3}, SMALL = {1, 3, 5, 2, 6, 4}, LEAST = {1, 2, 3, 1, 2, 4};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
-    static final int ALLEY = 3, BED = 4;
+    static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7;
+    /** More houses, once all of the list stand: as many as the streets still have room for. */
+    private static final int HOMES = 18;
 
     private Infill() {
     }
@@ -53,6 +55,15 @@ final class Infill {
                 r.gardenMiss = r.nookMiss = r.miniMiss = 0;
             }
         }
+        if (whole && r.homeMiss < 3) {
+            int k = 0;
+            for (Lot o : r.lots) {
+                k += o.plan.endsWith(":9") ? 1 : 0;
+            }
+            if (k < HOMES) {                                            // (each of three sizes in turn; when the great ones find no room any more, the small ones do)
+                return "home_" + (r.homeMiss == 0 ? 1 + (k + 1) % 3 : r.homeMiss == 1 ? 2 : 1) + ":9";
+            }
+        }
         int st = whole ? 5 : r.stage(), g = count(r, "garden"), n = count(r, "nook"), m = count(r, "mini");
         if (g < GARDENS[st] && r.gardenMiss < 3 && (g * 2 <= n + 1 || whole)) {
             return "garden_" + TURNS[g % 6];
@@ -72,7 +83,9 @@ final class Infill {
             r.filled++;
             return;
         }
-        if (w.startsWith("garden")) {
+        if (w.startsWith("home")) {
+            r.homeMiss++;
+        } else if (w.startsWith("garden")) {
             r.gardenMiss++;
         } else if (w.startsWith("nook")) {
             r.nookMiss++;
@@ -106,6 +119,9 @@ final class Infill {
 
     /** The nearest gap to the middle that takes it, snug against what stands there; while houses are still to come none that a house would fit into. */
     static Lot place(ServerLevel l, Realm r, String w, Plan p, int miss) {
+        if (w.startsWith("home")) {
+            return Land.row(l, r, w, p, 9);
+        }
         int h = r.half, n = 2 * h + 1, s = Math.max(p.w, p.d), cx = r.center.getX(), cz = r.center.getZ(), room = r.next >= Realm.WORKS.size() ? 0 : 18;
         boolean[][] t = taken(r, 1);
         int[][] sum = new int[n + 1][n + 1];
@@ -114,32 +130,55 @@ final class Infill {
                 sum[x + 1][z + 1] = sum[x][z + 1] + sum[x + 1][z] - sum[x][z] + (t[x][z] ? 1 : 0);
             }
         }
+        // the ground of all that is free, read once: what is wood, stone or water of somebody's is no place, nor what falls more than a plot of that size can level
+        int[][] g = new int[n][n];
+        for (int x = 0; x < n; x++) {
+            for (int z = 0; z < n; z++) {
+                g[x][z] = t[x][z] ? Land.BUILT : Land.plot(l, r, cx + x - h, cz + z - h);
+            }
+        }
+        int most = (s > 9 ? 4 : 3) + miss;
         record Gap(int x, int z, double score) {
         }
         List<Gap> all = new ArrayList<>();
         for (int x = 1; x + s < n; x++) {
+            next:
             for (int z = 1; z + s < n; z++) {
                 if (full(sum, x, z, s) > 0) {
                     continue;
                 }
+                int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+                for (int i = 0; i < s; i++) {
+                    for (int j = 0; j < s; j++) {
+                        int y = g[x + i][z + j];
+                        if (y == Land.BUILT || y == Land.WET) {
+                            continue next;
+                        }
+                        lo = Math.min(lo, y);
+                        hi = Math.max(hi, y);
+                    }
+                }
+                if (hi - lo > most) {
+                    continue;
+                }
                 int snug = (full(sum, x - 1, z, 1, s) > s / 2 ? 1 : 0) + (full(sum, x + s, z, 1, s) > s / 2 ? 1 : 0) + (full(sum, x, z - 1, s, 1) > s / 2 ? 1 : 0) + (full(sum, x, z + s, s, 1) > s / 2 ? 1 : 0);
-                all.add(new Gap(x, z, Math.hypot(x + s / 2.0 - h, z + s / 2.0 - h) * .35 - 7 * snug + l.random.nextDouble()));
+                all.add(new Gap(x, z, Math.hypot(x + s / 2.0 - h, z + s / 2.0 - h) * .35 - 7 * snug + (hi - lo) * 2 + l.random.nextDouble()));
             }
         }
         all.sort(java.util.Comparator.comparingDouble(Gap::score));
         int looked = 0;
-        for (Gap g : all) {
-            if (room > 0 && roomy(sum, g.x, g.z, s, room, n)) {
+        for (Gap q : all) {
+            if (room > 0 && roomy(sum, q.x, q.z, s, room, n)) {
                 continue;
             }
             if (++looked > 160) {
                 break;
             }
-            int x = g.x - h, z = g.z - h, mx = x + s / 2, mz = z + s / 2;
+            int x = q.x - h, z = q.z - h, mx = x + s / 2, mz = z + s / 2;
             Lot o = new Lot();
             o.plan = w;
-            o.turn = looks(t, g.x, g.z, s, n, mx, mz);
-            if (Land.fits(l, r, o, p, cx + mx, cz + mz, 3 + miss) && Math.abs(o.y - r.center.getY()) <= 20) {
+            o.turn = looks(t, q.x, q.z, s, n, mx, mz);
+            if (Land.fits(l, r, o, p, cx + mx, cz + mz, most) && Math.abs(o.y - r.center.getY()) <= 24) {
                 return o;
             }
         }
@@ -190,13 +229,13 @@ final class Infill {
     /** (TownRaise, SiteTest) The next thing to be laid out in a town whose houses all stand; null when nothing is bare any more. */
     static Works finish(ServerLevel l, Realm r) {
         r.next = Realm.WORKS.size();
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 16; i++) {
             r.nextGarden = 0;
             String w = next(r, r.main(), l.getGameTime());
             if (w == null) {
                 break;
             }
-            Plan p = Plan.of(l, r, w);
+            Plan p = Plan.of(l, r, Realms.planName(w));
             Lot lot = p == null ? null : place(l, r, w, p, r.gardenMiss);
             tried(r, w, lot != null, l.getGameTime(), true);
             if (lot != null) {
@@ -272,14 +311,27 @@ final class Infill {
                         near |= t[Math.max(0, Math.min(n - 1, a + u))][Math.max(0, Math.min(n - 1, b + v))];
                     }
                 }
-                int u = Math.floorMod(x, 6), v = Math.floorMod(z, 6);
+                int u = Math.floorMod(x, 9), v = Math.floorMod(z, 9), k = Math.floorMod(Math.floorDiv(x, 9) * 7 + Math.floorDiv(z, 9) * 11 + r.id.hashCode(), 12);
                 if (!near && u == 0 && v == 0) {
                     way.add(new int[] {cx + x, cz + z, 1});
                 }
-                way.add(new int[] {cx + x, cz + z, near || u == 0 || v == 0 ? ALLEY : u == 3 && v == 3 ? 2 : BED});
+                way.add(new int[] {cx + x, cz + z, near || u == 0 || v == 0 ? ALLEY : pattern(k, u, v)});
             }
         }
         return way;
+    }
+
+    /** What grows on that place of a square of eight between the alleys: a flower garden within its hedge, corn in rows, a little court with its tree, herbs between low hedges, an orchard, a lawn with one great tree. */
+    private static int pattern(int k, int u, int v) {
+        boolean rim = u == 1 || v == 1 || u == 8 || v == 8, tree = u == 4 && v == 4;
+        return switch (k) {
+            case 0, 6 -> rim ? (u == 4 || v == 4 ? BED : HEDGE) : tree ? 2 : BED;
+            case 1, 7, 10 -> v == 5 ? ALLEY : CROP;
+            case 2, 8 -> tree ? 2 : u >= 3 && u <= 5 && v >= 3 && v <= 5 ? BED : (u == 1 || u == 8) && (v == 1 || v == 8) ? BED : FLAG;
+            case 3, 11 -> u % 3 == 1 ? HEDGE : u % 3 == 2 ? BED : ALLEY;
+            case 4 -> (u == 3 || u == 6) && (v == 3 || v == 6) ? (u == v ? 2 : BED) : BED;
+            default -> tree ? 2 : Math.abs(u - 4) + Math.abs(v - 4) < 4 ? BED : ALLEY;
+        };
     }
 
     /** What the alleys are paved with: the kerbs' stone. */
@@ -296,6 +348,43 @@ final class Infill {
         BlockPos p = ground(l, x, z);
         if (p != null) {
             Land.put(l, p, paving(r).defaultBlockState());
+        }
+    }
+
+    /** (Works) One place of a way that is no path. */
+    static void lay(ServerLevel l, Realm r, int x, int z, int what) {
+        BlockPos p = what == BED || what == ALLEY ? null : ground(l, x, z);
+        String id = Style.of(r).id();
+        switch (what) {
+            case BED -> bed(l, r, x, z);
+            case FLAG -> {
+                if (p != null) {
+                    Land.put(l, p, Terrace.pave(r)[0].defaultBlockState());
+                }
+            }
+            case HEDGE -> {
+                if (p != null && l.getBlockState(p.above()).isAir()) {
+                    BlockState leaf = (switch (id) {
+                        case "folk_wa", "folk_kara" -> Blocks.AZALEA_LEAVES;
+                        case "folk_sand", "folk_jungle" -> Blocks.JUNGLE_LEAVES;
+                        case "folk_terra" -> Blocks.ACACIA_LEAVES;
+                        case "folk_snow", "dark_ice" -> Blocks.SPRUCE_LEAVES;
+                        case "dark" -> Blocks.DARK_OAK_LEAVES;
+                        case "dark_ash" -> Blocks.NETHER_WART_BLOCK;
+                        default -> (x + z) % 5 == 0 ? Blocks.FLOWERING_AZALEA_LEAVES : Blocks.OAK_LEAVES;
+                    }).defaultBlockState();
+                    Land.put(l, p.above(), leaf.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT) ? leaf.setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true) : leaf);
+                }
+            }
+            case CROP -> {
+                if (p != null && l.getBlockState(p.above()).isAir()) {
+                    Land.put(l, p, Blocks.FARMLAND.defaultBlockState().setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7));
+                    int k = Math.floorMod(Math.floorDiv(x, 9) + Math.floorDiv(z, 9) * 3 + x % 2, 4);
+                    Land.put(l, p.above(), k == 0 ? Blocks.CARROTS.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7) : k == 1 ? Blocks.POTATOES.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7)
+                        : k == 2 ? Blocks.BEETROOTS.defaultBlockState().setValue(net.minecraft.world.level.block.BeetrootBlock.AGE, 3) : Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7));
+                }
+            }
+            default -> pave(l, r, x, z);
         }
     }
 
@@ -321,7 +410,7 @@ final class Infill {
             case "folk_snow", "dark_ice" -> new Block[] {Blocks.BLUE_ORCHID, Blocks.WHITE_TULIP, Blocks.CORNFLOWER, Blocks.FERN};
             case "folk_jungle" -> new Block[] {Blocks.BLUE_ORCHID, Blocks.ORANGE_TULIP, Blocks.ALLIUM, Blocks.FERN};
             case "dark_ash" -> new Block[] {Blocks.CRIMSON_FUNGUS, Blocks.CRIMSON_ROOTS, Blocks.CRIMSON_ROOTS};
-            default -> new Block[] {Blocks.ALLIUM, Blocks.CRIMSON_ROOTS, Blocks.DEAD_BUSH};
+            default -> new Block[] {Blocks.ALLIUM, Blocks.FERN, Blocks.DEAD_BUSH, Blocks.ALLIUM, Blocks.CRIMSON_ROOTS};
         };
         Land.put(l, p, soil.defaultBlockState());
         int k = Math.floorMod(x * 31 + z * 17 + x * z, 11);

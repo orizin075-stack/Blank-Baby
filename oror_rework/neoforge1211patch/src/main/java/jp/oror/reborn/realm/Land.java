@@ -165,6 +165,16 @@ final class Land {
         return g;
     }
 
+    /** (Infill) The same for a plot between the houses: a footpath there is taken up, the plot's own paving takes its place. */
+    static int plot(ServerLevel l, Realm r, int x, int z) {
+        int g = site(l, r, x, z);
+        if (g == BUILT) {
+            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            return l.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIRT_PATH) ? y : g;
+        }
+        return g;
+    }
+
     /** quay: it may stand in the water, on a quay they fill up themselves (Works.level); a village by a river or the sea had no ground for its castle, and so was never a kingdom. */
     static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance, boolean quay) {
         lot.w = p.width(lot.turn);
@@ -182,7 +192,7 @@ final class Land {
         boolean edge = edge(lot.plan) && r.tries >= 2;                   // (r114) a gate has one place only: a boulder or an old path is no reason to leave the wall without it
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                some[n] = site(l, r, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
+                some[n] = lies(l, r, lot, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2);
                 int[] w = quay && some[n] == WET ? water(l, lot.x + i * (lot.w - 1) / 2, lot.z + j * (lot.d - 1) / 2) : null;
                 if (w != null) {
                     some[n] = w[0];
@@ -209,13 +219,13 @@ final class Land {
                 lot.y = some[lot.plan.startsWith("keep") ? 5 : 4];
             } else {
                 BlockPos s = Terrace.sill(lot, p);
-                int g = site(l, r, s.getX(), s.getZ());
+                int g = lies(l, r, lot, s.getX(), s.getZ());
                 lot.y = g == WET || g == BUILT ? some[4] : Math.max(some[2], Math.min(some[6], g));
             }
         }
         for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
             for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
-                int g = site(l, r, x, z);
+                int g = lies(l, r, lot, x, z);
                 int[] w = quay && g == WET ? water(l, x, z) : null;
                 if (w != null) {
                     if (w[0] > lot.y) {
@@ -248,6 +258,10 @@ final class Land {
             }
         }
         return !BuildingGuard.inCapital(new BlockPos(cx, lot.y, cz), 64);
+    }
+
+    private static int lies(ServerLevel l, Realm r, Lot lot, int x, int z) {
+        return Infill.any(lot.plan) ? plot(l, r, x, z) : site(l, r, x, z);
     }
 
     /** The plans that have one place in the wall and no other. */

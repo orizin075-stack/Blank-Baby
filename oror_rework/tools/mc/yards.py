@@ -275,6 +275,51 @@ def court_guard(n):
     n.bed(-2, 5, 2, 5, n.fl, 1.0)
 
 
+# ------------------------------------------------------------------------------------------------ before the fortress
+def out_trench(n):
+    """A length of trench: two down, planks on its floor, its earth heaped to the south and sandbags on that; a dugout to the north."""
+    path = {}
+    for a in range(-7, 8): path[a] = -1 if (a + 7) // 5 % 2 == 0 else 1
+    cells = set()
+    for a in range(-7, 8):
+        for b in range(min(path[a], path.get(a - 1, path[a])), max(path[a], path.get(a - 1, path[a])) + 2): cells.add((a, b))
+    for a, b in cells:
+        n.at(a, -2, b, 'spruce_planks'); n.at(a, -1, b, AIR); n.at(a, 0, b, AIR); n.at(a, 1, b, AIR)
+    for a, b in list(cells):
+        for da in (-1, 0, 1):
+            for db in (-1, 0, 1):
+                q = (a + da, b + db)
+                if q in cells or abs(q[0]) > 7: continue
+                n.at(q[0], -1, q[1], 'packed_mud'); n.at(q[0], 0, q[1], 'coarse_dirt'); n.at(q[0], -2, q[1], 'dirt')
+                if db > 0 or q[1] >= path.get(q[0], 0) + 2: n.at(q[0], 1, q[1], 'packed_mud' if q[0] % 4 else SLAB % 'bottom')
+    for a in (-3, 4): n.at(a, -1, path[a], 'spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]'); n.at(a, -1, path[a] - 1, 'dirt'); n.at(a, 0, path[a] - 1, 'spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]'); n.at(a, 0, path[a], AIR); n.at(a, 1, path[a] - 1, AIR); n.at(a, -1, path[a] - 2, 'dirt'); n.at(a, 0, path[a] - 2, 'coarse_dirt'); n.at(a, 1, path[a] - 2, AIR)
+    for a in (-6, 0, 6):
+        b = path[a] + 3; n.at(a, 1, b + 1, 'iron_bars'); n.at(a - 1, 1, b + 1, 'iron_bars'); n.at(a + 1, 1, b + 1, 'iron_bars')
+    n.at(-7, -1, path[-7], BAR) if False else None; barrel(n, 7, -1, path[7]); n.at(-7, -1, path[-7] + 1, 'lantern[hanging=false,waterlogged=false]'); n.at(2, -1, path[2] + 1, 'lantern[hanging=false,waterlogged=false]')
+
+
+def out_teeth(n):
+    """Dragon's teeth in three rows, wire before them."""
+    for i, b in enumerate((-3, 0, 3)):
+        for a in range(-7 + i % 2 * 2, 8, 4):
+            n.at(a, 0, b, 'stone_bricks'); n.at(a, 1, b, 'polished_andesite'); n.at(a, 2, b, 'andesite_wall'); n.at(a + 1, 1, b, 'polished_andesite_slab[type=bottom,waterlogged=false]') if a < 7 else None; n.at(a - 1, 1, b, 'polished_andesite_slab[type=bottom,waterlogged=false]') if a > -7 else None
+    for a in range(-7, 8):
+        if a % 3 == 0: n.at(a, 1, 5, 'spruce_fence')
+        else: n.at(a, 1, 5, 'iron_bars')
+
+
+def out_pond(n):
+    R = n.g.rng
+    for a in range(-7, 8):
+        for b in range(-6, 7):
+            d = (a / 6.6) ** 2 + (b / 5.0) ** 2 + (R.random() - .5) * .12
+            if d < .85: n.at(a, 0, b, 'water[level=0]'); n.at(a, -1, b, 'clay' if d < .3 else 'sand'); n.at(a, 1, b, 'lily_pad' if R.random() < .12 else AIR)
+            elif d < 1.25: n.at(a, 0, b, 'sand' if R.random() < .5 else GRASS); n.at(a, 1, b, 'sugar_cane') if R.random() < .0 else None
+            elif d < 1.9 and R.random() < .4: n.at(a, 0, b, GRASS); n.at(a, 1, b, R.choice(('fern', 'blue_orchid', 'short_grass', 'azure_bluet')))
+    n.at(-7, 1, 3, 'mossy_cobblestone'); n.at(7, 1, -2, 'mossy_cobblestone'); n.at(6, 1, -4, 'mossy_cobblestone_slab[type=bottom,waterlogged=false]')
+
+
+OUTS = (out_trench, out_teeth, out_pond)
 YARDS = (yard_camp, yard_shells, yard_drill, yard_stable, yard_smith, yard_tower, yard_magazine, yard_bake, yard_timber, yard_pool, yard_orchard, yard_allot)
 COURTS = (court_parterre, court_pool, court_pavilion, court_trees, court_guard)
 
@@ -282,6 +327,8 @@ COURTS = (court_parterre, court_pool, court_pavilion, court_trees, court_guard)
 def yards(P):
     out = []
     for i, f in enumerate(YARDS + COURTS): n = Nook(P, f.__name__, 5, 300 + i); f(n); out.append(n.done())
+    for i, f in enumerate(OUTS):
+        n = Nook(P, f.__name__, 7, 330 + i); n.g.c.clear(); f(n); out.append(n.done())
     return out
 
 

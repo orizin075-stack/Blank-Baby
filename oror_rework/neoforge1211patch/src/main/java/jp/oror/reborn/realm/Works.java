@@ -345,13 +345,9 @@ final class Works {
             }
             case ROAD -> {
                 int[] c = way.get(paved++);
-                if (c[2] == Infill.ALLEY || c[2] == Infill.BED) {
+                if (c[2] >= Infill.ALLEY) {
                     if (!inLot(r, c[0], c[1]) && r.street(c[0] - r.center.getX(), c[1] - r.center.getZ()) == 0) {
-                        if (c[2] == Infill.BED) {
-                            Infill.bed(l, r, c[0], c[1]);
-                        } else {
-                            Infill.pave(l, r, c[0], c[1]);
-                        }
+                        Infill.lay(l, r, c[0], c[1], c[2]);
                     }
                 } else if (c[2] == 2) {
                     tree(l, r, c[0], c[1]);
