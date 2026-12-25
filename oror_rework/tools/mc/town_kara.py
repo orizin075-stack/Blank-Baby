@@ -7,7 +7,7 @@ RD = 'stripped_mangrove_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(st='mangrove_stairs', slab='mangrove_slab', plank='mangrove_planks', flowers=('red_tulip', 'pink_tulip', 'bamboo', 'orange_tulip'), bush=None, weed='fern', bloom=('peony[half=lower]',) if False else ('pink_tulip', 'red_tulip', 'fern'), yard='grass_block[snowy=false]', pile='mangrove_log'); P.update(k)
-    return House(nm, P, seed, fine='wall red', work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', None), frieze=('blue_glazed_terracotta dark_prismarine', dict(lay='two')), wall=('smooth_quartz calcite', dict(eave=1)), red=('red_concrete red_nether_bricks', dict(eave=1)),
+    return House(nm, P, seed, fine='wall red', work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', None), frieze=('blue_glazed_terracotta dark_prismarine', dict(lay='two')), wall=('smooth_quartz', dict()), red=('red_concrete red_nether_bricks', dict(eave=1)),
                  base=('stone_bricks', dict()), trim=('deepslate_tiles', dict()), quartz=('smooth_quartz', dict()),
                  roof=('deepslate_tiles polished_deepslate', dict(course=3)), gold=('bamboo_mosaic bamboo_planks', dict(course=3)), green=('dark_prismarine warped_planks', dict(course=3)),
                  ridge=('polished_deepslate', dict()), gridge=('bamboo_planks', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')), wood=('mangrove_planks', dict()),

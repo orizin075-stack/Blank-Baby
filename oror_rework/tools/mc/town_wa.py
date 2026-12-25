@@ -9,7 +9,7 @@ DO = 'dark_oak_fence'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('poppy', 'red_tulip', 'bamboo', 'azalea_bush'), bush=None, weed='fern', bloom=('fern', 'moss_carpet', 'pink_petals[facing=north,flower_amount=3]'), yard=('moss_block', 'moss_block', 'gravel', 'grass_block[snowy=false]'), pile='spruce_log'); P.update(k)
-    return House(nm, P, seed, fine='wall', work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None), wall=('smooth_quartz calcite', dict(eave=1)),
+    return House(nm, P, seed, fine='wall', work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None), wall=('smooth_quartz', dict()),
                  base=('polished_andesite andesite stone', dict(vary=.55)), trim=('polished_deepslate', dict()),
                  quoin=('smooth_stone polished_andesite', dict()), roof=('deepslate_tiles polished_deepslate', dict(course=3)), ridge=('polished_deepslate', dict()),
                  thatch=('mud_bricks', dict()), wood=('dark_oak_planks', dict()), boards=('spruce_planks', dict()),
@@ -116,9 +116,9 @@ def home_3(P):
     for x in (27, 33):
         for y in range(1, 6): g.set(x, y, 34, k.log()); g.set(x, y, 33, k.log()) if y < 5 else None
     for x in range(26, 35): g.set(x, 5, 34, k.log('x'))
-    k.sweep(27, 33, 33, 35, 6, 1, curl=.8, gable='x', reach=3)
+    k.sweep(27, 33, 33, 35, 6, 1, curl=0.32, gable='x', reach=3)
     def room(x0, z0, x1, z1, ax, h=5):
-        k.ishi(x0 - 1, z0 - 1, x1 + 1, z1 + 1, 0, 1, 0, corner='quoin', top=D.b); k.storey(x0, z0, x1, z1, 1, h, 1, 2, 4, posts=True, loops=False, bars='white_stained_glass_pane'); k.sweep(x0, z0, x1, z1, 1 + h, 2, curl=1., gable=ax, reach=5)
+        k.ishi(x0 - 1, z0 - 1, x1 + 1, z1 + 1, 0, 1, 0, corner='quoin', top=D.b); k.storey(x0, z0, x1, z1, 1, h, 1, 2, 4, posts=True, loops=False, bars='white_stained_glass_pane'); k.sweep(x0, z0, x1, z1, 1 + h, 2, curl=0.4, gable=ax, reach=5)
     room(21, 13, 39, 20, 'x', 5); room(21, 20, 27, 28, 'z', 4)
     for z in range(17, 24):
         for x in (23, 24, 25): [g.set(x, y, z, AIR) for y in (2, 3, 4)]
@@ -179,11 +179,11 @@ def forge(P):
     for z in range(13, 28):
         for x in (18, 35): g.set(x, 5, z, k.log('z'))
         for y in range(1, 5): g.set(18, y, z, '#wall' if y > 1 else '#boards') if g.empty(18, y, z) else None
-    top = k.sweep(18, 13, 35, 27, 6, 2, rise=.7, curl=1.2, gable='x', reach=5); 
+    top = k.sweep(18, 13, 35, 27, 6, 2, rise=.7, curl=0.48, gable='x', reach=5); 
     for x in range(23, 31):                                             # the vent on its ridge
         for z in range(18, 23):
             e = x in (23, 30) or z in (18, 22); [g.set(x, y, z, (DO if (x + z) % 2 else k.log()) if e else AIR) for y in range(top, top + 3)]
-    k.sweep(23, 18, 30, 22, top + 3, 1, curl=.6, gable='x', reach=3); g.set(26, top + 1, 20, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]'); g.set(26, top, 20, 'hay_block[axis=y]')
+    k.sweep(23, 18, 30, 22, top + 3, 1, curl=0.24, gable='x', reach=3); g.set(26, top + 1, 20, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]'); g.set(26, top, 20, 'hay_block[axis=y]')
     for x in range(24, 29):                                             # the bellows and the fire
         for z in (14, 15): g.set(x, 1, z, 'chiseled_stone_bricks' if x in (24, 28) else 'blast_furnace[facing=south,lit=true]' if z == 15 and x != 26 else 'lava_cauldron' if z == 15 else '#base'); g.set(x, 2, z, '#base' if z == 14 else AIR)
         g.set(x, 3, 14, '#base')
@@ -204,8 +204,8 @@ def tavern(P):
             for f, n, at in k.sides(x0, z0, x1, z1):
                 for q in range(-1, n + 2): x, z = at(q, 1); g.set(x, y, z, D.b); g.set(x, y + 1, z, 'mangrove_fence')
                 for q in range(0, n + 1, 4): x, z = at(q, 1); g.set(x, y + h - 1, z, lantern('lantern', True)); g.set(x, y + h, z, D.b)
-        na, nb = (lev[i + 1][:2] if i < 2 else (2, 2)); k.sweep(x0, z0, x1, z1, t, 2, curl=1., top=2 + min(a - na, b - nb) - (1 if i < 2 else 0), reach=5, rise=.6); y = t + 2
-    t = k.storey(28, 16, 32, 20, y, 4, 1, 2, 2, posts=True, loops=False, bars='red_stained_glass_pane'); r = k.sweep(28, 16, 32, 20, t, 2, curl=1.2, rise=.9, reach=4); [g.set(30, r + 1 + i, 18, s) for i, s in enumerate(('gold_block', 'gold_block', 'lightning_rod[facing=up,powered=false,waterlogged=false]'))]
+        na, nb = (lev[i + 1][:2] if i < 2 else (2, 2)); k.sweep(x0, z0, x1, z1, t, 2, curl=0.4, top=2 + min(a - na, b - nb) - (1 if i < 2 else 0), reach=5, rise=.6); y = t + 2
+    t = k.storey(28, 16, 32, 20, y, 4, 1, 2, 2, posts=True, loops=False, bars='red_stained_glass_pane'); r = k.sweep(28, 16, 32, 20, t, 2, curl=0.48, rise=.9, reach=4); [g.set(30, r + 1 + i, 18, s) for i, s in enumerate(('gold_block', 'gold_block', 'lightning_rod[facing=up,powered=false,waterlogged=false]'))]
     for x in range(26, 35):                                             # the porch under a bowed gable
         for z in range(27, 31): g.set(x, 0, z, '#quoin')
     for x in (26, 34): [g.set(x, y, 30, 'stripped_mangrove_log[axis=y]') for y in range(1, 6)]; g.set(x, 4, 31, lantern('lantern', True)); g.set(x, 5, 31, k.log('z'))
@@ -223,8 +223,8 @@ def tavern(P):
 
 def barracks(P):
     k = H('barracks', P, 27); g = k.g; D = Mat('wood')                  # the guards' row house on its stone foot, the hall for practice at its end
-    k.ishi(16, 14, 34, 23, 0, 2, 1, corner='quoin', top='#floor'); t = k.storey(16, 14, 34, 23, 2, 5, 2, 2, 5); k.sweep(16, 14, 34, 23, t, 2, curl=.8, gable='x', reach=5)
-    k.ishi(35, 12, 45, 25, 0, 2, 1, corner='quoin', top='#floor'); t = k.storey(35, 12, 45, 25, 2, 7, 2, 3, 5); r = k.sweep(35, 12, 45, 25, t, 3, curl=1., gable='z', reach=6, rise=.62); k.hafu(40, t + 1, 27, 'south', 3, 4)
+    k.ishi(16, 14, 34, 23, 0, 2, 1, corner='quoin', top='#floor'); t = k.storey(16, 14, 34, 23, 2, 5, 2, 2, 5); k.sweep(16, 14, 34, 23, t, 2, curl=0.32, gable='x', reach=5)
+    k.ishi(35, 12, 45, 25, 0, 2, 1, corner='quoin', top='#floor'); t = k.storey(35, 12, 45, 25, 2, 7, 2, 3, 5); r = k.sweep(35, 12, 45, 25, t, 3, curl=0.4, gable='z', reach=6, rise=.62); k.hafu(40, t + 1, 27, 'south', 3, 4)
     for z in range(17, 20): [g.set(x, y, z, AIR) for x in (34, 35) for y in (3, 4, 5)]
     for x in (39, 40, 41): [g.set(x, y, 25, AIR) for y in (3, 4, 5)]; g.set(x, 2, 26, Mat('quoin').b); g.set(x, 1, 26, '#base'); g.set(x, 2, 27, Mat('quoin').st('north')); g.set(x, 1, 27, '#base'); g.set(x, 1, 28, Mat('quoin').st('north'))
     for x in (38, 42): [g.set(x, y, 26, k.log()) for y in range(1, 7)]; g.set(x, 6, 27, k.log('z')); g.set(x, 5, 27, lantern('lantern', True))
@@ -248,7 +248,7 @@ def tower(P):
             for q in range(-1, n + 2):
                 x, z = at(q, 1); g.put(x, y + h, z, 'warped_stairs[facing=%s,half=top,shape=straight,waterlogged=false]' % OPP[f])
                 if i: g.put(x, y + 1, z, 'mangrove_fence') if False else None
-        last = i == 4; k.sweep(x0, z0, x1, z1, y + h, 3, curl=.9, rise=.5 if not last else .85, top=None if last else 3, reach=5, bend=.03 if not last else .05, under='#beam'); y += h + 2 if not last else h
+        last = i == 4; k.sweep(x0, z0, x1, z1, y + h, 3, curl=0.36, rise=.5 if not last else .85, top=None if last else 3, reach=5, bend=.03 if not last else .05, under='#beam'); y += h + 2 if not last else h
     top = max(q[1] for q, s in g.c.items() if q[0] == 30 and q[2] == 24 and s != AIR)
     for i, s in enumerate(('gold_block', 'chain[axis=y,waterlogged=false]', 'gold_block', 'chain[axis=y,waterlogged=false]', 'gold_block', 'lightning_rod[facing=up,powered=false,waterlogged=false]')): g.set(30, top + 1 + i, 24, s)
     for x in (29, 30, 31): [g.set(x, q, 29, AIR) for q in (3, 4, 5)]; g.set(x, 2, 33, Mat('quoin').st('north')); g.set(x, 1, 33, '#base'); g.set(x, 1, 34, Mat('quoin').st('north')); g.set(x, 0, 34, '#base'); g.set(x, 0, 33, '#base')
@@ -269,7 +269,7 @@ def gate(P):
         if 18 <= z <= 27: [g.set(30 + q, y, z, k.log()) for q in (-3, 3) for y in range(1, 7)] if z % 3 == 0 else None
     for z in range(18, 28):
         for q in range(-3, 4): g.set(30 + q, 7, z, k.log('x') if z % 3 == 0 else D.b)
-    t = k.storey(18, 18, 42, 27, 7, 5, 2, 2, 5); r = k.sweep(18, 18, 42, 27, t, 3, curl=1.1, gable='x', reach=5); k.hafu(30, t + 1, 29, 'south', 4, 5, kara=True)
+    t = k.storey(18, 18, 42, 27, 7, 5, 2, 2, 5); r = k.sweep(18, 18, 42, 27, t, 3, curl=0.44, gable='x', reach=5); k.hafu(30, t + 1, 29, 'south', 4, 5, kara=True)
     for x in range(27, 34): g.set(x, 6, 27, k.log('x')); g.set(x, 6, 18, k.log('x'))
     for x in (27, 33): g.set(x, 5, 28, lantern('lantern', True)); g.set(x, 6, 28, k.log('z'))
     for f in (-1, 1): [g.set(30 + f * 7 + q, y, 28, 'red_wool' if q else 'white_wool') for q in (0,) for y in range(3, 7)] if False else None
@@ -278,7 +278,7 @@ def gate(P):
 
 def corner(P):
     k = H('corner', P, 30); g = k.g                                     # a turret on the wall's corner
-    k.ishi(24, 18, 36, 30, 0, 6, 2, corner='quoin'); t = k.storey(25, 19, 35, 29, 6, 4, 2, 1, 5); k.sweep(25, 19, 35, 29, t, 2, curl=1., top=4, reach=5); t2 = k.storey(27, 21, 33, 27, t + 2, 4, 1, 2, 3); k.sweep(27, 21, 33, 27, t2, 2, curl=1., gable='x', reach=4)
+    k.ishi(24, 18, 36, 30, 0, 6, 2, corner='quoin'); t = k.storey(25, 19, 35, 29, 6, 4, 2, 1, 5); k.sweep(25, 19, 35, 29, t, 2, curl=0.4, top=4, reach=5); t2 = k.storey(27, 21, 33, 27, t + 2, 4, 1, 2, 3); k.sweep(27, 21, 33, 27, t2, 2, curl=0.4, gable='x', reach=4)
     for z in range(26, 34):
         for q in (-1, 0, 1): [g.set(30 + q, y, z, AIR) for y in range(1, 4)]; g.set(30 + q, 0, z, '#pave')
     for x in range(28, 33):

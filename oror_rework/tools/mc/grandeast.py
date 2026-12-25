@@ -40,10 +40,10 @@ def storey(self, x0, z0, x1, z1, y, h, skirt=2, win=2, bay=4, role='wall', wood=
     return y + h
 
 
-def hafu(self, x, y, z, f, w=4, deep=5, role='roof', trim='trim', gold='gold_block', kara=False):
+def hafu(self, x, y, z, f, w=4, deep=5, role='roof', trim='trim', gold='gold_block', kara=False, steep=1.0):
     """A gable on a roof (千鳥破風), or a bowed one (唐破風): x, y, z the middle of its front, at the eaves."""
     g, R, T = self.g, Mat(role), Mat(trim); dx, dz = DIRS[f]; sx, sz = abs(dz), abs(dx); lo, hi = ('east', 'west') if sx else ('south', 'north')
-    H = lambda q: (w * .72 * (math.cos(min(1, abs(q) / w) * math.pi) + 1) / 2 + .5) if kara else (w - abs(q)) * 1.0 + .5 * (abs(q) > w - 1.5)
+    H = lambda q: (w * .72 * (math.cos(min(1, abs(q) / w) * math.pi) + 1) / 2 + .5) if kara else (w - abs(q)) * steep + .5 * (abs(q) > w - 1.5)
     for k in range(deep):
         for q in range(-w, w + 1):
             t = round(H(q) * 2) / 2; a, b = x + sx * q - dx * k, z + sz * q - dz * k; top = math.floor(t)

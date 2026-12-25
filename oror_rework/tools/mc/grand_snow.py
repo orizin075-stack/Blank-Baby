@@ -9,7 +9,7 @@ C = 50
 def snow(P):
     k = Castle('keep', P, 61, frieze=('blue_glazed_terracotta smooth_quartz', dict(lay='two')),
                wall=('bricks granite', dict(vary=.15)),
-               white=('smooth_quartz calcite', dict(eave=1)),
+               white=('smooth_quartz', dict()),
                base=('stone_bricks', dict()),
                trim=('smooth_quartz diorite', dict()),
                roof=('dark_prismarine warped_planks', dict(course=4)),
