@@ -1,6 +1,7 @@
 """grand_wa.py (r114): the East's castle after Himeji: over a moat a wall of stone in the curve of a fan, the great gate, two yards one above the other with pines and cherry trees, and on the third foot the keep of five roofs with three lesser
 ones about it, joined by galleries."""
 from grandeast import *  # noqa: F401,F403
+import grandart  # noqa: F401
 
 C = 50
 
@@ -80,6 +81,8 @@ def wa(P):
     k.arch(44, K, 40, 'west', 0, 3, 2)
     k.gate = dict(z=86, half=2, y=(1, 6), under=(88, 93), x=C); k.start = (C, 1, 99)
     k.gunstand(26, A, 83); k.gunstand(74, A, 83); k.gunstand(18, B2, 49); k.gunstand(82, B2, 49)
+    # ------------------------------------------------------------------------------------ the old cherry in the lower yard, taller than its walls (r114)
+    k.greatcherry(37, 5, 64, 27, 15, (3, -2))
     return k
 
 

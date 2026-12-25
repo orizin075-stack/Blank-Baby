@@ -150,7 +150,7 @@ public final class MinerTest {
                 Plan p = Plan.of(l, r.realm, w);
                 Lot lot = null;
                 for (int t = 0; t < 5 && lot == null; t++) {
-                    lot = p == null ? null : Land.find(l, r.realm, w, p, 14, 48, 6 + 3 * t);
+                    lot = p == null ? null : Land.find(l, r.realm, w, p, 14, 62, 6 + 3 * t);
                 }
                 if (lot == null) {
                     r.failed.add("no ground for " + w);

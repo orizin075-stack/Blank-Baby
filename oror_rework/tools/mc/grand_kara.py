@@ -1,6 +1,7 @@
 """grand_kara.py (r114): the palace of the bamboo country after the Forbidden City: the U of the noon gate with its five towers, a court with a bow-shaped stream and marble bridges, and on three terraces of white marble the hall of the throne
 under two roofs of yellow tiles; halls to either side, pavilions at the corners."""
 from grandeast import *  # noqa: F401,F403
+import grandart  # noqa: F401
 
 C = 50
 
@@ -89,6 +90,12 @@ def kara(P):
     inside(k, P)
     for dz in (-1, 0, 1): [k.g.set(C + q, 0, 62 + dz, '#pave') for q in range(-8, 9)]
     k.screen(C - 5, C + 5, 62, 0, 6, 'wall', 'trim', 'roof')               # 影壁
+    # ------------------------------------------------------------------------------------ the dragon that lies over the gate (r114: what castle this is, seen at one glance)
+    k.roles.update(jade=(['oxidized_cut_copper', 'prismarine_bricks', 'dark_prismarine'], dict(foot=0, base=.42, cloud=.9, scale=4, eave=0)), jade2=(['dark_prismarine', 'warped_planks'], dict(foot=0, base=.5, cloud=.6, eave=0)), belly=(['smooth_sandstone', 'bamboo_planks'], dict(foot=0, base=.35, cloud=.6, eave=0)),
+                   fin=(['red_concrete', 'red_concrete', 'crimson_planks'], dict(foot=0, base=.3, cloud=.6, eave=0)), gold=(['gold_block', 'raw_gold_block'], dict(foot=0, base=.1, cloud=.4, eave=0)), cloud=(['snow_block', 'smooth_quartz', 'calcite'], dict(foot=0, base=.25, cloud=.6, eave=.3)))
+    k.serpent([(9, 26, 58), (12, 33, 70), (20, 41, 80), (31, 45, 88), (42, 44, 80), (49, 39, 70), (59, 37, 67), (69, 41, 73), (74, 49, 82), (68, 56, 91), (59, 55, 96), (54, 50, 95)], lambda t: .7 + 2.4 * math.sin(math.pi * min(.5, t * .8)) ** 1.1 if t < .62 else 3.1 - .5 * (t - .62) / .38)
+    k.head((51, 47, 96), (-.35, -.38, .86), s=1.25); k.leg((31, 43, 86), (27, 39, 92), (28, 33, 91)); k.leg((71, 45, 78), (77, 41, 83), (74, 34, 86)); k.leg((60, 38, 68), (61, 37, 75), (57, 37, 79))
+    for x, y, z, w in ((22, 34, 93, 7), (82, 43, 86, 7), (42, 53, 84, 6), (66, 34, 97, 6)): k.cloudlet(x, y, z, w)
     return k
 
 

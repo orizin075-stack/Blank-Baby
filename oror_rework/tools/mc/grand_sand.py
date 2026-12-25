@@ -1,6 +1,7 @@
 """grand_sand.py (r114): the palace of the desert after the Taj Mahal, the Registan and the Alhambra: a tall portal set with blue tiles, a court with a long pool between palms and arcades, a great turquoise dome over the hall of the throne, lesser
 domes about it, four minarets."""
 from grandkit import *  # noqa: F401,F403
+import grandart  # noqa: F401
 
 C = 50
 TILE = ('lapis_block', 'cyan_terracotta', 'light_blue_terracotta', 'prismarine_bricks', 'yellow_terracotta', 'white_terracotta')
@@ -105,6 +106,9 @@ def sand(P):
     k.gate = dict(z=88, half=2, y=(F + 1, F + 7), under=(90, 95), x=C); k.start = (C, 1, 94)
     k.gunstand(24, F + H, 87); k.gunstand(76, F + H, 87)
     k.screen(C - 5, C + 5, 78, 2, 6, 'wall', 'trim', 'trim', 'lapis_block')     # nobody sees in from the gate
+    # ------------------------------------------------------------------------------------ the bird over the gate (r114)
+    k.roles.update(gold=(['gold_block', 'raw_gold_block', 'gold_block'], dict(foot=0, base=.2, cloud=.6, eave=0)), bl=(['lapis_block', 'blue_concrete'], dict(foot=0, eave=0)), tl=(['prismarine_bricks', 'warped_planks'], dict(foot=0, eave=0)), beak=(['orange_terracotta'], dict(foot=0)))
+    top = max(q[1] for q, s in k.g.c.items() if abs(q[0] - C) < 2 and q[2] == 88 and s != AIR); [k.g.set(C + a, top + v, 87 + b, '#trim' if v in (1, 6) or max(abs(a), abs(b)) == 2 and v == 2 else '#wall') for v in range(1, 7) for a in range(-2, 3) for b in range(-2, 3) if v in (1, 6) or max(abs(a), abs(b)) < 2]; k.bird(C, top + 7, 87, 18, 'gold', 'gold', 'tl', 'bl')
     return k
 
 

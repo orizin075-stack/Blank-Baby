@@ -115,6 +115,7 @@ class Castle:
             pal, opt = v if isinstance(v, tuple) else (v, {}); self.roles[k] = (pal.split() if isinstance(pal, str) else pal, dict(foot=9, base=.22, cloud=.62, scale=5.5, eave=.34) | opt)
 
     M = staticmethod(Mat)
+    slim = (1.0, 1.0)
 
     # ================================================================================================ the ground
     def pave(self, x0, z0, x1, z1, y, s, edge=None, test=None, under=None):
@@ -362,7 +363,8 @@ class Castle:
         return int(math.ceil(peak))
 
     def spire(self, cx, cz, r, y, h, role='roof', shape='round', flare=1.3, p=1.0, tip=None, lucarne=True, trim='trim', ball=None):
-        """A steep roof on a tower, eased out at the eaves, hollow, with little windows and a ball and point."""
+        """A steep roof on a tower, eased out at the eaves, hollow, with little windows and a ball and point. slim: how much taller, and how far it is drawn in between eaves and point (a needle, not a cone)."""
+        if r >= 3: h = int(h * self.slim[0]); p = self.slim[1] if p == 1.0 else p
         g, R, T = self.g, Mat(role), Mat(trim); D = metric(shape); rad = lambda i: (r + flare * math.exp(-i * .55)) * max(0., 1 - i / h) ** p if i <= h else 0
         for i in range(0, h + 1):
             a, b = rad(i), rad(i + 1); n = int(a + 1.5)
@@ -561,6 +563,21 @@ class Castle:
                     for y in (1, 2, 3): g.set(x, top + y, z, AIR)
                     x, z = at(s + way * q, -th + 1); g.set(x, top + 1, z, AIR)
                     for y in range(y0 + 1, top): g.put(*(lambda a: (a[0], y, a[1]))(at(s + way * q, o)), W.b)
+
+    def ivy(self, n=60, box=None, roles=('wall', 'base', 'trim'), leaf='oak_leaves', seed=7):
+        """Ivy climbs where walls have stood long: from the foot up in ragged tongues, leaves where it is thick; not on one side as on the other."""
+        g, R = self.g, random.Random(seed); T = tuple('#' + r for r in roles); foot = [k for k, s in g.c.items() if s in T and 1 <= k[1] - self.floors.get((k[0], k[2]), 0) <= 5 and any(g.empty(k[0] + d[0], k[1], k[2] + d[1]) for d in DIRS.values()) and (box is None or box[0] <= k[0] <= box[2] and box[1] <= k[2] <= box[3])]
+        R.shuffle(foot)
+        for (x, y, z) in foot:
+            fs = [(f, d) for f, d in DIRS.items() if g.empty(x + d[0], y, z + d[1])]
+            if not fs or n <= 0: continue
+            f, (dx, dz) = fs[0]; n -= 1; sx, sz = abs(dz), abs(dx); W = R.randint(3, 7); top = R.randint(7, 20)
+            for q in range(-W, W + 1):
+                h = int(top * (1 - (abs(q) / (W + 1)) ** 1.6) * (.7 + .5 * R.random()))
+                for v in range(0, h):
+                    a, b = x + sx * q, z + sz * q; s = g.get(a, y + v, b); p = (a + dx, y + v, b + dz)
+                    if s is None or s[0] != '#' or '|' in s or not g.empty(*p) or (p[0], p[2]) not in self.floors and v == 0 and False: continue
+                    g.set(*p, S(leaf, distance='1', persistent='true', waterlogged='false') if R.random() < .28 * (1 - v / max(1, h)) + .06 and v > 0 else 'vine[east=%s,north=%s,south=%s,up=false,west=%s]' % tuple(str(OPP[f] == e).lower() for e in ('east', 'north', 'south', 'west')))
 
     def masu(self, x0, z0, x1, z1, y, h, exit='w', at=None, role='wall', trim='trim', base='base', walk='#pave', half=1, high=4):
         """A square within the gate (枡形; the bent entrance of the crusaders' castles): who has forced the gate stands in a well between walls that are manned, and the way on is not before him but at his side. Open to the south, where the gate is.
@@ -794,11 +811,27 @@ class Castle:
                     a, b = x + sx * q + dx * k, z + sz * q + dz * k; e = k == d or abs(q) == w
                     ff = OPP[f] if k == d else (('east' if sx else 'south') if q < 0 else ('west' if sx else 'north')); g.set(a, y + s + 1, b, (T.st(ff) if e else T.b) if not (q == 0 and s < 0) else c)
                     for h in range(2, 8): g.set(a, y + s + h, b, AIR)
-        Y = y + steps
-        for q in (-1, 0, 1):
-            for h in range(1, back + (1 if q == 0 else 0)): g.set(x + sx * q - dx, Y + h, z + sz * q - dz, gold if q == 0 or h == back - 1 else self.P['plank'])
+        Y = y + steps; dark = 'black_wool' if 'black' not in c else 'gray_wool'; P_ = lambda q, k: (x + sx * q - dx * k, z + sz * q - dz * k); tall = max(back + 2, 7)
+        for q in range(-2, 3):                                          # the back: a tall frame of gold, buttoned cloth in it, a crown on top (what stands for a palace in one piece: the throne and the crown)
+            for h in range(1, tall + (1 if abs(q) < 2 else -1)):
+                a, b = P_(q, 1); fr = abs(q) == 2 or h == tall or h == tall - 1 and abs(q) == 1; g.set(a, Y + h, b, gold if fr else c if (q + h) % 2 else dark)
+        a, b = P_(0, 1); g.set(a, Y + tall + 1, b, 'redstone_block' if not self.dark else 'amethyst_block'); [g.set(*(lambda p: (p[0], Y + tall + 1, p[1]))(P_(q, 1)), gold) for q in (-1, 1)]; g.set(a, Y + tall + 2, b, gold)
         g.set(x, Y + 1, z, 'red_nether_brick_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]' % OPP[f] if self.dark else 'dark_oak_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]' % OPP[f]); g.set(x - dx, Y, z - dz, gold)
-        for q in (-1, 1): g.set(x + sx * q, Y + 1, z + sz * q, gold); g.set(x + sx * q * (half - 0), Y + 1, z + sz * q * (half - 0), T.wl); g.set(x + sx * q * half, Y + 2, z + sz * q * half, lantern(self.P['lamp']))
+        for q in (-1, 1):
+            g.set(x + sx * q, Y + 1, z + sz * q, gold); a, b = x + sx * q * half, z + sz * q * half
+            for h, s in ((1, gold), (2, self.P['fence']), (3, gold), (4, 'candle[candles=4,lit=true,waterlogged=false]')): g.set(a, Y + h, b, s)                    # a candlestick of three arms
+            for e in (-1, 1):
+                p, r = a + sx * e, b + sz * e
+                if g.empty(p, Y + 3, r) and g.empty(p, Y + 4, r) and e * q > 0: g.set(p, Y + 3, r, gold); g.set(p, Y + 4, r, 'candle[candles=3,lit=true,waterlogged=false]')
+        for q, e in ((q, e) for e in (3, 4, 5, 6, 7, 8) for q in (half + 3, -half - 3, half + 2, -half - 2, half + 4, -half - 4)):          # the country's book on its desk, where one comes up to the throne
+            a, b = x + sx * q + dx * e, z + sz * q + dz * e
+            if g.empty(a, y + 1, b) and g.empty(a, y + 2, b) and not g.empty(a, y, b): g.set(a, y + 1, b, 'lectern[facing=%s,has_book=true,powered=false]' % f); break
+        folds = (c, c.replace('_wool', '_concrete'), dark)                                                                                          # curtains in folds behind it, drawn aside, a pelmet with a fringe of gold
+        for q in range(-half - 3, half + 4):
+            for h in range(0, tall + 5):
+                deep = 2 if (q + 60) % 3 else 3; a, b = P_(q, deep); open_ = abs(q) < half - (h < 5) and h < tall + 2
+                if h >= tall + 3: a, b = P_(q, 2); g.put(a, Y + h, b, gold if h == tall + 3 and (q + 60) % 2 == 0 else c)
+                elif not open_: g.put(a, Y + h, b, gold if h == 5 and abs(q) >= half - 1 else folds[1] if (q + 60) % 3 == 0 else folds[0])
 
     def carpet(self, x0, z0, x1, z1, y, col=None, edge=None):
         g = self.g; c = (col or self.P['banner']).replace('_wool', '_carpet')
@@ -852,7 +885,7 @@ class Castle:
             r = g.c[k][1:].split('|')[0]; by.setdefault(r, []).append(k)
         L1, L2 = lattice(self.seed + 1), lattice(self.seed + 2); H = lattice(self.seed + 3)
         for r, ks in by.items():
-            pal, o = self.roles[r]; A = np.array(ks); x, y, z = A.T; X, Y, Z = x - lo[0], y - lo[1], z - lo[2]
+            pal, o = self.roles[r]; o = dict(foot=9, base=.22, cloud=.62, scale=5.5, eave=.34) | o; A = np.array(ks); x, y, z = A.T; X, Y, Z = x - lo[0], y - lo[1], z - lo[2]
             base = np.array([min((fl[(a + i, c + j)] for i in (-3, -1, 0, 1, 3) for j in (-3, -1, 0, 1, 3) if (a + i, c + j) in fl and fl[(a + i, c + j)] <= b), default=0) for a, b, c in ks])
             s = o['base'] + o['cloud'] * (cloud(L1, x, y, z, o['scale']) * .68 + cloud(L2, x, y, z, o['scale'] * .45) * .32 - .5)
             if o['foot']: s = s + .72 * np.clip(1 - (y - base) / o['foot'], 0, 1) ** 1.35

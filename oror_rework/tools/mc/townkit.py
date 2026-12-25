@@ -19,7 +19,7 @@ FULL = {'home_1': [('bed', 'high', 2), ('chest', 'low', 1), ('craft', 'low', 1),
         'home_3': [('bed', 'high', 4), ('chest', 'low', 1), ('barrel', 'low', 2), ('craft', 'low', 1), ('smoker', 'low', 1), ('loom', 'low', 1), ('shelf', 'high', 3), ('pot', 'low', 2), ('chest', 'high', 1)],
         'store': [('chest', 'low', 5), ('barrel', 'low', 7), ('hay', 'low', 6), ('pot', 'low', 2)],
         'forge': [('blast', 'low', 2), ('smith', 'low', 2), ('anvil', 'low', 2), ('craft', 'low', 1), ('stonecutter', 'low', 1), ('grindstone', 'low', 1), ('chest', 'low', 2), ('barrel', 'low', 2), ('cauldron', 'low', 1), ('rack', 'low', 3)],
-        'tavern': [('bed', 'high', 6), ('smoker', 'low', 2), ('chest', 'low', 1), ('barrel', 'low', 5), ('shelf', 'high', 2), ('pot', 'low', 2)],
+        'tavern': [('lectern', 'low', 1), ('bed', 'high', 6), ('smoker', 'low', 2), ('chest', 'low', 1), ('barrel', 'low', 5), ('shelf', 'high', 2), ('pot', 'low', 2)],
         'barracks': [('bed', 'high', 8), ('chest', 'low', 2), ('fletch', 'low', 1), ('smith', 'low', 1), ('rack', 'low', 4), ('barrel', 'low', 2), ('chest', 'high', 1)],
         'tower': [('chest', 'low', 1), ('barrel', 'low', 1)]}
 

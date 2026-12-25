@@ -628,9 +628,9 @@ public final class Realms extends SavedData {
             return;
         }
         Lot lot = switch (name) {
-            case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 11);
+            case "gate" -> edge(level, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 16);
             case "tower", "corner" -> w.equals("tower") ? street(level, r, w, p, 5 + r.tries, 18, r.half - 6, 5)
-                : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 14);
+                : edge(level, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 18);
             case "keep" -> site(level, r, p);
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
@@ -685,7 +685,7 @@ public final class Realms extends SavedData {
         Lot l = new Lot();
         l.plan = w;
         l.turn = turn;
-        return Land.fits(level, r, l, p, r.center.getX() + dx, r.center.getZ() + dz, tolerance) ? l : null;
+        return Land.fits(level, r, l, p, r.center.getX() + dx, r.center.getZ() + dz, tolerance, true) ? l : null;
     }
 
     /** Land the castle's builders need, there while someone is in the town (the pack's own five chunks do not reach that far); it goes again six seconds after the last asking. */
@@ -818,7 +818,7 @@ public final class Realms extends SavedData {
                     why[4]++;
                     continue;
                 }
-                double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.12 + out * 0.25 + (side == 0 ? -2 : 0);
+                double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.4 + out * 0.25 + (side == 0 ? -2 : 0);
                 score += Terrace.approach(level, l, p) < 0 ? 12 : 0;
                 if (score < r.keepScore) {
                     r.keepScore = score;

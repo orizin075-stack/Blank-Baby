@@ -2,6 +2,7 @@
 broad stair the inner court, the palace across the back of it, five floors under steep roofs, the great stair tower at its side, the square keep, the chapel with its flying buttresses."""
 import math
 from grandkit import *  # noqa: F401,F403
+import grandart  # noqa: F401
 
 C = 50
 
@@ -15,6 +16,7 @@ def west(P):
                floor=('spruce_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
                pave=('smooth_stone polished_andesite andesite stone gravel cobblestone', dict(base=.35, cloud=.9, foot=0, eave=.1, scale=4)))
     k.roles['roof'] = ('warped_planks warped_planks dark_prismarine dark_prismarine'.split(), dict(foot=0, base=.5, cloud=.9, scale=5, eave=.1))
+    k.slim = (1.38, 1.32); k.roles['gold'] = (['gold_block', 'raw_gold_block', 'gold_block'], dict(foot=0, base=.2, cloud=.5, eave=0))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); IN = 9                        # the inner ward lies so high
     # ------------------------------------------------------------------------------------ the ground: the ward, the moat, the bridge
     k.pave(10, 52, 90, 88, 0, '#pave')
@@ -114,6 +116,8 @@ def west(P):
     inside(k, P, Y)
     k.gate = dict(z=89, half=2, y=(1, 6), under=(91, 97), x=C); k.start = (C, 1, 98)
     k.gunstand(27, 18, 90); k.gunstand(73, 18, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
+    k.crown(75, 30, 64, 7.4, 10, 4)                                     # (r114) the king's crown on the tallest tower
+    k.ivy(60, (1, 40, 60, 99)); k.ivy(22, (60, 4, 99, 60), seed=9)         # (thick on the west side, thin on the other)
     return k
 
 

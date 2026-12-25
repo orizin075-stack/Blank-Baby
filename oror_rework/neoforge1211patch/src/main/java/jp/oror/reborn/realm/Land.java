@@ -145,7 +145,12 @@ final class Land {
             }
         }
         lot.aux = some[8] - some[0] + wet / 40;                         // (the less water the better)
-        if (set && !quay && Terrace.approach(l, lot, p) < 0) {
+        // (r114) a house may have a puddle under it, which is filled up; it does not stand in a lake
+        boolean house = quay && !lot.plan.startsWith("keep");
+        if (house && wet * 6 > lot.w * lot.d) {
+            return false;
+        }
+        if (set && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
             return false;                                               // no way up to its door
         }
         BoundingBox mine = lot.box(set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
@@ -262,7 +267,7 @@ final class Land {
             o.plan = name;
             o.turn = t.turn;
             looked++;
-            if (!fits(l, r, o, p, r.center.getX() + t.dx, r.center.getZ() + t.dz, tolerance) || Math.abs(o.y - r.center.getY()) > 14) {
+            if (!fits(l, r, o, p, r.center.getX() + t.dx, r.center.getZ() + t.dz, tolerance + Math.max(p.w, p.d) / 6, !Terrace.soft(r, name)) || Math.abs(o.y - r.center.getY()) > 20) {
                 continue;
             }
             double score = t.score + o.aux * 2.2 + Math.abs(o.y - r.center.getY()) * 0.6;
@@ -287,7 +292,7 @@ final class Land {
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE, sum = 0;
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
-                int h = gen.getBaseHeight(x + i * 30, z + j * 30, Heightmap.Types.OCEAN_FLOOR_WG, l, random);
+                int h = gen.getBaseHeight(x + i * 44, z + j * 44, Heightmap.Types.OCEAN_FLOOR_WG, l, random);
                 if (h <= l.getSeaLevel()) {
                     return -1;
                 }
@@ -300,7 +305,7 @@ final class Land {
         if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) {
             return -1;
         }
-        if (hi - lo > 16) {
+        if (hi - lo > 18) {
             return -1;
         }
         // (r113, "ちょうどよい土地を探したり") level first; then wood and grass about it rather than sand, ice or bare rock, and not up on a mountain

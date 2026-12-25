@@ -155,7 +155,7 @@ public final class SiteTest {
                     int lo = 999, hi = -999, mid = 0;
                     for (int i = -2; i <= 2 && lo > l.getSeaLevel(); i++) {
                         for (int j = -2; j <= 2; j++) {
-                            int h = gen.getBaseHeight(x + i * 20, z + j * 20, Heightmap.Types.OCEAN_FLOOR_WG, l, rnd);
+                            int h = gen.getBaseHeight(x + i * 34, z + j * 34, Heightmap.Types.OCEAN_FLOOR_WG, l, rnd);
                             lo = Math.min(lo, h);
                             hi = Math.max(hi, h);
                             mid = i == 0 && j == 0 ? h : mid;
@@ -253,8 +253,8 @@ public final class SiteTest {
                 Lot lot = null;
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
-                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 11)
-                        : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 14)
+                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
+                        : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
                         : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
                 if (lot == null) {

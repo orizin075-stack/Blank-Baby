@@ -128,8 +128,8 @@ public final class TownRaise {
         for (int t = 0; t < 4 && lot == null && p != null; t++) {
             r.tries = t;
             lot = switch (name) {
-                case "gate" -> Realms.edge(l, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 14);
-                case "corner" -> Realms.edge(l, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 16);
+                case "gate" -> Realms.edge(l, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 16);
+                case "corner" -> Realms.edge(l, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 18);
                 case "bastion" -> Realms.bastion(l, r, p);
                 case "field" -> Land.find(l, r, w, p, 14, r.half - 8, 4 + 2 * t);
                 default -> Realms.street(l, r, w, p, 6 + 2 * t, 11, r.half - 6, 6 + 2 * t);
