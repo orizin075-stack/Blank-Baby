@@ -1,5 +1,5 @@
 """palace_dark.py (r114, the user: "城全部していいよ", "もっとファンタジとかも参考にね　荘厳に美しく"): the castle of an order, after the Marienburg, on a rock like Saint Michael's: an outer ward with armoury and hospital behind a wall of eight-sided towers; the middle castle on a ledge of the rock, the grand master's palace with its corner turrets
-to one side, the great refectory to the other; a stair of two flights cut into the crag under a gate; and on the height, a hundred and ten over the moat, the cathedral with its flying arches. A gallery on tall arches runs from the palace out to a tower in the wall (at the Marienburg the Dansker). Dark stone, pale tuff at the edges, crimson roofs, violet light."""
+to one side, the great refectory to the other; a stair of two flights cut into the crag under a gate; and on the height, a hundred and ten over the moat, the cathedral with its flying arches. Dark stone, pale tuff at the edges, crimson roofs, violet light."""
 import math
 from granddark import *  # noqa: F401,F403
 from grandkit import *  # noqa: F401,F403
@@ -136,13 +136,11 @@ def master(k, x0, z0):
     for x in (x0, x1):
         for z in (z0, z1): k.turret(x, z, 3, t - 9, t + 7, 14)
     for z in (z0 + 10, z0 + 24): k.lancet(x1, L1 + 11, z, 'east', 1, 7, GD.GL); k.lancet(x0, L1 + 11, z, 'west', 1, 7, GD.GL)
-    k.arch(x1, L1, z0 + 17, 'east', 1, 6, 4, orders=2, pointed=True)
+    k.arch(x0 + 11, L1, z1, 'south', 1, 6, 4, orders=2, pointed=True)
     import palace_west as PW
-    PW.stairs(k, x0 + 3, z0 + 3, L1, (9, 9), 'south'); k.table(x0 + 11, z0 + 8, x0 + 12, z0 + 16, L1 + 1); [k.chandelier(x0 + 11, L1 + 8, z, 2) for z in (z0 + 12, z0 + 25)]; k.carpet(x0 + 5, z0 + 17, x1 - 2, z0 + 18, L1 + 1, 'purple_wool')
+    PW.stairs(k, x0 + 3, z0 + 3, L1, (9, 9), 'south'); k.table(x0 + 11, z0 + 8, x0 + 12, z0 + 16, L1 + 1); [k.chandelier(x0 + 11, L1 + 8, z, 2) for z in (z0 + 12, z0 + 25)]; k.carpet(x0 + 11, z0 + 19, x0 + 12, z1 - 2, L1 + 1, 'purple_wool')
     a = L1 + 9; k.pillars([(x0 + 10, z) for z in (z0 + 10, z0 + 17, z0 + 24)], a + 1, a + 8); k.shelves(x1 - 2, z0 + 18, x1 - 2, z0 + 22, a + 1, 4); k.table(x0 + 13, z0 + 5, x0 + 15, z0 + 6, a + 1); k.chest(x1 - 3, a + 1, z0 + 3, 'south'); k.chest(x0 + 4, a + 1, z1 - 3, 'north'); g.set(x1 - 4, a + 1, z1 - 4, 'enchanting_table', {'id': 'minecraft:enchanting_table'})
     b = L1 + 18; [k.bed(x1 - 3, b + 1, z, 'west') for z in (z0 + 6, z0 + 12, z0 + 26)]; k.chest(x0 + 3, b + 1, z1 - 4, 'east'); k.chest(x1 - 3, b + 1, z1 - 4, 'west'); [k.chandelier(x0 + 10, y + 7, z0 + 20, 1) for y in (a, b)]
-    # the gallery on arches out to the tower in the wall
-    k.bridge(9, 109, x0 + 4, 109, L1 + 6, 5, 1) if False else None
 
 
 def refectory(k, x0, z0):
@@ -160,7 +158,7 @@ def refectory(k, x0, z0):
             for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
                 p = (m + dx * i, L1 + 12 + min(6, int(6 * (i / 6) ** .6 + .5)), z + dz * i)
                 if x0 + 1 < p[0] < x1 - 1 and z0 + 1 < p[2] < z1 - 1: g.put(*p, T.b)
-    k.arch(x0, L1, z0 + 17, 'west', 1, 6, 4, orders=2, pointed=True); k.arch(m, L1, z1, 'south', 1, 5, 3, orders=1, pointed=True)
+    k.arch(m, L1, z1, 'south', 1, 5, 3, orders=1, pointed=True)
     for s in (-1, 1): k.table(m + s * 4, z0 + 7, m + s * 4, z1 - 8, L1 + 1) if False else [k.table(m + s * 4, a, m + s * 4, a + 6, L1 + 1) for a in (z0 + 5, z0 + 23, z0 + 32)]
     [k.chandelier(m + s * 4, L1 + 17, z, 6, 2) for s in (-1, 1) for z in (z0 + 12, z0 + 30)]
     for z in (z0 + 3, z1 - 3): [k.chest(m + s * 6, L1 + 1, z, 'south' if z < z0 + 9 else 'north') for s in (-1, 1)]
