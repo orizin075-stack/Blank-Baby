@@ -70,6 +70,8 @@ def ask(d,world,say=None):
     told=[];ex=[]
     def hear(p):
         x=told[-1]
+        if p==Q.MADE:return '書く'
+        if p=='> ':return 'はい'                                    # r39: it is what they meant
         if p=='例 > ':return ex.pop(0) if ex else ''
         if x.startswith('（'):return world[x[3:]]['answer'] if x[3:] in world else formula(x[3:])
         w=world[next(t for t in reversed(told) if t.startswith('「'))[1:-1]];ex[:]=[] if say else [f"{e['text']} = {e['answer']}" for e in w['teach']];return say or w['answer']

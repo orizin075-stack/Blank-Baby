@@ -165,7 +165,7 @@ def talk(d,say,answer,example):
     p=subprocess.Popen([sys.executable,'-B',str(root/'run_tukuyo.py'),*(['--runtime-trust-file',anchor] if anchor else []),'--data',str(d),'chat'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     while chunk:=os.read(p.stdout.fileno(),65536):
         raw+=chunk;out=raw.decode('utf-8','ignore')
-        for prompt,lines in (('あなた > ',say),('答え > ',answer),('例 > ',example)):
+        for prompt,lines in ((Q.MADE,iter(['書く'])),('あなた > ',say),('答え > ',answer),('例 > ',example)):
             if out.endswith(prompt) and raw.endswith(prompt.encode()):
                 last=out.splitlines()[-2] if '\n' in out else '';m=re.search(r'TUKUYO > （\d）(.+)$',last)
                 line=formula(m[1]) if prompt=='答え > ' and m else next(lines);p.stdin.write((line+'\n').encode());p.stdin.flush();raw+=b'\n';break

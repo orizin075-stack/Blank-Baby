@@ -601,15 +601,58 @@ def why_odd(z):
     if z.get('amounts'):return f"教わった計算を、もっと大きい数（{'、'.join(z['amounts'])}）で考えてみると、{z['answer']} になってしまいます。{seen}"
     return f"「{z['text']}」の答えが {z['answer']} なのは、変な気がします。{seen}"
 
-def _taught_by_hand(hear,say,text,answer):
-    """the examples, and what it finds odd in them put to the person at once: a slip of the pen is put right before it is said. (answer, examples, why no way of reading was found)"""
+def _lesson_no(data,text):
+    """how often this problem was asked about: another time it makes other problems, and the same ones when the screen was closed in between"""
+    e=growth.Unread(data).load()['entries'].get(growth.Unread.entry_id(' '.join(text.split()))) or {};return len((e.get('wish') or {}).get('turns') or [])
+MADE='この答え > ';WRITES=('書く','かく','自分で書く','じぶんで書く')      # the prompt under a problem it made; the person would write the examples
+class _Writes(Exception):pass                                     # with the answer to the problem itself, as it is now
+def _made(hear,say,text,answer,seed=0):
+    """r39: it makes problems like this one, and the person only answers. (the answer, the examples, why no way of reading was found); _Writes: they would write them"""
+    from .making import lesson
+    text=' '.join(text.split());now=answer;asked=0
+    def number(prompt):
+        def typed(p):
+            x=hear(p)
+            if x.strip(' 　。') in WRITES:raise _Writes(now)
+            return x
+        v=_number(typed,say,prompt);return None if v in (None,NOT_TOLD[0],NOT_KNOWN[0]) else v
+    def ask(t):
+        nonlocal asked
+        say('もうひとつ、おねがいします。' if asked else 'わたしが、にた問題を作ってみます。答えだけ教えてください（おかしな問題なら「決まらない」、自分で例を書くなら「書く」）。');asked+=1;say('「'+t+'」');return number(MADE)
+    def look(t,a):
+        nonlocal now
+        say(f'「{t}」の答えは {a} と聞きました。'+('ほかの答えと、計算が合いません。' if asked else 'その答えになる計算が、わたしには見つかりません。')+'合っていますか（はい／なおす）。');x=hear('> ').strip()
+        if x.startswith(('なお','直','いいえ','no','n')):say('では、答えをもう一度おねがいします。');a=number('答え > ')
+        else:a=written(x) if x[:1].isdigit() else None           # they may write it at once
+        if a is not None and t==text:now=a
+        return a
+    z=lesson(text,answer,ask,look,seed);return z['answer'],[f"{e['text']} = {e['answer']}" for e in z['examples']],z['why']
+
+def _taught_by_hand(hear,say,text,answer,seed=0):
+    """a lesson at the screen: it makes the examples and they answer (r39), or they write them; what it finds odd is put to the person
+    at once: a slip of the pen is put right before it is said (r38). (answer, examples, why no way of reading was found)"""
     from .sense import odd_lesson
-    while True:
-        ex,why=_examples(hear,say,text,answer);z=odd_lesson(text,answer,[{'text':t.strip(),'answer':b.strip()} for t,_,b in (x.rpartition('=') for x in ex)])
-        if not z:return answer,ex,why
+    sure=False;writes=False
+    def back(z):
+        """it stays as it is: True; else they would put it right"""
         say(why_odd(z)+'このままでいいですか（はい／なおす）。')
-        if not hear('> ').strip().startswith(('なお','直','いいえ','no','n')):return answer,ex,why
-        say('では、答えから、もう一度書いてください。');a=_number(hear,say,'答え > ')
+        if not hear('> ').strip().startswith(('なお','直','いいえ','no','n')):return True
+        say('では、答えから、もう一度書いてください。');return False
+    while True:
+        z=not sure and odd_lesson(text,answer)
+        if z:
+            sure=back(z)
+            if not sure:
+                a=_number(hear,say,'答え > ')
+                if a in (None,NOT_TOLD[0],NOT_KNOWN[0]):return answer,[],None
+                answer=a;continue
+        if not writes:
+            try:answer,ex,why=_made(hear,say,text,answer,seed);writes=why in ('NO_AMOUNT_TO_CHANGE','NOT_ANSWERED','NOTHING_MORE_TO_ASK')
+            except _Writes as e:answer,=e.args;writes=True
+        if writes:ex,why=_examples(hear,say,text,answer)
+        z=odd_lesson(text,answer,[{'text':t.strip(),'answer':b.strip()} for t,_,b in (x.rpartition('=') for x in ex)])
+        if not z or sure or back(z):return answer,ex,why
+        a=_number(hear,say,'答え > ')
         if a in (None,NOT_TOLD[0],NOT_KNOWN[0]):return answer,ex,why
         answer=a
 
@@ -652,13 +695,13 @@ def talk(data,hear,say):
         say(f"{called(to[0])}、{LOOK if r['wish']['kind']=='ahead' else REVIEW}答えだけでだいじょうぶです（わからないなら、空のまま）。")
         also=answers();typed=[{'teacher':to[0],'also':also}];return _talked(data,r,[{'teacher':to[0],'also':[a or None for a in also]}],typed,None)
     say(f"{'、'.join(map(called,to))}、この問題がひとりでは読めませんでした。{because(_fond(data,r['wish'].get('about')),r['wish'].get('glad'))[0]}")
-    say('「'+r['wish']['text']+'」');say(f'答えと、同じ言い方の問題を{EXAMPLES}つ、答えつきで教えてください。'+(f'そのあとで、ほかの問題の答えも{len(tests)}つ聞きます。' if tests else ''))
+    say('「'+r['wish']['text']+'」');say('答えを教えてください。つぎに、わたしがにた問題をいくつか作るので、その答えも教えてください。'+(f'そのあとで、ほかの問題の答えも{len(tests)}つ聞きます。' if tests else ''))
     for t in to:
         say((f'{called(t)}の' if len(to)>1 else '')+'答えを書いてください（決まらないなら「決まらない」、わからないなら「わからない」、あとにするなら空のまま）。')
         a=_number(hear,say,'答え > ');ex=[]
         if a is None:return {'said':'わかりました。教えてもらえるまで待っています。','took':None,'typed':None,'wish':r['wish']}
         cannot,unknown=a==NOT_TOLD[0],a==NOT_KNOWN[0]
-        if not cannot and not unknown:a,ex,why=_taught_by_hand(hear,say,r['wish']['text'],a)
+        if not cannot and not unknown:a,ex,why=_taught_by_hand(hear,say,r['wish']['text'],a,_lesson_no(data,r['wish']['text']))
         also=answers()
         replies+=said(t,None if cannot or unknown else a,ex,cannot,unknown,also);typed.append({'teacher':t,'answer':a,'examples':ex,'also':also})
     return _talked(data,r,replies,typed,why)
@@ -668,7 +711,8 @@ def _talked(data,r,replies,typed,why):
     got=take(data,replies)
     from tukuyo_v977.whole_state import sync
     sync(data);out=CAME.get(got['came'],got['came'])
-    if got['came']=='not_learned' and why:out+=WHY_NOT.get(why,'')
+    if got['came']=='no_examples' and why:out='ありがとう。答えはわかりました。'
+    if got['came'] in ('not_learned','no_examples') and why:out+=WHY_NOT.get(why,'でも、この言い方の読み方は、わたしにはまだ書けません。')
     if got['came']==NOT_BELIEVED and any(x.get('right') is None for x in got.get('tests') or []):out+='いっしょに聞いた問題の答えも教えてもらえたら、覚えます。'
     if got.get('odd'):out+=why_odd(got['odd'])+('2回聞いても変だと思うので、この問題は、ここでは覚えないでおきます。それでも合っているなら、「4」で、もう一度教えられるようにしてください。' if got['odd']['times_said']>1 else 'もう一度聞くまで、覚えないでおきます。')
     if got.get('two_answers'):

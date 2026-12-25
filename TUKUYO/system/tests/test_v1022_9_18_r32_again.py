@@ -69,6 +69,8 @@ def test_an_individual_asks_again(tmp_path):
     def hear(p):
         q=told[-1]
         if q.startswith('（'):t=q[3:];return now.get(t) or (lessons[t][0][1] if t in lessons else '17' if ' packed ' in t else formula(t))
+        if p==Q.MADE:return '書く'                                 # r39: this one writes the examples
+        if p=='> ':return 'はい'
         text=now['asked'];l=lessons.get(text)
         if p=='答え > ':now['n']=1;return l[0][1] if l else '17'
         if not l or now['n']>=len(l):return ''

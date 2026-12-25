@@ -68,6 +68,7 @@ def talk(d,world,more,again):
     told=[];s={'more':more,'ex':[]}
     def hear(p):
         x=told[-1]
+        if p==Q.MADE:return '書く'
         if p=='例 > ':return s['ex'].pop(0) if s['ex'] else ''
         if p=='> ':
             if again=='なおす':s['more']=0

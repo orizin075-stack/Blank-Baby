@@ -53,6 +53,7 @@ class Person:
         if p=='問題 > ':return next(s.tries)
         if p=='> ':return 'はい'
         if p.startswith('つづけて'):return 'いいえ'
+        if p==Q.MADE:return '書く'                                 # r39: this one writes the examples
         if p=='例 > ':return next(s.ex,'')
         if t.startswith('（'):return s.also(t[3:])
         q=next(x for x in reversed(s.told) if x.startswith('「'))[1:-1];l=LESSONS.get(q)
@@ -76,7 +77,7 @@ def test_a_session_with_a_person(child,tmp_path,monkeypatch):
 def test_nothing_typed_is_lost_and_it_can_be_tried_again(child,tmp_path):
     d=tmp_path/'d';shutil.copytree(child,d);P.show(d,[DISH[0][0]]);told=[]
     def person(answers):
-        it=iter(answers);return lambda p:formula(told[-1][3:]) if told[-1].startswith('（') else next(it)
+        it=iter(answers);return lambda p:formula(told[-1][3:]) if told[-1].startswith('（') else '書く' if p==Q.MADE else next(it)
     r=Q.talk(d,person(['たくさん','14',DISH[1][0],'33',f'{DISH[2][0]} = 28','','']),told.append)      # not a number: asked again; an example without its answer: asked for; a wrong one: it says why
     assert any('数が読みとれませんでした' in x for x in told) and any('どの例にも合う計算が' in x for x in told) and r['took']['came']=='not_learned' and 'どの例にも合う計算が' in r['said'] and r['typed'][0]['examples']==[f'{DISH[1][0]} = 33',f'{DISH[2][0]} = 28']
     assert Q.look(d,['先生'])['wish'] is None and Q.once_more(d)==1 and Q.once_more(d)==0 and Q.look(d,['先生'])['wish']['text']==DISH[0][0]

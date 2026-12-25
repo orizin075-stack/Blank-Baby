@@ -95,5 +95,5 @@ def test_the_conversation_says_what_it_thinks(tmp_path):
     d=tmp_path/'d';assert cli(d,'init')['ok'];cli(d,'g4-solve','--llm','off','--',SARA[0][0]);told=[]
     def hear(p):
         if told[-1].startswith('（1）'):return '1'
-        return formula(told[-1][3:]) if told[-1].startswith('（') else '' if p=='例 > ' else '14'
+        return formula(told[-1][3:]) if told[-1].startswith('（') else '' if p=='例 > ' else '書く' if p==Q.MADE else '14'      # r39: writes the examples (here none)
     out=Q.conversation(d,hear,told.append);assert 'まだ覚えないでおきます' in out and '私' not in out and 'わたしは' in out and 'だと思います' in out

@@ -143,6 +143,7 @@ class Person:
         t=s.told[-1]
         if p=='番号 > ':return '0' if s.done else '1'
         if p.startswith('つづけて'):return 'はい'
+        if p==Q.MADE:return '書く'                                 # r39: these write the examples themselves, as they did when this was measured
         if p=='例 > ':return next(s.ex,'')
         if p=='> ':
             if 'このままでいいですか' not in t:return 'はい'
