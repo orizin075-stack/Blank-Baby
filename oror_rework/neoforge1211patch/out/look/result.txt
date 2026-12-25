@@ -1,127 +1,141 @@
-196 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-297 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-357 press selectWorld.create
-358 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-458 screenshot popup_ConfirmScreen
-458 press gui.yes
-459 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-485 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-485 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-485 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-485 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-485 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-485 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-486 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-487 chat: OrorTester has made the advancement [Suit Up]
-487 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-487 chat: OrorTester has made the advancement [Ice and Fire]
-518 screen none in LOADING
-527 chat: Your game mode has been updated to Creative Mode
-548 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-566 stage at -96 87 -104
-718 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-758 royal only: planned to tick 11880
-883 at the capital -516 163 -709
-1019 chat: 【王都・南区】遠征隊（2名・戦力232）が「tower sand」（apotheosis）への遠征の準備を始めました
-1333 chat: 【王都・南区】遠征隊（2名・戦力232）が「skeletosaurus nest」（legendary_monsters）への遠征の準備を始めました
-1338 frame r01_capital_south after 520 ticks (not all drawn)
-1338 screenshot r01_capital_south
-1358 at the capital -570 110 -786
-1631 chat: 【王都・南区】村が「村」に発展しました（村人24人）
-1855 chat: 【王都・南東区】村が「村」に発展しました（村人9人）
-1887 chat: 【王都・南西区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-1906 chat: 【王都・南東区】遠征隊（2名・戦力314）が「tower leaf」（apotheosis）への遠征の準備を始めました
-1918 frame r02_capital_gate_s after 520 ticks (not all drawn)
-1918 screenshot r02_capital_gate_s
-1938 at the capital -589 110 -784
-2012 chat: 【王都・南区】遠征隊が「skeletosaurus nest」（legendary_monsters）へ出発しました
-2012 chat: 【王都・南西区】遠征隊（3名・戦力348）が「monastery」（dungeons_arise）への遠征の準備を始めました
-2232 chat: 【王都・南区】遠征隊（2名・戦力375）が「licowitch tower」（alexscaves）への遠征の準備を始めました
-2284 chat: 【王都・南区】遠征隊（6名・戦力1156）がダンジョンへの遠征の準備を始めました
-2498 frame r03_capital_gate_low after 520 ticks (not all drawn)
-2498 screenshot r03_capital_gate_low
-2518 at the capital -636 116 -842
-2776 chat: 【王都・南西区】村が「村」に発展しました（村人9人）
-2776 chat: 【王都・西区】村が「村」に発展しました（村人10人）
-2897 chat: 【王都・南区】遠征隊が「licowitch tower」（alexscaves）へ出発しました
-3078 frame r04_capital_ward after 520 ticks (not all drawn)
-3078 screenshot r04_capital_ward
-3098 at the capital -576 126 -850
-3530 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-3658 frame r05_capital_court after 520 ticks (not all drawn)
-3658 screenshot r05_capital_court
-3678 at the capital -498 130 -874
-3717 chat: 【王都・南東区】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
-4238 frame r06_capital_garden after 520 ticks (not all drawn)
-4238 screenshot r06_capital_garden
-4313 at the capital -646 168 -1134
-4383 chat: 【王都・北区】遠征隊（2名・戦力232）が「mining system」（dungeons_arise）への遠征の準備を始めました
-4488 chat: 【王都・北西区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-4541 chat: 【王都・北区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-4618 chat: 【王都・北区】村が「村」に発展しました（村人15人）
-4818 frame r07_capital_north after 520 ticks (not all drawn)
-4818 screenshot r07_capital_north
-4853 at the capital -516 123 -821
-5203 chat: 【王都・南区】【ベルニカ王国】の行商隊（1人）が【ヨルムガ王国】へ出発しました　荷：Cobblestone×32、Wheat×32
-5398 frame r08_capital_wall_walk after 520 ticks (not all drawn)
-5398 screenshot r08_capital_wall_walk
-5418 at the capital -546 106 -836
-5444 chat: 【王都・南東区】遠征隊（2名・戦力294）がダンジョンへの遠征の準備を始めました
-5444 chat: 【王都・南東区】遠征隊がダンジョンへ出発しました
-5542 chat: 【王都・南西区】【ベルニカ王国】の行商隊が到着し、取引しました　納品：Cobblestone×32、Wheat×32　支払い：エメラルド×1、Bread×2、Wheat×4、Hay Bale×4、Leather×1 ほか
-5978 frame r09_capital_casemate after 520 ticks (not all drawn)
-5978 screenshot r09_capital_casemate
-5998 at the capital -576 119 -959
-6558 frame r10_capital_throne after 520 ticks (not all drawn)
-6558 screenshot r10_capital_throne
-6578 at the capital -576 118 -906
-7138 frame r11_capital_hall after 520 ticks (not all drawn)
-7138 screenshot r11_capital_hall
-7158 at the capital -726 118 -952
-7214 chat: 【王都・西区】遠征隊（6名・戦力696）がダンジョンへの遠征の準備を始めました
-7247 chat: 【王都・南西区】遠征隊（2名・戦力232）が「abandoned factory」（golemdungeons）への遠征の準備を始めました
-7261 chat: 【王都・北西区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-7263 chat: 【王都・西区】遠征隊（3名・戦力348）が「cyclops cave」（iceandfire）への遠征の準備を始めました
-7718 frame r12_capital_cathedral after 520 ticks (not all drawn)
-7718 screenshot r12_capital_cathedral
-7738 at the capital -562 108 -729
-8003 chat: 【王都・南区】【ヨルムガ王国】の行商隊（1人）が【フィオレ王国】へ出発しました　荷：Cobblestone×32、Wheat Seeds×32
-8003 chat: 【王都・南区】【グラナート王国】の行商隊（3人）が【ドラヴィア王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-8298 frame r13_capital_street_s after 520 ticks (not all drawn)
-8298 screenshot r13_capital_street_s
-8318 at the capital -386 108 -932
-8386 chat: 【王都・北東区】遠征隊（2名・戦力305）がダンジョンへの遠征の準備を始めました
-8388 chat: 【王都・東区】遠征隊（4名・戦力464）が「mining complex」（dungeons_arise）への遠征の準備を始めました
-8412 chat: 【王都・東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-8878 frame r14_capital_street_e after 520 ticks (not all drawn)
-8878 screenshot r14_capital_street_e
-8915 at the capital -806 153 -824
-8958 chat: 【王都・南西区】遠征隊（3名・戦力348）が「fishing hut」（dungeons_arise）への遠征の準備を始めました
-9458 frame r15_capital_roofs_w after 520 ticks (not all drawn)
-9458 screenshot r15_capital_roofs_w
-9478 at the capital -576 298 -884
-10038 frame r16_capital_top after 520 ticks (not all drawn)
-10038 screenshot r16_capital_top
-10079 at the capital -866 114 -1144
-10192 chat: 【王都・北西区】遠征隊（4名・戦力464）が「mausoleum」（iceandfire）への遠征の準備を始めました
-10243 chat: 【王都・北西区】村が「村」に発展しました（村人5人）
-10618 frame r17_capital_camp_w after 520 ticks (not all drawn)
-10618 screenshot r17_capital_camp_w
-10691 at the capital -426 122 -1236
-10851 chat: 【王都・北東区】遠征隊（2名・戦力232）が「warped fungussus nest」（legendary_monsters）への遠征の準備を始めました
-10856 chat: §6[王都] §f王都の御用商人が【イシュタリア王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-10899 chat: 【王都・北東区】村が「村」に発展しました（村人14人）
-10899 chat: 【王都・北東区】村が「村」に発展しました（村人5人）
-11032 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-11198 frame r18_capital_camp_n after 520 ticks (not all drawn)
-11198 screenshot r18_capital_camp_n
-11219 at the capital -846 110 -944
-11276 chat: 【王都・西区】Lv.1 Villagerが【グラナート王国】から移り住みました
-11778 frame r19_capital_avenue_w after 520 ticks (not all drawn)
-11778 screenshot r19_capital_avenue_w
-11836 at the capital -336 130 -654
-11922 chat: 【王都・南東区】遠征隊（2名・戦力232）が「small blimp」（dungeons_arise）への遠征の準備を始めました
-12085 chat: 【王都・南東区】遠征隊（2名・戦力303）が「donut arch」（alexscaves）への遠征の準備を始めました
-12358 frame r20_capital_camp_s after 520 ticks (not all drawn)
-12358 screenshot r20_capital_camp_s
-12398 finished: complete (royal only)
+304 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+405 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+465 press selectWorld.create
+466 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+566 screenshot popup_ConfirmScreen
+566 press gui.yes
+567 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+597 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+604 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+604 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+604 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+604 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+604 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+604 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+614 chat: OrorTester has made the advancement [Suit Up]
+614 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+614 chat: OrorTester has made the advancement [Ice and Fire]
+614 chat: 【ドラヴィア王国】この地は村人の王国です
+614 chat: 【ドラヴィア王国】村の中心近くに銃工房（改造台）を設けました
+614 chat: 【ドラヴィア王国】遠征隊（6名・戦力756）が「illusioner shack」（friendsandfoes）への遠征の準備を始めました
+624 chat: 【ベルニカ王国】この地は村人の王国です
+684 chat: 【西の里】村が「村」に発展しました（村人15人）
+745 screen none in LOADING
+754 chat: Your game mode has been updated to Creative Mode
+775 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+790 stage at 80 136 48
+945 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, oror_supreme_bosses:imperial_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:hk_416, oror_supreme_bosses:royal_sage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, oror_supreme_bosses:imperial_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:hk_416, oror_supreme_bosses:royal_bodyguard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:vector, oror_supreme_bosses:royal_bodyguard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:vector, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, oror_supreme_bosses:royal_archmage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, oror_supreme_bosses:royal_sage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
+985 castles only: planned to tick 22160
+1405 screenshot g_guards_1
+1475 screenshot g_guards_2
+1780 chat: 【ベルニカ王国】この地は村人の王国です
+1780 chat: 【ベルニカ王国】村の中心近くに銃工房（改造台）を設けました
+2045 chat: 【ドラヴィア王国】遠征隊が「illusioner shack」（friendsandfoes）へ出発しました
+2410 chat: 【ベルニカ王国】遠征隊（6名・戦力1626）がダンジョンへの遠征の準備を始めました
+2805 screenshot t_folk_kara_1
+2860 chat: 【ベルニカ王国】遠征隊（6名・戦力894）が「ruined pyramid」（legendary_monsters）への遠征の準備を始めました
+2875 screenshot t_folk_kara_2
+2945 screenshot t_folk_kara_3
+3015 screenshot t_folk_kara_4
+3773 chat: 【ベルニカ王国】遠征隊がダンジョンへ出発しました
+4325 screenshot t_folk_wa_1
+4344 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
+4395 screenshot t_folk_wa_2
+4465 screenshot t_folk_wa_3
+4535 screenshot t_folk_wa_4
+5845 screenshot t_folk_1
+5915 screenshot t_folk_2
+5985 screenshot t_folk_3
+6055 screenshot t_folk_4
+7365 screenshot t_folk_sand_1
+7435 screenshot t_folk_sand_2
+7505 screenshot t_folk_sand_3
+7575 screenshot t_folk_sand_4
+8885 screenshot t_folk_terra_1
+8955 screenshot t_folk_terra_2
+9025 screenshot t_folk_terra_3
+9095 screenshot t_folk_terra_4
+10405 screenshot t_folk_snow_1
+10475 screenshot t_folk_snow_2
+10545 screenshot t_folk_snow_3
+10615 screenshot t_folk_snow_4
+11925 screenshot t_folk_jungle_1
+11995 screenshot t_folk_jungle_2
+12065 screenshot t_folk_jungle_3
+12135 screenshot t_folk_jungle_4
+13445 screenshot t_dark_1
+13454 chat: 【ベルニカ王国】遠征隊がダンジョンへ出発しました
+13487 chat: 【ベルニカ王国】【ベルニカ王国】の行商隊（6人）が【ドラヴィア王国】へ出発しました　（国境を越える旅です）　Unemployedは向こうに移り住みます
+13515 screenshot t_dark_2
+13585 screenshot t_dark_3
+13655 screenshot t_dark_4
+14183 chat: 【ドラヴィア王国】【ベルニカ王国】の行商隊が到着し、取引しました　納品：なし　支払い：エメラルド×0
+14183 chat: 【ドラヴィア王国】Clericが【ベルニカ王国】から移り住みました
+14965 screenshot t_dark_ash_1
+15035 screenshot t_dark_ash_2
+15105 screenshot t_dark_ash_3
+15175 screenshot t_dark_ash_4
+16485 screenshot t_dark_ice_1
+16555 screenshot t_dark_ice_2
+16625 screenshot t_dark_ice_3
+16695 screenshot t_dark_ice_4
+17035 screenshot k_folk_kara_1
+17125 screenshot k_folk_kara_2
+17195 screenshot k_folk_kara_3
+17285 screenshot k_folk_kara_4
+17625 screenshot k_folk_wa_1
+17689 chat: 【ベルニカ王国】遠征隊がダンジョンから帰還しました（全員無事）　近くのダンジョン（112, 50, 112）を攻略してスポナーを破壊　持ち帰り：Bone×25、String×14、Gunpowder×11、Iron Ingot×19、Gold Ingot×4、Coal×17、Redstone Dust×24、Emerald×13、Ender Pearl×6、Obsidian×4 ほか
+17715 screenshot k_folk_wa_2
+17729 chat: 【ヨルムガ王国】この地は村人の王国です
+17785 screenshot k_folk_wa_3
+17875 screenshot k_folk_wa_4
+18215 screenshot k_folk_1
+18305 screenshot k_folk_2
+18375 screenshot k_folk_3
+18376 chat: 【ベルニカ王国】銃工房で「M4A1」を製作し、Lv.4 Villagerに持たせました
+18465 screenshot k_folk_4
+18805 screenshot k_folk_sand_1
+18895 screenshot k_folk_sand_2
+18965 screenshot k_folk_sand_3
+19055 screenshot k_folk_sand_4
+19395 screenshot k_folk_terra_1
+19430 chat: 【ヨルムガ王国】村の中心近くに銃工房（改造台）を設けました
+19430 chat: 【ヨルムガ王国】遠征隊（2名・戦力376）がダンジョンへの遠征の準備を始めました
+19485 screenshot k_folk_terra_2
+19555 screenshot k_folk_terra_3
+19645 screenshot k_folk_terra_4
+19723 chat: 【ベルニカ王国】銃工房で「KAR-98K」を製作し、Lv.4 Villagerに持たせました
+19985 screenshot k_folk_snow_1
+20075 screenshot k_folk_snow_2
+20145 screenshot k_folk_snow_3
+20235 screenshot k_folk_snow_4
+20575 screenshot k_folk_jungle_1
+20665 screenshot k_folk_jungle_2
+20735 screenshot k_folk_jungle_3
+20825 screenshot k_folk_jungle_4
+21049 chat: 【ベルニカ王国】銃工房で「AK-47」を製作し、Lv.4 Villagerに持たせました
+21165 screenshot k_dark_1
+21252 chat: 【ヨルムガ王国】遠征隊が集まらず、遠征を見送りました
+21255 screenshot k_dark_2
+21325 screenshot k_dark_3
+21415 screenshot k_dark_4
+21755 screenshot k_dark_ash_1
+21845 screenshot k_dark_ash_2
+21915 screenshot k_dark_ash_3
+22005 screenshot k_dark_ash_4
+22345 screenshot k_dark_ice_1
+22380 chat: 【ベルニカ王国】銃工房で「SVD」を製作し、Lv.4 Villagerに持たせました
+22435 screenshot k_dark_ice_2
+22505 screenshot k_dark_ice_3
+22595 screenshot k_dark_ice_4
+22695 screenshot g_guards_rest
+22725 screenshot g_common_foe_0
+22733 screenshot g_common_foe_1
+22741 screenshot g_common_foe_2
+22749 screenshot g_common_foe_3
+22830 screenshot g_strong_foe_0
+22842 screenshot g_strong_foe_1
+22854 screenshot g_strong_foe_2
+22866 screenshot g_strong_foe_3
+22878 screenshot g_strong_foe_4
+22905 finished: complete (castles only)
