@@ -1,104 +1,109 @@
-385 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-486 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-546 press selectWorld.create
-547 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-647 screenshot popup_ConfirmScreen
-647 press gui.yes
-648 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-680 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-680 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-680 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-680 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-680 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-680 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-681 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-684 chat: OrorTester has made the advancement [Suit Up]
-684 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-684 chat: OrorTester has made the advancement [Ice and Fire]
-887 screen none in LOADING
-896 chat: Your game mode has been updated to Creative Mode
-917 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-929 stage at 320 126 -928
-1087 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:bee -> net.minecraft.client.renderer.entity.BeeRenderer holding 0 minecraft:air]
-1127 royal only: planned to tick 9560
-1262 at the capital -804 132 -245
-1438 chat: 【王都・南区】遠征隊（5名・戦力580）が「burning arena」（cataclysm）への遠征の準備を始めました
-1707 frame r01_capital_south after 520 ticks (not all drawn)
-1707 screenshot r01_capital_south
-1728 at the capital -858 79 -322
-2011 chat: 【王都・南区】村が「村」に発展しました（村人16人）
-2019 chat: 【王都・南区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-2238 chat: 【王都・南東区】村が「村」に発展しました（村人15人）
-2287 frame r02_capital_gate_s after 520 ticks (not all drawn)
-2287 screenshot r02_capital_gate_s
-2314 at the capital -894 75 -330
-2372 chat: 【王都・南西区】遠征隊（2名・戦力232）が「heavenly challenger」（dungeons_arise）への遠征の準備を始めました
-2473 chat: 【王都・南西区】遠征隊（3名・戦力348）が「pixie village」（iceandfire）への遠征の準備を始めました
-2659 chat: 【王都・南区】遠征隊（2名・戦力375）がダンジョンへの遠征の準備を始めました
-2747 chat: 【王都・南区】遠征隊（6名・戦力1155）が「small blimp」（dungeons_arise）への遠征の準備を始めました
-2832 chat: 【王都・南区】遠征隊が「burning arena」（cataclysm）へ出発しました
-2867 frame r03_capital_gate_low after 520 ticks (not all drawn)
-2867 screenshot r03_capital_gate_low
-2888 at the capital -824 91 -372
-3252 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-3338 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-3447 frame r04_capital_ward after 520 ticks (not all drawn)
-3447 screenshot r04_capital_ward
-3468 at the capital -864 85 -402
-3926 chat: 【王都・南区】遠征隊が「small blimp」（dungeons_arise）へ出発しました
-4027 frame r05_capital_court after 520 ticks (not all drawn)
-4027 screenshot r05_capital_court
-4048 at the capital -786 99 -410
-4052 chat: 【王都・東区】遠征隊（2名・戦力232）が「lighthouse」（dungeons_arise）への遠征の準備を始めました
-4607 frame r06_capital_garden after 520 ticks (not all drawn)
-4607 screenshot r06_capital_garden
-4706 at the capital -934 137 -670
-4949 chat: 【王都・北西区】遠征隊（4名・戦力464）が「illager windmill」（dungeons_arise）への遠征の準備を始めました
-5029 chat: 【王都・北区】遠征隊（5名・戦力580）が「mushroom village」（dungeons_arise）への遠征の準備を始めました
-5187 frame r07_capital_north after 520 ticks (not all drawn)
-5187 screenshot r07_capital_north
-5295 at the capital -804 88 -364
-5767 frame r08_capital_wall_walk after 520 ticks (not all drawn)
-5767 screenshot r08_capital_wall_walk
-5787 at the capital -834 75 -372
-5990 chat: 【王都・南東区】遠征隊（2名・戦力292）がダンジョンへの遠征の準備を始めました
-5990 chat: 【王都・東区】遠征隊が「lighthouse」（dungeons_arise）へ出発しました
-6347 frame r09_capital_casemate after 520 ticks (not all drawn)
-6347 screenshot r09_capital_casemate
-6348 chat: 【王都・南区】【アルデア王国】の行商隊（1人）が【王都】へ出発しました　荷：Cobblestone×32、Wheat×32
-6367 at the capital -864 88 -495
-6927 frame r10_capital_throne after 520 ticks (not all drawn)
-6927 screenshot r10_capital_throne
-6947 at the capital -864 87 -442
-7507 frame r11_capital_hall after 520 ticks (not all drawn)
-7507 screenshot r11_capital_hall
-7527 at the capital -1014 87 -488
-7731 chat: 【王都・西区】村が「村」に発展しました（村人28人）
-7787 chat: 【王都・西区】遠征隊（2名・戦力232）が「frostbitten temple」（legendary_monsters）への遠征の準備を始めました
-7789 chat: 【王都・西区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-7889 chat: 【王都・南西区】村が「村」に発展しました（村人4人）
-8002 chat: §6[王都] §f【アルデア王国】の行商隊が到着し、取引しました　納品：Cobblestone×32、Wheat×32　支払い：エメラルド×2、Bread×2、Steak×2、Glass×1、Lantern×1
-8038 chat: §6[王都] §f王都の御用商人が【アルデア王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-8087 frame r12_capital_cathedral after 520 ticks (not all drawn)
-8087 screenshot r12_capital_cathedral
-8107 at the capital -850 77 -265
-8469 chat: 【王都・南区】【ルクセリア王国】の行商隊（5人）が【フィオレ王国】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-8469 chat: 【王都・南区】【フィオレ王国】の行商隊（2人）が【アルデア王国】へ出発しました　荷：Cobblestone×32、Wheat Seeds×32　Lv.1 Villagerは向こうに移り住みます
-8469 chat: 【王都・南西区】【フィオレ王国】の行商隊（3人）が【ヨルムガ王国】へ出発しました　Unemployedは向こうに移り住みます
-8667 frame r13_capital_street_s after 520 ticks (not all drawn)
-8667 screenshot r13_capital_street_s
-8688 at the capital -674 77 -468
-8734 chat: 【王都・東区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-9059 chat: 【王都・北東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-9078 chat: 【王都・南東区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-9247 frame r14_capital_street_e after 520 ticks (not all drawn)
-9247 screenshot r14_capital_street_e
-9269 at the capital -1094 122 -360
-9325 chat: 【王都・南西区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-9827 frame r15_capital_roofs_w after 520 ticks (not all drawn)
-9827 screenshot r15_capital_roofs_w
-9850 at the capital -864 267 -420
-9963 chat: 【王都・南区】【フィオレ王国】の行商隊が【アルデア王国】から戻りました　持ち帰り：Bread×2、Wheat×4、Hay Bale×4、Leather×1 ほか
-10407 frame r16_capital_top after 520 ticks (not all drawn)
-10407 screenshot r16_capital_top
-10447 finished: complete (royal only)
+229 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+330 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+390 press selectWorld.create
+391 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+491 screenshot popup_ConfirmScreen
+491 press gui.yes
+492 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+522 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+522 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+522 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+522 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+522 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+522 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+522 chat: OrorTester has made the advancement [Feed The Machine]
+523 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+524 chat: OrorTester has made the advancement [Suit Up]
+524 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+524 chat: OrorTester has made the advancement [Ice and Fire]
+690 screen none in LOADING
+699 chat: Your game mode has been updated to Creative Mode
+720 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+736 stage at 64 87 96
+890 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:zombie -> net.minecraft.client.renderer.entity.ZombieRenderer holding 0 minecraft:air, minecraft:zombie -> net.minecraft.client.renderer.entity.ZombieRenderer holding 0 minecraft:air]
+930 royal only: planned to tick 9560
+1070 at the capital -68 167 1115
+1205 chat: 【王都・南区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+1493 chat: 【王都・南東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
+1510 frame r01_capital_south after 520 ticks (not all drawn)
+1510 screenshot r01_capital_south
+1530 at the capital -122 114 1038
+1760 chat: 【王都・南区】遠征隊（2名・戦力232）が「small blimp」（dungeons_arise）への遠征の準備を始めました
+1849 chat: 【王都・南西区】村が「村」に発展しました（村人11人）
+1849 chat: 【王都・南区】村が「村」に発展しました（村人14人）
+1849 chat: 【王都・南東区】村が「村」に発展しました（村人4人）
+2090 frame r02_capital_gate_s after 520 ticks (not all drawn)
+2090 screenshot r02_capital_gate_s
+2113 at the capital -158 110 1030
+2224 chat: 【王都・南西区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+2536 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
+2572 chat: 【王都・南西区】遠征隊（3名・戦力549）がダンジョンへの遠征の準備を始めました
+2572 chat: 【王都・南区】遠征隊（3名・戦力581）がダンジョンへの遠征の準備を始めました
+2670 frame r03_capital_gate_low after 520 ticks (not all drawn)
+2670 screenshot r03_capital_gate_low
+2690 at the capital -88 126 988
+2940 chat: 【王都・南東区】村が「村」に発展しました（村人31人）
+3140 chat: 【王都・東区】村が「村」に発展しました（村人33人）
+3250 frame r04_capital_ward after 520 ticks (not all drawn)
+3250 screenshot r04_capital_ward
+3270 at the capital -128 120 958
+3341 chat: 【王都・南西区】村が「村」に発展しました（村人12人）
+3741 chat: 【王都・南西区】遠征隊がダンジョンへ出発しました
+3830 frame r05_capital_court after 520 ticks (not all drawn)
+3830 screenshot r05_capital_court
+3850 at the capital -50 134 950
+3854 chat: 【王都・南東区】遠征隊（2名・戦力232）が「space station」（legendary_monsters）への遠征の準備を始めました
+4410 frame r06_capital_garden after 520 ticks (not all drawn)
+4410 screenshot r06_capital_garden
+4484 at the capital -198 172 690
+4634 chat: 【王都・北西区】遠征隊（3名・戦力348）が「shiraz palace」（dungeons_arise）への遠征の準備を始めました
+4741 chat: 【王都・北区】遠征隊（4名・戦力464）が「licowitch tower」（alexscaves）への遠征の準備を始めました
+4963 chat: 【王都・北区】村が「村」に発展しました（村人15人）
+4990 frame r07_capital_north after 520 ticks (not all drawn)
+4990 screenshot r07_capital_north
+5012 at the capital -68 123 996
+5160 chat: 【王都・東区】遠征隊（5名・戦力651）が「soul black smith」（cataclysm）への遠征の準備を始めました
+5322 chat: 【王都・南区】【イシュタリア王国】の行商隊（1人）が【フィオレ王国】へ出発しました　荷：Cobblestone×32、Wheat Seeds×32
+5570 frame r08_capital_wall_walk after 520 ticks (not all drawn)
+5570 screenshot r08_capital_wall_walk
+5590 at the capital -98 110 988
+5762 chat: 【王都・南東区】遠征隊が「space station」（legendary_monsters）へ出発しました
+6150 frame r09_capital_casemate after 520 ticks (not all drawn)
+6150 screenshot r09_capital_casemate
+6170 at the capital -128 123 865
+6522 chat: §6[王都] §f王都の御用商人が【ベルニカ王国】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
+6730 frame r10_capital_throne after 520 ticks (not all drawn)
+6730 screenshot r10_capital_throne
+6750 at the capital -128 122 918
+7310 frame r11_capital_hall after 520 ticks (not all drawn)
+7310 screenshot r11_capital_hall
+7331 at the capital -278 122 872
+7370 chat: 【王都・西区】遠征隊（2名・戦力232）が「plague asylum」（dungeons_arise）への遠征の準備を始めました
+7466 chat: 【王都・西区】遠征隊（5名・戦力580）が「merchant campsite」（dungeons_arise）への遠征の準備を始めました
+7517 chat: 【王都・西区】遠征隊（2名・戦力232）が「lava eater spawn」（legendary_monsters）への遠征の準備を始めました
+7890 frame r12_capital_cathedral after 520 ticks (not all drawn)
+7890 screenshot r12_capital_cathedral
+7911 at the capital -114 112 1095
+7962 chat: 【王都・南西区】遠征隊がダンジョンへ出発しました
+8131 chat: 【王都・南西区】【アルデア王国】の行商隊（6人）が【ミルディン王国】へ出発しました　荷：Coal×36、Apple×32、Torch×32　Unemployedは向こうに移り住みます
+8470 frame r13_capital_street_s after 520 ticks (not all drawn)
+8470 screenshot r13_capital_street_s
+8492 at the capital 62 112 892
+8531 chat: 【王都・東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+8601 chat: 【王都・東区】村が「村」に発展しました（村人8人）
+8601 chat: 【王都・東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
+8731 chat: 【王都・北東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+8754 chat: 【王都・南東区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+9050 frame r14_capital_street_e after 520 ticks (not all drawn)
+9050 screenshot r14_capital_street_e
+9070 at the capital -358 157 1000
+9080 chat: 【王都・西区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+9123 chat: 【王都・南西区】遠征隊（3名・戦力423）がダンジョンへの遠征の準備を始めました
+9630 frame r15_capital_roofs_w after 520 ticks (not all drawn)
+9630 screenshot r15_capital_roofs_w
+9653 at the capital -128 302 940
+9738 chat: 【王都・南区】遠征隊（2名・戦力383）が「illager windmill」（dungeons_arise）への遠征の準備を始めました
+9938 chat: 【王都・南西区】遠征隊（2名・戦力359）がダンジョンへの遠征の準備を始めました
+10210 frame r16_capital_top after 520 ticks (not all drawn)
+10210 screenshot r16_capital_top
+10250 finished: complete (royal only)
