@@ -264,6 +264,9 @@ final class Land {
                     if (r.across(x0, z0, x0 + w - 1, z0 + d - 1)) {
                         continue;
                     }
+                    if (taken(r, x0, z0, w, d)) {                       // (the best places by the score are those beside the houses that stand, and most of them in one: the search looked at nothing else and found no ground)
+                        continue;
+                    }
                     int cx = x0 + w / 2, cz = z0 + d / 2;
                     double score = Math.hypot(cx, cz) * 0.3 + l.random.nextDouble() * 5;
                     boolean avenue = s[2] == 3;
@@ -290,7 +293,7 @@ final class Land {
         double least = Double.MAX_VALUE;
         int looked = 0;
         for (Try t : all) {
-            if (t.score >= least || looked > 260) {
+            if (t.score >= least || looked > 420) {
                 break;
             }
             Lot o = new Lot();
@@ -307,6 +310,17 @@ final class Land {
             }
         }
         return best;
+    }
+
+    /** Does a house stand on any of this ground (from the town's middle)? */
+    private static boolean taken(Realm r, int x0, int z0, int w, int d) {
+        int x = r.center.getX() + x0, z = r.center.getZ() + z0;
+        for (Lot o : r.lots) {
+            if (!o.bare() && x <= o.x + o.w && x + w >= o.x && z <= o.z + o.d && z + d >= o.z) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** (r114) Until the castle stands the ground before the four gates is kept free for it. */

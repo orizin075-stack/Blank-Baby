@@ -875,11 +875,17 @@ public final class CastleWar {
                 }
                 d.putInt("OrorSiegeStill", still);
                 boolean atGate = i >= way.size() - 1 && !c.broken && c.down;
-                if (still >= 50 && !atGate) {
+                // (r114) or he goes to and fro in the moat he fell into and comes no further along the way: eight seconds in the water, thirty anywhere
+                int got = i + d.getInt(WAY + "In"), lag = got > d.getInt("OrorSiegeGot") || atGate ? 0 : d.getInt("OrorSiegeLag") + (m.isInWater() ? 4 : 1);
+                d.putInt("OrorSiegeGot", Math.max(got, d.getInt("OrorSiegeGot")));
+                d.putInt("OrorSiegeLag", lag);
+                boolean arrived = i >= way.size() - 1 && d.getInt(WAY + "In") >= c.way.length - 1;
+                if ((still >= 50 || lag >= 60 && !arrived) && !atGate) {
                     d.putInt("OrorSiegeStill", 0);
+                    d.putInt("OrorSiegeLag", 0);
                     BlockPos on;
                     if (i < way.size() - 1) {
-                        int to2 = Math.min(way.size() - 1, i + 4);
+                        int to2 = Math.min(way.size() - 1, i + (still >= 50 ? 4 : 7));
                         d.putInt(WAY, to2);                             // (or he went back to where he had stood)
                         on = way.get(to2).above();
                     } else {

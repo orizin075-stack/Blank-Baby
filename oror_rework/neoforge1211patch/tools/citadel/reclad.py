@@ -34,9 +34,12 @@ def side(a):
             for y in range(65, 125):
                 s = t.get(x, y, z)
                 if s and s not in AIR: was[(x, y, z)] = s
+    # the corner forts stand on a hill of obsidian, eleven high and black: what one sees of it is masonry too, the core stays
+    black = [p for p, s in was.items() if s in ('minecraft:obsidian', 'minecraft:crying_obsidian') and any((t.get(p[0] + dx, p[1] + dy, p[2] + dz) or AIR[0]) in AIR for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0)))]
     k = Castle('outer', dict(dir='royal', lamp='lantern', wool='blue', dark=False, banner='blue_wool'), 7, work='lintel bracket blind', fine='wall', niche=(None, None), wall=('stone_bricks', dict()), trim=('polished_andesite', dict()), glass=('iron_bars', dict()))
     g = k.g
     for p, s in was.items(): g.c[p] = (None if max(abs(p[0]), abs(p[2])) < 452 and ':stone_brick' in s else raw(s)) or s      # (the farm belt's own buildings are of grey stone already)
+    for p in black: g.c[p] = '#wall'
     for x in range(x0 - 3, x1 + 4):
         for z in range(z0 - 3, z1 + 4): k.floors[(x, z)] = 65
     k.dress_done = False; k.paint(); k.turn_corners(); out = []

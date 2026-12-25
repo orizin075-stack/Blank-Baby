@@ -5,7 +5,7 @@ import collections, json, os, sys, time
 import numpy as np
 import template_io
 
-R, Y0, Y1 = 344, 62, 160
+R, Y0, Y1 = int(os.environ.get('R', 344)), int(os.environ.get('Y0', 62)), 160
 BOXES = [(-240, -179), (-237, -179)]
 FREE = ('torch', 'button', 'lever', 'plate', 'carpet', 'banner', 'sign', 'flower', 'tulip', 'poppy', 'dandelion', 'orchid', 'allium', 'azure', 'daisy', 'cornflower', 'lily', 'rose', 'peony', 'lilac', 'fern', 'sapling', 'vine', 'rail', 'tripwire',
         'mushroom', 'wheat', 'carrots', 'potatoes', 'beetroots', 'sugar_cane', 'sweet_berry', 'cobweb', 'petals', 'roots', 'candle', 'light', 'structure_void', 'snow', 'bush', 'coral_fan', 'item_frame', 'pointed_dripstone', 'glow_lichen', 'redstone_wire')
@@ -55,38 +55,40 @@ def load(t):
 
 
 def walk(V, ladder, water, start):
-    n = V.shape
-    seen = np.zeros(n, bool)
-    q = collections.deque([start])
-    seen[start] = True
-    V, ladder, water = V.tolist(), ladder.tolist(), water.tolist()
-
-    def free(x, y, z):
-        return V[x][y][z] <= .6 and V[x][y + 1][z] == 0
-
+    """What one comes to on foot from start: a step of one, a ladder, water, a fall of twelve."""
+    nx, ny, nz = V.shape
+    W = (V * 10).astype(np.uint8).tobytes()
+    up = (ladder | water).tobytes()
+    lad = ladder.tobytes()
+    X, Y = ny * nz, nz
+    seen = bytearray(nx * ny * nz)
+    s = start[0] * X + start[1] * Y + start[2]
+    seen[s] = 1
+    q = collections.deque([s])
     while q:
-        x, y, z = q.popleft()
-        out = []
-        if not (1 <= x < n[0] - 1 and 1 <= z < n[2] - 1 and 2 <= y < n[1] - 3):
+        i = q.popleft()
+        y, z = i // Y % ny, i % nz
+        if not (X <= i < (nx - 1) * X and 1 <= z < nz - 1 and 2 <= y < ny - 3):
             continue
-        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            a, b = x + dx, z + dz
-            if free(a, y, b):
-                out.append((a, y, b))
-            elif V[a][y][b] <= 1 and V[x][y + 2][z] == 0 and free(a, y + 1, b):
-                out.append((a, y + 1, b))
-        if ladder[x][y][z] or water[x][y][z]:
-            out += [(x, y + d, z) for d in (1, -1) if free(x, y + d, z)]
-        elif ladder[x][y - 1][z]:
-            out.append((x, y - 1, z))
-        for a, k, b in out:
+        out = []
+        for d in (X, -X, 1, -1):
+            j = i + d
+            if W[j] <= 6 and W[j + Y] == 0:
+                out.append(j)
+            elif W[j] <= 10 and W[i + 2 * Y] == 0 and W[j + Y] <= 6 and W[j + 2 * Y] == 0:
+                out.append(j + Y)
+        if up[i]:
+            out += [i + d for d in (Y, -Y) if W[i + d] <= 6 and W[i + d + Y] == 0]
+        elif lad[i - Y]:
+            out.append(i - Y)
+        for j in out:
             f = 0
-            while k > 1 and not ladder[a][k][b] and not water[a][k][b] and V[a][k][b] == 0 and V[a][k - 1][b] == 0 and not ladder[a][k - 1][b] and f < 13:
-                k, f = k - 1, f + 1
-            if f <= 12 and V[a][k - 1][b] != 9 and not seen[a, k, b]:
-                seen[a, k, b] = True
-                q.append((a, k, b))
-    return seen
+            while f < 13 and j >= 2 * Y and not up[j] and W[j] == 0 and W[j - Y] == 0 and not lad[j - Y] and j // Y % ny > 1:
+                j, f = j - Y, f + 1
+            if f <= 12 and W[j - Y] != 90 and not seen[j]:
+                seen[j] = 1
+                q.append(j)
+    return np.frombuffer(bytes(seen), np.uint8).reshape(nx, ny, nz).astype(bool)
 
 
 def leaves_indoors(g, names):
@@ -129,16 +131,16 @@ if __name__ == '__main__':
         print('leaves in the houses', len(L), 'cells mended', n)
         t = template_io.Template(sys.argv[1])
         g, names = load(t)
-    V = np.array([tall(n) for n in names])[g]
+    V = np.array([tall(n) for n in names], np.float32)[g]
     base = np.array([n.split(':', 1)[1].split('[')[0] for n in names])
-    seen = walk(V, (base == 'ladder')[g], (base == 'water')[g], (R, 65 - Y0, 335 + R))
+    seen = walk(V, (base == 'ladder')[g], (base == 'water')[g], (R, 65 - Y0, R + 335))
     def near(x, y, z, r=1):
         a, b, c = x + R, y - Y0, z + R
         return seen[max(0, a - r):a + r + 1, max(0, b - 1):b + 2, max(0, c - r):c + r + 1].any()
 
     G = [e for e in json.load(open(os.path.join(sys.argv[1], 'garrison.json')))['entries'] if max(abs(e['x']), abs(e['z'])) < R - 8 and Y0 < e['y'] < Y1 - 4]
     bad = [e for e in G if not near(e['x'], e['y'], e['z'])]
-    print('reached', int(seen.sum()), 'posts', len(G), 'out of reach', len(bad), collections.Counter((e['role'], e.get('post')) for e in bad).most_common(8), [(e['x'], e['y'], e['z']) for e in bad][:12])
+    print('reached', int(seen.sum()), 'posts', len(G), 'out of reach', len(bad), collections.Counter((e['role'], e.get('post')) for e in bad).most_common(8), [(e['x'], e['y'], e['z']) for e in bad][:40])
     for what, m in (('beds', np.array(['_bed[' in n and 'part=foot' in n for n in names])), ('chests', np.isin(base, ('chest', 'barrel', 'trapped_chest')))):
         P = [(int(x) - R, int(y) + Y0, int(z) - R) for x, y, z in zip(*np.nonzero(m[g]))]
         no = [p for p in P if not near(*p)]
