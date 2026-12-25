@@ -274,7 +274,14 @@ final class Terrace {
         if (w == null || q > most) {
             return;
         }
-        int top = q == 0 ? f - 1 : f - lean * q;
+        // (r114, seen: a pond that lay a block higher than the castle's floor ran in when the bank was dug away) a dike of stone round it as high as the water, and the water within is let out
+        boolean high = w[0] >= f && !stilts;
+        int top = q == 0 ? f - 1 : high && q == 1 ? w[0] : f - lean * q;
+        if (high && q == 0) {
+            for (int y = f; y <= w[0]; y++) {
+                fill.add(new Op(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState()));
+            }
+        }
         if (stilts) {
             if (q == 0 && Math.floorMod(x + z, 3) == 0) {
                 for (int y = w[1] + 1; y <= top; y++) {

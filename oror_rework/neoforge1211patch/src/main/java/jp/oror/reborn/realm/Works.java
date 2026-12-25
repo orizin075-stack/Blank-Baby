@@ -83,7 +83,7 @@ final class Works {
 
     /** (r114) How many blocks one stroke sets: the houses have four times the blocks they had, and are built in the time they took. */
     int stones() {
-        return plan == null ? 1 : Math.max(1, Math.min(6, plan.parts.size() / 500));
+        return plan == null ? 1 : Math.max(1, Math.min(8, plan.parts.size() / 350));
     }
 
     /** Where the steps before the door end. */

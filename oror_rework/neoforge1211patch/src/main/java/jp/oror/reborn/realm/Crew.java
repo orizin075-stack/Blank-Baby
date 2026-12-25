@@ -208,7 +208,7 @@ final class Crew {
         h.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
         h.mob.swing(InteractionHand.MAIN_HAND, true);
         Works.Kind first = s.kind();
-        int many = big ? 8 : r.site.stones(), n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH ? 3 * many : s.kind() == Works.Kind.ROAD ? 5 : many, took = 0;
+        int many = big ? 8 : r.site.stones(), n = big ? s.kind() == Works.Kind.EARTH ? 24 : 8 : s.kind() == Works.Kind.EARTH ? 8 * many : s.kind() == Works.Kind.ROAD ? 5 : many, took = 0;
         for (int k = 0; k < n && s != null && s.kind() != Works.Kind.LOOK && s.kind() != Works.Kind.FELL; k++) {
             int c = r.site.act(l, r, s, true);
             if (c < 0) {
@@ -241,7 +241,7 @@ final class Crew {
             stroke = now;
             h.lost = h.tries = 0;
             h.skip.clear();
-            h.wait = big ? 20 : Math.max(EVERY, Math.min(60, took * 5 / 6 / (first == Works.Kind.ROAD ? 1 : many)));       // two blocks a second
+            h.wait = big ? 20 : Math.max(EVERY, Math.min(60, took * 5 / 6 / (first == Works.Kind.ROAD ? 1 : first == Works.Kind.EARTH ? 2 * many : many)));       // two blocks a second
         } else {
             h.wait = 20;
         }

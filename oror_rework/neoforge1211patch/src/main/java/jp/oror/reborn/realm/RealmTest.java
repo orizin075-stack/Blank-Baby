@@ -357,7 +357,7 @@ public final class RealmTest {
                 m.work == null ? "-" : m.work.plan, m.work == null ? 0 : m.work.step, Crew.laid, Crew.moved, Crew.felled, Crew.hauled, Crew.paved, Crew.gathered, Crew.afar, Crew.pulled, Keeper.rounds, (int) m.store, m.head, who);
         }
         boolean all = m.has("store") && m.next > Realm.WORKS.indexOf("clear:0") && Crew.felled + r.chores >= 3 && Crew.laid > 200 && (dark || Keeper.rounds > 0);
-        if (!all && t < 11000) {
+        if (!all && t < 13000) {
             return;
         }
         boolean tidy = dark || m.crew != null && Keeper.rounds > 0;
