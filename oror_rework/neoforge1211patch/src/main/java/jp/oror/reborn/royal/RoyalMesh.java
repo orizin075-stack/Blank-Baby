@@ -29,6 +29,20 @@ final class RoyalMesh {
     final boolean shines;
     private static float[] out = new float[0];
 
+    private static final java.util.Map<String, RoyalMesh> COUNTRIES = new java.util.HashMap<>();
+
+    /** (r114) The castle's men as they are clad in their country (tools/mc/royals3d.py, guard_&lt;country&gt;); null where it has none of its own. */
+    static RoyalMesh guard(String country) {
+        return COUNTRIES.computeIfAbsent(country, c -> {
+            try {
+                return new RoyalMesh("royal_guard_" + c);
+            } catch (IOException | RuntimeException ex) {
+                System.err.println("[oror_supreme_bosses] the guards' mesh " + c + ": " + ex);
+                return RoyalMesh.of(RoyalRole.GUARD);
+            }
+        });
+    }
+
     /** null for a role without one (the king has his own rigs). */
     static RoyalMesh of(RoyalRole role) {
         if (ALL.isEmpty()) {

@@ -1184,6 +1184,20 @@ public final class Look {
             command(server, String.format(java.util.Locale.ROOT, "tp %s %.1f %.1f %.1f 0 24", mc.player.getGameProfile().getName(), sx, sy + 20, sz));
         }));
         at += 300;
+        // (r114) the castles' men in their countries' clothes, near by and from where they are drawn as boxes
+        plan(at, () -> server.execute(() -> {
+            String[] who = {"", "folk_wa", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle"};
+            for (int i = 0; i < who.length; i++) {
+                command(server, String.format(java.util.Locale.ROOT, "summon oror_supreme_bosses:kingdom_guard %.1f 230 %.1f {NoAI:1b,PersistenceRequired:1b,Tags:[\"livery\"],Rotation:[0f,0f]%s}", sx + (i - 3) * 1.7, sz,
+                    who[i].isEmpty() ? "" : ",ArmorItems:[{id:\"minecraft:paper\",count:1,components:{\"minecraft:custom_data\":{OrorCountry:\"" + who[i] + "\"}}},{},{},{}]"));
+            }
+        }));
+        plan(at + 20, () -> view(mc, 0, 1.6, 6.5, 180F, 4F));
+        plan(at + 100, () -> shot(mc, "g_guards_1"));
+        plan(at + 105, () -> view(mc, 0, 1.6, -6.5, 0F, 4F));
+        plan(at + 170, () -> shot(mc, "g_guards_2"));
+        plan(at + 175, () -> server.execute(() -> command(server, "kill @e[tag=livery]")));
+        at += 200;
         // (r114) a town of each country, a hundred and forty-five blocks wide, laid out by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {
             String style = COUNTRIES[i][0], ground = COUNTRIES[i][1].equals("basalt") ? "tuff" : COUNTRIES[i][1];

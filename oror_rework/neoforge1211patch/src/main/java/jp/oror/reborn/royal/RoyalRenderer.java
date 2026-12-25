@@ -58,7 +58,8 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
             this.shadowRadius = 0.9F * mob.getScale();
             this.kingForms.render(mob, yaw, partial, pose, buffers, light);
         } else {
-            this.model.mesh = this.relief(mob) ? RoyalMesh.of(mob.role()) : null;
+            String country = Livery.of(mob);
+            this.model.mesh = !this.relief(mob) ? null : country.isEmpty() ? RoyalMesh.of(mob.role()) : RoyalMesh.guard(country);
             super.render(mob, yaw, partial, pose, buffers, light);
             // (059d) the casting roles' circles, light and sign (V20 07_royal_roles_8.md)
             try {
@@ -122,7 +123,8 @@ public final class RoyalRenderer extends MobRenderer<RoyalMob, RoyalModel> {
         if (mob.role() == RoyalRole.KING && mob.lifePhase() > 0) {
             return KING_FORMS[Math.min(3, mob.lifePhase()) - 1];
         }
-        return this.model.mesh != null ? this.model.mesh.texture : SKINS.get(mob.role());
+        String country = Livery.of(mob);
+        return this.model.mesh != null ? this.model.mesh.texture : country.isEmpty() ? SKINS.get(mob.role()) : Livery.skin(country);
     }
 
     @EventBusSubscriber(modid = "oror_supreme_bosses", value = Dist.CLIENT)

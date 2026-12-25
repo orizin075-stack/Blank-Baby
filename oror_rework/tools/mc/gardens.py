@@ -352,10 +352,14 @@ def dark_ice_3(k):
     k.lamp(C + 2, Z + 1, 0, 2); k.bench(C - 1, Z - 1, 'south', 3)
 
 
-def gardens(P):
+EXTRA = {}                                                               # what culture.py adds: three places more
+
+
+def gardens(P, which=(1, 2, 3, 4, 5, 6)):
+    import culture  # noqa: F401
     out = []
-    for i in (1, 2, 3):
-        k = importlib.import_module(MOD[P['dir']]).H('garden_%d' % i, P, 20 + i); globals()['%s_%d' % (P['dir'], i)](k); g = k.g
+    for i in which:
+        k = importlib.import_module(MOD[P['dir']]).H('garden_%d' % i, P, 20 + i); n = '%s_%d' % (P['dir'], i); (globals().get(n) or EXTRA[n])(k); g = k.g
         for q in [q for q in g.c if max(abs(q[0] - C), abs(q[2] - Z)) > R_]: g.c.pop(q)                        # (what hangs over its edge is a neighbour's)
         k.work = ''; k.paint(); k.turn_corners(); connect(g); k.done = True
         if not k.dark: k.lit()

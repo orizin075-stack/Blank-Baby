@@ -613,7 +613,8 @@ public final class Realms extends SavedData {
             return;
         }
         boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
-        // (r114, seen in the game: bare lawns between the houses) after each other work a garden in a gap of the streets, so many for the size of the town
+        // (r114, seen in the game: bare lawns between the houses; the user: "街並みや文化も") after each other work a garden in a gap of the streets, so many for the size of the town:
+        // the market first, then by turns a garden, their place of worship, the ground of their feasts
         int laid = r.gardens(), others = r.lots.size() - laid;
         boolean garden = !mine && laid < new int[] {0, 0, 2, 5, 9, 12}[r.stage()] && (others > r.gardenAt || r.next >= Realm.WORKS.size()) && r.gardenMiss < 5 && now >= r.nextGarden;
         if (r.next >= Realm.WORKS.size() && !mine && !garden) {
@@ -624,7 +625,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : garden ? "garden_" + (1 + laid % 3) : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : garden ? "garden_" + new int[] {6, 1, 4, 5, 2, 3}[laid % 6] : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -662,7 +663,7 @@ public final class Realms extends SavedData {
             case "bastion" -> bastion(level, r, p);
             case "field" -> Land.find(level, r, w, p, 14, r.half - 8, 3 + r.tries);
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
-            case "garden_1", "garden_2", "garden_3" -> Land.row(level, r, w, p, 3 + r.gardenMiss);
+            case "garden_1", "garden_2", "garden_3", "garden_4", "garden_5", "garden_6" -> Land.row(level, r, w, p, 3 + r.gardenMiss);
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
             default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
@@ -1183,6 +1184,7 @@ public final class Realms extends SavedData {
         d.putBoolean("OrorMotorStill", true);
         d.putBoolean("OrorFortDepot", true);
         d.putFloat("OrorMotorYaw", yaw);
+        jp.oror.reborn.royal.Livery.put(m, Style.of(r).id());
         if (m instanceof Raider x) {
             x.setCanJoinRaid(false);
         }
@@ -1214,6 +1216,7 @@ public final class Realms extends SavedData {
                 m.setPersistenceRequired();
                 m.getPersistentData().putUUID(KEY, r.id);
                 m.restrictTo(r.center, r.half);
+                jp.oror.reborn.royal.Livery.put(m, Style.of(r).id());
                 if (r.dark && i == 0) {
                     m.setCustomName(Component.literal("闇の王"));
                     m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_AXE));

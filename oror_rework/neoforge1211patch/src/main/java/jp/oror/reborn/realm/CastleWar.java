@@ -351,6 +351,7 @@ public final class CastleWar {
         m.addTag(MAN);
         m.getPersistentData().putUUID(OF, c.r.id);
         m.getPersistentData().putInt(POST, i);
+        jp.oror.reborn.royal.Livery.put(m, Style.of(c.r).id());
         if (m instanceof Raider x) {
             x.setCanJoinRaid(false);
             ItemStack gun = RealmBridge.gun(c.l, Style.of(c.r).tier(i % 3 == 0 ? 3 : 2));

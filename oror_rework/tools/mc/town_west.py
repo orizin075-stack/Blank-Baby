@@ -6,9 +6,9 @@ from townkit import *  # noqa: F401,F403
 def H(nm, P, seed, **k):
     P = dict(P); P.update(post='dark_oak_log[axis=y]', log='dark_oak_log', plank='dark_oak_planks', st='dark_oak_stairs', slab='dark_oak_slab', trap='spruce_trapdoor', fence='dark_oak_fence', door='spruce_door', pile='oak_log',
                           flowers=('poppy', 'allium', 'pink_tulip', 'red_tulip', 'azure_bluet', 'cornflower'), bush='flowering_azalea_leaves'); P.update(k)
-    return House(nm, P, seed, fine='stonew', frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')), wall=('calcite', dict()),
-                 stonew=('quartz_bricks calcite polished_diorite', dict(vary=.3, course=6)),
-                 base=('stone_bricks cracked_stone_bricks andesite', dict(vary=.18)), trim=('polished_diorite diorite', dict()),
+    return House(nm, P, seed, fine='stonew', frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')), wall=('smooth_quartz', dict()),
+                 stonew=('quartz_bricks smooth_quartz polished_diorite', dict(vary=.2, course=6)),
+                 base=('stone_bricks cracked_stone_bricks', dict(vary=.1)), trim=('polished_diorite diorite', dict()),
                  ridge=('dark_oak_planks', dict(foot=0)), flue=('bricks', dict()), roof=('bricks mangrove_planks', dict(course=4)), slate=('dark_prismarine warped_planks', dict(course=4)),
                  thatch=('spruce_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('glass_pane', dict()),
                  pave=('polished_andesite stone_bricks', dict(lay='tile')))

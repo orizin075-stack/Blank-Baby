@@ -338,6 +338,153 @@ def villager_general():
     return k.r
 
 
+# ==================================================================================================== the castles' men of the other countries (r114, the user: "街並みや文化も装備も"): what is worn there, from what is in the museums; the west keeps the kettle hat
+# isles: Met / Samurai Museum on kabuto, maedate, sode, kusazuri. middle kingdom: Royal Armouries' coat lacquered red and gold, Ming guards. sands: the Met's turban helmets, bulbous and fluted, with their mail. red earth: the quilted patchwork of Bornu and Hausa horsemen
+# (British Museum, MAA). north: the streltsy, "red woollen coats with a white sash across the chest" (1606). jungle: Bayon's soldiers, barefoot, a rope wound about the body, a long shield.
+def _lam(k, rows, y0, dy, w, d, plate, lace, bone='body', x=0.0, z=0.0):
+    """Rows of small plates, the lacing between them."""
+    for i in range(rows):
+        k.box(bone, (x, y0 + i * dy, z), (w, dy * .82, d), plate, 0.3, 'lame'); k.box(bone, (x, y0 + (i + .5) * dy, z), (w + .12, dy * .26, d + .12), lace, 0.08, 'lacing')
+
+
+def _tail(k, bone, pts, a, mat, b=0.3):
+    SC.sweep(k.b[bone], pts, a, b, mat, k=8, caps=('flat', 'point'), name='tail', info={'hem': False})
+
+
+@recipe
+def guard_folk_wa():
+    """The isles: a black-lacquered helmet with a gold crescent, broad shoulder boards laced in red, skirts of plates, a sword at the hip and a small banner at the back."""
+    k = K('guard_folk_wa'); b = k.box; blk, blk2, gold = Me('#30333f'), Me('#454957'), Me('#e0b040'); red, navy, white, straw = C('#b9322c'), C('#2b4674'), C('#ece6d6'), C('#c8a860')
+    k.face(eye='#4a3426', brow='#241c1a', top=8.4)
+    b('head', (0, -9.0, 0), (9.6, 2.8, 9.6), blk, 1.0, 'hachi'); b('head', (0, -10.9, 0), (7.6, 1.8, 7.6), blk2, 0.7, 'hachi_top'); b('head', (0, -12.0, 0), (1.8, .8, 1.8), gold, 0.3, 'tehen')
+    for s in (-1, 1): b('head', (s * 2.6, -9.6, 0), (.4, 3.4, 9.8), blk2, 0.1, 'rib')
+    b('head', (0, -7.6, -5.3), (8.2, .7, 2.4), blk, 0.3, 'mabizashi'); b('head', (0, -7.9, 0), (9.9, .6, 9.9), gold, 0.12, 'rim')
+    for i in range(3): b('head', (0, -6.2 + i * 2.0, 1.7 + i * .35), (10.6 + i * 1.3, 1.5, 7.6 + i * .7), blk if i % 2 == 0 else blk2, 0.3, 'shikoro', skip=()); b('head', (0, -5.2 + i * 2.0, 1.8 + i * .35), (10.8 + i * 1.3, .45, 7.8 + i * .7), red, 0.1, 'lacing')
+    for s in (-1, 1):
+        b('head', (s * 5.7, -6.8, -3.2), (1.0, 2.6, 2.2), red, 0.3, 'fukigaeshi'); b('head', (s * 6.0, -6.8, -3.3), (.6, 1.1, 1.0), gold, 0.15, 'mon')
+        SC.sweep(k.b['crest'], [(s * .3, -9.0, -5.4), (s * 2.6, -10.2, -5.5), (s * 4.6, -12.6, -5.3), (s * 4.9, -15.4, -4.9)], lambda t: .85 * (1 - .75 * t) + .08, .32, gold, k=6, caps=('round', 'point'), name='maedate', info={'hem': False})
+    b('crest', (0, -9.0, -5.5), (1.6, 1.6, .5), red, 0.3, 'maedate_mid')
+    b('head', (0, -.3, -3.6), (7.6, 1.7, 2.6), blk, 0.5, 'chin'); b('head', (0, .5, -3.6), (7.8, .4, 2.7), red, 0.1, 'chin_lace')
+    k.torso(navy, white, gold); _lam(k, 4, 2.0, 2.25, 9.3, 6.6, blk, red); b('body', (0, 2.6, -3.6), (4.2, 2.6, .5), blk2, 0.3, 'munaita'); b('body', (0, 2.6, -3.9), (1.5, 1.5, .3), gold, 0.3, 'mon'); b('body', (0, .3, 0), (6.8, 1.2, 6.2), navy, 0.4, 'collar')
+    for a in range(6):                                                    # kusazuri: six hanging skirts
+        an = a * math.pi / 3 + math.pi / 6; sx, sz = math.sin(an), -math.cos(an); wide = 4.0 if abs(sz) > .5 else 4.6
+        for i in range(3):
+            r = 1 + i * .06; Rm = _rot(0, math.atan2(-sx, -sz)); bb.obox(k.b['body'], np.array([sx * 4.5 * r, 12.9 + i * 1.75, sz * 3.4 * r]), (wide, 1.45, .8), Rm, blk if i % 2 == 0 else blk2, name='kusazuri', info={}); bb.obox(k.b['body'], np.array([sx * 4.55 * r, 13.75 + i * 1.75, sz * 3.45 * r]), (wide + .05, .4, .82), Rm, red, name='lacing', info={})
+    k.limbs(navy, blk2, navy, navy, straw)
+    for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')):
+        for i in range(4): b(a, (s * (8.35 + i * .12), .4 + i * 1.75, 0), (.9, 1.5, 6.0), blk if i % 2 == 0 else blk2, 0.2, 'sode'); b(a, (s * (8.4 + i * .12), 1.3 + i * 1.75, 0), (.95, .4, 6.1), red, 0.08, 'lacing')
+        b(a, (s * 6.4, -.5, 0), (4.8, 1.2, 5.6), blk, 0.4, 'sode_top'); b(a, (s * 6.2, 8.6, 0), (4.2, 3.4, 4.3), blk, 0.35, 'kote'); b(l, (s * 2, 20.4, -.5), (3.9, 4.2, 3.6), blk, 0.35, 'suneate'); b(l, (s * 2, 18.2, -.4), (4.0, .5, 3.8), red, 0.1, 'suneate_rim')
+    SC.sweep(k.b['body'], [(5.0, 10.2, -5.0), (5.4, 11.4, 0), (5.6, 13.6, 6.6)], .55, .42, blk2, k=8, caps=('flat', 'round'), name='saya', info={'hem': False}); b('body', (4.9, 9.7, -6.4), (.9, .9, 2.6), red, 0.2, 'tsuka'); b('body', (4.95, 10.0, -5.0), (1.8, 1.8, .4), gold, 0.3, 'tsuba')
+    SC.sweep(k.b['cape'], [(2.2, 6, 4.2), (2.2, -15.5, 4.4)], .3, .3, blk2, k=6, caps=('flat', 'round'), name='pole', info={'hem': False}); b('cape', (4.3, -15.1, 4.4), (4.8, .4, .4), blk2, 0.1, 'arm'); b('cape', (4.4, -9.4, 4.4), (4.0, 11.0, .3), white, 0.08, 'banner'); b('cape', (4.4, -10.6, 4.4), (2.2, 2.2, .5), red, 0.6, 'disc')
+    return k.r
+
+
+@recipe
+def guard_folk_kara():
+    """The middle kingdom: a coat of small plates lacquered red and gold, a round mirror on either breast, a helmet with a tall red tassel, a blue scarf."""
+    k = K('guard_folk_kara'); b = k.box; gold, steel, red = Me('#d9a83c'), Me('#9aa3b2'), C('#a8261e', accent='#e0b850', trim=1); scale, blue, dark, cream = Me('#c23a2a', pattern='scales'), C('#2f6fb4'), C('#2a2630'), C('#efe6cf'); lam = Me('#cfa24a', pattern='scales')
+    k.face(eye='#4a3426', brow='#241c1a', top=8.4)
+    b('head', (0, -8.9, 0), (9.6, 2.8, 9.6), steel, 1.0, 'bowl'); b('head', (0, -10.7, 0), (7.4, 1.8, 7.4), steel, 0.8, 'bowl2'); b('head', (0, -7.7, 0), (10.0, 1.0, 10.0), gold, 0.2, 'band'); b('head', (0, -8.6, -4.9), (2.4, 2.2, .7), gold, 0.4, 'plaque'); b('head', (0, -8.6, -5.3), (1.1, 1.1, .4), M('gem', '#38b8a0', glow=False), 0.3, 'jade')
+    for s in (-1, 1): b('head', (s * 2.4, -10.0, 0), (.5, 3.0, 8.8), gold, 0.12, 'rib')
+    SC.sweep(k.b['crest'], [(0, -11.4, 0), (0, -14.0, 0)], .45, .45, gold, k=6, caps=('flat', 'flat'), name='spike', info={'hem': False}); SC.sweep(k.b['crest'], [(0, -14.2, 0), (0, -16.6, .2), (0, -15.6, 2.4), (0, -12.4, 3.2)], lambda t: 1.0 * (1 - .55 * t) + .2, lambda t: 1.0 * (1 - .5 * t) + .2, C('#d8281e', plain=True), k=8, caps=('round', 'point'), name='tassel', info={'hem': False})
+    for s in (-1, 1): b('head', (s * 4.8, -3.0, .4), (1.2, 7.6, 7.4), scale, 0.35, 'dunxiang'); b('head', (s * 5.0, .7, .4), (1.4, .7, 7.6), gold, 0.15, 'flap_rim'); b('head', (s * 4.6, -3.0, -3.6), (.8, 7.4, .6), gold, 0.12, 'flap_edge')
+    b('head', (0, -3.0, 4.6), (9.8, 7.6, 1.2), scale, 0.35, 'neck'); b('head', (0, .8, 4.8), (10.0, .7, 1.4), gold, 0.15, 'neck_rim')
+    k.torso(red, dark, gold); k.skirt(red, gold, y1=20.4, flare=1.5); b('body', (0, 5.0, 0), (9.2, 9.0, 6.4), lam, 0.6, 'vest')
+    for s in (-1, 1): b('body', (s * 2.25, 3.8, -3.5), (3.7, 3.7, .8), gold, 1.0, 'mirror_rim'); b('body', (s * 2.25, 3.8, -3.85), (2.6, 2.6, .5), Me('#e6ecf4'), 0.9, 'mirror'); b('body', (s * 2.4, 15.4, -4.1 - .3), (4.0, 7.6, .7), lam, 0.2, 'apron'); b('body', (s * 2.4, 19.3, -4.5), (4.2, .7, .8), red, 0.12, 'apron_hem'); b('body', (s * 5.2, 15.2, .2), (.8, 7.2, 4.8), lam, 0.2, 'apron_side')
+    b('body', (0, 11.2, 0), (9.6, 2.0, 7.0), dark, 0.3, 'belt'); b('body', (0, 11.2, -3.7), (3.0, 2.2, .8), gold, 0.4, 'clasp'); b('body', (0, .5, 0), (8.4, 1.8, 7.2), blue, 0.7, 'scarf'); b('body', (0, 1.9, -3.7), (2.0, 1.8, .9), blue, 0.5, 'scarf_knot')
+    k.limbs(red, gold, dark, cream, dark); k.pauldrons(lam, gold, red, 3, 1.02)
+    for s, a in ((-1, 'right_arm'), (1, 'left_arm')): b(a, (s * 6.1, 8.7, 0), (4.4, 3.6, 4.5), lam, 0.35, 'bracer')
+    return k.r
+
+
+@recipe
+def guard_folk_sand():
+    """The sands: a great fluted helmet shaped like a turban, a veil of mail, four plates over the mail, a broad sash, wide trousers, a curved sword."""
+    k = K('guard_folk_sand'); b = k.box; steel, gold, mail = Me('#b8c0cc'), Me('#e0b040'), Me('#8d95a2', pattern='scales'); cream, teal, sash, leather = C('#efe4c8', accent='#d8a840', trim=1), C('#1f7f8c'), C('#c8402c'), C('#7a4a2a')
+    k.face(skin='#c89468', eye='#3a5a2a', brow='#2a1c14', top=8.2)
+    [b('head', (0, y, 0), (w, h, w), steel, 0.6, 'bulb') for y, w, h in ((-8.3, 10.2, 1.2), (-9.4, 11.2, 1.4), (-10.7, 11.0, 1.4), (-11.9, 9.6, 1.2), (-12.9, 7.6, 1.0), (-13.7, 5.4, .9))]; b('head', (0, -14.4, 0), (3.2, .8, 3.2), gold, 0.4, 'cap')
+    for i in range(12):                                                    # the flutes, as folds of cloth
+        an = i * math.pi / 6; sx, sz = math.sin(an), math.cos(an); SC.sweep(k.b['head'], [(sx * 5.0, -7.8, sz * 5.0), (sx * 5.95, -9.6, sz * 5.95), (sx * 5.7, -11.2, sz * 5.7), (sx * 4.0, -13.2, sz * 4.0), (sx * 1.8, -14.2, sz * 1.8)], .42, .34, gold if i % 3 == 0 else Me('#d4dae4'), k=5, caps=('round', 'round'), name='flute', info={'hem': False})
+    b('head', (0, -7.3, 0), (9.8, 1.0, 9.8), gold, 0.2, 'band'); SC.sweep(k.b['crest'], [(0, -14.6, 0), (0, -17.8, 0)], lambda t: .55 * (1 - .8 * t) + .08, None, gold, k=6, caps=('flat', 'point'), name='spike', info={'hem': False}); b('head', (0, -5.7, -5.0), (.8, 3.0, .7), gold, 0.15, 'nasal')
+    for s in (-1, 1): b('head', (s * 4.7, -2.8, .3), (1.2, 7.8, 7.8), mail, 0.4, 'aventail')
+    b('head', (0, -2.8, 4.5), (9.8, 7.8, 1.2), mail, 0.4, 'aventail'); b('head', (0, 1.0, .4), (10.4, 1.6, 8.8), mail, 0.6, 'aventail_low')
+    k.torso(cream, sash, gold); k.skirt(cream, gold, y1=18.6, flare=1.5); b('body', (0, 4.8, 0), (9.0, 8.6, 6.2), mail, 0.6, 'hauberk')
+    b('body', (0, 4.6, -3.3), (5.8, 5.8, .8), gold, 0.35, 'plate_rim'); b('body', (0, 4.6, -3.65), (4.9, 4.9, .6), steel, 0.35, 'plate'); b('body', (0, 4.6, -4.0), (1.6, 1.6, .5), M('gem', '#2fb0a8'), 0.5, 'gem')
+    for s in (-1, 1): b('body', (s * 4.6, 5.6, 0), (.8, 4.6, 4.0), steel, 0.3, 'side_plate')
+    b('body', (0, 10.8, 0), (9.6, 2.8, 6.9), sash, 0.6, 'sash'); b('body', (2.6, 14.4, -3.8), (2.0, 6.0, .7), sash, 0.2, 'sash_end'); b('body', (2.6, 17.4, -3.85), (2.2, .6, .8), gold, 0.1, 'fringe')
+    k.limbs(cream, gold, leather, teal, leather)
+    for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')):
+        b(l, (s * 2.05, 16.2, 0), (4.5, 7.2, 4.9), teal, 1.0, 'shalwar'); b(l, (s * 2, 22.6, -3.6), (2.0, 1.4, 2.0), leather, 0.4, 'toe_up'); b(a, (s * 6.1, 8.6, 0), (4.4, 3.8, 4.5), steel, 0.35, 'bazuband'); b(a, (s * 6.1, 6.6, 0), (4.6, .6, 4.7), gold, 0.12, 'rim'); b(a, (s * 6.2, .4, 0), (4.8, 3.2, 4.8), mail, 0.8, 'sleeve')
+    SC.sweep(k.b['body'], [(-4.9, 10.4, -4.2), (-5.5, 12.6, -1.0), (-6.0, 15.4, 2.6), (-6.0, 17.0, 6.2)], lambda t: .75 + .25 * math.sin(t * 3), .36, leather, k=8, caps=('flat', 'point'), name='scabbard', info={'hem': False}); b('body', (-4.8, 9.7, -5.2), (.9, .9, 2.4), gold, 0.25, 'hilt')
+    k.cape(cream, gold, w=9.4, y1=19.0)
+    return k.r
+
+
+@recipe
+def guard_folk_terra():
+    """The red earth: a long veil of indigo wound about head and face, a quilted coat of squares in blue, red and white, leather charms, brass on the arms, a white feather."""
+    k = K('guard_folk_terra'); b = k.box; ind, ind2, brass, leather = C('#2b3f86'), C('#3a54a6'), Me('#d29a3a'), C('#8a4526'); q = [C('#2f4f97', plain=True), C('#a9c4e6', plain=True), C('#bb3a2c', plain=True), C('#f1e8d6', plain=True)]; base = C('#e6d8bc')
+    k.face(skin='#7a4a30', eye='#3a2418', brow='#1c120c', top=8.0)
+    for i, (y, w, m, t) in enumerate(((-7.4, 9.8, ind, .06), (-8.9, 10.6, ind2, -.09), (-10.4, 9.8, ind, .1), (-11.7, 7.4, ind2, -.08))): bb.cube(k.b['head'], (-w / 2, y - 1.0, -w / 2 + .2), (w, 2.0, w), m, rot=(0, 0, t), pivot=(0, y, 0), name='wrap')
+    b('head', (0, -.9, -3.2), (8.8, 3.4, 3.6), ind, 0.7, 'veil'); b('head', (0, -3.0, 2.6), (9.8, 8.4, 5.0), ind, 0.8, 'veil_back'); b('head', (0, 1.0, .2), (10.4, 2.0, 8.8), ind2, 0.8, 'veil_low'); b('head', (0, -9.0, -5.4), (2.0, 2.0, .6), brass, 0.4, 'brooch')
+    k.plume(C('#f6f2e8', plain=True), l=3.0, back=4.6)
+    k.torso(base, leather, brass); k.skirt(base, C('#2f4f97'), y1=19.6, flare=1.9)
+    for f in (-1, 1):                                                       # the quilting: squares, no two neighbours alike
+        for r in range(5):
+            for c in range(4): b('body', (-3.15 + c * 2.1, 1.2 + r * 2.05, f * 2.95), (2.0, 1.95, .7), q[(r * 2 + c + (r // 2)) % 4], 0.3, 'patch')
+        for r in range(4):
+            for c in range(5): b('body', (-4.6 + c * 2.3, 12.6 + r * 2.0, f * (3.6 + r * .42)), (2.2, 1.9, .6), q[(r + c * 3 + 1) % 4], 0.3, 'patch')
+    for s in (-1, 1):
+        for r in range(4): b('body', (s * (4.55 + max(0, r - 2) * .3), 2.0 + r * 2.5, 0), (.7, 2.3, 4.6), q[(r + (s > 0)) % 4], 0.3, 'patch'); b('body', (s * (5.2 + r * .42), 12.8 + r * 2.0, 0), (.7, 1.9, 5.0), q[(r * 3 + 2) % 4], 0.3, 'patch')
+    b('body', (0, 11.3, 0), (9.6, 1.6, 7.2), leather, 0.3, 'belt'); b('body', (0, 11.3, -3.8), (2.2, 2.2, .7), brass, 0.5, 'buckle')
+    for x in (-1.9, 0, 1.9): b('body', (x, 3.6 + abs(x) * -.3, -3.7), (1.4, 1.6, .7), leather, 0.25, 'charm'); b('body', (x, 3.6 + abs(x) * -.3, -4.05), (.5, .6, .3), brass, 0.15, 'charm_stud')
+    k.limbs(base, brass, M('skin', '#7a4a30'), q[0], leather)
+    for s, a in ((-1, 'right_arm'), (1, 'left_arm')):
+        for r in range(3): b(a, (s * 6.15, .2 + r * 2.0, 0), (4.8 - r * .1, 1.9, 4.8 - r * .1), q[(r + (s > 0) * 2) % 4], 0.6, 'patch')
+        for r in range(2): b(a, (s * 6.0, 9.0 + r * 1.3, 0), (4.3, .7, 4.4), brass, 0.3, 'ring')
+    return k.r
+
+
+@recipe
+def guard_folk_snow():
+    """The north: a pointed helmet with a red pennon over a veil of mail, a long red coat with a white sash across the chest, gold bars, fur at neck and cuffs, yellow boots, wooden powder tubes on a strap."""
+    k = K('guard_folk_snow'); b = k.box; steel, gold, mail = Me('#c4ccd8'), Me('#e0b040'), Me('#8d95a2', pattern='scales'); red, white, fur, boot, wood = C('#ad2630', accent='#e8c060', trim=1), C('#f4f2ec'), M('fur', '#7a6450'), C('#d99a34'), C('#8a5a34')
+    k.face(skin='#ecc4a4', eye='#3a6a9a', brow='#8a6a44', beard='#a07a4c', top=8.2)
+    for i, (y, w) in enumerate(((-8.4, 9.8), (-9.9, 8.6), (-11.3, 6.8), (-12.6, 4.8), (-13.8, 3.0))): b('head', (0, y, 0), (w, 1.7, w), steel, 0.6, 'cone')
+    b('head', (0, -7.6, 0), (10.2, 1.0, 10.2), gold, 0.2, 'band'); b('head', (0, -8.6, -4.8), (2.2, 2.4, .7), gold, 0.4, 'plaque'); SC.sweep(k.b['crest'], [(0, -14.2, 0), (0, -18.6, 0)], lambda t: .5 * (1 - .6 * t) + .08, None, gold, k=6, caps=('flat', 'point'), name='spike', info={'hem': False}); _tail(k, 'crest', [(0, -17.4, .3), (.2, -17.6, 2.6), (-.2, -16.8, 5.2)], lambda t: 1.0 * (1 - t) + .1, C('#d8282e', plain=True), .16)
+    for s in (-1, 1): b('head', (s * 4.7, -3.2, .5), (1.2, 7.2, 7.4), mail, 0.4, 'aventail')
+    b('head', (0, -3.2, 4.5), (9.8, 7.2, 1.2), mail, 0.4, 'aventail')
+    k.torso(red, C('#2a2a34'), gold); k.skirt(red, gold, y1=21.0, flare=1.9)
+    for i in range(4): b('body', (0, 2.6 + i * 2.1, -3.15), (6.4, .6, .5), gold, 0.12, 'frog'); [b('body', (s * 3.2, 2.6 + i * 2.1, -3.3), (.9, .9, .5), gold, 0.3, 'button') for s in (-1, 1)]
+    for i in range(9): t = i / 8; b('body', (-3.6 + 7.2 * t, 1.6 + 8.2 * t, -3.55), (1.7, 1.7, .5), white, 0.3, 'sash')       # across the chest
+    b('body', (4.4, 11.6, -2.4), (1.6, 2.4, 2.2), white, 0.4, 'sash_knot'); b('body', (4.6, 15.0, -2.8), (1.3, 5.4, .7), white, 0.2, 'sash_end'); b('body', (0, 6.0, 3.05), (8.0, 1.6, .5), white, 0.2, 'sash_back')
+    for i in range(5): t = i / 4; b('body', (3.4 - 6.8 * t * .8, 3.2 + 6.6 * t, -4.0), (.9, 1.9, .9), wood, 0.3, 'charge')
+    b('body', (0, .5, .1), (9.8, 2.2, 8.4), fur, 0.8, 'collar'); k.limbs(red, gold, C('#4a3424'), C('#3a3a4a'), boot)
+    for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')): b(a, (s * 6, 10.2, 0), (4.8, 1.8, 4.9), fur, 0.6, 'cuff_fur'); b(a, (s * 6.1, .8, 0), (4.7, 3.0, 4.7), red, 0.8, 'shoulder'); b(a, (s * 6.1, 2.3, 0), (4.8, .5, 4.8), gold, 0.12, 'braid')
+    for i in range(8): an = (i + .5) * math.pi / 4; b('body', (math.sin(an) * 5.3, 20.7, -math.cos(an) * 4.3), (3.4, 1.4, 1.8), fur, 0.5, 'hem_fur') if abs(math.sin(an)) > .3 or math.cos(an) < 0 else None
+    return k.r
+
+
+@recipe
+def guard_folk_jungle():
+    """The jungle: barefoot, ropes wound about the body over a short green jacket, a broad collar and a tiered helm of gold, a folded cloth about the hips, on the back a long shield of plaited cane."""
+    k = K('guard_folk_jungle'); b = k.box; gold, bronze = Me('#e2b23c'), Me('#b4762c'); skin = M('skin', '#b07a50'); green, rope, cloth, cane = C('#2f7d4c', accent='#e2b23c', trim=1), C('#d3b478'), C('#b0522a', accent='#e2b23c', trim=1), C('#c79a52')
+    k.face(skin='#b07a50', eye='#3a2a1a', brow='#1c140e', top=8.2)
+    for i, (y, w, h) in enumerate(((-8.2, 9.6, 1.8), (-9.8, 8.4, 1.6), (-11.2, 6.6, 1.4), (-12.5, 5.0, 1.3), (-13.7, 3.4, 1.2), (-14.8, 2.0, 1.2))): b('head', (0, y, 0), (w, h, w), gold if i % 2 == 0 else green, 0.4, 'tier')
+    SC.sweep(k.b['crest'], [(0, -15.2, 0), (0, -18.4, 0)], lambda t: .6 * (1 - .8 * t) + .08, None, gold, k=6, caps=('flat', 'point'), name='spire', info={'hem': False})
+    for s in (-1, 1): b('head', (s * 4.7, -4.6, .2), (.9, 4.8, 3.6), gold, 0.35, 'ear_plate'); SC.sweep(k.b['head'], [(s * 4.9, -7.2, -1.0), (s * 6.2, -9.0, .2), (s * 6.4, -11.4, 1.0)], lambda t: .9 * (1 - t) + .1, .3, gold, k=6, caps=('flat', 'point'), name='flame', info={'hem': False})
+    b('head', (0, -4.0, 4.5), (8.8, 6.4, 1.0), green, 0.4, 'neck_cloth'); b('head', (0, -8.4, -5.0), (2.2, 2.2, .6), M('gem', '#c83a3a'), 0.5, 'gem')
+    k.torso(green, gold, M('gem', '#38b070')); b('body', (0, .7, 0), (9.6, 1.6, 8.0), gold, 0.6, 'collar'); b('body', (0, 1.9, 0), (8.9, 1.0, 7.0), bronze, 0.3, 'collar2')
+    for i in range(6): b('body', (0, 3.3 + i * 1.25, 0), (9.3 + (i % 2) * .15, 1.15, 6.6 + (i % 2) * .15), rope if i % 2 == 0 else C('#c2a064'), 0.55, 'rope')
+    k.skirt(cloth, gold, y1=17.6, flare=1.0); b('body', (0, 15.6, -3.9), (2.6, 7.6, .8), cloth, 0.3, 'fold'); b('body', (0, 19.3, -3.95), (3.0, .7, .9), gold, 0.12, 'fold_hem'); [b('body', (s * 1.9, 13.4, -3.9), (1.6, 3.4, .7), gold, 0.3, 'pendant') for s in (-1, 1)]
+    for s, a, l in ((-1, 'right_arm', 'right_leg'), (1, 'left_arm', 'left_leg')):
+        x = s * 6; b(a, (x, 3.4, 0), (3.9, 6.8, 3.9), skin, 0.5, 'upper'); b(a, (x, 8.4, 0), (3.6, 5.4, 3.7), skin, 0.4, 'fore'); b(a, (x, 12.4, 0), (3.4, 3.0, 3.5), skin, 0.5, 'hand'); b(a, (x - s * 1.5, 12.1, -1.6), (.9, 1.8, 1.0), skin, 0.3, 'thumb')
+        b(a, (x, .4, 0), (4.7, 2.6, 4.7), green, 0.8, 'sleeve'); b(a, (x, 1.8, 0), (4.8, .6, 4.8), gold, 0.15, 'rim'); b(a, (x, 5.0, 0), (4.3, .9, 4.4), gold, 0.25, 'armlet'); b(a, (x, 9.8, 0), (4.1, 1.8, 4.2), gold, 0.3, 'bracelet')
+        x = s * 2; b(l, (x, 17.6, 0), (3.7, 9.6, 3.7), skin, 0.5, 'leg'); b(l, (x, 22.9, -.8), (3.7, 2.0, 5.0), skin, 0.6, 'foot'); b(l, (x, 21.2, 0), (4.2, 1.2, 4.3), gold, 0.3, 'anklet')
+    b('cape', (0, 7.4, 4.9), (8.4, 14.6, .9), cane, 0.5, 'shield'); b('cape', (0, 7.4, 5.3), (9.0, .7, .9), gold, 0.15, 'shield_band'); [b('cape', (0, y, 5.35), (8.6, .5, .7), bronze, 0.12, 'cane') for y in (2.0, 4.7, 10.1, 12.8)]; b('cape', (0, 7.4, 5.7), (2.6, 2.6, .8), gold, 0.8, 'boss')
+    return k.r
+
+
 def one(a):
     import build_bb
     out, n = a

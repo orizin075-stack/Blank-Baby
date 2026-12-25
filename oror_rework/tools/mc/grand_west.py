@@ -9,10 +9,10 @@ C = 50
 
 def west(P):
     k = Castle('keep', P, 11, frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')),
-               wall=('quartz_bricks calcite polished_diorite', dict(vary=.3, course=6)),
-               base=('stone_bricks cracked_stone_bricks andesite', dict(vary=.18)),
+               wall=('quartz_bricks smooth_quartz polished_diorite', dict(vary=.2, course=6)),
+               base=('stone_bricks cracked_stone_bricks', dict(vary=.1)),
                trim=('polished_diorite diorite', dict()),
-               roof=('dark_prismarine warped_planks', dict(course=4)),
+               brick=('bricks granite', dict(vary=.12)), roof=('dark_prismarine warped_planks', dict(course=4)),
                floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
                pave=('polished_andesite stone_bricks', dict(lay='tile')))
     k.slim = (1.3, 1.0) 
@@ -36,9 +36,10 @@ def west(P):
     for x, h, rf in ((26, 16, 0), (74, 16, 0)): k.tower(x, 90, 3, 0, h, belts=(9,), headh=4, roof=rf or None, n=3, a0=40, floors=(7, 13), head=1, door='north')
     for x, h, rf in ((8, 20, 15), (92, 19, 15)): k.tower(x, 66, 4, 0, h, belts=(12,), headh=5, roof=rf, n=4, a0=0, floors=(7, 13), door='east' if x < C else 'west')
     # the gatehouse: two towers, a house between them, the way through under three arches one within another
-    k.hall(C - 7, 80, C + 7, 90, 0, (9, 6, 5), bay=7, wide=2, plinth=2, pier=False, open_=())
-    k.roof(C - 7, 80, C + 7, 90, 20, 'x', 1.6, 1, ends=(False, False)); k.stonegable(C, 20, 90, 'south', 2, 5, needles=False); k.stonegable(C, 20, 80, 'north', 2, 5, needles=False)
-    for s in (-1, 1): k.tower(C + s * 8, 89, 4, 0, 27, belts=(9, 16), headh=6, roof=17, n=4, a0=90, floors=(9, 15, 21), door='north')
+    # (as it is at Neuschwanstein: the gatehouse of red brick with corners of pale stone, all behind it white)
+    k.hall(C - 7, 80, C + 7, 90, 0, (9, 6, 5), bay=7, wide=2, plinth=2, pier=False, open_=(), role='brick')
+    k.roof(C - 7, 80, C + 7, 90, 20, 'x', 1.6, 1, ends=(False, False)); k.stonegable(C, 20, 90, 'south', 2, 5, 'brick', needles=False); k.stonegable(C, 20, 80, 'north', 2, 5, 'brick', needles=False)
+    for s in (-1, 1): k.tower(C + s * 8, 89, 4, 0, 27, role='brick', belts=(9, 16), headh=6, roof=17, n=4, a0=90, floors=(9, 15, 21), door='north')
     for q in range(-2, 3):
         for y in range(1, 9):
             for z in range(79, 95): g.set(C + q, y, z, AIR)
@@ -118,7 +119,7 @@ def west(P):
     # ------------------------------------------------------------------------------------ within
     inside(k, P, Y)
     for x in (17, 34, 66, 83): k.turret(x, 91, 2, H + 2, H + 7, 8)              # sentry boxes hung out over the moat
-    for s_ in (-1, 1): k.oriel(C + s_ * 8, 11, 93, 'south', 0, 3, tip=False)
+    for s_ in (-1, 1): k.oriel(C + s_ * 8, 11, 93, 'south', 0, 3, 'brick', tip=False)
     k.urns([(C + s_ * 6, z) for s_ in (-1, 1) for z in (53, 61)], 1)
     k.gate = dict(z=89, half=2, y=(1, 6), under=(91, 97), x=C); k.start = (C, 1, 98)
     k.gunstand(26, 16, 90); k.gunstand(74, 16, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
