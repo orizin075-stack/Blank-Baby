@@ -111,7 +111,7 @@ public final class Realm {
     long nextMine;
     int mineTries;
     /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
-    transient int gardenAt = -1, gardenMiss, nookMiss, miniMiss, homeMiss, filled, batteryMiss;
+    transient int gardenAt = -1, gardenMiss, nookMiss, miniMiss, homeMiss, cotMiss, filled, batteryMiss;
     transient long nextGarden, nextBattery;
 
     /** How many of the finished ones are of the list of WORKS. */

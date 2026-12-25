@@ -2,12 +2,12 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import battery, dyes, gardens, grandlook, grandmarks, townlook, squares, mineplan, nooks  # noqa: E402
+import battery, dyes, gardens, grandlook, grandmarks, townlook, squares, mineplan, nooks, shops  # noqa: E402
 
 def country(a):
     """All of one country's plans; what is said about them."""
     out, n = a; say, bad = [], 0; P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); rows = []
-    for b, left in townlook.TOWNS[n](P):
+    for b, left in list(townlook.TOWNS[n](P)) + shops.shops(P):
         note = []
         if left and b.nm != 'bastion': note.append('not in: ' + ', '.join(left))
         if b.start and b.nm not in ('gate',):

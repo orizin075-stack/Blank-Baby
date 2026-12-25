@@ -708,7 +708,7 @@ final class Works {
                     out.add(new int[] {cx + ox * q + (ox == 0 ? k : 0), cz + oz * q + (oz == 0 ? k : 0), 0, k, n, i, Math.abs(k) == 2 ? 2 : 1});
                 }
                 for (int s = -1; s <= 1 && q > 9 && i % 5 == 2; s += 2) {
-                    out.add(new int[] {cx + ox * q + (ox == 0 ? 3 * s : 0), cz + oz * q + (oz == 0 ? 3 * s : 0), i % 10 == 2 ? 1 : 2});
+                    out.add(new int[] {cx + ox * q + (ox == 0 ? 3 * s : 0), cz + oz * q + (oz == 0 ? 3 * s : 0), i % 20 == 7 ? 2 : 1});
                 }
             }
             return out;

@@ -248,10 +248,10 @@ final class Land {
         if (house && wet * (edge ? 3 : 12) > lot.w * lot.d * 2) {
             return no(4);
         }
-        if (set && !edge && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
+        if (set && !edge && (!quay || house) && Terrace.approach(l, r, lot, p) < 0) {
             return no(5);                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 3 ? 1 : 2 : 3);           // (r114) in a street they stand close
+        BoundingBox mine = lot.box(edge ? 0 : Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 3 ? 1 : 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
                 return no(6);

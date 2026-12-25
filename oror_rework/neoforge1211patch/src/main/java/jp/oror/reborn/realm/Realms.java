@@ -878,7 +878,7 @@ public final class Realms extends SavedData {
                     continue;
                 }
                 double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.4 + out * 0.25 + (side == 0 ? -2 : 0);
-                score += Terrace.approach(level, l, p) < 0 ? 12 : 0;
+                score += Terrace.approach(level, r, l, p) < 0 ? 12 : 0;
                 if (score < r.keepScore) {
                     r.keepScore = score;
                     r.keepBest = l;
@@ -1008,7 +1008,7 @@ public final class Realms extends SavedData {
         r.empty = 0;
         int homes = 0;
         for (Lot l : r.lots) {
-            homes += l.plan.equals("home_1") ? 2 : l.plan.startsWith("home") ? 3 : l.plan.equals("tavern") || l.plan.equals("barracks") ? 4 : l.plan.equals("keep") ? 4 : 0;
+            homes += l.plan.startsWith("shop") || l.plan.equals("cot_1") ? 1 : l.plan.equals("home_1") ? 2 : l.plan.startsWith("home") ? 3 : l.plan.equals("tavern") || l.plan.equals("barracks") ? 4 : l.plan.equals("keep") ? 4 : 0;
         }
         if (r.dark) {
             for (Mob m : people) {

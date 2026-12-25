@@ -4,7 +4,7 @@ and where a stone has none of its own the ones they are laid with stay."""
 import json, os
 from grandkit import STAIRS, SLABS, WALLS, stem, ODD  # noqa: F401
 
-HOUSES = ['home_1', 'home_2', 'home_3', 'tavern', 'store', 'forge', 'barracks', 'garden_4', 'garden_5', 'garden_6']
+HOUSES = ['shop_1', 'shop_2', 'shop_3', 'shop_4', 'shop_5', 'hall_1', 'hall_3', 'hall_4', 'hall_5', 'cot_1', 'cot_2', 'cot_3', 'home_1', 'home_2', 'home_3', 'tavern', 'store', 'forge', 'barracks', 'garden_4', 'garden_5', 'garden_6']
 WOODS = 'oak spruce birch jungle acacia dark_oak mangrove cherry crimson warped'.split()
 CLOTH = 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split()
 

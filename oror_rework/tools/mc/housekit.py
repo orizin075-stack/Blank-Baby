@@ -194,7 +194,8 @@ class Home:
         if what == 'pot':
             g.set(*c, 'decorated_pot[cracked=false,facing=%s,waterlogged=false]' % f); return
         g.set(*c, {'anvil': 'anvil[facing=%s]' % side, 'grindstone': 'grindstone[face=floor,facing=%s]' % f, 'stonecutter': 'stonecutter[facing=%s]' % f, 'furnace': 'furnace[facing=%s,lit=false]' % f, 'smoker': 'smoker[facing=%s,lit=false]' % f,
-                   'blast': 'blast_furnace[facing=%s,lit=true]' % f, 'loom': 'loom[facing=%s]' % f, 'cauldron': 'water_cauldron[level=3]', 'hay': 'hay_block[axis=y]', 'craft': 'crafting_table', 'smith': 'smithing_table', 'fletch': 'fletching_table'}[what])
+                   'blast': 'blast_furnace[facing=%s,lit=true]' % f, 'loom': 'loom[facing=%s]' % f, 'cauldron': 'water_cauldron[level=3]', 'hay': 'hay_block[axis=y]', 'craft': 'crafting_table', 'smith': 'smithing_table', 'fletch': 'fletching_table', 'brew': 'brewing_stand[has_bottle_0=false,has_bottle_1=false,has_bottle_2=false]', 'lectern': 'lectern[facing=%s,has_book=false,powered=false]' % f, 'carto': 'cartography_table', 'compost': 'composter[level=0]',
+                   'wool': ('white_wool', 'red_wool', 'yellow_wool', 'blue_wool')[(c[0] + c[2]) % 4]}[what])
 
     def tables(self, spots, y):
         g, P = self.g, self.P

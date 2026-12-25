@@ -110,11 +110,11 @@ final class Terrace {
     }
 
     /** How many steps from the door to the ground; -1 if it would be a cliff or a lake. */
-    static int approach(ServerLevel l, Lot lot, Plan p) {
+    static int approach(ServerLevel l, Realm r, Lot lot, Plan p) {
         BlockPos a = sill(lot, p);
         Direction d = out(lot);
         for (int i = 0; i <= 15; i++) {
-            int g = Land.ground(l, a.getX() + d.getStepX() * i, a.getZ() + d.getStepZ() * i);
+            int g = lies(l, r, a.getX() + d.getStepX() * i, a.getZ() + d.getStepZ() * i);
             if (g == Land.WET || g == Land.BUILT) {
                 return i > 0 && g == Land.BUILT ? i : -1;
             }
@@ -167,11 +167,11 @@ final class Terrace {
             }
         }
         Set<Long> steps = new HashSet<>();
-        foot[0] = steps(l, lot, p, k, keep ? 2 : grand ? 2 : lot.plan.startsWith("home") ? 0 : 1, taken, cut, fill, trunks, steps, out(lot), sill(lot, p));
+        foot[0] = steps(l, r, lot, p, k, keep ? 2 : grand ? 2 : lot.plan.startsWith("home") ? 0 : 1, taken, cut, fill, trunks, steps, out(lot), sill(lot, p));
         if (lot.plan.startsWith("gate")) {                               // one goes through it
             Direction back = out(lot).getOpposite();
             BlockPos in = at(lot, p, p.w / 2, 0).relative(back);
-            steps(l, lot, p, k, 2, taken, cut, fill, trunks, steps, back, in);
+            steps(l, r, lot, p, k, 2, taken, cut, fill, trunks, steps, back, in);
         }
         for (int i = 0; i < w; i++) {
             for (int j = 0; j < d; j++) {
@@ -190,7 +190,7 @@ final class Terrace {
                 }
                 BlockState skin = l.getBlockState(new BlockPos(x, g, z)), under = skin.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : skin;
                 if (q == 0) {
-                    clear(l, x, z, Math.min(f, g), f + lot.h, cut, trunks);
+                    clear(l, r, x, z, Math.min(f, g), f + lot.h, cut, trunks);
                     under(l, k, x, z, Math.min(f, g + 1), edge, fill);
                     if (g < f) {
                         boolean post = stilts && f - g > 1;
@@ -208,7 +208,7 @@ final class Terrace {
                     continue;
                 }
                 if (g > f && q <= walk) {                                // the walk round it, cut into the hill
-                    clear(l, x, z, f, Math.max(g, f + (q == 1 ? 6 : 4)) + 1, cut, trunks);
+                    clear(l, r, x, z, f, Math.max(g, f + (q == 1 ? 6 : 4)) + 1, cut, trunks);
                     fill.add(new Op(new BlockPos(x, f, z), g - f > 2 ? k.at(x, f, z) : skin));
                     continue;
                 }
@@ -228,14 +228,14 @@ final class Terrace {
                 boolean rib = grand && Math.floorMod(Math.abs(x - lot.x - lot.w / 2) + 0, 6) == 0 != (Math.floorMod(Math.abs(z - lot.z - lot.d / 2), 6) == 0);
                 int out = rib ? q - 1 : q, top = q > most + (rib ? 1 : 0) ? Integer.MIN_VALUE : f - lean * out - (rib ? 1 : 0);
                 if (top > g) {
-                    clear(l, x, z, g, top + 2, cut, trunks);
+                    clear(l, r, x, z, g, top + 2, cut, trunks);
                     fill.add(new Op(new BlockPos(x, g, z), under));
                     for (int y = g + 1; y <= top; y++) {
                         fill.add(new Op(new BlockPos(x, y, z), y == top && rib ? k.trim : k.at(x, y, z)));
                     }
                 } else if (g < f - 1 && f - lean * (q - 1) > g && q <= most + 2 && l.random.nextInt(5) < 2) {
                     // where the wall meets the grass the earth has heaped a little
-                    clear(l, x, z, g, g + 2, cut, trunks);
+                    clear(l, r, x, z, g, g + 2, cut, trunks);
                     fill.add(new Op(new BlockPos(x, g, z), under));
                     fill.add(new Op(new BlockPos(x, g + 1, z), skin));
                 }
@@ -307,7 +307,7 @@ final class Terrace {
     }
 
     /** Everything that grows, and the earth, above a height. */
-    private static void clear(ServerLevel l, int x, int z, int from, int to, List<Op> cut, List<BlockPos> trunks) {
+    private static void clear(ServerLevel l, Realm r, int x, int z, int from, int to, List<Op> cut, List<BlockPos> trunks) {
         for (int y = to; y > from; y--) {
             BlockPos b = new BlockPos(x, y, z);
             BlockState s = l.getBlockState(b);
@@ -318,14 +318,24 @@ final class Terrace {
                 if (!l.getBlockState(b.below()).is(BlockTags.LOGS)) {
                     trunks.add(b);
                 }
-            } else if (Land.tree(s) || Land.wild(s)) {
+            } else if (Land.tree(s) || Land.wild(s) || s.is(Infill.paving(r))) {      // (the paving about a neighbour, on higher ground)
                 cut.add(new Op(b, Blocks.AIR.defaultBlockState()));
             }
         }
     }
 
+    /** The ground there, or the alley's paving on it. */
+    private static int lies(ServerLevel l, Realm r, int x, int z) {
+        int g = Land.ground(l, x, z);
+        if (g == Land.BUILT) {
+            int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            return Infill.alley(l, r, new BlockPos(x, y, z)) ? y : g;
+        }
+        return g;
+    }
+
     /** From the floor before the door to the ground as it is there, a step a block, down or up. */
-    private static BlockPos steps(ServerLevel l, Lot lot, Plan p, Stones k, int half, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, Set<Long> own,
+    private static BlockPos steps(ServerLevel l, Realm r, Lot lot, Plan p, Stones k, int half, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, Set<Long> own,
                                   Direction out, BlockPos from) {
         Direction side = out.getClockWise();
         int cur = lot.y;
@@ -337,7 +347,7 @@ final class Terrace {
             int[] gs = new int[2 * half + 1];
             int n = 0;
             for (int q = -half; q <= half; q++) {
-                int g = Land.ground(l, c.getX() + side.getStepX() * q, c.getZ() + side.getStepZ() * q);
+                int g = lies(l, r, c.getX() + side.getStepX() * q, c.getZ() + side.getStepZ() * q);
                 if (g != Land.WET && g != Land.BUILT) {
                     gs[n++] = g;
                 }
@@ -359,12 +369,12 @@ final class Terrace {
                 if (taken.test(x, z) || rail && half == 0) {
                     continue;
                 }
-                int h = Land.ground(l, x, z);
+                int h = lies(l, r, x, z);
                 if (h == Land.WET || h == Land.BUILT) {
                     continue;
                 }
                 own.add(BlockPos.asLong(x, 0, z));
-                clear(l, x, z, Math.min(at, h), Math.max(h, at + 4) + 1, cut, trunks);
+                clear(l, r, x, z, Math.min(at, h), Math.max(h, at + 4) + 1, cut, trunks);
                 for (int y = h + 1; y < at; y++) {
                     fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
                 }
@@ -388,9 +398,9 @@ final class Terrace {
         // before the last step, or the door itself, nothing hangs or grows in the way: a great oak's bough lay across a castle's gate
         for (int i = 0; i < 4; i++) {
             for (int q = -half - 1; q <= half + 1; q++) {
-                int x = c.getX() + out.getStepX() * i + side.getStepX() * q, z = c.getZ() + out.getStepZ() * i + side.getStepZ() * q, g = Land.ground(l, x, z);
+                int x = c.getX() + out.getStepX() * i + side.getStepX() * q, z = c.getZ() + out.getStepZ() * i + side.getStepZ() * q, g = lies(l, r, x, z);
                 if (g != Land.WET && g != Land.BUILT && !taken.test(x, z) && Math.abs(g - cur) < 6) {
-                    clear(l, x, z, g, g + 6, cut, trunks);
+                    clear(l, r, x, z, g, g + 6, cut, trunks);
                 }
             }
         }

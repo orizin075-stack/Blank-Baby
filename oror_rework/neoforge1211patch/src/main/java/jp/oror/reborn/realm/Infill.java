@@ -16,18 +16,23 @@ import net.minecraft.world.level.block.state.BlockState;
  * wood). About every building the ground is paved as it is finished, and when nothing more finds room the rest is: alleys, and beds of flowers with a tree in each where the land left more.
  */
 final class Infill {
-    private static final int[] GARDENS = {0, 0, 3, 7, 11, 20}, NOOKS = {0, 2, 6, 14, 26, 70}, MINIS = {0, 0, 4, 12, 24, 70};
-    private static final int[] TURNS = {6, 1, 4, 5, 2, 3}, SMALL = {1, 3, 5, 2, 6, 4}, LEAST = {1, 2, 3, 1, 2, 4};
+    private static final int[] GARDENS = {0, 0, 2, 4, 6, 9}, COTS = {0, 1, 4, 9, 16, 44}, NOOKS = {0, 1, 4, 8, 14, 40}, MINIS = {0, 0, 2, 6, 12, 40}, EXTRA = {0, 1, 3, 6, 10, 99};
+    private static final int[] TURNS = {6, 4, 1, 5, 3, 2}, SMALL = {3, 1, 4, 2, 5, 3, 2, 6}, LEAST = {2, 3, 4, 2, 3, 1};
+    /**
+     * (r114, the user: "街だけど木が多すぎじゃない？　もっといろいろ建物を置いた方がいいと思う") What a town builds besides the list of its needs, along its streets (tools/mc/shops.py): shops, each with the bench of its trade, a covered market, a house of
+     * prayer, a school, baths, a granary, and houses for those who work there. Marked ":9".
+     */
+    private static final String[] MORE = {"shop_1", "home_2", "hall_4", "shop_2", "hall_2", "home_3", "shop_3", "shop_4", "home_1", "hall_1", "shop_5", "home_2", "hall_3", "home_3", "hall_5", "shop_1", "home_1", "shop_3", "home_2", "shop_2",
+        "home_3", "home_1", "shop_4", "home_2", "home_3", "shop_5", "home_1", "home_2", "shop_1", "home_1", "home_3", "shop_2", "home_1", "home_2", "home_1", "home_1"};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
     static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7;
-    /** More houses, once all of the list stand: as many as the streets still have room for. */
-    private static final int HOMES = 18;
+
 
     private Infill() {
     }
 
     static boolean small(String plan) {
-        return plan.startsWith("nook") || plan.startsWith("mini");
+        return plan.startsWith("nook") || plan.startsWith("mini") || plan.startsWith("cot");
     }
 
     static boolean any(String plan) {
@@ -52,29 +57,32 @@ final class Infill {
             r.gardenAt = main;
             r.filled = 0;
             if (!whole) {                                               // (a new house has made new gaps)
-                r.gardenMiss = r.nookMiss = r.miniMiss = 0;
+                r.gardenMiss = r.nookMiss = r.miniMiss = r.homeMiss = r.cotMiss = 0;
             }
         }
-        if (whole && r.homeMiss < 3) {
-            int k = 0;
-            for (Lot o : r.lots) {
-                k += o.plan.endsWith(":9") ? 1 : 0;
-            }
-            if (k < HOMES) {                                            // (each of three sizes in turn; when the great ones find no room any more, the small ones do)
-                return "home_" + (r.homeMiss == 0 ? 1 + (k + 1) % 3 : r.homeMiss == 1 ? 2 : 1) + ":9";
-            }
+        int st = whole ? 5 : r.stage(), k = 0;
+        for (Lot o : r.lots) {
+            k += o.plan.endsWith(":9") ? 1 : 0;
         }
-        int st = whole ? 5 : r.stage(), g = count(r, "garden"), n = count(r, "nook"), m = count(r, "mini");
+        // (one that finds no room makes way for the next of the list; after ten of them the streets are full)
+        if (k < EXTRA[st] && r.homeMiss < (whole ? 10 : 2) && k + r.homeMiss < MORE.length) {
+            return MORE[k + r.homeMiss] + ":9";
+        }
+        int c = count(r, "cot");
+        if (c < COTS[st] && r.cotMiss < 3) {
+            return "cot_" + new int[] {1, 2, 3, 1, 3}[c % 5];
+        }
+        int g = count(r, "garden"), n = count(r, "nook"), m = count(r, "mini");
         if (g < GARDENS[st] && r.gardenMiss < 3 && (g * 2 <= n + 1 || whole)) {
             return "garden_" + TURNS[g % 6];
         }
         if (n < NOOKS[st] && r.nookMiss < 3) {
-            return "nook_" + SMALL[n % 6];
+            return "nook_" + SMALL[n % SMALL.length];
         }
         if (g < GARDENS[st] && r.gardenMiss < 3) {
             return "garden_" + TURNS[g % 6];
         }
-        return m < MINIS[st] && r.miniMiss < 3 ? "mini_" + LEAST[m % 6] : null;
+        return m < MINIS[st] && r.miniMiss < 3 ? "mini_" + LEAST[m % LEAST.length] : null;
     }
 
     /** It is laid out, or there was no room for it. */
@@ -83,8 +91,10 @@ final class Infill {
             r.filled++;
             return;
         }
-        if (w.startsWith("home")) {
+        if (w.endsWith(":9")) {
             r.homeMiss++;
+        } else if (w.startsWith("cot")) {
+            r.cotMiss++;
         } else if (w.startsWith("garden")) {
             r.gardenMiss++;
         } else if (w.startsWith("nook")) {
@@ -119,7 +129,7 @@ final class Infill {
 
     /** The nearest gap to the middle that takes it, snug against what stands there; while houses are still to come none that a house would fit into. */
     static Lot place(ServerLevel l, Realm r, String w, Plan p, int miss) {
-        if (w.startsWith("home")) {
+        if (w.endsWith(":9")) {
             return Land.row(l, r, w, p, 9);
         }
         int h = r.half, n = 2 * h + 1, s = Math.max(p.w, p.d), cx = r.center.getX(), cz = r.center.getZ(), room = r.next >= Realm.WORKS.size() ? 0 : 18;
@@ -229,7 +239,7 @@ final class Infill {
     /** (TownRaise, SiteTest) The next thing to be laid out in a town whose houses all stand; null when nothing is bare any more. */
     static Works finish(ServerLevel l, Realm r) {
         r.next = Realm.WORKS.size();
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < 40; i++) {
             r.nextGarden = 0;
             String w = next(r, r.main(), l.getGameTime());
             if (w == null) {
@@ -325,12 +335,11 @@ final class Infill {
     private static int pattern(int k, int u, int v) {
         boolean rim = u == 1 || v == 1 || u == 8 || v == 8, tree = u == 4 && v == 4;
         return switch (k) {
-            case 0, 6 -> rim ? (u == 4 || v == 4 ? BED : HEDGE) : tree ? 2 : BED;
+            case 0, 6 -> rim ? (u == 4 || v == 4 ? BED : HEDGE) : tree ? FLAG : BED;
             case 1, 7, 10 -> v == 5 ? ALLEY : CROP;
-            case 2, 8 -> tree ? 2 : u >= 3 && u <= 5 && v >= 3 && v <= 5 ? BED : (u == 1 || u == 8) && (v == 1 || v == 8) ? BED : FLAG;
+            case 2, 8, 9 -> u >= 3 && u <= 5 && v >= 3 && v <= 5 ? BED : (u == 1 || u == 8) && (v == 1 || v == 8) ? BED : FLAG;
             case 3, 11 -> u % 3 == 1 ? HEDGE : u % 3 == 2 ? BED : ALLEY;
-            case 4 -> (u == 3 || u == 6) && (v == 3 || v == 6) ? (u == v ? 2 : BED) : BED;
-            default -> tree ? 2 : Math.abs(u - 4) + Math.abs(v - 4) < 4 ? BED : ALLEY;
+            default -> tree && k == 5 ? 2 : Math.abs(u - 4) + Math.abs(v - 4) < 4 ? BED : FLAG;
         };
     }
 
