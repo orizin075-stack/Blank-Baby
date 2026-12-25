@@ -24,6 +24,23 @@ def ice(P):
     for z in range(70, 98):
         for q in range(-4, 5): g.set(C + q, 0, z, '#pave' if abs(q) < 4 else T.b); g.set(C + q, 1, z, AIR); k.floors[(C + q, z)] = 0
         if z % 7 == 0 and z > 76: [blade(k, C + s * 6, z, 0, 1.6, 9 + (z // 7 % 2) * 3, (s * .16, .05)) for s in (-1, 1)]
+    # (the user: "なんか余白多すぎん") a garden on the ice: beds of small crystals within a kerb of snow, a white fir between them, lanterns under the ice
+    for s in (-1, 1):
+        for i, (a, b, r) in enumerate(((15, 78, 4), (27, 74, 5), (35, 62, 4), (37, 46, 4), (35, 31, 3))):
+            x0, z0 = C + s * a, b
+            for x in range(x0 - r - 1, x0 + r + 2):
+                for z in range(z0 - r - 1, z0 + r + 2):
+                    d = math.hypot(x - x0, z - z0)
+                    if d <= r + .4: g.set(x, 0, z, 'sea_lantern' if (x + z) % 5 == 0 and r - 1.6 < d < r - .4 else 'snow_block'); g.set(x, 1, z, T.sb('bottom') if d > r - .6 else 'snow[layers=%d]' % (1 + (x * 3 + z) % 3))
+            if i % 2 == 0: [blade(k, x0 + round(math.cos(q * 1.26 + i) * (r - 2.0)), z0 + round(math.sin(q * 1.26 + i) * (r - 2.0)), 1, 1.0, 4 + (q * 3 + i) % 5, (math.cos(q * 1.26 + i) * .15, math.sin(q * 1.26 + i) * .15)) for q in range(5)]; blade(k, x0, z0, 1, 1.5, 11 - i)
+            else:
+                for y in range(1, 11):                                  # the fir
+                    w = 0 if y < 3 else max(0, (3.2 if y % 2 else 2.2) - (y - 3) * .3)
+                    for dx in range(-3, 4):
+                        for dz in range(-3, 4):
+                            if 0 < math.hypot(dx, dz) <= w: g.set(x0 + dx, y, z0 + dz, 'spruce_leaves[distance=1,persistent=true,waterlogged=false]'); g.set(x0 + dx, y + 1, z0 + dz, 'snow[layers=1]') if math.hypot(dx, dz) > w - 1 else None
+                    g.set(x0, y, z0, 'spruce_log[axis=y]' if y < 10 else 'spruce_leaves[distance=1,persistent=true,waterlogged=false]')
+                g.set(x0, 11, z0, 'sea_lantern')
     # the gate: two blades crossed, a curtain of spikes to either hand
     for s in (-1, 1):
         blade(k, C + s * 9, 88, 0, 4, 34, (-s * .10, 0), core=True); blade(k, C + s * 14, 87, 0, 3, 24, (s * .10, .05)); blade(k, C + s * 19, 86, 0, 2.6, 17, (s * .16, .08))
