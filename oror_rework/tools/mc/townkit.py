@@ -19,7 +19,7 @@ FULL = {'home_1': [('bed', 'high', 2), ('chest', 'low', 1), ('craft', 'low', 1),
         'home_3': [('bed', 'high', 4), ('chest', 'low', 1), ('barrel', 'low', 2), ('craft', 'low', 1), ('smoker', 'low', 1), ('loom', 'low', 1), ('shelf', 'high', 3), ('pot', 'low', 2), ('chest', 'high', 1)],
         'store': [('chest', 'low', 5), ('barrel', 'low', 7), ('hay', 'low', 6), ('pot', 'low', 2)],
         'forge': [('blast', 'low', 2), ('smith', 'low', 2), ('anvil', 'low', 2), ('craft', 'low', 1), ('stonecutter', 'low', 1), ('grindstone', 'low', 1), ('chest', 'low', 2), ('barrel', 'low', 2), ('cauldron', 'low', 1), ('rack', 'low', 3)],
-        'tavern': [('lectern', 'low', 1), ('bed', 'high', 6), ('smoker', 'low', 2), ('chest', 'low', 1), ('barrel', 'low', 5), ('shelf', 'high', 2), ('pot', 'low', 2)],
+        'tavern': [('bed', 'high', 6), ('smoker', 'low', 2), ('chest', 'low', 1), ('barrel', 'low', 5), ('shelf', 'high', 2), ('pot', 'low', 2)],
         'barracks': [('bed', 'high', 8), ('chest', 'low', 2), ('fletch', 'low', 1), ('smith', 'low', 1), ('rack', 'low', 4), ('barrel', 'low', 2), ('chest', 'high', 1)],
         'tower': [('chest', 'low', 1), ('barrel', 'low', 1)]}
 
@@ -30,6 +30,8 @@ def whole(st):
 
 
 class House(Castle, Home):
+    mid = (30, 30)
+
     def __init__(self, nm, P, seed=0, **roles):
         Castle.__init__(self, nm, P, seed, **roles); self.nm = nm; self.keepoff = set(); self.lim = (-20, 90); self.W = P.get('log') or P['post'].split('[')[0]; self.gate = None
         p = self.p = Plan.__new__(Plan); p.g, p.P, p.n, p.dark, p.dir, p.save = self.g, P, nm, self.dark, self.dir, self.save

@@ -7,9 +7,9 @@ SL_, SS = 'spruce_log', 'stripped_spruce_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=SL_, st='spruce_stairs', slab='spruce_slab', plank='spruce_planks', trap='warped_trapdoor', fence='warped_fence', door='warped_door', flowers=None, bush=None, weed=None, bloom=(), yard=('snow_block', 'snow_block', 'packed_ice'), pile=SL_, lamp='soul_lantern'); P.update(k)
-    k = House(nm, P, seed, wall=('prismarine_bricks dark_prismarine deepslate_tiles deepslate_bricks', dict(base=.35, cloud=.8, foot=5, eave=.25)), crys=('snow_block packed_ice packed_ice blue_ice', dict(base=.35, cloud=.9, foot=0, eave=0, scale=4)), base=('polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.35, cloud=.8, foot=4, scale=4)),
-              trim=('smooth_quartz quartz_block', dict(base=.2, cloud=.6, foot=0, eave=.3)), roof=('smooth_quartz prismarine_bricks prismarine_bricks dark_prismarine', dict(base=.4, cloud=1.05, foot=0, scale=4)), ridge=('smooth_quartz', dict(foot=0)), pale=('snow_block calcite packed_ice', dict(base=.3, cloud=.8, foot=0)), floor=('spruce_planks', dict(foot=0)), beam=('blue_ice', dict()),
-              glass=('light_blue_stained_glass_pane', dict()), flue=('deepslate_bricks polished_deepslate', dict(foot=0)), pave=('snow_block packed_ice polished_diorite light_gray_concrete_powder', dict(base=.35, cloud=1.1, foot=0, scale=4)))
+    k = House(nm, P, seed, wall=('prismarine_bricks prismarine', dict()), crys=('packed_ice', dict()), base=('deepslate_tiles', dict()),
+              trim=('smooth_quartz diorite', dict()), roof=('dark_prismarine', dict()), ridge=('smooth_quartz', dict()), pale=('snow_block', dict()), floor=('spruce_planks', dict(foot=0)), beam=('blue_ice', dict()),
+              glass=('light_blue_stained_glass_pane', dict()), flue=('deepslate_bricks', dict()), pave=('snow_block packed_ice', dict(lay='tile')))
     k.ball = 'sea_lantern'; return k
 
 

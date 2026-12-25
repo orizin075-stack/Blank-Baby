@@ -9,10 +9,10 @@ DK = 'dark_oak_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=DK, st='dark_oak_stairs', slab='dark_oak_slab', plank='dark_oak_planks', trap='dark_oak_trapdoor', fence='dark_oak_fence', door='dark_oak_door', flowers=('wither_rose', 'dead_bush', 'crimson_fungus'), bush=None, weed='dead_bush', bloom=('dead_bush', 'wither_rose'), yard=('coarse_dirt', 'podzol', 'gravel'), pile=DK, lamp='soul_lantern'); P.update(k)
-    k = House(nm, P, seed, wall=('polished_tuff tuff_bricks tuff cobbled_deepslate', dict(base=.3, cloud=.8, foot=3, eave=.35)), stonew=('polished_tuff tuff_bricks cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.32, cloud=.7, foot=8, eave=.3)),
-              base=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.4, cloud=.8, foot=5)), trim=('polished_deepslate deepslate_tiles polished_blackstone_bricks', dict(base=.45, cloud=.5, foot=0)), roof=('deepslate_bricks deepslate_tiles polished_blackstone_bricks polished_blackstone_bricks', dict(base=.4, cloud=.9, foot=0, scale=5, eave=.05)),
-              ridge=('polished_blackstone_bricks', dict(foot=0)), hide=('brown_wool brown_wool gray_wool brown_terracotta', dict(base=.35, cloud=1., foot=0, scale=3)), floor=('dark_oak_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()), flue=('cobbled_deepslate deepslate_bricks', dict(cloud=.9)), crystal=('amethyst_block', dict(foot=0)),
-              pave=('cobbled_deepslate gravel tuff deepslate_bricks coarse_dirt', dict(base=.4, cloud=1., foot=0, scale=3)))
+    k = House(nm, P, seed, wall=('tuff_bricks', dict()), stonew=('deepslate_bricks', dict()),
+              base=('deepslate_tiles', dict()), trim=('polished_blackstone_bricks', dict()), roof=('deepslate_tiles', dict()),
+              ridge=('polished_blackstone_bricks', dict(foot=0)), hide=('brown_wool', dict()), floor=('dark_oak_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()), flue=('deepslate_bricks', dict()), crystal=('amethyst_block', dict(foot=0)),
+              pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
     k.ball = 'amethyst_block'; return k
 
 

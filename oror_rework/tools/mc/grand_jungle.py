@@ -7,12 +7,12 @@ C = 50
 
 def jungle(P):
     k = Castle('keep', P, 71,
-               wall=('smooth_stone polished_andesite andesite stone_bricks mossy_stone_bricks tuff_bricks mossy_cobblestone', dict(base=.3, cloud=.85, foot=6, eave=.3, scale=5)),
-               base=('andesite stone_bricks mossy_stone_bricks mossy_cobblestone tuff_bricks moss_block', dict(base=.35, cloud=.8, foot=7, scale=4)),
-               trim=('smooth_sandstone polished_andesite stone_bricks mossy_stone_bricks', dict(base=.42, cloud=.7, foot=4, eave=.25)),
-               roof=('stone_bricks tuff_bricks mossy_stone_bricks mossy_cobblestone', dict(base=.35, cloud=.95, foot=0, scale=5, eave=.1)),
-               gold=('raw_gold_block gold_block', dict(base=.5, cloud=.8, foot=0)), floor=('polished_andesite', dict(foot=0)), beam=('jungle_planks', dict()), glass=('lime_stained_glass_pane', dict()),
-               pave=('polished_andesite andesite stone_bricks mossy_stone_bricks moss_block', dict(base=.35, cloud=1., foot=0, scale=4)))
+               wall=('stone_bricks mossy_stone_bricks', dict(foot=3)),
+               base=('stone_bricks mossy_stone_bricks', dict(foot=2)),
+               trim=('smooth_sandstone sandstone', dict()),
+               roof=('tuff_bricks', dict()),
+               gold=('gold_block', dict()), floor=('polished_andesite', dict(foot=0)), beam=('jungle_planks', dict()), glass=('lime_stained_glass_pane', dict()),
+               pave=('polished_andesite mossy_stone_bricks', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof')
     # ------------------------------------------------------------------------------------ the moat round three sides, its banks in steps
     for x in range(6, 95):

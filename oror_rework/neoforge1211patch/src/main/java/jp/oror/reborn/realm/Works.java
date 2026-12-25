@@ -295,9 +295,6 @@ final class Works {
                         c.setLootTable(!castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
                             BuiltInLootTables.VILLAGE_TEMPLE).get(l.random.nextInt(4)), l.random.nextLong());
                     }
-                    if (l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity b) {
-                        b.setBook(Chronicle.of(Style.of(r).id(), castle));  // (r114) what is told of the country
-                    }
                     last = s.at;
                     if (seen) {
                         show(l, s.at, s.block);

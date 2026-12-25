@@ -7,14 +7,14 @@ C = 50
 
 def terra(P):
     k = Castle('keep', P, 51,
-               wall=('jungle_planks polished_granite terracotta packed_mud packed_mud mud_bricks', dict(base=.26, cloud=.6, foot=12, eave=.3, scale=6)),
-               red=('smooth_red_sandstone orange_terracotta orange_terracotta terracotta mud_bricks', dict(base=.26, cloud=.6, foot=8, eave=.3, scale=6)),
-               lime=('smooth_sandstone white_terracotta white_terracotta polished_granite terracotta', dict(base=.2, cloud=.6, foot=8, eave=.3, scale=6)), teal=('oxidized_cut_copper prismarine_bricks', dict(base=.3, foot=0)),
-               base=('terracotta packed_mud mud_bricks mud_bricks brown_terracotta', dict(base=.3, cloud=.8, foot=9, scale=4.5)),
-               trim=('smooth_sandstone cut_sandstone', dict(base=.3, cloud=.5, foot=0, eave=.2)),
-               pale=('white_terracotta smooth_sandstone', dict(base=.3, cloud=.6, foot=0)),
-               roof=('terracotta packed_mud', dict(foot=0)), floor=('packed_mud', dict(foot=0)), beam=('stripped_acacia_log[axis=x]', dict()), glass=('yellow_stained_glass_pane', dict()),
-               pave=('smooth_red_sandstone red_sand terracotta packed_mud coarse_dirt', dict(base=.35, cloud=.95, foot=0, scale=5)))
+               wall=('packed_mud mud_bricks', dict(foot=2)),
+               red=('orange_terracotta mud_bricks', dict(foot=2)),
+               lime=('white_terracotta smooth_sandstone', dict()), teal=('oxidized_cut_copper', dict()),
+               base=('mud_bricks', dict()),
+               trim=('smooth_sandstone sandstone', dict()),
+               pale=('smooth_sandstone sandstone', dict()),
+               roof=('packed_mud mud_bricks', dict()), floor=('packed_mud', dict(foot=0)), beam=('stripped_acacia_log[axis=x]', dict()), glass=('yellow_stained_glass_pane', dict()),
+               pave=('terracotta mud_bricks', dict(lay='tile')))
     g = k.g; W, T, BS = Mat('wall'), Mat('trim'), Mat('base')
     k.pave(9, 9, 91, 92, 0, '#pave')
     # ------------------------------------------------------------------------------------ the wall with its tapering towers

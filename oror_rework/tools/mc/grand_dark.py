@@ -1,7 +1,6 @@
 """grand_dark.py (r114): the illagers' cathedral-castle after Notre-Dame, Cologne and every count's castle on its rock: a bridge of steps up to a crag, two towers with needles, a rose of purple glass, a nave held up by flying buttresses, the
 highest needle over the crossing; below it a wall of spikes, dead trees, graves."""
 from granddark import *  # noqa: F401,F403
-import grandart  # noqa: F401
 
 C = 50
 GL = ('purple', 'magenta', 'black', 'purple', 'blue')
@@ -9,14 +8,14 @@ GL = ('purple', 'magenta', 'black', 'purple', 'blue')
 
 def dark(P):
     k = Castle('keep', P, 81,
-               wall=('polished_tuff tuff_bricks tuff_bricks cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.3, cloud=.62, foot=12, eave=.34, scale=6)),
-               base=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles polished_blackstone_bricks', dict(base=.3, cloud=.7, foot=8)),
-               rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(base=.3, cloud=1., foot=6, scale=3.5)),
-               trim=('polished_deepslate deepslate_tiles polished_blackstone_bricks', dict(base=.45, cloud=.5, foot=0, eave=.15)),
-               roof=('deepslate_bricks deepslate_tiles polished_blackstone_bricks polished_blackstone_bricks', dict(base=.45, cloud=.9, foot=0, scale=6, eave=.05)),
+               wall=('deepslate_bricks', dict()),
+               base=('deepslate_tiles', dict()),
+               rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(wild=True, base=.3, cloud=1., foot=6, scale=3.5)),
+               trim=('polished_andesite andesite', dict()),
+               roof=('polished_blackstone_bricks', dict()),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()),
-               pave=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles blackstone', dict(base=.35, cloud=.9, foot=0, scale=4)))
-    k.slim = (1.12, 1.25)
+               pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
+    k.slim = (1.12, 1.0)
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); Y = 11; k.ball = 'amethyst_block'
     def place(x, z):                                                    # the flat of the crag: the church and a walk round it, the square before it
         a = min(26 - abs(x - C), z - 12, 76 - z) + (0 if z > 24 else -max(0, abs(x - C) + (24 - z) - 30)); return a
@@ -62,9 +61,6 @@ def dark(P):
     k.roles['crystal'] = (['amethyst_block'], dict(foot=0, base=.3, cloud=.4, scale=3, eave=0))
     k.gate = dict(z=93, half=2, y=(1, 6), under=(95, 100), x=C); k.start = (C, 1, 98)
     k.gunstand(20, H, 91, 1); k.gunstand(80, H, 91, 1)
-    # ------------------------------------------------------------------------------------ what lies round the crag: the bones of a dragon, its skull over the gate (r114)
-    k.roles['bone'] = (['smooth_quartz', 'calcite', 'bone_block[axis=y]', 'smooth_sandstone', 'smooth_sandstone'], dict(foot=0, base=.42, cloud=.9, scale=4, eave=.35))
-    k.bones([(34, 8, 7), (20, 15, 10), (12, 24, 22), (10, 32, 38), (15, 38, 54), (20, 44, 68), (30, 47, 80), (42, 45, 87), (50, 40, 89)], 1.7, 6, (7, 13), skip=((.72, 1),)); k.skull((50, 37, 92), (0, -.3, .95), 1.35)
     return k
 
 

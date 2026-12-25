@@ -7,12 +7,12 @@ C = 50
 
 def ice(P):
     k = Castle('keep', P, 101,
-               wall=('snow_block snow_block packed_ice packed_ice blue_ice blue_ice', dict(base=.34, cloud=.8, foot=10, eave=.2, scale=6)),
-               crys=('snow_block packed_ice packed_ice blue_ice', dict(base=.35, cloud=.9, foot=0, eave=0, scale=4)), deep=('blue_ice', dict(foot=0)),
-               base=('packed_ice prismarine dark_prismarine deepslate_tiles deepslate_bricks', dict(base=.3, cloud=.7, foot=7, scale=4)), rock=('snow_block cobbled_deepslate deepslate deepslate_tiles', dict(base=.4, cloud=.9, foot=5, scale=4)),
-               trim=('smooth_quartz quartz_block prismarine_bricks', dict(base=.2, cloud=.7, foot=4, eave=.3)), roof=('prismarine_bricks prismarine_bricks dark_prismarine', dict(base=.4, cloud=.8, foot=0)),
+               wall=('packed_ice blue_ice', dict(foot=6)),
+               crys=('packed_ice', dict()), deep=('blue_ice', dict(foot=0)),
+               base=('dark_prismarine', dict()), rock=('snow_block cobbled_deepslate deepslate deepslate_tiles', dict(wild=True, base=.4, cloud=.9, foot=5, scale=4)),
+               trim=('smooth_quartz diorite', dict()), roof=('prismarine_bricks', dict()),
                floor=('packed_ice', dict(foot=0)), beam=('blue_ice', dict()), glass=('light_blue_stained_glass', dict()),
-               pave=('snow_block snow_block packed_ice smooth_quartz light_blue_concrete_powder', dict(base=.3, cloud=1.1, foot=0, scale=5)))
+               pave=('snow_block packed_ice', dict(lay='tile')))
     g = k.g; W, T, BS = Mat('wall'), Mat('trim'), Mat('base'); k.ball = 'sea_lantern'; Y = 12
     # ------------------------------------------------------------------------------------ the lake, frozen; what stands up out of it
     L = lattice(33)

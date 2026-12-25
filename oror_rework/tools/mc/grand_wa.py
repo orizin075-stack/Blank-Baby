@@ -1,20 +1,19 @@
 """grand_wa.py (r114): the East's castle after Himeji: over a moat a wall of stone in the curve of a fan, the great gate, two yards one above the other with pines and cherry trees, and on the third foot the keep of five roofs with three lesser
 ones about it, joined by galleries."""
 from grandeast import *  # noqa: F401,F403
-import grandart  # noqa: F401
 
 C = 50
 
 
 def wa(P):
     k = Castle('keep', P, 21,
-               wall=('smooth_quartz calcite white_concrete white_concrete polished_diorite', dict(base=.2, cloud=.55, foot=0, eave=.3)),
-               base=('light_gray_concrete_powder smooth_stone polished_andesite andesite stone cobblestone tuff mossy_cobblestone', dict(base=.32, cloud=.95, foot=10, scale=3.2)),
-               trim=('polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.4, cloud=.5, foot=0, eave=.1)),
-               quoin=('smooth_stone polished_andesite polished_andesite stone', dict(base=.25, cloud=.5, foot=6)),
-               roof=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.34, cloud=.8, foot=0, scale=6, eave=.05)),
-               wood=('spruce_planks dark_oak_planks dark_oak_planks', dict(base=.6, cloud=.6, foot=0)), beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()),
-               pave=('light_gray_concrete_powder gravel andesite cobblestone', dict(base=.3, cloud=.9, foot=0, scale=5)))
+               wall=('smooth_quartz calcite', dict(eave=1)),
+               base=('polished_andesite andesite stone', dict(vary=.55)),
+               trim=('polished_deepslate', dict()),
+               quoin=('smooth_stone polished_andesite', dict()),
+               roof=('deepslate_tiles', dict()),
+               wood=('dark_oak_planks', dict()), beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()),
+               pave=('light_gray_concrete_powder smooth_stone', dict(lay='tile')))
     g = k.g; W, T, BS, R, D = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'), Mat('wood'); A, B2, K = 5, 13, 22    # the lower yard, the upper one, the keep's foot
     # ------------------------------------------------------------------------------------ the moat and its bridge
     for x in range(6, 95):
@@ -81,8 +80,7 @@ def wa(P):
     k.arch(44, K, 40, 'west', 0, 3, 2)
     k.gate = dict(z=86, half=2, y=(1, 6), under=(88, 93), x=C); k.start = (C, 1, 99)
     k.gunstand(26, A, 83); k.gunstand(74, A, 83); k.gunstand(18, B2, 49); k.gunstand(82, B2, 49)
-    # ------------------------------------------------------------------------------------ the old cherry in the lower yard, taller than its walls (r114)
-    k.greatcherry(37, 5, 64, 27, 15, (3, -2))
+    k.tree(37, 64, 5, 'cherry', 9, 6)
     return k
 
 

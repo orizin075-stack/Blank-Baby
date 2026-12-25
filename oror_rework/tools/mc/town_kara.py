@@ -7,11 +7,11 @@ RD = 'stripped_mangrove_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(st='mangrove_stairs', slab='mangrove_slab', plank='mangrove_planks', flowers=('red_tulip', 'pink_tulip', 'bamboo', 'orange_tulip'), bush=None, weed='fern', bloom=('peony[half=lower]',) if False else ('pink_tulip', 'red_tulip', 'fern'), yard='grass_block[snowy=false]', pile='mangrove_log'); P.update(k)
-    return House(nm, P, seed, wall=('smooth_quartz calcite white_concrete white_concrete polished_diorite light_gray_concrete_powder', dict(base=.2, cloud=.7, foot=5, eave=.3)), red=('red_concrete red_concrete red_terracotta red_nether_bricks', dict(base=.12, cloud=.35, foot=5, eave=.5)),
-                 base=('smooth_stone polished_andesite andesite stone stone_bricks cobblestone', dict(base=.35, cloud=.8, foot=5, scale=4)), trim=('polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.4, cloud=.4, foot=0)), quartz=('quartz_block smooth_quartz polished_diorite', dict(base=.25, cloud=.6, foot=3, eave=.35)),
-                 roof=('polished_deepslate deepslate_bricks deepslate_tiles deepslate_tiles', dict(base=.4, cloud=.8, foot=0, scale=5, eave=.05)), gold=('bamboo_mosaic bamboo_mosaic bamboo_planks waxed_cut_copper', dict(base=.22, cloud=.62, foot=0, scale=6, eave=.05)), green=('dark_prismarine warped_planks dark_prismarine', dict(foot=0, base=.4, cloud=.9)),
-                 ridge=('deepslate_bricks deepslate_tiles', dict(foot=0)), gridge=('bamboo_planks bamboo_mosaic', dict(base=.4, foot=0)), beam=('warped_planks dark_prismarine prismarine_bricks', dict(base=.3, cloud=.9, foot=0, scale=1.6)), wood=('mangrove_planks crimson_planks', dict(base=.3, cloud=.4, foot=0)),
-                 floor=('polished_granite', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()), flue=('bricks', dict()), pave=('smooth_stone polished_andesite andesite stone_bricks', dict(base=.35, cloud=.8, foot=0, scale=4)))
+    return House(nm, P, seed, wall=('smooth_quartz calcite', dict(eave=1)), red=('red_concrete red_nether_bricks', dict(eave=1)),
+                 base=('stone_bricks', dict()), trim=('deepslate_tiles', dict()), quartz=('smooth_quartz', dict()),
+                 roof=('deepslate_tiles', dict()), gold=('bamboo_mosaic', dict()), green=('dark_prismarine', dict()),
+                 ridge=('polished_deepslate', dict()), gridge=('bamboo_planks', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')), wood=('mangrove_planks', dict()),
+                 floor=('polished_granite', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()), flue=('bricks', dict()), pave=('smooth_stone polished_andesite', dict(lay='tile')))
 
 
 def horse(k, x, z0, z1, y, h=5, steps=3, th=1):

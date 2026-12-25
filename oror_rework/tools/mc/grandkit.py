@@ -108,14 +108,16 @@ def cloud(L, x, y, z, s):
 
 
 class Castle:
-    """name, the country's P (its folder, wool, lamp ...), and the roles: role=(stones light to dark, options). Options: foot = how high the dark foot goes up, base = how dark it is without cause, cloud = how much the clouds do."""
+    """name, the country's P (its folder, wool, lamp ...), and the roles: role=(stones, options). The first stone is the face, and the face is of one colour. Options: foot = so many courses at the ground of the last stone, eave = a course of the second under what juts out,
+    vary = a share of hewn stones of the same colour, lay = 'tile' | 'alt' | 'star' (a pattern), wild = rock and fire, in clouds. (The user, of the castles before: "もっときれいにしてほしい": six stones in clouds on one wall looked like dirt.)"""
     def __init__(self, name, P, seed=0, **roles):
         self.n, self.P, self.dir, self.dark = name, P, P['dir'], P.get('dark', False); self.g = Big(seed); self.roles = {}; self.floors = {}; self.guns = []; self.seed = seed; self.gate = None; self.start = None; self.ball = 'gold_block'
         for k, v in roles.items():
-            pal, opt = v if isinstance(v, tuple) else (v, {}); self.roles[k] = (pal.split() if isinstance(pal, str) else pal, dict(foot=9, base=.22, cloud=.62, scale=5.5, eave=.34) | opt)
+            pal, opt = v if isinstance(v, tuple) else (v, {}); self.roles[k] = (pal.split() if isinstance(pal, str) else pal, dict(opt))
 
     M = staticmethod(Mat)
     slim = (1.0, 1.0)
+    mid = (50, 50)                                                      # the flagstones are laid from here
 
     # ================================================================================================ the ground
     def pave(self, x0, z0, x1, z1, y, s, edge=None, test=None, under=None):
@@ -362,34 +364,31 @@ class Castle:
                         g.set(*p, T.b)
         return int(math.ceil(peak))
 
+    @staticmethod
+    def disc(n, shape='round'):
+        """The clean plan of a round of n blocks about its middle: whole numbers only, so that no lone block sticks out of its edge."""
+        if shape == 'sq': return {(a, b) for a in range(-n, n + 1) for b in range(-n, n + 1)}
+        m = int(1.414 * n + .5)
+        return {(a, b) for a in range(-n, n + 1) for b in range(-n, n + 1) if abs(a) + abs(b) <= m} if shape in ('oct', 'spire') else {(a, b) for a in range(-n, n + 1) for b in range(-n, n + 1) if math.hypot(a, b) <= n + .35}
+
     def spire(self, cx, cz, r, y, h, role='roof', shape='round', flare=1.3, p=1.0, tip=None, lucarne=True, trim='trim', ball=None):
-        """A steep roof on a tower, eased out at the eaves, hollow, with little windows and a ball and point. slim: how much taller, and how far it is drawn in between eaves and point (a needle, not a cone)."""
+        """A steep roof on a tower: rings of eight straight sides, each drawn in by one block over the last and rounded off with stairs, eased out at the eaves; hollow, a ball and a point. (No little windows: on so small a roof they were lumps.)
+        slim: how much taller, and how far it is drawn in between eaves and point (a needle, not a cone)."""
         if r >= 3: h = int(h * self.slim[0]); p = self.slim[1] if p == 1.0 else p
-        g, R, T = self.g, Mat(role), Mat(trim); D = metric(shape); rad = lambda i: (r + flare * math.exp(-i * .55)) * max(0., 1 - i / h) ** p if i <= h else 0
-        for i in range(0, h + 1):
-            a, b = rad(i), rad(i + 1); n = int(a + 1.5)
-            for dx in range(-n, n + 1):
-                for dz in range(-n, n + 1):
-                    d = D(dx, dz)
-                    if d > a + .32: continue
-                    if d > b + .32 or i == h:
-                        g.set(cx + dx, y + i, cz + dz, R.st(OPP[outward(dx, dz)]) if a > .8 and (a - b > .42 or i % 3 == 0) and D(*(v - (0 if v == 0 else (1 if v > 0 else -1)) * (abs(v) == max(abs(dx), abs(dz))) for v in (dx, dz))) <= b + .32 else R.b)
-                    elif d > b - 1.0: g.set(cx + dx, y + i, cz + dz, R.b)
-                    else: g.set(cx + dx, y + i, cz + dz, AIR)
-        n = int(r + flare + 1)                                          # what the eaves rest on
-        for dx in range(-n, n + 1):
-            for dz in range(-n, n + 1):
-                d = D(dx, dz)
-                if r + .3 < d <= rad(0) - .1: g.put(cx + dx, y - 1, cz + dz, T.up(OPP[outward(dx, dz)]))
-        if lucarne and r >= 4:
-            i = max(2, int(h * .2)); q = int(round(rad(i + 1)))
-            for f, (dx, dz) in DIRS.items():
-                x, z = cx + dx * q, cz + dz * q; g.set(x, y + i, z, T.b); g.set(x, y + i + 1, z, '#glass'); g.set(x, y + i + 2, z, R.b); sx, sz = abs(dz), abs(dx)
-                for s in (-1, 1):
-                    for hh in (0, 1): g.set(x + sx * s, y + i + hh, z + sz * s, R.b)    # (in white stone they looked like eyes)
-                    g.set(x + sx * s, y + i + 2, z + sz * s, R.st('east' if (sx and s < 0) else 'west' if sx else 'south' if s < 0 else 'north'))
-                g.set(x, y + i + 3, z, R.sb()); g.put(x + dx, y + i, z + dz, T.sb())
-        for k, s in enumerate(tip or (T.b if r < 3 else T.wl if False else T.b, ball or self.ball, 'lightning_rod[facing=up,powered=false,waterlogged=false]')): g.set(cx, y + h + 1 + k, cz, s)
+        g, R, T = self.g, Mat(role), Mat(trim); e = max(1, int(round(r + flare))); r0 = max(1, int(math.floor(r + .5))); kind = 'sq' if shape == 'sq' else 'spire'; m = lambda n: int(1.414 * n + .5)
+        def ring(k):                                                    # by halves: first the corners go in, then the sides
+            n = (k + 1) // 2; D_ = self.disc(n, kind)
+            return D_ if k % 2 == 0 or kind == 'sq' or n < 3 else {q for q in D_ if abs(q[0]) + abs(q[1]) <= m(n - 1) + 1}
+        N = [2 * e] + [max(0, min(2 * r0, int(math.ceil(2 * r0 * max(0., 1 - (i - 1) / h) ** p - .001)))) for i in range(1, h + 1)] + [-1]; N = [k + k % 2 if k < 5 and k > 0 else k for k in N]
+        for i in range(h + 1):
+            a, b = ring(N[i]), ring(N[i + 1]) if N[i + 1] >= 0 else set(); inn = ring(max(0, min(N[i], N[i + 1]) - 2)) if min(N[i], N[i + 1]) >= 2 else set()
+            for q in a:
+                c = (cx + q[0], y + i, cz + q[1])
+                if q not in b and b: g.set(*c, R.st(OPP[outward(*q)]))                    # (the ledge of a ring)
+                elif q in inn: g.set(*c, AIR)
+                else: g.set(*c, R.b)
+        for q in ring(2 * e) - self.disc(r0, kind): g.put(cx + q[0], y - 1, cz + q[1], T.up(OPP[outward(*q)]))        # what the eaves rest on
+        for k, s in enumerate(tip or (T.b, ball or self.ball, 'lightning_rod[facing=up,powered=false,waterlogged=false]')): g.set(cx, y + h + 1 + k, cz, s)
         return y + h
 
     def onion(self, cx, cz, r, y, h, role, rib=None, tip='gold_block', neck=.72, belly=1.16, twist=0., n=8, lat=False, full=.45):
@@ -399,7 +398,7 @@ class Castle:
             if t < .30: return r * (neck + (belly - neck) * math.sin(t / .30 * math.pi / 2))
             u = (t - .30) / .70; return r * belly * ((1 - full) * (1 - u) ** .62 * (1 - .55 * u) + full * (1 - u ** 2) ** .62) if u < 1 else 0
         for i in range(h + 1):
-            a, b = rad(i / h), rad((i + 1) / h); q = int(a + 1.5); lo = rad((i - 1) / h) if i else 0
+            a, b, lo = (float(round(rad(min(1, max(0, (i + o) / h))))) for o in (0, 1, -1)); q = int(a + 1.5); lo = lo if i else 0   # (whole numbers: clean rings)
             for dx in range(-q, q + 1):
                 for dz in range(-q, q + 1):
                     d = math.hypot(dx, dz)
@@ -413,12 +412,17 @@ class Castle:
 
     # ================================================================================================ towers
     def tower(self, cx, cz, r, y0, y1, role='wall', trim='trim', shape='round', belts=(10,), foot=2.2, footh=9, head=1, headh=5, win=6, roof=None, crown=True, floors=None, spiral=False, n=4, a0=0, ribs=0, glass='#glass', wh=3, rolef='base', door=None):
-        """A tower: a foot that spreads, belts, windows that lie back and climb round it, a head on corbels with its own ring of windows, merlons or a spire (roof = its height). Within: floors, or a stair that winds up it."""
+        """A tower: a foot that spreads, belts, windows that lie back one over another, a head on corbels with its own ring of windows, merlons or a spire (roof = its height). Within: floors, or a stair that winds up it."""
         g, W, T, F = self.g, Mat(role), Mat(trim), Mat(rolef); D = metric(shape); N = int(r + foot + head + 3); neck = y1 - headh if head else y1; bl = set()
         for b in belts: bl.add(y0 + b if b < 1000 else b)
         fl = set(floors if floors is not None else range(y0 + 6, y1, 6)) if not spiral else set()
+        spread = lambda y: round(foot * max(0., 1 - (y - y0) / max(1, footh)) ** 2) if y < y0 + footh else 0
+        plinth = next(y for y in range(y0, y1 + 9) if spread(y) == 0) + 1 if foot else y0; last = plinth if foot else y0 - 99; keep = set()            # the foot ends in a course of its own; between the belts there is quiet wall
+        for b in sorted(bl):
+            if b - last >= 10 and neck - b >= 5: keep.add(b); last = b
+        bl = keep | ({plinth} if foot and plinth < neck - 3 else set())
         for y in range(y0, y1 + 1):
-            t = (y - y0) / max(1, footh); sp = foot * max(0., 1 - t) ** 2 if y < y0 + footh else 0; R = r + sp; nx = r + foot * max(0., 1 - (y + 1 - y0) / max(1, footh)) ** 2 if y + 1 < y0 + footh else r
+            R, nx = r + spread(y), r + spread(y + 1)
             if y > neck: R = r + head
             for dx in range(-N, N + 1):
                 for dz in range(-N, N + 1):
@@ -431,12 +435,12 @@ class Castle:
                     if y == neck and head:
                         g.set(x, y, z, T.b); continue
                     if d > nx + .32 and y < neck: g.set(x, y, z, F.st(OPP[f])); continue
-                    g.set(x, y, z, T.b if y in bl or y == y1 or y == neck + 1 else F.b if y < y0 + footh * .6 else W.b)
+                    g.set(x, y, z, T.b if y in bl or y == y1 or y == neck + 1 else F.b if y < plinth else W.b)
             ring = [(dx, dz) for dx in range(-N, N + 1) for dz in range(-N, N + 1) if r + .32 < D(dx, dz) <= r + 1.32]
             if y in bl or y == neck:
                 for dx, dz in ring:
                     if y == neck or y in bl: g.put(cx + dx, y, cz + dz, T.up(OPP[outward(dx, dz)]))
-            if head and y == neck - 1:
+            if head and y == neck - 1 and r >= 5:
                 for dx, dz in ring:
                     if (dx + dz) % 2 == 0: g.put(cx + dx, y, cz + dz, T.up(OPP[outward(dx, dz)]))
         if ribs:
@@ -450,7 +454,7 @@ class Castle:
             k = 0; y = y0 + (footh if foot else 0) + 1
             while y + wh < neck - 1:
                 for i in range(n):
-                    an = (a0 + k * 360 / n / 2 + i * 360 / n) % 360; self.slot(cx, cz, r, y, wh, an, D, glass, T)
+                    an = (a0 + i * 360 / n) % 360; self.slot(cx, cz, r, y, wh, an, D, glass, T)
                 k += 1; y += win
         if head:
             m = max(6, int((r + head) * 2.2) // 2 * 2)
@@ -492,7 +496,7 @@ class Castle:
         for k in range(h):
             if deep and r >= 4 and not g.empty(x - dx, y + k, z - dz): g.set(x, y + k, z, AIR if k < h - 1 else T.up(OPP[f])); g.set(x - dx, y + k, z - dz, glass)
             else: g.set(x, y + k, z, glass)
-        g.set(x, y - 1, z, T.b); g.put(x + dx, y - 1, z + dz, T.up(OPP[f])); g.set(x, y + h, z, T.b)
+        if deep: g.set(x, y + h, z, T.b); g.set(x, y - 1, z, T.b); g.put(x + dx, y - 1, z + dz, T.up(OPP[f])) if r >= 6 else None      # (sills on a slender tower were warts)
 
     def merlons(self, ring, y, cx, cz, trim='trim', role=None):
         g, T = self.g, Mat(trim); ring = sorted(ring, key=lambda q: math.atan2(q[1] - cz, q[0] - cx)); n = len(ring); m = max(4, round(n / 4)) * 2
@@ -823,9 +827,6 @@ class Castle:
             for e in (-1, 1):
                 p, r = a + sx * e, b + sz * e
                 if g.empty(p, Y + 3, r) and g.empty(p, Y + 4, r) and e * q > 0: g.set(p, Y + 3, r, gold); g.set(p, Y + 4, r, 'candle[candles=3,lit=true,waterlogged=false]')
-        for q, e in ((q, e) for e in (3, 4, 5, 6, 7, 8) for q in (half + 3, -half - 3, half + 2, -half - 2, half + 4, -half - 4)):          # the country's book on its desk, where one comes up to the throne
-            a, b = x + sx * q + dx * e, z + sz * q + dz * e
-            if g.empty(a, y + 1, b) and g.empty(a, y + 2, b) and not g.empty(a, y, b): g.set(a, y + 1, b, 'lectern[facing=%s,has_book=true,powered=false]' % f); break
         folds = (c, c.replace('_wool', '_concrete'), dark)                                                                                          # curtains in folds behind it, drawn aside, a pelmet with a fringe of gold
         for q in range(-half - 3, half + 4):
             for h in range(0, tall + 5):
@@ -871,7 +872,7 @@ class Castle:
 
     # ================================================================================================ paint
     def paint(self):
-        """Every stand-in gets its stone: by how high it is over its ground, what juts out over it, what runs down from a sill, and slow clouds; next to each other only what is next to each other in the order."""
+        """Every stand-in gets its stone: one colour to a face, straight courses at the foot and under the eaves, floors in a pattern; only rock and fire go in clouds."""
         g = self.g; K = [k for k, s in g.c.items() if s[0] == '#']
         if not K: return
         lo = [min(k[i] for k in g.c) - 6 for i in range(3)]; hi = [max(k[i] for k in g.c) + 7 for i in range(3)]; O = np.zeros([hi[i] - lo[i] + 1 for i in range(3)], bool); W_ = np.zeros_like(O)
@@ -885,22 +886,18 @@ class Castle:
             r = g.c[k][1:].split('|')[0]; by.setdefault(r, []).append(k)
         L1, L2 = lattice(self.seed + 1), lattice(self.seed + 2); H = lattice(self.seed + 3)
         for r, ks in by.items():
-            pal, o = self.roles[r]; o = dict(foot=9, base=.22, cloud=.62, scale=5.5, eave=.34) | o; A = np.array(ks); x, y, z = A.T; X, Y, Z = x - lo[0], y - lo[1], z - lo[2]
-            base = np.array([min((fl[(a + i, c + j)] for i in (-3, -1, 0, 1, 3) for j in (-3, -1, 0, 1, 3) if (a + i, c + j) in fl and fl[(a + i, c + j)] <= b), default=0) for a, b, c in ks])
-            s = o['base'] + o['cloud'] * (cloud(L1, x, y, z, o['scale']) * .68 + cloud(L2, x, y, z, o['scale'] * .45) * .32 - .5)
-            if o['foot']: s = s + .72 * np.clip(1 - (y - base) / o['foot'], 0, 1) ** 1.35
-            if o['eave']:
-                sh = np.zeros(len(ks))
-                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    face = ~O[X + dx, Y, Z + dz]
-                    for q in range(1, 4): sh = np.maximum(sh, np.where(face & O[X + dx, Y + q, Z + dz], 1 - (q - 1) / 3.2, 0))
-                s = s + o['eave'] * sh
-                dr = np.zeros(len(ks))
-                for q in range(1, 6):
-                    for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)): dr = np.maximum(dr, np.where(W_[X + dx, Y + q, Z + dz], 1 - (q - 1) / 5, 0))
-                s = s + .26 * dr * (.45 + cloud(L2, x * 7, y * .15, z * 7, 1.0))
-            s = s + (H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] - .5) * .8 / len(pal)
-            i = np.clip((np.clip(s, 0, .999) * len(pal)).astype(int), 0, len(pal) - 1)
+            pal, o = self.roles[r]; o = dict(foot=0, eave=0, vary=0, lay=None, wild=False) | o; A = np.array(ks); x, y, z = A.T; X, Y, Z = x - lo[0], y - lo[1], z - lo[2]; N = len(pal); i = np.zeros(len(ks), int)
+            if o['wild']:                                                  # rock and fire: as they grew
+                s = o.get('base', .3) + o.get('cloud', .9) * (cloud(L1, x, y, z, o.get('scale', 4)) * .68 + cloud(L2, x, y, z, o.get('scale', 4) * .45) * .32 - .5) + (H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] - .5) * .8 / N
+                i = np.clip((np.clip(s, 0, .999) * N).astype(int), 0, N - 1)
+            if o['vary']: i = np.where(H[(x * 5 + y * 3) & 63, (y * 7 + z) & 63, (z * 3 + x * 11) & 63] < o['vary'], 1 + (H[(x * 3 + y) & 63, (y * 5 + z * 2) & 63, (z + x * 7) & 63] * (N - 1)).astype(int).clip(0, N - 2), 0)   # hewn stones of one colour, no two alike
+            if o['foot']:                                                  # the courses at the foot, straight and level
+                base = np.array([min((fl[(a + p, c + q)] for p in (-3, -1, 0, 1, 3) for q in (-3, -1, 0, 1, 3) if (a + p, c + q) in fl and fl[(a + p, c + q)] <= b), default=-99) for a, b, c in ks]); i = np.where(y - base <= o['foot'], N - 1, i)
+            if o['eave']:                                                  # one course in the shade of what juts out
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): i = np.where(~O[X + dx, Y, Z + dz] & O[X + dx, Y + 1, Z + dz], 1, i)
+            if o['lay'] == 'tile': cx, cz = self.mid; i = np.where(((x - cx) % 5 == 0) | ((z - cz) % 5 == 0), 1, i)                                                       # flagstones in a grid, from the middle out
+            elif o['lay'] == 'alt': i = np.where((x + z) % 3 == 1, 1, i)                                                                                                # painted beams: two and one
+            elif o['lay'] == 'star': u = x + z; i = np.where((u + y) % 4 == 0, N - 1, np.where((u - y) % 4 == 0, 1, i))                                                    # tiles that cross
             near = {}
             for kind, have in (('st', STAIRS), ('sb', SLABS), ('wl', WALLS)):
                 ok = [q for q, n in enumerate(pal) if n.split('[')[0] in have]; near[kind] = [min(ok, key=lambda c: abs(c - q)) for q in range(len(pal))] if ok else None

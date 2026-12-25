@@ -9,11 +9,11 @@ DO = 'dark_oak_fence'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('poppy', 'red_tulip', 'bamboo', 'azalea_bush'), bush=None, weed='fern', bloom=('fern', 'moss_carpet', 'pink_petals[facing=north,flower_amount=3]'), yard=('moss_block', 'moss_block', 'gravel', 'grass_block[snowy=false]'), pile='spruce_log'); P.update(k)
-    return House(nm, P, seed, wall=('smooth_quartz calcite white_concrete white_concrete polished_diorite', dict(base=.2, cloud=.55, foot=0, eave=.3)),
-                 base=('light_gray_concrete_powder smooth_stone polished_andesite andesite stone cobblestone mossy_cobblestone', dict(base=.32, cloud=.9, foot=7, scale=3.)), trim=('polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.4, cloud=.5, foot=0, eave=.1)),
-                 quoin=('smooth_stone polished_andesite polished_andesite stone', dict(base=.25, cloud=.5, foot=6)), roof=('cobbled_deepslate polished_deepslate deepslate_bricks deepslate_tiles', dict(base=.34, cloud=.8, foot=0, scale=6, eave=.05)), ridge=('deepslate_bricks deepslate_tiles', dict(foot=0)),
-                 thatch=('packed_mud mud_bricks mud_bricks spruce_planks', dict(base=.35, cloud=.9, foot=0, scale=3., eave=.2)), wood=('spruce_planks dark_oak_planks dark_oak_planks', dict(base=.6, cloud=.6, foot=0)), boards=('spruce_planks spruce_planks dark_oak_planks', dict(base=.3, cloud=.8, foot=4)),
-                 beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()), flue=('stone andesite cobblestone', dict()), pave=('light_gray_concrete_powder gravel andesite cobblestone', dict(base=.3, cloud=.9, foot=0, scale=4)))
+    return House(nm, P, seed, wall=('smooth_quartz calcite', dict(eave=1)),
+                 base=('polished_andesite andesite stone', dict(vary=.55)), trim=('polished_deepslate', dict()),
+                 quoin=('smooth_stone polished_andesite', dict()), roof=('deepslate_tiles', dict()), ridge=('polished_deepslate', dict()),
+                 thatch=('mud_bricks', dict()), wood=('dark_oak_planks', dict()), boards=('spruce_planks', dict()),
+                 beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()), flue=('andesite', dict()), pave=('light_gray_concrete_powder smooth_stone', dict(lay='tile')))
 
 
 def koshi(k, x0, x1, z, y0, y1, back=True):

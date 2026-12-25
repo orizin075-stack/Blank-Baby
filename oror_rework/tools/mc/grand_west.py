@@ -2,21 +2,19 @@
 broad stair the inner court, the palace across the back of it, five floors under steep roofs, the great stair tower at its side, the square keep, the chapel with its flying buttresses."""
 import math
 from grandkit import *  # noqa: F401,F403
-import grandart  # noqa: F401
 
 C = 50
 
 
 def west(P):
     k = Castle('keep', P, 11,
-               wall=('calcite calcite smooth_quartz white_concrete polished_diorite polished_diorite light_gray_concrete_powder smooth_stone andesite', dict(base=.16, cloud=.6, foot=8)),
-               base=('smooth_stone polished_andesite andesite stone stone_bricks cobblestone tuff mossy_cobblestone', dict(base=.3, cloud=.7, foot=9)),
-               trim=('smooth_stone polished_andesite stone_bricks', dict(base=.3, cloud=.5, foot=0, eave=.2)),
-               roof=('cut_copper deepslate_tiles', dict()),
-               floor=('spruce_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
-               pave=('smooth_stone polished_andesite andesite stone gravel cobblestone', dict(base=.35, cloud=.9, foot=0, eave=.1, scale=4)))
-    k.roles['roof'] = ('warped_planks warped_planks dark_prismarine dark_prismarine'.split(), dict(foot=0, base=.5, cloud=.9, scale=5, eave=.1))
-    k.slim = (1.38, 1.32); k.roles['gold'] = (['gold_block', 'raw_gold_block', 'gold_block'], dict(foot=0, base=.2, cloud=.5, eave=0))
+               wall=('calcite', dict()),
+               base=('stone_bricks', dict()),
+               trim=('smooth_quartz diorite', dict()),
+               roof=('dark_prismarine', dict()),
+               floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
+               pave=('polished_andesite stone_bricks', dict(lay='tile')))
+    k.slim = (1.3, 1.0) 
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); IN = 9                        # the inner ward lies so high
     # ------------------------------------------------------------------------------------ the ground: the ward, the moat, the bridge
     k.pave(10, 52, 90, 88, 0, '#pave')
@@ -33,13 +31,13 @@ def west(P):
     H = 13
     k.curtain(8, 89, 92, 89, 0, H, 'south', bay=9, stairs=((14, 1), (70, -1)))
     k.curtain(8, 52, 8, 89, 0, H, 'west', bay=9); k.curtain(92, 89, 92, 52, 0, H, 'east', bay=9)
-    for x, h, rf in ((9, 22, 20), (91, 25, 22)): k.tower(x, 88, 6, 0, h, shape='round', belts=(13,), roof=rf, n=5, ribs=0, floors=(7, 13, 19), a0=30, door='east' if x < C else 'west')
-    for x, h, rf in ((27, 18, 0), (73, 18, 0)): k.tower(x, 90, 4, 0, h, belts=(9,), headh=4, roof=rf or None, n=3, a0=40, floors=(7, 13), head=1, door='north')
+    for x, h, rf in ((9, 22, 17), (91, 25, 19)): k.tower(x, 88, 5, 0, h, shape='round', belts=(13,), roof=rf, n=4, ribs=0, floors=(7, 13, 19), a0=30, door='east' if x < C else 'west')
+    for x, h, rf in ((26, 16, 0), (74, 16, 0)): k.tower(x, 90, 3, 0, h, belts=(9,), headh=4, roof=rf or None, n=3, a0=40, floors=(7, 13), head=1, door='north')
     for x, h, rf in ((8, 20, 15), (92, 19, 15)): k.tower(x, 66, 4, 0, h, belts=(12,), headh=5, roof=rf, n=4, a0=0, floors=(7, 13), door='east' if x < C else 'west')
     # the gatehouse: two towers, a house between them, the way through under three arches one within another
     k.hall(C - 7, 80, C + 7, 90, 0, (9, 6, 5), bay=7, wide=2, plinth=2, pier=False, open_=())
     k.roof(C - 7, 80, C + 7, 90, 20, 'x', 1.6, 1, ends=(False, False), dormers=2)
-    for s in (-1, 1): k.tower(C + s * 8, 89, 5, 0, 27, belts=(9, 16), headh=6, roof=21, n=5, a0=90, floors=(9, 15, 21), door='north')
+    for s in (-1, 1): k.tower(C + s * 8, 89, 4, 0, 27, belts=(9, 16), headh=6, roof=17, n=4, a0=90, floors=(9, 15, 21), door='north')
     for q in range(-2, 3):
         for y in range(1, 9):
             for z in range(79, 95): g.set(C + q, y, z, AIR)
@@ -115,9 +113,7 @@ def west(P):
     # ------------------------------------------------------------------------------------ within
     inside(k, P, Y)
     k.gate = dict(z=89, half=2, y=(1, 6), under=(91, 97), x=C); k.start = (C, 1, 98)
-    k.gunstand(27, 18, 90); k.gunstand(73, 18, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
-    k.crown(75, 30, 64, 7.4, 10, 4)                                     # (r114) the king's crown on the tallest tower
-    k.ivy(60, (1, 40, 60, 99)); k.ivy(22, (60, 4, 99, 60), seed=9)         # (thick on the west side, thin on the other)
+    k.gunstand(26, 16, 90); k.gunstand(74, 16, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
     return k
 
 

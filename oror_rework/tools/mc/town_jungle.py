@@ -7,10 +7,10 @@ JL, SJ = 'jungle_log', 'stripped_jungle_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=JL, st='jungle_stairs', slab='jungle_slab', plank='jungle_planks', trap='jungle_trapdoor', fence='jungle_fence', door='jungle_door', flowers=('fern', 'orange_tulip', 'blue_orchid', 'bamboo'), bush='flowering_azalea_leaves', weed='fern', bloom=('fern', 'blue_orchid', 'fern', 'short_grass'), yard=('moss_block', 'grass_block[snowy=false]', 'podzol'), pile='jungle_log'); P.update(k)
-    return House(nm, P, seed, wall=('stripped_bamboo_block[axis=y] bamboo_planks bamboo_planks bamboo_mosaic', dict(base=.35, cloud=.9, foot=0, eave=.3)), panel=('stripped_jungle_wood[axis=y] jungle_planks jungle_planks', dict(base=.4, cloud=.8, foot=0)), stonew=('smooth_stone polished_andesite andesite stone_bricks mossy_stone_bricks tuff_bricks mossy_cobblestone', dict(base=.3, cloud=.85, foot=6, eave=.3)),
-                 base=('andesite stone_bricks mossy_stone_bricks mossy_cobblestone moss_block', dict(base=.35, cloud=.8, foot=5, scale=4)), trim=('polished_andesite stone_bricks mossy_stone_bricks', dict(base=.4, cloud=.7, foot=0)), roof=('waxed_cut_copper acacia_planks bricks mangrove_planks', dict(base=.4, cloud=.9, foot=0, scale=4, eave=.1)),
-                 thatch=('jungle_planks spruce_planks mud_bricks spruce_planks', dict(base=.4, cloud=1., foot=0, scale=3.5, eave=.15)), ridge=('dark_prismarine', dict(foot=0)), green=('dark_prismarine warped_planks', dict(foot=0, base=.4, cloud=.8)), gold=('raw_gold_block gold_block', dict(foot=0, base=.5)), floor=('jungle_planks', dict(foot=0)), glass=('lime_stained_glass_pane', dict()),
-                 flue=('mud_bricks', dict()), pave=('polished_andesite andesite mossy_cobblestone moss_block', dict(base=.4, cloud=1., foot=0, scale=3)))
+    return House(nm, P, seed, wall=('bamboo_planks', dict()), panel=('jungle_planks', dict()), stonew=('stone_bricks mossy_stone_bricks', dict(foot=2)),
+                 base=('stone_bricks mossy_stone_bricks', dict(foot=2)), trim=('polished_andesite andesite', dict()), roof=('acacia_planks', dict()),
+                 thatch=('spruce_planks', dict()), ridge=('dark_prismarine', dict(foot=0)), green=('dark_prismarine', dict()), gold=('gold_block', dict()), floor=('jungle_planks', dict(foot=0)), glass=('lime_stained_glass_pane', dict()),
+                 flue=('mud_bricks', dict()), pave=('polished_andesite mossy_stone_bricks', dict(lay='tile')))
 
 
 def deck(k, x0, z0, x1, z1, y, bay=4, rail=True, gap=(), posts=True):

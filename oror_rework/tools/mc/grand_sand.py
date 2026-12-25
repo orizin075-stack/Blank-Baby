@@ -1,7 +1,6 @@
 """grand_sand.py (r114): the palace of the desert after the Taj Mahal, the Registan and the Alhambra: a tall portal set with blue tiles, a court with a long pool between palms and arcades, a great turquoise dome over the hall of the throne, lesser
 domes about it, four minarets."""
 from grandkit import *  # noqa: F401,F403
-import grandart  # noqa: F401
 
 C = 50
 TILE = ('lapis_block', 'cyan_terracotta', 'light_blue_terracotta', 'prismarine_bricks', 'yellow_terracotta', 'white_terracotta')
@@ -14,14 +13,14 @@ def ogive(q, w, h):
 
 def sand(P):
     k = Castle('keep', P, 41,
-               wall=('smooth_sandstone smooth_sandstone cut_sandstone sandstone sandstone', dict(base=.2, cloud=.75, foot=7, eave=.35, scale=5)),
-               base=('sandstone cut_sandstone birch_planks terracotta packed_mud', dict(base=.2, cloud=.8, foot=8, scale=4)),
-               trim=('smooth_quartz quartz_block smooth_sandstone', dict(base=.2, cloud=.6, foot=0, eave=.3)),
-               roof=('prismarine_bricks prismarine_bricks prismarine dark_prismarine', dict(base=.25, cloud=.7, foot=0, scale=5, eave=.1)),
-               rib=('oxidized_cut_copper weathered_cut_copper', dict(base=.3, cloud=.5, foot=0)),
-               tile=('prismarine_bricks cyan_concrete light_blue_concrete', dict(base=.45, cloud=1.1, foot=0, scale=1.8)), lapis=('lapis_block', dict()),
+               wall=('smooth_sandstone sandstone', dict()),
+               base=('cut_sandstone sandstone', dict()),
+               trim=('smooth_quartz', dict()),
+               roof=('prismarine_bricks', dict()),
+               rib=('oxidized_cut_copper', dict()),
+               tile=('prismarine_bricks light_blue_concrete cyan_concrete', dict(lay='star')), lapis=('lapis_block', dict()),
                floor=('smooth_quartz', dict(foot=0)), beam=('stripped_jungle_log[axis=x]', dict()), glass=('orange_stained_glass_pane', dict()),
-               pave=('smooth_sandstone cut_sandstone sandstone birch_planks', dict(base=.3, cloud=.9, foot=0, scale=5)))
+               pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); F = 2
     k.pave(7, 9, 93, 90, 0, '#base'); k.podium(9, 10, 91, 89, 0, F, lean=9, rib=0, top='#pave')
     for x in range(12, 89):                                             # a star floor
@@ -106,9 +105,6 @@ def sand(P):
     k.gate = dict(z=88, half=2, y=(F + 1, F + 7), under=(90, 95), x=C); k.start = (C, 1, 94)
     k.gunstand(24, F + H, 87); k.gunstand(76, F + H, 87)
     k.screen(C - 5, C + 5, 78, 2, 6, 'wall', 'trim', 'trim', 'lapis_block')     # nobody sees in from the gate
-    # ------------------------------------------------------------------------------------ the bird over the gate (r114)
-    k.roles.update(gold=(['gold_block', 'raw_gold_block', 'gold_block'], dict(foot=0, base=.2, cloud=.6, eave=0)), bl=(['lapis_block', 'blue_concrete'], dict(foot=0, eave=0)), tl=(['prismarine_bricks', 'warped_planks'], dict(foot=0, eave=0)), beak=(['orange_terracotta'], dict(foot=0)))
-    top = max(q[1] for q, s in k.g.c.items() if abs(q[0] - C) < 2 and q[2] == 88 and s != AIR); [k.g.set(C + a, top + v, 87 + b, '#trim' if v in (1, 6) or max(abs(a), abs(b)) == 2 and v == 2 else '#wall') for v in range(1, 7) for a in range(-2, 3) for b in range(-2, 3) if v in (1, 6) or max(abs(a), abs(b)) < 2]; k.bird(C, top + 7, 87, 18, 'gold', 'gold', 'tl', 'bl')
     return k
 
 

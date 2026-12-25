@@ -5,9 +5,9 @@ from townkit import *  # noqa: F401,F403
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(bush=None, weed='dead_bush', bloom=('dead_bush',), yard='sand', pile='stripped_jungle_log', log='stripped_jungle_log'); P.update(k)
-    return House(nm, P, seed, wall=('smooth_sandstone smooth_sandstone sandstone cut_sandstone sandstone stripped_oak_wood packed_mud', dict(base=.24, cloud=.85, foot=6, eave=.3, scale=5)), base=('sandstone stripped_oak_wood packed_mud mud_bricks packed_mud', dict(base=.4, cloud=.8, foot=4)),
-                 trim=('smooth_quartz smooth_sandstone smooth_sandstone', dict(base=.3, cloud=.5, foot=0)), roof=('smooth_sandstone cut_sandstone', dict(foot=0)), tile=('prismarine_bricks warped_planks prismarine_bricks', dict(base=.4, cloud=.9, foot=0, scale=3)), blue=('lapis_block blue_concrete', dict(foot=0)),
-                 ridge=('smooth_sandstone', dict(foot=0)), floor=('terracotta', dict(foot=0)), glass=('orange_stained_glass_pane', dict()), flue=('mud_bricks', dict()), pave=('smooth_sandstone cut_sandstone sandstone', dict(base=.3, cloud=.9, foot=0, scale=4)))
+    return House(nm, P, seed, wall=('smooth_sandstone sandstone', dict()), base=('cut_sandstone sandstone', dict()),
+                 trim=('smooth_quartz diorite', dict()), roof=('smooth_sandstone sandstone', dict()), tile=('prismarine_bricks light_blue_concrete', dict(lay='star')), blue=('lapis_block', dict()),
+                 ridge=('smooth_sandstone', dict(foot=0)), floor=('terracotta', dict(foot=0)), glass=('orange_stained_glass_pane', dict()), flue=('mud_bricks', dict()), pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
 
 
 def clay(k, x0, z0, x1, z1, y0, h, role='wall', lean=True, beams=True, wall=True, win=(), floor=True, parapet=1, round_=True):
@@ -53,14 +53,13 @@ def windtower(k, x, z, y0, y1, r=2):
 
 
 def dome(k, x, z, r, y, role='wall', h=None):
-    """A round dome, smooth (half blocks), a point on it."""
-    h = h or r * 1.15 + .5; H = {}
-    for dx in range(-r - 1, r + 2):
-        for dz in range(-r - 1, r + 2):
-            d = math.hypot(dx, dz)
-            if d <= r + .35: H[(x + dx, z + dz)] = 1 + round(2 * h * max(0, 1 - (d / (r + .75)) ** 2.3) ** .55) / 2
-    for (a, b) in H: k.g.set(a, y, b, Mat(role).b)
-    k.field(H, role, y); t = y + math.ceil(H[(x, z)]); k.g.set(x, t, z, '#trim|sb|bottom' if role != 'tile' else 'gold_block'); k.g.set(x, t + 1, z, 'lightning_rod[facing=up,powered=false,waterlogged=false]') if role == 'tile' else None
+    """A round dome of clean rings, a point on it."""
+    h = int(math.ceil(h or r * 1.0 + .5)); N = [r] + [int(round((r + .45) * math.sqrt(max(0, 1 - (i / (h + .3)) ** 2)))) for i in range(1, h + 1)] + [-1]; N = [min(n, r) for n in N]; M = Mat(role)
+    for i in range(h + 1):
+        up = k.disc(N[i + 1]) if N[i + 1] >= 0 else set(); inn = k.disc(min(N[i], N[i + 1]) - 1) if min(N[i], N[i + 1]) >= 1 else set()
+        for q in k.disc(N[i]):
+            c = (x + q[0], y + i, z + q[1]); k.g.set(*c, M.st(OPP[outward(*q)]) if q not in up and up else M.b if q not in inn or i == 0 else AIR)
+    t = y + h + 1; k.g.set(x, t, z, '#trim|sb|bottom' if role != 'tile' else 'gold_block'); k.g.set(x, t + 1, z, 'lightning_rod[facing=up,powered=false,waterlogged=false]') if role == 'tile' else None
     return t
 
 

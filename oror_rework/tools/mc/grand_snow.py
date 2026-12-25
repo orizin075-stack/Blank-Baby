@@ -7,16 +7,16 @@ C = 50
 
 def snow(P):
     k = Castle('keep', P, 61,
-               wall=('bricks bricks terracotta granite', dict(base=.3, cloud=.6, foot=0, eave=.25, scale=5)),
-               white=('snow_block calcite smooth_quartz polished_diorite light_gray_concrete_powder smooth_stone', dict(base=.12, cloud=.5, foot=5, eave=.35)),
-               base=('smooth_stone polished_andesite stone stone_bricks cobblestone tuff', dict(base=.25, cloud=.8, foot=8, scale=4)),
-               trim=('smooth_quartz quartz_block polished_diorite', dict(base=.2, cloud=.6, foot=0, eave=.3)),
-               roof=('oxidized_cut_copper prismarine_bricks dark_prismarine dark_prismarine', dict(base=.45, cloud=.8, foot=0, scale=5, eave=.1)),
-               timber=('stripped_spruce_log[axis=x] spruce_planks spruce_planks dark_oak_planks', dict(base=.35, cloud=.6, foot=4, scale=4)), wood=('spruce_planks dark_oak_planks', dict(base=.6, foot=0)),
-               red=('red_concrete red_nether_bricks', dict(base=.2, cloud=.4, foot=0)), white2=('smooth_quartz', dict(foot=0)), blue=('blue_concrete lapis_block', dict(base=.3, cloud=.5, foot=0)), sky=('light_blue_concrete', dict(foot=0)), green=('green_concrete dark_prismarine', dict(base=.3, foot=0)),
-               gold=('gold_block raw_gold_block', dict(base=.1, cloud=.5, foot=0)), yellow=('yellow_concrete', dict(foot=0)), orange=('orange_concrete', dict(foot=0)), teal=('oxidized_cut_copper', dict(foot=0)), purple=('purple_concrete', dict(foot=0)),
+               wall=('bricks', dict()),
+               white=('smooth_quartz calcite', dict(eave=1)),
+               base=('stone_bricks', dict()),
+               trim=('smooth_quartz diorite', dict()),
+               roof=('dark_prismarine', dict()),
+               timber=('stripped_spruce_log[axis=x] spruce_planks', dict()), wood=('dark_oak_planks', dict()),
+               red=('red_concrete red_nether_bricks', dict()), white2=('smooth_quartz', dict(foot=0)), blue=('blue_concrete', dict()), sky=('light_blue_concrete', dict(foot=0)), green=('green_concrete dark_prismarine', dict()),
+               gold=('gold_block', dict()), yellow=('yellow_concrete', dict(foot=0)), orange=('orange_concrete', dict(foot=0)), teal=('oxidized_cut_copper', dict(foot=0)), purple=('purple_concrete', dict(foot=0)),
                floor=('spruce_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
-               pave=('snow_block snow_block light_gray_concrete_powder smooth_stone polished_andesite andesite', dict(base=.35, cloud=1.05, foot=0, scale=5)))
+               pave=('smooth_stone polished_andesite', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof')
     k.pave(8, 8, 92, 92, 0, '#pave')
     H = 12

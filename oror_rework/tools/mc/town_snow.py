@@ -6,10 +6,10 @@ LG, ST_ = 'spruce_log', 'stripped_spruce_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('white_tulip', 'blue_orchid', 'fern'), bush=None, weed='fern', bloom=('fern',), yard=('snow_block', 'snow_block', 'podzol'), pile='spruce_log', st='spruce_stairs', slab='spruce_slab'); P.update(k)
-    return House(nm, P, seed, wall=('spruce_planks', dict(foot=0)), white=('snow_block calcite smooth_quartz polished_diorite light_gray_concrete_powder', dict(base=.15, cloud=.5, foot=5, eave=.35)), brick=('bricks bricks terracotta granite', dict(base=.3, cloud=.6, foot=3, eave=.25)),
-                 base=('smooth_stone polished_andesite stone cobblestone stone_bricks', dict(base=.35, cloud=.8, foot=4, scale=4)), trim=('smooth_quartz quartz_block polished_diorite', dict(base=.2, cloud=.6, foot=0, eave=.3)), roof=('smooth_quartz smooth_quartz spruce_planks spruce_planks dark_oak_planks dark_oak_planks', dict(base=.42, cloud=1.1, foot=0, scale=5, eave=.1)),
-                 tile=('oxidized_cut_copper prismarine_bricks dark_prismarine dark_prismarine', dict(base=.45, cloud=.8, foot=0, scale=4, eave=.1)), ridge=('smooth_quartz spruce_planks', dict(foot=0, base=.4, cloud=1.1)), blue=('blue_concrete lapis_block', dict(foot=0)), sky=('light_blue_concrete', dict(foot=0)), red=('red_concrete red_nether_bricks', dict(foot=0)), gold=('gold_block raw_gold_block', dict(foot=0, base=.1)),
-                 floor=('spruce_planks', dict(foot=0)), glass=('light_blue_stained_glass_pane', dict()), flue=('bricks granite bricks stone_bricks', dict(cloud=.8)), pave=('snow_block light_gray_concrete_powder smooth_stone andesite cobblestone', dict(base=.45, cloud=1., foot=0, scale=3)))
+    return House(nm, P, seed, wall=('spruce_planks', dict(foot=0)), white=('smooth_quartz calcite', dict(eave=1)), brick=('bricks', dict()),
+                 base=('stone_bricks', dict()), trim=('smooth_quartz diorite', dict()), roof=('dark_oak_planks', dict()),
+                 tile=('dark_prismarine', dict()), ridge=('smooth_quartz', dict()), blue=('blue_concrete', dict()), sky=('light_blue_concrete', dict(foot=0)), red=('red_concrete red_nether_bricks', dict()), gold=('gold_block', dict()),
+                 floor=('spruce_planks', dict(foot=0)), glass=('light_blue_stained_glass_pane', dict()), flue=('bricks', dict()), pave=('smooth_stone polished_andesite', dict(lay='tile')))
 
 
 def carved(k, x, y, z, f, w=1, col='white'):

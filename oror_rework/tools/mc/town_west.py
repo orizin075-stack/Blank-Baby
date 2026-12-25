@@ -6,12 +6,12 @@ from townkit import *  # noqa: F401,F403
 def H(nm, P, seed, **k):
     P = dict(P); P.update(post='dark_oak_log[axis=y]', log='dark_oak_log', plank='dark_oak_planks', st='dark_oak_stairs', slab='dark_oak_slab', trap='spruce_trapdoor', fence='dark_oak_fence', door='spruce_door', pile='oak_log',
                           flowers=('poppy', 'allium', 'pink_tulip', 'red_tulip', 'azure_bluet', 'cornflower'), bush='flowering_azalea_leaves'); P.update(k)
-    return House(nm, P, seed, wall=('calcite calcite white_terracotta white_concrete smooth_quartz white_terracotta birch_planks', dict(base=.22, cloud=.7, foot=4, eave=.3)),
-                 stonew=('calcite smooth_quartz polished_diorite light_gray_concrete_powder smooth_stone andesite', dict(base=.2, cloud=.6, foot=7)),
-                 base=('smooth_stone andesite stone stone_bricks cobblestone mossy_cobblestone', dict(base=.34, cloud=.7, foot=5)), trim=('smooth_stone polished_andesite stone_bricks', dict(base=.3, cloud=.5, foot=0, eave=.2)),
-                 ridge=('dark_oak_planks', dict(foot=0)), flue=('stone_bricks andesite cobblestone bricks', dict(base=.4, cloud=.9, foot=0)), roof=('granite bricks bricks mangrove_planks', dict(foot=0, base=.5, cloud=1.0, scale=4, eave=.12)), slate=('warped_planks warped_planks dark_prismarine dark_prismarine', dict(foot=0, base=.5, cloud=.9, eave=.1)),
-                 thatch=('spruce_planks spruce_planks oak_planks', dict(foot=0, base=.5, cloud=1.)), floor=('spruce_planks', dict(foot=0)), glass=('glass_pane', dict()),
-                 pave=('smooth_stone polished_andesite andesite stone gravel cobblestone', dict(base=.4, cloud=.9, foot=0, eave=.1, scale=3)))
+    return House(nm, P, seed, wall=('calcite', dict()),
+                 stonew=('calcite polished_diorite', dict(foot=2)),
+                 base=('stone_bricks', dict()), trim=('smooth_quartz diorite', dict()),
+                 ridge=('dark_oak_planks', dict(foot=0)), flue=('bricks', dict()), roof=('bricks', dict()), slate=('dark_prismarine', dict()),
+                 thatch=('spruce_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('glass_pane', dict()),
+                 pave=('polished_andesite stone_bricks', dict(lay='tile')))
 
 
 def home_1(P):
@@ -170,7 +170,7 @@ def tower(P):
 def gate(P):
     k = H('gate', P, 9); g = k.g; T = Mat('trim')
     k.hall(24, 17, 36, 25, 0, (8, 5), 6, role='stonew', plinth=2, pier=False, wide=2); k.roof(24, 17, 36, 25, 13, 'x', 1.5, 1, 'slate', 'trim', '#stonew', ends=(False, False), dormers=1)
-    for s in (-1, 1): k.tower(30 + s * 8, 23, 4, 0, 20, role='stonew', belts=(8, 14), foot=1.8, footh=6, headh=5, n=4, a0=90, floors=(8, 14), crown=False, win=6); k.spire(30 + s * 8, 23, 5, 21, 15, 'slate')
+    for s in (-1, 1): k.tower(30 + s * 8, 23, 3, 0, 18, role='stonew', belts=(8,), foot=1.8, footh=6, headh=5, n=4, a0=90, floors=(8, 14), crown=False, win=6); k.spire(30 + s * 8, 23, 4, 19, 13, 'slate')
     for z in range(15, 31):
         for q in range(-2, 3):
             g.set(30 + q, 0, z, '#pave')

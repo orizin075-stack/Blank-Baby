@@ -5,9 +5,9 @@ from townkit import *  # noqa: F401,F403
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(bush=None, weed='dead_bush', bloom=('dead_bush',), yard=('red_sand', 'coarse_dirt', 'red_sand'), pile='stripped_acacia_log', log='stripped_acacia_log'); P.update(k)
-    return House(nm, P, seed, wall=('orange_terracotta orange_terracotta terracotta packed_mud terracotta brown_terracotta', dict(base=.3, cloud=1.0, foot=6, eave=.3, scale=4.5)), pale=('smooth_sandstone cut_sandstone white_terracotta', dict(base=.4, cloud=.8, foot=3)), base=('packed_mud mud_bricks packed_mud brown_terracotta', dict(base=.45, cloud=.8, foot=3)),
-                 trim=('cut_sandstone smooth_sandstone', dict(base=.4, cloud=.5, foot=0)), roof=('mud_bricks packed_mud', dict(foot=0)), straw=('hay_block bamboo_mosaic bamboo_planks', dict(foot=0, base=.6, cloud=.7)), ridge=('mud_bricks', dict(foot=0)), floor=('acacia_planks', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()),
-                 flue=('mud_bricks', dict()), pave=('red_sandstone packed_mud coarse_dirt red_sand', dict(base=.35, cloud=1., foot=0, scale=4)))
+    return House(nm, P, seed, wall=('orange_terracotta mud_bricks', dict()), pale=('smooth_sandstone sandstone', dict()), base=('mud_bricks', dict()),
+                 trim=('smooth_sandstone sandstone', dict()), roof=('mud_bricks', dict()), straw=('bamboo_mosaic', dict()), ridge=('mud_bricks', dict(foot=0)), floor=('acacia_planks', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()),
+                 flue=('mud_bricks', dict()), pave=('terracotta mud_bricks', dict(lay='tile')))
 
 
 def mud(k, x0, z0, x1, z1, y0, h, win=(), role='wall', horns=True, para=True, vig=2):

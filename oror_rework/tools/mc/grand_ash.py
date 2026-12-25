@@ -7,12 +7,12 @@ C = 50
 
 def ash(P):
     k = Castle('keep', P, 91,
-               wall=('smooth_basalt cobbled_deepslate deepslate_tiles blackstone polished_blackstone_bricks polished_blackstone_bricks', dict(base=.45, cloud=.7, foot=8, eave=.25, scale=6)),
-               base=('smooth_basalt blackstone polished_blackstone_bricks blackstone', dict(base=.35, cloud=.8, foot=8, scale=4)), rock=('smooth_basalt basalt[axis=y] blackstone blackstone polished_blackstone', dict(base=.35, cloud=1., foot=5, scale=4)),
-               trim=('red_nether_bricks nether_bricks nether_bricks nether_bricks polished_blackstone', dict(base=.5, cloud=.62, foot=0, eave=.1, scale=7)), horn=('bone_block[axis=y] smooth_sandstone terracotta brown_terracotta', dict(base=.1, cloud=.4, foot=0, scale=3)),
-               roof=('red_nether_bricks nether_bricks polished_blackstone_bricks', dict(base=.35, cloud=.8, foot=0, scale=5)), fire=('shroomlight magma_block magma_block', dict(base=.45, cloud=1.2, foot=0, scale=1.7, eave=0)),
+               wall=('polished_blackstone_bricks', dict()),
+               base=('polished_blackstone polished_blackstone_bricks', dict()), rock=('smooth_basalt basalt[axis=y] blackstone blackstone polished_blackstone', dict(wild=True, base=.35, cloud=1., foot=5, scale=4)),
+               trim=('red_nether_bricks', dict()), horn=('bone_block[axis=y] smooth_sandstone', dict()),
+               roof=('nether_bricks', dict()), fire=('shroomlight magma_block magma_block', dict(wild=True, base=.45, cloud=1.2, foot=0, scale=1.7, eave=0)),
                floor=('polished_blackstone', dict(foot=0)), beam=('mangrove_planks', dict()), glass=('orange_stained_glass_pane', dict()),
-               pave=('smooth_basalt cobbled_deepslate blackstone polished_blackstone_bricks', dict(base=.4, cloud=1., foot=0, scale=4)))
+               pave=('polished_deepslate polished_blackstone_bricks', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); k.ball = 'shroomlight'
     # ------------------------------------------------------------------------------------ the ring of fire (magma behind basalt lips), the bridge over it
     for x in range(6, 95):
