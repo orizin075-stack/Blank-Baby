@@ -87,6 +87,8 @@ def kara(P):
     k.gate = dict(z=88, half=2, y=(1, 7), under=(89, 96), x=C); k.start = (C, 1, 97)
     k.gunstand(20, H, 82); k.gunstand(80, H, 82); k.gunstand(33, H + 1, 96) if False else None
     inside(k, P)
+    for dz in (-1, 0, 1): [k.g.set(C + q, 0, 62 + dz, '#pave') for q in range(-8, 9)]
+    k.screen(C - 5, C + 5, 62, 0, 6, 'wall', 'trim', 'roof')               # 影壁
     return k
 
 

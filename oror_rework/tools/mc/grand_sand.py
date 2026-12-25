@@ -104,6 +104,7 @@ def sand(P):
     within(k, P, Y, top)
     k.gate = dict(z=88, half=2, y=(F + 1, F + 7), under=(90, 95), x=C); k.start = (C, 1, 94)
     k.gunstand(24, F + H, 87); k.gunstand(76, F + H, 87)
+    k.screen(C - 5, C + 5, 78, 2, 6, 'wall', 'trim', 'trim', 'lapis_block')     # nobody sees in from the gate
     return k
 
 

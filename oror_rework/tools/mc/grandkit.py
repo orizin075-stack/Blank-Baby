@@ -355,7 +355,10 @@ class Castle:
                 for v in {math.floor(m), math.ceil(m)}:
                     for q in range(0, 2):
                         p = (u, int(math.ceil(peak)) + q, v) if gable == 'x' else (v, int(math.ceil(peak)) + q, u); g.set(*p, T.b if q == 0 else T.sb())
-                    p = (u, int(math.ceil(peak)) - 1, v) if gable == 'x' else (v, int(math.ceil(peak)) - 1, u); g.put(*p, T.b)
+                    for q in range(1, 6):                                # down to the sheet: no sky under the ridge
+                        p = (u, int(math.ceil(peak)) - q, v) if gable == 'x' else (v, int(math.ceil(peak)) - q, u)
+                        if not g.empty(*p): break
+                        g.set(*p, T.b)
         return int(math.ceil(peak))
 
     def spire(self, cx, cz, r, y, h, role='roof', shape='round', flare=1.3, p=1.0, tip=None, lucarne=True, trim='trim', ball=None):
@@ -558,6 +561,59 @@ class Castle:
                     for y in (1, 2, 3): g.set(x, top + y, z, AIR)
                     x, z = at(s + way * q, -th + 1); g.set(x, top + 1, z, AIR)
                     for y in range(y0 + 1, top): g.put(*(lambda a: (a[0], y, a[1]))(at(s + way * q, o)), W.b)
+
+    def masu(self, x0, z0, x1, z1, y, h, exit='w', at=None, role='wall', trim='trim', base='base', walk='#pave', half=1, high=4):
+        """A square within the gate (枡形; the bent entrance of the crusaders' castles): who has forced the gate stands in a well between walls that are manned, and the way on is not before him but at his side. Open to the south, where the gate is.
+        x0..x1, z0..z1: its outer faces; three thick, a walk on top with a breastwork to either hand, blind arches and slits within; at: where along z the way out is."""
+        g, W, T, B_ = self.g, Mat(role), Mat(trim), Mat(base); at = at if at is not None else z0 + 6
+        def run(cells, f):
+            """cells: (along, out) -> x, z with out 0 the outer face, 2 the inner."""
+            n, P = cells; inn = OPP[f]
+            for k in range(n + 1):
+                for o in range(3):
+                    x, z = P(k, o)
+                    for q in range(1, h + 1): g.set(x, y + q, z, B_.b if q < 3 else walk if q == h and o == 1 else T.b if q == h else W.b)
+                    g.put(x, y, z, B_.b)
+                    for q in range(1, 4): g.set(x, y + h + q, z, AIR)
+                for o, ff in ((0, f), (2, inn)):
+                    x, z = P(k, o); g.set(x, y + h + 1, z, T.b if k % 4 < 2 else T.sb()); g.set(x, y + h + 2, z, T.st(OPP[ff])) if k % 4 < 2 else None
+                    x, z = P(k, -1 if o == 0 else 3); g.put(x, y + h, z, T.up(OPP[ff])); g.put(x, y + 1, z, B_.st(OPP[ff]))
+                x, z = P(k, 2); x2, z2 = P(k, 1)                        # blind arches on the inner face, a slit in every other
+                if 2 < k < n - 1 and k % 5 != 0:
+                    top = h - 2 if k % 5 in (2, 3) else h - 3
+                    for q in range(3, top + 1): g.set(x, y + q, z, AIR)
+                    if k % 10 == 2: [g.set(x2, y + q, z2, 'iron_bars') for q in (4, 5)]
+        run((x1 - x0, lambda k, o: (x0 + k, z0 + o)), 'north'); run((z1 - z0 - 1, lambda k, o: (x0 + o, z0 + 1 + k)), 'west'); run((z1 - z0 - 1, lambda k, o: (x1 - o, z0 + 1 + k)), 'east')
+        for x in range(x0 + 1, x1):                                     # the walks meet at the corners
+            for z in range(z0 + 1, z0 + 3):
+                if x in (x0 + 1, x1 - 1) or z == z0 + 1: g.set(x, y + h, z, walk); [g.set(x, y + h + q, z, AIR) for q in (1, 2)]
+        s = 1 if exit == 'w' else -1; X = x0 if exit == 'w' else x1; f = 'west' if exit == 'w' else 'east'
+        for q in range(-half - 1, half + 2):                            # the way out, a hood of stone over it on either face
+            for o in range(-1, 4):
+                x = X + s * o
+                for v in range(1, high + 2):
+                    if abs(q) <= half and v <= high - (1 if abs(q) == half and half > 1 else 0): g.set(x, y + v, at + q, AIR)
+                    elif 0 <= o <= 2 or v == high + 1: g.set(x, y + v, at + q, T.b)
+                if abs(q) <= half: g.set(x, y, at + q, walk); self.floors.setdefault((x, at + q), y)
+        m = (x0 + x1) // 2; X = x0 + 4                                  # up to the walk, from without
+        for v in range(1, h + 1): g.set(X, y + v, z0 - 1, S('ladder', facing='north', waterlogged='false')); g.set(X, y + v, z0, W.b)
+        for v in (1, 2): g.set(X, y + h + v, z0, AIR); g.set(X, y + h + v, z0 - 1, AIR)
+        for a in (x0 + 5, x1 - 5): g.set(a, y + 5, z0 + 3, '%s[facing=south]' % ('soul_wall_torch' if self.dark else 'wall_torch')) if g.empty(a, y + 5, z0 + 3) and not g.empty(a, y + 5, z0 + 2) else None
+
+    def screen(self, x0, x1, z, y, h=6, body='wall', trim='trim', cap='roof', face='gold_block', ground='#pave'):
+        """A screen wall before a gate (影壁): nobody looks in, nobody runs straight through. A foot, a field with a roundel, a coping."""
+        g, B_, T, R = self.g, Mat(body), Mat(trim), Mat(cap); m = (x0 + x1) // 2
+        for x in range(x0 - 1, x1 + 2):
+            for o in (-1, 0, 1):
+                e = x in (x0 - 1, x1 + 1)
+                for v in range(1, h + 1):
+                    if v < 3: g.set(x, y + v, z + o, T.b if v == 1 and (o or e) else T.st('north' if o > 0 else 'south' if o < 0 else 'east' if x < x0 else 'west') if v == 2 and (o or e) else T.b)
+                    elif o == 0 and not e: g.set(x, y + v, z, T.b if x in (x0, x1) or v == h else B_.b)
+                if not e: g.set(x, y + h + 1, z + o, R.b if o == 0 else R.st('north' if o > 0 else 'south')); g.set(x, y + h + 2, z, R.sb()) if o == 0 else None
+        for o in (-1, 1):
+            for dx in range(-2, 3):
+                for dy in range(-1, 2):
+                    if abs(dx) + abs(dy) < 3: g.set(m + dx, y + 4 + dy, z + o, T.b if abs(dx) + abs(dy) == 2 else face if (dx, dy) == (0, 0) else T.b) if (dx, dy) != (0, 0) else g.set(m, y + 4, z + o, face)
 
     @staticmethod
     def _dir(dx, dz): return {(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(dx, dz)]

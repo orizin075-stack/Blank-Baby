@@ -62,7 +62,9 @@ def west(P):
     for x in range(71, 78):                                             # opposite it an arbour
         for z in range(65, 72): g.set(x, 0, z, '#pave'); g.set(x, 1, z, AIR)
     k.pillars([(71, 65), (77, 65), (71, 71), (77, 71)], 1, 5); k.spire(74, 68, 4, 6, 7, shape='sq', flare=1, lucarne=False); g.set(74, 1, 68, T.b); g.set(74, 2, 68, 'bell[attachment=floor,facing=north,powered=false]')
-    for z in (56, 66, 76): k.lamp(44, z, 0); k.lamp(56, z, 0)
+    for z in (56,): k.lamp(44, z, 0); k.lamp(56, z, 0)
+    k.masu(41, 63, 59, 79, 0, 7, 'w', 68)                               # (r114: the way led straight from the gate to the stair)
+    for x, z in ((46, 70), (54, 70)): k.lamp(x, z, 0)
     k.tree(18, 84, 0, 'oak', 7, 4); k.tree(82, 84, 0, 'oak', 8, 4); k.tree(30, 83, 0, 'birch', 8, 3)
     # ------------------------------------------------------------------------------------ up to the inner court
     k.flight(C, 0, 51 + IN - 0, IN, 'north', 4, rail=True)

@@ -54,7 +54,8 @@ def snow(P):
     g.set(x, 27, z, 'bell[attachment=ceiling,facing=north,powered=false]') if g.empty(x, 27, z) else None; k.arch(x - 5, 0, z, 'west', 0, 3, 3)
     # ------------------------------------------------------------------------------------ the yard
     for x, z, h, r in ((16, 80, 12, 3), (24, 82, 9, 3), (84, 78, 13, 3), (76, 82, 9, 3), (18, 26, 11, 3), (82, 26, 12, 3), (24, 18, 10, 3), (76, 18, 10, 3), (36, 80, 8, 2), (64, 80, 9, 3)): k.tree(x, z, 0, 'spruce', h, r)
-    for x, z in ((44, 78), (56, 78), (44, 70), (56, 70)): k.lamp(x, z, 0)
+    k.masu(40, 67, 60, 84, 0, 7, 'e', 73)                               # (r114: one ran straight from the gate to the porch)
+    for x, z in ((46, 77), (54, 77)): k.lamp(x, z, 0)
     k.fountain(36, 72, 0, 3, water='packed_ice'); cannon(k, 64, 72, 0)
     drifts(k); snowcap(k)
     k.gate = dict(z=94, half=2, y=(1, 7), under=(95, 100), x=C); k.start = (C, 1, 97)

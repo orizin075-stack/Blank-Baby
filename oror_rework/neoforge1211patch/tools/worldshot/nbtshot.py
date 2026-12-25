@@ -143,6 +143,7 @@ def main():
     R = max(w, d) * .5; m = (w / 2, top * .38, d / 2); k = 1.55 * far
     way = {'se': (.72, .62, .86), 'sw': (-.72, .62, .86), 'ne': (.72, .62, -.86), 'nw': (-.72, .62, -.86), 'front': (.0, .28, 1.12), 'top': (.02, 1.3, .3), 'low': (.42, .16, 1.0), 'e': (1.1, .4, .1)}[view]
     eye = tuple(q + v * (R * 1.5 + top * .5) * k / 1.55 * 1.15 for q, v in zip(m, way))
+    if '--eye' in opt: eye = tuple(float(q) for q in opt['--eye'].split(',')); m = tuple(float(q) for q in opt['--at'].split(','))
     raw = a[1] + '.raw'; shot.scene(head, c, table, int(opt.get('--cut', 0)), raw)
     sz = tuple(int(q) for q in opt.get('--size', '1100x800').split('x')); shot.shoot(raw, a[1], eye, m, float(opt.get('--fov', 42)), 0, sz, int(opt.get('--spp', 4))); os.remove(raw)
     print(a[1], w, h, d, 'top', top)
