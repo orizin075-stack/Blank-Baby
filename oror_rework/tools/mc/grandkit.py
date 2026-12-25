@@ -1014,7 +1014,12 @@ class Castle:
     # ================================================================================================ paint
     def paint(self):
         """Every stand-in gets its stone: one colour to a face, straight courses at the foot and under the eaves, floors in a pattern; only rock and fire go in clouds."""
-        g = self.g; self.dress(); K = [k for k, s in g.c.items() if s[0] == '#']
+        g = self.g; self.dress()
+        for (x, y, z), s in list(g.c.items()):                          # what stands on a half block stands on a whole one (gilded points hung over their roofs by half a block)
+            if s[0] == '#' and s.endswith('|sb|bottom'):
+                u = g.c.get((x, y + 1, z))
+                if u and (u[0] == '#' and '|sb|' not in u or u in ('gold_block', 'minecraft:gold_block', '#gold', '#gild') or 'lightning_rod' in u or u.endswith('|wl') or '_wall' in u and 'torch' not in u and 'banner' not in u): g.c[(x, y, z)] = s.split('|')[0]
+        K = [k for k, s in g.c.items() if s[0] == '#']
         if not K: return
         lo = [min(k[i] for k in g.c) - 6 for i in range(3)]; hi = [max(k[i] for k in g.c) + 7 for i in range(3)]; O = np.zeros([hi[i] - lo[i] + 1 for i in range(3)], bool); W_ = np.zeros_like(O)
         for (x, y, z), s in g.c.items():

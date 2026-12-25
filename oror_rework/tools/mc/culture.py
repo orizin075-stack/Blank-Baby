@@ -203,7 +203,7 @@ def folk_terra_6(k): market(k, (('orange_wool', 'yellow_wool'), ('blue_wool', 'w
 def folk_snow_4(k):
     bed(k, 'snow_block', k.P['fence'], k.log(), 1); g = k.g; t = hut(k, -2, -4, 2, 0, 4, 'spruce_planks', 'roof', 'spruce_log[axis=y]', 's', 'spruce_planks', 1, 1.5)
     for v in (0, 1): [g.set(C + a, t + v, Z - 2 + b, 'smooth_quartz') for a in (-1, 0, 1) for b in (-1, 0, 1)]
-    k.onion(C, Z - 2, 1.6, t + 2, 5, 'cup', full=.35); g.set(C, 1, Z - 3, 'smooth_quartz'); g.set(C, 2, Z - 3, 'white_candle[candles=4,lit=true,waterlogged=false]'); g.set(C, 4, Z - 2, lantern(k.P['lamp'], True))
+    k.onion(C, Z - 2, 1.6, t + 2, 5, 'tile', full=.35); g.set(C, 1, Z - 3, 'smooth_quartz'); g.set(C, 2, Z - 3, 'white_candle[candles=4,lit=true,waterlogged=false]'); g.set(C, 4, Z - 2, lantern(k.P['lamp'], True))
     for s in (-1, 1): k.tree(C + s * 4, Z + 2, 0, 'spruce', 6, 1); g.set(C + s * 2, 2, Z - 2, '#glass')
 
 

@@ -51,6 +51,16 @@ final class Terrace {
         "dark_ash", s(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.BLACKSTONE),
         "dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.COBBLED_DEEPSLATE));
 
+    /** What a country's streets are paved with, and their kerbs. */
+    private static final Map<String, Block[]> PAVE = Map.of("folk", new Block[] {Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICKS}, "folk_wa", new Block[] {Blocks.SMOOTH_STONE, Blocks.POLISHED_ANDESITE},
+        "folk_kara", new Block[] {Blocks.SMOOTH_STONE, Blocks.STONE_BRICKS}, "folk_sand", new Block[] {Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE}, "folk_terra", new Block[] {Blocks.PACKED_MUD, Blocks.MUD_BRICKS},
+        "folk_snow", new Block[] {Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE}, "folk_jungle", new Block[] {Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS}, "dark", new Block[] {Blocks.DEEPSLATE_BRICKS, Blocks.POLISHED_DEEPSLATE},
+        "dark_ash", new Block[] {Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE}, "dark_ice", new Block[] {Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE});
+
+    static Block[] pave(Realm r) {
+        return PAVE.getOrDefault(Style.of(r).id(), PAVE.get(r.dark ? "dark" : "folk"));
+    }
+
     static Stones of(Realm r) {
         return ALL.getOrDefault(Style.of(r).id(), ALL.get(r.dark ? "dark" : "folk"));
     }
@@ -403,13 +413,17 @@ final class Terrace {
     }
 
     /** What lies there of an earlier path, that a street now goes over; or BUILT. */
-    private static int trodden(ServerLevel l, Stones k, int x, int z) {
+    private static int trodden(ServerLevel l, Realm r, Stones k, int x, int z) {
         int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
         BlockState s = l.getBlockState(new BlockPos(x, y, z));
         boolean ours = s.is(Blocks.DIRT_PATH) || s.is(k.stair) || s.is(k.trim.getBlock());
         for (BlockState m : k.mix) {
             ours |= s.is(m.getBlock());
         }
+        for (Block b : pave(r)) {
+            ours |= s.is(b);
+        }
+        ours |= s.is(Blocks.COARSE_DIRT);
         return ours && Land.earth(l.getBlockState(new BlockPos(x, y - 1, z))) ? y : Land.BUILT;
     }
 
@@ -418,7 +432,7 @@ final class Terrace {
         Stones k = of(r);
         int g = Land.ground(l, x, z);
         if (street > 0 && g == Land.BUILT) {
-            g = trodden(l, k, x, z);
+            g = trodden(l, r, k, x, z);
         }
         if (g == Land.BUILT) {
             return Integer.MIN_VALUE;
@@ -458,11 +472,10 @@ final class Terrace {
         for (int y = g + 1; y < h; y++) {
             Land.put(l, new BlockPos(x, y, z), k.at(x, y, z));
         }
-        int q = l.random.nextInt(10);
-        BlockState top = r.dark ? (q < 6 ? Blocks.COARSE_DIRT : q < 8 ? Blocks.COBBLED_DEEPSLATE : Blocks.PACKED_MUD).defaultBlockState() : q < 7 && l.getBlockState(p.above()).isAir() && l.getBlockState(p).is(BlockTags.DIRT)
-            ? Blocks.DIRT_PATH.defaultBlockState() : k.at(x, h, z);
+        // (r114, the user: "もっときれいに") one stone to a street, its kerb of another; a path is trodden earth, not both strewn together
+        BlockState top = l.getBlockState(p.above()).isAir() && l.getBlockState(p).is(BlockTags.DIRT) ? Blocks.DIRT_PATH.defaultBlockState() : r.dark ? Blocks.COARSE_DIRT.defaultBlockState() : k.mix[0];
         if (street > 0) {
-            top = street == 2 ? k.trim : k.at(x, h, z);
+            top = pave(r)[street == 2 ? 1 : 0].defaultBlockState();
         }
         if (last != Integer.MIN_VALUE && h > last) {
             Land.put(l, p, k.stair.defaultBlockState().setValue(StairBlock.FACING, way));

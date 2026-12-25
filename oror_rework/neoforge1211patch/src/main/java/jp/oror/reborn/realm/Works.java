@@ -317,7 +317,7 @@ final class Works {
                 if (c[2] == 2) {
                     tree(l, r, c[0], c[1]);
                 } else if (c[2] != 0) {
-                    lamp(l, r, c[0], c[1]);
+                    lamp(l, r, c[0], c[1], lot.plan.startsWith("gate:") || lot.plan.startsWith("corner:"));
                 } else {
                     path(l, r, c);
                 }
@@ -720,23 +720,29 @@ final class Works {
             default -> null;
         };
         int g = Land.ground(l, x, z);
-        if (w == null || inLot(r, x, z) || g == Land.WET || g == Land.BUILT || doorway(l, r, x, z)) {
+        if (w == null || inLot(r, x, z) || r.street(x - r.center.getX(), z - r.center.getZ()) != 0 || g == Land.WET || g == Land.BUILT || doorway(l, r, x, z)) {
             return;
         }
-        for (int y = 1; y < 8; y++) {
+        for (int y = 1; y < 9; y++) {
             BlockState s = l.getBlockState(new BlockPos(x, g + y, z));
             if (!s.isAir() && !s.canBeReplaced()) {
                 return;
             }
         }
         Land.put(l, new BlockPos(x, g, z), Terrace.of(r).trim());
-        for (int y = 1; y < 7; y++) {
-            BlockPos p = new BlockPos(x, g + y, z);
-            BlockState leaf = w[1].defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
-            Land.put(l, p, y < 5 ? w[0].defaultBlockState() : leaf);
-            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                if (y >= 3 && y < 6 && l.getBlockState(p.relative(d)).isAir()) {
-                    Land.put(l, p.relative(d), leaf);
+        // (r114) a crown one walks under: five of trunk, the leaves from the fourth up; a fir narrows to its point
+        boolean fir = id.equals("folk_snow");
+        int[] wide = fir ? new int[] {0, 0, 0, 2, 1, 2, 1, 1, 0} : new int[] {0, 0, 0, 0, 2, 3, 2, 1};
+        BlockState leaf = w[1].defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
+        for (int y = 1; y < wide.length; y++) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    BlockPos p = new BlockPos(x + dx, g + y, z + dz);
+                    if (dx == 0 && dz == 0) {
+                        Land.put(l, p, y < wide.length - 2 ? w[0].defaultBlockState() : leaf);
+                    } else if (Math.abs(dx) + Math.abs(dz) <= wide[y] && l.getBlockState(p).isAir()) {
+                        Land.put(l, p, leaf);
+                    }
                 }
             }
         }
@@ -774,8 +780,9 @@ final class Works {
         }
     }
 
-    private static void lamp(ServerLevel l, Realm r, int x, int z) {
-        if (inLot(r, x, z) || doorway(l, r, x, z)) {
+    private static void lamp(ServerLevel l, Realm r, int x, int z, boolean near) {
+        // (r114, seen in the pictures of the finished towns: lamps in the middle of the avenues, left from the paths that ran there before, and rows of them like fences) none where a street is to run, none beside another
+        if (inLot(r, x, z) || r.street(x - r.center.getX(), z - r.center.getZ()) != 0 || doorway(l, r, x, z)) {
             return;
         }
         int g = Land.ground(l, x, z);
@@ -790,6 +797,12 @@ final class Works {
             }
         }
         Terrace.Stones k = Terrace.of(r);
+        for (BlockPos q : BlockPos.betweenClosed(p.offset(-8, 0, -8), p.offset(8, 5, 8))) {
+            int dx = q.getX() - x, dz = q.getZ() - z;
+            if (dx * dx + dz * dz < (near ? 30 : 72) && l.getBlockState(q).is(k.lamp())) {
+                return;
+            }
+        }
         Block post = Rampart.of(r).stake();
         Land.put(l, p, k.wall().defaultBlockState());
         Land.put(l, p.above(), post.defaultBlockState());

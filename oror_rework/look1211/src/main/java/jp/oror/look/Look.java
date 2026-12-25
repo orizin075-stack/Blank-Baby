@@ -1212,6 +1212,7 @@ public final class Look {
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 98, y, z - 98, x + 98, y, z + 98, ground));
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 230 %.1f run oror town %s", sx, sz, style));
             }));
+            plan(at + 25, () -> server.execute(() -> command(server, "kill @e[type=minecraft:item]")));       // (what hung on the last town, dropped as its field was cleared)
             plan(at + 40, () -> view(mc, 88, 60, 104, 142F, 24F));
             plan(at + 1300, () -> shot(mc, "t_" + style + "_1"));
             plan(at + 1305, () -> view(mc, 0, 3, 54, 180F, -3F));

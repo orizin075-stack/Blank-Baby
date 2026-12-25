@@ -172,7 +172,7 @@ def forge(P):
     for z in (17, 18, 19): [g.set(x, y, z, AIR) for x in (30, 31) for y in (1, 2, 3)]; g.set(30, 0, z, '#floor')
     for y in range(0, 17):                                              # the flue, twisted a little
         for a in range(3):
-            for b in range(3): g.set(39 + a, y, 11 + b, ('mud_bricks', 'bricks', 'mud_bricks', 'packed_mud')[(y + a * 2 + b) % 4]) if y < 14 or (a, b) != (1, 1) else None
+            for b in range(3): g.set(39 + a, y, 11 + b, 'mud_bricks' if y % 5 else 'cut_sandstone') if y < 14 or (a, b) != (1, 1) else None
     g.set(40, 14, 12, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
     for x in (38, 42): g.set(x, 1, 14, 'blast_furnace[facing=south,lit=true]'); g.set(x, 2, 14, 'mud_bricks')
     for x in (39, 40, 41): g.set(x, 1, 14, 'lava_cauldron' if x == 40 else 'mud_bricks'); g.set(x, 3, 14, 'mud_bricks')

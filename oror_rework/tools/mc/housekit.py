@@ -167,9 +167,11 @@ class Home:
                     left.append(what)
         self.used = used
         if lights:
+            outs = 0
             for y in floors:
                 hung = []
                 for c in sorted((c for c in room if c[1] == y), key=lambda c: (len(sides(c)), c)):
+                    if not self._walled(c) and (outs >= 2 or abs(c[0] - self.start[0]) + abs(c[2] - self.start[2]) > 6): continue   # (seen in the finished towns: a string of lanterns under every eave) out of doors two by the door; elsewhere a light that is not seen (lit)
                     if all(abs(c[0] - q[0]) + abs(c[2] - q[2]) >= 7 for q in hung):
                         up = next((v for v in range(y + 1, y + 9) if not is_open(g.get(c[0], v, c[2]))), None)
                         if up and any(name(g.get(c[0], v, c[2])) == 'ladder' for v in range(y, up)):
@@ -178,7 +180,7 @@ class Home:
                             v = up - 1
                             while v > y + 3:
                                 g.set(c[0], v, c[2], 'chain[axis=y,waterlogged=false]'); v -= 1
-                            g.set(c[0], v, c[2], lantern(P['lamp'], True)); hung.append(c)
+                            g.set(c[0], v, c[2], lantern(P['lamp'], True)); hung.append(c); outs += not self._walled(c)
         return left
 
     def _put(self, what, c, f):

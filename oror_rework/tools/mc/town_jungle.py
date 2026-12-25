@@ -34,7 +34,8 @@ def tiers(k, x0, z0, x1, z1, y, axis='z', n=2, role='roof', over=2, end=2, pitch
         top = k.saddle(x0, a, x1, b, y + i * 2, **q) if axis == 'z' else k.saddle(a, z0, b, z1, y + i * 2, **q)
         for u, s in ((a - end, -1), (b + end, 1)):                      # the point
             m = (x0 + x1) // 2 if axis == 'z' else (z0 + z1) // 2
-            for d, h in ((0, 1), (1, 1), (1, 2), (2, 3)): p = (m, top + h, u + s * d) if axis == 'z' else (u + s * d, top + h, m); g.set(*p, '#gold' if d == 2 else '#ridge')
+            up = ('south' if s > 0 else 'north') if axis == 'z' else ('east' if s > 0 else 'west'); at = lambda d, h: (m, top + h, u + s * d) if axis == 'z' else (u + s * d, top + h, m)
+            for d, h, st in ((-2, 1, Mat('ridge').st(up)), (-1, 1, '#ridge'), (-1, 2, Mat('ridge').st(up)), (0, 1, '#ridge'), (0, 2, '#ridge'), (0, 3, '#ridge|wl'), (0, 4, '#gold')): g.set(*at(d, h), st)
         for u in (a, b):                                                # a fan of carving in the gable
             m = (x0 + x1) // 2 if axis == 'z' else (z0 + z1) // 2
             for d in (-2, -1, 0, 1, 2):
