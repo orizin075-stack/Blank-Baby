@@ -389,6 +389,7 @@ def heard(e,replies,soul,entries=None,need=None,sense=None,far=None):
     from tukuyo_v977.whole_state import trust_record
     from tukuyo_v1022.lesson_outcome import relation
     if isinstance(replies,dict):replies=[replies]
+    from . import trusting,doubting
     from .topics import topic,theme
     q=e['wish'];turn=q['turns'][-1];kind=turn['kind'];got={};th=theme(THEME,topic(e['text']))+'@'+kind       # what it lived, and what it was about
     for x in replies or []:
@@ -401,7 +402,6 @@ def heard(e,replies,soul,entries=None,need=None,sense=None,far=None):
     what,votes=agreed(q['said'],turn['of']);lived=[];said_so=[];wrong=False;confirmed=others=();more=[];alone=turn['of']==1 and len(q['said'])==1
     c={'problems':1,'right_before':0,'held_before':0,'wrong_before':0,'newly_right':0,'still_not':1}
     if turn['of']==1:                                            # one was asked: how they did with what went along, even when somebody else had said something of this problem before (r40: until r39 that was not looked at)
-        from . import trusting,doubting
         es=entries if entries is not None else {'':e};believed,wrong,lived=trusting.judge(es,turn,q['said'][turn['to'][0]],soul,need or trusting.NEED);confirmed,others,more=doubting.judged(es,soul,turn,believed)
     if alone:
         k=len(lived);two=_two_answers(e,turn,what,soul,lived,entries if entries is not None else {'':e});odd=not two and _odd(e,turn,what,soul,lived,k,sense)

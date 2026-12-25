@@ -72,6 +72,9 @@ def test_what_they_taught_once_more():
 def test_a_lesson_learned_again_is_weighed_again():
     e=record((CATS,'9016',FAR))['0'];e['wish'].update(held=True,confirmed={'by':'c','seq':3},came=Q.NOT_BELIEVED,said={});e.pop('grown');s=trusted('b');Q.asked_now(e,{'wish':{'kind':'older','to':['b']},'chosen_by':'score'},9,['b'],[{'text':x,'answer':'1'} for x in 'xy'])
     h=Q.heard(e,[{'teacher':'b','answer':'6','examples':[],'also':['1','1']}],s,{'0':e},0,SE.odd_lesson,DB.far_lesson);assert h['what']=='6' and not {'weighed','held','confirmed'}&set(e['wish'])      # what it thought of the lesson of a says nothing about this one
+def test_two_teachers_at_once_are_weighed_as_before():
+    e=record((CATS,'9016',FAR))['0'];e['wish'].update(came=Q.NOT_BELIEVED,said={});e.pop('grown');Q.asked_now(e,{'wish':{'kind':'older','to':['b','c']},'chosen_by':'score'},9,['b','c'])
+    h=Q.heard(e,[{'teacher':t,'answer':'6','examples':[]} for t in 'bc'],soul(),{'0':e},0,SE.odd_lesson,DB.far_lesson);assert h['what']=='6' and h['said_so'] and len(h['lived'])==2 and 'confirmed' not in h and 'alone' not in e['wish']['turns'][-1]
 def test_what_was_doubted_and_true_after_all():
     e=record(('t0','5',FAR))['0'];e['wish']['doubt']={'of':'a','answer':'5'};assert DB.settled(e,'a','5')==[] and [x[0] for x in DB.settled(e,'b','5')]==['parent_help'] and DB.settled(e,'b','5')==[]
     e['wish']['doubt']={'of':'a','answer':'5'};assert [(x[0],x[4]) for x in DB.settled(e,'b','6')]==[('parent_error',relation('a'))]
