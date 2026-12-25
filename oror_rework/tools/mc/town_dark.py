@@ -9,10 +9,10 @@ DK = 'dark_oak_log'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(log=DK, st='dark_oak_stairs', slab='dark_oak_slab', plank='dark_oak_planks', trap='dark_oak_trapdoor', fence='dark_oak_fence', door='dark_oak_door', flowers=('wither_rose', 'dead_bush', 'crimson_fungus'), bush=None, weed='dead_bush', bloom=('dead_bush', 'wither_rose'), yard=('coarse_dirt', 'podzol', 'gravel'), pile=DK, lamp='soul_lantern'); P.update(k)
-    k = House(nm, P, seed, fine='stonew', frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')), wall=('tuff_bricks', dict()), stonew=('deepslate_bricks deepslate_tiles', dict(course=6)),
-              base=('deepslate_tiles', dict()), trim=('polished_blackstone_bricks', dict()), roof=('deepslate_tiles polished_blackstone_bricks', dict(course=4)),
+    k = House(nm, P, seed, fine='stonew', frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')), wall=('tuff_bricks', dict()), stonew=('deepslate_bricks polished_deepslate', dict(course=6)),
+              base=('polished_deepslate', dict()), trim=('polished_blackstone_bricks', dict()), roof=('deepslate_tiles polished_blackstone_bricks', dict(course=4)),
               ridge=('polished_blackstone_bricks', dict(foot=0)), hide=('brown_wool', dict()), floor=('dark_oak_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()), flue=('deepslate_bricks', dict()), crystal=('amethyst_block', dict(foot=0)),
-              pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
+              pave=('polished_deepslate deepslate_bricks', dict(lay='tile')))
     k.ball = 'amethyst_block'; return k
 
 

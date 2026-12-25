@@ -8,13 +8,14 @@ C = 50
 
 
 def west(P):
-    k = Castle('keep', P, 11, frieze=('chiseled_stone_bricks chiseled_quartz_block', dict(lay='two')),
+    k = Castle('keep', P, 11, frieze=('blue_glazed_terracotta chiseled_quartz_block', dict(lay='two')),
                wall=('smooth_quartz quartz_bricks', dict(course=6)),
                base=('tuff_bricks', dict()),
                trim=('polished_tuff', dict()),
-               brick=('bricks', dict()), roof=('dark_prismarine warped_planks', dict(course=4)),
+               brick=('bricks', dict()), roof=('dark_prismarine warped_planks', dict(course=4)), tile=('bricks mangrove_planks', dict(course=4)),
                floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()),
                pave=('polished_andesite stone_bricks', dict(lay='tile')))
+    k.stains = ('blue', 'light_blue', 'yellow', 'red'); k.hangs = (8, 'blue_wool', 'white_wool', 'gold_block')
     k.slim = (1.3, 1.0); k.post = 'diorite_wall'
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); IN = 9                        # the inner ward lies so high
     # ------------------------------------------------------------------------------------ the ground: the ward, the moat, the bridge
@@ -121,6 +122,8 @@ def west(P):
     for x in (17, 34, 66, 83): k.turret(x, 91, 2, H + 2, H + 7, 8)              # sentry boxes hung out over the moat
     for s_ in (-1, 1): k.oriel(C + s_ * 8, 11, 93, 'south', 0, 3, 'brick', tip=False)
     k.urns([(C + s_ * 6, z) for s_ in (-1, 1) for z in (53, 61)], 1)
+    for p, s in list(g.c.items()):                                       # the outer ward and its gatehouse under red tiles, as at the great house of brick at the foot of the hill; the palace over it under sea-green ones
+        if s.startswith('#roof') and p[2] >= 58: g.c[p] = '#tile' + s[5:]
     k.gate = dict(z=89, half=2, y=(1, 6), under=(91, 97), x=C); k.start = (C, 1, 98)
     k.gunstand(26, 16, 90); k.gunstand(74, 16, 90); k.gunstand(9, H, 77); k.gunstand(91, H, 77)
     return k

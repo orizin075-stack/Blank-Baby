@@ -78,15 +78,17 @@ def stores(k, R, w, posts, want=26):
 def arms(k, R, w, posts, top, looks=4, big=3):
     """(The user: "対空対地両方ね".) Where the castle has open, level places under the sky - terraces, the tops of its walls and keeps, the corners of its courts - stand guns that look up and great guns, apart from one another and off the army's way."""
     g = k.g; near = {(x + i, z + j) for x, y, z in w for i in range(-3, 4) for j in range(-3, 4)}; can = []; at = [tuple(c) for c in k.guns]
+    near |= {(k.gate['x'] + i, z) for i in range(-9, 10) for z in range(k.gate['z'] - 5, k.gate['z'] + 30)}                         # nor before the gate, on the bridge
     ok = lambda x, y, z: is_open(g.get(x, y, z)) and is_open(g.get(x, y + 1, z)) and top.get((x, z), 0) <= y and not is_open(g.get(x, y - 1, z)) and 'water' not in str(g.get(x, y - 1, z)) and not any(q in str(g.get(x, y, z)) for q in ('door', 'ladder', 'lantern', 'torch'))
     for x, y, z in sorted(R):
         if (x, z) in near or any(math.dist((x, y, z), q) < 4.5 for q in posts): continue
         if all(ok(x + i, y, z + j) for i in range(-2, 3) for j in range(-2, 3)): can.append((x, y, z))
+    less = [(x, y, z) for x, y, z in sorted(R) if (x, z) not in near and all(math.dist((x, y, z), q) >= 3.5 for q in posts) and all(ok(x + i, y, z + j) for i in range(-1, 2) for j in range(-1, 2))]      # (the close-in gun wants three across)
     out = ([], [])
     for n in range(looks + big):
         a = n % 2 if len(out[1]) < big and len(out[0]) < looks else int(len(out[0]) >= looks)
-        c = max((c for c in can if all(math.dist(c, q) >= 11 for q in at)), key=lambda c: min([math.dist(c, q) for q in at] + [60]) + c[1] * (.8 if not a else .3), default=None)
-        if not c: break
+        c = max((c for c in (can if a else can + less) if all(math.dist(c, q) >= (11 if a else 9) for q in at)), key=lambda c: min([math.dist(c, q) for q in at] + [60]) + c[1] * (.8 if not a else .3), default=None)
+        if not c: continue
         out[a].append(c); at.append(c)
     return out
 
@@ -123,7 +125,7 @@ def marks(k, posts=12):
             q = max(near, key=lambda c: min([math.dist(c, o) for o in guard] + [math.dist(c, thr) + 1])); guard.append(q); near.remove(q)
     w = thr and (way(b, R, mid, thr, False) or way(b, R, mid, thr)) or []; tr = traps(b, w) if w else []
     stores(k, R, set(w), [c for c, _ in pick] + guard + ([thr] if thr else [])); aa, great = arms(k, R, w, [c for c, _ in pick], top)
-    if len(aa) < 2 or not great: bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(great)))
+    if len(aa) + len(great) < 4: bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(great)))
     chests = [c for c, s in g.c.items() if name(s) in ('chest', 'barrel')]; miss = []
     for c in sorted(chests, key=lambda c: -c[1]):
         q = min((q for q in R if abs(q[0] - c[0]) + abs(q[2] - c[2]) <= 2 and abs(q[1] - c[1]) <= 1), key=lambda q: math.dist(q, c), default=None)

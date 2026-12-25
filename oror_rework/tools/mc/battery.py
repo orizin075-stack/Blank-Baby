@@ -67,7 +67,7 @@ def battery(P):
     for s in (-1, 1): g.set(X + s * (A - 1), 2, Z_ - 3, lantern(P['lamp']))
     k.work = ''; k.paint(); k.turn_corners(); connect(g); k.done = True
     if not k.dark: k.lit()
-    k.start = (X, 1, Z_ + B)
+    k.start = (X, 1, Z_ + B); k.way_in = X
     return k
 
 

@@ -40,7 +40,7 @@ final class Arsenal {
 
     /** So many tanks and helicopters at each stage; and beasts to a pen. */
     private static int tanks(Realm r) {
-        return r.dark ? r.stage() >= 5 ? 2 : r.stage() >= 4 ? 1 : 0 : r.stage() >= 5 ? 3 : r.stage() >= 4 ? 2 : r.stage() >= 3 ? 1 : 0;
+        return r.dark ? r.stage() >= 5 ? 3 : r.stage() >= 4 ? 2 : r.stage() >= 3 ? 1 : 0 : r.stage() >= 5 ? 4 : r.stage() >= 4 ? 3 : r.stage() >= 3 ? 2 : 0;
     }
 
     private static int helis(Realm r) {

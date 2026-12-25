@@ -117,6 +117,20 @@ public final class FortArms {
                 }
             }
         }
+        if (RoyalPilots.ANTI_AIR.contains(id) && !Supply.charger(level, v)) {
+            // (r114) the close-in gun turns and loads by power: its plant beside it (a station, a hopper, a chest of coal), else it stands still when its battery is empty
+            plant:
+            for (int r = 2; r <= 6; r++) {
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-r, -1, -r), c.offset(r, 0, r))) {
+                    if (Math.max(Math.abs(q.getX() - c.getX()), Math.abs(q.getZ() - c.getZ())) == r && level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.above(2)).isAir()
+                        && level.getBlockState(q.above(3)).isAir() && level.getBlockState(q.below()).isCollisionShapeFullBlock(level, q.below())
+                        && !v.getBoundingBox().inflate(0.6).intersects(new net.minecraft.world.phys.AABB(q).expandTowards(0, 2, 0))) {
+                        Supply.placeStation(level, q.immutable(), 2_000_000, 64);
+                        break plant;
+                    }
+                }
+            }
+        }
         LOG.info("FORT-GUN {\"gun\":\"{}\",\"at\":\"{}\",\"crew\":\"{}\",\"depot\":\"{}\"}", id, c.toShortString(), BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath(), where);
     }
 

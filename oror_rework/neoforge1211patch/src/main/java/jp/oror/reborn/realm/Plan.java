@@ -53,6 +53,8 @@ final class Plan {
     }
 
     static void forget() {
+        Dyes.forget();
+        Battery.forget();
         READ.clear();
     }
 
@@ -132,6 +134,19 @@ final class Plan {
             || b instanceof LadderBlock || b instanceof CarpetBlock || b instanceof BellBlock || b instanceof BasePressurePlateBlock || b instanceof net.minecraft.world.level.block.VineBlock || b instanceof net.minecraft.world.level.block.SnowLayerBlock || b instanceof net.minecraft.world.level.block.AbstractCandleBlock
             || b instanceof TrapDoorBlock
             || !s.getFluidState().isEmpty();
+    }
+
+    /** The same building in other colours (Dyes). */
+    Plan dyed(java.util.function.UnaryOperator<BlockState> to) {
+        Map<BlockState, BlockState> m = new java.util.IdentityHashMap<>();
+        List<Part> out = new ArrayList<>(this.parts.size());
+        for (Part p : this.parts) {
+            BlockState s = m.computeIfAbsent(p.state, to);
+            out.add(s == p.state ? p : new Part(p.x, p.y, p.z, s, p.be));
+        }
+        Plan p = new Plan(this.w, this.h, this.d, out);
+        p.door = this.door;
+        return p;
     }
 
     private int[] last;

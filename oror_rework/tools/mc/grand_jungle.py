@@ -6,13 +6,14 @@ C = 50
 
 
 def jungle(P):
-    k = Castle('keep', P, 71, work='lintel bracket frieze blind', niche=('sandstone_wall', None), frieze=('chiseled_stone_bricks chiseled_sandstone', dict(lay='two')),
+    k = Castle('keep', P, 71, work='lintel bracket frieze blind', niche=('sandstone_wall', None), frieze=('orange_glazed_terracotta gold_block', dict(lay='two')),
                wall=('stone_bricks mossy_stone_bricks', dict(foot=3)),
                base=('stone_bricks mossy_stone_bricks', dict(foot=2)),
                trim=('smooth_sandstone sandstone', dict()),
                roof=('tuff_bricks', dict()),
-               gold=('gold_block', dict()), floor=('polished_andesite', dict(foot=0)), beam=('jungle_planks', dict()), glass=('lime_stained_glass_pane', dict()),
+               gold=('gold_block', dict()), rose=('polished_granite granite', dict(foot=2)), tile=('acacia_planks mangrove_planks', dict(course=4)), floor=('polished_andesite', dict(foot=0)), beam=('jungle_planks', dict()), glass=('lime_stained_glass_pane', dict()),
                pave=('polished_andesite mossy_stone_bricks', dict(lay='tile')))
+    k.stains = ('orange', 'yellow', 'lime', 'red'); k.hangs = (8, 'orange_wool', 'yellow_wool', 'gold_block')
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof')
     # ------------------------------------------------------------------------------------ the moat round three sides, its banks in steps
     for x in range(6, 95):
@@ -74,6 +75,11 @@ def jungle(P):
     banyan(k, 28, 70, 0, 14, 8); banyan(k, 74, 24, 0, 12, 7); banyan(k, 26, 30, 0, 11, 6)
     for x, z, h in ((28, 18, 9), (72, 70, 10), (30, 46, 8), (70, 44, 9)): k.tree(x, z, 0, 'palm', h, 3)
     grown(k)
+    for p, s in list(g.c.items()):
+        x, y, z = p
+        if abs(x - C) <= 20 and 18 <= z <= 52 and y > B1 and s.split('|')[0] in ('#wall', '#base', '#roof'): g.c[p] = '#rose' + s[s.index('|'):] if '|' in s else '#rose'
+        elif s.startswith('#roof') and y > 3: g.c[p] = '#tile' + s[5:]
+        if s == '#trim' and y > B2 + 9 and (x + z) % 2 == 0 or s == '#trim' and y > 9 and (x + z) % 4 == 0 and max(abs(x - C), abs(z - 48)) > 24: g.c[p] = '#gold'
     k.gate = dict(z=88, half=1, y=(1, 6), under=(90, 96), x=C); k.start = (C, 1, 97)
     k.gunstand(30, A + 8, 83, 1) if False else None
     for s in (-1, 1):

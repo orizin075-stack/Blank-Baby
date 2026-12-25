@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SiteTest {
     public static volatile boolean resultLogged;
     private static final String[] WHAT = {"square", "keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
-        "bastion", "run:0", "run:1", "run:2", "run:3", "clear:1"};
+        "bastion", "battery", "run:0", "run:1", "run:2", "run:3", "clear:1"};
     /** (castlewar) What stands when the castle is fought for. */
     private static final String[] FOR_WAR = {"square", "keep", "home_3", "tavern", "tower", "home_2"};
     private static Run run;
@@ -256,7 +256,7 @@ public final class SiteTest {
                     r.realm.tries = t;
                     lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
-                        : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
+                        : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
                 if (lot == null) {
                     Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true,\"why\":\"{}\"}", s.id(), w, Land.why());

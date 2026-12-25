@@ -557,6 +557,7 @@ public final class Realms extends SavedData {
             case "barracks" -> "兵舎が建ちました";
             case "gate" -> "城門が建ちました";
             case "bastion" -> "砲台が据えられました";
+            case "battery" -> "町の外に砲兵陣地が築かれました（対空砲・対地砲）";
             case "mine" -> "坑道が掘られました。採掘精錬師が地下で働きはじめます";
             case "keep" -> "城が完成しました";
             default -> lot.plan.equals("run:3") ? "城壁がつながりました" : lot.plan.equals("clear:1") ? "町じゅうの木を切りひらきました" : null;
@@ -569,6 +570,9 @@ public final class Realms extends SavedData {
         }
         if (lot.plan.equals("bastion")) {
             gunner(level, r, lot);
+        }
+        if (lot.plan.equals("battery")) {
+            Battery.man(level, r, lot);
         }
         if (lot.plan.equals("store") && !r.dark) {
             RealmBridge.deliver(level, r.village, List.of(new ItemStack(Items.BREAD, 32), new ItemStack(Items.WHEAT_SEEDS, 32), new ItemStack(Items.COAL, 16)));
@@ -626,7 +630,9 @@ public final class Realms extends SavedData {
         // the market first, then by turns a garden, their place of worship, the ground of their feasts
         int laid = r.gardens(), others = r.lots.size() - laid;
         boolean garden = !mine && laid < new int[] {0, 0, 2, 5, 9, 12}[r.stage()] && (others > r.gardenAt || r.next >= Realm.WORKS.size()) && r.gardenMiss < 5 && now >= r.nextGarden;
-        if (r.next >= Realm.WORKS.size() && !mine && !garden) {
+        // (r114) and before the walls the batteries, one after the other as the town grows
+        boolean battery = !mine && !garden && now >= r.nextBattery && r.batteryMiss < 6 && Battery.built(r) < Battery.wanted(r) && jp.oror.reborn.vehicle.Sbw.present();
+        if (r.next >= Realm.WORKS.size() && !mine && !garden && !battery) {
             return;
         }
         // a town needs its people
@@ -634,7 +640,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : garden ? "garden_" + new int[] {6, 1, 4, 5, 2, 3}[laid % 6] : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : battery ? "battery" : garden ? "garden_" + new int[] {6, 1, 4, 5, 2, 3}[laid % 6] : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -655,6 +661,8 @@ public final class Realms extends SavedData {
                 r.mineTries = 99;
             } else if (garden) {
                 r.gardenMiss = 99;
+            } else if (battery) {
+                r.batteryMiss = 99;
             } else {
                 r.next++;
             }
@@ -675,6 +683,7 @@ public final class Realms extends SavedData {
             // (r114) a slope is no hindrance to a house on its own foundations; the nearest to level is taken all the same
             case "garden_1", "garden_2", "garden_3", "garden_4", "garden_5", "garden_6" -> Land.row(level, r, w, p, 3 + r.gardenMiss);
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
+            case "battery" -> Battery.place(level, r, p, r.batteryMiss);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
             default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
@@ -687,6 +696,13 @@ public final class Realms extends SavedData {
             r.nextMine = now + (hurry ? 40 : 12000);
             setDirty();
             return;
+        }
+        if (battery) {
+            r.nextBattery = now + (hurry ? 40 : 6000);
+            if (lot == null) {
+                r.batteryMiss++;
+                return;
+            }
         }
         if (garden) {
             r.gardenAt = others;
@@ -1164,16 +1180,10 @@ public final class Realms extends SavedData {
     /** The bastion's gun and the one who serves it (RoyalPilots.motorPool brings the gun out). */
     private static void gunner(ServerLevel level, Realm r, Lot lot) {
         // (r113, the user: "大砲とかはもっと増やして") on each bastion another of the country's great guns
-        String[] of = Style.of(r).cannons();
+        List<String> of = java.util.Arrays.stream(Style.of(r).cannons()).filter(g -> !g.equals(Battery.SKY) && jp.oror.reborn.vehicle.Sbw.has(g)).toList();
         int nth = (int) r.lots.stream().filter(x -> x.plan.equals("bastion")).count() - 1;
-        String gun = "mle_1934";
-        for (int i = 0; i < of.length; i++) {
-            String g = of[Math.floorMod(nth + i, of.length)];
-            if (jp.oror.reborn.vehicle.Sbw.has(g)) {
-                gun = g;
-                break;
-            }
-        }
+        // (r114, "対空対地両方ね") every second one looks up
+        String gun = nth % 2 == 1 && jp.oror.reborn.vehicle.Sbw.has(Battery.SKY) ? Battery.SKY : of.isEmpty() ? "mle_1934" : of.get(Math.floorMod(nth / 2, of.size()));
         LOG.info("REALM-CANNON {\"place\":\"{}\",\"gun\":\"{}\",\"nth\":{}}", name(level, r), gun, nth + 1);
         gun(level, r, new BlockPos(lot.x + lot.w / 2, lot.y + 10, lot.z + lot.d / 2), new float[] {0, 90, 180, 270}[lot.turn & 3], gun);
     }

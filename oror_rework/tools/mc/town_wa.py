@@ -9,7 +9,7 @@ DO = 'dark_oak_fence'
 
 def H(nm, P, seed, **k):
     P = dict(P); P.update(flowers=('poppy', 'red_tulip', 'bamboo', 'azalea_bush'), bush=None, weed='fern', bloom=('fern', 'moss_carpet', 'pink_petals[facing=north,flower_amount=3]'), yard=('moss_block', 'moss_block', 'gravel', 'grass_block[snowy=false]'), pile='spruce_log'); P.update(k)
-    return House(nm, P, seed, fine='wall', work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None), wall=('smooth_quartz', dict()),
+    return House(nm, P, seed, fine='wall', work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None), wall=('white_concrete', dict(near='smooth_quartz')),
                  base=('polished_andesite', dict()), trim=('polished_deepslate', dict()),
                  quoin=('smooth_stone polished_andesite', dict()), roof=('deepslate_tiles polished_deepslate', dict(course=3)), ridge=('polished_deepslate', dict()),
                  thatch=('mud_bricks', dict()), wood=('dark_oak_planks', dict()), boards=('spruce_planks', dict()),

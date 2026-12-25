@@ -7,15 +7,16 @@ C = 50
 
 
 def terra(P):
-    k = Castle('keep', P, 51, work='lintel bracket frieze blind', frieze=('white_terracotta mud_bricks', dict(lay='two')),
+    k = Castle('keep', P, 51, work='lintel bracket frieze blind', frieze=('orange_glazed_terracotta white_terracotta', dict(lay='two')),
                wall=('packed_mud mud_bricks', dict(foot=2)),
                red=('orange_terracotta mud_bricks', dict(foot=2)),
-               lime=('white_terracotta smooth_sandstone', dict()), teal=('oxidized_cut_copper', dict()),
+               lime=('yellow_terracotta smooth_sandstone', dict()), teal=('oxidized_cut_copper', dict()),
                base=('mud_bricks', dict()),
                trim=('smooth_sandstone sandstone', dict()),
                pale=('smooth_sandstone sandstone', dict()),
                roof=('packed_mud mud_bricks', dict()), floor=('packed_mud', dict(foot=0)), beam=('stripped_acacia_log[axis=x]', dict()), glass=('yellow_stained_glass_pane', dict()),
                pave=('terracotta mud_bricks', dict(lay='tile')))
+    k.stains = ('red', 'yellow', 'orange', 'light_blue'); k.hangs = (8, 'yellow_wool', 'red_wool', 'black_wool')
     g = k.g; W, T, BS = Mat('wall'), Mat('trim'), Mat('base')
     k.pave(9, 9, 91, 92, 0, '#pave')
     # ------------------------------------------------------------------------------------ the wall with its tapering towers

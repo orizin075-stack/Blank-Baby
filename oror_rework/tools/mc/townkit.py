@@ -92,6 +92,42 @@ class House(Castle, Home):
                 if (f[0], i) in skip or win != '*' and (f[0], i) not in win: continue
                 self.casement(at, lo, hi, y0, h, f, tall, box, shut, glass, -deep, y0 in self.brace_at and f == 'south' if fach else False)
 
+    def climb(self, share=.42):
+        """Ivy and roses up a wall: from the ground between the windows of the sides and the back, broad below, thin above, flowers in it; a bed at its foot."""
+        g, R = self.g, self.g.rng; roles = ['#' + r for r in ('wall', 'stonew', 'base') if r in self.roles]; bloom = self.P.get('climb')
+        for f, (dx, dz) in DIRS.items():
+            sx, sz = abs(dz), abs(dx); col = {}
+            for (x, y, z), s in g.c.items():
+                if y and s.split('|')[0] in roles + ['minecraft:' + self.W, self.W] or y and s.startswith(self.W): 
+                    if g.empty(x + dx, y, z + dz): col.setdefault((x * abs(dx) + z * abs(dz), x * sx + z * sz), set()).add(y)
+            for (c, u), Y in sorted(col.items()):
+                if R.random() > share * .22 or not {2, 3, 4} <= Y: continue
+                for w, q in ((0, 4 + R.randrange(5)), (1, 2 + R.randrange(3)), (-1, 1 + R.randrange(3))):
+                    for y in range(1, q + 1):
+                        x, z = (u + w) * sx + (c + dx) * abs(dx), (u + w) * sz + (c + dz) * abs(dz)
+                        if not g.empty(x, y, z) or y not in col.get((c, u + w), ()) or f == 'south' and y < 3 and abs(x - self.start[0]) < 4: break
+                        g.set(x, y, z, self.leaf(bloom) if y <= q - 2 and w == 0 or y == 1 else 'vine[east=%s,north=%s,south=%s,up=false,west=%s]' % tuple(str(OPP[f] == e).lower() for e in ('east', 'north', 'south', 'west')))
+
+    def mural(self, role='wall', line='pale', low=12):
+        """A painted band along each wall, where the wall is least broken by its windows and doors: two courses of glazed tile, whose figures are finer than a block, between two lines."""
+        g = self.g; W0 = '#' + role; do = {}
+        for f, (dx, dz) in DIRS.items():
+            sx, sz = abs(dz), abs(dx); planes = {}
+            for (x, y, z), s in g.c.items():
+                if s == W0 and 0 < y <= low and g.empty(x + dx, y, z + dz): planes.setdefault(x * abs(dx) + z * abs(dz), {}).setdefault(y, set()).add(x * sx + z * sz)
+            for c, M in planes.items():
+                us = set().union(*M.values())
+                if len(us) < 5: continue
+                for pat, need in (((line, 'mural', 'mural', line), .62), ((line, 'mural', line), .5), (('mural',), .45)):      # what the wall has room for
+                    H_ = len(pat); rows = [v for v in M if all(v + i in M for i in range(H_)) and v > 1]
+                    if not rows: continue
+                    v0 = max(rows, key=lambda v: (min(len(M[v + i]) for i in range(H_)), v))
+                    if min(len(M[v0 + i]) for i in range(H_)) < need * len(us): continue
+                    for i, r in enumerate(pat):
+                        for u in M[v0 + i]: do[(u * sx + c * abs(dx), v0 + i, u * sz + c * abs(dz))] = '#' + r
+                    break
+        for p, s in do.items(): g.set(*p, s)
+
     brace_at = ()                                                       # on which floors the street front has its braces drawn (banners: they are few, for they cost)
     FACH = ('brown', dict(l=('border', 'stripe_downright'), r=('border', 'stripe_downleft'), x=('border', 'cross')))
 
@@ -108,11 +144,13 @@ class House(Castle, Home):
             if box:
                 x, z = at(q, back + 1)
                 if g.empty(x, y1 - 1, z): g.set(x, y1 - 1, z, self.leaf(self.P['bush']) if green else self.tr(f, 'top', False))
-        if box and not green and self.P.get('flowers') and R.random() < .5:
+        if box and not green and self.P.get('flowers') and R.random() < self.P.get('bloomy', .5):
             for q in range(a, a + wd): x, z = at(q, back + 1); g.put(x, y1, z, 'potted_' + R.choice(self.P['flowers']))
         if self.P.get('fach') and tall >= 1:                            # the cross of mullion and transom before the glass: a trapdoor of pale wood laid flat against it
             for q in range(a, a + wd):
-                for y in range(y1, y1 + max(1, tall)): x, z = at(q, back + 1); g.set(x, y, z, self.tr(f, w='oak_trapdoor')) if g.empty(x, y, z) or 'potted' in (g.get(x, y, z) or '') else None
+                for y in range(y1, y1 + max(1, tall)):
+                    x, z = at(q, back + 1)
+                    if g.empty(x, y, z) or 'potted' in (g.get(x, y, z) or '') and tall < 2: g.set(x, y, z, self.tr(f, w='oak_trapdoor'))      # (where flowers stand on the sill, they stand before the lower panes)
         if brace and m >= 3 and wd < 3 and tall == 2:
             for q, how in ((a - 1, 'l'), (a + wd, 'r')): x, z = at(q, back + 1); self.brace(x, y1 + 1, z, f, how) if g.empty(x, y1, z) and g.empty(x, y1 + 1, z) else None
         elif shut and m >= 3 and wd < 3:
@@ -373,6 +411,8 @@ class House(Castle, Home):
 
     def furnish(self, items=None, lights=True):
         """Paint, then what stands in it. Says what found no room."""
+        if self.P.get('mural') and self.nm not in ('bastion', 'battery'): self.mural()
+        if self.P.get('climb'): self.climb()
         self.paint(); self.turn_corners(); self.fitting = True; left = self.fit(items if items is not None else FULL.get(self.nm, []), lights); self.fitting = False; connect(self.g); self.done = True
         if not self.dark: self.lit()
         return left

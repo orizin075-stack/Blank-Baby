@@ -918,6 +918,56 @@ class Castle:
     work = 'quoin lintel bracket blind frieze'                          # what is done to them in this country
     bracket, niche, frame = 'trim', (None, None), 'trim'                # of what its brackets are; what stands in a blind window, and what is behind it; what frames a window
 
+    stains = None                                                       # the colours of its windows: border, field, lozenge, second lozenge
+    hangs = None                                                        # its hangings: how many, the cloth, the stripe, the head
+
+    def stain(self, A, B, C_, D):
+        """(The user: "色彩豊かにすべきところは豊かに".) Leaded windows: each window by itself, whatever its shape - a border, a field, lozenges that cross in it; a slender one gets a light of another colour in its head and one in three below."""
+        g = self.g; G = {k for k, s in g.c.items() if s == '#glass'}; tail = 'stained_glass_pane' if 'pane' in self.roles['glass'][0][0] else 'stained_glass'; left = set(G); say = lambda c: 'minecraft:%s_%s' % (c, tail)
+        hard = lambda p: (lambda s: s is not None and s != AIR and s != '#glass')(g.c.get(p))
+        while left:
+            a = left.pop(); x, y, z = a; ax = 0 if not (hard((x, y, z - 1)) or hard((x, y, z + 1))) else 2; W_ = {a}; Q = [a]              # along which axis it lies
+            while Q:
+                p = Q.pop()
+                for d in ((1, 0, 0) if ax == 0 else (0, 0, 1), (0, 1, 0)):
+                    for s in (-1, 1):
+                        q = tuple(p[i] + d[i] * s for i in range(3))
+                        if q in left: left.discard(q); W_.add(q); Q.append(q)
+            if len(W_) < 2: continue
+            P2 = {(p[ax], p[1]) for p in W_}; u0, u1, v0, v1 = min(u for u, v in P2), max(u for u, v in P2), min(v for u, v in P2), max(v for u, v in P2); m = (u0 + u1) / 2
+            for p in W_:
+                u, v = p[ax], p[1]; e = any(q not in P2 for q in ((u + 1, v), (u - 1, v), (u, v + 1), (u, v - 1))); r = abs(u - m); t = v - v0
+                if u1 - u0 < 3: c = A if v == v1 and len(P2) > 2 else C_ if len(P2) > 3 and t % 3 == 1 else B
+                else: c = A if e else C_ if int(r * 2 + t * 2) % 6 == 0 else D if int(r * 2 - t * 2) % 6 == 0 else B
+                g.c[p] = say(c)
+
+    def hang(self, n, cloth, stripe, head, wide=3):
+        """Long cloths of the country's colours down its great bare walls, a stripe in the middle, a head of gold, the end in a point; the front first."""
+        g = self.g; got = []; solid = lambda *p: not g.empty(*p)
+        for f, (dx, dz) in DIRS.items():
+            if f == 'north': continue
+            sx, sz = abs(dz), abs(dx); planes = {}
+            for (x, y, z), s in g.c.items():
+                if s in ('#wall', '#red') and not solid(x + dx, y, z + dz) and not solid(x + dx * 2, y, z + dz * 2) and not solid(x + dx * 4, y, z + dz * 4): planes.setdefault(x * abs(dx) + z * abs(dz), set()).add((x * sx + z * sz, y))
+            for c, M in planes.items():
+                for _ in range(3):
+                    R = self._bare(M)
+                    if not R: break
+                    u0, v0, w, h = R; M -= {(u0 + i, v0 + j) for i in range(-1, w + 1) for j in range(-1, h + 1)}
+                    if h >= 8: got.append((min(h, 14) * min(w, 9) + (40 if f == 'south' else 0), f, c, u0, v0, w, h))
+        used = []
+        for _s, f, c, u0, v0, w, h in sorted(got, reverse=True):
+            if len(used) >= n: break
+            dx, dz = DIRS[f]; sx, sz = abs(dz), abs(dx); hw = wide // 2 if w >= wide + 2 else 0; H = min(h - 2, 11); top = v0 + h - 2
+            for u in ({u0 + w // 2} if w < 16 else {u0 + w // 4, u0 + w - 1 - w // 4}):
+                at = lambda q, y: ((u + q) * sx + (c + dx) * abs(dx), y, (u + q) * sz + (c + dz) * abs(dz))
+                if any(math.dist(at(0, top), o) < 7 for o in used): continue
+                used.append(at(0, top))
+                for q in range(-hw, hw + 1):
+                    for i in range(H):
+                        if i >= H - 2 and abs(q) == hw and hw and i > H - 2 - (hw - 1): continue
+                        g.set(*at(q, top - i), head if i == 0 else stripe if q == 0 and hw else cloth)
+
     def dress(self):
         """(The user, of the clean walls: "なんというかのっぺりしてる": clean, yes, but flat.) What a mason does to a face once it stands, everywhere by the same rules: long and short stones up its corners; a lintel and a sill to each window; a row of small brackets
         under what juts out, a carved band under each belt; and wherever a great piece of wall is left with nothing on it, blind windows set back in it, storey over storey, a string between them. Only outside, only where the sky is, never where one walks."""
@@ -1014,7 +1064,10 @@ class Castle:
     # ================================================================================================ paint
     def paint(self):
         """Every stand-in gets its stone: one colour to a face, straight courses at the foot and under the eaves, floors in a pattern; only rock and fire go in clouds."""
-        g = self.g; self.dress()
+        g = self.g
+        if self.stains: self.stain(*self.stains)
+        if self.hangs: self.hang(*self.hangs)
+        self.dress()
         for (x, y, z), s in list(g.c.items()):                          # what stands on a half block stands on a whole one (gilded points hung over their roofs by half a block)
             if s[0] == '#' and s.endswith('|sb|bottom'):
                 u = g.c.get((x, y + 1, z))
@@ -1059,8 +1112,8 @@ class Castle:
                     g.c[k] = 'minecraft:%s[facing=%s]' % (pal[q], {'south': ('east', 'north', 'west', 'south'), 'east': ('north', 'west', 'south', 'east'), 'north': ('west', 'south', 'east', 'north'), 'west': ('south', 'east', 'north', 'west')}[f][w]); continue
                 if len(t) == 1: g.c[k] = 'minecraft:' + pal[q]; continue
                 nr = near[t[1]]
-                if nr is None: g.c[k] = 'minecraft:' + pal[q]; continue
-                n = stem(pal[nr[q]])
+                if nr is None and not o.get('near'): g.c[k] = 'minecraft:' + pal[q]; continue
+                n = stem(pal[nr[q]]) if nr else o['near']             # (plaster has no stairs of its own: the stone it is laid with)
                 g.c[k] = 'minecraft:' + ('%s_stairs[facing=%s,half=%s,shape=straight,waterlogged=false]' % (n, t[2], t[3]) if t[1] == 'st' else '%s_slab[type=%s,waterlogged=false]' % (n, t[2]) if t[1] == 'sb' else n + '_wall')
 
     def turn_corners(self):

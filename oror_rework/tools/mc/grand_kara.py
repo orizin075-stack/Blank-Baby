@@ -16,6 +16,7 @@ def kara(P):
                ridge=('dark_prismarine', dict()), beam=('dark_prismarine prismarine_bricks', dict(lay='alt')),
                wood=('mangrove_planks', dict()), floor=('polished_granite', dict(foot=0)), glass=('yellow_stained_glass_pane', dict()),
                pave=('smooth_stone polished_andesite', dict(lay='tile')))
+    k.stains = ('red', 'yellow', 'orange', 'yellow')
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof')
     k.pave(8, 8, 92, 97, 0, '#pave')
     for z in range(9, 98):                                              # the emperor's way

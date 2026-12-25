@@ -2,7 +2,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import battery, gardens, grandlook, grandmarks, townlook, squares, mineplan  # noqa: E402
+import battery, dyes, gardens, grandlook, grandmarks, townlook, squares, mineplan  # noqa: E402
 
 def country(a):
     """All of one country's plans; what is said about them."""
@@ -21,7 +21,7 @@ def country(a):
             if any(not any((x + dx, y + dy, z + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)) for x, y, z in beds): note.append('a bed out of reach')
         rows.append((b.nm, b.p.save(out), note))
     for k in gardens.gardens(P): rows.append((k.nm, k.save(out), []))
-    k = battery.battery(P); rows.append((k.nm, k.save(out), battery.check(k))); json.dump(battery.marks(k), open(os.path.join(out, 'growth', n, 'battery.json'), 'w'), separators=(',', ':'))
+    dyes.save(out, n); k = battery.battery(P); rows.append((k.nm, k.save(out), battery.check(k))); json.dump(battery.marks(k), open(os.path.join(out, 'growth', n, 'battery.json'), 'w'), separators=(',', ':'))
     for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), grandlook.ALL[n](P)) + (() if P['dark'] else (mineplan.mine(P),)):
         m, wrong, _ = grandmarks.marks(p) if p.n == 'keep' else (None, (), None)                             # (it puts the chests into the castle: before it is written)
         rows.append((p.n, p.save(out), []))

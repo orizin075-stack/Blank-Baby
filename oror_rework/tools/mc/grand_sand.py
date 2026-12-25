@@ -22,6 +22,7 @@ def sand(P):
                tile=('light_blue_glazed_terracotta prismarine_bricks', dict()), lapis=('lapis_block', dict()),
                floor=('smooth_quartz', dict(foot=0)), beam=('stripped_jungle_log[axis=x]', dict()), glass=('orange_stained_glass_pane', dict()),
                pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
+    k.stains = ('blue', 'orange', 'yellow', 'cyan'); k.hangs = (6, 'red_wool', 'yellow_wool', 'gold_block')
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); F = 2
     k.pave(7, 9, 93, 90, 0, '#base'); k.podium(9, 10, 91, 89, 0, F, lean=9, rib=0, top='#pave')
     for x in range(12, 89):                                             # a star floor

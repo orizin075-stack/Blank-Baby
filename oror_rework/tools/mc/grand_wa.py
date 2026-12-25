@@ -8,11 +8,11 @@ C = 50
 
 def wa(P):
     k = Castle('keep', P, 21, work='bracket lintel blind', bracket='wood', frame='wood', niche=('dark_oak_fence', None),
-               wall=('smooth_quartz', dict()),
+               wall=('white_concrete', dict(near='smooth_quartz')),
                base=('andesite cobblestone stone cobblestone stone_bricks', dict(vary=.62)),
                trim=('polished_deepslate', dict()),
                quoin=('smooth_stone polished_andesite', dict()),
-               roof=('deepslate_tiles polished_deepslate', dict(course=3)),
+               roof=('deepslate_tiles polished_andesite', dict(course=3)), bark=('mud_bricks', dict()),
                wood=('dark_oak_planks', dict()), beam=('dark_oak_planks', dict()), floor=('spruce_planks', dict(foot=0)), glass=('white_stained_glass_pane', dict()),
                pave=('light_gray_concrete_powder smooth_stone', dict(lay='tile')))
     g = k.g; W, T, BS, R, D = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'), Mat('wood'); A, B2, K = 5, 13, 25    # the lower yard, the upper one, the keep's foot
@@ -81,7 +81,25 @@ def wa(P):
     k.gate = dict(z=86, half=2, y=(1, 6), under=(88, 93), x=C); k.start = (C, 1, 99)
     k.gunstand(26, A, 83); k.gunstand(74, A, 83); k.gunstand(18, B2, 49); k.gunstand(82, B2, 49)
     k.tree(37, 64, 5, 'cherry', 9, 6)
+    for x, z, h, y in ((74, 62, 7, A), (24, 66, 7, A), (82, 60, 6, A), (60, 16, 6, B2)): maple(k, x, z, y, h)
+    for i, c in enumerate(('red', 'white', 'purple', 'yellow', 'blue')):  # banners on poles, as they stand in a row at a siege or a feast
+        for s in (-1, 1): nobori(k, C + s * (7 + 3 * i), 78, A, c)
     return k
+
+
+def maple(k, x, z, y, h):
+    """A maple in November."""
+    g = k.g; before = set(g.c); k.tree(x, z, y, 'oak', h, 4)
+    for p in set(g.c) - before:
+        if 'oak_leaves' in g.c[p]: g.c[p] = 'minecraft:nether_wart_block'
+
+
+def nobori(k, x, z, y, col):
+    g = k.g
+    if not all(g.empty(x + q, y + v, z) for q in (0, 1) for v in range(1, 8)) or g.empty(x, y, z): return
+    for v in range(1, 8): g.set(x, y + v, z, 'dark_oak_fence')
+    g.set(x + 1, y + 7, z, 'dark_oak_fence')
+    for v in range(2, 7): g.set(x + 1, y + v, z, col + '_wool')
 
 
 def finial(k, x, y, z, s):
@@ -114,7 +132,7 @@ def small(k, cx, cz, a, b, y, n):
 def tenshu(k, cx, cz, y, P):
     """The keep (the user, of the one before: "天守閣ってそんなんだっけ": it was a pagoda: narrow, its roofs all of one size and turned up at the corners). After Himeji, measured: 22 to 26 m broad, 31.5 high over 15 of stone, five roofs and six floors; each floor drawn in from the one
     below, broad and low at the foot, small on top; plastered white to the underside of the eaves; lattice windows in rows; to the sides a great gable over the second roof, to the front a bowed one with a bay of lattice under it, two side by side over the third, one over the fourth."""
-    g = k.g; W, R, D = Mat('wall'), Mat('roof'), Mat('wood'); dims = ((12, 10), (11, 9), (9, 7), (8, 6), (6, 4)); hs = (6, 6, 6, 5, 5); Y = y; fl = []; no = dict(gold='#trim')
+    g = k.g; W, R, D = Mat('wall'), Mat('roof'), Mat('wood'); dims = ((12, 10), (11, 9), (9, 7), (8, 6), (6, 4)); hs = (6, 6, 6, 5, 5); Y = y; fl = []; no = dict(gold='gold_block')
     for i, ((a, b), h) in enumerate(zip(dims, hs)):
         t = Y + h; fl.append(Y)
         for x in range(cx - a, cx + a + 1):
@@ -152,6 +170,11 @@ def tenshu(k, cx, cz, y, P):
             r = k.sweep(cx - a, cz - b, cx + a, cz + b, t, 3, curl=.5, bend=.03, gable='x', reach=5, rise=.62, under='#wall')
             for s, f in ((1, 'south'), (-1, 'north')): k.hafu(cx, t + 1, cz + s * (b + 2), f, 3, 3, kara=True, **no)
             for s in (-1, 1): finial(k, cx + s * (a - 2), r + 1, cz, s)
+            for u in range(-a - 1, a + 2):                              # the gallery about the top floor, its rail lacquered red, gilt at the corners
+                for w in range(-b - 1, b + 2):
+                    if max(abs(u) - a - 1, abs(w) - b - 1): continue
+                    g.put(cx + u, Y, cz + w, 'mangrove_slab[type=top,waterlogged=false]')
+                    if g.empty(cx + u, Y + 1, cz + w): g.set(cx + u, Y + 1, cz + w, 'gold_block' if abs(u) == a + 1 and abs(w) == b + 1 else 'mangrove_fence')
     for i in range(4):                                                  # stairs, now along one wall, now along the other
         n = fl[i + 1] - fl[i]; a, b = dims[i + 1]; w = -1 if i % 2 else 1
         k.climb(cx - w * (n // 2), fl[i], cz + w * (b - 2) - (1 if w > 0 else 0), n, 'east' if w > 0 else 'west')
@@ -176,7 +199,7 @@ def goten(k, x0, z0, y, P):
             if q % 4: [g.set(at(q, 0)[0], y + 1 + h, at(q, 0)[1], 'white_stained_glass_pane') for h in (1, 2, 3)]
     for q in (-1, 0, 1): [g.set((x0 + x1) // 2 + q, y + 1 + h, z1, AIR) for h in (1, 2, 3)]
     g.set((x0 + x1) // 2, y + 1, z1 + 3, D.st('north')); [g.set((x0 + x1) // 2 + q, y + 1, z1 + 3, D.st('north')) for q in (-1, 1)]
-    r = k.sweep(x0, z0, x1, z1, t, 4, curl=0.5, gable='x', reach=7); k.hafu((x0 + x1) // 2, t + 1, z1 + 3, 'south', 4, 5, kara=True); finial(k, x0 + 3, r + 1, (z0 + z1) // 2, -1); finial(k, x1 - 3, r + 1, (z0 + z1) // 2, 1)
+    r = k.sweep(x0, z0, x1, z1, t, 4, curl=0.5, gable='x', reach=7, role='bark'); k.hafu((x0 + x1) // 2, t + 1, z1 + 3, 'south', 4, 5, kara=True); finial(k, x0 + 3, r + 1, (z0 + z1) // 2, -1); finial(k, x1 - 3, r + 1, (z0 + z1) // 2, 1)
     for x in range(x0 + 5, x1, 5):
         for z in (z0 + 5, z0 + 10): [g.set(x, y + 1 + h, z, D.b) for h in range(1, 5)]
     for x in (x0 + 3, x0 + 8, x0 + 13): k.bed(x, y + 2, z0 + 2, 'north'); k.chest(x + 1, y + 2, z0 + 1)

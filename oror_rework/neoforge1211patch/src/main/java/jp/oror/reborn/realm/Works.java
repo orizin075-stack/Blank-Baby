@@ -56,7 +56,7 @@ final class Works {
 
     Works(ServerLevel l, Realm r, Lot lot, Plan plan) {
         this.lot = lot;
-        this.plan = plan;
+        this.plan = Dyes.of(l, r, lot, plan);
         this.last = lot.middle();
         if (plan != null && lot.step == 0) {
             for (int x = lot.x - 2; x < lot.x + lot.w + 2; x++) {       // a footpath that ran here is earth again

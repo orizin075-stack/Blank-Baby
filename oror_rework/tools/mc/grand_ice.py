@@ -6,13 +6,14 @@ C = 50
 
 
 def ice(P):
-    k = Castle('keep', P, 101, work='lintel frieze blind', niche=(None, 'blue_ice'), frieze=('chiseled_quartz_block light_blue_concrete', dict(lay='two')),
+    k = Castle('keep', P, 101, work='lintel frieze blind', niche=(None, 'blue_ice'), frieze=('light_blue_glazed_terracotta chiseled_quartz_block', dict(lay='two')),
                wall=('packed_ice blue_ice', dict(foot=6)),
                crys=('packed_ice', dict()), deep=('blue_ice', dict(foot=0)),
                base=('dark_prismarine', dict()), rock=('snow_block cobbled_deepslate deepslate deepslate_tiles', dict(wild=True, base=.4, cloud=.9, foot=5, scale=4)),
                trim=('smooth_quartz diorite', dict()), roof=('prismarine_bricks', dict()),
                floor=('packed_ice', dict(foot=0)), beam=('blue_ice', dict()), glass=('light_blue_stained_glass', dict()),
                pave=('snow_block packed_ice', dict(lay='tile')))
+    k.stains = ('blue', 'light_blue', 'magenta', 'cyan'); k.hangs = (6, 'cyan_wool', 'white_wool', 'sea_lantern')
     g = k.g; W, T, BS = Mat('wall'), Mat('trim'), Mat('base'); k.ball = 'sea_lantern'; Y = 12
     # ------------------------------------------------------------------------------------ the lake, frozen; what stands up out of it
     L = lattice(33)

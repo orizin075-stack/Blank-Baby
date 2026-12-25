@@ -78,7 +78,7 @@ public final class CastleWar {
     /** Attackers on their own (off: only by command). */
     static boolean enabled = true;
 
-    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[] throne, int[] size, int[][] way, List<Trap> traps) {
+    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[][] aa, int[][] great, int[] throne, int[] size, int[][] way, List<Trap> traps) {
     }
 
     /** darts, rocks, floor: the place one treads on, and the holes it comes out of. */
@@ -116,7 +116,7 @@ public final class CastleWar {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 List<Trap> t = new ArrayList<>();
                 o.getAsJsonArray("traps").forEach(q -> t.add(new Trap(q.getAsJsonObject().get("kind").getAsString(), ints(q.getAsJsonObject().getAsJsonArray("at")), list(q.getAsJsonObject(), "src"))));
-                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")), list(o, "way"), t);
+                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), o.has("aa") ? list(o, "aa") : new int[0][], o.has("great") ? list(o, "great") : new int[0][], ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")), list(o, "way"), t);
             } catch (Exception ex) {
                 LOG.error("CASTLE no marks for {}", id, ex);
             }
@@ -147,7 +147,7 @@ public final class CastleWar {
         final ServerLevel l;
         final Realm r;
         final Lot lot;
-        final BlockPos[] gate, posts, guns, way;
+        final BlockPos[] gate, posts, guns, aa, great, way;
         final List<Snare> snares = new ArrayList<>();
         final BlockPos throne, mid, front;
         final Direction out;
@@ -169,6 +169,8 @@ public final class CastleWar {
             this.gate = at(p, m.gate);
             this.posts = at(p, m.posts);
             this.guns = at(p, m.guns);
+            this.aa = at(p, m.aa);
+            this.great = at(p, m.great);
             this.way = at(p, m.way);
             m.traps.forEach(t -> snares.add(new Snare(t.kind, at(p, new int[][] {t.at})[0], at(p, t.src))));
             this.throne = at(p, new int[][] {m.throne})[0];
@@ -321,7 +323,14 @@ public final class CastleWar {
             for (BlockPos g : c.guns) {
                 Realms.gun(c.l, c.r, g, yaw, "tow");
             }
-            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"gate\":{}}", Style.of(c.r).id(), c.posts.length, c.guns.length, c.gate.length);
+            // (r114, "対空対地両方ね") on its terraces and towers the close-in guns against what flies, and the great guns of the country
+            for (BlockPos g : c.aa) {
+                Realms.gun(c.l, c.r, g, yaw, Battery.SKY);
+            }
+            for (int i = 0; i < c.great.length; i++) {
+                Realms.gun(c.l, c.r, c.great[i], yaw, Battery.great(c.r, i));
+            }
+            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"gate\":{}}", Style.of(c.r).id(), c.posts.length, c.guns.length + c.aa.length + c.great.length, c.gate.length);
             Realms.get(c.l).setDirty();
             return;
         }

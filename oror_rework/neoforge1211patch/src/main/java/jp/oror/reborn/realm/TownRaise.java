@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class TownRaise {
     /** The great ones first, for they need the most room. */
     private static final String[] WHAT = {"square", "clear:1", "tavern", "store", "barracks", "forge", "tower", "home_3", "home_2", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_3", "home_2", "home_1", "home_2", "bastion",
-        "bastion", "field", "field", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3",
+        "bastion", "field", "field", "battery", "battery", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3",
         "garden_6", "garden_1", "garden_4", "garden_5", "garden_2", "garden_3", "garden_6", "garden_1", "garden_5", "garden_2", "garden_4", "garden_3"};
 
     private static final class Going {
@@ -105,6 +105,9 @@ public final class TownRaise {
             if (g.work.work(l, r, 1400, false)) {
                 g.work.lot().done = true;
                 r.lots.add(g.work.lot());
+                if (g.work.lot().plan.equals("battery") && r.id != null) {
+                    Battery.man(l, r, g.work.lot());
+                }
                 g.work = null;
                 g.built++;
             }
@@ -132,6 +135,7 @@ public final class TownRaise {
                 case "gate" -> Realms.edge(l, r, p, w, new int[] {0, r.half, 0, -r.half}[arg], new int[] {-r.half, 0, r.half, 0}[arg], new int[] {2, 3, 0, 1}[arg], 16);
                 case "corner" -> Realms.edge(l, r, p, w, arg == 1 || arg == 2 ? r.half : -r.half, arg >= 2 ? r.half : -r.half, arg == 0 || arg == 1 ? 0 : 2, 18);
                 case "bastion" -> Realms.bastion(l, r, p);
+                case "battery" -> Battery.place(l, r, p, 1 + t);
                 case "field" -> Land.find(l, r, w, p, 14, r.half - 8, 4 + 2 * t);
                 default -> Realms.street(l, r, w, p, 6 + 2 * t, 11, r.half - 6, 6 + 2 * t);
             };

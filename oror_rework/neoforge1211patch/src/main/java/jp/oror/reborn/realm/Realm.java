@@ -31,7 +31,7 @@ public final class Realm {
     /** A building's place: its low corner (y: its floor), the way it is turned, how far it has come. */
     static final class Lot {
         String plan;
-        int x, y, z, w, h, d, turn, step, aux;
+        int x, y, z, w, h, d, turn, step, aux, dye;
         boolean done;
 
         /** Without a plan and without ground of its own: the wall between the gates, the felling of the trees. */
@@ -54,7 +54,7 @@ public final class Realm {
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putString("Plan", plan);
-            t.putIntArray("At", new int[] {x, y, z, w, h, d, turn, step, aux});
+            t.putIntArray("At", new int[] {x, y, z, w, h, d, turn, step, aux, dye});
             t.putBoolean("Done", done);
             return t;
         }
@@ -73,6 +73,7 @@ public final class Realm {
                 l.turn = a[6];
                 l.step = a[7];
                 l.aux = a[8];
+                l.dye = a.length > 9 ? a[9] : l.step > 0 || t.getBoolean("Done") ? -1 : 0;
             }
             l.done = t.getBoolean("Done");
             return l;
@@ -110,8 +111,8 @@ public final class Realm {
     long nextMine;
     int mineTries;
     /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
-    transient int gardenAt = -1, gardenMiss;
-    transient long nextGarden;
+    transient int gardenAt = -1, gardenMiss, batteryMiss;
+    transient long nextGarden, nextBattery;
 
     /** How many of the finished ones are gardens. */
     int gardens() {
@@ -124,7 +125,7 @@ public final class Realm {
 
     /** Built beside the list of WORKS, not one of it. */
     static boolean aside(String plan) {
-        return plan.equals("mine") || plan.startsWith("garden");
+        return plan.equals("mine") || plan.equals("battery") || plan.startsWith("garden");
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";

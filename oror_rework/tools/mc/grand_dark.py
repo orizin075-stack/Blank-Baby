@@ -8,14 +8,15 @@ GL = ('purple', 'magenta', 'black', 'purple', 'blue')
 
 
 def dark(P):
-    k = Castle('keep', P, 81, frieze=('chiseled_deepslate chiseled_tuff_bricks', dict(lay='two')),
+    k = Castle('keep', P, 81, frieze=('purple_glazed_terracotta chiseled_deepslate', dict(lay='two')),
                wall=('deepslate_bricks deepslate_tiles', dict(course=6)),
                base=('deepslate_tiles', dict()),
                rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(wild=True, base=.3, cloud=1., foot=6, scale=3.5)),
                trim=('polished_tuff', dict()),
-               roof=('polished_blackstone_bricks deepslate_tiles', dict(course=4)),
+               roof=('crimson_planks polished_blackstone_bricks', dict(course=4)),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()),
                pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
+    k.stains = ('blue', 'purple', 'magenta', 'red'); k.hangs = (8, 'purple_wool', 'black_wool', 'gold_block')
     k.slim = (1.12, 1.0)
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); Y = 11; k.ball = 'amethyst_block'
     def place(x, z):                                                    # the flat of the crag: the church and a walk round it, the square before it
