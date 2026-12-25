@@ -36,10 +36,20 @@ final class Route {
     /** The same to another place, to within so many of it. */
     static List<int[]> find(ServerLevel l, Realm r, BlockPos from, BlockPos goal, int within) {
         int cx = goal.getX(), cz = goal.getZ(), reach = Math.max(Math.abs(from.getX() - cx), Math.abs(from.getZ() - cz)) + 30, gone = 0;
+        Map<Long, List<Lot>> by = new HashMap<>();                      // (a town has two hundred plots now: those of each chunk)
+        for (Lot o : r.lots) {
+            if (!o.bare()) {
+                for (int i = o.x - 1 >> 4; i <= o.x + o.w >> 4; i++) {
+                    for (int j = o.z - 1 >> 4; j <= o.z + o.d >> 4; j++) {
+                        by.computeIfAbsent(key(i, j), k -> new ArrayList<>()).add(o);
+                    }
+                }
+            }
+        }
         Map<Long, Cell> seen = new HashMap<>();
         Map<Long, Double> best = new HashMap<>();
         PriorityQueue<Node> open = new PriorityQueue<>(java.util.Comparator.comparingDouble(Node::full));
-        Cell a = cell(l, r, from.getX(), from.getZ());
+        Cell a = cell(l, r, by, from.getX(), from.getZ());
         if (a == null) {
             a = new Cell(from.getX(), from.getZ(), from.getY(), true, false, false);
         }
@@ -65,7 +75,7 @@ final class Route {
                     continue;
                 }
                 long k = key(x, z);
-                Cell to = seen.containsKey(k) ? seen.get(k) : cell(l, r, x, z);
+                Cell to = seen.containsKey(k) ? seen.get(k) : cell(l, r, by, x, z);
                 seen.put(k, to);
                 if (to == null) {
                     continue;
@@ -88,12 +98,12 @@ final class Route {
         return BlockPos.asLong(x, 0, z);
     }
 
-    private static Cell cell(ServerLevel l, Realm r, int x, int z) {
+    private static Cell cell(ServerLevel l, Realm r, Map<Long, List<Lot>> by, int x, int z) {
         if (!l.hasChunk(x >> 4, z >> 4)) {
             return null;
         }
-        for (Lot o : r.lots) {
-            if (!o.bare() && x >= o.x - 1 && x <= o.x + o.w && z >= o.z - 1 && z <= o.z + o.d && !o.plan.equals("square")) {
+        for (Lot o : by.getOrDefault(key(x >> 4, z >> 4), List.of())) {
+            if (x >= o.x - 1 && x <= o.x + o.w && z >= o.z - 1 && z <= o.z + o.d && !o.plan.equals("square")) {
                 boolean in = x >= o.x && x < o.x + o.w && z >= o.z && z < o.z + o.d;
                 if (o.plan.startsWith("gate")) {
                     int off = (o.turn & 1) == 0 ? x - (o.x + o.w / 2) : z - (o.z + o.d / 2);

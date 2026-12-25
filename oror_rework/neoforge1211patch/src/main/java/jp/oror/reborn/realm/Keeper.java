@@ -338,7 +338,8 @@ final class Keeper {
         List<RandomizableContainerBlockEntity> out = new ArrayList<>();
         for (int pass = 0; pass < 2; pass++) {
             for (Lot lot : r.lots) {
-                if (lot.bare() || lot.plan.equals("store") != (pass == 0) || !l.isLoaded(lot.middle())) {
+                // (the barrels beside a stall or a well are no store: a hundred of them, and nobody would come to an end of his round)
+                if (lot.bare() || Infill.any(lot.plan) || lot.plan.equals("store") != (pass == 0) || !l.isLoaded(lot.middle())) {
                     continue;
                 }
                 Plan p = Plan.of(l, r, Realms.planName(lot.plan));

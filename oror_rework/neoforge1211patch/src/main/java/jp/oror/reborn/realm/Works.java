@@ -321,9 +321,10 @@ final class Works {
                 if (here != s.block) {
                     Land.put(l, s.at, s.block);
                     boolean castle = lot.plan.equals("keep");
-                    if (p.be() != null && (r.dark || castle) && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c && (castle || c instanceof ChestBlockEntity)) {
+                    boolean shed = Infill.any(lot.plan) && !r.dark;
+                    if (p.be() != null && (r.dark || castle || shed) && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c && (castle || c instanceof ChestBlockEntity)) {
                         // (r114) a castle's chests are worth the climb: the illagers' what their mansions hold, the villagers' what their smiths and priests lay by
-                        c.setLootTable(!castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
+                        c.setLootTable(shed ? List.of(BuiltInLootTables.VILLAGE_PLAINS_HOUSE, BuiltInLootTables.VILLAGE_TOOLSMITH, BuiltInLootTables.VILLAGE_TAIGA_HOUSE).get(l.random.nextInt(3)) : !castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
                             BuiltInLootTables.VILLAGE_TEMPLE).get(l.random.nextInt(4)), l.random.nextLong());
                     }
                     if (p.be() != null && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.BannerBlockEntity b) {
