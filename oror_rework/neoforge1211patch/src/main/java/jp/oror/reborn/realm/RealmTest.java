@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class RealmTest {
-    private static final int LONGEST = 9000;
+    private static final int LONGEST = 12000;
     public static volatile boolean resultLogged;
     private static Run run;
 

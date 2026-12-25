@@ -132,7 +132,7 @@ final class Route {
                 air++;
                 continue;
             }
-            boolean path = s.is(Blocks.DIRT_PATH) || Infill.alley(l, r, m);
+            boolean path = s.is(Blocks.DIRT_PATH) || Infill.alley(l, r, m) || s.is(Terrace.pave(r)[0]) || s.is(Terrace.pave(r)[1]);
             if (y == top && path || air >= 3 && (path || Land.earth(s))) {
                 return new Cell(x, z, y, true, false, path);
             }

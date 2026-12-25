@@ -251,7 +251,7 @@ final class Land {
         if (set && !edge && (!quay || house) && Terrace.approach(l, r, lot, p) < 0) {
             return no(5);                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(edge ? 0 : Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 3 ? 1 : 2 : 3);           // (r114) in a street they stand close
+        BoundingBox mine = lot.box(edge ? 0 : Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 2 ? 0 : lot.aux <= 4 ? 1 : 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
                 return no(6);
@@ -361,7 +361,9 @@ final class Land {
                     int cx = x0 + w / 2, cz = z0 + d / 2;
                     double score = Math.hypot(cx, cz) * 0.3 + l.random.nextDouble() * 5;
                     boolean avenue = s[2] == 3;
-                    score += switch (name) {
+                    score += switch (Realms.planName(name)) {
+                        case "hall_4", "hall_2" -> avenue ? -14 : 0;          // (the market and the house of prayer by the square, as in Djenne, Suzdal, Luang Prabang)
+                        case "hall_1", "hall_3" -> avenue ? -6 : 0;
                         case "tavern", "store" -> avenue ? -8 : 0;
                         case "forge" -> avenue ? 8 : 0;
                         case "tower" -> avenue ? -4 : 0;
@@ -373,7 +375,9 @@ final class Land {
                             continue;
                         }
                         int gap = s[0] == 0 ? Math.max(oz - (z0 + d), z0 - (oz + o.d)) : Math.max(ox - (x0 + w), x0 - (ox + o.w));
-                        score += gap < 1 || gap > 6 ? 0 : gap <= 2 ? -10 : gap == 3 ? -5 : 4;       // (r114, "余白多すぎん") wall to wall, or room enough between for something
+                        // (r114, the user: "実際の街並みとかも調べてみ") the houses of an old town stand wall to wall along the street, on narrow deep plots; between every third pair a passage leads to the workshops and sheds behind
+                        boolean way = Math.floorMod(o.x * 31 + o.z * 17, 3) == 0;
+                        score += gap < 0 || gap > 6 ? 0 : gap == 0 ? way ? 5 : -12 : gap == 1 ? -3 : gap == 2 ? way ? -12 : -7 : gap == 3 ? -3 : 4;
                     }
                     int c1 = s[0] == 0 ? n[2] : n[0], c2 = s[0] == 0 ? n[3] : n[1], e = a + along - 1;       // the ends of the block: the streets that cross
                     for (int[] c : new int[][] {{0, 3}, {c1, 2}, {c2, 2}}) {
@@ -412,7 +416,7 @@ final class Land {
     private static boolean taken(Realm r, int x0, int z0, int w, int d) {
         int x = r.center.getX() + x0, z = r.center.getZ() + z0;
         for (Lot o : r.lots) {
-            if (!o.bare() && x <= o.x + o.w && x + w >= o.x && z <= o.z + o.d && z + d >= o.z) {
+            if (!o.bare() && x < o.x + o.w && x + w > o.x && z < o.z + o.d && z + d > o.z) {
                 return true;
             }
         }

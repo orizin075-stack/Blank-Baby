@@ -25,7 +25,7 @@ final class Infill {
     private static final String[] MORE = {"shop_1", "home_2", "hall_4", "shop_2", "hall_2", "home_3", "shop_3", "shop_4", "home_1", "hall_1", "shop_5", "home_2", "hall_3", "home_3", "hall_5", "shop_1", "home_1", "shop_3", "home_2", "shop_2",
         "home_3", "home_1", "shop_4", "home_2", "home_3", "shop_5", "home_1", "home_2", "shop_1", "home_1", "home_3", "shop_2", "home_1", "home_2", "home_1", "home_1"};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
-    static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7;
+    static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7, SPAN = 8, RUNNEL = 9;
 
 
     private Infill() {
@@ -50,7 +50,7 @@ final class Infill {
     /** What is to be laid out next in a gap; null: nothing for now. main: how many of the real buildings stand - three gaps are filled after each of them, and all of them once they all stand. */
     static String next(Realm r, int main, long now) {
         boolean whole = r.next >= Realm.WORKS.size();
-        if (now < r.nextGarden || !whole && main <= r.gardenAt && r.filled >= 3) {
+        if (now < r.nextGarden || !whole && main <= r.gardenAt && r.filled >= (r.stage() < 3 ? 1 : 2)) {
             return null;
         }
         if (main > r.gardenAt) {
@@ -328,7 +328,103 @@ final class Infill {
                 way.add(new int[] {cx + x, cz + z, near || u == 0 || v == 0 ? ALLEY : pattern(k, u, v)});
             }
         }
+        if (q == 0 && watered(r)) {
+            int[] lanes = r.lanes();
+            for (int k = 0; k < 4; k++) {
+                for (int u = -h + 9; u <= h - 9; u++) {
+                    int x = k < 2 ? lanes[k] - 2 : u, z = k < 2 ? u : lanes[k] - 2;
+                    if (r.street(x, z) == 0) {
+                        way.add(new int[] {cx + x, cz + z, RUNNEL, k < 2 ? 0 : 1});
+                    }
+                }
+            }
+        }
         return way;
+    }
+
+    // ------------------------------------------------------------------------------------- what real towns have (the user: "実際の街並みとかも調べてみ")
+    /** In the villages of Huizhou the lanes follow the water, and in many a post town of Wa it runs beside the street. */
+    private static boolean watered(Realm r) {
+        String id = Style.of(r).id();
+        return id.equals("folk_kara") || id.equals("folk_wa");
+    }
+
+    /** Trees in the street: a thing of promenades and of warm lands; the old towns of the west, of the north and of the red earth had none. */
+    static boolean shaded(Realm r) {
+        String id = Style.of(r).id();
+        return id.equals("folk_wa") || id.equals("folk_jungle") || id.equals("folk_sand");
+    }
+
+    /** Where something stands over a street, counted from the middle: over an avenue the older, inner gate, before the lane that crosses; over a lane one at each end of a quarter - and in the Sands a room every few steps, for the shade. */
+    static int[] spans(Realm r, boolean avenue, int lane) {
+        boolean sand = Style.of(r).id().equals("folk_sand");
+        int c = Math.abs(lane);
+        return avenue ? sand ? new int[] {c - 6, 20, c + 16} : new int[] {c - 6} : sand ? new int[] {-c - 18, -c + 9, -20, -9, 9, 20, c - 9, c + 18} : new int[] {-c - 9, -9, 9, c + 9};
+    }
+
+    /** An arch, a wooden gate, a room over the street (tools/mc/spans.py): its feet beside the paving, nothing of anybody's touched. */
+    static void span(ServerLevel l, Realm r, int x, int z, boolean alongX, int wide) {
+        Plan p = Plan.of(l, r, "span_" + wide);
+        int y = top(l, x, z);
+        if (p == null || !paved(l, r, new BlockPos(x, y, z))) {
+            return;
+        }
+        int turn = alongX ? 1 : 0, x0 = x - p.width(turn) / 2, z0 = z - p.depth(turn) / 2, off = wide / 2 + 1;
+        for (int s = -1; s <= 1; s += 2) {
+            int a = top(l, alongX ? x : x + s * off, alongX ? z + s * off : z);
+            if (Math.abs(a - y) > 3) {
+                return;                                                 // a cliff beside the street
+            }
+        }
+        for (Plan.Part q : p.parts) {
+            BlockPos b = p.at(q, turn, x0, y + 1, z0);
+            if (q.state().isAir() || inside(r, b)) {
+                continue;
+            }
+            if (q.y() == 0) {
+                for (int v = 1; v <= 4 && (l.getBlockState(b.below(v)).isAir() || l.getBlockState(b.below(v)).canBeReplaced()); v++) {
+                    Land.put(l, b.below(v), Terrace.of(r).trim());
+                }
+            }
+            BlockState here = l.getBlockState(b);
+            if (here.isAir() || here.canBeReplaced() || here.is(BlockTags.LEAVES) || Land.wild(here)) {
+                Land.put(l, b, Plan.turned(q.state(), turn));
+            }
+        }
+    }
+
+    private static boolean inside(Realm r, BlockPos b) {
+        for (Lot o : r.lots) {
+            if (!o.bare() && b.getX() >= o.x && b.getX() < o.x + o.w && b.getZ() >= o.z && b.getZ() < o.z + o.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int top(ServerLevel l, int x, int z) {
+        return l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+    }
+
+    private static boolean paved(ServerLevel l, Realm r, BlockPos p) {
+        BlockState s = l.getBlockState(p);
+        return s.is(Terrace.pave(r)[0]) || s.is(Terrace.pave(r)[1]);
+    }
+
+    /** One step of the water beside a lane, in a gutter of stone one walks over: where it lies level, and has a bank on both sides. */
+    static void runnel(ServerLevel l, Realm r, int x, int z, boolean alongX) {
+        int y = top(l, x, z);
+        BlockPos p = new BlockPos(x, y, z);
+        if (!paved(l, r, p) || !l.getBlockState(p.above()).isAir() || inside(r, p) || !l.getBlockState(p.below()).isCollisionShapeFullBlock(l, p.below())) {
+            return;
+        }
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockState s = l.getBlockState(p.relative(d));
+            if (!s.is(Blocks.STONE_BRICK_SLAB) && !s.isCollisionShapeFullBlock(l, p.relative(d))) {
+                return;
+            }
+        }
+        Land.put(l, p, Blocks.STONE_BRICK_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true));
     }
 
     /** What grows on that place of a square of eight between the alleys: a flower garden within its hedge, corn in rows, a little court with its tree, herbs between low hedges, an orchard, a lawn with one great tree. */

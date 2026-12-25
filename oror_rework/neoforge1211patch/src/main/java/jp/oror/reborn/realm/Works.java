@@ -346,7 +346,11 @@ final class Works {
             }
             case ROAD -> {
                 int[] c = way.get(paved++);
-                if (c[2] >= Infill.ALLEY) {
+                if (c[2] == Infill.SPAN) {
+                    Infill.span(l, r, c[0], c[1], c[3] == 1, c[4]);
+                } else if (c[2] == Infill.RUNNEL) {
+                    Infill.runnel(l, r, c[0], c[1], c[3] == 1);
+                } else if (c[2] >= Infill.ALLEY) {
                     if (!inLot(r, c[0], c[1]) && r.street(c[0] - r.center.getX(), c[1] - r.center.getZ()) == 0) {
                         Infill.lay(l, r, c[0], c[1], c[2]);
                     }
@@ -708,8 +712,13 @@ final class Works {
                     out.add(new int[] {cx + ox * q + (ox == 0 ? k : 0), cz + oz * q + (oz == 0 ? k : 0), 0, k, n, i, Math.abs(k) == 2 ? 2 : 1});
                 }
                 for (int s = -1; s <= 1 && q > 9 && i % 5 == 2; s += 2) {
-                    out.add(new int[] {cx + ox * q + (ox == 0 ? 3 * s : 0), cz + oz * q + (oz == 0 ? 3 * s : 0), i % 20 == 7 ? 2 : 1});
+                    if (i % 10 == 2 || i % 20 == 7 && Infill.shaded(r)) {
+                        out.add(new int[] {cx + ox * q + (ox == 0 ? 3 * s : 0), cz + oz * q + (oz == 0 ? 3 * s : 0), i % 20 == 7 ? 2 : 1});
+                    }
                 }
+            }
+            for (int q : Infill.spans(r, true, r.lanes()[new int[] {2, 1, 3, 0}[n]])) {
+                out.add(new int[] {cx + ox * q, cz + oz * q, Infill.SPAN, ox != 0 ? 1 : 0, 5});
             }
             return out;
         }
@@ -721,6 +730,11 @@ final class Works {
             if (i % 11 == 5) {
                 int s = i % 22 == 5 ? 2 : -2;
                 out.add(new int[] {n < 2 ? cx + at + s : cx + q, n < 2 ? cz + q : cz + at + s, 1});
+            }
+        }
+        for (int q : Infill.spans(r, false, r.lanes()[n < 2 ? 3 : 1])) {
+            if (Math.abs(q) < r.half - 9) {
+                out.add(new int[] {n < 2 ? cx + at : cx + q, n < 2 ? cz + q : cz + at, Infill.SPAN, n < 2 ? 0 : 1, 3});
             }
         }
         return out;
