@@ -227,13 +227,13 @@ final class Crew {
                     break;
                 }
                 s = r.site.lay(net.minecraft.world.phys.Vec3.atCenterOf(at), java.util.Set.of());
-                if (s == null || s.at().distSqr(at) > (big ? 100 : 30)) {
+                if (s == null || s.at().distSqr(at) > (big ? 100 : many > 7 ? 64 : 30)) {
                     break;
                 }
                 continue;
             }
             s = r.site.next(l, r);
-            if (s != null && (s.kind() != was || s.at().distSqr(at) > (big ? 400 : 36))) {
+            if (s != null && (s.kind() != was || s.at().distSqr(at) > (big ? 400 : many > 7 ? 144 : 36))) {
                 break;
             }
         }

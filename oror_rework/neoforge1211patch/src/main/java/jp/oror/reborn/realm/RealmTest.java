@@ -452,15 +452,23 @@ public final class RealmTest {
         int flooded = 0, hollow = 0, sea = 0;
         for (Realm.Lot l : m.lots) {
             if (l.plan.equals("keep")) {
+                java.util.Set<BlockPos> floor = new java.util.HashSet<>();
                 java.util.Set<BlockPos> own = new java.util.HashSet<>();     // the pool, the well, the runnels of fire its builders have put there
                 Plan plan = Plan.of(level, m, "keep");
                 for (Plan.Part q : plan == null ? List.<Plan.Part>of() : plan.parts) {
                     if (!q.state().getFluidState().isEmpty()) {
                         own.add(plan.at(q, l.turn, l.x, l.y, l.z));
                     }
+                    if (q.y() == 0 && !q.state().isAir()) {              // (r114, a castle of eight sides: a pond beyond its wall, in the corner of its square, was "water inside")
+                        BlockPos b = plan.at(q, l.turn, l.x, l.y, l.z);
+                        floor.add(new BlockPos(b.getX(), 0, b.getZ()));
+                    }
                 }
                 for (int x = l.x; x < l.x + l.w; x++) {
                     for (int z = l.z; z < l.z + l.d; z++) {
+                        if (!floor.contains(new BlockPos(x, 0, z))) {
+                            continue;
+                        }
                         for (int y = l.y + 1; y <= l.y + 4; y++) {
                             flooded += level.getFluidState(new BlockPos(x, y, z)).isEmpty() || own.contains(new BlockPos(x, y, z)) ? 0 : 1;
                         }

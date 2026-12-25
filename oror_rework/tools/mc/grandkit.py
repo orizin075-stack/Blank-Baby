@@ -1047,6 +1047,11 @@ class Castle:
                 ok = [q for q, n in enumerate(pal) if n.split('[')[0] in have]; near[kind] = [min(ok, key=lambda c: abs(c - q)) for q in range(len(pal))] if ok else None
             for k, q in zip(ks, i):
                 t = g.c[k][1:].split('|')
+                if len(t) == 1 and 'glazed' in pal[q]:                 # glazed tiles in fours, each turned a quarter from the next, so that the four make one figure
+                    a, b, c = k; X_, Y_, Z_ = a - lo[0], b - lo[1], c - lo[2]
+                    f = next((n for n, (dx, dz) in (('south', (0, 1)), ('north', (0, -1)), ('east', (1, 0)), ('west', (-1, 0))) if not O[X_ + dx, Y_, Z_ + dz]), 'south')
+                    u = {'south': a, 'north': -a, 'east': -c, 'west': c}[f] % 2; w = {(0, 1): 0, (1, 1): 1, (1, 0): 2, (0, 0): 3}[(u, b % 2)]      # which of the four, going round from the upper left
+                    g.c[k] = 'minecraft:%s[facing=%s]' % (pal[q], {'south': ('east', 'north', 'west', 'south'), 'east': ('north', 'west', 'south', 'east'), 'north': ('west', 'south', 'east', 'north'), 'west': ('south', 'east', 'north', 'west')}[f][w]); continue
                 if len(t) == 1: g.c[k] = 'minecraft:' + pal[q]; continue
                 nr = near[t[1]]
                 if nr is None: g.c[k] = 'minecraft:' + pal[q]; continue

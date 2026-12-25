@@ -97,11 +97,12 @@ def toron(k, a, b, z, y, f, step=2, axis='x'):
 
 
 def carve(k, a, b, y0, y1, z, f, axis='x'):
-    """Lozenges cut into the mud."""
-    dx, dz = DIRS[f]
+    """A row of tall narrow niches cut into the mud, pale at the back, a string over them and one under."""
+    dx, dz = DIRS[f]; T = Mat('trim')
     for q in range(a, b + 1):
-        for y in range(y0, y1 + 1):
-            if (abs((q - a) % 4 - 2) + abs((y - y0) % 4 - 2)) % 4 in (0, 2) and (q - a) % 4 != 0: x, zz = (q, z) if axis == 'x' else (z, q); k.g.set(x, y, zz, AIR if True else None); k.g.set(x - dx, y, zz - dz, '#pale')
+        x, zz = (q, z) if axis == 'x' else (z, q); k.g.put(x + dx, y1 + 1, zz + dz, T.sb()); k.g.put(x + dx, y0 - 1, zz + dz, T.sb('top'))
+        if (q - a) % 2 == 1:
+            for y in range(y0, y1 + 1): k.g.set(x, y, zz, AIR); k.g.set(x - dx, y, zz - dz, '#pale')
 
 
 def kasbah(k, cx, cz, a, b, y0, h, carve=False, role='wall'):
@@ -117,7 +118,10 @@ def kasbah(k, cx, cz, a, b, y0, h, carve=False, role='wall'):
     for f, n, at in k.sides(cx - p, cz - q, cx + p, cz + q):
         for v in range(top - 7, top - 2):                              # the carved head
             for u in range(1, n):
-                if (abs(u - n // 2) + (top - v)) % 3 == 0: x, z = at(u, 0); x2, z2 = at(u, -1); g.set(x, v, z, AIR); g.set(x2, v, z2, '#pale' if role != 'lime' else '#teal')
+                if u in (1, n - 1): continue                            # (a row of tall narrow niches under a string, as on the ksour of the Dades: holes strewn in lozenges read as damage)
+                x, z = at(u, 0); x2, z2 = at(u, -1)
+                if v in (top - 7, top - 3): x, z = at(u, 1); g.put(x, v, z, T.sb('top')) if v == top - 3 else g.put(x, v, z, T.sb()); continue
+                if (u - n // 2) % 2 == 0: g.set(x, v, z, AIR); g.set(x2, v, z2, '#pale' if role != 'lime' else '#teal')
         for u in range(-1, n + 2): x, z = at(u, 1); g.put(x, top - 1, z, T.up(OPP[f]))
         for u in range(0, n + 1): x, z = at(u, 0); g.set(x, top + 1, z, W.b if u % 2 == 0 else T.sb())
         m = n // 2

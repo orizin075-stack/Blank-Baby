@@ -19,7 +19,7 @@ def sand(P):
                trim=('smooth_quartz', dict()),
                roof=('prismarine_bricks', dict()),
                rib=('oxidized_cut_copper', dict()),
-               tile=('prismarine_bricks light_blue_concrete cyan_concrete', dict(lay='star')), lapis=('lapis_block', dict()),
+               tile=('light_blue_glazed_terracotta prismarine_bricks', dict()), lapis=('lapis_block', dict()),
                floor=('smooth_quartz', dict(foot=0)), beam=('stripped_jungle_log[axis=x]', dict()), glass=('orange_stained_glass_pane', dict()),
                pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
     g = k.g; W, T, BS, R = Mat('wall'), Mat('trim'), Mat('base'), Mat('roof'); F = 2
@@ -120,7 +120,7 @@ def iwan(k, cx, z, y, w, h, f, deep, door=None, small=False):
         for v in range(1, h + 1):
             for o in range(-deep - 1, 1):
                 x, zz = at(q, o); edge = abs(q) > w - 1 or v == h; band = (abs(q) == w - 2 or v == h - 2) and v <= h - 2 and abs(q) <= w - 2
-                if o == 0: g.set(x, y + v, zz, T.b if edge else ('#lapis' if (v + abs(q)) % 3 else 'gold_block' if (v + abs(q)) % 6 == 0 else '#tile') if band else W.b)
+                if o == 0: g.set(x, y + v, zz, T.b if edge else '#lapis' if band else W.b)
                 elif g.empty(x, y + v, zz) or o == -deep - 1: g.set(x, y + v, zz, W.b)
     for q in range(-a, a + 1):
         c = ogive(q, a, ah)
@@ -128,7 +128,7 @@ def iwan(k, cx, z, y, w, h, f, deep, door=None, small=False):
             x, zz = at(q, 0)
             if v <= c: g.set(x, y + v, zz, AIR)
             elif v <= c + 1.3 and abs(q) <= a: g.set(x, y + v, zz, T.b)
-            elif v < h - 2 and abs(q) < w - 2: g.set(x, y + v, zz, '#tile' if (q + v) % 2 else '#lapis' if (q - v) % 4 == 0 else 'smooth_quartz')
+            elif v < h - 2 and abs(q) < w - 2: g.set(x, y + v, zz, '#tile')
         for o in range(1, deep + 1):
             cc = ogive(q, max(1, a - o * .5), ah - o * 1.3) if abs(q) <= a - (o - 1) * .55 else 0
             for v in range(1, h - 1):
@@ -160,7 +160,7 @@ def niche(k, cx, y, z, w, h, f):
             x, zz = cx + sx * q, z + sz * q; c = ogive(q, w, h) if abs(q) <= w else -1
             if v and v <= c: g.set(x, y + v, zz, AIR); g.set(x - dx, y + v, zz - dz, '#glass' if abs(q) < 2 and 2 <= v <= c - 2 else '#tile' if v == 1 else W.b)
             elif abs(q) <= w + 1 and (c < 0 and v <= h - w or c >= 0 and v <= c + 1.3 or v == 0): g.set(x, y + v, zz, T.b)
-            elif v <= h: g.set(x, y + v, zz, '#tile' if (q + v) % 2 else '#lapis')
+            elif v <= h: g.set(x, y + v, zz, '#tile')
 
 
 def shaft(k, cx, cz, r, y0, y1, dome=False):
