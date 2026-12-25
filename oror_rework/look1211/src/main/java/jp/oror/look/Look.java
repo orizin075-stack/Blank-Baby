@@ -1198,7 +1198,7 @@ public final class Look {
         plan(at + 170, () -> shot(mc, "g_guards_2"));
         plan(at + 175, () -> server.execute(() -> command(server, "kill @e[tag=livery]")));
         at += 200;
-        // (r114) a town of each country, a hundred and forty-five blocks wide, laid out by the mod's own command
+        // (r114) a town of each country, a hundred and seventy blocks wide, laid out by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {
             String style = COUNTRIES[i][0], ground = COUNTRIES[i][1].equals("basalt") ? "tuff" : COUNTRIES[i][1];
             plan(at, () -> server.execute(() -> {
@@ -1206,13 +1206,13 @@ public final class Look {
                 sy = 230;
                 command(server, "kill @e[type=minecraft:item]");
                 for (int q = 0; q < 4; q++) {
-                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 88, y - 5 + q * 22, z - 88, x + 88, Math.min(319, y + 16 + q * 22), z + 88));
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 100, y - 5 + q * 22, z - 100, x + 100, Math.min(319, y + 16 + q * 22), z + 100));
                 }
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 86, y - 2, z - 86, x + 86, y - 1, z + 86));      // (sand and red sand fell through the clouds)
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 86, y, z - 86, x + 86, y, z + 86, ground));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 98, y - 2, z - 98, x + 98, y - 1, z + 98));      // (sand and red sand fell through the clouds)
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 98, y, z - 98, x + 98, y, z + 98, ground));
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 230 %.1f run oror town %s", sx, sz, style));
             }));
-            plan(at + 40, () -> view(mc, 78, 58, 92, 142F, 26F));
+            plan(at + 40, () -> view(mc, 88, 60, 104, 142F, 24F));
             plan(at + 900, () -> shot(mc, "t_" + style + "_1"));
             plan(at + 905, () -> view(mc, 0, 3, 54, 180F, -3F));
             plan(at + 970, () -> shot(mc, "t_" + style + "_2"));

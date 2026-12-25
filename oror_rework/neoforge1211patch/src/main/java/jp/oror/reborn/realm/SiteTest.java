@@ -175,7 +175,7 @@ public final class SiteTest {
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
                     for (int i = -7; i <= 7; i++) {
-                        for (int j = -14; j <= 14; j++) {               // (r114) the castle lies without the wall, before one of the four gates
+                        for (int j = -15; j <= 15; j++) {               // (r114) the castle lies without the wall, before one of the four gates
                             for (ChunkPos p : j < -7 || j > 7 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
                                 l.setChunkForced(p.x, p.z, true);
                                 r.forced.add(p);
@@ -251,6 +251,7 @@ public final class SiteTest {
                 int side = w.charAt(w.length() - 1) - '0';
                 r.wanted++;
                 Lot lot = null;
+                Land.why();
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
                     lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
@@ -258,7 +259,7 @@ public final class SiteTest {
                         : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
                 if (lot == null) {
-                    Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true}", s.id(), w);
+                    Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true,\"why\":\"{}\"}", s.id(), w, Land.why());
                     if (!name.equals("gate") && !name.equals("corner")) {
                         r.failed.add(s.id() + " no ground for " + w);
                     }

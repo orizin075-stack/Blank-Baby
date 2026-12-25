@@ -107,8 +107,8 @@ public final class MinerTest {
                 r.realm.style = "folk";
                 r.realm.store = 1.0E9;
                 r.realm.next = Realm.WORKS.size();
-                for (int i = -5; i <= 5; i++) {
-                    for (int j = -5; j <= 5; j++) {
+                for (int i = -6; i <= 6; i++) {
+                    for (int j = -6; j <= 6; j++) {
                         ChunkPos p = new ChunkPos((best.getX() >> 4) + i, (best.getZ() >> 4) + j);
                         l.setChunkForced(p.x, p.z, true);
                         r.forced.add(p);

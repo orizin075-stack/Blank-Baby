@@ -79,6 +79,26 @@ final class Land {
         return null;
     }
 
+    private static final int[] NO = new int[7];
+    private static final String[] NO_FOR = {"not there", "water", "built", "steep", "a lake", "no way to its door", "a neighbour"};
+
+    private static boolean no(int why) {
+        NO[why]++;
+        return false;
+    }
+
+    /** (the checks) Why there was no place, since it was last asked. */
+    static String why() {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < NO.length; i++) {
+            if (NO[i] > 0) {
+                b.append(b.isEmpty() ? "" : ", ").append(NO_FOR[i]).append(' ').append(NO[i]);
+                NO[i] = 0;
+            }
+        }
+        return b.toString();
+    }
+
     /** A place for a building with its middle there: its floor's height, or WET if it cannot be. lot gets its box. */
     static boolean fits(ServerLevel l, Realm r, Lot lot, Plan p, int cx, int cz, int tolerance) {
         return fits(l, r, lot, p, cx, cz, tolerance, false);
@@ -93,7 +113,7 @@ final class Land {
         lot.z = cz - lot.d / 2;
         BlockPos a = new BlockPos(lot.x - 5, l.getMinBuildHeight(), lot.z - 5), b = new BlockPos(lot.x + lot.w + 5, l.getMinBuildHeight(), lot.z + lot.d + 5);
         if (!l.hasChunksAt(a, b)) {
-            return false;
+            return no(0);
         }
         // nine points first, then every column
         int[] some = new int[9];
@@ -107,14 +127,14 @@ final class Land {
                     sea = Math.max(sea, w[0]);
                 }
                 if (some[n] == WET || some[n] == BUILT) {
-                    return false;
+                    return no(some[n] == WET ? 1 : 2);
                 }
                 n++;
             }
         }
         java.util.Arrays.sort(some);
         if (some[8] - some[0] > tolerance) {
-            return false;
+            return no(3);
         }
         lot.y = Math.max(some[4], sea == Integer.MIN_VALUE ? some[4] : sea + 1);
         boolean set = lot.plan != null && !Terrace.soft(r, lot.plan);
@@ -134,13 +154,13 @@ final class Land {
                 int[] w = quay && g == WET ? water(l, x, z) : null;
                 if (w != null) {
                     if (w[0] > lot.y) {
-                        return false;
+                        return no(1);
                     }
                     g = w[0];
                     wet++;
                 }
                 if (g == WET || g == BUILT || Math.abs(g - lot.y) > tolerance) {
-                    return false;
+                    return no(g == WET ? 1 : g == BUILT ? 2 : 3);
                 }
             }
         }
@@ -148,15 +168,15 @@ final class Land {
         // (r114) a house may have a puddle under it, which is filled up; it does not stand in a lake
         boolean house = quay && !lot.plan.startsWith("keep");
         if (house && wet * 6 > lot.w * lot.d) {
-            return false;
+            return no(4);
         }
         if (set && (!quay || house) && Terrace.approach(l, lot, p) < 0) {
-            return false;                                               // no way up to its door
+            return no(5);                                               // no way up to its door
         }
         BoundingBox mine = lot.box(lot.plan.startsWith("garden") ? 1 : set && !Terrace.grand(lot.plan) && lot.aux <= 3 ? 2 : 3);           // (r114) in a street they stand close
         for (Lot o : r.lots) {
             if (!o.bare() && meets(o.box(0), mine)) {
-                return false;
+                return no(6);
             }
         }
         return !BuildingGuard.inCapital(new BlockPos(cx, lot.y, cz), 64);

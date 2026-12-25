@@ -217,7 +217,6 @@ public final class Realms extends SavedData {
             r.village = v.id;
             r.next = Realm.STAGES[0];
             r.settled = true;
-            r.half = 78;
             r.head = people.size();
             r.births = people.size();
             r.born = r.seen = now;
@@ -652,7 +651,8 @@ public final class Realms extends SavedData {
             return;
         }
         if (!level.hasChunksAt(r.center.offset(-r.half - 8, 0, -r.half - 8), r.center.offset(r.half + 8, 0, r.half + 8))) {
-            r.nextTry = now + 100;
+            land(level, r.center, 7);                                   // (wider than the pack's five chunks about him who is there)
+            r.nextTry = now + 40;
             return;
         }
         Lot lot = switch (name) {

@@ -173,7 +173,7 @@ public final class RealmTest {
             for (Realm c : Realms.get(level).all()) {
                 if (m.id.equals(c.parent)) {
                     r.child = c;
-                    force(r, c.center, 5);
+                    force(r, c.center, 6);
                     r.steps.add("founded@" + (now - r.began) + " " + (int) Math.sqrt(c.center.distSqr(m.center)) + " blocks away");
                 }
             }

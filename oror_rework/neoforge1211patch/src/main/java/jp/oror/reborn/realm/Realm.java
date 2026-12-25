@@ -92,8 +92,10 @@ public final class Realm {
     int farther;
     /** The middle found on real ground (a new place is chosen from the map, before its land is there). */
     boolean settled;
-    /** Half the wall's square (r114: the houses are twice as broad as they were; the older towns keep theirs of 56). */
-    int half = 72;
+    /** Half the wall's square (r114: the houses are twice as broad as they were; the older towns keep theirs). */
+    int half = WIDE;
+    /** So wide that the ground between two lanes takes the broadest of the houses, of thirty-seven: at 72 there was none for the barracks, the inn and the forge of most countries. */
+    static final int WIDE = 84;
     double store;
     public int head;
     int empty, births;
@@ -197,6 +199,10 @@ public final class Realm {
     /** (r114, the user: "街も同じ感じで作っていって") Where the lanes run, from the middle: two from north to south (their x), two from west to east (their z); each town's a little otherwise. */
     int[] lanes() {
         long h = id.getMostSignificantBits() ^ id.getLeastSignificantBits();
+        if (half >= WIDE) {
+            int m = 43;                                                 // (from the avenue to the lane 37 or 38, from there to the wall 34)
+            return new int[] {-m - (int) (h & 1), m + (int) (h >> 2 & 1), -m - (int) (h >> 4 & 1), m + (int) (h >> 6 & 1)};
+        }
         int m = half / 2;
         return new int[] {-m - (int) (h & 3) + 1, m + (int) (h >> 2 & 3) - 1, -m - (int) (h >> 4 & 3) + 1, m + (int) (h >> 6 & 3) - 1};
     }
