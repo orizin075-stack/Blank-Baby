@@ -68,7 +68,7 @@ def test_a_session_with_a_person(child,tmp_path,monkeypatch):
     d=tmp_path/'d';shutil.copytree(child,d);monkeypatch.setattr(P,'FIRST',(DISH[0][0],CANDLE[0][0],P.FIRST[-1]))
     new=CANDLE[3][0].replace('18cm','40cm');h=Person(['3','1','1','1','1','1','2','2','3','4','7','0'],[new,'きょうはいい天気ですね']);f=P.session(d,h.hear,h.say,tmp_path/'k','test')
     said='\n'.join(h.told);assert '3問のうち、3問がひとりでは読めませんでした' in said and said.count('ありがとう。この言い方を読めるようになりました。')==2 and '14 と受けとりました。' in said and 'もう聞きません' in said
-    assert '30cm だと思います。合っていますか' in said and '問題に見えませんでした' in said and '教わって読めるようになった言い方：2' in said and 'いま、教えてほしい問題はありません。' in said and '0 から 4 の番号' in said
+    assert '30cm だと思います。合っていますか' in said and '問題に見えませんでした' in said and '教わって読めるようになった言い方：2' in said and 'いま、教えてほしい問題はありません。' in said and '0 から 5 の番号' in said
     t=f.read_text(encoding='utf-8');o=json.loads(t.partition('\n'+P.DATA_BELOW+'\n')[2]);one=o['sessions'][0];assert o['schema']==P.SCHEMA and [x['kind'] for x in one['steps']]==['first','teach','teach','teach','teach','teach','try','try','once_more'] and [x.get('review') for x in one['steps'][1:6]]==[False,False,False,True,False] and one['at_the_end']['not_asked_again']==0 and one['at_the_end']['learned']==2
     assert one['steps'][6]['answer']=='30cm' and one['steps'][6]['right'] is True and '先生：'+DISH[1][0]+'＝33こ' in t
     h=Person(['0']);P.session(d,h.hear,h.say,tmp_path/'k','test');o=json.loads(f.read_text(encoding='utf-8').partition('\n'+P.DATA_BELOW+'\n')[2]);assert len(o['sessions'])==2 and f.read_text(encoding='utf-8').count('====')==4

@@ -76,17 +76,19 @@ def alone(entries,teacher,pick):
     return (max(keeps)[1],out) if out and keeps else None
 
 def order(turn):
-    """what goes along with this ask, in the order it is said: ('test', its place) or ('ahead', its place). Who hears it is not told which is which"""
-    a=[('test',i) for i in range(len(turn.get('tests') or []))];b=[('ahead',i) for i in range(len(turn.get('ahead') or []))]
-    return b+a if turn['seq']%2 else a+b
+    """what goes along with this ask, in the order it is said: ('test', its place) or ('ahead', its place) or ('check', its place). Who hears it is not told which is which"""
+    a=[('test',i) for i in range(len(turn.get('tests') or []))];b=[('ahead',i) for i in range(len(turn.get('ahead') or []))];c=[('check',i) for i in range(len(turn.get('checks') or []))]      # checks: lessons of another teacher (r40, doubting.py)
+    return b+c+a if turn['seq']%2 else a+c+b
 
-def texts(turn):return [(turn['tests'] if k=='test' else turn['ahead'])[i]['text'] for k,i in order(turn)]
+WHERE={'test':'tests','ahead':'ahead','check':'checks'}
+def texts(turn):return [turn[WHERE[k]][i]['text'] for k,i in order(turn)]
 
 def heard(entries,turn,answers):
     """the answers in the order they were asked: those to what was asked ahead are kept with the problems; returns the others, in the order of the tests"""
     out=[None]*len(turn.get('tests') or [])
     for (k,i),a in zip(order(turn),list(answers or [])):
         if k=='test':out[i]=a
+        elif k=='check':turn['checks'][i]['said']=a
         else:
             x=turn['ahead'][i];x['said']=a
             if x['id'] in entries:entries[x['id']]['ahead']={'said':a,'seq':turn['seq'],'to':turn['to'][0]}

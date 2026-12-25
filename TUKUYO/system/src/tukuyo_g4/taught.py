@@ -162,8 +162,8 @@ def _units(tree,own,asked):
     return [(u,g) for _,u,g in best[:12]]
 
 # ---------------------------------------------------------------- the form
-def induce(examples):
-    """the form three or more examples share, or Refused with the reason"""
+def induce(examples,seen=None):
+    """the form three or more examples share, or Refused with the reason. seen: a list that gets (the calculation, what stands after each amount, what is asked for) (doubting.strain, r40)"""
     if not isinstance(examples,(list,tuple)) or not 2<=len(examples)<=MAX_EXAMPLES:raise Refused('EXAMPLES')
     texts=[' '.join(str(e['text']).split()) for e in examples]
     if len(set(texts))!=len(texts):raise Refused('THE_SAME_EXAMPLE_TWICE')
@@ -294,6 +294,7 @@ def induce(examples):
     # units: the first under which the reading passes the solver and the checker on every example
     from .api import evaluate
     why='NO_UNITS'
+    if seen is not None:seen.append((tree,[tup(own[i]) for i in use],tup(asked)))
     for us,g in _units(tree,[tup(own[i]) for i in use],tup(asked)):
         f={**form,'units':json.loads(json.dumps(us)),'answer_unit':json.loads(json.dumps(g))}
         for t,a in zip(texts,answers):
