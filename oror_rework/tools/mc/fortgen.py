@@ -39,7 +39,8 @@ class Fort(Canvas):
         k = self.r.random() + n * .09
         if y < G + 4:
             self.r.random()
-        return self.base[0] if y < G + 3 else self.stones[1 if k > .97 else 0]      # (r114) one stone to a face, another at its foot; it was strewn with four
+        if y >= G + 3: self.walls.add((x, y, z))
+        return self.base[0] if y < G + 3 else self.stones[0]      # (r114) one stone to a face, another at its foot; it was strewn with four
 
     def box(self, x0, y0, z0, x1, y1, z1, s=None):
         self.fill(x0, y0, z0, x1, y1, z1, s or self.stone)
@@ -83,6 +84,13 @@ class Fort(Canvas):
         self.set(x + dx, y, z + dz, f'{color}_bed[facing={facing},part=head]', {'id': 'minecraft:bed'})
 
     # ------------------------------------------------------------------------------------------ works
+    @property
+    def tst(self): return {'polished_andesite': 'polished_andesite_stairs', 'polished_blackstone': 'polished_blackstone_stairs'}.get(self.trim, self.stair)
+
+    def out4(self, x, z, cx, cz):
+        """Which way a place looks, seen from the middle of its tower."""
+        dx, dz = x - cx, z - cz; return ('east' if dx > 0 else 'west') if abs(dx) > abs(dz) else 'south' if dz > 0 else 'north'
+
     def merlons(self, cells, y, every=3, open_=1):
         """A parapet: two up, one down, along the cells given in order."""
         for i, (x, z) in enumerate(cells):
@@ -127,15 +135,17 @@ class Fort(Canvas):
         for f in levels[1:]:
             self.disc(cx, cz, r - 1.7, f, f, (lambda x, y, z: self.plank) if f != top else None)
         # corbels and the parapet
-        for x, z in self.ring(cx, cz, r + 1.3):
-            self.set(x, top - 1, z, self.trim)
+        for i, (x, z) in enumerate(self.ring(cx, cz, r + 1.3)):          # (r114) corbels with the holes between them, a shelf on them
+            f = OPP[self.out4(x, z, cx, cz)]
+            if i % 2 == 0 and not self.get(x, top - 2, z): self.set(x, top - 2, z, f'{self.tst}[facing={f},half=top]')
+            self.set(x, top - 1, z, self.trim if i % 2 == 0 else f'{self.tst}[facing={f},half=top]')
             self.set(x, top, z, self.stone(x, top, z))
         rim = self.ring(cx, cz, r + 1.3)
         self.merlons(rim, top + 1)
         for x, z in self.ring(cx, cz, r + .3):
             self.b.pop((x, top + 1, z), None)
         for x, z in self.ring(cx, cz, r + .3):
-            self.set(x, G + 9, z, self.trim) if base == G and (G + 9) < top - 3 else None
+            for q in range(G + 9, top - 5, 9 if r > 4.5 else 12): self.set(x, q, z, self.trim) if base == G else None
         # the ladder on a side without a door (a door on it cut the ladder in two)
         taken = {d[0] if isinstance(d, tuple) else d for d in ([door] if door else []) + list(doors2)}
         way = next(w for w in ('north', 'south', 'west', 'east') if w not in taken)
@@ -152,6 +162,9 @@ class Fort(Canvas):
                     for y in (f + 2, f + 3):
                         if y < top - 1 and self.get(x, y, z) and math.hypot(x - cx, z - cz) > r - 2:
                             self.b.pop((x, y, z), None)
+                x, z = round(cx + math.cos(a) * (r + .3)), round(cz + math.sin(a) * (r + .3))       # its lintel, its sill
+                for y in (f + 1, f + 4):
+                    if (x, y, z) in self.walls and y < top - 2: self.set(x, y, z, self.trim)
         # inside: a ladder on the north, lights, stores
         for y in range(base + 1, top + 1):
             self.set(lx, y, lz, f'ladder[facing={OPP[way]}]')
@@ -188,7 +201,7 @@ class Fort(Canvas):
         """A pointed roof, steep blocks up for each one in."""
         if self.kit:
             q, h, role = max(2, int(round(r))), int((r + 1.2) * steep * 1.35), 'roof' if self.roof == 'deepslate_tiles' else self.roof.split('_')[0]
-            self.jobs.append(lambda k: k.lanterned(int(cx), int(cz), q, y, h + 5, role, 'trim', needles=0) if q >= 6 else k.spire(int(cx), int(cz), q, y, h, role))
+            self.jobs.append(lambda k: k.lanterned(int(cx), int(cz), q, y, h + 5, role, 'trim', needles=0) if q >= (8 if type(self) is Fort else 6) else k.spire(int(cx), int(cz), q, y, h, role))
             return
         q, h = r + 1.2, y
         while q > .4:
@@ -222,7 +235,12 @@ class Fort(Canvas):
                 for y in (G + 7, G + 8):
                     for q in range(thick):
                         self.b.pop((ox - dx * (q + 1), y, oz - dz * (q + 1)), None)
-            self.set(ox - dx, top - 5, oz - dz, self.trim)
+            if i % 9 in (3, 6) and 2 < i < len(along) - 3:                # the head of the bay springs from the buttress
+                t = {(True, 3): 'east', (True, 6): 'west', (False, 3): 'south', (False, 6): 'north'}[(bool(dz), i % 9)]
+                self.put(ox, top - 4, oz, f'{self.stair}[facing={t},half=top]')
+            self.put(ox, top - 3, oz, self.stone(ox, top - 3, oz)) if i % 9 not in (4, 5) else self.set(ox, top - 3, oz, self.stone(ox, top - 3, oz))
+            self.set(ox, top - 2, oz, self.trim) if not self.get(ox, top - 2, oz) else None
+            if i % 2 == 0: self.put(ox + dx, top - 1, oz + dz, f'{self.tst}[facing={OPP[out]},half=top]') if False else None
             self.set(ox, top - 1, oz, f'{self.stair}[facing={OPP[out]},half=top]')
             self.set(ox, top, oz, self.stone(ox, top, oz))
             self.set(ox, top + 1, oz, self.stone(ox, top + 1, oz))
@@ -613,17 +631,23 @@ def crane(c, x, z, way):
     c.set(x + dx * 4, S + 3, z + dz * 4, 'barrel[facing=up]')
 
 
+def drift(x, z, mix):
+    """The earth of a yard: what lies there lies in patches that run into one another, not strewn block by block."""
+    n = (math.sin(x * .31 + z * .11) + math.sin(z * .27 - x * .13 + 1.7) + math.sin((x + z) * .19 + .6)) / 6 + .5 + (((x * 7919 + z * 104729) % 97) / 97 - .5) * .22
+    return mix[min(len(mix) - 1, max(0, int(n * len(mix))))]
+
+
 def ground(c, m, patches):
     """The yard's floor over its footing, patches (x0, z0, x1, z1, mixture)."""
     for x in range(m, c.w - m):
         for z in range(m, c.d - m):
             for y in range(G - 3, G):
                 c.set(x, y, z, c.stones[0])
-            c.set(x, G, z, c.r.choice(c.yard))
+            c.set(x, G, z, drift(x, z, c.yard))
     for x0, z0, x1, z1, mix in patches:
         for x in range(x0, x1 + 1):
             for z in range(z0, z1 + 1):
-                c.set(x, G, z, c.r.choice(mix))
+                c.set(x, G, z, drift(x, z, mix))
 
 
 def worker(c, x, z, trade, level=3, y=None):
@@ -637,6 +661,7 @@ def villager():
     c = Fort('villager_fortress', 128, 84, 128, 1130, ('stone_bricks', 'cracked_stone_bricks', 'andesite', 'mossy_stone_bricks'),
              ('cobblestone', 'stone_bricks', 'mossy_cobblestone'), 'polished_andesite', 'spruce_planks', 'spruce_log', 'spruce', 'stone_brick_stairs', 'stone_brick_slab',
              'stone_brick_wall', 'lantern', 'blue')
+    c.kit = True
     c.roof, c.roof2, c.roofs, c.pane, c.fence, c.stripped, c.weight, c.fire = 'dark_oak_planks', 'spruce_planks', 'dark_oak', 'glass_pane', 'spruce_fence', 'stripped_spruce_log', 'cobblestone', 'campfire'
     c.yard = ['coarse_dirt'] * 4 + ['gravel'] * 3 + ['dirt_path'] * 0 + ['cobblestone'] * 2 + ['packed_mud'] * 2
     pave = ['cobblestone'] * 4 + ['stone_bricks'] * 4 + ['andesite'] * 2 + ['mossy_cobblestone']
@@ -646,9 +671,9 @@ def villager():
     for x, z in [(x, z) for x in range(6, 122) for z in range(6, 122)]:
         e = min(x - 6, z - 6, 121 - x, 121 - z)
         if e <= 1 or 8 <= e < 14:
-            c.set(x, G, z, c.r.choice(['grass_block'] * 5 + ['coarse_dirt']) if e <= 1 or e >= 9 else c.r.choice(pave))
+            c.set(x, G, z, drift(x, z, ['grass_block'] * 5 + ['coarse_dirt']) if e <= 1 or e >= 9 else c.r.choice(pave))
             if 60 <= x <= 67 and z > 64:
-                c.set(x, G, z, c.r.choice(pave))
+                c.set(x, G, z, drift(x, z, pave))
         if 2 <= e <= 7:
             c.cut(x, G - 3, z, x, G, z)
             c.set(x, G - 5, z, 'stone_bricks'); c.set(x, G - 4, z, c.r.choice(['gravel', 'cobblestone', 'mossy_cobblestone', 'clay']))
@@ -657,7 +682,7 @@ def villager():
         if e in (1, 8):
             for y in range(G - 5, G):
                 c.set(x, y, z, c.stone(x, y, z))
-            c.set(x, G, z, c.r.choice(pave))
+            c.set(x, G, z, drift(x, z, pave))
     # stakes on the berm
     for i in range(18, 110):
         for x, z in ((i, 15), (15, i), (112, i), (i, 112)):
@@ -935,6 +960,31 @@ def villager():
     for x, z in ((57, 60), (70, 60), (50, 35), (77, 35), (57, 74), (70, 74), (57, 97), (70, 97), (42, 72), (85, 72), (30, 30), (97, 30), (42, 30), (85, 30), (30, 97), (97, 97)):
         if not c.get(x, S, z):
             brazier(c, x, z)
+    def more(k):
+        from grandkit import Mat, OPP
+        g = k.g; T = Mat('trim'); W = Mat('wall')
+        kx0, kz0, kx1, kz1, K = 54, 36, 73, 55, G + 36                   # the keep (after the White Tower and Rochester): flat buttresses up the middle of each side, a string at each floor, caps on the four turrets
+        for f, n, at in k.sides(kx0, kz0, kx1, kz1):
+            for q in range(3, n - 2):
+                for y in range(S + 4, K - 2):
+                    x, z = at(q, 1); mid = q in (n // 2, n // 2 + 1)
+                    if y in (G + 8, G + 15, G + 22, G + 29): g.put(x, y, z, T.b if mid else T.up(OPP[f]))
+                    elif mid: g.put(x, y, z, W.b)
+        for x, z in ((kx0 - 2, kz0 - 2), (kx1 - 2, kz0 - 2), (kx0 - 2, kz1 - 2), (kx1 - 2, kz1 - 2)):
+            for a in (0, 4):
+                for b in (0, 4): [g.set(x + a, y, z + b, W.b if y < K + 10 else T.b) for y in range(K + 7, K + 11)]
+            for a in range(5):
+                for b in range(5):
+                    if a in (0, 4) or b in (0, 4): g.set(x + a, K + 11, z + b, T.b)
+            k.spire(x + 2, z + 2, 3, K + 12, 7, 'dark', shape='sq', lucarne=False)
+        # the gatehouse: a moulded arch about the way in, a row of windows under hoods, a shelf on corbels, the arms between
+        for y in range(S, S + 8):
+            for u, x in ((3.5, 60), (3.5, 67)): g.set(x, y, 108, T.b) if y < S + 6 else None
+        for x in range(60, 68):
+            u = abs(x - 63.5); h = S + 6 + (2 if u < 1 else 2 if u < 2 else 1 if u < 3 else 0)
+            for y in range(S + 6, h + 1): g.set(x, y, 108, T.b) if u > 3 or y >= S + 6 else None
+        for x in range(57, 71): g.put(x, G + 9, 108, T.up('north') if x % 2 else T.sb('top'))
+    finery(c, more, wall=('stone_bricks', dict()), base=('cobblestone', dict()), trim=('polished_andesite', dict()), dark=('dark_oak_planks spruce_planks', dict(course=4)))
     n = c.finish()
     # ---------------------------------------------------------------- the garrison
     O = NS + ':'
@@ -961,6 +1011,15 @@ def villager():
 
 
 
+def finery(c, more=None, **roles):
+    """(r114, the user: "既存の王国も含めて作り直していってね") The fort in the hands of the new castles' kit (royalty.py): its spires put up, lintels, brackets, blind windows in the bare walls, one colour to a face. Posts, guns, chests stay to the letter."""
+    import royalty as Y
+    k = Y.adopt(c, c.name, roof=lambda x, y, z: None, slate=lambda x, y, z: False, floor=lambda x, z: G, pale=(c.stones[0],), trims=(c.trim,), **roles)
+    for j in c.jobs: j(k)
+    if more: more(k)
+    print('  finery', Y.release(k, c))
+
+
 # =============================================================================================== 邪悪な要塞
 TRAPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fort_traps.json')))
 POISON = {'id': 'minecraft:dispenser', 'Items': L(10, [{'Slot': Byte(0), 'id': 'minecraft:tipped_arrow', 'count': Int(64), 'components': {'minecraft:potion_contents': {
@@ -982,7 +1041,7 @@ def illager():
     c = Fort('illager_fortress', 144, 94, 144, 1131, ('deepslate_bricks', 'cracked_deepslate_bricks', 'polished_blackstone_bricks', 'cobbled_deepslate'),
              ('cobbled_deepslate', 'blackstone', 'polished_blackstone_bricks'), 'polished_blackstone', 'dark_oak_planks', 'dark_oak_log', 'dark_oak', 'deepslate_brick_stairs', 'deepslate_brick_slab',
              'polished_blackstone_brick_wall', 'lantern', 'red')
-    c.spiked = True
+    c.spiked = True; c.kit = True
     c.roof, c.roof2, c.roofs, c.pane, c.fence, c.stripped, c.weight, c.fire = 'deepslate_tiles', 'cracked_deepslate_tiles', 'deepslate_tile', 'iron_bars', 'dark_oak_fence', 'stripped_dark_oak_log', 'blackstone', 'campfire'
     c.yard = ['coarse_dirt'] * 3 + ['gravel'] * 3 + ['cobbled_deepslate'] * 3 + ['mud'] + ['soul_soil']
     pave = ['cobbled_deepslate'] * 3 + ['deepslate_tiles'] * 3 + ['polished_blackstone_bricks'] * 3 + ['cracked_deepslate_tiles']
@@ -992,18 +1051,16 @@ def illager():
         for z in range(6, 138):
             e = min(x - 6, z - 6, 137 - x, 137 - z)
             if e <= 1 or e in (8, 9, 10, 11, 12, 13):
-                c.set(x, G, z, c.r.choice(['coarse_dirt'] * 3 + ['gravel'] * 2 + ['grass_block'] * 2) if e <= 1 or e >= 9 else c.r.choice(pave))
+                c.set(x, G, z, drift(x, z, ['podzol'] * 2 + ['coarse_dirt'] * 3 + ['gravel'] * 2) if e <= 1 or e >= 9 else c.r.choice(pave))
             if 2 <= e <= 7:
                 c.cut(x, G - 3, z, x, G, z)
                 c.set(x, 11, z, 'blackstone'); c.set(x, 12, z, 'dripstone_block' if (x + z) % 2 else c.r.choice(['blackstone', 'gravel']))
                 if (x + z) % 2:
                     c.set(x, 13, z, 'pointed_dripstone[thickness=tip,vertical_direction=up]')
-                elif c.r.random() < .03:
-                    c.set(x, 13, z, f'skeleton_skull[rotation={c.r.randint(0, 15)}]', {'id': 'minecraft:skull'})
             if e in (1, 8):
                 for y in range(11, G + 1):
                     c.set(x, y, z, c.stone(x, y, z))
-    for i in range(18, 126, 2):                      # leaning stakes and heads on the berm
+    for i in range(18, 126, 2):                      # stakes on the berm, a light on every sixth
         for x, z in ((i, 16), (16, i), (127, i), (i, 127)):
             if 62 <= x <= 81 and z == 127:
                 continue
@@ -1011,7 +1068,7 @@ def illager():
             if i % 4 == 0:
                 c.set(x, S + 1, z, 'dark_oak_fence')
             if i % 12 == 0:
-                c.set(x, S + 2, z, f'skeleton_skull[rotation={c.r.randint(0, 15)}]', {'id': 'minecraft:skull'})
+                c.set(x, S + 2, z, 'soul_lantern[hanging=false]')
     T = G + 16
     c.curtain(26, 22, 117, 26, 5, T, 'north')
     c.curtain(26, 117, 117, 121, 5, T, 'south')
@@ -1025,50 +1082,42 @@ def illager():
         c.round_tower(cx, cz, 7, G + 23, None, None, doors2=[(a, T + 1), (b, T + 1)])
     P = 'minecraft:pillager'
     gun(c, 22, G + 24, 72, 'mk_42', 'west', P); gun(c, 121, G + 24, 72, 'mk_42', 'east', P); gun(c, 71, G + 24, 22, 'bl_132', 'north', P)
-    # ---------------------------------------------------------------- the gate: a skull between two towers
+    # ---------------------------------------------------------------- the gatehouse between two towers
     c.box(62, G - 3, 114, 81, G + 24, 122)
     for x0, x1, y0, y1 in ((63, 80, G + 25, G + 26), (65, 78, G + 27, G + 27)):
         c.box(x0, y0, 115, x1, y1, 122)
     c.round_tower(58, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('west', T + 1), ('east', G + 13), ('east', G + 28)])
     c.round_tower(85, 118, 7, G + 32, 2.1, None, doors2=[('north', S), ('east', T + 1), ('west', G + 13), ('west', G + 28)])
     c.cut(69, S, 112, 74, S + 7, 124)
-    c.cut(66, G + 13, 116, 77, G + 18, 120)          # the room behind the eyes
+    c.cut(66, G + 13, 116, 77, G + 18, 120)          # the room behind the windows
     c.fill(66, G + 12, 116, 77, G + 12, 120, c.plank)
-    for x in range(64, 80):                          # its bony face, one block proud of the wall
-        for y in range(G + 9, G + 26):
-            u, w = abs(x - 71.5), y
-            if y >= G + 22 and u > 7.5 - (y - G - 21) * 1.0:
-                continue
-            if y < G + 13 and u > 6.2:
-                continue
-            eye = 2 <= u <= 5.6 and G + 16 <= y <= G + 19 and not (y == G + 19 and u < 3) and not (y == G + 16 and u > 5)
-            nose = u < 1.2 and G + 13 <= y <= G + 14
-            if eye:
-                c.cut(x, y, 121, x, y, 123)
-                c.set(x, y, 121, 'shroomlight' if G + 17 <= y <= G + 18 and 3 <= u <= 5 else 'magma_block')
-                c.set(x, y, 122, 'red_stained_glass')
-            elif nose:
-                c.set(x, y, 122, 'black_concrete')
-            else:
-                c.set(x, y, 123, c.r.choice(['bone_block[axis=y]'] * 6 + ['calcite', 'diorite', 'polished_diorite']))
-    for x in range(66, 78):                          # its teeth over the way in
-        u = abs(x - 71.5)
-        for y in range(G + 8, G + 10):
-            c.set(x, y, 123, 'bone_block[axis=y]')
-        if u > 3:
-            c.fill(x, G + 4, 123, x, G + 8, 123, 'bone_block[axis=y]')
+    for x in range(64, 80):                          # its face, a block proud of the wall: a deep pointed arch between buttresses, three lancets with fire behind them, a band under the battery
+        u = abs(x - 71.5); f = 'east' if x < 72 else 'west'; o = OPP[f]
+        for y in range(S, G + 27):
+            hi = S + 6 + (3 if u < 1 else 2 if u < 2 else 1 if u < 3 else 0)        # the arch, open below this
+            if u < 3 and y <= S + 6: continue
+            if u > 7: c.set(x, y, 123, c.trim if y % 6 == 0 else c.stone(x, y, 123)); continue                                                            # the buttress at the corner
+            if u < 5 and y <= hi + 2 and y >= S + 6 or 3 < u < 5 and y < S + 6:                                                                            # two orders of the arch
+                inner = u < 4 and (y <= hi + 1); c.set(x, y, 123, c.trim if inner else c.stone(x, y, 123)); continue
+            if y in (G + 12, G + 22): c.set(x, y, 123, c.trim); continue
+            if y == G + 23: c.set(x, y, 123, f'{c.tst}[facing=north,half=top]') if x % 2 else None; continue
+            if y > G + 23: c.set(x, y, 123, c.trim if y == G + 24 else c.stone(x, y, 123)) if y < G + 26 else None; continue
+            if y < G + 12: c.set(x, y, 122, c.stone(x, y, 122)); continue
+            w = u < 1 and y <= G + 20 or 2 < u < 4 and y <= G + 18 or 5 < u < 6 and y <= G + 17                                                            # the lancets: the middle one two wide
+            if w and y >= G + 14:
+                c.cut(x, y, 122, x, y, 123); c.set(x, y, 122, 'red_stained_glass'); c.set(x, y, 121, 'shroomlight' if y == G + 16 else 'red_nether_bricks')
+                if y == (G + 20 if u < 1 else G + 18 if u < 4 else G + 17): c.set(x, y, 123, f'{c.tst}[facing={o if u < 1 else o},half=top]')
+            else: c.set(x, y, 123, c.stone(x, y, 123))
     for x in range(69, 75):
-        c.set(x, S + 6, 123, 'bone_block[axis=y]')
-        if x in (69, 71, 72, 74):
-            c.set(x, S + 5, 123, 'bone_block[axis=y]')
-        if x in (69, 74):
-            c.set(x, S + 4, 123, 'bone_block[axis=y]')
         c.set(x, S + 7, 116, 'iron_bars'); c.set(x, S + 6, 116, 'iron_bars'); c.set(x, S + 5, 116, 'iron_bars') if x in (69, 74) else None
+    for x, h in ((71, 5), (72, 5), (70, 3), (73, 3)): # a gable between the two guns, not in their way
+        for y in range(G + 28, G + 28 + h): c.set(x, y, 122, c.stone(x, y, 122))
+        c.set(x, G + 28 + h, 122, f'{c.tst}[facing={"east" if x < 72 else "west"},half=bottom]')
     for z in (114, 118, 121):
         c.torch(69, S + 3, z, 'east'); c.torch(74, S + 3, z, 'west')
     c.hang(68, G + 19, 118, 2); c.hang(75, G + 19, 118, 2); c.hang(72, G + 19, 118, 2)
-    for x in range(64, 80):                          # the battery on the skull's crown
-        c.set(x, G + 28, 122, c.stone(x, 0, 0)) if x % 3 else c.set(x, G + 28, 122, 'bone_block[axis=y]')
+    for x in range(64, 80):                          # the battery over it
+        c.set(x, G + 28, 122, c.stone(x, G + 28, 0)) if x % 4 < 2 and not 69 < x < 74 else None
         c.set(x, G + 27, 115, c.stone(x, 0, 0)); c.set(x, G + 28, 115, c.stone(x, 0, 0)) if x % 2 else None
     gun(c, 67, G + 27, 118, 'mle_1934', 'south', P, 0) if False else None
     for x in (67, 76):
@@ -1085,7 +1134,7 @@ def illager():
             if z >= 129:
                 c.set(x, G, z, 'dark_oak_planks' if x not in (68, 75) else 'dark_oak_log[axis=z]')
             else:
-                c.set(x, G, z, c.r.choice(pave))
+                c.set(x, G, z, drift(x, z, pave))
     for k in range(8):
         for x in (68, 75):
             c.put(x, S + 9 - k, 124 + k, 'chain[axis=y]')
@@ -1104,7 +1153,7 @@ def illager():
                     c.set(x, y, z, c.stone(x, y, z) if y < G else c.r.choice(pave))
     for z in range(86, 92):
         for x in range(68, 76):
-            c.set(x, G, z, c.r.choice(pave)); c.set(x, G - 1, z, c.trim)
+            c.set(x, G, z, drift(x, z, pave)); c.set(x, G - 1, z, c.trim)
         for x in (68, 75):
             c.set(x, S, z, f'{c.wallb}[up=true]')
     for x, z in ((68, 86), (75, 86), (68, 91), (75, 91)):
@@ -1175,7 +1224,7 @@ def illager():
         c.set(x, S + 1, z0 + 4, 'polished_blackstone_brick_stairs[facing=north,half=bottom]')
         c.fill(x, S + 1, z0 + 3, x, S + 5, z0 + 3, 'crying_obsidian')
     for x in (70, 73):
-        c.fill(x, S + 1, z0 + 3, x, S + 4, z0 + 3, 'polished_blackstone_bricks'); c.set(x, S + 5, z0 + 3, f'wither_skeleton_skull[rotation=0]', {'id': 'minecraft:skull'}); c.set(x, S + 1, z0 + 4, 'polished_blackstone_brick_wall[up=true]')
+        c.fill(x, S + 1, z0 + 3, x, S + 4, z0 + 3, 'polished_blackstone_bricks'); c.set(x, S + 5, z0 + 3, 'soul_lantern[hanging=false]'); c.set(x, S + 1, z0 + 4, 'polished_blackstone_brick_wall[up=true]')
     for x in (67, 76):
         c.set(x, S + 1, z0 + 5, 'soul_campfire[lit=true]')
         hanging(c, x - 1, G + 12, z0 + 3, 3, 8, 'red', 'black')
@@ -1297,7 +1346,7 @@ def illager():
             c.set(x, S, z, c.trim) if False else c.fill(x, S, z, x, S + 3, z, 'polished_blackstone_bricks')
         c.fill(33, S, z + 1, 33, S + 3, z + 3, 'iron_bars') if z + 3 < 62 else None
         c.set(33, S, z, 'polished_blackstone_bricks'); c.fill(33, S, z, 33, S + 3, z, 'polished_blackstone_bricks')
-        c.put(29, S, z + 1, 'cobweb'); c.put(30, S, z + 2, c.r.choice(['hay_block[axis=x]', 'cauldron', 'skeleton_skull[rotation=4]']))
+        c.put(29, S, z + 1, 'cobweb'); c.put(30, S, z + 2, c.r.choice(['hay_block[axis=x]', 'cauldron', 'barrel[facing=up]']))
     c.chest(36, S, 36, 'south', 'raider_vault')
     trap(c, 'nest', 27, 65)                          # the pit where they throw them
     c.chest(30, 4, 68, 'south', 'fort_hidden')
@@ -1305,14 +1354,14 @@ def illager():
     c.box(14, 11, 46, 31, 16, 50)
     c.cut(14, 13, 48, 30, 14, 48); c.cut(22, 13, 47, 25, 15, 49)
     c.set(14, 13, 48, 'cobweb'); c.set(14, 14, 48, 'cobweb'); c.set(18, 13, 48, 'cobweb'); c.set(27, 13, 48, 'wall_torch[facing=west]') if False else None
-    c.chest(23, 13, 47, 'south', 'fort_hidden'); c.set(25, 13, 49, 'skeleton_skull[rotation=9]', {'id': 'minecraft:skull'}); c.set(22, 13, 49, 'campfire[lit=false]'); c.set(24, 15, 48, 'lantern[hanging=true]')
+    c.chest(23, 13, 47, 'south', 'fort_hidden'); c.set(25, 13, 49, 'candle[candles=2,lit=true]'); c.set(22, 13, 49, 'campfire[lit=false]'); c.set(24, 15, 48, 'lantern[hanging=true]')
     for y in range(13, G + 1):
         c.set(30, y, 48, 'ladder[facing=west]')
     c.set(30, S, 48, 'dark_oak_trapdoor[facing=east,half=bottom,open=false]')
     for x, z in ((27, 64), (39, 64), (27, 78), (39, 78)):
         for y in range(S, S + 4):
             c.set(x, y, z, 'dark_oak_fence')
-        c.set(x, S + 4, z, f'skeleton_skull[rotation={c.r.randint(0, 15)}]', {'id': 'minecraft:skull'})
+        c.set(x, S + 4, z, 'soul_lantern[hanging=false]')
     crane(c, 37, 80, 'north')
     # barracks: two houses of two storeys
     hall(c, 105, 32, 115, 60, 2, 'z', [(105, 40, 'west'), (105, 52, 'west')], None, chimney=(113, 45))
@@ -1338,7 +1387,7 @@ def illager():
             for z in range(z0_, z1_ + 1):
                 c.set(x, G, z, c.r.choice(['mud', 'coarse_dirt', 'podzol']))
         c.set(114, S, z0_, 'hay_block[axis=x]'); c.set(115, S, z0_, 'hay_block[axis=x]'); c.set(107, S, z1_, 'water_cauldron[level=3]')
-        c.set(112, S, z1_, 'bone_block[axis=x]')
+        c.set(112, S, z1_, 'hay_block[axis=y]')
     # the forge, open, with its lava
     hall(c, 28, 96, 40, 112, 1, 'z', [], None, light=5, chimney=(29, 104))
     c.cut(40, S, 98, 40, S + 3, 102); c.cut(40, S, 106, 40, S + 3, 110)
@@ -1374,6 +1423,7 @@ def illager():
     for x, z in ((66, 98), (77, 98), (66, 78), (77, 78)):
         c.set(x, G - 1, z, 'tnt[unstable=false]'); c.set(x, S, z, 'stone_pressure_plate[powered=false]')
     # the sky's middle kept open and level
+    finery(c, None, wall=('deepslate_bricks', dict()), base=('cobbled_deepslate', dict()), trim=('polished_blackstone', dict()))
     n = c.finish()
     # ---------------------------------------------------------------- the horde
     m = 0

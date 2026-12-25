@@ -13,13 +13,14 @@ ROLES = dict(wall=('smooth_quartz quartz_bricks', dict(vary=.05, course=6)), bas
 SLATE = ('deepslate_tiles', 'cracked_deepslate_tiles', 'cobbled_deepslate', 'polished_deepslate')
 
 
-def adopt(c, name='royal', roof=lambda x, y, z: 'roof', slate=lambda x, y, z: True, floor=lambda x, z: None, work='lintel bracket blind', **roles):
+def adopt(c, name='royal', roof=lambda x, y, z: 'roof', slate=lambda x, y, z: True, floor=lambda x, z: None, work='lintel bracket blind', pale=('calcite', 'smooth_quartz', 'polished_diorite'), trims=(), **roles):
     """The canvas in the kit's hands. c.walls: the cells of its pale stone; roof: which role the slate at a place takes (None: it stays)."""
     k = Castle(name, P, 21, **{**ROLES, **roles, 'work': work, 'fine': 'wall', 'niche': ('', '')}); g = k.g; keep = {}
     for (x, y, z), (s, n) in c.b.items():
         if s is None: continue
         q = (x, y, z); t = None
-        if q in c.walls and s in ('calcite', 'smooth_quartz', 'polished_diorite'): t = '#wall'
+        if q in c.walls and s in pale: t = '#wall'
+        elif s in trims: t = '#trim'
         elif slate(x, y, z):
             b = s.split('[')[0]; r = roof(x, y, z)
             if r and s in SLATE: t = '#' + r
