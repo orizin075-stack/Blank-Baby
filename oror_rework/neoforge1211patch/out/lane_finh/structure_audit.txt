@@ -1,72 +1,425 @@
-[03:55:50] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-GUARD on (first start [6, 2])
-[03:55:50] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:bathhouse at [1, 1] not begun: it would stand in realm_settlements at [6, 2]
-[03:55:51] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:abandoned_temple at [1, 1] not begun: it would stand in realm_settlements at [6, 2]
-[03:55:51] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:monastery at [2, 1] not begun: it would stand in realm_settlements at [6, 2]
-[03:55:57] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:small_blimp at [2, 1] not begun: it would stand in realm_settlements at [6, 2]
-[03:55:58] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_spruce at [2, 2] not begun: it would stand in realm_settlements at [6, 2]
-[03:55:59] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART friendsandfoes:illusioner_shack at [8, 5] not begun: it would stand in realm_settlements at [6, 2]
-[03:56:00] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_fortress at [6, 2] ground 111
-[03:56:00] [Worker-Main-3/INFO] [OROR Structures/]: TERRAIN-FIT on (first chunk [-2, -3], 1 pieces)
-[03:56:03] [Worker-Main-3/INFO] [OROR Structures/]: ORE-GUARD 1 ore placements kept out of OROR's buildings
-[03:56:03] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-FOOTING on (first piece BlockPos{x=168, y=92, z=-40})
-[03:56:10] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"32, 90, 46","under":2,"was":"stone","to":"lava","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.SpringFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21"}
-[03:56:33] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-APART iceandfire:cyclops_cave at [118, -560] not begun: it would stand in realm_settlements at [123, -559]
-[03:56:43] [Worker-Main-2/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [123, -559] ground 63
-[03:57:14] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"2231, 22, -8962","under":4,"was":"block_of_chocolate","to":"cave_air","by":"net.minecraft.world.level.LevelWriter.setBlock < com.github.alexmodguy.alexscaves.server.level.structure.piece.AbstractCaveGenerationStructurePiece.checkedSetBlock < com.github.alexmodguy.alexscaves.server.level.structure.piece.CakeCaveStructurePiece.postProcess < ~structure.StructureStart.placeInChunk < com.google.common.collect.ImmutableList.forEach < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21 < net.minecraft.server.level.ChunkTaskPriorityQueueSorter.lambda$message$1 < net.minecraft.util.thread.ProcessorMailbox.pollTask"}
-[03:58:25] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [174, -547] ground 68
-[03:59:37] [Worker-Main-2/INFO] [OROR Structures/]: ORE-GUARD 200000 ore placements kept out of OROR's buildings
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2009, 75, -8925","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":1}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 75, -8925","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":2}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2007, 75, -8925","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":3}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 76, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":4}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 75, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":5}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2007, 75, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":6}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 75, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":7}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2009, 75, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":8}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2006, 75, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":9}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2009, 74, -8922","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":10}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 76, -8921","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":11}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 74, -8922","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":12}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2007, 74, -8922","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":13}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2009, 75, -8921","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":14}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 75, -8921","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":15}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 75, -8921","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":16}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2007, 75, -8921","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":17}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 76, -8923","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":18}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 74, -8924","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":19}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2010, 75, -8923","block":"minecraft:stone_bricks","via":"CustomExplosion.processBlockList","spared":20}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 75, -8923","block":"minecraft:stone_bricks","via":"FastThrowableProjectile.destroyBlock","spared":33}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 75, -8923","block":"minecraft:stone_bricks","via":"FastThrowableProjectile.destroyBlock","spared":34}
-[04:00:01] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2008, 74, -8919","block":"minecraft:stone_bricks","via":"FastThrowableProjectile.destroyBlock","spared":35}
-[04:02:45] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1957, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":36}
-[04:02:46] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1957, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":38}
-[04:02:47] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1957, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":40}
-[04:04:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1,"at":"1930, 61, -8884"}
-[04:04:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":201,"at":"1931, 61, -8881"}
-[04:04:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":401,"at":"1928, 60, -8884"}
-[04:05:32] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-APART minecraft:desert_pyramid at [228, -640] not begun: it would stand in god_citadels at [231, -640]
-[04:05:38] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":601,"at":"1928, 61, -8883"}
-[04:05:43] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":801,"at":"1929, 61, -8885"}
-[04:05:44] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1001,"at":"1929, 63, -8886"}
-[04:05:45] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1201,"at":"1930, 60, -8882"}
-[04:05:46] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1401,"at":"1929, 63, -8883"}
-[04:05:46] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1601,"at":"1930, 63, -8885"}
-[04:10:56] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [534, -545] ground 64
-[04:11:03] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_fortress at [529, -516] ground 68
-[04:11:15] [Worker-Main-2/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_city at [569, -509] ground 72
-[04:11:16] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"8883, 20, -8466","under":1,"was":"clay","to":"water","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.WaterloggedVegetationPatchFeature.placeGroundPatch < ~feature.VegetationPatchFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.place < ~feature.RandomBooleanSelectorFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck"}
-[04:11:16] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"8885, 18, -8455","under":3,"was":"clay","to":"big_dripleaf_stem","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.BlockColumnFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.place < ~feature.SimpleRandomSelectorFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.place < ~feature.VegetationPatchFeature.placeVegetation"}
-[04:11:16] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"8888, 18, -8460","under":3,"was":"clay","to":"small_dripleaf","by":"net.minecraft.world.level.LevelWriter.setBlock < net.minecraft.world.level.block.DoublePlantBlock.placeAt < ~feature.SimpleBlockFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.place < ~feature.SimpleRandomSelectorFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.place"}
-[04:11:22] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART friendsandfoes:illusioner_shack at [571, -514] not begun: it would stand in realm_settlements at [569, -509]
-[04:11:29] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_spruce at [576, -513] not begun: it would stand in realm_settlements at [569, -509]
-[04:11:56] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_main at [291, -439] not begun: it would stand in realm_settlements at [293, -440]
-[04:11:56] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-APART minecraft:pillager_outpost at [295, -442] not begun: it would stand in realm_settlements at [293, -440]
-[04:11:57] [Worker-Main-3/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_kingdom at [293, -440] ground 71
-[04:11:57] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART iceandfire:pixie_village at [290, -422] not begun: it would stand in god_citadels at [291, -424]
-[04:11:58] [Worker-Main-3/INFO] [OROR Structures/]: ORE-GUARD 400000 ore placements kept out of OROR's buildings
-[04:12:15] [Worker-Main-2/INFO] [OROR Structures/]: ORE-GUARD 600000 ore placements kept out of OROR's buildings
-[04:12:18] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"4776, 14, -6950","under":4,"was":"stone","to":"air","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.Feature.safeSetBlock < ~feature.GeodeFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait"}
-[04:12:36] [Worker-Main-1/INFO] [OROR Structures/]: ORE-GUARD 800000 ore placements kept out of OROR's buildings
-[04:13:09] [Server thread/INFO] [OROR Buildings/]: STAGE-GRIEF {"by":"sheep","at":"4726, 71, -6928"}
-[04:13:49] [Worker-Main-2/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [292, -394] ground 70
-[04:21:40] [Worker-Main-4/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"7537, 45, -11920","under":2,"was":"stone","to":"cave_air","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.LakeFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21"}
+[05:05:36] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-GUARD on (first start [6, 2])
+[05:05:36] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:bathhouse at [1, 1] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:37] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:abandoned_temple at [1, 1] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:37] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:monastery at [2, 1] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:43] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:small_blimp at [2, 1] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:44] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_spruce at [2, 2] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:45] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART friendsandfoes:illusioner_shack at [8, 5] not begun: it would stand in realm_settlements at [6, 2]
+[05:05:46] [Worker-Main-2/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_fortress at [6, 2] ground 111
+[05:05:46] [Worker-Main-2/INFO] [OROR Structures/]: TERRAIN-FIT on (first chunk [-2, -3], 1 pieces)
+[05:05:49] [Worker-Main-2/INFO] [OROR Structures/]: ORE-GUARD 1 ore placements kept out of OROR's buildings
+[05:05:49] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-FOOTING on (first piece BlockPos{x=168, y=92, z=-40})
+[05:05:56] [Worker-Main-3/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"32, 90, 46","under":2,"was":"stone","to":"lava","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.SpringFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21"}
+[05:06:18] [Worker-Main-2/INFO] [OROR Structures/]: STRUCT-APART iceandfire:cyclops_cave at [118, -560] not begun: it would stand in realm_settlements at [123, -559]
+[05:06:30] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [123, -559] ground 63
+[05:07:03] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"2226, 23, -9024","under":3,"was":"block_of_chocolate","to":"cave_air","by":"net.minecraft.world.level.LevelWriter.setBlock < com.github.alexmodguy.alexscaves.server.level.structure.piece.AbstractCaveGenerationStructurePiece.checkedSetBlock < com.github.alexmodguy.alexscaves.server.level.structure.piece.CakeCaveStructurePiece.postProcess < ~structure.StructureStart.placeInChunk < com.google.common.collect.ImmutableList.forEach < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21 < net.minecraft.server.level.ChunkTaskPriorityQueueSorter.lambda$message$1 < net.minecraft.util.thread.ProcessorMailbox.pollTask"}
+[05:08:21] [Worker-Main-1/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [174, -547] ground 68
+[05:09:35] [Worker-Main-1/INFO] [OROR Structures/]: ORE-GUARD 200000 ore placements kept out of OROR's buildings
+[05:09:46] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:monastery at [0, -498] not begun: it would stand in god_citadels at [1, -496]
+[05:09:46] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:small_blimp at [0, -498] not begun: it would stand in god_citadels at [1, -496]
+[05:09:48] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-APART dungeons_arise:illager_fort at [0, -498] not begun: it would stand in god_citadels at [1, -496]
+[05:10:10] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2014, 84, -8898","block":"minecraft:stone_bricks","via":"CannonShellEntity.afterHitBlock","spared":1}
+[05:10:44] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2014, 84, -8898","block":"minecraft:stone_bricks","via":"CannonShellEntity.afterHitBlock","spared":2}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":3}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":4}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":5}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":6}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":7}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":8}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":9}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":10}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":11}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":12}
+[05:10:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":13}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":14}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":15}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1960, 99, -8944","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":16}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":17}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1960, 99, -8943","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":18}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":19}
+[05:10:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1958, 100, -8936","block":"minecraft:stone_bricks","via":"SmallCannonShellEntity.afterHitBlock","spared":20}
+[05:10:54] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2014, 84, -8898","block":"minecraft:stone_bricks","via":"CannonShellEntity.afterHitBlock","spared":109}
+[05:12:06] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1956, 100, -8936","block":"minecraft:wall_torch","via":"CustomExplosion.processBlockList","spared":543}
+[05:12:13] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1956, 100, -8936","block":"minecraft:wall_torch","via":"CustomExplosion.processBlockList","spared":551}
+[05:12:51] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"1956, 100, -8936","block":"minecraft:wall_torch","via":"CustomExplosion.processBlockList","spared":569}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1,"at":"1949, 98, -8933"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":201,"at":"1950, 97, -8931"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":401,"at":"1948, 96, -8932"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":601,"at":"1950, 95, -8933"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":801,"at":"1948, 97, -8933"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1001,"at":"1948, 97, -8934"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1201,"at":"1948, 94, -8933"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1401,"at":"1950, 94, -8932"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1601,"at":"1948, 94, -8933"}
+[05:14:47] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":1801,"at":"1950, 93, -8932"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":2001,"at":"1948, 94, -8933"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":2201,"at":"1948, 94, -8933"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":2401,"at":"1948, 94, -8934"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":2601,"at":"1948, 92, -8932"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":2801,"at":"1936, 78, -8901"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":3001,"at":"1936, 80, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":3201,"at":"1949, 94, -8934"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":3401,"at":"1935, 79, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":3601,"at":"1937, 80, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":3801,"at":"1936, 79, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":4001,"at":"1937, 77, -8901"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":4201,"at":"1936, 78, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":4401,"at":"1937, 81, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":4601,"at":"1935, 77, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":4801,"at":"1936, 77, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":5001,"at":"1935, 79, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":5201,"at":"1935, 77, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":5401,"at":"1936, 77, -8900"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":5601,"at":"1933, 76, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":5801,"at":"1935, 75, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":6001,"at":"1933, 76, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":6201,"at":"1934, 78, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":6401,"at":"1934, 77, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":6601,"at":"1933, 79, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":6801,"at":"1933, 77, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":7001,"at":"1934, 76, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":7201,"at":"1935, 76, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":7401,"at":"1935, 77, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":7601,"at":"1935, 77, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":7801,"at":"1933, 74, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":8001,"at":"1933, 75, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":8201,"at":"1935, 78, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":8401,"at":"1934, 78, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":8601,"at":"1934, 79, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":8801,"at":"1935, 77, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":9001,"at":"1933, 76, -8896"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":9201,"at":"1934, 76, -8898"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":9401,"at":"1934, 78, -8899"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":9601,"at":"1935, 77, -8897"}
+[05:14:48] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":9801,"at":"1933, 79, -8899"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":10001,"at":"1933, 76, -8898"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":10201,"at":"1933, 76, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":10401,"at":"1933, 78, -8898"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":10601,"at":"1933, 78, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":10801,"at":"1932, 77, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":11001,"at":"1933, 75, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":11201,"at":"1931, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":11401,"at":"1932, 77, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":11601,"at":"1931, 77, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":11801,"at":"1931, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":12001,"at":"1931, 77, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":12201,"at":"1931, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":12401,"at":"1933, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":12601,"at":"1933, 79, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":12801,"at":"1931, 78, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":13001,"at":"1933, 78, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":13201,"at":"1931, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":13401,"at":"1933, 78, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":13601,"at":"1931, 78, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":13801,"at":"1931, 79, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":14001,"at":"1931, 79, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":14201,"at":"1933, 80, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":14401,"at":"1932, 80, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":14601,"at":"1933, 80, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":14801,"at":"1933, 79, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":15001,"at":"1931, 80, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":15201,"at":"1932, 81, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":15401,"at":"1932, 81, -8897"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":15601,"at":"1933, 81, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":15801,"at":"1932, 79, -8895"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":16001,"at":"1932, 79, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":16201,"at":"1932, 83, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":16401,"at":"1931, 82, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":16601,"at":"1930, 80, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":16801,"at":"1931, 82, -8896"}
+[05:14:49] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":17001,"at":"1931, 82, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":17201,"at":"1929, 85, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":17401,"at":"1930, 85, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":17601,"at":"1931, 82, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":17801,"at":"1931, 84, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":18001,"at":"1931, 83, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":18201,"at":"1929, 84, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":18401,"at":"1931, 85, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":18601,"at":"1931, 86, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":18801,"at":"1929, 85, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":19001,"at":"1929, 86, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":19201,"at":"1930, 84, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":19401,"at":"1928, 81, -8898"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":19601,"at":"1929, 83, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":19801,"at":"1929, 84, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":20001,"at":"1931, 83, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":20201,"at":"1929, 83, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":20401,"at":"1930, 83, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":20601,"at":"1929, 85, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":20801,"at":"1931, 84, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":21001,"at":"1930, 84, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":21201,"at":"1931, 83, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":21401,"at":"1929, 83, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":21601,"at":"1929, 83, -8896"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":21801,"at":"1931, 84, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":22001,"at":"1931, 85, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":22201,"at":"1929, 83, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":22401,"at":"1929, 85, -8894"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":22601,"at":"1931, 85, -8895"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2004, 82, -8933","block":"minecraft:stone_bricks","via":"FastThrowableProjectile.destroyBlock","spared":674}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":22801,"at":"1929, 79, -8898"}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-SHOT {"at":"2004, 82, -8931","block":"minecraft:stone_bricks","via":"FastThrowableProjectile.destroyBlock","spared":675}
+[05:14:50] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":23001,"at":"1925, 76, -8898"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":23201,"at":"1931, 75, -8898"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":23401,"at":"1927, 69, -8898"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":23601,"at":"1931, 66, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":23801,"at":"1933, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":24001,"at":"1931, 69, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":24201,"at":"1931, 68, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":24401,"at":"1932, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":24601,"at":"1931, 70, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":24801,"at":"1933, 70, -8898"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":25001,"at":"1933, 67, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":25201,"at":"1931, 69, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":25401,"at":"1932, 68, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":25601,"at":"1932, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":25801,"at":"1933, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":26001,"at":"1933, 70, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":26201,"at":"1933, 68, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":26401,"at":"1931, 69, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":26601,"at":"1933, 67, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":26801,"at":"1932, 70, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":27001,"at":"1931, 68, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":27201,"at":"1931, 68, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":27401,"at":"1931, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":27601,"at":"1932, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":27801,"at":"1932, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":28001,"at":"1933, 68, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":28201,"at":"1931, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":28401,"at":"1931, 68, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":28601,"at":"1931, 68, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":28801,"at":"1932, 68, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":29001,"at":"1931, 69, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":29201,"at":"1931, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":29401,"at":"1932, 68, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":29601,"at":"1933, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":29801,"at":"1932, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":30001,"at":"1932, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":30201,"at":"1933, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":30401,"at":"1932, 70, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":30601,"at":"1931, 67, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":30801,"at":"1933, 70, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":31001,"at":"1932, 70, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":31201,"at":"1932, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":31401,"at":"1931, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":31601,"at":"1932, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":31801,"at":"1932, 68, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":32001,"at":"1933, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":32201,"at":"1932, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":32401,"at":"1931, 67, -8895"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":32601,"at":"1931, 69, -8897"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":32801,"at":"1932, 69, -8896"}
+[05:14:51] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":33001,"at":"1933, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":33201,"at":"1931, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":33401,"at":"1933, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":33601,"at":"1933, 70, -8895"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":33801,"at":"1931, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":34001,"at":"1926, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":34201,"at":"1933, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":34401,"at":"1933, 69, -8895"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":34601,"at":"1932, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":34801,"at":"1932, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":35001,"at":"1932, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":35201,"at":"1934, 69, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":35401,"at":"1931, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":35601,"at":"1932, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":35801,"at":"1932, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":36001,"at":"1932, 67, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":36201,"at":"1933, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":36401,"at":"1932, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":36601,"at":"1932, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":36801,"at":"1933, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":37001,"at":"1934, 67, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":37201,"at":"1933, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":37401,"at":"1934, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":37601,"at":"1932, 70, -8895"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":37801,"at":"1933, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":38001,"at":"1935, 66, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":38201,"at":"1933, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":38401,"at":"1932, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":38601,"at":"1933, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":38801,"at":"1934, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":39001,"at":"1931, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":39201,"at":"1933, 68, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":39401,"at":"1933, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":39601,"at":"1934, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":39801,"at":"1932, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":40001,"at":"1934, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":40201,"at":"1933, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":40401,"at":"1933, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":40601,"at":"1933, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":40801,"at":"1934, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":41001,"at":"1934, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":41201,"at":"1932, 72, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":41401,"at":"1932, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":41601,"at":"1933, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":41801,"at":"1932, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":42001,"at":"1934, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":42201,"at":"1934, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":42401,"at":"1932, 68, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":42601,"at":"1934, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":42801,"at":"1933, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":43001,"at":"1934, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":43201,"at":"1933, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":43401,"at":"1932, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":43601,"at":"1928, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":43801,"at":"1934, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":44001,"at":"1932, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":44201,"at":"1933, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":44401,"at":"1932, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":44601,"at":"1932, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":44801,"at":"1932, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":45001,"at":"1932, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":45201,"at":"1933, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":45401,"at":"1934, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":45601,"at":"1934, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":45801,"at":"1933, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":46001,"at":"1934, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":46201,"at":"1933, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":46401,"at":"1933, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":46601,"at":"1932, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":46801,"at":"1933, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":47001,"at":"1935, 71, -8899"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":47201,"at":"1934, 69, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":47401,"at":"1934, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":47601,"at":"1932, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":47801,"at":"1934, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":48001,"at":"1934, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":48201,"at":"1932, 68, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":48401,"at":"1933, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":48601,"at":"1932, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":48801,"at":"1934, 70, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":49001,"at":"1932, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":49201,"at":"1934, 71, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":49401,"at":"1934, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":49601,"at":"1933, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":49801,"at":"1933, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":50001,"at":"1934, 69, -8896"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":50201,"at":"1934, 69, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":50401,"at":"1932, 69, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":50601,"at":"1935, 70, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":50801,"at":"1934, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":51001,"at":"1933, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":51201,"at":"1933, 69, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":51401,"at":"1934, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":51601,"at":"1933, 70, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":51801,"at":"1933, 70, -8899"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":52001,"at":"1934, 72, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":52201,"at":"1934, 71, -8897"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":52401,"at":"1932, 71, -8898"}
+[05:14:52] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":52601,"at":"1933, 69, -8896"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":52801,"at":"1933, 70, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":53001,"at":"1933, 69, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":53201,"at":"1934, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":53401,"at":"1935, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":53601,"at":"1935, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":53801,"at":"1935, 71, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":54001,"at":"1934, 69, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":54201,"at":"1935, 69, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":54401,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":54601,"at":"1933, 70, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":54801,"at":"1933, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":55001,"at":"1935, 71, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":55201,"at":"1934, 69, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":55401,"at":"1935, 71, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":55601,"at":"1934, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":55801,"at":"1935, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":56001,"at":"1935, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":56201,"at":"1933, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":56401,"at":"1935, 71, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":56601,"at":"1935, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":56801,"at":"1935, 71, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":57001,"at":"1933, 70, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":57201,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":57401,"at":"1934, 70, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":57601,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":57801,"at":"1934, 70, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":58001,"at":"1935, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":58201,"at":"1935, 71, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":58401,"at":"1933, 70, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":58601,"at":"1935, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":58801,"at":"1934, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":59001,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":59201,"at":"1935, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":59401,"at":"1935, 72, -8901"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":59601,"at":"1934, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":59801,"at":"1933, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":60001,"at":"1934, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":60201,"at":"1933, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":60401,"at":"1934, 70, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":60601,"at":"1935, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":60801,"at":"1933, 69, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":61001,"at":"1933, 70, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":61201,"at":"1933, 70, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":61401,"at":"1935, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":61601,"at":"1934, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":61801,"at":"1933, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":62001,"at":"1933, 70, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":62201,"at":"1935, 70, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":62401,"at":"1934, 71, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":62601,"at":"1935, 71, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":62801,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":63001,"at":"1932, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":63201,"at":"1933, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":63401,"at":"1934, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":63601,"at":"1935, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":63801,"at":"1935, 72, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":64001,"at":"1933, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":64201,"at":"1934, 72, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":64401,"at":"1933, 73, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":64601,"at":"1935, 72, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":64801,"at":"1935, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":65001,"at":"1932, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":65201,"at":"1933, 71, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":65401,"at":"1934, 73, -8899"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":65601,"at":"1934, 73, -8897"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":65801,"at":"1934, 74, -8898"}
+[05:14:53] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":66001,"at":"1933, 72, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":66201,"at":"1935, 76, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":66401,"at":"1935, 76, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":66601,"at":"1933, 74, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":66801,"at":"1934, 75, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":67001,"at":"1935, 76, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":67201,"at":"1935, 75, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":67401,"at":"1933, 75, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":67601,"at":"1934, 77, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":67801,"at":"1934, 76, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":68001,"at":"1935, 76, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":68201,"at":"1935, 77, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":68401,"at":"1935, 75, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":68601,"at":"1934, 77, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":68801,"at":"1933, 75, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":69001,"at":"1935, 76, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":69201,"at":"1934, 80, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":69401,"at":"1934, 78, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":69601,"at":"1934, 79, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":69801,"at":"1934, 78, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":70001,"at":"1933, 79, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":70201,"at":"1934, 80, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":70401,"at":"1934, 82, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":70601,"at":"1934, 82, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":70801,"at":"1935, 82, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":71001,"at":"1935, 82, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":71201,"at":"1933, 83, -8898"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":71401,"at":"1933, 82, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":71601,"at":"1933, 82, -8897"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":71801,"at":"1933, 81, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":72001,"at":"1935, 82, -8899"}
+[05:14:54] [Server thread/INFO] [OROR Buildings/]: STAGE-DRAGON {"spared":72201,"at":"1932, 84, -8897"}
+[05:25:12] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-APART minecraft:desert_pyramid at [228, -640] not begun: it would stand in god_citadels at [231, -640]
+[05:32:19] [Worker-Main-7/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [534, -545] ground 64
+[05:32:26] [Worker-Main-6/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_fortress at [529, -516] ground 68
+[05:32:39] [Worker-Main-7/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:illager_city at [569, -509] ground 72
+[05:32:47] [Worker-Main-9/INFO] [OROR Structures/]: STRUCT-APART friendsandfoes:illusioner_shack at [571, -514] not begun: it would stand in realm_settlements at [569, -509]
+[05:32:54] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_spruce at [576, -513] not begun: it would stand in realm_settlements at [569, -509]
+[05:33:23] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-APART apotheosis:tower_main at [291, -439] not begun: it would stand in realm_settlements at [293, -440]
+[05:33:24] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-APART minecraft:pillager_outpost at [295, -442] not begun: it would stand in realm_settlements at [293, -440]
+[05:33:24] [Worker-Main-9/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_kingdom at [293, -440] ground 71
+[05:33:24] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-APART iceandfire:pixie_village at [290, -422] not begun: it would stand in god_citadels at [291, -424]
+[05:33:25] [Worker-Main-9/INFO] [OROR Structures/]: ORE-GUARD 400000 ore placements kept out of OROR's buildings
+[05:33:44] [Worker-Main-7/INFO] [OROR Structures/]: ORE-GUARD 600000 ore placements kept out of OROR's buildings
+[05:33:46] [Worker-Main-7/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"4776, 14, -6950","under":4,"was":"stone","to":"air","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.Feature.safeSetBlock < ~feature.GeodeFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait"}
+[05:34:06] [Worker-Main-6/INFO] [OROR Structures/]: ORE-GUARD 800000 ore placements kept out of OROR's buildings
+[05:35:20] [Worker-Main-9/INFO] [OROR Structures/]: TERRAIN-REALM oror_supreme_bosses:villager_fortress at [292, -394] ground 70
+[05:37:27] [Server thread/INFO] [OROR Buildings/]: STAGE-GRIEF {"by":"sheep","at":"4732, 71, -6922"}
+[05:40:48] [Worker-Main-6/INFO] [OROR Structures/]: STRUCT-UNDER {"at":"7537, 45, -11920","under":2,"was":"stone","to":"cave_air","by":"net.minecraft.world.level.LevelWriter.setBlock < ~feature.LakeFeature.place < ~feature.Feature.place < ~feature.ConfiguredFeature.place < ~placement.PlacedFeature.lambda$placeWithContext$4 < ~placement.PlacedFeature.placeWithContext < ~placement.PlacedFeature.placeWithBiomeCheck < net.minecraft.server.level.ChunkMap.applyStep < net.minecraft.server.level.GenerationChunkHolder.applyStep < net.minecraft.server.level.ChunkGenerationTask.scheduleChunkInLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleLayer < net.minecraft.server.level.ChunkGenerationTask.scheduleNextLayer < net.minecraft.server.level.ChunkGenerationTask.runUntilWait < net.minecraft.server.level.ChunkMap.lambda$runGenerationTask$21"}
