@@ -274,7 +274,15 @@ final class Mine {
                     } else if (now - o[1] > 800) {
                         BlockPos in = step(h, 0);
                         net.minecraft.world.level.pathfinder.Path way = v.getNavigation().createPath(in, 1);
-                        Realms.LOG.info("MINE-LED {\"from\":\"{}\",\"to\":\"{}\",\"way\":\"{}\"}", v.blockPosition().toShortString(), in.toShortString(),
+                        StringBuilder b = new StringBuilder();
+                        for (int y = -1; y <= 2; y++) {
+                            for (int z = -1; z <= 1; z++) {
+                                for (int x = -1; x <= 1; x++) {
+                                    b.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(v.blockPosition().offset(x, y, z)).getBlock()).getPath()).append(x == 1 ? z == 1 ? " | " : " / " : " ");
+                                }
+                            }
+                        }
+                        Realms.LOG.info("MINE-LED {\"from\":\"{}\",\"exact\":\"{}\",\"about\":\"{}\",\"to\":\"{}\",\"way\":\"{}\"}", v.blockPosition().toShortString(), v.position(), b, in.toShortString(),
                             way == null ? "none" : way.canReach() + " " + way.getNodeCount() + " " + (way.getEndNode() == null ? "-" : way.getEndNode().asBlockPos().toShortString()));
                         STOOD.remove(v.getUUID());
                         v.teleportTo(in.getX() + .5, in.getY(), in.getZ() + .5);
