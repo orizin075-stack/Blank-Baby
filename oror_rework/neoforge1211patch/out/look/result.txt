@@ -1,124 +1,168 @@
-323 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-424 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-484 press selectWorld.create
-485 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-585 screenshot popup_ConfirmScreen
-585 press gui.yes
-586 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-620 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-620 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-620 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-620 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-620 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-620 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-621 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-624 chat: OrorTester has made the advancement [Suit Up]
-624 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-624 chat: OrorTester has made the advancement [Ice and Fire]
-645 screen none in LOADING
-654 chat: Your game mode has been updated to Creative Mode
-675 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-696 stage at 0 92 0
-845 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-885 castles only: planned to tick 28670
-1305 screenshot g_guards_1
-1375 screenshot g_guards_2
-2705 screenshot t_folk_kara_1
-2775 screenshot t_folk_kara_2
-2845 screenshot t_folk_kara_3
-2915 screenshot t_folk_kara_4
-4225 screenshot t_folk_wa_1
-4295 screenshot t_folk_wa_2
-4365 screenshot t_folk_wa_3
-4435 screenshot t_folk_wa_4
-5745 screenshot t_folk_heian_1
-5815 screenshot t_folk_heian_2
-5885 screenshot t_folk_heian_3
-5955 screenshot t_folk_heian_4
-7265 screenshot t_folk_1
-7335 screenshot t_folk_2
-7405 screenshot t_folk_3
-7475 screenshot t_folk_4
-8785 screenshot t_folk_sand_1
-8855 screenshot t_folk_sand_2
-8925 screenshot t_folk_sand_3
-8995 screenshot t_folk_sand_4
-10305 screenshot t_folk_terra_1
-10375 screenshot t_folk_terra_2
-10445 screenshot t_folk_terra_3
-10515 screenshot t_folk_terra_4
-11825 screenshot t_folk_snow_1
-11895 screenshot t_folk_snow_2
-11965 screenshot t_folk_snow_3
-12035 screenshot t_folk_snow_4
-13345 screenshot t_folk_jungle_1
-13415 screenshot t_folk_jungle_2
-13485 screenshot t_folk_jungle_3
-13555 screenshot t_folk_jungle_4
-14865 screenshot t_dark_1
-14935 screenshot t_dark_2
-15005 screenshot t_dark_3
-15075 screenshot t_dark_4
-16385 screenshot t_dark_ash_1
-16455 screenshot t_dark_ash_2
-16525 screenshot t_dark_ash_3
-16595 screenshot t_dark_ash_4
-17905 screenshot t_dark_ice_1
-17975 screenshot t_dark_ice_2
-18045 screenshot t_dark_ice_3
-18115 screenshot t_dark_ice_4
-18825 screenshot k_folk_kara_1
-18925 screenshot k_folk_kara_2
-19005 screenshot k_folk_kara_3
-19105 screenshot k_folk_kara_4
-19815 screenshot k_folk_wa_1
-19915 screenshot k_folk_wa_2
-19995 screenshot k_folk_wa_3
-20095 screenshot k_folk_wa_4
-20805 screenshot k_folk_heian_1
-20905 screenshot k_folk_heian_2
-20985 screenshot k_folk_heian_3
-21085 screenshot k_folk_heian_4
-21795 screenshot k_folk_1
-21895 screenshot k_folk_2
-21975 screenshot k_folk_3
-22075 screenshot k_folk_4
-22785 screenshot k_folk_sand_1
-22885 screenshot k_folk_sand_2
-22965 screenshot k_folk_sand_3
-23065 screenshot k_folk_sand_4
-23775 screenshot k_folk_terra_1
-23875 screenshot k_folk_terra_2
-23955 screenshot k_folk_terra_3
-24055 screenshot k_folk_terra_4
-24765 screenshot k_folk_snow_1
-24865 screenshot k_folk_snow_2
-24945 screenshot k_folk_snow_3
-25045 screenshot k_folk_snow_4
-25755 screenshot k_folk_jungle_1
-25855 screenshot k_folk_jungle_2
-25935 screenshot k_folk_jungle_3
-26035 screenshot k_folk_jungle_4
-26745 screenshot k_dark_1
-26845 screenshot k_dark_2
-26925 screenshot k_dark_3
-27025 screenshot k_dark_4
-27735 screenshot k_dark_ash_1
-27835 screenshot k_dark_ash_2
-27915 screenshot k_dark_ash_3
-28015 screenshot k_dark_ash_4
-28725 screenshot k_dark_ice_1
-28825 screenshot k_dark_ice_2
-28905 screenshot k_dark_ice_3
-29005 screenshot k_dark_ice_4
-29105 screenshot g_guards_rest
-29135 screenshot g_common_foe_0
-29143 screenshot g_common_foe_1
-29151 screenshot g_common_foe_2
-29159 screenshot g_common_foe_3
-29240 screenshot g_strong_foe_0
-29252 screenshot g_strong_foe_1
-29264 screenshot g_strong_foe_2
-29276 screenshot g_strong_foe_3
-29288 screenshot g_strong_foe_4
-29315 finished: complete (castles only)
+280 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+381 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+441 press selectWorld.create
+442 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+542 screenshot popup_ConfirmScreen
+542 press gui.yes
+543 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+571 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+571 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+571 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+571 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+571 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+571 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+572 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+574 chat: OrorTester has made the advancement [Suit Up]
+574 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+574 chat: OrorTester has made the advancement [Ice and Fire]
+613 screen none in LOADING
+622 chat: Your game mode has been updated to Creative Mode
+643 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+660 stage at 0 159 0
+813 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
+853 rooms only: planned to tick 19944
+1097 screenshot r_folk_home_2_1
+1165 screenshot r_folk_home_2_2
+1233 screenshot r_folk_home_2_3
+1421 screenshot r_folk_tavern_1
+1489 screenshot r_folk_tavern_2
+1677 screenshot r_folk_shop_1_1
+1865 screenshot r_folk_hall_1_1
+2353 screenshot r_folk_castle_1
+2421 screenshot r_folk_castle_2
+2489 screenshot r_folk_castle_3
+2557 screenshot r_folk_castle_4
+2625 screenshot r_folk_castle_5
+2693 screenshot r_folk_castle_6
+2881 screenshot r_folk_wa_home_2_1
+2949 screenshot r_folk_wa_home_2_2
+3017 screenshot r_folk_wa_home_2_3
+3205 screenshot r_folk_wa_tavern_1
+3273 screenshot r_folk_wa_tavern_2
+3461 screenshot r_folk_wa_shop_2_1
+3649 screenshot r_folk_wa_hall_1_1
+4137 screenshot r_folk_wa_castle_1
+4205 screenshot r_folk_wa_castle_2
+4273 screenshot r_folk_wa_castle_3
+4341 screenshot r_folk_wa_castle_4
+4409 screenshot r_folk_wa_castle_5
+4477 screenshot r_folk_wa_castle_6
+4665 screenshot r_folk_heian_home_2_1
+4733 screenshot r_folk_heian_home_2_2
+4801 screenshot r_folk_heian_home_2_3
+4989 screenshot r_folk_heian_tavern_1
+5057 screenshot r_folk_heian_tavern_2
+5245 screenshot r_folk_heian_shop_3_1
+5433 screenshot r_folk_heian_hall_1_1
+5921 screenshot r_folk_heian_castle_1
+5989 screenshot r_folk_heian_castle_2
+6057 screenshot r_folk_heian_castle_3
+6125 screenshot r_folk_heian_castle_4
+6193 screenshot r_folk_heian_castle_5
+6261 screenshot r_folk_heian_castle_6
+6449 screenshot r_folk_kara_home_2_1
+6517 screenshot r_folk_kara_home_2_2
+6585 screenshot r_folk_kara_home_2_3
+6773 screenshot r_folk_kara_tavern_1
+6841 screenshot r_folk_kara_tavern_2
+7029 screenshot r_folk_kara_shop_4_1
+7217 screenshot r_folk_kara_hall_1_1
+7705 screenshot r_folk_kara_castle_1
+7773 screenshot r_folk_kara_castle_2
+7841 screenshot r_folk_kara_castle_3
+7909 screenshot r_folk_kara_castle_4
+7977 screenshot r_folk_kara_castle_5
+8045 screenshot r_folk_kara_castle_6
+8233 screenshot r_folk_sand_home_2_1
+8301 screenshot r_folk_sand_home_2_2
+8369 screenshot r_folk_sand_home_2_3
+8557 screenshot r_folk_sand_tavern_1
+8625 screenshot r_folk_sand_tavern_2
+8813 screenshot r_folk_sand_shop_5_1
+9001 screenshot r_folk_sand_hall_1_1
+9489 screenshot r_folk_sand_castle_1
+9557 screenshot r_folk_sand_castle_2
+9625 screenshot r_folk_sand_castle_3
+9693 screenshot r_folk_sand_castle_4
+9761 screenshot r_folk_sand_castle_5
+9829 screenshot r_folk_sand_castle_6
+10017 screenshot r_folk_terra_home_2_1
+10085 screenshot r_folk_terra_home_2_2
+10153 screenshot r_folk_terra_home_2_3
+10341 screenshot r_folk_terra_tavern_1
+10409 screenshot r_folk_terra_tavern_2
+10597 screenshot r_folk_terra_shop_1_1
+10785 screenshot r_folk_terra_hall_1_1
+11273 screenshot r_folk_terra_castle_1
+11341 screenshot r_folk_terra_castle_2
+11409 screenshot r_folk_terra_castle_3
+11477 screenshot r_folk_terra_castle_4
+11545 screenshot r_folk_terra_castle_5
+11562 chat: OrorTester has made the advancement [Ghost Riders In The Sky]
+11613 screenshot r_folk_terra_castle_6
+11801 screenshot r_folk_snow_home_2_1
+11869 screenshot r_folk_snow_home_2_2
+11937 screenshot r_folk_snow_home_2_3
+12125 screenshot r_folk_snow_tavern_1
+12193 screenshot r_folk_snow_tavern_2
+12381 screenshot r_folk_snow_shop_2_1
+12569 screenshot r_folk_snow_hall_1_1
+13057 screenshot r_folk_snow_castle_1
+13125 screenshot r_folk_snow_castle_2
+13193 screenshot r_folk_snow_castle_3
+13261 screenshot r_folk_snow_castle_4
+13329 screenshot r_folk_snow_castle_5
+13397 screenshot r_folk_snow_castle_6
+13585 screenshot r_folk_jungle_home_2_1
+13653 screenshot r_folk_jungle_home_2_2
+13721 screenshot r_folk_jungle_home_2_3
+13909 screenshot r_folk_jungle_tavern_1
+13977 screenshot r_folk_jungle_tavern_2
+14165 screenshot r_folk_jungle_shop_3_1
+14353 screenshot r_folk_jungle_hall_1_1
+14841 screenshot r_folk_jungle_castle_1
+14909 screenshot r_folk_jungle_castle_2
+14977 screenshot r_folk_jungle_castle_3
+15045 screenshot r_folk_jungle_castle_4
+15113 screenshot r_folk_jungle_castle_5
+15181 screenshot r_folk_jungle_castle_6
+15369 screenshot r_dark_home_2_1
+15437 screenshot r_dark_home_2_2
+15505 screenshot r_dark_home_2_3
+15693 screenshot r_dark_tavern_1
+15761 screenshot r_dark_tavern_2
+15949 screenshot r_dark_shop_4_1
+16137 screenshot r_dark_hall_1_1
+16625 screenshot r_dark_castle_1
+16693 screenshot r_dark_castle_2
+16761 screenshot r_dark_castle_3
+16829 screenshot r_dark_castle_4
+16897 screenshot r_dark_castle_5
+16965 screenshot r_dark_castle_6
+17153 screenshot r_dark_ash_home_2_1
+17221 screenshot r_dark_ash_home_2_2
+17289 screenshot r_dark_ash_home_2_3
+17477 screenshot r_dark_ash_tavern_1
+17545 screenshot r_dark_ash_tavern_2
+17733 screenshot r_dark_ash_shop_5_1
+17921 screenshot r_dark_ash_hall_1_1
+18409 screenshot r_dark_ash_castle_1
+18477 screenshot r_dark_ash_castle_2
+18545 screenshot r_dark_ash_castle_3
+18613 screenshot r_dark_ash_castle_4
+18681 screenshot r_dark_ash_castle_5
+18749 screenshot r_dark_ash_castle_6
+18937 screenshot r_dark_ice_home_2_1
+19005 screenshot r_dark_ice_home_2_2
+19073 screenshot r_dark_ice_home_2_3
+19261 screenshot r_dark_ice_tavern_1
+19329 screenshot r_dark_ice_tavern_2
+19517 screenshot r_dark_ice_shop_1_1
+19705 screenshot r_dark_ice_hall_1_1
+20193 screenshot r_dark_ice_castle_1
+20261 screenshot r_dark_ice_castle_2
+20329 screenshot r_dark_ice_castle_3
+20397 screenshot r_dark_ice_castle_4
+20465 screenshot r_dark_ice_castle_5
+20533 screenshot r_dark_ice_castle_6
+20557 finished: complete (rooms only)
