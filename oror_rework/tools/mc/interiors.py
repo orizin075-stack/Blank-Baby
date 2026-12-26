@@ -627,6 +627,9 @@ class In:
         beds = sum('_bed[' in (self.g.get(c[0] + dx, r.y, c[1] + dz) or '') for c in r.S for dx, dz in DIRS.values()); n = used[st]; used[st] += 1; k = roles[n % len(roles)]
         if beds and k not in ('dorm', 'bedroom', 'royal'):
             k = ('dorm' if self.kind in ('barracks',) else 'royal' if self.kind == 'castle' and len(r.S) > 60 else 'bedroom') if len(r.S) < 90 or st else k
+        if self.kind in ('castle', 'keep') and len(r.S) >= 48 and k in manners.ROUGH:          # (a wide hall of a palace is no store: its walls were left as the masons left them, a white corner among painted halls)
+            up = {'guard': ('armoury', 'mess', 'armoury', 'school'), 'workshop': ('weave', 'study', 'weave'), 'store': ('treasury', 'herbal', 'armoury') if st else ('store', 'mess', 'armoury'), 'tack': ('dorm', 'mess'), 'attic': ('study', 'library', 'weave'), 'mason': ('study',)}.get(k)
+            k = up[n % len(up)] if up else k
         if len(r.S) < 14 and k not in ('store', 'attic', 'guard', 'bath'): k = 'store' if st == 0 else 'attic' if st == 2 else 'study'
         return k
 

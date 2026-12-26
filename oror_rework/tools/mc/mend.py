@@ -25,7 +25,7 @@ def air(g, p): s = g.c.get(p); return s in (None, 'minecraft:air', 'minecraft:ca
 
 
 class Mend:
-    def __init__(self, h): self.h, self.g, self.T = h, h.g, h.T; self.n = {'hatch': 0, 'rail': 0, 'door': 0, 'window': 0, 'wall': 0, 'back': 0}
+    def __init__(self, h): self.h, self.g, self.T = h, h.g, h.T; self.n = {'hatch': 0, 'rail': 0, 'door': 0, 'window': 0, 'wall': 0, 'back': 0, 'foot': 0}
 
     # ---------------------------------------------------------------- tools
     def walk(self): h = self.h; h.b.start = h.start; return h.b.reach()
@@ -67,7 +67,28 @@ class Mend:
 
     def guarded(self, x, y, z): return any((x + dx, y + dy, z + dz) in self.h.marks for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (-1, 0, 1)) or (x, y, z) in self.h.clear
 
-    # ---------------------------------------------------------------- the four works
+    # ---------------------------------------------------------------- the five works
+    def feet(self, rooms):
+        """Walls that begin a block over the floor (nearly every round tower was built so: a dark slot ran along the foot of its walls, and no wall counted as one): they come down to it. And slots a block high further up."""
+        g, h = self.g, self.h; n = 0
+        for r in rooms:
+            y = r.y
+            for x, z in r.S:
+                for f, (dx, dz) in DIRS.items():
+                    b = (x + dx, z + dz)
+                    if b in r.S: continue
+                    for v in range(4):
+                        p = (b[0], y + v, b[1])
+                        if not air(g, p) or p in h.R or p in h.clear or (p[0], p[1] - 1, p[2]) in h.R or self.guarded(*p): continue
+                        up, dn = g.get(b[0], y + v + 1, b[1]), g.get(b[0], y + v - 1, b[1])
+                        if not (up and self.full(up) and h.solid(b[0], y + v + 1, b[1])) or v and not (dn and h.solid(b[0], y + v - 1, b[1])): continue
+                        if v == 0 and air(g, (b[0], y - 1, b[1])): continue
+                        k = (g.get(b[0] + dx, y + v, b[1] + dz) or '')
+                        if any(q in k for q in ('chest', 'barrel', '_bed', 'button', 'lever', 'door', 'dispenser', 'ladder', 'torch')): continue
+                        g.set(*p, up); n += 1
+        self.n['foot'] = n
+        if n: h.R = self.walk()
+
     def hatches(self):
         g, h = self.g, self.h; L = []
         for p, s in sorted(g.c.items()):
@@ -186,7 +207,7 @@ class Mend:
     def run(self):
         h = self.h
         if not h.start: return self.n
-        h.R = self.walk(); h.rooms_ = None; rooms = h.rooms(); self.within = {(x, r.y, z) for r in rooms if not r.gallery for x, z in r.S}; self.hatches()
+        h.R = self.walk(); h.rooms_ = None; rooms = h.rooms(); self.within = {(x, r.y, z) for r in rooms if not r.gallery for x, z in r.S}; self.feet(rooms); self.hatches()
         self.rails(rooms)
         if not h.kind.startswith(STALLS): self.close([r for r in rooms if not r.gallery])
         h.R = self.walk(); return self.n

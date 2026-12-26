@@ -45,7 +45,7 @@ class Manner(Finery):
         if self.hand is None: self.hand = sum(map(ord, k)) + getattr(h, 'skip', 0)
 
     def room(self, r, use):
-        r.plain = use in ROUGH; self.shell(r, use); self.ceiling(r, use); self.fixed(r, use); self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
+        r.plain = use in ROUGH; r.lined = set(); self.shell(r, use); self.bays(r, use); self.ceiling(r, use); self.fixed(r, use); self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
 
     # ---------------------------------------------------------------- what each does in its own way (here: the west's)
     def shell(self, r, use): pass
@@ -69,20 +69,29 @@ class Manner(Finery):
         if max(by.values()) < .62 * len(r.S) and old: return            # (a floor that was designed stays)
         r.laid = True; one = max(by, key=lambda q: by[q]) if old else None; r.laying = (pat, set())
         keep = {q for q in n if q is None or any(k in q for k in ('slab', 'stairs', 'fence', '_wall', 'trapdoor', 'glass', 'pane', 'light', 'lamp', 'lantern', 'bulb', 'water', 'lava', 'magma', 'ladder', 'chest', 'barrel', 'chain', 'bars', 'door', 'slime', 'piston', 'observer', 'dispenser', 'tnt', 'sculk'))}
-        x0, x1, z0, z1 = self.box(r); ax = self.axis(r)
+        x0, x1, z0, z1 = self.box(r); ax = self.axis(r); rim = self.rim(r)
         for x, z in r.S:
             p = (x, r.y - 1, z); q = self.g.get(*p)
             if r.y < 1 or q in keep or p in r.fixed or one and fam(q) != one: continue
-            t = pat(x, z, r.off.get((x, z), 1), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
+            t = pat(x, z, 1 if (x, z) in rim else max(2, r.off.get((x, z), 2)), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
             if t: r.laying[1].add((x, z))
             if t and t != q: self.set(*p, t)
+
+    def rim(self, r):
+        """The places along the walls proper: not those about a pillar, a stair or a chest (round each of them lay a patch of the dark border, like a pit)."""
+        x0, x1, z0, z1 = self.box(r); out = set(); Q = [(x, z) for x in range(x0 - 2, x1 + 3) for z in (z0 - 2, z1 + 2)] + [(x, z) for z in range(z0 - 2, z1 + 3) for x in (x0 - 2, x1 + 2)]
+        while Q:
+            c = Q.pop()
+            if c in out or c in r.S or not (x0 - 2 <= c[0] <= x1 + 2 and z0 - 2 <= c[1] <= z1 + 2): continue
+            out.add(c); Q += [(c[0] + dx, c[1] + dz) for dx, dz in DIRS.values()]
+        return {c for c in r.S if any((c[0] + dx, c[1] + dz) in out and all(self.h.solid(c[0] + dx, r.y + v, c[1] + dz) for v in (1, 2)) for dx, dz in DIRS.values())}
 
     def relay(self, r):
         """The second wall has moved the room's edge: the border of the floor goes with it (it lay in broken pieces about the room, dark patches one took for holes)."""
         if not getattr(r, 'laying', None): return
-        pat, C = r.laying; x0, x1, z0, z1 = self.box(r); ax = self.axis(r)
+        pat, C = r.laying; x0, x1, z0, z1 = self.box(r); ax = self.axis(r); rim = self.rim(r)
         for x, z in C & r.S:
-            t = pat(x, z, r.off.get((x, z), 1), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
+            t = pat(x, z, 1 if (x, z) in rim else max(2, r.off.get((x, z), 2)), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
             if t: self.set(x, r.y - 1, z, t)
 
     PLAIN = ('pane', 'glass', 'bars', 'door', 'stairs', 'slab', '_wall', 'fence', 'chest', 'barrel', 'bed', 'shelf', 'table', 'smoker', 'furnace', 'lamp', 'light', 'leaves', 'candle', 'lantern', 'lectern', 'loom', 'campfire', 'cauldron', 'dispenser', 'lever', 'button', 'chain', 'ladder', 'carpet', 'pot', 'sculk', 'iron_block', 'anvil', 'hay')
@@ -164,7 +173,7 @@ class Manner(Finery):
                     if s == NICHE: self.hollowed((c[0], r.y + v, c[1]), s)
                     elif s: self.set(c[0], r.y + v, c[1], s)
                 r.ceil[c] = 2
-            if len(T) < .25 * len(L): continue
+            if len(T) < (.1 if grand else .25) * len(L): continue
             todo = [T]; done = set()
             while todo:
                 q = todo.pop()
@@ -376,12 +385,12 @@ class West(Manner):
     def shell(self, r, use):
         if use in ROUGH: return
         if self.castle:                                                     # Neuschwanstein: wood to the breast, over it fields of painted wall in frames, a floor of red and white
-            C = {'banquet': 'green_wool', 'library': 'green_wool', 'council': 'blue_wool', 'royal': 'blue_wool', 'chapel': 'blue_wool', 'study': 'green_wool'}.get(use, 'red_wool')
+            C = ('green_wool', 'blue_wool', 'red_wool')[(r.y // 6 + self.hand) % 3]                    # (one colour to a storey: a wall between two halls has but one)
             ax = lambda f: 'x' if f in ('north', 'south') else 'z'
             def fields(u, v, t, f):                                         # bays of six: a pier of oak, a round arch with a hollow under it, painted wall between; wood to the breast, a rail over it
                 dado = lambda v, d, k: ('stripped_oak_log[axis=y]' if d in (3, 2) else 'dark_oak_planks') if v == 0 else 'stripped_oak_log[axis=%s]' % ax(f) if d < 2 else 'stripped_oak_log[axis=y]'
                 if t >= 7 and v >= 5 and v < t - 1: d = abs(self.bay(u, 6)[0]); return 'stripped_oak_log[axis=%s]' % ax(f) if v == 5 else 'stripped_oak_log[axis=y]' if d == 3 else 'yellow_terracotta' if d == 2 or v in (6, t - 2) else C
-                return self.relief(u, v, t, f, 6, 3, dado, 'stripped_oak_log[axis=y]', C, 'oak_stairs', 'stripped_oak_log[axis=%s]' % ax(f))
+                return self.relief(u, v, t, f, 6, 3, dado, 'stripped_oak_log[axis=y]', C, 'oak_stairs', 'stripped_oak_log[axis=%s]' % ax(f), flank='yellow_terracotta')
             if self.shown(use) and self.covers(r, 7) > .45: self.paint(r, fields); self.line(r, fields, 7, .05)
             if use in ('banquet', 'council', 'chapel', 'library', 'mess', 'kitchens', 'tap', 'throne'): self.lay(r, lambda x, z, o, a, b: 'stripped_oak_log[axis=x]' if o == 1 else 'red_terracotta' if (x + z) % 2 else 'polished_diorite')
             elif use in FINE: self.lay(r, lambda x, z, o, a, b: 'dark_oak_planks' if o == 1 else 'stripped_oak_log[axis=%s]' % ('x' if ((x // 2 + z // 2) % 2) else 'z'))                       # parquet
@@ -734,12 +743,13 @@ class Terra(Manner):
     want = .3
 
     def shell(self, r, use):
-        if self.castle and len(r.S) >= 40: self.lay(r, lambda x, z, o, a, b: 'brown_terracotta' if o == 1 else 'terracotta' if x % 5 == 0 and z % 5 == 0 else 'mud_bricks' if x % 5 == 0 or z % 5 == 0 else 'packed_mud')      # (stamped earth in fields between courses of brick: a hundred places of bare earth were a brown nothing)
+        if self.castle and len(r.S) >= 40: self.lay(r, lambda x, z, o, a, b: 'smooth_red_sandstone' if o == 1 else 'terracotta' if x % 5 == 0 and z % 5 == 0 else 'mud_bricks' if x % 5 == 0 or z % 5 == 0 else 'packed_mud')      # (stamped earth in fields between courses of brick: a hundred places of bare earth were a brown nothing)
         else: self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 7) % 13 else 'mud_bricks')
-        def white(u, v, t, f):
-            k, whole = self.bay(u, 5)
-            if k == 0 and whole and self.tall >= 4 and v in ((2,) if self.tall < 6 else (2, 3)): return self.hollow('calcite')                   # a hollow in the white wall for a jar or a candle, a lintel of wood over it
-            if whole and abs(k) <= 1 and self.tall >= 5 and v == (3 if self.tall < 6 else 4): return 'dark_oak_log[axis=%s]' % ('x' if f in ('north', 'south') else 'z')
+        def white(u, v, t, f):                                              # hollows in the white wall for jars and candles, a lintel of wood over each; along the breast steps in red and ochre, as the Pueblos paint them
+            k, whole = self.bay(u, 4); T = self.tall; low = 2 if T > 3 else 1; top_ = low + 1 if T >= 5 else low
+            if k == 0 and whole and low <= v <= top_ and T >= 3: return self.hollow('calcite')
+            if whole and abs(k) <= 1 and v == top_ + 1 and v < T: return 'dark_oak_log[axis=%s]' % ('x' if f in ('north', 'south') else 'z')
+            if v == 1 and T > 3 and self.castle: return ('red_terracotta', 'orange_terracotta', 'yellow_terracotta', 'orange_terracotta')[u % 4]
             return self.plaster(u, v)
         plain = lambda u, v, t, f: 'packed_mud' if v == 0 else 'light_blue_concrete' if v == 1 and self.hand % 3 == 1 else 'brown_terracotta' if v == 1 and self.hand % 3 == 2 else 'calcite'
         self.plaster = lambda u, v: plain(u, v, 0, '')
@@ -893,7 +903,7 @@ class Jungle(Manner):
         ax = 'x' if self.axis(r) == 0 else 'z'
         if use in ROUGH: return
         if self.castle:                                                     # the palace: red lacquer with gold on it, a floor of white stone
-            self.lay(r, lambda x, z, o, a, b: 'polished_granite' if o == 1 else 'dark_prismarine' if x % 5 == 0 and z % 5 == 0 else 'polished_granite' if x % 5 == 0 or z % 5 == 0 else 'smooth_quartz')
+            self.lay(r, lambda x, z, o, a, b: 'polished_granite' if o == 1 else 'yellow_glazed_terracotta[facing=north]' if x % 5 == 0 and z % 5 == 0 else 'polished_granite' if x % 5 == 0 or z % 5 == 0 else 'smooth_quartz')
             def lacquer(u, v, t, f):                                        # red with gold on it, tall pointed hollows as the windows of a hall in Siam are
                 w = self.relief(u, v, t, f, 6, 3, lambda v, d, k: 'polished_granite' if v == 0 else 'yellow_terracotta', 'dark_oak_log[axis=y]', None, 'mangrove_stairs', 'yellow_terracotta', kind='pointed')
                 return w or red(u, v, t, f)

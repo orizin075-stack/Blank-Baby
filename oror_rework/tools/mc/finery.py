@@ -17,6 +17,10 @@ ROUGH = ('store', 'attic', 'granary', 'smithy', 'guard', 'tack', 'workshop', 'ma
 CORNICE = {'folk': 'oak_stairs', 'folk_wa': None, 'folk_heian': None, 'folk_kara': 'mangrove_stairs', 'folk_sand': 'smooth_sandstone_stairs', 'folk_terra': None, 'folk_snow': 'birch_stairs', 'folk_jungle': 'dark_oak_stairs', 'dark': 'deepslate_tile_stairs', 'dark_ash': 'polished_blackstone_brick_stairs', 'dark_ice': 'smooth_quartz_stairs'}
 HEAD = dict(CORNICE, folk_wa='dark_oak_stairs', folk_heian='spruce_stairs', folk_terra='mud_brick_stairs')
 ROSE = {'folk': 'oak_trapdoor', 'folk_wa': 'spruce_trapdoor', 'folk_heian': 'spruce_trapdoor', 'folk_kara': 'mangrove_trapdoor', 'folk_sand': 'acacia_trapdoor', 'folk_terra': 'dark_oak_trapdoor', 'folk_snow': 'birch_trapdoor', 'folk_jungle': 'jungle_trapdoor', 'dark': 'dark_oak_trapdoor', 'dark_ash': 'waxed_exposed_copper_trapdoor', 'dark_ice': 'birch_trapdoor'}
+# a pilaster beside a window, the shoulders of the arch over it
+PIER = {'folk': ('stripped_oak_log[axis=y]', 'oak_stairs', 'oak_slab'), 'folk_wa': ('dark_oak_log[axis=y]', None, 'dark_oak_slab'), 'folk_heian': ('stripped_spruce_log[axis=y]', None, 'spruce_slab'), 'folk_kara': ('stripped_mangrove_log[axis=y]', 'mangrove_stairs', 'mangrove_slab'), 'folk_sand': ('smooth_sandstone', 'smooth_sandstone_stairs', 'smooth_sandstone_slab'),
+        'folk_terra': ('packed_mud', 'mud_brick_stairs', 'mud_brick_slab'), 'folk_snow': ('stripped_birch_log[axis=y]', 'birch_stairs', 'birch_slab'), 'folk_jungle': ('dark_oak_log[axis=y]', 'dark_oak_stairs', 'dark_oak_slab'), 'dark': ('polished_blackstone', 'polished_blackstone_brick_stairs', 'polished_blackstone_brick_slab'),
+        'dark_ash': ('polished_basalt[axis=y]', 'polished_blackstone_brick_stairs', 'polished_blackstone_brick_slab'), 'dark_ice': ('quartz_pillar[axis=y]', 'smooth_quartz_stairs', 'smooth_quartz_slab')}
 # what stands in a hollow
 NOOK = {'': ['^', 'c1', 'f1', 'c3', 'po', 'f2'], 'folk': ['f1', 'c1', '^', 'plate1', 'f2', 'c3'], 'folk_kara': ['po', 'f1', 'c1', 'f3', 'po'], 'folk_sand': ['^', 'po', 'c1', 'ls', 'plate2', 'f1'], 'folk_terra': ['po', 'c1', 'f1', 'po', 'c3'], 'folk_snow': ['c1', 'plate1', 'f2', 'c3', 'f1'], 'folk_jungle': ['f1', 'c1', 'po', 'f2'],
         'dark': ['c3', 'c1', 'c1', 'f1', 'ls'], 'dark_ash': ['c3', 'c1', 'ls', 'f1'], 'dark_ice': ['ls', 'c3', 'c1', 'f1']}
@@ -83,19 +87,80 @@ class Finery:
 
     def hollow(self, else_): return else_ if self.flat else NICHE
 
-    def relief(self, u, v, t, f, n, w, dado, pier, field, stair, band=None, low=2, kind='round', over=None):
-        L = self.hi - self.lo + 1
+    def relief(self, u, v, t, f, n, w, dado, pier, field, stair, band=None, low=2, kind='round', over=None, flank=None):
+        L = self.hi - self.lo + 1; low = min(low, max(1, self.tall - 2))
         if L < w + 2: w, n = 1, 3 if L < 5 else 4
         h = w // 2; k, whole = self.bay(u, n, h); d = abs(k); T = self.tall; a = min(T - 1, low + 1 if T <= 5 else low + 2); plus = 'east' if f in ('north', 'south') else 'south'; end = u in (self.lo, self.hi) and L >= 5
         if v < low: return dado(v, d, k)
         if v >= t - 1 and T > a + 1: return band or field
-        if d > h or not whole or T < low + 2: return pier if end or whole and d == n // 2 or not whole and L >= 7 and d == n // 2 else field
+        if d > h or not whole or T < low + 2: return pier if end or whole and d == n // 2 or not whole and L >= 7 and d == n // 2 else flank if flank and d == h + 1 else field
         way = plus if k > 0 else OPP[plus]
         if v == low and kind == 'moon' and h and d == h and T >= low + 4: return field if self.flat else stair + ST % (way, 'bottom')
         if v < a: return self.hollow(field)
         if v == a: return self.hollow(field) if d < h or not h else field if self.flat else stair + ST % (way, 'top')
         if v == a + 1 and kind == 'pointed' and d == 0 and h and v < T - 1: return self.hollow(field)
         return over or field
+
+    # ---------------------------------------------------------------- a wall that can neither be cut nor doubled
+    def bays(self, r, use):
+        """Between and beside its windows stand pilasters with a foot and a head, over each window an arch from one to the other."""
+        if not self.shown(use) or r.throne or len(r.S) < 36 or self.h.n == 'folk_heian' and self.castle: return
+        x0, x1, z0, z1 = self.box(r); th = self.thick(r); pier, st, sl = PIER[self.h.n]
+        if min(x1 - x0, z1 - z0) < 5: return
+        E = {}
+        for c, f, b in self.edges(r):
+            u, w = (c[0], b[1]) if DIRS[f][0] == 0 else (c[1], b[0]); E.setdefault((f, w), []).append((u, c, b))
+        for (f, _w), L in sorted(E.items()):
+            if th.get(f, 0) >= .6 or len(L) < 4 or any(c in r.lined for _u, c, _b in L): continue
+            L.sort(); at = {u: (c, b) for u, c, b in L}; win = {u for u, c, b in L if any(self.clear(b, r.y + v) for v in (1, 2, 3))}; plus = 'east' if f in ('north', 'south') else 'south'
+            P = {u + s for u in win for s in (1, -1)} - win; blank = sorted(set(at) - win - P)
+            for u in blank:
+                if all(abs(u - q) >= 4 for q in P): P.add(u)
+            done = set()
+            for u in sorted(P):
+                if u not in at: continue
+                c, b = at[u]; t = r.ceil[c]; H = min(t, 7) if t > 9 else t
+                if c in r.keep or c in r.busy or c in r.block or t < 3 or not all(self.h.solid(b[0], r.y + v, b[1]) for v in range(min(3, H))) or 'door' in (self.g.get(b[0], r.y, b[1]) or ''): continue
+                if self.put(r, [(c[0], v, c[1], pier) for v in range(H)], f):
+                    done.add(u)
+                    if st and H >= 5:                                       # its head, to either hand
+                        for s in (1, -1):
+                            q = at.get(u + s)
+                            if q and u + s not in win and u + s not in done and self.g.empty(q[0][0], r.y + H - 1, q[0][1]) and r.ceil[q[0]] >= H: self.set(q[0][0], r.y + H - 1, q[0][1], st + ST % (OPP[plus] if s > 0 else plus, 'top'))
+            run = []
+            for u in sorted(win) + [None]:                                  # over each window, from pilaster to pilaster
+                if u is not None and (not run or u == run[-1] + 1): run.append(u); continue
+                if run and (run[0] - 1 in done or run[-1] + 1 in done):
+                    v = max((q for w in run for q in range(1, 9) if self.clear(at[w][1], r.y + q)), default=0) + 1
+                    for w in run:
+                        c = at[w][0]
+                        if v >= 9 or v >= r.ceil[c] or v < 3 or not self.g.empty(c[0], r.y + v, c[1]): continue
+                        s = st + ST % (OPP[plus], 'top') if st and w == run[0] and w - 1 in done and len(run) > 1 else st + ST % (plus, 'top') if st and w == run[-1] and w + 1 in done and len(run) > 1 else sl + '[type=top,waterlogged=false]'
+                        self.set(c[0], r.y + v, c[1], s)
+                run = [u] if u is not None else []
+
+    STRIP = {'folk': 'spruce_trapdoor', 'folk_kara': 'mangrove_trapdoor', 'folk_sand': 'jungle_trapdoor', 'folk_snow': 'birch_trapdoor', 'folk_jungle': 'jungle_trapdoor', 'dark': 'dark_oak_trapdoor', 'dark_ash': 'waxed_exposed_copper_trapdoor'}
+
+    def strips(self, r, use):
+        """On walls that stayed flat: laths from the breast to the ceiling, a head on each, a rail between at the height of the breast; the field framed by them. They stand out a hand's breadth and take nothing of the floor."""
+        t_ = self.STRIP.get(self.h.n); st = PIER[self.h.n][1]
+        if not t_ or not self.shown(use) or r.throne or len(r.S) < 24 or not getattr(self.h, 'lining', True): return
+        E = {}; g = self.g
+        for c, f, b in self.edges(r):
+            u, w = (c[0], b[1]) if DIRS[f][0] == 0 else (c[1], b[0]); E.setdefault((f, w), []).append((u, c, b))
+        for (f, _w), L in sorted(E.items()):
+            L = sorted((u, c, b) for u, c, b in L if c not in r.lined); run = []
+            for e in L + [None]:
+                if e and (not run or e[0] == run[-1][0] + 1) and r.ceil[e[1]] >= 4 and all(self.sound(e[2], r.y + v) for v in (2, 3)): run.append(e); continue
+                if len(run) >= 4:
+                    m = (run[0][0] + run[-1][0]) // 2; P = [e2 for e2 in run if (e2[0] - m + 2) % 4 == 0 or e2 in (run[0], run[-1]) and len(run) >= 6 and (e2[0] - m + 2) % 4 in (0, 2)]
+                    for u, c, b in P:
+                        H = min(r.ceil[c], 7 if r.high > 9 else 9)
+                        if not all(g.empty(c[0], r.y + v, c[1]) for v in range(2, H)): continue
+                        for v in range(2, H - 1):
+                            if self.sound(b, r.y + v): self.set(c[0], r.y + v, c[1], t_ + TR % (f, 'bottom', 'true'))
+                        if st and self.sound(b, r.y + H - 1): self.set(c[0], r.y + H - 1, c[1], st + ST % (OPP[f], 'top'))
+                run = [e] if e and r.ceil[e[1]] >= 4 and all(self.sound(e[2], r.y + v) for v in (2, 3)) else []
 
     # ---------------------------------------------------------------- what comes into the hollows
     def nooks(self, r, use):
@@ -183,4 +248,4 @@ class Finery:
 
     def finish(self, r, use):
         """After all else: the last touches."""
-        self.seats(r, use); self.nooks(r, use); self.trim(r, use); self.medal(r, use)
+        self.seats(r, use); self.nooks(r, use); self.strips(r, use); self.trim(r, use); self.medal(r, use)
