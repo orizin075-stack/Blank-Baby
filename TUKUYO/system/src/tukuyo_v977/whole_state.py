@@ -484,6 +484,7 @@ def _component_hashes(data):
     if (d/'g4').exists():pairs.update({'g4_learned':'g4/learned.json','g4_remembered':'g4/remembered.json','g4_life':'g4/life.json',
                                        'g4_unresolved':'g4/unresolved.json','g4_unread':'g4/unread.json'})
     if (d/'g4'/'self_code.json').exists():pairs['g4_self_code']='g4/self_code.json'   # v1022.9: only once it has tried a change
+    if (d/'g4'/'explored.json').exists():pairs['g4_explored']='g4/explored.json'   # r42: only once it has explored by itself
     if (d/'g4'/'commits').exists():pairs['g4_learning']='g4/STATE.json'
     if (d/'chatgpt_chat'/'commits').exists():pairs['chatgpt_dialogue']='chatgpt_chat/STATE.json'
     if (d/'clarification'/'commits').exists():pairs['clarification_dialogue']='clarification/STATE.json'
@@ -595,6 +596,12 @@ def _audit_once(data):
             pa=provenance_audit(data,_events)
             if not pa.get('ok'):errs.extend('PROVENANCE:'+x for x in pa['errors'][:10])
     except Exception as e:errs.append('PROVENANCE_AUDIT:'+type(e).__name__)
+    # r42: what it found out by itself, lived again from its record and its soul as it was
+    try:
+        if (Path(data)/'g4'/'explored.json').exists() or any(str(i).startswith('x:') for x in load_events(event_path(data)) for i in x.get('about') or ()):
+            from tukuyo_g4.explored import audit as explored_audit
+            errs.extend(explored_audit(data)[:5])
+    except Exception as e:errs.append('EXPLORED_AUDIT:'+type(e).__name__)
     if (Path(data)/'v1023r'/'commits').exists():
         try:
             from tukuyo_v1023r.life import audit as research_audit

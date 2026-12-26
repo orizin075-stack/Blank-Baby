@@ -24,11 +24,12 @@ from __future__ import annotations
 
 LEAST=0.1                                                       # a lesson that made no more of it than this (it held back rightly) is no gain
 GREW='g4:grew';ASKED='g4:asked';THEME='g4:looked_again';WORDING=('g4:learned_reading','g4:grew_alone');W_='w:'      # W_: before the name of a wording its parents taught it
-LESSON=('looked_again',-0.2,0.2,THEME,'');OWN=('self_error',-0.3,0.25,THEME,'self:self_code')      # what the looking again is like, by whose the gain was
+LESSON=('looked_again',-0.2,0.2,THEME,'');OWN=('self_error',-0.3,0.25,THEME,'self:self_code');FOUND=('self_error',-0.2,0.2,THEME,'self:exploring')      # what the looking again is like, by whose the gain was
 
 def _base(e):return str(e.get('theme') or '').partition('@')[0]
 def _asked(e):return _base(e).partition('/')[0]==ASKED
-def is_gain(e):return e.get('kind') in ('learning','discovery') and float(e.get('valence') or 0)>LEAST and (_asked(e) or _base(e)==GREW or _base(e) in WORDING and bool(e.get('about')))      # which wording it was, the journal of before r41 does not say
+def _found(e):return _base(e).startswith('g4:explored/')            # r42: something it found out where it went (explored.py); its problems are findings, 'x:PLACE:N'
+def is_gain(e):return e.get('kind') in ('learning','discovery') and float(e.get('valence') or 0)>LEAST and (_asked(e) or _base(e)==GREW or (_base(e) in WORDING or _found(e)) and bool(e.get('about')))      # which wording it was, the journal of before r41 does not say
 
 def older(events,entries):
     """{seq of a gain that names nothing: [problems]} for the asks of before r41, or {} when the asks and what was lived of them do not fit one by one"""
@@ -41,14 +42,16 @@ def older(events,entries):
     if len(grew)==1 and own and not any(x.get('grown') and not (x.get('wish') or {}).get('turns') for x in entries.values()):out[grew[0]['seq']]=own
     return out
 
-def not_so(events,entries,wordings=None):
-    """the gains that are not so any more: ([event], [gains of which it cannot be told]). wordings: {name: the wording its parents taught it} (learn.py)"""
+def not_so(events,entries,wordings=None,places=None):
+    """the gains that are not so any more: ([event], [gains of which it cannot be told]). wordings: {name: the wording its parents taught it} (learn.py); places: what it found out where (explored.py)"""
     from tukuyo_v977.whole_state import seen_otherwise
+    from .explored import finding
     done=seen_otherwise(events);old=older(events,entries);gains=[(e,e.get('about') or old.get(e['seq'])) for e in events if is_gain(e)];last={};unclear=[e for e,a in gains if not a]
     key=lambda e,i:(_base(e),i) if i.startswith(W_) else i      # learned from its parents, and used alone the first time: two gains of one wording
     for e,a in gains:
         for i in a or ():last[key(e,i)]=e['seq']
     def holds(i):
+        if i.startswith('x:'):f=finding(places or {},i);return f is None or f.get('over')!='wrong'      # that it changed later takes nothing from it
         if i.startswith(W_):t=(wordings or {}).get(i[len(W_):]);return t is None or not t.get('contested')
         return i not in entries or bool(entries[i].get('grown'))      # a problem it has let go of (growth.MAX) says nothing against it
     def so(e,a):return any(holds(i) and (last[key(e,i)]==e['seq'] or not i.startswith(W_) and i not in entries) for i in a)
@@ -60,7 +63,13 @@ def records(data):
     from .growth import Unread
     from .learn import Store
     return Unread(data).load()['entries'],Store(Path(data)/'g4').load()['templates']
-def _text(i,entries,wordings):return str((wordings.get(i[len(W_):]) or {}).get('example') or '') if i.startswith(W_) else (entries.get(i) or {}).get('text')
+def places(data):
+    """what it found out where; ValueError when that is not its own"""
+    from .explored import Store as E
+    return E(data).load()['entries']
+def _text(i,entries,wordings):
+    if i.startswith('x:'):return ''
+    return str((wordings.get(i[len(W_):]) or {}).get('example') or '') if i.startswith(W_) else (entries.get(i) or {}).get('text')
 
 def look(data):
     """the gains that are not so any more, looked at again now: [{'was': the lesson's kind, 'about': [problems]}]"""
@@ -70,19 +79,19 @@ def look(data):
     from tukuyo_v978.heart_loop import process_experience
     p=event_path(data)
     if not p.is_file():return []
-    try:entries,wordings=records(data)
+    try:entries,wordings=records(data);where=places(data)
     except ValueError:return []                                  # not its own: the audits say so
-    es=load_events(p);gone,_=not_so(es,entries,wordings);out=[];old=older(es,entries) if gone else {}
-    for what,own in ((LESSON,False),(OWN,True)):
-        mine=[e for e in gone if (_base(e)==GREW)==own]
+    es=load_events(p);gone,_=not_so(es,entries,wordings,where);out=[];old=older(es,entries) if gone else {}
+    for what,own in ((LESSON,0),(OWN,1),(FOUND,2)):
+        mine=[e for e in gone if (1 if _base(e)==GREW else 2 if _found(e) else 0)==own]
         if not mine:continue
         process_experience(data,*what,law=LOOK_AGAIN,origin='checked',again=[[e['seq'],e['event_sha256']] for e in mine]);maybe_crash('again:after_experience')
-        out.append({'was':'grew' if own else 'learned','times':len(mine),'about':sorted({x for e in mine for i in e.get('about') or old.get(e['seq']) or () if (x:=_text(i,entries,wordings))})})
+        out.append({'was':('learned','grew','found')[own],'times':len(mine),'about':sorted({x for e in mine for i in e.get('about') or old.get(e['seq']) or () if (x:=_text(i,entries,wordings))})})
     return out
 
 # ------------------------------------------------------------------ why it is as it is
 NUMBERS=('wariness','novelty','autonomy');MOST=24;TOO_LONG=20000;WORTH=0.004                      # of the many kinds of experience the MOST frequent are looked at; less than WORTH is not worth saying
-def group(e):return (str(e.get('kind') or ''),str(e.get('relation') or ''))
+def group(e):return ('found' if _found(e) else str(e.get('kind') or ''),str(e.get('relation') or ''))
 def numbers(soul):
     from tukuyo_v977.whole_state import temper
     from .topics import likes
@@ -127,7 +136,7 @@ def told(events,entries,wordings=None):
     return out
 
 WHAT={'parent_error':('まちがえたこと','was wrong'),'parent_help':('正しく答えてくれたこと','was right'),'learning':('教わって覚えたこと','taught it something'),'self_error':('自分でまちがえたこと','it was wrong itself'),'self_confirmed':('自分の読みが合っていたこと','it was right itself'),
-      'discovery':('自分で読めるようになったこと','it came to read something itself'),'looked_again':('思いちがいを見直したこと','it looked again at what was not so'),'honesty':('分からないと言ったこと','it said that it could not tell'),'recovered':('中断から戻ったこと','it came back from a stop')}
+      'found':('試して見つけたこと','it found out something by trying'),'discovery':('自分で読めるようになったこと','it came to read something itself'),'looked_again':('思いちがいを見直したこと','it looked again at what was not so'),'honesty':('分からないと言ったこと','it said that it could not tell'),'recovered':('中断から戻ったこと','it came back from a stop')}
 NAMED={'wariness':'うたがい深さ','novelty':'新しいことへの向き','autonomy':'自分でやる気持ち'}
 def why_words(why,called=lambda t:t):
     """lines a person can read, for the numbers that are not as at birth"""

@@ -34,7 +34,7 @@ FIRST=('さらが4まいあります。1まいにりんごを3こずつのせる
        '車で1時間に40kmずつ3時間走りました。目的地まではあと25kmです。ぜんぶで何kmの道のりですか。',
        '金魚が6ひきいます。えさを1ぴきに4つぶずつやると、3つぶあまりました。えさは何つぶありましたか。',
        'シールを36まい持っています。友だち5人に4まいずつあげます。シールは何まいのこりますか。')
-MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　5 ほかの人が教える　0 おわる'
+MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　5 ほかの人が教える　6 いっしょに遊ぶ　0 おわる'
 
 def show(data,texts):
     """problems it meets; those it cannot read it keeps, to ask about. How many it kept"""
@@ -57,7 +57,7 @@ def how_it_is(data):
     from .trusting import lessons
     unsure=len(lessons(es,who));d={'wishes':w,'not_asked_again':unsure,'learned':len(learned),'left_to_ask':len(left),'not_learned':len(again),'trust':round(trust_record(s,rel),4),'in_doubt':rel in (s.get('doubts') or {}),'turned':(s.get('turned') or {}).get(rel),'scars':len(s.get('scars') or []),'feels':em,'temper':temper(s),'likes':fond,**({'teachers':{p:round(trust_record(s,relation(p)),4) for p in known}} if len(known)>1 else {})}
     def feels(p):
-        t=trust_record(s,relation(p));how='まだよく知りません' if not w['asks'] else 'とても信じています' if t>=.85 else 'だいたい信じています' if t>=.7 else 'まだ、たしかめているところです' if t>=.5 else '信じられなくなっています'
+        t=trust_record(s,relation(p));how='まだよく知りません' if not w['asks'] and relation(p) not in (s.get('trust') or {}) else 'とても信じています' if t>=.85 else 'だいたい信じています' if t>=.7 else 'まだ、たしかめているところです' if t>=.5 else '信じられなくなっています'
         return f'{Q.called(p)}のことを：{how}（信頼 {t:.2f}、0〜1）'+('。いまは、少しうたがっています' if relation(p) in (s.get('doubts') or {}) else '')+('。裏切られた傷があります' if relation(p) in betrayed else '')
     out=[f'教わって読めるようになった言い方：{len(learned)}']+['　・'+x[:46]+('…' if len(x)>46 else '') for x in learned]
     out+=[f'これから聞きたい問題：{len(left)}　／　教わったけれど、まだ読めない問題：{len(again)}',*map(feels,known)]
@@ -65,7 +65,7 @@ def how_it_is(data):
     if n:out.append(f'うたがっている教え（ほかの人に聞くまで、使わないもの）：{n}')
     out.append(f"いまの気持ち：{words(em)[0]}（おびえ {em['threat']:.2f}、快 {em['valence']:+.2f}。数で表した働きです）")
     g=glad_about(memories(data)) if em['valence']>0 else {}
-    if g:d['glad_about']=g;out.append('うれしさの出どころ：'+'、'.join(f"{ {'learned':'教えてもらったこと','right':'先生の答えが合っていたこと'}[k]} {v:+.2f}" for k,v in sorted(g.items(),key=lambda kv:-kv[1])))
+    if g:d['glad_about']=g;out.append('うれしさの出どころ：'+'、'.join(f"{ {'learned':'教えてもらったこと','right':'先生の答えが合っていたこと','found':'試して見つけたこと'}[k]} {v:+.2f}" for k,v in sorted(g.items(),key=lambda kv:-kv[1])))
     if w.get('went_on_because_glad'):out.append(f"うれしくて、にた問題をつづけて聞いた回数：{w['went_on_because_glad']}")
     if unsure:out.append(f'教わったことのうち、まだもう一度たしかめていないもの：{unsure}')
     if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
@@ -84,6 +84,9 @@ def how_it_is(data):
     if seen:
         d['looked_again']=seen;out.append(f'覚えたと思ったけれど、ちがっていて、見直した思い出：{len(seen)}')
         for x in seen[-3:]:out.append('　・「'+x['text'][:40]+('…' if len(x['text'])>40 else '')+'」'+(f"（{Q.called(x['of'])}に教わりました。"+(f"信じたのは、それまで確かめの答えが{x['right_in_a_row']}つつづけて合っていたからです" if x.get('right_in_a_row') else '')+'）' if x.get('of') else ''))
+    from .playing import told_of
+    y=told_of(data)
+    if y:d['played']=y[1];out+=y[0]
     if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
     return out,d
 
@@ -126,6 +129,16 @@ def _try(data,r):
         r.say('まちがえました。正しい答えを教えてください（わたしが今すぐ直すことはできませんが、記録に残ります）。');told=r.hear('答え > ').strip()
     r.step('try',t,text=text,answer=a,problem=True,right=right,told=told)
 
+def _play(data,r,who):
+    """a game with the person (playing.py); what was played is kept, also when it was stopped in the middle"""
+    from . import playing as G,explored as E
+    t=time.time();r.say('何をして遊びますか。　1 じゃんけん　2 霧の道をいっしょに歩く');x=r.hear('番号 > ').strip().translate(str.maketrans('１２','12'))
+    if x=='1':w=E.draft(data,'janken',with_=who);won,drawn,lost,found,_=G.janken(w,r.hear,r.say);d={'game':'janken','won':won,'drawn':drawn,'lost':lost,'found':found}
+    elif x=='2':w=E.draft(data,'fog',G.which_way(data));good,n,asked,said=G.fog(w,r.hear,r.say,who,Q.called(who));d={'game':'fog','went_well':good,'steps':n,'asked':asked,'told_truly':sum(a==b for a,b in said),'told':len(said)}
+    else:r.say('1 か 2 の番号を書いてください。');return
+    if w.lived or w.t>w.start:d.update({k:v for k,v in E.keep(data,w).items() if k in ('place','lived','looked_again')})
+    r.step('play',t,who=who,**d)
+
 def session(data,hear,say,folder,release=''):
     """the whole of it, until the person ends it; where the record is"""
     r=Record(folder,release,hear,say);t=time.time()
@@ -135,7 +148,7 @@ def session(data,hear,say,folder,release=''):
     who=Q.who_teaches(data)
     while True:
         say(MENU)
-        try:x=hear('番号 > ').strip().translate(str.maketrans('０１２３４５','012345'))
+        try:x=hear('番号 > ').strip().translate(str.maketrans('０１２３４５６','0123456'))
         except (EOFError,KeyboardInterrupt):x='0'
         try:
             if x=='0':break
@@ -149,7 +162,8 @@ def session(data,hear,say,folder,release=''):
             elif x=='4':
                 t=time.time();n=Q.once_more(data);r.say(f'{n}問を、もう一度教えてもらえるようにしました。' if n else 'もう一度教えてもらう問題は、いまはありません。');r.step('once_more',t,open_again=n)
             elif x=='5':who=_somebody_else(data,r,who)
-            else:say('0 から 5 の番号を書いてください。')
+            elif x=='6':_play(data,r,who)
+            else:say('0 から 6 の番号を書いてください。')
         except (EOFError,KeyboardInterrupt):say('ここでとめます。とちゅうのものは、おぼえていません。');break
         except Exception as e:                                   # nothing half done is left (each step is one transaction); it is told, and kept in the record
             say('うまくいきませんでした（'+type(e).__name__+'）。もう一度ためすか、記録を送ってください。');r.step('error',time.time(),error=type(e).__name__+': '+str(e)[:300])

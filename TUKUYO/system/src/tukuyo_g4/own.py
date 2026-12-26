@@ -37,6 +37,7 @@ from pathlib import Path
 
 SCHEMA='tukuyo.g4.own/1';WITNESS_SCHEMA='tukuyo.g4.witness/1';WITNESS_ENV='TUKUYO_G4_WITNESS'
 KINDS={'learned':'g4/learned.json','remembered':'g4/remembered.json','life':'g4/life.json','unresolved':'g4/unresolved.json','unread':'g4/unread.json',
+       'explored':'g4/explored.json',       # r42: what it found out by itself (explored.py)
        'self_code':'g4/self_code.json'}   # v1022.9: the readers it adopted and every change it tried (self_code.py)
 COMPONENTS={'g4_'+k:v for k,v in KINDS.items()}
 
@@ -238,9 +239,10 @@ def not_its_own(data):
     from .hindsight import Unresolved
     from .growth import Unread
     from .self_code import Store as SelfCode
+    from .explored import Store as Explored
     load={'learned':lambda:Store(Path(data)/'g4').load(),'remembered':lambda:Memory(data).load(),'life':lambda:_life(data),
           'unresolved':lambda:Unresolved(data).load(),'unread':lambda:Unread(data).load(),
-          'self_code':lambda:SelfCode(data).load()}
+          'self_code':lambda:SelfCode(data).load(),'explored':lambda:Explored(data).load()}
     out=[]
     for kind,rel in KINDS.items():
         if not (Path(data)/rel).is_file():continue
@@ -278,7 +280,7 @@ def body(kind,o):
     """the signed part of each store"""
     if kind=='learned':return o['templates']
     if kind in ('unread','unresolved'):return numbered_body(kind,o)
-    if kind in ('remembered','self_code'):return o['entries']
+    if kind in ('remembered','self_code','explored'):return o['entries']
     if not isinstance(o,dict):raise ValueError('LIFE_STORE_SHAPE')
     return life_body(o['life'] if 'life' in o else o)
 

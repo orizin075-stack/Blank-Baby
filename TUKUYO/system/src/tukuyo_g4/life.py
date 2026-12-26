@@ -98,7 +98,7 @@ def self_knowledge(data):
     out={}
     for e in load_events(event_path(data)):
         rel=str(e.get('relation') or '')
-        if not rel.startswith('self:') or e.get('kind') not in ('self_confirmed','self_error'):continue
+        if not rel.startswith('self:') or rel=='self:exploring' or e.get('kind') not in ('self_confirmed','self_error'):continue      # self:exploring (r42) is no way of reading
         q=out.setdefault(rel.split(':',1)[1],{'confirmed':0,'contradicted':0})
         q['confirmed' if e['kind']=='self_confirmed' else 'contradicted']+=1
     s=_soul(data)
@@ -523,11 +523,12 @@ def life_story(data):
     """what it lived through, from its soul journal (the canonical record: forgetting the surface memory does not touch it)"""
     from tukuyo_common.journal import load_events
     from tukuyo_v977.whole_state import event_path
-    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0};seen=0
+    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0};seen=0;found=0;told=0
     for e in load_events(event_path(data)):
         if not str(e.get('theme','')).startswith(THEME):continue
         seen+=len(e.get('again') or [])
-        if e['kind']=='looked_again':continue
+        if e['kind']=='looked_again' or e.get('relation')=='self:exploring':continue
+        if str(e['theme']).startswith(THEME+'explored'):found+=e['kind']=='discovery';told+=e['kind']=='learning';continue      # r42: explored.py
         if str(e['theme']).partition('@')[0].partition('/')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
             if e['kind'] in ('learning','honesty'):wished['asks']+=1;wished['learned']+=e['kind']=='learning' and float(e.get('valence') or 0)>0.1
             continue
@@ -559,8 +560,9 @@ def life_story(data):
         if asked:lines.append(f"It went back to its parents with questions of its own {times(asked)}.")
         if grew:lines.append(f"It noticed it had grown {times(grew)}: it could read alone a problem it could not read alone before.")
     if wished['asks']:lines.append(f"It asked its teachers for what it could not read and lived what came of it {times(wished['asks'])}; {times(wished['learned'])} it learned to read it.")
+    if found or told:lines.append(f"Going by itself through small worlds, it found out {times(found)} on its own what was right there, and {times(told)} what somebody had told it proved so.")
     if seen:lines.append(f"It looked again {times(seen)} at something it had been glad to have learned, and it was not so: what that had made of it, it set right; that it happened, it keeps.")
-    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),'first_seq':first,'last_seq':last,'told':lines}
+    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),**({'found_out':{'by_itself':found,'told_and_so':told}} if found or told else {}),'first_seq':first,'last_seq':last,'told':lines}
 
 def _meanings(data):
     """r41: what makes it as it is, and what it looked at again because it was not so (looking_again.py)"""
@@ -570,7 +572,7 @@ def _meanings(data):
     es=load_events(event_path(data)) if event_path(data).is_file() else []
     if not es:return {}
     try:
-        entries,wordings=A.records(data);why=A.why_so(es,es[0]['individual_id']);gone,unclear=A.not_so(es,entries,wordings);seen=A.told(es,entries,wordings)
+        entries,wordings=A.records(data);why=A.why_so(es,es[0]['individual_id']);gone,unclear=A.not_so(es,entries,wordings,A.places(data));seen=A.told(es,entries,wordings)
     except ValueError:return {}
     return {**({'why_it_is_so':why} if why else {}),**({'looked_again':seen} if seen else {}),**({'not_looked_at_yet':len(gone)} if gone else {}),**({'cannot_tell_what_these_gains_were_about':len(unclear)} if unclear else {})}
 

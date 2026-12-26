@@ -46,6 +46,7 @@ def _one(w):w=w.lower().strip(".,?!'\"");return w[:-3]+'y' if w.endswith('ies') 
 def _thing(rest,before):
     """what the amount before these words counts, in English"""
     ws=re.findall(r"[A-Za-z']+|[.,;?!]",rest);lead=[w.lower() for w in ws[:2]]
+    if ws and ws[0] in ('mL','ml','L','kg','g','cm','mm','km','m'):return ws[0]
     if not ws or ws[0] in '.,;?!' or lead in (['of','them'],['of','these'],['of','those'],['more','than'],['fewer','than'],['less','than']):return before
     for w in ws[:4]:
         if w in '.,;?!':return None
@@ -53,16 +54,21 @@ def _thing(rest,before):
         return _one(w) if w.lower().endswith('s') or _one(w)!=w.lower() else None
     return None
 
-def one_thing(text):
-    """is everything in the problem, and what it asks for, counted in one and the same thing, and nothing taken several times?"""
+def _things(text):
+    """what each amount of the problem counts (None: it cannot tell), in their order"""
     from .numbers import find,_prepare
-    if _TIMES.search(text):return False
-    t=_prepare(text);q=_question(text);out=[];before=None;ja=bool(re.search('[ぁ-ん]',text))
+    t=_prepare(text);out=[];before=None;ja=bool(re.search('[ぁ-ん]',text))
     for n in find(text):
         rest=t[n.end:n.end+60];m=re.match(r'\s*'+_JA,rest) if ja else None
         u=(_SAME.get(m[1],m[1]) if m else None) if ja else 'dollar' if t[max(0,n.start-1):n.start]=='$' else _thing(rest,before)
         out.append(u);before=u or before
-    if ja:m=re.search('何'+_JA,q);asked=_SAME.get(m[1],m[1]) if m else None
+    return out
+
+def one_thing(text):
+    """is everything in the problem, and what it asks for, counted in one and the same thing, and nothing taken several times?"""
+    if _TIMES.search(text):return False
+    q=_question(text);out=_things(text)
+    if re.search('[ぁ-ん]',text):m=re.search('何'+_JA,q);asked=_SAME.get(m[1],m[1]) if m else None
     else:
         m=re.search(r'how many ((?:[a-z]+ ){0,3}?[a-z]+)',q.lower());asked=next((_one(w) for w in (m[1].split() if m else ()) if w not in _BESIDE and _one(w)!=w),None)
         if asked is None and re.search('how old',q.lower()):asked='year'
@@ -72,6 +78,15 @@ def one_thing(text):
 def _amounts(text):
     from .numbers import find
     return [Fraction(abs(n.value)) for n in find(text) if n.value is not None]
+# measured amounts of one and the same measure are not multiplied with each other (r42): 900 mL and 150 mL make no mL taken together that way. Lengths are (areas)
+_NOT_TWICE={'円','kg','mL','ml','L','g','分','時間','日','才','点','dollar','cent','minute','hour','day','week','month','year','gram','kilogram','pound','ounce','liter','gallon','degree','point'}
+def _further(text,v):
+    """the amounts that may be multiplied with each other: of those of one measure only the largest"""
+    from .numbers import find
+    us=[u for u,n in zip(_things(text),find(text)) if n.value is not None];most={}
+    for u,x in zip(us,v):
+        if u in _NOT_TWICE:most[u]=max(most.get(u,x),x)
+    return [x for u,x in zip(us,v) if u not in _NOT_TWICE]+list(most.values())
 
 def _number(x):
     try:return Fraction(str(x).replace(',',''))
@@ -80,16 +95,16 @@ def _number(x):
 def kinds(text,n):
     q=_question(text);return [f'{c} {min(4,n)}' for c in [c for c,rx in CUES.items() if rx.search(q)]+(['one thing'] if one_thing(text) else [])]
 
-def place(v,a):
-    """(the place of an answer among the amounts, how many times the largest)"""
+def place(v,a,by=None):
+    """(the place of an answer among the amounts, how many times the largest); by: those that may be multiplied (all of them when None)"""
     s,p=sum(v),Fraction(1)
-    for x in v:p*=max(x,1)
+    for x in v if by is None else by:p*=max(x,1)
     return 0 if a<=max(v) else 1 if a<=2*s else 2 if a<=p+s else 3,a/max(v)
 
 def look(text,answer):
     """([kind], the place of this answer, how many times the largest amount), or None where that cannot be told"""
     text=' '.join(str(text).split());a=_number(answer);v=_amounts(text)
-    return None if a is None or len(v)<2 or max(v)==0 else (kinds(text,len(v)),*place(v,a))
+    return None if a is None or len(v)<2 or max(v)==0 else (kinds(text,len(v)),*place(v,a,_further(text,v)))
 
 def learn(problems):
     """the table of [(text, the answer it found by itself)]: {kind: [problems, the highest place, the most times the largest amount]}"""
@@ -99,9 +114,16 @@ def learn(problems):
         for k in z[0] if z else ():x=t.setdefault(k,[0,0,Fraction(0)]);x[0]+=1;x[1]=max(x[1],z[1]);x[2]=max(x[2],z[2])
     return {k:[n,p,str(r)] for k,(n,p,r) in sorted(t.items())}
 
+def _known(table,k):
+    """what it has seen of this kind; of one it has hardly seen, what it has seen of the same question with any number of amounts (r42)"""
+    x=table.get(k)
+    if x and x[0]>=ENOUGH:return x
+    c=k.rpartition(' ')[0];xs=[v for q,v in table.items() if c and q.rpartition(' ')[0]==c]
+    return [sum(v[0] for v in xs),max(v[1] for v in xs),str(max(Fraction(v[2]) for v in xs))] if xs else None
+
 def _odd(ks,p,times,table):
     for k in ks:
-        x=table.get(k)
+        x=_known(table,k)
         if x and x[0]>=ENOUGH and p>x[1] and times>FAR*Fraction(x[2]):return {'kind':k,'seen':x[0],'times':round(float(times),2),'most':round(float(Fraction(x[2])),2)}
     return None
 
@@ -129,7 +151,7 @@ def odd_lesson(text,answer,examples=(),table=None):
     if not w:return None
     from .taught import _val
     v=[x*LARGER if i in w[1] else x for i,x in enumerate(w[0])];a=_val(w[2],[v[i] for i in w[1]])
-    z=_odd(kinds(ls[0][0],len(v)),*place(v,a),t) if a is not None and max(v)>0 else None
+    z=_odd(kinds(ls[0][0],len(v)),*place(v,a,_further(ls[0][0],v)),t) if a is not None and max(v)>0 else None
     return {**z,'text':ls[0][0],'answer':str(a),'amounts':[str(x) for x in v]} if z else None
 
 TABLE={

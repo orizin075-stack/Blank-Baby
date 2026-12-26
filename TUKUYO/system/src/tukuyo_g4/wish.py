@@ -318,7 +318,7 @@ def _review_said(eid,e):
     from . import ahead
     t=e['wish']['review'];also=ahead.texts(t);to=t['to'];each=' '.join(f'（{i}）{x}' for i,x in enumerate(also,1))
     return {'ok':True,'waiting':True,'chosen_by':t['kind'],'wish':{'id':eid,'text':'','review':True,'kind':t['kind'],'to':to,'also':also,
-            'words':{'ja':f'{called(to[0])}、{_why_again(t['kind'])}答えだけでだいじょうぶです：{each}','en':f"{to[0]}: "+{'ahead':'I was told two different answers to one problem. May I ask a few more things first? ','check':'May I check what I was taught by somebody else? '}.get(t['kind'],'I have nothing new to ask for now. May I check again what I was taught? ')+"The answers are enough: "+' '.join(f'({i}) {x}' for i,x in enumerate(also,1))}}}
+            'words':{'ja':called(to[0])+'、'+_why_again(t['kind'])+f'答えだけでだいじょうぶです：{each}','en':f"{to[0]}: "+{'ahead':'I was told two different answers to one problem. May I ask a few more things first? ','check':'May I check what I was taught by somebody else? '}.get(t['kind'],'I have nothing new to ask for now. May I check again what I was taught? ')+"The answers are enough: "+' '.join(f'({i}) {x}' for i,x in enumerate(also,1))}}}
 
 def _again(data,eid,e):
     t=e['wish']['turns'][-1]

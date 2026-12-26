@@ -55,6 +55,7 @@ def for_individual(data,parents=('claude','chatgpt','gemini'),*,unread_entries=N
     for e in load_events(event_path(data)):
         rel=str(e.get('relation') or '');theme=str(e.get('theme') or '');base,_,dom=theme.partition('@')
         if dom in ('known','again') or dom=='odd':continue                         # it tested a teacher with what it knows (r29), or asked again about a lesson (r32): nothing to practise
+        if base.startswith('g4:explored') or rel=='self:exploring':continue            # what it found out in a world of its own (r42): nothing to practise here
         if rel.startswith('self:'):dom=rel.split(':',1)[1]
         if not dom:continue
         if dom not in domains:domains.append(dom)
