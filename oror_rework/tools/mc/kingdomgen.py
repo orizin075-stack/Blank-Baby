@@ -2049,6 +2049,67 @@ def quarters(c):
             t.folk(x, S, z, t.jobs.pop())
 
 
+def backyards(c):
+    """(r114, the user: "余白が多いし サイズが統一されすぎてるかな") Between the city's rows and along its wall lay grass. Now cottages and workshops stand there with their fronts to the nearest way, long lean-tos where it is narrow, a garden, a well, a stall,
+    beds: the plans of the country's own towns (shops.py, rows.py, gardens.py, nooks.py), each cottage in colours of its own. A way stays open about every house and to every door."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(HERE, '..', '..', 'neoforge1211patch', 'tools', 'worldshot'))
+    import dyes
+    import nbtshot
+    import quarter
+    from scipy import ndimage
+    D, r = os.path.join(HERE, '..', '..', 'neoforge1211patch', 'overlay', 'data', NS, 'structure', 'growth', 'folk'), random.Random(44)
+    P = {}
+    for nm in ('cot_1', 'cot_2', 'cot_3', 'shed_1', 'shed_2', 'shed_3', 'shed_4', 'shed_5', 'shed_6', 'nook_1', 'nook_2', 'nook_3', 'nook_4', 'nook_5', 'mini_2', 'mini_3', 'mini_4', 'home_1', 'shop_2', 'shop_3', 'shop_5') + tuple(f[:-4] for f in sorted(os.listdir(D)) if f.startswith('garden_')):
+        t = nbtshot.rd(os.path.join(D, nm + '.nbt')); pal = [p['Name'].replace('minecraft:', '') + ('[' + ','.join('%s=%s' % v for v in sorted(p['Properties'].items())) + ']' if p.get('Properties') else '') for p in t['palette']]
+        P[nm] = tuple(t['size']), [(*b['pos'], pal[b['state']], (b.get('nbt') or {}).get('id')) for b in t['blocks']]
+    n = 256; free = np.zeros((n, n), bool); way = np.zeros((n, n), bool)
+    for x in range(14, 242):
+        for z in range(112, 243):
+            g = c.get(x, G, z) or ''; low = [c.get(x, y, z) for y in range(S, S + 13)]
+            soft = [s is None or s in ('short_grass', 'dandelion', 'poppy', 'cornflower', 'oxeye_daisy', OPEN, 'air') for s in low]
+            free[x, z] = g in ('grass_block', 'moss_block') and all(soft); way[x, z] = g not in ('grass_block', 'moss_block', 'water', '') and all(soft[:2])
+    keep = np.zeros((n, n), bool)                                       # before a door, by a ladder or a stair: two paces
+    for (x, y, z), (s, _n) in list(c.b.items()):
+        if S <= y <= S + 1 and 112 < z < 244 and any(q in s for q in ('_door', 'ladder', 'lever', '_gate')): keep[max(0, x - 2):x + 3, max(0, z - 2):z + 3] = True
+    for _p, b, _n in c.ents: keep[max(0, int(b[0]) - 1):int(b[0]) + 2, max(0, int(b[2]) - 1):int(b[2]) + 2] |= b[1] >= G and b[1] < S + 2
+    free &= ~keep; near = ndimage.distance_transform_edt(~way); out = {}; hue = [0]
+
+    def fit(w, d, gap):
+        """Every place for so much ground with a pace round it, the snuggest first: against what stands, front to the nearest way."""
+        s = np.zeros((n + 1, n + 1), int); s[1:, 1:] = np.cumsum(np.cumsum(free, 0), 1); W, Q = w + 2 * gap, d + 2 * gap; a = s[W:, Q:] - s[:-W, Q:] - s[W:, :-Q] + s[:-W, :-Q]; return [(x + gap, z + gap) for x, z in np.argwhere(a == W * Q)]
+
+    def lay(nm, x, z, t):
+        (w, _h, d), blocks = P[nm]; hue[0] += 1; m = dyes.pick('folk', hue[0]) if nm.startswith(('cot', 'home', 'shop', 'shed')) else None
+        for a, y, b, s, be in blocks:
+            if s == 'air' and y > 2 or y == 0 and s == 'air': continue
+            if m: s = dyes.dye(s, m)
+            p, q = ((a, b), (d - 1 - b, a), (w - 1 - a, d - 1 - b), (b, w - 1 - a))[t]; at = x + p, G + y, z + q; s = quarter.turned(s, t).replace('minecraft:', '')
+            if s == 'air': c.b.pop(at, None); continue
+            if be and 'chest' in be: c.set(*at, s, {'id': be, 'LootTable': f'{NS}:chests/royal_house', 'NeoForgeData': {'RoyalTreasury': Byte(0)}})
+            elif be: c.set(*at, s, {'id': be})
+            else: c.set(*at, s)
+        W, Q = (w, d) if t % 2 == 0 else (d, w); free[x - 1:x + W + 1, z - 1:z + Q + 1] = False; k = nm.split('_')[0]; out[k] = out.get(k, 0) + 1
+
+    G9 = [g for g in P if g.startswith('garden_')]; r.shuffle(G9)
+    for names, gap, most in ((('home_1', 'shop_5', 'shop_3', 'shop_2'), 1, 8), (('cot_2', 'cot_1', 'cot_3'), 1, 34), (tuple(G9), 0, 6), (('shed_5', 'shed_1', 'shed_4'), 1, 12), (('shed_2', 'shed_3', 'shed_6'), 1, 14), (('nook_1', 'nook_4', 'nook_2', 'nook_3', 'nook_5'), 0, 26), (('mini_2', 'mini_4', 'mini_3'), 0, 40)):
+        i = miss = 0
+        while i < most and miss < len(names):
+            nm = names[(i + miss) % len(names)]; (w, _h, d), _b = P[nm]; best = None
+            for t in range(4):
+                W, Q = (w, d) if t % 2 == 0 else (d, w)
+                for x, z in fit(W, Q, gap):
+                    f = ((x + W // 2, z + Q), (x - 1, z + Q // 2), (x + W // 2, z - 1), (x + W, z + Q // 2))[t]; v = near[f] * 1.5 + r.random() * 2 - 3 * sum(not free[e] for e in ((x - 2, z + Q // 2), (x + W + 1, z + Q // 2), (x + W // 2, z - 2), (x + W // 2, z + Q + 1)))
+                    if best is None or v < best[0]: best = v, x, z, t
+            if best is None: miss += 1; continue
+            lay(nm, *best[1:]); i += 1; miss = 0
+    for x, z in np.argwhere(free):                                      # what is left: a trodden path beside the houses, flowers on the rest
+        x, z = int(x), int(z)
+        if near[x, z] <= 1.5 and r.random() < .5: c.set(x, G, z, 'dirt_path'); c.b.pop((x, S, z), None)
+        elif r.random() < .22: c.set(x, S, z, r.choice(('short_grass', 'fern', 'cornflower', 'oxeye_daisy', 'allium', 'red_tulip')) if c.get(x, S, z) is None else c.get(x, S, z))
+    print('  backyards', out)
+
+
 def garrison(c):
     """The same numbers as before: 28 bodyguards, 24 imperial guards, 68 guards, 6 generals, 6 sages, 10 archmages, 16 mages, 10 golems, the king."""
     A, y = D1 + 1, TR + 1
@@ -2150,6 +2211,7 @@ def kingdom():
         for z in range(172, 214, 6):
             c.fill(x, 29, z, x, 44, z, 'polished_blackstone_bricks') if (x, z) not in held else None
     garrison(c)
+    backyards(c)
     n = c.finish()
     print(c.name, 'blocks', len(c.b), 'open columns', n, 'gates', c.gates, 'guns', c.guns, 'people', len(c.ents), 'chests', sum('LootTable' in (q or {}) for _, q in c.b.values()),
           'beds', sum('part=foot' in s for s, _ in c.b.values()))
