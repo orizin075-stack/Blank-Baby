@@ -445,6 +445,11 @@ public final class Realms extends SavedData {
         }
     }
 
+    /** MinerGuardMixin: whether that was the wall of a gallery, and he has opened it. */
+    public static boolean drift(ServerLevel l, BlockPos p) {
+        return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.drift(l, p);
+    }
+
     public static void why(ServerLevel l, net.minecraft.world.entity.npc.Villager v, BlockPos p, net.minecraft.world.item.ItemStack tool) {
         MinerTest.why(l, v, p, tool);
     }

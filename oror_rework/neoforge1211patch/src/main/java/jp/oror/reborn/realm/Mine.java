@@ -359,6 +359,39 @@ final class Mine {
         }
     }
 
+    /**
+     * (r114, the miners' check: five ores in two days one time, twelve the next; the ore lay behind the wall of his own gallery, and he gave it up) The walls to either hand of the chamber and the galleries he may open, two high, as a
+     * drift is begun; their floors, their ends at the stair, the timber and what stands there he leaves. True if it is open now.
+     */
+    static boolean drift(ServerLevel l, BlockPos p) {
+        Realm r = Realms.get(l).at(p);
+        if (r == null || r.dark || p.getY() > r.center.getY() - 8) {
+            return false;
+        }
+        for (Lot lot : r.lots) {
+            Plan q = lot.done && lot.plan.equals("mine") ? Plan.of(l, r, "mine") : null;
+            if (q == null || !Rampart.fits(q, lot)) {
+                continue;
+            }
+            Head h = head(lot, q);
+            BlockPos b = h.top.relative(h.in, DEEP).below(DEEP);
+            int f = (p.getX() - b.getX()) * h.in.getStepX() + (p.getZ() - b.getZ()) * h.in.getStepZ(), y = p.getY() - b.getY();
+            int s = Math.abs((p.getX() - b.getX()) * h.side.getStepX() + (p.getZ() - b.getZ()) * h.side.getStepZ());
+            boolean wall = s == 4 && f >= 1 && f <= 5 || (f == 2 || f == 4) && s > 4 && s < 4 + GALLERY || f == 3 && s == 4 + GALLERY;
+            BlockState at = l.getBlockState(p);
+            if (y < 1 || y > 2 || !wall || at.isAir() || at.is(net.minecraft.tags.BlockTags.LOGS) || l.getBlockEntity(p) != null || at.getDestroySpeed(l, p) < 0 || VillagerIndustry.ore(at)) {
+                continue;
+            }
+            plug(l, p);
+            BlockPos over = p.above();
+            if (l.getBlockState(over).getBlock() instanceof FallingBlock) {
+                l.setBlock(over, Blocks.COBBLESTONE.defaultBlockState(), 2);
+            }
+            return l.destroyBlock(p, false);
+        }
+        return false;
+    }
+
     static boolean left(ServerLevel l, Villager v, BlockPos ore) {
         java.util.Map<Long, Long> m = REFUSED.get(v.getUUID());
         Long till = m == null ? null : m.get(ore.asLong());

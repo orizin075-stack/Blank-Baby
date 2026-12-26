@@ -20,6 +20,8 @@ public abstract class MinerGuardMixin {
         if (!BuildingGuard.minerMay(sl, p)) {
             jp.oror.reborn.realm.Realms.refused(sl, v, p);
             cir.setReturnValue(false);
+        } else if (v.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(p)) <= 12.25 && jp.oror.reborn.realm.Realms.drift(sl, p)) {
+            cir.setReturnValue(true);
         } else {
             jp.oror.reborn.realm.Realms.plug(sl, p);
         }
