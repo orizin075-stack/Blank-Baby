@@ -6,72 +6,75 @@ from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_snow as GS
 import fillyard as FY
+import citywall as CW
+import quarter as QT
 
 C, W, D = 75, 151, 201
 L1, L2 = 10, 18
 
 
 def kremlin(P):
+    """(the user: "横に広くてもいいんよ") As it is seen from over the river: the red wall runs long and low along the bank, its towers all of different heights; behind it the hill, and on the hill side by side the palace of the Terem, the cathedrals, the bell tower in the middle, the church of the great tent; its outline is not a square but the crooked
+    five-sided one of the map."""
     k = Castle('castle', P, 61, frieze=('blue_glazed_terracotta smooth_quartz', dict(lay='two')), wall=('bricks', dict()), white=('smooth_quartz', dict()), base=('stone_bricks', dict()), trim=('smooth_quartz diorite', dict()), roof=('dark_prismarine warped_planks', dict(course=4)),
                timber=('stripped_spruce_log[axis=x] spruce_planks', dict()), wood=('dark_oak_planks', dict()), red=('red_concrete red_nether_bricks', dict()), white2=('smooth_quartz', dict(foot=0)), green=('green_concrete dark_prismarine', dict()), gold=('gold_block', dict()),
                floor=('spruce_planks', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()), pave=('smooth_stone polished_andesite', dict(lay='tile')))
-    g = k.g; T = Mat('trim'); k.mid = (C, 100); k.pave(6, 6, W - 7, 184, 0, '#pave'); H = 14
-    # ------------------------------------------------------------------------------------ the moat, the stone bridge
-    for x in range(4, W - 4):
-        for z in range(186, 197):
-            e = x in (4, W - 5) or z in (186, 196); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, 'brick_wall' if x % 5 else '#wall') if z == 196 and abs(x - C) > 5 else None
-    for z in range(184, D):
+    g = k.g; T = Mat('trim'); GX, ZF, H = 96, 116, 13; k.mid = (104, 60); L = lattice(7)
+    pts = [(8, ZF), (202, ZF), (196, 52), (150, 8), (58, 4), (14, 34)]; D = CW.field(CW.poly(pts), 0, 0, 210, 130); CW.pave(k, D)
+    # ------------------------------------------------------------------------------------ the river, its bank, the stone bridge
+    for x in range(0, 211):
+        for z in range(ZF + 3, ZF + 18):
+            n = (float(L[x // 7 & 63, 2, z // 7 & 63]) - .5) * 4; e = ZF + 4.5 + n * .5
+            if z >= e and z < ZF + 16 + n: g.set(x, 0, z, 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, 'packed_ice' if False else AIR)
+            else: g.set(x, 0, z, 'snow_block'); k.floors[(x, z)] = 0
+    for z in range(ZF - 2, ZF + 20):
         for q in range(-5, 6):
-            g.set(C + q, 0, z, '#wall' if abs(q) == 5 else '#pave'); k.floors[(C + q, z)] = 0
-            if abs(q) == 5: g.set(C + q, 1, z, '#wall'); g.set(C + q, 2, z, '#wall' if z % 4 < 2 else T.sb()); g.set(C + q, 3, z, lantern()) if z % 8 == 1 else None
-    # ------------------------------------------------------------------------------------ the wall and its towers
-    for a, b, f in (((8, 180), (C - 9, 180), 'south'), ((C + 9, 180), (W - 9, 180), 'south'), ((8, 8), (8, 180), 'west'), ((W - 9, 8), (W - 9, 180), 'east'), ((8, 8), (W - 9, 8), 'north')): GS.kwall(k, a, b, f, 0, H)
-    GS.tent(k, C, 178, 9, 0, 35, 34, gate=True)
-    for s in (-1, 1): GS.tent(k, C + s * 14, 179, 4, 0, 21, 17)
-    for x, z, h, rf in ((10, 178, 27, 24), (W - 11, 178, 30, 26), (10, 10, 24, 21), (W - 11, 10, 26, 22)):
-        k.tower(x, z, 6, 0, h, belts=(12, 20), headh=6, win=7, n=4, a0=20, foot=2.2, floors=(7, 14, 20), rolef='base'); k.lanterned(x, z, 5, h + 3, rf + 3, needles=0); k.tentgables(x, z, 5, h + 3, 2); [g.set(x + dx, y, z + dz, '#wall') for y in (h + 1, h + 2) for dx in range(-6, 7) for dz in range(-6, 7) if 3.8 < math.hypot(dx, dz) <= 5.4]; GS.star(k, x, h + rf + 7, z)
-    for x, z in ((36, 180), (W - 37, 180), (10, 136), (W - 11, 136), (10, 94), (W - 11, 94), (10, 52), (W - 11, 52), (44, 10), (W - 45, 10)): GS.tent(k, x, z, 5, 0, 21, 19)
-    # ------------------------------------------------------------------------------------ the lower yard: the arsenal, the house of the orders, the king of cannon, the king of bells
-    for s in (-1, 1):
-        x0, x1 = (18, 48) if s < 0 else (W - 49, W - 19); t = k.hall(x0, 152, x1, 164, 0, (7, 7), bay=6, wide=1, role='wall', plinth=2); k.roof(x0, 152, x1, 164, t + 1, 'x', 1.5, 1, hip=1.5, crest=False); m = (x0 + x1) // 2
-        [k.arch(m + d, 0, 152, 'north', 1, 5, 3, orders=1) for d in (-8, 8)]; k.table(m - 3, 157, m + 3, 158, 1)
-        for v in range(1, 9): g.set(x0 + 3, v, 162, S('ladder', facing='north', waterlogged='false')); g.set(x0 + 3, v, 163, '#wall')
-        for v in (8, 9): g.set(x0 + 3, v, 162, AIR) if v > 7 else None
-        for x in range(x0 + 7, x1 - 3, 6): k.bed(x, 8, 155, 'north'); k.chandelier(x, 6, 158, 1)
-        k.chest(x1 - 3, 1, 155, 'south'); k.chest(x1 - 3, 8, 155, 'south'); k.chest(x0 + 3, 1, 155, 'south')
-    GS.cannon(k, C - 20, 140, 0); bell(k, C + 20, 140, 0)
-    k.masu(C - 11, 146, C + 11, 164, 0, 8, 'e', 153, half=2)
-    # ------------------------------------------------------------------------------------ the white hill, a stair of honour under two porches
-    k.podium(20, 18, W - 21, 122, 0, L1, role='white', lean=9, rib=7, top='#pave'); GS.arcade(k, 20, 18, W - 21, 122, 0, L1); rail(k, 20, 18, W - 21, 122, L1, 6)
-    k.flight(C, 0, 122 + L1, L1, 'north', 5, role='trim', under='white'); [g.set(C + q, L1 + v, z, AIR) for z in range(116, 123) for q in range(-5, 6) for v in range(1, 6)]
-    for s in (-1, 1): k.flight(C + s * 40, 0, 122 + L1, L1, 'north', 2, role='trim', under='white'); [g.set(C + s * 40 + q, L1 + v, 122, AIR) for q in range(-2, 3) for v in range(1, 5)]
-    for s in (-1, 1): tentporch(k, C + s * 9, 119, L1)
-    # ------------------------------------------------------------------------------------ the square of the cathedrals
-    cathedral(k, 42, 97, 12, 14, L1, 22, 4, P); cathedral(k, W - 43, 99, 10, 11, L1, 18, 3, P)
-    ivan(k, W - 38, 66, L1)
-    terem(k, 23, 26, L1, P)
-    # ------------------------------------------------------------------------------------ one step higher: the great tent among its chapels
-    k.podium(C - 22, 26, C + 22, 74, L1, L2, role='white', lean=9, rib=7, top='#pave'); GS.arcade(k, C - 22, 26, C + 22, 74, L1, L2 - L1); rail(k, C - 22, 26, C + 22, 74, L2, 5)
-    k.flight(C, L1, 74 + L2 - L1, L2 - L1, 'north', 4, role='trim', under='white'); [g.set(C + q, L2 + v, z, AIR) for z in range(70, 75) for q in range(-4, 5) for v in range(1, 6)]
-    cx, cz, F = C, 50, L2; GS.porch(k, cx, cz + 23, F); GS.main(k, cx, cz, F, P)
-    dn = [('gold', None, 0, 8, False), ('green', 'white2', 0, 10, True), ('gold', None, 0, 8, False), ('green', 'white2', 24, 8, False)]
+            g.set(GX + q, 0, z, '#wall' if abs(q) == 5 else '#pave'); k.floors[(GX + q, z)] = 0
+            if abs(q) == 5 and z > ZF: g.set(GX + q, 1, z, '#wall'); g.set(GX + q, 2, z, '#wall' if z % 4 < 2 else T.sb()); g.set(GX + q, 3, z, lantern()) if z % 8 == 1 else None
+    # ------------------------------------------------------------------------------------ the wall: straight along the river, crooked behind
+    CW.ring(k, D, 0, H, 5, skip=lambda x, z: z > ZF - 6 and 12 < x < 198, crown='tail'); GS.kwall(k, (8, ZF), (GX - 9, ZF), 'south', 0, H); GS.kwall(k, (GX + 9, ZF), (202, ZF), 'south', 0, H)
+    GS.tent(k, GX, ZF - 2, 9, 0, 35, 34, gate=True)
+    for s, h in ((-1, 14), (1, 21)): GS.tent(k, GX + s * 14, ZF - 1, 4, 0, h, 13 + (s > 0) * 5)
+    for x, z, r, h, rf in ((11, ZF - 2, 6, 27, 24), (200, ZF - 2, 7, 33, 29), (58, 7, 6, 24, 21), (151, 11, 5, 21, 18)):
+        k.tower(x, z, r, 0, h, belts=(12, 20), headh=6, win=7, n=4, a0=20, foot=2.2, floors=(7, 14, 20), rolef='base'); k.lanterned(x, z, r - 1, h + 3, rf + 3, needles=0); k.tentgables(x, z, r - 1, h + 3, 2); [g.set(x + dx, y, z + dz, '#wall') for y in (h + 1, h + 2) for dx in range(-7, 8) for dz in range(-7, 8) if r - 2.2 < math.hypot(dx, dz) <= r - .6]; GS.star(k, x, h + rf + 7, z)
+    for x, z, r, h, rf in ((34, ZF, 5, 21, 19), (58, ZF, 4, 14, 13), (134, ZF, 5, 28, 24), (158, ZF, 4, 14, 12), (180, ZF, 5, 21, 16), (199, 86, 4, 21, 15), (195, 54, 6, 28, 22), (174, 32, 4, 14, 13), (104, 7, 5, 21, 18), (82, 6, 3, 14, 10), (128, 9, 4, 14, 12), (36, 20, 4, 21, 15), (15, 36, 6, 21, 20), (11, 74, 5, 14, 15)): GS.tent(k, x, z, r, 0, h, rf)
+    # ------------------------------------------------------------------------------------ the white hill, two stairs, the great one under its porches
+    k.podium(24, 16, 186, 80, 0, L1, role='white', lean=9, rib=7, top='#pave'); GS.arcade(k, 24, 16, 186, 80, 0, L1); rail(k, 24, 16, 186, 80, L1, 6)
+    SX = 104
+    k.flight(SX, 0, 80 + L1, L1, 'north', 5, role='trim', under='white'); [g.set(SX + q, L1 + v, z, AIR) for z in range(74, 81) for q in range(-5, 6) for v in range(1, 6)]
+    for s in (-1, 1): tentporch(k, SX + s * 9, 77, L1)
+    for x in (52, 160): k.flight(x, 0, 80 + L1, L1, 'north', 2, role='trim', under='white'); [g.set(x + q, L1 + v, 80, AIR) for q in range(-2, 3) for v in range(1, 5)]
+    # side by side on it: the Terem, the Dormition, the bell tower, the great tent, the Archangel
+    terem(k, 28, 20, L1, P); cathedral(k, 74, 50, 13, 15, L1, 24, 4, P); ivan(k, 104, 40, L1); cathedral(k, 170, 50, 10, 11, L1, 17, 3, P)
+    X2 = 135; k.podium(X2 - 20, 20, X2 + 20, 64, L1, L2, role='white', lean=9, rib=7, top='#pave'); GS.arcade(k, X2 - 20, 20, X2 + 20, 64, L1, L2 - L1); rail(k, X2 - 20, 20, X2 + 20, 64, L2, 5)
+    k.flight(X2, L1, 64 + L2 - L1, L2 - L1, 'north', 4, role='trim', under='white'); [g.set(X2 + q, L2 + v, z, AIR) for z in range(60, 65) for q in range(-4, 5) for v in range(1, 6)]
+    cx, cz, F = X2, 41, L2; GS.porch(k, cx, cz + 21, F); GS.main(k, cx, cz, F, P)
     for i in range(8):
-        an = i * math.pi / 4 + math.pi / 4; big = i % 2 == 1; d = 15 if big else 17; x, z = round(cx + math.cos(an) * d), round(cz + math.sin(an) * d * .95); GS.chapel(k, x, z, 5 if big else 4, F, 24 if big else 17, *(('gold', None, 0, 10, False) if big else dn[1 + 2 * (i // 2 % 2)]))
-    for z in range(cz + 7, cz + 25):
-        for q in (-1, 0, 1): [g.set(cx + q, F + v, z, AIR) for v in range(1, 5)]; g.set(cx + q, F, z, 'red_nether_bricks' if (q + z) % 2 else 'smooth_quartz') if z < cz + 22 else None
-    for z in (cz + 20, cz + 19):
+        an = i * math.pi / 4 + math.pi / 4; big = i % 2 == 1; d = 13.6 if big else 15.6; x, z = round(cx + math.cos(an) * d), round(cz + math.sin(an) * d * .95); GS.chapel(k, x, z, 5 if big else 4, F, 23 if big else 16, *(('gold', None, 0, 10, False) if big else (('green', 'white2', 0, 10, True), ('green', 'white2', 24, 8, False))[i // 2 % 2]))
+    for z in range(cz + 7, cz + 22):
+        for q in (-1, 0, 1): [g.set(cx + q, F + v, z, AIR) for v in range(1, 5)]; g.set(cx + q, F, z, 'red_nether_bricks' if (q + z) % 2 else 'smooth_quartz') if z < cz + 20 else None
+    for z in (cz + 18, cz + 17):
         for q in (-2, 2): [g.set(cx + q, F + v, z, T.b) for v in range(1, 5)]
         for q in (-1, 0, 1): g.set(cx + q, F + 5, z, T.b)
-    k.carpet(cx, cz - 1, cx, cz + 20, F + 1, 'red_wool')
+    k.carpet(cx, cz - 1, cx, cz + 18, F + 1, 'red_wool')
+    # ------------------------------------------------------------------------------------ below, between the hill and the river: the arsenal, the king of cannon, the king of bells, houses of logs
+    x0, x1 = 146, 192; t = k.hall(x0, 92, x1, 105, 0, (7, 7), bay=6, wide=1, role='wall', plinth=2); k.roof(x0, 92, x1, 105, t + 1, 'x', 1.5, 1, hip=1.5, crest=False)
+    [k.arch(x, 0, 92, 'north', 1, 5, 3, orders=1) for x in (158, 180)]
+    for v in range(1, 9): g.set(x0 + 3, v, 103, S('ladder', facing='north', waterlogged='false')); g.set(x0 + 3, v, 104, '#wall')
+    g.set(x0 + 3, 8, 103, AIR)
+    for x in range(x0 + 7, x1 - 3, 6): k.bed(x, 8, 95, 'north'); k.chandelier(x, 6, 98, 1)
+    k.chest(x1 - 3, 1, 95, 'south'); k.chest(x1 - 3, 8, 95, 'south'); k.chest(x0 + 6, 1, 95, 'south'); k.table(166, 98, 172, 99, 1)
+    GS.cannon(k, GX - 14, 97, 0); bell(k, GX + 22, 99, 0)
     # ------------------------------------------------------------------------------------ what grows and stands about; the snow
-    for x, z, h, r in ((26, 130, 12, 3), (W - 27, 130, 13, 3), (56, 172, 11, 3), (W - 57, 172, 12, 3), (14, 118, 12, 3), (W - 15, 118, 12, 3), (14, 70, 12, 3), (W - 15, 70, 11, 3), (14, 30, 12, 3), (W - 15, 30, 13, 3), (30, 12, 10, 2) if False else (60, 130, 10, 3), (90, 130, 10, 3)): k.tree(x, z, 0, 'spruce', h, r)
+    k.gate = dict(z=ZF + 7, half=2, y=(1, 7), under=(ZF + 8, ZF + 16), x=GX); k.start = (GX, 1, ZF + 19); k.way_in = GX
+    for x, z, y in ((SX - 13, 70, L1), (SX + 13, 70, L1), (GX - 9, 96, 0), (GX + 9, 92, 0), (56, 72, L1), (156, 72, L1)): k.lamp(x, z, y)
+    for x, z, h, r in ((20, 60, 12, 3), (192, 74, 13, 3), (60, 12, 11, 3), (178, 74, 10, 2), (112, 26, 10, 2), (94, 24, 11, 2)): k.tree(x, z, L1 if 24 < x < 186 and z > 16 else 0, 'spruce', h, r)
+    QT.pack(k, [(4, 4, 206, ZF - 4)], keep=[(GX - 5, 82, SX + 6, ZF), (SX - 10, 66, SX + 10, 80)], seed=9, most=34, high=30)
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(3, fl(FY.bed, tree='spruce', h=9, soil='snow_block', flowers=('sweet_berry_bush[age=3]', 'fern', 'fern'), hedge=None, dens=.3)), (2, fl(FY.stores)), (2, fl(FY.well)), (2, fl(FY.wagon, load='spruce_log[axis=x]')), (3, fl(FY.butts)), (2, fl(FY.booth))]
-    for x, z in ((C - 13, 112), (C + 13, 112), (C - 13, 88), (C + 13, 88), (C - 9, 134), (C + 9, 134)): k.lamp(x, z, L1 if z < 122 else 0)
-    FY.fill(k, C, [(13, 124, W - 14, 176), (22, 78, W - 23, 116), (22, 20, W - 23, 60)], KD)
+    KD = [(2, fl(FY.stores)), (2, fl(FY.bed, tree='spruce', h=9, soil='snow_block', flowers=('sweet_berry_bush[age=3]', 'fern', 'fern'), hedge=None, dens=.3)), (1, fl(FY.crate)), (2, fl(FY.wagon, load='spruce_log[axis=x]')), (2, fl(FY.well)), (2, fl(FY.booth))]
+    FY.fill(k, SX, [(6, 6, 204, ZF - 6)], KD, gap=1, pairs=False, aisle=4)
     drifts(k); GS.snowcap(k)
-    k.gate = dict(z=187, half=2, y=(1, 7), under=(188, 195), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(24, H, 179, 1); k.gunstand(W - 25, H, 179, 1); k.gunstand(27, H, 9, 1); k.gunstand(W - 28, H, 9, 1)
+    k.gunstand(46, H, ZF - 1, 1); k.gunstand(146, H, ZF - 1, 1); k.gunstand(168, H, ZF - 1, 1); k.gunstand(24, H, ZF - 1, 1)
     return k
 
 
@@ -196,9 +199,9 @@ def terem(k, x0, z0, y, P):
 
 
 def drifts(k):
-    g = k.g; L = lattice(91); K = [(x, z, y) for x in range(8, W - 8) for z in range(8, 184) for y in (0, L1, L2) if (g.get(x, y, z) or '').startswith('#pave') and g.empty(x, y + 1, z)]
+    g = k.g; L = lattice(91); K = [(x, z, y) for x in range(4, 206) for z in range(4, 114) for y in (0, L1, L2) if (g.get(x, y, z) or '').startswith('#pave') and g.empty(x, y + 1, z)]
     for (x, z, y), a in zip(K, cloud(L, [q[0] for q in K], [0] * len(K), [q[1] for q in K], 6)):
-        if a > .6 and abs(x - C) > 5: g.set(x, y + 1, z, 'snow[layers=%d]' % min(5, 1 + int((a - .6) * 16)))
+        if a > .6 and abs(x - 100) > 9: g.set(x, y + 1, z, 'snow[layers=%d]' % min(5, 1 + int((a - .6) * 16)))
 
 
 CASTLES = {'folk_snow': kremlin}

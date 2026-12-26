@@ -1167,9 +1167,9 @@ class Castle:
     done = False
 
     def bounds(self):
-        """What the plan takes in; its gate in the middle of it."""
+        """What the plan takes in; its gate in the middle of it, unless it says itself where one comes in."""
         solid = [k for k, s in self.g.c.items() if s != AIR]; lo = [min(p[k] for p in solid) for k in range(3)]; hi = [max(p[k] for p in solid) for k in range(3)]
-        if self.gate: m = max(self.gate['x'] - lo[0], hi[0] - self.gate['x']); lo[0], hi[0] = self.gate['x'] - m, self.gate['x'] + m
+        if self.gate and getattr(self, 'way_in', None) is None: m = max(self.gate['x'] - lo[0], hi[0] - self.gate['x']); lo[0], hi[0] = self.gate['x'] - m, self.gate['x'] + m
         return lo, hi
 
     def finish(self):

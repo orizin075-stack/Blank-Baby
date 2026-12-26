@@ -768,6 +768,7 @@ public final class Realms extends SavedData {
     /** How far from the middle of the town the middle of its castle lies: before the gate, over a strip of open ground. */
     private static BlockPos ward(Realm r, Plan p, int side, int across, int out) {
         int q = r.half + 9 + p.d / 2 + out;
+        across -= p.door < 0 ? 0 : Math.clamp(p.door - p.w / 2, -30, 30);     // (a castle whose gate is at one end of it is moved along, so that its gate comes nearer the town's)
         return r.center.offset(side == 0 ? across : side == 1 ? q : side == 2 ? -across : -q, 0, side == 0 ? -q : side == 1 ? across : side == 2 ? q : -across);
     }
 

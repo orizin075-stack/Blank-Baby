@@ -118,6 +118,17 @@ final class Terrace {
         };
     }
 
+    /** Is there somewhere to stand, no more than so much over or under this. */
+    private static boolean level(ServerLevel l, int x, int y, int z, int by) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int h = y - by; h <= y + by; h++) {
+            if (!l.getBlockState(p.set(x, h, z)).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 1, z)).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 2, z)).getCollisionShape(l, p).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** How many steps from the door to the ground; -1 if it would be a cliff or a lake. */
     static int approach(ServerLevel l, Realm r, Lot lot, Plan p) {
         BlockPos a = sill(lot, p);
@@ -125,7 +136,8 @@ final class Terrace {
         for (int i = 0; i <= 15; i++) {
             int g = lies(l, r, a.getX() + d.getStepX() * i, a.getZ() + d.getStepZ() * i);
             if (g == Land.WET || g == Land.BUILT) {
-                return i > 0 && g == Land.BUILT ? i : -1;
+                // (r114, in the tests: a street four blocks over the door, one pace before it: it cannot be cut, and nobody came in) a street or a yard counts if one gets up or down to it in so many steps
+                return i > 0 && g == Land.BUILT && level(l, a.getX() + d.getStepX() * i, lot.y, a.getZ() + d.getStepZ() * i, i + 1) ? i : -1;
             }
             if (Math.abs(g - lot.y) <= i) {
                 return i;
@@ -351,7 +363,7 @@ final class Terrace {
         Direction side = out.getClockWise();
         int cur = lot.y;
         BlockPos c = from;
-        for (int i = 0; i < 18; i++, c = c.relative(out)) {
+        for (int i = 0; i < 28; i++, c = c.relative(out)) {
             if (taken.test(c.getX(), c.getZ())) {
                 break;
             }
@@ -421,7 +433,7 @@ final class Terrace {
     /** (after the world was left and come back to) The end of the steps that are there. */
     static BlockPos foot(ServerLevel l, Lot lot, Plan p) {
         BlockPos c = sill(lot, p);
-        for (int i = 0; i < 18 && Land.ground(l, c.getX(), c.getZ()) == Land.BUILT; i++) {
+        for (int i = 0; i < 28 && Land.ground(l, c.getX(), c.getZ()) == Land.BUILT; i++) {
             c = c.relative(out(lot));
         }
         return c;

@@ -1,76 +1,82 @@
 """palace_terra.py (r114, the user: "城全部していいよ", "もっとファンタジとかも参考にね　荘厳に美しく"): the red earth's city on its rock. What the pueblo of Taos does, houses set back one over another five high with ladders between, is done here to a whole hill, as the ksar of Aït Benhaddou climbs its slope; walls with towers that draw in upward and carved heads; a ward with
 market, granaries, ovens and acacias; terraces that rise to either hand of one great stair, water led down beside it from basin to basin; and on top the great hall of Djenné, its ribs and points, three towers before it, the middle one eighty over the plain, white domes to its sides. Mud in three tones, pale frames, a line of turquoise."""
-import math
+import math, random
 from granddark import *  # noqa: F401,F403
 from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_terra as GT
 import fillyard as FY
+import grandshift as SH
+import quarter as QT
 
-C, W, D = 75, 151, 201
+C = 104
 LV = (0, 8, 16, 24, 32)
 
 
 def ksar(P):
+    """(the user: "横に広くてもいいんよ") Broadside to the plain as the ksar lies on its slope: a wall two hundred long, four terraces behind it one over another, broad and shallow, each crowded with houses of every size; the great stair a little to one side, a lesser at the other end; on the height the great hall in the middle, a keep at either end of the ridge."""
     k = Castle('castle', P, 51, work='lintel bracket frieze blind', frieze=('orange_glazed_terracotta white_terracotta', dict(lay='two')), wall=('packed_mud mud_bricks', dict(foot=2)), red=('orange_terracotta mud_bricks', dict(foot=2)), lime=('white_terracotta smooth_sandstone', dict()), teal=('oxidized_cut_copper', dict()),
                rock=('red_sandstone terracotta brown_terracotta red_sandstone', dict(wild=True, base=.35, cloud=1., foot=5, scale=4)), base=('mud_bricks', dict()), trim=('smooth_sandstone sandstone', dict()), pale=('smooth_sandstone sandstone', dict()), roof=('packed_mud mud_bricks', dict()), floor=('packed_mud', dict(foot=0)),
                beam=('stripped_acacia_log[axis=x]', dict()), glass=('yellow_stained_glass_pane', dict()), pave=('terracotta mud_bricks', dict(lay='tile')))
-    k.stains = ('red', 'yellow', 'orange', 'light_blue'); k.hangs = (8, 'yellow_wool', 'red_wool', 'black_wool'); k.mid = (C, 100)
-    g = k.g; T, W_ = Mat('trim'), Mat('wall'); H = 13; R = g.rng
-    k.pave(8, 8, W - 9, 190, 0, '#pave')
-    # ------------------------------------------------------------------------------------ the dry bed before it, a bridge of palm trunks and stone
-    for x in range(4, W - 4):
-        for z in range(188, 197):
-            e = x in (4, W - 5) or z in (188, 196); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, 'mud_brick_wall' if x % 3 else '#wall') if z == 196 and abs(x - C) > 5 else None
-    for z in range(186, D):
-        for q in range(-5, 6): g.set(C + q, 0, z, '#pave' if abs(q) < 5 else '#wall'); k.floors[(C + q, z)] = 0; (g.set(C + q, 1, z, '#wall'), g.set(C + q, 2, z, 'mud_brick_wall' if z % 5 else '#wall'), g.set(C + q, 3, z, lantern()) if z % 5 == 0 else None) if abs(q) == 5 else None
-    # ------------------------------------------------------------------------------------ the wall, its towers, the gate
-    for a, b, f in (((9, 184), (C - 14, 184), 'south'), ((C + 14, 184), (W - 10, 184), 'south'), ((9, 9), (9, 184), 'west'), ((W - 10, 9), (W - 10, 184), 'east'), ((9, 9), (W - 10, 9), 'north')): GT.wallrun(k, a, b, f, 0, H)
-    for x, z, h, r in ((11, 182, 33, 6), (W - 12, 182, 37, 6), (11, 11, 27, 6), (W - 12, 11, 30, 6), (36, 184, 22, 5), (W - 37, 184, 25, 5), (10, 146, 21, 5), (W - 11, 146, 23, 5), (10, 108, 24, 5), (W - 11, 108, 21, 5), (10, 70, 21, 5), (W - 11, 70, 24, 5), (10, 38, 20, 4), (W - 11, 38, 20, 4), (44, 10, 21, 4), (W - 45, 10, 23, 4)):
-        GT.kasbah(k, x, z, r, r, 0, h, carve=True, role='red' if (x + z) % 3 == 0 else 'wall'); f = 'north' if z > 180 else 'south' if z < 12 else 'east' if x < C else 'west'; dx, dz = DIRS[f]
+    k.stains = ('red', 'yellow', 'orange', 'light_blue'); k.hangs = (8, 'yellow_wool', 'red_wool', 'black_wool'); k.mid = (C, 60)
+    g = k.g; T, W_ = Mat('trim'), Mat('wall'); H = 12; R = random.Random(8); L = lattice(9); ZF = 122; X0, X1 = 8, 206
+    k.pave(X0, 90, X1, ZF, 0, '#pave')
+    # ------------------------------------------------------------------------------------ the river bed, a thread of water in it, palms; the bridge
+    for x in range(0, 214):
+        for z in range(ZF + 3, ZF + 17):
+            n = (float(L[x // 9 & 63, 2, z // 9 & 63]) - .5) * 5; m = ZF + 10 + 2.4 * math.sin(x * .06); s = 'water[level=0]' if abs(z - m) < 3 + n * .3 else 'red_sand' if (x * 3 + z) % 5 else 'coarse_dirt'; g.set(x, 0, z, s); k.floors[(x, z)] = 0
+    for x, h in ((14, 8), (40, 7), (62, 9), (140, 8), (166, 9), (196, 7)): z = ZF + 14; k.tree(x, z, 0, 'palm', h, 3)
+    for z in range(ZF, ZF + 19):
+        for q in range(-5, 6): g.set(C + q, 0, z, '#pave' if abs(q) < 5 else '#wall'); k.floors[(C + q, z)] = 0; (g.set(C + q, 1, z, '#wall'), g.set(C + q, 2, z, 'mud_brick_wall' if z % 5 else '#wall'), g.set(C + q, 3, z, lantern()) if z % 5 == 0 else None) if abs(q) == 5 and z > ZF + 2 else None
+    # ------------------------------------------------------------------------------------ the wall along the plain, its towers of all sizes; at the sides it climbs with the hill
+    GT.wallrun(k, (X0, ZF), (C - 14, ZF), 'south', 0, H); GT.wallrun(k, (C + 14, ZF), (X1, ZF), 'south', 0, H); GT.wallrun(k, (X0, 88), (X0, ZF), 'west', 0, H); GT.wallrun(k, (X1, 88), (X1, ZF), 'east', 0, H)
+    for i, (x, z, r, h) in enumerate(((X0 + 2, ZF - 2, 6, 31), (X1 - 2, ZF - 2, 7, 38), (28, ZF, 4, 18), (46, ZF, 5, 25), (C + 32, ZF, 4, 17), (C + 52, ZF, 6, 30), (178, ZF, 4, 20), (X0 + 1, 100, 4, 21), (X1 - 1, 98, 5, 24))):
+        GT.kasbah(k, x, z, r, r, 0, h, carve=True, role='red' if i % 3 == 0 else 'wall'); f = 'north' if z > ZF - 4 else 'east' if x < C else 'west'; dx, dz = DIRS[f]
         for o in range(r - 2, r + 3): [g.set(x + dx * o, v, z + dz * o, AIR) for v in (1, 2, 3)]
-        for v in range(1, H + 2): X, Z = x - dx * (r - 3) + dz * (r - 3), z - dz * (r - 3) + dx * (r - 3); g.set(X, v, Z, S('ladder', facing=f, waterlogged='false')); g.put(X - dx, v, Z - dz, W_.b)
-        for v in (H + 1, H + 2, H + 3): [(g.set(x + o * dz, v, z + o * dx, AIR), g.set(x - o * dz, v, z - o * dx, AIR)) for o in range(0, r + 2)] if False else None
-    gate(k)
-    for s, x0 in ((1, W - 52), (-1, 51)):                               # up to the walk from within
+        if r > 3:
+            for v in range(1, H + 2): X, Z = x - dx * (r - 3) + dz * (r - 3), z - dz * (r - 3) + dx * (r - 3); g.set(X, v, Z, S('ladder', facing=f, waterlogged='false')); g.put(X - dx, v, Z - dz, W_.b)
+    with SH.at(k, 0, 0, ZF - 184): gate(k)
+    for s, x0 in ((1, C + 22), (-1, C - 22)):                           # up to the walk from within
         for i in range(H):
             x = x0 + s * i
-            for z in (179, 180): g.set(x, i + 1, z, T.st('east' if s > 0 else 'west')); [g.set(x, y, z, W_.b) for y in range(1, i + 1)]; [g.set(x, y, z, AIR) for y in range(i + 2, i + 6)]
-        for x in (x0 + s * H, x0 + s * (H + 1)): [g.set(x, y, z, '#pave' if y == H else W_.b) for y in range(1, H + 1) for z in (179, 180)]; [g.set(x, H + v, z, AIR) for v in (1, 2) for z in (179, 180, 181)]
-    # ------------------------------------------------------------------------------------ the hill: rock at its flanks, four terraces, on each houses on houses
-    k.crag(lambda x, z: min(60 - abs(x - C), z - 14, 132 - z), 8, reach=5, x0=12, x1=W - 13, z0=12, z1=140, seed=3, rough=1.6)
-    k.crag(lambda x, z: min(48 - abs(x - C), z - 14, 112 - z), 16, reach=3, x0=16, x1=W - 17, z0=12, z1=120, seed=4, rough=1.4)
-    k.crag(lambda x, z: min(37 - abs(x - C), z - 14, 90 - z), 24, reach=3, x0=24, x1=W - 25, z0=12, z1=98, seed=5, rough=1.4)
-    k.crag(lambda x, z: min(28 - abs(x - C), z - 14, 68 - z), 32, reach=3, x0=34, x1=W - 35, z0=12, z1=76, seed=6, rough=1.2)
-    for z1, y0 in ((132, 0), (112, 8), (90, 16), (68, 24)):
-        for x in range(C - 8, C + 9): [g.set(x, y, z, '#pave' if y in (y0, y0 + 8) else W_.b) for z in range(z1 - 1, z1 + 1) for y in range(y0, y0 + 9)]
-        k.flight(C, y0, z1 + 8, 8, 'north', 5, role='trim', under='wall'); [g.set(C + q, y0 + 8 + v, z, AIR) for q in range(-5, 6) for z in range(z1 - 5, z1 + 1) for v in range(1, 7)]
-        for z in range(z1 - 6, z1): [g.set(C + q, y0 + 8, z, '#pave') for q in range(-6, 7)]
-        for s in (-1, 1): fall(k, C + s * 9, z1, y0 + 8, y0)
-    # the houses: rows along each terrace's edge, two and three high, the upper set back
-    rows = {8: (128, 60), 16: (108, 48), 24: (86, 37)}
-    for y, (z1, w) in rows.items():
+            for z in (ZF - 5, ZF - 4): g.set(x, i + 1, z, T.st('east' if s > 0 else 'west')); [g.set(x, y, z, W_.b) for y in range(1, i + 1)]; [g.set(x, y, z, AIR) for y in range(i + 2, i + 6)]
+        for x in (x0 + s * H, x0 + s * (H + 1)): [g.set(x, y, z, '#pave' if y == H else W_.b) for y in range(1, H + 1) for z in (ZF - 5, ZF - 4)]; [g.set(x, H + v, z, AIR) for v in (1, 2) for z in (ZF - 5, ZF - 4, ZF - 3)]
+    # ------------------------------------------------------------------------------------ the hill: four terraces, broad and shallow, their ends falling away as rock
+    terr = ((8, 99, 95), (16, 81, 84), (24, 63, 70), (32, 45, 52))         # how high, where its front is, how far it runs to either side
+    for n, (y, z1, hw) in enumerate(terr): k.crag(lambda x, z, hw=hw, z1=z1, n=n: min(hw - abs(x - C - (n - 1) * 3 * (n < 3)), z - 4 - n * .5, z1 - z), y, reach=4, x0=2, x1=212, z0=2, z1=z1 + 8, seed=3 + n, rough=1.8)
+    SX = (C, C - 4, C - 4, C)
+    for n, (y, z1, hw) in enumerate(terr):
+        X = SX[n]; y0 = y - 8
+        for x in range(X - 8, X + 9): [g.set(x, h, z, '#pave' if h in (y0, y) else W_.b) for z in range(z1 - 1, z1 + 1) for h in range(y0, y + 1)]
+        k.flight(X, y0, z1 + 8, 8, 'north', 5 - (n > 0), role='trim', under='wall'); [g.set(X + q, y + v, z, AIR) for q in range(-5, 6) for z in range(z1 - 5, z1 + 1) for v in range(1, 7)]
+        for z in range(z1 - 6, z1): [g.set(X + q, y, z, '#pave') for q in range(-6, 7)]
+        fall(k, X - 9, z1, y, y0); fall(k, X + 9, z1, y, y0) if n % 2 == 0 else None
+        for e in ((-1, 1) if n < 3 else ()):                            # and a narrow stair near either end
+            X2 = C + e * (hw - 20 - n * 5)
+            for x in range(X2 - 3, X2 + 4): [g.set(x, h, z, '#pave' if h in (y0, y) else W_.b) for z in range(z1 - 1, z1 + 1) for h in range(y0, y + 1)]
+            k.flight(X2, y0, z1 + 8, 8, 'north', 1, role='trim', under='wall'); [g.set(X2 + q, y + v, z, AIR) for q in range(-1, 2) for z in range(z1 - 2, z1 + 1) for v in range(1, 5)]
+    # ------------------------------------------------------------------------------------ on the height the great hall; a keep at either end of the ridge
+    with SH.at(k, 0, 0, -10): hall(k, 32, P)
+    for x, z, y, r, h, ro in ((C - 58, 30, 24, 7, 38, 'red'), (C + 60, 34, 24, 6, 30, 'wall'), (C + 78, 52, 16, 5, 22, 'red'), (C - 78, 48, 16, 5, 20, 'wall')):
+        GT.kasbah(k, x, z, r, r, y, h, carve=True, role=ro); [g.set(x, y + v, z + o, AIR) for v in (1, 2, 3) for o in range(r - 2, r + 3)]
+        for v in range(1, h): g.set(x - r + 3, y + v, z, S('ladder', facing='east', waterlogged='false')); g.put(x - r + 2, y + v, z, W_.b)
+        k.chest(x + 1, y + 1, z - r + 3, 'south'); k.chest(x + 1, y + 13, z - r + 4, 'south')
+    # ------------------------------------------------------------------------------------ the houses: stepped ones along every terrace, then the town's own, sheds against the walls, ovens, granaries
+    for y, z1, hw in ((8, 96, 90), (16, 78, 78), (24, 60, 64)):
         for s in (-1, 1):
-            x = 16
-            while x + 4 <= w - 3:
-                a = R.choice((4, 4, 5)); b = R.choice((4, 5)); stack(k, C + s * (x + a - 4), z1 - b, a, b, y, R.choice((2, 2, 3)), 'south'); x += 2 * a + 3
-            z = z1 - 19
-            while z - 8 > 16: stack(k, C + s * (w - 4), z - 4, 3, 4, y, 1 + (z % 3 == 0), 'south'); z -= 15             # and down its flanks
-    # ------------------------------------------------------------------------------------ the great hall on the height
-    hall(k, 32, P)
-    # ------------------------------------------------------------------------------------ the ward: market, granaries, ovens, a well under the acacias
-    for x, z, h, r in ((30, 154, 8, 5), (W - 31, 154, 8, 5), (54, 150, 8, 5), (W - 55, 152, 8, 5), (24, 150, 7, 4), (W - 25, 150, 7, 4)): k.tree(x, z, 0, 'acacia', h, r)
-    for s in (-1, 1):
-        for i, x in enumerate((44, 52, 60)): GT.granary(k, C + s * (x - 4), 144 + (i % 2) * 7, 0)
-        for z in (158, 166): [GT.stall(k, C + s * x, z, 0, c) for x, c in ((18, 'orange'), (27, 'white'))]
-        stack(k, C + s * 52, 168, 5, 4, 0, 2, 'north'); stack(k, C + s * 40, 168, 4, 4, 0, 1, 'north')
-    k.fountain(C - 22, 148, 0, 3); k.fountain(C + 22, 148, 0, 3); k.masu(C - 11, 152, C + 11, 170, 0, 8, 'e', 159, half=2)
-    for x, z in ((C - 13, 144), (C + 13, 144), (C - 13, 174), (C + 13, 174)): k.lamp(x, z, 0)
+            x = 14
+            while x < hw - 6:
+                a, b, n = R.choice(((3, 3, 1), (4, 4, 2), (5, 5, 3), (4, 5, 3), (6, 4, 2), (3, 4, 2), (5, 4, 1), (6, 5, 4 if y > 8 else 3))); X = C + s * (x + a); w = R.randrange(3)
+                if all((g.get(X + p, y, z1 - b - w + q) or '').startswith('#pave') and g.empty(X + p, y + 1, z1 - b - w + q) for p in (-a, 0, a) for q in (-b, 0, b)): stack(k, X, z1 - b - w, a, b, y, n, 'south')
+                x += 2 * a + R.choice((1, 2, 3, 4))
+    for x, z, h, r in ((30, 112, 8, 5), (C + 46, 110, 8, 5), (188, 110, 7, 4)): k.tree(x, z, 0, 'acacia', h, r)
+    for x, z in ((58, 108), (66, 110), (150, 108)): GT.granary(k, x, z, 0)
+    k.gate = dict(z=ZF - 1, half=2, y=(1, 7), under=(ZF + 3, ZF + 15), x=C); k.start = (C, 1, ZF + 18)
+    QT.pack(k, [(10, 100, 204, ZF - 4)] + [(C - hw, 8, C + hw, z1) for y, z1, hw in terr], keep=[(C - 6, 94, C + 6, ZF), (C - 12, 45, C + 8, 99)], seed=4, most=40, high=24, order=('shop_1', 'cot_1', 'home_1', 'shop_3', 'hall_1', 'cot_2', 'shop_4', 'shop_2', 'hall_3', 'cot_3', 'shop_5', 'hall_4', 'store', 'tavern', 'forge'))
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(2, fl(FY.stores)), (3, fl(FY.bed, tree='acacia', h=6, soil='coarse_dirt', flowers=('dead_bush', 'orange_tulip', 'dead_bush'), hedge=None)), (2, oven), (2, fl(FY.wagon)), (2, fl(FY.booth)), (3, fl(FY.butts))]
-    FY.fill(k, C, [(14, 134, W - 15, 180), (18, 16, W - 19, 130)], KD)
-    k.gate = dict(z=183, half=2, y=(1, 7), under=(188, 195), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(24, H, 183, 1); k.gunstand(W - 25, H, 183, 1); k.gunstand(28, H, 10, 1); k.gunstand(W - 29, H, 10, 1)
+    KD = [(2, oven), (1, fl(FY.crate)), (2, fl(FY.stores)), (2, fl(FY.booth)), (1, fl(FY.crate)), (2, fl(FY.wagon)), (2, fl(FY.bed, tree=None, soil='coarse_dirt', flowers=('dead_bush', 'orange_tulip', 'dead_bush'), hedge=None, edge='pale'))]
+    FY.fill(k, C, [(10, 8, 204, ZF - 4)], KD, gap=1, pairs=False, aisle=5)
+    k.gunstand(38, H, ZF - 1, 1); k.gunstand(146, H, ZF - 1, 1); k.gunstand(170, H, ZF - 1, 1); k.gunstand(20, H, ZF - 1, 1)
     return k
 
 

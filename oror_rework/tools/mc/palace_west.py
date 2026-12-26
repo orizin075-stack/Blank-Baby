@@ -6,74 +6,71 @@ from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_west as GW
 import fillyard as FY
+import grandshift as SH
+import quarter as QT
 
 C, W, D = 72, 145, 201
 L1, L2 = 12, 21                                                         # the lower court, the palace's step
 
 
 def swan(P):
+    """(the user: "横に広くてもいいんよ") Along its ridge, as one sees it from the bridge over the gorge: at the right the red gatehouse and the ward with its houses; the lower court in the middle, the great keep over it; at the left end, high over the lake, the palace, broadside."""
     k = Castle('castle', P, 11, frieze=('blue_glazed_terracotta chiseled_quartz_block', dict(lay='two')), wall=('smooth_quartz quartz_bricks', dict(course=6)), base=('tuff_bricks', dict()), rock=('stone andesite tuff', dict(vary=.5)), trim=('polished_tuff', dict()),
                brick=('bricks', dict()), roof=('dark_prismarine warped_planks', dict(course=4)), tile=('bricks mangrove_planks', dict(course=4)), floor=('spruce_planks', dict()), beam=('dark_oak_planks', dict()), glass=('light_blue_stained_glass_pane', dict()), pave=('polished_andesite stone_bricks', dict(lay='tile')))
-    k.stains = ('blue', 'light_blue', 'yellow', 'red'); k.hangs = (8, 'blue_wool', 'white_wool', 'gold_block'); k.slim = (1.3, 1.0); k.post = 'diorite_wall'; k.mid = (C, 100)
-    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base')
-    # ------------------------------------------------------------------------------------ the ward, the moat about its front, the bridge on arches
-    k.pave(10, 104, W - 11, 176, 0, '#pave')
-    for x in range(4, W - 4):
-        for z in range(180, 194):
-            e = x in (4, W - 5) or z in (180, 193); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0
-            if z == 193 and abs(x - C) > 5: g.set(x, 1, z, T.b if x % 6 == 0 else T.wl)
-    for z in range(178, D):
+    k.stains = ('blue', 'light_blue', 'yellow', 'red'); k.hangs = (8, 'blue_wool', 'white_wool', 'gold_block'); k.slim = (1.3, 1.0); k.post = 'diorite_wall'; k.mid = (100, 60)
+    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base'); X0, XE, GX, H = 64, 196, 158, 13; FX = 124; L = lattice(5)
+    # ------------------------------------------------------------------------------------ the lake at the foot of the palace, the moat that runs into it, the bridge on arches
+    for x in range(0, XE + 6):
+        for z in range(70, 128):
+            n = (float(L[x // 6 & 63, 1, z // 6 & 63]) - .5) * 10
+            lake = x < X0 + 2 and z > 78 and ((x - 34) / (37 + n * .6)) ** 2 + ((z - 98) / (27 + n * .5)) ** 2 < 1; mt = 114 <= z <= 124 and x >= 40
+            if lake or mt and not (z in (114, 124) or x == XE + 5): g.set(x, 0, z, 'water[level=0]'); k.floors[(x, z)] = 0
+            elif mt: g.set(x, 0, z, '#base'); k.floors[(x, z)] = 0; g.set(x, 1, z, T.b if x % 6 == 0 else T.wl) if z == 124 and x > 66 and abs(x - GX) > 5 else None
+    for (x, z) in [(x, z) for x in range(0, 70) for z in range(76, 128) if (g.get(x, 0, z) or '').endswith('water[level=0]')]:
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1): g.put(x + dx, 0, z + dz, 'moss_block' if (x * 3 + z) % 3 else 'stone')
+        if g.rng.random() < .03: g.set(x, 1, z, 'lily_pad')
+    for z in range(110, 128):
         for q in range(-5, 6):
-            g.set(C + q, 0, z, T.b if abs(q) == 5 else '#pave'); k.floors[(C + q, z)] = 0
-            if abs(q) == 5: g.set(C + q, 1, z, T.b if z % 7 == 4 else T.wl); (g.set(C + q, 2, z, T.b), g.set(C + q, 3, z, lantern())) if z % 7 == 4 else None
-    # ------------------------------------------------------------------------------------ the outer wall
-    H = 14
-    k.curtain(8, 177, W - 9, 177, 0, H, 'south', bay=9, stairs=((16, 1), (112, -1))); k.curtain(8, 100, 8, 177, 0, H, 'west', bay=9); k.curtain(W - 9, 177, W - 9, 100, 0, H, 'east', bay=9)
-    for x, h, rf in ((9, 32, 26), (W - 10, 36, 28)): t = k.tower(x, 176, 5, 0, h, belts=(13, 23), roof=None, crown=False, n=6, floors=(7, 14, 20, 26), a0=30, foot=2.0, wh=4, door='east' if x < C else 'west'); k.lanterned(x, 176, 6, t, rf)
-    for x in (33, W - 34): k.tower(x, 178, 4, 0, 19, belts=(10,), headh=5, n=3, a0=40, floors=(7, 14), head=1, door='north')
-    for z in (139,):
-        for x in (8, W - 9): k.tower(x, z, 4, 0, 24, belts=(13,), headh=5, roof=17, n=4, a0=0, floors=(7, 14), door='east' if x < C else 'west')
-    redgate(k, H)
-    # ------------------------------------------------------------------------------------ the ward: gardens, basins, the stables and the kitchens along the walls
-    for x0 in (30, W - 31 - 30):
-        k.parterre(x0, 118, x0 + 30, 142, 0); k.fountain(x0 + 15, 130, 0, 5)
-        for dx in (3, 27): [k.tree(x0 + dx, 118 + dz, 0, 'cypress', 9, 2) for dz in (3, 21)]
-    for x0, f in ((14, 'east'), (W - 15 - 10, 'west')):
-        t = k.hall(x0, 146, x0 + 10, 168, 0, (6, 5), bay=6, wide=1, role='brick', sides='nsew'); k.roof(x0, 146, x0 + 10, 168, t + 1, 'z', 1.7, 1, dormers=1, chim=((157, 1),)); [k.arch(x0 + 10 if f == 'east' else x0, 0, z, f, 1, 4, 3, orders=1) for z in (151, 163)]; k.table(x0 + 4, 155, x0 + 6, 157, 1); [k.bed(x0 + 5, 7, z, 'south') for z in (149, 153, 159)]; k.chest(x0 + 5, 7, 165, 'north'); k.chest(x0 + 5, 1, 165, 'north')
-        for v in range(1, 7): g.set(x0 + 2, v, 148, S('ladder', facing='south', waterlogged='false'))
-        [g.set(x0 + 2, v, 148, AIR) for v in (7, 8)]
-    k.masu(C - 11, 146, C + 11, 164, 0, 8, 'w', 153, half=2)
-    for x, z in ((C - 14, 116), (C + 14, 116), (C - 14, 144), (C + 14, 144), (46, 160), (W - 47, 160), (30, 112), (W - 31, 112)): k.lamp(x, z, 0)
-    for x, z, h in ((33, 156, 8), (W - 34, 156, 9), (50, 170, 8), (W - 51, 170, 8)): k.tree(x, z, 0, 'oak', h, 4)
-    # ------------------------------------------------------------------------------------ the first step: rock below, masonry above, two falls
-    step(k, 12, 58, W - 13, 100, 0, L1); step(k, 12, 8, W - 13, 60, 0, L1)
-    for s in (-1, 1): fall(k, C + s * 34, 101, L1, 0)
-    k.flight(C, 0, 100 + L1, L1, 'north', 5, rail=True)
-    for z in range(94, 101): [g.set(C + q, y, z, AIR) for q in range(-5, 6) for y in range(L1 + 1, L1 + 7)]
-    for a, b in ((14, C - 11), (C + 11, W - 15)):
-        for x in range(a, b + 1): g.set(x, L1 + 1, 100, T.b if (x - a) % 5 == 0 else T.wl); g.set(x, L1 + 2, 100, T.sb()) if (x - a) % 5 == 0 else None
-    for s in (-1, 1): k.tower(C + s * 9, 99, 3, 0, 30, belts=(12, 20), headh=5, foot=1.8, roof=17, n=4, floors=(12, 19, 25), win=6)
-    for q in range(-7, 8):                                              # the arch between them, a walk over it
-        c = 22 + int(round(3 * (1 - (q / 7) ** 2)))
-        for z in (98, 99, 100): [g.set(C + q, y, z, T.b if y == c else W_.b) for y in range(c, 28)]; g.set(C + q, 28, z, '#pave' if z == 99 else T.b if q % 2 else T.sb()); [g.set(C + q, y, z, AIR) for y in range(L1 + 1, c)]
-    # ------------------------------------------------------------------------------------ the lower court: the knights' house, the bower, the keep and the chapel
-    knights(k); bower(k); berg(k, 34, 44)
-    k.chapel(108, 46, L1) if False else None
-    k.fountain(C, 78, L1, 5)
-    for x, z in ((C - 13, 92), (C + 13, 92), (C - 13, 68), (C + 13, 68)): k.lamp(x, z, L1); 
-    for s in (-1, 1): k.tree(C + s * 17, 80, L1, 'cypress', 10, 2); k.tree(C + s * 17, 86, L1, 'cypress', 9, 2); k.lawn(C + s * 11 - 3, 82, C + s * 11 + 3, 90, L1, hedge=True)
-    # ------------------------------------------------------------------------------------ the second step, the palace
-    step(k, 46, 10, 120, 56, L1, L2); k.flight(C, L1, 56 + L2 - L1, L2 - L1, 'north', 4, rail=True)
-    for z in range(50, 57): [g.set(C + q, y, z, AIR) for q in range(-4, 5) for y in range(L2 + 1, L2 + 7)]
-    for a, b in ((47, C - 7), (C + 7, 119)):
-        for x in range(a, b + 1): g.set(x, L2 + 1, 56, T.b if (x - a) % 5 == 0 else T.wl); g.set(x, L2 + 2, 56, T.sb()) if (x - a) % 5 == 0 else None
-    for s in (-1, 1): fall(k, C + s * 22, 57, L2, L1, basin=2)
-    palas(k, P)
+            g.set(GX + q, 0, z, T.b if abs(q) == 5 else '#pave'); k.floors[(GX + q, z)] = 0
+            if abs(q) == 5: g.set(GX + q, 1, z, T.b if z % 6 == 4 else T.wl); (g.set(GX + q, 2, z, T.b), g.set(GX + q, 3, z, lantern())) if z % 6 == 4 else None
+    # ------------------------------------------------------------------------------------ the ward's wall, no two towers of one height
+    k.pave(X0, 82, XE, 112, 0, '#pave'); k.pave(158, 12, XE, 112, 0, '#pave')
+    k.curtain(X0, 111, XE, 111, 0, H, 'south', bay=9, stairs=((16, 1), (112, 1))); k.curtain(X0, 82, X0, 111, 0, H, 'west', bay=9); k.curtain(XE, 111, XE, 12, 0, H, 'east', bay=9); k.curtain(XE, 12, 158, 12, 0, H, 'north', bay=9)
+    t = k.tower(XE - 1, 110, 7, 0, 40, belts=(13, 25), roof=None, crown=False, n=6, floors=(7, 14, 20, 26, 32), a0=30, foot=2.2, wh=4, door='west'); k.lanterned(XE - 1, 110, 8, t, 32)
+    for x, z, r, h, rf, sh, dr in ((X0 + 1, 109, 5, 25, 20, 'round', 'east'), (92, 112, 4, 19, None, 'round', 'north'), (132, 112, 3, 17, 11, 'round', None), (178, 112, 3, 17, None, 'round', None), (XE, 74, 4, 23, None, 'sq', 'west'), (XE, 42, 4, 21, 15, 'round', 'west'), (XE - 1, 13, 5, 31, 22, 'round', 'south'), (174, 12, 4, 20, 13, 'round', 'south')):
+        k.tower(x, z, r, 0, h, shape=sh, belts=(12,), headh=5, roof=rf, n=4, a0=0, floors=(7, 14, 20) if r > 3 else (), door=dr)
+    with SH.at(k, GX - C, 0, -68): redgate(k, 14)
+    # ------------------------------------------------------------------------------------ the first step: rock, masonry; a flight up from the ward under its own small gate
+    step(k, 8, 12, 162, 84, 0, L1); step(k, 8, 10, 86, 70, L1, L2)
+    k.flight(FX, 0, 84 + L1, L1, 'north', 4, rail=True)
+    for z in range(78, 85): [g.set(FX + q, y, z, AIR) for q in range(-4, 5) for y in range(L1 + 1, L1 + 7)]
+    for s, h, rf in ((-1, 27, 14), (1, 31, 18)): k.tower(FX + s * 8, 83, 3, 0, h, belts=(12, 20), headh=5, foot=1.8, roof=rf, n=4, floors=(), win=6)
+    for q in range(-6, 7):
+        c = 20 + int(round(3 * (1 - (q / 6) ** 2)))
+        for z in (82, 83, 84): [g.set(FX + q, y, z, T.b if y == c else W_.b) for y in range(c, 26)]; g.set(FX + q, 26, z, T.b if q % 2 else T.sb()); [g.set(FX + q, y, z, AIR) for y in range(L1 + 1, c)]
+    for x in list(range(10, FX - 10)) + list(range(FX + 11, 162)): g.set(x, L1 + 1, 84, T.b if x % 5 == 0 else T.wl) if g.empty(x, L1 + 1, 84) else None; g.set(x, L1 + 2, 84, T.sb()) if x % 5 == 0 and g.empty(x, L1 + 2, 84) else None
+    # ------------------------------------------------------------------------------------ the lower court: the knights' house behind it, the bower, the chapel, the keep
+    with SH.at(k, 212, 0, -2, 1): knights(k)
+    with SH.at(k, 26, 0, -12): bower(k)
+    berg(k, 99, 28); k.chapel(107, 70, L1); k.fountain(FX + 2, 60, L1, 4)
+    # ------------------------------------------------------------------------------------ the second step, turned towards the court; the palace over its cliff
+    k.flight(86 + L2 - L1, L1, 56, L2 - L1, 'west', 3, rail=True)
+    for x in range(80, 87): [g.set(x, y, 56 + q, AIR) for q in range(-3, 4) for y in range(L2 + 1, L2 + 7)]
+    for x in range(9, 86): g.set(x, L2 + 1, 70, T.b if x % 5 == 0 else T.wl); g.set(x, L2 + 2, 70, T.sb()) if x % 5 == 0 else None
+    for z in list(range(12, 52)) + list(range(61, 70)): g.set(86, L2 + 1, z, T.b if z % 5 == 0 else T.wl) if g.empty(86, L2 + 1, z) else None
+    with SH.at(k, -38, 0, -3): palas(k, P)
+    for x in (22, 58): fall(k, x, 71, L2, L1, basin=2); fall(k, x, 85, L1, 0, basin=2); [(g.set(x + q, L1, z, 'water[level=0]' if q == 0 else T.b)) for z in range(74, 85) for q in (-1, 0, 1)]
+    k.parterre(27, 53, 45, 67, L2); k.parterre(57, 53, 75, 67, L2)
+    for x, z, h in ((14, 77, 9), (31, 78, 8), (42, 77, 9), (50, 78, 7), (68, 77, 8), (79, 78, 9)): k.tree(x, z, L1, 'cypress' if h != 8 else 'oak', h, 2 if h != 8 else 3)
+    # ------------------------------------------------------------------------------------ the ward built up like the little town it was; what stands about
+    k.gate = dict(z=110, half=2, y=(1, 7), under=(114, 124), x=GX); k.start = (GX, 1, 127); k.way_in = GX
+    for x, z, y in ((FX - 9, 92, 0), (FX + 9, 92, 0), (FX - 7, 70, L1), (FX + 11, 70, L1), (12, 60, L2), (50, 60, L2), (82, 64, L2)): k.lamp(x, z, y)
+    QT.pack(k, [(X0, 82, XE, 111), (158, 12, XE, 111)], keep=[(FX - 5, 85, FX + 5, 104), (FX, 96, GX, 101), (GX - 5, 84, GX + 5, 112)], seed=5, most=30, high=40)
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(3, fl(FY.bed)), (2, fl(FY.well)), (3, fl(FY.bed, tree='oak', h=7, flowers=('cornflower', 'azure_bluet', 'allium'))), (2, fl(FY.wagon)), (3, fl(FY.butts)), (2, fl(FY.stores)), (2, fl(FY.booth))]
-    FY.fill(k, C, [(12, 102, W - 13, 174), (36, 60, W - 37, 98), (48, 44, 118, 56), (14, 58, 45, 61)], KD)
-    k.gate = dict(z=178, half=2, y=(1, 7), under=(180, 192), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(33, 19, 178); k.gunstand(W - 34, 19, 178); k.gunstand(9, H, 156); k.gunstand(W - 10, H, 156); k.gunstand(9, H, 118); k.gunstand(W - 10, H, 118)
+    KD = [(2, fl(FY.well)), (2, fl(FY.wagon)), (1, fl(FY.crate)), (2, fl(FY.booth)), (2, fl(FY.bed, tree='cypress', h=7)), (2, fl(FY.stores)), (1, fl(FY.crate))]
+    FY.fill(k, FX, [(X0, 82, XE, 110), (158, 14, XE, 110), (88, 40, 160, 80), (10, 48, 84, 68)], KD, gap=1, pairs=False, aisle=3)
+    k.gunstand(84, H, 110); k.gunstand(110, H, 110); k.gunstand(188, H, 110); k.gunstand(XE - 1, H, 90); k.gunstand(XE - 1, H, 28)
     return k
 
 
@@ -161,8 +158,8 @@ def berg(k, cx, cz):
         for b in (-1, 1): k.turret(cx + a * 11, cz + b * 11, 3, 52, 68, 14)
     t = k.tower(cx, cz, 6, 63, 84, shape='oct', belts=(8,), headh=6, roof=None, crown=False, n=8, a0=0, foot=0, footh=0, floors=(), wh=5, win=8); k.ring(cx, cz, 7, 72, 5); k.lanterned(cx, cz, 7, t, 34, needles=8)
     k.arch(cx, L1, cz + 9, 'south', 1, 5, 4, orders=1); k.flag(cx, t + 37, cz, 5, 7)
-    for y, z in ((12, 38), (20, 38), (28, 38), (36, 38), (44, 38)): k.chest(cx - 5, y + 1, z, 'south'); k.chandelier(cx + 2, y + 7, cz + 1, 2)
-    k.shelves(cx + 4, cz + 6, cx + 6, cz + 6, 21, 4); k.bed(cx + 5, 29, 40, 'south'); g.set(cx + 5, 37, 40, 'enchanting_table', {'id': 'minecraft:enchanting_table'})
+    for y, z in ((q, cz - 6) for q in (12, 20, 28, 36, 44)): k.chest(cx - 5, y + 1, z, 'south'); k.chandelier(cx + 2, y + 7, cz + 1, 2)
+    k.shelves(cx + 4, cz + 6, cx + 6, cz + 6, 21, 4); k.bed(cx + 5, 29, cz - 4, 'south'); g.set(cx + 5, 37, cz - 4, 'enchanting_table', {'id': 'minecraft:enchanting_table'})
 
 
 def palas(k, P):
@@ -188,8 +185,6 @@ def palas(k, P):
     k.arch(111, Y, 41, 'west', 0, 3, 7)
     k.tower(x0, z0, 4, Y, 74, shape='oct', belts=(10, 20, 30), headh=6, roof=26, n=4, foot=1.6, floors=(), wh=4, win=8); k.tower(x1, z0, 4, Y, 68, belts=(10, 20, 30), headh=6, roof=22, n=4, foot=1.6, floors=(), wh=4, win=8); k.tower(x0, z1, 3, Y, 62, belts=(10, 20, 30), headh=5, roof=19, n=4, foot=1.4, floors=(), wh=3, win=8)
     k.cloister(80 + 5, 44, 110, 44, Y, 'south', 5, 5, wide=4); k.bridge(43, 38, 50, 38, 41, 5, 1) if False else None
-    k.bridge(43, 30, x0, 30, Y + 9, 5, 1)                               # from the palace into the keep, in the air
-    for x in range(41, 53): [g.set(x, Y + 9 + v, 30, AIR) for v in (1, 2, 3)] if False else None
     # ---- within
     for x in range(x0 + 3, x1 - 2):
         for z in range(z0 + 2, z1 - 1): g.set(x, Y, z, 'polished_andesite' if (x // 2 + z // 2) % 2 else 'smooth_quartz')

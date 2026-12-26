@@ -65,12 +65,17 @@ def stores(k, x, z, y, r=2):
         for v in range(h): g.set(x + a, y + 1 + v, z + b, 'barrel[facing=up,open=false]' if (a + b + v) % 2 else 'hay_block[axis=y]', {'id': 'minecraft:barrel'} if (a + b + v) % 2 else None)
 
 
+def crate(k, x, z, y, r=1):
+    """A barrel or two, a sack, a pot."""
+    g = k.g; g.set(x, y + 1, z, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); a, b = ((1, 0), (0, 1), (-1, 0), (0, -1))[(x * 3 + z) % 4]; g.set(x + a, y + 1, z + b, canopy.sell(k)[1][(x + z) % 4].replace('barrel[facing=up,open=false]', 'hay_block[axis=y]'))
+
+
 def fill(k, C, fields, kinds, gap=2, ground=('#pave', '#sand', '#flag'), aisle=5, most=99, pairs=True):
     """fields: (x0, z0, x1, z1); kinds: (radius, what it does), taken in turn. Returns how many."""
     g = k.g; top = {}
     for (x, y, z), s in g.c.items():
         if s not in (AIR, 'minecraft:air') and y >= top.get((x, z), (-1,))[0]: top[(x, z)] = (y, s)
-    used = set(); n = 0; turn = 0
+    used = set(); n = 0; turn = 0; lane = getattr(k, 'lanes_', set()); k.pick_ = kinds[0]
     def free(x, z, r):
         a = top.get((x, z))
         if not a or a[1].split('|')[0] not in ground: return None
@@ -79,20 +84,21 @@ def fill(k, C, fields, kinds, gap=2, ground=('#pave', '#sand', '#flag'), aisle=5
             for q in range(z - R, z + R + 1):
                 t = top.get((p, q))
                 if t is None or t[0] != y or t[1].split('|')[0] not in ground or (p, q) in used: return None
-        return y
+        return None if lane and any((p, q) in lane for p in range(x - r, x + r + 1) for q in range(z - r, z + r + 1)) else y
     for x0, z0, x1, z1 in fields:
         z = z1
         while z >= z0:
             x = x0; adv = 0
             while x <= x1 and n < most:
-                r, fn = kinds[turn % len(kinds)]; m = 2 * C - x
+                r, fn = kinds[turn % len(kinds)] if pairs else k.pick_; m = 2 * C - x
                 if abs(x - C) <= aisle + r: x += 1; continue
                 y = free(x, z, r)
                 if y is None: x += 1; continue
+                if not pairs and g.rng.random() < .35: x += g.rng.randint(2, 5); k.pick_ = g.rng.choice(kinds); continue              # (not in rows like soldiers)
                 both = pairs and x0 <= m <= x1 and m != x and free(m, z, r) == y and abs(m - x) > 2 * (r + gap)
                 for X in ((x, m) if both else (x,)):
                     fn(k, X, z, y, r); n += 1
                     for p in range(X - r - gap + 1, X + r + gap): used.update((p, q) for q in range(z - r - gap + 1, z + r + gap))
-                turn += 1; x += 2 * r + gap; adv = 1
+                turn += 1; x += 2 * r + gap + (0 if pairs else g.rng.randint(0, 3)); adv = 1; k.pick_ = g.rng.choice(kinds)
             z -= 1
     return n

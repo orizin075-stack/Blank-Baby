@@ -1,53 +1,58 @@
 """palace_sand.py (r114, the user: "城全部していいよ", "もっとファンタジとかも参考にね　荘厳に美しく"): the fort of Agra with what its builders put a mile down the river set within it. A moat; walls sixteen high with round bastions, a kiosk on each; the Delhi gate between towers banded with tiles; a court with the open hall of public audience to one side and the
 bazaar to the other; a garden in four parts, its channels meeting at a pavilion in the water, the pearl mosque and the palace of courts on either hand; then two terraces, and on them the great dome between four minarets, a hundred over the garden. Sandstone, white, blue tiles, domes of sea green, gold at the points: nothing else."""
-import math
+import math, random
 from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_sand as GS
 import fillyard as FY
+import citywall as CW
+import grandshift as SH
+import quarter as QT
 
-C, W, D = 75, 151, 201
+C = 104
 F, L1, L2 = 2, 8, 14
 
 
-def agra(P):
+def baghdad(P):
+    """(the user: "サイズが統一されすぎてるかな もっと多様でいいよ") The round city of al-Mansur, as it stood by the Tigris: a moat, a wall in a circle with four gates that look to the four roads, a ring of streets and houses, a second wall with an arcade, and in the very middle, seen from every gate, the palace of the green dome - here with the four
+    towers and the portals the masters of Agra gave theirs. A garden with its water lies before it, the pearl mosque and the palace of courts to its sides."""
     k = Castle('castle', P, 41, work='lintel frieze blind', niche=(None, '#tile'), frieze=('cyan_glazed_terracotta prismarine_bricks', dict(lay='two')), wall=('smooth_sandstone cut_sandstone', dict(course=6)), base=('cut_sandstone sandstone', dict()), trim=('smooth_quartz', dict()),
                roof=('prismarine_bricks', dict()), rib=('oxidized_cut_copper', dict()), tile=('light_blue_glazed_terracotta prismarine_bricks', dict()), lapis=('lapis_block', dict()), floor=('smooth_quartz', dict(foot=0)), beam=('stripped_jungle_log[axis=x]', dict()), glass=('orange_stained_glass_pane', dict()),
                pave=('smooth_sandstone cut_sandstone', dict(lay='tile')))
-    k.stains = ('blue', 'orange', 'yellow', 'cyan'); k.hangs = (6, 'red_wool', 'yellow_wool', 'gold_block'); k.mid = (C, 100)
-    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base'); H = 16
-    for x in range(8, W - 8):
-        for z in range(8, 184): g.set(x, 0, z, '#base'); g.set(x, 1, z, '#base'); g.set(x, F, z, '#pave'); k.floors[(x, z)] = F
-    # ------------------------------------------------------------------------------------ the moat, the bridge, its slope
-    for x in range(4, W - 4):
-        for z in range(187, 197):
-            e = x in (4, W - 5) or z in (187, 196); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, T.b if x % 4 == 0 else 'sandstone_wall') if z == 196 and abs(x - C) > 6 else None
-    for z in range(184, D):
-        y = F if z < 190 else max(0, F - (z - 189))
+    k.stains = ('blue', 'orange', 'yellow', 'cyan'); k.hangs = (6, 'red_wool', 'yellow_wool', 'gold_block'); CZ, RO, RI = 98, 89, 62; k.mid = (C, CZ)
+    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base'); H = 15; ZF = CZ + RO; R = random.Random(4)
+    D = CW.field(CW.oval(C, CZ, RO, RO), C - RO - 13, CZ - RO - 13, C + RO + 13, CZ + RO + 13)
+    for (x, z), (d, u) in D.items():
+        if d >= 0: g.set(x, 0, z, '#base'); g.set(x, 1, z, '#base'); g.set(x, F, z, '#pave'); k.floors[(x, z)] = F
+    CW.moat(k, D, 2.6, 10.6, 'water[level=0]', '#base', lambda x, z: T.b if (x + z) % 5 == 0 else 'sandstone_wall', skip=lambda x, z: abs(x - C) < 7 and z > CZ)
+    for z in range(ZF - 1, ZF + 15):
+        y = F if z < ZF + 5 else max(0, F - (z - ZF - 4))
         for q in range(-6, 7):
-            [g.set(C + q, v, z, '#base') for v in range(0, y)]; g.set(C + q, y, z, T.st('north') if z in (190, 191) and abs(q) < 6 and False else '#pave'); k.floors[(C + q, z)] = 0
-            if z in (190, 191) and abs(q) < 6: g.set(C + q, y + 1, z, T.st('north'))
-            if abs(q) == 6: g.set(C + q, y + 1, z, T.b); g.set(C + q, y + 2, z, T.b if z % 5 == 0 else T.sb()); g.set(C + q, y + 3, z, lantern()) if z % 5 == 0 else None
-    # ------------------------------------------------------------------------------------ the walls: bastions, on every one a kiosk
-    k.curtain(8, 184, C - 16, 184, F, F + H, 'south', bay=9, stairs=((26, 1),)); k.curtain(C + 16, 184, W - 9, 184, F, F + H, 'south', bay=9, stairs=((14, 1),)); k.curtain(8, 8, 8, 184, F, F + H, 'west', bay=9); k.curtain(W - 9, 184, W - 9, 8, F, F + H, 'east', bay=9); k.curtain(W - 9, 8, 8, 8, F, F + H, 'north', bay=9)
-    for x, z in [(a, b) for a in (9, W - 10) for b in (10, 46, 80, 114, 148, 183)] + [(36, 184), (W - 37, 184), (44, 9), (W - 45, 9)]:
-        big = z in (10, 183); t = k.tower(x, z, 6 if big else 5, F, F + H + (9 if big else 3), belts=(9,), headh=5, foot=2, footh=7, n=4, a0=0, win=7, crown=True, floors=(7, 14, 20) if big else (7, 14), door=('north' if z > 180 else 'south' if z < 12 else 'east' if x < C else 'west'))
-        band(k, x, z, 6 if big else 5, F + 12); k.chattri(x, z, t - 1, 3 if big else 2, 5 if big else 4)
-    gate(k, F + H)
-    # ------------------------------------------------------------------------------------ the first court
-    star(k, 42, 130, W - 43, 160, F)
-    colonnade(k, 17, 134, 39, 170, F, 9, 6, 'east'); audience(k, P)
-    colonnade(k, W - 40, 134, W - 18, 170, F, 9, 6, 'west')
-    for z in range(138, 168, 6): FY.booth(k, W - 24, z, F); FY.stores(k, W - 32, z, F) if z % 4 else None
-    k.masu(C - 12, 146, C + 12, 164, F, 8, 'e', 153, half=2)
-    # ------------------------------------------------------------------------------------ a low wall with a gate, the garden in four parts
-    for s in (-1, 1): arcade(k, C + s * 11, C + s * 58, 126, F, 9)
-    portalet(k, C, 126, F)
-    garden(k, 38, 74, W - 39, 122)
-    mosque(k, 16, 78, 34, 118, F); mahal(k, W - 35, 76, W - 17, 118, F, P)
-    # ------------------------------------------------------------------------------------ two terraces, the dome between its minarets
-    k.podium(20, 14, W - 21, 70, F, L1, lean=9, rib=8, top='#pave'); k.podium(C - 42, 16, C + 42, 63, L1, L2, role='trim', lean=9, rib=0, top='#floor'); blind(k, 20, 70, W - 21, F, L1); blind(k, C - 42, 63, C + 42, L1, L2, '#lapis')
-    for y0, y1, z, w in ((F, L1, 70, 7), (L1, L2, 63, 6)):
+            [g.set(C + q, v, z, '#base') for v in range(0, y)]; g.set(C + q, y, z, '#pave'); k.floors[(C + q, z)] = 0
+            if z in (ZF + 5, ZF + 6) and abs(q) < 6: g.set(C + q, y + 1, z, T.st('north'))
+            if abs(q) == 6 and z > ZF + 1: g.set(C + q, y + 1, z, T.b); g.set(C + q, y + 2, z, T.b if z % 5 == 0 else T.sb()); g.set(C + q, y + 3, z, lantern()) if z % 5 == 0 else None
+    # ------------------------------------------------------------------------------------ the outer wall: eight and twenty towers in the count of the chronicle; here each fourth is a great one
+    CW.ring(k, D, F, H, 5, bay=8)
+    n = 22
+    for i in range(n):
+        t = (i + .5) / n * 2 * math.pi; u, v = math.cos(t), math.sin(t); x, z = round(C + u * (RO - 1)), round(CZ + v * (RO - 1))
+        if min(abs(x - C), abs(z - CZ)) < 14: continue
+        big = i % 4 == 1; r = 6 if big else (4, 5, 4)[i % 3]; h = F + H + ((13, 9, 17)[i % 3] if big else (2, 5, 3)[i % 3]); f = 'south' if v < -.7 else 'north' if v > .7 else 'east' if u < 0 else 'west'
+        t_ = k.tower(x, z, r, F, h, belts=(9,), headh=5, foot=2, footh=7, n=4, a0=0, win=7, crown=True, floors=(9, 16, 23) if big else (9, 16), door=f); band(k, x, z, r, F + 12); (k.cupola(x, z, r - 2, t_ - 1, 5) if big else k.chattri(x, z, t_ - 1, 2, 4) if i % 2 else None)
+    with SH.at(k, 0, 0, ZF - 185): gate(k, F + H)
+    for t in (1, 2, 3):                                                 # the three other gates: of Kufa, of Syria, of Khurasan; shut, their portals to the roads
+        with SH.at(k, C, 0, CZ, t): lesser(k, RO, H)
+    CW.climb(k, C - 22, ZF - 9, F, H, 'west')
+    # ------------------------------------------------------------------------------------ the inner wall with its arcade, open at the four roads
+    for (x, z), (d, _u) in D.items():
+        e = RO - d; road = min(abs(x - C), abs(z - CZ)) < 5
+        if not RI <= e < RI + 3.2: continue
+        an = math.degrees(math.atan2(z - CZ, x - C)) % 7.5 - 3.75; m = abs(an) / 57.3 * e; c = GS.ogive(m, 2.6, 7) if m <= 2.6 else 0
+        for v in range(1, 12): g.set(x, F + v, z, AIR if road and v < 9 or e < RI + 1.1 and v <= c else '#lapis' if v == 10 and e < RI + 1.2 else T.b if v == 11 or v == 1 else '#tile' if v > c and m < 2.6 and e < RI + 1.1 and v < 10 else W_.b)
+        if e >= RI + 2.2 or e < RI + 1: g.set(x, F + 12, z, T.b if int(_u) % 3 else T.sb())
+    # ------------------------------------------------------------------------------------ the middle: a terrace, the dome between its towers
+    k.podium(C - 41, CZ - 46, C + 41, CZ + 4, F, L1, lean=9, rib=8, top='#pave'); k.podium(C - 37, CZ - 44, C + 37, CZ, L1, L2, role='trim', lean=9, rib=0, top='#floor'); blind(k, C - 41, CZ + 4, C + 41, F, L1); blind(k, C - 37, CZ, C + 37, L1, L2, '#lapis')
+    for y0, y1, z, w in ((F, L1, CZ + 4, 7), (L1, L2, CZ, 6)):
         n = y1 - y0
         for i in range(n):
             for q in range(-w - 1, w + 2):
@@ -55,20 +60,33 @@ def agra(P):
                 if abs(q) <= w: g.set(C + q, v, zz, T.st('north')); [g.set(C + q, h, zz, T.b) for h in range(y0, v)]; [g.set(C + q, h, zz, AIR) for h in range(v + 1, v + 6)]
                 else: [g.set(C + q, h, zz, T.b) for h in range(y0, v + 1)]; g.set(C + q, v + 1, zz, T.sb() if i % 2 else T.b)
         for zz in (z, z - 1): [g.set(C + q, y1 + h, zz, AIR) for q in range(-w, w + 1) for h in range(1, 5)]
-    for x in range(20, W - 20): g.set(x, L1 + 1, 70, T.b if x % 5 == 0 else 'sandstone_wall') if abs(x - C) > 7 else None
-    for x in range(C - 42, C + 43): g.set(x, L2 + 1, 63, T.b if x % 5 == 0 else T.sb()) if abs(x - C) > 6 else None
-    dome(k, C, 38, L2, P)
-    for s in (-1, 1): GS.minaret(k, C + s * 38, 58, 4.4, L2, L2 + 62); GS.minaret(k, C + s * 38, 21, 4.4, L2, L2 + 62)
-    for s in (-1, 1): pavilion(k, C + s * 49, 30, L1); [k.tree(C + s * 49, z, L1, 'palm', 9, 3) for z in (45, 56, 66)]; k.fountain(C + s * 48, 50, L1, 3)
-    # ------------------------------------------------------------------------------------ what stands about
-    for x, z in ((44, 150), (W - 45, 150), (44, 166), (W - 45, 166), (54, 176), (W - 55, 176)): k.tree(x, z, F, 'palm', 9, 3); [g.set(x + a, F, z + b, 'sand') for a in (-1, 0, 1) for b in (-1, 0, 1) if (a or b)]
-    for x, z in ((C - 9, 140), (C + 9, 140), (C - 9, 132), (C + 9, 132), (C - 14, 172), (C + 14, 172)): k.lamp(x, z, F)
+    for x in range(C - 41, C + 42): g.set(x, L1 + 1, CZ + 4, T.b if x % 5 == 0 else 'sandstone_wall') if abs(x - C) > 7 else None
+    for x in range(C - 37, C + 38): g.set(x, L2 + 1, CZ, T.b if x % 5 == 0 else T.sb()) if abs(x - C) > 6 else None
+    dome(k, C, CZ - 23, L2, P)
+    for s in (-1, 1): GS.minaret(k, C + s * 34, CZ - 4, 3.6, L2, L2 + 56); GS.minaret(k, C + s * 34, CZ - 40, 3.6, L2, L2 + 64)
+    garden(k, C - 26, CZ + 11, C + 26, CZ + 47)
+    # ------------------------------------------------------------------------------------ the ring of streets: a mosque, a palace of courts, the hall of audience; then houses of every size
+    with SH.at(k, -76 + C - 25, 0, CZ - 98): mosque(k, 16, 82, 32, 114, F)
+    with SH.at(k, 0, 0, CZ - 97): mahal(k, C + 66, 80, C + 82, 114, F, P)
+    k.gate = dict(z=ZF - 3, half=2, y=(F + 1, F + 7), under=(ZF + 3, ZF + 11), x=C); k.start = (C, 1, ZF + 14)
+    for x, z in ((C - 8, CZ + 54), (C + 8, CZ + 54), (C - 8, CZ + 70), (C + 8, CZ + 70)): k.lamp(x, z, F)
+    QT.pack(k, [(C - RO, CZ - RO, C + RO, ZF - 8)], keep=[(C - 5, CZ + 46, C + 5, ZF), (C - RO, CZ - 3, C - RI + 4, CZ + 3), (C + RI - 4, CZ - 3, C + RO, CZ + 3)], seed=6, most=46, high=26)
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(2, fl(FY.stores)), (3, fl(FY.bed, tree='palm', h=8, soil='sand', flowers=('orange_tulip', 'dead_bush', 'red_tulip'), hedge=None)), (2, fl(FY.wagon)), (3, fl(FY.basin)), (3, fl(FY.butts)), (2, fl(FY.booth))]
-    FY.fill(k, C, [(42, 128, W - 43, 178), (22, 18, C - 45, 68), (C + 45, 18, W - 23, 68)], KD, ground=('#pave', 'white_terracotta', 'light_blue_terracotta', 'minecraft:white_terracotta', 'minecraft:light_blue_terracotta'))
-    k.gate = dict(z=182, half=2, y=(F + 1, F + 7), under=(187, 195), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(24, F + H, 183); k.gunstand(W - 25, F + H, 183); k.gunstand(26, F + H, 9); k.gunstand(W - 27, F + H, 9)
+    KD = [(2, fl(FY.stores)), (1, fl(FY.crate)), (2, fl(FY.booth)), (2, fl(FY.wagon)), (2, fl(FY.basin)), (2, fl(FY.bed, tree='palm', h=8, soil='sand', flowers=('orange_tulip', 'dead_bush', 'red_tulip'), hedge=None)), (1, fl(FY.crate))]
+    FY.fill(k, C, [(C - RO, CZ - RO, C + RO, ZF - 8)], KD, gap=1, pairs=False, ground=QT.GROUND)
+    k.gunstand(C - 32, F + H, round(CZ + math.sqrt(RO * RO - 32 * 32)) - 3); k.gunstand(C + 36, F + H, round(CZ + math.sqrt(RO * RO - 36 * 36)) - 3)
     return k
+
+
+def lesser(k, r, h):
+    """A gate that is shut: its portal without, two round towers, a kiosk over it; within, a hall for the watch. (Drawn as the south one of a city about 0, 0.)"""
+    g = k.g; g.box(-9, F + 1, r - 9, 9, F + 24, r, '#wall')
+    for x in range(-6, 7):
+        for z in range(r - 7, r - 3): [g.set(x, y, z, AIR) for y in range(F + 1, F + 10)]; g.set(x, F, z, '#floor')
+    GS.iwan(k, 0, r + 1, F, 9, 23, 'south', 3, door=None); GS.iwan(k, 0, r - 10, F, 8, 19, 'north', 2, door=(1, 5), small=True)
+    for q in range(-1, 2): [g.set(q, F + v, z, AIR) for v in range(1, 6) for z in range(r - 11, r - 6)]
+    for s in (-1, 1): t = k.tower(s * 12, r - 1, 5, F, F + 26 + s * 3, belts=(9, 18), headh=5, foot=2, footh=7, n=4, a0=0, win=8, crown=True, floors=(9, 16), door='north'); k.cupola(s * 12, r - 1, 4, t - 1, 5); k.chest(s * 5, F + 1, r - 7, 'south')
+    k.cupola(0, r - 4, 4, F + 24, 5); g.set(0, F + 8, r - 5, lantern('lantern', True)); g.put(0, F + 9, r - 5, 'chain[axis=y,waterlogged=false]')
 
 
 def band(k, cx, cz, r, y):
@@ -330,4 +348,4 @@ def dome(k, cx, cz, Y, P):
         k.chest(cx + s * 20, Y + 1, cz - 13, 'south'); k.chest(cx + s * 24, Y + 1, cz - 13, 'south'); k.table(cx + s * 22, cz - 8, cx + s * 22, cz - 5, Y + 1); k.shelves(cx + s * 19, cz + 14, cx + s * 23, cz + 14, Y + 1, 4)
 
 
-CASTLES = {'folk_sand': agra}
+CASTLES = {'folk_sand': baghdad}

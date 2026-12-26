@@ -169,14 +169,27 @@ public final class SiteTest {
                         }
                         continue;
                     }
+                    // (r114: a town of the ice stood among crags, half its houses found no ground) hills, not cliffs: from one point to the next fourteen blocks on seldom more than six up or down
+                    int[][] hs = new int[12][12];
+                    int crag = 0;
+                    for (int i = 0; i < 12; i++) {
+                        for (int j = 0; j < 12; j++) {
+                            hs[i][j] = gen.getBaseHeight(x + i * 14 - 77, z + j * 14 - 77, Heightmap.Types.OCEAN_FLOOR_WG, l, rnd);
+                            crag += i > 0 && Math.abs(hs[i][j] - hs[i - 1][j]) > 6 ? 1 : 0;
+                            crag += j > 0 && Math.abs(hs[i][j] - hs[i][j - 1]) > 6 ? 1 : 0;
+                        }
+                    }
+                    if (crag > 26 && r.ring < 6000) {
+                        continue;
+                    }
                     Realms.LOG.info("SITE-LAND {\"style\":\"{}\",\"at\":\"{}, {}, {}\",\"from\":{},\"to\":{},\"looked\":{}}", s.id(), x, mid, z, lo, hi, r.ring);
                     r.realm = new Realm(UUID.randomUUID(), s.dark(), new BlockPos(x, mid, z));
                     r.realm.style = s.id();
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
-                    for (int i = -8; i <= 8; i++) {
+                    for (int i = -10; i <= 10; i++) {
                         for (int j = -20; j <= 20; j++) {               // (r114) the castle lies without the wall, before one of the four gates
-                            for (ChunkPos p : j < -8 || j > 8 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
+                            for (ChunkPos p : j < -10 || j > 10 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
                                 l.setChunkForced(p.x, p.z, true);
                                 r.forced.add(p);
                             }
