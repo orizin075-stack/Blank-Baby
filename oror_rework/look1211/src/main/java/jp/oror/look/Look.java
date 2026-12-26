@@ -1249,29 +1249,29 @@ public final class Look {
             plan(at + 1510, () -> shot(mc, "t_" + style + "_4"));
             at += 1520;
         }
-        // (r114) the castles, ninety blocks wide: each by itself on a field of its own, put up by the mod's own command
+        // (r114) the castles, a hundred and fifty blocks wide and two hundred deep: each by itself on a field of its own, put up by the mod's own command
         for (int i = 0; i < COUNTRIES.length; i++) {
             String style = COUNTRIES[i][0], ground = COUNTRIES[i][1];
             plan(at, () -> server.execute(() -> {
-                int x = (int) Math.floor(sx), y = 205, z = (int) Math.floor(sz);   // (they are a hundred high, and the sky ends at 320)
-                sy = 206;
-                for (int q = 0; q < 6; q++) {
-                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 72, y + 1 + q * 19, z - 72, x + 72, Math.min(319, y + 19 + q * 19), z + 72));
+                int x = (int) Math.floor(sx), y = 185, z = (int) Math.floor(sz);   // (they are a hundred and thirty high, and the sky ends at 320)
+                sy = 186;
+                for (int q = 0; q < 7; q++) {
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 84, y + 1 + q * 20, z - 108, x + 84, Math.min(319, y + 20 + q * 20), z + 116));
                 }
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 72, y - 1, z - 72, x + 72, y - 1, z + 72));
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 72, y, z - 72, x + 72, y, z + 72, ground));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 84, y - 1, z - 108, x + 84, y - 1, z + 116));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 84, y, z - 108, x + 84, y, z + 116, ground));
                 command(server, "kill @e[type=minecraft:item]");
-                command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 206 %.1f rotated 180 0 run oror castle %s", sx, sz + 62, style));
+                command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 186 %.1f rotated 180 0 run oror castle %s", sx, sz + 114, style));
             }));
-            plan(at + 60, () -> view(mc, 58, 46, 74, 142F, 20F));
-            plan(at + 330, () -> shot(mc, "k_" + style + "_1"));
-            plan(at + 335, () -> view(mc, -50, 26, 70, -144F, 6F));
-            plan(at + 420, () -> shot(mc, "k_" + style + "_2"));
-            plan(at + 425, () -> view(mc, 0, 4, 62, 180F, -14F));
-            plan(at + 490, () -> shot(mc, "k_" + style + "_3"));
-            plan(at + 495, () -> view(mc, 40, 60, -72, 30F, 28F));
-            plan(at + 580, () -> shot(mc, "k_" + style + "_4"));
-            at += 590;
+            plan(at + 60, () -> view(mc, 96, 78, 122, 142F, 24F));
+            plan(at + 700, () -> shot(mc, "k_" + style + "_1"));
+            plan(at + 705, () -> view(mc, -84, 44, 112, -144F, 10F));
+            plan(at + 800, () -> shot(mc, "k_" + style + "_2"));
+            plan(at + 805, () -> view(mc, 0, 5, 112, 180F, -12F));
+            plan(at + 880, () -> shot(mc, "k_" + style + "_3"));
+            plan(at + 885, () -> view(mc, 70, 92, -112, 32F, 30F));
+            plan(at + 980, () -> shot(mc, "k_" + style + "_4"));
+            at += 990;
         }
         plan(at, () -> server.execute(() -> {
             sy = 230;
