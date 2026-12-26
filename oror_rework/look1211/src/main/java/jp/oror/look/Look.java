@@ -1207,7 +1207,8 @@ public final class Look {
 
     private static int roomScenes(Minecraft mc, int from) {
         IntegratedServer server = mc.getSingleplayerServer();
-        int[] at = {from + 40};
+        int[] at = {from + 700};                                        // (the first five photographs were of the row of people still standing there)
+        plan(from, () -> mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF));      // (the clouds drift at just this height, right through the rooms)
         plan(from, () -> server.execute(() -> {
             sy = 186;
             for (String c : new String[] {"gamerule commandModificationBlockLimit 4000000", "time set 2500", "weather clear 1000000"}) {
