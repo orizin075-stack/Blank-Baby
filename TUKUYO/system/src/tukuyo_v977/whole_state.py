@@ -110,7 +110,13 @@ def load_soul(data):
 #          than the other. BETRAYAL_TRUST sure of it: the scar. The odds never fall below the first ones (old rights are not
 #          saved up against a new wrong). A doubt begins and goes as under law 7, and the trust below DOUBTED is still a
 #          betrayal. No constant is new; a doubt of law 7 goes on from where it is
+#   law 9  (generation 4, r41; evidence_gen4/LOOKING_AGAIN_R41_2026-12-26.md) law 8, and what an experience meant can turn out
+#          otherwise. An event of this law names earlier gains (again: [[seq, event_sha256]], 'learning' or 'discovery') that
+#          were not so: the soul becomes what it would be had each of them happened and taught it nothing (its valence 0, as
+#          law 6 takes such a lesson), all else as it was, and then lives this event under law 8. The journal keeps them as
+#          they were lived. No constant is new; every other experience goes on under law 8
 LAWS=(1,2,3,4,5,6,7,8)
+LOOK_AGAIN=9     # law 9: only for an event that looks at others again
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
@@ -314,9 +320,33 @@ def trust_record(s,relation):
     r=(s.get('trust') or {}).get(relation)
     return round((1+r['held'])/(2+r['held']+r['failed']),6) if r else 0.5
 
-def _replay_experience(s,event):
-    """Mutate a private, freshly reconstructed replay state; never pass a live snapshot."""
+def seen_otherwise(events):
+    """the seq of every gain that a later event of law 9 has looked at again"""
+    return {int(n) for e in events if e.get('again') for n,_ in e['again']}
+
+def refold(individual_id,events,void,without=()):
+    """the soul these events make when the gains in void taught nothing, and those in without had not been at all (to look at only)"""
+    s=_default_soul({'individual_id':individual_id})
+    for e in events:
+        if e['seq'] in without:continue
+        if e['seq'] in void:e={**{k:v for k,v in e.items() if k!='law5_revision'},'valence':0.0,'law':max(6,e.get('law',1))}
+        s=_replay_experience(s,{**{k:v for k,v in e.items() if k!='again'},**({'law':8} if e.get('again') is not None else {})})
+    return s
+
+def _look_again(s,event,before):
+    """law 9: this soul as its journal makes it now that these gains were not so (before: its events, from the first one)"""
+    if before is None:raise ValueError('SOUL_HISTORY_NEEDED')
+    rows=[e for e in before if e['seq']<=s['update_seq']];again=event.get('again');done=seen_otherwise(rows)
+    if (event.get('law')!=LOOK_AGAIN or event.get('origin')!='checked' or not isinstance(again,list) or not again or len(rows)!=s['update_seq']
+            or any(type(x) is not list or len(x)!=2 or type(x[0]) is not int for x in again) or [x[0] for x in again]!=sorted({x[0] for x in again})):raise ValueError('SOUL_LOOK_AGAIN')
+    for n,sha in again:
+        if not 1<=n<=len(rows) or n in done or rows[n-1]['event_sha256']!=sha or rows[n-1]['kind'] not in ('learning','discovery') or not rows[n-1]['valence']>0:raise ValueError('SOUL_LOOK_AGAIN')
+    return refold(s['individual_id'],rows,done|{n for n,_ in again})
+
+def _replay_experience(s,event,before=None):
+    """Mutate a private, freshly reconstructed replay state; never pass a live snapshot. before: the journal it comes from (law 9)"""
     law=event.get('law',1)
+    if event.get('again') is not None:s=_look_again(s,event,before);law=8      # what is lived of it, under law 8
     revision=event.get('law5_revision',1)
     if 'law5_revision' in event:
         if type(law) is not int or law!=5 or type(revision) is not int or revision!=2:
@@ -359,24 +389,30 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
 # v1022.7.9: where an experience came from (tukuyo_v1022.provenance). The path that writes it says so; only the
 # observation path (with its evidence) may say 'observed'. An event written before v1022.7.9 has no origin.
 ORIGINS=('observed','checked','teacher','told','self_report','simulated')
-def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
+def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
     from tukuyo_v1019.transaction import _writer_lock
     with _writer_lock(data):
-        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence)
+        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again)
 
-def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
+def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
+    """about: the problems it was about (r41, tukuyo_g4.looking_again); again: the gains it looks at again (law 9)"""
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     if not (-1<=float(valence)<=1) or not (0<=float(importance)<=1):raise ValueError('EXPERIENCE_RANGE')
-    if type(law) is not int or law not in LAWS:raise ValueError('SOUL_LAW')
+    if type(law) is not int or law not in LAWS and not (law==LOOK_AGAIN and again is not None):raise ValueError('SOUL_LAW')
     if law>=5:
         if float(importance)==0:raise ValueError('ZERO_IMPORTANCE')
         if (kind in ('parent_help','self_confirmed') and float(valence)<0 or kind in ('parent_error','self_error') and float(valence)>0 or kind in ('harm','betrayal') and float(valence)>=0):raise ValueError('EXPERIENCE_VALENCE_CONFLICT')
     if origin is not None and origin not in ORIGINS:raise ValueError('EXPERIENCE_ORIGIN')
     if (origin=='observed')!=(evidence is not None):raise ValueError('EXPERIENCE_OBSERVED_NEEDS_ITS_EVIDENCE')
+    if (law==LOOK_AGAIN)!=(again is not None):raise ValueError('SOUL_LOOK_AGAIN')
+    if about is not None and (not isinstance(about,list) or not 0<len(about)<=64 or not all(isinstance(x,str) and 0<len(x)<=80 for x in about)):raise ValueError('EXPERIENCE_ABOUT')
     s=load_soul(data);imp=float(importance);v=float(valence)
     before_sha=sha_obj(s)
-    new_s=_apply_experience_mutation(s,kind,v,imp,theme,relation,law)
+    if again is not None:
+        from tukuyo_common.journal import load_events
+        s=_look_again(s,{'law':law,'origin':origin,'again':again},load_events(event_path(data)))
+    new_s=_apply_experience_mutation(s,kind,v,imp,theme,relation,8 if again is not None else law)
     from tukuyo_common.journal import migrate_boxed_json,last_event,append_event
     ep=event_path(data);hp=event_head_path(data);migrate_boxed_json(legacy_event_path(data),ep,hp,'tukuyo.v1011.soul_event_head/1',sha_obj)
     last=last_event(ep);prev=last.get('event_sha256',ZERO) if last else ZERO;seq=int(last.get('seq',0))+1 if last else 1
@@ -385,6 +421,8 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
     if law==5:e['law5_revision']=LAW5_REVISION
     if origin is not None:e['origin']=origin
     if evidence is not None:e['evidence']=evidence
+    if about is not None:e['about']=list(about)
+    if again is not None:e['again']=[list(x) for x in again]
     e['event_sha256']=sha_obj(e)
     # v1014.4: canonical event first, then materialized soul. If process death occurs
     # between them, startup can deterministically rematerialize from the journal.

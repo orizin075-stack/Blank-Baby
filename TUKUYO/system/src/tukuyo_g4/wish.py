@@ -484,7 +484,7 @@ def _take(data,replies):
             if learned.get('decision')=='adopted':break
     if what is not None:_settle(data,eid,learned,what,who)
     came=growth.Unread(data).load()['entries'][eid]['wish']['came'];lived=felt(h,kind,who,came)
-    doubt=_live(data,lived,turn['to'][0])
+    doubt=_live(data,lived,turn['to'][0],eid if came==LEARNED else None)
     return {'ok':True,**({'doubt':doubt} if doubt else {}),'wish':{'id':eid,'text':e['text'],'kind':kind,'about':topic(e['text']),'to':turn['to']},'came':came,'agreed':what,'teacher':who,'votes':h['votes'],
             **({'learned':{k:learned[k] for k in ('decision','reason','reasons','expression') if learned.get(k)}} if learned else {}),
             **({'tests':_tests_said(turn)} if turn.get('tests') else {}),**({'odd':{**turn['odd'],'times_said':ahead.odd(o['entries'][eid],turn['to'][0])}} if turn.get('odd') else {}),**({'two_answers':{**turn['two_answers'],'times':ahead.differed(o['entries'][eid],turn['to'][0])}} if (turn.get('two_answers') or {}).get('same') is False else {}),**_what_came_of_checks(o['entries'],turn),**({'put_aside':aside} if aside else {}),**({'given_up':len(given_up)} if given_up else {}),**({'contradicted':len(h['contradicted'])} if h['contradicted'] else {}),
@@ -519,7 +519,7 @@ def _give_up(data,u,o,teacher,wrong,contradicted,by_others=()):
         maybe_crash('wish:after_giving_up')
     return out
 
-def _live(data,lived,teacher):
+def _live(data,lived,teacher,about=None):
     """the experiences of an ask, lived; what became of its doubt about this teacher (soul laws 7 and 8), or None"""
     from tukuyo_common.atomic_fs import maybe_crash
     from tukuyo_v977.whole_state import load_soul
@@ -527,7 +527,9 @@ def _live(data,lived,teacher):
     # a lesson is what a teacher said; that two of them agree, or do not, is what comparing them established
     from tukuyo_v1022.lesson_outcome import relation,LAW
     rel=relation(teacher);open_=rel in (load_soul(data).get('doubts') or {})
-    for x in lived:process_experience(data,*x,law=LAW,origin='teacher' if x[0]=='learning' or x[4].startswith('self:') else 'checked');maybe_crash('wish:after_experience')
+    for x in lived:process_experience(data,*x,law=LAW,origin='teacher' if x[0]=='learning' or x[4].startswith('self:') else 'checked',about=[about] if about and x[0]=='learning' else None);maybe_crash('wish:after_experience')
+    from .looking_again import look
+    look(data)                                                   # r41: a lesson given up now is no gain any more
     z=load_soul(data);now=rel in (z.get('doubts') or {});return None if open_==now else 'new' if now else 'betrayed' if any(x.get('kind')=='betrayal' and x.get('relation')==rel for x in z['scars']) else 'gone'
 
 def _take_review(data,u,o,eid,e,replies):

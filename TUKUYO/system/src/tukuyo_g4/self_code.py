@@ -375,6 +375,9 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
         if n:reasons.append('READS_WHAT_CANNOT_BE_TOLD:%d'%n)
     if m['own_changed']:reasons.append('CHANGES_OWN_ANSWERS:%d'%m['own_changed'])
     if m['own_read_now']<1:reasons.append('NO_GAIN_ON_ITS_OWN_RECORD')
+    if form is None and synthesis is None:                       # r41: written by somebody else: what it now reads of its own record has to be right, not only read
+        told={t['text'] for t in tests};n=sum(trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None and t not in told for i,t in enumerate(own_texts))
+        if n:reasons.append('NOBODY_SAID_WHAT_IS_RIGHT:%d'%n)
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
     if reasons:return finish('refused','decide',reasons,m)

@@ -111,7 +111,7 @@ def _serialized(fn):
     return wrapped
 
 @_serialized
-def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None):
+def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     valence=float(valence);importance=float(importance)
@@ -128,7 +128,7 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     last=last_event(event_path(data))
     atomic_write_json(pending_path(data),{'schema':PENDING_SCHEMA,'individual_id':_live_identity(data)['individual_id'],
         'soul_seq_before':int(last.get('seq',0)) if last else 0,'experience':[kind,valence,importance,theme,relation,law]})
-    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence)
+    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again)
     maybe_crash('heart:after_soul')
     out=feel(data,kind,valence,importance,theme,relation,sr)
     durable_unlink(pending_path(data))
@@ -165,7 +165,7 @@ def recover_pending(data):
                     return {'recovered':False,'reason':'HEART_EVENT_COUNT'}
                 _append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,
                     'relation':relation,'meaning':mem['meaning'],'emotion':dict(h['emotion']),'active_goal':h['active_goal'],
-                    'heart_sha256':sha_obj(h),'soul_event_sha256':e['event_sha256'],**({'heart_law':2,'took':mem['took']} if 'took' in mem else {})})
+                    'heart_sha256':sha_obj(h),'soul_event_sha256':e['event_sha256'],**({'heart_law':2,'took':mem['took']} if 'took' in mem else {}),**({'looked_again':_again(data,e)} if e.get('again') else {})})
                 durable_unlink(p);return {'recovered':True,'action':'RESTORED_MISSING_HEART_EVENT'}
         if felt(data,e):durable_unlink(p);return {'recovered':False,'reason':'ALREADY_FELT'}
         feel(data,kind,valence,importance,theme,relation,{'soul':load_soul(data),'event':e})
@@ -180,6 +180,26 @@ def felt(data,soul_event):
     h=load(data)
     # A matching materialized soul alone is not evidence of a durable heart event.
     return any(e.get('soul_event_sha256')==soul_event.get('event_sha256') for e in load_events(events_path(data))[-256:])
+
+def _again(data,soul_event):
+    """the seq of the heart's own events of the gains this soul event (law 9) looks at again"""
+    from tukuyo_common.journal import load_events
+    shas={x for _,x in soul_event.get('again') or []}
+    return sorted(e['seq'] for e in load_events(events_path(data)) if e.get('type')=='EXPERIENCE_LOOP' and e.get('soul_event_sha256') in shas) if shas else []
+
+def _look_again(data,h,soul_event):
+    """r41: what it was glad of was not so: of the memory the gladness goes, and what it weighed; that it was glad then stays in the record"""
+    from tukuyo_common.journal import load_events
+    from tukuyo_v977.whole_state import event_path
+    seqs=_again(data,soul_event);ns={n for n,_ in soul_event['again']}
+    for e in load_events(event_path(data)):
+        if e['seq'] not in ns:continue
+        good=float(e['valence'])*float(e['importance']);meaning=_meaning(e['kind'],float(e['valence']),float(e['importance']),e['theme'],e['relation']);key=e['theme'] or meaning
+        if key in h['meaning_weights']:h['meaning_weights'][key]=round(max(-3,min(3,h['meaning_weights'][key]-good)),6)
+        if meaning=='KNOWLEDGE_GAIN' and 'curiosity' in h['value_bias']:h['value_bias']['curiosity']=round(max(0.0,h['value_bias']['curiosity']-good*0.04),6)
+    for m in h['episodic_meanings']:
+        if m['seq'] in seqs:m['took']={**(m.get('took') or {'importance':m['importance']}),'valence':0.0};m['again']=h['seq']
+    return seqs
 
 def _law1(em,alpha,kind,valence,importance,relation):
     """the feeling of an experience of a soul law before HEART_LAW2_FROM: from its name, how good and how heavy it was"""
@@ -199,14 +219,14 @@ def feel(data,kind,valence,importance,theme,relation,sr):
     else:_law1(em,alpha,kind,valence,importance,relation)
     key=theme or meaning;h['meaning_weights'][key]=round(max(-3,min(3,h['meaning_weights'].get(key,0.0)+valence*importance)),6)
     mem={'seq':h['seq'],'kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'valence':valence,'importance':importance,**({'took':x} if x else {})}
-    h['episodic_meanings']=(h['episodic_meanings']+[mem])[-128:]
+    h['episodic_meanings']=(h['episodic_meanings']+[mem])[-128:];looked=_look_again(data,h,sr['event']) if sr['event'].get('again') else None
     # Slow value bias from meaning rather than direct event labels.
     if meaning=='KNOWLEDGE_GAIN':h['value_bias']['curiosity']=round(min(0.35,h['value_bias'].get('curiosity',0)+max(0,valence)*importance*0.04),6)
     if meaning=='THREAT_TO_TRUST_OR_INTEGRITY':h['value_bias']['integrity']=round(min(0.35,h['value_bias'].get('integrity',0)+importance*abs(valence)*0.05),6)
     h['self_model']={'traits':{'curious':round(min(1,soul['core_values']['curiosity']+h['value_bias'].get('curiosity',0)),6),'truth_oriented':soul['core_values']['truthfulness'],'integrity_oriented':round(min(1,soul['core_values']['integrity']+h['value_bias'].get('integrity',0)),6),'social_trust':em['trust']},'last_update_reason':meaning}
     h['active_goal']=_derive_goal(soul,h,data);h['soul_sha256']=sha_obj(soul)
     _write(state_path(data),h)
-    ev=_append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'emotion':dict(em),'active_goal':h['active_goal'],'heart_sha256':sha_obj(h),'soul_event_sha256':sr['event']['event_sha256'],**({'heart_law':2,'took':x} if x else {})})
+    ev=_append(data,{'individual_id':h['individual_id'],'type':'EXPERIENCE_LOOP','kind':kind,'theme':theme,'relation':relation,'meaning':meaning,'emotion':dict(em),'active_goal':h['active_goal'],'heart_sha256':sha_obj(h),'soul_event_sha256':sr['event']['event_sha256'],**({'heart_law':2,'took':x} if x else {}),**({'looked_again':looked} if looked is not None else {})})
     # Every canonical soul event advances the source journal observed by the
     # relation/peer caches, including non-social grounded experiences. Keep the
     # incremental heads current even when relation is empty.
@@ -333,9 +353,11 @@ def audit(data):
         from tukuyo_v977.whole_state import event_path as soul_events_path
         lived={e['seq']:e for e in load_events(p) if e.get('type')=='EXPERIENCE_LOOP' and e['seq']>int(h.get('memory_from') or 0)};mine=h.get('episodic_meanings') or []
         soul={e.get('event_sha256'):e for e in load_events(soul_events_path(data))} if mine else {}
+        again={n:e['seq'] for e in load_events(p) for n in e.get('looked_again') or []}      # r41: of these the gladness is gone
         def remembered(m):
             e=lived.get(m.get('seq'))
-            if not e or any(m.get(k)!=e.get(k) for k in ('kind','theme','relation','meaning','took')):return False
+            if not e or any(m.get(k)!=e.get(k) for k in ('kind','theme','relation','meaning')) or m.get('again')!=again.get(m['seq']):return False
+            if m.get('took')!=({**(e.get('took') or {'importance':m.get('importance')}),'valence':0.0} if m['seq'] in again else e.get('took')):return False
             x=soul.get(e.get('soul_event_sha256'));return x is None or all(m.get(k)==x.get(k) for k in ('valence','importance'))
         if [m.get('seq') for m in mine]!=sorted(lived)[-128:] or not all(map(remembered,mine)):errs.append('HEART_MEMORY')
     return {'ok':not errs,'version':'v978','errors':errs,'individual_id':h['individual_id'],'seq':h['seq'],'active_goal':h.get('active_goal'),'claim_boundary':h['claim_boundary']}

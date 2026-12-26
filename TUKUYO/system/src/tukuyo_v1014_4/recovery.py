@@ -110,7 +110,7 @@ def repair_soul_materialization(data):
     if current_sha==expected:return _catch_up_derived(d,last)
     evs=load_events(ep);s=_default_soul(ident)
     for i,e in enumerate(evs,1):
-        s=_replay_experience(s,e)
+        s=_replay_experience(s,e,evs)
         if sha_obj(s)!=e.get('soul_sha256'):raise ValueError('SOUL_REPLAY_MISMATCH:'+str(i))
     expected=sha_obj(s)
     atomic_write_bytes(sp,canon(s)+b'\n')
@@ -182,7 +182,7 @@ def recover_soul_tail(data,*,apply=False):
             raise ValueError('TAIL_CHAIN')
         soul=w._default_soul(q['identity'])
         for e in rows:
-            soul=w._replay_experience(soul,e)
+            soul=w._replay_experience(soul,e,rows)
             if w.sha_obj(soul)!=e['soul_sha256']:raise ValueError('TAIL_REPLAY')
         if w.sha_obj(soul)!=q['soul_core_sha256']:raise ValueError('TAIL_CORE')
         result={'ok':True,'committed':len(rows),'extra_bytes':len(tail),'applied':False}

@@ -280,13 +280,13 @@ def _soul_seq(data):
     from tukuyo_v977.whole_state import event_path
     e=last_event(event_path(data));return int(e.get('seq',0)) if e else 0
 
-def _live(data,todo,start,law=None):
+def _live(data,todo,start,law=None,about=()):
     from tukuyo_v978.heart_loop import process_experience
     from tukuyo_common.atomic_fs import maybe_crash
     law=LAW if law is None else law
-    for x in todo[start:]:
+    for i,x in enumerate(todo[start:],start):
         # what its checker and agreement established (v1022.7.9: origin 'checked')
-        process_experience(data,*x,law=law,origin='checked');maybe_crash('g4:after_experience')
+        process_experience(data,*x,law=law,origin='checked',about=(about[i] if i<len(about) else None) or None);maybe_crash('g4:after_experience')      # about: r41, looking_again.py
 
 def _finish(data,life,resolved=(),grown=(),lost=()):
     from tukuyo_common.atomic_fs import durable_unlink
@@ -302,6 +302,14 @@ def _finish(data,life,resolved=(),grown=(),lost=()):
         from .growth import grow
         grow(data,list(grown))
     sync(data);durable_unlink(_episode_path(data))
+
+def _look_again(data):
+    """r41: a gain that is not so any more is looked at again"""
+    from .looking_again import look
+    from tukuyo_v977.whole_state import sync
+    r=look(data)
+    if r:sync(data)
+    return r
 
 def looking_back(data,result):
     """when this result learned (or confirmed) a wording, the disagreements kept for that wording are answered with it:
@@ -326,7 +334,8 @@ def record(data,result,text=None):
     """send the experiences of one result to the heart (which writes the soul); returns what was recorded, or
     {'refused': reason} when its life record is not its own. text: the problem; with it, a problem it could not read
     alone is kept, and a problem it could not read before and reads alone now is noticed (growth.py)"""
-    from . import growth
+    from . import growth,looking_again as A
+    from .growth import _g
     ex=experiences(result)
     miss=growth.cannot_read(result) if text and data is not None else None
     if not ex and not miss and not growth.may_notice(data,result,text):return []
@@ -337,19 +346,20 @@ def record(data,result,text=None):
     back,resolved,_=looking_back(data,result);ex=ex+back
     gx,grown=growth.noticed(data,result,text);ex=ex+gx
     lost=growth.lost(data,result)
-    todo=[]
+    todo=[];about=[]                                             # about: r41, the wording or the problems a gain was about
     for kind,v,imp,theme,rel in ex:
+        w=[A.W_+str(_g(result)['learned'])] if theme==THEME+'learned_reading' else [m[0] for m in grown][:64] if theme==growth.GREW else None
         if rel.startswith('#first:'):
             tid=rel.split(':',1)[1]
             if tid in life['first_alone']:continue
-            life['first_alone'].append(tid);rel=''
-        todo.append([kind,v,imp,theme,rel])
+            life['first_alone'].append(tid);rel='';w=[A.W_+tid]
+        about.append(w);todo.append([kind,v,imp,theme,rel])
     if not todo:return []
     from tukuyo_common.atomic_fs import atomic_write_json
     p=_episode_path(data);p.parent.mkdir(parents=True,exist_ok=True)
     atomic_write_json(p,{'schema':EPISODE,'individual_id':own.individual(data),'soul_seq_before':_soul_seq(data),'experiences':todo,'life_after':life,
-                         'resolved':resolved,'grown':grown,'lost':lost,'law':LAW})
-    _live(data,todo,0);_finish(data,life,resolved,grown,lost)
+                         'resolved':resolved,'grown':grown,'lost':lost,'law':LAW,'about':about})
+    _live(data,todo,0,None,about);_finish(data,life,resolved,grown,lost);_look_again(data)
     return [{'kind':k,'theme':t,'relation':r} for k,_,_,t,r in todo]
 
 def _episode_problem(data,m):
@@ -370,6 +380,8 @@ def _episode_problem(data,m):
     for key in ('resolved','lost'):
         if not isinstance(m.get(key,[]),list) or not all(isinstance(k,str) for k in m.get(key,[])):
             return 'EPISODE_INVALID_MARKS'
+    about=m.get('about',[])
+    if not isinstance(about,list) or about and len(about)!=len(rows) or any(x is not None and (not isinstance(x,list) or not all(isinstance(k,str) for k in x)) for x in about):return 'EPISODE_INVALID_MARKS'
     marks=m.get('grown',[])
     if not isinstance(marks,list) or any(not isinstance(x,list) or len(x)!=4 or
             not isinstance(x[0],str) or not isinstance(x[3],list) for x in marks):
@@ -407,7 +419,7 @@ def recover(data):
             if done:
                 from tukuyo_v978.heart_loop import felt,feel
                 if not felt(data,done[-1]):feel(data,*todo[len(done)-1],{'soul':load_soul(data),'event':done[-1]});felt_again=True
-            _live(data,todo,len(done),law)
+            _live(data,todo,len(done),law,m.get('about') or [])
             from tukuyo_v989.temporal_identity import sync_transitions
             from tukuyo_v993.relation_bound import sync as relation_sync
             from tukuyo_v995.other_agent_trust import sync as peer_sync
@@ -511,9 +523,11 @@ def life_story(data):
     """what it lived through, from its soul journal (the canonical record: forgetting the surface memory does not touch it)"""
     from tukuyo_common.journal import load_events
     from tukuyo_v977.whole_state import event_path
-    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0}
+    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0};seen=0
     for e in load_events(event_path(data)):
         if not str(e.get('theme','')).startswith(THEME):continue
+        seen+=len(e.get('again') or [])
+        if e['kind']=='looked_again':continue
         if str(e['theme']).partition('@')[0].partition('/')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
             if e['kind'] in ('learning','honesty'):wished['asks']+=1;wished['learned']+=e['kind']=='learning' and float(e.get('valence') or 0)>0.1
             continue
@@ -545,7 +559,20 @@ def life_story(data):
         if asked:lines.append(f"It went back to its parents with questions of its own {times(asked)}.")
         if grew:lines.append(f"It noticed it had grown {times(grew)}: it could read alone a problem it could not read alone before.")
     if wished['asks']:lines.append(f"It asked its teachers for what it could not read and lived what came of it {times(wished['asks'])}; {times(wished['learned'])} it learned to read it.")
+    if seen:lines.append(f"It looked again {times(seen)} at something it had been glad to have learned, and it was not so: what that had made of it, it set right; that it happened, it keeps.")
     return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),'first_seq':first,'last_seq':last,'told':lines}
+
+def _meanings(data):
+    """r41: what makes it as it is, and what it looked at again because it was not so (looking_again.py)"""
+    from . import looking_again as A
+    from tukuyo_common.journal import load_events
+    from tukuyo_v977.whole_state import event_path
+    es=load_events(event_path(data)) if event_path(data).is_file() else []
+    if not es:return {}
+    try:
+        entries,wordings=A.records(data);why=A.why_so(es,es[0]['individual_id']);gone,unclear=A.not_so(es,entries,wordings);seen=A.told(es,entries,wordings)
+    except ValueError:return {}
+    return {**({'why_it_is_so':why} if why else {}),**({'looked_again':seen} if seen else {}),**({'not_looked_at_yet':len(gone)} if gone else {}),**({'cannot_tell_what_these_gains_were_about':len(unclear)} if unclear else {})}
 
 def self_report(data,parents=('claude','chatgpt','gemini')):
     """how the child has grown: what it learned, from whom, how far it trusts each parent, and its soul and heart"""
@@ -582,7 +609,7 @@ def self_report(data,parents=('claude','chatgpt','gemini')):
          **({'doubts':{k:v for k,v in s['doubts'].items()}} if s.get('doubts') else {}),     # r30 (soul law 7): whom it trusted, was failed by once, and is not sure of now
          **({'turned':{k:round(v/(1+v),4) for k,v in s['turned'].items()}} if s.get('turned') else {}),     # r31 (soul law 8): how sure it is that they have changed (0 to 1)
          'heart':{'emotion':h.get('emotion'),'active_goal':(h.get('active_goal') or {}).get('goal'),'how_it_is_now':feeling_words(h['emotion'])[1] if h.get('emotion') else None,**({'glad_of':g} if (g:={k:p for k,q in glad_of(h.get('episodic_meanings') or []).items() if (p:={x:v for x,v in q.items() if v>0})}) else {})},     # r35: a name for the four numbers (feeling.py)
-         'life_story':life_story(data),
+         'life_story':life_story(data),**_meanings(data),
          'self_knowledge':self_knowledge(data),
          'recent_g4_experiences':[{k:m.get(k) for k in ('kind','theme','relation','meaning')} for m in mine[-8:]],
          'claim_boundary':{'functional_soul_and_heart':True,'consciousness_established':False}}

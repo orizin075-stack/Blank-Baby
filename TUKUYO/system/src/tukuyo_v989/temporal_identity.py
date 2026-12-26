@@ -54,7 +54,7 @@ def _replay(data):
     for i,e in enumerate(events,1):
         before=transitions[-1]['to_soul_sha256'] if transitions else origin_sha
         try:
-            soul=_replay_experience(soul,e)
+            soul=_replay_experience(soul,e,events)
         except Exception as exc:
             errors.append(f'REPLAY_EVENT:{i}:{type(exc).__name__}')
             break

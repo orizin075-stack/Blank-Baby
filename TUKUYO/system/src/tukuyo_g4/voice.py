@@ -47,12 +47,21 @@ SKILL_WORDS={
  'derived_sum':('amounts of groups added up','組の量の合計'),
 }
 
+# r41: what its Japanese reader calls the amounts of a reading, as a person would say it ('start = 12' was what it said before)
+JA_AMOUNTS=dict(x.split('=') for x in '''start=はじめの数 now=いまの数 then=そのときの数 total=全部の数 sum=合わせた数 difference=ちがい given=分かっているほう known=分かっているほう base=もとのほう other=もう一方 first=一つ目 second=二つ目 high=多いほう more=多いほう low=少ないほう less=少ないほう
+ each=1つ分 per=1つあたり size=1組の数 count=いくつ分 groups=組の数 times=何倍か whole=全体 part=その分 share=割合 half=半分 parts=分ける数 rest=残り left=残り gone=へった数 cost=代金 price=ねだん paid=払ったお金 change=おつり money=お金 sale=売りね pay=もらうお金 wage=1時間のお金
+ before=前の数 after=あとの数 got=ふえた数 had=はじめの数 has=持っている数 from=前の数 to=あとの数 people=人数 seats=席の数 taken=使っている数 free=あいている数 rate=1つあたり periods=回数 hours=時間 minutes=分 days=日数 week=1週間の日数 years=年の数 age=年れい speed=速さ distance=道のり length=長さ width=よこ
+ side=1辺 sides=辺の数 area=面積 perimeter=まわりの長さ end=終わり converted=なおした数 loose=ばらの数 percent=何％か wari=何割か ten=10 legs=片道の回数 ways=片道の回数'''.split())
+JA_WAYS={'remaining':'増えたりへったりした数','combine':'合わせた数','rate':'1つあたりの数','per one':'1つあたりの数','per item':'1つあたりの数','part':'全体のうちの一部','convert':'単位のなおし方','inverse':'逆にたどる数','measure cmp':'長さや重さの比べ','geometry':'図形','rect':'図形','area':'図形','perimeter':'図形','times':'何倍','diff slots':'二つの量の差',
+ 'cmp total':'比べてから合わせた数','cmp inverse':'比べの逆','daily':'毎日の数','zutsu':'同じ数ずつ','finisher':'終わりの数','buy count':'買える数','clock':'時こく','round trip':'行きと帰り','boxes':'箱の数','age then':'年れい','from to':'前とあとの差','container':'入れ物と中身','total':'合わせた数','two units':'二つの単位','holding':'持っている数の増え減り','years later':'年れい'}
+def _ja_way(name):return 'と、'.join(dict.fromkeys(JA_WAYS.get(x.strip(),'いくつかの関係') for x in name.split('+')))
+
 def _skill_words(skill,ja):
     if skill=='learned':return '親に教わった読み方' if ja else 'a way of reading my parents taught me'
     if skill=='v1022':return '前の世代の考え方（v1022）' if ja else 'my older core (v1022)'
     name=str(skill).split(':',1)[-1];two='+compose' in name;name=name.replace('+compose','')
     w=SKILL_WORDS.get(name)
-    s=(w[1] if ja else w[0]) if w else name.replace('_',' ')
+    s=(w[1] if ja else w[0]) if w else _ja_way(name.replace('_',' ')) if ja else name.replace('_',' ')
     if two:s+='（二段で考える）' if ja else ', thought in two steps'
     return s
 
@@ -96,11 +105,17 @@ def _unit(u,value=None):
     t=top if one else pl.get(top,top if top.endswith('s') or top in ('fish','sheep','deer') else (top[:-1]+'ies' if top.endswith('y') and top[-2:-1] not in 'aeiou' else top+'s'))
     return t+(' per '+per if per else '')
 
-def _fmt_expr(expr,values,alias=None):
+def _ja_words(name,alias=None):
+    n=(alias or {}).get(name)
+    if n is not None:return n
+    m=re.fullmatch(r'([A-Za-z_]+?)_?(\d*)',str(name));w=JA_AMOUNTS.get(m[1]) if m else None
+    return (w or '途中の数')+(f'（{m[2]}）' if m and m[2] else '')
+
+def _fmt_expr(expr,values,alias=None,words_=None):
     """an expression with the names put in (words) and with the numbers put in"""
     def sub(m):return values.get(m.group(0),m.group(0))
     nums=re.sub(r'[A-Za-z_]\w*',lambda m:m.group(0) if m.group(0) in ('floor','ceil','mod','min','max','gcd','lcm','abs') else sub(m),expr)
-    words=re.sub(r'[A-Za-z_]\w*',lambda m:m.group(0) if m.group(0) in ('floor','ceil','mod','min','max','gcd','lcm','abs') else _words(m.group(0),alias),expr)
+    words=re.sub(r'[A-Za-z_]\w*',lambda m:m.group(0) if m.group(0) in ('floor','ceil','mod','min','max','gcd','lcm','abs') else (words_ or _words)(m.group(0),alias),expr)
     def sym(s):
         s=re.sub(r'\bfloor\(([^()]*)\)',r'⌊\1⌋',s);s=re.sub(r'\bceil\(([^()]*)\)',r'⌈\1⌉',s)
         return s.replace(' * ',' × ').replace(' / ',' ÷ ')
@@ -110,7 +125,9 @@ def _reading_lines(g,ja):
     sp=g.get('spec') or {};facts=sp.get('facts') or [];values=g.get('values') or {}
     qs={q['name']:q for q in sp.get('quantities') or []}
     out=[];al=_aliases(sp)
-    def _words(name):return _words_(name,al)
+    say=_ja_words if ja else _words_
+    def _words(name):return say(name,al)
+    def eqs(*xs):return ' = '.join(x for i,x in enumerate(xs) if x not in xs[:i])      # r41: not '80 = 80'
     for st in g.get('steps') or []:
         if 'fact' not in st:
             names=', '.join(f"{_words(k)} = {v}" for k,v in (st.get('values') or {}).items())
@@ -118,14 +135,14 @@ def _reading_lines(g,ja):
         f=facts[st['fact']] if st['fact']<len(facts) else {};x=st['solve'];v=st['value'];u=_unit((qs.get(x) or {}).get('unit'),v)
         eq=str(f.get('eq','')).strip();lhs,_,rhs=eq.partition('=');lhs,rhs=lhs.strip(),rhs.strip()
         if f.get('known'):
-            out.append(f"知っていること：{f['known']}（{_words(x)} = {v}）" if ja else f"I know: {f['known']} ({_words(x)} = {v})")
+            out.append(f"知っていること：{f['known']}"+(f'（{_words(x)} = {v}）' if _words(x)!=str(v) else '') if ja else f"I know: {f['known']} ({_words(x)} = {v})")
         elif re.fullmatch(r'-?\d+(?:/\d+)?',rhs) and lhs==x and f.get('span'):
-            out.append(f"「{f['span'].strip()}」から：{_words(x)} = {v}{(' '+u) if u and not ja else ''}" if ja else f"\"{f['span'].strip()}\": {_words(x)} = {v}{(' '+u) if u else ''}")
+            out.append(f"「{f['span'].strip()}」から：{eqs(_words(x),str(v))}" if ja else f"\"{f['span'].strip()}\": {_words(x)} = {v}{(' '+u) if u else ''}")
         elif lhs==x:
-            w,n=_fmt_expr(rhs,values,al)
-            out.append(f"{_words(x)} = {w} = {n} = {v}{(' '+u) if u and not ja else ''}")
+            w,n=_fmt_expr(rhs,values,al,say)
+            out.append(eqs(_words(x),w,n,str(v)) if ja else f"{_words(x)} = {w} = {n} = {v}{(' '+u) if u else ''}")
         else:
-            w,n=_fmt_expr(eq,values,al)
+            w,n=_fmt_expr(eq,values,al,say)
             out.append(f"{w}（{n}）から：{_words(x)} = {v}" if ja else f"From {w} ({n}): {_words(x)} = {v}{(' '+u) if u else ''}")
     for x in sp.get('unused') or []:
         out.append(f"{x.get('raw')} は使いません：{x.get('why')}" if ja else f"I set aside {x.get('raw')}: {x.get('why')}")

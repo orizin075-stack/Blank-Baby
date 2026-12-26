@@ -75,6 +75,15 @@ def how_it_is(data):
     if z:out.append(f"ある人に教わったことを、ほかの人にも聞いた回数：同じ答え {z['the_same']}、ちがう答え {z['another']}"+(f"、どちらか分からないもの {z['cannot_tell']}" if z.get('cannot_tell') else '')+(f"、前のままにしたもの {z['kept']}" if z.get('kept') else ''))
     z=w.get('found_odd')
     if z:out.append(f"変だと思った教え：{z['times']}（そのうち、2回言われたもの：{z['insisted_on']}）")
+    from . import looking_again as A
+    from tukuyo_common.journal import load_events
+    from tukuyo_v977.whole_state import event_path
+    ev=load_events(event_path(data)) if event_path(data).is_file() else []
+    seen=A.told(ev,es) if ev else [];why=A.why_so(ev,ev[0]['individual_id']) if ev else None
+    out+=A.why_words(why,Q.called)
+    if seen:
+        d['looked_again']=seen;out.append(f'覚えたと思ったけれど、ちがっていて、見直した思い出：{len(seen)}')
+        for x in seen[-3:]:out.append('　・「'+x['text'][:40]+('…' if len(x['text'])>40 else '')+'」'+(f"（{Q.called(x['of'])}に教わりました。"+(f"信じたのは、それまで確かめの答えが{x['right_in_a_row']}つつづけて合っていたからです" if x.get('right_in_a_row') else '')+'）' if x.get('of') else ''))
     if fond:out.append('好きな話：'+'、'.join(NAMES[k][0] for k in fond if k in NAMES))
     return out,d
 

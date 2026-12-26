@@ -1130,6 +1130,10 @@ def _main(argv=None):
                         from tukuyo_g4.taught import study
                         res=study(data,json.loads(args.lessons.read_text(encoding='utf-8')))
                     else:res=g4_self_code.take_back(data,args.name,args.why)
+                    if args.cmd=='self-code-take-back' and res.get('ok'):
+                        from tukuyo_g4.looking_again import look
+                        seen=look(data)                          # r41: what it had grown by with it was not so
+                        if seen:res['looked_again']=seen
                     whole_sync(data)
             elif args.cmd=='g4-choose':
                 _require_live(data)
