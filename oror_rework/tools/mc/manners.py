@@ -47,7 +47,9 @@ class Manner(Finery):
     def room(self, r, use):
         r.plain = use in ROUGH; r.lined = set(); cloth = self.h.n == 'dark' and self.h.kind == 'home_1'      # (a tent keeps its cloth)
         if not cloth: self.shell(r, use); self.bays(r, use); self.ceiling(r, use)
-        self.fixed(r, use); self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
+        if r.throne or len(r.S) >= 200 and any(len(t) == 3 and abs(t[1] - r.y) <= 5 and min(abs(x - t[0]) + abs(z - t[2]) for x, z in r.S) <= 6 for t in self.h.throne): self.audience(r)      # (or the hall at the foot of a throne on its steps)
+        if not self.unfixed: self.fixed(r, use)
+        self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
 
     # ---------------------------------------------------------------- what each does in its own way (here: the west's)
     def shell(self, r, use): pass
@@ -78,6 +80,20 @@ class Manner(Finery):
             t = pat(x, z, 1 if (x, z) in rim else max(2, r.off.get((x, z), 2)), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
             if t: r.laying[1].add((x, z))
             if t and t != q: self.set(*p, t)
+
+    SEATS = {'folk': 'st', 'folk_wa': 'blue', 'folk_heian': 'purple', 'folk_kara': 'yellow', 'folk_sand': 'orange', 'folk_terra': 'red', 'folk_snow': 'st', 'folk_jungle': 'green', 'dark': 'st', 'dark_ash': 'st', 'dark_ice': 'st'}
+
+    def audience(self, r):
+        """Where those stand or sit who wait upon the throne: rows on either hand of the way to it, benches in the west and the north and with the dark folk, cushions where one sits on the floor; at the end of each row a light."""
+        T = next(((t[0], t[-1]) for t in self.h.throne), None)
+        if not T or len(r.S) < 80: return
+        far = max(r.S, key=lambda c: abs(c[0] - T[0]) + abs(c[1] - T[1])); ax = 0 if abs(far[0] - T[0]) >= abs(far[1] - T[1]) else 1; way = 1 if far[ax] > T[ax] else -1; kind = self.SEATS[self.h.n]; row = 3 if kind == 'st' else 2
+        to = facing((way, 0) if ax == 0 else (0, way))                      # (a stair one sits on looks away from its back: its back to the door)
+        for c in sorted(r.S):
+            a, b = (c[ax] - T[ax]) * way, c[1 - ax] - T[1 - ax]
+            if a < 6 or a % row or not 3 <= abs(b) <= 9 or r.off[c] < 2 or c in r.busy or c in r.keep: continue
+            if kind == 'st': self.put(r, [(c[0], 0, c[1], 'u')], to)
+            elif b % 2: self.put(r, [(c[0], 0, c[1], kind + '_carpet')])
 
     def rim(self, r):
         """The places along the walls proper: not those about a pillar, a stair or a chest (round each of them lay a patch of the dark border, like a pit)."""
@@ -362,7 +378,7 @@ class Manner(Finery):
             if abs(k) <= half + wide and (x, z) not in r.busy and self.g.empty(x, r.y, z) and r.off[(x, z)] > 1 and self.whole_floor(x, r.y - 1, z): self.set(x, r.y, z, (rim if abs(k) > half else edge if abs(k) == half and half else mid) + '_carpet'); r.busy.add((x, z))
         return True
 
-    use_ = ''
+    use_ = ''; unfixed = False
 
 
 class West(Manner):
@@ -477,6 +493,7 @@ class Wa(Manner):
         if use in ('pass',): return self.lay(r, lambda x, z, o, a, b: 'stripped_spruce_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z'))
         def mats(x, z, o, a, b):                                            # mats, two by one, this way and that, a rim of boards where the room is wide
             if o == 1 and len(r.S) >= 50: return 'spruce_planks'
+            if self.castle and len(r.S) >= 90 and (x % 6 == 0 or z % 6 == 0): return 'bamboo_mosaic'                             # (the bound edges of the mats: they part a great hall into bays of five)
             k = (x + z) % 4; return 'stripped_birch_log[axis=x]' if k < 2 and (x - z) % 4 in (0, 1, 2, 3) and ((x - z) // 2) % 2 == 0 else 'stripped_birch_log[axis=z]'
         self.lay(r, mats)
         if self.castle and use in FINE: self.fusuma(r)
@@ -499,6 +516,23 @@ class Wa(Manner):
 
     def fixed(self, r, use):
         if use in ('living', 'royal', 'solar', 'council', 'banquet', 'study', 'bedroom') and len(r.S) >= 20: self.h.against(r, 'toko4|tokonoma') and self.rng.random() < .7 and self.h.against(r, 'chigai4')
+        if self.castle and use in FINE and len(r.S) >= 90 and not r.throne: self.zashiki(r)
+
+    def zashiki(self, r):
+        """The great halls of Nijo: nothing in them but what is carried in for the day. In every other bay of mats that is free: a low table and four cushions; a folding screen of gold with a lamp and a seat before it; a brazier
+        with cushions about it; blossoms on a stand between two paper lamps."""
+        fold = lambda f: 'bamboo_trapdoor' + TR % (f, 'bottom', 'true'); slab = 'dark_oak_slab[type=bottom,waterlogged=false]'; C = ('blue', 'green', 'red')[(r.y // 6 + self.hand) % 3] + '_carpet'; lamp = 'ochre_froglight[axis=y]'; n = self.rng.randrange(4)
+        for bx in sorted({(x - 3) // 6 for x, _z in r.S}):
+            for bz in sorted({(z - 3) // 6 for _x, z in r.S}):
+                if (bx + bz) % 2: continue
+                x, z = bx * 6 + 3, bz * 6 + 3; n += 1
+                for q in range(4):
+                    k = (n + q) % 4
+                    if k == 0: L = [(x, 0, z, slab), (x, 1, z, 'c3'), (x + 1, 0, z, slab), (x + 1, 1, z, 'f1'), (x - 1, 0, z, C), (x + 2, 0, z, C), (x, 0, z - 1, C), (x + 1, 0, z - 1, C), (x, 0, z + 1, C), (x + 1, 0, z + 1, C)]
+                    elif k == 1: L = [(x + i, v, z - 1 + (i == 0), fold('south')) for i in (-1, 0, 1) for v in (0, 1)] + [(x + 2, 0, z + 1, lamp), (x, 0, z + 1, C), (x - 2, 0, z + 1, slab), (x - 2, 1, z + 1, 'f2')]
+                    elif k == 2: L = [(x, 0, z, 'polished_andesite_slab[type=bottom,waterlogged=false]'), (x, 1, z, 'ck')] + [(x + dx * 2, 0, z + dz * 2, C) for dx, dz in DIRS.values()] + [(x + dx, 0, z + dz, C) for dx, dz in ((1, 1), (-1, -1))]
+                    else: L = [(x, 0, z, 'dark_oak_planks'), (x, 1, z, 'f1'), (x - 1, 0, z, lamp), (x + 1, 0, z, lamp), (x, 0, z + 2, C), (x - 1, 0, z + 2, C), (x + 1, 0, z + 2, C)]
+                    if self.put(r, L): break
 
     def windows(self, r, use):
         for c, f, b in self.edges(r):                                       # a blind of reeds over the window, half let down

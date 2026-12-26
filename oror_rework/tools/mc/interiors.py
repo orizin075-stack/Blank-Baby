@@ -476,10 +476,12 @@ class In:
                 c = re.search(r'(\w+)_carpet', g.get(x, y, z) or 'none_carpet')[1].replace('minecraft:', ''); g.set(x, y - 1, z, 'trapped_chest[facing=south,type=single,waterlogged=false]'); g.be[(x, y - 1, z)] = {'id': 'minecraft:trapped_chest'}
                 g.set(x, y, z, next(q for q in (T['c2'], T['c1'], 'yellow', 'cyan') if q != c) + '_carpet'); done.append((x, y, z))
         sunk(A, (most + 1) // 2)
+        tries = 14
         for r, (x, y, z), b, f in B:
-            if len(done) >= most: break
-            if not far((x, y, z)): continue
+            if len(done) >= most or not tries: break
+            if not far((x, y, z)) or not r.fine({(x, z)}): continue
             g.set(x, y, z, T['trap'] + '[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % f)
+            tries -= 1
             if len(self.b.reach()) < len(self.R): g.c.pop((x, y, z), None); continue        # (in a passage one wide the panel would stand in the way: a chest beyond it was lost)
             g.set(b[0], y, b[1], 'barrel[facing=%s,open=true]' % f); g.be[(b[0], y, b[1])] = {'id': 'minecraft:barrel'}; done.append((x, y, z))
         sunk(A, most); sunk(Z, most)                                         # (where the walls are thin: under a mat laid by itself)
@@ -588,12 +590,14 @@ class In:
             for r, use in some:
                 if use == 'gallery': r.plain = True; self.furnish(r, use); self.lamp(r); continue
                 self.M.use_ = use; self.M.room(r, use)
-            if self.whole(parted, [r for r, _ in some]): self.log.extend((r.y, len(r.S), use) for r, use in some); return
+            if self.whole(parted, [r for r, _ in some]) or len(some) == 1 and self.opened(some[0][0], old) and self.whole(parted, [some[0][0]]): self.log.extend((r.y, len(r.S), use) for r, use in some); return
             g.c.clear(); g.c.update(old); g.be.clear(); g.be.update(obe); self.put_n = n
             for r, _ in some: r.clear()
             if len(some) == 1 and more: do(some, more - 1); return              # (the dice fall otherwise the next time)
             if len(some) == 1 and not self.M.plainly:                       # (rather without a second wall than bare)
                 self.M.plainly = True; do(some, 1); self.M.plainly = False; return
+            if len(some) == 1 and not self.M.unfixed:                       # (rather without the great pieces built in, that shut a stair off, than bare)
+                self.M.unfixed = True; do(some, 1); self.M.unfixed = False; return
             if len(some) == 1: self.log.append((some[0][0].y, len(some[0][0].S), some[0][1] + ' UNDONE')); return
             k = len(some) // 2; do(some[:k]); do(some[k:])
         for i in range(0, len(plan), step): do(plan[i:i + step])
@@ -656,6 +660,22 @@ class In:
             if not loose: return
 
     def at(self, p, R): return any((p[0] + dx, p[1] + dy, p[2] + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1))
+
+    def opened(self, r, old):
+        """What was set before a chest or a bed that was there already goes away again, and the rest of the room may stay. (A second wall ran across the chests of a throne hall, and for that the whole hall was left bare.)"""
+        g = self.g; self.b.start = self.start; R = self.b.reach(); n = 0
+        for p in self.kept:
+            if abs(p[1] - r.y) > 2 or self.at(p, R): continue
+            for x, z in (c for c in r.S if max(abs(c[0] - p[0]), abs(c[1] - p[2])) <= 2):
+                for v in range(-1, 14):
+                    q = (x, r.y + v, z)
+                    if g.c.get(q) == old.get(q) or q == p: continue
+                    n += 1
+                    if q in old: g.c[q] = old[q]
+                    else: g.c.pop(q, None)
+                    g.be.pop(q, None) if q not in old else None
+                r.lined.discard((x, z)) if getattr(r, 'lined', None) else None; r.block.discard((x, z))
+        return n > 0
 
     def whole(self, rooms, r):
         """The house walked once more after a room is done: every other room, every bed and chest."""
