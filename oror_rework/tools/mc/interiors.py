@@ -794,6 +794,7 @@ class In:
                 elif c in jamb or i in (0, len(line) - 1) or i % 4 == 0 and len(line) > 6: s = post + ('[axis=y]' if 'log' in post else '')
                 elif v == hi - 1 and hi > 3 or v == 3 and hi > 4: s = post + ('[axis=%s]' % along if 'log' in post else '')
                 elif fill == 'OROSI': s = foot if v == 0 else manners.Sand.GLASS[(i * 3 + v * 5) % 8] + '_stained_glass_pane'         # coloured glass in a frame of dark wood
+                elif fill == 'KINPEKI': s = manners.Wa.gold(i if i % 4 else i + 1, v, 5, 'north' if ax == 1 else 'east')                      # gold leaf, a pine across it
                 elif fill == 'SUDARE': s = 'green_wool' if v == hi - 1 else 'brown_stained_glass_pane' if v else foot                    # a blind of split bamboo, a band of green silk at its head
                 else: s = foot if v == 0 else fill.replace('axis=x', 'axis=' + along)
                 g.set(c[0], y, c[1], s)

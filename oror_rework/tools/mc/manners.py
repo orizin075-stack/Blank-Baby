@@ -62,14 +62,16 @@ class Manner:
         n = {}
         for x, z in r.S: q = self.g.get(x, r.y - 1, z); n[q] = n.get(q, 0) + 1
         main = max(n, key=lambda q: n[q]); by = {}
-        for q, k in n.items(): by[(q or '').split('[')[0]] = by.get((q or '').split('[')[0], 0) + k
-        if max(by.values()) < .62 * len(r.S) and self.castle: return            # (a floor that was designed stays)
-        r.laid = True; one = max(by, key=lambda q: by[q]) if self.castle else None
+        fam = lambda q: 'bamboo' if 'bamboo_' in (q or '') else (q or '').split('[')[0]                   # (mats laid of two sorts are one floor)
+        for q, k in n.items(): by[fam(q)] = by.get(fam(q), 0) + k
+        old = self.castle or not getattr(self.h, 'paint', True)
+        if max(by.values()) < .62 * len(r.S) and old: return            # (a floor that was designed stays)
+        r.laid = True; one = max(by, key=lambda q: by[q]) if old else None
         keep = {q for q in n if q is None or any(k in q for k in ('slab', 'stairs', 'fence', '_wall', 'trapdoor', 'glass', 'pane', 'light', 'lamp', 'lantern', 'bulb', 'water', 'lava', 'magma', 'ladder', 'chest', 'barrel', 'chain', 'bars', 'door', 'slime', 'piston', 'observer', 'dispenser', 'tnt', 'sculk'))}
         x0, x1, z0, z1 = self.box(r); ax = self.axis(r)
         for x, z in r.S:
             p = (x, r.y - 1, z); q = self.g.get(*p)
-            if r.y < 1 or q in keep or p in r.fixed or one and (q or '').split('[')[0] != one: continue
+            if r.y < 1 or q in keep or p in r.fixed or one and fam(q) != one: continue
             t = pat(x, z, r.off.get((x, z), 1), (x - x0) if ax == 0 else (z - z0), (z - z0) if ax == 0 else (x - x0))
             if t and t != q: self.set(*p, t)
 
@@ -87,6 +89,18 @@ class Manner:
                 if not (t and q in self.g.c and self.h.solid(*q) and not any(k in t for k in ('pane', 'glass', 'bars', 'door', 'fence', '_wall', 'ladder', 'leaves')) or (q[0], r.y, q[2]) in self.h.R and self.roofed(q[0], r.y, q[2])): continue
                 w = pat(u, v, r.ceil[c], f)
                 if w: self.set(*p, w)
+
+    def covers(self, r, room=6):
+        """How much of the walls (windows and doors apart) paint and lining together would reach: a wall of gold or flowers is whole or it is not at all."""
+        x0, x1, z0, z1 = self.box(r); w = {'x': x1 - x0 + 1, 'z': z1 - z0 + 1}; n = k = 0
+        for c, f, b in self.edges(r):
+            d = DIRS[f]
+            for v in (1, 2):
+                if self.h.b._low((b[0], r.y + v, b[1])) or not self.h.solid(b[0], r.y + v, b[1]) or any(q in (self.g.get(b[0], r.y + v, b[1]) or '') for q in ('pane', 'glass', 'fence', 'bars', 'door')): continue
+                n += 1; o = (b[0] - d[0], r.y + v, b[1] - d[1])
+                if self.h.solid(*o) or (o[0], r.y, o[2]) in self.h.R and self.roofed(o[0], r.y, o[2]): k += 1
+                elif w['x' if d[0] else 'z'] >= room and r.high <= 9 and not r.throne and self.g.empty(c[0], r.y, c[1]) and c not in r.keep: k += .8
+        return k / max(1, n)
 
     def roofed(self, x, y, z): return any(self.h.solid(x, v, z) for v in range(y + 2, min(self.h.size[1], y + 12))) and sum(any(self.h.solid(x + dx * q, y + 1, z + dz * q) for q in range(1, 14)) for dx, dz in DIRS.values()) == 4
 
@@ -309,7 +323,7 @@ class West(Manner):
         if self.castle:                                                     # Neuschwanstein: wood to the breast, over it fields of painted wall in frames, a floor of red and white
             C = {'banquet': 'green_terracotta', 'library': 'green_terracotta', 'council': 'blue_terracotta', 'royal': 'blue_terracotta', 'solar': 'red_terracotta', 'chapel': 'blue_terracotta', 'study': 'green_terracotta'}.get(use, 'red_terracotta')
             fields = (lambda u, v, t, f: ('stripped_oak_log[axis=y]' if u % 5 == 0 else 'dark_oak_planks') if v < 2 else 'stripped_oak_log[axis=%s]' % ('x' if f in ('north', 'south') else 'z') if v in (2, t - 1) else 'stripped_oak_log[axis=y]' if u % 5 == 0 else 'yellow_terracotta' if (u % 5 in (1, 4)) != (v in (3, t - 2)) and t > 6 else C)
-            if use in FINE: self.paint(r, fields); self.line(r, fields, 7, .05)
+            if use in FINE and self.covers(r, 7) > .7: self.paint(r, fields); self.line(r, fields, 7, .05)
             if use in ('banquet', 'council', 'chapel', 'library', 'mess', 'kitchens', 'tap', 'throne'): self.lay(r, lambda x, z, o, a, b: 'stripped_oak_log[axis=x]' if o == 1 else 'red_terracotta' if (x + z) % 2 else 'polished_diorite')
             elif use in FINE: self.lay(r, lambda x, z, o, a, b: 'dark_oak_planks' if o == 1 else 'stripped_oak_log[axis=%s]' % ('x' if ((x // 2 + z // 2) % 2) else 'z'))                       # parquet
         elif use in ('living', 'bedroom', 'study', 'pass', 'school', 'library'): self.lay(r, lambda x, z, o, a, b: 'stripped_oak_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z') if self.way != 1 else 'oak_planks')
@@ -352,6 +366,29 @@ class Wa(Manner):
     """Nothing stands in the middle but a low table and its cushions; all else is at the edge and low."""
     want = .3
 
+    def __init__(self, h):
+        super().__init__(h)
+        if self.castle: self.T['screen'] = ('dark_oak_log', 'KINPEKI', 'dark_oak_planks')
+
+    @staticmethod
+    def gold(u, v, t, f):
+        """Screens of gold leaf in black frames; across four of them a green pine."""
+        x = 'x' if f in ('north', 'south') else 'z'
+        if u % 4 == 0 or v == 3 and t > 4: return 'dark_oak_log[axis=%s]' % ('y' if u % 4 == 0 else x)
+        if v == 0: return 'dark_oak_planks'
+        if v > 3: return 'white_concrete' if t > 6 and v > 5 else 'yellow_terracotta'
+        k = u % 16
+        if v == 2 and k in (1, 2, 3, 5, 6, 9, 10) or v == 1 and k in (6, 7, 11): return 'green_terracotta'
+        return 'brown_terracotta' if v == 1 and k in (2, 5) else 'yellow_terracotta'
+
+    def fusuma(self, r):
+        """As at Nijo: white paper toward the light, gold between room and room."""
+        for c, f, b in self.edges(r):
+            d = DIRS[f]; o = (b[0] - d[0], r.y, b[1] - d[1]); u = c[0] if d[0] == 0 else c[1]
+            if o not in self.h.R or not self.roofed(*o): continue
+            for v in range(min(4, r.ceil[c])):
+                if 'white_stained_glass_pane' in (self.g.get(b[0], r.y + v, b[1]) or ''): self.set(b[0], r.y + v, b[1], self.gold(u, v, r.ceil[c], f) if u % 4 else 'yellow_terracotta')
+
     def doma(self, use): return use in WORK
 
     def shell(self, r, use):
@@ -361,15 +398,9 @@ class Wa(Manner):
             if o == 1 and len(r.S) >= 50: return 'stripped_dark_oak_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z')
             k = (x + z) % 4; return 'stripped_birch_log[axis=x]' if k < 2 and (x - z) % 4 in (0, 1, 2, 3) and ((x - z) // 2) % 2 == 0 else 'stripped_birch_log[axis=z]'
         self.lay(r, mats)
-        if self.castle and use in FINE or self.rich and use in ('living', 'royal', 'banquet'):
-            def gold(u, v, t, f):                                           # screens of gold leaf in black frames; across four of them a green pine
-                x = 'x' if f in ('north', 'south') else 'z'
-                if u % 4 == 0 or v == 3 and t > 4: return 'dark_oak_log[axis=%s]' % ('y' if u % 4 == 0 else x)
-                if v == 0: return 'dark_oak_planks'
-                if v > 3: return 'white_concrete' if t > 6 and v > 5 else 'yellow_terracotta'
-                k = u % 16
-                if v == 2 and k in (1, 2, 3, 5, 6, 9, 10) or v == 1 and k in (6, 7, 11): return 'green_terracotta'
-                return 'brown_terracotta' if v == 1 and k in (2, 5) else 'yellow_terracotta'
+        if self.castle and use in FINE: self.fusuma(r)
+        if (self.castle and use in FINE or self.rich and use in ('living', 'royal', 'banquet')) and self.covers(r, 7) > .7:
+            gold = self.gold
             self.paint(r, gold); self.line(r, gold, 7, .05)
 
     def ceiling(self, r, use):
@@ -385,7 +416,7 @@ class Wa(Manner):
 
     def windows(self, r, use):
         for c, f, b in self.edges(r):                                       # a blind of reeds over the window, half let down
-            if self.clear(b, r.y + 2) and self.g.empty(c[0], r.y + 2, c[1]) and r.ceil[c] >= 4 and use not in ROUGH: self.set(c[0], r.y + 2, c[1], 'bamboo_trapdoor' + TR % (f, 'top', 'true')) if self.hand % 3 == 0 else None
+            if self.clear(b, r.y + 2) and self.g.empty(c[0], r.y + 2, c[1]) and r.ceil[c] >= 4 and use not in ROUGH: self.set(c[0], r.y + 2, c[1], 'bamboo_trapdoor' + TR % (f, 'top', 'true')) if self.hand % 3 == 0 and not self.castle else None
 
     def upper(self, r, use):
         if use in ('hall', 'kitchen', 'living', 'tap') and not getattr(self, 'god', 0):                    # one shelf for the house's god, high up
@@ -418,7 +449,7 @@ class Heian(Manner):
         def cloth(u, v, t, f):                                              # curtains hung before the walls, pale, with bands of purple; a blind of reeds over them
             if v >= t - 1 or v > 3: return None if v > 3 else 'bamboo_mosaic'
             return ('white_wool', 'white_wool', 'purple_wool', 'white_wool', 'white_wool', 'red_wool' if self.castle else 'light_gray_wool')[u % 6] if v < 3 else 'bamboo_mosaic'
-        if use in FINE: self.paint(r, cloth); self.castle or self.line(r, cloth, 8, .3)
+        if use in FINE and self.covers(r, 8) > .55: self.paint(r, cloth); self.castle or self.line(r, cloth, 8, .3)
 
     def ceiling(self, r, use):
         x0, x1, z0, z1 = self.box(r)                                        # round pillars in rows, a beam laid on them
@@ -686,7 +717,7 @@ class Snow(Manner):
             if v == 1 or v == t - 1: return 'yellow_terracotta' if u % 2 else 'red_terracotta'
             if u % 7 == 0: return 'red_terracotta'
             k = ('north', 'east', 'west', 'south')[(u % 2) + 2 * (v % 2)]; return ('orange' if (u // 7) % 2 else 'lime' if use in ('library', 'study') else 'red') + '_glazed_terracotta[facing=%s]' % k
-        if use in FINE: self.paint(r, flowers); self.line(r, flowers, 7, .05)
+        if use in FINE and self.covers(r, 7) > .7: self.paint(r, flowers); self.line(r, flowers, 7, .05)
 
     def ceiling(self, r, use):
         if self.castle and use in FINE:                                     # the Terem: low painted vaults: courses that close in from the walls
@@ -760,7 +791,7 @@ class Jungle(Manner):
         if self.castle:                                                     # the palace: red lacquer with gold on it, a floor of white stone
             self.lay(r, lambda x, z, o, a, b: 'polished_granite' if o == 1 else 'smooth_quartz')
             lacquer = lambda u, v, t, f: 'polished_granite' if v == 0 else 'dark_oak_log[axis=y]' if u % 6 == 0 else 'yellow_terracotta' if v == t - 1 or v == 1 or (abs(u % 6 - 3) + abs(v - 3)) == 1 else 'red_terracotta'
-            if use in FINE: self.paint(r, lacquer); self.line(r, lacquer, 7, .05)
+            if use in FINE and self.covers(r, 7) > .7: self.paint(r, lacquer); self.line(r, lacquer, 7, .05)
             return
         self.lay(r, lambda x, z, o, a, b: 'stripped_acacia_log[axis=%s]' % ax)
         teak = lambda u, v, t, f: 'dark_oak_log[axis=y]' if u % 4 == 0 else 'dark_oak_planks' if v in (0, 2) else 'stripped_dark_oak_log[axis=y]'
@@ -824,7 +855,7 @@ class Dark(Manner):
         else: self.lay(r, lambda x, z, o, a, b: 'polished_deepslate' if o == 1 or (x + z) % 2 else 'deepslate_tiles')
         ax = lambda f: 'x' if f in ('north', 'south') else 'z'              # stalls of black oak to the shoulder, over them pale plaster between black ribs
         ribs = lambda u, v, t, f: 'polished_blackstone' if u % 4 == 0 else 'dark_oak_planks' if v < 2 else 'stripped_dark_oak_log[axis=%s]' % ax(f) if v == 2 else 'calcite'
-        if use in FINE: self.paint(r, ribs); self.line(r, ribs, 6, .1)
+        if use in FINE and self.covers(r, 6) > .6: self.paint(r, ribs); self.line(r, ribs, 6, .1)
 
     RIB, WEB = 'nether_brick', 'calcite'
 
