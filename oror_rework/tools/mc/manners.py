@@ -275,8 +275,15 @@ class Manner(Finery):
 
     def field(self, r, pat, margin=1, most=99, only=None):
         """Something laid on the middle of the floor, wherever nothing stands: pat(from the left, from the top, how wide, how deep) -> colour of the carpet or nothing."""
-        S = {c for c in r.S if r.off[c] > margin}
+        S = {c for c in r.S if r.off[c] > margin} if only is None else only
         if not S: return
+        if only is None and most < 40:                                      # a hall much longer (or broader) than one carpet: as many as lie in it side by side, a way left between them
+            for k in (0, 1):
+                a, b = min(c[k] for c in S), max(c[k] for c in S); n = round((b - a + 1) / (most + 2.5))
+                if n >= 2:
+                    w = (b - a + 1) / n
+                    for i in range(n): self.field(r, pat, margin, most, {c for c in S if a + i * w + (i > 0) <= c[k] < a + (i + 1) * w - (i < n - 1) * .5} or None) if any(a + i * w + (i > 0) <= c[k] < a + (i + 1) * w - (i < n - 1) * .5 for c in S) else None
+                    return
         xs, zs = [c[0] for c in S], [c[1] for c in S]; x0, x1, z0, z1 = min(xs), max(xs), min(zs), max(zs); mx, mz = (x0 + x1) // 2, (z0 + z1) // 2; x0, x1, z0, z1 = max(x0, mx - most // 2), min(x1, mx + most // 2), max(z0, mz - most // 2), min(z1, mz + most // 2)
         for x, z in S:
             if not (x0 <= x <= x1 and z0 <= z <= z1) or (x, z) in r.busy or not self.g.empty(x, r.y, z) or not self.h.solid(x, r.y - 1, z) or not self.whole_floor(x, r.y - 1, z): continue
@@ -656,8 +663,8 @@ class Sand(Manner):
             if v in (1, 2): return None
             if v == 3 and t > 3: return 'smooth_sandstone_stairs' + ST % (OPP[plus] if k == 1 else plus, 'top')
             return 'smooth_sandstone'
-        if use in FINE:
-            self.line(r, niches, 6, .0 if self.rich else .3)
+        if self.shown(use):
+            self.paint(r, niches); self.line(r, niches, 6, .0 if self.rich else .3)
             for x, z in list(r.niche): self.set(x, r.y + 1, z, self.h.token(self.rng.choice(['^', 'po', 'c1', 'f1', 'ls', 'plate2', 'c3', '^']), 'south')) if self.g.empty(x, r.y + 1, z) and self.rng.random() < .8 else None
 
     def ceiling(self, r, use):

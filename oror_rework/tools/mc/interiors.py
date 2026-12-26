@@ -551,6 +551,7 @@ class In:
             if len(some) == 1: self.log.append((some[0][0].y, len(some[0][0].S), some[0][1] + ' UNDONE')); return
             k = len(some) // 2; do(some[:k]); do(some[k:])
         for i in range(0, len(plan), step): do(plan[i:i + step])
+        if self.closing: mend.Mend(self).run()                              # (what has become a room only now)
         connect(self.g); self.settle(was_)
 
     def heighten(self):
