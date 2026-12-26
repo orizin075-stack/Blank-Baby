@@ -3,12 +3,14 @@ import copy,io,json,os,re,shutil,sys,tokenize
 from pathlib import Path
 import pytest
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'tools'),str(Path(__file__).resolve().parent)]
-from tukuyo_g4 import api,choose,explored as E,exploring as X,looking_again as LA,own,person as P,playing as G,sense as SE,trusting as K,worlds as V
+from tukuyo_g4 import api,choose,explored as E,exploring as X,looking_again as LA,own,person as P,playing as G,sense as SE,trusting as K,wish as Q,worlds as V
 from tukuyo_v977 import whole_state as W
 from tukuyo_v978 import heart_loop as H
 from tukuyo_common.journal import load_events
 import exploring_study as Z
 from test_v1022_9_self_code import cli
+
+posix=pytest.mark.skipif(os.name!='posix',reason='as the other tests of the screen')
 
 BORN=lambda:W._default_soul({'individual_id':'MODEL'})
 def walk(world='fog',seed=7,soul=None,heart=None,**k):name,e=E.place(world,seed);return E.Walk(name,e,soul or BORN(),heart or H.AT_FIRST,**k)
@@ -149,6 +151,17 @@ def test_at_the_teachers_screen(played):
     d,said=played;st=E.status(d)['places'];assert '6 いっしょに遊ぶ' in P.MENU and st['janken@先生']['steps']==10 and any(k.startswith('fog#') and x['steps']==15 and x['asked'] for k,x in st.items()) and E.audit(d)==[] and W.audit(d)['ok']
     assert any('あなたは、' in l and 'グーを出すことが多いです' in l for l in said) and any('先生のじゃんけん：' in l and 'グーが多い' in l for l in said) and any(l.startswith('試して見つけたこと：') for l in said) and any('1 か 2 の番号' in l for l in said) and not any('（ValueError）' in l for l in said)
     rec=json.loads((d.parent/'rec'/P.FILE).read_text(encoding='utf-8').partition(P.DATA_BELOW+'\n')[2])['sessions'][0];assert [s['game'] for s in rec['steps'] if s['kind']=='play']==['janken','fog'] and not re.search(r'(?<![A-Za-z])[a-z_]{4,}(?![A-Za-z0-9])',''.join(l for l in said if 'しるし' not in l and '合言葉' not in l and '記録はここ' not in l))
+def test_it_says_why_without_inner_names():
+    b=lambda k,w,m=.02,n=3:{'kind':k,'with':w,'times':n,'made':m};q=lambda now,*bs:{'now':now,'at_birth':.5,'because':list(bs)}
+    l=LA.why_words({'wariness':q(.53,b('parent_error','play:先生'),b('parent_error','まり')),'novelty':q(.54,b('found','play:先生'),b('found','')),'autonomy':q(.504,b('found',''))},Q.called)
+    assert l==['うたがい深さ：0.53（生まれたとき 0.50）。遊びのとき、先生がまちがえたこと（3回）、まりさんがまちがえたこと（3回）のため','新しいことへの向き：0.54（生まれたとき 0.50）。先生に聞いて、たしかめられたこと（3回）、試して見つけたこと（3回）のため']
+    assert LA.why_words({'autonomy':q(.47,b('self_error','self:exploring',-.03))},Q.called)==['自分でやる気持ち：0.47（生まれたとき 0.50）。自分でまちがえたこと（3回）のため']
+@posix
+def test_one_who_lies_at_the_screen(tmp_path):
+    d=tmp_path/'d';assert cli(d,'init')['ok'];said=[];menu=iter(['6','2','6','2','6','2','3','0'])
+    P.session(d,lambda p:str(int(re.search(r'いい道は (\d)］',p)[1])%6+1) if '地図' in p else next(menu),said.append,tmp_path/'rec','r42')
+    assert any('が言った道は、ちがっていたようです' in l for l in said) and any('いっしょに遊ぶときの、先生のことば：信頼 0.' in l for l in said) and W.trust_record(W.load_soul(d),'play:先生')<.5==W.trust_record(W.load_soul(d),'先生') and cli(d,'whole-audit')['ok']
+    assert not re.search(r'[a-z_]{4,}|play:|self:',''.join(l for l in said if '記録はここ' not in l))
 def test_it_knows_them_the_next_time(played):
     d,_=played;w=E.draft(d,'janken',with_='先生');w.begin();first=w.choose();assert first==2 and G.which_way(d)==int(next(k for k in E.Store(d).load()['entries'] if k.startswith('fog#'))[4:])+(len(E.status(d)['places'][next(k for k in E.Store(d).load()['entries'] if k.startswith('fog#'))]['knows_now'])==3)
 

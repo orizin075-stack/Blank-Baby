@@ -138,12 +138,18 @@ def told(events,entries,wordings=None):
 WHAT={'parent_error':('まちがえたこと','was wrong'),'parent_help':('正しく答えてくれたこと','was right'),'learning':('教わって覚えたこと','taught it something'),'self_error':('自分でまちがえたこと','it was wrong itself'),'self_confirmed':('自分の読みが合っていたこと','it was right itself'),
       'found':('試して見つけたこと','it found out something by trying'),'discovery':('自分で読めるようになったこと','it came to read something itself'),'looked_again':('思いちがいを見直したこと','it looked again at what was not so'),'honesty':('分からないと言ったこと','it said that it could not tell'),'recovered':('中断から戻ったこと','it came back from a stop')}
 NAMED={'wariness':'うたがい深さ','novelty':'新しいことへの向き','autonomy':'自分でやる気持ち'}
+def _reason(b,called):
+    """one kind of experience with someone, as a person would say it"""
+    from .exploring import PLAY
+    who=b['with'];play=who.startswith(PLAY);who=who[len(PLAY):] if play else who;name='' if not who or who.startswith('self:') else called(who.removeprefix('teacher:'))
+    if b['kind']=='found':return (f'{name}に聞いて、たしかめられたこと' if name else WHAT['found'][0])+f"（{b['times']}回）"
+    w=('が' if b['kind'] in ('parent_error','parent_help') else 'に' if b['kind']=='learning' else '') if name else '';return ('遊びのとき、' if play and w else '')+(name+w if w else '')+f"{WHAT.get(b['kind'],(b['kind'],))[0]}（{b['times']}回）"
 def why_words(why,called=lambda t:t):
-    """lines a person can read, for the numbers that are not as at birth"""
+    """lines a person can read, for the numbers that are not as at birth (as far as the two decimals shown tell)"""
     out=[]
     for k in NUMBERS:
         q=(why or {}).get(k)
-        if not q or not q['because'] or abs(q['now']-q['at_birth'])<WORTH:continue
+        if not q or not q['because'] or abs(q['now']-q['at_birth'])<WORTH or f"{q['now']:.2f}"==f"{q['at_birth']:.2f}":continue
         up=q['now']>q['at_birth'];bs=[b for b in q['because'] if (b['made']>0)==up and not (k=='wariness' and b['kind']=='parent_help')][:2]      # that they had been right is why their mistakes weigh: true, and hard to say in a line
-        if bs:out.append(f"{NAMED[k]}：{q['now']:.2f}（生まれたとき {q['at_birth']:.2f}）。"+'、'.join((f"{called(b['with'])}が" if b['with'] and not b['with'].startswith('self:') and b['kind'] in ('parent_error','parent_help') else f"{called(b['with'])}に" if b['with'] and b['kind']=='learning' else '')+f"{WHAT.get(b['kind'],(b['kind'],))[0]}（{b['times']}回）" for b in bs)+'のため')
+        if bs:out.append(f"{NAMED[k]}：{q['now']:.2f}（生まれたとき {q['at_birth']:.2f}）。"+'、'.join(_reason(b,called) for b in bs)+'のため')
     return out
