@@ -1,167 +1,127 @@
-window CAPITAL-LOAD-START -> CAPITAL-LOAD { 05:16:27 05:17:27
-server thread samples in the window 593
+window CAPITAL-LOAD-START -> CAPITAL-LOAD { None None
+server thread samples in the window 551
 
 == packages anywhere in the stack (share of samples)
 100.0%  net.minecraft
- 35.2%  net.neoforged
- 21.2%  com.atsuishio
- 21.1%  jp.oror
-  9.4%  io.redspace
-  4.4%  dev.shadowsoffire
-  0.3%  yesman.epicfight
-  0.2%  com.hm.efn
-  0.2%  top.theillusivec4
+ 51.5%  net.neoforged
+ 42.1%  jp.oror
+  0.2%  io.redspace
 
 == on top of the stack (self)
 100.0%  state = "STATE_RUNNABLE"
 
 == anywhere in the stack (inclusive), mods only
 100.0%  state = "STATE_RUNNABLE"
- 11.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
-  9.1%  io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.rideTick
-  6.2%  com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-  6.2%  com.atsuishio.superbwarfare.data.gun.GunData.get
-  6.1%  com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-  5.2%  com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
-  5.2%  com.atsuishio.superbwarfare.data.PMC.get
-  5.1%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-  5.1%  jp.oror.reborn.royal.RoyalGuns.tick
-  4.4%  com.atsuishio.superbwarfare.data.Prop.getDefault
-  4.2%  com.atsuishio.superbwarfare.data.gun.GunProp.AMMO_CONSUMER$lambda$10
-  4.2%  com.atsuishio.superbwarfare.data.gun.AmmoConsumer.init
-  4.2%  dev.shadowsoffire.apotheosis.AdventureEvents.enchLevels
-  3.9%  com.atsuishio.superbwarfare.init.ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1.copy
-  3.9%  com.atsuishio.superbwarfare.data.gun.GunData.copy
-  3.7%  com.atsuishio.superbwarfare.data.gun.GunData.<init>
-  3.7%  jp.oror.reborn.citadel.CitadelIntegrity.scan
-  3.7%  jp.oror.reborn.citadel.CapitalLoadTest.tick
-  3.5%  com.atsuishio.superbwarfare.data.gun.GunData.tick
-  3.2%  jp.oror.reborn.royal.RoyalMob.hurt
-  3.0%  jp.oror.reborn.perf.EntityTickHub.postNormal
-  2.9%  dev.shadowsoffire.placebo.util.CachedObject$CachedObjectSource.getOrCreate
-  2.7%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
-  2.5%  com.atsuishio.superbwarfare.item.gun.vehicle.VehicleGunItem.canShoot
-  2.5%  com.atsuishio.superbwarfare.data.gun.GunData.canShoot
-  2.5%  dev.shadowsoffire.placebo.util.CachedObject.get
-  1.9%  com.atsuishio.superbwarfare.data.gun.ammo_consumer_strategy.AmmoConsumeStrategy$Companion.match
-  1.9%  com.atsuishio.superbwarfare.data.gun.ammo_consumer_strategy.ItemAmmoStrategy.init
-  1.9%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.onIncoming
-  1.7%  dev.shadowsoffire.apotheosis.affix.AffixHelper.streamAffixes
-  1.7%  dev.shadowsoffire.apotheosis.affix.AffixHelper.getAffixes
-  1.5%  jp.oror.reborn.vehicle.RoyalPilots.tick
-  1.5%  com.atsuishio.superbwarfare.data.gun.GunData.countBackupAmmo
-  1.5%  com.atsuishio.superbwarfare.tools.InventoryTool.hasCreativeAmmoBoxForVehicle
-  1.5%  com.atsuishio.superbwarfare.tools.InventoryTool.hasCreativeAmmoBox
-  1.5%  dev.shadowsoffire.placebo.util.CachedObject.lambda$hashComponents$0
-  1.5%  dev.shadowsoffire.apotheosis.socket.SocketHelper.getGems
-  1.5%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register
-  1.5%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
-  1.3%  com.atsuishio.superbwarfare.tools.InventoryTool.findFirst
-  1.3%  com.atsuishio.superbwarfare.tools.InventoryTool.hasItem
-  1.3%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
-  1.3%  jp.oror.reborn.perf.MagnetRegions.none
-  1.3%  com.atsuishio.superbwarfare.event.GunEventHandler.handleGunSingleReload
-  1.3%  dev.shadowsoffire.apotheosis.socket.SocketHelper.hashSockets
-  1.3%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.run
-  1.3%  dev.xkmc.l2damagetracker.contents.attack.Nonlinear.modify
-  1.3%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.lambda$event$4
-  1.3%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.accumulate
-  1.2%  com.atsuishio.superbwarfare.data.gun.GunData.currentAvailableAmmo
-  1.2%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
-  1.2%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vMove
-  1.2%  jp.oror.reborn.perf.MagnetRegions.clear
-  1.2%  jp.oror.reborn.perf.FluidGate.dry
-  1.2%  jp.oror.reborn.perf.FluidGate.living
-  1.0%  com.atsuishio.superbwarfare.event.GunEventHandler.autoReload
-  1.0%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
-  1.0%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.handler$zmb000$oror_supreme_bosses$oror$attracting
-  1.0%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vCollide
-  1.0%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.resolveObbWorldCollision
-  1.0%  dev.xkmc.l2damagetracker.contents.immunity.ImmunityData.setup
-  1.0%  dev.xkmc.l2damagetracker.contents.logging.ImmunityLogEntry.<init>
-  1.0%  dev.xkmc.l2damagetracker.contents.logging.LoggingBase.<init>
-  0.8%  jp.oror.reborn.vehicle.RoyalPilots.target
-  0.8%  com.atsuishio.superbwarfare.data.gun.GunData.hasEnoughAmmoToShoot
-  0.8%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.crushEntities
-  0.8%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
-  0.8%  com.atsuishio.superbwarfare.data.gun.value.IntValue.get
-  0.8%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.isPulledByMagnets
+ 40.8%  jp.oror.reborn.citadel.CitadelSites.bind
+ 40.5%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+ 39.7%  jp.oror.reborn.citadel.CitadelEvents.load
+ 21.4%  jp.oror.reborn.citadel.CitadelSites.glance
+ 19.2%  jp.oror.reborn.citadel.CitadelSites.survey
+  4.9%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
+  4.9%  com.serilum.treeharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  4.9%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  4.5%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
+  4.0%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  4.0%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  3.6%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
+  3.4%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
+  2.9%  com.mojang.serialization.Encoder.encodeStart
+  2.9%  com.mojang.serialization.Codec$2.encode
+  2.7%  com.mojang.serialization.Encoder$1.encode
+  1.1%  org.objectweb.asm.ClassReader.accept
+  0.9%  org.objectweb.asm.ClassReader.readCode
+  0.9%  org.objectweb.asm.ClassReader.readMethod
+  0.7%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
+  0.5%  com.mojang.serialization.MapCodec$2.encode
+  0.5%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
+  0.5%  com.mojang.serialization.codecs.FieldEncoder.encode
+  0.5%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
+  0.5%  com.mojang.serialization.codecs.ListCodec.encode
+  0.4%  org.objectweb.asm.Type.equals
+  0.4%  org.objectweb.asm.ClassReader.readUTF8
+  0.4%  org.objectweb.asm.ClassReader.readUtf
+  0.4%  jp.oror.reborn.citadel.CitadelSites.nearStronghold
+  0.4%  org.objectweb.asm.tree.MethodNode.accept
+  0.4%  org.objectweb.asm.tree.ClassNode.accept
+  0.4%  com.serilum.treeharvester_common_neoforge.util.Util.wildcardToRegex
+  0.4%  jp.oror.reborn.king.SummoningChamber.build
+  0.4%  jp.oror.reborn.king.SummoningChamber.opened
+  0.4%  org.objectweb.asm.tree.MethodNode.visitFrame
+  0.4%  com.mojang.serialization.DataResult$Success.flatMap
+  0.4%  com.mojang.serialization.Codec$4.encode
+  0.4%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
+  0.4%  com.mojang.serialization.Codec$1.encode
+  0.2%  io.redspace.ironsspellbooks.worldgen.VillageAddition.addNewVillageBuilding
+  0.2%  io.redspace.ironsspellbooks.worldgen.VillageAddition.addBuildingToPool
+  0.2%  com.natamus.collective_common_neoforge.events.CollectiveEvents.onWorldLoad
+  0.2%  com.natamus.collective.neoforge.events.RegisterCollectiveNeoForgeEvents.onWorldLoad
+  0.2%  com.natamus.collective_common_neoforge.data.Constants.initConstantData
+  0.2%  com.serilum.oreharvester_common_neoforge.processing.PickaxeBlacklist.attemptProcessingPickaxeBlacklist
+  0.2%  com.natamus.collective.neoforge.services.NeoForgeToolFunctionsHelper.canPerformOneOfActions
+  0.2%  com.natamus.collective.neoforge.services.NeoForgeToolFunctionsHelper.isPickaxe
+  0.2%  com.serilum.oreharvester_common_neoforge.processing.PickaxeBlacklist.setupPickaxeBlacklist
+  0.2%  org.objectweb.asm.SymbolTable.hash
+  0.2%  org.objectweb.asm.SymbolTable.addConstantUtf8
+  0.2%  org.objectweb.asm.MethodWriter.visitLocalVariable
+  0.2%  org.objectweb.asm.tree.LocalVariableNode.accept
+  0.2%  com.serilum.oreharvester_common_neoforge.processing.OreBlockLists.processOreBlockLists
+  0.2%  dev.architectury.event.forge.EventHandlerImplCommon.event
+  0.2%  dev.ftb.mods.ftblibrary.util.KnownServerRegistries.create
+  0.2%  dev.ftb.mods.ftblibrary.FTBLibrary.serverStarted
+  0.2%  jp.oror.reborn.king.SummoningChamber.set
+  0.2%  jp.oror.reborn.king.SummoningChamber.workshops
+  0.2%  org.objectweb.asm.tree.FrameNode.<init>
+  0.2%  jp.oror.reborn.royal.RoyalEvents.start
+  0.2%  org.objectweb.asm.tree.Util.asArrayList
+  0.2%  cyou.rimuru.rimulib.mc1211.RimulibMod.lambda$new$0
+  0.2%  org.objectweb.asm.MethodWriter.computeAllFrames
+  0.2%  org.objectweb.asm.MethodWriter.visitMaxs
+  0.2%  com.simibubi.create.content.contraptions.minecart.capability.CapabilityMinecartController.tick
+  0.2%  com.simibubi.create.foundation.events.CommonEvents.onServerWorldTick
+  0.2%  com.mojang.serialization.Encoder$4.<init>
+  0.2%  com.mojang.serialization.codecs.KeyDispatchCodec.getCodec
+  0.2%  com.mojang.serialization.codecs.KeyDispatchCodec.lambda$getCodec$7
 
 == anywhere in the stack (inclusive), Minecraft
-100.0%  net.minecraft.server.MinecraftServer.runServer
-100.0%  net.minecraft.server.MinecraftServer.lambda$spin$2
- 99.8%  net.minecraft.server.MinecraftServer.tickServer
- 95.6%  net.minecraft.server.MinecraftServer.tickChildren
- 95.6%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
- 95.4%  net.minecraft.server.level.ServerLevel.tick
- 81.3%  net.minecraft.world.level.entity.EntityTickList.forEach
- 81.1%  net.minecraft.server.level.ServerLevel.lambda$tick$2
- 80.8%  net.minecraft.world.level.Level.guardEntityTick
- 80.8%  net.minecraft.server.level.ServerLevel.tickNonPassenger
- 55.6%  net.minecraft.world.entity.LivingEntity.tick
- 55.6%  net.minecraft.world.entity.Mob.tick
- 35.4%  net.minecraft.world.entity.LivingEntity.aiStep
- 35.4%  net.minecraft.world.entity.Mob.aiStep
- 29.5%  net.minecraft.world.entity.Entity.tick
- 17.0%  net.minecraft.world.entity.Mob.serverAiStep
- 16.5%  net.minecraft.world.entity.LivingEntity.travel
- 16.2%  net.minecraft.world.entity.Mob.baseTick
- 16.0%  net.minecraft.world.entity.LivingEntity.baseTick
- 15.5%  net.minecraft.world.entity.Entity.move
- 14.8%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
- 12.1%  net.minecraft.server.level.ServerChunkCache.tick
- 10.8%  net.minecraft.world.entity.Mob.redirect$cgg000$mahoutsukai$mahouTickGoals
- 10.6%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
-  9.3%  net.minecraft.server.level.ServerLevel.tickPassenger
-  9.1%  net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-  9.1%  net.minecraft.world.level.pathfinder.PathFinder.findPath
-  9.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-  9.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-  9.1%  net.minecraft.world.entity.ai.goal.WrappedGoal.start
-  9.1%  net.minecraft.world.entity.ai.goal.RandomStrollGoal.start
-  9.1%  net.minecraft.world.entity.LivingEntity.rideTick
-  9.1%  net.minecraft.world.entity.Entity.rideTick
-  8.8%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors
-  8.3%  net.minecraft.world.level.chunk.PalettedContainer.get
-  8.1%  net.minecraft.server.level.ChunkMap.tick
-  8.1%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode
-  7.8%  net.minecraft.world.level.BlockCollisions.computeNext
-  7.6%  net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem
-  7.6%  net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnEquipment
+ 55.9%  net.minecraft.server.MinecraftServer.runServer
+ 55.7%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 48.6%  net.minecraft.server.MinecraftServer.createLevels
+ 48.3%  net.minecraft.server.dedicated.DedicatedServer.initServer
+ 47.0%  net.minecraft.server.MinecraftServer.loadLevel
+ 41.6%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
+ 41.6%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
+ 31.4%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+ 29.9%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+ 29.2%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
+ 28.5%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
+ 28.3%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
+ 27.8%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
+ 26.3%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
+ 25.6%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
+ 25.0%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
+ 24.9%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
+ 23.8%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
+ 23.0%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
+ 22.9%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
+ 19.8%  net.minecraft.util.CubicSpline$Multipoint.mapAll
+ 19.6%  net.minecraft.util.CubicSpline$Multipoint.lambda$mapAll$3
+ 18.5%  net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue
+ 18.5%  net.minecraft.world.level.levelgen.synth.NormalNoise.getValue
+ 18.3%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+ 17.8%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll
+ 16.2%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.lambda$mapAll$0
+ 16.2%  net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.mapAll
+ 16.0%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+ 15.4%  net.minecraft.world.level.levelgen.NoiseChunk.initializeForFirstCellX
+ 14.2%  net.minecraft.world.level.levelgen.DensityFunctions$MulOrAdd.hashCode
+ 13.6%  net.minecraft.util.CubicSpline$Multipoint.hashCode
+ 13.2%  net.minecraft.world.level.levelgen.synth.BlendedNoise.compute
+ 13.2%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp
+ 13.2%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+ 12.3%  net.minecraft.world.level.levelgen.NoiseChunk.advanceCellX
+ 12.0%  net.minecraft.world.level.levelgen.DensityFunctions$Noise.compute
+ 10.5%  net.minecraft.world.level.levelgen.DensityFunctions$ShiftedNoise.mapAll
+ 10.2%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.mapAll
+  9.6%  net.minecraft.core.Holder$Direct.hashCode
 
 == what the busiest calls spend their time in (callee, share of all samples) and who calls them
-  5.1%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-          5.1%  -> jp.oror.reborn.royal.RoyalGuns.tick
-          5.1%  <- net.minecraft.world.entity.Mob.serverAiStep
-  0.5%  jp.oror.reborn.VillagerLife.tick
-          0.3%  -> state = "STATE_RUNNABLE"
-          0.2%  -> jp.oror.reborn.VillageFlights.tick
-          0.5%  <- net.neoforged.bus.ConsumerEventHandler.invoke
- 11.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
-          2.7%  -> com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-          2.7%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
-          1.5%  -> com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
-          1.0%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
-          0.8%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
-          0.8%  -> net.minecraft.world.entity.Entity.baseTick
-          0.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vehicleRadar
-          0.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.keepChunkLoaded
-          0.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.setLaserLength
-          0.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.getEnergy
-          6.1%  <- com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-          5.1%  <- com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
-  9.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          9.1%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-          9.1%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-  0.2%  jp.oror.reborn.war.HundredWar.tick
-          0.2%  -> state = "STATE_RUNNABLE"
-          0.2%  <- net.neoforged.bus.EventBus.post
-  1.3%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
-          1.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
-          0.3%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
-          1.3%  <- net.minecraft.world.entity.Entity.handler$bml001$alexscaves$ac_tick
-  0.7%  jp.oror.reborn.AdaptiveCombat.tick
-          0.3%  -> jp.oror.reborn.AdaptiveCombat.handler$zla000$oror_supreme_bosses$oror$nativeSwordAi
-          0.2%  -> jp.oror.reborn.AdaptiveCombat.handler$bal000$oror_supreme_bosses$oror$down
-          0.2%  -> jp.oror.reborn.AdaptiveCombat.handler$zkl000$oror_supreme_bosses$oror$spreadIdleWork
-          0.7%  <- net.neoforged.bus.ConsumerEventHandler.invoke
