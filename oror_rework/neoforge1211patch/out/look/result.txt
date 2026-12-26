@@ -1,173 +1,178 @@
-207 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-308 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-368 press selectWorld.create
-369 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-469 screenshot popup_ConfirmScreen
-469 press gui.yes
-470 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-488 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-488 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-488 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-488 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-488 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-488 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-489 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-495 chat: OrorTester has made the advancement [Suit Up]
-495 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-495 chat: OrorTester has made the advancement [Ice and Fire]
-495 chat: 【苔の里】遠征隊（6名・戦力1097）がダンジョンへの遠征の準備を始めました
-516 screen none in LOADING
-525 chat: Your game mode has been updated to Creative Mode
-546 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-562 stage at 16 94 48
-716 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-756 rooms only: planned to tick 20876
-1660 screenshot r_folk_home_2_1
-1728 screenshot r_folk_home_2_2
-1916 screenshot r_folk_manor_1_1
-1984 screenshot r_folk_manor_1_2
-2052 screenshot r_folk_manor_1_3
-2240 screenshot r_folk_tavern_1
-2428 screenshot r_folk_hall_1_1
-2916 screenshot r_folk_castle_1
-2984 screenshot r_folk_castle_2
-3052 screenshot r_folk_castle_3
-3120 screenshot r_folk_castle_4
-3188 screenshot r_folk_castle_5
-3256 screenshot r_folk_castle_6
-3324 screenshot r_folk_castle_7
-3512 screenshot r_folk_wa_home_2_1
-3580 screenshot r_folk_wa_home_2_2
-3768 screenshot r_folk_wa_manor_1_1
-3836 screenshot r_folk_wa_manor_1_2
-3904 screenshot r_folk_wa_manor_1_3
-4092 screenshot r_folk_wa_tavern_1
-4280 screenshot r_folk_wa_hall_1_1
-4768 screenshot r_folk_wa_castle_1
-4836 screenshot r_folk_wa_castle_2
-4904 screenshot r_folk_wa_castle_3
-4972 screenshot r_folk_wa_castle_4
-5040 screenshot r_folk_wa_castle_5
-5108 screenshot r_folk_wa_castle_6
-5176 screenshot r_folk_wa_castle_7
-5252 chat: 【苔の里】住人がいなくなり、廃村になりました
-5364 screenshot r_folk_heian_home_2_1
-5432 screenshot r_folk_heian_home_2_2
-5620 screenshot r_folk_heian_manor_1_1
-5688 screenshot r_folk_heian_manor_1_2
-5756 screenshot r_folk_heian_manor_1_3
-5944 screenshot r_folk_heian_tavern_1
-6132 screenshot r_folk_heian_hall_1_1
-6620 screenshot r_folk_heian_castle_1
-6688 screenshot r_folk_heian_castle_2
-6756 screenshot r_folk_heian_castle_3
-6824 screenshot r_folk_heian_castle_4
-6892 screenshot r_folk_heian_castle_5
-6960 screenshot r_folk_heian_castle_6
-7028 screenshot r_folk_heian_castle_7
-7216 screenshot r_folk_kara_home_2_1
-7284 screenshot r_folk_kara_home_2_2
-7472 screenshot r_folk_kara_manor_1_1
-7540 screenshot r_folk_kara_manor_1_2
-7608 screenshot r_folk_kara_manor_1_3
-7796 screenshot r_folk_kara_tavern_1
-7984 screenshot r_folk_kara_hall_1_1
-8472 screenshot r_folk_kara_castle_1
-8540 screenshot r_folk_kara_castle_2
-8608 screenshot r_folk_kara_castle_3
-8676 screenshot r_folk_kara_castle_4
-8744 screenshot r_folk_kara_castle_5
-8812 screenshot r_folk_kara_castle_6
-8880 screenshot r_folk_kara_castle_7
-9068 screenshot r_folk_sand_home_2_1
-9136 screenshot r_folk_sand_home_2_2
-9324 screenshot r_folk_sand_manor_1_1
-9392 screenshot r_folk_sand_manor_1_2
-9460 screenshot r_folk_sand_manor_1_3
-9648 screenshot r_folk_sand_tavern_1
-9836 screenshot r_folk_sand_hall_1_1
-10324 screenshot r_folk_sand_castle_1
-10392 screenshot r_folk_sand_castle_2
-10460 screenshot r_folk_sand_castle_3
-10528 screenshot r_folk_sand_castle_4
-10596 screenshot r_folk_sand_castle_5
-10664 screenshot r_folk_sand_castle_6
-10732 screenshot r_folk_sand_castle_7
-10920 screenshot r_folk_terra_home_2_1
-10988 screenshot r_folk_terra_home_2_2
-11176 screenshot r_folk_terra_manor_1_1
-11244 screenshot r_folk_terra_manor_1_2
-11312 screenshot r_folk_terra_manor_1_3
-11500 screenshot r_folk_terra_tavern_1
-11688 screenshot r_folk_terra_hall_1_1
-12176 screenshot r_folk_terra_castle_1
-12244 screenshot r_folk_terra_castle_2
-12312 screenshot r_folk_terra_castle_3
-12380 screenshot r_folk_terra_castle_4
-12448 screenshot r_folk_terra_castle_5
-12516 screenshot r_folk_terra_castle_6
-12584 screenshot r_folk_terra_castle_7
-12772 screenshot r_folk_snow_home_2_1
-12840 screenshot r_folk_snow_home_2_2
-13028 screenshot r_folk_snow_manor_1_1
-13096 screenshot r_folk_snow_manor_1_2
-13164 screenshot r_folk_snow_manor_1_3
-13352 screenshot r_folk_snow_tavern_1
-13540 screenshot r_folk_snow_hall_1_1
-14028 screenshot r_folk_snow_castle_1
-14096 screenshot r_folk_snow_castle_2
-14164 screenshot r_folk_snow_castle_3
-14232 screenshot r_folk_snow_castle_4
-14300 screenshot r_folk_snow_castle_5
-14368 screenshot r_folk_snow_castle_6
-14436 screenshot r_folk_snow_castle_7
-14624 screenshot r_folk_jungle_home_2_1
-14692 screenshot r_folk_jungle_home_2_2
-14880 screenshot r_folk_jungle_manor_1_1
-14948 screenshot r_folk_jungle_manor_1_2
-15016 screenshot r_folk_jungle_manor_1_3
-15204 screenshot r_folk_jungle_tavern_1
-15392 screenshot r_folk_jungle_hall_1_1
-15880 screenshot r_folk_jungle_castle_1
-15948 screenshot r_folk_jungle_castle_2
-16016 screenshot r_folk_jungle_castle_3
-16084 screenshot r_folk_jungle_castle_4
-16152 screenshot r_folk_jungle_castle_5
-16220 screenshot r_folk_jungle_castle_6
-16288 screenshot r_folk_jungle_castle_7
-16476 screenshot r_dark_home_2_1
-16544 screenshot r_dark_home_2_2
-16732 screenshot r_dark_manor_1_1
-16800 screenshot r_dark_manor_1_2
-16868 screenshot r_dark_manor_1_3
-17056 screenshot r_dark_tavern_1
-17244 screenshot r_dark_hall_1_1
-17732 screenshot r_dark_castle_1
-17800 screenshot r_dark_castle_2
-17868 screenshot r_dark_castle_3
-17936 screenshot r_dark_castle_4
-18004 screenshot r_dark_castle_5
-18072 screenshot r_dark_castle_6
-18140 screenshot r_dark_castle_7
-18328 screenshot r_dark_ash_home_2_1
-18396 screenshot r_dark_ash_home_2_2
-18584 screenshot r_dark_ash_manor_1_1
-18652 screenshot r_dark_ash_manor_1_2
-18720 screenshot r_dark_ash_manor_1_3
-18908 screenshot r_dark_ash_tavern_1
-19096 screenshot r_dark_ash_hall_1_1
-19584 screenshot r_dark_ash_castle_1
-19652 screenshot r_dark_ash_castle_2
-19720 screenshot r_dark_ash_castle_3
-19788 screenshot r_dark_ash_castle_4
-19856 screenshot r_dark_ash_castle_5
-19924 screenshot r_dark_ash_castle_6
-19992 screenshot r_dark_ash_castle_7
-20960 screenshot r_dark_ice_castle_1
-21028 screenshot r_dark_ice_castle_2
-21096 screenshot r_dark_ice_castle_3
-21164 screenshot r_dark_ice_castle_4
-21232 screenshot r_dark_ice_castle_5
-21300 screenshot r_dark_ice_castle_6
-21368 screenshot r_dark_ice_castle_7
-21392 finished: complete (rooms only)
+280 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+381 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+441 press selectWorld.create
+442 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+542 screenshot popup_ConfirmScreen
+542 press gui.yes
+543 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+586 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+586 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+586 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+586 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+586 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+586 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+587 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+591 chat: OrorTester has made the advancement [Suit Up]
+591 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+591 chat: OrorTester has made the advancement [Ice and Fire]
+814 screen none in LOADING
+823 chat: Your game mode has been updated to Creative Mode
+844 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+855 stage at 160 88 64
+1014 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1054 rooms only: planned to tick 21352
+1958 screenshot r_folk_home_2_1
+2026 screenshot r_folk_home_2_2
+2214 screenshot r_folk_manor_1_1
+2282 screenshot r_folk_manor_1_2
+2350 screenshot r_folk_manor_1_3
+2538 screenshot r_folk_tavern_1
+2726 screenshot r_folk_hall_1_1
+3214 screenshot r_folk_castle_1
+3282 screenshot r_folk_castle_2
+3350 screenshot r_folk_castle_3
+3418 screenshot r_folk_castle_4
+3486 screenshot r_folk_castle_5
+3554 screenshot r_folk_castle_6
+3622 screenshot r_folk_castle_7
+3810 screenshot r_folk_wa_home_2_1
+3878 screenshot r_folk_wa_home_2_2
+4066 screenshot r_folk_wa_manor_1_1
+4134 screenshot r_folk_wa_manor_1_2
+4202 screenshot r_folk_wa_manor_1_3
+4390 screenshot r_folk_wa_tavern_1
+4578 screenshot r_folk_wa_hall_1_1
+5066 screenshot r_folk_wa_castle_1
+5134 screenshot r_folk_wa_castle_2
+5202 screenshot r_folk_wa_castle_3
+5270 screenshot r_folk_wa_castle_4
+5338 screenshot r_folk_wa_castle_5
+5406 screenshot r_folk_wa_castle_6
+5474 screenshot r_folk_wa_castle_7
+5662 screenshot r_folk_heian_home_2_1
+5730 screenshot r_folk_heian_home_2_2
+5918 screenshot r_folk_heian_manor_1_1
+5986 screenshot r_folk_heian_manor_1_2
+6054 screenshot r_folk_heian_manor_1_3
+6242 screenshot r_folk_heian_tavern_1
+6430 screenshot r_folk_heian_hall_1_1
+6918 screenshot r_folk_heian_castle_1
+6986 screenshot r_folk_heian_castle_2
+7054 screenshot r_folk_heian_castle_3
+7122 screenshot r_folk_heian_castle_4
+7190 screenshot r_folk_heian_castle_5
+7258 screenshot r_folk_heian_castle_6
+7326 screenshot r_folk_heian_castle_7
+7514 screenshot r_folk_kara_home_2_1
+7582 screenshot r_folk_kara_home_2_2
+7770 screenshot r_folk_kara_manor_1_1
+7838 screenshot r_folk_kara_manor_1_2
+7906 screenshot r_folk_kara_manor_1_3
+8094 screenshot r_folk_kara_tavern_1
+8282 screenshot r_folk_kara_hall_1_1
+8770 screenshot r_folk_kara_castle_1
+8838 screenshot r_folk_kara_castle_2
+8906 screenshot r_folk_kara_castle_3
+8974 screenshot r_folk_kara_castle_4
+9042 screenshot r_folk_kara_castle_5
+9110 screenshot r_folk_kara_castle_6
+9178 screenshot r_folk_kara_castle_7
+9366 screenshot r_folk_sand_home_2_1
+9434 screenshot r_folk_sand_home_2_2
+9622 screenshot r_folk_sand_manor_1_1
+9690 screenshot r_folk_sand_manor_1_2
+9758 screenshot r_folk_sand_manor_1_3
+9946 screenshot r_folk_sand_tavern_1
+10134 screenshot r_folk_sand_hall_1_1
+10622 screenshot r_folk_sand_castle_1
+10690 screenshot r_folk_sand_castle_2
+10758 screenshot r_folk_sand_castle_3
+10826 screenshot r_folk_sand_castle_4
+10894 screenshot r_folk_sand_castle_5
+10962 screenshot r_folk_sand_castle_6
+11030 screenshot r_folk_sand_castle_7
+11218 screenshot r_folk_terra_home_2_1
+11286 screenshot r_folk_terra_home_2_2
+11474 screenshot r_folk_terra_manor_1_1
+11542 screenshot r_folk_terra_manor_1_2
+11610 screenshot r_folk_terra_manor_1_3
+11798 screenshot r_folk_terra_tavern_1
+11986 screenshot r_folk_terra_hall_1_1
+12474 screenshot r_folk_terra_castle_1
+12542 screenshot r_folk_terra_castle_2
+12610 screenshot r_folk_terra_castle_3
+12678 screenshot r_folk_terra_castle_4
+12746 screenshot r_folk_terra_castle_5
+12814 screenshot r_folk_terra_castle_6
+12882 screenshot r_folk_terra_castle_7
+13070 screenshot r_folk_snow_home_2_1
+13138 screenshot r_folk_snow_home_2_2
+13326 screenshot r_folk_snow_manor_1_1
+13394 screenshot r_folk_snow_manor_1_2
+13462 screenshot r_folk_snow_manor_1_3
+13650 screenshot r_folk_snow_tavern_1
+13838 screenshot r_folk_snow_hall_1_1
+14326 screenshot r_folk_snow_castle_1
+14394 screenshot r_folk_snow_castle_2
+14462 screenshot r_folk_snow_castle_3
+14530 screenshot r_folk_snow_castle_4
+14598 screenshot r_folk_snow_castle_5
+14666 screenshot r_folk_snow_castle_6
+14734 screenshot r_folk_snow_castle_7
+14922 screenshot r_folk_jungle_home_2_1
+14990 screenshot r_folk_jungle_home_2_2
+15178 screenshot r_folk_jungle_manor_1_1
+15246 screenshot r_folk_jungle_manor_1_2
+15314 screenshot r_folk_jungle_manor_1_3
+15502 screenshot r_folk_jungle_tavern_1
+15690 screenshot r_folk_jungle_hall_1_1
+16178 screenshot r_folk_jungle_castle_1
+16246 screenshot r_folk_jungle_castle_2
+16314 screenshot r_folk_jungle_castle_3
+16382 screenshot r_folk_jungle_castle_4
+16450 screenshot r_folk_jungle_castle_5
+16518 screenshot r_folk_jungle_castle_6
+16586 screenshot r_folk_jungle_castle_7
+16774 screenshot r_dark_home_2_1
+16842 screenshot r_dark_home_2_2
+17030 screenshot r_dark_manor_1_1
+17098 screenshot r_dark_manor_1_2
+17166 screenshot r_dark_manor_1_3
+17354 screenshot r_dark_tavern_1
+17542 screenshot r_dark_hall_1_1
+18030 screenshot r_dark_castle_1
+18098 screenshot r_dark_castle_2
+18166 screenshot r_dark_castle_3
+18234 screenshot r_dark_castle_4
+18302 screenshot r_dark_castle_5
+18370 screenshot r_dark_castle_6
+18438 screenshot r_dark_castle_7
+18626 screenshot r_dark_ash_home_2_1
+18694 screenshot r_dark_ash_home_2_2
+18882 screenshot r_dark_ash_manor_1_1
+18950 screenshot r_dark_ash_manor_1_2
+19018 screenshot r_dark_ash_manor_1_3
+19206 screenshot r_dark_ash_tavern_1
+19394 screenshot r_dark_ash_hall_1_1
+19882 screenshot r_dark_ash_castle_1
+19950 screenshot r_dark_ash_castle_2
+20018 screenshot r_dark_ash_castle_3
+20086 screenshot r_dark_ash_castle_4
+20154 screenshot r_dark_ash_castle_5
+20222 screenshot r_dark_ash_castle_6
+20290 screenshot r_dark_ash_castle_7
+20478 screenshot r_dark_ice_home_2_1
+20546 screenshot r_dark_ice_home_2_2
+20734 screenshot r_dark_ice_manor_1_1
+20802 screenshot r_dark_ice_manor_1_2
+20870 screenshot r_dark_ice_manor_1_3
+21058 screenshot r_dark_ice_tavern_1
+21246 screenshot r_dark_ice_hall_1_1
+21734 screenshot r_dark_ice_castle_1
+21802 screenshot r_dark_ice_castle_2
+21870 screenshot r_dark_ice_castle_3
+21938 screenshot r_dark_ice_castle_4
+22006 screenshot r_dark_ice_castle_5
+22074 screenshot r_dark_ice_castle_6
+22142 screenshot r_dark_ice_castle_7
+22166 finished: complete (rooms only)
