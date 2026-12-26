@@ -80,6 +80,7 @@ final class Works {
                 }
                 trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));
                 trees.addAll(new java.util.LinkedHashSet<>(trunks));
+                Land.sure(trunks);
                 foot = end[0];
             }
         }
@@ -452,7 +453,7 @@ final class Works {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int q = 0; q < 48; q++) {
             BlockState s = l.getBlockState(m.set(x, y - q, z));
-            if (s.is(BlockTags.LOGS) && Land.earth(l.getBlockState(m.below()))) {
+            if (s.is(BlockTags.LOGS) && (Land.earth(l.getBlockState(m.below())) || l.getBlockState(m.below()).is(Blocks.MANGROVE_ROOTS))) {
                 return m.immutable();
             }
             if (!s.isAir() && !Land.tree(s) && !s.canBeReplaced() && !s.is(Blocks.VINE) && !s.is(Blocks.COCOA)) {

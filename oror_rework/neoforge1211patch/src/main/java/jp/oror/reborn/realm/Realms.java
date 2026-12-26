@@ -67,7 +67,7 @@ import org.slf4j.LoggerFactory;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class Realms extends SavedData {
     static final Logger LOG = LoggerFactory.getLogger("OROR Realms");
-    static final int MOST_FOLK = 8, MOST_DARK = 6, MOST_PEOPLE = 32, MOST_DARK_PEOPLE = 26;
+    static final int MOST_FOLK = 8, MOST_DARK = 6, MOST_OWN = 14, MOST_PEOPLE = 32, MOST_DARK_PEOPLE = 26;
     static final String KEY = "OrorRealm";
     /** The CI check's: everything at once. */
     public static boolean hurry;
@@ -189,7 +189,8 @@ public final class Realms extends SavedData {
     // ------------------------------------------------------------------------------------- places that begin to grow
     /** Villages of four and more take up the work; not the capital, nor those the world made as kingdoms. */
     private void adopt(ServerLevel level, long now) {
-        if (count(false) >= MOST_FOLK) {
+        // (r114, found in the tests: a kingdom with seven daughters had filled the world's eight places, and four villagers a player had brought together never began) the settlers stop at eight; those who are there already find room beyond that
+        if (count(false) >= MOST_OWN) {
             return;
         }
         for (VillageLedger.Village v : RealmBridge.villages(level)) {
@@ -232,8 +233,19 @@ public final class Realms extends SavedData {
     static final int DEEP = 8;
     static final java.util.Map<Long, Long> TOLD = new java.util.HashMap<>();
 
+    /** (r114, found in the tests: whoever lay in bed under a high roof was underground too, and a village whose people all slept in such houses was given up as a ruin in three minutes) Under the ground is who has the ground over
+     *  him: four blocks of earth or rock one upon another, not a roof, however high. */
     static boolean below(ServerLevel level, Mob m) {
-        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, m.getBlockX(), m.getBlockZ()) - m.getBlockY() > DEEP;
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, m.getBlockX(), m.getBlockZ());
+        if (top - m.getBlockY() <= DEEP) {
+            return false;
+        }
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int run = 0;
+        for (int y = m.getBlockY() + 2; y < top && run < 4; y++) {
+            run = Land.earth(level.getBlockState(p.set(m.getBlockX(), y, m.getBlockZ()))) ? run + 1 : 0;
+        }
+        return run >= 4;
     }
 
     /** Underground there is no ground to build on, and nobody's cellar is dug up for it: they wait for a way to the open. */
@@ -967,6 +979,9 @@ public final class Realms extends SavedData {
             Mine.staff(level, r, Mine.people(level, r));
             Mine.fuel(level, r);
         }
+        if (!r.dark && now % 40 < 20 && r.has("mine")) {
+            Mine.mind(level, r, now);
+        }
         if (r.dark && now % 100 < 20) {
             strays(level, r);
         }
@@ -1016,6 +1031,10 @@ public final class Realms extends SavedData {
     private void census(ServerLevel level, Realm r, long now) {
         List<Mob> people = people(level, r);
         r.head = people.size();
+        if (people.isEmpty() && !r.dark && !level.getEntitiesOfClass(Villager.class, r.land(24, 60), Villager::isAlive).isEmpty()) {
+            r.empty = 0;                                                // (all of them in the mine, or in a cellar: they are alive)
+            return;
+        }
         if (people.isEmpty()) {
             // everyone is dead: after three minutes with the land there the place is given up
             if (level.isPositionEntityTicking(r.center.offset(48, 0, 48)) && level.isPositionEntityTicking(r.center.offset(-48, 0, -48)) && ++r.empty > 60) {

@@ -132,6 +132,16 @@ public final class RoyalPilots {
             }
         }
         Mob driver = v.getFirstPassenger() instanceof Mob m ? m : null;
+        if (driver == null && v.tickCount % 10 == 3) {
+            // (r114, in the tests: its pilot was shot out of his seat, and the helicopter hung in the air with its gunner until the war was over) the next man takes the stick
+            for (Entity x : List.copyOf(v.getPassengers())) {
+                if (x instanceof Mob m && m.isAlive() && Boolean.TRUE.equals(Sbw.call(v, "changeSeat", m, 0))) {
+                    driver = v.getFirstPassenger() instanceof Mob n ? n : null;
+                    VehicleWatch.event(v, "VEHICLE-NEW-DRIVER {\"vehicle\":\"" + Supply.kind(v) + "\",\"mode\":\"" + p.getString("Mode") + "\"}");
+                    break;
+                }
+            }
+        }
         if (driver == null) {
             Sbw.keys(v, false, false, false, false, false, "AIRCRAFT".equals(Sbw.engine(v)) && v.onGround());
             Sbw.mouse(v, 0, 0);
@@ -244,6 +254,10 @@ public final class RoyalPilots {
         LivingEntity best = null;
         double bestD = Double.MAX_VALUE;
         for (LivingEntity l : near) {
+            // (r114, in the logs: the capital's helicopters went up thirty blocks and settled again every thirteen seconds, all day) one the crew hold for a friend was taken for an enemy here, once a second, and dropped again the next tick
+            if (v.getPassengers().stream().anyMatch(x -> x instanceof LivingEntity lr && jp.oror.reborn.combat.Sides.friends(lr, l))) {
+                continue;
+            }
             double d = l.distanceToSqr(v);
             if (aa && flying(v, l)) {
                 d -= 1.0E7;                       // what flies first

@@ -36,7 +36,8 @@ final class Land {
     private static void names() {
         java.util.Set<Block> n = new java.util.HashSet<>(List.of(Blocks.DRIPSTONE_BLOCK, Blocks.SUSPICIOUS_GRAVEL, Blocks.SUSPICIOUS_SAND, Blocks.MAGMA_BLOCK, Blocks.INFESTED_STONE, Blocks.SMOOTH_BASALT));
         java.util.Set<Block> g = new java.util.HashSet<>(List.of(Blocks.BEE_NEST, Blocks.COCOA, Blocks.MOSS_CARPET, Blocks.LILY_PAD, Blocks.BIG_DRIPLEAF, Blocks.BIG_DRIPLEAF_STEM, Blocks.SMALL_DRIPLEAF, Blocks.POINTED_DRIPSTONE,
-            Blocks.AZALEA, Blocks.FLOWERING_AZALEA, Blocks.BAMBOO_SAPLING, Blocks.COBWEB));
+            Blocks.AZALEA, Blocks.FLOWERING_AZALEA, Blocks.BAMBOO_SAPLING, Blocks.COBWEB,
+            Blocks.MANGROVE_ROOTS));                                    // (r114, seen: the roots of a mangrove swamp were taken for a building, and the steps from a castle's bridge ended in the air over them)
         for (Block b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
             net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
             String at = id.getNamespace(), p = id.getPath();
@@ -117,7 +118,9 @@ final class Land {
             if (s.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
                 top = top == Integer.MIN_VALUE ? m.getY() : top;
             } else if (top != Integer.MIN_VALUE) {
-                return earth(s) && top - m.getY() <= 16 ? new int[] {top, m.getY()} : null;
+                if (!s.is(Blocks.MANGROVE_ROOTS)) {
+                    return earth(s) && top - m.getY() <= 16 ? new int[] {top, m.getY()} : null;
+                }
             } else if (!s.isAir() && !wild(s)) {
                 return null;
             }
@@ -466,6 +469,34 @@ final class Land {
     }
 
     // ------------------------------------------------------------------------------------- trees
+    /** (r114, seen: a bare trunk before the door of a smithy; its crown had gone with the next tree's, and without leaves it was a house's post) The trunks on a new building's own ground, looked at while they had their crowns. */
+    private static final Set<Long> SURE = new HashSet<>();
+
+    static void sure(java.util.Collection<BlockPos> trunks) {
+        if (SURE.size() > 4000) {
+            SURE.clear();
+        }
+        trunks.forEach(t -> SURE.add(t.asLong()));
+    }
+
+    /** What a mangrove stands on: its roots under the trunk go with it, and the water comes back where it stood in them. */
+    private static void roots(ServerLevel l, BlockPos trunk) {
+        ArrayDeque<BlockPos> todo = new ArrayDeque<>(List.of(trunk.below()));
+        Set<BlockPos> seen = new HashSet<>();
+        while (!todo.isEmpty() && seen.size() < 160) {
+            BlockPos p = todo.poll();
+            if (Math.abs(p.getX() - trunk.getX()) > 5 || Math.abs(p.getZ() - trunk.getZ()) > 5 || !l.isLoaded(p) || !l.getBlockState(p).is(Blocks.MANGROVE_ROOTS) || !seen.add(p)) {
+                continue;
+            }
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                todo.add(p.relative(d));
+            }
+        }
+        for (BlockPos p : seen) {
+            l.setBlock(p, l.getFluidState(p).createLegacyBlock(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
     /** Takes a whole tree away, so that no crown is left hanging over a new roof; the logs that came of it (none: it was no tree, or part of a house). */
     static ItemStack fell(ServerLevel l, BlockPos at) {
         Set<BlockPos> logs = new HashSet<>();
@@ -505,7 +536,7 @@ final class Land {
                 }
             }
         }
-        if (leaves.size() < 6) {
+        if (!SURE.remove(at.asLong()) && leaves.size() < 6 || logs.isEmpty()) {
             return ItemStack.EMPTY;
         }
         ItemStack wood = new ItemStack(l.getBlockState(at).getBlock(), Math.min(64, logs.size()));
@@ -524,6 +555,7 @@ final class Land {
         for (BlockPos p : logs) {
             air(l, p);
         }
+        roots(l, at);
         for (BlockPos p : leaves) {
             air(l, p);
         }

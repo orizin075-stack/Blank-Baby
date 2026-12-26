@@ -235,6 +235,70 @@ final class Mine {
         return true;
     }
 
+    /** Where each stood when he was last looked at, and since when. */
+    private static final java.util.Map<java.util.UUID, long[]> STOOD = new java.util.HashMap<>();
+
+    /**
+     * (r114, in the tests: he stood at the edge of a pit he had dug, the ore four blocks under him and no step down to it; the trade's own mind waits there for ever, and at evening it leaves him to go home by himself, which out of a
+     * pit he cannot: he lay awake below all night, and lost his bed) Every other second, whoever is below: by day one who wants to go somewhere and has not moved for half a minute gives that ore up and is let up to the stair by
+     * a rope; at nightfall he is led to the stair, up it and home.
+     */
+    static void mind(ServerLevel l, Realm r, long now) {
+        BlockPos top = null;
+        List<BlockPos> f = furnaces(l, r);
+        for (Lot lot : r.lots) {
+            Plan p = lot.done && lot.plan.equals("mine") ? Plan.of(l, r, "mine") : null;
+            if (p == null || !Rampart.fits(p, lot)) {
+                continue;
+            }
+            Head h = head(lot, p);
+            top = h.top;
+            for (Villager v : people(l, r)) {
+                if (!VillagerIndustry.miner(v) || v.isSleeping() || v.getBlockY() > top.getY() - 3) {
+                    STOOD.remove(v.getUUID());
+                    continue;
+                }
+                BlockPos s = VillagerIndustry.station(v);
+                if (s == null || !f.contains(s)) {
+                    continue;
+                }
+                BlockPos at = v.blockPosition();
+                String state = VillagerIndustry.data(v).getString("State");
+                boolean home = !l.isDay();
+                boolean going = home || state.contains("移動") || state.contains("戻って") || state.contains("運んで") || state.contains("障害物");
+                long[] o = STOOD.get(v.getUUID());
+                if (o == null || !going || BlockPos.of(o[0]).distSqr(at) > 2) {
+                    if (STOOD.size() > 400) {
+                        STOOD.clear();
+                    }
+                    STOOD.put(v.getUUID(), o = new long[] {at.asLong(), now});
+                }
+                boolean stuck = now - o[1] > 600;
+                if (stuck) {
+                    STOOD.remove(v.getUUID());
+                    if (!home) {
+                        refused(l, v, at);
+                    }
+                    int along = (at.getX() - top.getX()) * h.in.getStepX() + (at.getZ() - top.getZ()) * h.in.getStepZ();
+                    boolean foot = at.distSqr(step(h, DEEP)) < 9;
+                    BlockPos up = home && foot || along < DEEP - 2 && Math.abs(top.getY() - Math.max(0, along) + 1 - at.getY()) <= 2 ? step(h, 0) : step(h, DEEP);      // (on the stair itself already: to its head)
+                    v.teleportTo(up.getX() + .5, up.getY(), up.getZ() + .5);
+                    v.getNavigation().stop();
+                    v.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+                    continue;
+                }
+                if (home) {
+                    BlockPos bed = v.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).map(net.minecraft.core.GlobalPos::pos).orElse(step(h, 0));
+                    BlockPos to = toward(l, v, bed);
+                    v.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET, new net.minecraft.world.entity.ai.memory.WalkTarget(to, .6F, 1));
+                    if (v.getNavigation().isDone()) {
+                        v.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, .6);
+                    }
+                }
+            }
+        }
+    }
+
     /** (r114) A miner is so long below that he never finds a bed of his own: the town gives him one. */
     private static void bed(ServerLevel l, Realm r, Villager v) {
         var home = net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME;
