@@ -89,7 +89,7 @@ final class Wards {
         }
         Arrays.sort(g, 0, k);
         int lo = g[k / 20], hi = g[k - 1 - k / 20], y = g[k * 6 / 10] - 1, up = y - r.center.getY();
-        if (hi - lo > 36 || Math.abs(up) > 30) {
+        if (hi - lo > 36 || Math.abs(up) > 30 || out < Math.abs(up) - 2) {   // (r114, in the tests: a castle ten over the town, close before its gate: its foot stood in the gateway) room for the steps between them
             return 999;
         }
         return hi - lo + (Realms.seaside ? -300.0 : 60.0) * wet / k - 0.7 * Math.max(-6, Math.min(14, up)) + Math.abs(across) * 0.12 + out * 0.12;

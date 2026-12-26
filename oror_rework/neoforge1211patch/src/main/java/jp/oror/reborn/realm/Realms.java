@@ -872,7 +872,7 @@ public final class Realms extends SavedData {
                 java.util.Arrays.sort(g, 0, n);
                 int lo = g[n / 20], hi = g[n - 1 - n / 20], y = Math.max(g[n * 6 / 10], water == Integer.MIN_VALUE ? Integer.MIN_VALUE : water + 1);
                 flattest = Math.min(flattest, hi - lo);
-                if (hi - lo > range || Math.abs(y - r.center.getY()) > most || y + p.h > level.getMaxBuildHeight() - 4) {
+                if (hi - lo > range || Math.abs(y - r.center.getY()) > most || out < Math.abs(y - r.center.getY()) - 2 || y + p.h > level.getMaxBuildHeight() - 4) {
                     why[hi - lo > range ? 2 : 3]++;
                     continue;
                 }
