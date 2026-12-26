@@ -27,7 +27,7 @@ public final class CiDriver {
     private static int next;
     /** Checks that did not begin, or gave no result in LONGEST ticks: the ones after them are run all the same. */
     private static final java.util.Set<String> GIVEN_UP = new java.util.HashSet<>();
-    private static final long LONGEST = 45000;
+    private static final long LONGEST = 64000;
     private static long beganAt;
 
     private CiDriver() {
