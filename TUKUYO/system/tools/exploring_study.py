@@ -170,7 +170,7 @@ def part_sense(a):
     """lives with the common sense of r42 and with that of the tree given (r41): one teacher until nothing is left, then an honest one"""
     import importlib.util
     q=importlib.util.spec_from_file_location('tukuyo_g4.sense_before',a.old/'src/tukuyo_g4/sense.py');OLD=importlib.util.module_from_spec(q);q.loader.exec_module(OLD)
-    i,m=map(int,a.shard.split('/'));w=L._worlds(a);out={};souls={}
+    L.SEED=SEED;i,m=map(int,a.shard.split('/'));w=L._worlds(a);out={};souls={}
     for name,sense in (('r42',Z.SE.odd_lesson),('r41',OLD.odd_lesson)):
         class Child(L.Child):
             def __init__(s,*z):super().__init__(*z);s.sense=sense
