@@ -114,7 +114,7 @@ UP = {n: [parse(s) for s in FU.UPPER.get(n, FU.UPPER[''])] for n in STYLE}
 
 # ------------------------------------------------------------------------------------------------ what a room is for: first (each once, in this order), in the middle, then to fill up with; the floor; how high the share of the walls that is taken
 R_ = FU.ROOMS
-CASTLE = ((['kitchens', 'mess', 'armoury', 'smithy', 'chapel', 'council', 'granary', 'school'], ['store', 'guard', 'armoury', 'workshop', 'dorm', 'store', 'weave', 'bath', 'tack', 'study', 'granary', 'mess', 'herbal']), (['banquet', 'council', 'library', 'royal', 'chapel', 'solar', 'treasury', 'bath', 'school'], ['bedroom', 'study', 'dorm', 'living', 'armoury', 'library', 'bedroom', 'weave', 'solar', 'guard', 'store', 'study', 'bath']))
+CASTLE = ((['kitchens', 'mess', 'armoury', 'smithy', 'chapel', 'council', 'granary', 'school'], ['store', 'guard', 'armoury', 'workshop', 'dorm', 'store', 'weave', 'bath', 'tack', 'study', 'granary', 'mess', 'herbal']), (['banquet', 'council', 'library', 'royal', 'chapel', 'solar', 'treasury', 'bath', 'school', 'banquet', 'solar'], ['living', 'library', 'bedroom', 'study', 'council', 'dorm', 'living', 'armoury', 'chapel', 'bedroom', 'weave', 'solar', 'guard', 'study', 'treasury', 'store', 'bath']))
 HOUSE = {  # ground floor, floors over it, right under the roof
     'home': (['hall', 'kitchen', 'workshop', 'store', 'study'], ['bedroom', 'study', 'bedroom', 'weave', 'bath'], ['attic', 'store', 'attic']), 'cot': (['hall', 'store'], ['bedroom'], ['attic']), 'tavern': (['tap', 'kitchen', 'store', 'store'], ['bedroom', 'pass', 'bedroom', 'bedroom', 'bedroom', 'study'], ['attic', 'store']),
     'forge': (['smithy', 'store', 'workshop'], ['living', 'bedroom', 'kitchen'], ['attic', 'store']), 'barracks': (['mess', 'armoury', 'kitchen', 'guard'], ['dorm', 'armoury', 'dorm', 'study'], ['dorm', 'store']), 'store': (['store', 'store', 'guard', 'store'], ['store', 'guard'], ['store']), 'tower': (['guard', 'armoury'], ['guard', 'store', 'study'], ['guard']),
@@ -525,7 +525,9 @@ class In:
         ys = sorted({r.y for r in parted}); lots = HOUSE.get(self.kind) or HOUSE.get(re.sub(r'_?\d+$', '', self.kind)) or HOUSE['home']; low = ys[0] if ys else 0; used = {q: self.skip for q in (0, 1, 2)}
         parted.sort(key=lambda r: (r.y, -len(r.S))); g = self.g; self.kept = [p for p, s in g.c.items() if ('_bed[' in s or 'chest[' in s or 'barrel[' in s)]; self.b.start = self.start; self.R = self.b.reach(); self.kept = [p for p in self.kept if self.at(p, self.R)]; self.heads = [p for p, s in g.c.items() if '_bed[' in s and 'part=head' in s]
         big = self.kind in ('castle', 'keep'); step = 14 if big else 1; g = self.g; plan = []
-        for r in parted: st = 0 if r.y <= low + 1 else 2 if r.y == ys[-1] and len(ys) > 1 and r.high > 0 and r.sloped else 1; plan.append((r, self.use(r, lots[st], used, st)))
+        st_ = lambda r: 0 if r.y <= low + 1 else 2 if r.y == ys[-1] and len(ys) > 1 and r.high > 0 and r.sloped else 1; use = {}
+        for r in sorted(parted, key=lambda r: (min(st_(r), 1), -len(r.S))) if big else parted: use[id(r)] = self.use(r, lots[st_(r)], used, st_(r))            # (in a castle the widest halls are the great ones: the banquet, the council, the library)
+        plan = [(r, use[id(r)]) for r in parted]
         def do(some, more=3):
             old, obe, n = dict(g.c), dict(g.be), self.put_n
             for r, use in some:
@@ -628,7 +630,7 @@ class In:
             got = self.against(r, self.swap(q))
             if not got and any(c in q for c in '345'): got = self.against(r, 'dresser2|plant2')
             done += bool(got)
-        for q in mid[:max(1, area // 26)]:
+        for q in (mid * 3 if self.kind in ('castle', 'keep') and area > 150 else mid)[:max(1, area // 26)]:
             self.middle(r, self.swap(q))
         want = self.M.want; k = 0; pool = [self.swap(q) for q in more]; miss = 0
         self.rng.shuffle(pool); most = {}

@@ -211,7 +211,7 @@ public final class RoyalPilots {
         // (r68) the crew's own enemy and the one kept are held only while within the gun's reach and inside the world: the
         // siege check's AH-6 followed its gunner's enemy, rising without end, from 82 to 1213 blocks up (SIEGE-HELI maxAlt
         // 988, the enemy at 3700 and 2500 blocks off when the siege ended)
-        double hold = air ? 220 : aa ? 160 : 96;
+        double hold = air ? 220 : aa ? 210 : 96;
         // (r114, dragons over a castle: "倒すのに時間がかかる") a close-in gun kept to the nearest though a tower or a hill hid it, while another flew in the open: once a second it asks whether it can hit what it has, and if not looks for one it can
         boolean hidden = false;
         for (Entity rider : v.getPassengers()) {
@@ -251,7 +251,7 @@ public final class RoyalPilots {
         }
         // (050) the guns on the walls looked only 24 blocks up and down, so nothing that flew was ever fired on: a
         // turret looks 64 up and down, a close-in gun 128 all round
-        double reach = heli ? 200 : air ? 160 : aa ? 128 : still ? 96 : 64, high = heli ? 120 : air ? 96 : aa ? 128 : still ? 64 : 24;
+        double reach = heli ? 200 : air ? 160 : aa ? 128 : still ? 96 : 64, high = heli ? 120 : air ? 96 : aa ? 192 : still ? 64 : 24;                       // (r114: dragons circled 178 over a castle, out of every gun's sight)
         if (p.getBoolean(FortArms.SIDE)) {
             // (r113) the illagers' fortress watches its own ground, not the next village
             reach = Math.min(reach, FortArms.REACH);

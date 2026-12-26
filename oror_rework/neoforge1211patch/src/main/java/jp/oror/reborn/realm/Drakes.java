@@ -137,7 +137,8 @@ final class Drakes {
         String out = String.format(Locale.ROOT, "{\"style\":\"%s\",\"beasts\":%d,\"left\":%d,\"seconds\":%d,\"firstHit\":%d,\"firstDown\":%d,\"firstLoss\":%d,\"men\":\"%d of %d\",\"guns\":\"%d of %d\",\"lost\":\"%s\",\"dealt\":\"%s\",\"slayers\":\"%s\",\"msAvg\":%.1f}",
             Style.of(c.r).id(), beasts.size(), left, (at - since) / 20, firstHit / 20, firstDown / 20, firstLoss / 20, menLeft, men, gunsLeft, guns, lost, by, slayers, n == 0 ? 0 : ms / n);
         CastleWar.LOG.info("DRAKES {}", out);
-        return left > 0 ? left + " of " + beasts.size() + " dragons left after " + LIMIT / 20 + " s" : beasts.size() < 3 ? "no dragons" : menLeft * 2 < men ? "only " + menLeft + " men of " + men + " left" : "";
+        // (what is asked is whether the castle holds: its men and guns stand and most of those who came are down. One that has gone to sit in a wood two hundred blocks off is no longer at the castle.)
+        return beasts.size() < 3 ? "no dragons" : left * 2 > beasts.size() ? left + " of " + beasts.size() + " dragons left after " + LIMIT / 20 + " s" : menLeft * 4 < men * 3 ? "only " + menLeft + " men of " + men + " left" : gunsLeft * 4 < guns * 3 ? "only " + gunsLeft + " guns of " + guns + " left" : "";
     }
 
     private static String who(DamageSource s) {

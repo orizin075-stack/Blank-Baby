@@ -120,7 +120,7 @@ FINE = ('banquet', 'council', 'library', 'royal', 'solar', 'chapel', 'school', '
 
 # ================================================================================================ (the user: "デザインは統一しないでね　場所と国に合わせたデザインに") each country's own furniture for its rooms
 MORE_TOK.update({'mS': 'bamboo_mosaic_slab[type=bottom,waterlogged=false]', 'pP': 'purple_stained_glass_pane', 'pW': 'white_stained_glass_pane', 'bq': 'bamboo_mosaic_stairs[facing={b},half=bottom,shape=straight,waterlogged=false]', 'cB': 'waxed_copper_bulb[lit=true,powered=false]', 'gx': 'waxed_oxidized_cut_copper', 'sL': 'sea_lantern',
-                 'cC': 'waxed_cut_copper', 'yt': 'yellow_terracotta', 'dk': 'polished_deepslate', 'dw': 'deepslate_tile_wall', 'bT': 'polished_blackstone_brick_slab[type=top,waterlogged=false]', 'bB': 'polished_blackstone_bricks', 'it': 'iron_trapdoor[facing={f},half=bottom,open=true,powered=false,waterlogged=false]', 'kr': 'red_carpet', 'ky': 'yellow_carpet',
+                 'cC': 'waxed_cut_copper', 'yt': 'yellow_terracotta', 'dk': 'polished_deepslate', 'dw': 'deepslate_tile_wall', 'bT': 'polished_blackstone_brick_slab[type=top,waterlogged=false]', 'bB': 'polished_blackstone_bricks', 'it': 'waxed_exposed_copper_trapdoor[facing={f},half=bottom,open=true,powered=false,waterlogged=false]', 'kr': 'red_carpet', 'ky': 'yellow_carpet',
                  'ko': 'orange_carpet', 'kw': 'white_carpet', 'kn': 'brown_carpet', 'st_': 'stripped_acacia_log[axis=y]', 'cb1': 'coal_block', 'wo': 'white_wool', 'gB': 'gilded_blackstone'})
 WALLS.update({
     'kachel3': '@-1 _ _ _/so so so; gx fi gx; gx ib gx; gx gx gx; _ gx* _', 'kachel4': '@-1 _ _ _ _ _/_ so so so _; us gx fi gx us; c1 gx ib gx f1; _ gx gx gx _; _ _ gx* _ _',
