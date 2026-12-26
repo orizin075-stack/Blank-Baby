@@ -6,7 +6,7 @@ import grandlook, grandmarks, great  # noqa: E402
 
 def one(a):
     out, n = a; P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); k = great.ALL[n](P); m, wrong, _ = grandmarks.marks(k); size = k.save(out); json.dump(m, open(os.path.join(out, 'growth', n, 'castle.json'), 'w'), separators=(',', ':'))
-    return '%s %dx%dx%d %d blocks %s' % (n, *size, '; '.join(wrong) or 'ok'), len(wrong)
+    return '%s %dx%dx%d %d blocks, %d bastions, close-in guns %s, %d launchers, %d mortars, %d men, %d chests: %s' % (n, *size, len(m['great']), '%s (%d on bastions, %d on towers)' % (getattr(k, 'watched', ''), sum(q['how'] != 'mast' for q in k.sky), sum(q['how'] == 'mast' for q in k.sky)), len(m['guns']), len(m.get('mortars', ())), len(m['posts']), sum('chest[' in s or 'barrel[' in s for s in k.g.c.values()), '; '.join(wrong) or 'ok'), len(wrong)
 
 
 if __name__ == '__main__':

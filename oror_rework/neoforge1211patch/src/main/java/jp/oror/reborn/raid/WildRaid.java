@@ -157,7 +157,7 @@ public final class WildRaid {
         return r;
     }
 
-    private static void call(Object o, String name, Class<?> type, Object value) {
+    public static void call(Object o, String name, Class<?> type, Object value) {
         try {
             Method m = o.getClass().getMethod(name, type);
             m.invoke(o, value);

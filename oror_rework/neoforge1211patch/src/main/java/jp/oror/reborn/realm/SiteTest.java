@@ -51,7 +51,8 @@ public final class SiteTest {
         Works work;
         Lot lot;
         // the castle's war
-        boolean war;
+        boolean war, drakes;
+        Drakes raid;
         String[] what = WHAT;
         CastleWar.Siege siege;
         int fought, held;
@@ -83,6 +84,16 @@ public final class SiteTest {
             run.level = c.getSource().getServer().overworld();
             run.war = true;
             run.what = FOR_WAR;
+            List<String> lands = List.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "lands").split(" "));
+            run.styles.removeIf(x -> !lands.contains(x.id()));
+            resultLogged = false;
+            return 1;
+        }))).then(Commands.literal("drakes").requires(s -> s.hasPermission(2)).then(Commands.argument("lands", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+            // (castledrake) the same, and four wild dragons come at each from behind
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            run.war = run.drakes = true;
+            run.what = new String[] {"square", "keep"};
             List<String> lands = List.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "lands").split(" "));
             run.styles.removeIf(x -> !lands.contains(x.id()));
             resultLogged = false;
@@ -377,6 +388,26 @@ public final class SiteTest {
         if (c == null) {
             r.failed.add(s.id() + " no castle to fight for");
             next(r);
+            return;
+        }
+        if (r.drakes) {
+            if (r.raid == null) {
+                if (now < r.next + 200) {
+                    return;
+                }
+                r.built++;
+                r.raid = Drakes.begin(c, now);
+            }
+            String how = r.raid.step(now);
+            if (how != null) {
+                if (how.isEmpty()) {
+                    r.held++;
+                } else {
+                    r.failed.add(s.id() + " " + how);
+                }
+                r.raid = null;
+                next(r);
+            }
             return;
         }
         if (r.siege == null) {

@@ -104,7 +104,9 @@ def walker(k):
 
 
 def marks(k, posts=12):
-    great = k.n == 'castle'; posts = 20 if great else posts                 # (r114) the great castles: more men, more guns, more chests
+    great = k.n == 'castle'; posts = 28 if great else posts                 # (r114) the great castles: more men, more guns, more chests
+    if great: import redoubts; redoubts.arm(k)                               # (its bastions, before the masons finish)
+    works = [q['at'] for q in getattr(k, 'works', []) + getattr(k, 'sky', [])]
     k.finish(); g = k.g; b = walker(k); R = b.reach(); G = k.gate; C = G['x']; z, half, (y0, y1) = G['z'], G['half'], G['y']; bad = []
     solid = [q for q, s in g.c.items() if s != 'minecraft:air']; lo, hi = k.bounds(); rel = lambda c: [int(c[i] - lo[i]) for i in range(3)]
     bars = [(x, y, z) for x in range(C - half, C + half + 1) for y in range(y0, y1 + 1) if is_open(g.get(x, y, z)) and 'lantern' not in str(g.get(x, y, z))]
@@ -119,7 +121,7 @@ def marks(k, posts=12):
         return out
     seat = k.seat; thr = min((c for c in R if math.dist(c, seat) <= 7 and c[1] <= seat[1] + 1), key=lambda c: abs(math.dist(c, seat) - 4), default=None)
     if not thr: bad.append('no way to the throne %s' % (seat,))
-    high = [c for c in R if c[1] >= y0 + 4 and not b._low(c) and name(g.get(*c)) != 'ladder' and 24 < c[2]]; good = [(c, w) for c in high for w in [looks(c)] if w]; fr = [q for q in good if any(w[1] > 0 for w in q[1])]; pick = []
+    high = [c for c in R if c[1] >= y0 + 4 and not b._low(c) and name(g.get(*c)) != 'ladder' and 24 < c[2] and all(math.dist(c, q) >= 3.6 for q in works)]; good = [(c, w) for c in high for w in [looks(c)] if w]; fr = [q for q in good if any(w[1] > 0 for w in q[1])]; pick = []
     pool = [q for q in fr if q[0][2] > z - (110 if great else 46)] or fr or good
     while pool and len(pick) < posts - 4:
         q = min(pool, key=lambda q: abs(q[0][0] - C) + abs(q[0][2] - z)) if not pick else max(good if len(pick) % 4 == 3 else pool, key=lambda q: min(math.dist(q[0], o[0]) for o in pick) - max(0, math.dist(q[0], mid) - 48))
@@ -131,8 +133,15 @@ def marks(k, posts=12):
         while near and len(guard) < 4:
             q = max(near, key=lambda c: min([math.dist(c, o) for o in guard] + [math.dist(c, thr) + 1])); guard.append(q); near.remove(q)
     w = thr and (way(b, R, mid, thr, False) or way(b, R, mid, thr)) or []; tr = traps(b, w) if w else []
-    stores(k, R, set(w), [c for c, _ in pick] + guard + ([thr] if thr else []), 64 if great else 26); aa, big_ = arms(k, R, w, [c for c, _ in pick], top, *((6, 5) if great else (4, 3)))
-    if len(aa) + len(big_) < (10 if great else 4): bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(big_)))
+    bed_ = {c for c in R if any(abs(c[0] - q[0]) <= 7 and abs(c[2] - q[2]) <= 7 and -1 <= c[1] - q[1] <= 3 for q in works)}                  # (no chest on a bastion's top)
+    keep = R - bed_; stores(k, keep, set(w), [c for c, _ in pick] + guard + ([thr] if thr else []), 64 if great else 26); R -= {c for c in R - bed_ if c not in keep}
+    if great:
+        aa, tow, lob = redoubts.places(k, R, w, [c for c, _ in pick] + guard, top, looks, bad); big_ = [list(q['at']) + q['look'] for q in k.works]; mid_ = ((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2); tow = [list(c) + (lambda v: [10 * v[0], 10 * v[1]])(max(looks(c) or [(0, 1)], key=lambda q: q[1] * 2 + (c[0] - mid_[0]) * q[0] * .02)) for c in k.guns] + tow
+        if len(big_) < 6 or len(aa) < 6: bad.append('only %d bastions, %d close-in guns' % (len(big_), len(aa)))
+        for q in works:
+            if q not in R: bad.append('the bastion at %s cannot be walked to' % (q,))
+    else: (aa, big_), tow, lob = arms(k, R, w, [c for c, _ in pick], top, 4, 3), [list(c) for c in k.guns], []; aa, big_ = [list(c) for c in aa], [list(c) for c in big_]
+    if len(aa) + len(big_) < (12 if great else 4): bad.append('only %d guns against what flies and %d great ones' % (len(aa), len(big_)))
     chests = [c for c, s in g.c.items() if name(s) in ('chest', 'barrel')]; miss = []
     for c in sorted(chests, key=lambda c: -c[1]):
         q = min((q for q in R if abs(q[0] - c[0]) + abs(q[2] - c[2]) <= 2 and abs(q[1] - c[1]) <= 1), key=lambda q: math.dist(q, c), default=None)
@@ -147,7 +156,7 @@ def marks(k, posts=12):
     if not any(g.get(C, 0, hi[2] - q) for q in (0, 1)): bad.append('nothing before its gate at the edge')
     if not bars: bad.append('nothing for the portcullis to fall into')
     m = dict(gate=[rel(c) for c in bars], under=[rel((x, y0, zz)) for x in range(C - half - 1, C + half + 2) for zz in range(za, zb)], way=[rel(c) for i, c in enumerate(w) if i % 3 == 0 or i == len(w) - 1], ladders=lad,
-             traps=[dict(at=rel(c), kind=q, src=[rel(e) for e in s]) for c, q, s in tr], posts=[rel(c) + list(max(v, key=lambda q: q[1])) for c, v in pick] + [rel(c) + [0, 1] for c in guard], guard=len(guard), throne=rel(thr) if thr else None, aa=[rel(c) for c in aa], great=[rel(c) for c in big_], guns=[rel(c) for c in k.guns], size=[hi[i] - lo[i] + 1 for i in range(3)])
+             traps=[dict(at=rel(c), kind=q, src=[rel(e) for e in s]) for c, q, s in tr], posts=[rel(c) + list(max(v, key=lambda q: q[1])) for c, v in pick] + [rel(c) + [0, 1] for c in guard], guard=len(guard), throne=rel(thr) if thr else None, aa=[rel(c) + c[3:] for c in aa], great=[rel(c) + c[3:] for c in big_], guns=[rel(c) + c[3:] for c in tow], mortars=[rel(c) + c[3:] for c in lob], size=[hi[i] - lo[i] + 1 for i in range(3)])
     return m, bad, R
 
 

@@ -88,6 +88,15 @@ public final class TurretCare {
         if (!level.isLoaded(want)) {
             return;
         }
+        // (r114, the user: "宙に浮いてる砲台は何？") a block was set under its post in the empty air where its tower had been, and it was put back on that every ten seconds. What bore it is gone: it lies where it has fallen, and that is its post now
+        if (post(level, v) == null && !bears(level, want)) {
+            if (v.onGround() && v.getY() < want.getY() - 1) {
+                p.putLong("Home", v.blockPosition().asLong());
+                p.putDouble("RunwayY", v.getY());
+                LOG.info("TURRET-FALLEN {} from {} to {}", BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()), want.toShortString(), v.blockPosition().toShortString());
+            }
+            return;
+        }
         double dx = want.getX() + 0.5 - v.getX(), dz = want.getZ() + 0.5 - v.getZ(), h2 = dx * dx + dz * dz;
         boolean below = v.getY() < want.getY() - 1.5, aside = h2 > 2.25;
         if ((!below && !aside) || h2 > 36) {
@@ -106,6 +115,15 @@ public final class TurretCare {
             LOG.info("TURRET-RESET {} from y={} to {} ({})", BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()), Math.round(fromY),
                 want.toShortString(), below ? "below its post" : "beside its post");
         }
+    }
+
+    /** Whether there is still a place there for a gun to stand on: four of the nine blocks under it at the least. */
+    public static boolean bears(ServerLevel level, BlockPos at) {
+        int n = 0;
+        for (BlockPos b : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, -1, 1))) {
+            n += level.getBlockState(b).getCollisionShape(level, b).isEmpty() ? 0 : 1;
+        }
+        return n >= 4;
     }
 
     /** Something to stand on under a post: open air there is closed with the block beside it (stone bricks if none). */

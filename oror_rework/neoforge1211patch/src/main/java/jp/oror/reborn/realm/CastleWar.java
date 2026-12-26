@@ -78,7 +78,7 @@ public final class CastleWar {
     /** Attackers on their own (off: only by command). */
     static boolean enabled = true;
 
-    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[][] aa, int[][] great, int[] throne, int[] size, int[][] way, List<Trap> traps) {
+    record Marks(int[][] gate, int[][] under, int[][] posts, int[][] guns, int[][] aa, int[][] great, int[][] mortars, int[] throne, int[] size, int[][] way, List<Trap> traps) {
     }
 
     /** darts, rocks, floor: the place one treads on, and the holes it comes out of. */
@@ -116,7 +116,7 @@ public final class CastleWar {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 List<Trap> t = new ArrayList<>();
                 o.getAsJsonArray("traps").forEach(q -> t.add(new Trap(q.getAsJsonObject().get("kind").getAsString(), ints(q.getAsJsonObject().getAsJsonArray("at")), list(q.getAsJsonObject(), "src"))));
-                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), o.has("aa") ? list(o, "aa") : new int[0][], o.has("great") ? list(o, "great") : new int[0][], ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")), list(o, "way"), t);
+                m = new Marks(list(o, "gate"), list(o, "under"), list(o, "posts"), list(o, "guns"), o.has("aa") ? list(o, "aa") : new int[0][], o.has("great") ? list(o, "great") : new int[0][], o.has("mortars") ? list(o, "mortars") : new int[0][], ints(o.getAsJsonArray("throne")), ints(o.getAsJsonArray("size")), list(o, "way"), t);
             } catch (Exception ex) {
                 LOG.error("CASTLE no marks for {}", id, ex);
             }
@@ -147,7 +147,12 @@ public final class CastleWar {
         final ServerLevel l;
         final Realm r;
         final Lot lot;
-        final BlockPos[] gate, posts, guns, aa, great, way;
+        final BlockPos[] gate, posts, mortars, way;
+        /** Its guns: where each stands, whither it looks, which it is. */
+        final List<Gun> guns = new ArrayList<>();
+        final long[] lobNext;
+        long nextGun;
+        int lobbed, lobHits;
         final List<Snare> snares = new ArrayList<>();
         final BlockPos throne, mid, front;
         final Direction out;
@@ -167,10 +172,25 @@ public final class CastleWar {
             this.r = r;
             this.lot = lot;
             this.gate = at(p, m.gate);
-            this.posts = at(p, m.posts);
-            this.guns = at(p, m.guns);
-            this.aa = at(p, m.aa);
-            this.great = at(p, m.great);
+            this.mortars = at(p, m.mortars);
+            this.lobNext = new long[mortars.length];
+            // (r114, the user: "もうちょい配置と種類考えようか お城はガッチガチに防御固めときたい") each looks out from its own side of the castle, not all of them to the front; two men more at each mortar's side
+            BlockPos[] held = at(p, m.posts), crews = new BlockPos[mortars.length];
+            for (int i = 0; i < crews.length; i++) {
+                double a = Math.toRadians(yaw(lot, m.mortars[i]));
+                crews[i] = mortars[i].offset((int) Math.round(Math.sin(a)), 0, (int) -Math.round(Math.cos(a)));     // (behind it)
+            }
+            this.posts = java.util.stream.Stream.concat(java.util.Arrays.stream(held), java.util.Arrays.stream(crews)).toArray(BlockPos[]::new);
+            BlockPos[] tow = at(p, m.guns), sky = at(p, m.aa), big = at(p, m.great);
+            for (int i = 0; i < big.length; i++) {
+                guns.add(new Gun(big[i], yaw(lot, m.great[i]), Battery.great(r, i)));
+            }
+            for (int i = 0; i < sky.length; i++) {
+                guns.add(new Gun(sky[i], yaw(lot, m.aa[i]), Battery.SKY));
+            }
+            for (int i = 0; i < tow.length; i++) {
+                guns.add(new Gun(tow[i], yaw(lot, m.guns[i]), Battery.LAUNCHER));
+            }
             this.way = at(p, m.way);
             m.traps.forEach(t -> snares.add(new Snare(t.kind, at(p, new int[][] {t.at})[0], at(p, t.src))));
             this.throne = at(p, new int[][] {m.throne})[0];
@@ -203,6 +223,20 @@ public final class CastleWar {
         boolean mine(LivingEntity e) {
             return e.getTags().contains(MAN);
         }
+    }
+
+    record Gun(BlockPos at, float yaw, String kind) {
+    }
+
+    /** Whither it looks, as the castle is turned; the front where nothing is said. */
+    private static float yaw(Lot lot, int[] g) {
+        double x = g.length > 4 ? g[3] : 0, z = g.length > 4 ? g[4] : 1;
+        for (int i = 0; i < (lot.turn & 3); i++) {
+            double t = x;
+            x = -z;
+            z = t;
+        }
+        return (float) Math.toDegrees(Math.atan2(-x, z));
     }
 
     static Castle of(ServerLevel l, Realm r) {
@@ -265,13 +299,14 @@ public final class CastleWar {
         hold(c, now);
         pour(c, now);
         traps(c, now);
+        Mortars.tick(c, now);
         if (c.siege != null) {
             c.siege.tick(now);
         }
     }
 
     /** Whom the men of the castle take for an enemy. */
-    private static boolean foe(Castle c, LivingEntity x) {
+    static boolean foe(Castle c, LivingEntity x) {
         if (!x.isAlive() || c.mine(x)) {
             return false;
         }
@@ -285,7 +320,7 @@ public final class CastleWar {
     }
 
     private static void look(Castle c, long now) {
-        c.foes = c.l.getEntitiesOfClass(LivingEntity.class, c.all.inflate(30, 16, 30).minmax(new AABB(c.front).inflate(24, 12, 24)), x -> foe(c, x));
+        c.foes = c.l.getEntitiesOfClass(LivingEntity.class, c.all.inflate(30, 40, 30).minmax(new AABB(c.front).inflate(24, 12, 24)), x -> foe(c, x));
         if (now % 40 == 0 || c.men.isEmpty()) {
             c.men = c.l.getEntitiesOfClass(Mob.class, c.all.inflate(16), x -> x.isAlive() && c.mine(x) && x.getPersistentData().hasUUID(OF) && x.getPersistentData().getUUID(OF).equals(c.r.id));
         }
@@ -319,20 +354,26 @@ public final class CastleWar {
             for (int i = 0; i < c.posts.length; i++) {
                 man(c, i);
             }
-            float yaw = new float[] {0, 90, 180, 270}[c.lot.turn & 3];
-            for (BlockPos g : c.guns) {
-                Realms.gun(c.l, c.r, g, yaw, "tow");
+            for (Gun g : c.guns) {
+                Realms.gun(c.l, c.r, g.at, g.yaw, g.kind);
             }
-            // (r114, "対空対地両方ね") on its terraces and towers the close-in guns against what flies, and the great guns of the country
-            for (BlockPos g : c.aa) {
-                Realms.gun(c.l, c.r, g, yaw, Battery.SKY);
-            }
-            for (int i = 0; i < c.great.length; i++) {
-                Realms.gun(c.l, c.r, c.great[i], yaw, Battery.great(c.r, i));
-            }
-            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"gate\":{}}", Style.of(c.r).id(), c.posts.length, c.guns.length + c.aa.length + c.great.length, c.gate.length);
+            Mortars.bring(c);
+            java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+            c.guns.forEach(g -> kinds.merge(g.kind, 1, Integer::sum));
+            LOG.info("CASTLE-MANNED {\"style\":\"{}\",\"men\":{},\"guns\":{},\"mortars\":{},\"of\":\"{}\",\"gate\":{}}", Style.of(c.r).id(), c.posts.length, c.guns.size(), c.mortars.length, kinds, c.gate.length);
             Realms.get(c.l).setDirty();
             return;
+        }
+        if (!c.war && now >= c.nextGun && now >= c.r.shaken) {            // (r114) a gun that was lost is replaced, one every five minutes of peace, if what it stood on is still there
+            c.nextGun = now + 6000;
+            for (Gun g : c.guns) {
+                if (c.l.isPositionEntityTicking(g.at) && jp.oror.reborn.vehicle.TurretCare.bears(c.l, g.at)
+                    && c.l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(g.at).inflate(3.5), x -> x.getTags().contains(jp.oror.reborn.vehicle.RoyalPilots.CREWED) || x.getPersistentData().contains("OrorMotor")).isEmpty()) {
+                    Realms.gun(c.l, c.r, g.at, g.yaw, g.kind);
+                    break;
+                }
+            }
+            Mortars.bring(c);
         }
         if (c.war || now < c.nextMan || now < c.r.shaken) {
             return;
