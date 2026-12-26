@@ -286,7 +286,8 @@ def _call_claude(s,system,user,schema,max_tokens):
     except anthropic.BadRequestError as e:return {'ok':False,'reason':'BAD_REQUEST:'+str(getattr(e,'message',e))[:300]}
     except anthropic.RateLimitError:return {'ok':False,'reason':'RATE_LIMITED'}
     except anthropic.APIStatusError as e:return {'ok':False,'reason':f'API_STATUS_{e.status_code}'}
-    except anthropic.APIConnectionError:return {'ok':False,'reason':'CONNECTION'}
+    except anthropic.APITimeoutError:return {'ok':False,'reason':'TIMEOUT'}
+    except anthropic.APIConnectionError as e:return {'ok':False,'reason':'NOT_CONNECTED' if type(e.__cause__).__name__ in ('ConnectError','ConnectTimeout') else 'CONNECTION'}      # r43: it never got there, or it broke off on the way
     u=r.usage
     out={'ok':True,'text':''.join(b.text for b in r.content if b.type=='text'),'model':r.model,'request_id':getattr(r,'_request_id',None),
          'usage':{k:getattr(u,k,None) for k in ('input_tokens','output_tokens','cache_read_input_tokens','cache_creation_input_tokens')}}

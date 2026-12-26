@@ -155,7 +155,7 @@ def test_looking_at_a_heart_that_has_felt_nothing_makes_nothing(tmp_path):
 # ------------------------------------------------------------------ a real LLM as its teacher (never called here)
 def test_the_purse():
     p=S.Purse(1.0,(4.,20.));p.model='m';one=p.most('s','u',4000);assert .18<one<.25 and p.may('s','u',4000);p.paid({'ok':True,'model':'m','usage':{'input_tokens':1000,'output_tokens':1000}},'s','u',4000);assert p.spent==pytest.approx(.024)
-    p.paid({'ok':True,'model':'m','usage':None},'s','u',4000);assert p.spent==pytest.approx(.024+one);x=p.spent;p.paid({'ok':False,'reason':'CONNECTION'},'s','u',4000);assert p.spent==pytest.approx(x+one);p.paid({'ok':False,'reason':'AUTHENTICATION'},'s','u',4000);assert p.spent==pytest.approx(x+one) and p.calls==4
+    p.paid({'ok':True,'model':'m','usage':None},'s','u',4000);assert p.spent==pytest.approx(.024+one);x=p.spent;p.paid({'ok':False,'reason':'CONNECTION'},'s','u',4000);assert p.spent==pytest.approx(x+one);p.paid({'ok':False,'reason':'AUTHENTICATION'},'s','u',4000);p.paid({'ok':False,'reason':'NOT_CONNECTED'},'s','u',4000);p.paid({'ok':False,'reason':'API_STATUS_529'},'s','u',4000);assert p.spent==pytest.approx(x+one) and p.calls==6;p.paid({'ok':False,'reason':'API_STATUS_500'},'s','u',4000);assert p.spent==pytest.approx(x+2*one)
     x=p.spent;p.paid({'ok':True,'model':'claude-opus-4-8','usage':{'input_tokens':0,'output_tokens':1000}},'s','u',4000);assert p.spent==pytest.approx(x+.025+one/S.AGAIN)
     while p.may('s','u',4000):p.spent+=.1
     assert p.spent+one>1.0>=p.spent-1e-9 and p.stopped=='LIMIT'

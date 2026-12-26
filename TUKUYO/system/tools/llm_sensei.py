@@ -42,7 +42,7 @@ class Purse:
     def paid(s,r,system,user,out):
         s.calls+=1;u=r.get('usage') or {}
         if not isinstance(u.get('output_tokens'),int):
-            if r.get('ok') or not str(r.get('reason') or '').startswith(('AUTH','PERMISSION','MODEL_OR','BAD_REQUEST','RATE_LIMITED','LLM_NOT','PACKAGE','MODEL_NOT')):s.spent+=s.most(system,user,out)      # it does not say: taken for the most
+            if r.get('ok') or not str(r.get('reason') or '').startswith(('AUTH','PERMISSION','MODEL_OR','BAD_REQUEST','RATE_LIMITED','API_STATUS_503','API_STATUS_529','NOT_CONNECTED','LLM_NOT','PACKAGE','MODEL_NOT')):s.spent+=s.most(system,user,out)      # it does not say: taken for the most (not when it was turned away, or never got there)
             return
         other=not str(r.get('model')).startswith(s.model);p=PRICES.get(str(r.get('model')),tuple(1.25*x for x in s.price)) if other else s.price;s.spent+=s.most(system,user,out)/AGAIN if other else 0.0      # another model answered: what the first one took is not said
         i=lambda k:int(u.get(k) or 0);s.tokens[0]+=i('input_tokens')+i('cache_creation_input_tokens')+i('cache_read_input_tokens');s.tokens[1]+=i('output_tokens');s.spent+=((i('input_tokens')+1.25*i('cache_creation_input_tokens')+.1*i('cache_read_input_tokens'))*p[0]+i('output_tokens')*p[1])/1e6
@@ -75,7 +75,7 @@ def lessons(data,parent,name,ps,purse,say,rounds=ROUNDS):
             if not purse.may(SYSTEM_PROMPT,user,MOST):break
             a=llm.call(f'sensei:1:{purse.calls+1}',SYSTEM_PROMPT,user,SCHEMA,MOST,parent=parent)      # numbered: the same question may come twice, and be answered otherwise
             if a.get('reason')=='NOT_IN_REPLAY':purse.stopped='END_OF_RECORD';break
-            purse.paid(a,SYSTEM_PROMPT,user,MOST);lost=not a.get('ok') and str(a.get('reason') or '').startswith(('RATE_LIMITED','API_STATUS','CONNECTION','TIMEOUT'))
+            purse.paid(a,SYSTEM_PROMPT,user,MOST);lost=not a.get('ok') and str(a.get('reason') or '').startswith(('RATE_LIMITED','API_STATUS','CONNECTION','NOT_CONNECTED','TIMEOUT'))
             if not lost:break
             say(f"（先生に、つながりませんでした：{a['reason']}。{'もう一度聞きます' if again<3 else '今日は、ここまでにします'}）")
             if again==3:purse.stopped=str(a['reason'])
