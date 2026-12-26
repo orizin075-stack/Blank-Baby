@@ -648,6 +648,7 @@ final class Terrace {
                     int[] w = Land.water(l, x, z);
                     if (w != null && at > w[0]) {
                         own.add(BlockPos.asLong(x, 0, z));
+                        clear(l, r, x, z, at, at + 5, cut, trunks);
                         for (int y = w[1] + 1; y < at; y++) {
                             fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z, w[0])));
                         }
@@ -687,6 +688,10 @@ final class Terrace {
         for (int i = 0; i < 4; i++) {
             for (int q = -half - 1; q <= half + 1; q++) {
                 int x = c.getX() + out.getStepX() * i + side.getStepX() * q, z = c.getZ() + out.getStepZ() * i + side.getStepZ() * q, g = lies(l, r, x, z);
+                if (g == Land.WET) {                                    // (r114, in the tests: a gate in a mangrove swamp, and nobody came out of it: the roots stood in the water right before it) over the water as well
+                    int[] w = Land.water(l, x, z);
+                    g = w == null ? g : w[0];
+                }
                 if (g != Land.WET && g != Land.BUILT && !taken.test(x, z) && Math.abs(g - cur) < 6) {
                     clear(l, r, x, z, g, g + 6, cut, trunks);
                 }

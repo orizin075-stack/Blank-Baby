@@ -801,6 +801,11 @@ public final class EventsTest {
         }
         CompoundTag t = r.trader.getPersistentData();
         String phase = t.getString("OrorThief");
+        if ((phase.isEmpty() || phase.equals("sneak")) && age % 20 == 0 && l.getBlockEntity(r.chest) instanceof ChestBlockEntity c && c.countItem(Items.EMERALD) + c.countItem(Items.DIAMOND) < 10) {
+            // (r114: once the villagers had taken it all to use before he got there, and he went with nothing)
+            c.setItem(0, new ItemStack(Items.EMERALD, 40));
+            r.note.merge("filledAgain", 1, (x, y) -> (Integer) x + 1);
+        }
         if (phase.isEmpty() && t.getBoolean("OrorThiefRolled")) {
             // three in ten do: another roll
             t.remove("OrorThiefRolled");

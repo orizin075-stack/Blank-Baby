@@ -437,6 +437,11 @@ public final class SiteTest {
             r.near = 999;
             return;
         }
+        if (r.fought == 1 && now % 10 == 0) {                           // (r114, seen in the log: with the men away the gunners at the guns shot down all twenty-one of them) nobody means the gunners as well
+            for (Mob m : r.level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(c.mid).inflate(170, 90, 170), x -> !r.siege.army.contains(x) && !(x instanceof net.minecraft.world.entity.animal.Animal))) {
+                m.discard();
+            }
+        }
         for (Mob m : r.siege.army) {                                    // (the new gun works leave none to come so far: only what stood before the gate can have it fall, and be poured on)
             if (m.isAlive()) {
                 r.near = Math.min(r.near, Math.sqrt(c.mid.distSqr(m.blockPosition())));
