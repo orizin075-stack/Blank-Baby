@@ -511,6 +511,20 @@ final class Mine {
         return false;
     }
 
+    /** (r114, the miners' check: six ores in two days) His own mind knows but the one nearest ore; was that given up, he found none at all for five minutes. The next nearest that he has not given up. */
+    static BlockPos other(ServerLevel l, Villager v) {
+        BlockPos at = v.blockPosition(), best = null;
+        double least = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-12, -7, -12), at.offset(12, 6, 12))) {
+            double d = p.distSqr(at);
+            if (d < least && VillagerIndustry.ore(l.getBlockState(p)) && !left(l, v, p) && jp.oror.reborn.village.BuildingGuard.minerMay(l, p)) {
+                least = d;
+                best = p.immutable();
+            }
+        }
+        return best;
+    }
+
     static boolean left(ServerLevel l, Villager v, BlockPos ore) {
         java.util.Map<Long, Long> m = REFUSED.get(v.getUUID());
         Long till = m == null ? null : m.get(ore.asLong());

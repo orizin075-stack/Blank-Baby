@@ -45,7 +45,7 @@ public abstract class MinerGuardMixin {
     @Inject(method = "scan", at = @At("RETURN"), cancellable = true, remap = false)
     private static void oror$other(Villager v, ServerLevel sl, CallbackInfoReturnable<BlockPos> cir) {
         if (cir.getReturnValue() != null && jp.oror.reborn.realm.Realms.left(sl, v, cir.getReturnValue())) {
-            cir.setReturnValue(null);
+            cir.setReturnValue(jp.oror.reborn.realm.Realms.other(sl, v));
         }
     }
 }

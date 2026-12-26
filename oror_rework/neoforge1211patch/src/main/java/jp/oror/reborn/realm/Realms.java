@@ -439,6 +439,11 @@ public final class Realms extends SavedData {
         Mine.refused(l, v, at);
     }
 
+    /** MinerGuardMixin: the nearest ore he has not given up. */
+    public static BlockPos other(ServerLevel l, net.minecraft.world.entity.npc.Villager v) {
+        return l.dimension() == net.minecraft.world.level.Level.OVERWORLD ? Mine.other(l, v) : null;
+    }
+
     public static void plug(ServerLevel l, BlockPos p) {
         if (l.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
             Mine.plug(l, p);
