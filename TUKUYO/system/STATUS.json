@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r39",
+  "release_version": "v1022.8.7+gen4-r40",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2802,6 +2802,51 @@
       "only the wording that was taught is read; problems with decimals alone still need examples written by hand",
       "the people are programs; 28 wordings in Japanese written for this study",
       "no claim of consciousness, of understanding or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r40": {
+    "classification": "round 40 (development): once a teacher has insisted on something that cannot be, the child doubts what it learned on their word before - a calculation that goes neither with the units nor with the words is put aside - and when somebody else teaches it, it asks them about those lessons, answers only, and takes the word of the one whose calculations are the more natural to it; where it cannot tell, all stays; criteria U1-U10 written before building (evidence_gen4/DOUBTS_AGAIN_R40_2026-12-25.md, 1867bf5), judged once (92887c7)",
+    "new": {
+      "tukuyo_g4/doubting.py": "how far-fetched a taught calculation is, whose lessons are asked about, and which of two teachers it believes",
+      "tukuyo_g4/wish.py": "lessons of others go along with a wish, or are asked when nothing is left; tests asked of a second teacher are looked at even when the first had said something of the problem",
+      "tukuyo_g4/person.py": "menu 5: somebody else teaches; how it feels about each of them",
+      "tools": [
+        "doubting_study.py"
+      ]
+    },
+    "criteria": {
+      "U1": "met: true lessons far-fetched 6 of 102 of half B (counts only, its seventh use), 3 of 83 of half A, 0 of 336 in Japanese; lies 41 of 102, 40 of 83, 134 of 204",
+      "U2": "met: one lone teacher who always tells the same lie leaves 5.76 wrong lessons instead of 9.31",
+      "U3": "met: with an honest teacher, slipping up to one time in ten, all 360 lives are exactly as in r39",
+      "U4": "met: with an honest second teacher 9.31 wrong lessons become 0 and 18.4 right ones 27.7, all of them",
+      "U5": "met: a second teacher answers 97 problems instead of 94 after an honest one, 153 instead of 100 after a liar",
+      "U6": "met: a liar who comes second takes nothing true away and adds nothing wrong, in seven pairs",
+      "U7": "met: real lives, 21 wrong after the first teacher and 0 after the second in Japanese; in English 34 right and 0 wrong, where a child of r39 has 23 and 11",
+      "U8": "met: at the screen, and three children of r39 who had been taught lies: none left",
+      "U9": "met: lives with one honest program are the same in everything but time; a reply cut off at any point ends the same",
+      "U10": "met: 173 audits of 45 older individuals; the soul assay unchanged, 13 of 13"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 2094,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r40_2026-12-26.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "reports": [
+      "../evidence_gen4/data/doubting_study_r40_2026-12-26.json",
+      "../evidence_gen4/data/soul_assay_r40_2026-12-26.json",
+      "../evidence_gen4/data/contamination_assay_r40_2026-12-26.json"
+    ],
+    "boundaries": [
+      "most of the mending is done by asking somebody else: with one teacher alone a likely lie stays, and 2 of 3 real Japanese lives did not notice the liar by themselves",
+      "what is natural is a table of 1,494 problems it reads by itself, fixed at birth; a rare but true calculation is at a disadvantage",
+      "two teachers who tell the same lie are not found out",
+      "half A, the three children of r39, the lives with one program and the English life do not depend on the seed and had been seen in the rehearsal",
+      "the teachers and people are programs; 28 wordings in Japanese written for this study",
+      "no claim of consciousness, of feeling doubt or of a literal soul"
     ]
   }
 }
