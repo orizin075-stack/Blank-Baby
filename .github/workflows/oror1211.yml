@@ -210,6 +210,12 @@ jobs:
             echo "== vehicle definitions"
             for f in $(unzip -l "$SBW" | grep -oE '[^ ]*vehicles/(mk_42|mle_1934|bl_132|hpj_11|tow|m_1a_2)\.json'); do echo "== $f"; unzip -p "$SBW" "$f" | head -250; done
           } > out/sbw_guns.txt 2>&1
+          {                                                             # (r114) what throws over a wall: the mortar and the rocket launcher, and what they throw
+            for c in vehicle.MortarEntity vehicle.Type63Entity projectile.MortarShellEntity projectile.MediumRocketEntity projectile.FastThrowableProjectile; do
+              echo "== $c"; javap -c -p -constants -cp "$SBW" com.atsuishio.superbwarfare.entity.$c 2>&1 | head -1800
+            done
+            unzip -l "$SBW" | grep -oE 'com/atsuishio/superbwarfare/entity/(projectile|vehicle)/[A-Za-z0-9_]*\.class' | sort -u
+          } > out/sbw_lob.txt 2>&1
           true
       - name: Mixin targets in Minecraft (Grand Citadel)
         run: |
