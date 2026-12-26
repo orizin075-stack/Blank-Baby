@@ -1,126 +1,126 @@
 window CAPITAL-LOAD-START -> CAPITAL-LOAD { None None
-server thread samples in the window 485
+server thread samples in the window 440
 
 == packages anywhere in the stack (share of samples)
 100.0%  net.minecraft
- 53.0%  net.neoforged
- 47.8%  jp.oror
-  0.2%  com.atsuishio
+ 53.2%  net.neoforged
+ 47.0%  jp.oror
 
 == on top of the stack (self)
 100.0%  state = "STATE_RUNNABLE"
 
 == anywhere in the stack (inclusive), mods only
 100.0%  state = "STATE_RUNNABLE"
- 46.2%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
- 45.8%  jp.oror.reborn.citadel.CitadelSites.bind
- 45.2%  jp.oror.reborn.citadel.CitadelEvents.load
+ 45.2%  jp.oror.reborn.citadel.CitadelSites.bind
+ 44.8%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+ 44.5%  jp.oror.reborn.citadel.CitadelEvents.load
  23.9%  jp.oror.reborn.citadel.CitadelSites.glance
- 22.5%  jp.oror.reborn.citadel.CitadelSites.survey
-  5.2%  com.mojang.serialization.Codec$2.encode
-  5.2%  com.mojang.serialization.Encoder.encodeStart
-  5.2%  com.mojang.serialization.Encoder$1.encode
+ 21.1%  jp.oror.reborn.citadel.CitadelSites.survey
+  4.5%  com.mojang.serialization.Codec$2.encode
+  4.5%  com.mojang.serialization.Encoder.encodeStart
+  4.5%  com.mojang.serialization.Encoder$1.encode
+  2.5%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  2.5%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
+  2.5%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
   2.3%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
   2.3%  com.serilum.treeharvester_common_neoforge.events.WorldEvents.onWorldLoad
-  2.3%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
-  2.3%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
-  2.3%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
-  2.3%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
-  2.1%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
-  1.6%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
-  0.8%  jp.oror.reborn.king.SummoningChamber.opened
-  0.8%  jp.oror.reborn.king.SummoningChamber.build
-  0.4%  org.objectweb.asm.ClassReader.accept
-  0.4%  org.objectweb.asm.ClassReader.readMethod
-  0.4%  org.objectweb.asm.ClassReader.readCode
-  0.4%  com.natamus.collective.neoforge.events.RegisterCollectiveNeoForgeEvents.onWorldLoad
-  0.4%  com.natamus.collective_common_neoforge.data.Constants.initConstantData
-  0.4%  com.natamus.collective_common_neoforge.events.CollectiveEvents.onWorldLoad
-  0.4%  com.serilum.treeharvester_common_neoforge.util.Util.wildcardToRegex
-  0.4%  com.mojang.serialization.codecs.FieldEncoder.encode
-  0.4%  com.mojang.serialization.MapCodec$2.encode
-  0.4%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
-  0.4%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
-  0.4%  com.mojang.serialization.codecs.ListCodec.encode
-  0.4%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
-  0.4%  com.mojang.serialization.DataResult.apply2stable
-  0.2%  com.bobmowzie.mowziesmobs.server.world.MobSpawnBiomeModifier.modify
-  0.2%  com.bobmowzie.mowziesmobs.server.world.spawn.SpawnHandler.addBiomeSpawns
-  0.2%  org.objectweb.asm.tree.InsnList$InsnListIterator.next
-  0.2%  org.objectweb.asm.Label.accept
+  2.0%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
+  2.0%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
+  1.8%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
+  1.4%  org.objectweb.asm.ClassReader.accept
+  1.1%  org.objectweb.asm.ClassReader.readMethod
+  0.9%  org.objectweb.asm.ClassReader.readCode
+  0.7%  jp.oror.reborn.king.SummoningChamber.build
+  0.7%  jp.oror.reborn.king.SummoningChamber.opened
+  0.5%  com.natamus.collective_common_neoforge.events.CollectiveEvents.onWorldLoad
+  0.5%  com.natamus.collective_common_neoforge.data.Constants.initConstantData
+  0.5%  com.natamus.collective.neoforge.events.RegisterCollectiveNeoForgeEvents.onWorldLoad
+  0.2%  com.electronwill.nightconfig.core.concurrent.SynchronizedConfig.bulkCommentedUpdate
+  0.2%  com.electronwill.nightconfig.core.concurrent.ConcurrentCommentedConfig.bulkCommentedUpdate
+  0.2%  com.electronwill.nightconfig.toml.TomlParser.<init>
+  0.2%  com.electronwill.nightconfig.core.concurrent.ConcurrentCommentedConfig.lambda$bulkCommentedUpdate$1
+  0.2%  org.objectweb.asm.ClassReader.readConst
+  0.2%  org.objectweb.asm.ClassReader.getFirstAttributeOffset
   0.2%  org.openjdk.nashorn.internal.runtime.ScriptFunction.invoke
-  0.2%  org.openjdk.nashorn.api.scripting.ScriptObjectMirror.call
-  0.2%  org.openjdk.nashorn.internal.runtime.ScriptRuntime.apply
   0.2%  org.openjdk.nashorn.internal.runtime.ScriptFunctionData.invoke
-  0.2%  org.openjdk.nashorn.internal.runtime.linker.LinkerCallSite.relink
+  0.2%  org.openjdk.nashorn.internal.runtime.ScriptRuntime.apply
+  0.2%  org.openjdk.nashorn.api.scripting.ScriptObjectMirror.call
   0.2%  org.openjdk.nashorn.internal.scripts.Script$Recompilation$20$1375A$\^eval\_.initializeCoreMod#transformer
-  0.2%  com.serilum.oreharvester_common_neoforge.util.Util.wildcardToRegex
-  0.2%  jp.oror.reborn.village.BuildingGuard.guarded
-  0.2%  jp.oror.reborn.village.BuildingGuard.removalSpared
-  0.2%  jp.oror.reborn.VillageLedger.nearest
-  0.2%  jp.oror.reborn.king.SummoningChamber.supply
+  0.2%  org.objectweb.asm.ClassReader.readVerificationTypeInfo
+  0.2%  cyou.rimuru.shootingstardemo.mc1211.lil1illl1.liiillli1l
+  0.2%  org.objectweb.asm.ClassReader.readStackMapFrame
+  0.2%  org.objectweb.asm.ClassReader.readClass
+  0.2%  org.objectweb.asm.ClassReader.readUtf
+  0.2%  org.objectweb.asm.ClassReader.readStringish
+  0.2%  org.objectweb.asm.ClassReader.readUTF8
+  0.2%  jp.oror.reborn.citadel.CitadelSites.nearStronghold
+  0.2%  com.serilum.treeharvester_common_neoforge.processing.AxeBlacklist.setupAxeBlacklist
+  0.2%  com.serilum.treeharvester_common_neoforge.processing.AxeBlacklist.attemptProcessingAxeBlacklist
+  0.2%  com.serilum.treeharvester_common_neoforge.util.Util.wildcardToRegex
+  0.2%  stepsword.mahoutsukai.effects.projection.RealityMarbleSpellEffect.realityMarbleChunkLoad
+  0.2%  stepsword.mahoutsukai.effects.projection.RealityMarbleSpellEffect.inMarble
+  0.2%  stepsword.mahoutsukai.handlers.ServerHandler.chunkLoad
+  0.2%  xaero.map.server.MineraftServerDataInitializer.init
+  0.2%  xaero.map.events.CommonEvents.onServerStarting
+  0.2%  xaero.map.events.CommonEventsNeoForge.onServerStarting
+  0.2%  org.apache.commons.lang3.Validate.inclusiveBetween
+  0.2%  jp.oror.reborn.king.SummoningChamber.room
+  0.2%  jp.oror.reborn.king.SummoningChamber.set
   0.2%  jp.oror.reborn.king.SummoningChamber.supplies
-  0.2%  jp.oror.reborn.king.SummoningChamber.lying
+  0.2%  jp.oror.reborn.king.SummoningChamber.supply
   0.2%  jp.oror.reborn.royal.RoyalEvents.start
-  0.2%  vazkii.patchouli.neoforge.xplat.NeoForgeXplatImpl.sendReloadContentsMessage
-  0.2%  vazkii.patchouli.neoforge.network.NeoForgeNetworkHandler.sendReloadBookContents
-  0.2%  vazkii.patchouli.neoforge.common.NeoForgeModInitializer.lambda$onInitialize$7
-  0.2%  vazkii.patchouli.common.handler.ReloadContentsHandler.dataReloaded
-  0.2%  jp.oror.reborn.relic.RelicTech.mods
-  0.2%  jp.oror.reborn.relic.RelicTech$Mods.tick
-  0.2%  com.mojang.serialization.MapCodec.forGetter
-  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder.create
-  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder.of
-  0.2%  com.atsuishio.superbwarfare.Mod.tick
-  0.2%  dev.xkmc.l2damagetracker.contents.logging.LogHelper.tick
-  0.2%  dev.xkmc.l2damagetracker.events.L2DTGeneralEventHandler.onServerTick
-  0.2%  com.mojang.serialization.ListBuilder$Builder.add
-  0.2%  com.mojang.serialization.DataResult$Instance.ap2
-  0.2%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
-  0.2%  com.mojang.serialization.Codec$4.encode
-  0.2%  com.mojang.serialization.RecordBuilder$AbstractStringBuilder.add
-  0.2%  com.mojang.serialization.Codec$1.encode
+  0.2%  org.objectweb.asm.tree.MethodNode.visitFrame
+  0.2%  org.objectweb.asm.tree.Util.asArrayList
+  0.2%  jp.oror.dueldominion.DuelEvents.levelTick
+  0.2%  org.objectweb.asm.tree.FrameNode.<init>
+  0.2%  dev.architectury.event.forge.EventHandlerImplCommon.event
+  0.2%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
+  0.2%  com.mojang.serialization.ListBuilder$Builder.build
+  0.2%  com.mojang.serialization.MapCodec$2.encode
+  0.2%  com.mojang.serialization.codecs.ListCodec.encode
+  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
+  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
 
 == anywhere in the stack (inclusive), Minecraft
- 59.8%  net.minecraft.server.MinecraftServer.runServer
- 59.6%  net.minecraft.server.MinecraftServer.lambda$spin$2
- 49.5%  net.minecraft.server.dedicated.DedicatedServer.initServer
- 49.1%  net.minecraft.server.MinecraftServer.createLevels
- 48.2%  net.minecraft.server.MinecraftServer.loadLevel
- 47.8%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
- 47.2%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
- 34.6%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
- 33.8%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
- 31.5%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
- 30.9%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
- 29.9%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
- 28.7%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
- 28.0%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
- 27.8%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
- 27.2%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
- 26.2%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
- 23.3%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
- 21.2%  net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue
- 21.2%  net.minecraft.world.level.levelgen.synth.NormalNoise.getValue
- 21.2%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
- 21.2%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
- 20.8%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
- 19.4%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
- 19.4%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll
- 19.2%  net.minecraft.util.CubicSpline$Multipoint.mapAll
- 18.4%  net.minecraft.util.CubicSpline$Multipoint.lambda$mapAll$3
- 15.9%  net.minecraft.world.level.levelgen.NoiseChunk.initializeForFirstCellX
- 15.9%  net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.mapAll
- 15.9%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.lambda$mapAll$0
- 15.1%  net.minecraft.world.level.levelgen.NoiseChunk.advanceCellX
- 14.2%  net.minecraft.world.level.levelgen.synth.BlendedNoise.compute
- 14.0%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
- 14.0%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp
- 13.4%  net.minecraft.world.level.levelgen.DensityFunctions$Noise.compute
- 12.2%  net.minecraft.world.level.levelgen.DensityFunctions$MulOrAdd.hashCode
- 11.5%  net.minecraft.util.CubicSpline$Multipoint.hashCode
-  9.9%  net.minecraft.world.level.levelgen.NoiseChunk$CacheOnce.compute
-  9.7%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.hashCode
-  8.5%  net.minecraft.world.level.levelgen.DensityFunctions$ShiftedNoise.mapAll
+ 57.7%  net.minecraft.server.MinecraftServer.runServer
+ 57.5%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 52.5%  net.minecraft.server.dedicated.DedicatedServer.initServer
+ 50.5%  net.minecraft.server.MinecraftServer.createLevels
+ 49.5%  net.minecraft.server.MinecraftServer.loadLevel
+ 45.7%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
+ 45.5%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
+ 31.4%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+ 30.5%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
+ 30.2%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+ 29.1%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
+ 28.9%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
+ 28.6%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
+ 27.3%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
+ 26.1%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
+ 25.5%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
+ 24.5%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
+ 23.4%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
+ 23.2%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
+ 21.8%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
+ 20.5%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+ 20.2%  net.minecraft.util.CubicSpline$Multipoint.mapAll
+ 19.3%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll
+ 19.1%  net.minecraft.util.CubicSpline$Multipoint.lambda$mapAll$3
+ 17.7%  net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue
+ 17.7%  net.minecraft.world.level.levelgen.synth.NormalNoise.getValue
+ 17.3%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+ 16.1%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp
+ 15.7%  net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.mapAll
+ 15.7%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.lambda$mapAll$0
+ 15.7%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+ 14.8%  net.minecraft.world.level.levelgen.NoiseChunk.initializeForFirstCellX
+ 14.5%  net.minecraft.world.level.levelgen.synth.BlendedNoise.compute
+ 14.1%  net.minecraft.world.level.levelgen.DensityFunctions$MulOrAdd.hashCode
+ 13.9%  net.minecraft.world.level.levelgen.NoiseChunk.advanceCellX
+ 12.3%  net.minecraft.util.CubicSpline$Multipoint.hashCode
+ 10.7%  net.minecraft.world.level.levelgen.DensityFunctions$Noise.compute
+  9.5%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.mapAll
+  9.3%  net.minecraft.world.level.levelgen.DensityFunctions$ShiftedNoise.mapAll
+  9.1%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.hashCode
 
 == what the busiest calls spend their time in (callee, share of all samples) and who calls them
