@@ -1,141 +1,125 @@
-304 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-405 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-465 press selectWorld.create
-466 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-566 screenshot popup_ConfirmScreen
-566 press gui.yes
-567 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-597 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-604 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-604 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-604 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-604 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-604 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-604 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-614 chat: OrorTester has made the advancement [Suit Up]
-614 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-614 chat: OrorTester has made the advancement [Ice and Fire]
-614 chat: 【ドラヴィア王国】この地は村人の王国です
-614 chat: 【ドラヴィア王国】村の中心近くに銃工房（改造台）を設けました
-614 chat: 【ドラヴィア王国】遠征隊（6名・戦力756）が「illusioner shack」（friendsandfoes）への遠征の準備を始めました
-624 chat: 【ベルニカ王国】この地は村人の王国です
-684 chat: 【西の里】村が「村」に発展しました（村人15人）
-745 screen none in LOADING
-754 chat: Your game mode has been updated to Creative Mode
-775 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-790 stage at 80 136 48
-945 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, oror_supreme_bosses:imperial_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:hk_416, oror_supreme_bosses:royal_sage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, oror_supreme_bosses:imperial_guard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:hk_416, oror_supreme_bosses:royal_bodyguard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:vector, oror_supreme_bosses:royal_bodyguard -> jp.oror.reborn.royal.RoyalRenderer holding 1 superbwarfare:vector, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, oror_supreme_bosses:royal_archmage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, oror_supreme_bosses:royal_sage -> jp.oror.reborn.royal.RoyalRenderer holding 1 minecraft:blaze_rod, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
-985 castles only: planned to tick 22160
-1405 screenshot g_guards_1
-1475 screenshot g_guards_2
-1780 chat: 【ベルニカ王国】この地は村人の王国です
-1780 chat: 【ベルニカ王国】村の中心近くに銃工房（改造台）を設けました
-2045 chat: 【ドラヴィア王国】遠征隊が「illusioner shack」（friendsandfoes）へ出発しました
-2410 chat: 【ベルニカ王国】遠征隊（6名・戦力1626）がダンジョンへの遠征の準備を始めました
-2805 screenshot t_folk_kara_1
-2860 chat: 【ベルニカ王国】遠征隊（6名・戦力894）が「ruined pyramid」（legendary_monsters）への遠征の準備を始めました
-2875 screenshot t_folk_kara_2
-2945 screenshot t_folk_kara_3
-3015 screenshot t_folk_kara_4
-3773 chat: 【ベルニカ王国】遠征隊がダンジョンへ出発しました
-4325 screenshot t_folk_wa_1
-4344 chat: 【ベルニカ王国】遠征隊が集まらず、遠征を見送りました
-4395 screenshot t_folk_wa_2
-4465 screenshot t_folk_wa_3
-4535 screenshot t_folk_wa_4
-5845 screenshot t_folk_1
-5915 screenshot t_folk_2
-5985 screenshot t_folk_3
-6055 screenshot t_folk_4
-7365 screenshot t_folk_sand_1
-7435 screenshot t_folk_sand_2
-7505 screenshot t_folk_sand_3
-7575 screenshot t_folk_sand_4
-8885 screenshot t_folk_terra_1
-8955 screenshot t_folk_terra_2
-9025 screenshot t_folk_terra_3
-9095 screenshot t_folk_terra_4
-10405 screenshot t_folk_snow_1
-10475 screenshot t_folk_snow_2
-10545 screenshot t_folk_snow_3
-10615 screenshot t_folk_snow_4
-11925 screenshot t_folk_jungle_1
-11995 screenshot t_folk_jungle_2
-12065 screenshot t_folk_jungle_3
-12135 screenshot t_folk_jungle_4
-13445 screenshot t_dark_1
-13454 chat: 【ベルニカ王国】遠征隊がダンジョンへ出発しました
-13487 chat: 【ベルニカ王国】【ベルニカ王国】の行商隊（6人）が【ドラヴィア王国】へ出発しました　（国境を越える旅です）　Unemployedは向こうに移り住みます
-13515 screenshot t_dark_2
-13585 screenshot t_dark_3
-13655 screenshot t_dark_4
-14183 chat: 【ドラヴィア王国】【ベルニカ王国】の行商隊が到着し、取引しました　納品：なし　支払い：エメラルド×0
-14183 chat: 【ドラヴィア王国】Clericが【ベルニカ王国】から移り住みました
-14965 screenshot t_dark_ash_1
-15035 screenshot t_dark_ash_2
-15105 screenshot t_dark_ash_3
-15175 screenshot t_dark_ash_4
-16485 screenshot t_dark_ice_1
-16555 screenshot t_dark_ice_2
-16625 screenshot t_dark_ice_3
-16695 screenshot t_dark_ice_4
-17035 screenshot k_folk_kara_1
-17125 screenshot k_folk_kara_2
-17195 screenshot k_folk_kara_3
-17285 screenshot k_folk_kara_4
-17625 screenshot k_folk_wa_1
-17689 chat: 【ベルニカ王国】遠征隊がダンジョンから帰還しました（全員無事）　近くのダンジョン（112, 50, 112）を攻略してスポナーを破壊　持ち帰り：Bone×25、String×14、Gunpowder×11、Iron Ingot×19、Gold Ingot×4、Coal×17、Redstone Dust×24、Emerald×13、Ender Pearl×6、Obsidian×4 ほか
-17715 screenshot k_folk_wa_2
-17729 chat: 【ヨルムガ王国】この地は村人の王国です
-17785 screenshot k_folk_wa_3
-17875 screenshot k_folk_wa_4
-18215 screenshot k_folk_1
-18305 screenshot k_folk_2
-18375 screenshot k_folk_3
-18376 chat: 【ベルニカ王国】銃工房で「M4A1」を製作し、Lv.4 Villagerに持たせました
-18465 screenshot k_folk_4
-18805 screenshot k_folk_sand_1
-18895 screenshot k_folk_sand_2
-18965 screenshot k_folk_sand_3
-19055 screenshot k_folk_sand_4
-19395 screenshot k_folk_terra_1
-19430 chat: 【ヨルムガ王国】村の中心近くに銃工房（改造台）を設けました
-19430 chat: 【ヨルムガ王国】遠征隊（2名・戦力376）がダンジョンへの遠征の準備を始めました
-19485 screenshot k_folk_terra_2
-19555 screenshot k_folk_terra_3
-19645 screenshot k_folk_terra_4
-19723 chat: 【ベルニカ王国】銃工房で「KAR-98K」を製作し、Lv.4 Villagerに持たせました
-19985 screenshot k_folk_snow_1
-20075 screenshot k_folk_snow_2
-20145 screenshot k_folk_snow_3
-20235 screenshot k_folk_snow_4
-20575 screenshot k_folk_jungle_1
-20665 screenshot k_folk_jungle_2
-20735 screenshot k_folk_jungle_3
-20825 screenshot k_folk_jungle_4
-21049 chat: 【ベルニカ王国】銃工房で「AK-47」を製作し、Lv.4 Villagerに持たせました
-21165 screenshot k_dark_1
-21252 chat: 【ヨルムガ王国】遠征隊が集まらず、遠征を見送りました
-21255 screenshot k_dark_2
-21325 screenshot k_dark_3
-21415 screenshot k_dark_4
-21755 screenshot k_dark_ash_1
-21845 screenshot k_dark_ash_2
-21915 screenshot k_dark_ash_3
-22005 screenshot k_dark_ash_4
-22345 screenshot k_dark_ice_1
-22380 chat: 【ベルニカ王国】銃工房で「SVD」を製作し、Lv.4 Villagerに持たせました
-22435 screenshot k_dark_ice_2
-22505 screenshot k_dark_ice_3
-22595 screenshot k_dark_ice_4
-22695 screenshot g_guards_rest
-22725 screenshot g_common_foe_0
-22733 screenshot g_common_foe_1
-22741 screenshot g_common_foe_2
-22749 screenshot g_common_foe_3
-22830 screenshot g_strong_foe_0
-22842 screenshot g_strong_foe_1
-22854 screenshot g_strong_foe_2
-22866 screenshot g_strong_foe_3
-22878 screenshot g_strong_foe_4
-22905 finished: complete (castles only)
+255 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+356 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+416 press selectWorld.create
+417 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+517 screenshot popup_ConfirmScreen
+517 press gui.yes
+518 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+550 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+550 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+550 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+550 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+550 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+550 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+551 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+554 chat: OrorTester has made the advancement [Suit Up]
+554 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+554 chat: OrorTester has made the advancement [Ice and Fire]
+611 screen none in LOADING
+620 chat: Your game mode has been updated to Creative Mode
+641 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+657 stage at -128 139 48
+811 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+851 castles only: planned to tick 28670
+1271 screenshot g_guards_1
+1341 screenshot g_guards_2
+2671 screenshot t_folk_kara_1
+2741 screenshot t_folk_kara_2
+2811 screenshot t_folk_kara_3
+2881 screenshot t_folk_kara_4
+4191 screenshot t_folk_wa_1
+4261 screenshot t_folk_wa_2
+4331 screenshot t_folk_wa_3
+4401 screenshot t_folk_wa_4
+5711 screenshot t_folk_heian_1
+5781 screenshot t_folk_heian_2
+5851 screenshot t_folk_heian_3
+5921 screenshot t_folk_heian_4
+7231 screenshot t_folk_1
+7301 screenshot t_folk_2
+7371 screenshot t_folk_3
+7441 screenshot t_folk_4
+8751 screenshot t_folk_sand_1
+8821 screenshot t_folk_sand_2
+8891 screenshot t_folk_sand_3
+8961 screenshot t_folk_sand_4
+10271 screenshot t_folk_terra_1
+10341 screenshot t_folk_terra_2
+10411 screenshot t_folk_terra_3
+10481 screenshot t_folk_terra_4
+11791 screenshot t_folk_snow_1
+11861 screenshot t_folk_snow_2
+11931 screenshot t_folk_snow_3
+12001 screenshot t_folk_snow_4
+13311 screenshot t_folk_jungle_1
+13381 screenshot t_folk_jungle_2
+13451 screenshot t_folk_jungle_3
+13521 screenshot t_folk_jungle_4
+14831 screenshot t_dark_1
+14901 screenshot t_dark_2
+14971 screenshot t_dark_3
+15041 screenshot t_dark_4
+16351 screenshot t_dark_ash_1
+16421 screenshot t_dark_ash_2
+16491 screenshot t_dark_ash_3
+16561 screenshot t_dark_ash_4
+17871 screenshot t_dark_ice_1
+17941 screenshot t_dark_ice_2
+18011 screenshot t_dark_ice_3
+18081 screenshot t_dark_ice_4
+18791 screenshot k_folk_kara_1
+18891 screenshot k_folk_kara_2
+18971 screenshot k_folk_kara_3
+19071 screenshot k_folk_kara_4
+19781 screenshot k_folk_wa_1
+19881 screenshot k_folk_wa_2
+19961 screenshot k_folk_wa_3
+20061 screenshot k_folk_wa_4
+20771 screenshot k_folk_heian_1
+20871 screenshot k_folk_heian_2
+20951 screenshot k_folk_heian_3
+21051 screenshot k_folk_heian_4
+21761 screenshot k_folk_1
+21861 screenshot k_folk_2
+21941 screenshot k_folk_3
+22041 screenshot k_folk_4
+22751 screenshot k_folk_sand_1
+22851 screenshot k_folk_sand_2
+22931 screenshot k_folk_sand_3
+23031 screenshot k_folk_sand_4
+23741 screenshot k_folk_terra_1
+23841 screenshot k_folk_terra_2
+23921 screenshot k_folk_terra_3
+24021 screenshot k_folk_terra_4
+24731 screenshot k_folk_snow_1
+24831 screenshot k_folk_snow_2
+24911 screenshot k_folk_snow_3
+25011 screenshot k_folk_snow_4
+25721 screenshot k_folk_jungle_1
+25821 screenshot k_folk_jungle_2
+25901 screenshot k_folk_jungle_3
+26001 screenshot k_folk_jungle_4
+26711 screenshot k_dark_1
+26811 screenshot k_dark_2
+26891 screenshot k_dark_3
+26991 screenshot k_dark_4
+27701 screenshot k_dark_ash_1
+27801 screenshot k_dark_ash_2
+27881 screenshot k_dark_ash_3
+27981 screenshot k_dark_ash_4
+28320 chat: §6地平の向こうに大キャラバンが見える。ふつうは手に入らない品を扱っているらしい
+28691 screenshot k_dark_ice_1
+28791 screenshot k_dark_ice_2
+28871 screenshot k_dark_ice_3
+28971 screenshot k_dark_ice_4
+29071 screenshot g_guards_rest
+29101 screenshot g_common_foe_0
+29109 screenshot g_common_foe_1
+29117 screenshot g_common_foe_2
+29125 screenshot g_common_foe_3
+29206 screenshot g_strong_foe_0
+29218 screenshot g_strong_foe_1
+29230 screenshot g_strong_foe_2
+29242 screenshot g_strong_foe_3
+29254 screenshot g_strong_foe_4
+29281 finished: complete (castles only)
