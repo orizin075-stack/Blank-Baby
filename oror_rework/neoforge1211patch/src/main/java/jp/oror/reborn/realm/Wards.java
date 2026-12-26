@@ -45,11 +45,11 @@ final class Wards {
             i++;
         }
         if (i == h.length) {
-            rank(r);
+            rank(l, r);
         }
     }
 
-    private void rank(Realm r) {
+    private void rank(ServerLevel l, Realm r) {
         List<Place> all = new ArrayList<>();
         for (int side = 0; side < 4; side++) {
             for (int out = 0; out <= OUT; out += 12) {
@@ -64,7 +64,11 @@ final class Wards {
         all.sort(java.util.Comparator.comparingDouble(Place::score));
         List<Place> few = new ArrayList<>();
         for (Place p : all) {
-            if (few.size() < MOST && few.stream().noneMatch(q -> Realms.ward(r, of, p.side, p.across, p.out).distManhattan(Realms.ward(r, of, q.side, q.across, q.out)) < 56)) {
+            BlockPos m = Realms.ward(r, of, p.side, p.across, p.out);
+            boolean turned = (p.side & 1) == 1;
+            int w = (turned ? of.d : of.w) / 2 + 16, d = (turned ? of.w : of.d) / 2 + 16;
+            if (few.size() < MOST && few.stream().noneMatch(q -> Realms.ward(r, of, p.side, p.across, p.out).distManhattan(Realms.ward(r, of, q.side, q.across, q.out)) < 56)
+                && !jp.oror.reborn.worldgen.Apart.near(l, m.getX() - w, m.getZ() - d, m.getX() + w, m.getZ() + d)) {    // (where one of our own buildings stands or will is known from the seed)
                 few.add(p);
             }
         }
@@ -89,9 +93,9 @@ final class Wards {
         }
         Arrays.sort(g, 0, k);
         int lo = g[k / 20], hi = g[k - 1 - k / 20], y = g[k * 6 / 10] - 1, up = y - r.center.getY();
-        if (hi - lo > 36 || Math.abs(up) > 30 || out < Math.abs(up) - 2) {   // (r114, in the tests: a castle ten over the town, close before its gate: its foot stood in the gateway) room for the steps between them
+        if (hi - lo > 36 || up > 30 || up < -22 || out < Math.abs(up) - 2) {   // (r114, in the tests: a castle ten over the town, close before its gate: its foot stood in the gateway) room for the steps between them
             return 999;
         }
-        return hi - lo + (Realms.seaside ? -300.0 : 60.0) * wet / k - 0.7 * Math.max(-6, Math.min(14, up)) + Math.abs(across) * 0.12 + out * 0.12;
+        return hi - lo + (Realms.seaside ? -300.0 : 60.0) * wet / k - 0.7 * Math.max(-6, Math.min(14, up)) + 2.0 * Math.max(0, -10 - up) + Math.abs(across) * 0.12 + out * 0.12;
     }
 }

@@ -282,6 +282,22 @@ final class Terrace {
                         }
                         fill.add(new Op(q, y > f - 4 ? k.at(x, y, z) : Blocks.STONE.defaultBlockState()));
                     }
+                    // (r114, in the tests: sand over a cave bore the edge of a castle until it ran away) sand and gravel bear only what they lie on
+                    for (int y = f - 1; y > f - 12; y--) {
+                        BlockPos q = new BlockPos(x, y, z);
+                        if (done.contains(q.asLong()) || !(l.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.FallingBlock)) {
+                            continue;
+                        }
+                        int low = y;
+                        while (low > y - 12 && l.getBlockState(q.atY(low)).getBlock() instanceof net.minecraft.world.level.block.FallingBlock) {
+                            low--;
+                        }
+                        BlockState on = l.getBlockState(q.atY(low));
+                        if (on.isAir() || on.canBeReplaced() || !on.getFluidState().isEmpty()) {
+                            fill.add(new Op(q.atY(low + 1), k.at(x, low + 1, z)));
+                        }
+                        break;
+                    }
                 }
             }
         }

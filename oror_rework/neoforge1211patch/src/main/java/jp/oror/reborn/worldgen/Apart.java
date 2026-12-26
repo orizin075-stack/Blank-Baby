@@ -124,6 +124,12 @@ public final class Apart {
 
     /** (r114) Whether one of ours stands, or will, within so many blocks of a place: the settlers put a village against the wall of an illagers' fortress. */
     public static boolean near(ServerLevel sl, int x, int z, int blocks) {
+        return near(sl, x - blocks, z - blocks, x + blocks, z + blocks);
+    }
+
+    /** The same of a piece of ground: does one of ours reach into it. */
+    public static boolean near(ServerLevel sl, int x0, int z0, int x1, int z1) {
+        int x = (x0 + x1) / 2, z = (z0 + z1) / 2, blocks = Math.max(x1 - x0, z1 - z0) / 2 + 1;
         ChunkGeneratorStructureState state = sl.getChunkSource().getGeneratorState();
         ChunkPos pos = new ChunkPos(x >> 4, z >> 4);
         for (Holder<StructureSet> h : state.possibleStructureSets()) {
@@ -141,7 +147,7 @@ public final class Apart {
                         SITES.clear();
                     }
                     for (BoundingBox b : SITES.computeIfAbsent(sl.dimension().location() + "/" + state.getLevelSeed() + "/" + set.getPath() + "/" + at.toLong(), k -> site(sl, state, h.value(), at))) {
-                        if (x >= b.minX() - blocks && x <= b.maxX() + blocks && z >= b.minZ() - blocks && z <= b.maxZ() + blocks) {
+                        if (x1 >= b.minX() && x0 <= b.maxX() && z1 >= b.minZ() && z0 <= b.maxZ()) {
                             return true;
                         }
                     }

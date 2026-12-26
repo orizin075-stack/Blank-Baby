@@ -442,7 +442,7 @@ public final class SiteTest {
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
         BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
         int reach = walk(l, r.realm.center.offset(3, 0, 3), foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
-        boolean ok = (hang == 0 || stilts) && enter >= 0;
+        boolean ok = (hang == 0 || stilts) && enter >= 0 && (reach >= 0 || !name.equals("keep"));
         r.floating += stilts ? 0 : hang;
         r.unreached += enter < 0 ? 1 : 0;
         if (enter < 0) {                                                // where the way ends, and what stands about it
@@ -458,7 +458,7 @@ public final class SiteTest {
             Realms.LOG.info("SITE-SHUT {\"style\":\"{}\",\"what\":\"{}\",\"foot\":\"{}\",\"sill\":\"{}\",\"way\":\"{}\",\"before\":\"{}\"}", s.id(), lot.plan, foot.toShortString(), sill.toShortString(), lastWay, b);
         }
         if (!ok) {
-            r.failed.add(s.id() + " " + lot.plan + (hang > 0 && !stilts ? " hangs " + hang : "") + (enter < 0 ? " no way in" : ""));
+            r.failed.add(s.id() + " " + lot.plan + (hang > 0 && !stilts ? " hangs " + hang : "") + (enter < 0 ? " no way in" : "") + (reach < 0 ? " no way from the town" : ""));
         }
         Realms.LOG.info(String.format(Locale.ROOT, "SITE {\"style\":\"%s\",\"what\":\"%s\",\"at\":\"%d, %d, %d\",\"turn\":%d,\"slope\":%d,\"above\":%d,\"ground\":%d,\"hangs\":%d,\"steps\":%d,\"toTheTown\":%d,\"in\":%d,\"ok\":%b}", s.id(), lot.plan, lot.x + lot.w / 2,
             lot.y, lot.z + lot.d / 2, lot.turn, lot.aux, lot.y - r.realm.center.getY(), under, hang, foot.distManhattan(sill), reach, enter, ok));
@@ -479,7 +479,7 @@ public final class SiteTest {
         }
         m.moveTo(a.getX() + .5, y, a.getZ() + .5, 0, 0);
         m.setOnGround(true);
-        m.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(160);
+        m.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(420);                // (a path is never longer than that)
         if (m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g) {
             g.setCanOpenDoors(true);
         }

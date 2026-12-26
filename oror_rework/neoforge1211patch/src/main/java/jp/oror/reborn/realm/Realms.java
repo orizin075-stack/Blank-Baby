@@ -891,12 +891,12 @@ public final class Realms extends SavedData {
                     BoundingBox b = q.box(0);
                     free &= q.bare() || b.minX() > mine.maxX() || b.maxX() < mine.minX() || b.minZ() > mine.maxZ() || b.maxZ() < mine.minZ();
                 }
-                if (!free || jp.oror.reborn.worldgen.Apart.near(level, m.getX(), m.getZ(), l.w / 2 + 30)) {
+                if (!free || jp.oror.reborn.worldgen.Apart.near(level, l.x - 16, l.z - 16, l.x + l.w + 16, l.z + l.d + 16)) {
                     why[4]++;
                     continue;
                 }
                 double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.15 + out * 0.12 + (side == 0 ? -2 : 0);
-                score += Terrace.approach(level, r, l, p) < 0 ? 12 : 0;
+                score += (Terrace.approach(level, r, l, p) < 0 ? 12 : 0) + 2.0 * Math.max(0, r.center.getY() - 10 - y);       // (not down in a valley under its town)
                 if (score < r.keepScore) {
                     r.keepScore = score;
                     r.keepBest = l;
