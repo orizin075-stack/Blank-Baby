@@ -481,7 +481,12 @@ public final class RealmTest {
                         for (int y = l.y + 1; y <= l.y + 4; y++) {
                             flooded += level.getFluidState(new BlockPos(x, y, z)).isEmpty() || own.contains(new BlockPos(x, y, z)) ? 0 : 1;
                         }
-                        hollow += level.getBlockState(new BlockPos(x, l.y, z)).getFluidState().isEmpty() || own.contains(new BlockPos(x, l.y, z)) ? 0 : 1;
+                        if (!level.getBlockState(new BlockPos(x, l.y, z)).getFluidState().isEmpty() && !own.contains(new BlockPos(x, l.y, z))) {
+                            hollow++;
+                            BlockPos b = new BlockPos(x, l.y, z);
+                            Realms.LOG.info("REALM-KEEP-HOLE {\"at\":\"{}\",\"from\":\"{}, {}, {}\",\"turn\":{},\"is\":\"{}\",\"over\":\"{}\",\"under\":\"{}\",\"planned\":\"{}\"}", b.toShortString(), l.x, l.y, l.z, l.turn, level.getBlockState(b),
+                                level.getBlockState(b.above()), level.getBlockState(b.below()), plan == null ? "" : plan.parts.stream().filter(q -> q.y() == 0 && plan.at(q, l.turn, l.x, l.y, l.z).equals(b)).map(q -> q.state().toString()).findFirst().orElse("-"));
+                        }
                         boolean under = false;
                         for (int y = l.y - 1; y > l.y - 14 && !under; y--) {
                             under = !level.getFluidState(new BlockPos(x, y, z)).isEmpty();

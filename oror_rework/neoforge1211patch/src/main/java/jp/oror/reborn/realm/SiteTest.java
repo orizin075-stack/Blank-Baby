@@ -368,6 +368,9 @@ public final class SiteTest {
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
                         : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
+                if (lot == null && p != null && !Land.edge(w) && !List.of("tower", "battery", "bastion", "field").contains(name)) {
+                    lot = Land.find(l, r.realm, w, p, r.realm.half + 8, r.realm.half + 40, 7);          // (as Realms does: no room within the wall, before it)
+                }
                 if (lot == null) {
                     Realms.LOG.info("SITE {\"style\":\"{}\",\"what\":\"{}\",\"none\":true,\"why\":\"{}\"}", s.id(), w, Land.why());
                     if (!name.equals("gate") && !name.equals("corner")) {

@@ -134,10 +134,32 @@ final class Terrace {
     }
 
     /** Is there somewhere to stand, no more than so much over or under this. */
-    private static boolean level(ServerLevel l, int x, int y, int z, int by) {
+    /** The height of the realm's own paving there, no more than so many blocks from a height, with room for a man over it; or BUILT. */
+    private static int street(ServerLevel l, Realm r, int x, int y, int z, int by) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int h = y - by; h <= y + by; h++) {
-            if (!l.getBlockState(p.set(x, h, z)).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 1, z)).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 2, z)).getCollisionShape(l, p).isEmpty()) {
+        Stones k = of(r);
+        for (int i = 0; i <= 2 * by; i++) {                             // the nearest first
+            int h = y + (i % 2 == 0 ? i / 2 : -(i + 1) / 2);
+            BlockState s = l.getBlockState(p.set(x, h, z));
+            // (r114, in the tests: a shelter of somebody's stood at the top of a slope, and the floor of a cave under that slope was taken for the street before the door) what the realm paves its ways with, and nothing else
+            if (!(s.is(Blocks.DIRT_PATH) || s.is(k.stair) || s.is(k.trim.getBlock()) || s.is(Infill.paving(r)) || paved(r, k, s))) {
+                continue;
+            }
+            if (!s.getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 1, z)).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.set(x, h + 2, z)).getCollisionShape(l, p).isEmpty()) {
+                return h;
+            }
+        }
+        return Land.BUILT;
+    }
+
+    private static boolean paved(Realm r, Stones k, BlockState s) {
+        for (BlockState m : k.mix) {
+            if (s.is(m.getBlock())) {
+                return true;
+            }
+        }
+        for (Block b : pave(r)) {
+            if (s.is(b)) {
                 return true;
             }
         }
@@ -146,19 +168,27 @@ final class Terrace {
 
     /** How many steps from the door to the ground; -1 if it would be a cliff or a lake. */
     static int approach(ServerLevel l, Realm r, Lot lot, Plan p) {
-        BlockPos a = sill(lot, p);
-        Direction d = out(lot);
+        int[] m = meets(l, r, sill(lot, p), out(lot), lot.y);
+        return m == null ? -1 : m[0];
+    }
+
+    /** Where steps from a floor meet the ground, or a street: {how many places on, how high it is there, 1 if that is a street}; null if it would be a cliff or a lake. */
+    private static int[] meets(ServerLevel l, Realm r, BlockPos a, Direction d, int floor) {
         for (int i = 0; i <= 15; i++) {
-            int g = lies(l, r, a.getX() + d.getStepX() * i, a.getZ() + d.getStepZ() * i);
-            if (g == Land.WET || g == Land.BUILT) {
-                // (r114, in the tests: a street four blocks over the door, one pace before it: it cannot be cut, and nobody came in) a street or a yard counts if one gets up or down to it in so many steps
-                return i > 0 && g == Land.BUILT && level(l, a.getX() + d.getStepX() * i, lot.y, a.getZ() + d.getStepZ() * i, i + 1) ? i : -1;
+            int x = a.getX() + d.getStepX() * i, z = a.getZ() + d.getStepZ() * i, g = lies(l, r, x, z);
+            if (g == Land.WET) {
+                return null;
             }
-            if (Math.abs(g - lot.y) <= i) {
-                return i;
+            if (g == Land.BUILT) {
+                // (r114, in the tests: a street four blocks over the door, one pace before it: it cannot be cut, and nobody came in) a street or a yard counts if one gets up or down to it in so many steps
+                int h = i == 0 ? Land.BUILT : street(l, r, x, floor, z, i + 1);
+                return h == Land.BUILT ? null : new int[] {i, h, 1};
+            }
+            if (Math.abs(g - floor) <= i) {
+                return new int[] {i, g, 0};
             }
         }
-        return -1;
+        return null;
     }
 
     // ------------------------------------------------------------------------------------- the ground
@@ -333,14 +363,30 @@ final class Terrace {
         if (p == null) {
             return;
         }
-        int laid = 0;
+        int laid = 0, back = 0;
+        StringBuilder where = new StringBuilder();
         boolean soft = soft(r, lot.plan);                                   // (tents and fields lie on earth)
         for (Plan.Part q : p.parts) {
             if (q.y() != 0 || q.state().isAir()) {
                 continue;
             }
             BlockPos b = p.at(q, lot.turn, lot.x, lot.y, lot.z).below();
-            if (!l.isLoaded(b) || !l.getBlockState(b).isAir() || l.getBlockState(b.above()).isAir()) {
+            if (!l.isLoaded(b)) {
+                continue;
+            }
+            // (r114, in the tests: gravel at the corner of a garden, over the edge of a cliff, had run away; and in the floor of a castle on the sea there were six places of water) the floor is whole when the house is done
+            BlockState on = l.getBlockState(b.above()), was = Plan.turned(q.state(), lot.turn);
+            boolean gone = was.getFluidState().isEmpty() && (on.isAir() || on.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock);
+            if (gone) {
+                back++;
+                if (back <= 6) {
+                    where.append(b.above().toShortString()).append(' ').append(was.getBlock()).append(" now ").append(on.getBlock()).append("; ");
+                }
+            }
+            if (!l.getBlockState(b).isAir() || on.isAir() && !gone) {
+                if (gone) {
+                    Land.put(l, b.above(), was);
+                }
                 continue;
             }
             int low = 0;
@@ -353,6 +399,12 @@ final class Terrace {
             for (int y = 0; y < low && laid < 600; y++, laid++) {
                 Land.put(l, b.below(y), soft ? Blocks.DIRT.defaultBlockState() : k.at(b.getX(), b.getY() - y, b.getZ()));
             }
+            if (gone) {
+                Land.put(l, b.above(), was);
+            }
+        }
+        if (back > 0) {
+            Realms.LOG.info("REALM-FLOOR {\"what\":\"{}\",\"at\":\"{}\",\"putBack\":{},\"where\":\"{}\"}", lot.plan, lot.middle().toShortString(), back, where);
         }
     }
 
@@ -539,10 +591,17 @@ final class Terrace {
         Direction side = out.getClockWise();
         int cur = lot.y;
         BlockPos c = from;
+        // (r114, in the tests: four paces before a store lay its street, two blocks over the door, and between them a cleft of the ground ten deep; the steps went down into the cleft, and came to the foot of the street) straight
+        // to where they are to end, over what is cut out of the land before it
+        int[] end = meets(l, r, from, out, lot.y);
         ended = "far";
         for (int i = 0; i < 28; i++, c = c.relative(out)) {
             if (taken.test(c.getX(), c.getZ())) {
                 ended = "a neighbour at " + i;
+                break;
+            }
+            if (end != null && end[2] == 1 && i == end[0]) {
+                ended = "a street at " + i;
                 break;
             }
             int[] gs = new int[2 * half + 1];
@@ -562,8 +621,9 @@ final class Terrace {
                 break;
             }
             java.util.Arrays.sort(gs, 0, n);
-            int g = gs[n / 2];
-            if (g == cur) {
+            int g = end != null && i < end[0] ? end[1] : gs[n / 2];
+            boolean flat = end != null && i < end[0] && g == cur;       // (as high as it will be, and not yet there)
+            if (g == cur && !flat) {
                 // (r114, in the tests: the steps ended on a ledge a block broad, and beyond it the cliff went on down, six blocks) only where the ground goes on from there; else the ledge is a landing
                 BlockPos on = c.relative(out);
                 int next = lies(l, r, on.getX(), on.getZ()), after = lies(l, r, on.getX() + out.getStepX(), on.getZ() + out.getStepZ());
@@ -575,8 +635,8 @@ final class Terrace {
                 break;
             }
             boolean down = g < cur;
-            int at = down ? cur : cur + 1;
-            BlockState step = k.stair.defaultBlockState().setValue(StairBlock.FACING, down ? out.getOpposite() : out);
+            int at = down || flat ? cur : cur + 1;
+            BlockState step = flat ? k.trim : k.stair.defaultBlockState().setValue(StairBlock.FACING, down ? out.getOpposite() : out);
             for (int q = -half - 1; q <= half + 1; q++) {
                 int x = c.getX() + side.getStepX() * q, z = c.getZ() + side.getStepZ() * q;
                 boolean rail = Math.abs(q) > half;
@@ -621,7 +681,7 @@ final class Terrace {
                     }
                 }
             }
-            cur += down ? -1 : 1;
+            cur += flat ? 0 : down ? -1 : 1;
         }
         // before the last step, or the door itself, nothing hangs or grows in the way: a great oak's bough lay across a castle's gate
         for (int i = 0; i < 4; i++) {
