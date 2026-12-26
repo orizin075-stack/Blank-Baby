@@ -207,6 +207,36 @@ def save(g, size, door, path):
     c = SG.Canvas('x', *size, 1); c.b = {p: (s.replace('minecraft:', '', 1), g.be.get(p)) for p, s in g.c.items()}; c.door = None if door is None else door - 1; c.save(path, dense=True)
 
 
+AIRY = re.compile('air$|light$|carpet|torch|banner|button|candle|flower_pot|potted|tulip|rose|vine|ladder|tripwire|lantern$|chain$|pressure_plate|water$|cobweb|short_grass|fern$|rail')
+
+
+def prop(s, k): m = re.search(k + r'=(\w+)', s or ''); return m and m[1]
+
+
+def top_face(s):
+    n = name(s) or 'air'
+    if AIRY.search(n) or any(q in n for q in ('pane', 'bars', '_fence', '_wall', 'door', 'rod', 'bed', 'campfire', 'cauldron', 'brewing', 'lectern', 'grindstone', 'anvil', 'cake', 'stonecutter', 'hopper', 'pot')): return False
+    return prop(s, 'type') != 'bottom' if 'slab' in n else prop(s, 'half') == 'top' if 'stairs' in n else True
+
+
+def held(g, p):
+    """Does what is at that place stand or hang on something? (None: it needs nothing)"""
+    x, y, z = p; s = g.get(*p); n = name(s); b = g.get(x, y - 1, z); centre = lambda q: top_face(q) or (name(q) or '').endswith(('_fence', '_wall', 'hopper', 'chain')) or 'trapdoor' in (name(q) or '') and prop(q, 'half') == 'top' and prop(q, 'open') == 'false'
+    if n.endswith('_carpet'): return name(b) not in (None, 'air', 'cave_air')
+    if n.endswith('candle'): return centre(b)
+    if n in ('lantern', 'soul_lantern'):
+        a = g.get(x, y + 1, z); m = name(a) or ''
+        return centre(a) or 'fence' in m or 'slab' in m or 'stairs' in m if prop(s, 'hanging') == 'true' else centre(b)
+    if n.endswith('pressure_plate'): return top_face(b) or 'fence' in (name(b) or '')
+    if n.endswith('_wall_banner') or n in ('wall_torch', 'soul_wall_torch', 'tripwire_hook', 'ladder'):
+        d = DIRS[prop(s, 'facing')]; q = g.get(x - d[0], y, z - d[1]); m = name(q) or 'air'; return not AIRY.search(m) if 'banner' in n else top_face(q) or 'stairs' in m
+    if n.endswith('_banner'): return not AIRY.search(name(b) or 'air')
+    if n == 'rose_bush': return name(b) in ('moss_block', 'rose_bush', 'grass_block', 'dirt')
+    if n in ('cake', 'flower_pot', 'decorated_pot') or n.startswith('potted_'): return name(b) not in (None, 'air', 'cave_air')
+    if n.endswith('_door') and prop(s, 'half') == 'lower': return top_face(b)
+    return None
+
+
 class In:
     def __init__(self, g, size, door, n, kind, seed=0, start=None):
         self.g, self.size, self.door, self.n, self.kind = g, size, door, n, kind; self.rng = random.Random('%s %s %d' % (n, kind, seed)); self.T = dict(STYLE[n]); self.T['t0'], self.T['t1'] = self.T['tile']; w = [q for q in WOOL.get(n, ()) if q not in ('white', self.T['c1'], self.T['c2'])]; self.T['c1'] = self.rng.choice(w) if w and self.rng.random() < .45 else self.T['c1']; self.T['wood'] = self.T['door'][:-5]; self.T['gate'] = self.T['wood'] + '_fence_gate'; self.left = {'banner': 36, 'pot': 30} if kind in ('castle', 'keep') else {'banner': 4, 'pot': 4}; self.jobs = {}; self.put_n = 0; self.log = []; self.made = []; self.marks = set(); self.throne = set(); self.crowns = set(); self.done = set(); self.skip = 0; self.clear = (); self.fires = 6 if kind in ('castle', 'keep') else 2 if kind in ('tavern', 'manor_1', 'manor_2', 'barracks', 'long_2') else 1
@@ -486,7 +516,7 @@ class In:
     # -------------------------------------------------------------------------------------------- the whole house
     def run(self):
         if not self.start: return
-        self.open_way()
+        was_ = dict(self.g.c); self.open_way()
         if self.kind not in ('hall_4', 'long_1'): self.ways_up()
         parted = []
         for r in self.rooms(): parted += self.part(r)
@@ -506,7 +536,23 @@ class In:
             if len(some) == 1: self.log.append((some[0][0].y, len(some[0][0].S), some[0][1] + ' UNDONE')); return
             k = len(some) // 2; do(some[:k]); do(some[k:])
         for i in range(0, len(plan), step): do(plan[i:i + step])
-        connect(self.g)
+        connect(self.g); self.settle(was_)
+
+    def settle(self, was):
+        """What nothing holds goes (it would fall when the house is built); behind a ladder comes a post, a door on a step is an open way."""
+        g = self.g
+        for _ in range(3):
+            loose = [p for p, s in g.c.items() if was.get(p) != s and held(g, p) is False]
+            for p in loose:
+                s = g.c.get(p)
+                if s is None: continue
+                if name(s) == 'ladder':
+                    d = DIRS[prop(s, 'facing')]; q = (p[0] - d[0], p[1], p[2] - d[1])
+                    if not any(t in (g.get(*q) or '') for t in ('_bed', 'chest', 'barrel', '_door')): g.set(*q, self.T['log'] + '[axis=y]')
+                    continue
+                if name(s).endswith('_door'): g.set(p[0], p[1] + 1, p[2], AIR)
+                g.set(*p, AIR)
+            if not loose: return
 
     def at(self, p, R): return any((p[0] + dx, p[1] + dy, p[2] + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1))
 
