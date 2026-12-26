@@ -361,8 +361,18 @@ final class Terrace {
      * building: a hollow of a few places that one can get into but not out of is filled as high as its lowest edge wants it.
      */
     static void hollows(ServerLevel l, Realm r, Lot lot) {
-        if (lot.bare()) {
-            return;
+        String name = lot.plan.replaceAll(":.*", "");
+        if (lot.bare() || grand(name) || name.equals("mine") || name.equals("square") || name.startsWith("field") || name.startsWith("garden") || name.startsWith("hall_4") || name.startsWith("long_1")) {
+            return;                                                         // (the works of war, the pits of the mine, gardens and ponds are as they are meant)
+        }
+        List<BlockPos> doors = new ArrayList<>();
+        for (Lot o : r.lots) {
+            if (!o.bare() && Math.abs(o.x + o.w / 2 - lot.x - lot.w / 2) < (o.w + lot.w) / 2 + 16 && Math.abs(o.z + o.d / 2 - lot.z - lot.d / 2) < (o.d + lot.d) / 2 + 16) {
+                Plan q = Plan.of(l, r, o.plan.replaceAll(":.*", ""));
+                if (q != null) {
+                    doors.add(sill(o, q));
+                }
+            }
         }
         int m = 7, x0 = lot.x - m, z0 = lot.z - m, w = lot.w + 2 * m, d = lot.d + 2 * m;
         if (!l.hasChunksAt(new BlockPos(x0, lot.y, z0), new BlockPos(x0 + w, lot.y, z0 + d))) {
@@ -432,9 +442,10 @@ final class Terrace {
                             cells.add(new int[] {a, b});
                         }
                     }
-                    out |= cells.size() > 8;
+                    out |= cells.size() > 3;
                 }
-                if (out || edge == Integer.MAX_VALUE || edge > stand[i][j] + 3) {      // (a well between high walls stays one)
+                final int x = x0 + i, z = z0 + j;
+                if (out || edge != stand[i][j] + 2 || doors.stream().anyMatch(q -> Math.abs(q.getX() - x) + Math.abs(q.getZ() - z) < 7)) {      // (a block deep, no more; and nothing before a door)
                     continue;
                 }
                 for (int[] c : cells) {
