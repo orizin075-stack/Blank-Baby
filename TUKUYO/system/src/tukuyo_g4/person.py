@@ -34,7 +34,7 @@ FIRST=('さらが4まいあります。1まいにりんごを3こずつのせる
        '車で1時間に40kmずつ3時間走りました。目的地まではあと25kmです。ぜんぶで何kmの道のりですか。',
        '金魚が6ひきいます。えさを1ぴきに4つぶずつやると、3つぶあまりました。えさは何つぶありましたか。',
        'シールを36まい持っています。友だち5人に4まいずつあげます。シールは何まいのこりますか。')
-MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　5 ほかの人が教える　6 いっしょに遊ぶ　0 おわる'
+MENU='1 教える　2 問題を出してみる　3 この子のようす　4 うまくいかなかった問題を、もう一度教えられるようにする　5 ほかの人が教える　6 いっしょに遊ぶ　7 わたしの話を聞く　0 おわる'
 
 def show(data,texts):
     """problems it meets; those it cannot read it keeps, to ask about. How many it kept"""
@@ -156,7 +156,7 @@ def session(data,hear,say,folder,release=''):
     who=Q.who_teaches(data)
     while True:
         say(MENU)
-        try:x=hear('番号 > ').strip().translate(str.maketrans('０１２３４５６','0123456'))
+        try:x=hear('番号 > ').strip().translate(str.maketrans('０１２３４５６７','01234567'))
         except (EOFError,KeyboardInterrupt):x='0'
         try:
             if x=='0':break
@@ -171,7 +171,10 @@ def session(data,hear,say,folder,release=''):
                 t=time.time();n=Q.once_more(data);r.say(f'{n}問を、もう一度教えてもらえるようにしました。' if n else 'もう一度教えてもらう問題は、いまはありません。');r.step('once_more',t,open_again=n)
             elif x=='5':who=_somebody_else(data,r,who)
             elif x=='6':_play(data,r,who)
-            else:say('0 から 6 の番号を書いてください。')
+            elif x=='7':
+                from .telling import talk
+                t=time.time();r.step('story',t,who=who,asked=talk(data,r.hear,r.say,who))
+            else:say('0 から 7 の番号を書いてください。')
         except (EOFError,KeyboardInterrupt):say('ここでとめます。とちゅうのものは、おぼえていません。');break
         except Exception as e:                                   # nothing half done is left (each step is one transaction); it is told, and kept in the record
             say('うまくいきませんでした（'+type(e).__name__+'）。もう一度ためすか、記録を送ってください。');r.step('error',time.time(),error=type(e).__name__+': '+str(e)[:300])

@@ -510,6 +510,7 @@ def _component_hashes(data):
     if (d/'g4'/'self_code.json').exists():pairs['g4_self_code']='g4/self_code.json'   # v1022.9: only once it has tried a change
     if (d/'g4'/'explored.json').exists():pairs['g4_explored']='g4/explored.json'   # r42: only once it has explored by itself
     if (d/'g4'/'promised.json').exists():pairs['g4_promised']='g4/promised.json'   # r43: only once it has lived in the village
+    if (d/'g4'/'story.json').exists():pairs['g4_story']='g4/story.json'   # r44: only once it has told of its life
     if (d/'g4'/'commits').exists():pairs['g4_learning']='g4/STATE.json'
     if (d/'chatgpt_chat'/'commits').exists():pairs['chatgpt_dialogue']='chatgpt_chat/STATE.json'
     if (d/'clarification'/'commits').exists():pairs['clarification_dialogue']='clarification/STATE.json'
@@ -638,6 +639,12 @@ def _audit_once(data):
             from tukuyo_g4.promises import audit as promised_audit
             errs.extend(promised_audit(data)[:5])
     except Exception as e:errs.append('PROMISED_AUDIT:'+type(e).__name__)
+    # r44: every telling of its life, made again from its journal as it was then
+    try:
+        if (Path(data)/'g4'/'story.json').exists():
+            from tukuyo_g4.telling import audit as story_audit
+            errs.extend(story_audit(data)[:5])
+    except Exception as e:errs.append('STORY_AUDIT:'+type(e).__name__)
     if (Path(data)/'v1023r'/'commits').exists():
         try:
             from tukuyo_v1023r.life import audit as research_audit

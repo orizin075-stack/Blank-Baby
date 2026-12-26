@@ -140,6 +140,6 @@ def test_a_person_can_let_it_go(child,tmp_path):
 @posix
 def test_somebody_else_at_the_screen(child,tmp_path,monkeypatch):
     d=tmp_path/'d';shutil.copytree(child[0],d);monkeypatch.setattr(P,'FIRST',());menu=iter(['5','5','3','9','0']);names=iter(['','まり']);told=[];P.session(d,lambda p:next(names) if p=='お名前 > ' else next(menu),told.append,tmp_path/'k','r40')
-    said='\n'.join(told);assert '5 ほかの人が教える' in said and 'いまの先生は、先生です' in said and 'まりさん、はじめまして。よろしくおねがいします。' in said and '0 から 6 の番号' in said and '"who": "まり"' in (tmp_path/'k'/P.FILE).read_text(encoding='utf-8')
+    said='\n'.join(told);assert '5 ほかの人が教える' in said and 'いまの先生は、先生です' in said and 'まりさん、はじめまして。よろしくおねがいします。' in said and '0 から 7 の番号' in said and '"who": "まり"' in (tmp_path/'k'/P.FILE).read_text(encoding='utf-8')
 def test_the_measuring_tool():
     assert all('part_'+k in dir(Z) for k in ('learn','weights','whole','life','screen','cuts','goes_on')) and (Z.SEED,Z.LIVES)==('r40 judge',40) and len(Z.KINDS)==12 and len(Z.T.CRASH)==12

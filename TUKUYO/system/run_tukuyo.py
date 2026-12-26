@@ -453,6 +453,8 @@ def _build_parser(only=None):
     c=sub.add_parser('g4-teacher',help='r33: a person as its teacher: a menu in Japanese (the child asks, the person answers in their own words); --record: the folder of the record of what was said');c.add_argument('--record',type=Path,required=True)
     c=sub.add_parser('g4-explore',help='r42: it goes by itself through a small closed world where what is right is not told and changes (g4/explored.json); it asks the advisers only when its soul has it so');c.add_argument('--world',choices=('fog','janken','cooperation','forage','inventory'),default='fog');c.add_argument('--steps',type=int,default=100,help='1 to 2000');c.add_argument('--seed',type=int,default=1,help='which one of these worlds; the same seed is the same place, and it goes on there');c.add_argument('--adviser',action='append',default=[],metavar='NAME=PERCENT',help='somebody of the simulation it may ask, and how often they say the truth. What it lives of them is what it holds of this NAME, in lessons too')
     c=sub.add_parser('g4-village',help='r43: it lives so many days in a small closed village: it promises, keeps its word or breaks it, helps, makes amends, forgives; nobody tells it what is right (g4/promised.json)');c.add_argument('--days',type=int,default=60,help='1 to 1000');c.add_argument('--seed',type=int,default=1,help='which village; the same seed is the same one, and it goes on there')
+    c=sub.add_parser('g4-story',help='r44: the story of its life, from its own journal: what made it who it is, who it is now, what is still open; looks only, unless it is told to somebody (g4/story.json)');c.add_argument('--tell',metavar='NAME',help='told to this person, and kept')
+    c=sub.add_parser('g4-what-if',help='r44: a day that has not been: what it would do, why, and because of which days of its life; looks only');c.add_argument('--promise',type=int,default=2,choices=range(4),help='how big a promise is due: 0 none, 1 to 3');c.add_argument('--trouble',type=int,default=2,choices=range(4),help='how much trouble somebody is in');c.add_argument('--chance',type=int,default=0,choices=range(4),help='how big a chance for itself there is');c.add_argument('--stores',type=float,default=20.0,help='what it has in store')
     sub.add_parser('g4-promises',help='r43: what it promised and did in the village, what it regrets, what counts for it now, and whether its record holds when it is lived again; looks only')
     sub.add_parser('g4-explored',help='r42: what it found out by itself, where and with whom, and whether its record holds when it is lived again; looks only')
     c=sub.add_parser('g4-beg',help='r27: one wish, asked and answered at once from teachers whose answers are in files (offline; schema tukuyo.teacher_notebook/1)');c.add_argument('notebooks',type=Path,nargs='+')
@@ -1148,6 +1150,13 @@ def _main(argv=None):
                 from tukuyo_g4 import person as g4_person
                 if args.record.resolve()==data.resolve() or data.resolve() in args.record.resolve().parents:raise ValueError('THE_RECORD_IS_KEPT_OUTSIDE_THE_INDIVIDUAL')
                 g4_person.session(data,input,print,args.record.resolve(),release_revision());return 0
+            elif args.cmd in ('g4-story','g4-what-if'):
+                _require_live(data)
+                from tukuyo_g4 import telling as g4_telling
+                bad=g4_telling.audit(data)
+                if args.cmd=='g4-story' and args.tell is not None:res={'version':'gen4',**g4_telling.tell(data,args.tell)}
+                elif args.cmd=='g4-story':s,lines,before=g4_telling.look(data);res={'version':'gen4','ok':not bad,'lines':lines,'story':s,**({'told_before_at':before['at']} if before else {}),**({'errors':bad} if bad else {})}
+                else:lines,w=g4_telling.suppose(data,g4_telling.look(data)[0]['told'],args.promise,args.trouble,args.chance,args.stores);res={'version':'gen4','ok':True,'lines':lines,**w}
             elif args.cmd in ('g4-village','g4-promises'):
                 _require_live(data)
                 from tukuyo_g4 import promises as g4_promises

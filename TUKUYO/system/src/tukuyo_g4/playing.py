@@ -93,6 +93,14 @@ class Neighbour(P.Folk):
         if what=='leaves_it':x,s.left=s.left,False;return x
         return super().answers(t,i,what,n)
 
+INSTEAD={'help':'困っている人のところへ行きそうな','chance':'たくわえをふやしに行きそうな','keep':'ほかの約束を守ることになりそうな','rest':'休んでしまいそうな','amends':'あやまりに行きそうな'}
+def _declined(r):
+    """why it did not promise (r44: what it saw when it imagined itself on that day)"""
+    if r.get('they_owe'):return 'まえに、わたしとの約束を守ってもらえなかったので'
+    im=r.get('imagined')
+    if im and im.get('already'):return 'その日は、もう、ほかの約束があるので'
+    if not im or im['keeps']==im['of']:return '守れないかもしれないので'
+    n=im['of']-im['keeps'];top=max(im['instead'],key=lambda k:(im['instead'][k],k));return f"おぼえている{im['of']}日をもとに、その日の自分を思いうかべると、{n}日は、{INSTEAD[top]}ので"
 def _done(st,r):
     """what it says of its day"""
     n=st.names;out=[];name=lambda i:n[i]+('さん' if not n[i].endswith(('先生','さん','くん','ちゃん')) else '');did=r['did'];why=[w for w in r['why'] if w in WHY][:1]
@@ -104,7 +112,7 @@ def _done(st,r):
     if 'forgave' in r:out.append(f"{name(r['brings']['theirs']['who'])}が、わたしとの約束を守ってくれませんでした。"+('ゆるすことにしました。' if r['forgave'] else 'まだ、ゆるせません。'))
     for i,how in r.get('gone',{}).items():out.append(f"{name(int(i))}は、"+('遠くへ行ってしまいました。' if how=='moved' else 'もう会ってくれません。')+('あやまることが、もうできません。' if 'too_late' in r and r['too_late'][0]==int(i) else ''))
     for k in r.get('vowed',[]):out.append(f'{VOW[k]}。そう、決めました。')
-    if 'promised' in r:q=r['brings']['asks'];out.append(f"{name(q['who'])}と、{q['due']+1}日目の約束をしました。" if r['promised'] else f"{name(q['who'])}に約束を頼まれましたが、守れないかもしれないので、ことわりました。")
+    if 'promised' in r:q=r['brings']['asks'];out.append(f"{name(q['who'])}と、{q['due']+1}日目の約束をしました。" if r['promised'] else f"{name(q['who'])}に約束を頼まれましたが、"+_declined(r)+'、ことわりました。')
     return out
 def village(stay,hear,say,called,days=DAYS):
     """(days lived, its promises to the person: [(size, kept or how it was broken)]); the day in which they stop is not lived"""

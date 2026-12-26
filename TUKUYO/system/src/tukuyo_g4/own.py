@@ -38,6 +38,7 @@ from pathlib import Path
 SCHEMA='tukuyo.g4.own/1';WITNESS_SCHEMA='tukuyo.g4.witness/1';WITNESS_ENV='TUKUYO_G4_WITNESS'
 KINDS={'learned':'g4/learned.json','remembered':'g4/remembered.json','life':'g4/life.json','unresolved':'g4/unresolved.json','unread':'g4/unread.json',
        'promised':'g4/promised.json',       # r43: its days in the village (promises.py)
+       'story':'g4/story.json',             # r44: what it told of its own life (telling.py)
        'explored':'g4/explored.json',       # r42: what it found out by itself (explored.py)
        'self_code':'g4/self_code.json'}   # v1022.9: the readers it adopted and every change it tried (self_code.py)
 COMPONENTS={'g4_'+k:v for k,v in KINDS.items()}
@@ -242,9 +243,10 @@ def not_its_own(data):
     from .self_code import Store as SelfCode
     from .explored import Store as Explored
     from .promises import Store as Promised
+    from .telling import Store as Story
     load={'learned':lambda:Store(Path(data)/'g4').load(),'remembered':lambda:Memory(data).load(),'life':lambda:_life(data),
           'unresolved':lambda:Unresolved(data).load(),'unread':lambda:Unread(data).load(),
-          'self_code':lambda:SelfCode(data).load(),'explored':lambda:Explored(data).load(),'promised':lambda:Promised(data).load()}
+          'self_code':lambda:SelfCode(data).load(),'explored':lambda:Explored(data).load(),'promised':lambda:Promised(data).load(),'story':lambda:Story(data).load()}
     out=[]
     for kind,rel in KINDS.items():
         if not (Path(data)/rel).is_file():continue
@@ -282,7 +284,7 @@ def body(kind,o):
     """the signed part of each store"""
     if kind=='learned':return o['templates']
     if kind in ('unread','unresolved'):return numbered_body(kind,o)
-    if kind in ('remembered','self_code','explored','promised'):return o['entries']
+    if kind in ('remembered','self_code','explored','promised','story'):return o['entries']
     if not isinstance(o,dict):raise ValueError('LIFE_STORE_SHAPE')
     return life_body(o['life'] if 'life' in o else o)
 
