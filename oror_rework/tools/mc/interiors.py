@@ -47,7 +47,7 @@ STYLE = {
     'folk_jungle': dict(W, plank='bamboo_planks', p2='jungle_planks', log='jungle_log', cask='stripped_jungle_log', slab='bamboo_slab', st='bamboo_stairs', fence='jungle_fence', trap='bamboo_trapdoor', bk='mossy_stone_bricks', bkst='mossy_stone_brick_stairs', bksl='mossy_stone_brick_slab', so='smooth_stone', wl='mossy_stone_brick_wall', c1='green',
                         c2='yellow', f1='potted_blue_orchid', f2='potted_fern', f3='potted_bamboo', glass='lime_stained_glass_pane', tile=('bamboo_mosaic', 'jungle_planks'), seat='floor', screen=('jungle_log', 'bamboo_mosaic', 'jungle_planks'), door='bamboo_door', hearth='brazier', good='melon'),
     'dark': dict(W, hearth='soul', floor=('edge', 'polished_deepslate', 'deepslate_tiles'), plank='dark_oak_planks', p2='deepslate_tiles', log='dark_oak_log', cask='stripped_dark_oak_log', slab='dark_oak_slab', st='dark_oak_stairs', fence='dark_oak_fence', trap='dark_oak_trapdoor', bk='deepslate_bricks', bkst='deepslate_brick_stairs', bksl='deepslate_brick_slab', so='polished_deepslate', wl='deepslate_brick_wall',
-                 flame='soul_campfire', c1='purple', c2='magenta', cand='purple_', lamp='soul_lantern', f1='potted_dead_bush', f2='potted_wither_rose', f3='potted_fern', glass='purple_stained_glass_pane', tile=('polished_deepslate', 'deepslate_tiles'), screen=('dark_oak_log', 'deepslate_bricks', 'polished_deepslate'), door='dark_oak_door', good='coal_block'),
+                 flame='soul_campfire', c1='purple', c2='gray', cand='purple_', lamp='soul_lantern', f1='potted_dead_bush', f2='potted_wither_rose', f3='potted_fern', glass='purple_stained_glass_pane', tile=('polished_deepslate', 'deepslate_tiles'), screen=('dark_oak_log', 'deepslate_bricks', 'polished_deepslate'), door='dark_oak_door', good='coal_block'),
     'dark_ash': dict(W, hearth='soul', plank='mangrove_planks', p2='polished_blackstone_bricks', log='mangrove_log', cask='stripped_mangrove_log', slab='mangrove_slab', st='mangrove_stairs', fence='nether_brick_fence', trap='mangrove_trapdoor', bk='red_nether_bricks', bkst='red_nether_brick_stairs', bksl='red_nether_brick_slab', so='polished_blackstone',
                      wl='polished_blackstone_brick_wall', c1='red', c2='orange', cand='red_', f1='potted_crimson_fungus', f2='potted_crimson_roots', f3='potted_dead_bush', glass='red_stained_glass_pane', tile=('polished_blackstone', 'polished_blackstone_bricks'), screen=('mangrove_log', 'polished_blackstone_bricks', 'red_nether_bricks'),
                      door='mangrove_door', good='coal_block'),
@@ -415,8 +415,18 @@ class In:
     # -------------------------------------------------------------------------------------------- the rooms
     def solid(self, x, y, z): return not is_open(self.g.get(x, y, z))
 
+    def walled(self, x, y, z, dx, dz):
+        """There is a wall that way, or an opening in one: a doorway, an arch, not over four wide, with a roof on its far side too (the floor in line with an open door was no room, nor were halls longer than a house: in the castles a fifth to a third of all floors, no furniture, bare walls). Not across a yard."""
+        roof = lambda a, b: any(self.solid(a, v, b) for v in range(y + 1, min(self.size[1], y + 25)))
+        for q in range(1, 60):
+            a, b = x + dx * q, z + dz * q
+            if self.solid(a, y, b): return True
+            if q > 25 and not roof(a, b): return False
+            if q > 1 and any(self.solid(a + dz * u, y, b + dx * u) for u in (1, 2)) and any(self.solid(a - dz * u, y, b - dx * u) for u in (1, 2)) and not self.solid(a - dx + dz, y, b - dz + dx) and not self.solid(a - dx - dz, y, b - dz - dx) and all(self.solid(a + dx * u, y, b + dz * u) or roof(a + dx * u, b + dz * u) for u in (1, 2, 3)): return True
+        return False
+
     def rooms(self):
-        g, R = self.g, self.R; w, h, d = self.size; indoor = set()
+        g, R = self.g, self.R; w, h, d = self.size; indoor = set(); far = range(1, 26)       # (the great halls of a palace are longer than any house)
         for x, y, z in R:
             if (x, y, z) in self.clear: continue
             if self.b._low((x, y, z)) or name(g.get(x, y, z)) in ('ladder',) or '_door' in (g.get(x, y, z) or '') or any(t in (g.get(x, y - 1, z) or '') for t in ('_bed[', 'chest', 'barrel', 'hay_', 'crafting', '_table', 'bookshelf', 'smoker', 'furnace', 'loom', '_wool', 'cauldron', 'composter', 'anvil', 'cutter')): continue
@@ -424,7 +434,8 @@ class In:
             tent = self.n == 'dark' and self.kind == 'home_1'                   # (tents: a floor of earth, the front open)
             under = name(g.get(x, y - 1, z))
             if top is None or 'leaves' in g.get(x, top, z) or under in OUTSIDE and self.kind not in ('forge', 'castle', 'keep') and not tent and not (under == 'snow_block' and self.n == 'dark_ice'): continue
-            if sum(any(self.solid(x + dx * q, y + 1, z + dz * q) for q in range(1, 26)) for dx, dz in DIRS.values()) < 4 - tent: continue
+            n4 = sum(any(self.solid(x + dx * q, y + 1, z + dz * q) for q in far) for dx, dz in DIRS.values())
+            if n4 < 4 - tent and not (n4 >= 2 and self.kind in ('castle', 'keep') and all(self.walled(x, y + 1, z, dx, dz) for dx, dz in DIRS.values())): continue
             indoor.add((x, y, z))
         out = []; left = set(indoor)
         while left:
@@ -434,7 +445,7 @@ class In:
                 for dx, dz in DIRS.values():
                     q = (x + dx, y, z + dz)
                     if q in left: left.discard(q); comp.add(q); Q.append(q)
-            if len(comp) >= 7: out.append(Room(self, comp))
+            if len(comp) >= 7 and not (self.kind in ('castle', 'keep') and sum('stairs' in (g.get(x, y - 1, z) or '') for x, y, z in comp) > .5 * len(comp)): out.append(Room(self, comp))      # (a flight of steps is no room)
         # a porch or a yard with walls about it is no room: more than a third of its edge open to the sky's side
         for r in out:                                                       # a gallery or a veranda: more than a sixth of its edge under the open sky
             e = [(x + dx, z + dz) for x, z in r.S for dx, dz in DIRS.values() if (x + dx, z + dz) not in r.S]

@@ -1034,7 +1034,7 @@ class Dark(Manner):
                     if t: self.set(c[0], r.y + 2 + (v > 3), c[1], t)
 
     def floor(self, r, use):
-        if self.castle: self.runner(r, 'purple', 'magenta') or use in ('royal', 'council', 'solar') and self.field(r, lambda u, v, w, d: 'purple' if min(u, v, w - 1 - u, d - 1 - v) != 1 else 'magenta', 2, 9)
+        if self.castle: self.runner(r, 'purple', 'gray') or use in ('royal', 'council', 'solar') and self.field(r, lambda u, v, w, d: 'purple' if min(u, v, w - 1 - u, d - 1 - v) != 1 else 'gray', 2, 9)
         elif use in ('living', 'bedroom', 'royal', 'study'): self.field(r, lambda u, v, w, d: ('purple', 'gray')[(u * 3 + v * 5) % 7 == 0] if (u, v) not in ((0, 0), (w - 1, d - 1)) else None, 2, 4)       # a worn cloth
 
     def light(self, r, use):
