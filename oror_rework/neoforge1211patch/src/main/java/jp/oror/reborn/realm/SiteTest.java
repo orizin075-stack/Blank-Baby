@@ -65,6 +65,7 @@ public final class SiteTest {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("sites").then(Commands.literal("test").requires(s -> s.hasPermission(2)).executes(c -> {
             run = new Run();
             run.level = c.getSource().getServer().overworld();
+            quiet(run.level, true);
             resultLogged = false;
             return 1;
         })).then(Commands.literal("war").requires(s -> s.hasPermission(2)).then(Commands.argument("lands", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
@@ -78,6 +79,12 @@ public final class SiteTest {
             resultLogged = false;
             return 1;
         })))));
+    }
+
+    /** (r114, seen: holes of seventy blocks under a castle's edge, each time in another country's) no creepers and no guns that fire at them while it is looked at what was built on what. */
+    private static void quiet(ServerLevel l, boolean on) {
+        l.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(!on, l.getServer());
+        l.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING).set(!on, l.getServer());
     }
 
     @SubscribeEvent
@@ -117,6 +124,9 @@ public final class SiteTest {
         r.n = 0;
         if (++r.at >= r.styles.size()) {
             run = null;
+            if (!r.war) {
+                quiet(r.level, false);
+            }
             if (r.war && r.held * 2 < r.styles.size()) {                // with nobody of the players there the castle holds more often than not
                 r.failed.add("only " + r.held + " held of " + r.styles.size());
             }
