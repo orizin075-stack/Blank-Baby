@@ -2,7 +2,9 @@
 
 exploring.py is how it goes about it; this is the life of one individual with it: a place (a world with its seed, or a game with somebody),
 what it holds of it, and every step it took there. A walk is lived on a draft (Walk): its soul and heart as they are, moved by every
-finding as they go, by the same laws. Only at the end is it kept (keep), all of it in one transaction or nothing.
+finding as they go, by the same laws. What came of somebody's word is lived with them as a companion ('play:NAME'), apart from
+what it lives of them in lessons: who is honest in a game is not believed more in lessons for it (the first judgement of r42 showed what
+that does); who was wrong there more often than right is believed less in lessons too (trusting.lesson_trust).
 
 The record (g4/explored.json) is signed like its other stores and says of every step what it went by: whom it asked, how far it believed
 them, how wary and how fond of doing things itself it was, which experience of its soul was the last one then. audit() lives it all again:
@@ -13,7 +15,7 @@ import hashlib,json
 from pathlib import Path
 from . import own,exploring as X,worlds as V
 
-SCHEMA='tukuyo.g4.explored/1';PROVISIONS=900;MOST=2000                              # what it takes along on a walk; how many steps of a place are kept to live again
+SCHEMA='tukuyo.g4.explored/1';PROVISIONS=900;MOST=2000;TWICE=2.0                    # what it takes along on a walk; how many steps of a place are kept to live again; once is a slip
 GAMES={'janken':'first'}                                                            # played with somebody: the sign before their first hand
 def _seal(e):return own.body_sha(e)
 class Store:
@@ -64,6 +66,13 @@ class Walk:
     def give_up(s):
         """the step it had begun is not taken"""
         s.w=s.e['w']=_again(s.e)[0];s.r=None
+    def _live(s,out,x):
+        out.append(x);s.lived.append(x)
+        if s.moves:
+            from tukuyo_v977.whole_state import _apply_experience_mutation
+            from tukuyo_v978.heart_loop import step,took
+            from tukuyo_v1022.lesson_outcome import LAW
+            s.soul=_apply_experience_mutation(s.soul,*x[:5],law=LAW);s.heart=step(s.heart,took(*x[:3],x[4],s.soul))
     def end(s,theirs=None):
         """what came of it, and what it lived: [(kind, valence, importance, theme, relation, about)]"""
         r=s.r;n=len(s.w['found']);was={x['n']:x.get('over') for x in s.w['found']}
@@ -71,15 +80,10 @@ class Walk:
         else:
             z,c=V.settle(s.world,s.e['seed'],s.t,r['way']);s.energy+=z-c;s.last=z
             o=[round(V.outcome(s.world,s.e['seed'],s.t,i)/r['size']) for i in range(s.w['ways'])] if s.world in V.OPEN else round(z/r['size'])
-        out=[(k,v,i,th,_rel(who) if who else '',[a.replace(f'x:{s.world}:',f'x:{s.name}:') for a in about] if about else None) for k,v,i,th,who,about in X.lives(s.w,s.s,r['cue'],r['way'],o,s.world,s.t)]
+        out=[]
+        for k,v,i,th,who,about in X.lives(s.w,s.s,r['cue'],r['way'],o,s.world,s.t):
+            s._live(out,(k,v,i,th,X.PLAY+_rel(who) if who else '',[a.replace(f'x:{s.world}:',f'x:{s.name}:') for a in about] if about else None))
         s.e['steps'].append(r);s.t+=1;s.r=None
-        for x in out:
-            s.lived.append(x)
-            if s.moves:
-                from tukuyo_v977.whole_state import _apply_experience_mutation
-                from tukuyo_v978.heart_loop import step,took
-                from tukuyo_v1022.lesson_outcome import LAW
-                s.soul=_apply_experience_mutation(s.soul,*x[:5],law=LAW);s.heart=step(s.heart,took(*x[:3],x[4],s.soul))
         s.just=out;s.found=s.w['found'][n:];s.over=[x for x in s.w['found'][:n] if x.get('over')!=was[x['n']]];return out
 
 def advice(world,seed,t,cue,who,honest):

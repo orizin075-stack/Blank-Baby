@@ -123,18 +123,19 @@ def left(e,teachers,soul=None):
     d=(e.get('wish') or {}).get('doubt')
     if d:teachers=[t for t in teachers if t!=d['of']]            # what they taught of it is in doubt: not from them (r40)
     if d and (not teachers or e['wish'].get('came')==IN_DOUBT):return list(teachers)
-    from tukuyo_v977.whole_state import trust_record,domain_trust_record,DOUBTED,TRUSTED
+    from tukuyo_v977.whole_state import domain_trust_record,DOUBTED,TRUSTED
+    from .trusting import lesson_trust
     from tukuyo_v1022.lesson_outcome import relation
     from .ahead import differed
     w=e.get('wish') or {};came=w.get('came')
     if len(teachers)==1 and differed(e,teachers[0])>1:return []       # they said two things about it, twice (r37)
     if came==NOT_BELIEVED and len(teachers)==1:                  # the only one, whom it did not believe: once more; as often as it needs once it trusts them
         alone=sum(1 for t in w.get('turns') or [] if t.get('of')==1 and t['to']==list(teachers))
-        return list(teachers) if alone<2 or soul is not None and trust_record(soul,relation(teachers[0]))>=TRUSTED else []
+        return list(teachers) if alone<2 or soul is not None and lesson_trust(soul,relation(teachers[0]))>=TRUSTED else []
     if came==LEARNED:return list(teachers)                       # what it had learned for it was taken back: from the start
     out=[t for t in teachers if t not in (w.get('said') or {})]
     if soul is None or came not in ('no_examples','nobody_knows'):return out
-    return [t for t in out if min(trust_record(soul,relation(t)),domain_trust_record(soul,relation(t),str(e.get('why') or 'other')))>=DOUBTED]
+    return [t for t in out if min(lesson_trust(soul,relation(t)),domain_trust_record(soul,relation(t),str(e.get('why') or 'other')))>=DOUBTED]
 
 def askable(e,teachers,soul=None):
     if e.get('grown'):return False                              # it reads it now
@@ -415,7 +416,7 @@ def heard(e,replies,soul,entries=None,need=None,sense=None,far=None):
     else:
         doubting.anew(q)
         if alone:turn['alone']=True;lived+=doubting.settled(e,turn['to'][0],what)      # learned, or closed, on one teacher's word
-        said_so=sorted(votes[what],key=lambda t:(-trust_record(soul,relation(t)),list(q['said']).index(t)))
+        said_so=sorted(votes[what],key=lambda t:(-trusting.lesson_trust(soul,relation(t)),list(q['said']).index(t)))
         if len(said_so)>1:                                       # two of them: who was right can be told
             for t,r in q['said'].items():
                 if r.get('judged') or not any(t in v for v in votes.values()):continue      # each word is judged once

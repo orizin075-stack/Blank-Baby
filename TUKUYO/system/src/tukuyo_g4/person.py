@@ -61,6 +61,9 @@ def how_it_is(data):
         return f'{Q.called(p)}のことを：{how}（信頼 {t:.2f}、0〜1）'+('。いまは、少しうたがっています' if relation(p) in (s.get('doubts') or {}) else '')+('。裏切られた傷があります' if relation(p) in betrayed else '')
     out=[f'教わって読めるようになった言い方：{len(learned)}']+['　・'+x[:46]+('…' if len(x)>46 else '') for x in learned]
     out+=[f'これから聞きたい問題：{len(left)}　／　教わったけれど、まだ読めない問題：{len(again)}',*map(feels,known)]
+    from .exploring import PLAY
+    for p in dict.fromkeys([*known,who]):
+        if PLAY+relation(p) in (s.get('trust') or {}):out.append(f'いっしょに遊ぶときの、{Q.called(p)}のことば：信頼 {trust_record(s,PLAY+relation(p)):.2f}'+('。いまは、少しうたがっています' if PLAY+relation(p) in (s.get('doubts') or {}) else '')+('。裏切られた傷があります' if PLAY+relation(p) in betrayed else ''))
     n=w['came'].get(Q.IN_DOUBT,0)
     if n:out.append(f'うたがっている教え（ほかの人に聞くまで、使わないもの）：{n}')
     out.append(f"いまの気持ち：{words(em)[0]}（おびえ {em['threat']:.2f}、快 {em['valence']:+.2f}。数で表した働きです）")

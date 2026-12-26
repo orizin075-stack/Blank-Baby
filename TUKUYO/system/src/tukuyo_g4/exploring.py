@@ -17,7 +17,8 @@ tell; what they say is worth as much as it trusts them. That is where the soul c
   how soon it thinks that things changed    wariness
 
 and the other way round: once it has seen for itself what was right, who told it so has helped, who told it otherwise was wrong (trust,
-doubt and scars, as with lessons). What somebody says never counts as seen, so nobody's word proves itself.
+doubt and scars, as with lessons). What somebody says never counts as seen, so nobody's word proves itself. How somebody is when they go
+along with it (PLAY) is kept apart from how they are in lessons: honesty in a game proves no lesson, lies warn there too (trusting.py).
 
   changed or wrong   what it was sure of does not hold: had it changed, or had it been wrong from the start? Told by all it has lived there
                      since (looking back over the whole of it); if it had been wrong, the discovery was none and is looked at again (r41)
@@ -27,7 +28,7 @@ Pure functions over one state that can be written as JSON; the same life replays
 from __future__ import annotations
 
 SURE,ASKING,LASTS,OUTCOMES,KEPT,DAY=0.9,2,2.0,9,200,50               # sure from; what asking costs; for how many visits knowing sooner pays; outcomes 0..8 of a task of size 1; what it keeps of a situation to look back on; how often it does
-MISSED=0.5;WAITS,AGAIN=20,8;LUCK=3.0;PRIOR,AT_BIRTH,HELD=1.0,0.3,100.0
+MISSED=0.5;WAITS,AGAIN,NOT_SO=20,8,2.0;LUCK=3.5;PRIOR,AT_BIRTH,HELD=1.0,0.3,100.0
 RIGHT,WRONG=[(o+1)/OUTCOMES for o in range(OUTCOMES)],[(OUTCOMES-o)/OUTCOMES for o in range(OUTCOMES)];CHANGES,VISITS=1.0,100.0      # at birth: more is better, and things may change
 def new(ways):return {'ways':ways,'right':list(RIGHT),'wrong':list(WRONG),'changes':CHANGES,'visits':VISITS,'lived':0,'signs':{},'found':[],'asked':{}}
 
@@ -53,12 +54,14 @@ def often(w,wariness=0.5):
     """how often what is right changes, as far as it has seen; a wary one thinks of it sooner"""
     return min(0.2,w['changes']/w['visits']*(0.5+wariness))
 
+PLAY='play:'
 def believes(soul,threat,who,here,ways):
-    """how likely what they say is right (chance: 1/ways)"""
+    """how likely what they say is right (chance: 1/ways): how it trusts them, and more and more how they were when they went along with it (PLAY),
+    in other places and in this one"""
     from tukuyo_v977.whole_state import trust_record,domain_trust_record
-    t=trust_record(soul,who);r=((soul.get('trust_domain') or {}).get(who) or {}).get(here)
-    if r:n=r['held']+r['failed'];t=(2*t+n*domain_trust_record(soul,who,here))/(2+n)
-    odds=(soul.get('turned') or {}).get(who);t*=1/(1+odds) if odds is not None else 1.0          # in doubt (soul law 8): as sure as it is that they have not changed
+    t=trust_record(soul,who);p=PLAY+who;n=lambda r:r['held']+r['failed'] if r else 0.0
+    for m,x in ((n((soul.get('trust') or {}).get(p)),trust_record(soul,p)),(n(((soul.get('trust_domain') or {}).get(p) or {}).get(here)),domain_trust_record(soul,p,here))):t=(2*t+m*x)/(2+m)
+    odds=max((o for r in (who,p) if (o:=(soul.get('turned') or {}).get(r)) is not None),default=None);t*=1/(1+odds) if odds is not None else 1.0          # in doubt (soul law 8): as sure as it is that they have not changed
     return max(1/ways,t*(1-threat/2))
 
 def situation(w,sign,wariness=0.5):
@@ -67,10 +70,11 @@ def situation(w,sign,wariness=0.5):
     s['seen'],s['held']=_drift(s['seen'],h),_drift(s['held'],h);s['visits']+=1;return s
 
 def worth_asking(w,s,size,people,autonomy=0.5):
-    """[(what asking them is worth, name, how likely they are right)], the most worth first; people: {name: how likely}"""
+    """[(what asking them is worth, name, how likely they are right)], the most worth first; people: {name: how likely}. Not somebody who
+    has just said something of it, nor one whose last word on it looks wrong by what it has seen since: the less it believes them, the sooner"""
     better=max(0.0,_mean(w['right'])-_mean(w['wrong']))*size*LASTS;b=s['held'];n=w['ways'];out=[]
     for who,r in people.items():
-        if r<=1/n+1e-9 or any(x[0]==who and s['visits']-x[2]<AGAIN for x in s['open']):continue
+        if r<=1/n+1e-9 or any(x[0]==who and (s['visits']-x[2]<AGAIN or s['seen'][x[1]]<NOT_SO*(1-r)/n) for x in s['open']):continue
         after=sum(max(b[i]*(r if i==a else (1-r)/(n-1)) for i in range(n)) for a in range(n));v=better*(after-max(b))-ASKING*(0.5+autonomy)
         if v>0:out.append((round(v,6),who,r))
     return sorted(out,key=lambda x:(-x[0],x[1]))

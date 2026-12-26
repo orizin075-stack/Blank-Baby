@@ -152,10 +152,11 @@ def noticed(entries,teacher):
 
 def failed(entries,soul,teacher):
     """is there a reason to ask somebody else about what they taught? they insisted on something odd, said two things twice, or it does not trust them (any more)"""
-    from tukuyo_v977.whole_state import trust_record,TRUSTED
+    from tukuyo_v977.whole_state import TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
     from .ahead import differed
-    r=relation(teacher);return noticed(entries,teacher) or any(differed(e,teacher)>1 for e in entries.values()) or trust_record(soul,r)<TRUSTED or r in (soul.get('doubts') or {}) or any(x.get('kind')=='betrayal' and x.get('relation')==r for x in soul.get('scars') or [])
+    from .trusting import lesson_trust
+    r=relation(teacher);return noticed(entries,teacher) or any(differed(e,teacher)>1 for e in entries.values()) or lesson_trust(soul,r)<TRUSTED or r in (soul.get('doubts') or {}) or any(x.get('kind')=='betrayal' and x.get('relation')==r for x in soul.get('scars') or [])
 
 def lessons(entries,teacher):
     """what it has on this teacher's word alone and has not decided about yet (put_aside): [id]. Not what they taught it once more after
@@ -268,11 +269,11 @@ def settled(e,teacher,what):
 
 def alone(entries,soul,teacher,need,weigh=lambda i:None):
     """nothing to wish for, but lessons of others to ask this teacher about: (how many it knows go along, the checks), or None"""
-    from tukuyo_v977.whole_state import trust_record,TRUSTED
+    from tukuyo_v977.whole_state import TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
-    from .trusting import standing,NEED
+    from .trusting import standing,NEED,lesson_trust
     s=standing(entries,teacher)
-    if s['asked'] and trust_record(soul,relation(teacher))<TRUSTED:return None      # it does not believe them: nothing would come of it
+    if s['asked'] and lesson_trust(soul,relation(teacher))<TRUSTED:return None      # it does not believe them: nothing would come of it
     now=checks(entries,soul,teacher,ALONE,weigh);return (min(NEED,max(1,need-s['row'])),now) if now else None
 
 SHARES={

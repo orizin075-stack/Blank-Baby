@@ -111,14 +111,23 @@ def standing(entries,teacher):
         if t.get('tests'):again=any(x.get('again') for x in t['tests']);only=all(x.get('again') for x in t['tests'])
     return {'row':row,'since':since,'last_right':last,'asked':asked,'wrong':wrong,'again':again,'only_again':only}
 
+def lesson_trust(soul,rel):
+    """how far it believes them in lessons: its trust in them, and where they were wrong more often than right when they went along with it
+    somewhere (exploring.py), that much more has been against them. That they were honest there says little of what they teach: it adds nothing (r42)"""
+    from tukuyo_v977.whole_state import trust_record
+    from .exploring import PLAY
+    p=(soul.get('trust') or {}).get(PLAY+rel);less=p['failed']-p['held'] if p else 0.0
+    if less<=0:return trust_record(soul,rel)
+    r=(soul.get('trust') or {}).get(rel) or {'held':0.0,'failed':0.0};return round((1+r['held'])/(2+r['held']+r['failed']+less),6)
+
 def due(entries,soul,teacher,need=NEED):
     """how many go along with the next ask (never more than NEED at once)"""
-    from tukuyo_v977.whole_state import temper,trust_record,TRUSTED
+    from tukuyo_v977.whole_state import temper,TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
     s=standing(entries,teacher)
     if s['row']<need:return min(NEED,need-s['row'])
     # right again, but not trusted yet, or in doubt (soul laws 7 and 8: it trusted them well, and they failed it): each ask is a chance
-    if trust_record(soul,relation(teacher))<TRUSTED or relation(teacher) in (soul.get('doubts') or {}):return 1
+    if lesson_trust(soul,relation(teacher))<TRUSTED or relation(teacher) in (soul.get('doubts') or {}):return 1
     w=temper(soul)['wariness'];k=s['since']+1;return int(math.floor(w*k)>math.floor(w*(k-1)))
 
 def again(entries,teacher,need=NEED):
@@ -138,10 +147,10 @@ def review(entries,soul,teacher,need=NEED):
     """nothing is left to ask for: (how many problems it knows, which lessons) it asks this teacher about now; None when there
     is no need, when it does not trust them (they would take from it what it learned well), or when they just could not say
     what it knows"""
-    from tukuyo_v977.whole_state import trust_record,TRUSTED
+    from tukuyo_v977.whole_state import TRUSTED
     from tukuyo_v1022.lesson_outcome import relation
     s=standing(entries,teacher);ls=lessons(entries,teacher,s)
-    if not ls or trust_record(soul,relation(teacher))<TRUSTED:return None
+    if not ls or lesson_trust(soul,relation(teacher))<TRUSTED:return None
     before=_asked(entries,teacher)[-1]
     if before.get('review') and any(x.get('right') is None and not x.get('again') for x in before['tests']):return None
     if s['row']<need:return min(NEED,need-s['row']),[],ls[0]['again']
@@ -167,4 +176,4 @@ def judge(entries,turn,said,soul,need=NEED):
         lived.append(('parent_help',0.4,0.2,th,rel) if x['right'] else ('parent_error',-0.3,round(max(0.2,trust_record(z,rel)),6),th,rel))
         z=_apply_experience_mutation(z,*lived[-1],law=LAW);all_right&=x['right']
     turn['heard']=True
-    row=standing(entries,t)['row'];return all_right and row>=need and trust_record(z,rel)>=TRUSTED,any(x.get('right') is False and not x.get('again') for x in turn.get('tests') or []),lived
+    row=standing(entries,t)['row'];return all_right and row>=need and lesson_trust(z,rel)>=TRUSTED,any(x.get('right') is False and not x.get('again') for x in turn.get('tests') or []),lived

@@ -3,7 +3,7 @@ import copy,io,json,os,re,shutil,sys,tokenize
 from pathlib import Path
 import pytest
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'tools'),str(Path(__file__).resolve().parent)]
-from tukuyo_g4 import api,choose,explored as E,exploring as X,looking_again as LA,own,person as P,playing as G,sense as SE,worlds as V
+from tukuyo_g4 import api,choose,explored as E,exploring as X,looking_again as LA,own,person as P,playing as G,sense as SE,trusting as K,worlds as V
 from tukuyo_v977 import whole_state as W
 from tukuyo_v978 import heart_loop as H
 from tukuyo_common.journal import load_events
@@ -64,17 +64,24 @@ def test_the_picture_is_made_from_what_it_lived():
 
 # ------------------------------------------------------------------ its soul in it
 def test_whom_it_believes():
-    b=lambda s,t=0.:X.believes(s,t,'a','fog',6);far=trusting('a',14);near={**far,'trust_domain':{'a':{'fog':{'held':0.,'failed':6.}}}}
-    assert b(far)>b(BORN())>b(trusting('a',2,9))>=1/6 and b(near)<b(far) and b(far,.6)<b(far) and b({**far,'turned':{'a':3.}})<b(far)/2
+    b=lambda s,t=0.:X.believes(s,t,'a','fog',6);far=trusting('a',14);near={**far,'trust_domain':{'play:a':{'fog':{'held':0.,'failed':6.}}}};there={**far,'trust':{**far['trust'],'play:a':{'held':0.,'failed':6.}}}
+    assert b(far)>b(BORN())>b(trusting('a',2,9))>=1/6 and b(near)<b(far) and b(there)<b(far) and b(far,.6)<b(far) and all(b({**far,'turned':{r:3.}})<b(far)/2 for r in ('a','play:a'))
 def test_whether_it_asks():
     def asks(autonomy):
         s=trusting('a',14);s['temper']={**W.temper(s),'autonomy':autonomy};w=E.go(walk('fog',4,s,moves=False),200,{'a':1.});return w.w['asked'].get('a',0)
     assert asks(.1)>asks(.9)>0
     w=walk('fog',4,trusting('a',0,20));w.begin();assert w.would_ask(['a']) is None and w.would_ask([]) is None      # one it does not believe is not asked
+def test_whom_it_asks_again():
+    w=X.new(6);s=X.situation(w,'0');X.hear(w,s,'a',3,.6);asks=lambda r:bool(X.worth_asking(w,s,3,{'a':r},.2));assert not asks(.6)      # they have just said it
+    s['visits']+=X.AGAIN;s['seen']=[.05]*6;s['seen'][3]=.02;s['held']=[1/6]*6;assert asks(.96) and not asks(.6) and not asks(.3)          # their word looks wrong: one it trusts may be asked again, one it is not sure of not
+    s['seen'][3]=.3;assert asks(.6)
 def test_a_liar_loses_its_trust():
     t={}
-    for p in (1.,0.):w=E.go(walk('cooperation',2,trusting('a',3)),400,{'a':p});t[p]=W.trust_record(w.soul,'a')
-    assert t[1.]>.8 and t[0.]<.5
+    for p in (1.,0.):w=E.go(walk('cooperation',2,trusting('a',3)),400,{'a':p});t[p]=W.trust_record(w.soul,'play:a'),W.trust_record(w.soul,'a'),K.lesson_trust(w.soul,'a')
+    assert t[1.][0]>.7 and t[0.][0]<.5 and t[1.][1]==t[0.][1]==t[1.][2]==.8 and t[0.][2]<.7      # what they are in play is kept apart; honesty there proves no lesson, lies warn there too
+def test_how_play_counts_in_lessons():
+    s=lambda **t:{**BORN(),'trust':{k.replace('_',':'):{'held':float(h),'failed':float(f)} for k,(h,f) in t.items()}};L=lambda **t:K.lesson_trust(s(**t),'a')
+    assert L()==.5 and L(a=(6,0))==W.trust_record(s(a=(6,0)),'a')==L(a=(6,0),play_a=(9,2))==L(a=(6,0),play_b=(0,9)) and L(a=(6,0),play_a=(0,3))==pytest.approx(7/11) and L(play_a=(0,3))==.2 and L(a=(12,0),play_a=(0,3))>W.TRUSTED
 def test_who_does_not_say():
     w=walk('fog',4,trusting('a',14));w.begin();assert w.would_ask(['a'])=='a';w.told(None);assert w.would_ask(['a']) is None and w.r['asked'][0][1] is None;w.choose();w.end();assert E._again(w.e)[1]==[]
 
@@ -165,4 +172,4 @@ def test_no_quote_inside_an_f_string_that_older_python_cannot_read():
             elif t.type==tokenize.FSTRING_END:open_.pop()
     assert not bad
 def test_the_measuring_tool():
-    assert all('part_'+k in dir(Z) for k in ('souls','ability','soul','janken','lessons','sense','reported','life','broken','cuts','screen')) and (Z.SEED,Z.N,Z.STEPS,Z.CHILDREN,Z.FOGS)==('r42 judge',60,1000,40,3) and len(Z.KINDS)==8 and Z.sprout('fog',1) is None
+    assert all('part_'+k in dir(Z) for k in ('souls','ability','soul','janken','lessons','sense','reported','life','broken','cuts','screen')) and (Z.SEED,Z.N,Z.STEPS,Z.CHILDREN,Z.FOGS,Z.LESSONS)==('r42 judge 2',60,1000,40,3,16) and len(Z.KINDS)==8 and Z.sprout('fog',1) is None
