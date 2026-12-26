@@ -257,8 +257,30 @@ final class Mine {
             Head h = head(lot, p);
             top = h.top;
             for (Villager v : people(l, r)) {
-                if (!VillagerIndustry.miner(v) || v.isSleeping() || v.getBlockY() > top.getY() - 3) {
+                if (!VillagerIndustry.miner(v) || v.isSleeping()) {
                     STOOD.remove(v.getUUID());
+                    continue;
+                }
+                if (v.getBlockY() > top.getY() - 3) {
+                    // (r114, in the tests: he set out in the morning, found no way through the lanes and stood in one spot of the street till night: a day without a stone) who has not moved for forty seconds on the way
+                    // down is shown the way by the others: he goes on from the head of the stair
+                    BlockPos s = VillagerIndustry.station(v);
+                    String state = VillagerIndustry.data(v).getString("State");
+                    long[] o = STOOD.get(v.getUUID());
+                    if (!l.isDay() || s == null || !f.contains(s) || !state.contains("戻って") && !state.contains("移動")) {
+                        STOOD.remove(v.getUUID());
+                    } else if (o == null || BlockPos.of(o[0]).distSqr(v.blockPosition()) > 2) {
+                        STOOD.put(v.getUUID(), new long[] {v.blockPosition().asLong(), now});
+                    } else if (now - o[1] > 800) {
+                        BlockPos in = step(h, 0);
+                        net.minecraft.world.level.pathfinder.Path way = v.getNavigation().createPath(in, 1);
+                        Realms.LOG.info("MINE-LED {\"from\":\"{}\",\"to\":\"{}\",\"way\":\"{}\"}", v.blockPosition().toShortString(), in.toShortString(),
+                            way == null ? "none" : way.canReach() + " " + way.getNodeCount() + " " + (way.getEndNode() == null ? "-" : way.getEndNode().asBlockPos().toShortString()));
+                        STOOD.remove(v.getUUID());
+                        v.teleportTo(in.getX() + .5, in.getY(), in.getZ() + .5);
+                        v.getNavigation().stop();
+                        v.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+                    }
                     continue;
                 }
                 BlockPos s = VillagerIndustry.station(v);

@@ -416,6 +416,13 @@ final class Terrace {
             java.util.Arrays.sort(gs, 0, n);
             int g = gs[n / 2];
             if (g == cur) {
+                // (r114, in the tests: the steps ended on a ledge a block broad, and beyond it the cliff went on down, six blocks) only where the ground goes on from there; else the ledge is a landing
+                BlockPos on = c.relative(out);
+                int next = lies(l, r, on.getX(), on.getZ()), after = lies(l, r, on.getX() + out.getStepX(), on.getZ() + out.getStepZ());
+                boolean drop = next != Land.WET && next != Land.BUILT && next < cur - 1 || Math.abs(next - cur) <= 1 && after != Land.WET && after != Land.BUILT && after < cur - 3;
+                if (drop && i < 24 && i > 0) {
+                    continue;
+                }
                 break;
             }
             boolean down = g < cur;
