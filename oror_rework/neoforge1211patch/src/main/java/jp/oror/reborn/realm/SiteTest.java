@@ -460,7 +460,12 @@ public final class SiteTest {
         boolean stilts = Terrace.of(r.realm).stilts();
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
         BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
-        int reach = walk(l, r.realm.center.offset(3, 0, 3), foot, 6);
+        int reach = -1;
+        for (int[] o : new int[][] {{3, 3}, {-3, 3}, {7, 0}, {0, 7}, {-7, 0}, {0, -7}, {10, 0}, {0, 10}}) {     // (from beside whatever stands in the middle of the square)
+            if (reach < 0) {
+                reach = walk(l, r.realm.center.offset(o[0], 0, o[1]), foot, 6);
+            }
+        }
         if (reach < 0 && name.equals("keep")) {
             Realms.LOG.info("SITE-FAR {\"style\":\"{}\",\"foot\":\"{}\",\"way\":\"{}\",\"road\":{},\"gates\":{}}", s.id(), foot.toShortString(), lastWay, r.work.road(), r.realm.lots.stream().filter(q -> q.plan.startsWith("gate")).count());
         }
@@ -506,7 +511,7 @@ public final class SiteTest {
         if (m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g) {
             g.setCanOpenDoors(true);
         }
-        m.getNavigation().setMaxVisitedNodesMultiplier(12F);
+        m.getNavigation().setMaxVisitedNodesMultiplier(500F);               // (of sixteen for each block of the range he was made with, twelve: two thousand places were not enough for the way to a castle)
         Path w = m.getNavigation().createPath(b, near);
         m.discard();
         lastWay = "from " + a.getX() + " " + y + " " + a.getZ() + (w == null ? " none" : " " + w.getNodeCount() + " to " + (w.getEndNode() == null ? "nowhere" : w.getEndNode().asBlockPos().toShortString()));
