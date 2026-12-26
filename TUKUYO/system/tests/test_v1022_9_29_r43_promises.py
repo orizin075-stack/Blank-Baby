@@ -143,6 +143,15 @@ def test_the_words_for_a_day():
     r={'did':'keep','who':1,'why':['word'],'over':'help','torn':True,'said':{},'brings':{'asks':{'who':2,'due':4,'size':1}},'broke':[[0,2,'told']],'promised':False,'regrets':True,'vowed':['self'],'gone':{'3':'moved'},'too_late':[3,'word']}
     s=stay();s.names[0]='先生';l=G._done(s,r);assert l==['とても、まよいました。','ベニさんとの約束を守りました。約束だからです。','先生との約束は、守れませんでした。わけを話して、あやまりました。','ほかのほうを選べばよかったと、後悔しています。','ダイさんは、遠くへ行ってしまいました。あやまることが、もうできません。','これからは、自分のことも大事にします。そう、決めました。','チカさんに約束を頼まれましたが、守れないかもしれないので、ことわりました。']
 
+# ------------------------------------------------------------------ found while auditing older children
+def test_looking_at_a_heart_that_has_felt_nothing_makes_nothing(tmp_path):
+    d=tmp_path/'d';assert cli(d,'init')['ok'];before=sorted(str(p) for p in d.rglob('*'))
+    for c in ('whole-audit','heart-audit','heart-status','whole-audit'):assert cli(d,c)['ok'],c
+    assert not (d/'v978').exists() and [p for p in sorted(str(p) for p in d.rglob('*')) if p not in before and 'v978' in p]==[]
+    H.load(d);assert (d/'v978'/'HEART_STATE.json').exists() and H.audit(d)['ok'] and (d/'v978'/'HEART_EVENT_HEAD.json').exists() and W.audit(d)['ok'] and W.quick_audit(d)['ok']      # as it was left by looking, before r43
+    s=json.loads(H.state_path(d).read_text());s['emotion']['valence']=.1;H._write(H.state_path(d),s);assert any(x.startswith('COMPONENT_DRIFT:heart') for x in W.audit(d)['errors']) and not W.quick_audit(d)['ok']
+    x=tmp_path/'e';assert cli(x,'init')['ok'];H.process_experience(x,'learning',.4,.3,'t','',law=8,origin='simulated');W.sync(x);shutil.rmtree(x/'v978');assert not W.audit(x)['ok']      # a heart that had felt something and is gone is seen
+
 # ------------------------------------------------------------------ a real LLM as its teacher (never called here)
 def test_the_purse():
     p=S.Purse(1.0,(4.,20.));p.model='m';one=p.most('s','u',4000);assert .18<one<.25 and p.may('s','u',4000);p.paid({'ok':True,'model':'m','usage':{'input_tokens':1000,'output_tokens':1000}},'s','u',4000);assert p.spent==pytest.approx(.024)
@@ -164,10 +173,21 @@ def test_nothing_is_asked_without_a_yes_or_below_the_least(monkeypatch,tmp_path)
     assert tried(monkeypatch,tmp_path,never,[],['--estimate'])[0]==0 and not (tmp_path/'rec').exists()
 def test_a_lesson_and_the_same_again(monkeypatch,tmp_path):
     held=[]
-    def f(s,system,user,schema,most):held.append(os.environ['TUKUYO_ANTHROPIC_API_KEY']);return {'ok':True,'text':'?' if len(held)==1 else json.dumps({'cannot_be_told':False,'answer':'','examples':[],'also':[]}),'model':s['model'],'usage':{'input_tokens':500,'output_tokens':100}}
+    def f(s,system,user,schema,most):
+        held.append(os.environ['TUKUYO_ANTHROPIC_API_KEY'])
+        if len(held)==2:return {'ok':False,'reason':'CONNECTION'}
+        return {'ok':True,'text':'?' if len(held)==1 else json.dumps({'cannot_be_told':False,'answer':'','examples':[],'also':[]}),'model':s['model'],'usage':{'input_tokens':500,'output_tokens':100}}
     rc,out,_=tried(monkeypatch,tmp_path,f,['1','はい'],['--problems','2']);assert rc==0 and set(held)=={'sk-pretended'} and 'TUKUYO_ANTHROPIC_API_KEY' not in os.environ;rec=next((tmp_path/'rec').glob('*.jsonl'));txt=next((tmp_path/'rec').glob('*.txt')).read_text(encoding='utf-8');assert 'sk-pretended' not in txt+rec.read_text(encoding='utf-8')+'\n'.join(out)
-    j=json.loads(txt.rstrip().splitlines()[-1]);assert j['calls']==len(held) and j['learned_wrongly']==0 and 0<j['cost_usd']<=1 and any('使えませんでした' in l for l in out)
+    j=json.loads(txt.rstrip().splitlines()[-1]);assert j['calls']==len(held) and j['learned_wrongly']==0 and .1<j['cost_usd']<=1 and len(j['lessons'])==len(held)-1 and any('使えませんでした' in l for l in out) and sum('もう一度聞きます' in l for l in out)==1
     rc,_,_=tried(monkeypatch,tmp_path,lambda *a:pytest.fail('asked again'),[],['--replay',str(rec),'--work',str(tmp_path/'again'),'--problems','2']);k=json.loads(next((tmp_path/'again').glob('*.txt')).read_text(encoding='utf-8').rstrip().splitlines()[-1]);assert rc==0 and k['lessons']==j['lessons'] and k['cost_usd']==j['cost_usd']
+def test_the_parts_are_put_in_and_the_same_goes_on(monkeypatch,tmp_path):
+    ran=[];monkeypatch.setattr(S.TM,'HOME',tmp_path/'home'/'oshieru');monkeypatch.setattr(S.TM,'_has_it',lambda:False);monkeypatch.setattr(S.subprocess,'run',lambda a,**k:ran.append(a));monkeypatch.setattr(S.subprocess,'call',lambda a:ran.append(a) or 7)
+    import venv;monkeypatch.setattr(venv,'create',lambda *a,**k:None);assert S.main(['--problems','3'],None,None,lambda x:None)==7
+    assert any('anthropic==' in x for x in ran[0]) and any(x.startswith('cryptography>=') for x in ran[0]) and ran[1][-3].endswith('llm_sensei.py') and ran[1][-2:]==['--problems','3']      # not the screen of a person who teaches
+def test_who_cannot_be_reached(monkeypatch,tmp_path):
+    n=[0]
+    def f(*a):n[0]+=1;return {'ok':False,'reason':'API_STATUS_529'}
+    rc,out,_=tried(monkeypatch,tmp_path,f,['2','はい'],['--problems','2']);j=json.loads(next((tmp_path/'rec').glob('*.txt')).read_text(encoding='utf-8').rstrip().splitlines()[-1]);assert rc==0 and n[0]==3 and j['stopped']=='API_STATUS_529' and j['lessons']==[] and j['trust']==.5      # nothing is held against a teacher whom the question never reached
 def test_the_starters():
     top=ROOT.parent
     for n in ('LLM_SENSEI.bat','LLM_SENSEI.command','LLM_SENSEI.sh'):t=(top/n).read_bytes();assert b'llm_sensei.py' in t and (t.count(b'\r\n')==t.count(b'\n') if n.endswith('.bat') else b'\r' not in t and os.stat(top/n).st_mode&0o111)

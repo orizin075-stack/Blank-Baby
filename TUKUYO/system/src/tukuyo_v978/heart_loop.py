@@ -325,8 +325,16 @@ def feedback(data,action_id,outcome_valence,importance,theme='',origin=None):
     h=load(data);h['last_feedback']={'action_id':action_id,'outcome_valence':float(outcome_valence),'importance':float(importance),'theme':theme};_write(state_path(data),h)
     return {'ok':True,'feedback':h['last_feedback'],'loop_result':res}
 
+def untouched(data):
+    """has it felt nothing yet? (no files of its heart, or, from before r43, those that looking at it made: as at first, with an empty record)"""
+    if any(p.exists() and p.stat().st_size for p in (events_path(data),legacy_events_path(data))):return False
+    return not state_path(data).exists() or _read(state_path(data))==_default(data)
+def _seen(data):
+    """its heart, for those who only look: a child that has felt nothing yet gets no files of a heart by it (r43)"""
+    return load(data) if state_path(data).exists() or not untouched(data) else _default(data)
 def audit(data):
-    h=load(data);s=load_soul(data);errs=[]
+    h=_seen(data);s=load_soul(data);errs=[]
+    if not state_path(data).exists():return {'ok':True,'version':'v978','errors':[],'individual_id':h['individual_id'],'seq':0,'active_goal':None,'claim_boundary':h['claim_boundary']}
     if h.get('soul_sha256')!=sha_obj(s):errs.append('HEART_SOUL_DRIFT')
     from tukuyo_common.journal import migrate_boxed_json,load_events
     p=events_path(data);hp=event_head_path(data);migrate_boxed_json(legacy_events_path(data),p,hp,'tukuyo.v1011.heart_event_head/1',sha_obj,'individual_id')
@@ -363,5 +371,5 @@ def audit(data):
     return {'ok':not errs,'version':'v978','errors':errs,'individual_id':h['individual_id'],'seq':h['seq'],'active_goal':h.get('active_goal'),'claim_boundary':h['claim_boundary']}
 
 def status(data):
-    h=load(data);a=audit(data)
+    h=_seen(data);a=audit(data)
     return {'ok':a['ok'],'version':'v978','individual_id':h['individual_id'],'emotion':h['emotion'],'active_goal':h.get('active_goal'),'self_model':h['self_model'],'meaning_count':len(h['episodic_meanings']),'last_action':h.get('last_action'),'audit':a,'general_l5':False,'general_l6':False,'consciousness_established':False}

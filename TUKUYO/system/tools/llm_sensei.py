@@ -70,14 +70,21 @@ def lessons(data,parent,name,ps,purse,say,rounds=ROUNDS):
         r=Q.ask(data,[name]);w=r.get('wish')
         if not w:break
         user=question(w)
-        if not purse.may(SYSTEM_PROMPT,user,MOST):break
-        a=llm.call('sensei:1',SYSTEM_PROMPT,user,SCHEMA,MOST,parent=parent)
-        if a.get('reason')=='NOT_IN_REPLAY':purse.stopped='END_OF_RECORD';break
-        purse.paid(a,SYSTEM_PROMPT,user,MOST);x=reply(a.get('text'),len(w.get('also') or [])) if a.get('ok') else None
+        for again in (1,2,3):                                         # a question that did not reach the teacher is sent again: the child is not told that they do not know
+            a={}
+            if not purse.may(SYSTEM_PROMPT,user,MOST):break
+            a=llm.call(f'sensei:1:{purse.calls+1}',SYSTEM_PROMPT,user,SCHEMA,MOST,parent=parent)      # numbered: the same question may come twice, and be answered otherwise
+            if a.get('reason')=='NOT_IN_REPLAY':purse.stopped='END_OF_RECORD';break
+            purse.paid(a,SYSTEM_PROMPT,user,MOST);lost=not a.get('ok') and str(a.get('reason') or '').startswith(('RATE_LIMITED','API_STATUS','CONNECTION','TIMEOUT'))
+            if not lost:break
+            say(f"（先生に、つながりませんでした：{a['reason']}。{'もう一度聞きます' if again<3 else '今日は、ここまでにします'}）")
+            if again==3:purse.stopped=str(a['reason'])
+            elif not a.get('replayed'):time.sleep(WAIT*again)
+        if purse.stopped:break
+        x=reply(a.get('text'),len(w.get('also') or [])) if a.get('ok') else None
         if x is None:
             bad+=1;row+=1;say(f"（先生の返事を使えませんでした：{a.get('reason') or '形がちがいます'}）")
-            if not a.get('ok') and str(a.get('reason') or '').startswith(('RATE_LIMITED','API_STATUS','CONNECTION')) and not a.get('replayed'):time.sleep(WAIT*row)
-            if not a.get('ok') and str(a.get('reason') or '').startswith(('AUTH','PERMISSION','MODEL_OR','BAD_REQUEST','NOT_IN_REPLAY','PACKAGE','LLM_NOT')) or row>=3 or bad>=8:purse.stopped=str(a.get('reason') or 'NO_USABLE_REPLY');break
+            if not a.get('ok') and str(a.get('reason') or '').startswith(('AUTH','PERMISSION','MODEL_OR','BAD_REQUEST','MODEL_NOT','PACKAGE','LLM_NOT')) or row>=3 or bad>=8:purse.stopped=str(a.get('reason') or 'NO_USABLE_REPLY');break
             x={'do_not_know':True,'examples':[],'also':['?']*len(w.get('also') or [])}
         else:row=0
         got=Q.take(data,[{'teacher':name,**{k:v for k,v in x.items() if k!='do_not_know'}}]);out.append({'asked':w.get('text'),'also':w.get('also') or [],'said':x,'came':got.get('came'),'tests':got.get('tests')})
@@ -96,9 +103,9 @@ def judged(data,name,ps,ls,purse,before):
         'teacher_wrong_in_a_test':sum(t.get('right') is False for x in ls for t in x.get('tests') or []),'tests':sum(len(x.get('tests') or []) for x in ls),'trust':round(trust_record(s,rel),4),'doubted':rel in (s.get('doubts') or {}),'scarred':any(z.get('relation')==rel for z in s.get('scars') or []),'cost_usd':round(purse.spent,4),'calls':purse.calls,'tokens_in':purse.tokens[0],'tokens_out':purse.tokens[1],'stopped':purse.stopped,'audit':bool(audit(data).get('ok'))}
 
 def _parts(argv,parent):
-    """the package of this parent, or the same started where it is"""
+    """the parts are there (cryptography, and the package of this parent); or the same started with the environment that has them (its exit code)"""
     from tukuyo_g4 import llm
-    if llm.installed(parent):return None
+    if TM._has_it() and llm.installed(parent):return None
     box=TM.HOME.parent/'llm_python';py=box/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
     if Path(sys.prefix)==box:print('部品が入りませんでした。インターネットにつながっているか、たしかめてください。');return 1
     print(f'はじめてなので、部品を入れます（{llm.PACKAGE[parent]}。1〜2分。インターネットを使います）。',flush=True)
@@ -110,18 +117,20 @@ def _parts(argv,parent):
     return subprocess.call([str(py),'-X','utf8','-B',str(Path(__file__).resolve()),*argv])
 
 def main(argv,hear=input,secret=getpass.getpass,say=print):
+    if sys.version_info<(3,12):say(f'Python 3.12 以上がいります（いまは {sys.version.split()[0]}）。https://www.python.org/downloads/ から入れてください。');return 1
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--parent',choices=tuple(NAME),default='claude');ap.add_argument('--model');ap.add_argument('--price-in',type=float);ap.add_argument('--price-out',type=float);ap.add_argument('--limit',type=float);ap.add_argument('--problems',type=int,default=28);ap.add_argument('--estimate',action='store_true');ap.add_argument('--replay',type=Path);ap.add_argument('--work',type=Path);a=ap.parse_args(argv)
     from tukuyo_g4 import llm
     if a.model:os.environ[llm.MODEL_ENV[a.parent]]=a.model
     model=llm.settings(a.parent)['model'];price=(a.price_in,a.price_out) if a.price_in and a.price_out else PRICES.get(str(model))
     if not a.replay and (not model or not price):say('モデルの名前（--model）と、100万トークンあたりの料金（--price-in と --price-out、ドル）を書いてください。');return 1
-    ps=problems(max(1,min(28,a.problems)));n=len(ps)
+    n=max(1,min(28,a.problems))
     if not a.replay:
         guess=n*2.3*((900*price[0]+900*price[1])/1e6);say(f'先生：{NAME[a.parent]}（{model}）。言い方 {n} 個。問いは {round(n*2.3)} 回ほど、費用は ${guess:.2f} くらいの見こみです（多くても上限まで）。')
         if a.estimate:return 0
-        code=TM.with_its_part(argv) if not TM._has_it() else None
-        code=_parts(argv,a.parent) if code is None else code
+        code=_parts(argv,a.parent)
         if code is not None:return code
+        say('プログラムをたしかめています…');r=TM.run('tools/verify_release.py','.','--trusted-pubkey-file',TM.ANCHOR,quiet=True)      # before a key is typed into it
+        if r.returncode:say('ファイルが、配ったときと変わっています。もう一度ダウンロードして、新しいフォルダに展開してください。');return 1
         lim=a.limit
         if lim is None:
             x=hear('費用の上限（ドル。空のままなら 2） > ').strip().translate(str.maketrans('０１２３４５６７８９．','0123456789.'));lim=float(x) if x.replace('.','',1).isdigit() else 2.0 if not x else 0.0
@@ -136,7 +145,7 @@ def main(argv,hear=input,secret=getpass.getpass,say=print):
     else:
         if not a.work:say('--work に、新しいフォルダを書いてください。');return 1
         lim=1e9;price=price or (0.,0.);work=a.work;folder=a.work;rec=None;os.environ['TUKUYO_LLM_REPLAY']=str(a.replay.resolve());os.environ.pop('TUKUYO_LLM_RECORD',None);work.mkdir(parents=True,exist_ok=False)
-    data=work/'child';base=('run_tukuyo.py','--runtime-trust-file',TM.ANCHOR,'--data',data);r=TM.run(*base,'init','--individual-id',ID,quiet=True)
+    ps=problems(n);data=work/'child';base=('run_tukuyo.py','--runtime-trust-file',TM.ANCHOR,'--data',data);r=TM.run(*base,'init','--individual-id',ID,quiet=True)
     if r.returncode:say('子が生まれませんでした。\n'+(r.stdout+r.stderr)[-600:]);return 1
     lines=[];tell=lambda x:(lines.append(x),say(x));before=reads(data,ps);purse=Purse(lim,price);purse.model=str(model);ls=[]
     try:ls=lessons(data,a.parent,NAME[a.parent],ps,purse,tell)

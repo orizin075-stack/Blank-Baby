@@ -546,6 +546,11 @@ def sync(data):
       'claim_boundary':{'functional_soul_model':True,'consciousness_established':False,'literal_soul_established':False,'general_l5':False,'general_l6':False}}
     env=_sign(data,payload);p.parent.mkdir(parents=True,exist_ok=True);atomic_write_bytes(p,canon(env)+b'\n');return env
 
+def _only_looked_at(data,k,v):
+    """r43: before, looking at the heart of a child that had felt nothing yet made its files, and they were taken for a change"""
+    if v is not None or k not in ('heart_state','heart_events'):return False
+    from tukuyo_v978.heart_loop import untouched
+    return untouched(data)
 def quick_audit(data):
     ident=_live_identity(data);p=state_path(data)
     if not p.exists():return {'ok':False,'errors':['UNIFIED_STATE_MISSING'],'version':'v1014.4'}
@@ -556,7 +561,7 @@ def quick_audit(data):
     if q.get('identity')!=ident:errs.append('UNIFIED_IDENTITY')
     current=_component_hashes(data)
     for k,v in q.get('component_hashes',{}).items():
-        if v!=current.get(k):errs.append('COMPONENT_DRIFT:'+k)
+        if v!=current.get(k) and not _only_looked_at(data,k,v):errs.append('COMPONENT_DRIFT:'+k)
     try:
         soul=load_soul(data)
         if sha_obj(soul)!=q.get('soul_core_sha256'):errs.append('SOUL_BINDING')
@@ -707,7 +712,7 @@ def _audit_once(data):
         except Exception as e:errs.append('GROUNDED_SENSOR_AUDIT:'+type(e).__name__)
     # Only compare components that existed at last sync. This forces explicit sync after state changes.
     for k,v in q.get('component_hashes',{}).items():
-        if v!=current.get(k):errs.append('COMPONENT_DRIFT:'+k)
+        if v!=current.get(k) and not _only_looked_at(data,k,v):errs.append('COMPONENT_DRIFT:'+k)
     try:
         soul=load_soul(data)
         if sha_obj(soul)!=q.get('soul_core_sha256'):errs.append('SOUL_BINDING')
