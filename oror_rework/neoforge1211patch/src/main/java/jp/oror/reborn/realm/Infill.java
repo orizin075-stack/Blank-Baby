@@ -22,8 +22,9 @@ final class Infill {
      * (r114, the user: "街だけど木が多すぎじゃない？　もっといろいろ建物を置いた方がいいと思う") What a town builds besides the list of its needs, along its streets (tools/mc/shops.py): shops, each with the bench of its trade, a covered market, a house of
      * prayer, a school, baths, a granary, and houses for those who work there. Marked ":9".
      */
-    private static final String[] MORE = {"row_1", "hall_4", "shop_2", "manor_1", "row_2", "hall_2", "home_2", "row_3", "shop_3", "hall_1", "row_1", "home_3", "manor_2", "shop_4", "row_2", "hall_3", "home_1", "row_3", "shop_5", "home_2",
-        "row_1", "hall_5", "shop_1", "row_2", "home_3", "shop_2", "row_3", "home_1", "shop_3", "row_1", "home_2", "shop_4", "row_2", "home_1", "shop_5", "row_3", "home_2", "home_3", "shop_2", "home_1", "shop_3", "home_1", "shop_1", "home_2", "home_1", "home_1"};
+    private static final String[] MORE = {"row_1", "long_1", "shop_2", "manor_2", "hall_4", "row_2", "hall_2", "home_2", "long_2", "shop_3", "row_3", "hall_1", "home_3", "manor_1", "row_1", "shop_4", "hall_3", "row_2", "home_1", "shop_5",
+        "long_2", "home_2", "row_3", "hall_5", "shop_1", "long_1", "row_1", "home_3", "shop_2", "row_2", "home_1", "shop_3", "manor_2", "home_2", "row_3", "shop_4", "home_1", "shop_5", "long_2", "home_2", "row_1", "home_3", "shop_2", "home_1", "shop_3", "row_2",
+        "home_1", "shop_1", "home_2", "home_1", "home_1"};
     /** The sheds: so many at each stage; which, in turn. */
     static final int[] SHEDS = {0, 1, 4, 10, 16, 30}, LEANS = {1, 3, 4, 2, 5, 6, 3, 2};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
