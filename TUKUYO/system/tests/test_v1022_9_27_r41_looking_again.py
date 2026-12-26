@@ -105,4 +105,4 @@ def test_an_old_part_is_not_enough(monkeypatch):
     for v,ok in (('40.0.2',False),('41.0.0',True),('100.1',True),('x',False)):monkeypatch.setitem(sys.modules,'cryptography',types.SimpleNamespace(__version__=v));assert T._has_it()==ok
     assert f'cryptography>={T.NEEDS}' in (Path(__file__).resolve().parents[1]/'requirements.txt').read_text()
 def test_the_measuring_tool():
-    assert all('part_'+k in dir(Z) for k in ('gate','reported','whole','cause','without_a_soul','life','goes_on','cuts','words')) and (Z.SEED,Z.LIVES,Z.BORN)==('r41 judge',20,25) and len(Z.KINDS)==8 and len(Z.QUESTIONS)*len(Z.WAYS)==20
+    assert all('part_'+k in dir(Z) for k in ('gate','reported','whole','cause','without_a_soul','life','goes_on','cuts','words')) and (Z.SEED,Z.LIVES,Z.BORN)==('r41 judge 2',20,25) and len(Z.KINDS)==8 and len(Z.QUESTIONS)*len(Z.WAYS)==20

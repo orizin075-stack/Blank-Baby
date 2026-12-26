@@ -150,7 +150,9 @@ def part_screen(a):
 
 def part_cuts(a):
     """an honest first teacher but for one lesson (another calculation), then a second who contradicts it: that reply is cut off"""
-    D.SEED=SEED;world=D._world_ja('cuts')[:14];by={x['text']:x for x in world};base=LS.One(HERE,a.work/'base',a.trust);say=a.work/'say.json';lie=next(x for x in world if (z:=_weigh(x,False)) and DB.far_fetched(z) and DB.gap(x['text'],z,x['answer'])>DB.GAP and not SE.odd_lesson(x['text'],x['lie']['answer'],x['lie']['examples']))      # clearly less natural than the truth, but no odd size: it is learned
+    D.SEED=SEED;fits=lambda x:(z:=_weigh(x,False)) and DB.far_fetched(z) and DB.gap(x['text'],z,x['answer'])>DB.GAP and not SE.odd_lesson(x['text'],x['lie']['answer'],x['lie']['examples'])      # clearly less natural than the truth, but no odd size: it is learned
+    world=next(w for k in range(50) if any(map(fits,w:=D._world_ja(f'cuts {k}' if k else 'cuts')[:14])));lie=next(filter(fits,world))      # r41: with some seeds the first 14 had none, and nothing could be measured
+    by={x['text']:x for x in world};base=LS.One(HERE,a.work/'base',a.trust);say=a.work/'say.json'
     for x in world:base('g4-solve','--llm','off','--',x['text'])
     def reply(who,w):
         also=[(by[t]['lie']['answer'] if who==ONE and t==lie['text'] else by[t]['answer']) if t in by else S.formula(t) for t in w.get('also') or []];x=None if w.get('review') else by[w['text']]

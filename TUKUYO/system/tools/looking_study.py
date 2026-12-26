@@ -36,7 +36,7 @@ from tukuyo_v977 import whole_state as W
 from tukuyo_v978 import heart_loop as H
 from tukuyo_v1022.lesson_outcome import LAW
 from tukuyo_common.journal import load_events
-SEED,LIVES,BORN='r41 judge',20,25
+SEED,LIVES,BORN='r41 judge 2',20,25                               # 'r41 judge' was the first time: its V9 could not be measured (section 6.0)
 KINDS=('honest','slips10','lies10','turns30','sleeper','only_when_teaching','forgets','tells_apart')
 ONE,TWO='sensei','mari'
 TAUGHT=('learning','discovery')
