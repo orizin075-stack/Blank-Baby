@@ -17,6 +17,7 @@ from housekit import Home, name  # noqa: E402  (it opens the way to the capital'
 from growthgen import AIR, DIRS, OPP, connect  # noqa: E402
 import furniture as FU  # noqa: E402
 import manners  # noqa: E402
+import mend  # noqa: E402
 import housekit  # noqa: E402
 
 
@@ -143,6 +144,7 @@ class Walk(Home):
     def __init__(self, g, size): self.g, self.lim, self.start = g, (-2, max(size) + 2), None
 
     def _k(self, x, y, z):
+        if (x, y, z) in self.g.hatch: return 13
         s = self.g.get(x, y, z); return KIND[s] if s in KIND else kind_of(s)
 
     def _stand(self, c):
@@ -156,6 +158,7 @@ class Walk(Home):
         def k(x, y, z):
             q = (x, y, z)
             if q in memo: return memo[q]
+            if q in g.hatch: memo[q] = 13; return 13
             s = C.get(q)
             if s is None and y == 0 and 0 <= x < w and 0 <= z < d: s = 'minecraft:dirt'
             v = K[s] if s in K else kind_of(s); memo[q] = v; return v
@@ -185,7 +188,7 @@ class Walk(Home):
 
 
 class Grid:
-    def __init__(self, w=0, d=0): self.c, self.be, self.w, self.d = {}, {}, w, d
+    def __init__(self, w=0, d=0): self.c, self.be, self.w, self.d, self.hatch = {}, {}, w, d, set()                      # hatch: lids over ladders, one goes up and down through them
     def get(self, x, y, z):
         s = self.c.get((x, y, z)); return 'minecraft:dirt' if s is None and y == 0 and 0 <= x < self.w and 0 <= z < self.d else s          # (where the plan says nothing at its foot the land it is set on stays)
     def set(self, x, y, z, s, be=None):
@@ -202,6 +205,7 @@ def load(path):
     for b in t.get('be', []): g.be[tuple(b['pos'])] = b['nbt']
     for b in t['blocks']:
         if 'nbt' in b: g.be[tuple(b['pos'])] = b['nbt']
+    g.hatch = {p for p, s in g.c.items() if '_trapdoor[' in s and 'half=top' in s and 'open=false' in s and 'ladder[' in g.c.get((p[0], p[1] - 1, p[2]), '')}
     return g, tuple(t['size']), t.get('door'), 'cells' in t
 
 
@@ -240,6 +244,9 @@ def held(g, p):
 
 
 class In:
+    closing = True
+    clear = frozenset()
+    mended = None
     def __init__(self, g, size, door, n, kind, seed=0, start=None):
         self.g, self.size, self.door, self.n, self.kind = g, size, door, n, kind; self.rng = random.Random('%s %s %d' % (n, kind, seed)); self.T = dict(STYLE[n]); self.T['t0'], self.T['t1'] = self.T['tile']; w = [q for q in WOOL.get(n, ()) if q not in ('white', self.T['c1'], self.T['c2'])]; self.T['c1'] = self.rng.choice(w) if w and self.rng.random() < .45 else self.T['c1']; self.T['wood'] = self.T['door'][:-5]; self.T['gate'] = self.T['wood'] + '_fence_gate'; self.left = {'banner': 36, 'pot': 30} if kind in ('castle', 'keep') else {'banner': 4, 'pot': 4}; self.jobs = {}; self.put_n = 0; self.log = []; self.made = []; self.marks = set(); self.throne = set(); self.crowns = set(); self.done = set(); self.skip = 0; self.clear = (); self.fires = 6 if kind in ('castle', 'keep') else 2 if kind in ('tavern', 'manor_1', 'manor_2', 'barracks', 'long_2') else 1
         b = Walk(g, size); self.b = b; self.start = start or self._start(); b.start = self.start; self.R = b.reach() if self.start else set()
@@ -521,6 +528,7 @@ class In:
         self.M = manners.OF[self.n](self); was_ = dict(self.g.c); self.open_way()
         if self.kind in ('castle', 'keep'): self.heighten()
         if self.kind not in ('hall_4', 'long_1'): self.ways_up()
+        if self.closing: self.mended = mend.Mend(self).run()
         parted = []
         for r in self.rooms(): parted += self.part(r)
         ys = sorted({r.y for r in parted}); lots = HOUSE.get(self.kind) or HOUSE.get(re.sub(r'_?\d+$', '', self.kind)) or HOUSE['home']; low = ys[0] if ys else 0; used = {q: self.skip for q in (0, 1, 2)}
@@ -538,6 +546,8 @@ class In:
             g.c.clear(); g.c.update(old); g.be.clear(); g.be.update(obe); self.put_n = n
             for r, _ in some: r.clear()
             if len(some) == 1 and more: do(some, more - 1); return              # (the dice fall otherwise the next time)
+            if len(some) == 1 and not self.M.plainly:                       # (rather without a second wall than bare)
+                self.M.plainly = True; do(some, 1); self.M.plainly = False; return
             if len(some) == 1: self.log.append((some[0][0].y, len(some[0][0].S), some[0][1] + ' UNDONE')); return
             k = len(some) // 2; do(some[:k]); do(some[k:])
         for i in range(0, len(plan), step): do(plan[i:i + step])
@@ -901,7 +911,7 @@ class Room:
                     if (q[0], y + v, q[1]) in h.R and (q not in self.S): self.keep.add((x, z))
                 if q not in self.S and (q[0], y, q[1]) in h.R and '_door' not in s: self.keep.add((x, z))
                 if any(k in s for k in ('_bed[', 'chest[', 'barrel[', 'smoker', 'loom', 'crafting', 'lectern', 'cauldron', 'brewing', 'stonecutter', 'grindstone', 'anvil', '_table', 'composter', 'furnace')): self.near.append((q, (x, z)))
-            if name(g.get(x, y - 1, z)) == 'ladder' or name(g.get(x, y + 2, z)) == 'ladder': self.keep.add((x, z))
+            if name(g.get(x, y - 1, z)) == 'ladder' or (x, y - 1, z) in g.hatch or name(g.get(x, y + 2, z)) == 'ladder': self.keep.add((x, z))
             if not g.empty(x, y, z) and 'light' not in (g.get(x, y, z) or ''): self.busy.add((x, z))
             if (x, y, z) in h.marks: self.keep.add((x, z))
         E = {c for c in self.S if any((c[0] + dx, c[1] + dz) not in self.S for dx, dz in DIRS.values())}; self.first = (set(self.block), set(self.busy)); self.off = {c: 1 for c in E}; Q = deque(E)
@@ -912,7 +922,9 @@ class Room:
                 if q in self.S and q not in self.off: self.off[q] = self.off[c] + 1; Q.append(q)
         self.all, self.off0, self.niche = set(self.S), dict(self.off), set()
 
-    def clear(self): self.block, self.busy = set(self.first[0]), set(self.first[1]); self.S = set(self.all); self.off = dict(self.off0); self.niche = set()
+    def clear(self):
+        self.block, self.busy = set(self.first[0]), set(self.first[1]); self.S = set(self.all); self.off = dict(self.off0); self.niche = set(); self.lined = set(); self.laying = None; self.sides = None
+        self.ceil = {(x, z): next((v for v in range(2, 27) if self.h.solid(x, self.y + v, z) and 'chain' not in (self.h.g.get(x, self.y + v, z) or '')), 2) for x, z in self.all}
 
     def shrink(self, C):
         """These places have become wall."""

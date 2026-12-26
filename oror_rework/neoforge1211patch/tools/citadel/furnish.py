@@ -58,7 +58,7 @@ def quarter(x, z):
 
 def one(a):
     i, cells, lo, hi, seeds, posts, guns, kings, style, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
-    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, style, kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.hand = quarter(lo[0], lo[2]); h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
+    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, style, kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.hand = quarter(lo[0], lo[2]); h.lining = kd not in ('castle', 'tower', 'gate'); h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
     old = dict(g.c)
     try: h.run()
     except StopIteration as ex: raise RuntimeError(str(a[0])) from ex

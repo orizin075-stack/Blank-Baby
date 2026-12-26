@@ -266,6 +266,14 @@ public final class MinerTest {
         }
     }
 
+    /** While the test runs: who of its people dies, and of what. */
+    @SubscribeEvent
+    public static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (run != null && e.getEntity() instanceof Villager v && run.people.contains(v)) {
+            Realms.LOG.info("MINER-DIED {\"at\":\"{}\",\"of\":\"{}\",\"by\":\"{}\",\"miner\":{}}", v.blockPosition().toShortString(), e.getSource().getMsgId(), e.getSource().getEntity() == null ? "-" : EntityType.getKey(e.getSource().getEntity().getType()).getPath(), VillagerIndustry.miner(v));
+        }
+    }
+
     private static int said;
 
     /** While the test runs: what he could not dig, and why (the base's own questions, one by one). */

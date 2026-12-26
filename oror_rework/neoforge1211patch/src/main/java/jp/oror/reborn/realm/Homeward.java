@@ -111,9 +111,12 @@ final class Homeward {
         if (in == null || in.distSqr(at) < 9 || at.getY() < in.getY() - 4) {        // (below: the mine, a cellar; Mine.mind looks after those)
             return false;
         }
-        Path way = v.getNavigation().createPath(in, 1);
-        if (way != null && way.canReach()) {
-            return false;
+        // (a table may stand on that very place: near it is there; and who can get out before the house is not stranded either)
+        for (BlockPos q : new BlockPos[] {in, front(l, r, at)}) {
+            Path way = q == null ? null : v.getNavigation().createPath(q, 2);
+            if (way != null && (way.canReach() || way.getEndNode() != null && way.getEndNode().asBlockPos().distManhattan(q) <= 3)) {
+                return false;
+            }
         }
         BlockPos to = clear(l, in) ? in : null;
         for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -133,6 +136,17 @@ final class Homeward {
     private static boolean clear(ServerLevel l, BlockPos q) {
         var foot = l.getBlockState(q).getCollisionShape(l, q);
         return (foot.isEmpty() || foot.max(Direction.Axis.Y) <= .2) && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && l.getBlockState(q.below()).isFaceSturdy(l, q.below(), Direction.UP);
+    }
+
+    /** Two steps before the door of the house on whose plot that is. */
+    private static BlockPos front(ServerLevel l, Realm r, BlockPos at) {
+        for (Realm.Lot lot : r.lots) {
+            if (lot.done && !Realm.Lot.bare(lot.plan) && at.getX() >= lot.x && at.getX() < lot.x + lot.w && at.getZ() >= lot.z && at.getZ() < lot.z + lot.d) {
+                Plan p = Plan.of(l, r, Realms.planName(lot.plan));
+                return p == null || !Rampart.fits(p, lot) ? null : Terrace.sill(lot, p).relative(Terrace.out(lot), 2).above();
+            }
+        }
+        return null;
     }
 
     /** Three steps within the door of the house that bed is in. */
