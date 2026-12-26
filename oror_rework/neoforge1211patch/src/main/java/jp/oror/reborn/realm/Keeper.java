@@ -67,21 +67,22 @@ final class Keeper {
             if (now < next || crew.hands.isEmpty()) {
                 return;
             }
+            // (r114, in the tests: while a wood was cleared all four went from tree to load and from load to tree; looked for every ten seconds, not one was ever found free, and nobody tidied the chests all day) whoever has his hands free first
+            Crew.Hand free = null;
+            for (Crew.Hand h : crew.hands) {
+                if (h.load.isEmpty() && h.tree == null) {
+                    free = h;
+                }
+            }
+            if (free == null) {
+                return;
+            }
             next = now + 6000;
             plan(l, r);
             if (errands.isEmpty()) {
                 return;
             }
-            for (Crew.Hand h : crew.hands) {
-                if (h.load.isEmpty() && h.tree == null) {
-                    hand = h;
-                }
-            }
-            if (hand == null) {
-                next = now + 200;
-                errands.clear();
-                return;
-            }
+            hand = free;
             moved = 0;
             hand.lost = 0;
             route(hand.mob.blockPosition());
