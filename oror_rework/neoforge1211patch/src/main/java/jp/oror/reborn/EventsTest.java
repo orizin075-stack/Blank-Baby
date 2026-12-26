@@ -738,9 +738,19 @@ public final class EventsTest {
                 return;
             }
             // struck by the player: true colours, the whole caravan's
-            WanderingTrader v = t.get(0);
-            r.player.moveTo(v.getX() + 4, v.getY(), v.getZ(), 0F, 0F);
-            r.note.put("hurt", v.hurt(l.damageSources().playerAttack(r.player), 1F) + " " + v.getHealth() + "/" + v.getMaxHealth());
+            // (r114: once the one who was struck warded it off, and nobody took it amiss: then the next)
+            StringBuilder b = new StringBuilder();
+            for (WanderingTrader v : t) {
+                r.player.moveTo(v.getX() + 4, v.getY(), v.getZ(), 0F, 0F);
+                boolean hit = v.hurt(l.damageSources().playerAttack(r.player), 1F);
+                b.append(hit).append(' ').append(v.getHealth()).append('/').append(v.getMaxHealth());
+                if (hit) {
+                    break;
+                }
+                b.append(" warded: blocking ").append(v.isBlocking()).append(", still ").append(v.invulnerableTime).append(", spared ").append(v.isInvulnerable()).append(", holds ").append(v.getMainHandItem().getItem())
+                    .append(", under ").append(v.getActiveEffects().stream().map(x -> x.getEffect().getRegisteredName()).toList()).append("; ");
+            }
+            r.note.put("hurt", b.toString());
             r.sub = 3;
             r.count = (int) age;
         } else if (r.sub == 3 && age > r.count + 60) {
