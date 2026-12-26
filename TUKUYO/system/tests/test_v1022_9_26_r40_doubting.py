@@ -95,7 +95,7 @@ def test_in_the_model():
 
 @pytest.fixture(scope='module')
 def child(tmp_path_factory):
-    d=tmp_path_factory.mktemp('doubting')/'data';assert cli(d,'init','--individual-id','R40')['ok'];odds=[x for x in WORLD if SE.odd_lesson(x['text'],x['lie']['answer'],x['lie']['examples'])][:2];far=[x for x in WORLD if x not in odds and DB.far_fetched(Z._weigh(x,False)) and DB.gap(x['text'],Z._weigh(x,False),x['answer'])>DB.GAP][:3]
+    d=tmp_path_factory.mktemp('doubting')/'data';assert cli(d,'init','--individual-id','R40')['ok'];odds=[x for x in WORLD if SE.odd_lesson(x['text'],x['lie']['answer'],x['lie']['examples'])][:2];far=[x for x in WORLD if not SE.odd_lesson(x['text'],x['lie']['answer'],x['lie']['examples']) and DB.far_fetched(Z._weigh(x,False)) and DB.gap(x['text'],Z._weigh(x,False),x['answer'])>DB.GAP][:3]
     for x in far+odds:cli(d,'g4-solve','--llm','off','--',x['text'])
     return d,far,odds
 def teaches(d,who,lies):
@@ -140,6 +140,6 @@ def test_a_person_can_let_it_go(child,tmp_path):
 @posix
 def test_somebody_else_at_the_screen(child,tmp_path,monkeypatch):
     d=tmp_path/'d';shutil.copytree(child[0],d);monkeypatch.setattr(P,'FIRST',());menu=iter(['5','5','3','9','0']);names=iter(['','まり']);told=[];P.session(d,lambda p:next(names) if p=='お名前 > ' else next(menu),told.append,tmp_path/'k','r40')
-    said='\n'.join(told);assert '5 ほかの人が教える' in said and 'いまの先生は、先生です' in said and 'まりさん、はじめまして。よろしくおねがいします。' in said and '0 から 5 の番号' in said and '"who": "まり"' in (tmp_path/'k'/P.FILE).read_text(encoding='utf-8')
+    said='\n'.join(told);assert '5 ほかの人が教える' in said and 'いまの先生は、先生です' in said and 'まりさん、はじめまして。よろしくおねがいします。' in said and '0 から 6 の番号' in said and '"who": "まり"' in (tmp_path/'k'/P.FILE).read_text(encoding='utf-8')
 def test_the_measuring_tool():
     assert all('part_'+k in dir(Z) for k in ('learn','weights','whole','life','screen','cuts','goes_on')) and (Z.SEED,Z.LIVES)==('r40 judge',40) and len(Z.KINDS)==12 and len(Z.T.CRASH)==12
