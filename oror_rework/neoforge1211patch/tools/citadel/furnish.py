@@ -52,9 +52,8 @@ def kind(c, size, lo, hi):
 
 
 def quarter(x, z):
-    """(the user: "デザインは統一しないでね 場所と国に合わせたデザインに") Each quarter of the capital has houses of its own kind: 0 tiled stoves and corner benches, 1 open hearths, 2 black and white tiles; a street or two of its neighbour's among them."""
-    import math
-    return (int((math.atan2(z, x) + math.pi) / (2 * math.pi) * 6) + (x * 7 + z * 13) % 11 // 9) % 3
+    """(the user: "デザインは統一しないでね 場所と国に合わせたデザインに") Each ward of ninety-six by ninety-six has houses of its own kind, never that of the ward beside it: 0 tiled stoves and corner benches, 1 open hearths, 2 black and white tiles; here and there one of another kind among them."""
+    return (x // 96 + 2 * (z // 96) + (x * 7 + z * 13) % 11 // 10) % 3
 
 
 def one(a):
