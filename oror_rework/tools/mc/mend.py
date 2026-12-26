@@ -25,7 +25,7 @@ def air(g, p): s = g.c.get(p); return s in (None, 'minecraft:air', 'minecraft:ca
 
 
 class Mend:
-    def __init__(self, h): self.h, self.g, self.T = h, h.g, h.T; self.n = {'hatch': 0, 'rail': 0, 'door': 0, 'window': 0, 'wall': 0, 'back': 0, 'foot': 0}
+    def __init__(self, h): self.h, self.g, self.T = h, h.g, h.T; self.n = {'hatch': 0, 'rail': 0, 'door': 0, 'window': 0, 'wall': 0, 'back': 0, 'foot': 0, 'dip': 0}
 
     # ---------------------------------------------------------------- tools
     def walk(self): h = self.h; h.b.start = h.start; return h.b.reach()
@@ -88,6 +88,27 @@ class Mend:
                         g.set(*p, up); n += 1
         self.n['foot'] = n
         if n: h.R = self.walk()
+
+    def dips(self):
+        """Grooves a block deep in a floor, that end blind (left where round floors were cut out of square ones; in a bright floor they look like holes): filled level, from the blind end on."""
+        g, h = self.g, self.h; full = {}; G = []; seen = set()
+        def high(x, y, z):                                                  # the floor beside, a block higher
+            if (x, y, z) in full: return True
+            s = g.get(x, y, z); return bool(s) and self.full(s) and h.solid(x, y, z) and (x, y + 1, z) in h.R
+        def free(x, y, z):
+            return (x, y, z) in h.R and (x, y, z) not in full and air(g, (x, y, z)) and air(g, (x, y + 1, z)) and air(g, (x, y + 2, z)) and (x, y, z) not in h.clear and h.solid(x, y - 1, z) and not self.guarded(x, y, z) and not self.near((x, y, z)) and self.roof(x, y + 1, z) \
+                and not any('_door[' in (g.get(x + dx, y, z + dz) or '') or 'stairs' in (g.get(x + dx, y, z + dz) or '') or 'ladder' in (g.get(x + dx, y, z + dz) or '') for dx, dz in DIRS.values())
+        for p in sorted(h.R):
+            if p in seen or not free(*p): continue
+            Q = [p]; L = []
+            while Q and len(L) < 60:
+                x, y, z = Q.pop()
+                if (x, y, z) in full or not free(x, y, z): continue
+                N = [(x + dx, y, z + dz) for dx, dz in DIRS.values()]; H = [q for q in N if high(*q)]
+                if len(H) < 3: continue
+                full[(x, y, z)] = s = full.get(H[0]) or g.get(*H[0]); L.append(((x, y, z), s)); seen.add((x, y, z)); Q += [q for q in N if q not in H]
+            if L: G.append(L)
+        self.batch(G, 'dip')
 
     def hatches(self):
         g, h = self.g, self.h; L = []
@@ -207,7 +228,7 @@ class Mend:
     def run(self):
         h = self.h
         if not h.start: return self.n
-        h.R = self.walk(); h.rooms_ = None; rooms = h.rooms(); self.within = {(x, r.y, z) for r in rooms if not r.gallery for x, z in r.S}; self.feet(rooms); self.hatches()
+        h.R = self.walk(); h.rooms_ = None; rooms = h.rooms(); self.within = {(x, r.y, z) for r in rooms if not r.gallery for x, z in r.S}; self.feet(rooms); self.dips(); self.hatches()
         self.rails(rooms)
-        if not h.kind.startswith(STALLS): self.close([r for r in rooms if not r.gallery])
+        if not h.kind.startswith(STALLS) and (h.n, h.kind) != ('dark', 'home_1'): self.close([r for r in rooms if not r.gallery])
         h.R = self.walk(); return self.n

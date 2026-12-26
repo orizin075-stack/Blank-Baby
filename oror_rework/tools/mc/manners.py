@@ -45,7 +45,9 @@ class Manner(Finery):
         if self.hand is None: self.hand = sum(map(ord, k)) + getattr(h, 'skip', 0)
 
     def room(self, r, use):
-        r.plain = use in ROUGH; r.lined = set(); self.shell(r, use); self.bays(r, use); self.ceiling(r, use); self.fixed(r, use); self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
+        r.plain = use in ROUGH; r.lined = set(); cloth = self.h.n == 'dark' and self.h.kind == 'home_1'      # (a tent keeps its cloth)
+        if not cloth: self.shell(r, use); self.bays(r, use); self.ceiling(r, use)
+        self.fixed(r, use); self.h.furnish(r, use); self.beds(r, use); self.windows(r, use); self.upper(r, use); self.floor(r, use); self.light(r, use); self.finish(r, use); self.dim(r)
 
     # ---------------------------------------------------------------- what each does in its own way (here: the west's)
     def shell(self, r, use): pass
@@ -99,7 +101,7 @@ class Manner(Finery):
     def paint(self, r, pat):
         """Walls that are not seen from without (two thick, or another room behind): pat(along the wall, height, how high the room is there, whither the wall looks) -> state or nothing."""
         if not getattr(self.h, 'paint', True): return
-        sp = self.spans(r); th = self.thick(r)
+        sp = self.spans(r, True); th = self.thick(r)                        # (one passes along it or not: paint takes no room)
         for c, f, b in self.edges(r):
             d = DIRS[f]; u = c[0] if d[0] == 0 else c[1]; self.at_wall(sp, c, f)
             for v in range(min(r.ceil[c], 12)):
@@ -393,7 +395,7 @@ class West(Manner):
                 return self.relief(u, v, t, f, 6, 3, dado, 'stripped_oak_log[axis=y]', C, 'oak_stairs', 'stripped_oak_log[axis=%s]' % ax(f), flank='yellow_terracotta')
             if self.shown(use) and self.covers(r, 7) > .45: self.paint(r, fields); self.line(r, fields, 7, .05)
             if use in ('banquet', 'council', 'chapel', 'library', 'mess', 'kitchens', 'tap', 'throne'): self.lay(r, lambda x, z, o, a, b: 'stripped_oak_log[axis=x]' if o == 1 else 'red_terracotta' if (x + z) % 2 else 'polished_diorite')
-            elif use in FINE: self.lay(r, lambda x, z, o, a, b: 'dark_oak_planks' if o == 1 else 'stripped_oak_log[axis=%s]' % ('x' if ((x // 2 + z // 2) % 2) else 'z'))                       # parquet
+            elif use in FINE: self.lay(r, lambda x, z, o, a, b: 'spruce_planks' if o == 1 else 'stripped_oak_log[axis=%s]' % ('x' if ((x // 2 + z // 2) % 2) else 'z'))                       # parquet
         elif use in ('living', 'bedroom', 'study', 'pass', 'school', 'library'): self.lay(r, lambda x, z, o, a, b: 'stripped_oak_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z') if self.way != 1 else 'oak_planks')
         else: self.lay(r, lambda x, z, o, a, b: ('bricks', 'bricks', 'red_terracotta')[(x + 2 * z) % 3] if self.way == 0 else 'stone_bricks' if (x * 3 + z * 5) % 7 else 'polished_andesite') if self.way < 2 and r.y <= 3 else None
         if not self.castle and not self.poor and (use in FINE or use in ('dorm', 'shop')): self.paint(r, self.stube); self.line(r, self.stube, 7, .2)
@@ -470,10 +472,10 @@ class Wa(Manner):
     def doma(self, use): return use in WORK
 
     def shell(self, r, use):
-        if (use in ('kitchens', 'store', 'granary', 'tack') if self.castle else self.doma(use) or use == 'mess'): return self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 3) % 11 else 'coarse_dirt') if r.y <= 3 and use != 'smithy' else None       # the floor of beaten earth
-        if use in ('pass',): return self.lay(r, lambda x, z, o, a, b: 'stripped_dark_oak_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z'))
+        if (use in ('kitchens', 'store', 'granary', 'tack') if self.castle else self.doma(use) or use == 'mess'): return self.lay(r, lambda x, z, o, a, b: 'packed_mud') if r.y <= 3 and use != 'smithy' else None       # the floor of beaten earth
+        if use in ('pass',): return self.lay(r, lambda x, z, o, a, b: 'stripped_spruce_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z'))
         def mats(x, z, o, a, b):                                            # mats, two by one, this way and that, a rim of boards where the room is wide
-            if o == 1 and len(r.S) >= 50: return 'stripped_dark_oak_log[axis=%s]' % ('x' if self.axis(r) == 0 else 'z')
+            if o == 1 and len(r.S) >= 50: return 'spruce_planks'
             k = (x + z) % 4; return 'stripped_birch_log[axis=x]' if k < 2 and (x - z) % 4 in (0, 1, 2, 3) and ((x - z) // 2) % 2 == 0 else 'stripped_birch_log[axis=z]'
         self.lay(r, mats)
         if self.castle and use in FINE: self.fusuma(r)
@@ -527,8 +529,8 @@ class Heian(Manner):
 
     def shell(self, r, use):
         ax = 'x' if self.axis(r) == 0 else 'z'
-        if use in (('kitchens',) if self.castle else WORK): return self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 3) % 9 else 'coarse_dirt') if r.y <= 2 and use != 'smithy' else None
-        self.lay(r, lambda x, z, o, a, b: 'stripped_dark_oak_log[axis=%s]' % ax if o == 1 or b % 5 == 4 else 'stripped_spruce_log[axis=%s]' % ax)       # long dark boards, polished
+        if use in (('kitchens',) if self.castle else WORK): return self.lay(r, lambda x, z, o, a, b: 'packed_mud') if r.y <= 2 and use != 'smithy' else None
+        self.lay(r, lambda x, z, o, a, b: 'spruce_planks' if o == 1 or b % 5 == 4 else 'stripped_spruce_log[axis=%s]' % ax)       # long dark boards, polished
         def cloth(u, v, t, f):                                              # curtains hung before the walls, pale, with bands of purple; a blind of reeds over them
             if u % 6 == 0 and v <= 4: return 'stripped_spruce_log[axis=y]'
             if v == 0: return 'birch_planks'
@@ -573,7 +575,7 @@ class Kara(Manner):
     BEAM = ('dark_prismarine', 'blue_concrete', 'blue_concrete', 'yellow_concrete', 'blue_concrete', 'blue_concrete', 'dark_prismarine', 'green_concrete')
 
     def shell(self, r, use):
-        if self.castle and use in FINE: self.lay(r, lambda x, z, o, a, b: 'polished_deepslate' if o == 1 else 'polished_andesite' if (x // 2 + z // 2) % 2 else 'smooth_stone')
+        if self.castle and use in FINE: self.lay(r, lambda x, z, o, a, b: 'stone_bricks' if o == 1 else 'polished_andesite' if (x // 2 + z // 2) % 2 else 'smooth_stone')
         else: self.lay(r, lambda x, z, o, a, b: 'stone_bricks' if o == 1 else 'smooth_stone')
         ax = lambda f: 'x' if f in ('north', 'south') else 'z'
         if self.castle and self.shown(use):                                 # the palace: red wall in frames of gold, round windows let into it with a jar in each
@@ -798,9 +800,9 @@ class Terra(Manner):
         if use not in ('living', 'bedroom', 'royal', 'solar', 'council', 'pass', 'study', 'banquet', 'tap'): return
         P = [('red', 'red', 'orange', 'yellow', 'orange'), ('brown', 'white', 'brown', 'orange', 'orange'), ('orange', 'yellow', 'red', 'yellow', 'orange')][self.hand % 3]
         if self.castle and len(r.S) >= 60:                                  # a great weaving as the Pueblos make them: diamonds in steps, one within another, a dark border with a broken line in it
-            Q = [('red', 'black', 'white', 'red', 'orange'), ('brown', 'white', 'black', 'orange', 'brown'), ('orange', 'black', 'yellow', 'red', 'white')][(self.hand + r.y // 5 + len(r.S)) % 3]
+            Q = [('red', 'brown', 'white', 'red', 'orange'), ('brown', 'white', 'red', 'orange', 'brown'), ('orange', 'brown', 'yellow', 'red', 'white')][(self.hand + r.y // 5 + len(r.S)) % 3]
             def dia(u, v, w, d):
-                if min(u, v, w - 1 - u, d - 1 - v) == 0: return 'black' if (u + v) % 4 else 'white'
+                if min(u, v, w - 1 - u, d - 1 - v) == 0: return 'brown' if (u + v) % 4 else 'white'
                 a, b = abs(2 * u - (w - 1)) // 2, abs(2 * v - (d - 1)) // 2; a, b = (a % 5, b) if w > d + 3 else (a, b % 5) if d > w + 3 else (a, b); return Q[(a + b // 2 * 2) % 5]
             return self.field(r, dia, 2, 11)
         self.field(r, lambda u, v, w, d: P[(v if w >= d else u) % 5], 2, 5)                          # a blanket in stripes
@@ -910,7 +912,7 @@ class Jungle(Manner):
             red = lambda u, v, t, f: 'polished_granite' if v == 0 else 'dark_oak_log[axis=y]' if u % 6 == 0 else 'yellow_terracotta' if v == t - 1 or v == 1 or (abs(u % 6 - 3) + abs(v - 3)) == 1 else 'red_terracotta'
             if self.shown(use) and self.covers(r, 7) > .45: self.paint(r, lacquer); self.line(r, lacquer, 7, .05)
             return
-        self.lay(r, lambda x, z, o, a, b: ('stripped_dark_oak_log' if o == 1 else 'stripped_acacia_log' if b % 3 == 1 else 'stripped_jungle_log') + '[axis=%s]' % ax)
+        self.lay(r, lambda x, z, o, a, b: ('stripped_mangrove_log' if o == 1 else 'stripped_acacia_log' if b % 3 == 1 else 'stripped_jungle_log') + '[axis=%s]' % ax)
         def teak(u, v, t, f):                                               # panels: a frame of posts and rails, the boards in it set back and carved
             d = abs(self.bay(u, 4)[0])
             if d == 2: return 'dark_oak_log[axis=y]'
@@ -1032,8 +1034,8 @@ class Dark(Manner):
                     if t: self.set(c[0], r.y + 2 + (v > 3), c[1], t)
 
     def floor(self, r, use):
-        if self.castle: self.runner(r, 'purple', 'black') or use in ('royal', 'council', 'solar') and self.field(r, lambda u, v, w, d: 'black' if min(u, v, w - 1 - u, d - 1 - v) != 1 else 'purple', 2, 9)
-        elif use in ('living', 'bedroom', 'royal', 'study'): self.field(r, lambda u, v, w, d: ('black', 'gray')[(u * 3 + v * 5) % 7 == 0] if (u, v) not in ((0, 0), (w - 1, d - 1)) else None, 2, 4)       # a worn black cloth
+        if self.castle: self.runner(r, 'purple', 'magenta') or use in ('royal', 'council', 'solar') and self.field(r, lambda u, v, w, d: 'purple' if min(u, v, w - 1 - u, d - 1 - v) != 1 else 'magenta', 2, 9)
+        elif use in ('living', 'bedroom', 'royal', 'study'): self.field(r, lambda u, v, w, d: ('purple', 'gray')[(u * 3 + v * 5) % 7 == 0] if (u, v) not in ((0, 0), (w - 1, d - 1)) else None, 2, 4)       # a worn cloth
 
     def light(self, r, use):
         lamp = self.T['lamp'] + '[hanging=true,waterlogged=false]'; n = 0
@@ -1053,7 +1055,7 @@ class Ash(Dark):
 
     def shell(self, r, use):                                                # plates of iron, rusted; a way of grating down the middle
         x0, x1, z0, z1 = self.box(r); n = (z1 - z0 if self.axis(r) == 0 else x1 - x0) // 2
-        self.lay(r, lambda x, z, o, a, b: 'smooth_basalt' if o == 1 else ('waxed_exposed_copper_grate' if a % 4 else 'waxed_exposed_cut_copper') if b == n and r.y > 1 else 'waxed_exposed_cut_copper' if b == n else 'polished_basalt[axis=%s]' % ('x' if self.axis(r) == 0 else 'z') if (b - n) % 4 == 2 else 'smooth_basalt')
+        self.lay(r, lambda x, z, o, a, b: 'smooth_basalt' if o == 1 else ('waxed_exposed_chiseled_copper' if a % 4 else 'waxed_exposed_cut_copper') if b == n and r.y > 1 else 'waxed_exposed_cut_copper' if b == n else 'polished_basalt[axis=%s]' % ('x' if self.axis(r) == 0 else 'z') if (b - n) % 4 == 2 else 'smooth_basalt')
         def rust(u, v, t, f):                                               # between columns of basalt a plate let in, a lamp behind it, a grate over it
             k, whole = self.bay(u, 5); d = abs(k)
             if whole and d <= 1 and self.tall >= 4 and v == 2: return self.hollow('waxed_exposed_copper') if d == 0 else 'waxed_exposed_copper' if self.flat else 'waxed_exposed_copper_trapdoor' + TR % (f, 'bottom', 'true')
@@ -1107,7 +1109,7 @@ class Ash(Dark):
                 for v in range(3, top): self.set(c[0], r.y + v, c[1], 'chain[axis=y,waterlogged=false]')
                 if n < 3: self.set(c[0], r.y + 2, c[1], self.T['lamp'] + '[hanging=true,waterlogged=false]') if top > 3 else None; n += 1
 
-    def floor(self, r, use): self.castle and self.runner(r, 'red', 'black', uses=('throne', 'council', 'royal', 'banquet'))
+    def floor(self, r, use): self.castle and self.runner(r, 'red', 'orange', uses=('throne', 'council', 'royal', 'banquet'))
 
     def light(self, r, use):
         for c in self.spots(r, 9, 2)[:4]:

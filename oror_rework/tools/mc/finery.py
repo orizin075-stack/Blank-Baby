@@ -33,12 +33,12 @@ class Finery:
     tall = 5
 
     # ---------------------------------------------------------------- where in its wall a place is
-    def spans(self, r):
+    def spans(self, r, ways=False):
         """{(place, whither the wall looks): (first, last, how high it is all along)} of the plain stretch of wall it belongs to: from window to window, from door to corner."""
         L = {}; h = self.h
         for c, f, b in self.edges(r):
             u, w = (c[0], b[1]) if DIRS[f][0] == 0 else (c[1], b[0]); n = min(4, r.ceil.get(c, 3))
-            if c in r.keep or any(not h.solid(b[0], r.y + v, b[1]) or self.clear(b, r.y + v) or 'door' in (self.g.get(b[0], r.y + v, b[1]) or '') for v in range(n)): continue
+            if c in r.keep and not ways or any(not h.solid(b[0], r.y + v, b[1]) or self.clear(b, r.y + v) or 'door' in (self.g.get(b[0], r.y + v, b[1]) or '') for v in range(n)): continue
             L.setdefault((f, w), []).append((u, c))
         out = {}
         for (f, _w), P in L.items():
@@ -153,7 +153,7 @@ class Finery:
             for e in L + [None]:
                 if e and (not run or e[0] == run[-1][0] + 1) and r.ceil[e[1]] >= 4 and all(self.sound(e[2], r.y + v) for v in (2, 3)): run.append(e); continue
                 if len(run) >= 4:
-                    m = (run[0][0] + run[-1][0]) // 2; P = [e2 for e2 in run if (e2[0] - m + 2) % 4 == 0 or e2 in (run[0], run[-1]) and len(run) >= 6 and (e2[0] - m + 2) % 4 in (0, 2)]
+                    m = (run[0][0] + run[-1][0]) // 2; P = [e2 for e2 in run if (e2[0] - m + 1) % 3 == 0 or e2 in (run[0], run[-1]) and len(run) >= 6]
                     for u, c, b in P:
                         H = min(r.ceil[c], 7 if r.high > 9 else 9)
                         if not all(g.empty(c[0], r.y + v, c[1]) for v in range(2, H)): continue
