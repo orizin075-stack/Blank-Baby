@@ -277,10 +277,11 @@ def talk(data,hear,say,to):
     r=tell(data,to);s=r['story'];n=len(s['told']);asked=[]
     for l in r['lines']:say(l)
     def ask(prompt,most):
-        while True:
+        for _ in range(5):                                            # five times something else: back
             x=hear(prompt).strip().translate(str.maketrans('０１２３４５６７８９','0123456789'))
             if x=='' or x.isdigit() and 0<=int(x)<=most:return int(x or 0)
             say(f'0 から {most} の番号を書いてください。')
+        return 0
     while True:
         x=ask((f'くわしく聞きたい番号（1〜{n}）、' if n else '')+f'{MOST+1} もしもの話をする、0 もどる > ',MOST+1)
         if x==0:return asked

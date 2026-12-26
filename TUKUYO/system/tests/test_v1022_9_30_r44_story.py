@@ -73,6 +73,10 @@ def test_commands(child):
 # ------------------------------------------------------------------ at the screen
 def test_what_changed_since_is_said_and_asked(child,tmp_path):
     d=twin(child,tmp_path);it=iter(['1','x','8','1','0','0','1','8','2','3','0','2','']);said=[];q=T.talk(d,lambda p:next(it),said.append,'先生');assert q[0]=={'about':1} and q[1]['what_if']==[2,3,0,20.0] and any('えらぶものがありません' in l for l in said) and any(l.startswith('もし、これが無') for l in said) and any('生まれたときのわたし' in l for l in said) and T.audit(d)==[]
+def test_who_never_writes_a_number_comes_back(child,tmp_path):
+    n=[0]
+    def hear(p):n[0]+=1;return 'さあ'
+    assert T.talk(twin(child,tmp_path),hear,lambda l:None,'x')==[] and n[0]==5
 def test_the_menu(tmp_path):
     from tukuyo_g4 import person as Q
     d=tmp_path/'d';assert cli(d,'init')['ok'];p=Z.Person(['7','8','0'],lambda k,n:'1',['0']);Q.session(d,p.hear,p.say,tmp_path/'rec','r44');assert '7 わたしの話を聞く' in Q.MENU and any('0 から 7 の番号' in l for l in p.shown) and any('まだ、話せるようなことは' in l for l in p.shown) and W.audit(d)['ok']
