@@ -304,7 +304,14 @@ final class Works {
                 return 12;
             }
             case EARTH -> {
-                Terrace.Op o = earth.get(dug++);
+                Terrace.Op o = earth.get(dug);
+                if (seen && !o.state().getCollisionShape(l, o.at()).isEmpty()) {
+                    if (!l.getEntitiesOfClass(Player.class, new AABB(o.at())).isEmpty()) {
+                        return -1;                                     // someone stands there: the diggers wait
+                    }
+                    aside(l, o.at());
+                }
+                dug++;
                 if (o.state().isAir()) {
                     if (s.block.is(BlockTags.BASE_STONE_OVERWORLD) || s.block.is(Blocks.SANDSTONE)) {
                         r.store += 0.5;                                // the stone they dig out is stone to build with
@@ -325,6 +332,9 @@ final class Works {
                 BlockState here = l.getBlockState(s.at);
                 if (r.store < 1 || here != s.block && !s.block.getCollisionShape(l, s.at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(s.at)).isEmpty()) {
                     return -1;                                         // no material; or someone stands there: the builders wait
+                }
+                if (seen && here != s.block && !s.block.getCollisionShape(l, s.at).isEmpty()) {
+                    aside(l, s.at);
                 }
                 if (part == lot.step) {
                     lot.step++;
@@ -649,6 +659,19 @@ final class Works {
             case 3 -> new BlockPos(lot.x + lot.w, lot.y, lot.z + lot.d / 2);
             default -> new BlockPos(lot.x + lot.w / 2, lot.y, lot.z + lot.d);
         };
+    }
+
+    /** (r114, in the tests: a builder choked in the bank his fellows were heaping up) Whoever of them stands where a block comes steps up on it, or beside it. */
+    private static void aside(ServerLevel l, BlockPos at) {
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(at).deflate(.02), x -> !(x instanceof Player) && !x.isPassenger())) {
+            for (int[] o : new int[][] {{0, 1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {1, 1, 0}, {-1, 1, 0}, {0, 1, 1}, {0, 1, -1}, {0, 2, 0}, {0, 3, 0}}) {
+                BlockPos to = at.offset(o[0], o[1], o[2]);
+                if (l.noCollision(e, e.getDimensions(e.getPose()).makeBoundingBox(to.getX() + .5, to.getY(), to.getZ() + .5).deflate(.01)) && (o[0] == 0 && o[2] == 0 || !l.getBlockState(to.below()).getCollisionShape(l, to.below()).isEmpty())) {
+                    e.teleportTo(to.getX() + .5, to.getY(), to.getZ() + .5);
+                    break;
+                }
+            }
+        }
     }
 
     /** Whoever was walled in comes out at the door. */

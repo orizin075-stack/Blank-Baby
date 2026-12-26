@@ -530,14 +530,19 @@ final class Terrace {
         return g;
     }
 
+    /** (the tests) Why the last steps end where they do. */
+    static String ended = "";
+
     /** From the floor before the door to the ground as it is there, a step a block, down or up. */
     private static BlockPos steps(ServerLevel l, Realm r, Lot lot, Plan p, Stones k, int half, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, Set<Long> own,
                                   Direction out, BlockPos from) {
         Direction side = out.getClockWise();
         int cur = lot.y;
         BlockPos c = from;
+        ended = "far";
         for (int i = 0; i < 28; i++, c = c.relative(out)) {
             if (taken.test(c.getX(), c.getZ())) {
+                ended = "a neighbour at " + i;
                 break;
             }
             int[] gs = new int[2 * half + 1];
@@ -553,6 +558,7 @@ final class Terrace {
                 }
             }
             if (n == 0) {
+                ended = "no ground at " + i + " " + Land.met();
                 break;
             }
             java.util.Arrays.sort(gs, 0, n);
@@ -565,6 +571,7 @@ final class Terrace {
                 if (drop && i < 24 && i > 0) {
                     continue;
                 }
+                ended = "ground at " + i;
                 break;
             }
             boolean down = g < cur;

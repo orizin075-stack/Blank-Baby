@@ -500,6 +500,24 @@ final class Land {
 
     /** Takes a whole tree away, so that no crown is left hanging over a new roof; the logs that came of it (none: it was no tree, or part of a house). */
     static ItemStack fell(ServerLevel l, BlockPos at) {
+        boolean sure = SURE.contains(at.asLong());
+        ItemStack wood = whole(l, at);
+        SURE.remove(at.asLong());
+        if (wood.isEmpty() && sure && earth(l.getBlockState(at.below()))) {
+            // (r114, in the tests: a trunk before a smithy's door, and beside it a boulder: "part of a house", and it stood there for good) it grew on this ground, that was seen: the trunk itself comes down, no more
+            BlockPos.MutableBlockPos m = at.mutable();
+            int n = 0;
+            while (n < 24 && l.getBlockState(m).is(BlockTags.LOGS) && !Realms.built(l, m)) {
+                wood = new ItemStack(l.getBlockState(m).getBlock(), ++n);
+                l.levelEvent(2001, m, Block.getId(l.getBlockState(m)));
+                air(l, m.immutable());
+                m.move(0, 1, 0);
+            }
+        }
+        return wood;
+    }
+
+    private static ItemStack whole(ServerLevel l, BlockPos at) {
         Set<BlockPos> logs = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
         todo.add(at.immutable());
@@ -537,7 +555,7 @@ final class Land {
                 }
             }
         }
-        if (!SURE.remove(at.asLong()) && leaves.size() < 6 || logs.isEmpty()) {
+        if (!SURE.contains(at.asLong()) && leaves.size() < 6 || logs.isEmpty()) {
             return ItemStack.EMPTY;
         }
         ItemStack wood = new ItemStack(l.getBlockState(at).getBlock(), Math.min(64, logs.size()));

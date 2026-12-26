@@ -107,6 +107,9 @@ public final class CiDriver {
                 case "godraid" -> "oror godraid test";
                 case "realms" -> "oror realms test";
                 case "sites" -> "oror sites test";
+                case "sitesa" -> "oror sites test folk folk_wa folk_heian folk_kara";
+                case "sitesb" -> "oror sites test folk_sand folk_terra folk_snow folk_jungle";
+                case "sitesc" -> "oror sites test dark dark_ash dark_ice";
                 case "keeps" -> "oror sites keeps";
                 case "miners" -> "oror miners test";
                 case "castledrake" -> "oror sites drakes folk folk_wa folk_kara folk_sand folk_snow";
@@ -210,7 +213,7 @@ public final class CiDriver {
             case "godraid" -> GodRaidTest.resultLogged;
             case "realms" -> jp.oror.reborn.realm.RealmTest.resultLogged;
             case "miners" -> jp.oror.reborn.realm.MinerTest.resultLogged;
-            case "sites", "keeps", "castledrake", "castlewara", "castlewarb", "castlewarc" -> jp.oror.reborn.realm.SiteTest.resultLogged;
+            case "sites", "sitesa", "sitesb", "sitesc", "keeps", "castledrake", "castlewara", "castlewarb", "castlewarc" -> jp.oror.reborn.realm.SiteTest.resultLogged;
             case "people" -> jp.oror.reborn.people.PeopleTest.resultLogged;
             case "domains" -> jp.oror.reborn.movie.DomainTest.resultLogged;
             case "wildraid" -> WildRaidTest.resultLogged;

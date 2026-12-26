@@ -55,7 +55,7 @@ public final class RealmTest {
         int stage;
         // the town's defence (the villagers' only): do they draw the guns they made, and fire them?
         long defendAt;
-        int withGuns, drawn, shotsBefore, shots, folk;
+        int withGuns, drawn, shotsBefore, shots, folk, met;
         final List<Mob> foes = new ArrayList<>();
     }
 
@@ -235,6 +235,9 @@ public final class RealmTest {
         r.drawn = Math.max(r.drawn, (int) folk.stream().filter(v -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(v.getMainHandItem().getItem()).getNamespace().equals("superbwarfare")).count());
         r.shots = Math.max(r.shots, folk.stream().mapToInt(jp.oror.reborn.RealmBridge::shots).sum() - r.shotsBefore);
         long left = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).count();
+        if (now % 5 == 0 && r.met == 0) {
+            r.met = (int) folk.stream().filter(v -> jp.oror.reborn.RealmBridge.hasGun(v) && !v.isSleeping() && r.foes.stream().anyMatch(h -> h.isAlive() && h.distanceToSqr(v) < 400 && v.hasLineOfSight(h))).count();
+        }
         if ((now - r.defendAt) % 80 == 40) {
             for (net.minecraft.world.entity.npc.Villager v : folk) {
                 Mob near = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).min(java.util.Comparator.comparingDouble(v::distanceToSqr)).orElse(null);
@@ -244,7 +247,9 @@ public final class RealmTest {
         if (left > 0 && now - r.defendAt < 1200) {
             return false;
         }
-        boolean pass = r.withGuns == 0 || r.drawn > 0 && r.shots > 0;
+        // (r114: of a town of three, all of them at home sixty blocks off, nobody saw a husk before the gunners had them) only who had one before him can have left his gun in his pocket
+        boolean pass = r.withGuns == 0 || r.met == 0 || r.drawn > 0 && r.shots > 0;
+        Realms.LOG.info("REALM-DEFENCE-MET {}", r.met);
         Realms.LOG.info("REALM-DEFENCE {\"place\":\"{}\",\"villagers\":{},\"withGuns\":{},\"drawn\":{},\"rounds\":{},\"husks\":{},\"left\":{},\"ticks\":{},\"pass\":{}}", Realms.name(l, m), r.folk, r.withGuns, r.drawn, r.shots, r.foes.size(), left, now - r.defendAt, pass);
         if (!pass) {
             r.failed.add("the guns stay in their pockets");

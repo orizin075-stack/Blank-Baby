@@ -50,6 +50,7 @@ public final class SiteTest {
         int built, wanted, floating, unreached;
         Works work;
         Lot lot;
+        String ended = "";
         // the castle's war
         boolean war, drakes;
         double near;
@@ -72,7 +73,16 @@ public final class SiteTest {
             quiet(run.level, true);
             resultLogged = false;
             return 1;
-        })).then(Commands.literal("keeps").requires(s -> s.hasPermission(2)).executes(c -> {
+        }).then(Commands.argument("lands", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+            // (sitesa, sitesb, sitesc) some of the countries, each on the land it has in the whole test: three runs beside one another in place of a long one
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            quiet(run.level, true);
+            List<String> lands = List.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "lands").split(" "));
+            run.styles.removeIf(x -> !lands.contains(x.id()));
+            resultLogged = false;
+            return 1;
+        }))).then(Commands.literal("keeps").requires(s -> s.hasPermission(2)).executes(c -> {
             run = new Run();
             run.level = c.getSource().getServer().overworld();
             run.what = FOR_KEEPS;
@@ -165,7 +175,7 @@ public final class SiteTest {
         Style s = r.styles.get(r.at);
         switch (r.stage) {
             case 0 -> {
-                r.from = new BlockPos(3000 * (r.at + 1), 64, -9000);
+                r.from = new BlockPos(3000 * (new ArrayList<>(Style.ALL.values()).indexOf(s) + 1), 64, -9000);
                 r.ring = 0;
                 r.stage = 1;
             }
@@ -368,6 +378,7 @@ public final class SiteTest {
                 lot.plan = w;
                 r.lot = lot;
                 r.work = new Works(l, r.realm, lot, p);
+                r.ended = Terrace.ended;
             }
             case 4 -> war(r, s, now);
             case 5 -> {
@@ -523,6 +534,29 @@ public final class SiteTest {
                 }
                 b.append("] ");
             }
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+            net.minecraft.core.Direction d = Terrace.out(lot), side = d.getClockWise();
+            for (int q = -1; q <= 1; q++) {
+                for (int f = -1; f <= Math.min(26, foot.distManhattan(sill)) + 3; f++) {
+                    StringBuilder col = new StringBuilder();
+                    String was = "";
+                    for (int y = Math.min(foot.getY(), sill.getY()) - 9; y <= Math.max(foot.getY(), sill.getY()) + 7; y++) {
+                        BlockState o = l.getBlockState(m.set(sill.getX() + d.getStepX() * f + side.getStepX() * q, y, sill.getZ() + d.getStepZ() * f + side.getStepZ() * q));
+                        String is = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(o.getBlock()).getPath();
+                        if (!is.equals(was)) {
+                            col.append(y).append(' ').append(is).append(", ");
+                            was = is;
+                        }
+                    }
+                    Realms.LOG.info("SITE-SHUT-AT {\"side\":{},\"out\":{},\"at\":\"{}, {}\",\"up\":\"{}\"}", q, f, m.getX(), m.getZ(), col);
+                }
+            }
+            for (Lot o : r.realm.lots) {
+                if (o != lot && !o.bare() && foot.getX() >= o.x - 4 && foot.getX() < o.x + o.w + 4 && foot.getZ() >= o.z - 4 && foot.getZ() < o.z + o.d + 4) {
+                    Realms.LOG.info("SITE-SHUT-BY {\"what\":\"{}\",\"from\":\"{}, {}, {}\",\"size\":\"{} {} {}\"}", o.plan, o.x, o.y, o.z, o.w, o.h, o.d);
+                }
+            }
+            Realms.LOG.info("SITE-SHUT-WHY {\"steps\":\"{}\",\"road\":\"{}\"}", r.ended, r.work.road());
             Realms.LOG.info("SITE-SHUT {\"style\":\"{}\",\"what\":\"{}\",\"foot\":\"{}\",\"sill\":\"{}\",\"way\":\"{}\",\"before\":\"{}\"}", s.id(), lot.plan, foot.toShortString(), sill.toShortString(), lastWay, b);
         }
         if (!ok) {
