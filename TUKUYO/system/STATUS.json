@@ -211,7 +211,7 @@
   "release_revision": "v1022.8.7+gen4-r25",
   "release_role": "GEN4_ADAPTIVE_LIFE_FUSION_EXPERIMENTAL",
   "release_signer_scope": "a new development key of this line (TUKUYO/deliverables/TUKUYO_TRUST_ANCHOR.txt), made at r18 when the key of r13-r17 (its public half kept as TUKUYO_v1022_8_7_r13_to_r17_TRUST_ANCHOR.txt, for those versions only) was lost with a session, as the one before it; earlier anchors are kept for the history only. Not the original publisher; re-sign with your own key to adopt",
-  "release_version": "v1022.8.7+gen4-r42",
+  "release_version": "v1022.8.7+gen4-r43",
   "replay_resistance": "EXPECTED_EXTERNAL_CHALLENGE_REQUIRED",
   "replayable_word_problem_families": true,
   "report_consensus_establishes_truth": false,
@@ -2951,6 +2951,63 @@
       "a child lied to in play learns less from teachers who lie now and then or forget",
       "averages, bat and ball and the like are still not read: no reading forms were added by hand",
       "no claim of consciousness, of joy or sorrow felt or of a literal soul"
+    ]
+  },
+  "v1022_8_7_gen4_r43": {
+    "classification": "round 43 (development): promises, dilemmas, regret and a parting that cannot be undone, in small closed villages where no answer is the right one; soul law 10: what came of choosing moves the values it chose by; a person at the screen can be one of the villagers. A tool with which a real LLM can be its teacher on the computer of the person whose key it is, with a hard limit on cost. Criteria V1-V13 written before building (evidence_gen4/PROMISES_R43_2026-12-26.md, d1c693d); judged once (05038bc)",
+    "new": {
+      "tukuyo_g4/village.py": "the village: four people, what a day brings, how they take it",
+      "tukuyo_g4/minding.py": "what counts for it, being torn, reasons",
+      "tukuyo_g4/promises.py": "its days there: a signed record, lived again by the audits",
+      "tukuyo_v977/whole_state.py": "soul law 10",
+      "tukuyo_g4/playing.py": "the village with a person",
+      "tools": [
+        "promises_study.py",
+        "llm_sensei.py"
+      ],
+      "starters": [
+        "LLM_SENSEI.bat",
+        "LLM_SENSEI.command",
+        "LLM_SENSEI.sh"
+      ]
+    },
+    "criteria": {
+      "V1": "met: feels better than three plain rules and than a careful one written by hand (+0.84)",
+      "V2": "met: its own values serve it better in its village than those of one grown elsewhere",
+      "V3": "met: 31 ways of choosing among 100 born the same",
+      "V4": "met",
+      "V5": "met",
+      "V6": "met: too late to make amends, it breaks fewer promises in its next village (9.0 to 6.5); that evening taken out, it does not",
+      "V7": "met",
+      "V8": "met",
+      "V9": "met: 20 ways of tampering, all seen",
+      "V10": "met",
+      "V11": "met",
+      "V12": "met with pretended teachers; no real LLM was called",
+      "V13": "met: 261 audits of 67 older individuals"
+    },
+    "verdict": "passed",
+    "full_suite": {
+      "passed": 2190,
+      "failed": 0,
+      "skipped": 0,
+      "tail": "../evidence_gen4/data/full_suite_tail_r43_2026-12-26.txt"
+    },
+    "soul_assay": "13 of 13",
+    "contamination_assay": "6 of 6",
+    "looked_at_only": "grown values are not shown to be better than those at birth (+0.18) and hurt others a little more; weights chosen by us for the average village do better (-1.11)",
+    "reports": [
+      "../evidence_gen4/data/promises_study_r43_2026-12-26.json",
+      "../evidence_gen4/data/soul_assay_r43_2026-12-26.json",
+      "../evidence_gen4/data/contamination_assay_r43_2026-12-26.json"
+    ],
+    "boundaries": [
+      "small closed villages; four things that can matter and the way they are weighed are given by who made them",
+      "how good a day felt is counted by a measure chosen by who made it",
+      "no real LLM has been measured as its teacher",
+      "not tried with a real person in the village",
+      "averages, bat and ball and the like are still not read: no reading forms were added by hand",
+      "no claim of consciousness, of regret or sorrow felt or of a literal soul"
     ]
   }
 }
