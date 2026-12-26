@@ -1255,15 +1255,16 @@ public final class Look {
             plan(at, () -> server.execute(() -> {
                 int x = (int) Math.floor(sx), y = 185, z = (int) Math.floor(sz);   // (they are a hundred and thirty high, and the sky ends at 320)
                 sy = 186;
+                command(server, String.format("forceload add %d %d %d %d", x - 126, z - 112, x + 126, z + 124));
                 for (int q = 0; q < 7; q++) {
-                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 84, y + 1 + q * 20, z - 108, x + 84, Math.min(319, y + 20 + q * 20), z + 116));
+                    command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 122, y + 1 + q * 20, z - 108, x + 122, Math.min(319, y + 20 + q * 20), z + 116));
                 }
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 84, y - 1, z - 108, x + 84, y - 1, z + 116));
-                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 84, y, z - 108, x + 84, y, z + 116, ground));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 122, y - 1, z - 108, x + 122, y - 1, z + 116));
+                command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 122, y, z - 108, x + 122, y, z + 116, ground));
                 command(server, "kill @e[type=minecraft:item]");
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 186 %.1f rotated 180 0 run oror castle %s", sx, sz + 114, style));
             }));
-            plan(at + 60, () -> view(mc, 96, 78, 122, 142F, 24F));
+            plan(at + 60, () -> view(mc, 100, 84, 124, 142F, 26F));
             plan(at + 700, () -> shot(mc, "k_" + style + "_1"));
             plan(at + 705, () -> view(mc, -84, 44, 112, -144F, 10F));
             plan(at + 800, () -> shot(mc, "k_" + style + "_2"));

@@ -36,6 +36,12 @@ public final class CastleRaise {
     }
 
     private static final List<Going> GOING = new ArrayList<>();
+
+    /** Asked for where the land is not there yet: it is begun by itself as soon as it has come. */
+    private record Asked(CommandSourceStack by, String name, BlockPos mid, int wide, long until) {
+    }
+
+    private static final List<Asked> ASKED = new ArrayList<>();
     /** For the client's look at them: how many are not yet done. */
     public static volatile int left;
 
@@ -51,6 +57,10 @@ public final class CastleRaise {
     }
 
     private static int raise(CommandSourceStack s, String name) {
+        return raise(s, name, true);
+    }
+
+    private static int raise(CommandSourceStack s, String name, boolean first) {
         String style = NAMES.getOrDefault(name.replace("の国", ""), name);
         ServerLevel l = s.getLevel();
         if (!NAMES.containsValue(style) || l != l.getServer().overworld()) {
@@ -83,9 +93,15 @@ public final class CastleRaise {
         lot.x = mid.getX() - lot.w / 2;
         lot.z = mid.getZ() - lot.d / 2;
         if (!l.hasChunksAt(new BlockPos(lot.x - 14, 0, lot.z - 14), new BlockPos(lot.x + lot.w + 14, 0, lot.z + lot.d + 14))) {
-            Realms.land(l, mid, Math.max(6, Realms.wide(p.w, p.d) + 1));
-            s.sendFailure(Component.literal("その先の土地を読み込んでいます。数秒待ってから、もう一度実行してください"));
-            return 0;
+            // (r114, seen in the client's look at them: of eleven castles one stood, the others were told to ask again) it waits for the land itself
+            int wide = Math.max(6, Realms.wide(p.w, p.d) + 1);
+            Realms.land(l, mid, wide);
+            if (first) {
+                ASKED.add(new Asked(s, name, mid, wide, l.getGameTime() + 1200));
+                left = GOING.size() + ASKED.size();
+                s.sendSuccess(() -> Component.literal("その先の土地を読み込んでいます。読み込めたら、そのまま建て始めます"), false);
+            }
+            return first ? 1 : 0;
         }
         List<Integer> g = new ArrayList<>();
         for (int x = lot.x; x < lot.x + lot.w; x += 4) {
@@ -111,6 +127,20 @@ public final class CastleRaise {
 
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post e) {
+        for (Iterator<Asked> it = ASKED.iterator(); it.hasNext(); ) {
+            Asked a = it.next();
+            ServerLevel l = a.by.getLevel();
+            if (l.getGameTime() % 20 != 0) {
+                continue;
+            }
+            Realms.land(l, a.mid, a.wide);
+            if (raise(a.by, a.name, false) != 0) {
+                it.remove();
+            } else if (l.getGameTime() > a.until) {
+                a.by.sendFailure(Component.literal("土地が読み込めなかったので、お城を建てるのをやめました"));
+                it.remove();
+            }
+        }
         for (Iterator<Going> it = GOING.iterator(); it.hasNext(); ) {
             Going g = it.next();
             boolean done;
@@ -126,12 +156,13 @@ public final class CastleRaise {
                 it.remove();
             }
         }
-        left = GOING.size();
+        left = GOING.size() + ASKED.size();
     }
 
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent e) {
         GOING.clear();
+        ASKED.clear();
         left = 0;
     }
 }
