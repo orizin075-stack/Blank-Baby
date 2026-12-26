@@ -98,7 +98,7 @@ class Manner:
         for f, L in sorted(E.items(), key=lambda q: -len(q[1])):
             d = DIRS[f]; a = 'x' if d[0] else 'z'
             if w[a] < room or len(L) < 4: continue
-            outer = [1 for c, b in L if self.h.solid(b[0], r.y + 1, b[1]) and not self.h.solid(b[0] - d[0], r.y + 1, b[1] - d[1]) and not (b[0] - d[0], r.y, b[1] - d[1]) in self.h.R]
+            outer = [1 for c, b in L if self.h.solid(b[0], r.y + 1, b[1]) and not self.h.solid(b[0] - d[0], r.y + 1, b[1] - d[1]) and not ((b[0] - d[0], r.y, b[1] - d[1]) in self.h.R and self.roofed(b[0] - d[0], r.y, b[1] - d[1]))]        # (the ground before the house is walked on too: it is without all the same)
             if len(outer) < share * len(L): continue
             got = 0; T = []
             for c, b in L:
@@ -822,22 +822,38 @@ class Dark(Manner):
         if use in ROUGH: return
         if use in FINE and self.castle: self.lay(r, lambda x, z, o, a, b: 'polished_deepslate' if o == 1 else 'polished_diorite' if (x + z) % 2 else 'polished_blackstone')            # black and white under the vault
         else: self.lay(r, lambda x, z, o, a, b: 'polished_deepslate' if o == 1 or (x + z) % 2 else 'deepslate_tiles')
-        ax = lambda f: 'x' if f in ('north', 'south') else 'z'              # stalls of black oak to the shoulder, over them dark brick between pale ribs
-        ribs = lambda u, v, t, f: 'dark_oak_planks' if v < 2 and u % 4 else 'stripped_dark_oak_log[axis=%s]' % ax(f) if v == 2 and u % 4 else 'polished_tuff' if u % 4 == 0 else 'nether_bricks' if v == t - 1 else 'deepslate_bricks'
-        if use in FINE: self.paint(r, ribs); self.line(r, ribs, 7, .1)
+        ax = lambda f: 'x' if f in ('north', 'south') else 'z'              # stalls of black oak to the shoulder, over them pale plaster between black ribs
+        ribs = lambda u, v, t, f: 'polished_blackstone' if u % 4 == 0 else 'dark_oak_planks' if v < 2 else 'stripped_dark_oak_log[axis=%s]' % ax(f) if v == 2 else 'calcite'
+        if use in FINE: self.paint(r, ribs); self.line(r, ribs, 6, .1)
+
+    RIB, WEB = 'nether_brick', 'calcite'
 
     def ceiling(self, r, use):
+        """The great refectory of the Marienburg: thin pillars that open like palms, dark ribs that run out from them over a pale vault, and come down between the windows."""
         x0, x1, z0, z1 = self.box(r); top = self.level(r); n = 0
-        if top >= 5 and min(x1 - x0, z1 - z0) >= 7 and len(r.S) >= 60 and use not in ROUGH:
+        if top < 4 or min(x1 - x0, z1 - z0) < 5 or len(r.S) < 36 or use in ROUGH or r.sloped: return self.h.beams(r)
+        for x, z in r.S:                                                    # the web between the ribs, where nobody walks on it
+            p = (x, r.y + top, z)
+            if r.ceil[(x, z)] == top and (x, r.y + top + 1, z) not in self.h.R and self.sound((x, z), r.y + top): self.set(*p, self.WEB)
+        P = []
+        if min(x1 - x0, z1 - z0) >= 7 and len(r.S) >= 60:
             for x in range(x0 + 4 + (x1 - x0 - 8) % 7 // 2, x1 - 2, 7):
                 for z in range(z0 + 4 + (z1 - z0 - 8) % 7 // 2, z1 - 2, 7):
-                    if (x, z) not in r.S or r.off[(x, z)] < 4 or r.ceil[(x, z)] != top: continue
-                    L = [(x, v, z, 'deepslate_tiles' if v in (0, top - 1) else self.pil) for v in range(top)]
-                    for f, (dx, dz) in DIRS.items():
-                        L += [(x + dx, top - 2, z + dz, self.st + ST % (OPP[f], 'top')), (x + dx, top - 1, z + dz, self.pil), (x + 2 * dx, top - 1, z + 2 * dz, self.st + ST % (OPP[f], 'top'))]
-                    L += [(x + a, top - 1, z + b, self.sl + HIGH) for a in (1, -1) for b in (1, -1)]
-                    n += self.put(r, L)
-        if not n: self.h.beams(r)
+                    if (x, z) in r.S and r.off[(x, z)] >= 4 and r.ceil[(x, z)] == top and self.put(r, [(x, v, z, 'polished_tuff' if v in (0, top - 2, top - 1) else 'polished_blackstone') for v in range(top)]): P.append((x, z))
+        for x, z in P:
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    if not dx and not dz: continue
+                    for k in range(1, 4):
+                        q = (x + dx * k, z + dz * k)
+                        if q not in r.S or r.ceil[q] != top: break
+                        if k == 1 and top >= 5 and not (dx and dz) and self.g.empty(q[0], r.y + top - 2, q[1]): self.set(q[0], r.y + top - 2, q[1], self.RIB + '_stairs' + ST % (facing((-dx, -dz)), 'top'))
+                        if self.g.empty(q[0], r.y + top - 1, q[1]): self.set(q[0], r.y + top - 1, q[1], self.RIB + 's' if k == 1 else self.RIB + '_slab' + HIGH)
+        for c, f, b in self.edges(r):                                       # half palms on the walls
+            u = c[0] if f in ('north', 'south') else c[1]; d = DIRS[f]; k = DIRS[CW[f]]
+            if u % 6 != 1 or r.ceil[c] != top or not self.sound(b, r.y + top - 1): continue
+            for q, v, t in [(c, top - 2, self.RIB + '_stairs' + ST % (OPP[f], 'top')), (c, top - 1, self.RIB + 's')] + [((c[0] + d[0] * i, c[1] + d[1] * i), top - 1, self.RIB + '_slab' + HIGH) for i in (1, 2)] + [((c[0] + d[0] * i + k[0] * i * m, c[1] + d[1] * i + k[1] * i * m), top - 1, self.RIB + '_slab' + HIGH) for i in (1, 2) for m in (1, -1)]:
+                if q in r.S and v >= 2 and r.ceil[q] == top and self.g.empty(q[0], r.y + v, q[1]): self.set(q[0], r.y + v, q[1], t)
 
     def windows(self, r, use):
         if use in ROUGH: return
@@ -885,7 +901,7 @@ class Ash(Dark):
         x0, x1, z0, z1 = self.box(r); n = (z1 - z0 if self.axis(r) == 0 else x1 - x0) // 2
         self.lay(r, lambda x, z, o, a, b: 'smooth_basalt' if o == 1 else ('waxed_exposed_copper_grate' if a % 4 else 'waxed_exposed_cut_copper') if b == n and r.y > 1 else 'waxed_exposed_cut_copper' if b == n else 'polished_basalt[axis=%s]' % ('x' if self.axis(r) == 0 else 'z') if (b - n) % 4 == 2 else 'smooth_basalt')
         rust = lambda u, v, t, f: 'polished_blackstone_bricks' if v == 0 else 'waxed_exposed_copper' if v == 2 and u % 4 else 'polished_basalt[axis=y]' if u % 4 == 0 else 'waxed_weathered_cut_copper' if v == 1 and (u // 4) % 3 == 0 else 'brown_terracotta' if v == 1 else 'blackstone'
-        self.paint(r, rust); self.line(r, rust, 7, .1)
+        self.paint(r, rust); self.line(r, rust, 6, .1)
 
     def ceiling(self, r, use):
         x0, x1, z0, z1 = self.box(r); ax = self.axis(r); top = self.level(r)
@@ -1007,4 +1023,5 @@ def restyle(S):
     S['folk_wa'].update(screen=('dark_oak_log', 'white_stained_glass_pane', 'spruce_planks')); S['folk_terra'].update(screen=('dark_oak_log', 'calcite', 'packed_mud')); S['folk_jungle'].update(screen=('dark_oak_log', 'bamboo_mosaic', 'dark_oak_planks'), log='dark_oak_log')
     S['dark_ice'].update(plank='packed_ice', p2='blue_ice', log='quartz_pillar', cask='quartz_pillar', slab='smooth_quartz_slab', st='smooth_quartz_stairs', fence='diorite_wall', trap='birch_trapdoor', screen=('quartz_pillar', 'packed_ice', 'blue_ice'), tile=('snow_block', 'polished_diorite'))
     S['dark_ash'].update(plank='waxed_exposed_cut_copper', slab='polished_blackstone_slab', st='polished_blackstone_stairs', fence='polished_blackstone_wall', trap='iron_trapdoor', log='polished_basalt', cask='polished_basalt', screen=('polished_basalt', 'iron_bars', 'polished_blackstone_bricks'))
+    S['folk_sand'].update(screen=('dark_oak_log', 'OROSI', 'dark_oak_planks')); S['folk_heian'].update(screen=('stripped_spruce_log', 'SUDARE', 'spruce_planks'))
     S['dark'].update(screen=('dark_oak_log', 'deepslate_bricks', 'dark_oak_planks'))
