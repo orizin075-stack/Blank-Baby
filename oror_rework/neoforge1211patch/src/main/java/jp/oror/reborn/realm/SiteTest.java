@@ -98,7 +98,7 @@ public final class SiteTest {
     /** The town and its castle. */
     private static BoundingBox box(Realm m) {
         BlockPos c = m.center;
-        BoundingBox b = new BoundingBox(c.getX() - 74, c.getY() - 4, c.getZ() - 74, c.getX() + 74, c.getY() + 40, c.getZ() + 74);
+        BoundingBox b = new BoundingBox(c.getX() - m.half - 8, c.getY() - 4, c.getZ() - m.half - 8, c.getX() + m.half + 8, c.getY() + 40, c.getZ() + m.half + 8);
         Lot k = m.castle();
         return k == null ? b : new BoundingBox(Math.min(b.minX(), k.x - 14), Math.min(b.minY(), k.y - 4), Math.min(b.minZ(), k.z - 14), Math.max(b.maxX(), k.x + k.w + 14), Math.max(b.maxY(), k.y + k.h + 2), Math.max(b.maxZ(), k.z + k.d + 14));
     }
