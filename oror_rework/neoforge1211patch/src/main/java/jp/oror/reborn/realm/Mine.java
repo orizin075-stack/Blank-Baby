@@ -244,6 +244,9 @@ final class Mine {
      * a rope; at nightfall he is led to the stair, up it and home.
      */
     static void mind(ServerLevel l, Realm r, long now) {
+        if (!ROUND.isEmpty()) {
+            rounds(l, r, people(l, r));
+        }
         BlockPos top = null;
         List<BlockPos> f = furnaces(l, r);
         for (Lot lot : r.lots) {
@@ -332,11 +335,104 @@ final class Mine {
     static void refused(ServerLevel l, Villager v, BlockPos at) {
         net.minecraft.nbt.CompoundTag d = VillagerIndustry.data(v);
         long ore = d.contains("Target") ? d.getLong("Target") : at.asLong();
+        if (d.contains("Target") && around(l, v, BlockPos.of(ore))) {
+            return;
+        }
         if (REFUSED.size() > 400) {
             REFUSED.clear();
         }
         REFUSED.computeIfAbsent(v.getUUID(), k -> new java.util.HashMap<>()).put(ore, l.getGameTime() + 6000);
         d.remove("Target");
+    }
+
+    /** The ore a miner goes round to, the place in the gallery he sets out from, the wall there, and till when. */
+    private record Round(long ore, BlockPos from, BlockPos wall, long until) {
+    }
+
+    private static final java.util.Map<java.util.UUID, Round> ROUND = new java.util.HashMap<>();
+    /** What each has gone round to already: a second refusal is one. */
+    private static final java.util.Map<java.util.UUID, java.util.Set<Long>> ROUNDED = new java.util.HashMap<>();
+
+    /**
+     * (r114, the miners' check: two ores one day, twenty-two the next, one the next; the nearest lay under the chamber's floor or behind its furnace, and he dug straight at it and was refused, one after another) He goes along the gallery
+     * to where its side wall is nearest to that ore, and begins a drift there. True if there is such a place.
+     */
+    private static boolean around(ServerLevel l, Villager v, BlockPos ore) {
+        Realm r = Realms.get(l).at(v.blockPosition());
+        if (r == null || r.dark) {
+            return false;
+        }
+        java.util.Set<Long> had = ROUNDED.computeIfAbsent(v.getUUID(), k -> new java.util.HashSet<>());
+        if (had.size() > 200) {
+            had.clear();
+        }
+        if (!had.add(ore.asLong())) {
+            return false;
+        }
+        for (Lot lot : r.lots) {
+            Plan q = lot.done && lot.plan.equals("mine") ? Plan.of(l, r, "mine") : null;
+            if (q == null || !Rampart.fits(q, lot)) {
+                continue;
+            }
+            Head h = head(lot, q);
+            BlockPos b = h.top.relative(h.in, DEEP).below(DEEP);
+            if (v.blockPosition().distSqr(b) > 24 * 24) {
+                continue;
+            }
+            BlockPos from = null, wall = null;
+            double least = Double.MAX_VALUE;
+            for (int s = 1 - 4 - GALLERY; s < 4 + GALLERY; s++) {
+                if (Math.abs(s) <= 4) {
+                    continue;                                               // (the chamber itself: posts, furnaces, chests)
+                }
+                for (int side : new int[] {-1, 1}) {
+                    BlockPos in = at(b, h, 3, s, 1), w = at(b, h, 3 + side, s, 1);
+                    int beyond = (ore.getX() - in.getX()) * h.in.getStepX() * side + (ore.getZ() - in.getZ()) * h.in.getStepZ() * side;
+                    double d = w.distSqr(ore);
+                    if (beyond < 1 || d >= least || !l.getBlockState(in).getCollisionShape(l, in).isEmpty()) {
+                        continue;
+                    }
+                    least = d;
+                    from = in;
+                    wall = w;
+                }
+            }
+            if (from != null && least < 16 * 16) {
+                ROUND.put(v.getUUID(), new Round(ore.asLong(), from, wall, l.getGameTime() + 500));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Every other second: whoever is on his way round; there he opens the wall and has his ore before him. */
+    private static void rounds(ServerLevel l, Realm r, List<Villager> people) {
+        long now = l.getGameTime();
+        for (Villager v : people) {
+            Round o = ROUND.get(v.getUUID());
+            if (o == null) {
+                continue;
+            }
+            net.minecraft.nbt.CompoundTag d = VillagerIndustry.data(v);
+            if (now > o.until || !l.isDay() || !v.isAlive()) {
+                ROUND.remove(v.getUUID());
+                continue;
+            }
+            if (v.blockPosition().distSqr(o.from) <= 2) {
+                for (int y = 1; y >= 0; y--) {
+                    drift(l, o.wall.above(y));
+                }
+                d.putLong("Target", o.ore);
+                d.putLong("NextWork", now + 5);
+                ROUND.remove(v.getUUID());
+                continue;
+            }
+            d.putLong("NextWork", now + 60);
+            v.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET, new net.minecraft.world.entity.ai.memory.WalkTarget(o.from, .8F, 0));
+            if (v.getNavigation().isDone()) {
+                v.getNavigation().moveTo(o.from.getX() + .5, o.from.getY(), o.from.getZ() + .5, .8);
+            }
+        }
     }
 
     /** (r114, seen: "掘削できない障害物" half the day) Water or lava beside what he is to dig stops him for good: under the ground of his own town he stops it up with stone first, as any miner does. */
@@ -377,9 +473,10 @@ final class Mine {
             BlockPos b = h.top.relative(h.in, DEEP).below(DEEP);
             int f = (p.getX() - b.getX()) * h.in.getStepX() + (p.getZ() - b.getZ()) * h.in.getStepZ(), y = p.getY() - b.getY();
             int s = Math.abs((p.getX() - b.getX()) * h.side.getStepX() + (p.getZ() - b.getZ()) * h.side.getStepZ());
+            boolean under = y == 0 && (f == 2 || f == 4) && s > 4 && s < 4 + GALLERY;               // (the foot of the wall: from there a drift goes down)
             boolean wall = s == 4 && f >= 1 && f <= 5 || (f == 2 || f == 4) && s > 4 && s < 4 + GALLERY || f == 3 && s == 4 + GALLERY;
             BlockState at = l.getBlockState(p);
-            if (y < 1 || y > 2 || !wall || at.isAir() || at.is(net.minecraft.tags.BlockTags.LOGS) || l.getBlockEntity(p) != null || at.getDestroySpeed(l, p) < 0 || VillagerIndustry.ore(at)) {
+            if (!under && (y < 1 || y > 2 || !wall) || at.isAir() || at.is(net.minecraft.tags.BlockTags.LOGS) || l.getBlockEntity(p) != null || at.getDestroySpeed(l, p) < 0 || VillagerIndustry.ore(at)) {
                 continue;
             }
             plug(l, p);
