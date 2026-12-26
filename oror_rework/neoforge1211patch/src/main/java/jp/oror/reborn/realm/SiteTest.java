@@ -448,7 +448,7 @@ public final class SiteTest {
             r.failed.add(s.id() + " nothing was poured");
         }
         r.held += how.equals("held") ? 1 : 0;
-        if (how.equals("withdrawn") || empty && !how.equals("fallen")) {
+        if (how.equals("withdrawn") || empty && !how.equals("fallen") && !(c.brokenN > 0 && c.sprung > 5)) {     // (the traps of a great castle may be the end of a small army: its gate was broken, and it was on its way to the throne)
             r.failed.add(s.id() + (empty ? " without men " : " ") + how + " sent " + r.siege.sentAll);
         }
         if (empty && c.sprung == 0) {

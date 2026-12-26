@@ -1000,6 +1000,9 @@ public final class Realms extends SavedData {
         if (!r.dark && now % 40 < 20 && r.has("mine")) {
             Mine.mind(level, r, now);
         }
+        if (!r.dark && now % 100 < 20) {
+            Homeward.tick(level, r, now);
+        }
         if (r.dark && now % 100 < 20) {
             strays(level, r);
         }

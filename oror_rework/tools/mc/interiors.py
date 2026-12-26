@@ -209,7 +209,7 @@ def save(g, size, door, path):
 
 class In:
     def __init__(self, g, size, door, n, kind, seed=0, start=None):
-        self.g, self.size, self.door, self.n, self.kind = g, size, door, n, kind; self.rng = random.Random('%s %s %d' % (n, kind, seed)); self.T = dict(STYLE[n]); self.T['t0'], self.T['t1'] = self.T['tile']; w = [q for q in WOOL.get(n, ()) if q not in ('white', self.T['c1'], self.T['c2'])]; self.T['c1'] = self.rng.choice(w) if w and self.rng.random() < .45 else self.T['c1']; self.T['wood'] = self.T['door'][:-5]; self.T['gate'] = self.T['wood'] + '_fence_gate'; self.left = {'banner': 70, 'pot': 70} if kind in ('castle', 'keep') else {'banner': 10, 'pot': 10}; self.jobs = {}; self.put_n = 0; self.log = []; self.made = []; self.marks = set(); self.throne = set(); self.crowns = set(); self.done = set(); self.skip = 0; self.fires = 9 if kind in ('castle', 'keep') else 3
+        self.g, self.size, self.door, self.n, self.kind = g, size, door, n, kind; self.rng = random.Random('%s %s %d' % (n, kind, seed)); self.T = dict(STYLE[n]); self.T['t0'], self.T['t1'] = self.T['tile']; w = [q for q in WOOL.get(n, ()) if q not in ('white', self.T['c1'], self.T['c2'])]; self.T['c1'] = self.rng.choice(w) if w and self.rng.random() < .45 else self.T['c1']; self.T['wood'] = self.T['door'][:-5]; self.T['gate'] = self.T['wood'] + '_fence_gate'; self.left = {'banner': 36, 'pot': 30} if kind in ('castle', 'keep') else {'banner': 4, 'pot': 4}; self.jobs = {}; self.put_n = 0; self.log = []; self.made = []; self.marks = set(); self.throne = set(); self.crowns = set(); self.done = set(); self.skip = 0; self.clear = (); self.fires = 6 if kind in ('castle', 'keep') else 2 if kind in ('tavern', 'manor_1', 'manor_2', 'barracks', 'long_2') else 1
         b = Walk(g, size); self.b = b; self.start = start or self._start(); b.start = self.start; self.R = b.reach() if self.start else set()
 
     def _start(self):
@@ -379,6 +379,7 @@ class In:
     def rooms(self):
         g, R = self.g, self.R; w, h, d = self.size; indoor = set()
         for x, y, z in R:
+            if (x, y, z) in self.clear: continue
             if self.b._low((x, y, z)) or name(g.get(x, y, z)) in ('ladder',) or '_door' in (g.get(x, y, z) or '') or any(t in (g.get(x, y - 1, z) or '') for t in ('_bed[', 'chest', 'barrel', 'hay_', 'crafting', '_table', 'bookshelf', 'smoker', 'furnace', 'loom', '_wool', 'cauldron', 'composter', 'anvil', 'cutter')): continue
             top = next((v for v in range(y + 2, min(h, y + 26)) if self.solid(x, v, z)), None)
             if top is None or 'leaves' in g.get(x, top, z) or name(g.get(x, y - 1, z)) in OUTSIDE and self.kind not in ('forge', 'castle', 'keep'): continue
@@ -400,6 +401,7 @@ class In:
     def token(self, t, f):
         l = CW[f]; T = self.T
         if t in ('~', '^', "'"): t = self.rng.choice((FU.TABLE if t == '~' else FU.SHELF).get(self.n, (FU.TABLE if t == '~' else FU.SHELF)['']) if t != "'" else ['f1', 'f2', 'c1', 'ck'])
+        if t in ('fi',) and self.fires < 0: t = 'ls'                         # (a hearth without its fire: a lamp in it)
         if t == 'po':
             if self.left['pot'] <= 0: t = 'f1'
             self.left['pot'] -= 1
@@ -531,7 +533,11 @@ class In:
 
     def furnish(self, r, use):
         first, mid, more, floor = R_[use]; T = self.T; area = len(r.S); walls = max(1, sum(len(run) for _f, run in r.walls())); ground = r.y <= 2
-        if floor == 'tile' and ground:
+        own_ = {}
+        for x, z in r.S: q = name(self.g.get(x, r.y - 1, z)); own_[q] = own_.get(q, 0) + 1
+        plain = max(own_.values()) >= .8 * area                             # (a floor that has its pattern keeps it)
+        if not plain: pass
+        elif floor == 'tile' and ground:
             for x, z in r.S:
                 if (x, r.y - 1, z) not in r.fixed and self.solid(x, r.y - 1, z) and 'light' not in (self.g.get(x, r.y - 1, z) or ''): self.g.set(x, r.y - 1, z, T['tile'][(x + z) % 2] if 'glazed' not in T['tile'][(x + z) % 2] else T['tile'][(x + z) % 2] + '[facing=north]')
         elif FU.FLOORS.get(self.n) and use not in ('store', 'attic', 'granary', 'smithy', 'kitchens') and (FU.FLOORS[self.n][0] != 'tatami' or use in ('hall', 'living', 'bedroom', 'study', 'solar', 'royal', 'council', 'dorm', 'tap', 'school', 'library')):
@@ -546,7 +552,7 @@ class In:
                 self.g.set(x, r.y - 1, z, s)
         if self.kind in ('castle', 'keep'):
             w = [q for q in WOOL.get(self.n, ()) if q != 'white']; T['c1'] = self.rng.choice(w) if self.rng.random() < .5 else STYLE[self.n]['c1']; T['c2'] = STYLE[self.n]['c2'] if STYLE[self.n]['c2'] != T['c1'] else 'white'
-            if use in ('banquet', 'council', 'chapel', 'library', 'treasury', 'mess', 'solar', 'school') and self.n not in ('folk_wa', 'folk_heian'):
+            if plain and use in ('banquet', 'council', 'chapel', 'library', 'treasury', 'mess', 'solar', 'school') and self.n not in ('folk_wa', 'folk_heian'):
                 own = {}
                 for x, z in r.S: q = name(self.g.get(x, r.y - 1, z)); own[q] = own.get(q, 0) + 1
                 main = max(own, key=lambda q: own[q]); t = [q + ('[facing=north]' if 'glazed' in q else '') for q in T['tile']]
@@ -567,9 +573,9 @@ class In:
             done += bool(got)
         for q in mid[:max(1, area // 26)]:
             self.middle(r, self.swap(q))
-        want = .34 if area > 200 else .26; k = 0; pool = [self.swap(q) for q in more]; miss = 0
+        want = .24; k = 0; pool = [self.swap(q) for q in more]; miss = 0
         self.rng.shuffle(pool); most = {}
-        while pool and miss < len(pool) * 2 and k < 40:
+        while pool and miss < len(pool) * 2 and k < 40 + area // 4:
             free = sum(len(run) for _f, run in r.walls())
             if free <= walls * want: break
             q = pool[k % len(pool)]; got = self.against(r, q) if most.get(q, 0) < 1 + area // 60 else None; k += 1
@@ -621,7 +627,7 @@ class In:
 
     def finish(self, r, use):
         """Shutters or hangings beside the windows, a moulding under the ceiling, shelves and lamps on the wall over the furniture."""
-        g, T = self.g, self.T; y = r.y; plain = use in ('store', 'attic', 'granary', 'smithy', 'guard'); east = self.n in ('folk_wa', 'folk_heian'); clear = lambda s: 'pane' in (s or '') or 'glass' in (s or '')
+        g, T = self.g, self.T; y = r.y; plain = r.plain = use in ('store', 'attic', 'granary', 'smithy', 'guard'); east = self.n in ('folk_wa', 'folk_heian'); clear = lambda s: 'pane' in (s or '') or 'glass' in (s or '')
         for f, (dx, dz) in DIRS.items():
             bx, bz = -dx, -dz; ux, uz = DIRS[CW[f]]; edge = {c for c in r.S if (c[0] + bx, c[1] + bz) not in r.S and r.ceil[c] >= 3}
             back = lambda c, v: g.get(c[0] + bx, y + v, c[1] + bz)
@@ -633,10 +639,13 @@ class In:
                     t = self.token('b1' if self.rng.random() < .6 and not east else 'tv', f) or self.token('tv', f)
                     if 'banner' in t and not g.empty(n[0], y + 1, n[1]): t = self.token('tv', f)
                     g.set(n[0], y + 2, n[1], t); self.put_n += 1
+                    if 'banner' not in t and g.empty(n[0], y, n[1]) and g.empty(n[0], y + 1, n[1]) and n not in r.keep and n not in r.busy and n not in r.block and not is_open(back(n, 1)) and not clear(back(n, 1)) and r.fine({n}): g.set(n[0], y + 1, n[1], t); r.block.add(n); r.busy.add(n); self.put_n += 1      # (a tall shutter)
+                if c not in r.keep and c not in r.busy and c not in r.block and g.empty(c[0], y, c[1]) and g.empty(c[0], y + 1, c[1]) and self.rng.random() < .6 and r.fine({c}):      # a sill, and green on it
+                    g.set(c[0], y, c[1], self.token('us', f)); g.set(c[0], y + 1, c[1], self.token(self.rng.choice(['f1', 'f2', 'f3', 'lv', 'f1', '^']), f)); r.block.add(c); r.busy.add(c); self.put_n += 2
             if not plain and not east and 4 <= r.high <= 8 and len(r.S) >= 20 and not r.sloped:     # the moulding
                 for c in edge:
                     v = r.ceil[c] - 1
-                    if v >= 3 and g.empty(c[0], y + v, c[1]) and not is_open(back(c, v)) and not clear(back(c, v)) and not any(k in back(c, v) for k in ('stairs', 'slab', 'fence', '_wall')): g.set(c[0], y + v, c[1], (T['bkst'] if self.kind in ('castle', 'keep') and use != 'royal' else T['st']) + _ST % (OPP[f], 'top')); self.put_n += 1
+                    if v >= 3 and g.empty(c[0], y + v, c[1]) and not is_open(back(c, v)) and not clear(back(c, v)) and not any(k in back(c, v) for k in ('stairs', 'slab', 'fence', '_wall')): g.set(c[0], y + v, c[1], (T['bkst'] if self.kind in ('castle', 'keep') and use != 'royal' else T['st']) + _ST % (OPP[f], 'top') if (c[0] + c[1]) % 2 else (T['bksl'] if self.kind in ('castle', 'keep') else T['slab']) + '[type=top,waterlogged=false]'); self.put_n += 1
             ok = {c for c in edge if r.ceil[c] >= 4 and g.empty(c[0], y + 2, c[1]) and g.empty(c[0], y + 3, c[1]) and all(not is_open(back(c, v)) and not clear(back(c, v)) and not any(k in back(c, v) for k in ('stairs', 'slab', 'fence', '_wall', 'door', 'ladder')) for v in (2, 3))}
             for c in sorted(ok):
                 if (c[0] - ux, c[1] - uz) in ok: continue
@@ -680,7 +689,7 @@ class In:
             for c in run[len(run) // 2:] + run[:len(run) // 2]:
                 if any(abs(c[0] - a) + abs(c[1] - b) < 7 for a, b in lit): continue
                 bk = (c[0] + DIRS[OPP[f]][0], y + 2, c[1] + DIRS[OPP[f]][1]); s = g.get(*bk) or ''
-                if g.empty(c[0], y + 2, c[1]) and not is_open(s) and not any(q in s for q in ('pane', 'glass', 'fence', '_wall', 'stairs', 'slab', 'trapdoor', 'leaves')): g.set(c[0], y + 2, c[1], ('soul_' if 'soul' in T['lamp'] else '') + 'wall_torch[facing=%s]' % f); lit.append(c); self.put_n += 1
+                if g.empty(c[0], y + 2, c[1]) and not is_open(s) and not any(q in s for q in ('pane', 'glass', 'fence', '_wall', 'stairs', 'slab', 'trapdoor', 'leaves')): g.set(c[0], y + 2, c[1], ('soul_' if 'soul' in T['lamp'] else '') + 'wall_torch[facing=%s]' % f if r.plain else 'light[level=13,waterlogged=false]'); lit.append(c); self.put_n += 1          # (as in the ship's cabins: no torch to be seen)
 
     # -------------------------------------------------------------------------------------------- the walls between rooms
     def part(self, r, deep=0):
@@ -777,7 +786,7 @@ class In:
 
 class Room:
     def __init__(self, h, cells):
-        g = h.g; self.h, self.y = h, next(iter(cells))[1]; self.S = {(x, z) for x, _y, z in cells}; y = self.y; self.block, self.busy, self.keep, self.fixed = set(), set(), set(), set(); self.touched = False; self.throne = any((x, self.y + v, z) in h.throne for x, z in self.S for v in (0, 1, 2))
+        g = h.g; self.h, self.y = h, next(iter(cells))[1]; self.S = {(x, z) for x, _y, z in cells}; y = self.y; self.block, self.busy, self.keep, self.fixed = set(), set(), set(), set(); self.touched = False; self.plain = False; self.throne = any((x, self.y + v, z) in h.throne for x, z in self.S for v in (0, 1, 2))
         self.ceil = {}
         for x, z in self.S: self.ceil[(x, z)] = next((v for v in range(2, 27) if h.solid(x, y + v, z) and 'chain' not in (g.get(x, y + v, z) or '')), 2)
         t = sorted(self.ceil.values()); self.high = t[len(t) // 2]; self.sloped = t[-1] - t[0] >= 3

@@ -212,6 +212,8 @@ public final class RoyalPilots {
         // siege check's AH-6 followed its gunner's enemy, rising without end, from 82 to 1213 blocks up (SIEGE-HELI maxAlt
         // 988, the enemy at 3700 and 2500 blocks off when the siege ended)
         double hold = air ? 220 : aa ? 160 : 96;
+        // (r114, dragons over a castle: "倒すのに時間がかかる") a close-in gun kept to the nearest though a tower or a hill hid it, while another flew in the open: once a second it asks whether it can hit what it has, and if not looks for one it can
+        boolean hidden = false;
         for (Entity rider : v.getPassengers()) {
             if (rider instanceof Mob m && m.getTarget() != null && !inReach(v, m.getTarget(), hold)) {
                 m.setTarget(null);
@@ -223,13 +225,18 @@ public final class RoyalPilots {
                 m.setTarget(null);
                 continue;
             }
+            if (aa && v.tickCount % 20 == 7 && rider instanceof Mob m && m.getTarget() != null && !lineOfFire(v, m.getTarget())) {
+                m.setTarget(null);
+                hidden = true;
+                continue;
+            }
             if (rider instanceof Mob m && m.getTarget() != null && m.getTarget().isAlive() && !m.isAlliedTo(m.getTarget())) {
                 p.putUUID("Target", m.getTarget().getUUID());
                 p.putLong("TargetSeen", now);
                 return m.getTarget();
             }
         }
-        if (p.hasUUID("Target") && v.level() instanceof ServerLevel level && now - p.getLong("TargetSeen") < 400
+        if (!hidden && p.hasUUID("Target") && v.level() instanceof ServerLevel level && now - p.getLong("TargetSeen") < 400
             && level.getEntity(p.getUUID("Target")) instanceof LivingEntity kept && kept.isAlive()
             && inReach(v, kept, hold) && FortArms.foe(p, kept)
             && v.getPassengers().stream().noneMatch(r -> r instanceof LivingEntity lr && jp.oror.reborn.combat.Sides.friends(lr, kept))) {
@@ -261,6 +268,9 @@ public final class RoyalPilots {
             double d = l.distanceToSqr(v);
             if (aa && flying(v, l)) {
                 d -= 1.0E7;                       // what flies first
+                if (!lineOfFire(v, l)) {
+                    d += 1.0E6;                   // and of that what can be hit
+                }
             }
             if (d < bestD) {
                 bestD = d;

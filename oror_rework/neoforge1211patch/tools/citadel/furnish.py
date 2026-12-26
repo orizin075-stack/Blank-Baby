@@ -49,8 +49,8 @@ def kind(c, size, lo, hi):
 
 
 def one(a):
-    i, cells, lo, hi, seeds, posts, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
-    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, 'folk', kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.left = {'banner': 60, 'pot': 60} if kd == 'castle' else {'banner': 6, 'pot': 6}
+    i, cells, lo, hi, seeds, posts, guns, kings, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
+    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, 'folk', kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
     old = dict(g.c)
     try: h.run()
     except StopIteration as ex: raise RuntimeError(str(a[0])) from ex
@@ -90,7 +90,7 @@ def main():
             if find(j) != find(i): par[find(i)] = find(j)
     B = collections.defaultdict(list)
     for i in range(len(rooms)): B[find(i)].append(i)
-    J = json.load(open(os.path.join(folder, 'garrison.json'))); posts = {(e['x'] + R, e['y'] - Y0, e['z'] + R) for e in J['entries']}; full = [n if n != 'minecraft:light' else n for n in names]; jobs = []
+    J = json.load(open(os.path.join(folder, 'garrison.json'))); posts = {(e['x'] + R, e['y'] - Y0, e['z'] + R) for e in J['entries'] if not e.get('vehicle')}; guns = {(round(e['x']) + R, round(e['y']) - Y0, round(e['z']) + R) for e in J['entries'] if e.get('vehicle')}; full = [n if n != 'minecraft:light' else n for n in names]; jobs = []; kings = {(e['x'] + R, e['y'] - Y0, e['z'] + R) for e in J['entries'] if e['role'] == 'KING'}          # (his hall stays as it was made)
     for i, L in sorted(B.items()):
         A = np.concatenate([np.array(rooms[k]) for k in L])
         if len(A) < 12: continue
@@ -99,8 +99,10 @@ def main():
         seeds = {(int(x), int(y), int(z)) for x, y, z in w if x in (0, 1, m[0], m[0] - 1) or z in (0, 1, m[2], m[2] - 1) or not rf[x, y, z]}
         if not seeds: continue
         pl = {(int(p[0] - lo[0]) + dx, int(p[1] - lo[1]) + dy, int(p[2] - lo[2]) + dz) for p in posts if all(lo[k] <= p[k] <= hi[k] for k in range(3)) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
-        sl, sh = tuple(int(v) for v in lo + [3 - R, 1 + Y0, 3 - R]), tuple(int(v) for v in hi + [-3 - R, -9 + Y0, -3 - R]); jobs.append((i, cells, tuple(int(v) for v in lo), tuple(int(v) for v in hi), seeds, pl, kind(c, tuple(sh[k] - sl[k] + 1 for k in range(3)), sl, sh)))
-    print('buildings', len(jobs), 'of', len(B), 'kinds', dict(collections.Counter(j[6] for j in jobs)), round(time.time() - T, 1), flush=True); n = things = 0; done = set(); uses = collections.Counter(); undone = 0
+        kg = {(int(p[0] - lo[0]), int(p[1] - lo[1]), int(p[2] - lo[2])) for p in kings if all(lo[k] <= p[k] <= hi[k] for k in range(3))}
+        gn = {(int(p[0] - lo[0]) + dx, int(p[1] - lo[1]) + dy, int(p[2] - lo[2]) + dz) for p in guns if all(lo[k] - 7 <= p[k] <= hi[k] + 7 for k in range(3)) for dx in range(-6, 7) for dz in range(-6, 7) for dy in range(-2, 5)}          # (about a gun nothing stands)
+        sl, sh = tuple(int(v) for v in lo + [3 - R, 1 + Y0, 3 - R]), tuple(int(v) for v in hi + [-3 - R, -9 + Y0, -3 - R]); jobs.append((i, cells, tuple(int(v) for v in lo), tuple(int(v) for v in hi), seeds, pl, gn, kg, kind(c, tuple(sh[k] - sl[k] + 1 for k in range(3)), sl, sh)))
+    print('buildings', len(jobs), 'of', len(B), 'kinds', dict(collections.Counter(j[8] for j in jobs)), round(time.time() - T, 1), flush=True); n = things = 0; done = set(); uses = collections.Counter(); undone = 0
     todo = {j[0] for j in jobs}
     with multiprocessing.Pool(4) as pool:
         for i, kd, k, log, out in pool.imap(one, sorted(jobs, key=lambda j: j[0]), chunksize=4):
