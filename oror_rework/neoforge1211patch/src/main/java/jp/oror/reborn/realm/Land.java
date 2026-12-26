@@ -87,7 +87,8 @@ final class Land {
             if (!s.getFluidState().isEmpty()) {
                 return WET;
             }
-            if (earth(s)) {
+            // (r114, in the tests: the mossy boulders of the old pine woods were taken for walls, and the towns of the north found no ground to build on) there they are rock like any other
+            if (earth(s) || s.is(Blocks.MOSSY_COBBLESTONE) && l.getBiome(m).is(net.minecraft.tags.BiomeTags.IS_TAIGA)) {
                 return m.getY();
             }
             if (!s.isAir() && !wild(s)) {
