@@ -566,6 +566,7 @@ public final class Realms extends SavedData {
         Lot lot = r.work;
         lot.done = true;
         r.lots.add(lot);
+        Terrace.prop(level, r, lot);
         int before = r.stage();
         r.site.finish(level, r);
         r.site = null;

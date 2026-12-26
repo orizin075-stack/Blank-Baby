@@ -123,6 +123,7 @@ public final class TownRaise {
             if (g.work.work(l, r, 1400, false)) {
                 g.work.lot().done = true;
                 r.lots.add(g.work.lot());
+                Terrace.prop(l, r, g.work.lot());
                 if (g.work.lot().plan.equals("battery") && r.id != null) {
                     Battery.man(l, r, g.work.lot());
                 }

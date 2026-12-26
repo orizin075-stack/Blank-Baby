@@ -475,6 +475,7 @@ public final class SiteTest {
         Lot lot = r.lot;
         lot.done = true;
         r.realm.lots.add(lot);
+        Terrace.prop(l, r.realm, lot);
         r.built++;
         String name = lot.plan.replaceAll(":.*", "");
         if (lot.bare() || name.equals("square") || Infill.any(name)) {

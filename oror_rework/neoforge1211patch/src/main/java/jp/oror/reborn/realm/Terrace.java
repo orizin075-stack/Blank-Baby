@@ -319,6 +319,43 @@ final class Terrace {
         fill.sort(java.util.Comparator.comparingInt(o -> o.at.getY()));
     }
 
+    /**
+     * (r114, in the tests: three places of a tent's floor lay over the edge of an undercut cliff) When a house stands: whatever of its floor has air under it is borne by stone down to the ground, twelve blocks at most.
+     * Not where the country builds on posts, nor over water (a landing on piles).
+     */
+    static void prop(ServerLevel l, Realm r, Lot lot) {
+        String name = lot.plan.replaceAll(":.*", "");
+        Stones k = of(r);
+        if (k.stilts || lot.bare() || name.equals("square") || Infill.any(name)) {
+            return;
+        }
+        Plan p = Plan.of(l, r, name);
+        if (p == null) {
+            return;
+        }
+        int laid = 0;
+        boolean soft = soft(r, lot.plan);                                   // (tents and fields lie on earth)
+        for (Plan.Part q : p.parts) {
+            if (q.y() != 0 || q.state().isAir()) {
+                continue;
+            }
+            BlockPos b = p.at(q, lot.turn, lot.x, lot.y, lot.z).below();
+            if (!l.isLoaded(b) || !l.getBlockState(b).isAir() || l.getBlockState(b.above()).isAir()) {
+                continue;
+            }
+            int low = 0;
+            while (low < 12 && l.getBlockState(b.below(low)).isAir()) {
+                low++;
+            }
+            if (low == 12 || !l.getBlockState(b.below(low)).getFluidState().isEmpty()) {
+                low = Math.min(low, 2);
+            }
+            for (int y = 0; y < low && laid < 600; y++, laid++) {
+                Land.put(l, b.below(y), soft ? Blocks.DIRT.defaultBlockState() : k.at(b.getX(), b.getY() - y, b.getZ()));
+            }
+        }
+    }
+
     /** The hollows close under the turf: a cave's roof is no ground for a house, and sand over one runs away as soon as it is touched. They are filled first. */
     private static void under(ServerLevel l, Stones k, int x, int z, int top, boolean edge, List<Op> fill) {
         for (int y = top - 1; y > top - 14; y--) {
