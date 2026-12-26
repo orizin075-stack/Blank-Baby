@@ -252,6 +252,8 @@ public final class Realm {
 
     /** The four grounds a castle may have, looked at one after another (Realms.site); not kept. */
     int keepSide;
+    /** The land about it as its castle's builders see it, while they look. */
+    Wards wards;
     Lot keepBest;
     double keepScore;
 

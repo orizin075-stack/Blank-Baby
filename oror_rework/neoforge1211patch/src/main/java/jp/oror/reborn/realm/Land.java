@@ -101,6 +101,11 @@ final class Land {
 
     /** What it was that ground() last took for built; how often each has been the reason (why). */
     private static Block met = Blocks.AIR;
+
+    static Block met() {
+        return met;
+    }
+
     private static final java.util.Map<Block, Integer> MET = new java.util.HashMap<>();
 
     /** Where ground() is WET: {the water's top block, the ground under it}; null if it is no water, or deeper than sixteen, or what lies there is not the ground. */

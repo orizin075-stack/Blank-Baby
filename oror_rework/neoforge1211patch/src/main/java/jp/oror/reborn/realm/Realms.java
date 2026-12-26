@@ -484,7 +484,7 @@ public final class Realms extends SavedData {
             r.site = null;
         }
         if (r.work != null && r.site == null && r.work.plan.equals("keep")) {
-            land(level, r.work.middle(), Math.max(6, wide(r.work.w, r.work.d)));
+            reach(level, r, r.work);
         }
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
             Plan p = r.work.bare() ? null : Plan.of(level, r, planName(r.work.plan));
@@ -502,7 +502,7 @@ public final class Realms extends SavedData {
             r.site = new Works(level, r, r.work, p);
         }
         if (r.work != null && r.work.plan.equals("keep") && now % 40 == 0 && level.isPositionEntityTicking(r.center)) {
-            land(level, r.work.middle(), Math.max(6, wide(r.work.w, r.work.d)));
+            reach(level, r, r.work);
         }
         if (hurry) {                                                    // the check's fast days: at once
             if (r.site != null) {
@@ -766,66 +766,72 @@ public final class Realms extends SavedData {
     }
 
     /** How far from the middle of the town the middle of its castle lies: before the gate, over a strip of open ground. */
-    private static BlockPos ward(Realm r, Plan p, int side, int across, int out) {
+    static BlockPos ward(Realm r, Plan p, int side, int across, int out) {
         int q = r.half + 9 + p.d / 2 + out;
         across -= p.door < 0 ? 0 : Math.clamp(p.door - p.w / 2, -30, 30);     // (a castle whose gate is at one end of it is moved along, so that its gate comes nearer the town's)
         return r.center.offset(side == 0 ? across : side == 1 ? q : side == 2 ? -across : -q, 0, side == 0 ? -q : side == 1 ? across : side == 2 ? q : -across);
     }
 
-    /** One side of the town at each call, as its land comes; when all four have been looked at, the best. null and r.keepSide 0: there is none. */
-    private static Lot site(ServerLevel level, Realm r, Plan p) {
-        if (r.keepSide == 0) {
+    /** Its land, and the land between it and the town, over which the way goes. */
+    static void reach(ServerLevel level, Realm r, Lot k) {
+        BlockPos a = r.center, b = k.middle();
+        land(level, b, Math.max(6, wide(k.w, k.d)));
+        land(level, new BlockPos((a.getX() + b.getX()) / 2, a.getY(), (a.getZ() + b.getZ()) / 2), Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getZ() - b.getZ())) / 32 + 3);
+    }
+
+    /**
+     * (r114) Where the castle stands. First the land all about the town by its noise (Wards), a little at each call; then place after place of the best as its chunks come, each looked at as it is; the first that will do,
+     * or the best of them. null while it goes on (r.keepSide is not 0) and when there is none (it is 0).
+     */
+    static Lot site(ServerLevel level, Realm r, Plan p) {
+        if (r.wards == null || r.wards.of != p) {
+            r.wards = new Wards(level, r, p);
+            r.keepSide = 1;
             r.keepBest = null;
             r.keepScore = Double.MAX_VALUE;
         }
-        int side = r.keepSide & 3;
-        BlockPos mid = ward(r, p, side, 0, 8);
-        land(level, mid, wide(p.w, p.d));
-        int h = Math.max(p.w, p.d) / 2 + 22;
-        if (!level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
-            r.keepSide |= 8;                                            // (it comes)
+        if (r.wards.best == null) {
+            r.wards.look(level, r, 6_000_000L);
             return null;
         }
-        survey(level, r, p, side);
-        if (side < 3) {
-            r.keepSide = side + 1 | 8;
-            return null;
+        if (r.keepSide <= r.wards.best.size()) {
+            Wards.Place c = r.wards.best.get(r.keepSide - 1);
+            BlockPos mid = ward(r, p, c.side(), c.across(), c.out());
+            land(level, mid, wide(p.w, p.d));
+            int h = Math.max(p.w, p.d) / 2 + 22;
+            if (!level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
+                return null;                                            // (it comes)
+            }
+            survey(level, r, p, c);
+            r.keepSide++;
+            if (r.keepSide <= r.wards.best.size() && r.keepScore > 45) {
+                return null;
+            }
         }
         r.keepSide = 0;
+        r.wards = null;
         Lot best = r.keepBest;
         r.keepBest = null;
         if (best != null) {
-            LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"side\":{},\"at\":\"{}\",\"above\":{},\"slope\":{},\"tries\":{},\"wetOf100\":{}}", name(level, r), best.turn, best.middle().toShortString(), best.y - r.center.getY(), best.aux,
-                r.tries, wet(level, best));
+            LOG.info("REALM-KEEP-GROUND {\"place\":\"{}\",\"great\":{},\"side\":{},\"at\":\"{}\",\"above\":{},\"slope\":{},\"tries\":{},\"wetOf100\":{}}", name(level, r), r.grand, best.turn, best.middle().toShortString(),
+                best.y - r.center.getY(), best.aux, r.tries, wet(level, best));
         }
         return best;
-    }
-
-    /** The same at once, for land that is there. */
-    static Lot keep(ServerLevel level, Realm r, Plan p) {
-        r.keepBest = null;
-        r.keepScore = Double.MAX_VALUE;
-        for (int side = 0; side < 4; side++) {
-            BlockPos mid = ward(r, p, side, 0, 8);
-            int h = Math.max(p.w, p.d) / 2 + 22;
-            if (level.hasChunksAt(mid.offset(-h, 0, -h), mid.offset(h, 0, h))) {
-                survey(level, r, p, side);
-            }
-        }
-        return r.keepBest;
     }
 
     /**
      * (r114, the user: "サイズが小さいしチープすぎるんよ") A castle is ninety blocks wide now and stands without the wall, before the gate of one side, its own gate to the town's. Every fourth column of its ground is looked at: it lies on a rise if
      * there is one, not in a gorge; what falls away under it gets a foot of masonry (Terrace), what rises is cut.
      */
-    private static void survey(ServerLevel level, Realm r, Plan p, int side) {
+    private static void survey(ServerLevel level, Realm r, Plan p, Wards.Place at) {
+        int side = at.side();
         java.util.HashMap<Long, Integer> seen = new java.util.HashMap<>();
         int turn = new int[] {0, 1, 2, 3}[side], range = 26 + 8 * r.tries, most = 22 + 6 * r.tries;
         int[] why = new int[5];
         int flattest = 999;
-        for (int out = 0; out <= 16; out += 8) {
-            for (int across = -20; across <= 20; across += 10) {
+        java.util.Map<net.minecraft.world.level.block.Block, Integer> of = new java.util.HashMap<>();   // (what it was that was built there)
+        for (int out = Math.max(0, at.out() - 8); out <= at.out() + 8; out += 8) {
+            for (int across = at.across() - 16; across <= at.across() + 16; across += 8) {
                 Lot l = new Lot();
                 l.plan = "keep";
                 l.turn = turn;
@@ -843,6 +849,7 @@ public final class Realms extends SavedData {
                         int v = seen.computeIfAbsent(BlockPos.asLong(x, 0, z), k -> Land.ground(level, fx, fz));
                         if (v == Land.BUILT) {
                             built++;
+                            of.merge(Land.met(), 1, Integer::sum);
                         } else if (v == Land.WET) {
                             int[] w = Land.water(level, x, z);
                             sea++;
@@ -888,7 +895,7 @@ public final class Realms extends SavedData {
                     why[4]++;
                     continue;
                 }
-                double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.4 + out * 0.25 + (side == 0 ? -2 : 0);
+                double score = (seaside ? -300.0 * sea / all : 60.0 * sea / all + (hi - lo) * 1.0 - 0.7 * Math.max(-6, Math.min(14, y - r.center.getY()))) + Math.abs(across) * 0.15 + out * 0.12 + (side == 0 ? -2 : 0);
                 score += Terrace.approach(level, r, l, p) < 0 ? 12 : 0;
                 if (score < r.keepScore) {
                     r.keepScore = score;
@@ -896,7 +903,9 @@ public final class Realms extends SavedData {
                 }
             }
         }
-        LOG.info("REALM-KEEP-SURVEY {\"place\":\"{}\",\"side\":{},\"tries\":{},\"flattest\":{},\"built\":{},\"water\":{},\"steep\":{},\"highOrLow\":{},\"taken\":{},\"best\":{}}", r.style, side, r.tries, flattest, why[0], why[1], why[2], why[3], why[4],
+        LOG.info("REALM-KEEP-SURVEY {\"place\":\"{}\",\"great\":{},\"at\":\"{}\",\"of\":\"{}\",\"side\":{},\"tries\":{},\"flattest\":{},\"built\":{},\"water\":{},\"steep\":{},\"highOrLow\":{},\"taken\":{},\"best\":{}}", r.style, r.grand, at,
+            of.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(3).<String>map(e -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(e.getKey()).getPath() + " " + e.getValue()).collect(java.util.stream.Collectors.joining(", ")),
+            side, r.tries, flattest, why[0], why[1], why[2], why[3], why[4],
             r.keepBest == null ? "null" : (int) r.keepScore);
     }
 

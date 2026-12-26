@@ -54,6 +54,7 @@ public final class SiteTest {
         CastleWar.Siege siege;
         int fought, held;
         long next;
+        int look;
     }
 
     private SiteTest() {
@@ -188,11 +189,10 @@ public final class SiteTest {
                     r.realm.store = 1.0E9;
                     r.realm.next = Realm.WORKS.indexOf("keep") + 1;
                     for (int i = -10; i <= 10; i++) {
-                        for (int j = -20; j <= 20; j++) {               // (r114) the castle lies without the wall, before one of the four gates
-                            for (ChunkPos p : j < -10 || j > 10 ? List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j), new ChunkPos((x >> 4) + j, (z >> 4) + i)) : List.of(new ChunkPos((x >> 4) + i, (z >> 4) + j))) {
-                                l.setChunkForced(p.x, p.z, true);
-                                r.forced.add(p);
-                            }
+                        for (int j = -10; j <= 10; j++) {               // (the castle's own land comes when it has found its place)
+                            ChunkPos p = new ChunkPos((x >> 4) + i, (z >> 4) + j);
+                            l.setChunkForced(p.x, p.z, true);
+                            r.forced.add(p);
                         }
                     }
                     r.since = now;
@@ -282,8 +282,39 @@ public final class SiteTest {
                     r.work = new Works(l, r.realm, mid, q);
                     return;
                 }
-                if (name.equals("keep")) {
-                    r.realm.grand = Plan.grand(l, r.realm);
+                if (name.equals("keep")) {                              // as Realms goes about it: the great one twice, then the lesser
+                    r.realm.tries = r.look;
+                    r.realm.grand = r.look < 2 && Plan.grand(l, r.realm);
+                    Plan q = Plan.of(l, r.realm, name);
+                    Lot k = q == null ? null : Realms.site(l, r.realm, q);
+                    if (k == null && (r.realm.keepSide > 0 || ++r.look < 4)) {
+                        r.n--;
+                        return;
+                    }
+                    r.look = 0;
+                    r.wanted++;
+                    if (k == null) {
+                        r.failed.add(s.id() + " no ground for " + w);
+                        return;
+                    }
+                    if (!r.realm.grand) {
+                        Realms.LOG.info("SITE-SMALL {\"style\":\"{}\",\"why\":\"no ground for the great castle\"}", s.id());
+                    }
+                    k.plan = w;
+                    r.lot = k;
+                    BlockPos c = r.realm.center;
+                    for (int i = Math.min(c.getX() - 80, k.x - 70) >> 4; i <= Math.max(c.getX() + 80, k.x + k.w + 70) >> 4; i++) {
+                        for (int j = Math.min(c.getZ() - 80, k.z - 70) >> 4; j <= Math.max(c.getZ() + 80, k.z + k.d + 70) >> 4; j++) {
+                            ChunkPos o = new ChunkPos(i, j);
+                            if (!r.forced.contains(o)) {
+                                l.setChunkForced(i, j, true);
+                                r.forced.add(o);
+                            }
+                        }
+                    }
+                    r.since = now;
+                    r.stage = 5;
+                    return;
                 }
                 Plan p = Plan.of(l, r.realm, name);
                 int side = w.charAt(w.length() - 1) - '0';
@@ -292,12 +323,7 @@ public final class SiteTest {
                 Land.why();
                 for (int t = 0; t < 4 && lot == null; t++) {
                     r.realm.tries = t;
-                    if (name.equals("keep") && t == 2 && r.realm.grand) {   // (as Realms does: the great one, else the lesser)
-                        Realms.LOG.info("SITE-SMALL {\"style\":\"{}\",\"why\":\"no ground for the great castle\"}", s.id());
-                        r.realm.grand = false;
-                        p = Plan.of(l, r.realm, name);
-                    }
-                    lot = p == null ? null : name.equals("keep") ? Realms.keep(l, r.realm, p) : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
+                    lot = p == null ? null : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
                         : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
@@ -313,6 +339,15 @@ public final class SiteTest {
                 r.work = new Works(l, r.realm, lot, p);
             }
             case 4 -> war(r, s, now);
+            case 5 -> {
+                if (r.forced.stream().allMatch(p -> l.getChunkSource().getChunkNow(p.x, p.z) != null)) {
+                    r.work = new Works(l, r.realm, r.lot, Plan.of(l, r.realm, "keep"));
+                    r.stage = 3;
+                } else if (now - r.since > 6000) {
+                    r.failed.add(s.id() + " its castle's land did not come");
+                    next(r);
+                }
+            }
             default -> next(r);
         }
     }
@@ -398,7 +433,9 @@ public final class SiteTest {
             BlockPos b = p.at(q, lot.turn, lot.x, lot.y, lot.z).below();
             BlockState o = l.getBlockState(b);
             if (o.isAir() || !o.getFluidState().isEmpty() || o.canBeReplaced()) {
-                hang++;
+                if (hang++ % 25 == 0) {
+                    Realms.LOG.info("SITE-HANGS {\"style\":\"{}\",\"what\":\"{}\",\"at\":\"{}\",\"in\":\"{}, {}\",\"stands\":\"{}\",\"on\":\"{}\"}", s.id(), lot.plan, b.toShortString(), q.x(), q.z(), l.getBlockState(b.above()), o);
+                }
             }
         }
         boolean stilts = Terrace.of(r.realm).stilts();
