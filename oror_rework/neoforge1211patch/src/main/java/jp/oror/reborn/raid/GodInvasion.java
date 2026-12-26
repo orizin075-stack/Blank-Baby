@@ -304,10 +304,14 @@ public final class GodInvasion {
                 }
             }
             if (near != null) {
+                t.putInt("Alone", 0);
                 god.setTarget(near);
             } else if (residents(level, middle, TOWN).isEmpty()) {
                 end(god, "ruined", "§4【神の襲撃】立っている者はもういない……" + god.spec.name + "は去っていった");
                 return;
+            } else if (alone(t) && upon(level, god, null)) {
+                // (r114, the raids' check: those who were left lived a hundred blocks off, and Bahamut walked up and down the empty square for two minutes)
+                t.putInt("Alone", 0);
             } else {
                 god.getNavigation().moveTo(middle.getX() + 0.5, middle.getY(), middle.getZ() + 0.5, 1.0);
                 if (god.spec.airborne()) {
@@ -347,6 +351,18 @@ public final class GodInvasion {
             return false;
         }
         t.putInt("Still", 0);
+        return upon(level, god, target);
+    }
+
+    /** Six seconds that nobody of the town has been in sight. */
+    private static boolean alone(CompoundTag t) {
+        int n = t.getInt("Alone") + 1;
+        t.putInt("Alone", n);
+        return n >= 6;
+    }
+
+    /** The god comes down in the open next to its foe, or next to someone of the town who is in the open. */
+    private static boolean upon(ServerLevel level, SupremeEntity god, LivingEntity target) {
         LivingEntity prey = target;
         BlockPos to = prey == null ? null : street(level, god, prey.blockPosition(), prey, 0, 18);
         if (to == null) {

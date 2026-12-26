@@ -519,6 +519,7 @@ class In:
     def run(self):
         if not self.start: return
         self.M = manners.OF[self.n](self); was_ = dict(self.g.c); self.open_way()
+        if self.kind in ('castle', 'keep'): self.heighten()
         if self.kind not in ('hall_4', 'long_1'): self.ways_up()
         parted = []
         for r in self.rooms(): parted += self.part(r)
@@ -541,6 +542,45 @@ class In:
             k = len(some) // 2; do(some[:k]); do(some[k:])
         for i in range(0, len(plan), step): do(plan[i:i + step])
         connect(self.g); self.settle(was_)
+
+    def heighten(self):
+        """A hall under whose ceiling one can hardly stand, and over it a space nobody ever comes to: the floor between them goes (the towers of the jungle's palace had nine of them)."""
+        g = self.g; self.R = self.R or self.b.reach(); L_ = [r for r in self.rooms() if not r.gallery]
+        for y, c in sorted(self.storeys().items()):                         # (and the halls nobody comes to yet: they get their stairs afterwards)
+            left = {q for q in c if (q[0], y, q[1]) not in self.R}
+            while left:
+                p = left.pop(); comp = {p}; Q = [p]
+                while Q:
+                    x, z = Q.pop()
+                    for dx, dz in DIRS.values():
+                        q = (x + dx, z + dz)
+                        if q in left: left.discard(q); comp.add(q); Q.append(q)
+                if len(comp) >= 24: L_.append(Room(self, {(x, y, z) for x, z in comp}))
+        for r in sorted(L_, key=lambda r: r.y):
+            if r.high > 2 or len(r.S) < 24 or r.throne: continue
+            v = r.y + 2; L = [c for c in r.S if r.ceil[c] == 2]; out = []
+            for x, z in L:
+                t = next((q for q in (1, 2) if g.empty(x, v + q, z)), 0)
+                if not t or (x, v + t, z) in self.R or any((x, v + q, z) in self.marks for q in range(-1, t + 2)) or not all(self.solid(x, v + q, z) for q in range(t)): continue
+                top = next((q for q in range(t + 1, 16) if self.solid(x, v + q, z)), 0)
+                if top - t >= 2: out += [(x, v + q, z) for q in range(t)]
+            if len({(x, z) for x, _y, z in out}) < .7 * len(L):             # one does come there: then the middle is taken out and what is left of the upper floor is a gallery round it, with a rail
+                off, i, mid = r.off, 0, set()
+                C = {c for c in L if off[c] >= 4 and self.solid(c[0], v, c[1]) and all(g.empty(c[0], v + q, c[1]) for q in (1, 2, 3)) and g.empty(c[0], r.y, c[1]) and g.empty(c[0], r.y + 1, c[1]) and not any((c[0] + dx, v + q, c[1] + dz) in self.marks for q in (0, 1) for dx in (-1, 0, 1) for dz in (-1, 0, 1)) and c not in r.keep}
+                C = {c for c in C if not any(k in (g.get(c[0] + dx, v + q, c[1] + dz) or '') for k in ('ladder', 'stairs', 'chest', '_bed', '_door', 'barrel') for q in (-2, -1, 0, 1, 2) for dx in (-1, 0, 1) for dz in (-1, 0, 1))}
+                if len(C) < 9: continue
+                rail = {(c[0] + dx, c[1] + dz) for c in C for dx in (-1, 0, 1) for dz in (-1, 0, 1)} - C
+                if any(not self.solid(a, v, b) for a, b in rail): continue
+                old = dict(g.c)
+                for x, z in C: g.set(x, v, z, AIR)
+                for a, b in rail:
+                    if g.empty(a, v + 1, b): g.set(a, v + 1, b, self.T['fence'])
+                self.b.start = self.start; R = self.b.reach()
+                if any(q not in R for q in self.R if (q[0], q[2]) not in C | rail and not g.c.get(q, '').count('fence')): g.c.clear(); g.c.update(old); continue
+                self.R = R; self.log.append((r.y, len(C), 'GALLERY')); self.put_n += 1; continue
+            for p in out: g.set(*p, AIR)
+            self.log.append((r.y, len(r.S), 'HIGHER')); self.put_n += 1
+        self.b.start = self.start; self.R = self.b.reach()
 
     def settle(self, was):
         """What nothing holds goes (it would fall when the house is built); behind a ladder comes a post, a door on a step is an open way."""

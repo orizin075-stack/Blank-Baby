@@ -147,7 +147,7 @@ class Manner:
                 for v in range(top):
                     s = pat(u, v, top, f)
                     if s: self.set(c[0], r.y + v, c[1], s)
-            r.shrink(done); w[a] -= 1 if got else 0
+            r.shrink(done); r.block -= {c for c in done if self.h.solid(c[0], r.y, c[1]) and self.h.solid(c[0], r.y + 1, c[1])}; w[a] -= 1 if got else 0      # (they are wall now: one may set things against them. As long as they counted as furniture every lined room stood empty along its walls)
 
     # ---------------------------------------------------------------- tools
     def set(self, x, y, z, s): self.g.set(x, y, z, s); self.h.put_n += 1
@@ -666,7 +666,8 @@ class Terra(Manner):
     want = .3
 
     def shell(self, r, use):
-        self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 7) % 13 else 'mud_bricks')
+        if self.castle and len(r.S) >= 40: self.lay(r, lambda x, z, o, a, b: 'brown_terracotta' if o == 1 else 'terracotta' if x % 5 == 0 and z % 5 == 0 else 'mud_bricks' if x % 5 == 0 or z % 5 == 0 else 'packed_mud')      # (stamped earth in fields between courses of brick: a hundred places of bare earth were a brown nothing)
+        else: self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 7) % 13 else 'mud_bricks')
         white = lambda u, v, t, f: 'packed_mud' if v == 0 else 'light_blue_concrete' if v == 1 and self.hand % 3 == 1 else 'brown_terracotta' if v == 1 and self.hand % 3 == 2 else 'calcite'
         if use in ROUGH: return
         self.paint(r, white); self.line(r, white, 5, .1)
@@ -712,6 +713,12 @@ class Terra(Manner):
     def floor(self, r, use):
         if use not in ('living', 'bedroom', 'royal', 'solar', 'council', 'pass', 'study', 'banquet', 'tap'): return
         P = [('red', 'red', 'orange', 'yellow', 'orange'), ('brown', 'white', 'brown', 'orange', 'orange'), ('orange', 'yellow', 'red', 'yellow', 'orange')][self.hand % 3]
+        if self.castle and len(r.S) >= 60:                                  # a great weaving as the Pueblos make them: diamonds in steps, one within another, a dark border with a broken line in it
+            Q = [('red', 'black', 'white', 'red', 'orange'), ('brown', 'white', 'black', 'orange', 'brown'), ('orange', 'black', 'yellow', 'red', 'white')][(self.hand + r.y // 5 + len(r.S)) % 3]
+            def dia(u, v, w, d):
+                if min(u, v, w - 1 - u, d - 1 - v) == 0: return 'black' if (u + v) % 4 else 'white'
+                a, b = abs(2 * u - (w - 1)) // 2, abs(2 * v - (d - 1)) // 2; a, b = (a % 5, b) if w > d + 3 else (a, b % 5) if d > w + 3 else (a, b); return Q[(a + b // 2 * 2) % 5]
+            return self.field(r, dia, 2, 11)
         self.field(r, lambda u, v, w, d: P[(v if w >= d else u) % 5], 2, 5)                          # a blanket in stripes
 
     def light(self, r, use):
