@@ -433,7 +433,7 @@ public final class SiteTest {
             for (Mob m : r.siege.army) {
                 b.append(String.format(Locale.ROOT, " %s@%d,%d,%d/%d", EntityType.getKey(m.getType()).getPath().substring(0, 3), m.getBlockX() - c.mid.getX(), m.getBlockY() - c.mid.getY(), m.getBlockZ() - c.mid.getZ(), m.getPersistentData().getInt(CastleWar.WAY)));
             }
-            CastleWar.LOG.info("CASTLE-STEP {\"style\":\"{}\",\"t\":{},\"wave\":{},\"army\":{},\"slain\":{},\"men\":{},\"gate\":{},\"broken\":{},\"hall\":{},\"where\":\"{}\"}", s.id(), (now - r.siege.began) / 20, r.siege.wave, r.siege.army.size(), r.siege.slain,
+            CastleWar.LOG.info("CASTLE-STEP {\"style\":\"{}\",\"ms\":{},\"t\":{},\"wave\":{},\"army\":{},\"slain\":{},\"men\":{},\"gate\":{},\"broken\":{},\"hall\":{},\"where\":\"{}\"}", s.id(), Math.round(r.level.getServer().getAverageTickTimeNanos() / 1e5) / 10.0, (now - r.siege.began) / 20, r.siege.wave, r.siege.army.size(), r.siege.slain,
                 c.men.size(), (int) c.hp, c.broken, r.siege.taken, b.toString().trim());
         }
         if (r.siege.how == null) {
