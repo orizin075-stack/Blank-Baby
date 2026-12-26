@@ -165,11 +165,16 @@ public final class Realms extends SavedData {
         }
         Realms db = get(level);
         long now = level.getGameTime();
+        boolean surveyed = false;
         for (int i = 0; i < db.all.size(); i++) {
             Realm r = db.all.get(i);
             boolean loaded = level.isLoaded(r.center);
             if (loaded && r.settled) {
                 db.build(level, r, now);
+                if (!surveyed && r.wards != null && r.wards.best == null) {
+                    r.wards.look(level, r, 1_500_000L);                 // (r114, in the tests: six milliseconds of it a second, and the town stood still for seven minutes while its castle's ground was looked for)
+                    surveyed = true;
+                }
             }
             if ((now + i * 7L) % 20 == 0) {
                 db.second(level, r, now, loaded);
@@ -638,6 +643,19 @@ public final class Realms extends SavedData {
             }
             crown(level, r, now);
             return;
+        }
+        // the land for the castle is looked over beforehand, from the day the town has its walls to come
+        if (r.stage() >= 3 && r.next < Realm.WORKS.indexOf("keep") && r.wards == null && r.tries == 0 && !r.has("keep") && Plan.grand(level, r)) {
+            boolean grand = r.grand;
+            r.grand = true;
+            Plan k = Plan.of(level, r, "keep");
+            r.grand = grand;
+            if (k != null) {
+                r.wards = new Wards(level, r, k);
+                r.keepSide = 1;
+                r.keepBest = null;
+                r.keepScore = Double.MAX_VALUE;
+            }
         }
         boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
         // (r114, the user: "なんか余白多すぎん") what lies bare between the houses is filled as the town grows: gardens, then the small things of a town, in every gap (Infill); when nothing more finds room, the rest is paved and planted

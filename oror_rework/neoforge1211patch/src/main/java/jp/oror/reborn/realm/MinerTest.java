@@ -240,6 +240,15 @@ public final class MinerTest {
                 if (now % 400 == 0) {
                     Mine.fuel(l, r.realm);
                 }
+                if (l.getDayTime() % 24000 == 18000) {                  // midnight: who sleeps, and what keeps the others from it
+                    for (Villager v : r.people) {
+                        BlockPos h = v.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).map(net.minecraft.core.GlobalPos::pos).orElse(null);
+                        net.minecraft.world.level.pathfinder.Path w = h == null || !v.isAlive() || v.isSleeping() ? null : v.getNavigation().createPath(h, 1);
+                        Realms.LOG.info("MINER-NIGHT {\"miner\":{},\"alive\":{},\"asleep\":{},\"at\":\"{}\",\"bed\":\"{}\",\"is\":\"{}\",\"far\":{},\"way\":\"{}\",\"doing\":\"{}\"}", v.isAlive() && VillagerIndustry.miner(v), v.isAlive(), v.isSleeping(), v.blockPosition().toShortString(),
+                            h == null ? "-" : h.toShortString(), h == null ? "-" : l.getBlockState(h), h == null ? -1 : (int) Math.sqrt(h.distSqr(v.blockPosition())),
+                            w == null ? "none" : w.getNodeCount() + (w.canReach() ? " there" : " not there, to " + (w.getEndNode() == null ? "-" : w.getEndNode().asBlockPos().toShortString())), v.getBrain().getActiveNonCoreActivity().map(Object::toString).orElse("-"));
+                    }
+                }
                 if (now % 4000 == 0) {
                     Mine.staff(l, r.realm, r.people.stream().filter(Villager::isAlive).toList());
                     for (Villager v : r.people) {
