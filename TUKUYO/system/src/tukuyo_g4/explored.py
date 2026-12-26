@@ -19,17 +19,18 @@ SCHEMA='tukuyo.g4.explored/1';PROVISIONS=900;MOST=2000;TWICE=2.0                
 GAMES={'janken':'first'}                                                            # played with somebody: the sign before their first hand
 def _seal(e):return own.body_sha(e)
 class Store:
-    def __init__(s,data):s.data=Path(data);s.p=s.data/own.KINDS['explored']
+    KIND,SCHEMA='explored',SCHEMA
+    def __init__(s,data):s.data=Path(data);s.p=s.data/own.KINDS[s.KIND]
     def load(s):
-        if not s.p.is_file():own.absent(s.data,'explored');return {'schema':SCHEMA,'entries':{},'seal':_seal({})}
+        if not s.p.is_file():own.absent(s.data,s.KIND);return {'schema':s.SCHEMA,'entries':{},'seal':_seal({})}
         o=json.loads(s.p.read_text(encoding='utf-8'));seal=_seal(o.get('entries'))
-        if o.get('schema')!=SCHEMA or not isinstance(o.get('entries'),dict) or o.get('seal')!=seal:raise ValueError('EXPLORED_STORE_SEAL')
-        own.check(s.data,'explored',seal,o.get('signed'));return o
+        if o.get('schema')!=s.SCHEMA or not isinstance(o.get('entries'),dict) or o.get('seal')!=seal:raise ValueError(s.KIND.upper()+'_STORE_SEAL')
+        own.check(s.data,s.KIND,seal,o.get('signed'));return o
     def save(s,o):
-        o['seal']=_seal(o['entries']);s.p.parent.mkdir(parents=True,exist_ok=True);o.pop('signed',None);sg=own.sign(s.data,'explored',o['seal'])
+        o['seal']=_seal(o['entries']);s.p.parent.mkdir(parents=True,exist_ok=True);o.pop('signed',None);sg=own.sign(s.data,s.KIND,o['seal'])
         if sg:o['signed']=sg
         from tukuyo_common.atomic_fs import atomic_write_text
-        atomic_write_text(s.p,json.dumps(o,ensure_ascii=False,sort_keys=True));own.written(s.data,'explored')
+        atomic_write_text(s.p,json.dumps(o,ensure_ascii=False,sort_keys=True));own.written(s.data,s.KIND)
 
 def place(world,seed=None,with_=None):
     """the name of a place, and what is kept of a new one"""

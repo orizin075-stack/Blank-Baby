@@ -66,10 +66,11 @@ def glad_of(memories):
     return {k:{x:round(v,6) for x,v in q.items()} for k,q in out.items()}
 
 def glad_about(memories):
-    """the same for a person to read: {'learned': of what it learned to read, 'right': of a teacher's right answers, 'found': of what it found out where it went}; what is above 0"""
+    """the same for a person to read: {'learned': of what it learned to read, 'right': of a teacher's right answers, 'found': of what it found out where it went, 'village': of its days with others there}; what is above 0"""
     out={'learned':0.0,'right':0.0}
     for what,theme,v in sources(memories):
         if v>0 and theme.startswith('g4:explored/'):out['found']=out.get('found',0.0)+v                     # r42: what it found out by itself, or was told and saw was so
+        elif v>0 and theme.startswith('g4:village/'):out['village']=out.get('village',0.0)+v                 # r43: of its days in the village (promises.py)
         elif v>0 and what in ('learning','parent_help'):out['learned' if what=='learning' else 'right']+=v
     return {k:round(v,6) for k,v in out.items() if v>0}
 

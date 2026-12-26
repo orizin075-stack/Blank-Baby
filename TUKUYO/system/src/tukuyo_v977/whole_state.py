@@ -115,8 +115,17 @@ def load_soul(data):
 #          were not so: the soul becomes what it would be had each of them happened and taught it nothing (its valence 0, as
 #          law 6 takes such a lesson), all else as it was, and then lives this event under law 8. The journal keeps them as
 #          they were lived. No constant is new; every other experience goes on under law 8
+#   law 10 (generation 4, r43; evidence_gen4/PROMISES_R43_2026-12-26.md) law 8, and what came of choosing moves the values it chose by. An
+#          event of this law (chose) says what spoke for the choices of these days and what they gave up (weighed: 1 to -1 for its
+#          word, people, itself, the truth) and how these days have felt against what it is used to (valence). What a good day was chosen
+#          for counts more from then on, what was given up for it less; after a bad one the other way round. The step is even on both
+#          sides and shrinks toward the bounds; with it the values settle a little toward the temperament, as under law 2. It moves
+#          integrity, relationship, survival and truthfulness, and nothing else
 LAWS=(1,2,3,4,5,6,7,8)
 LOOK_AGAIN=9     # law 9: only for an event that looks at others again
+CHOSE=10         # law 10: only for an event that says what was weighed
+WEIGHED={'word':'integrity','people':'relationship','self':'survival','truth':'truthfulness'}
+CHOICE_RATE=1/3     # law 10: at importance 0.3, a tenth of an even step
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
 SETTLE=0.002        # law 2: how far each experience lets values settle back toward the temperament and themes fade
 VALUE_RATE=0.06     # law 2: curiosity and truthfulness (the same step as law 1 at the temperament)
@@ -343,9 +352,21 @@ def _look_again(s,event,before):
         if not 1<=n<=len(rows) or n in done or rows[n-1]['event_sha256']!=sha or rows[n-1]['kind'] not in ('learning','discovery') or not rows[n-1]['valence']>0:raise ValueError('SOUL_LOOK_AGAIN')
     return refold(s['individual_id'],rows,done|{n for n,_ in again})
 
+def _weighed(x):return isinstance(x,dict) and 0<len(x)<=len(WEIGHED) and all(k in WEIGHED and type(v) in (int,float) and -1<=v<=1 for k,v in x.items())
+def _chose(s,v,imp,weighed):
+    """law 10: the values after days chosen so, which felt so"""
+    if not _weighed(weighed):raise ValueError('SOUL_WEIGHED')
+    s['update_seq']+=1;cv=s['core_values']
+    for k,x0 in TEMPERAMENT.items():
+        if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
+    for k,x in sorted(weighed.items()):y=cv[WEIGHED[k]];cv[WEIGHED[k]]=min(0.99,max(0.01,y+CHOICE_RATE*float(v)*float(imp)*x*4*y*(1-y)))
+    return s
+
 def _replay_experience(s,event,before=None):
     """Mutate a private, freshly reconstructed replay state; never pass a live snapshot. before: the journal it comes from (law 9)"""
     law=event.get('law',1)
+    if (law==CHOSE)!=(event.get('weighed') is not None):raise ValueError('SOUL_WEIGHED')
+    if law==CHOSE:return _chose(s,event['valence'],event['importance'],event['weighed'])
     if event.get('again') is not None:s=_look_again(s,event,before);law=8      # what is lived of it, under law 8
     revision=event.get('law5_revision',1)
     if 'law5_revision' in event:
@@ -389,17 +410,18 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
 # v1022.7.9: where an experience came from (tukuyo_v1022.provenance). The path that writes it says so; only the
 # observation path (with its evidence) may say 'observed'. An event written before v1022.7.9 has no origin.
 ORIGINS=('observed','checked','teacher','told','self_report','simulated')
-def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
+def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None):
     from tukuyo_v1019.transaction import _writer_lock
     with _writer_lock(data):
-        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again)
+        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed)
 
-def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
+def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None):
     """about: the problems it was about (r41, tukuyo_g4.looking_again); again: the gains it looks at again (law 9)"""
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     if not (-1<=float(valence)<=1) or not (0<=float(importance)<=1):raise ValueError('EXPERIENCE_RANGE')
-    if type(law) is not int or law not in LAWS and not (law==LOOK_AGAIN and again is not None):raise ValueError('SOUL_LAW')
+    if type(law) is not int or law not in LAWS and not (law==LOOK_AGAIN and again is not None) and not (law==CHOSE and weighed is not None):raise ValueError('SOUL_LAW')
+    if (law==CHOSE)!=(weighed is not None) or weighed is not None and not _weighed(weighed):raise ValueError('SOUL_WEIGHED')
     if law>=5:
         if float(importance)==0:raise ValueError('ZERO_IMPORTANCE')
         if (kind in ('parent_help','self_confirmed') and float(valence)<0 or kind in ('parent_error','self_error') and float(valence)>0 or kind in ('harm','betrayal') and float(valence)>=0):raise ValueError('EXPERIENCE_VALENCE_CONFLICT')
@@ -412,7 +434,8 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
     if again is not None:
         from tukuyo_common.journal import load_events
         s=_look_again(s,{'law':law,'origin':origin,'again':again},load_events(event_path(data)))
-    new_s=_apply_experience_mutation(s,kind,v,imp,theme,relation,8 if again is not None else law)
+    import copy
+    new_s=_chose(copy.deepcopy(s),v,imp,weighed) if weighed is not None else _apply_experience_mutation(s,kind,v,imp,theme,relation,8 if again is not None else law)
     from tukuyo_common.journal import migrate_boxed_json,last_event,append_event
     ep=event_path(data);hp=event_head_path(data);migrate_boxed_json(legacy_event_path(data),ep,hp,'tukuyo.v1011.soul_event_head/1',sha_obj)
     last=last_event(ep);prev=last.get('event_sha256',ZERO) if last else ZERO;seq=int(last.get('seq',0))+1 if last else 1
@@ -423,6 +446,7 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
     if evidence is not None:e['evidence']=evidence
     if about is not None:e['about']=list(about)
     if again is not None:e['again']=[list(x) for x in again]
+    if weighed is not None:e['weighed']={k:float(x) for k,x in weighed.items()}
     e['event_sha256']=sha_obj(e)
     # v1014.4: canonical event first, then materialized soul. If process death occurs
     # between them, startup can deterministically rematerialize from the journal.
@@ -485,6 +509,7 @@ def _component_hashes(data):
                                        'g4_unresolved':'g4/unresolved.json','g4_unread':'g4/unread.json'})
     if (d/'g4'/'self_code.json').exists():pairs['g4_self_code']='g4/self_code.json'   # v1022.9: only once it has tried a change
     if (d/'g4'/'explored.json').exists():pairs['g4_explored']='g4/explored.json'   # r42: only once it has explored by itself
+    if (d/'g4'/'promised.json').exists():pairs['g4_promised']='g4/promised.json'   # r43: only once it has lived in the village
     if (d/'g4'/'commits').exists():pairs['g4_learning']='g4/STATE.json'
     if (d/'chatgpt_chat'/'commits').exists():pairs['chatgpt_dialogue']='chatgpt_chat/STATE.json'
     if (d/'clarification'/'commits').exists():pairs['clarification_dialogue']='clarification/STATE.json'
@@ -602,6 +627,12 @@ def _audit_once(data):
             from tukuyo_g4.explored import audit as explored_audit
             errs.extend(explored_audit(data)[:5])
     except Exception as e:errs.append('EXPLORED_AUDIT:'+type(e).__name__)
+    # r43: its days in the village, every one lived again from its soul as it was then
+    try:
+        if (Path(data)/'g4'/'promised.json').exists() or any(x.get('law')==CHOSE or str(x.get('theme') or '').startswith('g4:village/') for x in load_events(event_path(data))):
+            from tukuyo_g4.promises import audit as promised_audit
+            errs.extend(promised_audit(data)[:5])
+    except Exception as e:errs.append('PROMISED_AUDIT:'+type(e).__name__)
     if (Path(data)/'v1023r'/'commits').exists():
         try:
             from tukuyo_v1023r.life import audit as research_audit

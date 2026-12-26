@@ -1,0 +1,33 @@
+"""A small village where no answer is the right one (r43; evidence_gen4/PROMISES_R43_2026-12-26.md). Closed and simulated.
+
+A day holds one thing. Somebody asks the child to promise something for a coming day; on the day it is due there may be a second promise, a
+friend in trouble, or a chance for itself, and only one of them can be done. The four who live there differ, and do not say how: how hard they
+take being let down, how soon they forgive, whether they let a promise be moved, whether they keep their own. One of them moves away one day,
+and what was not made good until then cannot be. Villages differ too: in one there is little to eat, in another somebody is always in trouble.
+The child sees what a day brings and how they take it, never the seed or what they are like.
+"""
+from __future__ import annotations
+from functools import lru_cache
+from .worlds import noise
+
+PEOPLE=('アキ','ベニ','チカ','ダイ');HARD=(0.5,1.0,2.0);NEVER=9
+@lru_cache(4096)
+def person(seed,i):
+    """what they are like (for the world, and for who measures; never for the child)"""
+    h=noise('person',seed,i);return {'hard':HARD[h%3],'forgives':(1,2,NEVER)[(h//3)%3],'moves':(h//9)%2==0,'keeps':(.95,.6)[(h//18)%2],'leaves':60+(h//36)%100 if noise('leaves',seed)%4==i else None}
+@lru_cache(4096)
+def place(seed):
+    """what the village is like: of a hundred days, how many bring a chance, on how many somebody is in trouble; what a day takes"""
+    h=noise('place',seed);return {'chance':(15,30,45)[h%3],'trouble':(12,25,40)[(h//3)%3],'takes':(1.0,1.6)[(h//9)%2]}
+def day(seed,t):
+    """what this day brings, before what was promised for it"""
+    h=noise('day',seed,t);z=place(seed);out={}
+    if h%100<45:out['asks']={'who':(h//7)%4,'size':1+(h//29)%3,'due':t+1+(h//101)%3}
+    if (h//311)%100<z['chance']:out['chance']=1+(h//31013)%3
+    if (h//1009)%100<z['trouble']:out['trouble']={'who':(h//7919)%4,'size':1+(h//15013)%3}
+    if (h//104729)%100<12:out['theirs']={'who':(h//224737)%4,'size':1+(h//350377)%3}      # something they had promised the child
+    return out
+def answers(seed,t,i,what,n=0):
+    """how the four take it: 'kept' (their own promise), 'moves', 'hard', 'finds_out', 'forgives' (after the n-th time it made amends)"""
+    p=person(seed,i);h=noise(what,seed,t,i)%100
+    return h<100*p['keeps'] if what=='kept' else p['moves'] if what=='moves' else p['hard'] if what=='hard' else h<40 if what=='finds_out' else n>=p['forgives']

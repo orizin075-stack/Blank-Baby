@@ -24,6 +24,7 @@ ANTHROPIC_*, OPENAI_*, GEMINI_* and GOOGLE_* variables are never read):
   TUKUYO_LLM_PARENTS   optional comma list that limits the parents used (e.g. "claude,gemini")
   TUKUYO_LLM_VOICE     the parent that answers questions that are not problems (default: the first parent)
   TUKUYO_LLM_RECORD    a JSONL file: every reply is appended (parent, request hash, model, request id, text, usage)
+  TUKUYO_LLM_RETRIES   0: a failed Claude request is not sent again by the SDK (llm_sensei.py counts every one of them)
   TUKUYO_LLM_REPLAY    a JSONL file written by TUKUYO_LLM_RECORD: requests are answered from it, offline; the parents
                        are then the ones the file holds
 A declined request (Claude: stop_reason 'refusal', retried on another model by the API; ChatGPT: a refusal; Gemini: a
@@ -261,7 +262,7 @@ def _client(parent):
         s=settings(parent);key=os.environ[KEY_ENV[parent]].strip()
         if parent=='claude':
             import anthropic
-            _clients[parent]=anthropic.Anthropic(api_key=key,base_url=s['base_url'],max_retries=3,timeout=600.0)
+            _clients[parent]=anthropic.Anthropic(api_key=key,base_url=s['base_url'],max_retries=0 if _env('TUKUYO_LLM_RETRIES')=='0' else 3,timeout=600.0)
         elif parent=='chatgpt':
             import openai
             _clients[parent]=openai.OpenAI(api_key=key,base_url=s['base_url'],max_retries=0,timeout=90.0)
@@ -292,6 +293,8 @@ def _call_claude(s,system,user,schema,max_tokens):
     if r.stop_reason=='refusal':
         cat=getattr(getattr(r,'stop_details',None),'category',None);out={**out,'ok':False,'reason':f'REFUSAL:{cat}','text':''}
     elif r.stop_reason=='max_tokens':out={**out,'ok':False,'reason':'MAX_TOKENS','text':''}
+    elif r.stop_reason=='schema_enforcement_failed':out={**out,'ok':False,'reason':'SCHEMA_ENFORCEMENT_FAILED','text':''}      # r43: what came is not of the form asked for
+    elif r.stop_reason not in ('end_turn','stop_sequence'):out={**out,'ok':False,'reason':'STOPPED:'+str(r.stop_reason),'text':''}      # r43: broken off (server_timeout, ...): not an answer
     return out
 
 def _call_chatgpt(s,system,user,schema,max_tokens):

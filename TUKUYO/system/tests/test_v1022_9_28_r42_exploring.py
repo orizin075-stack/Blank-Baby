@@ -149,7 +149,7 @@ def played(tmp_path_factory):
     P.session(d,hear,said.append,d.parent/'rec','r42');return d,said
 def test_at_the_teachers_screen(played):
     d,said=played;st=E.status(d)['places'];assert '6 いっしょに遊ぶ' in P.MENU and st['janken@先生']['steps']==10 and any(k.startswith('fog#') and x['steps']==15 and x['asked'] for k,x in st.items()) and E.audit(d)==[] and W.audit(d)['ok']
-    assert any('あなたは、' in l and 'グーを出すことが多いです' in l for l in said) and any('先生のじゃんけん：' in l and 'グーが多い' in l for l in said) and any(l.startswith('試して見つけたこと：') for l in said) and any('1 か 2 の番号' in l for l in said) and not any('（ValueError）' in l for l in said)
+    assert any('あなたは、' in l and 'グーを出すことが多いです' in l for l in said) and any('先生のじゃんけん：' in l and 'グーが多い' in l for l in said) and any(l.startswith('試して見つけたこと：') for l in said) and any('1 から 3 の番号' in l for l in said) and not any('（ValueError）' in l for l in said)
     rec=json.loads((d.parent/'rec'/P.FILE).read_text(encoding='utf-8').partition(P.DATA_BELOW+'\n')[2])['sessions'][0];assert [s['game'] for s in rec['steps'] if s['kind']=='play']==['janken','fog'] and not re.search(r'(?<![A-Za-z])[a-z_]{4,}(?![A-Za-z0-9])',''.join(l for l in said if 'しるし' not in l and '合言葉' not in l and '記録はここ' not in l))
 def test_it_says_why_without_inner_names():
     b=lambda k,w,m=.02,n=3:{'kind':k,'with':w,'times':n,'made':m};q=lambda now,*bs:{'now':now,'at_birth':.5,'because':list(bs)}

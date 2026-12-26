@@ -111,7 +111,7 @@ def _serialized(fn):
     return wrapped
 
 @_serialized
-def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None):
+def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     valence=float(valence);importance=float(importance)
@@ -128,7 +128,7 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     last=last_event(event_path(data))
     atomic_write_json(pending_path(data),{'schema':PENDING_SCHEMA,'individual_id':_live_identity(data)['individual_id'],
         'soul_seq_before':int(last.get('seq',0)) if last else 0,'experience':[kind,valence,importance,theme,relation,law]})
-    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again)
+    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed)
     maybe_crash('heart:after_soul')
     out=feel(data,kind,valence,importance,theme,relation,sr)
     durable_unlink(pending_path(data))

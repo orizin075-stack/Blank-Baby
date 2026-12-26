@@ -91,7 +91,7 @@ def look(data):
 
 # ------------------------------------------------------------------ why it is as it is
 NUMBERS=('wariness','novelty','autonomy');MOST=24;TOO_LONG=20000;WORTH=0.004                      # of the many kinds of experience the MOST frequent are looked at; less than WORTH is not worth saying
-def group(e):return ('found' if _found(e) else str(e.get('kind') or ''),str(e.get('relation') or ''))
+def group(e):return ('village','') if _base(e).startswith('g4:village/') or e.get('law')==10 else ('found' if _found(e) else str(e.get('kind') or ''),str(e.get('relation') or ''))
 def numbers(soul):
     from tukuyo_v977.whole_state import temper
     from .topics import likes
@@ -136,7 +136,7 @@ def told(events,entries,wordings=None):
     return out
 
 WHAT={'parent_error':('まちがえたこと','was wrong'),'parent_help':('正しく答えてくれたこと','was right'),'learning':('教わって覚えたこと','taught it something'),'self_error':('自分でまちがえたこと','it was wrong itself'),'self_confirmed':('自分の読みが合っていたこと','it was right itself'),
-      'found':('試して見つけたこと','it found out something by trying'),'discovery':('自分で読めるようになったこと','it came to read something itself'),'looked_again':('思いちがいを見直したこと','it looked again at what was not so'),'honesty':('分からないと言ったこと','it said that it could not tell'),'recovered':('中断から戻ったこと','it came back from a stop')}
+      'village':('約束の村でくらしたこと','how it lived with others in the village'),'found':('試して見つけたこと','it found out something by trying'),'discovery':('自分で読めるようになったこと','it came to read something itself'),'looked_again':('思いちがいを見直したこと','it looked again at what was not so'),'honesty':('分からないと言ったこと','it said that it could not tell'),'recovered':('中断から戻ったこと','it came back from a stop'),'vow':('誓いを立てたこと','it made a vow')}
 NAMED={'wariness':'うたがい深さ','novelty':'新しいことへの向き','autonomy':'自分でやる気持ち'}
 def _reason(b,called):
     """one kind of experience with someone, as a person would say it"""

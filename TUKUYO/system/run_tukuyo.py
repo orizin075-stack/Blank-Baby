@@ -452,6 +452,8 @@ def _build_parser(only=None):
     c.add_argument('--also',action='append',default=[],metavar='ANSWER',help='the answer of each problem that was asked along with it, in their order ("わからない" when not known)')
     c=sub.add_parser('g4-teacher',help='r33: a person as its teacher: a menu in Japanese (the child asks, the person answers in their own words); --record: the folder of the record of what was said');c.add_argument('--record',type=Path,required=True)
     c=sub.add_parser('g4-explore',help='r42: it goes by itself through a small closed world where what is right is not told and changes (g4/explored.json); it asks the advisers only when its soul has it so');c.add_argument('--world',choices=('fog','janken','cooperation','forage','inventory'),default='fog');c.add_argument('--steps',type=int,default=100,help='1 to 2000');c.add_argument('--seed',type=int,default=1,help='which one of these worlds; the same seed is the same place, and it goes on there');c.add_argument('--adviser',action='append',default=[],metavar='NAME=PERCENT',help='somebody of the simulation it may ask, and how often they say the truth. What it lives of them is what it holds of this NAME, in lessons too')
+    c=sub.add_parser('g4-village',help='r43: it lives so many days in a small closed village: it promises, keeps its word or breaks it, helps, makes amends, forgives; nobody tells it what is right (g4/promised.json)');c.add_argument('--days',type=int,default=60,help='1 to 1000');c.add_argument('--seed',type=int,default=1,help='which village; the same seed is the same one, and it goes on there')
+    sub.add_parser('g4-promises',help='r43: what it promised and did in the village, what it regrets, what counts for it now, and whether its record holds when it is lived again; looks only')
     sub.add_parser('g4-explored',help='r42: what it found out by itself, where and with whom, and whether its record holds when it is lived again; looks only')
     c=sub.add_parser('g4-beg',help='r27: one wish, asked and answered at once from teachers whose answers are in files (offline; schema tukuyo.teacher_notebook/1)');c.add_argument('notebooks',type=Path,nargs='+')
     sub.add_parser('g4-self',help='generation 4: how the child has grown - what it learned and from whom, its trust in its parents, what it could not read alone and can read now, its weak spots and what it wants to learn, its soul and heart')
@@ -1146,6 +1148,11 @@ def _main(argv=None):
                 from tukuyo_g4 import person as g4_person
                 if args.record.resolve()==data.resolve() or data.resolve() in args.record.resolve().parents:raise ValueError('THE_RECORD_IS_KEPT_OUTSIDE_THE_INDIVIDUAL')
                 g4_person.session(data,input,print,args.record.resolve(),release_revision());return 0
+            elif args.cmd in ('g4-village','g4-promises'):
+                _require_live(data)
+                from tukuyo_g4 import promises as g4_promises
+                if args.cmd=='g4-promises':bad=g4_promises.audit(data);res={'version':'gen4',**(g4_promises.status(data) if not any(x.startswith('PROMISED:') for x in bad) else {}),'ok':not bad,**({'errors':bad} if bad else {})}
+                else:res={'version':'gen4',**g4_promises.alone(data,args.seed,args.days)}
             elif args.cmd in ('g4-explore','g4-explored'):
                 _require_live(data)
                 from tukuyo_g4 import explored as g4_explored

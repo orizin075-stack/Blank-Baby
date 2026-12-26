@@ -68,7 +68,7 @@ def how_it_is(data):
     if n:out.append(f'うたがっている教え（ほかの人に聞くまで、使わないもの）：{n}')
     out.append(f"いまの気持ち：{words(em)[0]}（おびえ {em['threat']:.2f}、快 {em['valence']:+.2f}。数で表した働きです）")
     g=glad_about(memories(data)) if em['valence']>0 else {}
-    if g:d['glad_about']=g;out.append('うれしさの出どころ：'+'、'.join(f"{ {'learned':'教えてもらったこと','right':'先生の答えが合っていたこと','found':'試して見つけたこと'}[k]} {v:+.2f}" for k,v in sorted(g.items(),key=lambda kv:-kv[1])))
+    if g:d['glad_about']=g;out.append('うれしさの出どころ：'+'、'.join(f"{ {'learned':'教えてもらったこと','right':'先生の答えが合っていたこと','found':'試して見つけたこと','village':'約束の村でくらしたこと'}[k]} {v:+.2f}" for k,v in sorted(g.items(),key=lambda kv:-kv[1])))
     if w.get('went_on_because_glad'):out.append(f"うれしくて、にた問題をつづけて聞いた回数：{w['went_on_because_glad']}")
     if unsure:out.append(f'教わったことのうち、まだもう一度たしかめていないもの：{unsure}')
     if x:out.append(f"前に教わったことを、もう一度聞いた回数：同じ答え {x['said_the_same']}、ちがう答え {x['said_another']}")
@@ -135,10 +135,15 @@ def _try(data,r):
 def _play(data,r,who):
     """a game with the person (playing.py); what was played is kept, also when it was stopped in the middle"""
     from . import playing as G,explored as E
-    t=time.time();r.say('何をして遊びますか。　1 じゃんけん　2 霧の道をいっしょに歩く');x=r.hear('番号 > ').strip().translate(str.maketrans('１２','12'))
+    t=time.time();r.say('何をして遊びますか。　1 じゃんけん　2 霧の道をいっしょに歩く　3 約束の村');x=r.hear('番号 > ').strip().translate(str.maketrans('１２３','123'))
     if x=='1':w=E.draft(data,'janken',with_=who);won,drawn,lost,found,_=G.janken(w,r.hear,r.say);d={'game':'janken','won':won,'drawn':drawn,'lost':lost,'found':found}
     elif x=='2':w=E.draft(data,'fog',G.which_way(data));good,n,asked,said=G.fog(w,r.hear,r.say,who,Q.called(who));d={'game':'fog','went_well':good,'steps':n,'asked':asked,'told_truly':sum(a==b for a,b in said),'told':len(said)}
-    else:r.say('1 か 2 の番号を書いてください。');return
+    elif x=='3':
+        from . import promises as V
+        w=V.draft(data,G.which_village(data),who);n,mine=G.village(w,r.hear,r.say,Q.called(who));d={'game':'village','days':n,'promised_me':mine}
+        if w.steps:d.update({k:v for k,v in V.keep(data,w).items() if k in ('place','lived')})
+        r.step('play',t,who=who,**d);return
+    else:r.say('1 から 3 の番号を書いてください。');return
     if w.lived or w.t>w.start:d.update({k:v for k,v in E.keep(data,w).items() if k in ('place','lived','looked_again')})
     r.step('play',t,who=who,**d)
 

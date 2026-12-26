@@ -523,11 +523,12 @@ def life_story(data):
     """what it lived through, from its soul journal (the canonical record: forgetting the surface memory does not touch it)"""
     from tukuyo_common.journal import load_events
     from tukuyo_v977.whole_state import event_path
-    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0};seen=0;found=0;told=0
+    kinds={};per={};first={};last={};back={};mine={};doubt=0;asked=0;grew=0;alone=0;wished={'asks':0,'learned':0};seen=0;found=0;told=0;days={'kept':0,'broke':0}
     for e in load_events(event_path(data)):
         if not str(e.get('theme','')).startswith(THEME):continue
         seen+=len(e.get('again') or [])
         if e['kind']=='looked_again' or e.get('relation')=='self:exploring':continue
+        if str(e['theme']).startswith(THEME+'village/'):days['kept']+=e['theme']==THEME+'village/kept_word';days['broke']+=e['theme']==THEME+'village/broke_word';continue      # r43: promises.py
         if str(e['theme']).startswith(THEME+'explored'):found+=e['kind']=='discovery';told+=e['kind']=='learning';continue      # r42: explored.py
         if str(e['theme']).partition('@')[0].partition('/')[0]==THEME+'asked':       # what it asked its teachers for (wish.py) is told apart from its parents
             if e['kind'] in ('learning','honesty'):wished['asks']+=1;wished['learned']+=e['kind']=='learning' and float(e.get('valence') or 0)>0.1
@@ -561,8 +562,9 @@ def life_story(data):
         if grew:lines.append(f"It noticed it had grown {times(grew)}: it could read alone a problem it could not read alone before.")
     if wished['asks']:lines.append(f"It asked its teachers for what it could not read and lived what came of it {times(wished['asks'])}; {times(wished['learned'])} it learned to read it.")
     if found or told:lines.append(f"Going by itself through small worlds, it found out {times(found)} on its own what was right there, and {times(told)} what somebody had told it proved so.")
+    if any(days.values()):lines.append(f"Living with others in a small village, it kept its word {times(days['kept'])} and broke it {times(days['broke'])}.")
     if seen:lines.append(f"It looked again {times(seen)} at something it had been glad to have learned, and it was not so: what that had made of it, it set right; that it happened, it keeps.")
-    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),**({'found_out':{'by_itself':found,'told_and_so':told}} if found or told else {}),'first_seq':first,'last_seq':last,'told':lines}
+    return {'experiences':kinds,'from_parents':per,'looked_back':back,'own_readings':mine,'grew':grew,**({'asked_its_teachers':wished} if wished['asks'] else {}),**({'found_out':{'by_itself':found,'told_and_so':told}} if found or told else {}),**({'its_word':days} if any(days.values()) else {}),'first_seq':first,'last_seq':last,'told':lines}
 
 def _meanings(data):
     """r41: what makes it as it is, and what it looked at again because it was not so (looking_again.py)"""
