@@ -740,6 +740,8 @@ public final class EventsTest {
             // struck by the player: true colours, the whole caravan's
             // (r114: once the one who was struck warded it off, and nobody took it amiss: then the next)
             StringBuilder b = new StringBuilder();
+            // (r114: once the merchant struck stood on a hill, and all six guards below it) the one with the most guards about him
+            t = t.stream().sorted(java.util.Comparator.comparingLong((WanderingTrader v) -> -wanderers(r).stream().filter(g -> g.distanceToSqr(v) < 32 * 32 && Math.abs(g.getY() - v.getY()) < 6).count())).toList();
             for (WanderingTrader v : t) {
                 r.player.moveTo(v.getX() + 4, v.getY(), v.getZ(), 0F, 0F);
                 boolean hit = v.hurt(l.damageSources().playerAttack(r.player), 1F);
@@ -759,6 +761,8 @@ public final class EventsTest {
             long after = wanderers(r).stream().filter(x -> x.getTarget() == r.player).count();
             r.note.put("revealed", shown);
             r.note.put("guardsAfterMe", after);
+            r.note.put("guardsAre", wanderers(r).stream().map(x -> String.format(java.util.Locale.ROOT, "%.0f away %+.0f up at %s", x.distanceTo(r.player), x.getY() - r.player.getY(),
+                x.getTarget() == null ? "nobody" : x.getTarget() == r.player ? "him" : EntityType.getKey(x.getTarget().getType()).getPath())).toList());
             for (Mob m : l.getEntitiesOfClass(Mob.class, r.player.getBoundingBox().inflate(256), x -> x.getPersistentData().hasUUID("OrorCaravan"))) {
                 m.discard();
             }

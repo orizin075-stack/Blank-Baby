@@ -67,6 +67,7 @@ public final class EntityTickHub {
         jp.oror.reborn.vehicle.SiegeGunners.tick(e);
         jp.oror.reborn.show.TechniqueShow.Watch.tick(e);
         jp.oror.reborn.raid.Raid.tick(e);
+        jp.oror.reborn.combat.CaravanGuards.tick(e);
     }
 
     private static void postLow(EntityTickEvent.Post e) {

@@ -758,7 +758,7 @@ public final class Realms extends SavedData {
         }
         if (lot == null && r.tries >= 2 && !name.equals("gate") && !name.equals("tower") && !name.equals("corner") && !name.equals("keep")) {
             // no room within the wall: before it
-            lot = Land.find(level, r, w, p, r.half + 8, r.half + 40, 5 + r.tries);
+            lot = before(level, r, w, p, r.tries);
         }
         if (lot == null) {
             // no ground for it: tried again wider, then left out
@@ -784,6 +784,11 @@ public final class Realms extends SavedData {
     static Lot street(ServerLevel level, Realm r, String w, Plan p, int steep, int near, int far, int tolerance) {
         Lot l = Land.row(level, r, w, p, steep);
         return l != null || r.tries < 1 ? l : Land.find(level, r, w, p, near, far, tolerance);
+    }
+
+    /** (r114, in the tests: a town of the ice between a lake and the crags never had its smithy nor its barracks) Before the wall, wider and on steeper ground at every try: a house stands on its own foundations. */
+    static Lot before(ServerLevel level, Realm r, String w, Plan p, int tries) {
+        return Land.find(level, r, w, p, r.half + 8, r.half + (tries > 2 ? 56 : 40), 5 + 2 * tries);
     }
 
     /** A gate or a corner stands where it must, or not at all. */

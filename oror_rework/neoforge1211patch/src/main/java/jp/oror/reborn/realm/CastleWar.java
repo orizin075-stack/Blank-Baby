@@ -758,6 +758,8 @@ public final class CastleWar {
         int wave, sentAll, slain, taken, hauled, before;
         long nextWave, lastFall;
         String how;
+        /** What they fell to, each by its name: for the tests. */
+        final java.util.TreeMap<String, Integer> fellTo = new java.util.TreeMap<>();
 
         Siege(Castle c, long now) {
             this.c = c;
@@ -773,6 +775,8 @@ public final class CastleWar {
                     if (!m.isAlive() || m.isRemoved()) {
                         army.remove(m);
                         slain++;
+                        var by = m.getLastDamageSource();
+                        fellTo.merge(by == null ? "gone " + m.getRemovalReason() : by.getMsgId() + (by.getEntity() == null ? "" : "/" + EntityType.getKey(by.getEntity().getType()).getPath()), 1, Integer::sum);
                     }
                 }
                 bar();
@@ -1039,8 +1043,8 @@ public final class CastleWar {
                     }
                 }
             }
-            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"traps\":{},\"caught\":{},\"hauled\":{},\"menLeft\":{},\"gateLeft\":{}}", Style.of(c.r).id(), how,
-                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.sprung, c.caught, hauled, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp);
+            LOG.info("CASTLE-SIEGE {\"style\":\"{}\",\"how\":\"{}\",\"seconds\":{},\"waves\":{},\"sent\":{},\"slain\":{},\"gateClosed\":{},\"gateBroken\":{},\"pours\":{},\"poured\":{},\"traps\":{},\"caught\":{},\"hauled\":{},\"menLeft\":{},\"gateLeft\":{},\"fellTo\":\"{}\"}", Style.of(c.r).id(), how,
+                (now - began) / 20, wave, sentAll, slain, c.closed, c.brokenN, c.pours, c.poured, c.sprung, c.caught, hauled, c.men.stream().filter(LivingEntity::isAlive).count(), (int) c.hp, fellTo);
             army.clear();
             Realms.get(c.l).setDirty();
         }

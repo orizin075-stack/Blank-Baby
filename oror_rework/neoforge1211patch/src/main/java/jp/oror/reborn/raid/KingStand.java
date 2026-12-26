@@ -66,7 +66,7 @@ public final class KingStand {
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("国王"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     private boolean mine;
     private SupremeEntity foe;
-    private int felled, life, blows, filmed, held;
+    private int felled, life, blows, filmed, held, refused, undone;
     private double lost, vigor = 1;
 
     private KingStand(ServerLevel level, RoyalMob king) {
@@ -218,6 +218,22 @@ public final class KingStand {
         }
     }
 
+    /**
+     * (r114, in the tests: with all the town's guns behind him he won in his third form, a life to spare) Against the seven he comes to his last form at the least: if they fall faster
+     * than he is worn down, those that are left press him the harder. Nobody eases off when it goes ill for him.
+     */
+    private double pace(List<SupremeEntity> gods) {
+        if (Calamity.now == null) {
+            return 1;
+        }
+        double left = Math.max(0, Calamity.SEVEN.length - Calamity.now.come);
+        for (SupremeEntity g : gods) {
+            left += Raid.active(g) ? Math.clamp(Raid.health(g) / (double) Math.max(1, Raid.max(g)), 0, 1) : 1;
+        }
+        double due = (Calamity.SEVEN.length - left) / Calamity.SEVEN.length * 3.5;
+        return life + 1 - vigor < due - 0.1 ? 1.45 : 1;
+    }
+
     /** What a second at close quarters with them has cost him. */
     private void bleed(List<SupremeEntity> gods, long t) {
         double share = 0;
@@ -233,7 +249,7 @@ public final class KingStand {
                 at++;
             }
         }
-        share = Math.min(0.05, share * luck);
+        share = Math.min(0.05, share * luck * pace(gods));
         if (by == null || share <= 0) {
             return;
         }
@@ -264,6 +280,10 @@ public final class KingStand {
                 king.invulnerableTime = 0;
                 king.hurt(king.damageSources().mobAttack(by), 4000F);
             }
+            if (king.isAlive() && king.lifePhase() == before && refused++ < 40) {
+                LOG.info("KING-END-REFUSED {\"t\":{},\"life\":{},\"undone\":{},\"spared\":{},\"health\":{},\"under\":\"{}\"}", level.getGameTime() - since, before, undone, king.isInvulnerable(), king.getHealth(),
+                    king.getActiveEffects().stream().map(x -> x.getEffect().getRegisteredName()).toList());
+            }
         } finally {
             mine = false;
         }
@@ -276,6 +296,17 @@ public final class KingStand {
         if (s != null && !s.mine && e.getEntity() == s.king && e.getSource().getEntity() instanceof SupremeEntity g) {
             s.hitBy.put(g.getUUID(), s.level.getGameTime());
             e.setCanceled(true);
+        }
+    }
+
+    /** (r114, in the tests: he stood twelve seconds more with a life at its end, for he slipped and warded the blow that was to end it) That one is not slipped, warded nor missed. */
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void theEnd(LivingIncomingDamageEvent e) {
+        KingStand s = now;
+        if (s != null && s.mine && e.getEntity() == s.king && (e.isCanceled() || e.getAmount() < 4000F)) {
+            s.undone++;
+            e.setCanceled(false);
+            e.setAmount(4000F);
         }
     }
 
