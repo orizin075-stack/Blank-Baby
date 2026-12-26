@@ -44,6 +44,25 @@ public final class TownRaise {
             CastleRaise.NAMES.keySet().forEach(b::suggest);
             return b.buildFuture();
         }).executes(c -> raise(c.getSource(), StringArgumentType.getString(c, "country").trim())))));
+        // (r114) one building by itself, its corner where one stands: to look at it, inside and out
+        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("plan").requires(s -> s.hasPermission(2)).then(Commands.argument("country", StringArgumentType.word()).then(Commands.argument("plan", StringArgumentType.word())
+            .executes(c -> one(c.getSource(), StringArgumentType.getString(c, "country"), StringArgumentType.getString(c, "plan")))))));
+    }
+
+    private static int one(CommandSourceStack s, String style, String name) {
+        BlockPos at = BlockPos.containing(s.getPosition());
+        Realm r = new Realm(UUID.randomUUID(), style.startsWith("dark"), at);
+        r.style = style;
+        Plan p = Plan.of(s.getLevel(), r, name);
+        if (p == null) {
+            s.sendFailure(Component.literal("その建物はありません"));
+            return 0;
+        }
+        for (Plan.Part q : p.parts) {
+            s.getLevel().setBlock(p.at(q, 0, at.getX(), at.getY(), at.getZ()), q.state(), 18);
+        }
+        Realms.LOG.info("PLAN-SET {} {} {}x{}x{} at {}", style, name, p.w, p.h, p.d, at.toShortString());
+        return 1;
     }
 
     private static int raise(CommandSourceStack s, String name) {

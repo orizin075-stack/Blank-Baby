@@ -52,6 +52,7 @@ public final class SiteTest {
         Lot lot;
         // the castle's war
         boolean war, drakes;
+        double near;
         Drakes raid;
         String[] what = WHAT;
         CastleWar.Siege siege;
@@ -419,7 +420,13 @@ public final class SiteTest {
             }
             r.built++;
             r.siege = CastleWar.begin(c, now);
+            r.near = 999;
             return;
+        }
+        for (Mob m : r.siege.army) {                                    // (the new gun works leave none to come so far: only what stood before the gate can have it fall, and be poured on)
+            if (m.isAlive()) {
+                r.near = Math.min(r.near, Math.sqrt(c.mid.distSqr(m.blockPosition())));
+            }
         }
         if (now % 200 == 0) {
             StringBuilder b = new StringBuilder();
@@ -434,10 +441,10 @@ public final class SiteTest {
         }
         String how = r.siege.how;
         boolean empty = r.fought == 1;
-        if (c.closed == 0 && !empty) {
+        if (c.closed == 0 && !empty && r.near < 12) {
             r.failed.add(s.id() + " its gate never fell");
         }
-        if (c.pours == 0 && !empty) {
+        if (c.pours == 0 && !empty && r.near < 3) {
             r.failed.add(s.id() + " nothing was poured");
         }
         r.held += how.equals("held") ? 1 : 0;

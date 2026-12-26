@@ -423,6 +423,15 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("rooms") && t >= 240) {
+            // (r114) inside the houses and castles: rooms.txt says which building, and where one stands in it and looks
+            if (t == 240) {
+                int end = roomScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (rooms only)"));
+                note("rooms only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("portraits") && t >= 240) {
             // (r94, the user: "デザイン少し変じゃない" - the gods' bodies, faces and weapons) every god alone and still, from the
             // front, its right front and behind, to set beside its design sheet
@@ -1196,6 +1205,47 @@ public final class Look {
     private static final String[][] COUNTRIES = {{"folk_kara", "grass_block"}, {"folk_wa", "grass_block"}, {"folk_heian", "grass_block"}, {"folk", "grass_block"}, {"folk_sand", "sand"}, {"folk_terra", "red_sand"},
         {"folk_snow", "snow_block"}, {"folk_jungle", "grass_block"}, {"dark", "podzol"}, {"dark_ash", "basalt"}, {"dark_ice", "packed_ice"}};
 
+    private static int roomScenes(Minecraft mc, int from) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        int[] at = {from + 40};
+        plan(from, () -> server.execute(() -> {
+            sy = 186;
+            for (String c : new String[] {"gamerule commandModificationBlockLimit 4000000", "time set 2500", "weather clear 1000000"}) {
+                command(server, c);
+            }
+            int x = (int) Math.floor(sx), z = (int) Math.floor(sz);
+            command(server, String.format("forceload add %d %d %d %d", x - 16, z - 16, x + 239, z + 239));
+        }));
+        try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(Look.class.getResourceAsStream("/rooms.txt"), java.nio.charset.StandardCharsets.UTF_8))) {
+            for (String line : in.lines().toList()) {
+                String[] w = line.trim().split(" ");
+                if (w[0].equals("B")) {                                     // B <country> <plan> <w> <h> <d>
+                    int bw = Integer.parseInt(w[3]), bh = Integer.parseInt(w[4]), bd = Integer.parseInt(w[5]), k = at[0];
+                    plan(k, () -> server.execute(() -> {
+                        int x = (int) Math.floor(sx), z = (int) Math.floor(sz);
+                        command(server, "kill @e[type=!minecraft:player]");
+                        for (int y = 185; y < Math.min(319, 186 + bh + 60); y += 16) {
+                            command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 4, y, z - 4, x + Math.max(60, bw + 4), Math.min(319, y + 15), z + Math.max(60, bd + 4)));
+                        }
+                        command(server, String.format("fill %d 185 %d %d 185 %d minecraft:grass_block", x - 4, z - 4, x + Math.max(60, bw + 4), z + Math.max(60, bd + 4)));
+                        command(server, String.format("execute positioned %d 185 %d run oror plan %s %s", x, z, w[1], w[2]));
+                        command(server, "kill @e[type=!minecraft:player]");
+                    }));
+                    at[0] += bw > 80 ? 420 : 120;
+                } else if (w[0].equals("V")) {                              // V <name> <x> <y> <z> <yaw> <pitch>
+                    double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
+                    float yaw = Float.parseFloat(w[5]), pitch = Float.parseFloat(w[6]);
+                    plan(at[0], () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f %.1f %.1f", mc.player.getGameProfile().getName(), Math.floor(sx) + vx, 185 + vy, Math.floor(sz) + vz, yaw, pitch))));
+                    plan(at[0] + 64, () -> shot(mc, "r_" + w[1]));
+                    at[0] += 68;
+                }
+            }
+        } catch (Exception ex) {
+            note("rooms: " + ex);
+        }
+        return at[0] + 20;
+    }
+
     private static int castleScenes(Minecraft mc, int from) {
         IntegratedServer server = mc.getSingleplayerServer();
         int at = from;
@@ -1230,7 +1280,7 @@ public final class Look {
             plan(at, () -> server.execute(() -> {
                 int x = (int) Math.floor(sx), y = 229, z = (int) Math.floor(sz);
                 sy = 230;
-                command(server, "kill @e[type=minecraft:item]");
+                command(server, "kill @e[type=!minecraft:player]");
                 for (int q = 0; q < 4; q++) {
                     command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 100, y - 5 + q * 22, z - 100, x + 100, Math.min(319, y + 16 + q * 22), z + 100));
                 }
@@ -1261,7 +1311,7 @@ public final class Look {
                 }
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:stone", x - 122, y - 1, z - 108, x + 122, y - 1, z + 116));
                 command(server, String.format("fill %d %d %d %d %d %d minecraft:%s", x - 122, y, z - 108, x + 122, y, z + 116, ground));
-                command(server, "kill @e[type=minecraft:item]");
+                command(server, "kill @e[type=!minecraft:player]");
                 command(server, String.format(java.util.Locale.ROOT, "execute positioned %.1f 186 %.1f rotated 180 0 run oror castle %s", sx, sz + 114, style));
             }));
             plan(at + 60, () -> view(mc, 100, 84, 124, 142F, 26F));
