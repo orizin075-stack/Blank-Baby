@@ -16,6 +16,7 @@ PALACE = (-64, 64, -90, 72)
 
 class Room(I.In):
     """A building in its window of the capital: come to from all sides at once, its stairs as they are."""
+    paint = False
     def ways_up(self): pass
     def open_way(self): pass
     def panel(self, r, use): pass
@@ -50,9 +51,15 @@ def kind(c, size, lo, hi):
     return 'home_2' if n('_bed') or size[1] > 5 else ('shop_1', 'store', 'shop_5', 'cot_1')[(lo[0] * 7 + lo[2] * 3) % 4]
 
 
+def quarter(x, z):
+    """(the user: "デザインは統一しないでね 場所と国に合わせたデザインに") Each quarter of the capital has houses of its own kind: 0 tiled stoves and corner benches, 1 open hearths, 2 black and white tiles; a street or two of its neighbour's among them."""
+    import math
+    return (int((math.atan2(z, x) + math.pi) / (2 * math.pi) * 6) + (x * 7 + z * 13) % 11 // 9) % 3
+
+
 def one(a):
     i, cells, lo, hi, seeds, posts, guns, kings, style, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
-    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, style, kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
+    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, style, kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.hand = quarter(lo[0], lo[2]); h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
     old = dict(g.c)
     try: h.run()
     except StopIteration as ex: raise RuntimeError(str(a[0])) from ex

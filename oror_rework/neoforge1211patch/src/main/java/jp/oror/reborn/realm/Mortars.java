@@ -51,7 +51,8 @@ final class Mortars {
     }
 
     static void tick(CastleWar.Castle c, long now) {
-        if (!c.war || now % 10 != 0 || c.mortars.length == 0) {
+        // (r114, in the logs of the dragons: the last of four sat down behind a tower for two minutes at its full strength; the guns shoot at what they see, the mortars only in a siege) In peace too they throw at what is great and has settled
+        if (now % (c.war ? 10 : 40) != 0 || c.mortars.length == 0) {
             return;
         }
         List<LivingEntity> foes = null;
@@ -70,13 +71,13 @@ final class Mortars {
                 continue;
             }
             if (foes == null) {
-                foes = c.l.getEntitiesOfClass(LivingEntity.class, c.all.inflate(NEAR + 56, 30, NEAR + 56), x -> CastleWar.foe(c, x) && grounded(c, x));
+                foes = c.l.getEntitiesOfClass(LivingEntity.class, c.all.inflate(NEAR + 56, 30, NEAR + 56), x -> (c.war || settled(x)) && CastleWar.foe(c, x) && grounded(c, x));
             }
             LivingEntity best = null;
             double most = 0;
             for (LivingEntity x : foes) {
                 double d = Math.hypot(x.getX() - p.getX(), x.getZ() - p.getZ());
-                if (d < NEAR || d > FAR || inside(c, x) || friendly(c, x)) {
+                if (d < NEAR || d > FAR || inside(c, x) && !settled(x) || friendly(c, x)) {
                     continue;
                 }
                 double worth = 1 + crowd(foes, x) - d * 0.01;               // (where they stand closest)
@@ -89,6 +90,11 @@ final class Mortars {
                 c.lobNext[i] = now + REST + c.l.random.nextInt(40);
             }
         }
+    }
+
+    /** Something great that has come down and stays. */
+    private static boolean settled(LivingEntity x) {
+        return x.getMaxHealth() >= 150 && x.getBbWidth() > 1.5F && x.getDeltaMovement().horizontalDistanceSqr() < 0.02;
     }
 
     private static boolean grounded(CastleWar.Castle c, LivingEntity x) {
