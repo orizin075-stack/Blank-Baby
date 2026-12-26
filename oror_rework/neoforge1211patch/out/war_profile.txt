@@ -1,188 +1,194 @@
-window CI running /oror war start -> WAR-RESULT None None
-server thread samples in the window 2891
+window CI running /oror war start -> WAR-RESULT 01:48:21 01:49:11
+server thread samples in the window 1119
 
 == packages anywhere in the stack (share of samples)
 100.0%  net.minecraft
- 31.4%  net.neoforged
- 23.2%  com.atsuishio
- 21.8%  jp.oror
- 10.4%  io.redspace
-  1.9%  dev.shadowsoffire
-  0.6%  yesman.epicfight
-  0.1%  top.theillusivec4
+ 34.5%  net.neoforged
+ 33.2%  jp.oror
+ 19.7%  com.atsuishio
+  6.0%  io.redspace
+  2.9%  yesman.epicfight
+  1.1%  dev.shadowsoffire
 
 == on top of the stack (self)
 100.0%  state = "STATE_RUNNABLE"
 
 == anywhere in the stack (inclusive), mods only
 100.0%  state = "STATE_RUNNABLE"
- 15.9%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
- 10.1%  io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.rideTick
-  7.9%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
-  7.9%  jp.oror.reborn.citadel.CitadelSites.bind
-  7.7%  jp.oror.reborn.citadel.CitadelEvents.load
-  6.1%  com.atsuishio.superbwarfare.data.gun.GunData.get
-  5.9%  com.mojang.serialization.Encoder.encodeStart
-  5.8%  com.mojang.serialization.Codec$2.encode
-  5.8%  com.mojang.serialization.Encoder$1.encode
-  5.3%  com.atsuishio.superbwarfare.data.PMC.get
-  4.5%  jp.oror.reborn.citadel.CitadelSites.glance
-  4.1%  com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-  3.9%  jp.oror.reborn.perf.EntityTickHub.postNormal
-  3.5%  jp.oror.reborn.citadel.CitadelSites.survey
-  3.5%  com.atsuishio.superbwarfare.data.gun.GunData.<init>
-  3.5%  com.atsuishio.superbwarfare.init.ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1.copy
-  3.4%  com.atsuishio.superbwarfare.data.gun.GunData.copy
-  3.3%  com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
-  3.2%  com.atsuishio.superbwarfare.data.Prop.getDefault
-  3.2%  com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-  3.0%  jp.oror.reborn.vehicle.RoyalPilots.tick
-  2.7%  com.atsuishio.superbwarfare.data.gun.GunProp.AMMO_CONSUMER$lambda$10
-  2.7%  com.atsuishio.superbwarfare.data.gun.AmmoConsumer.init
-  2.2%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
-  2.1%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.onIncoming
-  2.1%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.accumulate
-  2.1%  dev.xkmc.l2damagetracker.contents.attack.DamageAccumulator.run
-  2.1%  dev.xkmc.l2damagetracker.contents.attack.Nonlinear.modify
-  2.0%  dev.xkmc.l2damagetracker.contents.attack.DamageDataExtra.lambda$event$4
-  2.0%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vMove
-  2.0%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-  1.9%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
-  1.8%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vCollide
-  1.8%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.resolveObbWorldCollision
-  1.8%  jp.oror.reborn.royal.RoyalMob.hurt
-  1.7%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
-  1.7%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register
-  1.7%  jp.oror.reborn.royal.RoyalGuns.tick
-  1.7%  com.atsuishio.superbwarfare.item.gun.vehicle.VehicleGunItem.canShoot
-  1.7%  com.atsuishio.superbwarfare.data.gun.GunData.canShoot
-  1.5%  dev.shadowsoffire.apotheosis.AdventureEvents.enchLevels
-  1.4%  jp.oror.reborn.vehicle.Sbw.call
-  1.4%  com.atsuishio.superbwarfare.tools.BvrSyncExclusionKt.getBvrSyncNbt
+ 10.8%  jp.oror.reborn.royal.RoyalMob.battle
+ 10.8%  jp.oror.reborn.royal.RoyalMob$1.tick
+ 10.5%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+  7.2%  com.mojang.serialization.Encoder.encodeStart
+  7.2%  com.mojang.serialization.Encoder$1.encode
+  7.2%  com.mojang.serialization.Codec$2.encode
+  5.4%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  5.1%  io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.rideTick
+  5.0%  com.atsuishio.superbwarfare.data.gun.GunData.get
+  4.9%  jp.oror.reborn.war.HundredWar.tick
+  4.7%  jp.oror.reborn.war.HundredWar.direct
+  4.3%  com.atsuishio.superbwarfare.data.PMC.get
+  3.0%  jp.oror.reborn.AdaptiveCombat.tick
+  2.8%  com.atsuishio.superbwarfare.data.Prop.getDefault
+  2.7%  com.atsuishio.superbwarfare.data.gun.GunData.<init>
+  2.7%  com.atsuishio.superbwarfare.init.ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1.copy
+  2.7%  com.atsuishio.superbwarfare.data.gun.GunData.copy
+  2.6%  com.atsuishio.superbwarfare.data.gun.GunProp.AMMO_CONSUMER$lambda$10
+  2.5%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
+  2.3%  jp.oror.reborn.vehicle.RoyalPilots.tick
+  2.3%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+  2.3%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vMove
+  2.3%  jp.oror.reborn.combat.GunFlank.tick
+  2.2%  com.atsuishio.superbwarfare.data.gun.AmmoConsumer.init
+  2.2%  com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
+  2.1%  jp.oror.reborn.royal.RoyalGuns.tick
+  2.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.vCollide
+  2.1%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.resolveObbWorldCollision
+  2.1%  com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
+  2.1%  jp.oror.reborn.combat.GunFlank.find
+  2.0%  jp.oror.reborn.war.HundredWar.start
+  2.0%  jp.oror.reborn.war.HundredWar.lambda$commands$3
+  2.0%  jp.oror.reborn.ci.CiDriver.tick
+  2.0%  com.mojang.brigadier.context.ContextChain.runExecutable
+  2.0%  jp.oror.reborn.perf.NearbyLiving.search
+  1.7%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
+  1.6%  com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity.tick
+  1.5%  com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.MissileProjectile.tick
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.WireGuideMissileEntity.tick
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.onHitBlock
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.MissileProjectile.afterHitBlock
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.destroyBlock
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.onHit
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.DestroyableProjectile.tick
+  1.5%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.tick
+  1.5%  com.atsuishio.superbwarfare.data.gun.GunData.tick
+  1.4%  com.atsuishio.superbwarfare.data.gun.GunData.canShoot
+  1.4%  com.atsuishio.superbwarfare.item.gun.vehicle.VehicleGunItem.canShoot
   1.4%  com.atsuishio.superbwarfare.data.gun.ammo_consumer_strategy.AmmoConsumeStrategy$Companion.match
-  1.3%  com.atsuishio.superbwarfare.event.GunEventHandler.autoReload
-  1.3%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.buildBvrSyncNbt
-  1.2%  com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils.terrainCompact
-  1.2%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.terrainCompact
-  1.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.isInLava
-  1.1%  com.atsuishio.superbwarfare.data.gun.GunData.tick
-  1.1%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.isInFluidType
-  1.1%  com.atsuishio.superbwarfare.data.gun.GunProp$Companion.modifyProperty
-  1.1%  com.atsuishio.superbwarfare.data.PMC.modify
-  1.0%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
-  1.0%  com.atsuishio.superbwarfare.data.gun.GunData.currentAvailableAmmo
-  1.0%  com.atsuishio.superbwarfare.data.gun.ammo_consumer_strategy.ItemAmmoStrategy.init
-  0.9%  dev.shadowsoffire.placebo.util.CachedObject$CachedObjectSource.getOrCreate
-  0.9%  jp.oror.reborn.citadel.CitadelUpdate.lambda$commands$8
-  0.9%  jp.oror.reborn.citadel.CitadelUpdate.startTest
-  0.9%  com.mojang.brigadier.context.ContextChain.runExecutable
-  0.9%  jp.oror.reborn.vehicle.VehicleWatch.watch
-  0.9%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.positionRider
-  0.9%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.travel
-  0.9%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
-  0.9%  jp.oror.reborn.ci.CiDriver.tick
-  0.9%  com.atsuishio.superbwarfare.data.gun.GunData.countBackupAmmo
-  0.8%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.passengerPos
-  0.8%  dev.shadowsoffire.apotheosis.affix.AffixHelper.getAffixes
-  0.8%  dev.shadowsoffire.apotheosis.affix.AffixHelper.streamAffixes
+  1.3%  com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.causeExplode
+  1.3%  com.atsuishio.superbwarfare.tools.CustomExplosion$Builder.explode
+  1.3%  com.atsuishio.superbwarfare.tools.CustomExplosion.explode
+  1.3%  com.atsuishio.superbwarfare.tools.CustomExplosion.processBlockList
+  1.3%  com.atsuishio.superbwarfare.tools.CustomExplosion.explodeBlocks
+  1.3%  com.atsuishio.superbwarfare.tools.CustomExplosion.explodeBlocks$lambda$2
+  1.3%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
+  1.3%  com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register
+  1.2%  com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity.onHit
+  1.2%  com.atsuishio.superbwarfare.tools.DamageHandler.doDamage
+  1.2%  com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity.performOnHit
+  1.2%  com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity.onHitEntity
+  1.2%  com.atsuishio.superbwarfare.tools.DamageHandlerKt.forceHurt
+  1.2%  com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity.performDamage
+  1.2%  com.atsuishio.superbwarfare.entity.projectile.IAdvancedHitDetection$DefaultImpls.performOnHit
+  1.1%  com.atsuishio.superbwarfare.tools.BvrSyncExclusionKt.getBvrSyncNbt
+  1.0%  com.atsuishio.superbwarfare.data.gun.GunProp$Companion.modifyProperty
+  1.0%  com.mojang.serialization.MapCodec$2.encode
+  1.0%  com.mojang.serialization.codecs.FieldEncoder.encode
 
 == anywhere in the stack (inclusive), Minecraft
- 93.4%  net.minecraft.server.MinecraftServer.runServer
- 93.3%  net.minecraft.server.MinecraftServer.lambda$spin$2
- 81.0%  net.minecraft.server.MinecraftServer.tickServer
- 77.4%  net.minecraft.server.MinecraftServer.tickChildren
- 77.3%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
- 76.6%  net.minecraft.server.level.ServerLevel.tick
- 56.2%  net.minecraft.world.level.entity.EntityTickList.forEach
- 56.1%  net.minecraft.server.level.ServerLevel.lambda$tick$2
- 55.6%  net.minecraft.world.level.Level.guardEntityTick
- 55.5%  net.minecraft.server.level.ServerLevel.tickNonPassenger
- 27.9%  net.minecraft.world.entity.Mob.tick
- 27.8%  net.minecraft.world.entity.LivingEntity.tick
- 23.9%  net.minecraft.world.entity.Entity.tick
- 19.5%  net.minecraft.server.level.ServerChunkCache.tick
- 18.2%  net.minecraft.world.entity.LivingEntity.aiStep
- 18.2%  net.minecraft.world.entity.Mob.aiStep
- 16.4%  net.minecraft.server.level.ChunkMap.tick
- 12.2%  net.minecraft.server.level.ChunkMap.processUnloads
- 10.2%  net.minecraft.server.level.ServerLevel.tickPassenger
- 10.1%  net.minecraft.world.entity.Entity.rideTick
- 10.1%  net.minecraft.world.entity.LivingEntity.rideTick
-  9.2%  net.minecraft.world.entity.LivingEntity.travel
-  8.9%  net.minecraft.server.dedicated.DedicatedServer.initServer
-  8.5%  net.minecraft.server.MinecraftServer.createLevels
-  8.4%  net.minecraft.server.MinecraftServer.loadLevel
-  8.1%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
-  8.1%  net.minecraft.world.entity.Entity.move
-  7.9%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
-  7.8%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
-  7.4%  net.minecraft.world.entity.Mob.serverAiStep
-  7.1%  net.minecraft.world.entity.Mob.baseTick
-  7.1%  net.minecraft.world.entity.LivingEntity.baseTick
-  6.5%  net.minecraft.server.level.ChunkMap.save
-  6.5%  net.minecraft.world.level.chunk.storage.ChunkSerializer.write
-  5.8%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
-  5.6%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
-  5.3%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
-  5.2%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
-  5.0%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
-  4.9%  net.minecraft.world.level.chunk.PalettedContainer.lambda$codec$5
+ 98.1%  net.minecraft.server.MinecraftServer.runServer
+ 97.4%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 92.9%  net.minecraft.server.MinecraftServer.tickServer
+ 85.8%  net.minecraft.server.MinecraftServer.tickChildren
+ 85.7%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+ 85.3%  net.minecraft.server.level.ServerLevel.tick
+ 69.4%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+ 69.4%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+ 69.3%  net.minecraft.world.level.Level.guardEntityTick
+ 69.3%  net.minecraft.world.level.entity.EntityTickList.forEach
+ 42.0%  net.minecraft.world.entity.Mob.tick
+ 41.9%  net.minecraft.world.entity.LivingEntity.tick
+ 35.7%  net.minecraft.world.entity.Mob.aiStep
+ 35.3%  net.minecraft.world.entity.LivingEntity.aiStep
+ 24.9%  net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+ 24.9%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+ 24.8%  net.minecraft.world.level.pathfinder.PathFinder.findPath
+ 23.5%  net.minecraft.world.entity.Mob.serverAiStep
+ 23.4%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors
+ 22.3%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode
+ 19.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+ 16.8%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getCachedPathType
+ 16.4%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeOfMob
+ 16.4%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.lambda$getCachedPathType$1
+ 16.3%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathType
+ 16.2%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic
+ 15.2%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.checkNeighbourBlocks
+ 15.1%  net.minecraft.world.entity.Entity.tick
+ 14.2%  net.minecraft.server.level.ServerChunkCache.tick
+ 13.6%  net.minecraft.world.entity.ai.goal.GoalSelector.tickRunningGoals
+ 13.3%  net.minecraft.world.entity.ai.goal.WrappedGoal.tick
+ 12.6%  net.minecraft.world.entity.Mob.redirect$cgg000$mahoutsukai$mahouTickGoals
+ 12.5%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
+ 12.2%  net.minecraft.server.level.ChunkMap.tick
+ 11.8%  net.minecraft.world.entity.monster.Monster.aiStep
+ 11.1%  net.minecraft.world.entity.raid.Raider.aiStep
+ 11.0%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeWithinMobBB
+  9.5%  net.minecraft.world.entity.LivingEntity.travel
+  9.0%  net.minecraft.server.level.ChunkMap.processUnloads
+  8.6%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
 
 == what the busiest calls spend their time in (callee, share of all samples) and who calls them
-  0.0%  jp.oror.reborn.royal.RoyalMob.battle
-          0.0%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          0.0%  <- jp.oror.reborn.royal.RoyalMob$1.tick
-  2.0%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-          1.7%  -> jp.oror.reborn.royal.RoyalGuns.tick
-          0.1%  -> jp.oror.reborn.royal.RoyalSovereign.tick
-          0.1%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.customServerAiStep
-          0.0%  -> jp.oror.reborn.royal.RoyalWarOrders.tick
-          0.0%  -> jp.oror.reborn.royal.RoyalMob.kit
-          0.0%  -> net.minecraft.world.entity.Mob.getTarget
-          0.0%  -> state = "STATE_RUNNABLE"
-          2.0%  <- net.minecraft.world.entity.Mob.serverAiStep
-  0.2%  jp.oror.reborn.VillagerLife.tick
-          0.1%  -> jp.oror.reborn.VillageVehicles.tick
-          0.0%  -> jp.oror.reborn.VillageFlights.tick
-          0.0%  -> jp.oror.reborn.VillagerLife.handler$zng000$oror_supreme_bosses$oror$road
-          0.0%  -> jp.oror.reborn.VillageRaids.tick
-          0.0%  -> jp.oror.reborn.VillageWork.wantsWood
-          0.2%  <- net.neoforged.bus.ConsumerEventHandler.invoke
- 15.9%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
-          3.0%  -> com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
-          1.9%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
-          1.8%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
-          1.7%  -> com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
-          1.4%  -> net.minecraft.world.entity.Entity.baseTick
-          1.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.terrainCompact
-          0.9%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.travel
-          0.5%  -> state = "STATE_RUNNABLE"
-          0.4%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
-          0.3%  -> com.atsuishio.superbwarfare.event.GunEventHandler.computeEnvironmentRate
-          8.7%  <- net.minecraft.world.entity.Entity.tick
-          3.3%  <- com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
-          3.2%  <- com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
-          0.7%  <- com.atsuishio.superbwarfare.entity.vehicle.A10Entity.baseTick
-  3.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          2.7%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-          0.5%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          2.7%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          0.5%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-  0.6%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
-          0.3%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
-          0.1%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+ 10.8%  jp.oror.reborn.royal.RoyalMob.battle
+         10.0%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.4%  -> net.minecraft.world.entity.Mob.doHurtTarget
+          0.1%  -> jp.oror.reborn.royal.RoyalCoordination.destination
+          0.1%  -> io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob.isCasting
+          0.1%  -> net.minecraft.world.entity.LivingEntity.swing
+          0.1%  -> net.minecraft.world.entity.ai.sensing.Sensing.hasLineOfSight
           0.1%  -> state = "STATE_RUNNABLE"
-          0.1%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
-          0.0%  -> java.util.stream.ReferencePipeline.toList
-          0.6%  <- net.minecraft.world.entity.Entity.handler$bml001$alexscaves$ac_tick
-  0.3%  jp.oror.reborn.AdaptiveCombat.tick
-          0.1%  -> jp.oror.reborn.MobMind.clock
-          0.0%  -> jp.oror.reborn.MobLevels.refresh
-          0.0%  -> jp.oror.reborn.TerrainPlay.fallRescue
-          0.0%  -> jp.oror.reborn.AdaptiveCombat.active
-          0.0%  -> jp.oror.reborn.MobMind.data
-          0.0%  -> jp.oror.reborn.AdaptiveCombat.drivenElsewhere
-          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$zkl000$oror_supreme_bosses$oror$spreadIdleWork
-          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$bal000$oror_supreme_bosses$oror$down
-          0.0%  -> jp.oror.reborn.MobLevels.initialize
+         10.8%  <- jp.oror.reborn.royal.RoyalMob$1.tick
+  2.3%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+          2.1%  -> jp.oror.reborn.royal.RoyalGuns.tick
+          0.1%  -> jp.oror.reborn.royal.RoyalCoordination.command
+          0.1%  -> java.lang.Math.min
+          2.3%  <- net.minecraft.world.entity.Mob.serverAiStep
+  0.3%  jp.oror.reborn.VillagerLife.tick
+          0.3%  -> jp.oror.reborn.VillageRaids.tick
           0.3%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+ 10.5%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+          2.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.move
+          1.7%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.canShoot
+          1.3%  -> com.atsuishio.superbwarfare.tools.ServerSyncedEntityHandler.register$default
+          0.8%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.terrainCompact
+          0.7%  -> com.atsuishio.superbwarfare.event.GunEventHandler.gunTick
+          0.6%  -> net.minecraft.world.entity.Entity.baseTick
+          0.5%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.travel
+          0.4%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.crushEntities
+          0.3%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.updateOBB
+          0.2%  -> com.atsuishio.superbwarfare.event.GunEventHandler.computeEnvironmentRate
+          6.0%  <- net.minecraft.world.entity.Entity.tick
+          2.1%  <- com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.baseTick
+          1.5%  <- com.atsuishio.superbwarfare.entity.vehicle.base.AutoAimableEntity.baseTick
+          0.7%  <- com.atsuishio.superbwarfare.entity.vehicle.A10Entity.baseTick
+          0.2%  <- com.atsuishio.superbwarfare.entity.vehicle.TowEntity.baseTick
+ 24.9%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+         12.6%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+         12.3%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+         12.6%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+         12.3%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+  4.9%  jp.oror.reborn.war.HundredWar.tick
+          4.7%  -> jp.oror.reborn.war.HundredWar.direct
+          0.1%  -> jp.oror.reborn.war.HundredWar.lambda$muster$10
+          0.1%  -> java.util.ArrayList.removeIf
+          4.9%  <- net.neoforged.bus.EventBus.post
+  0.8%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+          0.4%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
+          0.2%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+          0.2%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
+          0.8%  <- net.minecraft.world.entity.Entity.handler$bml001$alexscaves$ac_tick
+  3.0%  jp.oror.reborn.AdaptiveCombat.tick
+          1.2%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          0.8%  -> jp.oror.reborn.MobEquipmentUse.clock
+          0.2%  -> jp.oror.reborn.Teamplay.coordinate
+          0.2%  -> jp.oror.reborn.MobMind.clock
+          0.2%  -> jp.oror.reborn.AdaptiveCombat.clearShot
+          0.1%  -> jp.oror.reborn.AdaptiveCombat.enemy
+          0.1%  -> jp.oror.reborn.CombatBudget.take
+          0.1%  -> net.minecraft.world.level.EntityGetter.getEntitiesOfClass
+          0.1%  -> jp.oror.reborn.MobLevels.decisionTicks
+          0.1%  -> jp.oror.reborn.AdaptiveCombat.handler$zkl000$oror_supreme_bosses$oror$spreadIdleWork
+          3.0%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+7745:
+Dumped recording, 35.9 MB written to:
+
+/home/runner/work/_temp/server/war.jfr
