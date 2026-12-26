@@ -858,8 +858,20 @@ public final class CastleWar {
                     }
                     t = best;
                 }
-                if (t != null && t.distanceTo(m) < (shoots ? 14 : 8) && m.getSensing().hasLineOfSight(t) && (shoots ? m.tickCount % 80 < 40 : true)) {
+                // twenty-five seconds on one spot - beside the stair he fell from, a beast before a door too narrow for it - and the others haul him on
+                int still = Math.hypot(m.getX() - d.getDouble("OrorSiegeX"), m.getZ() - d.getDouble("OrorSiegeZ")) < 1.2 ? d.getInt("OrorSiegeStill") + 1 : 0;
+                if (still == 0) {
+                    d.putDouble("OrorSiegeX", m.getX());
+                    d.putDouble("OrorSiegeZ", m.getZ());
+                }
+                d.putInt("OrorSiegeStill", still);
+                // (r114, in the tests: four of them stood six minutes at the head of a stair before some beast of the night that they could not get at) who is no man of the castle's nor a player holds nobody up for long
+                boolean worth = t instanceof net.minecraft.world.entity.player.Player || t instanceof Mob x && c.men.contains(x);
+                if (t != null && still < (worth ? 100 : 30) && t.distanceTo(m) < (shoots ? 14 : 8) && m.getSensing().hasLineOfSight(t) && (shoots ? m.tickCount % 80 < 40 : true)) {
                     continue;
+                }
+                if (t != null && !worth && still >= 30) {
+                    m.setTarget(null);
                 }
                 BlockPos to;
                 if (i < way.size() - 1) {
@@ -876,13 +888,6 @@ public final class CastleWar {
                     d.putInt(WAY + "In", k);
                     to = k >= c.way.length - 1 ? c.throne : c.way[Math.min(c.way.length - 1, k + 1)];
                 }
-                // twenty-five seconds on one spot - beside the stair he fell from, a beast before a door too narrow for it - and the others haul him on
-                int still = Math.hypot(m.getX() - d.getDouble("OrorSiegeX"), m.getZ() - d.getDouble("OrorSiegeZ")) < 1.2 ? d.getInt("OrorSiegeStill") + 1 : 0;
-                if (still == 0) {
-                    d.putDouble("OrorSiegeX", m.getX());
-                    d.putDouble("OrorSiegeZ", m.getZ());
-                }
-                d.putInt("OrorSiegeStill", still);
                 boolean atGate = i >= way.size() - 1 && !c.broken && c.down;
                 // (r114) or he goes to and fro in the moat he fell into and comes no further along the way: eight seconds in the water, thirty anywhere
                 int got = i + d.getInt(WAY + "In"), lag = got > d.getInt("OrorSiegeGot") || atGate ? 0 : d.getInt("OrorSiegeLag") + (m.isInWater() ? 4 : 1);
