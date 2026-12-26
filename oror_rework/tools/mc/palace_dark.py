@@ -1,84 +1,104 @@
 """palace_dark.py (r114, the user: "城全部していいよ", "もっとファンタジとかも参考にね　荘厳に美しく"): the castle of an order, after the Marienburg, on a rock like Saint Michael's: an outer ward with armoury and hospital behind a wall of eight-sided towers; the middle castle on a ledge of the rock, the grand master's palace with its corner turrets
 to one side, the great refectory to the other; a stair of two flights cut into the crag under a gate; and on the height, a hundred and ten over the moat, the cathedral with its flying arches. Dark stone, pale tuff at the edges, crimson roofs, violet light."""
-import math
+import math, random
 from granddark import *  # noqa: F401,F403
 from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_dark as GD
 import fillyard as FY
+import citywall as CW
+import grandshift as SH
+import quarter as QT
 
-C, W, D = 75, 151, 201
+C, W = 86, 173
 L1, Y = 13, 28
 
 
 def order(P):
+    """(the user: "サイズが統一されすぎてるかな") Not broad but high: a rock in the water like Saint Michael's, a wall round its foot, a village that climbs it on two ledges between the wall and the abbey - its one street a stair - the grand master's house and the great refectory hung on its flanks, and on the top the cathedral; the highest of all the castles."""
     k = Castle('castle', P, 81, frieze=('purple_glazed_terracotta chiseled_deepslate', dict(lay='two')), wall=('deepslate_bricks deepslate_tiles', dict(course=6)), base=('deepslate_tiles', dict()),
                rock=('tuff cobbled_deepslate deepslate cobbled_deepslate smooth_basalt blackstone', dict(wild=True, base=.3, cloud=1., foot=6, scale=3.5)), trim=('polished_tuff', dict()), roof=('crimson_planks polished_blackstone_bricks', dict(course=4)),
                floor=('polished_blackstone', dict(foot=0)), beam=('dark_oak_planks', dict()), glass=('purple_stained_glass_pane', dict()), pave=('polished_deepslate deepslate_tiles', dict(lay='tile')))
-    k.stains = ('blue', 'purple', 'magenta', 'red'); k.hangs = (8, 'purple_wool', 'black_wool', 'gold_block'); k.slim = (1.12, 1.0); k.ball = 'amethyst_block'; k.mid = (C, 100)
+    k.stains = ('blue', 'purple', 'magenta', 'red'); k.hangs = (8, 'purple_wool', 'black_wool', 'gold_block'); k.slim = (1.12, 1.0); k.ball = 'amethyst_block'
     k.roles['crystal'] = (['amethyst_block'], dict(foot=0, base=.3, cloud=.4, scale=3, eave=0))
-    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base'); H = 14
-    k.pave(8, 100, W - 9, 182, 0, '#pave')
-    # ------------------------------------------------------------------------------------ the rock in two ledges
-    k.crag(lambda x, z: min(60 - abs(x - C), z - 12, 124 - z, (z - 12 + 60 - abs(x - C)) * .7 - 8), L1, reach=8, x0=5, x1=W - 6, z0=4, z1=140, seed=7)
-    k.crag(lambda x, z: min(31 - abs(x - C), z - 9, 83 - z), Y, reach=13, x0=22, x1=W - 23, z0=4, z1=104, seed=11)
-    # ------------------------------------------------------------------------------------ the moat, the bridge
-    for x in range(4, W - 4):
-        for z in range(184, 196):
-            e = x in (4, W - 5) or z in (184, 195); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, T.b if x % 6 == 0 else T.wl) if z == 195 and abs(x - C) > 5 else None
-    for z in range(182, D):
+    g = k.g; W_, T, BS = Mat('wall'), Mat('trim'), Mat('base'); H = 12; CZ = 78; k.mid = (C, CZ); L = lattice(41); ZF = CZ + 72; R = random.Random(5)
+    O = CW.oval(C, CZ, 68, 72, 2.2); D = CW.field(O, C - 84, CZ - 88, C + 84, CZ + 88)
+    # ------------------------------------------------------------------------------------ the water it stands in, sands about it, a causeway
+    for (x, z), (d, u) in D.items():
+        m = (float(L[x // 7 & 63, 2, z // 7 & 63]) - .5) * 6
+        if d >= 0: g.set(x, 0, z, '#pave')
+        elif d > -12 - m: g.set(x, 0, z, '#rock' if d > -2.4 else 'water[level=0]')
+        k.floors[(x, z)] = 0
+    for z in range(ZF - 4, ZF + 17):
         for q in range(-5, 6):
             g.set(C + q, 0, z, T.b if abs(q) == 5 else '#pave'); k.floors[(C + q, z)] = 0
-            if abs(q) == 5: g.set(C + q, 1, z, T.b); g.set(C + q, 2, z, T.b if z % 6 == 4 else T.wl); (g.set(C + q, 3, z, T.b), g.set(C + q, 4, z, 'soul_lantern[hanging=false,waterlogged=false]')) if z % 6 == 4 else None
-    # ------------------------------------------------------------------------------------ the outer wall
-    k.curtain(8, 181, W - 9, 181, 0, H, 'south', bay=9, stairs=((18, 1), (114, -1))); k.curtain(8, 104, 8, 181, 0, H, 'west', bay=9); k.curtain(W - 9, 181, W - 9, 104, 0, H, 'east', bay=9)
-    for x, h, rf in ((10, 34, 30), (W - 11, 38, 32)): t = k.tower(x, 180, 6, 0, h, shape='oct', belts=(12, 24), headh=6, roof=None, crown=False, n=4, a0=0, foot=2.2, floors=(7, 14, 21, 28), door='north'); k.lanterned(x, 180, 7, t, rf, light='soul_lantern[hanging=false,waterlogged=false]')
-    for x in (36, W - 37): t = k.tower(x, 181, 4, 0, 24, shape='oct', belts=(12,), headh=5, roof=19, n=4, a0=0, foot=2, floors=(7, 14, 19), door='north')
-    for z, h in ((142, 26), (104, 30)):
-        for x in (9, W - 10): k.tower(x, z, 5, 0, h, shape='oct', belts=(12, 20), headh=6, roof=22, n=4, a0=0, foot=2, floors=(7, 14, 21), door='east' if x < C else 'west')
-    gate(k, H)
-    # ------------------------------------------------------------------------------------ the outer ward: armoury and hospital, steep gables stepped like stairs
-    for s in (-1, 1): house(k, 18 if s < 0 else W - 36, 146, 17, 26, s)
-    k.masu(C - 11, 148, C + 11, 166, 0, 8, 'w', 155, half=2)
-    # ------------------------------------------------------------------------------------ the first flight, the middle castle
-    k.flight(C, 0, 124 + L1, L1, 'north', 5, rail=True)
-    for z in range(116, 126): [g.set(C + q, L1 + v, z, AIR) for q in range(-5, 6) for v in range(1, 7)]
-    for z in range(118, 126): [g.set(C + q, L1, z, '#pave') for q in range(-5, 6)]
-    for s in (-1, 1): k.tower(C + s * 9, 122, 4, 4, 38, shape='oct', belts=(12, 22), headh=5, roof=19, n=4, a0=0, foot=0, footh=0, floors=(L1, 21, 28), win=7)
-    for q in range(-6, 7):
-        c = 23 + int(round(4 * (1 - abs(q) / 6.)))
-        for z in (121, 122, 123): [g.set(C + q, y, z, T.b if y == c else W_.b) for y in range(c, 31)]; g.set(C + q, 31, z, '#pave' if z == 122 else T.b if q % 2 else T.sb())
-    k.lancet(C, 27, 123, 'south', 0, 2, GD.GL) if False else None
-    master(k, 18, 64); refectory(k, W - 36, 60)
-    # ------------------------------------------------------------------------------------ the second flight, cut into the crag; the cathedral
-    n = Y - L1; z0 = 82 + n
+            if abs(q) == 5 and z > ZF: g.set(C + q, 1, z, T.b); g.set(C + q, 2, z, T.b if z % 6 == 4 else T.wl); (g.set(C + q, 3, z, T.b), g.set(C + q, 4, z, 'soul_lantern[hanging=false,waterlogged=false]')) if z % 6 == 4 else None
+    # ------------------------------------------------------------------------------------ the wall at its foot and its eight-sided towers
+    CW.ring(k, D, 0, H, 4)
+    n = 13
     for i in range(n):
-        z = z0 - i; y = L1 + i + 1
-        for q in range(-5, 6):
-            if abs(q) < 5: g.set(C + q, y, z, T.st('north')); [g.set(C + q, h, z, BS.b) for h in range(L1, y)]; [g.set(C + q, h, z, AIR) for h in range(y + 1, y + 9)]
-            else: [g.set(C + q, h, z, BS.b) for h in range(L1, y + 2)]; g.set(C + q, y + 2, z, T.b if i % 4 == 0 else T.sb()); (g.set(C + q, y + 3, z, T.b), g.set(C + q, y + 4, z, 'soul_lantern[hanging=false,waterlogged=false]')) if i % 4 == 0 else None
-    for z in range(z0 + 1, 118): [g.set(C + q, L1, z, '#pave') for q in range(-5, 6)]
+        t = (i + .5) / n * 2 * math.pi; u, v = math.cos(t), math.sin(t); r_ = (abs(u) ** 2.2 + abs(v) ** 2.2) ** (-1 / 2.2); x, z = round(C + u * r_ * 66), round(CZ + v * r_ * 70)
+        if abs(x - C) < 20 and z > CZ: continue
+        r, h, rf = R.choice(((4, 18, 13), (4, 22, 17), (5, 26, 20), (6, 32, 25))); f = 'south' if v < -.7 else 'north' if v > .7 else 'east' if u < 0 else 'west'; t_ = k.tower(x, z, r, 0, h, shape='oct', belts=(12, 22), headh=6 if r > 4 else 5, foot=2, footh=7, n=4, a0=0, win=7, roof=None if r == 6 else rf, crown=False, floors=(6, 12, 18, 24), door=f)
+        k.lanterned(x, z, r + 1, t_, rf, light='soul_lantern[hanging=false,waterlogged=false]') if r == 6 else None
+    with SH.at(k, 0, 0, ZF - 183): gate(k, 14)
+    CW.climb(k, C - 24, ZF - 8, 0, H, 'west')
+    # ------------------------------------------------------------------------------------ the rock in three ledges
+    e1, e2, e3 = CW.oval(C, CZ - 4, 51, 56, 2.2), CW.oval(C, CZ - 8, 43, 47, 2.6), CW.oval(C, CZ - 22, 33, 41, 2.6); Y1, Y2, Y3 = 11, 23, 38
+    k.crag(lambda x, z: min(e1(x, z)[0], 122 - z), Y1, reach=6, x0=C - 60, x1=C + 60, z0=CZ - 70, z1=134, seed=7, rough=1.8)
+    k.crag(lambda x, z: min(e2(x, z)[0], 108 - z), Y2, reach=4, x0=C - 52, x1=C + 52, z0=CZ - 66, z1=118, seed=11, rough=1.6)
+    k.crag(lambda x, z: min(e3(x, z)[0], 88 - z), Y3, reach=5, x0=C - 44, x1=C + 44, z0=CZ - 70, z1=102, seed=13, rough=1.4)
+    def rise(x, z, y0, y1, w):                                          # a stair cut into the rock, lamps on its cheeks
+        for i in range(y1 - y0):
+            zz = z + (y1 - y0) - i; y = y0 + i + 1
+            for q in range(-w - 1, w + 2):
+                if abs(q) <= w: g.set(x + q, y, zz, T.st('north')); [g.set(x + q, h, zz, BS.b) for h in range(y0, y)]; [g.set(x + q, h, zz, AIR) for h in range(y + 1, y + 9)]
+                else: [g.set(x + q, h, zz, BS.b) for h in range(y0, y + 2)]; g.set(x + q, y + 2, zz, T.b if i % 4 == 0 else T.sb()); (g.set(x + q, y + 3, zz, T.b), g.set(x + q, y + 4, zz, 'soul_lantern[hanging=false,waterlogged=false]')) if i % 4 == 0 else None
+        for q in range(-w - 1, w + 2):
+            for zz in range(z - 6, z + 1): g.set(x + q, y1, zz, '#pave'); [g.set(x + q, h, zz, AIR) for h in range(y1 + 1, y1 + 8)]; [g.put(x + q, h, zz, BS.b) for h in range(y0, y1)]
+        for q in range(-w, w + 1): [g.set(x + q, y0, zz, '#pave') for zz in range(z + y1 - y0 + 1, z + y1 - y0 + 4)]
+    rise(C, 122, 0, Y1, 4); rise(C - 24, 107, Y1, Y2, 3); rise(C, 87, Y2, Y3, 4)
+    # ------------------------------------------------------------------------------------ on the height the cathedral
     old = GD.C
-    try: GD.C = C; GD.church(k, Y, P)
+    try: GD.C = C; GD.church(k, Y3, P)
     finally: GD.C = old
-    for x in range(C - 31, C + 32):                                     # a parapet where the height falls away
-        for z in range(9, 84):
-            d = min(31 - abs(x - C), z - 9, 83 - z)
-            if d == 0 and g.empty(x, Y + 1, z) and not (z > 80 and abs(x - C) < 6): g.set(x, Y + 1, z, T.b if (x + z) % 5 == 0 else T.wl); g.set(x, Y + 2, z, T.sb()) if (x + z) % 5 == 0 else None
-    for x in range(14, W - 14):                                         # and along the ledge's front
-        if g.get(x, L1, 124) == '#pave' and g.empty(x, L1 + 1, 124) and abs(x - C) > 5: g.set(x, L1 + 1, 124, T.b if x % 5 == 0 else T.wl); g.set(x, L1 + 2, 124, T.sb()) if x % 5 == 0 else None
-    # ------------------------------------------------------------------------------------ dead trees, crystals in the clefts, what stands about
-    for x, z, h, r in ((20, 134, 10, 6), (W - 21, 134, 10, 6), (50, 172, 9, 5), (W - 51, 172, 9, 5)): k.tree(x, z, 0, 'dead', h, r)
-    for x, z in ((40, 108), (W - 41, 108), (46, 90), (W - 47, 88), (18, 128), (W - 19, 127), (30, 40), (W - 31, 36), (22, 30), (W - 23, 52)):
-        t = max((q for q in range(0, 28) if not g.empty(x, q, z)), default=0)
-        for i in range(5): a = i * 1.45; k.horn([(x, t, z), (x + math.cos(a) * 2, t + 4 + i % 2 * 3, z + math.sin(a) * 2)], 'crystal', .9, .3)
-    for x, z, y in ((C - 14, 114, L1), (C + 14, 114, L1), (C - 14, 102, L1), (C + 14, 102, L1), (C - 14, 142, 0), (C + 14, 142, 0), (C - 14, 172, 0), (C + 14, 172, 0)): k.lamp(x, z, y)
+    for x in range(C - 34, C + 35):                                     # breastworks where it falls away
+        for z in range(CZ - 64, 92):
+            if g.get(x, Y3, z) == '#pave' and g.empty(x, Y3 + 1, z) and not (z > 82 and abs(x - C) < 6) and any((g.get(x + a, Y3, z + b) or AIR) == AIR for a, b in DIRS.values()): g.set(x, Y3 + 1, z, T.b if (x + z) % 5 == 0 else T.wl); g.set(x, Y3 + 2, z, T.sb()) if (x + z) % 5 == 0 else None
+    # ------------------------------------------------------------------------------------ hung on its flanks: the refectory, the grand master's tower
+    flank(k, C - 37, 72, Y2, P); flank2(k, C + 37, 70, Y2, P)
+    # ------------------------------------------------------------------------------------ crystals in the clefts; the village on the ledges and behind the wall
+    for a, r_ in ((20, 47), (48, 50), (-15, 47), (-40, 46), (200, 47), (165, 48), (220, 46), (140, 50), (-70, 48), (-105, 49)):
+        b = math.radians(a); x, z = round(C + math.cos(b) * r_), round(CZ - 6 + math.sin(b) * r_ * 1.08); t = max((q for q in range(0, 40) if not g.empty(x, q, z)), default=0)
+        for i in range(5): c = i * 1.45; k.horn([(x, t, z), (x + math.cos(c) * 2, t + 4 + i % 2 * 3, z + math.sin(c) * 2)], 'crystal', .9, .3)
+    k.gate = dict(z=ZF - 1, half=2, y=(1, 7), under=(ZF + 2, ZF + 12), x=C); k.start = (C, 1, ZF + 15)
+    for x, z, y in ((C - 9, 114, Y1), (C + 9, 114, Y1), (C + 8, 105, Y2), (C - 8, 105, Y2), (C - 9, 138, 0), (C + 9, 138, 0)): k.lamp(x, z, y)
+    QT.pack(k, [(C - 70, CZ - 72, C + 70, ZF - 6)], keep=[(C - 5, 122, C + 5, ZF), (C - 6, 112, C + 6, 122), (C - 28, 101, C + 6, 107)], seed=5, most=40, high=34)
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(3, fl(FY.bed, tree='dead', h=7, soil='podzol[snowy=false]', flowers=('wither_rose', 'allium', 'fern'), hedge='azalea_leaves')), (2, fl(FY.stores)), (3, tombs), (2, fl(FY.well)), (2, fl(FY.wagon)), (3, fl(FY.butts)), (2, fl(FY.booth))]
-    FY.fill(k, C, [(13, 126, W - 14, 178), (14, 58, W - 15, 122)], KD)
-    k.gate = dict(z=182, half=2, y=(1, 7), under=(184, 194), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(36, 24 if False else H, 178, 1) if False else None; k.gunstand(24, H, 180, 1); k.gunstand(W - 25, H, 180, 1); k.gunstand(10, H, 124, 1); k.gunstand(W - 11, H, 124, 1)
+    KD = [(2, fl(FY.stores)), (3, tombs), (1, fl(FY.crate)), (2, fl(FY.bed, tree='dead', h=7, soil='podzol[snowy=false]', flowers=('wither_rose', 'allium', 'fern'), hedge=None)), (2, fl(FY.booth)), (1, fl(FY.crate)), (2, fl(FY.well))]
+    FY.fill(k, C, [(C - 70, CZ - 72, C + 70, ZF - 6)], KD, gap=1, pairs=False)
+    k.gunstand(C - 34, H, round(CZ + 72 * (1 - (34 / 68) ** 2.2) ** (1 / 2.2)) - 2, 1); k.gunstand(C + 34, H, round(CZ + 72 * (1 - (34 / 68) ** 2.2) ** (1 / 2.2)) - 2, 1)
     return k
+
+
+def flank(k, cx, cz, y, P):
+    """The grand master's house: a tower of five floors against the rock, turrets hung on its corners."""
+    g = k.g; x0, x1, z0, z1 = cx - 8, cx + 8, cz - 10, cz + 10; [g.set(x, h, z, '#base') for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) for h in range(0, y) if g.empty(x, h, z)]
+    t = k.hall(x0, z0, x1, z1, y, (8, 7, 7, 6), bay=6, wide=1, plinth=2); k.roof(x0 + 1, z0 + 1, x1 - 1, z1 - 1, t + 1, 'z', 2.2, 0, ends=(False, False)); gabled(k, x0, x1, z1, t, 'south'); gabled(k, x0, x1, z0, t, 'north')
+    for x in (x0, x1):
+        for z in (z0, z1): k.turret(x, z, 2, t - 7, t + 5, 11)
+    k.arch(cx, y, z1, 'south', 1, 5, 3, orders=1, pointed=True)
+    import palace_west as PW
+    PW.stairs(k, x0 + 3, z0 + 3, y, (8, 7, 7), 'south'); k.table(cx + 2, cz - 3, cx + 3, cz + 4, y + 1); k.chandelier(cx + 1, y + 7, cz + 2, 2); k.shelves(x1 - 2, cz - 4, x1 - 2, cz + 4, y + 9, 4); k.bed(x1 - 3, y + 16, cz + 2, 'west'); k.chest(x1 - 3, y + 16, cz + 5, 'west'); k.chest(x1 - 3, y + 9, z1 - 3, 'west'); k.chest(x1 - 3, y + 1, z0 + 3, 'south'); k.chest(x1 - 3, y + 23, cz, 'west')
+
+
+def flank2(k, cx, cz, y, P):
+    """The great refectory on the other flank: one high room, tall lights in colours, its foot on arches down the rock."""
+    g = k.g; x0, x1, z0, z1 = cx - 7, cx + 7, cz - 15, cz + 12; [g.set(x, h, z, '#base') for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) for h in range(0, y) if g.empty(x, h, z)]
+    t = k.hall(x0, z0, x1, z1, y, (17,), bay=7, wide=1, plinth=2, sides=''); k.roof(x0 + 1, z0 + 1, x1 - 1, z1 - 1, t + 1, 'z', 2.2, 0, ends=(False, False)); gabled(k, x0, x1, z1, t, 'south'); gabled(k, x0, x1, z0, t, 'north')
+    for z in range(z0 + 5, z1 - 2, 7): [k.lancet(x, y + 5, z, f, 1, 9, GD.GL) for x, f in ((x0, 'west'), (x1, 'east'))]
+    for z in range(z0 + 1, z1, 7): k.stepped(x1, z, 'east', y - 8, t - 1, n=2)
+    k.arch(cx, y, z1, 'south', 1, 5, 3, orders=1, pointed=True); [k.table(cx + s * 3, z0 + 5, cx + s * 3, z1 - 7, y + 1) for s in (-1, 1)]; [k.chandelier(cx, y + 15, z, 5, 2) for z in (cz - 6, cz + 5)]; [k.chest(cx + s * 4, y + 1, z0 + 3, 'south') for s in (-1, 1)]
 
 
 def tombs(k, x, z, y, r):

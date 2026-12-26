@@ -5,6 +5,8 @@ six palaces in their walled courts (東西六宮), before them the halls of lett
 from grandeast import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_kara as GK
+import fillyard as FY
+import quarter as QT
 
 C, W, D = 75, 151, 202
 RD = 'stripped_mangrove_log'
@@ -55,6 +57,10 @@ def city(P):
         for z in (131, 137, 143): k.lamp(C + s * 6, z, 0)
         GK.hua(k, C + s * 13, 191, 0) if False else None; GK.censer(k, C + s * 9, 134, 0); GK.censer(k, C + s * 20, 140, 0)
     k.gate = dict(z=186, half=2, y=(1, 7), under=(187, 194), x=C); k.start = (C, 1, D - 1)
+    # (the user: "ちょっと余白が多いし") between the great courts and the wall, as on the old maps: offices, stores, stables, wells, houses of those who served
+    QT.pack(k, [(16, 17, 134, 172)], keep=[(C - 34, 126, C + 34, 149), (C - 6, 60, C + 6, 175), (C - 30, 160, C + 30, 175), (C - 22, 18, C + 22, 70)], seed=21, most=30, high=18, order=('shop_1', 'cot_1', 'home_1', 'shop_3', 'hall_1', 'cot_3', 'shop_5', 'hall_5', 'cot_2', 'shop_2', 'home_2', 'store'))
+    fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
+    FY.fill(k, C, [(16, 17, 134, 172)], [(1, fl(FY.crate)), (2, fl(FY.well)), (2, fl(FY.stores)), (2, fl(FY.bed, tree='pine', h=6, soil='moss_block', flowers=('peony' if False else 'pink_tulip', 'fern', 'azalea'), hedge=None)), (2, fl(FY.booth)), (2, fl(FY.wagon))])
     k.gunstand(28, H, 182); k.gunstand(W - 1 - 28, H, 182); k.gunstand(28, H, 12); k.gunstand(W - 1 - 28, H, 12)
     inside(k, P)
     for dz in (-1, 0, 1): [g.set(C + q, 0, 78 + dz, '#pave') for q in range(-6, 7)] if False else None

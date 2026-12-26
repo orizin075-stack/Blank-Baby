@@ -83,6 +83,12 @@ def climb(k, x, z, y0, h, f, half=1, role='trim', under='wall'):
         for q in range(-half, half + 1):
             a, b = x + dx * i + sx * q, z + dz * i + sz * q; g.set(a, y0 + i + 1, b, T.st(f)); [g.set(a, y, b, W.b) for y in range(y0 + 1, y0 + i + 1)]; [g.set(a, y0 + v, b, AIR) for v in range(i + 2, i + 6)]
     for i in range(h, h + 3):
+        for s in (-1, 1):                                               # out to the wall, however far it bends away there
+            run = []
+            for q in range(half + 1, half + 10):
+                a, b = x + dx * i + sx * q * s, z + dz * i + sz * q * s
+                if g.get(a, y0 + h, b) not in (None, AIR): [(g.set(*c, '#pave'), [g.put(c[0], y, c[2], W.b) for y in range(y0 + h - 2, y0 + h)], [g.set(c[0], y0 + h + v, c[2], AIR) for v in (1, 2, 3)]) for c in run]; [g.set(a, y0 + h + v, b, AIR) for v in (1, 2)]; break
+                run.append((a, y0 + h, b))
         for q in range(-half - 4, half + 5):
             a, b = x + dx * i + sx * q, z + dz * i + sz * q; s = g.get(a, y0 + h, b)
             if abs(q) <= half or s is not None and s != AIR: g.set(a, y0 + h, b, '#pave' if abs(q) <= half or s == '#trim' and not g.empty(a, y0 + h + 1, b) and False else s); [g.set(a, y0 + h + v, b, AIR) for v in (1, 2)] if abs(q) <= half + 1 else None

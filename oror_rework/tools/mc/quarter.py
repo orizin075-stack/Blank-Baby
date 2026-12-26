@@ -63,7 +63,7 @@ def dyed(s, m):
 
 
 GROUND = ('#pave', '#sand', '#flag', 'white_terracotta', 'light_blue_terracotta', 'minecraft:white_terracotta', 'minecraft:light_blue_terracotta')
-ORDER = ('tavern', 'home_3', 'forge', 'store', 'barracks', 'hall_2', 'home_2', 'hall_4', 'shop_4', 'home_1', 'hall_1', 'shop_5', 'hall_3', 'hall_5', 'shop_1', 'shop_2', 'cot_3', 'shop_3', 'cot_1', 'cot_2')
+ORDER = ('tavern', 'shop_1', 'home_3', 'cot_1', 'forge', 'store', 'barracks', 'hall_2', 'home_2', 'hall_4', 'shop_4', 'home_1', 'cot_3', 'hall_1', 'shop_5', 'hall_3', 'hall_5', 'shop_2', 'shop_3', 'cot_2')
 
 
 def area(M, w, d):
@@ -100,9 +100,10 @@ class Yard:
         may = np.zeros_like(F)
         for x0, z0, x1, z1 in fields: may[max(0, x0 - ox):max(0, x1 - ox + 1), max(0, z0 - oz):max(0, z1 - oz + 1)] = True
         for x0, z0, x1, z1 in keep: hold[max(0, x0 - ox):max(0, x1 - ox + 1), max(0, z0 - oz):max(0, z1 - oz + 1)] = True
+        if k.gate: hold[max(0, k.gate['x'] - 4 - ox):k.gate['x'] + 5 - ox, max(0, k.gate['z'] - 9 - oz):] = True                     # the way in, and what leads to it
         self.F = F & way; self.may, self.hold, self.lanes = may, hold, np.zeros_like(F)
 
-    def place(self, w, d, t, lane, tries=6):
+    def place(self, w, d, t, lane, tries=6, wild=5.):
         """The best place for something w by d (as it stands turned) that looks towards OUT[t]: (score, a, b, y), a and b in the map."""
         F, L = self.F, self.L; dx, dz = OUT[t]; free = F & self.may & ~self.hold & ~self.lanes; best = None; Wd, Dp = self.shape
         if not free.any(): return None
@@ -113,16 +114,16 @@ class Yard:
             st = area(F & (L == y), *((w, lane) if dz else (lane, d))); a, b = np.nonzero(ok); sa, sb = (a, b + d) if dz > 0 else (a, b - lane) if dz < 0 else (a - lane, b) if dx < 0 else (a + w, b)
             q = (sa >= 0) & (sb >= 0) & (sa < Wd) & (sb < Dp); a, b, sa, sb = a[q], b[q], sa[q], sb[q]; q = st[sa, sb] == (w if dz else d) * lane; a, b = a[q], b[q]
             if not len(a): continue
-            A_, C_ = a + 1, b + 1; score = rect(A_ - 1, C_ - 1, A_ + w, C_ + d) - rect(A_, C_, A_ + w - 1, C_ + d - 1) + np.array([self.rng.random() * 5 for _ in a])
+            A_, C_ = a + 1, b + 1; score = rect(A_ - 1, C_ - 1, A_ + w, C_ + d) - rect(A_, C_, A_ + w - 1, C_ + d - 1) + np.array([self.rng.random() * wild for _ in a])
             for j in np.argsort(-score)[:tries]:
-                if (best is None or score[j] > best[0]) and joined(F, self.hold | self.lanes, int(a[j]), int(b[j]), w, d, dx, dz, lane): best = (float(score[j]), int(a[j]), int(b[j]), y); break
+                if (best is None or score[j] > best[0]) and joined(F & (L == y), self.hold | self.lanes, int(a[j]), int(b[j]), w, d, dx, dz, lane): best = (float(score[j]), int(a[j]), int(b[j]), y); break
         return best
 
     def take(self, a, b, w, d, t, lane):
         dx, dz = OUT[t]; self.F[a:a + w, b:b + d] = False; sa, sb, sw, sd = (a, b + d, w, lane) if dz > 0 else (a, b - lane, w, lane) if dz < 0 else (a - lane, b, lane, d) if dx < 0 else (a + w, b, lane, d); self.lanes[sa:sa + sw, sb:sb + sd] = True
 
     def houses(self, most=40, each=None, order=ORDER, lane=2, high=99, colour=True):
-        lib = library(self.k.P); out = []; used = {}; big = ('tavern', 'home_3', 'forge', 'store', 'barracks', 'hall_2', 'hall_4', 'tower', 'hall_1'); names = [n for n in order if n in lib and max(y for _x, y, _z in lib[n].c) <= high]
+        lib = library(self.k.P); out = []; used = {}; [used.__setitem__(q[0], used.get(q[0], 0) + 1) for q in getattr(self.k, 'packed', [])] if False else None; big = ('tavern', 'home_3', 'forge', 'store', 'barracks', 'hall_2', 'hall_4', 'tower', 'hall_1'); names = [n for n in order if n in lib and max(y for _x, y, _z in lib[n].c) <= high]
         while len(out) < most:
             put = 0
             for n in names:
@@ -155,6 +156,18 @@ class Yard:
                 _, a, b, y, t = best; w, d = (w0, d0) if t % 2 == 0 else (d0, w0); shed(self.k, a + self.ox, y, b + self.oz, w0, d0, t, len(out) + self.rng.randrange(3), self.rng); self.take(a, b, w, d, t, lane); out.append((w0, d0)); put += 1
             if not put: break
         self.k.sheds = getattr(self.k, 'sheds', 0) + len(out); return out
+
+    def bits(self, kinds, fields=None, most=70):
+        """What stands about - beds, wells, carts, booths, barrels - each where it closes no way."""
+        n = miss = 0; may = self.may
+        if fields:
+            self.may = np.zeros_like(may)
+            for x0, z0, x1, z1 in fields: self.may[max(0, x0 - self.ox):max(0, x1 - self.ox + 1), max(0, z0 - self.oz):max(0, z1 - self.oz + 1)] = True
+        while n < most and miss < 8:
+            r, fn = self.rng.choice(kinds); w = 2 * r + 1; t = self.rng.randrange(4); p = self.place(w, w, t, 1, 4, 9.)
+            if p is None: miss += 1; continue
+            _, a, b, y = p; fn(self.k, a + r + self.ox, b + r + self.oz, y, r); self.F[a:a + w, b:b + w] = False; n += 1
+        self.may = may; return n
 
 
 def shed(k, x0, y, z0, w, d, t, kind, rng):
@@ -198,8 +211,10 @@ def shed(k, x0, y, z0, w, d, t, kind, rng):
 
 def pack(k, fields, keep=(), seed=1, most=40, sheds=30, small=40, each=None, order=ORDER, lane=2, high=99, colour=True, ground=GROUND):
     """The whole of it: houses along lanes, small ones where only those fit, lean-tos against what walls are left bare."""
-    y = Yard(k, fields, keep, seed, ground); a = y.houses(most, each, order, lane, high, colour); b = y.houses(small, {n: 9 for n in ('cot_1', 'cot_2', 'cot_3', 'shop_3')}, ('shop_3', 'cot_3', 'cot_1', 'cot_2'), 1, high, colour) if small else []; c = y.sheds(sheds) if sheds else []
-    xs, zs = np.nonzero(y.lanes | y.hold); k.lanes_ = getattr(k, 'lanes_', set()) | {(int(p) + y.ox, int(q) + y.oz) for p, q in zip(xs, zs)}; k.open_ = int((y.F & y.may).sum()); return a, b, c
+    y = Yard(k, fields, keep, seed, ground); a = y.houses(most, each, order, lane, high, colour); cots = ('cot_1', 'cot_2', 'cot_3', 'shop_3')
+    b = y.houses(small, {n: 2 for n in order}, tuple(n for n in order if n not in cots), 1, high, colour) if small else []; c = y.sheds(sheds // 2) if sheds else []       # (then what is left goes to small houses and lean-tos by turns: no row of one and the same)
+    b += y.houses(small, {n: 3 for n in cots}, ('shop_3', 'cot_3', 'cot_1', 'cot_2'), 1, high, colour) if small else []; c += y.sheds(sheds - sheds // 2, sizes=((15, 5), (7, 4), (12, 5), (5, 4), (9, 5), (10, 4), (6, 4), (8, 5))) if sheds else []
+    k.yard_ = y; k.open_ = int((y.F & y.may).sum()); return a, b, c
 
 
 def joined(F, must, a, b, w, d, dx, dz, lane):

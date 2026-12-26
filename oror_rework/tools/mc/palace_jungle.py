@@ -1,69 +1,60 @@
 """palace_jungle.py (r114, the user: "城全部していいよ", "もっとファンタジとかも参考にね　荘厳に美しく"): the grand palace of the kings of Siam by its river. White walls with merlons like the petals of a lotus; gates under crossing roofs and a golden point; a court with open halls and lotus ponds; a white terrace with a row of spires like cobs of maize along its front; on
 it the golden bell with its needle (พระศรีรัตนเจดีย์) to one side, the library under seven roofs to the other (พระมณฑป), behind them the great temple, its roof in three steps; and in the midst on a foot of its own the hall of the cross (พระที่นั่งดุสิตมหาปราสาท), four roofs one within another to each side, over the crossing seven more and a spire of gold,
 a hundred over the river. White, orange tiles with green edges, gold."""
-import math
+import math, random
 from grandkit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import fillyard as FY
+import citywall as CW
+import quarter as QT
 
-C, W, D = 75, 151, 201
+C = 114
 L1, L2 = 6, 13
 GL = 'lime_stained_glass_pane'
 
 
 def siam(P):
+    """(the user: "横に広くてもいいんよ") As it lies in the bend of its river, water on three sides: at the left the temple court with the golden bell, the library and the long hall of the emerald, in the middle the hall of the cross under the highest spire, at the right the houses of the court round their ponds; its wall is not a square but follows the river."""
     k = Castle('castle', P, 71, work='lintel frieze blind', niche=('end_stone_brick_wall', None), frieze=('chiseled_quartz_block gold_block', dict(lay='two')), wall=('smooth_quartz', dict()), base=('stone_bricks mossy_stone_bricks', dict(foot=2)), trim=('polished_diorite', dict()),
                roof=('acacia_planks mangrove_planks', dict(course=4)), green=('dark_prismarine', dict(foot=0)), gold=('gold_block', dict()), panel=('red_nether_bricks', dict()), floor=('polished_granite', dict(foot=0)), beam=('jungle_planks', dict()), glass=('lime_stained_glass_pane', dict()), pave=('polished_andesite smooth_stone', dict(lay='tile')))
-    k.stains = ('lime', 'orange', 'yellow', 'green'); k.mid = (C, 100); g = k.g; T, W_, BS = Mat('trim'), Mat('wall'), Mat('base'); H = 12
-    for x in range(8, W - 8):
-        for z in range(8, 186): g.set(x, 0, z, '#pave'); k.floors[(x, z)] = 0
-    # ------------------------------------------------------------------------------------ the canal and the bridge
-    for x in range(4, W - 4):
-        for z in range(187, 197):
-            e = x in (4, W - 5) or z in (187, 196); g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, '#wall' if x % 4 == 0 else T.wl) if z == 196 and abs(x - C) > 5 else g.set(x, 1, z, 'lily_pad') if not e and g.rng.random() < .08 and abs(x - C) > 6 else None
-    for z in range(185, D):
+    k.stains = ('lime', 'orange', 'yellow', 'green'); g = k.g; T, W_, BS = Mat('trim'), Mat('wall'), Mat('base'); H = 11; ZF = 132; k.mid = (C, 70); L = lattice(15); R = random.Random(3)
+    pts = [(14, ZF), (200, ZF), (204, 74), (184, 18), (120, 6), (60, 10), (20, 30), (8, 80)]; D = CW.field(CW.poly(pts), -16, -14, 226, 158)
+    # ------------------------------------------------------------------------------------ the river about it, reeds and lotus; the bridge
+    for (x, z), (d, u) in D.items():
+        m = (float(L[x // 8 & 63, 2, z // 8 & 63]) - .5) * 9
+        if d >= 0: g.set(x, 0, z, '#pave')
+        elif d > -13 - m: g.set(x, 0, z, '#base' if d > -2.2 else 'water[level=0]' if d < -2.2 and d > -11.5 - m else 'moss_block'); (g.set(x, 1, z, 'lily_pad') if g.rng.random() < .07 and abs(x - C) > 7 else None) if -11 - m < d < -3 else g.set(x, 1, z, g.rng.choice(('fern', 'blue_orchid', 'large_fern[half=lower]' if False else 'fern'))) if d < -11.5 - m and g.rng.random() < .3 and abs(x - C) > 7 else None
+        else: continue
+        k.floors[(x, z)] = 0
+    for z in range(ZF - 3, ZF + 18):
         for q in range(-5, 6):
-            g.set(C + q, 0, z, '#pave' if abs(q) < 5 else '#wall'); k.floors[(C + q, z)] = 0
-            if abs(q) == 5: g.set(C + q, 1, z, '#wall'); g.set(C + q, 2, z, '#wall' if z % 5 == 1 else T.sb()); (g.set(C + q, 3, z, '#gold'), g.set(C + q, 4, z, lantern())) if z % 5 == 1 else None
-    # ------------------------------------------------------------------------------------ the white wall, forts at its corners and along it, gates
-    for a, b, f in (((8, 184), (W - 9, 184), 'south'), ((8, 8), (8, 184), 'west'), ((W - 9, 8), (W - 9, 184), 'east'), ((8, 8), (W - 9, 8), 'north')): petals(k, a, b, f, H)
-    for x, z in [(a, b) for a in (10, W - 11) for b in (10, 68, 126, 182)] + [(32, 183), (W - 33, 183)]: fort(k, x, z, 5 if z in (10, 182) else 4, H)
-    prasatgate(k, C, 179, 0, H)
-    for s in (-1, 1):                                                   # up to the walk from within
-        for i in range(H):
-            x = C + s * (18 + i)
-            for z in (178, 179): g.set(x, i + 1, z, T.st('east' if s > 0 else 'west')); [g.set(x, y, z, W_.b) for y in range(1, i + 1)]; [g.set(x, y, z, AIR) for y in range(i + 2, i + 6)]
-        for x in (C + s * (18 + H), C + s * (19 + H)): [g.set(x, y, z, '#pave' if y == H else W_.b) for y in range(1, H + 1) for z in (178, 179, 180)]; [g.set(x, H + v, z, AIR) for v in (1, 2) for z in (178, 179, 180, 181)]
-    # ------------------------------------------------------------------------------------ the first court: two great open halls, lotus ponds, clipped trees
-    for s in (-1, 1):
-        x0, x1 = (20, 38) if s < 0 else (W - 39, W - 21); sala(k, x0, 142, x1, 168, 1, 7, 'z', 3, throne=s < 0)
-        pond(k, C + s * 24, 146, 7, 9); [clipped(k, C + s * a, b, 0) for a, b in ((14, 138), (14, 170), (34, 134), (34, 162), (24, 162), (24, 172), (50, 134))]
-    k.masu(C - 11, 148, C + 11, 166, 0, 8, 'w', 155, half=2)
-    # ------------------------------------------------------------------------------------ the white terrace, a row of spires before it
-    k.podium(16, 14, W - 17, 126, 0, L1, role='wall', lean=9, rib=7, top='#pave'); lotus(k, 16, 14, W - 17, 126, L1, [(C - 7, C + 7)])
-    flight(k, C, 126, L1, 0, 6)
-    for s in (-1, 1): [prang(k, C + s * d, 118, L1, 3 if d == 14 else 3, 24 - i * 2) for i, d in enumerate((14, 26, 38, 50))]
-    chedi(k, 36, 86, L1, 13); mondop(k, W - 37, 86, L1)
-    for s in (-1, 1): prang(k, C + s * 47, 62, L1, 3, 20); prang(k, C + s * 47, 110 - 6, L1, 3, 18) if False else None; wat(k, *((20, 60, 32, 60) if False else (22, 24, 33, 52) if s < 0 else (W - 34, 24, W - 23, 52)), L1 + 1, 6, 'z', 2)
-    # the great temple behind
-    k.podium(C - 36, 18, C + 36, 46, L1, L1 + 3, role='wall', lean=9, rib=0, top='#floor'); wat(k, C - 31, 22, C + 31, 42, L1 + 3, 12, 'x', 3, great=True); [flight(k, C + s * 24, 46, L1 + 3, L1, 2) for s in (-1, 1)]; flight(k, C, 46, L1 + 3, L1, 3)
-    # ------------------------------------------------------------------------------------ the hall of the cross on its foot
-    k.podium(C - 29, 58, C + 29, 108, L1, L2, role='wall', lean=9, rib=0, top='#floor'); lotus(k, C - 29, 58, C + 29, 108, L2, [(C - 6, C + 6)], sides=True)
-    flight(k, C, 108, L2, L1, 5); flight(k, C, 58, L2, L1, 3, back=True)
-    for s in (-1, 1):
-        for i in range(L2 - L1):
-            for z in range(80, 87): x = C + s * (30 + i); v = L2 - i; g.set(x, v, z, T.st('west' if s > 0 else 'east') if abs(z - 83) < 3 else T.b); [g.set(x, h, z, W_.b) for h in range(L1, v)]; [g.set(x, h, z, AIR) for h in range(v + 1, v + 5)]
-        for z in range(81, 86): g.set(C + s * 29, L2 + 1, z, AIR); g.set(C + s * 29, L2 + 2, z, AIR)
-    cross(k, C, 83, L2, P)
-    # ------------------------------------------------------------------------------------ what grows and stands about
-    for x, z in ((52, 112), (W - 53, 112), (20, 108), (W - 21, 108), (20, 62), (W - 21, 62), (C - 14, 52), (C + 14, 52)): clipped(k, x, z, L1)
-    for x, z, h in ((14, 132, 10), (W - 15, 132, 10), (58, 134, 9), (W - 59, 134, 9)): k.tree(x, z, 0, 'palm', h, 3)
-    for x, z, y in ((C - 9, 136, 0), (C + 9, 136, 0), (C - 9, 114, L1), (C + 9, 114, L1), (C - 14, 144, 0), (C + 14, 144, 0)): k.lamp(x, z, y)
+            g.set(C + q, 0, z, '#pave' if abs(q) < 5 else '#wall'); k.floors[(C + q, z)] = 0; g.set(C + q, 1, z, AIR)
+            if abs(q) == 5 and z > ZF: g.set(C + q, 1, z, '#wall'); g.set(C + q, 2, z, '#wall' if z % 5 == 1 else T.sb()); (g.set(C + q, 3, z, '#gold'), g.set(C + q, 4, z, lantern())) if z % 5 == 1 else None
+    # ------------------------------------------------------------------------------------ the white wall: straight before, along the river's bend behind; forts of three sizes
+    petals(k, (14, ZF), (200, ZF), 'south', H); CW.ring(k, D, 0, H, 4, skip=lambda x, z: z > ZF - 5, crown='tail')
+    for (x, z), r in zip(((16, ZF - 2), (198, ZF - 2), (202, 74), (182, 20), (120, 9), (60, 12), (22, 32), (11, 80), (62, ZF), (152, ZF), (176, ZF)), (6, 5, 4, 5, 3, 5, 4, 4, 4, 5, 3)): fort(k, x, z, r, H)
+    prasatgate(k, C, ZF - 5, 0, H)
+    CW.climb(k, C - 18, ZF - 7, 0, H, 'west')
+    # ------------------------------------------------------------------------------------ the temple court at the left, on a low white terrace: the bell, the library, the long hall, a row of spires
+    k.podium(22, 34, 84, 104, 0, 4, role='wall', lean=9, rib=7, top='#pave'); lotus(k, 22, 34, 84, 104, 4, [(48, 58)]); flight(k, 53, 104, 4, 0, 4)
+    for z in range(66, 73): g.set(84, 5, z, AIR); g.set(84, 6, z, AIR)
+    for i in range(4): [g.set(85 + i, 4 - i, z, T.st('west')) or [g.set(85 + i, h, z, W_.b) for h in range(0, 4 - i)] for z in range(67, 72)]
+    chedi(k, 38, 82, 4, 13); mondop(k, 69, 84, 4); wat(k, 32, 40, 76, 56, 5, 10, 'x', 3, great=False)
+    for x, h in ((26, 22), (47, 16), (62, 18), (71, 22), (80, 16)): prang(k, x, 100, 4, 2 if h == 16 else 3, h)
+    # ------------------------------------------------------------------------------------ in the middle the hall of the cross
+    k.podium(C - 28, 38, C + 28, 90, 0, L2 - 3, role='wall', lean=9, rib=0, top='#floor'); lotus(k, C - 28, 38, C + 28, 90, L2 - 3, [(C - 6, C + 6)], sides=True); flight(k, C, 90, L2 - 3, 0, 5)
+    cross(k, C, 65, L2 - 3, P); [prang(k, C + s * 23, 86, L2 - 3, 2, 12) for s in (-1, 1)]
+    wat(k, C - 24, 14, C + 24, 28, 1, 8, 'x', 3)
+    # ------------------------------------------------------------------------------------ at the right the court: an open hall, a pond, a temple hall set across; the houses
+    sala(k, 150, 52, 164, 82, 1, 7, 'z', 3, throne=False); pond(k, 176, 72, 8, 13); wat(k, 146, 24, 176, 36, 1, 7, 'x', 2); sala(k, 144, 100, 176, 112, 1, 6, 'x', 2, throne=False)
+    k.gate = dict(z=ZF - 2, half=2, y=(1, 7), under=(ZF + 3, ZF + 12), x=C); k.start = (C, 1, ZF + 16); k.way_in = C
+    for x, z, y in ((C - 9, 98, 0), (C + 9, 98, 0), (C - 9, 112, 0), (C + 9, 112, 0), (46, 108, 0), (60, 108, 0)): k.lamp(x, z, y)
+    for x, z, y in ((C - 14, 96, 0), (C + 14, 96, 0), (186, 60, 0), (168, 92, 0), (26, 62, 4), (54, 64, 4)): clipped(k, x, z, y)
+    QT.pack(k, [(8, 8, 204, ZF - 6)], keep=[(C - 5, 90, C + 5, ZF), (53, 104, C, 109)], seed=7, most=40, high=30, order=('home_2', 'shop_1', 'cot_1', 'tavern', 'home_1', 'hall_4', 'cot_2', 'shop_3', 'home_3', 'shop_5', 'cot_3', 'shop_2', 'hall_1', 'shop_4', 'store', 'forge'))
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
-    KD = [(3, fl(FY.bed, tree='palm', h=8, soil='moss_block', flowers=('fern', 'orange_tulip', 'blue_orchid'), hedge='flowering_azalea_leaves')), (2, fl(FY.stores)), (2, fl(FY.booth)), (2, fl(FY.wagon, load='bamboo_block[axis=x]')), (3, fl(FY.butts))]
-    FY.fill(k, C, [(13, 128, W - 14, 178), (18, 16, W - 19, 124)], KD)
-    k.gate = dict(z=182, half=2, y=(1, 7), under=(187, 195), x=C); k.start = (C, 1, D - 1)
-    k.gunstand(21, H, 182); k.gunstand(W - 22, H, 182); k.gunstand(28, H, 10); k.gunstand(W - 29, H, 10)
+    KD = [(2, fl(FY.bed, tree='palm', h=8, soil='moss_block', flowers=('fern', 'orange_tulip', 'blue_orchid'), hedge='flowering_azalea_leaves')), (1, fl(FY.crate)), (2, fl(FY.stores)), (2, fl(FY.booth)), (1, lambda k, x, z, y, r: clipped(k, x, z, y)), (2, fl(FY.wagon, load='bamboo_block[axis=x]'))]
+    FY.fill(k, C, [(8, 8, 204, ZF - 6)], KD, gap=1, pairs=False)
+    k.gunstand(40, H, ZF - 1); k.gunstand(84, H, ZF - 1); k.gunstand(136, H, ZF - 1); k.gunstand(188, H, ZF - 1)
     return k
 
 

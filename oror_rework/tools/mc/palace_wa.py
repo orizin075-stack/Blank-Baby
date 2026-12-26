@@ -4,6 +4,9 @@ long galleries on the walls; behind it all, on a foot of its own fourteen high, 
 from grandeast import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_wa as GW
+import fillyard as FY
+import grandshift as SH
+import quarter as QT
 
 C, W, D = 75, 151, 201
 A, B, K = 7, 18, 32                                                     # the outer yard, the inner one, the keep's foot
@@ -20,10 +23,14 @@ def edo(P):
         for z in range(D):
             d = min(x, W - 1 - x, z, 199 - z); g.set(x, 0, z, 'water[level=0]' if 0 < d < 16 or d >= 16 and False else '#base' if d <= 0 else '#base'); k.floors[(x, z)] = 0
             if d == 0 and not (z == 199 and abs(x - C) < 5): g.set(x, 1, z, 'andesite_wall')
+    for x in range(-60, 5):                                             # the western bailey's own moat, one water with the other
+        for z in range(50, 178):
+            d = min(x + 60, z - 50, 177 - z); e = d == 0 and (x < 0 or z in (50, 177)); n = x < 0 or 51 <= z <= 176
+            if x < 0 or n and x == 0: g.set(x, 0, z, '#base' if e else 'water[level=0]'); k.floors[(x, z)] = 0; g.set(x, 1, z, 'andesite_wall' if e else AIR)
     # ------------------------------------------------------------------------------------ the outer foot of stone, folded so that no one stands under it unseen
     k.ishi(12, 12, 138, 186, 0, A, 3, corner='quoin'); [k.ishi(x, 176, x + 16, 191, 0, A, 3, corner='quoin') for x in (12, 122)]; [k.ishi(8, z, 14, z + 14, 0, A, 3, corner='quoin', sides='wns') for z in (100, 40)]; [k.ishi(136, z, 142, z + 14, 0, A, 3, corner='quoin', sides='ens') for z in (100, 40)]
     great_gate(k)
-    for a in ((29, 186, 58, 186, 'south'), (92, 186, 121, 186, 'south'), (12, 17, 12, 175, 'west'), (138, 175, 138, 17, 'east'), (138, 12, 12, 12, 'north')): k.dobei(*a[:4], A, a[4])
+    for a in ((29, 186, 58, 186, 'south'), (92, 186, 121, 186, 'south'), (12, 17, 12, 116, 'west'), (12, 124, 12, 175, 'west'), (138, 175, 138, 17, 'east'), (138, 12, 12, 12, 'north')): k.dobei(*a[:4], A, a[4])
     for x, z, a, b, n in ((21, 183, 6, 6, 3), (129, 183, 6, 6, 3), (15, 107, 4, 5, 2), (135, 107, 4, 5, 2), (15, 47, 4, 5, 2), (135, 47, 4, 5, 2), (18, 18, 5, 5, 2), (132, 18, 5, 5, 2)): GW.yagura(k, x, z, a, b, A, n)
     # ------------------------------------------------------------------------------------ the outer yard
     long_house(k, 24, 150, 58, 156, A, 'the hundred guards'); [GW.storehouse(k, 16 + i * 10, 132, A) for i in range(3)]; long_house(k, 24, 166, 52, 171, A); garden(k, 116, 150, A)
@@ -36,6 +43,7 @@ def edo(P):
     for x in range(54, 104):
         for z in (161, 162, 163): g.set(x, A, z, '#flag')
     for x, z in ((57, 138), (49, 138), (57, 124), (49, 124), (70, 160), (84, 160), (98, 160)): GW.toro(k, x, z, A)
+    west(k, P)
     # ------------------------------------------------------------------------------------ the inner moat, the causeway, the second foot
     for x in range(20, 131):
         for z in range(119, 125):
@@ -52,10 +60,33 @@ def edo(P):
     for z in range(56, 62): [g.set(C + q, K, z, '#flag') for q in range(-3, 4)]; [g.set(C + q, y, z, '#base') for q in range(-4, 5) for y in range(B + 1, K)]
     for a in ((54, 56, 70, 56, 'south'), (80, 56, 96, 56, 'south'), (54, 24, 54, 55, 'west'), (96, 55, 96, 24, 'east'), (96, 24, 54, 24, 'north')): k.dobei(*a[:4], K, a[4], h=3, loops=0)
     keep(k, C, 39, K, P)
-    k.gate = dict(z=187, half=2, y=(1, 6), under=(188, 193), x=C); k.start = (C, 1, 200)
+    k.gate = dict(z=187, half=2, y=(1, 6), under=(188, 193), x=C); k.start = (C, 1, 200); k.way_in = C
+    # (the user: "ちょっと余白が多いし") the lords' houses, stores and stables that stood in every yard of it
+    QT.pack(k, [(15, 126, 135, 183), (-44, 68, 2, 158), (15, 20, 22, 124), (128, 20, 135, 124), (27, 98, 124, 111)], keep=[(56, 158, 104, 166), (72, 160, 78, 166), (48, 119, 56, 165), (98, 165, 106, 180), (46, 98, 58, 112), (-2, 116, 16, 124)], seed=11, most=40, high=24,
+            order=('home_2', 'shop_1', 'cot_1', 'store', 'home_1', 'cot_3', 'shop_3', 'home_3', 'cot_2', 'hall_1', 'shop_2', 'barracks', 'shop_5', 'hall_5', 'shop_4'))
+    fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
+    KD = [(1, lambda k, x, z, y, r: GW.toro(k, x, z, y)), (2, fl(FY.bed, tree='pine', h=6, soil='moss_block', flowers=('fern', 'azalea', 'blue_orchid'), hedge=None, edge='flag', dens=.3)), (1, fl(FY.crate)), (2, fl(FY.well)), (2, fl(FY.stores)), (2, fl(FY.booth))]
+    FY.fill(k, C, [(15, 126, 135, 183), (-44, 68, 2, 158), (15, 20, 22, 124), (128, 20, 135, 124)], KD, gap=1, pairs=False, aisle=0)
     k.gunstand(40, A, 182); k.gunstand(110, A, 182); k.gunstand(60, B, 107); k.gunstand(116, B, 98)
     for i, c in enumerate(('red', 'white', 'purple', 'yellow', 'blue')): [GW.nobori(k, C + s * (26 + 4 * i), 165, A, c) for s in (-1, 1)]
     return k
+
+
+def west(k, P):
+    """The western bailey (西の丸), where the old lord lives: a foot of its own in the moat, a bridge to the outer yard, a palace half as large as the great one about its garden, turrets on three corners."""
+    g = k.g; D_ = Mat('wood'); k.ishi(-48, 62, 3, 164, 0, A, 3, corner='quoin'); k.ishi(-52, 146, -34, 169, 0, A, 3, corner='quoin', sides='wse')
+    for a in ((-32, 164, 3, 164, 'south'), (-48, 67, -48, 145, 'west'), (3, 163, 3, 125, 'east'), (3, 115, 3, 63, 'east'), (3, 62, -48, 62, 'north')): k.dobei(*a[:4], A, a[4])
+    GW.yagura(k, -43, 159, 6, 6, A, 3); GW.yagura(k, -43, 67, 5, 5, A, 2); GW.yagura(k, -1, 159, 4, 5, A, 2); GW.yagura(k, -1, 67, 4, 4, A, 2)
+    for x in range(2, 15):                                              # the bridge between the two feet, a roofed gate at its end
+        for q in range(-3, 4):
+            z = 120 + q; g.set(x, A, z, D_.b if x < 12 else '#flag'); g.set(x, A - 1, z, D_.sb('top')) if x in (5, 9) else None; [g.set(x, A + v, z, AIR) for v in range(1, 6)]; g.set(x, A + 1, z, 'dark_oak_fence') if abs(q) == 3 and 3 < x < 12 else None
+    for z in (117, 123): [g.set(3, A + v, z, D_.b) for v in range(1, 6)]; [g.set(0, A + v, z, D_.b) for v in range(1, 6)]
+    k.sweep(-1, 116, 4, 124, A + 6, 2, gable='z', rise=.5, curl=.4)
+    for i, (x0, z0, x1, z1, ax, ka, h) in enumerate(((-40, 74, -20, 88, 'x', 'south', 6), (-14, 74, -4, 92, 'z', None, 5), (-42, 94, -30, 110, 'z', None, 5))): hall(k, x0, z0, x1, z1, A, h, ax, ka, 'bark' if i == 2 else 'roof')
+    with SH.at(k, -132, 0, -16): garden(k, 116, 150, A, False)
+    for x, z, h, r_ in ((-22, 96, 8, 4), (-40, 116, 7, 4), (-10, 100, 7, 4)): k.tree(x, z, A, 'pine' if h != 7 or x < -30 else 'cherry', h, r_)
+    for x, z in ((-28, 80), (-34, 78), (-38, 100), (-8, 86)): k.chest(x, A + 2, z, 'south')
+    k.table(-28, 82, -24, 82, A + 2); k.bed(-38, A + 2, 104, 'east')
 
 
 def great_gate(k):
@@ -176,7 +207,7 @@ def palace(k, P):
     k.table(92, 95, 98, 95, y + 2); k.table(104, 74, 106, 74, y + 2); k.table(68, 88, 70, 88, y + 2)
 
 
-def garden(k, cx, cz, y):
+def garden(k, cx, cz, y, red=True):
     """The garden of the second bailey: a pond in the form of the sign for heart, islands, a bow of a bridge, a tea house, irises, stones, pines."""
     g = k.g
     for x in range(cx - 20, cx + 20):
@@ -188,7 +219,7 @@ def garden(k, cx, cz, y):
                 g.set(x, y, z, 'moss_block' if d < 1.7 or isl else '#pave')
                 if d < 1.1 and not isl and (dx + dz) % 3 == 0: g.set(x, y + 1, z, ('andesite', 'stone', 'mossy_cobblestone')[(dx * 3 + dz) % 3])
                 elif 1.1 < d < 1.6 and (dx * 5 + dz * 3) % 8 == 0: g.set(x, y + 1, z, ('azalea', 'fern', 'blue_orchid', 'azalea')[(dx + dz) % 4])
-    k.tree(cx + 5, cz - 2, y, 'pine', 6, 3); k.tree(cx - 16, cz + 9, y, 'pine', 8, 4); k.tree(cx + 14, cz - 12, y, 'cherry', 7, 4); k.tree(cx - 14, cz - 12, y, 'cherry', 6, 4); GW.maple(k, cx + 15, cz + 10, y, 6)
+    k.tree(cx + 5, cz - 2, y, 'pine', 6, 3); k.tree(cx - 16, cz + 9, y, 'pine', 8, 4); k.tree(cx + 14, cz - 12, y, 'cherry', 7, 4); k.tree(cx - 14, cz - 12, y, 'cherry', 6, 4); GW.maple(k, cx + 15, cz + 10, y, 6) if red else k.tree(cx + 15, cz + 10, y, 'pine', 6, 3)
     for q in range(-5, 6):
         h = 1 + (abs(q) < 4) + (abs(q) < 2)
         for s in (-1, 0, 1): g.set(cx - 1 + s, y + h - (abs(q) == 5), cz + 4 + q - 4, 'spruce_planks'); [g.set(cx - 1 + s, y + h + v - (abs(q) == 5), cz + q, AIR) for v in (1, 2, 3)]

@@ -72,10 +72,11 @@ def crate(k, x, z, y, r=1):
 
 def fill(k, C, fields, kinds, gap=2, ground=('#pave', '#sand', '#flag'), aisle=5, most=99, pairs=True):
     """fields: (x0, z0, x1, z1); kinds: (radius, what it does), taken in turn. Returns how many."""
+    if getattr(k, 'yard_', None): return k.yard_.bits(kinds, fields, min(most, 80))                # (the ground is surveyed already: quarter.py)
     g = k.g; top = {}
     for (x, y, z), s in g.c.items():
         if s not in (AIR, 'minecraft:air') and y >= top.get((x, z), (-1,))[0]: top[(x, z)] = (y, s)
-    used = set(); n = 0; turn = 0; lane = getattr(k, 'lanes_', set()); k.pick_ = kinds[0]
+    used = set(); n = 0; turn = 0; k.pick_ = kinds[0]
     def free(x, z, r):
         a = top.get((x, z))
         if not a or a[1].split('|')[0] not in ground: return None
@@ -84,7 +85,7 @@ def fill(k, C, fields, kinds, gap=2, ground=('#pave', '#sand', '#flag'), aisle=5
             for q in range(z - R, z + R + 1):
                 t = top.get((p, q))
                 if t is None or t[0] != y or t[1].split('|')[0] not in ground or (p, q) in used: return None
-        return None if lane and any((p, q) in lane for p in range(x - r, x + r + 1) for q in range(z - r, z + r + 1)) else y
+        return y
     for x0, z0, x1, z1 in fields:
         z = z1
         while z >= z0:

@@ -100,7 +100,7 @@ def arms(k, R, w, posts, top, looks=4, big=3):
 
 
 def walker(k):
-    b = Home.__new__(Home); b.p, b.g, b.P = k, k.g, k.P; b.start = k.start; b.lim = (-2, 280); return b
+    b = Home.__new__(Home); b.p, b.g, b.P = k, k.g, k.P; b.start = k.start; b.lim = (-90, 330); return b
 
 
 def marks(k, posts=12):

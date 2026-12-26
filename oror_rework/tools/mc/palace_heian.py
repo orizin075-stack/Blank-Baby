@@ -4,42 +4,62 @@ to the west the hall of feasts on its water; and behind it all, on an island in 
 from heiankit import *  # noqa: F401,F403
 import grandparts  # noqa: F401
 import grand_heian as GH
+import fillyard as FY
+import grandshift as SH
+import quarter as QT
 
 C, W, D, H, T_ = 75, 151, 201, 9, 4
 
 
 def greater(P):
+    """(the user: "横に広くてもいいんよ") Three precincts side by side behind one long wall: in the middle the gate that answers heaven, the court of the ministers, the hall of audience; at the left the hall of the phoenix with its wings spread over a pond and the great pagoda beside it; at the right the emperor's own houses, joined by walks, a garden with its
+    stream before them, the pavilion one fishes from. White sand, vermilion, green tiles in the middle; plain cypress and bark at the right."""
     k = Castle('castle', P, 41, work='bracket frieze blind', bracket='beam', frame='beam', niche=('warped_fence', 'dark_prismarine'), frieze=('chiseled_quartz_block smooth_quartz', dict(lay='two')), rims={},
                wall=('white_concrete', dict(near='smooth_quartz')), base=('polished_andesite', dict()), trim=('smooth_stone', dict()), quoin=('smooth_stone', dict()),
                **RED, roof=('spruce_planks', dict()), ridge=('dark_oak_planks', dict()), wood=('dark_oak_planks', dict()), floor=('birch_planks', dict(foot=0)), glass=('green_stained_glass_pane', dict()),
                pave=('smooth_stone polished_andesite', dict(lay='tile')), sand=('calcite', dict()))
-    k.stains = ('purple', 'white', 'red', 'green'); k.mid = (C, 100); g = k.g; Q = Mat('quoin')
-    k.pave(6, 6, 144, 200, 0, '#sand')
-    for z in range(9, D): [g.set(C + q, 0, z, '#pave') for q in (-3, -2, -1, 0, 1, 2, 3)]
-    # ------------------------------------------------------------------------------------ the canal and the willows before the wall
-    for x in range(6, 145):
-        for z in range(190, 196):
-            if abs(x - C) > 4: g.set(x, 0, z, 'water[level=0]' if 190 < z < 195 and 6 < x < 144 else '#base'); 
-    for q in (-4, 4): [g.set(C + q, 1, z, RF if z % 3 else red()) for z in range(189, 197)]
-    for x in range(12, 144, 11):
-        if abs(x - C) > 8: willow(k, x, 198, 0, 6, 3)
-    # ------------------------------------------------------------------------------------ the rampart, its towers, the gate
-    for a in ((8, 172, 56, 179), (94, 172, 142, 179), (8, 8, 14, 179), (136, 8, 142, 179), (8, 8, 142, 14)): GH.rampart(k, *a, 0, H)
-    for x in (47, 103): GH.rampart(k, x - 6, 176, x + 6, 188, 0, H)
-    GH.rampart(k, 53, 170, 97, 181, 0, H)
-    for x, z in ((11, 176), (139, 176), (11, 11), (139, 11)): turret(k, x, z, H, 3, 6, four=False, edge=0)
-    for x in (47, 103): turret(k, x, 182, H, 4, 7)
-    for x, z in ((11, 94), (139, 94)): turret(k, x, z, H, 3, 5, four=False, edge=0)
-    gatehouse(k, 53, 97, 170, 181, (2, 7), 9)
-    for s in (-1, 1): up_wall(k, C + s * 24, 168, s)
-    # ------------------------------------------------------------------------------------ the first court: where one waits (朝集堂)
-    for s in (-1, 1):
-        x0, x1 = (40, 48) if s < 0 else (102, 110); house(k, x0, 148, x1, 164, 1, 5, 'roof', 'ridge', 'z', 2, 0, bay=4, open_='e' if s < 0 else 'w', ends=False, rise=.6, reach=4)
-        for x in range(x0 - 1, x1 + 2): [g.set(x, 1, z, '#quoin') for z in (147, 165)]; [g.set(x, 0, z, '#base') for z in range(147, 166)]
-        for z in range(148, 165): g.set(x1 + 1 if s < 0 else x0 - 1, 1, z, Q.st('west' if s < 0 else 'east'))
-        k.tree(C + s * 16, 156, 0, 'cherry', 7, 4); [lantern_(k, C + s * 7, z) for z in (146, 154, 162)]
-        tsuiji(k, 34 if s < 0 else 116, 144, 34 if s < 0 else 116, 170, 0, 4)
-    # ------------------------------------------------------------------------------------ the second gate and the walk about the court of the eight halls
+    k.stains = ('purple', 'white', 'red', 'green'); k.mid = (C, 80); g = k.g; Q = Mat('quoin'); XA, XB, ZF = -32, 184, 146
+    k.pave(XA, 4, XB, ZF + 22, 0, '#sand')
+    for z in range(ZF - 40, ZF + 23): [g.set(C + q, 0, z, '#pave') for q in (-3, -2, -1, 0, 1, 2, 3)]
+    for x in range(XA + 8, XB - 7):                                     # the street that joins the three
+        for z in (117, 118, 119, 120): g.set(x, 0, z, '#pave')
+    # ------------------------------------------------------------------------------------ the canal and its willows, the long rampart
+    for x in range(XA, XB + 1):
+        for z in range(ZF + 11, ZF + 17):
+            if abs(x - C) > 4: g.set(x, 0, z, 'water[level=0]' if ZF + 11 < z < ZF + 16 and XA < x < XB else '#base')
+    for q in (-4, 4): [g.set(C + q, 1, z, RF if z % 3 else red()) for z in range(ZF + 10, ZF + 18)]
+    for x in range(XA + 5, XB, 12):
+        if abs(x - C) > 8: willow(k, x, ZF + 19, 0, 6, 3)
+    for a in ((XA + 2, ZF - 6, 56, ZF), (94, ZF - 6, XB - 2, ZF), (XA + 2, 6, XA + 8, ZF), (XB - 8, 6, XB - 2, ZF), (XA + 2, 6, XB - 2, 12)): GH.rampart(k, *a, 0, H)
+    with SH.at(k, 0, 0, ZF - 179):
+        for x in (47, 103): GH.rampart(k, x - 6, 176, x + 6, 188, 0, H)
+        GH.rampart(k, 53, 170, 97, 181, 0, H)
+        for x in (47, 103): turret(k, x, 182, H, 4, 7)
+        gatehouse(k, 53, 97, 170, 181, (2, 7), 9)
+        for s in (-1, 1): up_wall(k, C + s * 24, 168, s)
+    for x, z, r, h, fo in ((XA + 5, ZF - 3, 3, 7, True), (XB - 5, ZF - 3, 3, 6, False), (XA + 5, 9, 3, 5, False), (XB - 5, 9, 3, 6, False), (8, ZF - 3, 3, 5, False), (142, ZF - 3, 3, 5, False), (XA + 5, 80, 3, 5, False), (XB - 5, 70, 3, 5, False)): turret(k, x, z, H, r, h, four=fo, edge=0)
+    # ------------------------------------------------------------------------------------ the middle precinct: second gate, the court of the eight halls, the terrace, the hall of audience
+    with SH.at(k, 0, 0, -28): axis(k, P)
+    GH.citron(k, 88, 64, 0)
+    for s in (-1, 1): tsuiji(k, 34 if s < 0 else 116, 113, 34 if s < 0 else 116, 13, 0, 4)
+    # ------------------------------------------------------------------------------------ the left: the phoenix over its pond, the pagoda of nine roofs
+    pond2(k, 1, 78); phoenix(k, 1, 40); pagoda(k, -12, 103)
+    # ------------------------------------------------------------------------------------ the right: the emperor's houses and their garden
+    dairi(k, 148)
+    # ------------------------------------------------------------------------------------ officers' houses and stores along the wall; stones, lanterns, banners
+    k.gate = dict(z=ZF + 1, half=2, y=(1, 6), under=(ZF + 3, ZF + 10), x=C); k.start = (C, 1, ZF + 21); k.way_in = C
+    for i, c in enumerate(('blue', 'yellow', 'red', 'white', 'purple')): [pole(k, C + s * (12 + i * 5), 121, 0, c, 9) for s in (-1, 1)]
+    QT.pack(k, [(XA + 9, 13, 33, ZF - 8), (117, 13, XB - 9, ZF - 8), (36, 113, 114, ZF - 12)], keep=[(C - 8, 106, C + 8, ZF), (XA + 9, 117, XB - 9, 120), (-10, 46, 14, 62)], seed=12, most=24, high=20, order=('home_1', 'shop_1', 'cot_1', 'store', 'cot_2', 'home_2', 'hall_3', 'shop_3', 'cot_3', 'barracks', 'shop_5', 'hall_1', 'shop_2'))
+    fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
+    KD = [(1, lambda k, x, z, y, r: lantern_(k, x, z, y)), (2, fl(FY.bed, tree='cherry', h=5, soil='moss_block', flowers=('fern', 'azalea', 'pink_tulip'), hedge=None, edge='quoin', dens=.3)), (1, fl(FY.crate)), (2, fl(FY.stores)), (2, fl(FY.bed, tree='pine', h=6, soil='moss_block', flowers=('fern', 'azalea', 'allium'), hedge=None, edge='quoin', dens=.3)), (2, fl(FY.booth))]
+    FY.fill(k, C, [(XA + 9, 13, 33, ZF - 8), (117, 13, XB - 9, ZF - 8), (36, 113, 114, ZF - 10)], KD, gap=1, pairs=False, aisle=8)
+    k.gunstand(20, H, ZF - 3); k.gunstand(130, H, ZF - 3); k.gunstand(20, H, 9); k.gunstand(130, H, 9)
+    return k
+
+
+def axis(k, P):
+    """What lies on the middle line, drawn from north to south at its first places: the terrace at 40 to 84, the court to 136, the second gate."""
+    g = k.g; Q = Mat('quoin')
     for a in ((36, 137, 63, 141, 'n'), (87, 137, 114, 141, 'n'), (36, 86, 40, 136, 'w'), (110, 86, 114, 136, 'e')): walk(k, *a[:4], 1, a[4], 5); [g.set(x, 0, z, '#base') for x in range(a[0], a[2] + 1) for z in range(a[1], a[3] + 1)]
     second_gate(k)
     for z in range(86, 137): g.set(41, 1, z, Q.st('west')); g.set(109, 1, z, Q.st('east'))
@@ -54,7 +74,7 @@ def greater(P):
             for q in (0, 1): [g.set(xx, 1 + v, m + q, AIR) for v in (1, 2, 3, 4)]; g.set(xx + (1 if s < 0 else -1), 1, m + q, '#quoin'); g.set(xx + (2 if s < 0 else -2), 1, m + q, Q.st('west' if s < 0 else 'east'))
         for i, c in enumerate(('blue', 'yellow', 'red')): pole(k, C + s * (9 + i * 3), 88, 0, c, 10)
         [lantern_(k, C + s * 14, z) for z in (96, 112, 128)]
-    GH.stage(k, C, 112); k.tree(62, 92, 0, 'cherry', 6, 4); GH.citron(k, 88, 92, 0)
+    GH.stage(k, C, 112); k.tree(62, 92, 0, 'cherry', 6, 4)
     # ------------------------------------------------------------------------------------ the terrace, the hall of audience
     for x in range(34, 117):
         for z in range(40, 85):
@@ -83,14 +103,64 @@ def greater(P):
         turret(k, cx, 79, T_ + 1, 3, 7)
         for q in (-1, 0, 1): g.set(cx - s * 4, T_ + 1, 79 + q, Q.st('west' if s < 0 else 'east'))
         for z in (72, 78): lantern_(k, C + s * 10, z, T_); lantern_(k, C + s * 22, z, T_)
-    # ------------------------------------------------------------------------------------ to the east the emperor's palace, to the west the hall of feasts
-    inner(k); feasts(k)
-    # ------------------------------------------------------------------------------------ the pond of the god's spring, the pagoda on its island
-    pond(k); pagoda(k, C, 25)
     inside(k, P, X0, Z0, X1, Z1, Y)
-    k.gate = dict(z=180, half=2, y=(1, 6), under=(182, 189), x=C); k.start = (C, 1, 200)
-    k.gunstand(28, H, 176); k.gunstand(122, H, 176); k.gunstand(28, H, 11); k.gunstand(122, H, 11)
-    return k
+
+
+def pond2(k, cx, cz):
+    """The pond before the phoenix: its shore in the shape of the sign for heart, two islands, a red bow to the greater, lotus."""
+    g = k.g
+    for x in range(cx - 30, cx + 32):
+        for z in range(cz - 26, cz + 30):
+            if not -23 <= x <= 33: continue
+            d = ((x - cx) / 27) ** 2 + ((z - cz) / 21) ** 2 + .13 * math.sin(x * .3) + .11 * math.cos(z * .42 + x * .1); isl = math.hypot(x - cx - 8, (z - cz - 5) * 1.1) < 4.6 or math.hypot(x - cx + 14, z - cz + 2) < 3
+            if d < .92 and not isl: g.set(x, 0, z, 'water[level=0]'); g.set(x, 1, z, 'lily_pad' if g.rng.random() < .06 else AIR)
+            elif isl or d < 1.12: g.set(x, 0, z, 'moss_block'); g.set(x, 1, z, g.rng.choice(('andesite', 'fern', 'azalea', AIR, AIR, AIR))) if not isl or math.hypot(x - cx - 8, z - cz - 5) > 3 else None
+    k.tree(cx + 9, cz + 4, 0, 'pine', 7, 4); k.tree(cx - 14, cz - 2, 0, 'pine', 5, 3); bow(k, cx + 8, cz + 14, 0, 11, 'z', 1)
+    for x, z, t in ((cx - 21, cz - 22, 'cherry'), (cx + 27, cz - 20, 'cherry'), (cx + 27, cz + 20, 'cherry')): k.tree(x, z, 0, t, 6, 4)
+
+
+def phoenix(k, cx, cz):
+    """The hall of the phoenix (平等院鳳凰堂): a middle hall under two roofs, to either side a walk on pillars that ends in a corner tower and turns forward over the water, a tail behind; its image lies in the pond."""
+    g = k.g; Q = Mat('quoin')
+    for x in range(cx - 25, cx + 26):
+        for z in range(cz - 6, cz + 17):
+            mid = abs(x - cx) <= 9 and z <= cz + 9; wing = abs(x - cx) > 9 and cz - 1 <= z <= cz + 5; arm = abs(x - cx) >= 19 and z >= cz - 1
+            if mid or wing or arm: e = not all((abs(a - cx) <= 9 and b <= cz + 9 and b >= cz - 6 or 9 < abs(a - cx) <= 25 and cz - 1 <= b <= cz + 5 or 19 <= abs(a - cx) <= 25 and cz - 1 <= b <= cz + 16) for a, b in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1))); g.set(x, 0, z, '#base'); g.set(x, 1, z, '#quoin' if e else '#floor'); k.floors[(x, z)] = 1
+    house(k, cx - 7, cz - 4, cx + 7, cz + 6, 1, 7, 'tile', 'tridge', 'x', 4, 2, bay=4, rise=.6, curl=1.2, reach=6)
+    for s in (-1, 1):
+        a, b = sorted((cx + s * 8, cx + s * 19)); walk(k, a, cz, b, cz + 4, 1, 'n', 6, 'tile', 'tridge', 4); a, b = sorted((cx + s * 20, cx + s * 24)); walk(k, a, cz + 5, b, cz + 15, 1, 'e' if s > 0 else 'w', 5, 'tile', 'tridge', 4); turret(k, cx + s * 22, cz + 2, 1, 3, 7)
+        for z in (cz + 1, cz + 2, cz + 3): [g.set(cx + s * q, 1 + v, z, AIR) for q in (7, 8, 19, 20) for v in (1, 2, 3)]
+        for x in range(cx + s * 21 - 1, cx + s * 21 + 3): [g.set(x, 1 + v, z, AIR) for z in (cz + 4, cz + 5, cz + 6) for v in (1, 2, 3)] if abs(x - cx) in (21, 22, 23) else None
+        k.chest(cx + s * 22, 2, cz + 13, 'north'); k.chest(cx + s * 5, 2, cz - 2, 'south')
+    for q in range(-2, 3): g.set(cx + q, 1, cz + 10, Q.st('north')); g.set(cx + q, 0, cz + 10, '#base'); [g.set(cx + q, 1 + v, cz + 6, AIR) for v in range(1, 5)] if abs(q) < 2 else None
+    k.throne(cx, 1, cz - 1, 'south', 1, 1, cloth='purple_wool', back=3) if False else (g.set(cx, 2, cz - 2, GOLD), g.set(cx, 3, cz - 2, GOLD), g.set(cx, 4, cz - 2, 'waxed_cut_copper'), [g.set(cx + s, 2, cz - 1, 'yellow_candle[candles=4,lit=true,waterlogged=false]') for s in (-1, 1)])
+    [g.set(cx + s * 3, 7, cz + 2, lantern(k.P['lamp'], True)) for s in (-1, 1)]
+
+
+def dairi(k, cx):
+    """The emperor's houses (内裏), as a great lord's house of the time is laid out (寝殿造): the hall of state in the middle, houses to its sides and behind, walks from one to the next, all in bare cypress under bark; before it a court of white sand with a cherry and a citron, a stream that runs into a pond, and at the end of the long walk the pavilion over the water."""
+    g = k.g; col = lambda a='y': 'stripped_oak_log[axis=%s]' % a; Q = Mat('quoin'); wood = Mat('wood')
+    def room(a, b, c, d, ax, h=5, over=3, up=0):
+        house(k, a, b, c, d, 1, h, 'roof', 'ridge', ax, over, up, bay=3, col=col, bars='oak_fence', ends=False, rise=.65, curl=.4, reach=5)
+        for x in range(a - 1, c + 2):
+            for z in range(b - 1, d + 2):
+                g.set(x, 0, z, '#base')
+                if not (a <= x <= c and b <= z <= d) and g.empty(x, 1, z): g.set(x, 1, z, wood.sb('top'))
+        for z in ((b + d) // 2, (b + d) // 2 + 1): [g.set(x, 1 + v, z, AIR) for v in (1, 2, 3) for x in (a, c)]
+        for x in ((a + c) // 2, (a + c) // 2 + 1): [g.set(x, 1 + v, z, AIR) for z in (b, d) for v in (1, 2, 3)]
+        for x in range(a + 1, c):
+            if g.get(x, 4, d) == 'minecraft:oak_fence': g.set(x, 4, d, TR('bamboo', 'south'))
+    room(cx - 11, 42, cx + 11, 55, 'x', 6, 4, 1); room(cx - 26, 40, cx - 18, 56, 'z'); room(cx + 17, 36, cx + 25, 50, 'z'); room(cx - 9, 24, cx + 8, 33, 'x'); room(cx - 26, 20, cx - 16, 31, 'x'); room(cx + 16, 18, cx + 25, 28, 'x', 4, 2)
+    for a in ((cx - 17, 47, cx - 12, 50), (cx + 12, 44, cx + 16, 47), (cx - 1, 34, cx + 2, 41), (cx - 15, 26, cx - 10, 29), (cx + 9, 23, cx + 15, 26), (cx - 23, 32, cx - 20, 39), (cx + 20, 29, cx + 23, 35), (cx + 20, 51, cx + 23, 74)): walk(k, *a, 1, '', 4, 'roof', 'ridge', 3, col); [g.set(x, 0, z, '#base') for x in range(a[0], a[2] + 1) for z in range(a[1], a[3] + 1)]
+    for x in range(cx - 28, cx + 28):                                   # the garden
+        for z in range(62, 104):
+            d = ((x - cx - 4) / 21) ** 2 + ((z - 84) / 13) ** 2 + .14 * math.sin(x * .4) + .1 * math.cos(z * .6); isl = math.hypot(x - cx + 2, z - 85) < 3.6; run = abs(x - (cx - 20 + 3 * math.sin(z * .22))) < 1.2 and 57 < z < 86
+            if (d < .86 or run) and not isl: g.set(x, 0, z, 'water[level=0]'); g.set(x, 1, z, 'lily_pad' if d < .8 and g.rng.random() < .05 else AIR)
+            elif d < 1.15 or isl: g.set(x, 0, z, 'moss_block'); g.set(x, 1, z, g.rng.choice(('andesite', 'fern', 'azalea', AIR, AIR)))
+    room(cx + 18, 75, cx + 25, 82, 'z', 4, 2)                           # 釣殿
+    k.tree(cx - 2, 85, 0, 'pine', 6, 3); bow(k, cx - 2, 92, 0, 9, 'z', 1); k.tree(cx - 7, 61, 0, 'cherry', 6, 4); GH.citron(k, cx + 8, 61, 0); k.tree(cx - 25, 92, 0, 'pine', 7, 4); k.tree(cx + 24, 98, 0, 'cherry', 6, 4)
+    for i, (x, z) in enumerate(((cx - 9, 44), (cx + 9, 44), (cx - 24, 42), (cx + 19, 38), (cx - 7, 26), (cx + 6, 26), (cx - 24, 22), (cx + 18, 20), (cx + 20, 77))): k.chest(x, 2, z, 'south') if i % 3 else k.bed(x, 2, z, 'south')
+    k.throne(cx, 1, 46, 'south', 1, 1, cloth='white_wool', back=3); [lantern_(k, cx + s * 6, 59) for s in (-1, 1)]
 
 
 def GK_steps(k, c, z, y, w):
