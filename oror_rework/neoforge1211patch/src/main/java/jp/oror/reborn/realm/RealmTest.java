@@ -211,6 +211,9 @@ public final class RealmTest {
             }
         }
         if (r.defendAt == 0) {
+            if (folk.size() < 8 && now - r.began < LONGEST) {           // (r114: a town that was a kingdom before its first child was born had four people in it, three of them sixty blocks off) as many as such a town has
+                return false;
+            }
             r.defendAt = now;
             r.folk = folk.size();
             r.withGuns = (int) folk.stream().filter(jp.oror.reborn.RealmBridge::hasGun).count();
@@ -236,7 +239,8 @@ public final class RealmTest {
         r.shots = Math.max(r.shots, folk.stream().mapToInt(jp.oror.reborn.RealmBridge::shots).sum() - r.shotsBefore);
         long left = r.foes.stream().filter(h -> h.isAlive() && !h.isRemoved()).count();
         if (now % 5 == 0 && r.met == 0) {
-            r.met = (int) folk.stream().filter(v -> jp.oror.reborn.RealmBridge.hasGun(v) && !v.isSleeping() && r.foes.stream().anyMatch(h -> h.isAlive() && h.distanceToSqr(v) < 400 && v.hasLineOfSight(h))).count();
+            r.met = (int) folk.stream().filter(v -> jp.oror.reborn.RealmBridge.hasGun(v) && !v.isSleeping() && r.foes.stream().anyMatch(h -> h.isAlive() && v.hasLineOfSight(h)
+                && (h.distanceToSqr(v) < 25 || h.distanceToSqr(v) < 196 && h instanceof Mob e && e.getTarget() != null))).count();     // (as VillageAI.foe: one that hunts somebody within sixteen blocks, or any within six; a husk twenty blocks off, seen for a moment, is nobody's business)
         }
         if ((now - r.defendAt) % 80 == 40) {
             for (net.minecraft.world.entity.npc.Villager v : folk) {
