@@ -30,8 +30,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class SiteTest {
     public static volatile boolean resultLogged;
-    private static final String[] WHAT = {"square", "keep", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2",
-        "bastion", "battery", "run:0", "run:1", "run:2", "run:3", "clear:1"};
+    /** (r114) As a town grows: its gates and walls, then the castle without them, which has to be reached through a gate. */
+    private static final String[] WHAT = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2", "bastion", "battery", "clear:1"};
+    /** (keeps) Only what tells whether there is ground for a castle and a way to it. */
+    private static final String[] FOR_KEEPS = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep"};
     /** (castlewar) What stands when the castle is fought for. */
     private static final String[] FOR_WAR = {"square", "keep", "home_3", "tavern", "tower", "home_2"};
     private static Run run;
@@ -65,6 +67,13 @@ public final class SiteTest {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("sites").then(Commands.literal("test").requires(s -> s.hasPermission(2)).executes(c -> {
             run = new Run();
             run.level = c.getSource().getServer().overworld();
+            quiet(run.level, true);
+            resultLogged = false;
+            return 1;
+        })).then(Commands.literal("keeps").requires(s -> s.hasPermission(2)).executes(c -> {
+            run = new Run();
+            run.level = c.getSource().getServer().overworld();
+            run.what = FOR_KEEPS;
             quiet(run.level, true);
             resultLogged = false;
             return 1;
@@ -255,7 +264,7 @@ public final class SiteTest {
                         r.next = now + 200;
                         return;
                     }
-                    r.work = Infill.finish(l, r.realm);                 // (r114, "余白多すぎん") what is bare between them
+                    r.work = r.what == FOR_KEEPS ? null : Infill.finish(l, r.realm);                 // (r114, "余白多すぎん") what is bare between them
                     if (r.work != null) {
                         r.lot = r.work.lot();
                         return;
@@ -451,7 +460,11 @@ public final class SiteTest {
         boolean stilts = Terrace.of(r.realm).stilts();
         BlockPos sill = Terrace.sill(lot, p), in = sill.relative(Terrace.out(lot).getOpposite(), name.equals("keep") ? 6 : 3).above();
         BlockPos foot = Terrace.soft(r.realm, lot.plan) || r.work.foot() == null ? Works.door(lot) : r.work.foot();
-        int reach = walk(l, r.realm.center.offset(3, 0, 3), foot, 6), enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
+        int reach = walk(l, r.realm.center.offset(3, 0, 3), foot, 6);
+        if (reach < 0 && name.equals("keep")) {
+            Realms.LOG.info("SITE-FAR {\"style\":\"{}\",\"foot\":\"{}\",\"way\":\"{}\",\"road\":{},\"gates\":{}}", s.id(), foot.toShortString(), lastWay, r.work.road(), r.realm.lots.stream().filter(q -> q.plan.startsWith("gate")).count());
+        }
+        int enter = walk(l, foot, name.equals("bastion") || name.equals("gate") || name.equals("corner") ? sill.above() : in, 3);
         boolean ok = (hang == 0 || stilts) && enter >= 0 && (reach >= 0 || !name.equals("keep"));
         r.floating += stilts ? 0 : hang;
         r.unreached += enter < 0 ? 1 : 0;

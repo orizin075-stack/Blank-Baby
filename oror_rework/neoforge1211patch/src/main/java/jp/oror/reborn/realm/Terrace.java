@@ -387,6 +387,10 @@ final class Terrace {
             int n = 0;
             for (int q = -half; q <= half; q++) {
                 int g = lies(l, r, c.getX() + side.getStepX() * q, c.getZ() + side.getStepZ() * q);
+                if (g == Land.WET) {                                    // (r114, in the tests: a castle by a river, its gate over the water, and no step led down from it) down to a landing on the water, where the way's own bridge begins
+                    int[] w = Land.water(l, c.getX() + side.getStepX() * q, c.getZ() + side.getStepZ() * q);
+                    g = w == null ? g : w[0] + 1;
+                }
                 if (g != Land.WET && g != Land.BUILT) {
                     gs[n++] = g;
                 }
@@ -409,7 +413,21 @@ final class Terrace {
                     continue;
                 }
                 int h = lies(l, r, x, z);
-                if (h == Land.WET || h == Land.BUILT) {
+                if (h == Land.WET) {
+                    int[] w = Land.water(l, x, z);
+                    if (w != null && at > w[0]) {
+                        own.add(BlockPos.asLong(x, 0, z));
+                        for (int y = w[1] + 1; y < at; y++) {
+                            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                        }
+                        fill.add(new Op(new BlockPos(x, at, z), rail ? k.trim : step));
+                        if (rail) {
+                            fill.add(new Op(new BlockPos(x, at + 1, z), k.wall.defaultBlockState()));
+                        }
+                    }
+                    continue;
+                }
+                if (h == Land.BUILT) {
                     continue;
                 }
                 own.add(BlockPos.asLong(x, 0, z));

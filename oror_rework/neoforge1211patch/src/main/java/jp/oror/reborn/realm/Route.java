@@ -35,6 +35,12 @@ final class Route {
 
     /** The same to another place, to within so many of it. */
     static List<int[]> find(ServerLevel l, Realm r, BlockPos from, BlockPos goal, int within) {
+        List<int[]> way = find(l, r, from, goal, within, 0.55, MOST);
+        // (r114) from a castle two hundred blocks off, round the wall to a gate: the best way of all is not found in time, a good one is
+        return way != null ? way : find(l, r, from, goal, within, 1.6, 4 * MOST);
+    }
+
+    private static List<int[]> find(ServerLevel l, Realm r, BlockPos from, BlockPos goal, int within, double pull, int most) {
         int cx = goal.getX(), cz = goal.getZ(), reach = Math.max(Math.abs(from.getX() - cx), Math.abs(from.getZ() - cz)) + 30, gone = 0;
         Map<Long, List<Lot>> by = new HashMap<>();                      // (a town has two hundred plots now: those of each chunk)
         for (Lot o : r.lots) {
@@ -56,7 +62,7 @@ final class Route {
         open.add(new Node(a, 0, 0, null, -1));
         best.put(key(a.x, a.z), 0.0);
         int[][] ways = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}};                 // south, west, north, east, as Direction counts them
-        while (!open.isEmpty() && gone++ < MOST) {
+        while (!open.isEmpty() && gone++ < most) {
             Node n = open.poll();
             Cell c = n.c;
             if (n.cost > best.getOrDefault(key(c.x, c.z), 0.0) + 1.0E-6) {
@@ -87,7 +93,7 @@ final class Route {
                 double cost = n.cost + (to.paved ? 0.55 : r.street(x - r.center.getX(), z - r.center.getZ()) > 0 ? 0.6 : Math.max(Math.abs(x - r.center.getX()), Math.abs(z - r.center.getZ())) < r.half ? 2.4 : 1) + (rise == 0 ? 0 : rise == 1 ? 0.7 : rise == 2 ? 7 : 9 * rise) + (to.wet ? 3.5 : 0) + (n.dir >= 0 && n.dir != d ? 0.45 : 0);
                 if (cost + 1.0E-9 < best.getOrDefault(k, Double.MAX_VALUE)) {
                     best.put(k, cost);
-                    open.add(new Node(to, cost, cost + (Math.abs(x - cx) + Math.abs(z - cz)) * 0.55, n, d));
+                    open.add(new Node(to, cost, cost + (Math.abs(x - cx) + Math.abs(z - cz)) * pull, n, d));
                 }
             }
         }

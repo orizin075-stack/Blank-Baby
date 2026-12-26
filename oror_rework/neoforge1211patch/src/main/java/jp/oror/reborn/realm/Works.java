@@ -103,6 +103,11 @@ final class Works {
         return foot;
     }
 
+    /** (the checks) How long the way from its door is; -1 before it is found. */
+    int road() {
+        return way == null ? -1 : way.size();
+    }
+
     static boolean loaded(ServerLevel l, Realm r, Lot lot) {
         if (lot.bare()) {
             int h = r.half + 6;
