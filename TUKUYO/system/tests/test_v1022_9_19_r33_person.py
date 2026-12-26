@@ -85,8 +85,8 @@ def test_nothing_typed_is_lost_and_it_can_be_tried_again(child,tmp_path):
 @posix
 def test_the_starter(tmp_path):
     env={**os.environ,'HOME':str(tmp_path),'PYTHONDONTWRITEBYTECODE':'1'};env.pop('TUKUYO_TEACH_DIR',None)
-    top=ROOT.parent;assert all((top/f).is_file() for f in ('TEACH_TUKUYO.bat','TEACH_TUKUYO.command','TEACH_TUKUYO.sh','OSHIEKATA.txt')) and os.access(top/'TEACH_TUKUYO.command',os.X_OK)
-    assert b'\r\n' in (top/'TEACH_TUKUYO.bat').read_bytes() and (top/'TEACH_TUKUYO.bat').read_bytes().isascii()
+    top=ROOT.parent;ns=[f for f in ('TEACH_TUKUYO.bat','TEACH_TUKUYO.command','TEACH_TUKUYO.sh') if (top/f).is_file()];assert (top/'OSHIEKATA.txt').is_file() and (len(ns)==3 if (top/'evidence_gen4').is_dir() else ns) and all(os.access(top/f,os.X_OK) for f in ns if f[-4:]!='.bat')      # a download has those of its own systems
+    if 'TEACH_TUKUYO.bat' in ns:assert b'\r\n' in (top/'TEACH_TUKUYO.bat').read_bytes() and (top/'TEACH_TUKUYO.bat').read_bytes().isascii()
     p=subprocess.run([sys.executable,'-B',str(ROOT/'tools'/'teach_me.py')],input='3\n0\n',capture_output=True,text=True,env=env,timeout=300)
     assert p.returncode==0 and '子が生まれます' in p.stdout and 'これから聞きたい問題：10' in p.stdout.replace(str(len(P.FIRST)),'10') and (tmp_path/'TUKUYO_KIROKU'/P.FILE).is_file() and (tmp_path/'.tukuyo'/'oshieru'/'state'/'integration_state.json').is_file(),p.stdout[-1500:]+p.stderr[-500:]
     q=subprocess.run([sys.executable,'-B',str(ROOT/'tools'/'teach_me.py')],input='0\n',capture_output=True,text=True,env=env,timeout=300);assert q.returncode==0 and '子が生まれます' not in q.stdout and 'はじめまして' not in q.stdout

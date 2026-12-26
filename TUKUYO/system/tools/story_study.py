@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """r44: a story of its own life - is it true, is it what made it, can somebody who hears it tell what it will do? And does imagining itself from the
-days it remembers make it promise better? (criteria X1-X13, evidence_gen4/STORY_R44_2026-12-26.md section 4)
+days it remembers make it promise better? (criteria X1-X14, evidence_gen4/STORY_R44_2026-12-26.md section 4)
 
   story_study.py --part imagines --shard I/4 --out part.json
   story_study.py --part made --shard I/4 --out part.json
@@ -8,7 +8,7 @@ days it remembers make it promise better? (criteria X1-X13, evidence_gen4/STORY_
   story_study.py --part lessons --kind KIND --shard I/16 --out part.json
   story_study.py --part life|meaning|broken|cuts --individual DIR [--other DIR] --work NEW --out part.json --runtime-trust-file F
   story_study.py --part before --individual R43_DIR --work NEW --out part.json --runtime-trust-file F
-  story_study.py --part screen --work NEW --out part.json --runtime-trust-file F
+  story_study.py --part screen|reported --work NEW --out part.json --runtime-trust-file F
   story_study.py --join part.json ... --out report.json   (with doubt_study.py --part laws)
 
 imagines  400 villages: a child that imagines the day before it promises, and one that goes by how often it has kept its word (r43); 200 days of
@@ -24,6 +24,7 @@ meaning   a real individual that was glad of lessons that were not so: what it s
 broken    what it told is changed, most of it signed again with its own key: do the audits see it?
 cuts      the keeping of a telling, and of a stay with remembered days, is cut off at every point
 before    an individual that lived in the village with r43: its days hold as they were lived, and it goes on
+reported  an answer that is right and proves nothing: 45 picture books and 0 storybooks
 screen    persons who hear the story at the teacher's screen and ask about it
 No LLM, no cost, no half B. --quick NAME tries the tool with other seeds.
 """
@@ -264,6 +265,17 @@ def part_screen(a):
     ok=all(x['audits'] and not x['errors'] and not x['inner_names'] for x in z.values()) and z['asks']['tellings']==2 and z['early']['tellings']==1 and z['leaves']['tellings']==1 and sum('what_if' in x for x in q)==2 and sum('about' in x for x in q)>=3
     i=next(n for n,l in enumerate(asks.shown) if l.startswith('わたしの話をします'));return {'ok':ok,**z,'asked':q,'the_story_and_the_questions':asks.shown[i:i+60],'told_by_one_who_has_lived_little':early.shown[-12:],'declined':[l for l in asks.shown if 'ことわりました' in l][:4]}
 
+def part_reported(a):
+    """what was found from outside with r43: a right answer that another way of reckoning gives as well"""
+    import looking_study as K
+    q=lambda n:f'A library has 45 picture books and {n} storybooks. How many books are there altogether?';el={'text':'Tom has 3 apples and 4 apples. How many apples does he have altogether?','gold':'7'};rows=[]
+    for w in ('first + second','first - second'):
+        for ns in ((0,),(0,38)):
+            o=L.LS.One(HERE,a.work/f'{w[6]}{len(ns)}',a.trust);f,t=a.work/'r.py',a.work/'t.json';f.write_text(K._reader(w),encoding='utf-8');t.write_text(json.dumps([el,*({'text':q(n),'gold':str(45+n)} for n in ns)]),encoding='utf-8')
+            for n in ns:o('g4-solve','--llm','off','--',q(n))
+            r=o('self-code-propose',f,'--name','x','--tests',t);rows.append({'way':w,'shown':[45+n for n in ns],'decision':r['decision'],'reasons':r['reasons'],'then_45_and_38':o('g4-solve','--llm','off','--',q(38)).get('answer'),'audit':bool(o('whole-audit').get('ok'))})
+    return {'ok':[r['decision'] for r in rows]==['refused','adopted','refused','refused'] and [r['then_45_and_38'] for r in rows]==[None,'83',None,None] and all(r['audit'] for r in rows),'ways':rows}
+
 # ------------------------------------------------------------------ all of it
 def join(a):
     ps=[json.loads(p.read_text(encoding='utf-8')) for p in a.join];of=lambda k:[p for p in ps if p.get('part')==k];c={};rows={};g={}
@@ -289,8 +301,9 @@ def join(a):
     for p in of('lessons'):lk.setdefault(p['kind'],[]).append(p)
     le={k:{h:{x:round(st.mean(p[h][x] for p in q_),3) for x in q_[0][h]} for h in ('newborn','lived_in_a_village')} for k,q_ in lk.items()};c['X7']=set(le)==set(KINDS) and all(len(q_)==16 for q_ in lk.values()) and all(x['lived_in_a_village']['right']>=x['newborn']['right']-1 and x['lived_in_a_village']['wrong']<=x['newborn']['wrong']+.3 for x in le.values())
     for k,x,n in (('X8','life',3),('X9','broken',1),('X10','cuts',1),('X11','screen',1),('X12','before',1)):c[k]=len(of(x))>=n and all(p['ok'] for p in of(x))
+    c['X14']=len(of('reported'))==1 and of('reported')[0]['ok']
     c['X13_laws']=bool(of('laws')) and all(p.get('ok') for p in of('laws'))
-    out={'criteria':c,'imagines':im,'made':made,'lessons':le,**{k:of(k) for k in ('life','meaning','broken','cuts','before','screen','laws','elsewhere')}};a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps(c))
+    out={'criteria':c,'imagines':im,'made':made,'lessons':le,**{k:of(k) for k in ('life','meaning','broken','cuts','before','screen','laws','elsewhere','reported')}};a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps(c))
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);path=lambda p:Path(p).resolve();ap.add_argument('--part',choices=[k[5:] for k in globals() if k.startswith('part_')]);ap.add_argument('--shard',default='1/1');ap.add_argument('--kind',choices=KINDS);ap.add_argument('--quick');ap.add_argument('--out',type=path,required=True);ap.add_argument('--work',type=Path);ap.add_argument('--join',nargs='+',type=path);ap.add_argument('--individual',type=path);ap.add_argument('--other',type=path);ap.add_argument('--runtime-trust-file',dest='trust',type=path);a=ap.parse_args();t=time.time()

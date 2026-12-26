@@ -81,6 +81,18 @@ def test_the_menu(tmp_path):
     from tukuyo_g4 import person as Q
     d=tmp_path/'d';assert cli(d,'init')['ok'];p=Z.Person(['7','8','0'],lambda k,n:'1',['0']);Q.session(d,p.hear,p.say,tmp_path/'rec','r44');assert '7 わたしの話を聞く' in Q.MENU and any('0 から 7 の番号' in l for l in p.shown) and any('まだ、話せるようなことは' in l for l in p.shown) and W.audit(d)['ok']
 def test_the_measuring_tool():
-    assert all('part_'+k in dir(Z) for k in ('imagines','made','elsewhere','lessons','life','meaning','broken','cuts','before','screen')) and (Z.SEED,Z.VILLAGES)==('r44 judge',400);q=Z.heard(['　約束は、生まれたときより、ずっと大事になりました。','x']);assert M.counts(q,'word')==pytest.approx(2.2) and M.counts(q,'people')==1
+    assert all('part_'+k in dir(Z) for k in ('imagines','made','elsewhere','lessons','life','meaning','broken','cuts','before','screen','reported')) and (Z.SEED,Z.VILLAGES)==('r44 judge',400);q=Z.heard(['　約束は、生まれたときより、ずっと大事になりました。','x']);assert M.counts(q,'word')==pytest.approx(2.2) and M.counts(q,'people')==1
+def test_an_answer_that_proves_nothing(tmp_path):
+    import looking_study as K
+    from tukuyo_g4 import api,life
+    from tukuyo_g4.self_code import propose,tells_apart
+    for t,g,k in (('45 and 0','45',False),('45 and 38','83',True),('2 and 2','4',False),('3 and 4','7',True),('9 and 1','9',False),('10 and 5','5',False),('3, 4 and 5','12',True),('3, 0 and 5','8',False),('４５冊と０冊','45冊',False),('1,200 and 300','1500',True)):assert tells_apart(t,g) is k,t
+    q=lambda n:f'A library has 45 picture books and {n} storybooks. How many books are there altogether?';el={'text':'Tom has 3 apples and 4 apples. How many apples does he have altogether?','gold':'7'}
+    for w,both in (('first + second','adopted'),('first - second','refused')):
+        for n,golds in ((0,[(0,'45')]),(38,[(0,'45'),(38,'83')])):
+            d=tmp_path/f'{w[6]}{n}'
+            for k,_ in golds:life.record(d,api.solve(q(k),llm='off',data=d),q(k))
+            r=propose(d,K._reader(w),'x',tests=[el,*({'text':q(k),'gold':g} for k,g in golds)]);assert r['decision']==('refused' if n==0 else both),(w,n,r['reasons'])
+            if n==0:assert r['reasons']==['ANOTHER_WAY_GIVES_THE_SAME:1']
 def test_the_manual():
     t=(ROOT.parent/'OSHIEKATA.txt').read_text(encoding='utf-8-sig');assert '7 を選ぶと' in t and 'もしもの話' in t

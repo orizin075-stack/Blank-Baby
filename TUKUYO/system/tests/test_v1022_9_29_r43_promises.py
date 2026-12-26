@@ -189,8 +189,8 @@ def test_who_cannot_be_reached(monkeypatch,tmp_path):
     def f(*a):n[0]+=1;return {'ok':False,'reason':'API_STATUS_529'}
     rc,out,_=tried(monkeypatch,tmp_path,f,['2','はい'],['--problems','2']);j=json.loads(next((tmp_path/'rec').glob('*.txt')).read_text(encoding='utf-8').rstrip().splitlines()[-1]);assert rc==0 and n[0]==3 and j['stopped']=='API_STATUS_529' and j['lessons']==[] and j['trust']==.5      # nothing is held against a teacher whom the question never reached
 def test_the_starters():
-    top=ROOT.parent
-    for n in ('LLM_SENSEI.bat','LLM_SENSEI.command','LLM_SENSEI.sh'):t=(top/n).read_bytes();assert b'llm_sensei.py' in t and (t.count(b'\r\n')==t.count(b'\n') if n.endswith('.bat') else b'\r' not in t and os.stat(top/n).st_mode&0o111)
+    top=ROOT.parent;ns=[n for n in ('LLM_SENSEI.bat','LLM_SENSEI.command','LLM_SENSEI.sh') if (top/n).is_file()];assert len(ns)==3 if (top/'evidence_gen4').is_dir() else ns      # a download has those of its own systems
+    for n in ns:t=(top/n).read_bytes();assert b'llm_sensei.py' in t and (t.count(b'\r\n')==t.count(b'\n') if n.endswith('.bat') else b'\r' not in t and os.stat(top/n).st_mode&0o111)
     t=(top/'OSHIEKATA.txt').read_text(encoding='utf-8-sig');assert 'LLM_SENSEI' in t and '約束の村' in t and '上限' in t
 def test_the_measuring_tool():
     assert all('part_'+k in dir(Z) for k in ('village','many','reasons','parting','treated','lessons','life','broken','cuts','screen','sensei')) and (Z.SEED,Z.VILLAGES,Z.DAYS,Z.MANY,Z.DILEMMAS)==('r43 judge',800,200,100,40) and len(Z.TEACHERS)==9

@@ -35,7 +35,7 @@ whether a candidate serves it, from its own record, and the machinery checks tha
 what reaches the system, and the limits stop what runs too long or too large.
 """
 from __future__ import annotations
-import ast,hashlib,json,os,shutil,subprocess,sys,tempfile,time
+import ast,hashlib,json,os,re,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
 from . import own
 
@@ -336,6 +336,17 @@ def _commit_live(fn,data,*args):
         return transactional()(fn)(data,*args)
     return fn(data,*args)
 
+def tells_apart(text,gold):
+    """r44: is a right answer to this problem evidence of how it has to be read? Not when another way of reckoning gives the same (45 and 0: 45, added or
+    taken away); of more than two amounts, not when one of them is 0 or 1 or two are the same"""
+    from fractions import Fraction
+    import unicodedata
+    try:g=Fraction(re.sub(r'[^0-9./-]','',unicodedata.normalize('NFKC',str(gold)).replace(',','')))
+    except (ValueError,ZeroDivisionError):return True
+    n=[Fraction(x) for x in re.findall(r'\d+(?:\.\d+)?',re.sub(r'(?<=\d),(?=\d{3})','',unicodedata.normalize('NFKC',text)))]
+    if len(n)!=2:return len(n)<2 or not any(x in (0,1) for x in n) and len(set(n))==len(n)
+    a,b=n;ways=[a+b,a-b,b-a,a*b,*([a/b] if b else []),*([b/a] if a else []),a,b];return ways.count(g)<2
+
 def propose(data,source,name,target=TARGET,tests=(),note='',*,example=None,synthesis=None,form=None):
     return _commit_live(_propose,data,source,name,target,tests,note,example,synthesis,form)
 
@@ -378,6 +389,8 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
     if form is None and synthesis is None:                       # r41: written by somebody else: what it now reads of its own record has to be right, not only read
         told={t['text'] for t in tests};n=sum(trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None and t not in told for i,t in enumerate(own_texts))
         if n:reasons.append('NOBODY_SAID_WHAT_IS_RIGHT:%d'%n)
+        gold={t['text']:t['gold'] for t in tests};new=[t for i,t in enumerate(own_texts) if trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None and t in gold]
+        if new and not any(tells_apart(t,gold[t]) for t in new):reasons.append('ANOTHER_WAY_GIVES_THE_SAME:%d'%len(new))      # r44: they are right, and prove nothing
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
     if reasons:return finish('refused','decide',reasons,m)
