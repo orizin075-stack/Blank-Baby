@@ -1,0 +1,168 @@
+window CI running /oror war start -> WAR-RESULT None None
+server thread samples in the window 4419
+
+== packages anywhere in the stack (share of samples)
+100.0%  net.minecraft
+ 32.8%  net.neoforged
+ 24.5%  jp.oror
+  0.7%  dev.shadowsoffire
+  0.5%  yesman.epicfight
+  0.2%  io.redspace
+  0.2%  com.atsuishio
+  0.1%  com.github.alexthe666
+  0.1%  top.theillusivec4
+
+== on top of the stack (self)
+100.0%  state = "STATE_RUNNABLE"
+
+== anywhere in the stack (inclusive), mods only
+100.0%  state = "STATE_RUNNABLE"
+  5.6%  jp.oror.reborn.realm.MinerTest.tick
+  5.6%  jp.oror.reborn.realm.MinerTest.step
+  5.2%  jp.oror.reborn.VillagerIndustry.tick
+  5.0%  jp.oror.reborn.VillagerIndustry.walk
+  4.8%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+  4.8%  jp.oror.reborn.citadel.CitadelSites.bind
+  4.7%  jp.oror.reborn.citadel.CitadelEvents.load
+  3.4%  jp.oror.reborn.perf.NearbyLiving.search
+  2.5%  jp.oror.reborn.citadel.CitadelSites.glance
+  2.3%  jp.oror.reborn.citadel.CitadelSites.survey
+  2.2%  com.bobmowzie.mowziesmobs.server.ai.AvoidEntityIfNotTamedGoal.canUse
+  1.7%  com.iafenvoy.iceandfire.entity.HippogryphEntity.tick
+  1.6%  jp.oror.reborn.worldgen.Apart.lambda$near$1
+  1.6%  jp.oror.reborn.worldgen.Apart.site
+  1.6%  jp.oror.reborn.worldgen.Apart.near
+  1.5%  com.mojang.datafixers.util.Either$Left.map
+  1.4%  com.iafenvoy.iceandfire.entity.HippogryphEntity.aiStep
+  1.2%  jp.oror.reborn.realm.Land.promise
+  1.0%  jp.oror.reborn.VillagerLife.tick
+  0.9%  com.iafenvoy.iceandfire.entity.HippogryphEntity.travel
+  0.9%  jp.oror.reborn.perf.FluidGate.living
+  0.9%  jp.oror.reborn.perf.FluidGate.dry
+  0.8%  jp.oror.reborn.AdaptiveCombat.tick
+  0.8%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.isPulledByMagnets
+  0.8%  com.mojang.serialization.Encoder.encodeStart
+  0.8%  com.mojang.serialization.Codec$2.encode
+  0.8%  com.mojang.serialization.Encoder$1.encode
+  0.7%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.6%  jp.oror.reborn.worldgen.PackedStructures.read
+  0.6%  jp.oror.reborn.perf.FluidGate.lambda$dry$0
+  0.4%  stepsword.mahoutsukai.handlers.ServerHandler.livingEvent
+  0.4%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.isDynamicallyMagnetic
+  0.4%  malte0811.ferritecore.impl.FastMapEntryMap.get
+  0.4%  malte0811.ferritecore.impl.FastMapEntryMap.containsKey
+  0.4%  malte0811.ferritecore.fastmap.FastMap.getKeyFor
+  0.4%  malte0811.ferritecore.fastmap.FastMap.getValue
+  0.4%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  0.4%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  0.4%  com.simibubi.create.foundation.events.CommonEvents.onServerWorldTick
+  0.4%  com.bobmowzie.mowziesmobs.server.ServerEventHandler.onLivingTick
+  0.4%  dev.shadowsoffire.apotheosis.AdventureEvents.enchLevels
+  0.3%  jp.oror.reborn.VillageAI.tick
+  0.3%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  0.3%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
+  0.3%  com.serilum.treeharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  0.3%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
+  0.3%  dev.shadowsoffire.placebo.util.CachedObject$CachedObjectSource.getOrCreate
+  0.3%  dev.shadowsoffire.placebo.util.CachedObject.get
+  0.2%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
+  0.2%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
+  0.2%  yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityTickPre
+  0.2%  yesman.epicfight.api.event.impl.VanillaEntityEventHooks.preTick
+  0.2%  com.curseforge.macabrefix.MacabreThrownRock.onLevelTick
+  0.2%  dev.shadowsoffire.placebo.util.CachedObject.lambda$hashComponents$0
+  0.2%  jp.oror.reborn.realm.Realms.tick
+  0.2%  dev.xkmc.cataclysm_mux.CataInterface.get
+  0.2%  dev.xkmc.modulargolems.compat.materials.cataclysm.CataEventHandler.onMobGrief
+  0.2%  dev.xkmc.cataclysm_mux.GolemCataProxy.getOwner
+  0.2%  com.iafenvoy.iceandfire.registry.IafAttachments.onLivingTick
+  0.2%  com.iafenvoy.iceandfire.registry.IafAttachments.tickAndSync
+  0.2%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+  0.2%  rbasamoyai.ritchiesprojectilelib.RitchiesProjectileLib.onServerLevelTickEnd
+  0.2%  rbasamoyai.ritchiesprojectilelib.neoforge.RitchiesProjectileLibNeoForge.onServerLevelTick
+  0.2%  net.createmod.catnip.data.WorldAttached.get
+  0.2%  com.bobmowzie.mowziesmobs.server.capability.DataHandler.getData
+  0.2%  reascer.wom.events.WOMLivingEntityEvents.onUpdateEvent
+  0.2%  org.objectweb.asm.ClassReader.accept
+  0.2%  org.objectweb.asm.ClassReader.readMethod
+  0.2%  jp.oror.reborn.realm.Realms.second
+
+== anywhere in the stack (inclusive), Minecraft
+ 92.5%  net.minecraft.server.MinecraftServer.runServer
+ 92.2%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 86.5%  net.minecraft.server.MinecraftServer.tickServer
+ 78.7%  net.minecraft.server.MinecraftServer.tickChildren
+ 78.6%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+ 76.8%  net.minecraft.server.level.ServerLevel.tick
+ 63.4%  net.minecraft.world.level.entity.EntityTickList.forEach
+ 63.3%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+ 62.9%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+ 62.9%  net.minecraft.world.level.Level.guardEntityTick
+ 49.4%  net.minecraft.world.entity.Mob.tick
+ 49.3%  net.minecraft.world.entity.LivingEntity.tick
+ 42.2%  net.minecraft.world.entity.Mob.aiStep
+ 41.6%  net.minecraft.world.entity.LivingEntity.aiStep
+ 40.3%  net.minecraft.world.entity.AgeableMob.aiStep
+ 21.9%  net.minecraft.world.entity.animal.Animal.aiStep
+ 20.5%  net.minecraft.world.entity.LivingEntity.travel
+ 19.7%  net.minecraft.world.entity.npc.Villager.tick
+ 18.9%  net.minecraft.world.entity.Mob.serverAiStep
+ 18.7%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
+ 18.6%  net.minecraft.world.entity.Entity.move
+ 13.9%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+ 13.9%  net.minecraft.world.level.pathfinder.PathFinder.findPath
+ 13.3%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors
+ 12.0%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode
+ 11.7%  net.minecraft.world.entity.npc.Villager.customServerAiStep
+ 11.6%  net.minecraft.world.entity.ai.Brain.tick
+ 11.5%  net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+ 10.7%  net.minecraft.world.level.chunk.PalettedContainer.get
+ 10.4%  net.minecraft.server.level.ServerChunkCache.tick
+ 10.4%  net.minecraft.world.level.BlockCollisions.computeNext
+  9.7%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getCachedPathType
+  9.4%  net.minecraft.world.entity.Entity.handler$bml000$alexscaves$ac_collide
+  9.4%  net.minecraft.world.entity.Entity.collide
+  9.2%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+  9.2%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
+  9.0%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeOfMob
+  9.0%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.lambda$getCachedPathType$1
+  8.9%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic
+  8.8%  net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathType
+
+== what the busiest calls spend their time in (callee, share of all samples) and who calls them
+  1.0%  jp.oror.reborn.VillagerLife.tick
+          0.1%  -> jp.oror.reborn.VillageWork.chores
+          0.1%  -> state = "STATE_RUNNABLE"
+          0.1%  -> jp.oror.reborn.VillageRaids.tick
+          0.1%  -> jp.oror.reborn.VillagerLife.build
+          0.1%  -> jp.oror.reborn.VillagerLife.farm
+          0.1%  -> jp.oror.reborn.VillageWork.wantsWood
+          0.1%  -> jp.oror.reborn.VillagerLife.handler$zng000$oror_supreme_bosses$oror$road
+          0.0%  -> jp.oror.reborn.VillageFlights.tick
+          0.0%  -> jp.oror.reborn.VillageWork.tidy
+          0.0%  -> jp.oror.reborn.VillageAI.walk
+          1.0%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+ 13.9%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          8.9%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          5.0%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          6.4%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          5.0%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+          2.4%  <- net.minecraft.world.entity.ai.behavior.AcquirePoi.findPathToPois
+  0.2%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+          0.2%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyRepellingMagnets
+          0.0%  -> java.util.stream.ReferencePipeline.toList
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+          0.2%  <- net.minecraft.world.entity.Entity.handler$bml001$alexscaves$ac_tick
+  0.8%  jp.oror.reborn.AdaptiveCombat.tick
+          0.3%  -> jp.oror.reborn.VillageAI.tick
+          0.1%  -> jp.oror.reborn.MobEquipmentUse.clock
+          0.1%  -> jp.oror.reborn.MobLevels.refresh
+          0.1%  -> jp.oror.reborn.VillagerRoles.ability
+          0.1%  -> jp.oror.reborn.MobMind.clock
+          0.1%  -> jp.oror.reborn.MobLevels.initialize
+          0.1%  -> jp.oror.reborn.AdaptiveCombat.nativeGunner
+          0.0%  -> jp.oror.reborn.VillageRaids.driven
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$zkl000$oror_supreme_bosses$oror$spreadIdleWork
+          0.0%  -> jp.oror.reborn.AdaptiveCombat.handler$bal000$oror_supreme_bosses$oror$down
+          0.8%  <- net.neoforged.bus.ConsumerEventHandler.invoke
