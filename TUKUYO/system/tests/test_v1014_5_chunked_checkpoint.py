@@ -46,7 +46,7 @@ def test_chunked_checkpoint_stores_only_the_new_part_and_restores(tmp_path):
     assert len(new_events)<=len(ch2)-len(ch1)+1                                         # only the tail is stored again
     assert sum(blobs(d)[h] for h in new_events)<p2['files'][ev]['size']/2
     # a changed chunk is found by the audit and stops a restore
-    victim=d/'v1014'/'recovery_blobs'/ch2[0];good=victim.read_bytes();victim.write_bytes(good[:-1]+b'X')
+    victim=d/'v1014'/'recovery_blobs'/ch2[0];good=victim.read_bytes();victim.write_bytes(good[:-1]+(b'X' if good[-1:]!=b'X' else b'Y'))      # r44: it may end in X already
     r=run(d,'recovery-audit',c2['path'],ok=False);assert any(x.startswith('CHECKPOINT_BLOB_HASH:'+ev) for x in r['errors']),r
     r=run(d,'recovery-restore',c2['path'],'--dry-run',ok=False);assert any('CHECKPOINT_BLOB_HASH' in x for x in r['errors']),r
     victim.write_bytes(good)
