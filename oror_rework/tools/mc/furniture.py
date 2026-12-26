@@ -82,6 +82,7 @@ ROOMS = {
     'council': (['HEARTH', 'case3', 'globes3', 'chairs4', 'arms5'], ['maptab4', 'dine4x', 'rug7|rug5'], ['books3', 'secret3', 'fern3|planter3|planter2', 'lampstand', 'wing3'], None),
     'royal': (['HEARTH', 'press3', 'secret3', 'chairs4', 'vanity3', 'case3', 'stage4'], ['sofas4|rug7', 'cloth3', 'chessT3'], ['armch3', 'chest_dr3', 'hutch3', 'fern3|planter3|planter2', 'nook3', 'music2', 'lampstand', 'wing3', 'linen3'], None),
     'treasury': (['teller3', 'coffer3', 'ledger4', 'ingots3'], ['display3', 'plinth1', 'plinth1', 'crates4'], ['coffer3', 'ingots3', 'crate2'], None),
+    'gallery': ([], [], [], None),
     'throne': ([], [], ['lampstand', 'fern3|planter3|planter2', 'shields3', 'bench3', 'lampstand'], None),
     'solar': (['HEARTH', 'settle4', 'libr5', 'stage4', 'secret3'], ['sofas4', 'TABLE', 'rug7|rug5'], ['hutch3', 'fern3|planter3|planter2', 'nook3', 'books2', 'wing3'], None)}
 

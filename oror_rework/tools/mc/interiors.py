@@ -395,6 +395,9 @@ class In:
                     if q in left: left.discard(q); comp.add(q); Q.append(q)
             if len(comp) >= 7: out.append(Room(self, comp))
         # a porch or a yard with walls about it is no room: more than a third of its edge open to the sky's side
+        for r in out:                                                       # a gallery or a veranda: more than a sixth of its edge under the open sky
+            e = [(x + dx, z + dz) for x, z in r.S for dx, dz in DIRS.values() if (x + dx, z + dz) not in r.S]
+            r.gallery = self.n != 'folk_heian' and self.kind not in ('forge', 'hall_4', 'long_1') and sum(not self.solid(a, r.y, b) and not self.solid(a, r.y + 1, b) and not any(self.solid(a, v, b) for v in range(r.y + 2, min(h, r.y + 24))) for a, b in e) > .17 * len(e)
         return [r for r in out if r.closed > (.36 if self.kind == 'forge' else .54)]
 
     # -------------------------------------------------------------------------------------------- one group
@@ -493,7 +496,9 @@ class In:
         for r in parted: st = 0 if r.y <= low + 1 else 2 if r.y == ys[-1] and len(ys) > 1 and r.high > 0 and r.sloped else 1; plan.append((r, self.use(r, lots[st], used, st)))
         def do(some, more=3):
             old, obe, n = dict(g.c), dict(g.be), self.put_n
-            for r, use in some: self.beams(r); self.panel(r, use); self.furnish(r, use); self.dress(r); self.finish(r, use); self.lamp(r)
+            for r, use in some:
+                if use == 'gallery': r.plain = True; self.furnish(r, use); self.lamp(r); continue
+                self.beams(r); self.panel(r, use); self.furnish(r, use); self.dress(r); self.finish(r, use); self.lamp(r)
             if self.whole(parted, [r for r, _ in some]): self.log.extend((r.y, len(r.S), use) for r, use in some); return
             g.c.clear(); g.c.update(old); g.be.clear(); g.be.update(obe); self.put_n = n
             for r, _ in some: r.clear()
@@ -516,6 +521,7 @@ class In:
 
     def use(self, r, roles, used, st):
         if r.throne: return 'throne'
+        if r.gallery: return 'gallery'
         if self.kind in ('castle', 'keep'): roles = CASTLE[min(st, 1)]; roles = [roles[0][used[st]]] if used[st] < len(roles[0]) else roles[1]
         beds = sum('_bed[' in (self.g.get(c[0] + dx, r.y, c[1] + dz) or '') for c in r.S for dx, dz in DIRS.values()); n = used[st]; used[st] += 1; k = roles[n % len(roles)]
         if beds and k not in ('dorm', 'bedroom', 'royal'):
@@ -540,7 +546,7 @@ class In:
         elif floor == 'tile' and ground:
             for x, z in r.S:
                 if (x, r.y - 1, z) not in r.fixed and self.solid(x, r.y - 1, z) and 'light' not in (self.g.get(x, r.y - 1, z) or ''): self.g.set(x, r.y - 1, z, T['tile'][(x + z) % 2] if 'glazed' not in T['tile'][(x + z) % 2] else T['tile'][(x + z) % 2] + '[facing=north]')
-        elif FU.FLOORS.get(self.n) and use not in ('store', 'attic', 'granary', 'smithy', 'kitchens') and (FU.FLOORS[self.n][0] != 'tatami' or use in ('hall', 'living', 'bedroom', 'study', 'solar', 'royal', 'council', 'dorm', 'tap', 'school', 'library')):
+        elif FU.FLOORS.get(self.n) and use not in ('gallery', 'store', 'attic', 'granary', 'smithy', 'kitchens') and (FU.FLOORS[self.n][0] != 'tatami' or use in ('hall', 'living', 'bedroom', 'study', 'solar', 'royal', 'council', 'dorm', 'tap', 'school', 'library')):
             how, a, b = FU.FLOORS[self.n]; own = {}; x0, z0 = min(c[0] for c in r.S), min(c[1] for c in r.S)
             for x, z in r.S: q = name(self.g.get(x, r.y - 1, z)); own[q] = own.get(q, 0) + 1
             main = max(own, key=lambda q: own[q])
@@ -558,6 +564,9 @@ class In:
                 main = max(own, key=lambda q: own[q]); t = [q + ('[facing=north]' if 'glazed' in q else '') for q in T['tile']]
                 for x, z in r.S:
                     if name(self.g.get(x, r.y - 1, z)) == main and main not in ('dirt', 'gravel'): self.g.set(x, r.y - 1, z, T['so'] if r.off[(x, z)] == 1 else T['p2'] if r.off[(x, z)] == 2 and len(r.S) > 50 else t[(x // 2 + z // 2) % 2] if use != 'chapel' else t[(x + z) % 2])
+        if use == 'gallery':
+            for _ in range(1 + area // 36): self.against(r, self.swap(self.rng.choice(['bench3', 'plant2', 'bench3', 'fern3'])))
+            return
         done = 0; hearth = T['hearth'] in ('irori', 'hibachi', 'brazier')
         for q in first:
             if q == 'HEARTH':
@@ -695,7 +704,7 @@ class In:
     def part(self, r, deep=0):
         """Parted in two as long as it is too wide for one use: across its longer way, wall to wall, not at a window, not over a stair."""
         hallish = {'tavern': 150, 'barracks': 130, 'store': 170, 'forge': 120, 'castle': 190, 'hall_1': 120, 'hall_2': 400, 'hall_3': 400, 'hall_4': 999, 'long_1': 999, 'hall_5': 200}.get(self.kind, 62)
-        if len(r.S) <= hallish or deep > 5 or r.throne or r.high >= 9 and len(r.S) > 120: return [r]
+        if len(r.S) <= hallish or deep > 5 or r.throne or r.gallery or r.high >= 9 and len(r.S) > 120: return [r]
         xs = [c[0] for c in r.S]; zs = [c[1] for c in r.S]; op = []
         for ax in (0, 1):
             lo, hi = (min(xs), max(xs)) if ax == 0 else (min(zs), max(zs)); wide = hi - lo + 1; other = (max(zs) - min(zs) if ax == 0 else max(xs) - min(xs)) + 1
@@ -786,7 +795,7 @@ class In:
 
 class Room:
     def __init__(self, h, cells):
-        g = h.g; self.h, self.y = h, next(iter(cells))[1]; self.S = {(x, z) for x, _y, z in cells}; y = self.y; self.block, self.busy, self.keep, self.fixed = set(), set(), set(), set(); self.touched = False; self.plain = False; self.throne = any((x, self.y + v, z) in h.throne for x, z in self.S for v in (0, 1, 2))
+        g = h.g; self.h, self.y = h, next(iter(cells))[1]; self.S = {(x, z) for x, _y, z in cells}; y = self.y; self.block, self.busy, self.keep, self.fixed = set(), set(), set(), set(); self.touched = False; self.plain = False; self.gallery = False; self.throne = any((x, self.y + v, z) in h.throne for x, z in self.S for v in (0, 1, 2))
         self.ceil = {}
         for x, z in self.S: self.ceil[(x, z)] = next((v for v in range(2, 27) if h.solid(x, y + v, z) and 'chain' not in (g.get(x, y + v, z) or '')), 2)
         t = sorted(self.ceil.values()); self.high = t[len(t) // 2]; self.sloped = t[-1] - t[0] >= 3
