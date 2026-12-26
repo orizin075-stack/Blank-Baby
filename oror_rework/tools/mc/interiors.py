@@ -452,6 +452,34 @@ class In:
             r.gallery = self.n != 'folk_heian' and self.kind not in ('forge', 'hall_4', 'long_1') and sum(not self.solid(a, r.y, b) and not self.solid(a, r.y + 1, b) and not any(self.solid(a, v, b) for v in range(r.y + 2, min(h, r.y + 24))) for a, b in e) > .17 * len(e)
         return [r for r in out if r.closed > (.36 if self.kind == 'forge' else .54)]
 
+    def hide(self, most):
+        """Hidden stores, as the forts and the capital have them (the user, early on: "ギミックや隠し宝箱なんかも"): a chest let into the floor under a carpet of another colour, a cask in a hollow of the wall behind a shut panel.
+        None of them shows from the room below, the one behind or from without, and there is always one as near as the next room to look in."""
+        g = self.g; self.R = self.b.reach(); A = []; B = []; T = self.T; done = []
+        full = lambda *q: self.solid(*q) and not re.search('stairs|slab|pane|glass|door|fence|_wall|trapdoor|leaves|chest|barrel|carpet|ladder|bars|table|shelf|furnace|smoker|lantern', g.get(*q) or 'air')
+        for r in self.rooms():
+            if r.gallery or len(r.S) < 24 or r.closed < .7: continue
+            for x, z in r.S:
+                y = r.y; near = [(x + dx, z + dz) for dx, dz in DIRS.values()]
+                if (x, y, z) in self.marks: continue
+                if '_carpet' in (g.get(x, y, z) or '') and y >= 2 and full(x, y - 1, z) and full(x, y - 2, z) and all(full(a, y - 1, b) for a, b in near) and g.empty(x, y + 1, z): A.append((r, (x, y, z)))
+                for f, (dx, dz) in DIRS.items():
+                    b = (x - dx, z - dz); o = (b[0] - dx, b[1] - dz); s = (dz, dx)
+                    if b in r.S or not g.empty(x, y + 1, z) or (x, y + 1, z) in g.c and 'light' in (g.get(x, y + 1, z) or '') or not g.empty(x, y + 2, z) or not (g.empty(x, y, z) or 'carpet' in (g.get(x, y, z) or '')): continue
+                    if all(full(b[0], y + v, b[1]) for v in (0, 1, 2)) and all(full(o[0], y + v, o[1]) for v in (0, 1, 2)) and all(full(b[0] + s[0] * k, y + 1, b[1] + s[1] * k) and full(x - dx + s[0] * k, y + 1, z - dz + s[1] * k) for k in (1, -1)) and (b[0], y + 1, b[1]) not in self.marks: B.append((r, (x, y + 1, z), b, f))
+        self.rng.shuffle(A); self.rng.shuffle(B); C = {'red': 'lime', 'orange': 'cyan'}
+        far = lambda p: all(abs(p[0] - q[0]) + abs(p[2] - q[2]) + 3 * abs(p[1] - q[1]) > 14 for q in done)
+        for r, (x, y, z) in A:
+            if len(done) >= most // 2: break
+            if not far((x, y, z)): continue
+            c = re.search(r'(\w+)_carpet', g.get(x, y, z))[1].replace('minecraft:', ''); g.set(x, y - 1, z, 'trapped_chest[facing=south,type=single,waterlogged=false]'); g.be[(x, y - 1, z)] = {'id': 'minecraft:trapped_chest'}
+            g.set(x, y, z, next(q for q in (T['c2'], T['c1'], 'yellow', 'cyan') if q != c) + '_carpet'); done.append((x, y, z))
+        for r, (x, y, z), b, f in B:
+            if len(done) >= most: break
+            if not far((x, y, z)): continue
+            g.set(b[0], y, b[1], 'barrel[facing=%s,open=true]' % f); g.be[(b[0], y, b[1])] = {'id': 'minecraft:barrel'}; g.set(x, y, z, T['trap'] + '[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % f); done.append((x, y, z))
+        self.hidden = done; return len(done)
+
     # -------------------------------------------------------------------------------------------- one group
     def token(self, t, f):
         l = CW[f]; T = self.T
@@ -1002,7 +1030,7 @@ def one_(a):
         for v in J_.values():
             for q in v if isinstance(v, list) and v and isinstance(v[0], list) else [v] if isinstance(v, list) and len(v) >= 3 else []:
                 if len(q) >= 3 and all(isinstance(t, (int, float)) for t in q[:3]): h.marks |= {(int(q[0]) + dx, int(q[1]) + dy, int(q[2]) + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
-    R0 = set(h.R); h.run(); h.b.start = h.start; bad = []; h.log += [(y, 0, 'STAIR') for y in h.made]
+    R0 = set(h.R); h.run(); h.b.start = h.start; n_ = h.hide({'castle': 8, 'keep': 3}[p]) if p in ('castle', 'keep') and h.start else 0; bad = ['hidden %d' % n_] if p in ('castle', 'keep') and n_ < 3 else []; h.log += [(y, 0, 'STAIR') for y in h.made]
     if h.start:
         Q = h.b.reach(); lost = [c for c in had if not any((c[0] + dx, c[1] + dy, c[2] + dz) in Q for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1)) and any((c[0] + dx, c[1] + dy, c[2] + dz) in R0 for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1))]
         if lost: bad.append('out of reach %s' % lost[:3])

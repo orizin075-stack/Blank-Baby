@@ -356,9 +356,10 @@ class Manner(Finery):
         x0, x1, z0, z1 = self.box(r); w, d = x1 - x0 + 1, z1 - z0 + 1
         if self.use_ not in uses or max(w, d) < 10 or max(w, d) < 1.4 * min(w, d) or min(w, d) < 5: return False
         ax = 0 if w >= d else 1; m = (z0 + z1) // 2 if ax == 0 else (x0 + x1) // 2
+        wide = half == 1 and min(w, d) >= 9; rim = {'dark': 'light_gray', 'dark_ash': 'gray'}.get(self.h.n, 'white')     # in a wide hall five across: a pale border, a band, the colour down the middle, that leads the eye to the far end
         for x, z in r.S:
             k = (z if ax == 0 else x) - m
-            if abs(k) <= half and (x, z) not in r.busy and self.g.empty(x, r.y, z) and r.off[(x, z)] > 1 and self.whole_floor(x, r.y - 1, z): self.set(x, r.y, z, (edge if abs(k) == half and half else mid) + '_carpet'); r.busy.add((x, z))
+            if abs(k) <= half + wide and (x, z) not in r.busy and self.g.empty(x, r.y, z) and r.off[(x, z)] > 1 and self.whole_floor(x, r.y - 1, z): self.set(x, r.y, z, (rim if abs(k) > half else edge if abs(k) == half and half else mid) + '_carpet'); r.busy.add((x, z))
         return True
 
     use_ = ''
@@ -586,7 +587,7 @@ class Kara(Manner):
             if self.covers(r, 7) > .4: self.paint(r, red); self.line(r, red, 7, .05)
         if use in WORK or self.castle: return
         # grey brick without, white paper and red posts within
-        white = lambda u, v, t, f: self.relief(u, v, t, f, 5, 3 if t > 4 else 1, lambda v, d, k: 'mangrove_planks' if v == 0 else 'calcite', 'stripped_mangrove_log[axis=y]', 'calcite', 'mangrove_stairs', 'stripped_mangrove_log[axis=%s]' % ax(f), kind='moon')
+        white = lambda u, v, t, f: self.relief(u, v, t, f, 5, 3 if t > 4 else 1, lambda v, d, k: 'mangrove_planks' if v == 0 else 'white_concrete', 'stripped_mangrove_log[axis=y]', 'white_concrete', 'mangrove_stairs', 'stripped_mangrove_log[axis=%s]' % ax(f), kind='moon')
         self.paint(r, white); self.line(r, white, 6)
 
     def painted(self, r):
@@ -749,11 +750,11 @@ class Terra(Manner):
         else: self.lay(r, lambda x, z, o, a, b: 'packed_mud' if (x * 5 + z * 7) % 13 else 'mud_bricks')
         def white(u, v, t, f):                                              # hollows in the white wall for jars and candles, a lintel of wood over each; along the breast steps in red and ochre, as the Pueblos paint them
             k, whole = self.bay(u, 4); T = self.tall; low = 2 if T > 3 else 1; top_ = low + 1 if T >= 5 else low
-            if k == 0 and whole and low <= v <= top_ and T >= 3: return self.hollow('calcite')
+            if k == 0 and whole and low <= v <= top_ and T >= 3: return self.hollow('white_terracotta')
             if whole and abs(k) <= 1 and v == top_ + 1 and v < T: return 'dark_oak_log[axis=%s]' % ('x' if f in ('north', 'south') else 'z')
             if v == 1 and T > 3 and self.castle: return ('red_terracotta', 'orange_terracotta', 'yellow_terracotta', 'orange_terracotta')[u % 4]
             return self.plaster(u, v)
-        plain = lambda u, v, t, f: 'packed_mud' if v == 0 else 'light_blue_concrete' if v == 1 and self.hand % 3 == 1 else 'brown_terracotta' if v == 1 and self.hand % 3 == 2 else 'calcite'
+        plain = lambda u, v, t, f: 'packed_mud' if v == 0 else 'light_blue_concrete' if v == 1 and self.hand % 3 == 1 else 'brown_terracotta' if v == 1 and self.hand % 3 == 2 else 'white_terracotta'
         self.plaster = lambda u, v: plain(u, v, 0, '')
         if use in ROUGH: return
         self.paint(r, white); self.line(r, white, 5, .1)
@@ -978,11 +979,11 @@ class Dark(Manner):
         else: self.lay(r, lambda x, z, o, a, b: 'polished_deepslate' if o == 1 or (x + z) % 2 else 'deepslate_tiles')
         ax = lambda f: 'x' if f in ('north', 'south') else 'z'              # stalls of black oak to the shoulder, over them pale plaster between black ribs
         def ribs(u, v, t, f):                                              # blind lancets between the ribs, a candle in each
-            return self.relief(u, v, t, f, 5, 3, lambda v, d, k: 'dark_oak_planks' if d < 2 else 'stripped_dark_oak_log[axis=y]', 'polished_blackstone', 'calcite', 'polished_blackstone_brick_stairs', 'stripped_dark_oak_log[axis=%s]' % ax(f), kind='pointed')
-        _old = lambda u, v, t, f: 'polished_blackstone' if u % 4 == 0 else 'dark_oak_planks' if v < 2 else 'stripped_dark_oak_log[axis=%s]' % ax(f) if v == 2 else 'calcite'
+            return self.relief(u, v, t, f, 5, 3, lambda v, d, k: 'dark_oak_planks' if d < 2 else 'stripped_dark_oak_log[axis=y]', 'polished_blackstone', 'smooth_quartz', 'polished_blackstone_brick_stairs', 'stripped_dark_oak_log[axis=%s]' % ax(f), kind='pointed')
+        _old = lambda u, v, t, f: 'polished_blackstone' if u % 4 == 0 else 'dark_oak_planks' if v < 2 else 'stripped_dark_oak_log[axis=%s]' % ax(f) if v == 2 else 'smooth_quartz'
         if self.shown(use) and self.covers(r, 6) > .4: self.paint(r, ribs); self.line(r, ribs, 6, .1)
 
-    RIB, WEB = 'nether_brick', 'calcite'
+    RIB, WEB = 'nether_brick', 'smooth_quartz'          # (never calcite on a wall: its light and dark lie side by side in one block, and a wall of it crackles; the builders' own lesson)
 
     def ceiling(self, r, use):
         """The great refectory of the Marienburg: thin pillars that open like palms, dark ribs that run out from them over a pale vault, and come down between the windows."""
@@ -1184,7 +1185,7 @@ OF = {'folk': West, 'folk_wa': Wa, 'folk_heian': Heian, 'folk_kara': Kara, 'folk
 
 def restyle(S):
     """What the countries' joiners work with inside, where it is not what the house is built of."""
-    S['folk_wa'].update(screen=('dark_oak_log', 'white_stained_glass_pane', 'spruce_planks')); S['folk_terra'].update(screen=('dark_oak_log', 'calcite', 'packed_mud')); S['folk_jungle'].update(screen=('dark_oak_log', 'bamboo_mosaic', 'dark_oak_planks'), log='dark_oak_log')
+    S['folk_wa'].update(screen=('dark_oak_log', 'white_stained_glass_pane', 'spruce_planks')); S['folk_terra'].update(screen=('dark_oak_log', 'white_terracotta', 'packed_mud')); S['folk_jungle'].update(screen=('dark_oak_log', 'bamboo_mosaic', 'dark_oak_planks'), log='dark_oak_log')
     S['dark_ice'].update(plank='packed_ice', p2='blue_ice', log='quartz_pillar', cask='quartz_pillar', slab='smooth_quartz_slab', st='smooth_quartz_stairs', fence='diorite_wall', trap='birch_trapdoor', screen=('quartz_pillar', 'packed_ice', 'blue_ice'), tile=('snow_block', 'polished_diorite'))
     S['dark_ash'].update(plank='waxed_exposed_cut_copper', slab='polished_blackstone_slab', st='polished_blackstone_stairs', fence='polished_blackstone_wall', trap='waxed_exposed_copper_trapdoor', log='polished_basalt', cask='polished_basalt', screen=('polished_basalt', 'iron_bars', 'polished_blackstone_bricks'))
     S['folk_sand'].update(screen=('dark_oak_log', 'OROSI', 'dark_oak_planks')); S['folk_heian'].update(screen=('stripped_spruce_log', 'SUDARE', 'spruce_planks'))

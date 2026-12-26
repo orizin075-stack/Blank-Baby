@@ -25,9 +25,24 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 final class Terrace {
     /** What a country builds its foundations of. */
     record Stones(BlockState[] mix, BlockState trim, Block stair, Block slab, Block wall, Block post, Block lamp, boolean stilts) {
+        /** The wall itself, one stone all over. */
         BlockState at(int x, int y, int z) {
-            int q = Math.floorMod(x * 73 + y * 151 + z * 37 + (x ^ z) * 13, 17);
-            return this.mix[q < 8 ? 0 : q < 12 ? 1 % this.mix.length : q < 15 ? 2 % this.mix.length : 3 % this.mix.length];
+            return this.mix[0];
+        }
+
+        /**
+         * The wall over the ground it rises from. (r114, from the builders' lesson the user sent: rough stone strewn through a whole wall is the beginner's mistake, it only soils what is smooth, and
+         * a change of colour has to mean something. Here four sorts lay at random.) Clean masonry; damp and moss climb a block or three out of the earth, in patches; a course of dressed stone runs round
+         * every sixth row.
+         */
+        BlockState at(int x, int y, int z, int ground) {
+            int up = y - ground;
+            if (up > 3) {
+                return Math.floorMod(y, 6) == 0 ? this.trim : this.mix[0];
+            }
+            int a = Math.floorDiv(x, 3) * 71 + Math.floorDiv(z, 3) * 113, patch = Math.floorMod(a ^ a >> 3, 10), grain = Math.floorMod(x * 73 + y * 151 + z * 37 + (x ^ z) * 13, 10);
+            int soiled = up <= 1 ? 6 : up == 2 ? 3 : 1;
+            return (patch + grain) / 2 >= soiled ? this.mix[0] : this.mix[grain % 3 == 0 && this.mix.length > 2 ? 2 : 1 % this.mix.length];
         }
     }
 
@@ -40,17 +55,17 @@ final class Terrace {
     }
 
     private static final Map<String, Stones> ALL = Map.ofEntries(
-        Map.entry("folk", s(Blocks.STONE_BRICKS, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.COBBLESTONE_WALL, Blocks.OAK_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE)),
-        Map.entry("folk_wa", s(Blocks.POLISHED_ANDESITE, Blocks.ANDESITE_STAIRS, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_WALL, Blocks.DARK_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.POLISHED_ANDESITE)),
-        Map.entry("folk_heian", s(Blocks.SMOOTH_STONE, Blocks.STONE_STAIRS, Blocks.SMOOTH_STONE_SLAB, Blocks.ANDESITE_WALL, Blocks.STRIPPED_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.POLISHED_ANDESITE, Blocks.ANDESITE, Blocks.STONE)),
-        Map.entry("folk_kara", s(Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.TUFF_BRICK_WALL, Blocks.STRIPPED_MANGROVE_LOG, Blocks.LANTERN, false, Blocks.TUFF_BRICKS, Blocks.TUFF_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.TUFF_BRICKS)),
-        Map.entry("folk_sand", s(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE_WALL, Blocks.STRIPPED_JUNGLE_LOG, Blocks.LANTERN, false, Blocks.SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE)),
-        Map.entry("folk_terra", s(Blocks.CUT_RED_SANDSTONE, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL, Blocks.STRIPPED_ACACIA_LOG, Blocks.LANTERN, false, Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.PACKED_MUD, Blocks.RED_SANDSTONE)),
-        Map.entry("folk_snow", s(Blocks.STONE_BRICKS, Blocks.COBBLESTONE_STAIRS, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_LOG, Blocks.LANTERN, false, Blocks.COBBLESTONE, Blocks.STONE_BRICKS, Blocks.STONE, Blocks.COBBLESTONE)),
-        Map.entry("folk_jungle", s(Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_WALL, Blocks.JUNGLE_LOG, Blocks.LANTERN, true, Blocks.MOSSY_COBBLESTONE, Blocks.MOSSY_STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE)),
-        Map.entry("dark", s(Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_LOG, Blocks.SOUL_LANTERN, false, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.TUFF, Blocks.COBBLED_DEEPSLATE)),
-        Map.entry("dark_ash", s(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.BLACKSTONE)),
-        Map.entry("dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.COBBLED_DEEPSLATE)));
+        Map.entry("folk", s(Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.COBBLESTONE_WALL, Blocks.OAK_LOG, Blocks.LANTERN, false, Blocks.STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE)),
+        Map.entry("folk_wa", s(Blocks.POLISHED_ANDESITE, Blocks.ANDESITE_STAIRS, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_WALL, Blocks.DARK_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE)),
+        Map.entry("folk_heian", s(Blocks.SMOOTH_STONE, Blocks.STONE_STAIRS, Blocks.SMOOTH_STONE_SLAB, Blocks.ANDESITE_WALL, Blocks.STRIPPED_OAK_LOG, Blocks.LANTERN, false, Blocks.STONE, Blocks.ANDESITE, Blocks.MOSSY_COBBLESTONE)),
+        Map.entry("folk_kara", s(Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Blocks.TUFF_BRICK_WALL, Blocks.STRIPPED_MANGROVE_LOG, Blocks.LANTERN, false, Blocks.TUFF_BRICKS, Blocks.TUFF, Blocks.TUFF)),
+        Map.entry("folk_sand", s(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE_WALL, Blocks.STRIPPED_JUNGLE_LOG, Blocks.LANTERN, false, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE, Blocks.SANDSTONE)),
+        Map.entry("folk_terra", s(Blocks.CUT_RED_SANDSTONE, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL, Blocks.STRIPPED_ACACIA_LOG, Blocks.LANTERN, false, Blocks.MUD_BRICKS, Blocks.PACKED_MUD, Blocks.PACKED_MUD)),
+        Map.entry("folk_snow", s(Blocks.POLISHED_ANDESITE, Blocks.COBBLESTONE_STAIRS, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_LOG, Blocks.LANTERN, false, Blocks.STONE_BRICKS, Blocks.COBBLESTONE, Blocks.MOSSY_STONE_BRICKS)),
+        Map.entry("folk_jungle", s(Blocks.SMOOTH_STONE, Blocks.MOSSY_COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_WALL, Blocks.JUNGLE_LOG, Blocks.LANTERN, true, Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE, Blocks.MOSS_BLOCK)),
+        Map.entry("dark", s(Blocks.POLISHED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE)),
+        Map.entry("dark_ash", s(Blocks.POLISHED_BLACKSTONE, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_WALL, Blocks.MANGROVE_LOG, Blocks.LANTERN, false, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.BLACKSTONE, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS)),
+        Map.entry("dark_ice", s(Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_WALL, Blocks.SPRUCE_LOG, Blocks.SOUL_LANTERN, false, Blocks.DEEPSLATE_BRICKS, Blocks.COBBLED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE)));
 
     /** What a country's streets are paved with, and their kerbs. (The streets of Edo and of the court's city were of beaten earth between gutters of stone.) */
     private static final Map<String, Block[]> PAVE = Map.ofEntries(
@@ -219,7 +234,7 @@ final class Terrace {
                         for (int y = g + 1; y < f; y++) {
                             boolean beam = post && y == f - 1 && edge;
                             if (!post || edge && Math.floorMod(x + z, 3) == 0 || Math.floorMod(x - lot.x, 4) == 1 && Math.floorMod(z - lot.z, 4) == 1) {
-                                fill.add(new Op(new BlockPos(x, y, z), post ? k.post.defaultBlockState() : edge ? k.at(x, y, z) : under));
+                                fill.add(new Op(new BlockPos(x, y, z), post ? k.post.defaultBlockState() : edge ? k.at(x, y, z, g) : under));
                             } else if (beam) {
                                 fill.add(new Op(new BlockPos(x, y, z), k.post.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
                                     far[Math.max(0, i - 1)][j] > 0 || far[Math.min(w - 1, i + 1)][j] > 0 ? Direction.Axis.Z : Direction.Axis.X)));
@@ -235,7 +250,7 @@ final class Terrace {
                 }
                 if (g > f && q == walk + 1 && g - f >= 2) {              // what holds the hill back
                     for (int y = f + 1; y <= g; y++) {
-                        fill.add(new Op(new BlockPos(x, y, z), y == g ? k.trim : k.at(x, y, z)));
+                        fill.add(new Op(new BlockPos(x, y, z), y == g ? k.trim : k.at(x, y, z, f)));
                     }
                     if (g - f >= 4 && l.getBlockState(new BlockPos(x, g + 1, z)).canBeReplaced()) {
                         fill.add(new Op(new BlockPos(x, g + 1, z), k.wall.defaultBlockState()));
@@ -252,7 +267,7 @@ final class Terrace {
                     clear(l, r, x, z, g, top + 2, cut, trunks);
                     fill.add(new Op(new BlockPos(x, g, z), under));
                     for (int y = g + 1; y <= top; y++) {
-                        fill.add(new Op(new BlockPos(x, y, z), y == top && rib ? k.trim : k.at(x, y, z)));
+                        fill.add(new Op(new BlockPos(x, y, z), y == top && rib ? k.trim : k.at(x, y, z, g)));
                     }
                 } else if (g < f - 1 && f - lean * (q - 1) > g && q <= most + 2 && l.random.nextInt(5) < 2) {
                     // where the wall meets the grass the earth has heaped a little
@@ -341,7 +356,7 @@ final class Terrace {
         }
         boolean solid = q > 0 || edge || Math.floorMod(x, 5) == 2 && Math.floorMod(z, 5) == 2;
         for (int y = solid ? w[1] + 1 : Math.max(w[1] + 1, f - 2); y <= top; y++) {
-            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z, w[0])));
         }
     }
 
@@ -418,7 +433,7 @@ final class Terrace {
                     if (w != null && at > w[0]) {
                         own.add(BlockPos.asLong(x, 0, z));
                         for (int y = w[1] + 1; y < at; y++) {
-                            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                            fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z, w[0])));
                         }
                         fill.add(new Op(new BlockPos(x, at, z), rail ? k.trim : step));
                         if (rail) {
@@ -433,11 +448,11 @@ final class Terrace {
                 own.add(BlockPos.asLong(x, 0, z));
                 clear(l, r, x, z, Math.min(at, h), Math.max(h, at + 4) + 1, cut, trunks);
                 for (int y = h + 1; y < at; y++) {
-                    fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                    fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z, h)));
                 }
                 if (h > at) {
                     for (int y = rail ? at : h; rail && y <= h; y++) {
-                        fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z)));
+                        fill.add(new Op(new BlockPos(x, y, z), k.at(x, y, z, at)));
                     }
                 }
                 if (!rail) {
@@ -541,7 +556,7 @@ final class Terrace {
             }
         }
         for (int y = g + 1; y < h; y++) {
-            Land.put(l, new BlockPos(x, y, z), k.at(x, y, z));
+            Land.put(l, new BlockPos(x, y, z), k.at(x, y, z, g));
         }
         // (r114, the user: "もっときれいに") one stone to a street, its kerb of another; a path is trodden earth, not both strewn together
         BlockState top = l.getBlockState(p.above()).isAir() && l.getBlockState(p).is(BlockTags.DIRT) ? Blocks.DIRT_PATH.defaultBlockState() : r.dark ? Blocks.COARSE_DIRT.defaultBlockState() : k.mix[0];

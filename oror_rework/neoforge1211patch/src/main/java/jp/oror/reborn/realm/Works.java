@@ -28,6 +28,10 @@ import net.minecraft.world.phys.AABB;
  * done all at once ({@link #work}). Made anew from its Lot when the land is loaded again.
  */
 final class Works {
+    /** What is hidden in a castle (data/.../loot_table/chests/castle_hidden.json). */
+    static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> HIDDEN = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "chests/castle_hidden"));
+
     /** What a stroke is: a tree (each hand takes one of its own: claim), the ground, a block, a stretch of wall, a step of path, the eye going over the land. */
     enum Kind {
         FELL, EARTH, LAY, WALL, ROAD, LOOK
@@ -334,7 +338,9 @@ final class Works {
                     boolean shed = Infill.any(lot.plan) && !r.dark;
                     if (p.be() != null && (r.dark || castle || shed) && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c && (castle || c instanceof ChestBlockEntity)) {
                         // (r114) a castle's chests are worth the climb: the illagers' what their mansions hold, the villagers' what their smiths and priests lay by
-                        c.setLootTable(shed ? List.of(BuiltInLootTables.VILLAGE_PLAINS_HOUSE, BuiltInLootTables.VILLAGE_TOOLSMITH, BuiltInLootTables.VILLAGE_TAIGA_HOUSE).get(l.random.nextInt(3)) : !castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
+                        // (r114, "隠し宝箱なんかも") what lies under a carpet or behind a panel is worth the search: such a chest is a trapped one, such a cask stands open in the plan
+                        boolean hid = castle && (s.block.is(net.minecraft.world.level.block.Blocks.TRAPPED_CHEST) || s.block.is(net.minecraft.world.level.block.Blocks.BARREL) && s.block.getValue(net.minecraft.world.level.block.BarrelBlock.OPEN));
+                        c.setLootTable(hid ? HIDDEN : shed ? List.of(BuiltInLootTables.VILLAGE_PLAINS_HOUSE, BuiltInLootTables.VILLAGE_TOOLSMITH, BuiltInLootTables.VILLAGE_TAIGA_HOUSE).get(l.random.nextInt(3)) : !castle ? BuiltInLootTables.PILLAGER_OUTPOST : r.dark ? BuiltInLootTables.WOODLAND_MANSION : List.of(BuiltInLootTables.VILLAGE_WEAPONSMITH, BuiltInLootTables.VILLAGE_ARMORER, BuiltInLootTables.VILLAGE_TOOLSMITH,
                             BuiltInLootTables.VILLAGE_TEMPLE).get(l.random.nextInt(4)), l.random.nextLong());
                     }
                     if (p.be() != null && l.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.BannerBlockEntity b) {
