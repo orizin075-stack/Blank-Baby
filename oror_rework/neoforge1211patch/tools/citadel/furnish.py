@@ -25,6 +25,8 @@ class Room(I.In):
         return [r] if r.rich or self.kind in ('castle', 'tower', 'gate') else super().part(r, deep)
 
     def furnish(self, r, use):
+        for x, z in r.S:                                                    # no torch stands on the floor of a room
+            if I.name(self.g.get(x, r.y, z)) in ('torch', 'soul_torch') and use not in ('store', 'attic', 'granary', 'smithy', 'guard'): self.g.set(x, r.y, z, 'light[level=14,waterlogged=false]'); r.busy.discard((x, z))
         if getattr(r, 'rich', False): return
         super().furnish(r, use)
 
@@ -49,8 +51,8 @@ def kind(c, size, lo, hi):
 
 
 def one(a):
-    i, cells, lo, hi, seeds, posts, guns, kings, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
-    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, 'folk', kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
+    i, cells, lo, hi, seeds, posts, guns, kings, style, kd = a; at = (lo[0], lo[1], lo[2]); g = I.Grid(hi[0] - lo[0] + 1, hi[2] - lo[2] + 1); g.c = {p: s for p, s in cells.items()}
+    size = (g.w, hi[1] - lo[1] + 1, g.d); h = Room(g, size, None, style, kd, seed=i, start=frozenset(seeds)); h.marks = posts; h.clear = guns; h.throne = kings; h.skip = i * 5 % 19 if kd == 'castle' else 0; h.left = {'banner': 6, 'pot': 8} if kd == 'castle' else {'banner': int(i % 3 == 0), 'pot': int(i % 4 == 0)}; h.fires = 1 if kd in ('castle', 'tavern', 'barracks') else int(i % 4 == 0)
     old = dict(g.c)
     try: h.run()
     except StopIteration as ex: raise RuntimeError(str(a[0])) from ex
@@ -63,10 +65,10 @@ def one(a):
     return i, kd, h.put_n, h.log, out
 
 
-def main():
+def work(g, names, seen, posts, guns, kings, style, off, kind_of, T):
+    """g [x, y, z] -> the number of the state; seen: where one can walk to. {(x, y, z): the state that comes there}"""
     import multiprocessing
-    T = time.time(); folder = sys.argv[1]; t = template_io.Template(folder); g, names = W.load(t); base = np.array([n.split(':', 1)[1].split('[')[0] for n in names]); V = np.array([W.tall(n) for n in names], np.float32)[g]
-    seen = W.walk(V, (base == 'ladder')[g], (base == 'water')[g], (R, 65 - Y0, R + 335)); solid = V >= .9; roof = np.zeros_like(solid)
+    base = np.array([n.split(':', 1)[1].split('[')[0] for n in names]); solid = np.array([W.tall(n) for n in names], np.float32)[g] >= .9; roof = np.zeros_like(solid)
     for k in range(2, 25): roof[:, :-k, :] |= solid[:, k:, :]
     def side(ax, s):
         o = np.zeros_like(solid)
@@ -74,7 +76,7 @@ def main():
         return o
     w4 = side(0, 1) & side(0, -1) & side(2, 1) & side(2, -1); ok = seen & roof & w4 & np.roll(w4, -1, axis=1); idx = set(map(tuple, np.argwhere(ok).tolist())); rooms = []
     while idx:
-        s = min(idx) if not rooms else idx.pop(); idx.discard(s); C, Q = [s], [s]
+        s = idx.pop(); C, Q = [s], [s]
         while Q:
             x, y, z = Q.pop()
             for q in ((x + 1, y, z), (x - 1, y, z), (x, y, z + 1), (x, y, z - 1)):
@@ -90,31 +92,42 @@ def main():
             if find(j) != find(i): par[find(i)] = find(j)
     B = collections.defaultdict(list)
     for i in range(len(rooms)): B[find(i)].append(i)
-    J = json.load(open(os.path.join(folder, 'garrison.json'))); posts = {(e['x'] + R, e['y'] - Y0, e['z'] + R) for e in J['entries'] if not e.get('vehicle')}; guns = {(round(e['x']) + R, round(e['y']) - Y0, round(e['z']) + R) for e in J['entries'] if e.get('vehicle')}; full = [n if n != 'minecraft:light' else n for n in names]; jobs = []; kings = {(e['x'] + R, e['y'] - Y0, e['z'] + R) for e in J['entries'] if e['role'] == 'KING'}          # (his hall stays as it was made)
+    jobs = []
     for i, L in sorted(B.items()):
         A = np.concatenate([np.array(rooms[k]) for k in L])
         if len(A) < 12: continue
-        lo, hi = A.min(0) - [3, 1, 3], A.max(0) + [3, 9, 3]; lo[1] = max(0, lo[1] - 0); hi[1] = min(g.shape[1] - 1, hi[1]); sub = g[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]; c = collections.Counter(base[v] for v in sub.ravel() if FURN.search(base[v]))
-        cells = {(int(x), int(y), int(z)): full[sub[x, y, z]] for x, y, z in np.argwhere(sub >= 0)}; w = np.argwhere(seen[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]); m = np.array(sub.shape) - 1; rf = roof[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]
+        lo, hi = np.maximum(0, A.min(0) - [3, 1, 3]), np.minimum(np.array(g.shape) - 1, A.max(0) + [3, 9, 3]); sub = g[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]; c = collections.Counter(base[v] for v in sub.ravel() if FURN.search(base[v]))
+        cells = {(int(x), int(y), int(z)): names[sub[x, y, z]] for x, y, z in np.argwhere(sub >= 0)}; w = np.argwhere(seen[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]); m = np.array(sub.shape) - 1; rf = roof[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1]
         seeds = {(int(x), int(y), int(z)) for x, y, z in w if x in (0, 1, m[0], m[0] - 1) or z in (0, 1, m[2], m[2] - 1) or not rf[x, y, z]}
         if not seeds: continue
         pl = {(int(p[0] - lo[0]) + dx, int(p[1] - lo[1]) + dy, int(p[2] - lo[2]) + dz) for p in posts if all(lo[k] <= p[k] <= hi[k] for k in range(3)) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
         kg = {(int(p[0] - lo[0]), int(p[1] - lo[1]), int(p[2] - lo[2])) for p in kings if all(lo[k] <= p[k] <= hi[k] for k in range(3))}
         gn = {(int(p[0] - lo[0]) + dx, int(p[1] - lo[1]) + dy, int(p[2] - lo[2]) + dz) for p in guns if all(lo[k] - 7 <= p[k] <= hi[k] + 7 for k in range(3)) for dx in range(-6, 7) for dz in range(-6, 7) for dy in range(-2, 5)}          # (about a gun nothing stands)
-        sl, sh = tuple(int(v) for v in lo + [3 - R, 1 + Y0, 3 - R]), tuple(int(v) for v in hi + [-3 - R, -9 + Y0, -3 - R]); jobs.append((i, cells, tuple(int(v) for v in lo), tuple(int(v) for v in hi), seeds, pl, gn, kg, kind(c, tuple(sh[k] - sl[k] + 1 for k in range(3)), sl, sh)))
-    print('buildings', len(jobs), 'of', len(B), 'kinds', dict(collections.Counter(j[8] for j in jobs)), round(time.time() - T, 1), flush=True); n = things = 0; done = set(); uses = collections.Counter(); undone = 0
-    todo = {j[0] for j in jobs}
+        sl, sh = tuple(int(v) for v in A.min(0) + off), tuple(int(v) for v in A.max(0) + off); jobs.append((i, cells, tuple(int(v) for v in lo), tuple(int(v) for v in hi), seeds, pl, gn, kg, style, kind_of(c, tuple(sh[k] - sl[k] + 1 for k in range(3)), sl, sh)))
+    print('buildings', len(jobs), 'of', len(B), 'kinds', dict(collections.Counter(j[9] for j in jobs)), round(time.time() - T, 1), flush=True); things = undone = 0; made = {}; uses = collections.Counter(); todo = {j[0] for j in jobs}
     with multiprocessing.Pool(4) as pool:
-        for i, kd, k, log, out in pool.imap(one, sorted(jobs, key=lambda j: j[0]), chunksize=4):
+        for i, kd, k, log, out in pool.imap(one, list(jobs), chunksize=4):
             todo.discard(i); things += k; uses.update(u.split()[0] for _y, _s, u in log); undone += sum('UNDONE' in u for _y, _s, u in log)
-            for p, s in out.items():
-                if p in done: continue
-                q = (p[0] - R, p[1] + Y0, p[2] - R); done.add(p)
-                if t.set(*q, s):
-                    n += 1; b = s.split('[')[0].split(':')[-1]; e = 'banner' if b.endswith('banner') else BE.get(b)
-                    if e: t.set_be(*q, {'id': 'minecraft:' + e, 'keepPacked': Typed(1, 0)})
+            for p, s in out.items(): made.setdefault(p, s)
     if todo: sys.exit('NOT DONE: %s' % sorted(todo)[:9])
-    t.save(folder); print('things', things, 'cells', n, 'rooms', sum(uses.values()), 'undone', undone, dict(uses.most_common(30)), round(time.time() - T, 1))
+    print('things', things, 'rooms', sum(uses.values()), 'undone', undone, dict(uses.most_common(30)), round(time.time() - T, 1)); return made
+
+
+def be_of(s):
+    b = s.split('[')[0].split(':')[-1]; return 'banner' if b.endswith('banner') else BE.get(b)
+
+
+def main():
+    T = time.time(); folder = sys.argv[1]; t = template_io.Template(folder); g, names = W.load(t); base = np.array([n.split(':', 1)[1].split('[')[0] for n in names])
+    seen = W.walk(np.array([W.tall(n) for n in names], np.float32)[g], (base == 'ladder')[g], (base == 'water')[g], (R, 65 - Y0, R + 335)); J = json.load(open(os.path.join(folder, 'garrison.json')))
+    at = lambda e: (round(e['x']) + R, round(e['y']) - Y0, round(e['z']) + R); E = J['entries']
+    made = work(g, names, seen, {at(e) for e in E if not e.get('vehicle')}, {at(e) for e in E if e.get('vehicle')}, {at(e) for e in E if e['role'] == 'KING'}, 'folk', np.array([-R, Y0, -R]), kind, T); n = 0
+    for p, s in made.items():
+        q = (p[0] - R, p[1] + Y0, p[2] - R)
+        if t.set(*q, s):
+            n += 1; e = be_of(s)
+            if e: t.set_be(*q, {'id': 'minecraft:' + e, 'keepPacked': Typed(1, 0)})
+    t.save(folder); print('cells', n, round(time.time() - T, 1))
 
 
 if __name__ == '__main__': main()
