@@ -167,7 +167,7 @@ public final class CitadelData {
                 if (in == null) {
                     return null;
                 }
-                byte[] data = in.readAllBytes();
+                byte[] data = open(in);
                 ByteBuffer b = ByteBuffer.wrap(data);
                 if (data.length < 10 || !new String(data, 0, 5, StandardCharsets.US_ASCII).equals("OCV12") || data[5] != 1) {
                     LOG.error("Citadel region {} {} has an unknown format", rx, rz);
@@ -190,10 +190,55 @@ public final class CitadelData {
     /** (r91, CI) A region file of the template as the jar has it, or null. */
     static byte[] regionBytes(int rx, int rz) {
         try (InputStream in = CitadelData.class.getResourceAsStream(ROOT + "r." + rx + "." + rz + ".bin")) {
-            return in == null ? null : in.readAllBytes();
+            return in == null ? null : open(in);
         } catch (IOException e) {
             return null;
         }
+    }
+
+    /**
+     * (r114, for the pack's size) A file of the template, as it was made: a region file, or the update's one stream unpacked. In the jar a region's chunks lie packed as one (tools/pack_citadel.py); here each is deflated for
+     * itself again, quickly, so that the thirteen megabytes of a region do not stay in memory.
+     */
+    static byte[] open(InputStream in) throws IOException {
+        byte[] file = in.readAllBytes();
+        if (file.length < 9 || file[0] != 'O' || file[1] != 'C' || file[2] != 'L' || file[3] != '1') {
+            return file;
+        }
+        ByteBuffer h = ByteBuffer.wrap(file);
+        byte[] raw = Lzma.unpack(file, 9, h.getInt(5));
+        if (file[4] == 1) {
+            return raw;
+        }
+        ByteBuffer b = ByteBuffer.wrap(raw);
+        int n = b.getInt(0), at = 4 + n * 6, size = 0;
+        byte[][] packed = new byte[n][];
+        java.util.zip.Deflater d = new java.util.zip.Deflater(1);
+        byte[] some = new byte[1 << 16];
+        for (int i = 0; i < n; i++) {
+            int len = b.getInt(6 + i * 6);
+            d.reset();
+            d.setInput(raw, at, len);
+            d.finish();
+            at += len;
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(len / 6 + 64);
+            while (!d.finished()) {
+                o.write(some, 0, d.deflate(some));
+            }
+            packed[i] = o.toByteArray();
+            size += packed[i].length;
+        }
+        d.end();
+        ByteBuffer out = ByteBuffer.allocate(10 + n * 10 + size);
+        out.put("OCV12".getBytes(StandardCharsets.US_ASCII)).put((byte) 1).putInt(n);
+        for (int i = 0, off = 0; i < n; i++) {
+            out.put(raw[4 + i * 6]).put(raw[5 + i * 6]).putInt(off).putInt(packed[i].length);
+            off += packed[i].length;
+        }
+        for (byte[] p : packed) {
+            out.put(p);
+        }
+        return out.array();
     }
 
     /** The posts in the save's chunk sx, sz. */

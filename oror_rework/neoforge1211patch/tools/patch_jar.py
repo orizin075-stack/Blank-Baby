@@ -12,6 +12,7 @@ entries at the same paths, or are added. Every other entry is copied byte for by
 import json, os, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # (r113) run with -I: its own neighbour is not found otherwise
 import pack_mesh
+import pack_citadel
 
 # (057) entries the shipped jar carries that nothing reads any more, left out to keep the import zip under 30 MB: the
 # 034 kingdom (four 848 KB pieces), replaced by royal036 (GrandRealmStructure names only royal036/kingdom_<x>_<z>; no
@@ -21,6 +22,8 @@ DROPPED = ('data/oror_supreme_bosses/structure/royal034/',)
 
 def small(name, data):
     """(r113) the rigs' meshes go in packed (pack_mesh.py; read back by client/MeshPack)."""
+    if '/citadel/v12/' in name and name.endswith('.bin'):              # (r114) and the capital's template (pack_citadel.py; citadel/CitadelData.open)
+        return pack_citadel.pack(name, data)
     return pack_mesh.pack(data) if '/meshes/' in name and name.endswith('.bin') else data
 
 

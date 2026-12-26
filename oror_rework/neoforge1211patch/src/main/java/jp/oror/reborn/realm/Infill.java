@@ -22,8 +22,10 @@ final class Infill {
      * (r114, the user: "街だけど木が多すぎじゃない？　もっといろいろ建物を置いた方がいいと思う") What a town builds besides the list of its needs, along its streets (tools/mc/shops.py): shops, each with the bench of its trade, a covered market, a house of
      * prayer, a school, baths, a granary, and houses for those who work there. Marked ":9".
      */
-    private static final String[] MORE = {"hall_4", "shop_2", "hall_2", "home_2", "shop_3", "hall_1", "home_3", "shop_1", "home_1", "home_2", "shop_4", "home_3", "shop_2", "hall_3", "home_1", "shop_3", "home_2", "hall_5", "home_3", "shop_1",
-        "home_1", "shop_5", "home_2", "home_3", "shop_4", "home_1", "home_2", "shop_2", "home_1", "home_3", "shop_3", "home_1", "home_2", "shop_1", "home_1", "home_1"};
+    private static final String[] MORE = {"row_1", "hall_4", "shop_2", "manor_1", "row_2", "hall_2", "home_2", "row_3", "shop_3", "hall_1", "row_1", "home_3", "manor_2", "shop_4", "row_2", "hall_3", "home_1", "row_3", "shop_5", "home_2",
+        "row_1", "hall_5", "shop_1", "row_2", "home_3", "shop_2", "row_3", "home_1", "shop_3", "row_1", "home_2", "shop_4", "row_2", "home_1", "shop_5", "row_3", "home_2", "home_3", "shop_2", "home_1", "shop_3", "home_1", "shop_1", "home_2", "home_1", "home_1"};
+    /** The sheds: so many at each stage; which, in turn. */
+    static final int[] SHEDS = {0, 1, 4, 10, 16, 30}, LEANS = {1, 3, 4, 2, 5, 6, 3, 2};
     /** In the way {x, z, what}: an alley's paving, a bed's flowers (0 a path, 1 a lamp, 2 a tree: Works). */
     static final int ALLEY = 3, BED = 4, HEDGE = 5, CROP = 6, FLAG = 7, SPAN = 8, RUNNEL = 9;
 
@@ -32,7 +34,7 @@ final class Infill {
     }
 
     static boolean small(String plan) {
-        return plan.startsWith("nook") || plan.startsWith("mini") || plan.startsWith("cot");
+        return plan.startsWith("nook") || plan.startsWith("mini") || plan.startsWith("cot") || plan.startsWith("shed");
     }
 
     static boolean any(String plan) {
@@ -57,7 +59,7 @@ final class Infill {
             r.gardenAt = main;
             r.filled = 0;
             if (!whole) {                                               // (a new house has made new gaps)
-                r.gardenMiss = r.nookMiss = r.miniMiss = r.homeMiss = r.cotMiss = 0;
+                r.gardenMiss = r.nookMiss = r.miniMiss = r.homeMiss = r.cotMiss = r.shedMiss = 0;
             }
         }
         int st = whole ? 5 : r.stage(), k = 0;
@@ -71,6 +73,10 @@ final class Infill {
         int c = count(r, "cot");
         if (c < COTS[st] && r.cotMiss < 3) {
             return "cot_" + new int[] {1, 2, 3, 1, 3}[c % 5];
+        }
+        int e = count(r, "shed");                                       // (r114, "余白が多いし") long low roofs in the gaps that are not square
+        if (e < SHEDS[st] && r.shedMiss < 6 && (e <= c || whole)) {
+            return "shed_" + LEANS[(e + r.shedMiss) % LEANS.length];
         }
         int g = count(r, "garden"), n = count(r, "nook"), m = count(r, "mini");
         if (g < GARDENS[st] && r.gardenMiss < 3 && (g * 2 <= n + 1 || whole)) {
@@ -95,6 +101,8 @@ final class Infill {
             r.homeMiss++;
         } else if (w.startsWith("cot")) {
             r.cotMiss++;
+        } else if (w.startsWith("shed")) {
+            r.shedMiss++;
         } else if (w.startsWith("garden")) {
             r.gardenMiss++;
         } else if (w.startsWith("nook")) {
@@ -132,7 +140,7 @@ final class Infill {
         if (w.endsWith(":9")) {
             return Land.row(l, r, w, p, 9);
         }
-        int h = r.half, n = 2 * h + 1, s = Math.max(p.w, p.d), cx = r.center.getX(), cz = r.center.getZ(), room = r.next >= Realm.WORKS.size() ? 0 : 18;
+        int h = r.half, n = 2 * h + 1, cx = r.center.getX(), cz = r.center.getZ(), room = r.next >= Realm.WORKS.size() ? 0 : 18;
         boolean[][] t = taken(r, 1);
         int[][] sum = new int[n + 1][n + 1];
         for (int x = 0; x < n; x++) {
@@ -147,52 +155,62 @@ final class Infill {
                 g[x][z] = t[x][z] ? Land.BUILT : Land.plot(l, r, cx + x - h, cz + z - h);
             }
         }
-        int most = (s > 9 ? 4 : 3) + miss;
-        record Gap(int x, int z, double score) {
+        int big = Math.max(p.w, p.d), most = (big > 9 ? 4 : 3) + miss;
+        record Gap(int x, int z, int across, double score) {
         }
         List<Gap> all = new ArrayList<>();
-        for (int x = 1; x + s < n; x++) {
-            next:
-            for (int z = 1; z + s < n; z++) {
-                if (full(sum, x, z, s) > 0) {
-                    continue;
-                }
-                int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
-                for (int i = 0; i < s; i++) {
-                    for (int j = 0; j < s; j++) {
-                        int y = g[x + i][z + j];
-                        if (y == Land.BUILT || y == Land.WET) {
-                            continue next;
-                        }
-                        lo = Math.min(lo, y);
-                        hi = Math.max(hi, y);
+        for (int across = 0; across < (p.w == p.d ? 1 : 2); across++) {     // (as drawn, and turned a quarter)
+            int sw = across == 0 ? p.w : p.d, sd = across == 0 ? p.d : p.w;
+            for (int x = 1; x + sw < n; x++) {
+                next:
+                for (int z = 1; z + sd < n; z++) {
+                    if (full(sum, x, z, sw, sd) > 0) {
+                        continue;
                     }
+                    int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+                    for (int i = 0; i < sw; i++) {
+                        for (int j = 0; j < sd; j++) {
+                            int y = g[x + i][z + j];
+                            if (y == Land.BUILT || y == Land.WET) {
+                                continue next;
+                            }
+                            lo = Math.min(lo, y);
+                            hi = Math.max(hi, y);
+                        }
+                    }
+                    if (hi - lo > most) {
+                        continue;
+                    }
+                    int snug = (full(sum, x - 1, z, 1, sd) > sd / 2 ? 1 : 0) + (full(sum, x + sw, z, 1, sd) > sd / 2 ? 1 : 0) + (full(sum, x, z - 1, sw, 1) > sw / 2 ? 1 : 0) + (full(sum, x, z + sd, sw, 1) > sw / 2 ? 1 : 0);
+                    all.add(new Gap(x, z, across, Math.hypot(x + sw / 2.0 - h, z + sd / 2.0 - h) * .35 - 7 * snug + (hi - lo) * 2 + l.random.nextDouble()));
                 }
-                if (hi - lo > most) {
-                    continue;
-                }
-                int snug = (full(sum, x - 1, z, 1, s) > s / 2 ? 1 : 0) + (full(sum, x + s, z, 1, s) > s / 2 ? 1 : 0) + (full(sum, x, z - 1, s, 1) > s / 2 ? 1 : 0) + (full(sum, x, z + s, s, 1) > s / 2 ? 1 : 0);
-                all.add(new Gap(x, z, Math.hypot(x + s / 2.0 - h, z + s / 2.0 - h) * .35 - 7 * snug + (hi - lo) * 2 + l.random.nextDouble()));
             }
         }
         all.sort(java.util.Comparator.comparingDouble(Gap::score));
         int looked = 0;
         for (Gap q : all) {
-            if (room > 0 && roomy(sum, q.x, q.z, s, room, n)) {
+            int sw = q.across == 0 ? p.w : p.d, sd = q.across == 0 ? p.d : p.w;
+            if (room > 0 && roomy(sum, q.x, q.z, big, room, n)) {
                 continue;
             }
             if (++looked > 160) {
                 break;
             }
-            int x = q.x - h, z = q.z - h, mx = x + s / 2, mz = z + s / 2;
+            int x = q.x - h, z = q.z - h, mx = x + sw / 2, mz = z + sd / 2;
             Lot o = new Lot();
             o.plan = w;
-            o.turn = looks(t, q.x, q.z, s, n, mx, mz);
+            o.turn = sw == sd ? looks(t, q.x, q.z, sw, n, mx, mz) : front(sum, q.x, q.z, sw, sd, q.across);
             if (Land.fits(l, r, o, p, cx + mx, cz + mz, most) && Math.abs(o.y - r.center.getY()) <= 24) {
                 return o;
             }
         }
         return null;
+    }
+
+    /** Of the two ways something long can stand there the one with less before its front. */
+    private static int front(int[][] sum, int x, int z, int w, int d, int across) {
+        int a = across == 0 ? full(sum, x, z + d, w, 1) : full(sum, x - 1, z, 1, d), b = across == 0 ? full(sum, x, z - 1, w, 1) : full(sum, x + w, z, 1, d);
+        return a <= b ? across : across + 2;
     }
 
     /** Its front to the street or the open side that is nearest. */

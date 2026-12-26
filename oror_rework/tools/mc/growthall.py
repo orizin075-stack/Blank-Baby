@@ -2,7 +2,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import growthgen as G  # noqa: E402
-import battery, dyes, gardens, grandlook, great, grandmarks, townlook, squares, mineplan, nooks, shops, spans  # noqa: E402
+import battery, dyes, gardens, grandlook, great, rows as blocks, grandmarks, townlook, squares, mineplan, nooks, shops, spans  # noqa: E402
 
 def country(a):
     """All of one country's plans; what is said about them."""
@@ -20,6 +20,7 @@ def country(a):
             beds = {(x, y, z) for (x, y, z), s in b.g.c.items() if '_bed[' in s}
             if any(not any((x + dx, y + dy, z + dz) in R for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)) for x, y, z in beds): note.append('a bed out of reach')
         rows.append((b.nm, b.p.save(out), note))
+    for k in blocks.rows(P): lost = blocks.look(k)[1]; rows.append((k.n, k.save(out), ['out of reach: %s' % lost[:3]] if lost else []))
     for k in gardens.gardens(P) + nooks.nooks(P) + spans.spans(P): rows.append((k.nm, k.save(out), []))
     dyes.save(out, n); k = battery.battery(P); rows.append((k.nm, k.save(out), battery.check(k))); json.dump(battery.marks(k), open(os.path.join(out, 'growth', n, 'battery.json'), 'w'), separators=(',', ':'))
     for p in (squares.square(P), (G.pen if P['dark'] else G.field)(P), grandlook.ALL[n](P)) + ((great.ALL[n](P),) if n in great.ALL else ()) + (() if P['dark'] else (mineplan.mine(P),)):

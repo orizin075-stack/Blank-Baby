@@ -124,7 +124,10 @@ public final class CitadelUpdate {
             p = new HashMap<>();
             try (InputStream raw = CitadelUpdate.class.getResourceAsStream(FILE)) {
                 if (raw != null) {
-                    DataInputStream in = new DataInputStream(new InflaterInputStream(raw));
+                    byte[] file = CitadelData.open(raw);                // (r114) unpacked already where the jar has it packed small
+                    boolean plain = file.length > 3 && file[0] == 'O' && file[1] == 'C' && file[2] == 'U' && file[3] == '1';
+                    InputStream bytes = new java.io.ByteArrayInputStream(file);
+                    DataInputStream in = new DataInputStream(plain ? bytes : new InflaterInputStream(bytes));
                     byte[] magic = new byte[4];
                     in.readFully(magic);
                     if (!new String(magic, java.nio.charset.StandardCharsets.US_ASCII).equals("OCU1")) {

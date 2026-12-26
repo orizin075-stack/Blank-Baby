@@ -1019,7 +1019,7 @@ public final class Realms extends SavedData {
         r.empty = 0;
         int homes = 0;
         for (Lot l : r.lots) {
-            homes += l.plan.startsWith("shop") || l.plan.equals("cot_1") ? 1 : l.plan.equals("home_1") ? 2 : l.plan.startsWith("home") ? 3 : l.plan.equals("tavern") || l.plan.equals("barracks") ? 4 : l.plan.equals("keep") ? 4 : 0;
+            homes += l.plan.startsWith("manor") ? 5 : l.plan.startsWith("row") ? 4 : l.plan.startsWith("shop") || l.plan.equals("cot_1") ? 1 : l.plan.equals("home_1") ? 2 : l.plan.startsWith("home") ? 3 : l.plan.equals("tavern") || l.plan.equals("barracks") ? 4 : l.plan.equals("keep") ? 4 : 0;
         }
         if (r.dark) {
             for (Mob m : people) {

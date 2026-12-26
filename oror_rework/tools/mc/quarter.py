@@ -170,17 +170,22 @@ class Yard:
         self.may = may; return n
 
 
+def of(k, *names):
+    """The first of these roles the plan has."""
+    return next((n for n in names if n in k.roles), next(iter(k.roles)))
+
+
 def shed(k, x0, y, z0, w, d, t, kind, rng):
     """A roof that falls towards the front on a row of posts, a wall behind and beside; what it is for tells what is in it."""
     import fillyard as FY
     g = k.g; P = k.P; at = lambda u, v: ((x0 + u, z0 + v), (x0 + d - 1 - v, z0 + u), (x0 + w - 1 - u, z0 + d - 1 - v), (x0 + v, z0 + w - 1 - u))[t]; F = ('south', 'west', 'north', 'east')[t]; back = {'south': 'north', 'north': 'south', 'east': 'west', 'west': 'east'}[F]
-    post = 'beam' if 'beam' in k.roles else 'wood'; roof = 'roof' if 'roof' in k.roles else 'wall'; h = 4 if d > 4 else 3; put = lambda u, h_, v, s, be=None: g.set(at(u, v)[0], y + h_, at(u, v)[1], turned(s, t) if s[0] != '#' else s, be)
+    post = of(k, 'beam', 'wood', 'timber', 'panel', 'trim', 'wall'); roof = of(k, 'roof', 'tile', 'wall'); base, floor, wall = '#' + of(k, 'base', 'stonew', 'trim', 'wall'), '#' + of(k, 'floor', 'pave', 'wood'), '#' + of(k, 'wall', 'white', 'panel'); h = 4 if d > 4 else 3; put = lambda u, h_, v, s, be=None: g.set(at(u, v)[0], y + h_, at(u, v)[1], turned(s, t) if s[0] != '#' else s, be)
     for u in range(w):
         for v in range(d):
-            e = u in (0, w - 1); b = v == 0; put(u, 0, v, '#base' if e or b else '#floor')
+            e = u in (0, w - 1); b = v == 0; put(u, 0, v, base if e or b else floor)
             for q in range(1, h + 1):
-                if b: put(u, q, v, '#wall')
-                elif e and v < d - 1: put(u, q, v, '#wall' if q < h or v < d - 2 else 'air')
+                if b: put(u, q, v, wall)
+                elif e and v < d - 1: put(u, q, v, wall if q < h or v < d - 2 else 'air')
             top = h + 1 + (d - 1 - v) * .5; i = int(top)                # the roof, half a block a pace
             put(u, i, v, '#%s|sb|bottom' % roof if top == i else '#' + roof if False else '#%s|sb|top' % roof)
             if b and top != i: put(u, i, v, '#' + roof)
