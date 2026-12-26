@@ -394,7 +394,12 @@ public final class MinerTest {
             r.failed.add("their houses are broken in " + broken + " places");
         }
         if (alive < r.people.size()) {
-            r.failed.add((r.people.size() - alive) + " died");
+            // (r114: three "died" twice, and none of them of anything) one who has walked out of the ground the test holds loaded is not dead
+            long gone = r.people.stream().filter(v -> !v.isAlive() && v.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK).count();
+            r.people.stream().filter(v -> !v.isAlive()).forEach(v -> Realms.LOG.info("MINER-GONE {\"at\":\"{}\",\"why\":\"{}\",\"health\":{}}", v.blockPosition().toShortString(), v.getRemovalReason(), v.getHealth()));
+            if (r.people.size() - alive - gone > 0) {
+                r.failed.add((r.people.size() - alive - gone) + " died");
+            }
         }
         Realms.LOG.info("MINERS {\"miners\":{},\"alive\":{},\"ores\":{},\"blocks\":{},\"products\":{},\"asleepSeconds\":{},\"withoutBed\":{},\"stuck\":{},\"deepest\":{},\"sunk\":{},\"broken\":{},\"chests\":\"{}\",\"where\":\"{}\"}", miners, alive, ores, blocks, goods, r.asleep, r.homeless, r.stuck,
             r.deepest - r.realm.center.getY(), sunk, broken, store, what.toString().trim());

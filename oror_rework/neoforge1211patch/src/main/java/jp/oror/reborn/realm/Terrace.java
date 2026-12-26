@@ -356,6 +356,100 @@ final class Terrace {
         }
     }
 
+    /**
+     * (r114, in the tests: a groove a block deep between a house's wall and the steps of its neighbour; who fell into it had walls on three sides and a stair two high on the fourth, and stood there all day) Round about a new
+     * building: a hollow of a few places that one can get into but not out of is filled as high as its lowest edge wants it.
+     */
+    static void hollows(ServerLevel l, Realm r, Lot lot) {
+        if (lot.bare()) {
+            return;
+        }
+        int m = 7, x0 = lot.x - m, z0 = lot.z - m, w = lot.w + 2 * m, d = lot.d + 2 * m;
+        if (!l.hasChunksAt(new BlockPos(x0, lot.y, z0), new BlockPos(x0 + w, lot.y, z0 + d))) {
+            return;
+        }
+        final int no = Integer.MIN_VALUE;
+        int[][] stand = new int[w][d];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < d; j++) {
+                stand[i][j] = no;
+                boolean ring = i < m + 2 || j < m + 2 || i >= w - m - 2 || j >= d - m - 2;
+                if (!ring) {
+                    continue;
+                }
+                int free = 0;
+                for (int y = lot.y + 6; y > lot.y - 12; y--) {
+                    p.set(x0 + i, y, z0 + j);
+                    BlockState s = l.getBlockState(p);
+                    if (s.getCollisionShape(l, p).isEmpty() && s.getFluidState().isEmpty()) {
+                        free++;
+                        continue;
+                    }
+                    if (free >= 2 && s.getFluidState().isEmpty()) {
+                        stand[i][j] = y + 1;
+                        break;
+                    }
+                    free = 0;
+                    if (!s.getFluidState().isEmpty()) {
+                        break;
+                    }
+                }
+            }
+        }
+        boolean[][] seen = new boolean[w][d];
+        for (int i = m - 6; i < w - m + 6; i++) {
+            for (int j = m - 6; j < d - m + 6; j++) {
+                if (seen[i][j] || stand[i][j] == no) {
+                    continue;
+                }
+                List<int[]> cells = new ArrayList<>(List.of(new int[] {i, j}));
+                seen[i][j] = true;
+                int edge = Integer.MAX_VALUE;
+                boolean out = false;
+                for (int n = 0; n < cells.size() && !out; n++) {
+                    int[] c = cells.get(n);
+                    for (Direction q : Direction.Plane.HORIZONTAL) {
+                        int a = c[0] + q.getStepX(), b = c[1] + q.getStepZ();
+                        if (a < 0 || b < 0 || a >= w || b >= d) {
+                            out = true;
+                            continue;
+                        }
+                        int h = stand[a][b];
+                        for (int y = 0; y < 2 && !out; y++) {                // a door, a gate, a ladder: there is a way out
+                            BlockState t = l.getBlockState(p.set(x0 + a, stand[c[0]][c[1]] + y, z0 + b)), u = l.getBlockState(p.set(x0 + c[0], stand[c[0]][c[1]] + y, z0 + c[1]));
+                            out = t.getBlock() instanceof DoorBlock || t.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock || t.is(BlockTags.CLIMBABLE) || u.is(BlockTags.CLIMBABLE) || t.is(BlockTags.TRAPDOORS) || u.is(BlockTags.TRAPDOORS);
+                        }
+                        if (h == no) {
+                            continue;                                       // a wall (or the inside of the house: there is a door to it, or none)
+                        }
+                        if (h > stand[c[0]][c[1]] + 1) {
+                            edge = Math.min(edge, h);
+                        } else if (h < stand[c[0]][c[1]]) {
+                            out = true;
+                        } else if (!seen[a][b]) {
+                            seen[a][b] = true;
+                            cells.add(new int[] {a, b});
+                        }
+                    }
+                    out |= cells.size() > 8;
+                }
+                if (out || edge == Integer.MAX_VALUE || edge > stand[i][j] + 3) {      // (a well between high walls stays one)
+                    continue;
+                }
+                for (int[] c : cells) {
+                    for (int y = stand[c[0]][c[1]]; y < edge - 1 && y < stand[c[0]][c[1]] + 4; y++) {
+                        BlockPos b = new BlockPos(x0 + c[0], y, z0 + c[1]);
+                        if (l.getBlockState(b).canBeReplaced()) {
+                            Land.put(l, b, of(r).mix[0]);
+                        }
+                    }
+                }
+                Realms.LOG.info("REALM-HOLLOW {\"what\":\"{}\",\"at\":\"{}, {}, {}\",\"places\":{},\"up\":{}}", lot.plan, x0 + i, stand[i][j], z0 + j, cells.size(), edge - stand[i][j] - 1);
+            }
+        }
+    }
+
     /** The hollows close under the turf: a cave's roof is no ground for a house, and sand over one runs away as soon as it is touched. They are filled first. */
     private static void under(ServerLevel l, Stones k, int x, int z, int top, boolean edge, List<Op> fill) {
         for (int y = top - 1; y > top - 14; y--) {

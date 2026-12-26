@@ -17,6 +17,7 @@ from housekit import Home, name  # noqa: E402  (it opens the way to the capital'
 from growthgen import AIR, DIRS, OPP, connect  # noqa: E402
 import furniture as FU  # noqa: E402
 import manners  # noqa: E402
+import pits  # noqa: E402
 import mend  # noqa: E402
 import housekit  # noqa: E402
 
@@ -1055,7 +1056,7 @@ def one_(a):
         for v in J_.values():
             for q in v if isinstance(v, list) and v and isinstance(v[0], list) else [v] if isinstance(v, list) and len(v) >= 3 else []:
                 if len(q) >= 3 and all(isinstance(t, (int, float)) for t in q[:3]): h.marks |= {(int(q[0]) + dx, int(q[1]) + dy, int(q[2]) + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
-    R0 = set(h.R); h.run(); h.b.start = h.start; n_ = h.hide({'castle': 8, 'keep': 3}[p]) if p in ('castle', 'keep') and h.start else 0; bad = ['hidden %d' % n_] if p in ('castle', 'keep') and n_ < 3 else []; h.log += [(y, 0, 'STAIR') for y in h.made]
+    R0 = set(h.R); h.run(); h.b.start = h.start; pit = pits.fill(h, size) if h.start else (0, 0); n_ = h.hide({'castle': 8, 'keep': 3}[p]) if p in ('castle', 'keep') and h.start else 0; bad = ['hidden %d' % n_] if p in ('castle', 'keep') and n_ < 3 else []; h.log += [(y, 0, 'STAIR') for y in h.made]
     if h.start:
         Q = h.b.reach(); lost = [c for c in had if not any((c[0] + dx, c[1] + dy, c[2] + dz) in Q for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1)) and any((c[0] + dx, c[1] + dy, c[2] + dz) in R0 for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1))]
         if lost: bad.append('out of reach %s' % lost[:3])
@@ -1063,6 +1064,7 @@ def one_(a):
         if ys0 - ys1: bad.append('floors lost %s' % sorted(ys0 - ys1)[:5])
     gone = [(q, s.split('[')[0][10:], g.c.get(q, 'none').split('[')[0]) for q, s in had.items() if g.c.get(q, '').split('[')[0] != s.split('[')[0]]
     if gone: bad.append('gone: %s' % gone[:3])
+    if pit != (0, 0): h.log.append((0, pit[0], 'PITS%s' % ('' if not pit[1] else '_LEFT%d' % pit[1])))
     save(g, size, door, os.path.join(dst, 'growth', n, p + '.nbt')); return n, p, h.put_n, h.log, bad
 
 
