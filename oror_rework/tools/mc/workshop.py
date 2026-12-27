@@ -65,20 +65,29 @@ def workshop(A):
     for i, x in enumerate(range(x0 + 1, x0 + n)):
         if i in (1, 5, 9): k.chest(x, 1, z0 + 1, 'south')
         elif i in (2, 6, 10): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
-    k.pavement(18, min(z, z0 + d + 1), wx + 1, z + 4); k.start = (x0 + 6, 1, z0 + d + 1); k.hall = (x0 - 1, z0, x0 + n + 1, z0 + d + 2)
+    k.pavement(18, min(z, z0 + d + 1), wx + 1, z + 4); k.start = (x0 + 6, 1, z0 + d + 1); k.home = a; k.hall = (x0 - 1, z0 - 5, wx + 2, z0 + d + 2)
     for x in (x0 + 1, x0 + 7, x0 + n - 1): g.put(x, h - 1, zf - 2, lantern(k.P['lamp'], True))
     g.put(x0 + 12, 1, z0 + 1, 'smithing_table'); g.put(x0 + 6, 1, z0 + d - 1, AIR); return k
 
 
 def made(A):
-    """Furnished; but where they stand at the machines nothing is set down but what the hall was drawn with."""
-    k = workshop(A); g = k.g; x0, z0, x1, z1 = k.hall; was = {c for c, s in g.c.items() if s != AIR and x0 <= c[0] <= x1 and z0 <= c[2] <= z1}; left = k.furnish(ITEMS['workshop'])
-    for c, s in list(g.c.items()):
-        if c not in was and s != AIR and x0 <= c[0] <= x1 and z0 <= c[2] <= z1 and 1 <= c[1] <= 5 and 'light[' not in s: g.set(*c, AIR); g.be.pop(c, None)
+    """Furnished: all of it in the house. While that is done the hall and the yard are filled up, and he who fits it stands indoors already."""
+    k = workshop(A); g = k.g; front = k.start; x0, z0, x1, z1 = k.home; lo, hi = k.bounds(); fill = []; base = (0, 1, 2, 3)[A.f0]
+    for x in range(lo[0] - 1, hi[0] + 2):
+        for z in range(lo[2] - 1, hi[2] + 2):
+            if x0 < x < x1 and z0 < z < z1: ys = range(1, base + 1)
+            else: ys = range(1, base + 4)
+            for y in ys:
+                if g.empty(x, y, z) and 'door' not in (g.get(x, y, z) or ''): g.set(x, y, z, 'bedrock'); fill.append((x, y, z))
+    k.start = next(((x, y, z) for y in range(base + 1, base + 3) for z in range(z1 - 1, z0, -1) for x in range((x0 + x1) // 2, x1) if k._stand((x, y, z))), front)
+    left = k.furnish(ITEMS['workshop']); k.start = front
+    for c in fill: g.set(*c, AIR) if (g.get(*c) or '').endswith('bedrock') else None
+    for c in fill:
+        if g.get(*c) == AIR: g.c.pop(c, None)
     return k, left
 
 
-ITEMS['workshop'] = [('barrel', 'low', 4), ('chest', 'low', 2), ('shelf', 'high', 2), ('lectern', 'low', 1), ('bed', 'high', 2), ('craft', 'low', 1), ('smoker', 'low', 1)]
+ITEMS['workshop'] = [('smoker', 'low', 1), ('bed', 'high', 2), ('chest', 'low', 1), ('barrel', 'low', 2), ('lectern', 'low', 1), ('shelf', 'high', 1)]
 
 if __name__ == '__main__':
     import os, subprocess, sys, traceback
