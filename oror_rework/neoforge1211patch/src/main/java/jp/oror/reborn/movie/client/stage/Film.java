@@ -605,6 +605,11 @@ public final class Film {
     }
 
     /** He himself is not where he stands in the world while the film has him. */
+    /** He is in the film just now, and what is about him with him. */
+    static boolean hides(net.minecraft.world.entity.Entity e) {
+        return now != null && e.getId() == entity;
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void hide(RenderLivingEvent.Pre<?, ?> e) {
         if (now != null && drawn == null && (e.getEntity().getId() == entity || e.getEntity() == Minecraft.getInstance().player)) {      // (nor does he who watches stand in the picture)

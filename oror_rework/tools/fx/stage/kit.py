@@ -101,6 +101,8 @@ class Film:
     # ---- for the previewer
     def pack(self, d):
         import re, time
+        if self.j['kind'] == 'intro' and self.j.get('name') and not getattr(self, 'signed', False):         # when his name is said, his own sign opens about him (emblems.py)
+            import emblems; self.signed = True; self.j['who'] in emblems.E and emblems.add(self, self.j['name'] - 6)
         os.makedirs(d, exist_ok=True); P = B.Pictures(); sets = {}; t0 = time.time(); used = {t.get('mesh') for t in self.pre + self.j['things']}; allk = {k: v for k, v in self.sets.items() if k in used}; self.own = {}
         for i, (k, (src, amb, lamp, piece, out, eyes, cut)) in enumerate(allk.items()):
             o = got(src); m = None
