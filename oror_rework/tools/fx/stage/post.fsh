@@ -1,6 +1,6 @@
 #version 150
 
-// (r117) What is done to the whole picture. Op: 0 drawn into one point; 1 large dots; 2 light; 3 dark; 4 ink and paper; 5 rush; 6 one colour; 7 turned about.
+// (r117) What is done to the whole picture. Op: 0 drawn into one point; 1 large dots; 2 light; 3 dark; 4 ink and paper; 5 rush; 6 one colour; 7 turned about; 8 as it is.
 uniform sampler2D Sampler0;
 uniform float Op, Amount, Clock;
 uniform vec4 Tint, Eye;
@@ -33,5 +33,6 @@ void main() {
     } else {
         vec3 t = tex(p); c = mix(t, 1.0 - t, clamp(Amount, 0.0, 1.0));
     }
+    if (Op > 7.5) { fragColor = vec4(tex(p) * vertexColor.rgb, vertexColor.a); return; }
     fragColor = vec4(c, 1.0);
 }

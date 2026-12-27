@@ -199,6 +199,17 @@ final class Place {
         this.pal.add(null);
     }
 
+    /** The same, all of one stuff; what is no whole block is not there. */
+    Place of(BlockState s) {
+        Place p = new Place(this.w, this.h, this.d);
+        System.arraycopy(this.at, 0, p.at, 0, this.at.length);
+        for (int k = 1; k < this.pal.size(); k++) {
+            BlockState x = this.pal.get(k);
+            p.pal.add(x != null && (x.is(net.minecraft.tags.BlockTags.LEAVES) || x.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) ? s : null);
+        }
+        return p;
+    }
+
     void put(int x, int y, int z, BlockState s) {
         int k = this.pal.indexOf(s);
         if (k < 0) {

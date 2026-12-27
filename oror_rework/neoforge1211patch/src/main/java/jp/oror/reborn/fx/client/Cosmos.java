@@ -75,12 +75,15 @@ public final class Cosmos {
     private Cosmos() {
     }
 
+    /** (the user: "ムービーはオリジナルで", "なんか違くね", "マイクラらしさが無い") These skies are not shown any more: the films are played with real blocks (movie/client/stage). */
+    private static final boolean SHOWN = false;
+
     public static boolean ready() {
-        return bodies != null && places != null && lay != null && Minecraft.getInstance().options.screenEffectScale().get() > 0.01;
+        return SHOWN && bodies != null && places != null && lay != null && Minecraft.getInstance().options.screenEffectScale().get() > 0.01;
     }
 
     public static boolean has(String who) {
-        return WHOSE.containsKey(who);
+        return SHOWN && WHOSE.containsKey(who);
     }
 
     // ------------------------------------------------------------------------------------- one drawing of one sky

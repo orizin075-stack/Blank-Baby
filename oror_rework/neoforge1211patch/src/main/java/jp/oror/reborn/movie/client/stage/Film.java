@@ -102,7 +102,7 @@ public final class Film {
 
     private static final class Thing {
         String k, src, shape, how, who;
-        int room, into, into2 = -1, n, dots, seed, stepped = -1;
+        int room, into, into2 = -1, n, dots, seed, stepped = -1, sides;
         double on0 = -1e9, on1 = 1e9;
         Track at, rot, size, tint, light, alpha, go, mix, bare, wind, walk;
         float[] mid, amb, lamp, other, dir, box, edge, eyes;
@@ -215,6 +215,7 @@ public final class Film {
             t.n = (int) d(o, "n", 40);
             t.dots = (int) d(o, "dots", 48);
             t.seed = (int) d(o, "seed", 1);
+            t.sides = (int) d(o, "sides", 48);
             if (o.has("on")) {
                 float[] v = fs(o, "on");
                 t.on0 = v[0];
@@ -376,11 +377,11 @@ public final class Film {
         ground();
         List<Thing> sets = new ArrayList<>(now.things.stream().filter(t -> "set".equals(t.k)).toList());
         sets.sort(java.util.Comparator.comparingDouble(t -> now.first(t)));
-        Place land = sets.stream().anyMatch(t -> "land".equals(t.src)) ? Place.land(mc.level, BlockPos.containing(from), !sky) : null;
+        Place land = sets.stream().anyMatch(t -> t.src.startsWith("land")) ? Place.land(mc.level, BlockPos.containing(from), !sky) : null;
         for (Thing t : sets) {
             MAKING.computeIfAbsent(t.key, k -> CompletableFuture.supplyAsync(() -> {
                 try {
-                    return ("land".equals(t.src) ? land : Place.read(t.src)).lay(t.amb, t.lamp, t.out, t.eyes, t.cut);
+                    return ("land".equals(t.src) ? land : t.src.startsWith("land@") ? land.of(block(t.src.substring(5))) : Place.read(t.src)).lay(t.amb, t.lamp, t.out, t.eyes, t.cut);
                 } catch (java.io.IOException | RuntimeException ex) {
                     org.slf4j.LoggerFactory.getLogger("OROR Film").error("set {}", t.src, ex);
                     return null;
@@ -600,7 +601,7 @@ public final class Film {
     /** He himself is not where he stands in the world while the film has him. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void hide(RenderLivingEvent.Pre<?, ?> e) {
-        if (now != null && drawn == null && e.getEntity().getId() == entity) {
+        if (now != null && drawn == null && (e.getEntity().getId() == entity || e.getEntity() == Minecraft.getInstance().player)) {      // (nor does he who watches stand in the picture)
             e.setCanceled(true);
         }
     }
@@ -683,12 +684,15 @@ public final class Film {
 
     /** The picture as it is. */
     private static void show(int tex) {
-        RenderSystem.setShaderTexture(0, tex);
+        sheet(plain(tex));
+    }
+
+    /** A picture as it is, whole (the game's own shader leaves out every dot without an alpha, such as the void under the world's edge). */
+    private static ShaderInstance plain(int tex) {
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        ShaderInstance s = RenderSystem.getShader();
-        s.setSampler("Sampler0", tex);
-        sheet(s);
+        RenderSystem.setShaderTexture(0, tex);
+        post.safeGetUniform("Op").set(8F);
+        return post;
     }
 
     private RenderTarget target(int n, int w, int h) {
@@ -948,9 +952,7 @@ public final class Film {
             }
             RenderSystem.setShaderTexture(0, ResourceLocation.withDefaultNamespace(l.moon ? "textures/environment/moon_phases.png" : "textures/environment/sun.png"));
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-            int id = Minecraft.getInstance().getTextureManager().getTexture(ResourceLocation.withDefaultNamespace(l.moon ? "textures/environment/moon_phases.png" : "textures/environment/sun.png")).getId();
             ShaderInstance sh = RenderSystem.getShader();
-            sh.setSampler("Sampler0", id);
             lay(b, sh, v, y.lens);
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
         }
@@ -977,7 +979,7 @@ public final class Film {
                             haze(y, o.nofog);
                             RenderSystem.setShaderColor(c[0], c[1], c[2], 1);
                             Matrix4f w = stand(o.at, o.rot, o.size, null, t);
-                            if ("land".equals(o.src)) {                 // (it lies along the world's axes, and he stands somewhere on his block)
+                            if (o.src.startsWith("land")) {                 // (it lies along the world's axes, and he stands somewhere on his block)
                                 w.rotateY((float) Math.toRadians(turn)).translate((float) (.5 - fr(from.x)), (float) -fr(from.y), (float) (.5 - fr(from.z)));
                             }
                             w.translate(-o.mid[0], -o.mid[1], -o.mid[2]);
@@ -1011,7 +1013,7 @@ public final class Film {
     /** Where each slice of a set stands beside its place just now (player.js: sliceAt). */
     private static Matrix4f[] ways(Thing o, Place.Mesh m, double t) {
         Matrix4f[] out = new Matrix4f[m.solid.length];
-        double v = Track.at(o.move, t, 1)[0], A = o.amp, a0 = "land".equals(o.src) ? Math.toRadians(turn) : 0, cs = Math.cos(a0), sn = Math.sin(a0);
+        double v = Track.at(o.move, t, 1)[0], A = o.amp, a0 = o.src.startsWith("land") ? Math.toRadians(turn) : 0, cs = Math.cos(a0), sn = Math.sin(a0);
         for (int i = 0; i < out.length; i++) {
             float[] q = m.mids[i];
             double h = hash(i, 31), h2 = hash(i, 32), h3 = hash(i, 33), ex = q[0] - o.mid[0], ez = q[2] - o.mid[2], dx = ex * cs + ez * sn, dz = ez * cs - ex * sn;      // (the place itself lies along the world's axes: its sides are reckoned by the film's)
@@ -1020,8 +1022,9 @@ public final class Film {
                     double a = Mth.clamp((v * (1 + o.over_) - i / (double) out.length) / o.over_, 0, 1);
                     out[i] = a <= 0 ? null : new Matrix4f().translate(0, (float) (A * (1 - Track.ease('o', a))), 0);
                 }
+                case "gone" -> out[i] = v * (1 + o.over_) > i / (double) out.length + o.over_ ? null : new Matrix4f();
                 case "lift" -> {
-                    double e = Track.ease('s', Mth.clamp(v * 1.35 - h * .35, 0, 1));
+                    double e = dz > 5 ? 0 : Track.ease('s', Mth.clamp(v * 1.35 - h * .35, 0, 1));
                     out[i] = new Matrix4f().translate(0, (float) (A * e * (.35 + .9 * h2)), 0).translate(q[0], q[1], q[2]).rotateY((float) ((h3 - .5) * e * .5)).rotateX((float) ((h2 - .5) * e * .35)).rotateZ((float) ((h - .5) * e * .35)).translate(-q[0], -q[1], -q[2]);
                 }
                 case "part" -> {
@@ -1047,8 +1050,10 @@ public final class Film {
         Matrix4f m = stand(o.at, o.rot, o.size, null, t);
         RenderSystem.disableCull();
         BufferBuilder q = quads(DefaultVertexFormat.POSITION_TEX_COLOR);
-        for (int i = 0; i < 48; i++) {
-            float a0 = i / 48F * Mth.TWO_PI, a1 = (i + 1) / 48F * Mth.TWO_PI;
+        int n = o.sides;
+        float tw = n == 4 ? Mth.HALF_PI / 2 : 0;
+        for (int i = 0; i < n; i++) {
+            float a0 = tw + i / (float) n * Mth.TWO_PI, a1 = tw + (i + 1) / (float) n * Mth.TWO_PI;
             q.addVertex(m, 0, 0, 0).setUv(0, 0).setColor(-1);
             q.addVertex(m, Mth.cos(a0), Mth.sin(a0), 0).setUv(1, 0).setColor(-1);
             q.addVertex(m, Mth.cos(a1), Mth.sin(a1), 0).setUv(1, 0).setColor(-1);
@@ -1060,12 +1065,12 @@ public final class Film {
             RenderSystem.setShaderColor(c[0], c[1], c[2], 1);
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
             ShaderInstance s = RenderSystem.getShader();
-            s.setSampler("Sampler0", white());
+            RenderSystem.setShaderTexture(0, white());
             lay(q, s, y.view, y.lens);
             RenderSystem.setShaderColor(1, 1, 1, 1);
         } else {
-            pane.setSampler("Sampler0", a.getColorTextureId());
-            pane.setSampler("Sampler1", (b == null ? a : b).getColorTextureId());
+            RenderSystem.setShaderTexture(0, a.getColorTextureId());     // (a draw takes its samplers from here, whatever the shader was told)
+            RenderSystem.setShaderTexture(1, (b == null ? a : b).getColorTextureId());
             pane.safeGetUniform("Size").set((float) y.w, (float) y.h);
             pane.safeGetUniform("Life").set((float) t);
             pane.safeGetUniform("Mix").set(b == null ? 0F : Track.at(o.mix, t, 0)[0]);
@@ -1299,12 +1304,7 @@ public final class Film {
 
     // ------------------------------------------------------------------------------------- the whole picture
     private static void flat(BufferBuilder b, int tex, Matrix4f lens) {
-        RenderSystem.setShaderColor(1, 1, 1, 1);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        ShaderInstance s = RenderSystem.getShader();
-        s.setSampler("Sampler0", tex);
-        RenderSystem.setShaderTexture(0, tex);
-        lay(b, s, SAME, lens);
+        lay(b, plain(tex), SAME, lens);
     }
 
     private void act(Post o, double t, int src, Eye y, float asp, List<Integer> need) {
@@ -1332,7 +1332,7 @@ public final class Film {
                     case "tone" -> 6;
                     default -> 7;
                 };
-                post.setSampler("Sampler0", src);
+                RenderSystem.setShaderTexture(0, src);
                 post.safeGetUniform("Op").set((float) op);
                 post.safeGetUniform("Amount").set(v);
                 post.safeGetUniform("Clock").set((float) (t / 20));

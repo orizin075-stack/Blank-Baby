@@ -83,8 +83,10 @@ public final class RelicUltimate {
         // (r117) in acts: he stands still and the world grows dark; it gathers; one cut, for two frames in black and white; nothing moves; and then it breaks
         LivingEntity first = RelicTech.focus(c, 48.0);
         double reach = first == null ? 14 : first.distanceTo(p);
-        // (r117) with its film there is an act under the character's own sky before the cut (MovieClient: ART_SKY, ART_CUT, ART_BREAK): all that follows comes so much later
-        final int wait = p instanceof net.minecraft.server.level.ServerPlayer sp && jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach) ? 30 : 0;
+        final int wait = 0;
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+            jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach);
+        }
         RelicMotion.crown(sl, p, info.character, wait);
         RelicFx.send(p, HUSH, colour, p.position(), dir, 24.0F, 58 + wait, 0, 0, "");
         // 0–20: the stance
@@ -116,9 +118,6 @@ public final class RelicUltimate {
         });
         // 61–100: the attack and the finish
         RelicTech.later(sl, 61 + wait, () -> {
-            if (info.character != null) {                                // for all who stand by, the sky changes with the cut
-                jp.oror.reborn.movie.Movies.sky(sl, info.character, p.position(), 128, 150, wait > 0 && p instanceof net.minecraft.server.level.ServerPlayer me ? me : null);
-            }
             Vec3 at = point(c), side = new Vec3(-dir.z, 0, dir.x);
             side = side.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : side.normalize();
             RelicFx.send(p, INK, colour, at, dir, 1.0F, 3, 0, 0, "");

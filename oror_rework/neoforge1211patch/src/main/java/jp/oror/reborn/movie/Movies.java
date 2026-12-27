@@ -66,8 +66,8 @@ public final class Movies {
     private static final Set<UUID> MET = new HashSet<>();
     public static int played, cards, skips;
 
-    /** (r117) How long they are: each has an act under its one's own sky now (fx/client/Cosmos, MovieClient.shot). */
-    static final int INTRO = 222, FALL = 146, ART = 142;
+    /** How long they are, where one has no film of real blocks (Reels). */
+    static final int INTRO = 160, FALL = 100, ART = 112;
 
     private Movies() {
     }
@@ -282,7 +282,6 @@ public final class Movies {
         if (e.getEntity() instanceof SupremeEntity god && god.level() instanceof ServerLevel level && god.owner == null && !god.arena) {
             PHASE.remove(god.getUUID());
             film(level, "fall", who(god), god, god.position(), god.getYRot(), FALL, false);
-            sky(level, who(god), god.position(), 160, 260, null);
         }
     }
 

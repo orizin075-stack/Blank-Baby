@@ -53,7 +53,7 @@ class Film:
     def _mesh(self, src, amb, lamp, piece=None, out=True, eyes=None, cut=None): k = f'{src}|{amb}|{lamp}|{piece}|{out}|{hash(eyes)}|{cut}'; self.sets.setdefault(k, (src, amb, lamp, piece, out, eyes, cut)); return k
     def set(self, src, at=(0, 0, 0), mid=None, amb=(1, 1, 1), lamp=(1, .72, .38), out=True, piece=None, pre=False, move=None, **kw):
         """move: dict(by, n, how, v, amp, span): it is laid in slices (by 'y': layers from below; 'r': rings from the middle; 'z', 'x': rows; 'c<size>': squares of the ground), and each goes its own way: how 'fall' (each comes down into its place), 'lift', 'part' (to both sides), 'out', 'glitch'."""
-        o = got(src); mid = mid if mid is not None else LAND_MID if src == 'land' else [o.w / 2, 0, o.d / 2]; cut = None
+        o = got(src); mid = mid if mid is not None else LAND_MID if src.split('@')[0] == 'land' else [o.w / 2, 0, o.d / 2]; cut = None
         if move: move = dict(dict(by='y', n=16, how='fall', amp=6, span=.25), **move); cut = (move['by'], move['n'], tuple(mid)); kw['move'] = move
         t = dict(k='set', src=src, at=at, mid=list(mid), amb=list(amb), lamp=list(lamp), out=out, mesh=self._mesh(src, tuple(amb), tuple(lamp), piece, out, None, cut), **kw)
         if piece: t['piece'] = piece
@@ -83,7 +83,7 @@ class Film:
             return out
         T = np.arange(0, self.j['ticks'], 2); W = [wanted(t) for t in T]; C = [track(self.j['cam'], t) for t in T]
         for o in self.j['things']:
-            if o['k'] != 'set' or not o.get('room') or o.get('move') or o['src'] == 'land' or any(moves(o.get(q)) for q in ('at', 'rot', 'size')): continue
+            if o['k'] != 'set' or not o.get('room') or o.get('move') or o['src'].split('@')[0] == 'land' or any(moves(o.get(q)) for q in ('at', 'rot', 'size')): continue
             a, ro, sz = track(o.get('at'), 0, [0, 0, 0]), track(o.get('rot'), 0, [0, 0, 0]), track(o.get('size'), 0, [1])[0]; y = math.radians(ro[0])
             if any(ro[1:]): continue
             P = [np.array(c[:3]) - a for c, w in zip(C, W) if o['room'] in w]
@@ -129,7 +129,7 @@ class Film:
     def trim(self, d, over=6000, step=1, spread=0):
         """The sets as light as they can be: of each only what the eye ever sees (kept as films/<who>_<n>)."""
         import subprocess, time
-        t0 = time.time(); names = [k for k in self.own if len(self.own[k]) > over and self.sets[k][6] is None and self.sets[k][0] != 'land' and any(t.get('mesh') == k and t.get('room') for t in self.j['things']) and not any(t.get('mesh') == k and not t.get('room') for t in self.pre + self.j['things'])]; json.dump(names, open(f'{d}/trim.json', 'w')); print('to trim', len(names))
+        t0 = time.time(); names = [k for k in self.own if len(self.own[k]) > over and self.sets[k][6] is None and self.sets[k][0].split('@')[0] != 'land' and any(t.get('mesh') == k and t.get('room') for t in self.j['things']) and not any(t.get('mesh') == k and not t.get('room') for t in self.pre + self.j['things'])]; json.dump(names, open(f'{d}/trim.json', 'w')); print('to trim', len(names))
         if not names: return self.eyes()
         subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stage.js'), d, f'{d}/seen.json', 'seen', str(step)], check=True, timeout=110, stdout=subprocess.DEVNULL); R = json.load(open(f'{d}/seen.json')); size = 0
         for i, (k, s) in enumerate(zip(names, R)):
@@ -152,6 +152,8 @@ def slices(o, own, by, n, mid):
 LAND, LAND_MID = 72, (36.5, 17, 36.5)                                                             # the place itself, as it is copied out of the world (Place.land): so many blocks wide, he stands in its middle upon y = 17
 GOT = {}
 def got(src):
+    if src.startswith('land@') and src not in GOT:                                               # the same place, all of one stuff (what is no whole block is not there)
+        m = got('land'); o = B.Set(m.w, m.h, m.d); s = o.s(src[5:]); k = np.array([0] + [s if B.shape(n) is None or 'leaves' in n else 0 for n in m.pal[1:]], np.int32); o.at = k[m.at]; GOT[src] = o
     if src == 'land' and src not in GOT: import films_a; m = got(films_a.meadow()); o = B.Set(LAND, 60, LAND); q = m.at[0:60, 75 - 36:75 + 36, 75 - 36:75 + 36]; o.pal, o.idx = list(m.pal), dict(m.idx); o.at[2:2 + min(58, q.shape[0])] = q[:58]; GOT[src] = o
     if src not in GOT: GOT[src] = B.load(src)
     return GOT[src]

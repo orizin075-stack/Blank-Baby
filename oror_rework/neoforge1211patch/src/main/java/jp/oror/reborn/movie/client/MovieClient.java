@@ -100,12 +100,12 @@ public final class MovieClient {
 
     // ------------------------------------------------------------------------------------- (r117) the act under the great skies (fx/client/Cosmos)
     /** The crowning art: 0 the stance; ART_SKY its sky; ART_CUT the cut, at which the sky breaks; ART_BREAK all breaks. (RelicUltimate has the same.) */
-    private static final int ART_SKY = 22, ART_CUT = 90, ART_BREAK = 114;
+    private static final int ART_SKY = 8, ART_CUT = 60, ART_BREAK = 84;
     /** A god's coming begins with its sky. */
     private static final int LEAD = 62;
 
     private static int lead(MovieNet.Play p) {
-        return film == null && p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
+        return film == null && jp.oror.reborn.fx.client.Cosmos.has(one(p)) && p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
     }
 
     private static String one(MovieNet.Play p) {
@@ -345,12 +345,12 @@ public final class MovieClient {
         } else if (p.kind().equals("art")) {                            // still; it gathers; one cut; nothing; and it breaks
             switch (t) {
                 case 10 -> sound(SoundEvents.WARDEN_HEARTBEAT, 1.2F, 0.65F);
-                case 20 -> {
+                case 14 -> {
                     sound(SoundEvents.BELL_RESONATE, 0.9F, 1.4F);
                     sound(SoundEvents.CONDUIT_ACTIVATE, 1F, 0.5F);
                 }
-                case 38 -> sound(SoundEvents.BEACON_POWER_SELECT, 0.9F, 0.5F);
-                case 58 -> sound(SoundEvents.WARDEN_SONIC_CHARGE, 0.9F, 0.7F);
+                case 26 -> sound(SoundEvents.BEACON_POWER_SELECT, 0.9F, 0.5F);
+                case 40 -> sound(SoundEvents.WARDEN_SONIC_CHARGE, 0.9F, 0.7F);
                 case ART_CUT -> {
                     shatter();
                     sound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4F, 0.55F);
