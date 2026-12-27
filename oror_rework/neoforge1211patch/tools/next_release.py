@@ -59,6 +59,7 @@ def small(name, data):
 buf = io.BytesIO()
 with zipfile.ZipFile(buf, 'w') as jar:
     names = set()
+    laid = []
     for info in shipped.infolist():
         data = shipped.read(info.filename)
         c = ci_info.get(info.filename)
@@ -80,14 +81,17 @@ with zipfile.ZipFile(buf, 'w') as jar:
         ni = zipfile.ZipInfo(info.filename, date_time=info.date_time)
         ni.compress_type = info.compress_type
         ni.external_attr = info.external_attr
-        jar.writestr(ni, data)
+        laid.append((ni, data))
         names.add(info.filename)
     for c in ci.infolist():
         if c.filename not in names and not c.is_dir() and (c.filename.endswith('.class') or c.filename.startswith('data/') or c.filename in fresh):
             ni = zipfile.ZipInfo(c.filename, date_time=c.date_time)
             ni.compress_type = zipfile.ZIP_DEFLATED
-            jar.writestr(ni, small(c.filename, ci.read(c)))
+            laid.append((ni, small(c.filename, ci.read(c))))
             added.append(c.filename)
+    import squeeze
+    for (ni, _), data in zip(laid, squeeze.all_of([(ni.filename, d) for ni, d in laid])):
+        jar.writestr(ni, data)
 jar_bytes = buf.getvalue()
 
 hist_old = next(n for n in zin.namelist() if n.startswith('overrides/README_OROR_HISTORY_r45-'))

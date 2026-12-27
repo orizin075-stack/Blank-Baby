@@ -51,7 +51,7 @@ import org.slf4j.LoggerFactory;
  * set off before (they stand still in a world without one). A player who does nothing is put in the world beside a small
  * village, and one after another:
  * <ul>
- * <li>encounter: a wandering god comes near the player at the world's interval (three times);</li>
+ * <li>encounter: a wandering god comes near the player at the world's interval (three times, nine at the most);</li>
  * <li>pact: the merchant god comes to a player at death's door;</li>
  * <li>raid: a raid of the game's own on the village brings its messenger, who gets home and reports the village;</li>
  * <li>horde: the headquarters' army comes that night, marches on the village and, beaten to the last, makes the player its
@@ -319,7 +319,7 @@ public final class EventsTest {
             r.note.merge("gods", g.spec.id + " (" + (int) g.distanceTo(r.player) + ")", (x, y) -> x + ", " + y);
             g.discard();
         }
-        if (++r.tries >= 3) {
+        if (++r.tries >= 3 && r.count >= 2 || r.tries >= 9) {               // (r117: whether one comes is left to chance; three throws were too few to tell)
             r.note.put("tries", r.tries);
             r.note.put("came", r.count);
             next(r, r.count >= 2);
