@@ -166,6 +166,8 @@ final class Workshop {
     }
 
     private final List<Post> posts = new ArrayList<>();
+    /** For the check: what was made here, wherever it went (planks go into their buildings, if no chest takes them). */
+    final Map<Job, Integer> did = new EnumMap<>(Job.class);
     private int seen = -1;
     private long mustered, mended, spoken;
     private String said = "";
@@ -491,6 +493,7 @@ final class Workshop {
                     if (!got.isEmpty()) {
                         if (!p.make.of.contains(got.getItem())) {
                             MADE.merge(p.job, got.getCount(), Integer::sum);
+                            this.did.merge(p.job, got.getCount(), Integer::sum);
                         }
                         p.bag.add(got);
                         Crew.tool(p.hand.mob, got.copyWithCount(1));
@@ -535,6 +538,7 @@ final class Workshop {
                 if (!got.isEmpty()) {
                     if (!got.is(net.minecraft.tags.ItemTags.LOGS)) {
                         MADE.merge(p.job, got.getCount(), Integer::sum);
+                        this.did.merge(p.job, got.getCount(), Integer::sum);
                         r.store += got.getCount() / 3.0;                // (planks are what they build with: what the saw saves of the wood goes into their buildings)
                     }
                     add(p.bag, got);

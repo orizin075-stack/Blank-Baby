@@ -258,7 +258,7 @@ public final class WorkshopTest {
                     if (now % 5 == 0) {
                         s.realm.shop.tick(l, s.realm, now);
                     }
-                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0 && made(l, s, PLANKS) >= 24 && made(l, s, "minecraft:cooked_beef") >= 8;
+                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0 && Math.max(made(l, s, PLANKS), s.realm.shop.did.getOrDefault(Workshop.Job.SAW, 0)) >= 24 && made(l, s, "minecraft:cooked_beef") >= 8;
                 }
                 if (!all && now - r.began < LONG) {
                     return;
@@ -271,7 +271,7 @@ public final class WorkshopTest {
                         continue;
                     }
                     int flour = made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread"), bread = made(l, s, "minecraft:bread"), plates = made(l, s, "create:iron_sheet"), alloy = made(l, s, "create:andesite_alloy");
-                    int planks = made(l, s, PLANKS), meat = made(l, s, "minecraft:cooked_beef");
+                    int planks = Math.max(made(l, s, PLANKS), s.realm.shop.did.getOrDefault(Workshop.Job.SAW, 0)), meat = made(l, s, "minecraft:cooked_beef");
                     Realms.LOG.info("WORKSHOP-MADE {\"planks\":" + planks + ",\"meat\":" + meat + ",\"style\":\"{}\",\"flour\":{},\"bread\":{},\"plates\":{},\"alloy\":{},\"parts\":{},\"seconds\":{},\"people\":\"{}\"}", s.realm.style, flour, bread, plates, alloy, Workshop.parts(l, s.realm, false),
                         (now - r.began) / 20, s.people.stream().map(m -> (dead(m) ? "dead " : "") + m.blockPosition().toShortString()).toList());
                     if (flour < 8 || plates < 8 || alloy < 4 || bread < 1 || planks < 24 || meat < 8) {
@@ -328,6 +328,7 @@ public final class WorkshopTest {
         }
         s.realm.store = 100;
         WorkshopShow.stock(l, s.realm);
+        s.realm.shop.did.clear();
         BlockPos at = Works.door(s.lot);
         for (int i = 0; i < 8; i++) {
             Mob m = s.realm.dark ? EntityType.VINDICATOR.create(l) : EntityType.VILLAGER.create(l);
