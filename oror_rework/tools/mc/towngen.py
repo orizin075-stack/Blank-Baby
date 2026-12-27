@@ -213,7 +213,7 @@ class Homes(K.Town):
         for y in ([S + 5, S] if storeys > 1 else [S]):
             for x, z in ((x0 + w - 2, z0 + d - 2), (x0 + 1, z0 + d - 2), (x0 + w - 2, z0 + 1), (x0 + 1, z0 + 1)):
                 if n < 4 and c.get(x, y, z) is None and c.get(x, y + 1, z) is None and c.get(x, y - 1, z) and sum(1 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if c.get(x + a, y, z + b) is None) >= 1 \
-                        and not any((c.get(x + a, y, z + b) or '').find('door') >= 0 for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                        and not any('door' in (c.get(x + a, y, z + b) or '') or 'ladder' in (c.get(x + a, y, z + b) or '') + (c.get(x + a, y - 1, z + b) or '') for a in (-1, 0, 1) for b in (-1, 0, 1)):       # (nor on the ladder's head)
                     c.keep('home', x, y, z, 'south', 'barrel'); n += 1
         return True
 
