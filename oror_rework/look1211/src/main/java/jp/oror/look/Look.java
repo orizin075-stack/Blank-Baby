@@ -1252,7 +1252,15 @@ public final class Look {
                         command(server, String.format(java.util.Locale.ROOT, "execute positioned %.2f %.2f %.2f run oror ship show %s", Math.floor(sx) + Double.parseDouble(w[2]), 185 + Double.parseDouble(w[3]), Math.floor(sz) + Double.parseDouble(w[4]), w[1]));
                     }));
                     at[0] += 40;
-                } else if (w[0].equals("V")) {                              // V <name> <x> <y> <z> <yaw> <pitch>
+                } else if (w[0].equals("C")) {                              // (r117) C <ticks> <command>: said from the stage's corner, then so long a wait
+                    String c = String.join(" ", java.util.Arrays.copyOfRange(w, 2, w.length));
+                    plan(at[0], () -> server.execute(() -> command(server, String.format("execute positioned %d 185 %d run %s", (int) Math.floor(sx), (int) Math.floor(sz), c))));
+                    at[0] += Integer.parseInt(w[1]);
+                } else if (w[0].equals("V") || w[0].equals("W")) {          // V <name> <x> <y> <z> <yaw> <pitch>; W the same, then <ticks before the picture> <command>
+                    if (w[0].equals("W")) {
+                        String c = String.join(" ", java.util.Arrays.copyOfRange(w, 8, w.length));
+                        plan(at[0] + 64 - Integer.parseInt(w[7]), () -> server.execute(() -> command(server, String.format("execute positioned %d 185 %d run %s", (int) Math.floor(sx), (int) Math.floor(sz), c))));
+                    }
                     double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
                     float yaw = Float.parseFloat(w[5]), pitch = Float.parseFloat(w[6]);
                     plan(at[0], () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f %.1f %.1f", mc.player.getGameProfile().getName(), Math.floor(sx) + vx, 185 + vy, Math.floor(sz) + vz, yaw, pitch))));
