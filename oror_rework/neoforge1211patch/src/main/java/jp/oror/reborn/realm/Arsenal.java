@@ -87,16 +87,31 @@ final class Arsenal {
                 }
             }
         }
-        if (!r.has("forge") || r.store < (fast ? 0 : 400) || !Sbw.present()) {
+        if (!r.has("forge") || r.store < (fast ? 0 : 200) || !Sbw.present()) {
             return;
         }
         List<Entity> have = machines(l, r);
         long air = have.stream().filter(Arsenal::flies).count(), ground = have.size() - air;
         Style s = Style.of(r);
+        if (ground >= tanks(r) && air >= helis(r)) {
+            return;
+        }
+        // (r116) with plates and alloy from the workshop the next is ready in half the time, and for half of what it takes else
+        boolean parts = !fast && Workshop.parts(l, r, false);
+        if (!parts && r.store < (fast ? 0 : 400)) {
+            return;
+        }
+        int made = r.made;
         if (ground < tanks(r)) {
             build(l, r, pick(l, s.tanks()), 3, false);
-        } else if (air < helis(r)) {
+        } else {
             build(l, r, pick(l, s.helis()), 4, true);
+        }
+        if (parts && r.made > made) {
+            Workshop.parts(l, r, true);
+            r.store += 200;
+            r.nextMade = now + 9000;
+            Realms.LOG.info("REALM-MACHINE-PARTS {\"place\":\"{}\",\"made\":{}}", Realms.name(l, r), r.made);
         }
     }
 

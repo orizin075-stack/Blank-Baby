@@ -1,0 +1,90 @@
+"""workshop.py (r116, the user: "CreateModとかも村人が使ったりできるようにしたいけど重いよね"): the place where the villagers work the machines of the pack's Create, one for each of the eleven countries.
+A house of the country's own kind for the store and the accounts, and beside it a hall on posts, open to the street, so that one sees the wheels go round and who turns them:
+- a water wheel, five blocks across, on a race that comes over a trestle behind and runs off to the street beneath it (its spring is under a lid: open water would freeze in the north);
+- its shaft through the hall, under the beams, with two presses and a flywheel at the end; under each press a depot;
+- two cranks that only turn while somebody stands at them: one drives the mill, one the mixer over its basin.
+Nothing here moves by itself but the wheel and its shaft; what is ground, pressed or mixed is what a villager has brought (realm/Workshop.java). No blocks of our own, no beasts, no clocks."""
+from shops import *  # noqa: F401,F403
+import shops as SH
+
+C = 'create:'
+CHUTE = dict(folk='spruce', folk_wa='dark_oak', folk_heian='spruce', folk_kara='dark_oak', folk_sand='acacia', folk_terra='oak', folk_snow='spruce', folk_jungle='jungle', dark='dark_oak', dark_ash='crimson', dark_ice='birch')
+WHEEL = dict(folk='spruce', folk_wa='dark_oak', folk_heian='spruce', folk_kara='mangrove', folk_sand='acacia', folk_terra='oak', folk_snow='birch', folk_jungle='jungle', dark='dark_oak', dark_ash='crimson', dark_ice='birch')
+
+
+def machines(k, A, x0, z0, n, d, h):
+    """All that turns, in a hall x0..x0+n by z0..z0+d whose tie beams lie at h."""
+    g = k.g; Q = [q for q in k.posts(d, 4)]; zb, zf = z0 + Q[1], z0 + Q[-2]; X = lambda i: x0 + i; w = CHUTE[A.n]; wx = x0 + n + 3; cy = 4; case = C + 'andesite_casing'
+    if zf - zb < 4: zf = z0 + d - 2
+    g_ = lambda x, y, z, s, be=None: g.set(x, y, z, s, be)
+    # the beams the machines hang from, from post to post (or on posts of their own)
+    for z in (zb, zf):
+        for x in range(X(0), X(n) + 1): g_(x, cy + 2, z, k.log('x'))
+        for x in (X(0), X(n)):
+            for y in range(1, cy + 2): g_(x, y, z, A.pillar(k)) if y > 1 else g_(x, y, z, '#base')
+    # the shaft of the wheel, through the posts at both ends of it
+    ends = {X(2): C + 'flywheel[axis=x]', X(5): C + 'mechanical_press[facing=east]', X(9): C + 'mechanical_press[facing=east]', X(11): C + 'speedometer[axis_along_first=true,facing=south]', X(n): C + 'andesite_encased_shaft[axis=x]'}
+    for x in range(X(2), wx): g_(x, cy, zb, ends.get(x, C + 'shaft[axis=x]'))
+    for i in (5, 9):
+        g_(X(i), cy + 1, zb, case); g_(X(i), 1, zb, case); g_(X(i), 2, zb, C + 'depot[waterlogged=false]')
+        for q in (-1, 1): g_(X(i + q), 1, zb, k.wsb('top'))                    # a shelf on either hand, for what waits and what is done
+    g_(X(4), 2, zb, 'iron_bars'); g_(X(10), 2, zb, 'iron_bars') if False else None; g_(X(4), 2, zb, AIR)
+    # the mill and its crank, the mixer and its own
+    a = 3; g_(X(a), 1, zf, Mat('base').b); g_(X(a), 2, zf, C + 'millstone'); g_(X(a + 1), 1, zf, Mat('base').b); g_(X(a + 1), 2, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(a + 1), 3, zf, C + 'hand_crank[facing=up,waterlogged=false]')
+    b = 9; g_(X(b), 1, zf, case); g_(X(b), 2, zf, C + 'basin[facing=down]'); g_(X(b), cy, zf, C + 'mechanical_mixer'); g_(X(b), cy + 1, zf, case); g_(X(b + 1), cy + 1, zf, case); g_(X(b + 1), cy, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(b + 1), 3, zf, C + 'hand_crank[facing=down,waterlogged=false]')
+    # the wheel in its race: a trestle, a covered spring, the fall behind the wheel, the bed under it, the run to the street
+    be = {'id': C + 'large_water_wheel', 'Material': {'Name': 'minecraft:%s_planks' % WHEEL[A.n]}}; g_(wx, cy, zb, C + 'large_water_wheel[axis=x,extension=false]', be); plank, tr = '%s_planks' % w, '%s_trapdoor' % w; src = zb - 5; S_ = Mat('base')
+    for z in range(src - 1, zb - 1):                                            # the chute at the wheel's top: a bed, two sides
+        deep = z >= zb - 2
+        if not deep: g_(wx, 5, z, plank)
+        for s in (-1, 1): g_(wx + s, 6, z, '%s[facing=%s,half=bottom,open=true,powered=false,waterlogged=false]' % (tr, 'west' if s < 0 else 'east')) if False else g_(wx + s, 6, z, plank if z < src + 2 else '%s_slab[type=bottom,waterlogged=false]' % w)
+    for z in (src, src + 1): g_(wx, 6, z, 'water[level=0]'); g_(wx, 7, z, plank); [g_(wx + s, 7, z, '%s_slab[type=bottom,waterlogged=false]' % w) for s in (-1, 1)]
+    g_(wx, 6, src - 1, plank); g_(wx, 7, src - 1, '%s_slab[type=bottom,waterlogged=false]' % w)
+    for z in (src, zb - 3):                                                     # what carries it
+        for s in (-1, 1): [g_(wx + s, y, z, k.log() if y > 1 else S_.b) for y in range(1, 6)]
+    for y in range(2, 5): g_(wx, y, zb - 3, plank)                             # the board the water falls down
+    end = z0 + d + 1
+    for z in range(zb - 3, end + 1):
+        g_(wx, 1, z, S_.b)
+        for s in (-1, 1): g_(wx + s, 1, z, S_.b); g_(wx + s, 2, z, S_.sb('bottom') if zb - 2 < z < end and z != zb else S_.b)
+    g_(wx, 2, end, S_.b)
+    for z in range(zb + 1, end): g_(wx, 2, z, AIR)
+    for s in (-1, 1): g_(wx + s, 3, zb, S_.b) if s > 0 else None                # the far bearing
+    g_(wx + 1, 2, zb, S_.b); g_(wx + 1, 4, zb, C + 'andesite_encased_shaft[axis=x]'); g_(wx + 1, 5, zb, S_.sb('bottom'))
+    k.floors.update({(x, z): 0 for x in range(X(0), X(n) + 1) for z in range(z0, z0 + d + 1)}); return zb, zf, wx, end
+
+
+def workshop(A):
+    k = A.H('workshop', 514); A.col = A.c[0]; g = k.g; F = k.P.get('fence', 'oak_fence')
+    a = (19, 14, 27, 23) if A.n not in ('folk_kara',) else (18, 14, 26, 23); y, b = A.house(k, a, 1 if A.f0 == 3 else 2, 23, 'x' if A.f0 == 3 else 'z', A.tone()[0]); z = b + 1
+    x0 = a[2] + 3 + (1 if A.f0 == 3 or A.n in EAST else 0); n, d, h = 13, 10, 7; z0 = 13
+    A.open(k, (x0, z0, x0 + n, z0 + d), h, 'x', A.tone()[1], 4)
+    zb, zf, wx, end = machines(k, A, x0, z0, n, d, h)
+    # a wall at its back, with the stores before it
+    for x in range(x0, x0 + n + 1): [g.set(x, v, z0, '#wall' if (x - x0) % 4 else A.pillar(k)) for v in range(1, 5)]
+    for i, x in enumerate(range(x0 + 1, x0 + n)):
+        if i in (1, 5, 9): k.chest(x, 1, z0 + 1, 'south')
+        elif i in (2, 6, 10): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
+    k.pavement(18, min(z, z0 + d + 1), wx + 1, z + 4); k.start = (x0 + 6, 1, z0 + d + 1); k.hall = (x0 - 1, z0, x0 + n + 1, z0 + d + 2)
+    for x in (x0 + 1, x0 + 7, x0 + n - 1): g.put(x, h - 1, zf - 2, lantern(k.P['lamp'], True))
+    g.put(x0 + 12, 1, z0 + 1, 'smithing_table'); g.put(x0 + 6, 1, z0 + d - 1, AIR); return k
+
+
+def made(A):
+    """Furnished; but where they stand at the machines nothing is set down but what the hall was drawn with."""
+    k = workshop(A); g = k.g; x0, z0, x1, z1 = k.hall; was = {c for c, s in g.c.items() if s != AIR and x0 <= c[0] <= x1 and z0 <= c[2] <= z1}; left = k.furnish(ITEMS['workshop'])
+    for c, s in list(g.c.items()):
+        if c not in was and s != AIR and x0 <= c[0] <= x1 and z0 <= c[2] <= z1 and 1 <= c[1] <= 5 and 'light[' not in s: g.set(*c, AIR); g.be.pop(c, None)
+    return k, left
+
+
+ITEMS['workshop'] = [('barrel', 'low', 4), ('chest', 'low', 2), ('shelf', 'high', 2), ('lectern', 'low', 1), ('bed', 'high', 2), ('craft', 'low', 1), ('smoker', 'low', 1)]
+
+if __name__ == '__main__':
+    import os, subprocess, sys, traceback
+    import grandlook
+    out = sys.argv[1]
+    for n in sys.argv[2:] or list(OF):
+        P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); A = OF[n](P)
+        try: k, left = made(A); s = k.save(out); print(n, s, 'door', getattr(k, 'way_in', None), 'NOT IN %s' % left if left else '')
+        except Exception: print(n, 'FAILED', traceback.format_exc()[-900:])

@@ -41,7 +41,7 @@ SEE = ('air', 'glass', 'pane', 'bars', 'water', 'lava', 'lantern', 'torch', 'cha
 
 
 def B(s):
-    return s if s[0] == '#' or s.startswith('minecraft:') else 'minecraft:' + s
+    return s if s[0] == '#' or ':' in s.split('[')[0] else 'minecraft:' + s       # (r116: the machines of the pack's Create, by their own names)
 
 
 class Big:

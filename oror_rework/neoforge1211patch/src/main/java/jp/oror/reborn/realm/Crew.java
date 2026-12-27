@@ -406,14 +406,14 @@ final class Crew {
         }
         BlockPos near = r.site == null ? r.center : r.site.last;
         List<Mob> people = Realms.get(l).people(l, r);
-        people.removeIf(m -> !fit(m, r) || hands.stream().anyMatch(h -> h.mob == m));
+        people.removeIf(m -> !fit(m, r) || r.shop.has(m) || hands.stream().anyMatch(h -> h.mob == m));
         people.sort(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(near.getX(), near.getY(), near.getZ())));
         for (int i = 0; i < people.size() && hands.size() < want; i++) {
             hands.add(new Hand(people.get(i)));
         }
     }
 
-    private static boolean fit(Mob m, Realm r) {
+    static boolean fit(Mob m, Realm r) {
         if (!m.isAlive() || m.isRemoved() || m.isNoAi() || m.isPassenger() || m.getTarget() != null || m.isSleeping() || m.isBaby() || m.hurtTime > 0) {
             return false;
         }
@@ -480,25 +480,29 @@ final class Crew {
     /** Every tick: who found no path goes straight, climbing what is before him and letting himself down what is under him. */
     void climb() {
         for (Hand h : hands) {
-            if (h.climb == null) {
-                continue;
-            }
-            Mob m = h.mob;
-            double dx = h.climb.getX() + .5 - m.getX(), dz = h.climb.getZ() + .5 - m.getZ(), d = Math.hypot(dx, dz);
-            if (d < 1.2 || ++h.climbed > 160 || !m.isAlive()) {
-                h.climb = null;
-                continue;
-            }
-            m.getNavigation().stop();
-            if (m instanceof Villager v) {
-                v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
-            }
-            m.getLookControl().setLookAt(h.climb.getX() + .5, h.climb.getY() + 1, h.climb.getZ() + .5);
-            double up = m.horizontalCollision ? 0.24 : m.isInWater() ? 0.12 : Math.max(-0.35, m.getDeltaMovement().y);
-            m.setDeltaMovement(dx / d * 0.17, up, dz / d * 0.17);
-            m.hasImpulse = true;
-            m.resetFallDistance();
+            climb(h);
         }
+    }
+
+    static void climb(Hand h) {
+        if (h.climb == null) {
+            return;
+        }
+        Mob m = h.mob;
+        double dx = h.climb.getX() + .5 - m.getX(), dz = h.climb.getZ() + .5 - m.getZ(), d = Math.hypot(dx, dz);
+        if (d < 1.2 || ++h.climbed > 160 || !m.isAlive()) {
+            h.climb = null;
+            return;
+        }
+        m.getNavigation().stop();
+        if (m instanceof Villager v) {
+            v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+        }
+        m.getLookControl().setLookAt(h.climb.getX() + .5, h.climb.getY() + 1, h.climb.getZ() + .5);
+        double up = m.horizontalCollision ? 0.24 : m.isInWater() ? 0.12 : Math.max(-0.35, m.getDeltaMovement().y);
+        m.setDeltaMovement(dx / d * 0.17, up, dz / d * 0.17);
+        m.hasImpulse = true;
+        m.resetFallDistance();
     }
 
     /** To the work, if there is room to stand there. */

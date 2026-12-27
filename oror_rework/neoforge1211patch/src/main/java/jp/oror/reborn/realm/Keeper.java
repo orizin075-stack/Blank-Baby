@@ -402,7 +402,7 @@ final class Keeper {
         return chest;
     }
 
-    private static boolean free(ServerLevel l, BlockPos p) {
+    static boolean free(ServerLevel l, BlockPos p) {
         return l.getBlockState(p).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.above()).getCollisionShape(l, p.above()).isEmpty();
     }
 

@@ -144,6 +144,7 @@ final class Plan {
         return b instanceof DoorBlock || b instanceof BedBlock || b instanceof BaseTorchBlock || b instanceof LanternBlock || b instanceof BushBlock
             || b instanceof LadderBlock || b instanceof CarpetBlock || b instanceof BellBlock || b instanceof BasePressurePlateBlock || b instanceof net.minecraft.world.level.block.VineBlock || b instanceof net.minecraft.world.level.block.SnowLayerBlock || b instanceof net.minecraft.world.level.block.AbstractCandleBlock
             || b instanceof TrapDoorBlock
+            || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b).getPath().equals("hand_crank")
             || !s.getFluidState().isEmpty();
     }
 

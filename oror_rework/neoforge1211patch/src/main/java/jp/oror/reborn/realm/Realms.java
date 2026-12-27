@@ -503,6 +503,7 @@ public final class Realms extends SavedData {
     private void build(ServerLevel level, Realm r, long now) {
         if (!hurry && r.crew != null) {
             r.crew.climb();
+            r.shop.climb();
         }
         if (!hurry && now % 5 != 0) {
             return;
@@ -543,6 +544,7 @@ public final class Realms extends SavedData {
         // (r113, "木の伐採や地面の整地とかきちんと自分で") by its people's own hands, or not at all
         if (!level.isPositionEntityTicking(r.center)) {
             r.crew = null;
+            r.shop.disband();
             return;
         }
         if (r.crew == null) {
@@ -551,6 +553,7 @@ public final class Realms extends SavedData {
         if (r.crew.tick(level, r, this, now) && r.site != null) {
             done(level, r, now);
         }
+        r.shop.tick(level, r, now);
         if (r.site != null) {
             setDirty();
         }
@@ -588,6 +591,7 @@ public final class Realms extends SavedData {
             case "bastion" -> "砲台が据えられました";
             case "battery" -> "町の外に砲兵陣地が築かれました（対空砲・対地砲）";
             case "mine" -> "坑道が掘られました。採掘精錬師が地下で働きはじめます";
+            case "workshop" -> r.dark ? "機械工房が建ちました。クランクの音がひびきはじめます" : "機械工房が建ちました。水車と手回しの機械で、粉・鉄板・合金を作りはじめます";
             case "keep" -> "城が完成しました";
             default -> lot.plan.equals("run:3") ? "城壁がつながりました" : lot.plan.equals("clear:1") ? "町じゅうの木を切りひらきました" : null;
         };
@@ -670,13 +674,14 @@ public final class Realms extends SavedData {
             }
         }
         boolean mine = !r.dark && r.stage() >= 2 && now >= r.nextMine && r.mineTries < 8 && !r.has("mine");
+        boolean shop = !mine && r.stage() >= 2 && now >= r.nextShop && r.shopTries < 8 && r.has("store") && r.has("forge") && !r.has("workshop") && Workshop.present();
         // (r114, the user: "なんか余白多すぎん") what lies bare between the houses is filled as the town grows: gardens, then the small things of a town, in every gap (Infill); when nothing more finds room, the rest is paved and planted
-        String gap = mine ? null : Infill.next(r, r.main(), now);
+        String gap = mine || shop ? null : Infill.next(r, r.main(), now);
         boolean garden = gap != null, whole = r.next >= Realm.WORKS.size();
-        String yard = mine || garden || !whole ? null : java.util.stream.Stream.of("yard:0", "yard:1", "yard:2", "yard:3").filter(q -> !r.has(q)).findFirst().orElse(null);
+        String yard = mine || shop || garden || !whole ? null : java.util.stream.Stream.of("yard:0", "yard:1", "yard:2", "yard:3").filter(q -> !r.has(q)).findFirst().orElse(null);
         // (r114) and before the walls the batteries, one after the other as the town grows
-        boolean battery = !mine && !garden && now >= r.nextBattery && r.batteryMiss < 6 && Battery.built(r) < Battery.wanted(r) && jp.oror.reborn.vehicle.Sbw.present();
-        if (whole && !mine && !garden && !battery && yard == null) {
+        boolean battery = !mine && !shop && !garden && now >= r.nextBattery && r.batteryMiss < 6 && Battery.built(r) < Battery.wanted(r) && jp.oror.reborn.vehicle.Sbw.present();
+        if (whole && !mine && !shop && !garden && !battery && yard == null) {
             return;
         }
         // a town needs its people
@@ -684,7 +689,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : shop ? "workshop" : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -706,6 +711,8 @@ public final class Realms extends SavedData {
         if (p == null) {
             if (mine) {
                 r.mineTries = 99;
+            } else if (shop) {
+                r.shopTries = 99;
             } else if (garden) {
                 r.gardenMiss = r.nookMiss = r.miniMiss = 99;
             } else if (battery) {
@@ -731,6 +738,7 @@ public final class Realms extends SavedData {
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "battery" -> Battery.place(level, r, p, r.batteryMiss);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
+            case "workshop" -> r.shopTries < 4 ? street(level, r, w, p, 8 + 2 * r.shopTries, 11, r.half - 10, 8 + 2 * r.shopTries) : before(level, r, w, p, r.shopTries - 2);
             default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
         };
         if (lot == null && r.keepSide > 0 && name.equals("keep")) {
@@ -740,6 +748,12 @@ public final class Realms extends SavedData {
         if (mine && lot == null) {
             r.mineTries++;
             r.nextMine = now + (hurry ? 40 : 12000);
+            setDirty();
+            return;
+        }
+        if (shop && lot == null) {
+            r.shopTries++;
+            r.nextShop = now + (hurry ? 40 : 6000);
             setDirty();
             return;
         }

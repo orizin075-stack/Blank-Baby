@@ -110,6 +110,10 @@ public final class Realm {
     /** (r114) The mine is dug beside the list of WORKS: when it is next looked for, and how often no ground was found. */
     long nextMine;
     int mineTries;
+    /** (r116) And the workshop with the pack's Create machines, once the place has a store and a forge; who works in it. */
+    long nextShop;
+    int shopTries;
+    final transient Workshop shop = new Workshop();
     /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
     transient int gardenAt = -1, gardenMiss, nookMiss, miniMiss, homeMiss, cotMiss, shedMiss, filled, batteryMiss;
     transient long nextGarden, nextBattery;
@@ -125,7 +129,7 @@ public final class Realm {
 
     /** Built beside the list of WORKS, not one of it. */
     static boolean aside(String plan) {
-        return plan.equals("mine") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
+        return plan.equals("mine") || plan.equals("workshop") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
@@ -290,7 +294,7 @@ public final class Realm {
         t.putString("Style", style);
         t.putBoolean("Grand", grand);
         t.putBoolean("Manned", manned);
-        t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries});
+        t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries, nextShop, shopTries});
         t.putLong("NextMade", nextMade);
         t.putInt("Made", made);
         t.putInt("Bred", bred);
@@ -332,6 +336,10 @@ public final class Realm {
         if (s.length >= 4) {
             r.nextMine = s[2];
             r.mineTries = (int) s[3];
+        }
+        if (s.length >= 6) {
+            r.nextShop = s[4];
+            r.shopTries = (int) s[5];
         }
         r.nextMade = t.getLong("NextMade");
         r.made = t.getInt("Made");

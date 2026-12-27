@@ -198,7 +198,7 @@ final class Terrace {
     /** What is to be dug and what set before the first course is laid. foot[0] gets the end of the steps. */
     static void shape(ServerLevel l, Realm r, Lot lot, Plan p, java.util.function.BiPredicate<Integer, Integer> taken, List<Op> cut, List<Op> fill, List<BlockPos> trunks, BlockPos[] foot) {
         Stones k = of(r);
-        boolean grand = grand(lot.plan), keep = lot.plan.startsWith("keep"), stilts = k.stilts && !grand && !lot.plan.equals("store") && !lot.plan.equals("forge") && !lot.plan.equals("barracks");
+        boolean grand = grand(lot.plan), keep = lot.plan.startsWith("keep"), stilts = k.stilts && !grand && !lot.plan.equals("store") && !lot.plan.equals("forge") && !lot.plan.equals("workshop") && !lot.plan.equals("barracks");
         int f = lot.y, ring = keep ? 11 : grand ? 8 : 6, walk = keep ? 2 : 1, lean = keep ? 3 : 4, most = keep ? 4 : grand ? 2 : 1;
         int w = lot.w + 2 * ring, d = lot.d + 2 * ring, x0 = lot.x - ring, z0 = lot.z - ring;
         // how far each place is from the building as it stands on the ground (not from the square drawn round it)

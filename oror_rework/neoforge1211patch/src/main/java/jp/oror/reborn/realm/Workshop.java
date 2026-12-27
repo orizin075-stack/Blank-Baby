@@ -1,0 +1,616 @@
+package jp.oror.reborn.realm;
+
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import jp.oror.reborn.realm.Realm.Lot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * (r116, the user: "CreateModとかも村人が使ったりできるようにしたいけど重いよね") The machines' house (tools/mc/workshop.py), and those who work in it. Up to three of the place's people, each at one of the pack's
+ * Create machines: he fetches what it takes from the place's own chests, puts it in with his own hands, stands at the crank and turns it as long as there is something in it, and carries what came of
+ * it to a chest. The cranks turn only under a hand and stop when it lets go; nobody there, nothing runs but the wheel in its race. What is pressed and mixed there goes into the place's tanks and
+ * helicopters (Arsenal): the next is ready in half the time and for half the store. Of the flour bread is baked.
+ */
+final class Workshop {
+    enum Job {
+        MILL("石臼"), PRESS("プレス機"), MIX("ミキサー");
+
+        final String say;
+
+        Job(String say) {
+            this.say = say;
+        }
+    }
+
+    private enum Do {
+        FETCH, LOAD, RUN, TAKE, BAKE, STORE
+    }
+
+    private static final String CREATE = "create:";
+    private static final int EVERY = 5, EACH = 8;
+    /** For the check: what each of them has made, turns of a crank. */
+    static final Map<Job, Integer> MADE = new EnumMap<>(Job.class);
+    static int baked, turns;
+    private static Method turn;
+    private static boolean sought;
+
+    /** One place in one of the houses. */
+    private static final class Post {
+        final Job job;
+        final Lot lot;
+        /** The machines he serves (the two depots; else one), and his crank. */
+        final List<BlockPos> at = new ArrayList<>();
+        BlockPos crank;
+        Crew.Hand hand;
+        Do now = Do.FETCH;
+        int i, shifts;
+        long since, rest;
+        final List<ItemStack> bag = new ArrayList<>();
+        BlockPos chest;
+        boolean owed;
+
+        Post(Job job, Lot lot) {
+            this.job = job;
+            this.lot = lot;
+        }
+    }
+
+    private final List<Post> posts = new ArrayList<>();
+    private int seen = -1;
+    private long mustered;
+
+    /** The pack has the machines. */
+    static boolean present() {
+        return ModList.get().isLoaded("create");
+    }
+
+    static Item item(String path) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", path));
+    }
+
+    boolean has(Mob m) {
+        for (Post p : posts) {
+            if (p.hand != null && p.hand.mob == m) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Every tick: who found no path climbs. */
+    void climb() {
+        for (Post p : posts) {
+            if (p.hand != null) {
+                Crew.climb(p.hand);
+            }
+        }
+    }
+
+    /** Every fifth tick, while the place's middle is there. */
+    void tick(ServerLevel l, Realm r, long now) {
+        int n = (int) r.lots.stream().filter(o -> o.done && o.plan.equals("workshop")).count();
+        if (n != seen) {
+            survey(l, r);
+            seen = n;
+        }
+        if (posts.isEmpty()) {
+            return;
+        }
+        boolean hours = r.dark || l.isDay();
+        if (now - mustered >= 40 || !hours) {
+            mustered = now;
+            muster(l, r, hours, now);
+        }
+        for (Post p : posts) {
+            if (p.hand != null && now >= p.rest && l.isPositionEntityTicking(p.at.get(0))) {
+                work(l, r, p, now);
+            }
+        }
+    }
+
+    void disband() {
+        for (Post p : posts) {
+            free(p);
+        }
+        posts.clear();
+        seen = -1;
+    }
+
+    // ------------------------------------------------------------------------------------- who and where
+    private void survey(ServerLevel l, Realm r) {
+        disband();
+        if (!present()) {
+            return;
+        }
+        for (Lot lot : r.lots) {
+            Plan p = lot.done && lot.plan.equals("workshop") ? Plan.of(l, r, "workshop") : null;
+            if (p == null || !Rampart.fits(p, lot)) {
+                continue;
+            }
+            Post mill = new Post(Job.MILL, lot), press = new Post(Job.PRESS, lot), mix = new Post(Job.MIX, lot);
+            List<BlockPos> cranks = new ArrayList<>();
+            for (Plan.Part q : p.parts) {
+                BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
+                switch (id(q.state())) {
+                    case CREATE + "millstone" -> mill.at.add(at);
+                    case CREATE + "depot" -> press.at.add(at);
+                    case CREATE + "basin" -> mix.at.add(at);
+                    case CREATE + "hand_crank" -> cranks.add(at);
+                    default -> {
+                    }
+                }
+            }
+            for (Post m : List.of(press, mill, mix)) {
+                if (m.at.isEmpty()) {
+                    continue;
+                }
+                if (m.job != Job.PRESS) {
+                    m.crank = cranks.stream().min(Comparator.comparingDouble(c -> c.distSqr(m.at.get(0)))).orElse(null);
+                    if (m.crank == null) {
+                        continue;
+                    }
+                }
+                posts.add(m);
+            }
+        }
+    }
+
+    static String id(BlockState s) {
+        return BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+    }
+
+    private void muster(ServerLevel l, Realm r, boolean hours, long now) {
+        int most = hours ? Math.min(posts.size(), Math.max(1, r.head / 4)) : 0, have = 0;
+        for (Post p : posts) {
+            if (p.hand != null && (!hours || !Crew.fit(p.hand.mob, r) || !r.about(p.hand.mob.getX(), p.hand.mob.getZ(), 70))) {
+                free(p);
+            }
+            have += p.hand != null ? 1 : 0;
+        }
+        if (have >= most) {
+            return;
+        }
+        List<Mob> people = Realms.get(l).people(l, r);
+        people.removeIf(m -> !Crew.fit(m, r) || has(m) || r.crew != null && r.crew.hands.stream().anyMatch(h -> h.mob == m));
+        for (Post p : posts) {
+            if (have >= most || people.isEmpty()) {
+                return;
+            }
+            if (p.hand != null || now < p.rest) {
+                continue;
+            }
+            BlockPos c = p.at.get(0);
+            Mob m = people.stream().min(Comparator.comparingDouble(q -> q.distanceToSqr(c.getX(), c.getY(), c.getZ()))).orElseThrow();
+            people.remove(m);
+            p.hand = new Crew.Hand(m);
+            p.shifts = 0;
+            have++;
+        }
+    }
+
+    private static void free(Post p) {
+        if (p.hand != null) {
+            Crew.bare(p.hand.mob);
+            p.hand = null;
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- one round of it
+    private void work(ServerLevel l, Realm r, Post p, long now) {
+        if (p.hand.wait > 0) {
+            p.hand.wait -= EVERY;
+            return;
+        }
+        switch (p.now) {
+            case FETCH -> fetch(l, r, p, now);
+            case LOAD -> {
+                BlockPos at = p.at.get(p.i);
+                if (!stand(l, r, p, at, now)) {
+                    return;
+                }
+                IItemHandler in = inv(l, at);
+                if (in == null) {
+                    broken(l, r, p, now, "gone");
+                    return;
+                }
+                int part = p.at.size();                                 // a share on each of the depots
+                List<ItemStack> kept = new ArrayList<>();
+                for (ItemStack st : p.bag) {
+                    ItemStack give = st.split(p.i == part - 1 ? st.getCount() : Math.min(st.getCount(), EACH / part));
+                    kept.add(ItemHandlerHelper.insertItem(in, give, false));
+                    kept.add(st);
+                }
+                p.bag.clear();
+                p.bag.addAll(kept);
+                p.bag.removeIf(ItemStack::isEmpty);
+                act(l, p, at, 10);
+                if (++p.i >= part) {
+                    p.i = 0;
+                    p.now = Do.RUN;
+                    p.since = now;
+                    Crew.bare(p.hand.mob);
+                }
+            }
+            case RUN -> {
+                BlockPos at = p.crank != null ? p.crank : p.at.get(0);
+                if (!stand(l, r, p, at, now)) {
+                    return;
+                }
+                boolean left = p.at.stream().anyMatch(q -> raw(l, q, p.job));
+                if (!left || now - p.since > 2400) {
+                    if (left) {
+                        Realms.LOG.info("REALM-WORKSHOP-SLOW {\"place\":\"{}\",\"job\":\"{}\",\"at\":\"{}\"}", Realms.name(l, r), p.job, at.toShortString());
+                    }
+                    p.now = Do.TAKE;
+                    p.i = 0;
+                    return;
+                }
+                still(p.hand.mob, at);
+                if (p.crank != null) {
+                    if (!crank(l, p.crank)) {
+                        broken(l, r, p, now, "crank");
+                        return;
+                    }
+                    if ((now - p.since) % 10 < EVERY) {
+                        p.hand.mob.swing(InteractionHand.MAIN_HAND, true);
+                    }
+                }
+            }
+            case TAKE -> {
+                BlockPos at = p.at.get(p.i);
+                if (!stand(l, r, p, at, now)) {
+                    return;
+                }
+                IItemHandler in = inv(l, at);
+                for (int s = 0; in != null && s < in.getSlots(); s++) {
+                    ItemStack got = in.extractItem(s, 64, false);
+                    if (!got.isEmpty()) {
+                        if (!raw(got, p.job)) {
+                            MADE.merge(p.job, got.getCount(), Integer::sum);
+                        }
+                        p.bag.add(got);
+                        Crew.tool(p.hand.mob, got.copyWithCount(1));
+                    }
+                }
+                act(l, p, at, 10);
+                if (++p.i >= p.at.size()) {
+                    p.i = 0;
+                    Realms.LOG.info("REALM-WORKSHOP {\"place\":\"{}\",\"job\":\"{}\",\"made\":\"{}\",\"seconds\":{}}", Realms.name(l, r), p.job, p.bag, (now - p.since) / 20);
+                    p.now = p.job == Job.MILL && oven(l, r, p) != null ? Do.BAKE : Do.STORE;
+                    p.chest = null;
+                }
+            }
+            case BAKE -> bake(l, r, p, now);
+            case STORE -> store(l, r, p, now);
+        }
+    }
+
+    /** What the machine takes, eight of each. */
+    private static List<Item> needs(Job j) {
+        return switch (j) {
+            case MILL -> List.of(Items.WHEAT);
+            case PRESS -> List.of(Items.IRON_INGOT);
+            case MIX -> List.of(Items.ANDESITE, Items.IRON_NUGGET);
+        };
+    }
+
+    private static boolean raw(ItemStack st, Job j) {
+        return needs(j).contains(st.getItem());
+    }
+
+    /** Something that is not worked yet lies in it. */
+    private static boolean raw(ServerLevel l, BlockPos at, Job j) {
+        IItemHandler in = inv(l, at);
+        int kinds = 0;
+        for (Item want : needs(j)) {
+            for (int s = 0; in != null && s < in.getSlots(); s++) {
+                if (in.getStackInSlot(s).is(want)) {
+                    kinds++;
+                    break;
+                }
+            }
+        }
+        return kinds == needs(j).size();                                // (a mixture with one part missing comes to nothing more)
+    }
+
+    private void fetch(ServerLevel l, Realm r, Post p, long now) {
+        Item want = null;
+        for (Item i : needs(p.job)) {
+            if (p.bag.stream().noneMatch(s -> s.is(i))) {
+                want = i;
+                break;
+            }
+        }
+        if (want == null) {
+            p.now = Do.LOAD;
+            p.i = 0;
+            p.chest = null;
+            return;
+        }
+        if (p.chest == null) {
+            Item w = want;
+            p.chest = near(l, r, p, c -> holds(c, w) > 0);
+            p.owed = p.chest == null;
+            if (p.owed) {                                               // none in the place's chests: out of what it has in store for building, if that is enough
+                p.chest = r.store >= 200 ? near(l, r, p, c -> p.lot.box(0).isInside(c.getBlockPos())) : null;
+                if (p.chest == null) {
+                    rest(p, now, 2400);
+                    return;
+                }
+            }
+        }
+        BlockPos foot = Keeper.front(l, p.chest);
+        if (!walk(l, r, p, foot, 2.2, now)) {
+            return;
+        }
+        ItemStack got = ItemStack.EMPTY;
+        if (p.owed) {
+            got = new ItemStack(want, EACH);
+            r.store -= want == Items.IRON_INGOT ? 40 : 8;
+        } else if (l.getBlockEntity(p.chest) instanceof RandomizableContainerBlockEntity c) {
+            for (int s = 0; s < c.getContainerSize() && got.getCount() < EACH; s++) {
+                if (c.getItem(s).is(want) && (got.isEmpty() || ItemStack.isSameItemSameComponents(got, c.getItem(s)))) {
+                    ItemStack some = c.removeItem(s, EACH - got.getCount());
+                    if (got.isEmpty()) {
+                        got = some;
+                    } else {
+                        got.grow(some.getCount());
+                    }
+                }
+            }
+            c.setChanged();
+        }
+        act(l, p, p.chest, 15);
+        Keeper.lid(l, p.chest, true);
+        Keeper.lid(l, p.chest, false);
+        p.chest = null;
+        if (!got.isEmpty()) {
+            p.bag.add(got);
+            Crew.tool(p.hand.mob, got.copyWithCount(1));
+        }
+    }
+
+    /** Of the flour he kneads dough, and takes out what is baked. */
+    private void bake(ServerLevel l, Realm r, Post p, long now) {
+        BlockPos at = oven(l, r, p);
+        if (at == null || !(l.getBlockEntity(at) instanceof AbstractFurnaceBlockEntity o)) {
+            p.now = Do.STORE;
+            return;
+        }
+        if (!walk(l, r, p, Keeper.front(l, at), 2.2, now)) {
+            return;
+        }
+        Item flour = item("wheat_flour"), dough = item("dough");
+        if (!o.getItem(2).isEmpty()) {
+            baked += o.getItem(2).getCount();
+            p.bag.add(o.removeItem(2, 64));
+        }
+        for (ItemStack st : p.bag) {
+            if (st.is(flour) && (o.getItem(0).isEmpty() || o.getItem(0).is(dough) && o.getItem(0).getCount() < 48)) {
+                int n = Math.min(st.getCount(), 64 - o.getItem(0).getCount());
+                o.setItem(0, new ItemStack(dough, o.getItem(0).getCount() + n));
+                st.shrink(n);
+            }
+        }
+        if (o.getItem(1).isEmpty() && r.store >= 16) {
+            o.setItem(1, new ItemStack(Items.CHARCOAL, 4));
+            r.store -= 8;
+        }
+        o.setChanged();
+        p.bag.removeIf(ItemStack::isEmpty);
+        act(l, p, at, 20);
+        p.now = Do.STORE;
+    }
+
+    private void store(ServerLevel l, Realm r, Post p, long now) {
+        p.bag.removeIf(ItemStack::isEmpty);
+        if (p.bag.isEmpty()) {
+            Crew.bare(p.hand.mob);
+            p.now = Do.FETCH;
+            if (++p.shifts >= 4) {                                      // another's turn, after a while
+                free(p);
+                p.rest = now + 400;
+            } else {
+                rest(p, now, 100);
+            }
+            return;
+        }
+        if (p.chest == null) {
+            ItemStack st = p.bag.get(0);
+            p.chest = near(l, r, p, c -> Keeper.room(c, st));
+            if (p.chest == null) {
+                r.store += st.getCount();
+                p.bag.remove(0);
+                return;
+            }
+        }
+        if (!walk(l, r, p, Keeper.front(l, p.chest), 2.2, now)) {
+            return;
+        }
+        if (l.getBlockEntity(p.chest) instanceof RandomizableContainerBlockEntity c) {
+            for (int k = 0; k < p.bag.size(); k++) {
+                p.bag.set(k, HopperBlockEntity.addItem(null, c, p.bag.get(k), null));
+            }
+            c.setChanged();
+        }
+        act(l, p, p.chest, 15);
+        Keeper.lid(l, p.chest, true);
+        Keeper.lid(l, p.chest, false);
+        p.chest = null;
+    }
+
+    // ------------------------------------------------------------------------------------- hands and feet
+    private static void rest(Post p, long now, int t) {
+        p.rest = now + t;
+        if (t > 400) {
+            free(p);
+        }
+    }
+
+    private static void broken(ServerLevel l, Realm r, Post p, long now, String why) {
+        Realms.LOG.info("REALM-WORKSHOP-OUT {\"place\":\"{}\",\"job\":\"{}\",\"why\":\"{}\"}", Realms.name(l, r), p.job, why);
+        p.now = Do.STORE;
+        p.chest = null;
+        p.shifts = 3;
+        p.rest = now + 40;
+    }
+
+    private static void act(ServerLevel l, Post p, BlockPos at, int wait) {
+        p.hand.mob.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
+        p.hand.mob.swing(InteractionHand.MAIN_HAND, true);
+        p.hand.wait = wait;
+    }
+
+    /** At the machine: on the floor beside it, on the open side first. */
+    private boolean stand(ServerLevel l, Realm r, Post p, BlockPos at, long now) {
+        BlockPos foot = null;
+        Direction out = new Direction[] {Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST}[p.lot.turn & 3];
+        BlockPos on = new BlockPos(at.getX(), p.lot.y + 1, at.getZ());
+        for (Direction d : new Direction[] {out, out.getClockWise(), out.getCounterClockWise(), out.getOpposite()}) {
+            if (Keeper.free(l, on.relative(d))) {
+                foot = on.relative(d);
+                break;
+            }
+        }
+        if (foot == null) {
+            broken(l, r, p, now, "no room");
+            return false;
+        }
+        return walk(l, r, p, foot, 1.1, now);
+    }
+
+    private static boolean walk(ServerLevel l, Realm r, Post p, BlockPos foot, double within, long now) {
+        if (Crew.there(p.hand.mob, foot, within) && Math.abs(p.hand.mob.getY() - foot.getY()) < 1.6) {
+            p.hand.lost = 0;
+            return true;
+        }
+        Crew.walk(p.hand, foot);
+        if (p.hand.lost > 400) {
+            Realms.LOG.info("REALM-WORKSHOP-LOST {\"place\":\"{}\",\"job\":\"{}\",\"doing\":\"{}\",\"to\":\"{}\",\"from\":\"{}\"}", Realms.name(l, r), p.job, p.now, foot.toShortString(),
+                p.hand.mob.blockPosition().toShortString());
+            p.hand.lost = 0;
+            p.chest = null;
+            free(p);
+            p.rest = now + 600;
+        }
+        return false;
+    }
+
+    /** He stays where he stands and looks at what he does. */
+    private static void still(Mob m, BlockPos at) {
+        m.getNavigation().stop();
+        if (m instanceof Villager v) {
+            v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+        }
+        m.getLookControl().setLookAt(at.getX() + .5, at.getY() + .5, at.getZ() + .5);
+    }
+
+    /** The crank goes on for ten ticks after a hand has been at it: called every fifth, it does not stop. */
+    private static boolean crank(ServerLevel l, BlockPos at) {
+        BlockEntity b = l.getBlockEntity(at);
+        if (b == null || !id(b.getBlockState()).equals(CREATE + "hand_crank")) {
+            return false;
+        }
+        try {
+            if (!sought) {
+                sought = true;
+                turn = b.getClass().getMethod("turn", boolean.class);
+            }
+            if (turn == null) {
+                return false;
+            }
+            turn.invoke(b, false);
+            turns++;
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            Realms.LOG.error("REALM-WORKSHOP crank", ex);
+            turn = null;
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- chests
+    static IItemHandler inv(ServerLevel l, BlockPos at) {
+        return l.isLoaded(at) ? l.getCapability(Capabilities.ItemHandler.BLOCK, at, null) : null;
+    }
+
+    private static BlockPos near(ServerLevel l, Realm r, Post p, java.util.function.Predicate<RandomizableContainerBlockEntity> of) {
+        BlockPos at = p.at.get(0);
+        return Keeper.chests(l, r).stream().filter(of).map(BlockEntity::getBlockPos)
+            .min(Comparator.comparingDouble(c -> c.distSqr(at) + (p.lot.box(0).isInside(c) ? 0 : 400) + 6.0 * Math.abs(c.getY() - at.getY()))).orElse(null);
+    }
+
+    private static BlockPos oven(ServerLevel l, Realm r, Post p) {
+        Plan q = Plan.of(l, r, "workshop");
+        if (q == null) {
+            return null;
+        }
+        for (Plan.Part a : q.parts) {
+            if (a.state().is(net.minecraft.world.level.block.Blocks.SMOKER)) {
+                BlockPos at = q.at(a, p.lot.turn, p.lot.x, p.lot.y, p.lot.z);
+                if (l.isLoaded(at) && l.getBlockEntity(at) instanceof AbstractFurnaceBlockEntity && (at.getY() - p.lot.y) < 5) {
+                    return at;
+                }
+            }
+        }
+        return null;
+    }
+
+    static int holds(RandomizableContainerBlockEntity c, Item i) {
+        int n = 0;
+        for (int s = 0; s < c.getContainerSize(); s++) {
+            n += c.getItem(s).is(i) ? c.getItem(s).getCount() : 0;
+        }
+        return n;
+    }
+
+    /** What a machine of war takes of the workshop's parts: eight plates and four pieces of alloy, out of the chests if it is to take them; false (and nothing taken) if they are not there. */
+    static boolean parts(ServerLevel l, Realm r, boolean take) {
+        if (!present() || !r.has("workshop")) {
+            return false;
+        }
+        List<RandomizableContainerBlockEntity> all = Keeper.chests(l, r);
+        Map<Item, Integer> need = Map.of(item("iron_sheet"), 8, item("andesite_alloy"), 4);
+        for (var e : need.entrySet()) {
+            if (all.stream().mapToInt(c -> holds(c, e.getKey())).sum() < e.getValue()) {
+                return false;
+            }
+        }
+        for (var e : need.entrySet()) {
+            int left = take ? e.getValue() : 0;
+            for (RandomizableContainerBlockEntity c : all) {
+                for (int s = 0; s < c.getContainerSize() && left > 0; s++) {
+                    if (c.getItem(s).is(e.getKey())) {
+                        left -= c.removeItem(s, left).getCount();
+                        c.setChanged();
+                    }
+                }
+            }
+        }
+        return true;
+    }
+}

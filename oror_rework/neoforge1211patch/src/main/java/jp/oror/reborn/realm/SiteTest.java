@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SiteTest {
     public static volatile boolean resultLogged;
     /** (r114) As a town grows: its gates and walls, then the castle without them, which has to be reached through a gate. */
-    private static final String[] WHAT = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "store", "home_1", "home_2", "bastion", "battery", "clear:1"};
+    private static final String[] WHAT = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "workshop", "store", "home_1", "home_2", "bastion", "battery", "clear:1"};
     /** (keeps) Only what tells whether there is ground for a castle and a way to it. */
     private static final String[] FOR_KEEPS = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep"};
     /** (castlewar) What stands when the castle is fought for. */
