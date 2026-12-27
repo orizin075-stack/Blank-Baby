@@ -108,6 +108,12 @@ public final class MovieClient {
         return film == null && jp.oror.reborn.fx.client.Cosmos.has(one(p)) && p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
     }
 
+    /** (r117) Whose crowning art is just being played to him who sits here: that one's sign opens about him (stage/Emblem). */
+    public static String art() {
+        MovieNet.Play p = now;
+        return p != null && p.kind().equals("art") ? one(p) : null;
+    }
+
     private static String one(MovieNet.Play p) {
         int i = p.who().indexOf('|');
         return i < 0 ? p.who() : p.who().substring(0, i);

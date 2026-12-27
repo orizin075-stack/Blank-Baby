@@ -100,11 +100,11 @@ final class Place {
 
         /** ways: where each slice stands beside its place (null: it is not there), or null for all of it as it is. */
         void draw(Matrix4f at, Matrix4f lens, Matrix4f[] ways) {
-            draw(this.solid, RenderType.cutoutMipped(), at, lens, ways);
-            draw(this.clear, RenderType.translucentMovingBlock(), at, lens, ways);
+            draw(this.solid, RenderType.cutoutMipped(), at, lens, ways, .5F);
+            draw(this.clear, RenderType.translucentMovingBlock(), at, lens, ways, .01F);
         }
 
-        private static void draw(VertexBuffer[] of, RenderType rt, Matrix4f at, Matrix4f lens, Matrix4f[] ways) {
+        private static void draw(VertexBuffer[] of, RenderType rt, Matrix4f at, Matrix4f lens, Matrix4f[] ways, float cutAt) {
             boolean any = false;
             for (VertexBuffer v : of) {
                 any |= v != null;
@@ -113,7 +113,7 @@ final class Place {
                 return;
             }
             rt.setupRenderState();
-            ShaderInstance sh = RenderSystem.getShader();
+            ShaderInstance sh = Film.blocks(cutAt);
             if (sh != null) {
                 if (sh.CHUNK_OFFSET != null) {
                     sh.CHUNK_OFFSET.set(0F, 0F, 0F);
@@ -164,8 +164,21 @@ final class Place {
     static final int LAND = 72, UNDER = 17;
 
     /** The place itself, out of the world as it is there now (the axes are the world's). roof: nothing above him but the sky. */
-    static Place land(net.minecraft.client.multiplayer.ClientLevel l, BlockPos o, boolean roof) {
+    static Place land(net.minecraft.client.multiplayer.ClientLevel l, BlockPos o, boolean roof, List<float[]> clear) {
         Place p = new Place(LAND, 60, LAND);
+        java.util.BitSet air = new java.util.BitSet(p.at.length);           // where the eye goes, and what is between it and what it looks at: there no leaf hangs, and no hill stands
+        for (float[] c : clear) {
+            for (int y = Math.max(UNDER, (int) (c[1] - c[3])); y <= Math.min(p.h - 1, c[1] + c[3]); y++) {
+                for (int z = Math.max(0, (int) (c[2] - c[3])); z <= Math.min(p.d - 1, c[2] + c[3]); z++) {
+                    for (int x = Math.max(0, (int) (c[0] - c[3])); x <= Math.min(p.w - 1, c[0] + c[3]); x++) {
+                        double dx = x + .5 - c[0], dy = y + .5 - c[1], dz = z + .5 - c[2];
+                        if (dx * dx + dy * dy + dz * dz < c[3] * c[3]) {
+                            air.set((y * p.d + z) * p.w + x);
+                        }
+                    }
+                }
+            }
+        }
         java.util.Map<BlockState, Short> seen = new java.util.IdentityHashMap<>();
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
         for (int z = 0; z < p.d; z++) {
@@ -175,7 +188,7 @@ final class Place {
                         break;                                          // (under a roof: it is taken off)
                     }
                     BlockState s = l.getBlockState(q.set(o.getX() + x - LAND / 2, o.getY() + y - UNDER, o.getZ() + z - LAND / 2));
-                    if (!s.isAir()) {
+                    if (!s.isAir() && !air.get((y * p.d + z) * p.w + x)) {
                         p.at[(y * p.d + z) * p.w + x] = seen.computeIfAbsent(s, k -> {
                             p.pal.add(k);
                             return (short) (p.pal.size() - 1);

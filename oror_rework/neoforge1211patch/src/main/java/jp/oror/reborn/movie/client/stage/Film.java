@@ -77,7 +77,16 @@ public final class Film {
         }
     }
 
-    static ShaderInstance pix, pane, post;
+    static ShaderInstance pix, pane, post, set;
+
+    /** What blocks are drawn with (the game's own, if ours is not there). */
+    static ShaderInstance blocks(float cutAt) {
+        ShaderInstance s = set == null ? RenderSystem.getShader() : set;
+        if (s != null) {
+            s.safeGetUniform("Cut").set(cutAt);
+        }
+        return s;
+    }
     private static final ExecutorService HANDS = Executors.newFixedThreadPool(2, r -> {
         Thread t = new Thread(r, "OROR film sets");
         t.setDaemon(true);
@@ -377,7 +386,7 @@ public final class Film {
         ground();
         List<Thing> sets = new ArrayList<>(now.things.stream().filter(t -> "set".equals(t.k)).toList());
         sets.sort(java.util.Comparator.comparingDouble(t -> now.first(t)));
-        Place land = sets.stream().anyMatch(t -> t.src.startsWith("land")) ? Place.land(mc.level, BlockPos.containing(from), !sky) : null;
+        Place land = sets.stream().anyMatch(t -> t.src.startsWith("land")) ? Place.land(mc.level, BlockPos.containing(from), !sky, now.way()) : null;
         for (Thing t : sets) {
             MAKING.computeIfAbsent(t.key, k -> CompletableFuture.supplyAsync(() -> {
                 try {
@@ -390,6 +399,30 @@ public final class Film {
         }
         return now;
     }
+
+    /** Where the eye is while it sees a copy of the place (in the copy's own blocks: x y z and how much is to be clear about it), and from there to what it looks at. */
+    private List<float[]> way() {
+        List<float[]> o = new ArrayList<>();
+        double y = Math.toRadians(turn), cs = Math.cos(y), sn = Math.sin(y);
+        for (double t = 0; t < this.ticks; t += 3) {
+            int b = this.base(t);
+            double at = t;
+            if (b == 0 || this.things.stream().noneMatch(k -> "set".equals(k.k) && k.src.startsWith("land") && k.room == b && k.on(at))) {
+                continue;
+            }
+            float[] c = this.cam.at(t);
+            double dx = c[3] - c[0], dy = c[4] - c[1], dz = c[5] - c[2], l = Math.sqrt(dx * dx + dy * dy + dz * dz), far = Math.min(l, 26);
+            for (double d = 0; d <= far; d += 1.5) {
+                double x = c[0] + dx / l * d, h = c[1] + dy / l * d, z = c[2] + dz / l * d;
+                if (Math.hypot(x, z) < LANDS) {
+                    o.add(new float[] {(float) (fr(from.x) + x * cs - z * sn + Place.LAND / 2), (float) (fr(from.y) + h + Place.UNDER), (float) (fr(from.z) + x * sn + z * cs + Place.LAND / 2), d < 2 ? 2.4F : 1.3F});
+                }
+            }
+        }
+        return o;
+    }
+
+    private static final double LANDS = Place.LAND / 2D - 2;
 
     /** When it is first wanted: from the time its room is seen. */
     private double first(Thing t) {
@@ -606,8 +639,8 @@ public final class Film {
 
     /** He himself is not where he stands in the world while the film has him. */
     /** He is in the film just now, and what is about him with him. */
-    static boolean hides(net.minecraft.world.entity.Entity e) {
-        return now != null && e.getId() == entity;
+    static boolean hides(int id) {
+        return now != null && id == entity;
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -1320,7 +1353,7 @@ public final class Film {
         RenderType rt = RenderType.cutoutMipped();
         haze(y, false);
         rt.setupRenderState();
-        ShaderInstance sh = RenderSystem.getShader();
+        ShaderInstance sh = blocks(.5F);
         if (sh.CHUNK_OFFSET != null) {
             sh.CHUNK_OFFSET.set(0F, 0F, 0F);
         }
@@ -1458,6 +1491,7 @@ public final class Film {
                 e.registerShader(new ShaderInstance(e.getResourceProvider(), rl("oror_pix"), DefaultVertexFormat.POSITION_TEX_COLOR), s -> pix = s);
                 e.registerShader(new ShaderInstance(e.getResourceProvider(), rl("oror_pane"), DefaultVertexFormat.POSITION_TEX_COLOR), s -> pane = s);
                 e.registerShader(new ShaderInstance(e.getResourceProvider(), rl("oror_post"), DefaultVertexFormat.POSITION_TEX_COLOR), s -> post = s);
+                e.registerShader(new ShaderInstance(e.getResourceProvider(), rl("oror_set"), DefaultVertexFormat.BLOCK), s -> set = s);
             } catch (java.io.IOException | RuntimeException ex) {
                 org.slf4j.LoggerFactory.getLogger("OROR Film").error("the films' light", ex);
             }
