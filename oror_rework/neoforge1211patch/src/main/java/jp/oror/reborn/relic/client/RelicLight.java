@@ -210,7 +210,7 @@ final class RelicLight {
             hand = ent.getEyePosition(partial).add(ent.getViewVector(partial).scale(1.5)).add(right.scale(0.75)).add(0, -0.62, 0).subtract(cp);
             orb *= 0.4;
         }
-        k.of(Strike.STAR, 0.13F + 0.02F * (float) Math.sin(time * 0.9), seed, col, 0.35F + 0.6F * f, 0.9F).facing(hand, orb * 1.45);
+        k.of(Strike.STAR, 0.13F + 0.02F * (float) Math.sin(time * 0.9), seed, col, 0.3F + 0.4F * f, 0.6F).facing(hand, orb * 0.85);
         for (int i = 0; i < 8; i++) {
             double at = (time * 0.045 + i / 8.0) % 1.0, a = hash(seed, i) * Math.PI * 2, e = (hash(seed, i + 20) - 0.5) * 2.4;
             Vec3 w = new Vec3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e));

@@ -235,15 +235,36 @@ public final class RelicClient {
         return true;
     }
 
+    /** (r116) Beside the new light the game's small sparks are dust in it and no more: fine ones that go with the theme. (The pictures: white lozenges, purple crosses and grey whorls lay over the man himself.) */
+    static ParticleOptions dust(WazaVisuals.Theme t, int salt) {
+        boolean odd = (salt & 1) != 0;
+        return switch (t) {
+            case FIRE -> odd ? net.minecraft.core.particles.ParticleTypes.SMALL_FLAME : net.minecraft.core.particles.ParticleTypes.LAVA;
+            case SPARK, LIGHTNING -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK;
+            case MAGIC -> net.minecraft.core.particles.ParticleTypes.ENCHANT;
+            case WATER -> odd ? net.minecraft.core.particles.ParticleTypes.SPLASH : net.minecraft.core.particles.ParticleTypes.FALLING_WATER;
+            case FROST -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;
+            case NATURE -> odd ? net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES : net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR;
+            case BLOOD -> net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE;
+            case POISON -> net.minecraft.core.particles.ParticleTypes.WARPED_SPORE;
+            case DARK -> odd ? net.minecraft.core.particles.ParticleTypes.SMOKE : net.minecraft.core.particles.ParticleTypes.ASH;
+            case EARTH -> odd ? net.minecraft.core.particles.ParticleTypes.CRIT : net.minecraft.core.particles.ParticleTypes.ASH;
+            default -> net.minecraft.core.particles.ParticleTypes.WHITE_ASH;
+        };
+    }
+
     private static void motes(ClientLevel l, Shape s) {
         String ch = characterOf(s.owner);
-        int n = Math.min(20, 5 + (int) (s.size * 1.5F));
+        boolean fine = jp.oror.reborn.fx.client.Strike.ready();
+        int n = fine ? Math.min(12, 4 + (int) s.size) : Math.min(20, 5 + (int) (s.size * 1.5F));
         int greatHere = 0;
         // (059) none at the eye: a slash or a splash of blood a block from the camera filled the whole screen
         Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         for (int i = 0; i < n; i++) {
             ParticleOptions p = WazaVisuals.mote(theme(ch, i), (int) s.seed + i);
-            if (WazaVisuals.great(p) && ++greatHere > 3) {
+            if (fine && (!WazaVisuals.great(p) || ++greatHere > 2 || String.valueOf(net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(p.getType())).startsWith("minecraft:"))) {
+                p = dust(theme(ch, i), (int) s.seed + i);
+            } else if (!fine && WazaVisuals.great(p) && ++greatHere > 3) {
                 // no more than three great ones to a shape: the rest of its particles are vanilla's small ones
                 p = WazaVisuals.themedVanilla(theme(ch, i), (int) s.seed + i);
             }
@@ -295,7 +316,11 @@ public final class RelicClient {
             Vec3 hand = ent.getEyePosition().add(ent.getLookAngle().scale(0.8)).add(0, -0.4, 0);
             for (int i = 0; i < (t.slot == 2 ? 4 : 2); i++) {
                 // gathering light: small ones only (a slash flying into the hand would be no gathering)
-                ParticleOptions p = WazaVisuals.themedVanilla(theme(t.character, i), t.index * 7 + i);
+                boolean fine = jp.oror.reborn.fx.client.Strike.ready();
+                if (fine && i > 0) {
+                    break;                                   // (the light's own stars do the gathering now: RelicLight.ready)
+                }
+                ParticleOptions p = fine ? dust(theme(t.character, (int) now), (int) now) : WazaVisuals.themedVanilla(theme(t.character, i), t.index * 7 + i);
                 if (!spend(l, p)) {
                     break;
                 }
@@ -306,7 +331,7 @@ public final class RelicClient {
         }
         for (Thing t : THINGS.values()) {
             if ((now + t.id) % 4 == 0) {
-                ParticleOptions p = WazaVisuals.mote(theme(characterOf(t.owner), t.id), t.id);
+                ParticleOptions p = jp.oror.reborn.fx.client.Strike.ready() ? dust(theme(characterOf(t.owner), t.id), t.id) : WazaVisuals.mote(theme(characterOf(t.owner), t.id), t.id);
                 if (!spend(l, p)) {
                     continue;
                 }

@@ -91,8 +91,10 @@ void main() {
         float life = smoothstep(0.0, 0.1, age) * (1.0 - smoothstep(0.7, 1.0, age));
         float w = (0.15 + 0.05 * sin(t * 31.0 + seed)) * life * (1.0 + wob * 0.6);
         float coil = bell(v - 0.5 - 0.23 * sin(u * 1.7 - t * 11.0 + seed), 0.028) + bell(v - 0.5 + 0.2 * sin(u * 2.3 - t * 8.0 + 1.3), 0.022) + 0.8 * pow(noise(vec2(u * 0.9 - t * 9.0, v * 16.0)), 6.0);
-        dark = smoothstep(0.95, 0.45, x + wob * 0.5) * 0.7 * life * smoothstep(w, w + 0.3, x);
-        light = hot * smoothstep(w, w * 0.35, x) * 2.2 + tint * bell(x - w, 0.13) * 1.3 + mix(vein, vec3(1.0), 0.35) * coil * smoothstep(1.0, 0.6, x) * 1.5 + tint * bell(x, 0.42) * (0.55 + 0.5 * wob);
+        // (r116: a wide one was a white board) the heart is a bundle of strands that run up it, white only where they are thickest
+        float strand = pow(noise(vec2(u * 0.35 - t * 8.0, v * 46.0 + seed)), 2.0) * 0.8 + pow(noise(vec2(u * 0.8 - t * 13.0, v * 90.0)), 3.0) * 0.6;
+        dark = smoothstep(0.95, 0.45, x + wob * 0.5) * 0.7 * life * smoothstep(w * 0.5, w + 0.3, x);
+        light = mix(tint, vec3(1.0), 0.35 + 0.65 * smoothstep(w * 0.55, 0.0, x)) * smoothstep(w, w * 0.2, x) * (0.45 + strand * 1.5) + tint * bell(x - w, 0.13) * 1.3 + mix(vein, vec3(1.0), 0.35) * coil * smoothstep(1.0, 0.6, x) * 1.5 + tint * bell(x, 0.42) * (0.55 + 0.5 * wob);
         light *= life * power;
     } else if (kind == 3) {                             // what a blow sends over the ground: v outward, u round
         float ray = fbm(vec2(u * 26.0 + seed, v * 1.2)), fine = noise(vec2(u * 90.0 + seed, v * 2.0));
@@ -163,7 +165,7 @@ void main() {
         }
     }
 
-    float a = vTint.a;
+    float a = vTint.a * smoothstep(0.7, 3.2, 1.0 / gl_FragCoord.w);      // (r116) nothing of it in one's own eyes: it goes out toward the camera
     if (Pass < 0.5) {
         if (dark * a < 0.01) {
             discard;
