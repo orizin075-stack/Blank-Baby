@@ -19,6 +19,8 @@ import net.minecraft.world.entity.npc.Villager;
 public final class OreSearch {
     private static final Map<Integer, int[]> ORDER = new HashMap<>();
     private static final int AT_ONCE = 64;
+    /** For the small tests, that lie side by side: no farther than their own ground (the miner of one went off to dig the next one's ore, and his furnace waited). 0: as far as he may. */
+    public static volatile int within;
 
     private OreSearch() {
     }
@@ -58,6 +60,9 @@ public final class OreSearch {
         boolean passed = false;
         for (int i = 0; i < AT_ONCE; i++) {
             int p = order[(at + i) % order.length];
+            if (within > 0 && (Math.abs((p >> 16) - 128) > within || Math.abs((p & 255) - 128) > within)) {
+                continue;
+            }
             BlockPos q = home.offset((p >> 16) - 128, (p >> 8 & 255) - 128, (p & 255) - 128);
             if (q.getY() < l.getMinBuildHeight() || !l.hasChunkAt(q) || !l.getWorldBorder().isWithinBounds(q) || !VillagerIndustry.ore(l.getBlockState(q))) {
                 continue;

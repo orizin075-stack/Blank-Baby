@@ -65,6 +65,7 @@ public final class OrorGameTests {
         }
         total = ValidationSupport.functions().size();
         startedAt = lastAt = src.getServer().getTickCount();
+        jp.oror.reborn.realm.OreSearch.within = 8;
         LOG.info("GAMETEST-START {\"tests\":{},\"notes\":\"{}\"}", total, esc(notes.toString()));
         if (total == 0) {
             finish("no tests registered: " + notes);
@@ -150,6 +151,7 @@ public final class OrorGameTests {
     }
 
     private static void finish(String note) {
+        jp.oror.reborn.realm.OreSearch.within = 0;
         int passed = (int) RESULTS.values().stream().filter(String::isEmpty).count();
         StringBuilder failed = new StringBuilder();
         RESULTS.forEach((name, error) -> {
