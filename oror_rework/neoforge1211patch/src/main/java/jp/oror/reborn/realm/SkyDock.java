@@ -120,12 +120,32 @@ public final class SkyDock {
             return;
         }
         s.berth(at, 90F * (lot.turn & 3), r.half + 60);
+        s.maiden();
         r.afloat = true;
         r.launched++;
         l.playSound(null, lot.middle(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 4F, 0.6F);
         l.sendParticles(ParticleTypes.CLOUD, at.x, lot.y + 2, at.z, 200, 8, 1.5, 8, 0.05);
-        Realms.tell(l, r, "飛行戦艦が完成し、空へ上がりました", true);
+        Realms.tell(l, r, "船渠で飛行戦艦が組み上がりました。まもなく綱を解いて浮上します", true);
         Realms.LOG.info("REALM-SHIP {\"place\":\"{}\",\"style\":\"{}\",\"at\":\"{}\",\"turn\":{},\"blocks\":{},\"of\":{},\"crew\":{},\"nth\":{}}", Realms.name(l, r), style, BlockPos.containing(at).toShortString(), lot.turn, gone, p.parts.size(), s.getPassengers().size(), r.launched);
+    }
+
+    /** (SkyShip) The ropes are cast off: for the first time she rises, and those who built her look on. */
+    public static void rises(ServerLevel l, UUID realm, BlockPos at) {
+        for (Realm r : Realms.get(l).all) {
+            if (r.id.equals(realm)) {
+                Realms.tell(l, r, "飛行戦艦が浮上します！", true);
+                l.playSound(null, at, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 6F, 0.8F);
+                var whistle = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create", "whistle_low"));
+                l.playSound(null, at, whistle.orElse(SoundEvents.RAID_HORN.value()), SoundSource.BLOCKS, 5F, 0.8F);
+                for (net.minecraft.world.entity.Mob m : Realms.get(l).people(l, r)) {
+                    if (m.distanceToSqr(Vec3.atCenterOf(at)) < 70 * 70) {
+                        l.sendParticles(r.dark ? ParticleTypes.CRIT : ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY(1.1), m.getZ(), 6, .4, .4, .4, 0);
+                        m.getLookControl().setLookAt(Vec3.atCenterOf(at));
+                    }
+                }
+                Realms.LOG.info("REALM-SHIP-RISES {\"place\":\"{}\",\"at\":\"{}\"}", Realms.name(l, r), at.toShortString());
+            }
+        }
     }
 
     /** (SkyFleet) She is lost. */

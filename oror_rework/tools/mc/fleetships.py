@@ -544,7 +544,8 @@ def dark(A):
 
 # ---------------------------------------------------------------------------------------------------------------------- 灰
 def dark_ash(A):
-    """A dreadnought of black plates: a long wedge of a bow, turrets that fire over one another, an armoured tower in steps, four funnels; furnaces glow in its seams, under its belly and in the four nozzles astern."""
+    """A dreadnought of black plates: a long wedge of a bow, turrets that fire over one another, an armoured tower in steps set well aft, four funnels behind it; under the bow two guns longer than the bow itself; lights
+    in the deck show which way it points; furnaces glow in its seams, under its belly and in the four nozzles astern."""
     k = A.H('skyship', 701); g = k.g; M = marks(); L = 58; PB, BL = 'polished_blackstone_bricks', 'polished_blackstone'; k.roles['glow'] = (['shroomlight'], {}); k.roles['rust'] = (['red_nether_bricks'], {}); k.roles['steel'] = (['polished_deepslate'], {})
     h = Hull(k, L, 9, 9, 11, 3.6, .55, .95, (.5, .15), (1, 1), .0, planks='#steel', wale='#rust', under=PB, rail='#rust', rib=0); h.half = lambda z: 9 * (.95 if z < 32 else max(0., 1 - ((z - 32) / 26.) ** 1.35) * .95 + .04 * (z < 57)); h.shell()
     for z in range(0, L):
@@ -562,7 +563,7 @@ def dark_ash(A):
         for s in (-1, 1): e = h.edge(z, h.top(z) - 4); port(k, M, s * e, h.top(z) - 4, z, s)
     d = h.top(24)
     # the tower: steps of armour, slits that glow, a mast with its yards
-    for i, (x, z0, z1, v0, v1) in enumerate(((6, 19, 35, 1, 4), (5, 22, 33, 5, 8), (4, 25, 32, 9, 12), (3, 26, 31, 13, 16), (4, 25, 32, 17, 18))):
+    for i, (x, z0, z1, v0, v1) in enumerate(((6, 14, 30, 1, 4), (5, 16, 28, 5, 8), (4, 18, 26, 9, 12), (3, 19, 25, 13, 16), (4, 18, 26, 17, 18))):
         for a in range(-x, x + 1):
             for z in range(z0, z1 + 1):
                 cut = abs(a) == x and z in (z0, z1)
@@ -570,18 +571,31 @@ def dark_ash(A):
                 for v in range(v0, v1 + 1):
                     e = abs(a) == x or z in (z0, z1) or (abs(a) == x - 1 and z in (z0 + 1, z1 - 1) and False); g.set(a, d + v, z, ('orange_stained_glass' if v == v0 + 2 and (a if z in (z0, z1) else z) % 3 and i in (0, 1, 2, 3) else '#rust' if v == v1 else PB) if e else AIR if v < v1 else BL)
                 g.set(a, d + v1, z, '#rust' if abs(a) == x or z in (z0, z1) else BL)
-    for v in range(19, 30): g.set(0, d + v, 28, 'polished_blackstone_wall') if v < 28 else g.set(0, d + v, 28, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
-    for v, w in ((22, 4), (25, 2)): [g.set(a, d + v, 28, 'polished_blackstone_wall') for a in range(-w, w + 1)]
-    for s in (-1, 1): g.set(s * 4, d + 21, 28, lan('lantern', True))
+    for v in range(19, 30): g.set(0, d + v, 21, 'polished_blackstone_wall') if v < 28 else g.set(0, d + v, 21, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
+    for v, w in ((22, 4), (25, 2)): [g.set(a, d + v, 21, 'polished_blackstone_wall') for a in range(-w, w + 1)]
+    for s in (-1, 1): g.set(s * 4, d + 21, 21, lan('lantern', True))
     # the funnels, two and two
     for x in (-3, 3):
-        for z in (13, 17):
+        for z in (6, 10):
             for v in range(1, 15):
                 for a in range(-1, 2):
                     for b in range(-1, 2):
                         if a or b: g.set(x + a, d + v, z + b, 'black_concrete' if v > 12 else '#rust' if v in (5, 10) else '#steel')
             g.set(x, d + 13, z, 'magma_block'); M.setdefault('smoke', []).append([x + .5, d + 15.5, z + .5])
-    turret(k, M, 45, d + 1, BL, '#steel', '#rust', 3, 6, hi=0); turret(k, M, 38, d + 1, BL, '#steel', '#rust', 3, 6, hi=3); turret(k, M, 7, d + 1, BL, '#steel', '#rust', 3, 5, way=-1)
+    turret(k, M, 45, d + 1, BL, '#steel', '#rust', 3, 6, hi=0); turret(k, M, 38, d + 1, BL, '#steel', '#rust', 3, 6, hi=3)
+    # the two great guns under the bow: a housing beneath the keel, barrels that reach out before the ship
+    for x in (-3, 3):
+        for z in range(26, 44):
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1): g.set(x + a, b - 1, z, '#rust' if z in (26, 34, 43) else PB if a or b else '#steel')
+        for z in range(44, 76):
+            g.set(x, -1, z, '#rust' if z % 8 == 4 else 'polished_deepslate')
+            if z % 8 == 4 or z < 48 or z > 72: [g.set(x + a, -1 + b, z, '#steel') for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        g.set(x, -1, 75, 'magma_block'); M.setdefault('main', []).append([x + .5, -.5, 77.])
+        for z in (30, 40): [g.set(x, y, z, PB) for y in range(1, 6)]
+    for z in range(33, 56, 3):                                                   # lights in the deck
+        e = max(0, h.edge(z) - 2)
+        for s in (-1, 1): g.set(s * e, h.top(z), z, 'pearlescent_froglight[axis=y]') if e > 1 else None
     # stub wings with their engines; the nozzles astern and below
     for s in (-1, 1):
         for z in range(14, 34):
@@ -601,8 +615,8 @@ def dark_ash(A):
     M['jets'] = [[x + .5, y + .5, -3.5] for x in (-4, 4) for y in (d - 3, d - 7)]
     for z in (18, 24, 30): M['under'].append([.5, h.keel(z) - 2., z + .5])
     for z in range(10, 44, 6): [g.set(x, math.floor(h.keel(z)), z + q, '#glow' if q == 1 else 'magma_block') for x in (-2, 2) for q in range(3)]
-    M['helm'] = [.5, d + 1, 36.5]; M['helm'] = [.5, d + 19, 30.5]
-    crewed(M, h, (11, 21, 26, 31, 41), 7)
+    M['helm'] = [.5, d + 19, 25.5]
+    crewed(M, h, (12, 32, 34, 41, 47), 5)
     return k, M
 
 
@@ -653,4 +667,106 @@ def dark_ice(A):
     return k, M
 
 
-TEN = dict(folk_wa=folk_wa, folk_heian=folk_heian, folk_kara=folk_kara, folk_sand=folk_sand, folk_terra=folk_terra, folk_snow=folk_snow, folk_jungle=folk_jungle, dark=dark, dark_ash=dark_ash, dark_ice=dark_ice)
+# ---------------------------------------------------------------------------------------------------------------------- 王都の旗艦
+def royal(A):
+    """The villager king's own, after the flying fortress in the video the user gave: a ball that floats, a great eight-sided deck round its shoulders, four wheels at the ends of four bridges; on the deck a small castle of
+    the capital's white stone and blue slate, places for helicopters marked with a white cross, a glazed bridge at the prow; under the ball the furnaces glow, and two long guns look out forward."""
+    k = A.H('skyship', 721); g = k.g; M = marks(); W = '#white'; k.roles['white'] = (['smooth_quartz'], {}); k.roles['trimw'] = (['chiseled_quartz_block', 'quartz_bricks'], {}); k.roles['green'] = (['waxed_oxidized_cut_copper'], {}); k.roles['deckr'] = (['polished_andesite'], {}); k.roles['bag'] = (['white_concrete'], {}); k.roles['band'] = (['blue_concrete'], {})
+    cy, R, Y = 13, 13.4, 24                                                      # the ball's middle, its radius, the deck
+    ball(g, 0, cy, 0, R, R, R, lambda x, y, z: '#green' if abs(((math.atan2(z, x) / math.tau * 12) % 1) - .5) > .455 or abs(y - cy - 9) < 1 or abs(y - cy + 9) < 1 else GOLD if y == cy else '#band' if abs(y - cy) == 1 else '#bag')
+    oct_ = lambda x, z, r: max(abs(x), abs(z)) <= r and abs(x) + abs(z) <= r * 1.414
+    RD = 27
+    for x in range(-RD - 1, RD + 2):                                             # the deck, its edge, the ribs under it
+        for z in range(-RD - 1, RD + 2):
+            if not oct_(x, z, RD): continue
+            e = not all(oct_(x + a, z + b, RD) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))); q = math.hypot(x, z)
+            g.set(x, Y, z, W if e else '#deckr' if (abs(x) in (0, 1) or abs(z) in (0, 1)) else '#floor'); g.set(x, Y - 1, z, '#green' if e else 'dark_oak_planks')
+            if e: g.set(x, Y + 1, z, W); g.set(x, Y + 2, z, W if (x + z) % 2 == 0 else AIR); g.set(x, Y - 2, z, '#green')
+            elif (x == 0 or z == 0 or abs(x) == abs(z)) and q > 9:
+                for v in range(2, 2 + max(1, round((RD - q) * .55))): g.set(x, Y - v, z, '#green')
+    # the gallery under the deck: guns all round
+    for z in range(-10, 11, 4):
+        for s in (-1, 1): port(k, M, s * RD, Y - 2, z, s, 'dark_oak'); port(k, M, s * RD, Y + 1, z + 2, s) if z < 10 else None
+    for s in (-1, 1):
+        for q in (13, 16, 19, 22):
+            for t in (-1, 1):
+                x, z = s * q, t * round(RD * 1.414 - q)
+                if oct_(x, z, RD): port(k, M, x, Y - 2, z, s) if abs(z) <= RD else None
+    # four bridges, and at their ends the wheels in their rings
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for i in range(17, 33):
+                for a in (-1, 0, 1):
+                    for b in (-1, 0, 1):
+                        if abs(a - b) < 3: g.set(sx * (i + a), Y, sz * (i + b), '#floor' if a == b == 0 else '#green'); g.set(sx * i, Y - 1 - (i % 3 == 0), sz * i, '#green')
+                if i > 19: g.put(sx * (i + 1), Y + 1, sz * (i - 1), 'dark_oak_fence'); g.put(sx * (i - 1), Y + 1, sz * (i + 1), 'dark_oak_fence')
+            c = 34
+            for a in range(-12, 13):
+                for b in range(-12, 13):
+                    q = math.hypot(a, b)
+                    if 10.2 <= q <= 11.6: [g.set(sx * c + a, Y + v, sz * c + b, GOLD if v == 1 else '#green' if v else W) for v in (-1, 0, 1)]
+                    elif q <= 1.5: [g.set(sx * c + a, Y + v, sz * c + b, W if v < 2 else '#green') for v in range(-3, 3)]
+            for a in range(-10, 11): g.put(sx * c + a, Y - 1, sz * c, '#green'); g.put(sx * c, Y - 1, sz * c + a, '#green')
+            M['wheels'].append(dict(at=[sx * c + .5, Y + 3.4, sz * c + .5], r=9.6, blades=4, axis='y', s=sx * sz)); g.set(sx * c, Y + 5, sz * c, lan())
+    # the castle on it: a hall, a keep, four towers with slate, a wall with its gate to the prow
+    d = Y
+    storey(k, -7, -13, 7, 5, d, 7, '#trimw', W, 'light_blue_stained_glass', 4, sill=W, doors='s', head='#trimw')
+    for x in range(-8, 9):
+        for z in range(-14, 7):
+            e = abs(x) == 8 or z in (-14, 6); g.set(x, d + 8, z, '#trimw' if e else '#floor'); (g.set(x, d + 9, z, W if (x + z) % 2 == 0 else AIR) if e else None)
+    storey(k, -4, -9, 4, 1, d + 8, 7, '#trimw', W, 'light_blue_stained_glass', 4, sill=W, doors='s', head='#trimw')
+    for x in range(-5, 6):
+        for z in range(-10, 3): g.set(x, d + 16, z, '#trimw')
+    needle(g, 0, d + 17, -4, 5.4, 18, '#slate', GOLD, GOLD)
+    for sx in (-1, 1):
+        for zz in (-13, 5):
+            for v in range(1, 15):
+                for a in range(-2, 3):
+                    for b in range(-2, 3):
+                        q = math.hypot(a, b)
+                        if q <= 2.4: g.set(sx * 8 + a, d + v, zz + b, ('light_blue_stained_glass' if v in (6, 7, 11, 12) and (a == 0 or b == 0) else '#trimw' if v in (1, 9, 14) else W) if q > 1.5 else AIR)
+            needle(g, sx * 8, d + 15, zz, 3.2, 11, '#slate', None, GOLD)
+    # the helicopters' places, the lights that lead to them
+    for sx in (-1, 1):
+        for a in range(-6, 7):
+            for b in range(-6, 7):
+                q = math.hypot(a, b); x, z = sx * 17, -6 + b
+                if q <= 6.2: g.set(x + a, d, z, 'white_concrete' if q > 5.2 or abs(a) == abs(b) and q < 4.6 else 'smooth_stone')
+        for q in range(8, 25, 4): g.set(sx * q, d, 9, 'pearlescent_froglight[axis=y]')
+    for z in range(9, 25, 3): [g.set(sx * 3, d, z, 'pearlescent_froglight[axis=y]') for sx in (-1, 1)]
+    # the bridge at the prow
+    for x in range(-6, 7):
+        for z in range(17, 25):
+            w = 6 - max(0, z - 21)
+            if abs(x) > w: continue
+            e = abs(x) == w or z in (17, 24)
+            for v in range(1, 6): g.set(x, d + v, z, (W if v in (1, 5) or z == 17 else '#trimw' if abs(x) == w and z % 3 == 0 else 'light_blue_stained_glass') if e else AIR)
+            g.set(x, d + 6, z, '#slate'); (g.set(x, d + 7, z, '#slate') if abs(x) < w - 1 and 18 < z < 23 else None)
+    for v in (1, 2, 3): g.set(0, d + v, 17, AIR)
+    M['helm'] = [.5, d + 1, 21.5]
+    # great guns on the deck, before and behind and to both sides
+    for x, z, w in ((-13, 14, 1), (13, 14, 1), (-13, -20, -1), (13, -20, -1)): turret(k, M, z, d + 1, '#deckr', '#green', GOLD, 3, 6, x=x, way=w)
+    # beneath: the furnaces' ring, the bay, the two long guns
+    for a in range(-6, 7):
+        for b in range(-6, 7):
+            q = math.hypot(a, b)
+            for v in range(-5, 1):
+                rr = 6.2 + v * .5
+                if q <= rr: g.set(a, v, b, ('#green' if v in (0, -5) else 'iron_bars' if (a + b) % 2 else '#green') if q > rr - 1.1 else ('shroomlight' if v == -3 and q > 1.5 else '#green' if v == -5 else AIR))
+    for x in (-1, 1): [g.set(x, -5, z, trap('iron', 'north', 'top')) for z in (-2, 0, 2)]
+    for z in (-2, 0, 2): M['under'].append([.5, -6., z + .5])
+    for sx in (-1, 1):
+        for z in range(10, 27):
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1): g.set(sx * 8 + a, 15 + b, z, GOLD if z in (10, 18, 26) else '#green')
+        for z in range(27, 50): g.set(sx * 8, 15, z, GOLD if z % 8 == 1 else 'polished_deepslate'); ([g.set(sx * 8 + a, 15 + b, z, '#green') for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))] if z % 8 == 1 or z > 47 else None)
+        for z in (13, 23): [g.set(sx * 8, y, z, '#green') for y in range(17, Y - 1)]
+        M.setdefault('main', []).append([sx * 8 + .5, 15.5, 51.])
+    for z in (-24, -12, 12, 24):
+        for x in (-24, -12, 12, 24): g.set(x, Y - 2, z, lan('lantern', True)) if oct_(x, z, RD - 1) and g.empty(x, Y - 2, z) else None
+    for x, z in ((-22, 4), (22, 4), (-10, 12), (10, 12), (-22, -14), (22, -14), (-4, -20), (4, -20), (-6, 13), (6, 13)): M['crew'].append([x + .5, d + 1, z + .5])
+    M['lengths'] = [[.5, 0, .5, 24, 22]] + [[sx * 13.5 + .5, Y - 2, sz * 13.5 + .5, 25, 7] for sx in (-1, 1) for sz in (-1, 1)] + [[.5, Y + 5, -3.5, 17, 14], [.5, Y + 19, -3.5, 7, 16], [.5, -6, .5, 11, 6]] + [[sx * 34 + .5, Y - 3, sz * 34 + .5, 17, 8] for sx in (-1, 1) for sz in (-1, 1)]
+    return k, M
+
+
+TEN = dict(royal=royal, folk_wa=folk_wa, folk_heian=folk_heian, folk_kara=folk_kara, folk_sand=folk_sand, folk_terra=folk_terra, folk_snow=folk_snow, folk_jungle=folk_jungle, dark=dark, dark_ash=dark_ash, dark_ice=dark_ice)

@@ -38,7 +38,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 final class Workshop {
     enum Job {
-        MILL("石臼"), PRESS("プレス機"), MIX("ミキサー");
+        MILL("石臼"), PRESS("プレス機"), MIX("ミキサー"), SAW("丸鋸"), ROAST("送風かまど");
 
         final String say;
 
@@ -68,6 +68,16 @@ final class Workshop {
             MAKES.add(new Make(Job.PRESS, List.of(Items.COPPER_INGOT), item("copper_sheet"), "船に張る銅板を打ちます"));
             MAKES.add(new Make(Job.PRESS, List.of(Items.GOLD_INGOT), item("golden_sheet"), "商いに出す金の板を打ちます"));
             MAKES.add(new Make(Job.MIX, List.of(Items.ANDESITE, Items.IRON_NUGGET), item("andesite_alloy"), "機械の部品にする合金を混ぜます"));
+            // (the user: "ついでにクリエイトの装置各種調べて") the saw gives six planks of a log where a hand gives four; the fan through the fire bakes and roasts eight at a time
+            for (Item[] f : new Item[][] {{Items.OAK_LOG, Items.OAK_PLANKS}, {Items.SPRUCE_LOG, Items.SPRUCE_PLANKS}, {Items.BIRCH_LOG, Items.BIRCH_PLANKS}, {Items.JUNGLE_LOG, Items.JUNGLE_PLANKS}, {Items.ACACIA_LOG, Items.ACACIA_PLANKS},
+                {Items.DARK_OAK_LOG, Items.DARK_OAK_PLANKS}, {Items.MANGROVE_LOG, Items.MANGROVE_PLANKS}, {Items.CHERRY_LOG, Items.CHERRY_PLANKS}}) {
+                MAKES.add(new Make(Job.SAW, List.of(f[0]), f[1], "丸太をひいて、建物と船の板を作ります"));
+            }
+            MAKES.add(new Make(Job.ROAST, List.of(item("wheat_flour")), Items.BREAD, "粉をこねて、送風かまどでパンを焼きます"));
+            for (Item[] f : new Item[][] {{Items.BEEF, Items.COOKED_BEEF}, {Items.PORKCHOP, Items.COOKED_PORKCHOP}, {Items.MUTTON, Items.COOKED_MUTTON}, {Items.CHICKEN, Items.COOKED_CHICKEN}, {Items.COD, Items.COOKED_COD}, {Items.SALMON, Items.COOKED_SALMON},
+                {Items.POTATO, Items.BAKED_POTATO}}) {
+                MAKES.add(new Make(Job.ROAST, List.of(f[0]), f[1], "送風かまどで、みんなの食事を焼きます"));
+            }
         }
         return MAKES;
     }
@@ -80,6 +90,12 @@ final class Workshop {
         }
         if (m.job == Job.MIX) {
             return guns > 0 ? 16 : 8;
+        }
+        if (m.job == Job.SAW) {
+            return r.work != null ? 96 : 48;                             // (while something is being built they want more)
+        }
+        if (m.job == Job.ROAST) {
+            return Math.max(16, 2 * r.head);
         }
         if (m.out == item("iron_sheet")) {
             return guns > 0 ? 32 : 16;
@@ -129,7 +145,7 @@ final class Workshop {
         final Job job;
         final Lot lot;
         /** The machines he serves (the two depots; else one), and his crank. */
-        final List<BlockPos> at = new ArrayList<>();
+        final List<BlockPos> at = new ArrayList<>(), trays = new ArrayList<>();
         BlockPos crank;
         Crew.Hand hand;
         Do now = Do.FETCH;
@@ -278,20 +294,33 @@ final class Workshop {
                 continue;
             }
             order(l, p, lot);
-            Post mill = new Post(Job.MILL, lot), press = new Post(Job.PRESS, lot), mix = new Post(Job.MIX, lot);
-            List<BlockPos> cranks = new ArrayList<>();
+            Post mill = new Post(Job.MILL, lot), press = new Post(Job.PRESS, lot), mix = new Post(Job.MIX, lot), saw = new Post(Job.SAW, lot), roast = new Post(Job.ROAST, lot);
+            List<BlockPos> cranks = new ArrayList<>(), trays = new ArrayList<>(), presses = new ArrayList<>();
+            BlockPos[] fire = new BlockPos[1];
             for (Plan.Part q : p.parts) {
                 BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
                 switch (id(q.state())) {
                     case CREATE + "millstone" -> mill.at.add(at);
-                    case CREATE + "depot" -> press.at.add(at);
+                    case CREATE + "depot" -> trays.add(at);
+                    case CREATE + "mechanical_press" -> presses.add(at);
+                    case CREATE + "mechanical_saw" -> saw.at.add(at);
+                    case "minecraft:campfire" -> fire[0] = at;
                     case CREATE + "basin" -> mix.at.add(at);
                     case CREATE + "hand_crank" -> cranks.add(at);
                     default -> {
                     }
                 }
             }
-            for (Post m : List.of(press, mill, mix)) {
+            for (BlockPos t : trays) {                                  // whose tray it is: under a press, beside the saw, before the fire
+                if (presses.contains(t.above(2))) {
+                    press.at.add(t);
+                } else if (!saw.at.isEmpty() && t.distManhattan(saw.at.get(0)) == 1) {
+                    saw.trays.add(t);
+                } else if (fire[0] != null && t.distManhattan(fire[0]) == 1) {
+                    roast.at.add(t);
+                }
+            }
+            for (Post m : List.of(press, mill, roast, saw, mix)) {
                 if (m.at.isEmpty()) {
                     continue;
                 }
@@ -381,6 +410,14 @@ final class Workshop {
         switch (p.now) {
             case FETCH -> fetch(l, r, p, now);
             case LOAD -> {
+                if (p.job == Job.SAW) {                                 // one log after the other, from his crank
+                    p.now = Do.RUN;
+                    p.since = now;
+                    return;
+                }
+                if (p.job == Job.ROAST) {
+                    p.bag.replaceAll(st -> st.is(item("wheat_flour")) ? new ItemStack(item("dough"), st.getCount()) : st);
+                }
                 BlockPos at = p.at.get(p.i);
                 if (!stand(l, r, p, at, now)) {
                     return;
@@ -411,6 +448,10 @@ final class Workshop {
             case RUN -> {
                 BlockPos at = p.crank != null ? p.crank : p.at.get(0);
                 if (!stand(l, r, p, at, now)) {
+                    return;
+                }
+                if (p.job == Job.SAW) {
+                    saw(l, r, p, now);
                     return;
                 }
                 boolean left = p.at.stream().anyMatch(q -> raw(l, q, p.make));
@@ -453,7 +494,7 @@ final class Workshop {
                 if (++p.i >= p.at.size()) {
                     p.i = 0;
                     Realms.LOG.info("REALM-WORKSHOP {\"place\":\"{}\",\"job\":\"{}\",\"made\":\"{}\",\"seconds\":{}}", Realms.name(l, r), p.job, p.bag, (now - p.since) / 20);
-                    p.now = p.make.out == Items.BREAD && oven(l, r, p) != null && p.missed < 2 ? Do.BAKE : Do.STORE;
+                    p.now = p.job == Job.MILL && p.make.out == Items.BREAD && oven(l, r, p) != null && p.missed < 2 ? Do.BAKE : Do.STORE;
                     p.chest = null;
                 }
             }
@@ -462,13 +503,76 @@ final class Workshop {
         }
     }
 
+    /** He turns the saw's crank; what lies on its trays he takes up, a peeled log he lays on again, and the next one when it is empty. */
+    private void saw(ServerLevel l, Realm r, Post p, long now) {
+        still(p.hand.mob, p.at.get(0));
+        if (!crank(l, p.crank)) {
+            broken(l, r, p, now, "crank");
+            return;
+        }
+        if ((now - p.since) % 10 < EVERY) {
+            p.hand.mob.swing(InteractionHand.MAIN_HAND, true);
+        }
+        IItemHandler in = inv(l, p.at.get(0));
+        if (in == null) {
+            broken(l, r, p, now, "gone");
+            return;
+        }
+        boolean busy = false;
+        for (int s = 0; s < in.getSlots(); s++) {
+            busy |= !in.getStackInSlot(s).isEmpty();
+        }
+        for (BlockPos t : p.trays) {
+            IItemHandler tray = inv(l, t);
+            for (int s = 0; tray != null && s < tray.getSlots(); s++) {
+                ItemStack got = tray.extractItem(s, 64, false);
+                if (!got.isEmpty()) {
+                    if (!got.is(net.minecraft.tags.ItemTags.LOGS)) {
+                        MADE.merge(p.job, got.getCount(), Integer::sum);
+                        r.store += got.getCount() / 3.0;                // (planks are what they build with: what the saw saves of the wood goes into their buildings)
+                    }
+                    add(p.bag, got);
+                }
+            }
+        }
+        if (busy && now - p.since < 4800) {
+            return;
+        }
+        for (ItemStack st : p.bag) {
+            if (st.is(net.minecraft.tags.ItemTags.LOGS)) {
+                ItemStack one = st.split(1);
+                ItemStack left = ItemHandlerHelper.insertItem(in, one, false);
+                if (!left.isEmpty()) {
+                    st.grow(1);
+                    break;
+                }
+                p.bag.removeIf(ItemStack::isEmpty);
+                return;
+            }
+        }
+        Realms.LOG.info("REALM-WORKSHOP {\"place\":\"{}\",\"job\":\"{}\",\"made\":\"{}\",\"seconds\":{}}", Realms.name(l, r), p.job, p.bag, (now - p.since) / 20);
+        p.bag.removeIf(ItemStack::isEmpty);
+        p.now = Do.STORE;
+        p.chest = null;
+    }
+
+    private static void add(List<ItemStack> bag, ItemStack st) {
+        for (ItemStack o : bag) {
+            if (ItemStack.isSameItemSameComponents(o, st) && o.getCount() + st.getCount() <= o.getMaxStackSize()) {
+                o.grow(st.getCount());
+                return;
+            }
+        }
+        bag.add(st);
+    }
+
     /** Something that is not worked yet lies in it. */
     private static boolean raw(ServerLevel l, BlockPos at, Make m) {
         IItemHandler in = inv(l, at);
         int kinds = 0;
         for (Item want : m.of) {
             for (int s = 0; in != null && s < in.getSlots(); s++) {
-                if (in.getStackInSlot(s).is(want)) {
+                if (in.getStackInSlot(s).is(want) || want == item("wheat_flour") && in.getStackInSlot(s).is(item("dough"))) {
                     kinds++;
                     break;
                 }
@@ -509,7 +613,7 @@ final class Workshop {
             p.chest = near(l, r, p, c -> holds(c, w) > 0);
             p.owed = p.chest == null;
             if (p.owed) {                                               // none in the place's chests: out of what it has in store for building, if that is enough
-                p.chest = r.store >= 200 && (w == Items.WHEAT || p.job != Job.MILL && w != Items.COPPER_INGOT && w != Items.GOLD_INGOT) ? near(l, r, p, c -> p.lot.box(0).isInside(c.getBlockPos())) : null;
+                p.chest = r.store >= 200 && (w == Items.WHEAT || (p.job == Job.PRESS || p.job == Job.MIX) && w != Items.COPPER_INGOT && w != Items.GOLD_INGOT) ? near(l, r, p, c -> p.lot.box(0).isInside(c.getBlockPos())) : null;
                 if (p.chest == null) {
                     p.make = null;
                     rest(p, now, 2400);

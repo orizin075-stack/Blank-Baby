@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class WorkshopTest {
     public static volatile boolean resultLogged;
     private static final String[] ALL = {"folk", "folk_wa", "folk_jungle", "dark", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "dark_ash", "dark_ice"};
-    private static final int PEOPLED = 4, LONG = 7000, MEASURE = 500, REST = 200;
+    private static final int PEOPLED = 4, LONG = 9000, MEASURE = 500, REST = 200;
     private static Run run;
 
     private static final class Site {
@@ -258,7 +258,7 @@ public final class WorkshopTest {
                     if (now % 5 == 0) {
                         s.realm.shop.tick(l, s.realm, now);
                     }
-                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0;
+                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0 && made(l, s, "minecraft:spruce_planks") >= 24 && made(l, s, "minecraft:cooked_beef") >= 8;
                 }
                 if (!all && now - r.began < LONG) {
                     return;
@@ -271,10 +271,11 @@ public final class WorkshopTest {
                         continue;
                     }
                     int flour = made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread"), bread = made(l, s, "minecraft:bread"), plates = made(l, s, "create:iron_sheet"), alloy = made(l, s, "create:andesite_alloy");
-                    Realms.LOG.info("WORKSHOP-MADE {\"style\":\"{}\",\"flour\":{},\"bread\":{},\"plates\":{},\"alloy\":{},\"parts\":{},\"seconds\":{},\"people\":\"{}\"}", s.realm.style, flour, bread, plates, alloy, Workshop.parts(l, s.realm, false),
+                    int planks = made(l, s, "minecraft:spruce_planks"), meat = made(l, s, "minecraft:cooked_beef");
+                    Realms.LOG.info("WORKSHOP-MADE {\"planks\":" + planks + ",\"meat\":" + meat + ",\"style\":\"{}\",\"flour\":{},\"bread\":{},\"plates\":{},\"alloy\":{},\"parts\":{},\"seconds\":{},\"people\":\"{}\"}", s.realm.style, flour, bread, plates, alloy, Workshop.parts(l, s.realm, false),
                         (now - r.began) / 20, s.people.stream().map(m -> (m.isAlive() ? "" : "dead ") + m.blockPosition().toShortString()).toList());
-                    if (flour < 8 || plates < 8 || alloy < 4 || bread < 1) {
-                        r.failed.add(s.realm.style + ": flour " + flour + " bread " + bread + " plates " + plates + " alloy " + alloy);
+                    if (flour < 8 || plates < 8 || alloy < 4 || bread < 1 || planks < 24 || meat < 8) {
+                        r.failed.add(s.realm.style + ": flour " + flour + " bread " + bread + " plates " + plates + " alloy " + alloy + " planks " + planks + " meat " + meat);
                     }
                     if (s.people.stream().anyMatch(m -> !m.isAlive())) {
                         r.failed.add(s.realm.style + ": one of them died of " + s.people.stream().filter(m -> !m.isAlive()).map(m -> m.getLastDamageSource() == null ? "?" : m.getLastDamageSource().getMsgId() + " " + (m.getLastDamageSource().getEntity() == null ? "" : m.getLastDamageSource().getEntity().getType().toShortString())).toList());

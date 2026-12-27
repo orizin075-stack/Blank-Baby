@@ -43,13 +43,15 @@ public final class ShipPlan {
 
     static final Logger LOG = LoggerFactory.getLogger("OROR Fleet");
     public static final List<String> ALL = List.of("folk", "folk_wa", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle", "dark", "dark_ash", "dark_ice");
+    /** The capital's: a flying fortress. */
+    public static final String ROYAL = "royal";
     private static final Map<String, ShipPlan> READ = new ConcurrentHashMap<>();
     public final String style;
     public final int w, h, d;
     /** The middle it turns about, in the plan's own coordinates; y: the main deck's planks. */
     public final Vec3 mid;
     public final List<Gun> side = new ArrayList<>();
-    public final List<Vec3> under = new ArrayList<>(), up = new ArrayList<>(), crew = new ArrayList<>();
+    public final List<Vec3> under = new ArrayList<>(), up = new ArrayList<>(), crew = new ArrayList<>(), main = new ArrayList<>();
     public final List<Wheel> wheels = new ArrayList<>();
     public final List<Length> lengths = new ArrayList<>();
     /** Where its funnels smoke, and its furnaces blow. */
@@ -82,9 +84,9 @@ public final class ShipPlan {
             JsonArray a = e.getAsJsonArray();
             this.lengths.add(new Length(vec(e).subtract(this.mid), a.get(3).getAsFloat(), a.get(4).getAsFloat()));
         }
-        for (String s2 : new String[] {"smoke", "jets"}) {
+        for (String s2 : new String[] {"smoke", "jets", "main"}) {
             if (j.has(s2)) {
-                j.getAsJsonArray(s2).forEach(e -> (s2.equals("jets") ? this.jets : this.smoke).add(vec(e).subtract(this.mid)));
+                j.getAsJsonArray(s2).forEach(e -> (s2.equals("jets") ? this.jets : s2.equals("main") ? this.main : this.smoke).add(vec(e).subtract(this.mid)));
             }
         }
         for (int i = 0; i < 3; i++) {
@@ -112,7 +114,7 @@ public final class ShipPlan {
             return null;
         }
         ShipPlan p = READ.get(style);
-        if (p == null && ALL.contains(style)) {
+        if (p == null && (ALL.contains(style) || style.equals(ROYAL))) {
             try (InputStream in = open(style + ".json")) {
                 if (in != null) {
                     p = new ShipPlan(style, JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());

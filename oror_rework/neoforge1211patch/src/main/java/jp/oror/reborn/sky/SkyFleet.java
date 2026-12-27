@@ -74,7 +74,7 @@ public final class SkyFleet {
             if (realm != null) {
                 m.getPersistentData().putUUID("OrorRealm", realm);
             }
-            jp.oror.reborn.royal.Livery.put(m, style);
+            jp.oror.reborn.royal.Livery.put(m, style.equals(ShipPlan.ROYAL) ? "folk" : style);
             if (m instanceof Raider r) {
                 r.setCanJoinRaid(false);
             }
@@ -127,6 +127,7 @@ public final class SkyFleet {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("ship").requires(s -> s.hasPermission(2)).then(Commands.literal("launch")
             .then(Commands.argument("country", StringArgumentType.greedyString()).suggests((c, b) -> {
                 jp.oror.reborn.realm.CastleRaise.NAMES.keySet().forEach(b::suggest);
+                b.suggest("要塞");
                 return b.buildFuture();
             }).executes(c -> up(c.getSource(), StringArgumentType.getString(c, "country").trim()))))
             .then(Commands.literal("show").requires(s -> s.hasPermission(2)).then(Commands.argument("country", StringArgumentType.greedyString()).executes(c -> still(c.getSource(), StringArgumentType.getString(c, "country").trim()))))));
@@ -142,7 +143,7 @@ public final class SkyFleet {
     }
 
     private static int up(CommandSourceStack s, String name) {
-        String style = jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(name.replace("の国", ""), name);
+        String style = name.equals("要塞") || name.equals("王都") ? ShipPlan.ROYAL : jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(name.replace("の国", ""), name);
         ServerLevel l = s.getLevel();
         BlockPos at = BlockPos.containing(s.getPosition());
         int g = l.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());

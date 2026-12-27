@@ -164,7 +164,7 @@ def folk(A):
 
 
 SHIPS = dict(folk=folk)
-ALL = ('folk', 'folk_wa', 'folk_heian', 'folk_kara', 'folk_sand', 'folk_terra', 'folk_snow', 'folk_jungle', 'dark', 'dark_ash', 'dark_ice')
+ALL = ('folk', 'folk_wa', 'folk_heian', 'folk_kara', 'folk_sand', 'folk_terra', 'folk_snow', 'folk_jungle', 'dark', 'dark_ash', 'dark_ice', 'royal')
 
 
 def free(self, x, y, z, s, be=None):
@@ -176,7 +176,7 @@ def free(self, x, y, z, s, be=None):
 def made(n):
     import fleetships, grandlook
     grandkit.Big.set = free
-    SHIPS.update(fleetships.TEN); P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); A = OF[n](P); k, M = SHIPS[n](A); k.start = None; k.gate = None
+    SHIPS.update(fleetships.TEN); c_ = 'folk' if n == 'royal' else n; P = dict(grandlook.LAND[c_]); P['dir'] = c_; P.setdefault('dark', n.startswith('dark')); A = OF[c_](P); k, M = SHIPS[n](A); k.dir = n; k.start = None; k.gate = None
     k.paint(); k.turn_corners(); connect(k.g); k.done = True
     for c, s in list(k.g.c.items()):
         if s == AIR or 'light[' in s: k.g.c.pop(c)
@@ -263,6 +263,8 @@ if __name__ == '__main__':
     out = sys.argv[1]
     for n in sys.argv[2:] or ALL:
         k, M = made(n); lo, hi = k.bounds(); s = k.save(out); mv = lambda p: [round(p[i] - lo[i], 2) for i in range(3)] + list(p[3:])
-        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew', 'smoke', 'jets') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items()}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, min(p[1] for p in J['crew']), round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
-        J['parts'] = [mv(p[:3]) + p[3:] for p in lengths(k.g.c, J['mid'][1] + lo[1] - 1)]; q = dock(n, k.g.c, J, lo); print('   dock', q)
+        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew', 'smoke', 'jets', 'main') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items() if q != 'lengths'}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, min(p[1] for p in J['crew']), round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
+        J['parts'] = [mv(p[:3]) + p[3:] for p in M.get('lengths') or lengths(k.g.c, J['mid'][1] + lo[1] - 1)]; J['dock'] = [0, 0, 0]
+        if n == 'royal': J['mid'][2] = round(-lo[2] + .5, 1)
+        else: print('   dock', dock(n, k.g.c, J, lo))
         json.dump(J, open(os.path.join(out, 'growth', n, 'skyship.json'), 'w'), separators=(',', ':')); print(n, s, 'guns', len(J['side']), len(J['up']), len(J['under']), 'crew', len(J['crew']))

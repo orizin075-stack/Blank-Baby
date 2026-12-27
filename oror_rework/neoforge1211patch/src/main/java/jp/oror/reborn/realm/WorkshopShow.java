@@ -92,7 +92,7 @@ public final class WorkshopShow {
     static void stock(ServerLevel l, Realm r) {
         List<RandomizableContainerBlockEntity> chests = Keeper.chests(l, r);
         if (!chests.isEmpty()) {
-            for (ItemStack st : List.of(new ItemStack(Items.WHEAT, 32), new ItemStack(Items.IRON_INGOT, 24), new ItemStack(Items.ANDESITE, 16), new ItemStack(Items.IRON_NUGGET, 16))) {
+            for (ItemStack st : List.of(new ItemStack(Items.WHEAT, 32), new ItemStack(Items.IRON_INGOT, 24), new ItemStack(Items.ANDESITE, 16), new ItemStack(Items.IRON_NUGGET, 16), new ItemStack(Items.SPRUCE_LOG, 8), new ItemStack(Items.BEEF, 16))) {
                 HopperBlockEntity.addItem(null, chests.get(0), st, null);
             }
         }

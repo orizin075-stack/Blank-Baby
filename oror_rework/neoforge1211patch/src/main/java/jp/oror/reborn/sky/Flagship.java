@@ -18,7 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** (r116) The capital's own: the villager king's flagship keeps her watch over the great city from the first day; if she is lost another comes after three days. */
+/** (r116, after the flying fortress of the video the user gave: "これらの動画参考に") The capital's own: the villager king's flagship, a fortress on a ball with four wheels, keeps her watch over the great city from the first day; if she is lost another comes after three days. */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class Flagship {
     private static final long AGAIN = 72000;
@@ -50,7 +50,7 @@ public final class Flagship {
             }
             // she comes over the roofs where he is who sees her first, and takes her round about the middle of the city
             int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());
-            SkyShip s = SkyFleet.launch(l, "folk", new Vec3(at.getX() + .5, y + 78, at.getZ() + .5), l.random.nextFloat() * 360, c.atY(Math.max(c.getY(), 64)), null);
+            SkyShip s = SkyFleet.launch(l, ShipPlan.ROYAL, new Vec3(at.getX() + .5, y + 96, at.getZ() + .5), l.random.nextFloat() * 360, c.atY(Math.max(c.getY(), 64)), null);
             if (s == null) {
                 continue;
             }
@@ -58,7 +58,7 @@ public final class Flagship {
             b.next.put(key(c), -1L);
             b.setDirty();
             if (next > 0) {
-                p.sendSystemMessage(Component.literal("§6【王国】§e新しい旗艦が王都の空へ上がりました"));
+                p.sendSystemMessage(Component.literal("§6【王国】§e新しい空中要塞が王都の空へ上がりました"));
             }
             ShipPlan.LOG.info("SKYSHIP-FLAG {\"at\":\"{}\",\"capital\":\"{}\"}", s.blockPosition().toShortString(), c.toShortString());
         }
@@ -70,7 +70,7 @@ public final class Flagship {
         b.setDirty();
         for (ServerPlayer p : l.players()) {
             if (p.blockPosition().closerThan(capital, 400)) {
-                p.sendSystemMessage(Component.literal("§6【王国】§c王都の旗艦が落とされました！"));
+                p.sendSystemMessage(Component.literal("§6【王国】§c王都の空中要塞が落とされました！"));
             }
         }
     }

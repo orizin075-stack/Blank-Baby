@@ -211,7 +211,9 @@ public final class SkyShipTest {
                 if (off > 0.1 || Math.abs(net.minecraft.util.Mth.wrapDegrees(s.getYRot() - 180)) > 1) {
                     r.failed.add("not in its dock: " + String.format(java.util.Locale.ROOT, "%.1f", off) + " off, " + s.order());
                 }
-                for (String c : ShipPlan.ALL) {                          // each country's goes up
+                List<String> all = new ArrayList<>(ShipPlan.ALL);
+                all.add(ShipPlan.ROYAL);
+                for (String c : all) {                          // each country's goes up
                     SkyShip q = SkyFleet.launch(l, c, Vec3.atCenterOf(r.home).add(0, 90, 60), 90, r.home, null);
                     int men = q == null ? 0 : q.getPassengers().size(), parts = 0;
                     double wide = 0;
@@ -220,7 +222,7 @@ public final class SkyShipTest {
                             parts += p.getBbHeight() > 1 ? 1 : 0;
                             wide = Math.max(wide, p.getBbWidth());
                         }
-                        r.fleet.append(c).append(' ').append(q.plan().side.size()).append('/').append(q.plan().up.size()).append('/').append(q.plan().under.size()).append(" men ").append(men).append(" lengths ").append(parts).append("; ");
+                        r.fleet.append(c).append(' ').append(q.plan().side.size()).append('/').append(q.plan().up.size()).append('/').append(q.plan().under.size()).append('/').append(q.plan().main.size()).append(" men ").append(men).append(" lengths ").append(parts).append("; ");
                         gone(q);
                     }
                     if (men < 6 || parts < 8 || wide < 5) {

@@ -2,7 +2,7 @@
 A house of the country's own kind for the store and the accounts, and beside it a hall on posts, open to the street, so that one sees the wheels go round and who turns them:
 - a water wheel, five blocks across, on a race that comes over a trestle behind and runs off to the street beneath it (its spring is under a lid: open water would freeze in the north);
 - its shaft through the hall, under the beams, with two presses and a flywheel at the end; under each press a depot;
-- two cranks that only turn while somebody stands at them: one drives the mill, one the mixer over its basin.
+- four cranks that only turn while somebody stands at them: the mill's, the mixer's over its basin, the saw's, and that of the fan which blows through a fire upon a tray.
 Nothing here moves by itself but the wheel and its shaft; what is ground, pressed or mixed is what a villager has brought (realm/Workshop.java). No blocks of our own, no beasts, no clocks."""
 import math
 from shops import *  # noqa: F401,F403
@@ -33,6 +33,12 @@ def machines(k, A, x0, z0, n, d, h):
     # the mill and its crank, the mixer and its own
     a = 3; g_(X(a), 1, zf, Mat('base').b); g_(X(a), 2, zf, C + 'millstone'); g_(X(a + 1), 1, zf, Mat('base').b); g_(X(a + 1), 2, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(a + 1), 3, zf, C + 'hand_crank[facing=up,waterlogged=false]')
     b = 9; g_(X(b), 1, zf, case); g_(X(b), 2, zf, C + 'basin[facing=down]'); g_(X(b), cy, zf, C + 'mechanical_mixer'); g_(X(b), cy + 1, zf, case); g_(X(b + 1), cy + 1, zf, case); g_(X(b + 1), cy, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(b + 1), 3, zf, C + 'hand_crank[facing=down,waterlogged=false]')
+    # (the user: "ついでにクリエイトの装置各種調べて") the saw on its bench, a tray on either hand for what comes off it; the fan that blows through a fire upon a tray: bread and meat for many at once. A crank for each
+    c = 13; g_(X(c), 1, zf, case); g_(X(c), 2, zf, C + 'mechanical_saw[axis_along_first=false,facing=up,flipped=false]'); g_(X(c), 2, zf + 1, C + 'hand_crank[facing=south,waterlogged=false]')
+    for q in (-1, 1): g_(X(c + q), 1, zf, case); g_(X(c + q), 2, zf, C + 'depot[waterlogged=false]')
+    e = 16; g_(X(e), 1, zf + 1, case); g_(X(e), 2, zf + 1, C + 'encased_fan[facing=north]'); g_(X(e), 2, zf + 2, C + 'hand_crank[facing=south,waterlogged=false]')
+    g_(X(e), 1, zf, S0 := Mat('base').b); g_(X(e), 2, zf, 'campfire[facing=south,lit=true,signal_fire=false,waterlogged=false]'); g_(X(e), 1, zf - 1, case); g_(X(e), 2, zf - 1, C + 'depot[waterlogged=false]')
+    for z in (zf, zf + 1): g.put(X(e) + 1, 1, z, S0); g.put(X(e) + 1, 2, z, 'iron_bars')
     # the wheel in its race: a trestle, a covered spring, the fall behind the wheel, the bed under it, the run to the street
     be = {'id': C + 'large_water_wheel', 'Material': {'Name': 'minecraft:%s_planks' % WHEEL[A.n]}}; g_(wx, cy, zb, C + 'large_water_wheel[axis=x,extension=false]', be); plank, tr = '%s_planks' % w, '%s_trapdoor' % w; src = zb - 5; S_ = Mat('base')
     for z in range(src - 1, zb - 1):                                            # the chute at the wheel's top: a bed, two sides
@@ -58,14 +64,14 @@ def machines(k, A, x0, z0, n, d, h):
 def workshop(A):
     k = A.H('workshop', 514); A.col = A.c[0]; g = k.g; F = k.P.get('fence', 'oak_fence')
     a = (19, 14, 27, 23) if A.n not in ('folk_kara',) else (18, 14, 26, 23); y, b = A.house(k, a, 1 if A.f0 == 3 else 2, 23, 'x' if A.f0 == 3 else 'z', A.tone()[0]); z = b + 1
-    x0 = a[2] + 3 + (1 if A.f0 == 3 or A.n in EAST else 0); n, d, h = 13, 10, 7; z0 = 13
+    x0 = a[2] + 3 + (1 if A.f0 == 3 or A.n in EAST else 0); n, d, h = 17, 10, 7; z0 = 13
     A.open(k, (x0, z0, x0 + n, z0 + d), h, 'x', A.tone()[1], 4)
     zb, zf, wx, end = machines(k, A, x0, z0, n, d, h)
     # a wall at its back, with the stores before it
     for x in range(x0, x0 + n + 1): [g.set(x, v, z0, '#wall' if (x - x0) % 4 else A.pillar(k)) for v in range(1, 5)]
     for i, x in enumerate(range(x0 + 1, x0 + n)):
-        if i in (1, 5, 9): k.chest(x, 1, z0 + 1, 'south')
-        elif i in (2, 6, 10): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
+        if i in (1, 5, 9, 13): k.chest(x, 1, z0 + 1, 'south')
+        elif i in (2, 6, 10, 14): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
     k.pavement(18, min(z, z0 + d + 1), wx + 1, z + 4); k.start = (x0 + 6, 1, z0 + d + 1); k.home = a; k.hall = (x0 - 1, z0 - 5, wx + 2, z0 + d + 2)
     for x in (x0 + 1, x0 + 7, x0 + n - 1): g.put(x, h - 1, zf - 2, lantern(k.P['lamp'], True))
     g.put(x0 + 12, 1, z0 + 1, 'smithing_table'); g.put(x0 + 6, 1, z0 + d - 1, AIR); return k

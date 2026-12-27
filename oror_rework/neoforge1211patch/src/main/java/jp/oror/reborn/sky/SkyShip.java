@@ -60,6 +60,12 @@ public final class SkyShip extends Entity {
 
     public static EntityType<SkyShip> TYPE;
     public static final float MOST = 2400F;
+
+    /** What she can take: the fortress two ships' worth and a half. */
+    public float most() {
+        return ShipPlan.ROYAL.equals(style()) ? MOST * 2.5F : MOST;
+    }
+
     private static final EntityDataAccessor<String> STYLE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Float> LIFE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> ORDER = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.INT);
@@ -84,7 +90,8 @@ public final class SkyShip extends Entity {
     private BlockPos capital;
     private long leaves;
     private final int[] volley = {-1, -1}, loaded = {0, 0};
-    private int upNext, underNext, lostFor;
+    private int upNext, underNext, mainNext, lostFor;
+    private boolean maiden;
     private float hurtNow;
     /** For the checks: shots from the sides, upward, downward; hits taken. */
     public int shots, flak, bombs, hits;
@@ -146,6 +153,13 @@ public final class SkyShip extends Entity {
         this.leaves = until;
     }
 
+    /** New from her builders' hands: she lies on her trestles a little, then rises for the first time. */
+    public void maiden() {
+        this.maiden = true;
+        this.entityData.set(ORDER, Order.MOOR.ordinal());
+        this.spell = REST - 220;
+    }
+
     /** It lies where it is and stays there. */
     void lie() {
         berth(position(), getYRot(), 20);
@@ -161,6 +175,7 @@ public final class SkyShip extends Entity {
     void style(String s) {
         this.entityData.set(STYLE, s);
         fit();
+        life(most());
     }
 
     @Override
@@ -192,7 +207,7 @@ public final class SkyShip extends Entity {
     }
 
     void life(float f) {
-        this.entityData.set(LIFE, Mth.clamp(f, 0F, MOST));
+        this.entityData.set(LIFE, Mth.clamp(f, 0F, most()));
     }
 
     public Order order() {
@@ -210,7 +225,7 @@ public final class SkyShip extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag t) {
         style(t.getString("Style"));
-        life(t.contains("Life") ? t.getFloat("Life") : MOST);
+        life(t.contains("Life") ? t.getFloat("Life") : most());
         if (t.hasUUID("Realm")) {
             this.realm = t.getUUID("Realm");
         }
@@ -231,6 +246,7 @@ public final class SkyShip extends Entity {
             this.entityData.set(ORDER, Order.MOOR.ordinal());
         }
         this.spell = t.getInt("Spell");
+        this.maiden = t.getBoolean("Maiden");
         if (t.getBoolean("Lost")) {
             this.entityData.set(ORDER, Order.LOST.ordinal());
         }
@@ -250,6 +266,7 @@ public final class SkyShip extends Entity {
         t.putBoolean("Moored", order() == Order.MOOR);
         t.putInt("Spell", this.spell);
         t.putInt("Land", this.land);
+        t.putBoolean("Maiden", this.maiden);
         if (this.capital != null) {
             t.putLong("Capital", this.capital.asLong());
         }
@@ -311,7 +328,7 @@ public final class SkyShip extends Entity {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        return new AABB(position(), position()).inflate(42, 40, 42);
+        return new AABB(position(), position()).inflate(62, 52, 62);
     }
 
     @Override
@@ -463,6 +480,13 @@ public final class SkyShip extends Entity {
                     level().addParticle(ParticleTypes.CLOUD, true, at.x, at.y, at.z, 0, 0, 0);
                 }
             }
+            double run = Math.hypot(getX() - this.xOld, getZ() - this.zOld);
+            if (run > 0.3 && !lost) {                                    // two white lines behind her when she makes all her way
+                for (int k = -1; k <= 1; k += 2) {
+                    Vec3 at = world(new Vec3(k * p.w * .42, 1, -p.d * .44));
+                    level().addParticle(ParticleTypes.CLOUD, true, at.x, at.y, at.z, 0, 0, 0);
+                }
+            }
             for (Vec3 v : p.smoke) {
                 if (this.tickCount % (still ? 24 : 6) == 0) {
                     Vec3 at = world(v);
@@ -475,7 +499,7 @@ public final class SkyShip extends Entity {
                     level().addParticle(ParticleTypes.FLAME, true, at.x, at.y, at.z, back.x, back.y, back.z);
                 }
             }
-            if (lost || life() < MOST * .35F) {
+            if (lost || life() < most() * .35F) {
                 Vec3 at = world(new Vec3(this.random.nextGaussian() * 4, this.random.nextDouble() * 12 - 4, this.random.nextGaussian() * 16));
                 level().addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, at.x, at.y, at.z, 0, 0.08, 0);
                 level().addParticle(ParticleTypes.FLAME, true, at.x, at.y, at.z, 0, 0.02, 0);
@@ -492,7 +516,7 @@ public final class SkyShip extends Entity {
         if (this.home == null) {
             this.home = blockPosition();
         }
-        this.hurtNow = Math.max(0, this.hurtNow - MOST / 200F);
+        this.hurtNow = Math.max(0, this.hurtNow - most() / 200F);
         if (order() == Order.LOST) {
             sink(l);
             return;
@@ -538,18 +562,24 @@ public final class SkyShip extends Entity {
         }
         this.spell += 20;
         boolean docked = this.berth != null && position().distanceToSqr(this.berth) < 3;
-        if (life() < MOST && this.foe == null) {
+        if (life() < most() && this.foe == null) {
             life(life() + (docked ? 24F : order() == Order.MEND ? 12F : 1F));
         }
         if (at != null) {
             order(Order.HELM);
-        } else if (life() < MOST * .3F || order() == Order.MEND && life() < MOST * .85F) {
+        } else if (life() < most() * .3F || order() == Order.MEND && life() < most() * .85F) {
             order(Order.MEND);
         } else if (this.foe != null) {
             order(this.foe instanceof SkyShip || this.foe instanceof LivingEntity x && flies(x) ? Order.MEET : Order.HELP);
         } else if (this.berth == null) {
             order(Order.WATCH);
         } else if (order() == Order.MOOR ? this.spell > REST && l.isDay() && !l.isThundering() : order() == Order.WATCH && this.spell < ROUND && (l.isDay() || this.spell < 1200)) {
+            if (this.maiden && order() == Order.MOOR) {
+                this.maiden = false;
+                if (this.realm != null) {
+                    jp.oror.reborn.realm.SkyDock.rises(l, this.realm, blockPosition());
+                }
+            }
             order(Order.WATCH);                                          // a round over the place by day,
         } else {
             order(Order.MOOR);                                           // and then it lies in its dock again
@@ -605,7 +635,9 @@ public final class SkyShip extends Entity {
     // ------------------------------------------------------------------------------------- the helm
     private double floor(ServerLevel l, double ahead) {
         double y = l.getMinBuildHeight();
-        for (double z = -24; z <= 24 + ahead; z += 12) {
+        ShipPlan p = plan();
+        double half = p == null ? 24 : Math.max(24, p.d / 2.0 - 6);
+        for (double z = -half; z <= half + ahead; z += 12) {
             Vec3 at = world(new Vec3(0, 0, z));
             if (l.hasChunk((int) Math.floor(at.x) >> 4, (int) Math.floor(at.z) >> 4)) {
                 y = Math.max(y, l.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(at.x), (int) Math.floor(at.z)));
@@ -709,7 +741,7 @@ public final class SkyShip extends Entity {
             }
         }
         if (this.tickCount % 20 == 0) {
-            at.displayClientMessage(Component.literal("飛行戦艦　船体 " + (int) (100 * life() / MOST) + "%　左舷 " + ready(0) + "　右舷 " + ready(1)), true);
+            at.displayClientMessage(Component.literal("飛行戦艦　船体 " + (int) (100 * life() / most()) + "%　左舷 " + ready(0) + "　右舷 " + ready(1)), true);
         }
     }
 
@@ -747,6 +779,17 @@ public final class SkyShip extends Entity {
                 this.loaded[s] = this.tickCount + RELOAD;
                 this.mark = null;
             }
+        }
+        if (!p.main.isEmpty() && this.tickCount >= this.mainNext && on.z > 30 && Math.abs(on.x) < on.z * .3 && Math.abs(on.y) < on.z * .8 && far < REACH + 30 && clear(l, x)) {
+            this.mainNext = this.tickCount + 240;                        // the long guns under her bow: before her only, both at once
+            for (Vec3 g : p.main) {
+                Vec3 from = world(g);
+                if (shell(l, from, lead(from, x, 6), 6, 0.6F, 70F, 60F, 6F, "cannon_shell", "small_cannon_shell", "mortar_shell")) {
+                    this.shots++;
+                    l.sendParticles(ParticleTypes.EXPLOSION, from.x, from.y, from.z, 3, .6, .6, .6, 0);
+                }
+            }
+            l.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), dark() ? SoundSource.HOSTILE : SoundSource.NEUTRAL, 9F, 0.6F);
         }
         if (!p.up.isEmpty() && up && far < REACH && this.tickCount >= this.upNext) {
             this.upNext = this.tickCount + 9;
@@ -844,7 +887,7 @@ public final class SkyShip extends Entity {
             return false;
         }
         // (a god's blow is millions: no more than a twentieth of her at once, nor more than a sixth in a few seconds)
-        float n = Math.min(Math.min(amount, MOST / 20F), MOST / 6F - this.hurtNow);
+        float n = Math.min(Math.min(amount, most() / 20F), most() / 6F - this.hurtNow);
         if (n <= 0) {
             return false;
         }
