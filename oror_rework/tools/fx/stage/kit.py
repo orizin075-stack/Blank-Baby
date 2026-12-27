@@ -66,7 +66,7 @@ class Film:
         Image.fromarray(P.im).save(f'{d}/atlas.png'); json.dump(sets, open(f'{d}/sets.json', 'w')); j = dict(self.j); j['things'] = self.pre + j['things']; json.dump(j, open(f'{d}/film.json', 'w'))
         R = json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/rigs.json')))
         for w in j['bodies']:
-            r = R[w]; json.dump(r, open(f'{d}/rig_{w}.json', 'w')); shutil.copy(os.path.join(B.OVER, f"assets/oror_supreme_bosses/meshes/{r['mesh']}.bin"), f'{d}/rig_{w}.bin')
+            r = dict(R[w]); r['tall'] = HIGH.get(w, 1.95) * 16 / r['height']; json.dump(r, open(f'{d}/rig_{w}.json', 'w')); shutil.copy(os.path.join(B.OVER, f"assets/oror_supreme_bosses/meshes/{r['mesh']}.bin"), f'{d}/rig_{w}.bin')
             W = os.path.join(os.environ.get('W3', '/tmp/claude-0/s/744839924422/scratchpad/w3'), 'assets/oror_supreme_bosses')
             if os.path.exists(f'{W}/models/item/relic3d/{w}_weapon.obj'):
                 q = json.load(open(f'{W}/models/item/{w}_weapon.json')); q = q.get('base', q); json.dump(q['display']['thirdperson_righthand'], open(f'{d}/arm_{w}.json', 'w')); shutil.copy(f'{W}/models/item/relic3d/{w}_weapon.obj', f'{d}/arm_{w}.obj'); shutil.copy(f'{W}/textures/item/relic3d/{w}_weapon.png', f'{d}/arm_{w}.png')
@@ -79,6 +79,7 @@ class Film:
         json.dump(S, open(f'{d}/shaders.json', 'w')); print(self.j['who'], len(sets), 'sets', sum(v.get('faces', 0) for v in sets.values()), 'faces', round(time.time() - t0, 1), 's')
 
 
+HIGH = {c['id']: c['height'] for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
 GOT = {}
 def got(src):
     if src not in GOT: GOT[src] = B.load(src)

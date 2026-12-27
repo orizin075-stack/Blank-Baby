@@ -1,0 +1,389 @@
+package jp.oror.reborn.movie.client.stage;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import org.joml.Matrix4f;
+
+/**
+ * (r117) The films' sets: places of real blocks, gone through once beside the game (not in its way) and laid into the graphics card's memory: the faces nobody sees left out, corners darkened, the lamps' light spread, and
+ * that place's own daylight and lamplight put into the colours, so that it is evening there whatever hour it is in the world. (tools/fx/stage/blocks.py does the same for the previewer.)
+ */
+final class Place {
+    /** What of it is in the card's memory. */
+    static final class Mesh {
+        VertexBuffer solid, clear;
+        int faces;
+
+        void close() {
+            if (this.solid != null) {
+                this.solid.close();
+            }
+            if (this.clear != null) {
+                this.clear.close();
+            }
+            this.solid = this.clear = null;
+        }
+
+        void draw(Matrix4f at, Matrix4f lens) {
+            if (this.solid != null) {
+                draw(this.solid, RenderType.cutoutMipped(), at, lens);
+            }
+            if (this.clear != null) {
+                draw(this.clear, RenderType.translucentMovingBlock(), at, lens);
+            }
+        }
+
+        private static void draw(VertexBuffer vb, RenderType rt, Matrix4f at, Matrix4f lens) {
+            rt.setupRenderState();
+            ShaderInstance sh = RenderSystem.getShader();
+            if (sh != null) {
+                if (sh.CHUNK_OFFSET != null) {
+                    sh.CHUNK_OFFSET.set(0F, 0F, 0F);
+                }
+                vb.bind();
+                vb.drawWithShader(at, lens, sh);
+                VertexBuffer.unbind();
+            }
+            rt.clearRenderState();
+        }
+    }
+
+    /** What was reckoned beside the game, until it is handed to the card. */
+    record Laid(MeshData solid, MeshData clear, ByteBufferBuilder a, ByteBufferBuilder b, int faces) {
+        Mesh up() {
+            Mesh m = new Mesh();
+            m.faces = this.faces;
+            m.solid = up(this.solid);
+            m.clear = up(this.clear);
+            this.a.close();
+            this.b.close();
+            return m;
+        }
+
+        void drop() {
+            this.a.close();
+            this.b.close();
+        }
+
+        private static VertexBuffer up(MeshData d) {
+            if (d == null) {
+                return null;
+            }
+            VertexBuffer v = new VertexBuffer(VertexBuffer.Usage.STATIC);
+            v.bind();
+            v.upload(d);
+            VertexBuffer.unbind();
+            return v;
+        }
+    }
+
+    final int w, h, d;
+    private final short[] at;
+    private final List<BlockState> pal = new ArrayList<>();
+
+    Place(int w, int h, int d) {
+        this.w = w;
+        this.h = h;
+        this.d = d;
+        this.at = new short[w * h * d];
+        this.pal.add(null);
+    }
+
+    void put(int x, int y, int z, BlockState s) {
+        int k = this.pal.indexOf(s);
+        if (k < 0) {
+            k = this.pal.size();
+            this.pal.add(s);
+        }
+        this.at[(y * this.d + z) * this.w + x] = (short) k;
+    }
+
+    /** "films/x", "growth/folk/keep" or "fleet/folk". */
+    static Place read(String src) throws java.io.IOException {
+        int i = src.indexOf('/');
+        String k = src.substring(0, i), n = src.substring(i + 1), p = (k.equals("growth") ? "/data/oror_supreme_bosses/structure/growth/" : "/assets/oror_supreme_bosses/" + k + "/") + n + ".nbt";
+        try (InputStream in = Place.class.getResourceAsStream(p)) {
+            if (in == null) {
+                throw new java.io.FileNotFoundException(p);
+            }
+            CompoundTag t = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+            ListTag size = t.getList("size", Tag.TAG_INT), pal = t.getList("palette", Tag.TAG_COMPOUND);
+            Place o = new Place(size.getInt(0), size.getInt(1), size.getInt(2));
+            HolderGetter<Block> from = BuiltInRegistries.BLOCK.asLookup();
+            for (int j = 0; j < pal.size(); j++) {
+                BlockState s = NbtUtils.readBlockState(from, pal.getCompound(j));
+                o.pal.add(s.isAir() || s.is(Blocks.STRUCTURE_VOID) ? null : s);
+            }
+            int at = 0;
+            for (int v : t.getIntArray("cells")) {
+                Arrays.fill(o.at, at, Math.min(o.at.length, at + (v >>> 12)), (short) (v & 4095));
+                at += v >>> 12;
+            }
+            return o;
+        }
+    }
+
+    private int i(int x, int y, int z) {
+        return x < 0 || y < 0 || z < 0 || x >= this.w || y >= this.h || z >= this.d ? -1 : (y * this.d + z) * this.w + x;
+    }
+
+    // ------------------------------------------------------------------------------------- one block's faces
+    static final class Look {
+        final BlockState s;
+        final BakedQuad[][] faces = new BakedQuad[7][];
+        final boolean full, clear, water, leaves, shut;
+        final int lamp;
+
+        Look(BlockState s) {
+            this.s = s;
+            boolean fluid = !s.getFluidState().isEmpty() && s.getRenderShape() == RenderShape.INVISIBLE;
+            this.water = fluid;
+            this.leaves = s.is(net.minecraft.tags.BlockTags.LEAVES);
+            this.full = !fluid && (s.is(Blocks.BARRIER) || s.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+            this.lamp = s.getLightEmission();
+            String n = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+            this.shut = this.full || n.contains("glass") || n.endsWith("_door") || n.endsWith("_trapdoor") || n.endsWith("_banner") || n.equals("iron_bars");
+            RandomSource rnd = RandomSource.create(42);
+            boolean see = false;
+            for (int k = 0; k < 7; k++) {
+                this.faces[k] = NOTHING;
+            }
+            if (s.getRenderShape() == RenderShape.MODEL) {
+                BakedModel m = Minecraft.getInstance().getBlockRenderer().getBlockModel(s);
+                rnd.setSeed(42);
+                see = m.getRenderTypes(s, rnd, ModelData.EMPTY).contains(RenderType.translucent());
+                for (int k = 0; k < 7; k++) {
+                    rnd.setSeed(42);
+                    this.faces[k] = m.getQuads(s, k == 6 ? null : Direction.from3DDataValue(k), rnd, ModelData.EMPTY, null).toArray(NOTHING);
+                }
+            }
+            this.clear = see || fluid && s.is(Blocks.WATER);
+        }
+
+        /** The colour of a tinted face, where no world is asked. */
+        int tint(BakedQuad q) {
+            if (!q.isTinted()) {
+                return -1;
+            }
+            try {
+                return Minecraft.getInstance().getBlockColors().getColor(this.s, null, null, q.getTintIndex());
+            } catch (RuntimeException ex) {
+                return -1;
+            }
+        }
+    }
+
+    private static final BakedQuad[] NOTHING = new BakedQuad[0];
+
+    static float shade(Direction f) {
+        return f == Direction.UP ? 1F : f == Direction.DOWN ? 0.5F : f.getAxis() == Direction.Axis.Z ? 0.8F : 0.6F;
+    }
+
+    /** amb, lamp: the colour of its day and of its lamps; out: only what is seen from without. */
+    Laid lay(float[] amb, float[] lampC, boolean out) {
+        Look[] look = new Look[this.pal.size()];
+        for (int k = 1; k < look.length; k++) {
+            look[k] = this.pal.get(k) == null ? null : new Look(this.pal.get(k));
+        }
+        int n = this.at.length;
+        byte[] light = new byte[n];
+        ArrayDeque<Integer> todo = new ArrayDeque<>();
+        for (int j = 0; j < n; j++) {
+            Look l = look[this.at[j] & 0xFFFF];
+            if (l != null && l.lamp > 0) {
+                light[j] = (byte) l.lamp;
+                todo.add(j);
+            }
+        }
+        while (!todo.isEmpty()) {
+            int j = todo.poll(), x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d, v = light[j] - 1;
+            if (v <= 0) {
+                continue;
+            }
+            for (Direction f : Direction.values()) {
+                int q = this.i(x + f.getStepX(), y + f.getStepY(), z + f.getStepZ());
+                if (q >= 0 && light[q] < v && (look[this.at[q] & 0xFFFF] == null || !look[this.at[q] & 0xFFFF].full)) {
+                    light[q] = (byte) v;
+                    todo.add(q);
+                }
+            }
+        }
+        boolean[] open = null;
+        if (out) {                                                      // the air that hangs together with the open sky
+            open = new boolean[n];
+            for (int j = 0; j < n; j++) {
+                int x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d;
+                if ((x == 0 || z == 0 || y == 0 || x == this.w - 1 || y == this.h - 1 || z == this.d - 1) && (look[this.at[j] & 0xFFFF] == null || !look[this.at[j] & 0xFFFF].shut)) {
+                    open[j] = true;
+                    todo.add(j);
+                }
+            }
+            while (!todo.isEmpty()) {
+                int j = todo.poll(), x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d;
+                for (Direction f : Direction.values()) {
+                    int q = this.i(x + f.getStepX(), y + f.getStepY(), z + f.getStepZ());
+                    if (q >= 0 && !open[q] && (look[this.at[q] & 0xFFFF] == null || !look[this.at[q] & 0xFFFF].shut)) {
+                        open[q] = true;
+                        todo.add(q);
+                    }
+                }
+            }
+        }
+        ByteBufferBuilder a = new ByteBufferBuilder(1 << 20), b = new ByteBufferBuilder(1 << 16);
+        BufferBuilder solid = new BufferBuilder(a, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK), clear = new BufferBuilder(b, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
+        int faces = 0;
+        float[] c = new float[3];
+        for (int j = 0; j < n; j++) {
+            Look l = look[this.at[j] & 0xFFFF];
+            if (l == null) {
+                continue;
+            }
+            int x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d;
+            if (l.water) {
+                int q = this.i(x, y + 1, z);
+                Look up = q < 0 ? null : look[this.at[q] & 0xFFFF];
+                if (up == null || !up.water && !up.full) {
+                    this.pool(l.clear ? clear : solid, x, y, z, l, amb, lampC, light[j]);
+                    faces++;
+                }
+                continue;
+            }
+            for (int k = 0; k <= 6; k++) {
+                if (l.faces[k].length == 0) {
+                    continue;
+                }
+                Direction f = k == 6 ? null : Direction.from3DDataValue(k);
+                int q = f == null ? j : this.i(x + f.getStepX(), y + f.getStepY(), z + f.getStepZ());
+                if (f != null && q >= 0) {
+                    Look near = look[this.at[q] & 0xFFFF];
+                    if (near != null && (near.full || l.s.skipRendering(near.s, f))) {
+                        continue;
+                    }
+                }
+                if (open != null && !open[j] && q >= 0 && !open[q]) {
+                    boolean seen = false;
+                    if (f == null) {
+                        for (Direction g : Direction.values()) {
+                            int r = this.i(x + g.getStepX(), y + g.getStepY(), z + g.getStepZ());
+                            seen |= r < 0 || open[r];
+                        }
+                    }
+                    if (!seen) {
+                        continue;
+                    }
+                }
+                for (BakedQuad qd : l.faces[k]) {
+                    this.face(l.clear ? clear : solid, x, y, z, l, qd, look, light, amb, lampC, c);
+                    faces++;
+                }
+            }
+        }
+        return new Laid(solid.build(), clear.build(), a, b, faces);
+    }
+
+    private void pool(VertexConsumer to, int x, int y, int z, Look l, float[] amb, float[] lampC, int light) {
+        boolean water = l.clear;
+        TextureAtlasSprite s = Minecraft.getInstance().getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS).getSprite(ResourceLocation.withDefaultNamespace(water ? "block/water_still" : "block/lava_still"));
+        float g = water ? glow(light) : 1, r = water ? 0.25F : 1, gr = water ? 0.46F : 1, bl = water ? 0.89F : 1;
+        for (int k = 0; k < 4; k++) {
+            int u = k == 0 || k == 1 ? 0 : 1, v = k == 0 || k == 3 ? 0 : 1;
+            to.addVertex(x + u, y + 0.875F, z + v).setColor(cl(r * (amb[0] + g * lampC[0])), cl(gr * (amb[1] + g * lampC[1])), cl(bl * (amb[2] + g * lampC[2])), water ? 0.82F : 1F).setUv(s.getU(u), s.getV(v)).setLight(0xF000F0).setNormal(0, 1, 0);
+        }
+    }
+
+    private static float cl(float v) {
+        return Mth.clamp(v, 0, 1);
+    }
+
+    static float glow(float light) {
+        return (float) Math.pow(light / 15F, 1.6);
+    }
+
+    /** A face with the light at its four corners (the world's own rule: the three neighbours of a corner). */
+    private void face(VertexConsumer to, int x, int y, int z, Look l, BakedQuad q, Look[] look, byte[] light, float[] amb, float[] lampC, float[] c) {
+        int[] v = q.getVertices();
+        int size = v.length / 4, col = l.tint(q);
+        Direction f = q.getDirection();
+        float sh = q.isShade() ? shade(f) : 1, tr = col == -1 ? 1 : (col >> 16 & 255) / 255F, tg = col == -1 ? 1 : (col >> 8 & 255) / 255F, tb = col == -1 ? 1 : (col & 255) / 255F;
+        int ox = x + f.getStepX(), oy = y + f.getStepY(), oz = z + f.getStepZ(), me = this.i(x, y, z);
+        boolean whole = l.full || l.leaves || l.clear;
+        for (int k = 0; k < 4; k++) {
+            float px = Float.intBitsToFloat(v[k * size]), py = Float.intBitsToFloat(v[k * size + 1]), pz = Float.intBitsToFloat(v[k * size + 2]);
+            int sx = f.getAxis() == Direction.Axis.X ? 0 : px > .5F ? 1 : -1, sy = f.getAxis() == Direction.Axis.Y ? 0 : py > .5F ? 1 : -1, sz = f.getAxis() == Direction.Axis.Z ? 0 : pz > .5F ? 1 : -1;
+            float lit = this.lit(light, look, ox, oy, oz), sum = Math.max(lit, 0), cnt = 1;
+            int dark = 0;
+            boolean fa, fb;
+            int[][] by = sx == 0 ? new int[][] {{0, sy, 0}, {0, 0, sz}} : sy == 0 ? new int[][] {{sx, 0, 0}, {0, 0, sz}} : new int[][] {{sx, 0, 0}, {0, sy, 0}};
+            fa = this.full(look, ox + by[0][0], oy + by[0][1], oz + by[0][2]);
+            fb = this.full(look, ox + by[1][0], oy + by[1][1], oz + by[1][2]);
+            boolean fc = this.full(look, ox + sx, oy + sy, oz + sz);
+            if (!fa) {
+                sum += this.lit(light, look, ox + by[0][0], oy + by[0][1], oz + by[0][2]);
+                cnt++;
+            }
+            if (!fb) {
+                sum += this.lit(light, look, ox + by[1][0], oy + by[1][1], oz + by[1][2]);
+                cnt++;
+            }
+            if (!fc) {
+                sum += this.lit(light, look, ox + sx, oy + sy, oz + sz);
+                cnt++;
+            }
+            if (whole) {
+                dark = fa && fb ? 3 : (fa ? 1 : 0) + (fb ? 1 : 0) + (fc ? 1 : 0);
+            }
+            float g = glow(Math.max(l.lamp, Math.max(Math.max(sum / cnt, lit * 0.8F), l.full ? 0 : light[me]))) * (0.55F + 0.45F * sh), day = sh * (1 - 0.17F * dark);
+            c[0] = cl(tr * (day * amb[0] + g * lampC[0]));
+            c[1] = cl(tg * (day * amb[1] + g * lampC[1]));
+            c[2] = cl(tb * (day * amb[2] + g * lampC[2]));
+            to.addVertex(x + px, y + py, z + pz).setColor(c[0], c[1], c[2], 1F).setUv(Float.intBitsToFloat(v[k * size + 4]), Float.intBitsToFloat(v[k * size + 5])).setLight(0xF000F0).setNormal(f.getStepX(), f.getStepY(), f.getStepZ());
+        }
+    }
+
+    private boolean full(Look[] look, int x, int y, int z) {
+        int i = this.i(x, y, z);
+        return i >= 0 && look[this.at[i] & 0xFFFF] != null && look[this.at[i] & 0xFFFF].full;
+    }
+
+    private float lit(byte[] light, Look[] look, int x, int y, int z) {
+        int i = this.i(x, y, z);
+        return i < 0 ? 0 : light[i];
+    }
+}

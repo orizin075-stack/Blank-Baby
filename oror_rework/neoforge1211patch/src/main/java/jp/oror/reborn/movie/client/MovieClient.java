@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import jp.oror.reborn.movie.Cast;
 import jp.oror.reborn.movie.MovieNet;
+import jp.oror.reborn.movie.client.stage.Film;
 import jp.oror.reborn.waza.client.WazaVisuals;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -55,6 +56,8 @@ public final class MovieClient {
     private static float jolt;
     private static Boolean camera;
     private static Pose last;
+    /** (r117) The film played with real things, if this one has it (movie/client/stage). */
+    private static Film film;
 
     private MovieClient() {
     }
@@ -102,7 +105,7 @@ public final class MovieClient {
     private static final int LEAD = 62;
 
     private static int lead(MovieNet.Play p) {
-        return p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
+        return film == null && p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
     }
 
     private static String one(MovieNet.Play p) {
@@ -113,7 +116,7 @@ public final class MovieClient {
     /** What stands before the whole picture at this moment, or null. */
     public static jp.oror.reborn.fx.client.Cosmos.Shot shot(float partial) {
         MovieNet.Play p = now;
-        if (p == null || !jp.oror.reborn.fx.client.Cosmos.has(one(p))) {
+        if (p == null || film != null || !jp.oror.reborn.fx.client.Cosmos.has(one(p))) {
             return null;
         }
         float t = age + partial;
@@ -186,6 +189,11 @@ public final class MovieClient {
         held = 0;
         last = null;
         card = null;
+        film = Film.open(p);
+        if (film != null) {
+            film.sound(0);
+            return;
+        }
         switch (p.kind()) {
             case "intro" -> {
                 sound(SoundEvents.WARDEN_AMBIENT, 1F, 0.5F);
@@ -231,18 +239,33 @@ public final class MovieClient {
         return now != null;
     }
 
+    /** How far the film is that is played with real things; below 0: none is. */
+    public static double time(float partial) {
+        return now == null || film == null ? -1 : age + partial;
+    }
+
+    /** Its picture is the player's no longer. */
+    private static void shut() {
+        if (film != null) {
+            film = null;
+            Film.close();
+        }
+    }
+
     private static void end(boolean skipped) {
         if (now != null && skipped) {
             PacketDistributor.sendToServer(new MovieNet.Skip(now.entity()));
         }
         now = null;
         last = null;
+        shut();
         view(false);
     }
 
     @SubscribeEvent
     public static void left(ClientPlayerNetworkEvent.LoggingOut e) {
         view(false);
+        shut();
         now = null;
         card = null;
         last = null;
@@ -263,6 +286,7 @@ public final class MovieClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             view(false);
+            shut();
             now = null;
             card = null;
             return;
@@ -278,10 +302,14 @@ public final class MovieClient {
             return;
         }
         age++;
-        if (age >= lead(now)) {
-            light(mc.level, now, age - lead(now));
+        if (film != null) {
+            film.sound(age);
+        } else {
+            if (age >= lead(now)) {
+                light(mc.level, now, age - lead(now));
+            }
+            beat(now, age);
         }
-        beat(now, age);
         held = mc.options.keyJump.isDown() || mc.options.keyShift.isDown() ? held + 1 : 0;
         if (held >= 10 && age > 8) {
             end(true);
@@ -439,6 +467,10 @@ public final class MovieClient {
         Minecraft mc = Minecraft.getInstance();
         if (p == null || mc.level == null) {
             return null;
+        }
+        if (film != null) {
+            last = film.pose(age + partial);
+            return last;
         }
         float t = Math.max(0, age + partial - lead(p));
         float s = size(p);
@@ -794,6 +826,10 @@ public final class MovieClient {
         int c0 = r == null ? 0xFFE0A0 : r.c0(), c1 = r == null ? 0xFFFFFF : r.c1();
         float in = Mth.clamp(Math.min(whole / 10F, (end - t) / 8F), 0, 1);
         int bar = (int) (h * 0.12F * (float) ease(in));
+        if (film != null) {
+            real(g, p, r, whole, w, h, bar, c0, in);
+            return;
+        }
         // the cuts: a breath of black
         float dark = Math.max(1 - whole / 8F, 1 - (end - t) / 7F);
         if (p.kind().equals("intro")) {
@@ -863,6 +899,27 @@ public final class MovieClient {
             }
         }
         if (whole > 16 && in > 0.9F) {
+            skip(g, w);
+        }
+    }
+
+    /** (r117) The words over a film played with real things: what he says, and in the end his name. */
+    private static void real(GuiGraphics g, MovieNet.Play p, Cast.Role r, float t, int w, int h, int bar, int c0, float in) {
+        float dark = Math.max(1 - t / 6F, 1 - (p.length() - t) / 6F);
+        if (dark > 0) {
+            g.fill(0, 0, w, h, argb(dark, 0));
+        }
+        g.fill(0, 0, w, bar, 0xFF000000);
+        g.fill(0, h - bar, w, h, 0xFF000000);
+        if (r != null) {
+            words(g, "「" + r.line() + "」", w, h, bar, t, (float) film.say[0], (float) film.say[1]);
+        }
+        String[] n = name(one(p));
+        float since = t - (float) film.name, a = Mth.clamp(since / 8F, 0, 1), big = Mth.clamp(w * 0.40F / Math.max(1, wide(n[1], 3)), 1.8F, 5F), y = h * 0.60F, half = wide(n[1], 3) * big / 2, x = w * 0.07F + half;
+        text(g, n[0], w * 0.07F, y - 16, 1.6F, argb(a, c0), false);
+        title(g, n[1], x, y, big, 0xFFFFFF, c0, since, a);
+        line(g, x, y + big * 12, (half + w * 0.05F) * (float) ease((since - 4) / 18F), c0, a);
+        if (t > 16 && in > 0.9F) {
             skip(g, w);
         }
     }

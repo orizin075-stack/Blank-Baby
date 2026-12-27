@@ -225,4 +225,4 @@ def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False):
                 if s == 'water' and f != 1: continue
                 add(y, z, x, f, bx, tt if f < 2 else ts, whole, own)
     if not pos: return np.zeros((0, 3), np.float32), np.zeros((0, 2), np.float32), np.zeros((0, 4), np.uint8)
-    p, t, c = np.concatenate(pos).reshape(-1, 3), np.concatenate(uv).reshape(-1, 2), np.concatenate(col).reshape(-1, 3); return p, t, np.concatenate([np.clip(c * 200, 0, 255).astype(np.uint8), np.full((len(c), 1), 255, np.uint8)], 1)
+    p, t, c = np.concatenate(pos).reshape(-1, 3), np.concatenate(uv).reshape(-1, 2), np.concatenate(col).reshape(-1, 3); return p, t, np.concatenate([np.clip(c * 255, 0, 255).astype(np.uint8), np.full((len(c), 1), 255, np.uint8)], 1)

@@ -248,7 +248,7 @@ public final class Movies {
         god.setYBodyRot(yaw);
         god.setYHeadRot(yaw);
         MET.add(god.getUUID());
-        film(level, "intro", who(god), god, god.position(), yaw, INTRO, true);
+        film(level, "intro", who(god), god, god.position(), yaw, Reels.ticks("intro", who(god), INTRO), true);
     }
 
     /** A god met otherwise shows its name once; one that passes into its next phase, a jolt and its name. */

@@ -24,7 +24,7 @@ public final class Stance {
     private record Shake(String bone, int axis, float amount, float times) {
     }
 
-    private record Kept(Turn[] pose, int every, int length, Turn[] gesture, Shake[] shake) {
+    private record Kept(Turn[] pose, int every, int length, Turn[] gesture, Shake[] shake, float[] aim) {
     }
 
     private static Map<String, Kept> all;
@@ -46,6 +46,33 @@ public final class Stance {
         return t;
     }
 
+    /** Whither the held thing points, and its edge (client/Hold). */
+    private static float[] aim(JsonObject o) {
+        if (!o.has("aim")) {
+            return null;
+        }
+        JsonArray a = o.getAsJsonArray("aim");
+        float[] v = new float[6];
+        for (int i = 0; i < 6; i++) {
+            v[i] = a.get(i).getAsFloat();
+        }
+        return v;
+    }
+
+    /** (r117) After the stance is laid: what is held points as the stance has it. */
+    public static void hold(Object model, Map<String, ModelPart> parts, String key, net.minecraft.world.entity.LivingEntity e, float moving) {
+        Kept k = all == null ? null : all.get(key);
+        float w = 1F - Mth.clamp(moving * 3.2F, 0F, 1F);
+        if (k == null || parts == null || e.getMainHandItem().isEmpty()) {
+            return;
+        }
+        if (k.aim != null) {
+            Hold.turn(model, false, Hold.aim(e, parts, false, null, k.aim, w * w * (3F - 2F * w)));
+        } else {
+            Hold.bare(model, -1);                                       // (the user: "別に武器は持たせなくてもいいのよ") empty hands; a sword is in its scabbard, if there is one
+        }
+    }
+
     private static Map<String, Kept> load() {
         Map<String, Kept> m = new HashMap<>();
         try (InputStream in = Stance.class.getResourceAsStream("/assets/oror_supreme_bosses/stances.json")) {
@@ -59,7 +86,7 @@ public final class Stance {
                         JsonArray a = x.getValue().getAsJsonArray();
                         shake[i++] = new Shake(x.getKey(), a.get(0).getAsInt(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
                     }
-                    m.put(e.getKey(), new Kept(turns(o.getAsJsonObject("pose")), g.get("every").getAsInt(), g.get("len").getAsInt(), turns(g.getAsJsonObject("pose")), shake));
+                    m.put(e.getKey(), new Kept(turns(o.getAsJsonObject("pose")), g.get("every").getAsInt(), g.get("len").getAsInt(), turns(g.getAsJsonObject("pose")), shake, aim(o)));
                 }
             }
         } catch (java.io.IOException | RuntimeException ex) {

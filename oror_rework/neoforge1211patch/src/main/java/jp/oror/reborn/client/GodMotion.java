@@ -46,14 +46,17 @@ public final class GodMotion {
 
     /** (r94, "全員") every god on the player's body, by what it holds: the blade, the hammer, the staff, the claws, or none. */
     static final Map<String, Style> STYLE = Map.ofEntries(
-        Map.entry("kokuhaku", TACHI), Map.entry("fallen_savior", SWORD), Map.entry("valeria", GREAT),
-        Map.entry("elseria", POLE), Map.entry("huang_linghua", POLE),
+        Map.entry("kokuhaku", TACHI), Map.entry("fallen_savior", SWORD), Map.entry("valeria", CLAW),
+        Map.entry("elseria", CAST), Map.entry("huang_linghua", POLE),
         Map.entry("gokuka", CLAW), Map.entry("hakyoku", CLAW), Map.entry("shinra", CLAW), Map.entry("taika", CLAW), Map.entry("brutality", CLAW),
         Map.entry("riha", CAST), Map.entry("tenki", CAST), Map.entry("berit", CAST), Map.entry("ferdinand", CAST), Map.entry("nortia", CAST),
         Map.entry("lucifara", CAST), Map.entry("mary_sue", CAST), Map.entry("savior", CAST), Map.entry("merlinus", CAST), Map.entry("arcana", CAST),
         Map.entry("ain_sof_aur", CAST), Map.entry("angra_mainyu", CAST), Map.entry("magna_mater", CAST), Map.entry("ouroboros", CAST),
         Map.entry("miyohime", CAST), Map.entry("innocence", CAST), Map.entry("cursed_love", CAST), Map.entry("relentless_research", CAST),
         Map.entry("sweet_pact", CAST));
+
+    /** (r117, the user: "別に武器は持たせなくてもいいのよ", "設定的に必要な子は持たせたいけど") whose own text puts a weapon into their hands: the sword she has honed for ages, in its scabbard until she draws it; the sacred sword; the slender staff; the short one with the crystal. All others have their hands free. */
+    private static final java.util.Set<String> ARMED = java.util.Set.of("kokuhaku", "fallen_savior", "huang_linghua", "merlinus");
 
     private static Field partsField;
     private static boolean looked;
@@ -64,7 +67,7 @@ public final class GodMotion {
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, ModelPart> parts(RigModel<?> m) {
+    static Map<String, ModelPart> parts(RigModel<?> m) {
         try {
             if (!looked) {
                 looked = true;
@@ -132,6 +135,17 @@ public final class GodMotion {
     }
 
     static void apply(CharacterModel m, SupremeEntity e, float amount, float age) {
+        Hold.none(m);
+        ModelPart saya = parts(m) == null ? null : parts(m).get("saya");
+        if (saya != null) {
+            saya.yScale = 1.75F;                                        // (r117) as long as the blade it is to hold
+        }
+        if (jp.oror.reborn.movie.client.stage.Film.posed(m, e, parts(m))) {
+            return;
+        }
+        if (!ARMED.contains(m.key)) {
+            Hold.bare(m, -1);
+        }
         aura(m, e);
         Stance.near(parts(m), e, 28);
         if ("mels".equals(m.key)) {
@@ -145,6 +159,7 @@ public final class GodMotion {
         if (style == null) {
             if (calm(e, amount) && jp.oror.reborn.waza.client.WazaClient.playing(e.getId()) == null) {
                 Stance.apply(parts(m), m.key, age, amount * 2.6F, e.getId());         // the World Tree's girl, Nun, the sorcery without
+                Stance.hold(m, parts(m), m.key, e, amount * 2.6F);
             }
             return;
         }
@@ -213,6 +228,7 @@ public final class GodMotion {
             // (r113) nothing to fight: they stand as each of them does, not in the weapon's stance
             if (calm(e, amount)) {
                 Stance.apply(P, m.key, age, amount * 2.6F, id);            // faded out by the pace at which the walk takes over
+                Stance.hold(m, P, m.key, e, amount * 2.6F);
                 return;
             }
             String living = amount > 0.75F ? "run" : amount > 0.12F ? "walk" : "idle";
@@ -226,7 +242,19 @@ public final class GodMotion {
         }
         Map<String, Matrix4f> moves = EfMotion.moves(c, t);
         if (moves != null) {
-            rig(new EfMotion.Pose(moves, 1F, null), P);
+            EfMotion.Pose p = new EfMotion.Pose(moves, 1F, null);
+            rig(p, P);
+            wrist(m, p, P);
+        }
+    }
+
+    /** (r117) What it holds, turned as Epic Fight turns its hand's tool joint (the block arm is aimed at the wrist: what is left of the turn is the weapon's), as the kingdom's own have it (EfMotion.biped). */
+    private static void wrist(CharacterModel m, EfMotion.Pose p, Map<String, ModelPart> P) {
+        for (int i = 0; i < 2; i++) {
+            Quaternionf t = turn(p.get(i == 0 ? "Tool_R" : "Tool_L"));
+            if (t != null) {
+                Hold.turn(m, i == 1, Hold.forearm(P, i == 1).conjugate().mul(t));
+            }
         }
     }
 

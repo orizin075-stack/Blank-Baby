@@ -1,0 +1,119 @@
+{
+ "vertex": "position_tex_color",
+ "fragment": "oror_supreme_bosses:oror_post",
+ "attributes": [
+  "Position",
+  "UV0",
+  "Color"
+ ],
+ "samplers": [
+  {
+   "name": "Sampler0"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "ModelViewMat",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "ProjMat",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "ColorModulator",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Op",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Amount",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Clock",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Tint",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Eye",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.5,
+    0.5,
+    1.7,
+    1080.0
+   ]
+  }
+ ]
+}
