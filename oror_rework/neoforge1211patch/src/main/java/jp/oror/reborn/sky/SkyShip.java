@@ -91,6 +91,12 @@ public final class SkyShip extends Entity {
     private long leaves;
     private final int[] volley = {-1, -1}, loaded = {0, 0};
     private int upNext, underNext, mainNext, lostFor;
+    /** The run over them that lets fall what is under her keel: since when she is at it, and when the next may begin. */
+    private int runs = -1, runNext;
+    /** Whom she has at her guns, how low she has brought him, since when nothing more came of it; and those she leaves alone for a while. */
+    private int foeId, foeFrom;
+    private float foeLow;
+    private final java.util.Map<Integer, Integer> passed = new java.util.HashMap<>();
     private boolean maiden;
     private float hurtNow;
     /** For the checks: shots from the sides, upward, downward; hits taken. */
@@ -554,15 +560,26 @@ public final class SkyShip extends Entity {
             double best = 0;
             for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, at != null ? near : near.minmax(new AABB(this.home).inflate(this.land, 90, this.land)), this::hostile)) {
                 double w = worth(l, x, at == null);
-                if (w > best) {
+                if (w > best && at(l, x)) {
                     best = w;
                     this.foe = x;
                 }
             }
             for (SkyShip x : l.getEntitiesOfClass(SkyShip.class, near.inflate(60, 40, 60), this::against)) {
-                if (900 > best) {
+                if (900 > best && at(l, x)) {
                     best = 900;
                     this.foe = x;
+                }
+            }
+            if (this.foe != null && at == null) {                        // (seen: she circled for minutes round one that stood where the world does not move, and never came home)
+                float has = this.foe instanceof SkyShip q ? q.life() : ((LivingEntity) this.foe).getHealth();
+                if (this.foe.getId() != this.foeId || has < this.foeLow - 0.5F) {
+                    this.foeId = this.foe.getId();
+                    this.foeLow = has;
+                    this.foeFrom = this.tickCount;
+                } else if (this.tickCount - this.foeFrom > 1500) {
+                    this.passed.put(this.foeId, this.tickCount + 3600);
+                    this.foe = null;
                 }
             }
         }
@@ -590,6 +607,17 @@ public final class SkyShip extends Entity {
         } else {
             order(Order.MOOR);                                           // and then it lies in its dock again
         }
+    }
+
+    /** Is it where the world moves, and not one she has tried her guns on for nothing. */
+    private boolean at(ServerLevel l, Entity x) {
+        if (!this.passed.isEmpty()) {
+            this.passed.values().removeIf(t -> t < this.tickCount);
+            if (this.passed.containsKey(x.getId())) {
+                return false;
+            }
+        }
+        return l.isPositionEntityTicking(x.blockPosition());
     }
 
     /** A ship of the other side. */
@@ -685,9 +713,19 @@ public final class SkyShip extends Entity {
             // round about it, its side to it: nearer when it is far, wider when it is close
             double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
             float to = (float) Math.toDegrees(Math.atan2(-dx, dz)), off = (float) Mth.clamp(90 - (far - keep) * 2.2, 25, 130);
-            if (o == Order.HELP && this.tickCount % 700 < 260 && !p.under.isEmpty()) {      // now and then straight over them, and what she has under her keel falls
-                go(FAST * .8, to, low + 4, 0.16);
-                return;
+            if (o == Order.HELP && !p.under.isEmpty()) {                 // now and then straight over them, and what she has under her keel falls; once over them she turns her side to them again
+                if (this.runs < 0 && this.tickCount >= this.runNext && far > 30 && far < 120) {
+                    this.runs = this.tickCount;
+                }
+                if (this.runs >= 0) {
+                    if (this.tickCount - this.runs > 320 || local(this.foe.position()).z < -24) {
+                        this.runs = -1;
+                        this.runNext = this.tickCount + 380;
+                    } else {
+                        go(FAST * .8, far < 16 ? getYRot() : to, low + 4, 0.16);
+                        return;
+                    }
+                }
             }
             float left = Mth.wrapDegrees(to - off), right = Mth.wrapDegrees(to + off);
             float want = Math.abs(Mth.wrapDegrees(left - getYRot())) < Math.abs(Mth.wrapDegrees(right - getYRot())) ? left : right;
@@ -810,9 +848,10 @@ public final class SkyShip extends Entity {
         }
         if (!p.under.isEmpty() && !up && this.tickCount >= this.underNext && Math.abs(on.x) < 10 && Math.abs(on.z) < 20 && on.y < -10 && clear(l, x)) {
             this.underNext = this.tickCount + 5;                          // a stick of them, close together (seen: two bombs a second did less than the broadsides she gave up for them)
-            Vec3 from = world(p.under.get(this.tickCount / 5 % p.under.size()));
-            if (shell(l, from, new Vec3(x.getX(), x.getY(), x.getZ()), 0.9, 4F, 30F, 45F, 5F, "mortar_shell")) {
-                this.bombs++;
+            for (int k = 0; k < Math.min(2, p.under.size()); k++) {
+                if (shell(l, world(p.under.get((this.tickCount / 5 + k) % p.under.size())), new Vec3(x.getX(), x.getY(), x.getZ()), 0.9, 4F, 30F, 45F, 5F, "mortar_shell")) {
+                    this.bombs++;
+                }
             }
         }
     }

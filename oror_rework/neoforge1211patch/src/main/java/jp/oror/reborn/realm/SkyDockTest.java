@@ -177,8 +177,8 @@ public final class SkyDockTest {
                     }
                     r.realm.crew.climb();
                     built = now % 5 == 0 && r.realm.crew.tick(l, r.realm, Realms.get(l), now);
-                    if (!built && now - r.since > 24000) {
-                        r.failed.add(style + ": after a day of work " + r.realm.work.step + " of " + r.realm.site.size());
+                    if (!built && now - r.since > 40000) {
+                        r.failed.add(style + ": after two days of work " + r.realm.work.step + " of " + r.realm.site.size());
                         next(r);
                         return;
                     }

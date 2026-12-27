@@ -371,8 +371,11 @@ public final class RelicTest {
                     case HARD -> want / 1.5F;
                     default -> want;
                 };
-                boolean took = l.p.hurt(l.p.damageSources().mobAttack(l.dummy), blow);
-                j.why = "blow=" + blow + " took=" + took;
+                // (r116: the focus tried just before had struck the stand-in down, and who is down strikes no one, MobDown: then the other one strikes)
+                boolean down = jp.oror.reborn.combat.MobDown.isDown(l.dummy);
+                Mob by = down && l.strong != null && l.strong.isAlive() ? l.strong : l.dummy;
+                boolean took = l.p.hurt(l.p.damageSources().mobAttack(by), blow);
+                j.why = "blow=" + blow + " took=" + took + (down ? " dummyDown" : "");
                 if (!took) {
                     // what refused it, for the log; then once more with what stood in the way gone
                     long t = level.getGameTime();
@@ -386,7 +389,7 @@ public final class RelicTest {
                     w.append(" invulnerableTo=").append(l.p.isInvulnerableTo(l.p.damageSources().mobAttack(l.dummy)))
                         .append(" abilities=").append(l.p.getAbilities().invulnerable).append(" dummyAlive=").append(l.dummy.isAlive());
                     l.p.invulnerableTime = 0;
-                    took = l.p.hurt(l.p.damageSources().mobAttack(l.dummy), blow);
+                    took = l.p.hurt(l.p.damageSources().mobAttack(by), blow);
                     j.why += w + " again=" + took;
                 }
             }

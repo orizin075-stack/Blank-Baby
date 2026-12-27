@@ -75,7 +75,7 @@ def nook_1(n):                                                         # a kitch
     for a in range(-3, 4):
         for b in range(-3, 4):
             if max(abs(a), abs(b)) == 3 and not (b == 3 and a == 0): n.at(a, 1, b, F)
-    n.at(0, 1, 3, F + '_gate[facing=south,in_wall=false,open=false,powered=false]'); n.at(2, 1, 2, 'composter[level=5]'); n.at(-2, 1, 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(-3, 2, -3, lantern(n.P['lamp']))
+    n.at(0, 1, 3, F.replace('nether_brick', 'crimson') + '_gate[facing=south,in_wall=false,open=false,powered=false]'); n.at(2, 1, 2, 'composter[level=5]'); n.at(-2, 1, 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}); n.at(-3, 2, -3, lantern(n.P['lamp']))
 
 
 def nook_2(n):                                                         # a shed

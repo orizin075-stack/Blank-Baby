@@ -189,7 +189,9 @@ public final class SkyShipTest {
             }
             case 6 -> {                                                 // one of the other side comes: they fight each other
                 if (r.enemy == null) {
-                    r.enemy = SkyFleet.launch(l, "dark", s.position().add(100, 6, 30), 200, r.home, null);
+                    Vec3 mid = Vec3.atCenterOf(r.home), way = mid.subtract(s.position()).multiply(1, 0, 1);       // (over the test's own ground: once she lay a hundred blocks beyond it, where nothing moves)
+                    way = way.lengthSqr() < 100 ? new Vec3(1, 0, 0) : way.normalize();
+                    r.enemy = SkyFleet.launch(l, "dark", new Vec3(mid.x + way.x * 50, s.getY() + 6, mid.z + way.z * 50), 200, r.home, null);
                     r.shotsThen = s.shots + s.flak;
                     r.since = now;
                     return;

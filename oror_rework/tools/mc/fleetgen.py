@@ -66,6 +66,7 @@ class Hull:
 
     def ports(self, zs, down, marks, muzzle='polished_blackstone_wall[east=%s,north=none,south=none,up=false,waterlogged=false,west=%s]', lid=None):
         """Gun ports on both sides: a frame of the wale's wood, the muzzle looking out, the lid turned up over it."""
+        if lid and not lid.endswith('_trapdoor'): lid += '_trapdoor'                # (seen by the docks' check: 'spruce' is no block; three ships had holes over their guns)
         for z in zs:
             y = self.top(z) - down; e = self.edge(z, y)
             for s in (-1, 1):
