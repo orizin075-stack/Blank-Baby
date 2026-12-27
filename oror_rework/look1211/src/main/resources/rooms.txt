@@ -5,64 +5,49 @@ C 4 place feature minecraft:oak ~52 ~1 ~16
 C 4 place feature minecraft:oak ~20 ~1 ~10
 C 4 place feature minecraft:oak ~48 ~1 ~8
 C 4 place feature minecraft:oak ~34 ~1 ~10
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:ain_sof_aur ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:ain_sof_aur,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_ain_sof_aur 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:ain_sof_aur,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:arcana ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_arcana 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
+C 40 kill @e[type=!minecraft:player]
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:huang_linghua ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:huang_linghua,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_huang_linghua 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:huang_linghua,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:innocence ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:innocence,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_innocence 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:innocence,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_huang_linghua 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:huang_linghua,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:kokuhaku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_kokuhaku 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:kokuhaku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_kokuhaku 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:kokuhaku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
+C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
+C 40 summon oror_supreme_bosses:innocence ~32 ~1 ~21 {Rotation:[20f,0f]}
+C 2 damage @e[type=oror_supreme_bosses:innocence,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_innocence 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:innocence,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:miyohime ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:miyohime,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_miyohime 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:miyohime,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_miyohime 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:miyohime,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:nortia ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:nortia,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_nortia 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:nortia,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_nortia 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:nortia,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:riha ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:riha,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_riha 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:riha,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_riha 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:riha,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
+C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
+C 40 summon oror_supreme_bosses:ain_sof_aur ~32 ~1 ~21 {Rotation:[20f,0f]}
+C 2 damage @e[type=oror_supreme_bosses:ain_sof_aur,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_ain_sof_aur 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:ain_sof_aur,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
+C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
+C 40 summon oror_supreme_bosses:arcana ~32 ~1 ~21 {Rotation:[20f,0f]}
+C 2 damage @e[type=oror_supreme_bosses:arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_arcana 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
 C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
 C 40 summon oror_supreme_bosses:shinra ~32 ~1 ~21 {Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:shinra,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_shinra 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:shinra,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:tenki ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:tenki,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_tenki 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:tenki,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:ouroboros ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:ouroboros,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_ouroboros 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:ouroboros,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-C 4 tp @e[type=!minecraft:player] ~1600 ~ ~
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:9000f,attributes:[{id:"minecraft:generic.max_health",base:9000},{id:"minecraft:generic.knockback_resistance",base:1}]}
-C 40 summon oror_supreme_bosses:elseria ~32 ~1 ~21 {Rotation:[20f,0f]}
-C 2 damage @e[type=oror_supreme_bosses:elseria,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-M sign_elseria 26.6 3.4 30.6 -146 8 4,24 damage @e[type=oror_supreme_bosses:elseria,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+M sign_shinra 27.2 3.2 29.4 -146 8 4,24,60 damage @e[type=oror_supreme_bosses:shinra,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
 C 4 tp @e[type=!minecraft:player] ~1600 ~ ~

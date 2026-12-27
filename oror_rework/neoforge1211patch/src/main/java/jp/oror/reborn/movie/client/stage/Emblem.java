@@ -141,7 +141,7 @@ public final class Emblem {
             Open o = OPEN.computeIfAbsent(s.getId(), i -> new Open());
             float dt = o.seen == 0 ? 0 : Math.min(5, (now - o.seen) / 5.0E7F);
             o.seen = now;
-            if (s.isAggressive() || s.hurtTime > 0 || s.action() != 0 || s.motion() != 0) {
+            if (s.isAggressive() || s.swinging || s.hurtTime > 0 || s.action() != 0 || s.motion() != 0) {
                 o.fought = s.tickCount;
             }
             o.page = page;

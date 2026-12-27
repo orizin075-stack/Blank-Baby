@@ -271,8 +271,25 @@ public final class Movies {
 
     @SubscribeEvent
     public static void gods(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
+        if (e.getEntity() instanceof SupremeEntity god && god.tickCount % 5 == 2 && !god.level().isClientSide) {
+            fights(god);
+        }
         if (e.getEntity() instanceof SupremeEntity god && god.tickCount % 20 == 7 && god.level() instanceof ServerLevel level && !level.players().isEmpty()) {
             second(god, level);
+        }
+    }
+
+    /**
+     * (r117, seen: with their foe before them six gods had no sign open, and the sword god stood with his blade in its scabbard between two blows) Those who look on are told that he fights for as long as he has somebody to
+     * fight, not only while a blow of his is under way: the flag is the game's own, and nobody had ever set it for them. It goes down a while after his last foe.
+     */
+    private static void fights(SupremeEntity god) {
+        LivingEntity foe = god.getTarget();
+        boolean yes = god.isAlive() && foe != null && foe.isAlive() && foe.level() == god.level() && god.distanceToSqr(foe) < 72 * 72;
+        if (yes && !god.isAggressive()) {
+            god.setAggressive(true);
+        } else if (!yes && god.isAggressive() && god.tickCount % 40 == 2 && god.tickCount - god.getLastHurtByMobTimestamp() > 60) {
+            god.setAggressive(false);
         }
     }
 
