@@ -70,6 +70,21 @@ window.show = (vsh, fsh, scene) => {
     cell(6, () => { add(face([0, .06, 0], [1, 0, 0], [0, 0, 1], 3.6), col.blue, .3, 7, 6, .7); });
     cell(7, () => { add(face([0, .06, 0], [1, 0, 0], [0, 0, 1], 3.6), col.gold, .3, 7, 2, .7); add(face([0, 3, 0], [1, 0, 0], [0, 0, 1], 2.8), col.gold, .3, 7, 8, .5); });
   }
+  if (scene === 'ward') {                                                        // the ward round a ship (sky/client/WardLight.java), a tenth of its size: struck, at four moments; broken; rising again
+    const A = 17, B = 11, C = 30, K = .115, four = v => v * v * v * v, how = p => four(p[0] / A) + four(p[1] / B) + four(p[2] / C), on = p => p.map(q => q * Math.pow(how(p) || 1e-9, -.25)), nor = p => N([Math.pow(p[0] / A, 3) / A, Math.pow(p[1] / B, 3) / B, Math.pow(p[2] / C, 3) / C]);
+    const W2 = p => [p[2] * K, 1.6 + p[1] * K, -p[0] * K], D2 = p => [p[2], p[1], -p[0]], H = i => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
+    const uv = n => { const u = N(X(n, Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0])); return [u, N(X(n, u))]; };
+    const pane = (at, r, c0, age, sd, al) => { const [u, v] = uv(nor(at)), o = W2(at); add(face(o, N(D2(V(u, v))), N(D2(V(v, u, -1))), r * K), c0.map(q => q), age, 4, sd, al); };
+    const hit = (p, age, c0, sd) => { const at = on(p), n = nor(at), [u, v] = uv(n), step = Math.max(1.6, Math.min(4.2, Math.min(A, B) * .16)) * 1.0; for (let ring_ = 0; ring_ < 3; ring_++) { const m = ring_ === 0 ? 1 : 6 * ring_; for (let i = 0; i < m; i++) { const own = (age - ring_ * 1.6) / 11; if (own <= 0 || own >= 1) continue; const a = Math.PI * 2 * i / m + (ring_ & 1) * .26, q = on(V(V(at, u, Math.cos(a) * ring_ * step), v, Math.sin(a) * ring_ * step)); pane(q, step * .56, c0, own < .3 ? .12 : .12 + (own - .3) * 1.2, sd + ring_ * 20 + i, (1 - ring_ * .24) * (1 - own * .6)); } }
+      const t = age / 16, o = W2(at), R = step * (.6 + 2.6 * (1 - Math.pow(1 - Math.min(1, t), 2))) * K, cu = D2(u), cv = D2(v); add(strip(48, q => { const a = q * Math.PI * 2, d = V(cu.map(x => x * Math.cos(a)), cv, Math.sin(a)); return [V(o, d, Math.max(0, R - step * .9 * K)), V(o, d, R)]; }), c0, t, 3, sd, .8); if (t < .5) add(face(o, cu, cv, step * 1.1 * K), c0, t * 2, 5, sd, 1); };
+    const all = (t, c0, breaks) => { const big = C, step = Math.max(3.2, big * .17), rows = Math.max(4, Math.min(11, Math.floor(B * 2 / step))); for (let r = 0; r <= rows; r++) { const lat = -Math.PI / 2 + Math.PI * (r + .5) / (rows + 1), h = Math.sin(lat), m = Math.max(4, Math.round(Math.PI * 2 * Math.cos(lat) * big * .8 / step)); for (let i = 0; i < m; i++) { const a = Math.PI * 2 * (i + (r & 1) * .5) / m, j = H(r * 17 + i * 7), at = on([Math.cos(a) * Math.cos(lat) * A, h * B, Math.sin(a) * Math.cos(lat) * C]);
+      if (breaks) { const go = Math.max(0, t - .1 - j * .12), o = nor(at), q = V(V(at, o, go * go * 34), [0, 1, 0], -go * go * 26), [u, v] = uv(o); add(face(W2(q), N(D2(V(u, v))), N(D2(V(v, u, -1))), step * (.5 - .25 * go) * K), c0, t < .14 ? .1 : Math.min(1, .3 + go * .9), 4, r * 40 + i, 1 - go); }
+      else { const own = (t * 1.6 - (h + 1) * .3 - j * .08) / .6; if (own > 0 && own < 1) pane(at, step * .5 * Math.min(1, own * 4), c0, .15 + own * .8, r * 40 + i, .8 * Math.sin(own * Math.PI)); } } } };
+    const hull = () => { for (let i = 0; i < 9; i++) add(strip(2, t => [[-2.6 + i * .65, 1.25, .1 + t * .1], [-2.6 + i * .65 + .6, 1.75, .1 + t * .1]]), [.35, .3, .28], .4, 2, i, .15); };
+    const P = [9, 3, 6], bl = [.5, .82, 1], vi = [.69, .38, 1];
+    [2, 5, 9, 13].forEach((g, i) => cell(i, () => { hit([12, 2, 4], g, i % 2 ? vi : bl, 5); hit([14, 6, -16], g - 3, i % 2 ? vi : bl, 9); }));
+    cell(4, () => all(.08, bl, true)); cell(5, () => all(.45, bl, true)); cell(6, () => all(.35, vi, false)); cell(7, () => all(.65, vi, false));
+  }
   if (scene === 'kinds') {
     cell(0, () => { const o = [0, 1.3, 0]; add(arc(o, [0, 1, 0], [1, 0, 0], 2.2, 1.2, -1.35, 1.35, .1), col.gold, .4, 1); });
     cell(1, () => add(strip(24, t => [[-4 + 8 * t, .9, -2 + 4 * t], [-4 + 8 * t, 2.1, -2 + 4 * t]]).map(([p, q]) => [p, [q[0] * 9, q[1]]]), col.violet, .4, 2));
