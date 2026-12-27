@@ -160,7 +160,7 @@ public final class Hold {
         } else {
             Map<String, ModelPart> p = GodMotion.parts(model);
             ModelPart saya = p == null ? null : p.get("saya");
-            if (saya != null) {
+            if (saya != null && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().equals("kokuhaku_weapon")) {      // (another has a scabbard too, and a book for a weapon: the book was put into it)
                 for (String b : new String[] {"root", "hips"}) {
                     if (p.get(b) != null) {
                         p.get(b).translateAndRotate(ps);
