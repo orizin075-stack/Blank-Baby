@@ -479,7 +479,7 @@ public final class WazaVisuals {
     }
 
     /** Draws every living shape; cam: the camera's position. */
-    public static void render(ClientLevel l, VertexConsumer vc, Matrix4f m, Vec3 cam, float partial) {
+    public static void render(ClientLevel l, VertexConsumer vc, Matrix4f m, Vec3 cam, float partial, jp.oror.reborn.fx.client.Strike k) {
         long now = l.getGameTime();
         for (Iterator<Shape> it = SHAPES.iterator(); it.hasNext(); ) {
             Shape s = it.next();
@@ -502,6 +502,9 @@ public final class WazaVisuals {
                 at = s.kind == Kind.SIGIL ? e.getPosition(partial).add(0, e.getBbHeight() + 0.5, 0)
                     : s.upright ? e.getPosition(partial).add(0, e.getBbHeight() * 0.55, 0).add(s.dir.scale(e.getBbWidth() * 0.6 + 0.4))
                     : e.getPosition(partial).add(0, 0.06, 0);
+            }
+            if (k != null && lit(k, s, at, cam, u, age)) {                 // (r117) in the new light
+                continue;
             }
             switch (s.kind) {
                 case TRAIL -> {
@@ -587,6 +590,28 @@ public final class WazaVisuals {
         }
     }
 
+    /** (r117) A blade's way, a crescent, a shock, a blow's star as fx/client/Strike draws them; the circles and signs stay lines of light. */
+    private static boolean lit(jp.oror.reborn.fx.client.Strike k, Shape s, Vec3 at, Vec3 cam, float u, float age) {
+        long seed = s.born * 31 + s.life + (at == null ? 0 : (long) (at.x * 7));
+        switch (s.kind) {
+            case TRAIL -> k.of(jp.oror.reborn.fx.client.Strike.CUT, u, seed, s.c0, 1F, 1F).strip(s.base, s.tip, cam);
+            case WAVE -> {
+                double r = Mth.lerp(u, s.r0, s.r1);
+                Vec3 side = new Vec3(-s.dir.z, 0, s.dir.x), c = at.subtract(cam).add(0, 0.95, 0);
+                k.of(jp.oror.reborn.fx.client.Strike.CRESCENT, u, seed, s.c0, 1F, 1F).cut(c, s.dir, side, r, 0.9 + s.width * 2.2, -1.0, 1.0, 0.55);
+            }
+            case RING -> {
+                double r = Mth.lerp(1 - Math.pow(1 - u, 2.2), s.r0, s.r1);
+                k.of(jp.oror.reborn.fx.client.Strike.SHOCK, u, seed, s.c0, 1F, 1F).ring(at.subtract(cam).add(0, 0.09, 0), new Vec3(1, 0, 0), new Vec3(0, 0, 1), r, Math.max(0.7, r * 0.5));
+            }
+            case FLASH -> k.of(jp.oror.reborn.fx.client.Strike.STAR, u, seed, s.c0, 1F, 1.1F).facing(at.subtract(cam), 0.5 + s.r0 * 1.7);
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** A magic circle: two rings, a star of its own number of points, runes about its rim, turning. */
     private static void drawCircle(VertexConsumer vc, Matrix4f m, Shape s, Vec3 c, float age, float fade) {
         Vec3 u, v, n;
@@ -625,7 +650,7 @@ public final class WazaVisuals {
 
     /** The world's things that stay drawn (beams, fields, guards, rings of sound, summoning circles): from the client's
      * list of them each frame. */
-    static void renderThing(ClientLevel l, VertexConsumer vc, Matrix4f m, Vec3 cam, WazaClient.Obj o, float partial) {
+    static void renderThing(ClientLevel l, VertexConsumer vc, Matrix4f m, Vec3 cam, WazaClient.Obj o, float partial, jp.oror.reborn.fx.client.Strike k) {
         Waza w = o.w;
         if (w == null) {
             return;
@@ -633,6 +658,21 @@ public final class WazaVisuals {
         float age = l.getGameTime() - o.born + partial;
         float fade = Mth.clamp(Math.min(age / 4F, (o.life - age) / 8F), 0, 1);
         int c0 = w.colours()[0], c1 = w.colours()[1];
+        if (k != null && (o.kind == 1 || o.kind == 3)) {
+            float u = Mth.clamp(age / Math.max(1F, o.life), 0F, 1F);
+            Vec3 a = o.pos.subtract(cam);
+            if (o.kind == 1) {
+                Vec3 b = a.add(o.dir.normalize().scale(o.radius));
+                double wide = 1.9 + 0.8 * w.tier();
+                k.of(jp.oror.reborn.fx.client.Strike.BEAM, u, o.born, c0, 1F, 1.1F).beam(a, b, wide);
+                k.of(jp.oror.reborn.fx.client.Strike.STAR, 0.15F + 0.1F * Mth.sin(age * 0.8F) + 0.5F * u, o.born, c0, fade, 1F).facing(a, wide * 0.7);
+                k.of(jp.oror.reborn.fx.client.Strike.STAR, 0.2F + 0.5F * u, o.born + 3, c1, fade, 1F).facing(b, wide * 0.9);
+            } else {
+                double r = o.radius * (1 - Math.pow(1 - u, 1.6));
+                k.of(jp.oror.reborn.fx.client.Strike.SHOCK, u, o.born, c0, 1F, 1F).ring(a.add(0, 0.5, 0), new Vec3(1, 0, 0), new Vec3(0, 0, 1), r, Math.max(0.8, r * 0.35));
+            }
+            return;
+        }
         switch (o.kind) {
             case 1 -> { // a beam: crossed bands and a white core, pulsing
                 Vec3 a = o.pos.subtract(cam), b = o.pos.add(o.dir.normalize().scale(o.radius)).subtract(cam);

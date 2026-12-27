@@ -764,13 +764,16 @@ public final class WazaClient {
         }
         // the techniques' light: afterimages, waves, rings, circles, sigils; beams, fields, guards and circles in the world
         Matrix4f world = ps.last().pose();
-        WazaVisuals.render(l, vc, world, cp, partial);
+        var strike = jp.oror.reborn.fx.client.Strike.begin();
+        var lit = jp.oror.reborn.fx.client.Strike.ready() ? strike : null;
+        WazaVisuals.render(l, vc, world, cp, partial, lit);
         for (Obj o : OBJS.values()) {
             if (o.kind == 1 || o.kind == 2 || o.kind == 3 || o.kind == 6 || o.kind == 8) {
-                WazaVisuals.renderThing(l, vc, world, cp, o, partial);
+                WazaVisuals.renderThing(l, vc, world, cp, o, partial, lit);
             }
         }
         buffers.endBatch(RenderType.lightning());
+        strike.end(world, jp.oror.reborn.fx.client.Strike.clock(partial));
     }
 
     private static void quad(VertexConsumer vc, Matrix4f m, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int argb) {

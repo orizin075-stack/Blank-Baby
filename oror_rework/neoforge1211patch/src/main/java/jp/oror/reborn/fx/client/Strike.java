@@ -128,6 +128,15 @@ public final class Strike {
         }
     }
 
+    /** Along a way already known: its inner line and its outer. */
+    public void strip(Vec3[] in, Vec3[] out, Vec3 less) {
+        int parts = in.length - 1;
+        for (int i = 0; i < parts; i++) {
+            float u0 = i / (float) parts, u1 = (i + 1F) / parts;
+            quad(in[i].subtract(less), u0, 0, out[i].subtract(less), u0, 1, out[i + 1].subtract(less), u1, 1, in[i + 1].subtract(less), u1, 0);
+        }
+    }
+
     /** From a to b, its breadth to the eye; u in blocks. */
     public void beam(Vec3 a, Vec3 b, double width) {
         Vec3 d = b.subtract(a);
