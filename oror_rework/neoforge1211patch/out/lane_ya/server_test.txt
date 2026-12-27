@@ -1,572 +1,161 @@
 missing: CITADEL-SELFTEST {
-[00:02:19] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
-[00:02:21] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
-[00:02:21] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
-[00:02:21] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1703}
-[00:02:21] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
-[00:35:56] [Server thread/INFO] [OROR Realms/]: REALMS-BEGIN {"dark":false,"at":"-4860, 64, 3740"}
-[00:38:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4507, 65, 4263","crew":"kingdom_guard","depot":"-4512, 64, 4258"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4495, 65, 4263","crew":"kingdom_guard","depot":"-4492, 64, 4259"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4501, 66, 4268","crew":"kingdom_guard","depot":"-4502, 66, 4265"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4501, 64, 4261","crew":"kingdom_guard","depot":"-4502, 64, 4259"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4986, 75, 3430","crew":"kingdom_guard","depot":"-4981, 75, 3428"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4840, 75, 3430","crew":"kingdom_guard","depot":"-4843, 75, 3427"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4986, 75, 3572","crew":"kingdom_guard","depot":"-4990, 75, 3568"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4840, 75, 3572","crew":"kingdom_guard","depot":"-4845, 75, 3570"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4986, 75, 3501","crew":"kingdom_guard","depot":"-4989, 75, 3498"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4840, 75, 3501","crew":"kingdom_guard","depot":"-4844, 75, 3497"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4940, 75, 3596","crew":"kingdom_guard","depot":"-4941, 75, 3591"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4886, 75, 3596","crew":"kingdom_guard","depot":"-4889, 75, 3593"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4986, 75, 3534","crew":"kingdom_guard","depot":"-4990, 75, 3530"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4840, 75, 3534","crew":"kingdom_guard","depot":"-4845, 75, 3532"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4913, 80, 3404","crew":"kingdom_guard","depot":"-4916, 80, 3401"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4986, 75, 3465","crew":"kingdom_guard","depot":"-4989, 75, 3462"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4840, 75, 3465","crew":"kingdom_guard","depot":"-4843, 75, 3462"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4954, 76, 3406","crew":"kingdom_guard","depot":"-4957, 76, 3403"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4872, 76, 3406","crew":"kingdom_guard","depot":"-4875, 76, 3403"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4971, 75, 3599","crew":"kingdom_guard","depot":"-4974, 75, 3596"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4855, 75, 3599","crew":"kingdom_guard","depot":"-4858, 75, 3596"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4986, 75, 3483","crew":"kingdom_guard","depot":"-4989, 75, 3480"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4840, 75, 3483","crew":"kingdom_guard","depot":"-4843, 75, 3480"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4926, 73, 3502","crew":"kingdom_guard","depot":"-4927, 73, 3499"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4851, 75, 3537","crew":"kingdom_guard","depot":"-4852, 75, 3534"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4977, 75, 3537","crew":"kingdom_guard","depot":"-4979, 75, 3534"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4910, 64, 3568","crew":"kingdom_guard","depot":"-4908, 64, 3565"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4940, 64, 3453","crew":"kingdom_guard","depot":"-4942, 64, 3450"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4960, 75, 3586","crew":"kingdom_guard","depot":"-4962, 75, 3584"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4866, 75, 3586","crew":"kingdom_guard","depot":"-4868, 75, 3584"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4960, 75, 3416","crew":"kingdom_guard","depot":"-4962, 75, 3414"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4866, 75, 3416","crew":"kingdom_guard","depot":"-4868, 75, 3414"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4977, 75, 3474","crew":"kingdom_guard","depot":"-4978, 75, 3472"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4851, 75, 3475","crew":"kingdom_guard","depot":"-4852, 75, 3473"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4976, 75, 3531","crew":"kingdom_guard","depot":"-4978, 75, 3529"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4849, 75, 3531","crew":"kingdom_guard","depot":"-4851, 75, 3529"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4849, 75, 3443","crew":"kingdom_guard","depot":"-4851, 75, 3441"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4977, 75, 3442","crew":"kingdom_guard","depot":"-4978, 75, 3440"}
-[00:39:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4849, 77, 3847","crew":"kingdom_guard","depot":"-4854, 77, 3842"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4500, 73, 4472","crew":"kingdom_guard","depot":"-4503, 72, 4469"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4512, 73, 4472","crew":"kingdom_guard","depot":"-4510, 72, 4467"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4506, 74, 4467","crew":"kingdom_guard","depot":"-4509, 74, 4466"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4506, 72, 4474","crew":"kingdom_guard","depot":"-4508, 72, 4472"}
-[00:40:03] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4677, 75, 4293","crew":"kingdom_guard","depot":"-4681, 75, 4289"}
-[00:40:39] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4889, 75, 3830","crew":"kingdom_guard","depot":"-4892, 75, 3827"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4784, 87, 4388","crew":"kingdom_guard","depot":"-4787, 87, 4384"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4770, 77, 4535","crew":"kingdom_guard","depot":"-4773, 77, 4532"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4817, 85, 4593","crew":"kingdom_guard","depot":"-4818, 85, 4588"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4746, 80, 4410","crew":"kingdom_guard","depot":"-4749, 80, 4406"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4775, 76, 4562","crew":"kingdom_guard","depot":"-4778, 76, 4559"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4838, 85, 4593","crew":"kingdom_guard","depot":"-4839, 85, 4588"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4806, 89, 4389","crew":"kingdom_guard","depot":"-4809, 89, 4385"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4796, 85, 4593","crew":"kingdom_guard","depot":"-4799, 85, 4590"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4776, 76, 4589","crew":"kingdom_guard","depot":"-4779, 76, 4586"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4748, 77, 4470","crew":"kingdom_guard","depot":"-4751, 77, 4467"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 77, 4429","crew":"kingdom_guard","depot":"-4864, 77, 4426"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 76, 4499","crew":"kingdom_guard","depot":"-4864, 76, 4496"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4746, 83, 4506","crew":"kingdom_guard","depot":"-4749, 83, 4503"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 76, 4464","crew":"kingdom_guard","depot":"-4864, 76, 4461"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4788, 90, 4505","crew":"kingdom_guard","depot":"-4790, 90, 4502"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4793, 87, 4396","crew":"kingdom_guard","depot":"-4796, 87, 4393"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4823, 85, 4583","crew":"kingdom_guard","depot":"-4825, 85, 4580"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4813, 76, 4433","crew":"kingdom_guard","depot":"-4816, 76, 4430"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4787, 76, 4550","crew":"kingdom_guard","depot":"-4790, 76, 4547"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4832, 76, 4438","crew":"kingdom_guard","depot":"-4835, 76, 4435"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4823, 85, 4529","crew":"kingdom_guard","depot":"-4826, 85, 4526"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4755, 81, 4412","crew":"kingdom_guard","depot":"-4758, 81, 4413"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4508","crew":"kingdom_guard","depot":"-4758, 77, 4506"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4482","crew":"kingdom_guard","depot":"-4758, 77, 4480"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4404","crew":"kingdom_guard","depot":"-4758, 77, 4406"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4777, 77, 4397","crew":"kingdom_guard","depot":"-4779, 77, 4396"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4839, 77, 4397","crew":"kingdom_guard","depot":"-4841, 77, 4396"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4791, 76, 4583","crew":"kingdom_guard","depot":"-4793, 76, 4581"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4853, 76, 4497","crew":"kingdom_guard","depot":"-4855, 76, 4495"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4786, 76, 4540","crew":"kingdom_guard","depot":"-4788, 76, 4538"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4854, 77, 4433","crew":"kingdom_guard","depot":"-4855, 77, 4431"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4817, 85, 4582","crew":"kingdom_guard","depot":"-4819, 85, 4580"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4784, 76, 4562","crew":"kingdom_guard","depot":"-4786, 76, 4560"}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4670, 80, 4323","crew":"kingdom_guard","depot":"-4673, 80, 4320"}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4770, 76, 3778","crew":"kingdom_guard","depot":"-4773, 76, 3775"}
-[00:43:25] [Server thread/INFO] [OROR Realms/]: REALMS {"side":"folk","name":"グラナート王国","title":"王国","ticks":7869,"steps":"村@46, 町@226, 城下町@669, founded@1844 706 blocks away, 都@2564, 王国@4024","built":"{bastion=4, clear=2, cot_1=5, cot_2=2, cot_3=4, field=3, forge=1, garden_4=1, garden_6=1, gate=2, hall_3=1, hall_4=1, hall_5=1, home_1=1, home_2=2, home_3=2, keep=1, mine=1, mini_1=2, mini_2=5, mini_3=4, mini_4=2, nook_1=1, nook_2=2, nook_3=2, nook_4=1, nook_5=1, nook_6=1, row_1=2, run=4, shed_1=4, shed_2=6, shed_3=7, shed_4=4, shed_5=3, shed_6=4, shop_1=2, shop_2=1, shop_5=1, square=1, store=1, tavern=1, tower=1, yard=4}","next":45,"work":"","people":32,"guns":11,"armed":2,"manned":7,"daughters":1,"child":"-4574, 72, 4363","childBuilt":80,"childPeople":4,"gone":false,"pass":true}
-[00:43:49] [Server thread/INFO] [OROR Realms/]: REALMS-BEGIN {"dark":true,"at":"-5540, 69, 6030"}
-[00:44:25] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5469, 74, 6106","crew":"pillager","depot":"-5472, 73, 6103"}
-[00:44:25] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5481, 74, 6106","crew":"pillager","depot":"-5479, 73, 6101"}
-[00:44:25] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5475, 75, 6101","crew":"pillager","depot":"-5478, 75, 6100"}
-[00:44:25] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5475, 73, 6108","crew":"pillager","depot":"-5477, 73, 6106"}
-[00:45:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5552, 73, 5579","crew":"pillager","depot":"-5553, 73, 5576"}
-[00:45:36] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5557, 72, 5573","crew":"pillager","depot":"-5561, 71, 5569"}
-[00:45:36] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5559, 71, 5579","crew":"pillager","depot":"-5560, 71, 5577"}
-[00:45:36] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5557, 72, 5585","crew":"pillager","depot":"-5560, 71, 5582"}
-[00:46:33] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5601, 81, 5922","crew":"pillager","depot":"-5604, 81, 5917"}
-[00:46:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5431, 67, 5968","crew":"pillager","depot":"-5434, 66, 5965"}
-[00:46:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5431, 67, 5956","crew":"pillager","depot":"-5428, 66, 5952"}
-[00:46:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5436, 68, 5962","crew":"pillager","depot":"-5437, 68, 5959"}
-[00:46:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5429, 66, 5962","crew":"pillager","depot":"-5431, 66, 5960"}
-[00:47:06] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5359, 79, 5716","crew":"pillager","depot":"-5363, 79, 5712"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5389, 90, 6007","crew":"pillager","depot":"-5391, 90, 6002"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5260, 84, 5980","crew":"pillager","depot":"-5263, 84, 5976"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5299, 82, 5862","crew":"pillager","depot":"-5302, 82, 5859"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5398, 77, 5926","crew":"pillager","depot":"-5400, 77, 5921"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5262, 78, 5915","crew":"pillager","depot":"-5265, 78, 5911"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5350, 92, 6038","crew":"pillager","depot":"-5353, 92, 6035"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5401, 84, 5970","crew":"pillager","depot":"-5403, 84, 5965"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5389, 79, 5894","crew":"pillager","depot":"-5392, 79, 5890"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5259, 85, 5962","crew":"pillager","depot":"-5262, 85, 5959"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5370, 90, 5868","crew":"pillager","depot":"-5373, 90, 5865"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5325, 92, 6040","crew":"pillager","depot":"-5328, 92, 6037"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5288, 78, 6026","crew":"pillager","depot":"-5291, 78, 6023"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5323, 83, 5856","crew":"pillager","depot":"-5326, 83, 5853"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5392, 91, 5990","crew":"pillager","depot":"-5395, 91, 5987"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5270, 84, 6006","crew":"pillager","depot":"-5273, 84, 6003"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5354, 91, 5861","crew":"pillager","depot":"-5357, 91, 5858"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5288, 92, 5936","crew":"pillager","depot":"-5291, 92, 5933"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5315, 92, 5964","crew":"pillager","depot":"-5318, 92, 5961"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5367, 68, 5926","crew":"pillager","depot":"-5367, 68, 5923"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5269, 84, 5971","crew":"pillager","depot":"-5272, 84, 5971"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5343, 68, 5999","crew":"pillager","depot":"-5346, 68, 5996"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5323, 68, 5902","crew":"pillager","depot":"-5326, 68, 5899"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5279, 68, 5901","crew":"pillager","depot":"-5282, 68, 5898"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5312, 81, 5865","crew":"pillager","depot":"-5314, 81, 5865"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5387, 77, 5916","crew":"pillager","depot":"-5388, 77, 5914"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5380, 90, 5998","crew":"pillager","depot":"-5382, 90, 5998"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5335, 90, 6032","crew":"pillager","depot":"-5337, 90, 6030"}
-[00:47:32] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5363, 90, 5872","crew":"pillager","depot":"-5365, 90, 5870"}
-[00:47:41] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5558, 76, 5932","crew":"pillager","depot":"-5561, 76, 5929"}
-[00:47:49] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5527, 67, 5931","crew":"pillager","depot":"-5531, 66, 5926"}
-[00:47:49] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5515, 67, 5931","crew":"pillager","depot":"-5512, 66, 5927"}
-[00:47:49] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5521, 68, 5936","crew":"pillager","depot":"-5522, 68, 5933"}
-[00:47:49] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5521, 66, 5929","crew":"pillager","depot":"-5522, 66, 5927"}
-[00:47:53] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5442, 73, 5996","crew":"pillager","depot":"-5444, 73, 5994"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5328, 80, 5622","crew":"pillager","depot":"-5331, 80, 5618"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5202, 83, 5595","crew":"pillager","depot":"-5204, 83, 5590"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5191, 83, 5700","crew":"pillager","depot":"-5194, 83, 5697"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5317, 83, 5702","crew":"pillager","depot":"-5320, 83, 5698"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5255, 83, 5728","crew":"pillager","depot":"-5257, 83, 5723"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-5219, 83, 5721","crew":"pillager","depot":"-5222, 83, 5718"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5235, 83, 5580","crew":"pillager","depot":"-5238, 83, 5576"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5335, 83, 5675","crew":"pillager","depot":"-5337, 83, 5670"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5270, 83, 5579","crew":"pillager","depot":"-5273, 83, 5576"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5305, 83, 5593","crew":"pillager","depot":"-5308, 83, 5590"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5289, 83, 5722","crew":"pillager","depot":"-5292, 83, 5719"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5182, 83, 5622","crew":"pillager","depot":"-5185, 83, 5619"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5175, 85, 5681","crew":"pillager","depot":"-5178, 85, 5678"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5322, 85, 5603","crew":"pillager","depot":"-5325, 85, 5600"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5235, 85, 5732","crew":"pillager","depot":"-5238, 85, 5729"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5263, 108, 5665","crew":"pillager","depot":"-5264, 108, 5662"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5228, 81, 5607","crew":"pillager","depot":"-5231, 80, 5604"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5261, 108, 5630","crew":"pillager","depot":"-5262, 108, 5627"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5219, 108, 5679","crew":"pillager","depot":"-5222, 108, 5676"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5310, 70, 5660","crew":"pillager","depot":"-5313, 70, 5657"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5209, 108, 5626","crew":"pillager","depot":"-5212, 108, 5624"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-5257, 81, 5699","crew":"pillager","depot":"-5260, 81, 5696"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5317, 82, 5619","crew":"pillager","depot":"-5319, 82, 5617"}
-[00:47:58] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5317, 82, 5687","crew":"pillager","depot":"-5319, 82, 5685"}
-[00:48:21] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5443, 77, 6054","crew":"pillager","depot":"-5447, 77, 6050"}
-[00:48:33] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5358, 81, 5599","crew":"pillager","depot":"-5363, 81, 5594"}
-[00:49:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5464, 72, 5648","crew":"pillager","depot":"-5466, 72, 5646"}
-[00:49:29] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-5464, 72, 5645","crew":"pillager","depot":"-5468, 71, 5644"}
-[00:49:29] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-5450, 73, 5660","crew":"pillager","depot":"-5455, 73, 5655"}
-[00:49:29] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-5464, 72, 5650","crew":"pillager","depot":"-5466, 72, 5648"}
-[00:49:31] [Server thread/INFO] [OROR Realms/]: REALMS {"side":"dark","name":"黒牙の闇の王国","title":"闇の王国","ticks":5708,"steps":"集落@57, 砦町@257, 城塞都市@597, founded@814 387 blocks away, 闇の都@2462, 闇の王国@3574","built":"{barracks=1, bastion=5, battery=3, clear=2, corner=3, cot_1=9, cot_2=4, cot_3=8, field=3, forge=1, garden_1=1, garden_3=1, garden_4=1, garden_5=1, garden_6=1, gate=1, hall_3=1, hall_4=1, hall_5=1, home_1=2, home_2=3, home_3=3, keep=1, nook_1=1, nook_2=2, nook_3=3, nook_4=1, nook_5=1, nook_6=1, row_1=2, row_2=1, run=4, shed_1=3, shed_2=5, shed_3=5, shed_4=3, shed_5=3, shed_6=3, shop_1=3, shop_2=1, shop_5=1, square=1, store=1, tavern=1, tower=1}","next":45,"work":"","people":49,"guns":1,"armed":25,"manned":13,"daughters":3,"child":"-5456, 73, 5652","childBuilt":91,"childPeople":51,"gone":false,"pass":true}
-[00:49:32] [Server thread/INFO] [OROR Realms/]: REALMS-RESULT {"failed":"","pass":true}
-[00:49:32] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=113 changedUnderWalk=0 reentries=0 active=true
-[00:49:32] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
-[00:49:32] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":52335}
-[m[33m[00:00:49.296] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
-[m[33m[00:00:53.356] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
-[m[33m[00:00:53.359] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
-[m[1;31m[00:00:54.217] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
-[m[33m[00:00:54.224] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
-[m[33m[00:00:54.224] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
-[m[33m[00:00:54.415] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
-[m[33m[00:00:54.417] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
-[m[33m[00:00:54.450] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
-[m[33m[00:00:54.451] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
-[m[33m[00:00:54.452] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
-[m[33m[00:00:54.453] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
-[m[33m[00:00:54.455] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
-[m[33m[00:00:54.456] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
-[m[33m[00:00:54.745] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
-[m[33m[00:00:55.049] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[00:00:55.053] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
-[m[33m[00:00:55.113] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
-[m[33m[00:00:55.379] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[00:00:55.385] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
-[m[1;31m[00:00:55.442] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
-[m[33m[00:00:55.443] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
-[m[33m[00:00:55.495] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
-[m[33m[00:00:55.496] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
-[m[33m[00:00:55.497] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
-[m[1;31m[00:00:55.635] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
-[m[33m[00:00:55.636] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
-[m[33m[00:00:55.669] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
-[m[33m[00:00:55.683] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
-[00:01:04] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+[06:14:01] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[06:14:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[06:14:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[06:14:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1901}
+[06:14:03] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[06:19:20] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=6 changedUnderWalk=0 reentries=0 active=true
+[06:19:20] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[06:19:20] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":12773}
+[m[33m[06:12:36.159] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[06:12:40.241] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[06:12:40.245] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[06:12:41.235] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[06:12:41.248] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[06:12:41.249] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[06:12:41.480] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[06:12:41.482] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[06:12:41.504] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[06:12:41.505] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[06:12:41.506] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[06:12:41.508] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[06:12:41.509] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[06:12:41.509] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[06:12:41.705] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[06:12:41.909] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[06:12:41.912] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[06:12:41.958] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[06:12:42.165] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[06:12:42.172] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[06:12:42.229] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[06:12:42.229] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[06:12:42.278] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[06:12:42.279] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[06:12:42.281] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[06:12:42.424] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[06:12:42.424] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[06:12:42.452] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[06:12:42.463] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[06:12:50] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
 java.nio.file.NoSuchFileException: ./config/jupiter.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[00:01:05] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+[06:12:51] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
 java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[00:01:18] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
+[06:13:04] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
-[00:01:31] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
-[00:01:33] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[06:13:16] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+[06:13:17] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:13:30] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (11538 ms)
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[00:01:45] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (12053 ms)
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[00:02:10] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
-[00:02:11] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
-[00:02:11] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[06:13:55] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[06:13:55] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[06:13:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
+[06:13:59] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[06:13:59] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[06:14:00] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[06:14:00] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[00:02:15] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[00:02:15] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[00:02:16] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[00:02:16] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[00:02:16] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
-[00:02:16] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[00:02:16] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[00:02:21] [Server thread/INFO] [OROR CI/]: CI checks: [realms]
-[00:02:22] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
-[00:02:26] [Server thread/INFO] [OROR CI/]: CI running /oror realms test
-[00:02:44] [ForkJoinPool.commonPool-worker-2/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
-[00:03:00] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
-[00:03:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:8,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:03:34] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:35] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:36] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:37] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:42] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 80, 9283","via":"-4787, 70, 9297","off":41.3}
-[00:03:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:04:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:04:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4815, 79, 9271","via":"-4803, 80, 9277","off":23.8}
-[00:04:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:9,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:05:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:05:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:06:17] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4773, 77, 9269","off":36.8}
-[00:06:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4773, 77, 9268","off":38.1}
-[00:06:22] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4778, 77, 9273","off":31.0}
-[00:06:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:06:24] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4784, 80, 9278","off":23.4}
-[00:06:37] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4773, 77, 9270","off":36.9}
-[00:06:38] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4776, 76, 9269","off":35.2}
-[00:06:39] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4778, 78, 9268","off":33.7}
-[00:06:40] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4780, 78, 9268","off":32.6}
-[00:06:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4783, 78, 9267","off":31.8}
-[00:06:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:06:55] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4783, 78, 9269","off":29.7}
-[00:07:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":5400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:07:26] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4776, 77, 9269","off":34.6}
-[00:07:27] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4781, 78, 9271","off":30.2}
-[00:07:28] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4784, 78, 9272","off":26.9}
-[00:07:29] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4788, 80, 9273","off":24.3}
-[00:07:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4769, 77, 9270","off":39.6}
-[00:07:42] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4775, 77, 9272","off":34.1}
-[00:07:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4779, 77, 9273","off":29.7}
-[00:07:44] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4784, 78, 9274","off":25.3}
-[00:07:45] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4787, 80, 9274","off":23.6}
-[00:07:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:08:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:08:23] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4790, 80, 9277","off":19.5}
-[00:08:24] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4788, 80, 9279","off":19.1}
-[00:08:39] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4788, 80, 9271","off":25.7}
-[00:08:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:08:55] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4783, 78, 9272","off":27.8}
-[00:08:56] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4779, 78, 9275","off":28.4}
-[00:09:00] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4769, 78, 9272","off":39.2}
-[00:09:10] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4784, 78, 9277","off":23.9}
-[00:09:11] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4779, 78, 9276","off":28.2}
-[00:09:12] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4772, 78, 9276","off":34.8}
-[00:09:13] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4769, 78, 9272","off":39.1}
-[00:09:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4795, 80, 9285","via":"-4768, 78, 9270","off":41.0}
-[00:09:19] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4802, 80, 9272","via":"-4796, 75, 9269","off":16.8}
-[00:09:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4802, 80, 9272","via":"-4796, 74, 9268","off":17.7}
-[00:09:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:09:23] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"-4802, 80, 9272","via":"-4796, 75, 9267","off":18.0}
-[00:09:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":8400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:13,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:10:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":9000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:10:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":9600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:11:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":10200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:11:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":10800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:12:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":11400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:12:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":12000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:13:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":12600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:13:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":13200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:14:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":13800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:14:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":14400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:15:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":15000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:15:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":15600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:16:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":16200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:16:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":16800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:17:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":17400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:17:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":18000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:18:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":18600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:19:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":19200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:2,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:19:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":19800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:20:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":20400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:20:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":21000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:21:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":21600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:21:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":22200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:22:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":22800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:22:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":23400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:23:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":24000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:23:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":24600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:9,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:24:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":25200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:24:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":25800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:25:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":26400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:25:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":27000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:26:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":27600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:26:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":28200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:27:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":28800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:27:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":29400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:28:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":30000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:28:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":30600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:29:14] [ForkJoinPool.commonPool-worker-8/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
-[00:29:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":31200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:29:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":31800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:30:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":32400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:30:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":33000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:31:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":33600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:31:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":34200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:32:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":34800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:32:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":35400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:33:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":36000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:1,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:33:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":36600,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:34:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":37200,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:34:46] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":37800,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:35:16] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":38400,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:36:08] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":39000,"templateOldReads":0,"forced":169,"loadedChunks":2362,"manager":"chunkLoadStatuses=LOADED (of 338) chunkVisibility=TICKING (of 338) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:36:38] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":39600,"templateOldReads":0,"forced":169,"loadedChunks":2479,"manager":"chunkLoadStatuses=LOADED (of 367) chunkVisibility=TICKING (of 367) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:37:08] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":40200,"templateOldReads":0,"forced":169,"loadedChunks":2420,"manager":"chunkLoadStatuses=LOADED (of 352) chunkVisibility=TICKING (of 352) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:38:07] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":40800,"templateOldReads":0,"forced":351,"loadedChunks":3963,"manager":"chunkLoadStatuses=LOADED (of 658) chunkVisibility=TICKING (of 658) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:10,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:38:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4507, 65, 4263","crew":"kingdom_guard","depot":"-4512, 64, 4258"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4495, 65, 4263","crew":"kingdom_guard","depot":"-4492, 64, 4259"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4501, 66, 4268","crew":"kingdom_guard","depot":"-4502, 66, 4265"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4501, 64, 4261","crew":"kingdom_guard","depot":"-4502, 64, 4259"}
-[00:38:35] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:38:37] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-5 SurfaceRules$TestRule.tryApply:376 < SurfaceRules$SequenceRule.tryApply:525 < SurfaceRules$SequenceRule.tryApply:525 < SurfaceSystem.buildSurface:182 < NoiseBasedChunkGenerator.buildSurface:249 < NoiseBasedChunkGenerator.buildSurface:242 < ChunkStatusTasks.generateSurface:117 < ChunkPyramid$$Lambda/0x00007fce7bb062b8.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143 < ChunkGenerationTask.scheduleLayer:121 < ChunkGenerationTask.scheduleNextLayer:74 < ChunkGenerationTask.runUntilWait:59 < ChunkMap.lambda$runGenerationTask$21:658 < ChunkMap$$Lambda/0x00007fce7bb41238.run:-1 < ChunkTaskPriorityQueueSorter.lambda$message$1:62 < ChunkTaskPriorityQueueSorter$$Lambda/0x00007fce7bb4d698.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
-[00:38:37] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-4 Beardifier.compute:124 < NoiseChunk.fillAllDirectly:343 < DensityFunction$SimpleFunction.fillArray:72 < DensityFunctions$Ap2.fillArray:1149 < NoiseChunk.selectCellYZ:359 < NoiseBasedChunkGenerator.doFill:355 < NoiseBasedChunkGenerator.lambda$fillFromNoise$11:312 < NoiseBasedChunkGenerator$$Lambda/0x00007fce7bbc6f58.get:-1 < CompletableFuture$AsyncSupply.run:1768 < CompletableFuture$AsyncSupply.exec:1760 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
-[00:38:37] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":41400,"templateOldReads":0,"forced":351,"loadedChunks":3993,"manager":"chunkLoadStatuses=LOADED (of 658) chunkVisibility=TICKING (of 658) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:167,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:2,running:2,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=631 serverTasks=0" }
-[00:39:23] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":42000,"templateOldReads":0,"forced":351,"loadedChunks":4736,"manager":"chunkLoadStatuses=LOADED (of 1014) chunkVisibility=TICKING (of 1014) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:431,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4986, 75, 3430","crew":"kingdom_guard","depot":"-4981, 75, 3428"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4840, 75, 3430","crew":"kingdom_guard","depot":"-4843, 75, 3427"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4986, 75, 3572","crew":"kingdom_guard","depot":"-4990, 75, 3568"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4840, 75, 3572","crew":"kingdom_guard","depot":"-4845, 75, 3570"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4986, 75, 3501","crew":"kingdom_guard","depot":"-4989, 75, 3498"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4840, 75, 3501","crew":"kingdom_guard","depot":"-4844, 75, 3497"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4940, 75, 3596","crew":"kingdom_guard","depot":"-4941, 75, 3591"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4886, 75, 3596","crew":"kingdom_guard","depot":"-4889, 75, 3593"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4986, 75, 3534","crew":"kingdom_guard","depot":"-4990, 75, 3530"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4840, 75, 3534","crew":"kingdom_guard","depot":"-4845, 75, 3532"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4913, 80, 3404","crew":"kingdom_guard","depot":"-4916, 80, 3401"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4986, 75, 3465","crew":"kingdom_guard","depot":"-4989, 75, 3462"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4840, 75, 3465","crew":"kingdom_guard","depot":"-4843, 75, 3462"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4954, 76, 3406","crew":"kingdom_guard","depot":"-4957, 76, 3403"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4872, 76, 3406","crew":"kingdom_guard","depot":"-4875, 76, 3403"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4971, 75, 3599","crew":"kingdom_guard","depot":"-4974, 75, 3596"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4855, 75, 3599","crew":"kingdom_guard","depot":"-4858, 75, 3596"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4986, 75, 3483","crew":"kingdom_guard","depot":"-4989, 75, 3480"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4840, 75, 3483","crew":"kingdom_guard","depot":"-4843, 75, 3480"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4926, 73, 3502","crew":"kingdom_guard","depot":"-4927, 73, 3499"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4851, 75, 3537","crew":"kingdom_guard","depot":"-4852, 75, 3534"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4977, 75, 3537","crew":"kingdom_guard","depot":"-4979, 75, 3534"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4910, 64, 3568","crew":"kingdom_guard","depot":"-4908, 64, 3565"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4940, 64, 3453","crew":"kingdom_guard","depot":"-4942, 64, 3450"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4960, 75, 3586","crew":"kingdom_guard","depot":"-4962, 75, 3584"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4866, 75, 3586","crew":"kingdom_guard","depot":"-4868, 75, 3584"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4960, 75, 3416","crew":"kingdom_guard","depot":"-4962, 75, 3414"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4866, 75, 3416","crew":"kingdom_guard","depot":"-4868, 75, 3414"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4977, 75, 3474","crew":"kingdom_guard","depot":"-4978, 75, 3472"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4851, 75, 3475","crew":"kingdom_guard","depot":"-4852, 75, 3473"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4976, 75, 3531","crew":"kingdom_guard","depot":"-4978, 75, 3529"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4849, 75, 3531","crew":"kingdom_guard","depot":"-4851, 75, 3529"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4849, 75, 3443","crew":"kingdom_guard","depot":"-4851, 75, 3441"}
-[00:39:28] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4977, 75, 3442","crew":"kingdom_guard","depot":"-4978, 75, 3440"}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":4,"aboard":128,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":3,"aboard":128,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-COAL {"vehicle":"hpj_11","station":"-4941, 64, 3450","carried":3,"had":0}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:29] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:39:30] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:39:30] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":15,"aboard":128,"charge":1.00}
-[00:39:32] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:39:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4849, 77, 3847","crew":"kingdom_guard","depot":"-4854, 77, 3842"}
-[00:39:34] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:39:36] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":19,"aboard":128,"charge":1.00}
-[00:39:38] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":20,"aboard":128,"charge":1.00}
-[00:39:40] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":9,"aboard":128,"charge":1.00}
-[00:39:41] [ForkJoinPool.commonPool-worker-10/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
-[00:39:42] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":28,"aboard":128,"charge":1.00}
-[00:39:44] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":3,"aboard":128,"charge":1.00}
-[00:39:46] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":26,"aboard":128,"charge":1.00}
-[00:39:48] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":14,"aboard":128,"charge":1.00}
-[00:39:50] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":13,"aboard":126,"charge":1.00}
-[00:39:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":42600,"templateOldReads":0,"forced":351,"loadedChunks":4653,"manager":"chunkLoadStatuses=LOADED (of 931) chunkVisibility=TICKING (of 931) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4500, 73, 4472","crew":"kingdom_guard","depot":"-4503, 72, 4469"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4512, 73, 4472","crew":"kingdom_guard","depot":"-4510, 72, 4467"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4506, 74, 4467","crew":"kingdom_guard","depot":"-4509, 74, 4466"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4506, 72, 4474","crew":"kingdom_guard","depot":"-4508, 72, 4472"}
-[00:40:00] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:03] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4677, 75, 4293","crew":"kingdom_guard","depot":"-4681, 75, 4289"}
-[00:40:04] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-RETURN {"vehicle":"hpj_11","charge":1.00,"rounds":11,"full":128}
-[00:40:34] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":43200,"templateOldReads":0,"forced":351,"loadedChunks":5597,"manager":"chunkLoadStatuses=LOADED (of 1358) chunkVisibility=TICKING (of 1358) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:769,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:40:39] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4889, 75, 3830","crew":"kingdom_guard","depot":"-4892, 75, 3827"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4784, 87, 4388","crew":"kingdom_guard","depot":"-4787, 87, 4384"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4770, 77, 4535","crew":"kingdom_guard","depot":"-4773, 77, 4532"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4817, 85, 4593","crew":"kingdom_guard","depot":"-4818, 85, 4588"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4746, 80, 4410","crew":"kingdom_guard","depot":"-4749, 80, 4406"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4775, 76, 4562","crew":"kingdom_guard","depot":"-4778, 76, 4559"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"-4838, 85, 4593","crew":"kingdom_guard","depot":"-4839, 85, 4588"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"-4806, 89, 4389","crew":"kingdom_guard","depot":"-4809, 89, 4385"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"-4796, 85, 4593","crew":"kingdom_guard","depot":"-4799, 85, 4590"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4776, 76, 4589","crew":"kingdom_guard","depot":"-4779, 76, 4586"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4748, 77, 4470","crew":"kingdom_guard","depot":"-4751, 77, 4467"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 77, 4429","crew":"kingdom_guard","depot":"-4864, 77, 4426"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 76, 4499","crew":"kingdom_guard","depot":"-4864, 76, 4496"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4746, 83, 4506","crew":"kingdom_guard","depot":"-4749, 83, 4503"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4861, 76, 4464","crew":"kingdom_guard","depot":"-4864, 76, 4461"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4788, 90, 4505","crew":"kingdom_guard","depot":"-4790, 90, 4502"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4793, 87, 4396","crew":"kingdom_guard","depot":"-4796, 87, 4393"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4823, 85, 4583","crew":"kingdom_guard","depot":"-4825, 85, 4580"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4813, 76, 4433","crew":"kingdom_guard","depot":"-4816, 76, 4430"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4787, 76, 4550","crew":"kingdom_guard","depot":"-4790, 76, 4547"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4832, 76, 4438","crew":"kingdom_guard","depot":"-4835, 76, 4435"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4823, 85, 4529","crew":"kingdom_guard","depot":"-4826, 85, 4526"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4755, 81, 4412","crew":"kingdom_guard","depot":"-4758, 81, 4413"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4508","crew":"kingdom_guard","depot":"-4758, 77, 4506"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4482","crew":"kingdom_guard","depot":"-4758, 77, 4480"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4757, 77, 4404","crew":"kingdom_guard","depot":"-4758, 77, 4406"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4777, 77, 4397","crew":"kingdom_guard","depot":"-4779, 77, 4396"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4839, 77, 4397","crew":"kingdom_guard","depot":"-4841, 77, 4396"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4791, 76, 4583","crew":"kingdom_guard","depot":"-4793, 76, 4581"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4853, 76, 4497","crew":"kingdom_guard","depot":"-4855, 76, 4495"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4786, 76, 4540","crew":"kingdom_guard","depot":"-4788, 76, 4538"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4854, 77, 4433","crew":"kingdom_guard","depot":"-4855, 77, 4431"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4817, 85, 4582","crew":"kingdom_guard","depot":"-4819, 85, 4580"}
-[00:40:46] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"-4784, 76, 4562","crew":"kingdom_guard","depot":"-4786, 76, 4560"}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":3,"aboard":128,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-COAL {"vehicle":"hpj_11","station":"-4863, 77, 4426","carried":3,"had":0}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":4,"aboard":128,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-COAL {"vehicle":"hpj_11","station":"-4815, 76, 4430","carried":3,"had":0}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":4,"aboard":128,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:47] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":3,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":24,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":23,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:49] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":24,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:51] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:53] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4670, 80, 4323","crew":"kingdom_guard","depot":"-4673, 80, 4320"}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":30,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":29,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":29,"aboard":128,"charge":1.00}
-[00:40:55] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":40,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":14,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":30,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":9,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":15,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":10,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":15,"aboard":128,"charge":1.00}
-[00:40:57] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":9,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":17,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":14,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":16,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":16,"aboard":128,"charge":1.00}
-[00:40:59] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":26,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":17,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":7,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":27,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":6,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":27,"aboard":128,"charge":1.00}
-[00:41:01] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":7,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":5,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":26,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":24,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":4,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":25,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":4,"aboard":128,"charge":1.00}
-[00:41:03] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":24,"aboard":128,"charge":1.00}
-[00:41:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":43800,"templateOldReads":0,"forced":351,"loadedChunks":5408,"manager":"chunkLoadStatuses=LOADED (of 1198) chunkVisibility=TICKING (of 1198) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"hpj_11","at":"-4770, 76, 3778","crew":"kingdom_guard","depot":"-4773, 76, 3775"}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":5,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":20,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":19,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:41:05] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":20,"aboard":128,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":10,"aboard":127,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":31,"aboard":128,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":11,"aboard":128,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":10,"aboard":126,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":12,"aboard":128,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":10,"aboard":126,"charge":1.00}
-[00:41:07] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":11,"aboard":128,"charge":1.00}
-[00:41:09] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"hpj_11","rounds":10,"aboard":127,"charge":1.00}
+[06:14:00] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[06:14:00] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[06:14:00] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[06:14:03] [Server thread/INFO] [OROR CI/]: CI checks: [workshop]
+[06:14:05] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[06:14:08] [Server thread/INFO] [OROR CI/]: CI running /oror workshop test
+[06:17:10] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=2 serverTasks=0" }
+[06:17:14] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
+[06:17:14] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25419, 66, 13878","off":18.3}
+[06:17:14] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25419, 66, 13879","off":18.0}
+[06:17:14] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25421, 67, 13878","off":17.0}
+[06:17:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28371, 93, 14306","via":"28374, 94, 14313","off":17.9}
+[06:17:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25420, 67, 13879","off":17.3}
+[06:17:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28380, 94, 14317","via":"28384, 93, 14311","off":17.1}
+[06:17:17] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:17:21] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28386, 97, 14318","via":"28388, 93, 14308","off":20.2}
+[06:17:25] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:17:31] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27690, 78, 13945","via":"27687, 77, 13972","off":37.1}
+[06:17:31] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27690, 78, 13945","via":"27683, 77, 13972","off":37.9}
+[06:17:31] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27690, 78, 13945","via":"27682, 77, 13969","off":35.8}
+[06:17:31] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27703, 79, 13978","via":"27699, 78, 13977","off":14.4}
+[06:17:32] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27690, 78, 13945","via":"27682, 78, 13963","off":30.1}
+[06:17:32] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27690, 78, 13945","via":"27692, 79, 13960","off":25.5}
+[06:17:33] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:17:37] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25404, 65, 13870","via":"25408, 64, 13858","off":22.2}
+[06:17:37] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25404, 65, 13870","via":"25407, 64, 13862","off":18.8}
+[06:17:39] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27694, 79, 13964","via":"27680, 77, 13973","off":26.2}
+[06:17:39] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27694, 79, 13964","via":"27681, 77, 13977","off":28.1}
+[06:17:40] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27694, 79, 13964","via":"27684, 77, 13975","off":24.8}
+[06:17:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25424, 69, 13876","off":16.0}
+[06:17:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27694, 79, 13964","via":"27689, 77, 13971","off":18.5}
+[06:17:41] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:17:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25424, 69, 13876","off":16.0}
+[06:17:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25424, 69, 13876","off":16.0}
+[06:17:41] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25424, 69, 13876","off":16.0}
+[06:17:42] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25424, 69, 13876","off":16.0}
+[06:17:42] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25426, 68, 13875","via":"25409, 65, 13870","off":27.7}
+[06:17:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25426, 68, 13875","via":"25416, 65, 13872","off":20.6}
+[06:17:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25426, 68, 13875","via":"25421, 66, 13874","off":15.5}
+[06:17:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27668, 77, 13974","via":"27678, 78, 13972","off":20.5}
+[06:17:49] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-3 PerlinNoise.getValue:162 < PerlinNoise.getValue:150 < NormalNoise.getValue:98 < DensityFunction$NoiseHolder.getValue:53 < DensityFunctions$ShiftNoise.compute:774 < DensityFunctions$ShiftB.compute:807 < DensityFunctions$ShiftedNoise.compute:669 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Spline$Coordinate.apply:1256 < DensityFunctions$Spline$Coordinate.apply:1229 < CubicSpline$Multipoint.apply:161 < CubicSpline$Multipoint.apply:182 < CubicSpline$Multipoint.apply:183 < DensityFunctions$Spline.compute:1201 < DensityFunctions$PureTransformer.compute:270 < DensityFunctions$Ap2.compute:1119 < DensityFunctions$Ap2.compute:1121 < DensityFunctions$Ap2.compute:1121 < Climate$Sampler.sample:468 < MultiNoiseBiomeSource.getNoiseBiome:73 < BiomeSource.getBiomesWithin:65 < MineshaftStructure.handler$bne001$alexscaves$ac_findGenerationPoint:534 < MineshaftStructure.findGenerationPoint:-1 < Structure.findValidGenerationPoint:197 < Structure.generate:96 < ChunkGenerator.tryGenerateStructure:555 < ChunkGenerator.lambda$createStructures$14:517 < ChunkGenerator$$Lambda/0x00007f1effb55dd0.accept:-1 < Iterable.forEach:75 < ChunkGenerator.createStructures:473 < ChunkStatusTasks.generateStructureStarts:41 < ChunkPyramid$$Lambda/0x00007f1effb01db0.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143
+[06:17:49] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":539,"loadedChunks":13100,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=0 serverTasks=5" }
+[06:17:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27703, 79, 13978","via":"27699, 78, 13979","off":14.3}
+[06:17:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27703, 79, 13978","via":"27699, 78, 13979","off":14.5}
+[06:17:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27703, 79, 13978","via":"27697, 78, 13979","off":15.9}
+[06:17:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25421, 68, 13879","off":16.5}
+[06:17:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27702, 78, 13992","via":"27693, 77, 13988","off":20.1}
+[06:17:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27702, 78, 13992","via":"27689, 77, 13989","off":23.6}
+[06:17:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 78, 13994","off":25.1}
+[06:17:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27682, 77, 13994","off":26.8}
+[06:17:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27679, 77, 13995","off":29.0}
+[06:17:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27677, 77, 13996","off":31.2}
+[06:17:53] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27674, 77, 13997","off":33.6}
+[06:17:54] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"25427, 68, 13881","via":"25420, 66, 13877","off":18.1}
+[06:17:56] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:1,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:17] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":5400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:1,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:25] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=1" }
+[06:18:31] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:2,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=2 serverTasks=0" }
+[06:18:37] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:43] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:1,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:49] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":8400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:2,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:54] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":9000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:18:59] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":9600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":10200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:08] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":10800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:11] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":11400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:2,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:15] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":12000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:19] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":12600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1382) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[06:19:20] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=6 changedUnderWalk=0 reentries=0 active=true
+[06:19:20] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[06:19:20] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":12773}
