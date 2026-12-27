@@ -140,6 +140,8 @@ public final class RelicTest {
     public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("relics").then(Commands.literal("test")
             .requires(s -> s.hasPermission(2)).executes(c -> start(c.getSource())))));
+        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("ultimate").requires(s -> s.hasPermission(2))
+            .then(Commands.argument("character", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> RelicUltimate.show(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "character")) ? 1 : 0))));
     }
 
     private static int start(CommandSourceStack src) {

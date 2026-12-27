@@ -496,7 +496,7 @@ public final class Look {
         if (ONLY.equals("relics") && t >= 240) {
             // the stage stands and the player has joined (ticks 2 to 200): the capital's tour and the rest are left out
             if (t == 240) {
-                int end = relicScenes(mc, 260);
+                int end = relicScenes(mc, ultScenes(mc, 260));
                 PLAN.put(end, () -> finish(mc, "complete (relics only)"));
                 note("relics only: planned to tick " + end);
             }
@@ -1840,6 +1840,23 @@ public final class Look {
         });
         note("relic scenes planned to tick " + (g + 80));
         return g + 85;
+    }
+
+    /** (r117) Five crowning attacks through their acts: the stance, the gathering, the cut in black and white, the silence, the breaking, what is left. */
+    private static int ultScenes(Minecraft mc, int from) {
+        int at = from;
+        for (String u : new String[] {"kokuhaku", "elseria", "ouroboros", "valeria", "teia"}) {
+            int t0 = at;
+            PLAN.put(t0, () -> relicStage(mc, u + "_weapon"));
+            PLAN.put(t0 + 30, () -> mc.getSingleplayerServer().execute(() -> command(mc.getSingleplayerServer(), "execute as " + mc.player.getGameProfile().getName() + " at @s run oror ultimate " + u)));
+            int k = 0;
+            for (int t : new int[] {12, 34, 50, 62, 66, 76, 86, 92, 106}) {
+                String name = "80_" + u + "_" + (++k);
+                PLAN.put(t0 + 30 + t, () -> shot(mc, name));
+            }
+            at = t0 + 30 + 150;
+        }
+        return at;
     }
 
     private static net.minecraft.world.item.ItemStack r(String id) {

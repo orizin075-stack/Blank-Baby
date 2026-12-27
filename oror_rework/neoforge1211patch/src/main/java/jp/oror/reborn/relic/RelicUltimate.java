@@ -39,6 +39,24 @@ public final class RelicUltimate {
     private RelicUltimate() {
     }
 
+    /** /oror ultimate kokuhaku: one legend's crowning at once, to be seen (for those who run the game). */
+    public static boolean show(net.minecraft.server.level.ServerPlayer p, String character) {
+        RelicArts.Art art = RelicArts.ALL.get(character + "_legend");
+        RelicV9.Info info = RelicV9.info(character + "_legend");
+        if (art == null || info == null || info.ultimate == null) {
+            return false;
+        }
+        RelicArts.Ctx c = new RelicArts.Ctx();
+        c.sl = p.serverLevel();
+        c.p = p;
+        c.art = art;
+        jp.oror.reborn.RelicSpec of = jp.oror.reborn.RelicSpec.ALL.get(character + "_weapon");
+        c.color = of == null ? 0xFFFFFF : of.color;
+        c.base = 20;
+        start(c);
+        return true;
+    }
+
     static void start(RelicArts.Ctx c) {
         String legend = c.art.id;
         RelicV9.Info info = RelicV9.info(legend);

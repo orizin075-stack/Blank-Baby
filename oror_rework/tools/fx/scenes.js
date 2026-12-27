@@ -16,6 +16,13 @@ window.show = (vsh, fsh, scene) => {
   const ring = (o, r, w) => strip(72, t => { const a = t * Math.PI * 2, d = [Math.cos(a), 0, Math.sin(a)]; return [V(o, d, Math.max(0, r - w)), V(V(o, d, r), [0, 1, 0], .06)]; });
   const col = { blue: [.35, .65, 1], red: [1, .22, .2], gold: [1, .75, .25], violet: [.7, .35, 1], green: [.35, 1, .55], white: [.9, .95, 1] };
   if (scene === 'cuts') { [.05, .17, .4, .66].forEach((a, i) => { cell(i, () => cut(col.blue, a, 24)); cell(i + 4, () => cut(col.red, a, 128)); }); }
+  if (scene === 'storm') {                                                       // many cuts about one place; the tear; the breaking
+    const R = (k => () => { k = (k * 16807) % 2147483647; return k / 2147483647; })(4711);
+    [0, 1, 2, 3].forEach(i => cell(i, () => { const c0 = [col.blue, col.violet, col.gold, col.white][i]; for (let q = 0; q < 9; q++) { const a = R() * 6.28, e = (R() - .5) * 1.4, way = N([Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)]), sd = N(X(way, [0, 1, .01])), up = N(X(sd, way)), t = R() * 3.1, v = V(sd.map(x => x * Math.cos(t)), up, Math.sin(t)), o = [(R() - .5) * 2.6, 1.7 + (R() - .5) * 2, (R() - .5) * 2]; add(arc(V(o, way, -1.6), way, v, 2.9, 1.7, -1.8, 1.8, .62), c0, .12 + .5 * R(), 0, q * 7, 1.1); } add(face([0, 1.7, 0], [1, 0, 0], [0, 1, 0], 1.6), c0, .3, 5, 5); }));
+    cell(4, () => { add(strip(48, t => { const x = -5.5 + 11 * t, y = 1.2 + t * 1.6; return [[x - .2, y - 1.2, 0], [x + .2, y + 1.2, 0]]; }), col.blue, .35, 6, 4, 1.15); });
+    cell(5, () => { for (let i = 0; i < 60; i++) { const a = i * 2.4, r = .6 + (i % 11) * .42, o = [Math.cos(a) * r * 1.3, 1.7 + Math.sin(a) * r * .8, Math.sin(i * 7.1) * 1.6]; add(face(o, N([Math.cos(i), Math.sin(i * 1.7), .3]), N([-Math.sin(i), Math.cos(i * 1.3), .6]), .12 + (i % 6) * .06), col.blue, .3, 4, i); } add(face([0, 1.7, 0], [1, 0, 0], [0, 1, 0], 3.4), col.blue, .16, 5, 8, 1.4); });
+    cell(6, () => { cut(col.red, .3, 30, 3.4, 2.1, 5); cut(col.red, .22, 150, 3.4, 2.1, 9); }); cell(7, () => add(strip(24, t => [[-4 + 8 * t, 1.0, -2 + 4 * t], [-4 + 8 * t, 2.6, -2 + 4 * t]]).map(([p, q]) => [p, [q[0] * 9, q[1]]]), col.gold, .4, 2));
+  }
   if (scene === 'kinds') {
     cell(0, () => { const o = [0, 1.3, 0]; add(arc(o, [0, 1, 0], [1, 0, 0], 2.2, 1.2, -1.35, 1.35, .1), col.gold, .4, 1); });
     cell(1, () => add(strip(24, t => [[-4 + 8 * t, .9, -2 + 4 * t], [-4 + 8 * t, 2.1, -2 + 4 * t]]).map(([p, q]) => [p, [q[0] * 9, q[1]]]), col.violet, .4, 2));
