@@ -1,252 +1,81 @@
-284 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-385 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-445 press selectWorld.create
-446 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-546 screenshot popup_ConfirmScreen
-546 press gui.yes
-547 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-578 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-578 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-578 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-578 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-578 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-578 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-579 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-582 chat: OrorTester has made the advancement [Suit Up]
-582 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-582 chat: OrorTester has made the advancement [Ice and Fire]
-813 screen none in LOADING
-822 chat: Your game mode has been updated to Creative Mode
-843 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-856 stage at -64 92 -320
-1013 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:wolf -> net.minecraft.client.renderer.entity.WolfRenderer holding 0 minecraft:air, minecraft:armadillo -> net.minecraft.client.renderer.entity.ArmadilloRenderer holding 0 minecraft:air, minecraft:armadillo -> net.minecraft.client.renderer.entity.ArmadilloRenderer holding 0 minecraft:air, minecraft:armadillo -> net.minecraft.client.renderer.entity.ArmadilloRenderer holding 0 minecraft:air, irons_spellbooks:necromancer -> io.redspace.ironsspellbooks.entity.mobs.necromancer.NecromancerRenderer holding 0 minecraft:air]
-1053 rooms only: planned to tick 10460
-1885 bar: 第三段階の極致
-1895 screenshot m_art_kokuhaku_12
-1917 screenshot m_art_kokuhaku_34
-1939 screenshot m_art_kokuhaku_56
-1965 screenshot m_art_kokuhaku_82
-1978 screenshot m_art_kokuhaku_95
-1984 screenshot m_art_kokuhaku_101
-2005 screenshot m_art_kokuhaku_122
-2053 screenshot m_art_kokuhaku_170
-2055 film art_kokuhaku fps 8
-2293 bar: 第三段階の極致
-2305 screenshot m_art_ouroboros_12
-2327 screenshot m_art_ouroboros_34
-2349 screenshot m_art_ouroboros_56
-2375 screenshot m_art_ouroboros_82
-2388 screenshot m_art_ouroboros_95
-2394 screenshot m_art_ouroboros_101
-2415 screenshot m_art_ouroboros_122
-2463 screenshot m_art_ouroboros_170
-2465 film art_ouroboros fps 8
-2704 bar: 第三段階の極致
-2715 screenshot m_art_elseria_12
-2737 screenshot m_art_elseria_34
-2759 screenshot m_art_elseria_56
-2785 screenshot m_art_elseria_82
-2798 screenshot m_art_elseria_95
-2804 screenshot m_art_elseria_101
-2825 screenshot m_art_elseria_122
-2873 screenshot m_art_elseria_170
-2875 film art_elseria fps 3
-3114 bar: 第三段階の極致
-3125 screenshot m_art_lucifara_12
-3147 screenshot m_art_lucifara_34
-3169 screenshot m_art_lucifara_56
-3195 screenshot m_art_lucifara_82
-3208 screenshot m_art_lucifara_95
-3214 screenshot m_art_lucifara_101
-3235 screenshot m_art_lucifara_122
-3283 screenshot m_art_lucifara_170
-3285 film art_lucifara fps 10
-3523 bar: 第三段階の極致
-3535 screenshot m_art_yggdrasil_12
-3557 screenshot m_art_yggdrasil_34
-3579 screenshot m_art_yggdrasil_56
-3605 screenshot m_art_yggdrasil_82
-3618 screenshot m_art_yggdrasil_95
-3624 screenshot m_art_yggdrasil_101
-3645 screenshot m_art_yggdrasil_122
-3693 screenshot m_art_yggdrasil_170
-3695 film art_yggdrasil fps 15
-3933 bar: 第三段階の極致
-3945 screenshot m_art_merlinus_12
-3967 screenshot m_art_merlinus_34
-3989 screenshot m_art_merlinus_56
-4015 screenshot m_art_merlinus_82
-4028 screenshot m_art_merlinus_95
-4034 screenshot m_art_merlinus_101
-4055 screenshot m_art_merlinus_122
-4103 screenshot m_art_merlinus_170
-4105 film art_merlinus fps 9
-4343 bar: 第三段階の極致
-4355 screenshot m_art_enkou_12
-4377 screenshot m_art_enkou_34
-4399 screenshot m_art_enkou_56
-4425 screenshot m_art_enkou_82
-4438 screenshot m_art_enkou_95
-4444 screenshot m_art_enkou_101
-4465 screenshot m_art_enkou_122
-4513 screenshot m_art_enkou_170
-4515 film art_enkou fps 6
-4753 bar: 第三段階の極致
-4765 screenshot m_art_riha_12
-4787 screenshot m_art_riha_34
-4809 screenshot m_art_riha_56
-4835 screenshot m_art_riha_82
-4848 screenshot m_art_riha_95
-4854 screenshot m_art_riha_101
-4875 screenshot m_art_riha_122
-4923 screenshot m_art_riha_170
-4925 film art_riha fps 9
-5163 bar: 第三段階の極致
-5175 screenshot m_art_taika_12
-5197 screenshot m_art_taika_34
-5219 screenshot m_art_taika_56
-5245 screenshot m_art_taika_82
-5258 screenshot m_art_taika_95
-5264 screenshot m_art_taika_101
-5285 screenshot m_art_taika_122
-5333 screenshot m_art_taika_170
-5335 film art_taika fps 7
-5573 bar: 第三段階の極致
-5585 screenshot m_art_mels_12
-5607 screenshot m_art_mels_34
-5629 screenshot m_art_mels_56
-5655 screenshot m_art_mels_82
-5668 screenshot m_art_mels_95
-5674 screenshot m_art_mels_101
-5695 screenshot m_art_mels_122
-5743 screenshot m_art_mels_170
-5745 film art_mels fps 6
-5983 bar: 第三段階の極致
-5995 screenshot m_art_magna_mater_12
-6017 screenshot m_art_magna_mater_34
-6039 screenshot m_art_magna_mater_56
-6065 screenshot m_art_magna_mater_82
-6078 screenshot m_art_magna_mater_95
-6084 screenshot m_art_magna_mater_101
-6105 screenshot m_art_magna_mater_122
-6153 screenshot m_art_magna_mater_170
-6155 film art_magna_mater fps 7
-6393 bar: 第三段階の極致
-6405 screenshot m_art_teia_12
-6427 screenshot m_art_teia_34
-6449 screenshot m_art_teia_56
-6475 screenshot m_art_teia_82
-6488 screenshot m_art_teia_95
-6494 screenshot m_art_teia_101
-6515 screenshot m_art_teia_122
-6563 screenshot m_art_teia_170
-6565 film art_teia fps 6
-6804 bar: 第三段階の極致
-6815 screenshot m_art_nun_12
-6837 screenshot m_art_nun_34
-6859 screenshot m_art_nun_56
-6885 screenshot m_art_nun_82
-6898 screenshot m_art_nun_95
-6904 screenshot m_art_nun_101
-6925 screenshot m_art_nun_122
-6973 screenshot m_art_nun_170
-6975 film art_nun fps 4
-7213 bar: 第三段階の極致
-7225 screenshot m_art_tenki_12
-7247 screenshot m_art_tenki_34
-7269 screenshot m_art_tenki_56
-7295 screenshot m_art_tenki_82
-7308 screenshot m_art_tenki_95
-7314 screenshot m_art_tenki_101
-7335 screenshot m_art_tenki_122
-7383 screenshot m_art_tenki_170
-7385 film art_tenki fps 11
-7677 screenshot m_god_kokuhaku_14
-7703 screenshot m_god_kokuhaku_40
-7721 screenshot m_god_kokuhaku_58
-7729 screenshot m_god_kokuhaku_66
-7763 screenshot m_god_kokuhaku_100
-7813 screenshot m_god_kokuhaku_150
-7863 screenshot m_god_kokuhaku_200
-7903 screenshot m_god_kokuhaku_240
-7905 film god_kokuhaku fps 7
-8003 screenshot m_fall_kokuhaku_30
-8033 screenshot m_fall_kokuhaku_60
-8053 screenshot m_fall_kokuhaku_80
-8083 screenshot m_fall_kokuhaku_110
-8133 screenshot m_fall_kokuhaku_160
-8135 film fall_kokuhaku fps 15
-8203 chat: Kokuhaku「領域展開――千刃無月」
-8293 screenshot m_dom_kokuhaku_90
-8333 screenshot m_dom_kokuhaku_130
-8403 screenshot m_dom_kokuhaku_200
-8405 film dom_kokuhaku fps 7
-8433 chat: 深手を負い、結界が保てない――！
-8433 chat: 術式が焼き切れた――いまが好機
-8597 screenshot m_god_ouroboros_14
-8623 screenshot m_god_ouroboros_40
-8641 screenshot m_god_ouroboros_58
-8649 screenshot m_god_ouroboros_66
-8683 screenshot m_god_ouroboros_100
-8733 screenshot m_god_ouroboros_150
-8783 screenshot m_god_ouroboros_200
-8823 screenshot m_god_ouroboros_240
-8825 film god_ouroboros fps 13
-8923 screenshot m_fall_ouroboros_30
-8953 screenshot m_fall_ouroboros_60
-8973 screenshot m_fall_ouroboros_80
-9003 screenshot m_fall_ouroboros_110
-9053 screenshot m_fall_ouroboros_160
-9055 film fall_ouroboros fps 14
-9123 chat: Ouroboros「領域展開――無限円環」
-9213 screenshot m_dom_ouroboros_90
-9253 screenshot m_dom_ouroboros_130
-9323 screenshot m_dom_ouroboros_200
-9325 film dom_ouroboros fps 15
-9353 chat: 深手を負い、結界が保てない――！
-9353 chat: 術式が焼き切れた――いまが好機
-9517 screenshot m_god_demiurgos_14
-9543 screenshot m_god_demiurgos_40
-9561 screenshot m_god_demiurgos_58
-9569 screenshot m_god_demiurgos_66
-9603 screenshot m_god_demiurgos_100
-9653 screenshot m_god_demiurgos_150
-9703 screenshot m_god_demiurgos_200
-9743 screenshot m_god_demiurgos_240
-9745 film god_demiurgos fps 7
-9843 screenshot m_fall_demiurgos_30
-9873 screenshot m_fall_demiurgos_60
-9893 screenshot m_fall_demiurgos_80
-9923 screenshot m_fall_demiurgos_110
-9973 screenshot m_fall_demiurgos_160
-9975 film fall_demiurgos fps 12
-10043 chat: Demiurgos「領域展開――空創改竄」
-10133 screenshot m_dom_demiurgos_90
-10173 screenshot m_dom_demiurgos_130
-10243 screenshot m_dom_demiurgos_200
-10245 film dom_demiurgos fps 9
-10273 chat: 深手を負い、結界が保てない――！
-10273 chat: 術式が焼き切れた――いまが好機
-10437 screenshot m_god_brutality_14
-10463 screenshot m_god_brutality_40
-10481 screenshot m_god_brutality_58
-10489 screenshot m_god_brutality_66
-10523 screenshot m_god_brutality_100
-10573 screenshot m_god_brutality_150
-10623 screenshot m_god_brutality_200
-10663 screenshot m_god_brutality_240
-10665 film god_brutality fps 7
-10763 screenshot m_fall_brutality_30
-10793 screenshot m_fall_brutality_60
-10813 screenshot m_fall_brutality_80
-10843 screenshot m_fall_brutality_110
-10893 screenshot m_fall_brutality_160
-10895 film fall_brutality fps 18
-10963 chat: Brutality「領域展開――凄惨屠場」
-11053 screenshot m_dom_brutality_90
-11093 screenshot m_dom_brutality_130
-11163 screenshot m_dom_brutality_200
-11165 film dom_brutality fps 8
-11194 chat: 深手を負い、結界が保てない――！
-11194 chat: 術式が焼き切れた――いまが好機
-11273 finished: complete (rooms only)
+144 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+245 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+305 press selectWorld.create
+306 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+406 screenshot popup_ConfirmScreen
+406 press gui.yes
+407 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+436 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+436 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+436 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+436 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+436 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+436 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+437 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+439 chat: OrorTester has made the advancement [Suit Up]
+439 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+439 chat: OrorTester has made the advancement [Ice and Fire]
+477 screen none in LOADING
+486 chat: Your game mode has been updated to Creative Mode
+507 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+524 stage at 0 88 0
+677 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air, minecraft:sheep -> net.minecraft.client.renderer.entity.SheepRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air]
+717 rooms only: planned to tick 2767
+1619 screenshot m_real_kokuhaku_10
+1642 screenshot m_real_kokuhaku_33
+1645 screenshot m_real_kokuhaku_36
+1648 screenshot m_real_kokuhaku_39
+1657 screenshot m_real_kokuhaku_48
+1665 screenshot m_real_kokuhaku_56
+1673 screenshot m_real_kokuhaku_64
+1683 screenshot m_real_kokuhaku_74
+1693 screenshot m_real_kokuhaku_84
+1703 screenshot m_real_kokuhaku_94
+1711 screenshot m_real_kokuhaku_102
+1717 screenshot m_real_kokuhaku_108
+1723 screenshot m_real_kokuhaku_114
+1726 screenshot m_real_kokuhaku_117
+1731 screenshot m_real_kokuhaku_122
+1741 screenshot m_real_kokuhaku_132
+1759 screenshot m_real_kokuhaku_150
+1794 screenshot m_real_kokuhaku_185
+1796 film real_kokuhaku fps 19
+1974 screenshot m_real_ouroboros_10
+1981 screenshot m_real_ouroboros_17
+1986 screenshot m_real_ouroboros_22
+1996 screenshot m_real_ouroboros_32
+2008 screenshot m_real_ouroboros_44
+2016 screenshot m_real_ouroboros_52
+2024 screenshot m_real_ouroboros_60
+2036 screenshot m_real_ouroboros_72
+2048 screenshot m_real_ouroboros_84
+2062 screenshot m_real_ouroboros_98
+2073 screenshot m_real_ouroboros_109
+2080 screenshot m_real_ouroboros_116
+2086 screenshot m_real_ouroboros_122
+2090 screenshot m_real_ouroboros_126
+2096 screenshot m_real_ouroboros_132
+2102 screenshot m_real_ouroboros_138
+2110 screenshot m_real_ouroboros_146
+2114 screenshot m_real_ouroboros_150
+2120 screenshot m_real_ouroboros_156
+2130 screenshot m_real_ouroboros_166
+2142 screenshot m_real_ouroboros_178
+2148 screenshot m_real_ouroboros_184
+2156 screenshot m_real_ouroboros_192
+2176 screenshot m_real_ouroboros_212
+2178 film real_ouroboros fps 10
+2420 screenshot r_stand_a
+2488 screenshot r_stand_b
+2556 screenshot r_stand_c
+2560 chat: OrorTester has made the advancement [Captured!]
+2624 screenshot r_stand_d
+2734 screenshot r_fight_0
+2802 screenshot r_fight_1
+2870 screenshot r_fight_2
+2938 screenshot r_fight_3
+3006 screenshot r_fight_4
+3074 screenshot r_fight_5
+3142 screenshot r_fight_6
+3210 screenshot r_fight_7
+3244 finished: complete (rooms only)
