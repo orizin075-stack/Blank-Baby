@@ -48,8 +48,11 @@ import org.slf4j.LoggerFactory;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class KingStand {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
-    /** Of one life, a second: to a god that plays, to one in earnest. */
-    static double playing = 0.0051, inEarnest = 0.0165;
+    /**
+     * Of one life, a second: to a god that plays, to one in earnest. (r115: were .0051 and .0165, measured while his Heartstop kept him on his feet for half a minute after the end of a life, and
+     * that was what he won by; without it he fell twice in two fights. By the four fights' own reckoning a seventh less gives what was meant: his last form, and four times in five it is enough.)
+     */
+    static double playing = 0.0044, inEarnest = 0.0142;
     /** Of a god's strength, a blow of his (four in three seconds). */
     static float blow = 0.03F;
     static KingStand now;
