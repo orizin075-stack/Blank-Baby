@@ -163,5 +163,5 @@ def _promised(data):
     if x.get('dear'):
         from .dear import called as what_
         from .wish import called
-        out.append('いつのまにか、大切になったもの：'+'、'.join('「'+what_(d['what'],called)+'」' for d in x['dear']))
+        out.append('いつのまにか、大切になったもの：'+'、'.join('「'+what_(d['what'],called)+'」'+(f"（{'、'.join(k+'は'+{'because':'、それのおかげ','worse':'、よくない','luck':'、たまたま','unknown':'、まだ分からない'}[v] for k,v in d['found'].items())}）" if d['found'] else '') for d in x['dear']))
     return out,x

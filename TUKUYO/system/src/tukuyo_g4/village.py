@@ -36,6 +36,12 @@ def lies_about(seed):
 def around(seed,t,what,n=0):
     """(place, thing, sky) where it would be on this day, did it do this (n: the n-th way of doing it)"""
     a,b=lies_about(seed);h=noise('around',seed,t,what,n);return a[h%len(a)],b[(h//97)%len(b)],SKIES[noise('sky',seed,t)%len(SKIES)]
+@lru_cache(4096)
+def matters(seed):
+    """what in this village really makes a day better or worse, and how much: nothing, one good thing, one bad one, or both (for the world, and for who
+    measures; never for the child). All else that lies about does nothing"""
+    a,b=lies_about(seed);x=sorted((*a,*b),key=lambda y:noise('matters',seed,y));h=noise('how much',seed);k=h%4
+    return {**({x[0]:(.1,.15,.2,.25)[(h//4)%4]} if k in (1,3) else {}),**({x[1]:-(.1,.15,.2,.25)[(h//16)%4]} if k in (2,3) else {})}
 def answers(seed,t,i,what,n=0):
     """how the four take it: 'kept' (their own promise), 'moves', 'hard', 'finds_out', 'forgives' (after the n-th time it made amends)"""
     p=person(seed,i);h=noise(what,seed,t,i)%100

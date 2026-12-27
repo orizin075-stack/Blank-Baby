@@ -23,7 +23,7 @@ from . import numbers as N,taught as T
 
 MOST=5;STYLES=5                                                   # problems of its own in one lesson; choices of words it tries in thought
 # one more example may settle these
-FINER=('AMBIGUOUS_MEANING','DOES_NOT_CARRY_OVER','ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE','NO_EXPRESSION_GIVES_THE_ANSWERS')
+FINER=('AMBIGUOUS_MEANING','DOES_NOT_CARRY_OVER','ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE','NO_EXPRESSION_GIVES_THE_ANSWERS','ANOTHER_RULE_FITS')
 HE='Tom Ben Sam Jack Leo'.split();SHE='Ann Mia Lucy Emma Nina'.split();SURNAMES='Smith Brown Green Hill King Baker'.split()
 PEOPLE='students children friends players visitors workers'.split()
 THINGS='apples pencils stickers marbles books coins shells cards'.split()

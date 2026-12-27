@@ -336,6 +336,10 @@ def _commit_live(fn,data,*args):
         return transactional()(fn)(data,*args)
     return fn(data,*args)
 
+def _gold(g):
+    from fractions import Fraction
+    try:return Fraction(str(g).replace(',',''))
+    except (ValueError,ZeroDivisionError):return None
 def tells_apart(text,gold):
     """r44: is a right answer to this problem evidence of how it has to be read? Not when another way of reckoning gives the same (45 and 0: 45, added or
     taken away); of more than two amounts, not when one of them is 0 or 1 or two are the same"""
@@ -360,7 +364,7 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
         rec.update({'decision':decision,'step':step,'reasons':list(reasons)[:20]});
         if measure is not None:rec['measure']={k:v for k,v in measure.items() if not k.endswith('_index')}
         o['entries']['history'].append(rec);st.save(o)
-        return {'ok':True,'decision':decision,'step':step,'reasons':list(reasons),'measure':measure,'record':rec['seq'],
+        return {'ok':True,'decision':decision,'step':step,'reasons':list(reasons),'measure':measure,'record':rec['seq'],**({'would_tell':rec['would_tell']} if 'would_tell' in rec else {}),
                 'active':[e['name'] for e in o['entries']['active']]}
     if target!=TARGET:return finish('refused','region',['PROTECTED_REGION:'+str(target)[:120]])
     errs=static_check(source)
@@ -391,6 +395,11 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
         if n:reasons.append('NOBODY_SAID_WHAT_IS_RIGHT:%d'%n)
         gold={t['text']:t['gold'] for t in tests};new=[t for i,t in enumerate(own_texts) if trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None and t in gold]
         if new and not any(tells_apart(t,gold[t]) for t in new):reasons.append('ANOTHER_WAY_GIVES_THE_SAME:%d'%len(new))      # r44: they are right, and prove nothing
+        elif new:
+            from .rivals import amounts,rivals,telling,varied           # r46: each of them alone may prove something, and all of them together nothing
+            rows=[(amounts(t),_gold(gold[t])) for t in new];q=None
+            if all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1 and len(rivals((z:=varied(rows))[1]))>1:reasons.append('ANOTHER_RULE_FITS:%d'%len(new));q=telling(new[0],z[1],z[0])
+            if q:rec['would_tell']=q                              # the problem it would like to be told the answer of
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
     if reasons:return finish('refused','decide',reasons,m)

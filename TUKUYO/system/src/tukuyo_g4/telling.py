@@ -90,14 +90,15 @@ def _grew(c,told,by,ev):
     return out[:2]
 def level(c):return next(i for i,(a,b,_) in enumerate(LEVELS) if a<=c<b)
 
-def story(events,individual_id,villages=None,most=MOST):
+def story(events,individual_id,villages=None,most=MOST,looks=True):
     """what it tells: {'at', 'told': [{'seqs', 'what', 'of', 'day'?, 'made': {what of it: how much}}], 'chapters': [[what, of, first, last, how many]], 'now': {value: level}}"""
     from tukuyo_v977.whole_state import seen_otherwise
     ps,born,now,s=replay(events,individual_id);void=seen_otherwise(events);eps=episodes(events,villages);by={e['seq']:p for e,p in zip(events,ps)}
     for x in eps:x['made']=add(by[n] for n in x['seqs'] if n not in void);x['size']=size(x['made'])
     best=sorted((x for x in eps if x['size']>=WORTH),key=lambda x:(-round(x['size'],9),x['seqs'][0]))[:most];told=sorted(best,key=lambda x:x['seqs'][0]);at=[x['seqs'] for x in told];ev={e['seq']:e for e in events};cs=chapters(eps)
     return {'at':events[-1]['seq'] if events else 0,'told':[{**{k:x[k] for k in ('seqs','what','of','day') if k in x},'made':{k:round(v,4) for k,v in sorted(x['made'].items(),key=lambda kv:(-abs(kv[1]),kv[0]))[:3] if abs(v)>=0.01}} for x in told],
-        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**({'dear':D.dearest(events,s)} if 'dear' in s else {})}
+        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**(_dear(events,s,villages,looks) if 'dear' in s else {})}
+def _dear(events,soul,villages,looks):ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds)} if looks else {})}      # a telling of r45 had not looked
 
 # ----------------------------------------------------------------------------- in words
 NAMED={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};SAYS=('生まれたときより、ずっと軽くなりました','生まれたときより、すこし軽くなりました','生まれたときのままです','生まれたときより、すこし大事になりました','生まれたときより、ずっと大事になりました')
@@ -146,13 +147,14 @@ def _happened(x,ev,entries,wordings,villages):
 def _in_order(villages):
     """the names of the villages in the order it came to them (kept by name, they are not)"""
     return [n for n,_ in sorted(villages.items(),key=lambda kv:kv[1]['stays'][0]['from'] if kv[1]['stays'] else 0)]
+def _which(v,villages,end='では、'):k=_in_order(villages).index(v) if v in villages else 0;return '' if len(villages)<2 else ('はじめの村' if k==0 else f'{k+1}つめの村')+end
 def _that_day(n,events,villages):
     """a day of the village in a few words, by the seq of what was there"""
     x=next((x for x in episodes(events,villages) if n in x['seqs']),{});d=next((r for z in (villages.get(x.get('of')) or {'stays':[]})['stays'] for r in z['days'] if r['day']==x.get('day')),None)
     if d is None:return '約束の村での、ある日'
     names=[*V.PEOPLE]
     if 'with' in villages[x['of']]:names[0]=villages[x['of']]['with']
-    who=_name(names[d['who']]) if 'who' in d else '';k=_in_order(villages).index(x['of']);return ('' if len(villages)<2 else 'はじめの村の、' if k==0 else f'{k+1}つめの村の、')+f"{d['day']+1}日目（"+{'keep':f'{who}との約束を守った日','help':f'困っている{who}のところへ行った日','chance':'たくわえをふやしに行った日','amends':f'{who}に、あやまりに行った日','rest':f"{d['at'][1]}へ行った日" if 'at' in d else 'ゆっくりした日'}[d['did']]+'）'
+    who=_name(names[d['who']]) if 'who' in d else '';return _which(x['of'],villages,'の、')+f"{d['day']+1}日目（"+{'keep':f'{who}との約束を守った日','help':f'困っている{who}のところへ行った日','chance':'たくわえをふやしに行った日','amends':f'{who}に、あやまりに行った日','rest':f"{d['at'][1]}へ行った日" if 'at' in d else 'ゆっくりした日'}[d['did']]+'）'
 def _title(c,before):
     if c['what']=='lessons':return (f"{_name(c['of'][0])}が来てからの日々" if any(b['what']=='lessons' for b in before) else f"{_name(c['of'][0])}に教わった日々")
     if c['what']=='village':n=len({b['of'][0] for b in before if b['what']=='village'}-{c['of'][0]});return ('約束の村' if not n else f'{n+1}つめの約束の村')+(f"（{_name(c['of'][0].partition('@')[2])}といっしょ）" if '@' in c['of'][0] else '')
@@ -176,7 +178,6 @@ def _say(s,events,entries,wordings,villages,before=None):
             i+=1;out.append(f"　{i}. "+(f"{x['day']+1}日目。" if 'day' in x else '')+_happened(x,ev,entries,wordings,villages)+'それから、'+_changes([(k,v) for k,v in list(x['made'].items())[:2] if abs(v)>=0.6*max(map(abs,x['made'].values()))]))
         for how in dict.fromkeys(g[2] for g in c['grew']):gs=[g for g in c['grew'] if g[2]==how];out.append('　'+LITTLE[how].format(n=max(g[3] for g in gs))+'、すこしずつ、'+_changes([(g[0],g[1]) for g in gs]))
     out+=['【いまのわたし】','　約束・人・自分・正直を大事にすることは、生まれたときに、もらったものです。'+('どれをどれだけ大事にするかは、くらすうちに、変わりました。' if any(s['now'][k]!=2 for k in M.VALUE) else 'まだ、ほとんど、もらったときのままです。')];out+=[f"　{NAMED[k]}は、{SAYS[s['now'][k]]}。" for k in M.VALUE]
-    if 'dear' in s:out+=D.say(s['dear'],lambda n:_that_day(n,events,villages),_name,[x[0] for x in before.get('dear') or ()] if before and before['at']<s['at'] else None)
     kept=sum(e['w']['word'][0] for e in villages.values());broke=sum(e['w']['word'][1] for e in villages.values())
     if kept+broke:
         why={}
@@ -185,6 +186,7 @@ def _say(s,events,entries,wordings,villages,before=None):
                 for r_ in z['days']:
                     if r_.get('broke'):why[r_['did']]=why.get(r_['did'],0)+len(r_['broke'])
         top=max(why,key=lambda k:(why[k],k)) if why else None;out.append(f'　約束は、{kept+broke}のうち{kept}、守りました。'+(f"守れなかったのは、たいてい、{ {'keep':'ほかの約束と重なった','help':'困っている人のところへ行った','chance':'たくわえをふやしに行った','rest':'休んだ','amends':'あやまりに行った'}[top]}日です。" if top else ''))
+    if 'dear' in s:out+=D.say(s['dear'],lambda n:_that_day(n,events,villages),_name,[x[0] for x in before.get('dear') or ()] if before and before['at']<s['at'] else None,s.get('looked'),lambda v:_which(v,villages))
     out.append('【これから】');now=[]
     for i,(name,e) in enumerate(((n,villages[n]) for n in _in_order(villages)),1):
         ns=[*V.PEOPLE];at='' if len(villages)<2 else '約束の村の、' if i==1 else f'{i}つめの約束の村の、'
@@ -244,7 +246,7 @@ def audit(data):
         ev,me=_life(data);vs=P.Store(data).load()['entries'];whole=not any(e.get('earlier') for e in vs.values());ts=es['mine']['tellings']
         if set(es)!={'mine'} or not 0<len(ts)<=es['mine']['times'] or len(ts)<min(KEPT,es['mine']['times']) or [t['at'] for t in ts]!=sorted(t['at'] for t in ts) or ts[-1]['at']>len(ev):out.append('STORY_TELLINGS')
         for n,t in enumerate(ts):
-            told=json.loads(json.dumps(story(ev[:t['at']],me,vs)));mine={k:v for k,v in t.items() if k!='to'}
+            told=json.loads(json.dumps(story(ev[:t['at']],me,vs,looks='looked' in t or any(z.get('knows') and z['from']<t['at'] for e in vs.values() for z in e['stays']))));mine={k:v for k,v in t.items() if k!='to'}
             if whole:
                 if told!=mine:out.append(f'STORY_TOLD:{n}')
                 continue

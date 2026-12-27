@@ -95,7 +95,8 @@ def child(tmp_path_factory):
     d=tmp_path_factory.mktemp('r43')/'d';assert cli(d,'init')['ok'];r=cli(d,'g4-village','--seed',7,'--days',70);assert r['ok'] and r['days']==70 and r['kept']>5;assert cli(d,'g4-village','--seed',7,'--days',40)['days']==110;return d
 def twin(child,tmp_path,name='t'):d=tmp_path/name;shutil.copytree(child,d);return d
 def test_the_same_as_in_the_model(child):
-    w=P.go(stay(7),110);e=P.Store(child).load()['entries']['village#7'];assert json.loads(json.dumps(w.w))==e['w'] and json.loads(json.dumps(w.steps))==[r for z in e['stays'] for r in z['days']] and [len(z['days']) for z in e['stays']]==[70,40]
+    from tukuyo_g4.dear import Knows
+    n,e_=P.place(7);w=P.go(P.Stay(n,e_,BORN(),H.AT_FIRST,knows=Knows()),110);e=P.Store(child).load()['entries']['village#7'];assert json.loads(json.dumps(w.w))==e['w'] and json.loads(json.dumps(w.steps))==[r for z in e['stays'] for r in z['days']] and [len(z['days']) for z in e['stays']]==[70,40]
     ev=load_events(W.event_path(child));assert [(x['kind'],x['theme'],x['relation'],x.get('weighed'),x.get('met')) for x in ev]==[(x[0],*x[3:]) for x in w.lived] and all(x['law']==({'chose':10,'met':11}.get(x['kind'],8)) and x['origin']=='simulated' for x in ev);assert {**w.soul,'individual_id':0}=={**W.load_soul(child),'individual_id':0} and feeling.now(child)==w.heart
 def test_the_audits(child):
     for c in ('whole-audit','soul-identity-audit','heart-audit','g4-promises'):assert cli(child,c)['ok'],c

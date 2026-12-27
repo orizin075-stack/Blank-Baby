@@ -67,7 +67,7 @@ def test_the_days_it_names_made_it_so():
         assert v>=D.LEAST and n==len(D.days_with(ev,what))>=D.OFTEN and set(why)<=set(D.days_with(ev,what)) and abs(Z.reckon(ev,what)-v)<2e-3 and D.without(ev,'MODEL',what,why)<v and D.without(ev,'MODEL',what,D.days_with(ev,what))<v
     ks=[k for w,*_ in d for k in w.split('×')];assert len(ks)==len(set(ks)) and D.dearest(ev[:3],BORN())==[]
 def test_it_tells_it_and_that_it_cannot_know_why():
-    x,ev,vs,d=some();s=T.story(ev,'MODEL',vs);assert s['dear']==d;ls=T._say(s,ev,{},{},vs);i=ls.index('【いつのまにか、大切になったもの】');assert ls[i+1].startswith('　'+D.called(d[0][0],T._name)) and '日目（' in ls[i+1] and any('たまたま、そこにあっただけなのかは、わたしには分かりません' in l for l in ls) and not re.search('×|None|g4:',''.join(ls))
+    x,ev,vs,d=some();s=T.story(ev,'MODEL',vs);assert s['dear']==d;ls=T._say(s,ev,{},{},vs);i=ls.index('【いつのまにか、大切になったもの】');assert ls[i+1].startswith('　'+D.called(d[0][0],T._name)) and '日目（' in ls[i+1] and any(l.startswith('　　→ ') for l in ls) and not re.search('×|None|g4:',''.join(ls))
     before={**s,'at':s['at']-1,'dear':[['池×猫',.1,3,[]],d[0]]};l2=T._say(s,ev,{},{},vs,before);assert any('「池と、猫」は、いまは' in l for l in l2) and any('いまも、大切です' in l for l in l2)
     assert 'dear' not in T.story([e for e in ev if not e.get('met')],'MODEL')                                                 # one that has met nothing has nothing to say of it
 def test_the_village_it_names_is_the_one_it_was():
@@ -83,13 +83,13 @@ def child(tmp_path_factory):
     d=tmp_path_factory.mktemp('r45')/'d';assert cli(d,'init')['ok'];r=cli(d,'g4-village','--seed',7,'--days',150);assert r['ok'] and 'dear' in r;assert cli(d,'g4-story','--tell','先生')['ok'];return d
 def twin(child,tmp_path):d=tmp_path/'t';shutil.copytree(child,d);return d
 def test_it_is_kept_and_lived_again(child):
-    x=P.go(stay(7),150);z=P.Store(child).load()['entries']['village#7']['stays'][0];assert z['met'] is True and z['days']==json.loads(json.dumps(x.steps)) and W.load_soul(child)['dear']==x.soul['dear']
+    n,e=P.place(7);x=P.go(P.Stay(n,e,BORN(),H.AT_FIRST,knows=D.Knows()),150);z=P.Store(child).load()['entries']['village#7']['stays'][0];assert z['met'] is True and z['days']==json.loads(json.dumps(x.steps)) and W.load_soul(child)['dear']==x.soul['dear']
     for c in ('whole-audit','heart-audit','g4-promises','g4-story'):assert cli(child,c)['ok'],c
     assert own.not_its_own(child)==[] and P.audit(child)==[]
 def test_what_is_changed_is_seen(child,tmp_path):
     d=twin(child,tmp_path);st=P.Store(d);o=st.load();o['entries']['village#7']['stays'][0]['days'][5]['at'][1]='海';st.save(o);assert P.audit(d)
 def test_the_screen_says_what_is_dear(child):
-    ls,_=G.told_of(child);p=P.status(child);assert any('いつのまにか、大切になったもの' in l for l in ls)==bool(p['dear']) and all(set(x)=={'what','how_dear','days','because_of'} for x in p['dear'])
+    ls,_=G.told_of(child);p=P.status(child);assert any('いつのまにか、大切になったもの' in l for l in ls)==bool(p['dear']) and all(set(x)=={'what','how_dear','days','good_days','because_of','found'} for x in p['dear'])
 # ------------------------------------------------------------------ a lesson with one example put another way
 R=lambda a,b,c,d,n:{'text':f'部屋が{a}あります。1つの部屋に{b}を{c}こずつおくには、{d}こたりません。{b}は何こありますか。','answer':str(n*c-d)}
 ROOMS=[R('9つ','いす',3,2,9),R('7つ','つくえ',4,3,7),R('6つ','いす',8,5,6),R('12','時計',2,7,12)]

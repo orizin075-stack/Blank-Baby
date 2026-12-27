@@ -640,7 +640,7 @@ WHY_NOT={'THREE_EXAMPLES_NEEDED':'例がもう少しいります。答えを教�
          'NOT_ONE_LANGUAGE':'問題と例で、言葉（日本語・英語）がちがいます。','NOT_THE_SAME_AMOUNTS':'出てくる数の個数が、問題とちがう例があります。文はそのままで、数や名前だけをかえてください。',
          'NOT_ONE_WORDING':'言い方がちがう例があります。文はそのままで、数や名前だけをかえてください。','A_PLACE_IS_EMPTY_IN_AN_EXAMPLE':'言葉がぬけている例があります。文はそのままで、数や名前だけをかえてください。',
          'NO_EXPRESSION_GIVES_THE_ANSWERS':'どの例にも合う計算が、わたしには見つかりません。答えをたしかめてください。合っているなら、わたしにはまだむずかしい計算です。','AMBIGUOUS_MEANING':'合う計算がいくつもあって、ひとつに決められません。もっとちがう数の例を足してください。',
-         'DOES_NOT_CARRY_OVER':'もうひとつ例があると、たしかめられます。','ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE':'ほかの例と計算が合わない例があります。答えをたしかめてください。'}
+         'ANOTHER_RULE_FITS':'数のくみ合わせがかたよっていて、ちがう計算でも、ぜんぶの答えに合ってしまいます。','DOES_NOT_CARRY_OVER':'もうひとつ例があると、たしかめられます。','ANOTHER_ANSWER_WITHOUT_THE_EXAMPLE':'ほかの例と計算が合わない例があります。答えをたしかめてください。'}
 
 def _number(hear,say,prompt,blank=None):
     """a number a person writes at this prompt: asked again until it can be read. NOT_TOLD, NOT_KNOWN: their first word; nothing: blank"""
@@ -734,6 +734,13 @@ def _examples(hear,say,text,answer):
             ex.append((t.strip(),v))
         why=why_not([{'text':text,'answer':answer}]+[{'text':t,'answer':v} for t,v in ex]) if ex else None
         if why is None or why==told and len(ex)==n or len(ex)>=MAX_EXAMPLES:return [f'{t} = {v}' for t,v in ex],why
+        if why=='ANOTHER_RULE_FITS':                               # r46: it makes the problem that would tell, and asks
+            from .taught import _would_tell
+            q=_would_tell([{'text':text,'answer':answer}]+[{'text':t,'answer':v} for t,v in ex])
+            if q:
+                say(WHY_NOT[why]+'わたしの考えがまちがっていたら、答えが変わる問題を作りました。これの答えを教えてください。');say('「'+q+'」');v=_number(hear,say,'この答え > ')
+                if v not in (None,NOT_TOLD[0],NOT_KNOWN[0]):ex.append((q,v));n=len(ex);told=None;why=why_not([{'text':text,'answer':answer}]+[{'text':t,'answer':v} for t,v in ex])
+                if why is None:return [f'{t} = {v}' for t,v in ex],None
         told=why;n=len(ex)
         say('この例からは、まだ読み方を決められません。'+WHY_NOT.get(why,'文はそのままで、数や名前だけをかえた例にしてください。')+'例を足すか、「やりなおす」と書いてください（空の行で、このまま終わり）。')
 

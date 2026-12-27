@@ -57,7 +57,7 @@ def test_telling_moves_nothing_and_the_audits_hold(child,tmp_path):
     assert 'g4_story' in W._component_hashes(child) and own.not_its_own(child)==[] and T.audit(child)==[] and [t['to'] for t in T.Store(child).load()['entries']['mine']['tellings']]==['先生','まり']
     with pytest.raises(ValueError):T.tell(d,'x'*41)
 def test_the_days_it_remembers_are_on_record(child):
-    e=P.Store(child).load()['entries']['village#7'];a,b=e['stays'];assert a['remembers']==[] and b['remembers']==P._brought(a) and P.remembered({'village#7':e})[-1]==P._brought(b)[-1] and json.loads(json.dumps(P.go(stay(7),90).steps))==a['days']+b['days']
+    e=P.Store(child).load()['entries']['village#7'];a,b=e['stays'];assert a['remembers']==[] and b['remembers']==P._brought(a) and P.remembered({'village#7':e})[-1]==P._brought(b)[-1] and json.loads(json.dumps(P.go(stay(7,knows=__import__('tukuyo_g4.dear',fromlist=['Knows']).Knows()),90).steps))==a['days']+b['days']
 @pytest.mark.parametrize('what,f',[('TOLD',lambda o:o['tellings'][1]['told'].pop(0)),('TOLD',lambda o:o['tellings'][0]['now'].update(word=(o['tellings'][0]['now']['word']+1)%5)),('TOLD',lambda o:o['tellings'][1]['told'][0].update(seqs=[1])),('TELLINGS',lambda o:o['tellings'].pop(0)),('TELLINGS',lambda o:o['tellings'][1].update(at=9999)),('SHAPE',lambda o:o.pop('tellings'))])
 def test_what_was_changed_is_seen(child,tmp_path,what,f):
     d=twin(child,tmp_path);st=T.Store(d);o=st.load();f(o['entries']['mine']);st.save(o);W.sync(d);assert any('STORY_'+what in x for x in T.audit(d)) and any('STORY' in x for x in W.audit(d)['errors'])

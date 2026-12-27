@@ -465,6 +465,16 @@ def altered(form,examples):
         out+=[t+(' そのあと2つなくしました。' if ja else ' Then 2 more were lost.'),('きのうのことです。' if ja else 'It was not so. ')+t]
     return list(dict.fromkeys(out))
 
+def proved(examples,form):
+    """the form, when no other rule gives all their answers as well (r46, rivals.py: 6 and 3 are 9, 14 and 7 are 21, 22 and 11 are 33)"""
+    from .rivals import rivals,rows_of
+    use=form['use'];rows=[([v[i] for i in use],a) for v,a in rows_of(examples)]
+    if len(rivals(rows))>1:raise Refused('ANOTHER_RULE_FITS')
+    return form
+def _would_tell(examples):
+    """the problem whose answer would tell which of the rules that fit it is"""
+    from .rivals import telling,rows_of
+    use=induce(examples)['use'];return telling(examples[0]['text'],[([v[i] for i in use],a) for v,a in rows_of(examples)],use)
 PUT_ANOTHER_WAY=('A_PLACE_IS_EMPTY_IN_AN_EXAMPLE','NOT_ONE_WORDING')
 def fitting(examples):
     """the examples without the one that is put another way than all the others (r45: 'there are 12 rooms' said without its counter among 'there are
@@ -486,7 +496,7 @@ def why_not(examples):
     from . import api
     examples=[{'text':' '.join(str(e['text']).split()),'answer':str(e['answer'])} for e in examples[:MAX_EXAMPLES]]
     if len(examples)<MIN_EXAMPLES:return 'THREE_EXAMPLES_NEEDED'
-    try:examples=fitting(examples);induce(examples)
+    try:examples=fitting(examples);proved(examples,induce(examples))
     except Refused as e:return str(e)
     for i,e in enumerate(examples):
         try:f=_hearing(induce(examples[:i]+examples[i+1:]),e['text']);r=read_form(f,e['text']);ev=api.evaluate(r,'self') if r else None
@@ -507,8 +517,8 @@ def learn(data,examples,note=''):
         return {'ok':True,'decision':'skipped','reason':'ALREADY_READS_IT' if right else 'READS_IT_TO_ANOTHER_ANSWER'}
     active=S.Store(data).load()['entries']['active']
     if sum(1 for e in active if e['name'].startswith('taught-'))>=MAX_FORMS:return {'ok':True,'decision':'skipped','reason':'ACTIVE_LIMIT'}
-    try:whole=examples;examples=fitting(examples);met=[r for e,r in zip(whole,met) if e in examples];form=induce(examples)
-    except Refused as e:return {'ok':True,'decision':'skipped','reason':str(e)}
+    try:whole=examples;examples=fitting(examples);met=[r for e,r in zip(whole,met) if e in examples];form=proved(examples,induce(examples))
+    except Refused as e:return {'ok':True,'decision':'skipped','reason':str(e),**({'would_tell':q} if str(e)=='ANOTHER_RULE_FITS' and (q:=_would_tell(examples)) else {})}
     # a form found without one of them reads that one to its answer
     shown=0
     for i,e in enumerate(examples):
