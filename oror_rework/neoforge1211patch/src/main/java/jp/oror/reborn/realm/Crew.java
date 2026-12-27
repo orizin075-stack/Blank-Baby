@@ -184,10 +184,12 @@ final class Crew {
     }
 
     private void work(ServerLevel l, Realm r, Hand h, Works.Step s, int i, long now) {
-        boolean big = big(r);
+        // (r116, seen: the west's ship stood without the top of her gas-bag for a whole day: forty blocks over the quay no hand reached it, and one of them put it there from below, a block a second) up there it goes by the
+        // crane of the dock: who stands beside her on the quay hoists it up
+        boolean big = big(r), hoist = big || r.work != null && r.work.plan.equals(SkyDock.SHIP);
         BlockPos at = s.at(), foot = beside(l, r.work, r, at, i, h.tries);
         tool(h.mob, s.kind() == Works.Kind.LAY && s.block().getBlock().asItem() != Items.AIR ? new ItemStack(s.block().getBlock()) : forBlock(s.block(), s.kind()));
-        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < (big ? 16 : 5.2) && Math.abs(h.mob.getY() - at.getY()) < (big ? 60 : 9))) {
+        if (!there(h.mob, foot, 2.6) && !(flat(h.mob, at) < (big ? 16 : hoist ? 12 : 5.2) && Math.abs(h.mob.getY() - at.getY()) < (hoist ? 60 : 9))) {
             walk(h, foot);
             if (h.lost > 300) {                                         // not even by climbing: from another side, or another block
                 h.lost = 0;
