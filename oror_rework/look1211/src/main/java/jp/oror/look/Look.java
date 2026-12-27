@@ -1238,11 +1238,20 @@ public final class Look {
                         command(server, "kill @e[type=!minecraft:player]");
                     }));
                     at[0] += w[2].equals("workshop") ? 640 : bw > 80 ? 420 : 120;
+                } else if (w[0].equals("S")) {                              // (r116) S <country> <x> <y> <z>: its sky battleship, lying still there
+                    plan(at[0], () -> server.execute(() -> {
+                        command(server, "kill @e[type=!minecraft:player]");
+                        command(server, String.format(java.util.Locale.ROOT, "execute positioned %.2f %.2f %.2f run oror ship show %s", Math.floor(sx) + Double.parseDouble(w[2]), 185 + Double.parseDouble(w[3]), Math.floor(sz) + Double.parseDouble(w[4]), w[1]));
+                    }));
+                    at[0] += 40;
                 } else if (w[0].equals("V")) {                              // V <name> <x> <y> <z> <yaw> <pitch>
                     double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
                     float yaw = Float.parseFloat(w[5]), pitch = Float.parseFloat(w[6]);
                     plan(at[0], () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f %.1f %.1f", mc.player.getGameProfile().getName(), Math.floor(sx) + vx, 185 + vy, Math.floor(sz) + vz, yaw, pitch))));
                     plan(at[0] + 64, () -> shot(mc, "r_" + w[1]));
+                    if (w[1].contains("_sky_")) {
+                        plan(at[0] + 66, () -> note("fps " + mc.getFps() + " at " + w[1]));
+                    }
                     at[0] += 68;
                 }
             }

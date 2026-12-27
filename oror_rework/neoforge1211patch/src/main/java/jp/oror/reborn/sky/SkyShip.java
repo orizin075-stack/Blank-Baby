@@ -127,6 +127,13 @@ public final class SkyShip extends Entity {
         this.land = land;
     }
 
+    /** It lies where it is and stays there. */
+    void lie() {
+        berth(position(), getYRot(), 20);
+        this.entityData.set(ORDER, Order.MOOR.ordinal());
+        this.spell = Integer.MIN_VALUE / 2;
+    }
+
     // ------------------------------------------------------------------------------------- what it is
     public String style() {
         return this.entityData.get(STYLE);

@@ -103,7 +103,17 @@ public final class SkyFleet {
             .then(Commands.argument("country", StringArgumentType.greedyString()).suggests((c, b) -> {
                 jp.oror.reborn.realm.CastleRaise.NAMES.keySet().forEach(b::suggest);
                 return b.buildFuture();
-            }).executes(c -> up(c.getSource(), StringArgumentType.getString(c, "country").trim()))))));
+            }).executes(c -> up(c.getSource(), StringArgumentType.getString(c, "country").trim()))))
+            .then(Commands.literal("show").requires(s -> s.hasPermission(2)).then(Commands.argument("country", StringArgumentType.greedyString()).executes(c -> still(c.getSource(), StringArgumentType.getString(c, "country").trim()))))));
+    }
+
+    /** Lying still just there, to be looked at. */
+    private static int still(CommandSourceStack s, String style) {
+        SkyShip ship = launch(s.getLevel(), jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(style.replace("の国", ""), style), s.getPosition(), 0, BlockPos.containing(s.getPosition()), null);
+        if (ship != null) {
+            ship.lie();
+        }
+        return ship == null ? 0 : 1;
     }
 
     private static int up(CommandSourceStack s, String name) {
