@@ -45,7 +45,7 @@ public final class SkyRaidTest {
 
     private static final class Run {
         ServerLevel level;
-        int stage, tries, before, wheat;
+        int stage, tries, before, wheat, places;
         long since, sum, count, from;
         double without, with;
         Realm realm;
@@ -159,12 +159,19 @@ public final class SkyRaidTest {
                 q.nextFound = q.nextBirth = q.nextTry = q.nextMade = q.nextGun = Long.MAX_VALUE;
                 r.realm = q;
                 Plan p = Plan.of(l, q, "store");
+                // (r117, seen: no store is so small any more that it stood between two lanes of a place of forty, and the check went from land to land for ever) in its street as the towns set it; else beside the place
                 for (int m = 0; m < 8 && r.store == null && p != null; m++) {
-                    r.store = Land.find(l, q, "store", p, 2, 34, 5 + 2 * m);
+                    r.store = Land.row(l, q, "store", p, 5 + 2 * m);
+                    r.store = r.store != null ? r.store : Land.find(l, q, "store", p, q.half + 8 + Math.max(p.w, p.d) / 2, q.half + 44, 5 + 2 * m);
                 }
                 if (r.store == null) {
                     r.forced.forEach(c -> l.setChunkForced(c.x, c.z, false));
                     r.forced.clear();
+                    if (++r.places > 12) {
+                        r.failed.add("no place for the store in " + r.places + " lands");
+                        end(r);
+                        return;
+                    }
                     r.tries++;
                     to(r, 0, now);
                     return;
