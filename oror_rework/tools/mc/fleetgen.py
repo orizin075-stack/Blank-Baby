@@ -180,7 +180,7 @@ def made(n):
     SHIPS.update(fleetships.TEN); c_ = 'folk' if n == 'royal' else n; P = dict(grandlook.LAND[c_]); P['dir'] = c_; P.setdefault('dark', n.startswith('dark')); A = OF[c_](P); k, M = SHIPS[n](A); k.dir = n; k.start = None; k.gate = None
     k.paint(); k.turn_corners(); connect(k.g); k.done = True
     for c, s in list(k.g.c.items()):
-        if s == AIR or 'light[' in s: k.g.c.pop(c)
+        if s == AIR or s.replace('minecraft:', '').startswith('light['): k.g.c.pop(c)
     return k, M
 
 
@@ -256,7 +256,7 @@ def dock(n, c, J, lo):
             if not any(near(X, y, z) for y in range(1, n_ + 2)): [g.set(X, y, z, FE) for y in range(1, n_ + 1)]; [g.set(X, n_ - a, z + (1 if z == 0 else -1) * (b + 1), col) for a in range(0, 3) for b in range(0, 3 - a)]
     k.start = None; k.gate = None; k.paint(); connect(k.g); k.done = True
     for q, v in list(k.g.c.items()):
-        if v == AIR or 'light[' in v: k.g.c.pop(q)
+        if v == AIR or v.replace('minecraft:', '').startswith('light['): k.g.c.pop(q)
     d0, _ = k.bounds(); size = k.save(sys.argv[1]); J['dock'] = [-d0[0], LIFT - d0[1], -d0[2]]; return size
 
 

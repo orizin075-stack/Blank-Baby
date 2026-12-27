@@ -434,7 +434,7 @@ def made(n):
     grandkit.Big.set = FG.free; c_, f = GREAT[n]; P = dict(grandlook.LAND[c_]); P['dir'] = c_; P.setdefault('dark', c_ == 'dark'); A = OF[c_](P); k, M = f(A); k.dir = n; k.start = None; k.gate = None
     k.paint(); k.turn_corners(); connect(k.g); k.done = True
     for c, s in list(k.g.c.items()):
-        if s == AIR or 'light[' in s: k.g.c.pop(c)
+        if s == AIR or s.replace('minecraft:', '').startswith('light['): k.g.c.pop(c)
     return k, M
 
 
