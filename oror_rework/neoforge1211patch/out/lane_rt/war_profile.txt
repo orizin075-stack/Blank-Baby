@@ -1,0 +1,132 @@
+window CI running /oror war start -> WAR-RESULT None None
+server thread samples in the window 537
+
+== packages anywhere in the stack (share of samples)
+100.0%  net.minecraft
+ 51.0%  net.neoforged
+ 46.6%  jp.oror
+  0.6%  com.atsuishio
+  0.2%  yesman.epicfight
+
+== on top of the stack (self)
+100.0%  state = "STATE_RUNNABLE"
+
+== anywhere in the stack (inclusive), mods only
+100.0%  state = "STATE_RUNNABLE"
+ 42.3%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+ 41.7%  jp.oror.reborn.citadel.CitadelSites.bind
+ 40.8%  jp.oror.reborn.citadel.CitadelEvents.load
+ 21.6%  jp.oror.reborn.citadel.CitadelSites.glance
+ 20.7%  jp.oror.reborn.citadel.CitadelSites.survey
+  5.4%  com.mojang.serialization.Encoder$1.encode
+  5.4%  com.mojang.serialization.Encoder.encodeStart
+  5.4%  com.mojang.serialization.Codec$2.encode
+  3.0%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  3.0%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  2.6%  com.mojang.brigadier.context.ContextChain.runExecutable
+  2.6%  jp.oror.reborn.citadel.CitadelUpdate.startTest
+  2.6%  jp.oror.reborn.ci.CiDriver.tick
+  2.6%  jp.oror.reborn.citadel.CitadelUpdate.lambda$commands$8
+  2.2%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
+  2.2%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
+  2.0%  jp.oror.reborn.citadel.CitadelUpdate.patches
+  1.9%  com.serilum.treeharvester_common_neoforge.events.WorldEvents.onWorldLoad
+  1.9%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  1.9%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
+  1.5%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
+  1.3%  jp.oror.reborn.citadel.Lzma.unpack
+  1.3%  jp.oror.reborn.citadel.CitadelData.open
+  0.9%  org.objectweb.asm.ClassReader.readCode
+  0.9%  org.objectweb.asm.ClassReader.readMethod
+  0.9%  org.objectweb.asm.ClassReader.accept
+  0.9%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
+  0.9%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
+  0.9%  com.mojang.serialization.codecs.FieldEncoder.encode
+  0.9%  com.mojang.serialization.MapCodec$2.encode
+  0.9%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
+  0.7%  jp.oror.reborn.citadel.Lzma.bit
+  0.7%  com.mojang.serialization.codecs.ListCodec.encode
+  0.6%  org.objectweb.asm.ClassReader.readUTF8
+  0.6%  org.objectweb.asm.ClassReader.readUtf
+  0.6%  com.serilum.treeharvester_common_neoforge.util.Util.wildcardToRegex
+  0.6%  com.serilum.oreharvester_common_neoforge.processing.OreBlockLists.processOreBlockLists
+  0.6%  jp.oror.reborn.king.SummoningChamber.opened
+  0.6%  jp.oror.reborn.king.SummoningChamber.build
+  0.6%  jp.oror.reborn.citadel.CitadelUpdate$Test.<init>
+  0.6%  com.mojang.serialization.Codec$4.encode
+  0.6%  com.mojang.serialization.Codec$1.encode
+  0.4%  org.objectweb.asm.ClassReader.readStringish
+  0.4%  org.objectweb.asm.ClassReader.readClass
+  0.4%  jp.oror.reborn.citadel.Lzma.back
+  0.4%  jp.oror.reborn.citadel.Lzma.length
+  0.4%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+  0.4%  jp.oror.reborn.citadel.CitadelUpdate.apply
+  0.4%  jp.oror.reborn.citadel.CitadelUpdate.tick
+  0.4%  jp.oror.reborn.citadel.CitadelUpdate.step
+  0.4%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
+  0.2%  com.bobmowzie.mowziesmobs.server.world.MobSpawnBiomeModifier.modify
+  0.2%  com.bobmowzie.mowziesmobs.server.world.BiomeChecker.isBiomeInConfig
+  0.2%  com.bobmowzie.mowziesmobs.server.world.spawn.SpawnHandler.addBiomeSpawns
+  0.2%  com.bobmowzie.mowziesmobs.server.world.BiomeChecker$BiomeCombo.acceptsBiome
+  0.2%  org.objectweb.asm.AnnotationWriter.putAnnotations
+  0.2%  org.objectweb.asm.ClassWriter.toByteArray
+  0.2%  org.objectweb.asm.MethodWriter.putMethodInfo
+  0.2%  com.llamalad7.mixinextras.transformer.MixinTransformerExtension.preApply
+  0.2%  com.llamalad7.mixinextras.utils.MixinInternals.getMixinsFor
+  0.2%  com.llamalad7.mixinextras.sugar.impl.SugarInjector.prepareSugar
+  0.2%  com.llamalad7.mixinextras.utils.InjectorUtils.getOrCreateLocalContext
+  0.2%  com.llamalad7.mixinextras.sugar.impl.LocalSugarApplicator.validate
+  0.2%  com.llamalad7.mixinextras.sugar.impl.SugarInjector.validateApplicators
+  0.2%  com.llamalad7.mixinextras.versions.MixinVersionImpl_v0_8_4.makeLvtContext
+  0.2%  com.llamalad7.mixinextras.wrapper.WrapperInjectionInfo.prepare
+  0.2%  com.llamalad7.mixinextras.sugar.impl.SugarWrapperImpl.prepare
+  0.2%  com.llamalad7.mixinextras.utils.CompatibilityHelper.makeLvtContext
+  0.2%  com.serilum.oreharvester_common_neoforge.processing.PickaxeBlacklist.setupPickaxeBlacklist
+
+== anywhere in the stack (inclusive), Minecraft
+ 56.2%  net.minecraft.server.MinecraftServer.runServer
+ 55.7%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 43.9%  net.minecraft.server.dedicated.DedicatedServer.initServer
+ 43.6%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
+ 43.6%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
+ 43.2%  net.minecraft.server.MinecraftServer.createLevels
+ 43.0%  net.minecraft.server.MinecraftServer.loadLevel
+ 30.7%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
+ 30.2%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+ 29.1%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+ 28.9%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
+ 25.5%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+ 24.8%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
+ 24.6%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
+ 23.6%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
+ 23.5%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
+ 23.3%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
+ 22.3%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
+ 21.8%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll
+ 21.8%  net.minecraft.util.CubicSpline$Multipoint.mapAll
+ 21.8%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
+ 21.6%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
+ 21.2%  net.minecraft.util.CubicSpline$Multipoint.lambda$mapAll$3
+ 18.8%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp
+ 18.8%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+ 18.1%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+ 18.1%  net.minecraft.world.level.levelgen.synth.NormalNoise.getValue
+ 18.1%  net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue
+ 17.1%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
+ 15.8%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.lambda$mapAll$0
+ 15.8%  net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.mapAll
+ 12.7%  net.minecraft.world.level.levelgen.NoiseChunk.initializeForFirstCellX
+ 12.3%  net.minecraft.world.level.levelgen.synth.BlendedNoise.compute
+ 11.9%  net.minecraft.world.level.levelgen.NoiseChunk.advanceCellX
+ 11.5%  net.minecraft.world.level.levelgen.DensityFunctions$MulOrAdd.hashCode
+ 10.6%  net.minecraft.util.CubicSpline$Multipoint.hashCode
+ 10.6%  net.minecraft.world.level.levelgen.NoiseChunk.getInterpolatedState
+ 10.6%  net.minecraft.world.level.levelgen.material.MaterialRuleList.calculate
+ 10.6%  net.minecraft.world.level.levelgen.NoiseChunk.lambda$new$0
+ 10.2%  net.minecraft.world.level.levelgen.DensityFunctions$Noise.compute
+
+== what the busiest calls spend their time in (callee, share of all samples) and who calls them
+  0.4%  com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.baseTick
+          0.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.towedTick
+          0.2%  -> com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.handlePartDamaged
+          0.4%  <- net.minecraft.world.entity.Entity.tick
