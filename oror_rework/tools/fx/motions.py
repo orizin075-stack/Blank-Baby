@@ -2,17 +2,18 @@
 
 Till r116 123 techniques shared 26 motions, 38 of the 39 magical ones two thrusts of a spear, and he who used one stood still while it gathered (up to three and a half seconds).
 Each has now its own course: how he stands while it gathers, the stroke that lets it go, and for the third technique the last movement when what was formed falls.
-All are motions the pack already holds and registers (Epic Fight, Epic Fight Extra, Epic Fight - Iron's Spells compat, Weapons of Miracles, REFM): only their names stand here.
+All are motions the pack already holds and registers (Epic Fight, Epic Fight Extra, Epic Fight - Iron's Spells compat, REFM): only their names stand here.
 The table (neoforge1211patch/tools/motion_sheet.py, by the workflow "EF animation names probe") tells when in a motion the blow falls: the moment its hand moves fastest."""
 import json, sys
 
 PRE = {'c': 'efiscompat:biped/living/', 'X': 'epicfightx:biped/combat/', 'K': 'epicfightx:biped/skill/', 'e': 'epicfight:biped/combat/', 's': 'epicfight:biped/skill/', 'm': 'epicfight:biped/emote/',
-       'w': 'wom:biped/combat/', 'W': 'wom:biped/skill/', 'r': 'refm:biped/combat/'}
+       'r': 'refm:biped/combat/', 'f': ''}                             # f: by its name in Epic Fight's own list
+# (r116) none of Weapons of Miracles: its motions carry deeds of its weapons with them, and in another's hand they stopped the game
 #  character: first | second: stand > stroke | third: stand > stroke > last.  "a/b": b if this pack has no a
 MOVES = '''
-kokuhaku: w:katana_sheathed_counter/e:uchigatana_sheath_auto | W:satsujin_buster_windup > K:battojutsu_dash/e:uchigatana_sheath_dash | W:satsujin_buster_windup > W:katana_fatal_draw/K:battojutsu
+kokuhaku: e:uchigatana_sheath_auto | f:BIPED_HOLD_UCHIGATANA_SHEATHING > K:battojutsu_dash/e:uchigatana_sheath_dash | f:BIPED_HOLD_UCHIGATANA_SHEATHING > K:battojutsu/s:battojutsu
 riha: c:casting_one_hand_staff_front_right | c:chanting_one_hand_staff_right > c:casting_two_hand_below_right | c:chanting_two_hand_top > c:casting_two_hand_top > c:casting_two_hand_explosion
-tenki: c:casting_one_hand_inward | c:chanting_one_hand_staff_right > K:sharp_stab/e:longsword_dash | c:chanting_two_hand_back > c:casting_two_hand_explosion > W:strong_punch/e:fist_auto3
+tenki: c:casting_one_hand_inward | c:chanting_one_hand_staff_right > K:sharp_stab/e:longsword_dash | c:chanting_two_hand_back > c:casting_two_hand_explosion > X:fist_auto5/e:fist_auto3
 chaos: c:casting_two_hand_below_right | c:chanting_two_hand_explosion > c:casting_two_hand_explosion | c:chanting_two_hand_staff_top > c:casting_two_hand_staff_top > c:casting_two_hand_explosion
 berit: X:fist_auto3/e:fist_auto1 | c:chanting_two_hand_explosion > X:fist_auto5/e:fist_auto3 | c:chanting_two_hand_top > c:casting_two_hand_stomp > c:casting_two_hand_top
 elseria: c:casting_one_hand_staff_front_left | c:chanting_one_hand_staff_left > c:casting_one_hand_staff_top_left | c:chanting_two_hand_top > c:casting_two_hand_staff_top > c:casting_one_hand_top
@@ -23,7 +24,7 @@ mels: X:fist_auto4/e:fist_auto3 | c:chanting_one_hand_staff_left > s:grasping_sp
 hephaistos: X:spear_onehand_auto1/e:spear_onehand_auto | c:chanting_two_hand_explosion > X:spear_twohand_auto3/e:spear_twohand_auto1 | c:chanting_two_hand_staff_top > c:casting_two_hand_stomp > X:spear_twohand_auto5/e:spear_dash
 nortia: X:hammer_onehand_auto1/e:axe_auto1 | c:chanting_one_hand_stomp > X:hammer_onehand_auto4/e:axe_auto2 | m:hopak > X:hammer_onehand_auto5/s:the_guillotine > c:casting_two_hand_top
 lucifara: X:scythe_twohand_auto1/e:axe_auto1 | c:chanting_one_hand_staff_left > K:scythe_evasive_strike_l/e:axe_dash | c:chanting_two_hand_top > X:scythe_twohand_auto5/s:the_guillotine > K:scythe_skill_01_slash/s:sweeping_edge
-taika: X:fist_auto2/e:fist_auto1 | W:meditation_breathing > X:fist_auto4/e:fist_auto3 | c:chanting_two_hand_back > K:relentless_combo/s:relentless_combo > W:strong_punch/e:fist_dash
+taika: X:fist_auto2/e:fist_auto1 | c:continuous_two_hand_front > X:fist_auto4/e:fist_auto3 | c:chanting_two_hand_back > K:relentless_combo/s:relentless_combo > X:fist_dash/e:fist_dash
 mary_sue: c:casting_one_hand_buff | c:chanting_one_hand_staff_right > c:casting_one_hand_staff_front_right | c:chanting_one_hand_top > c:casting_two_hand_top > X:greatsword_auto1/e:greatsword_auto1
 savior: c:casting_two_hand_staff_top | c:chanting_one_hand_front > c:casting_one_hand_inward | c:chanting_two_hand_top > c:casting_two_hand_explosion > c:casting_one_hand_buff
 gokuka: X:dagger_dual_auto1/e:dagger_dual_auto1 | c:chanting_two_hand_stomp > X:fist_auto5/e:fist_auto3 | c:chanting_two_hand_back > K:dancing_edge/s:dancing_edge > c:casting_two_hand_explosion
@@ -37,7 +38,7 @@ arcana: c:casting_one_hand_staff_front_right | c:chanting_one_hand_staff_left > 
 eomaia: X:spear_twohand_auto2/e:spear_twohand_auto1 | c:chanting_one_hand_stomp > c:casting_one_hand_below | c:chanting_two_hand_back > X:spear_twohand_auto4/e:spear_twohand_auto2 > X:spear_twohand_dash/e:spear_dash
 demiurgos: X:greatsword_auto2/e:greatsword_auto1 | c:chanting_one_hand_staff_left > X:greatsword_auto4/e:greatsword_dash | c:chanting_two_hand_top > X:greatsword_auto1/e:greatsword_auto1 > X:greatsword_auto5/s:steel_whirlwind
 hakyoku: c:casting_two_hand_back | c:chanting_two_hand_explosion > c:casting_two_hand_stomp | c:chanting_two_hand_back > c:casting_two_hand_explosion > c:continuous_two_hand_front
-shinra: c:casting_one_hand_staff_front_right | c:continuous_one_hand_staff_right > K:sharp_stab/s:sharp_stab | W:meditation_breathing > r:rapier_dash/e:sword_dash
+shinra: c:casting_one_hand_staff_front_right | c:continuous_one_hand_staff_right > K:sharp_stab/s:sharp_stab | c:continuous_one_hand_staff_right > r:rapier_dash/e:sword_dash
 ain_sof_aur: X:longsword_liechtenauer_auto1/e:longsword_auto1 | c:chanting_one_hand_top > c:casting_one_hand_top | c:chanting_two_hand_top > X:longsword_liechtenauer_auto3/e:longsword_auto3 > K:sweeping_edge/s:sweeping_edge
 angra_mainyu: X:yoto_onehand_auto4/e:sword_auto1 | c:chanting_two_hand_staff_top > c:casting_two_hand_staff_top | c:chanting_two_hand_back > K:scythe_skill_01_slash/s:dancing_edge > c:casting_two_hand_explosion
 magna_mater: c:casting_one_hand_below | c:chanting_two_hand_stomp > c:casting_one_hand_buff | c:chanting_two_hand_explosion > c:casting_two_hand_top > c:casting_two_hand_explosion
@@ -61,7 +62,7 @@ def main(table, out):
 
     def name(s):
         s = s.strip(); n = PRE[s[0]] + s[2:]
-        if n not in T: unknown.add(n)
+        if n not in T and s[0] != 'f': unknown.add(n)
         return n
 
     def fall(n):
