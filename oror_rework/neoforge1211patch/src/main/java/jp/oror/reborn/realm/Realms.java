@@ -659,6 +659,9 @@ public final class Realms extends SavedData {
 
     /** The next work's ground. */
     private void plan(ServerLevel level, Realm r, long now) {
+        if (r.work != null && r.next >= Realm.KINGDOM && !r.kingdom && r.has("keep")) {
+            crown(level, r, now);                                       // (whatever they are building meanwhile)
+        }
         if (r.work != null || now < r.nextTry) {
             return;
         }

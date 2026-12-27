@@ -41,9 +41,9 @@ public final class SkyDock {
         return grown(r) && !Land.keepGround(r) && !r.has(DOCK) && now >= r.nextDock && r.dockTries < 10;      // (the castle first: till it stands the ground before the gates is kept for it)
     }
 
-    /** The dock stands empty, and there is what a ship is made of. */
+    /** The dock stands empty, and there is what a ship is made of. (The town's own works come first: a dark capital laid its ship down before them, and for the days that took it could not call itself a kingdom.) */
     static boolean wantsShip(Realm r, long now) {
-        return grown(r) && r.has(DOCK) && !r.afloat && now >= r.nextShip && r.store >= (Realms.hurry ? 0 : 700);
+        return grown(r) && r.next >= Realm.KINGDOM && r.has(DOCK) && !r.afloat && now >= r.nextShip && r.store >= (Realms.hurry ? 0 : 700);
     }
 
     static Lot place(ServerLevel l, Realm r, Plan p, int miss) {
