@@ -1,0 +1,19 @@
+// play.js <out.png> <program letter> [first] [last] [u,u,...] : the films' own scenes, a row for each, without the game. Colours out of movie/Cast.java by the order in the program's first comment line (WHO below)
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const K = fs.readFileSync(path.join(__dirname, '../../neoforge1211patch/src/main/java/jp/oror/reborn/movie/Cast.java'), 'utf8'), H = path.join(__dirname, 'cosmos/');
+const WHO = { c: 'kokuhaku riha tenki chaos berit elseria valeria huang_linghua', d: 'ferdinand mels hephaistos nortia lucifara taika mary_sue savior', e: 'gokuka merlinus enkou kurma teia bahamut nun arcana', f: 'eomaia demiurgos hakyoku shinra ain_sof_aur angra_mainyu magna_mater ouroboros', g: 'yggdrasil miyohime innocence brutality cursed_love relentless_research', h: 'forbidden_arcana fallen_savior sweet_pact villager_king azazel' };
+const col = n => { const m = K.match(new RegExp('r\\("' + n + '".*?0x(\\w{6}), 0x(\\w{6}), \\d')); return [m[1], m[2]].map(h => { const c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255), t = Math.max(...c); return t < .5 ? c.map(x => Math.min(1, x * .5 / Math.max(.05, t))) : c; }); };
+const [, , out, L, a = '0', b = '99', us = '.05,.3,.5,.7,.95', big] = process.argv, who = WHO[L].split(' '), u = us.split(',').map(Number), W = big ? 960 : 520, Hh = W * 9 / 16, jobs = [], rows = []; who.forEach((n, i) => { if (i >= +a && i <= +b) { u.forEach((v, x) => jobs.push({ k: i, x, y: rows.length, v, c: col(n) })); rows.push(n); } });
+const cols = big ? Math.min(2, u.length) : u.length; if (big) jobs.forEach((j, i) => { j.x = i % cols; j.y = Math.floor(i / cols); }); const nr = Math.max(...jobs.map(j => j.y)) + 1;
+const fsh = (fs.readFileSync(H + L + '.glsl', 'utf8').replace('#moj_import <scene>', fs.readFileSync(H + 'scene.glsl', 'utf8'))).replace('#version 150', '#version 300 es\nprecision highp float;\nprecision highp int;');
+(async () => {
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await br.newPage({ viewport: { width: W * cols, height: Hh * nr } }); p.on('console', m => /ERR|error/i.test(m.text()) && console.log(m.text().slice(0, 1800)));
+  await p.setContent('<body style="margin:0;background:#000"><canvas id=c width=' + W * cols + ' height=' + Hh * nr + '></canvas></body>');
+  await p.evaluate(([f, jobs, W, H, rows]) => {
+    const g = document.getElementById('c').getContext('webgl2', { preserveDrawingBuffer: true }), mk = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.log('ERR ' + g.getShaderInfoLog(o)); return o; };
+    const pr = g.createProgram(); g.attachShader(pr, mk(g.VERTEX_SHADER, '#version 300 es\nin vec2 a; out vec2 vUv; void main(){ gl_Position = vec4(a, 0., 1.); vUv = a * .5 + .5; }')); g.attachShader(pr, mk(g.FRAGMENT_SHADER, f)); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) console.log('ERR ' + g.getProgramInfoLog(pr)); g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), g.STATIC_DRAW); const l = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0); const U = n => g.getUniformLocation(pr, n);
+    jobs.forEach(j => { g.viewport(j.x * W, (rows - 1 - j.y) * H, W, H); g.uniform1f(U('Kind'), j.k); g.uniform1f(U('Age'), j.v); g.uniform1f(U('Clock'), 20 + j.v * 3.4); g.uniform1f(U('Seed'), 1); g.uniform4f(U('Tint'), ...j.c[0], 1); g.uniform4f(U('Other'), ...j.c[1], 0); g.uniform2f(U('Lens'), 1, W / H); g.drawArrays(g.TRIANGLES, 0, 6); }); g.finish();
+  }, [fsh, jobs, W, Hh, nr]);
+  await p.screenshot({ path: out }); await br.close();
+})();
