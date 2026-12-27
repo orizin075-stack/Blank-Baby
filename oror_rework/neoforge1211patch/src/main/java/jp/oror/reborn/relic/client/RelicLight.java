@@ -135,6 +135,122 @@ final class RelicLight {
         }
     }
 
+    // ------------------------------------------------------------------------------------- before the blow, and what stands about him after it
+    /** A thread of light on the ground from a to b, drawn to a point at both ends; w: which way its edge lies, and how broad. */
+    private static void thread(Strike k, Vec3 a, Vec3 b, Vec3 w) {
+        Vec3[] in = new Vec3[21], out = new Vec3[21];
+        for (int i = 0; i <= 20; i++) {
+            out[i] = a.lerp(b, i / 20.0);
+            in[i] = out[i].add(w);
+        }
+        k.strip(in, out, Vec3.ZERO);
+    }
+
+    /**
+     * (r116, seen in the pictures of all the techniques: a cage of flat white rings round whoever gathered his strength, white boards on the ground before him, white kites in the air: the old plates, over everything else)
+     * What is about to be struck, told in the same light as the blow: a lane between two threads with crescents that run along it, the edge of a sweep, the wave of a circle, the art's own circle where it will fall; and in his
+     * hand a star that grows while sparks come to it from all about.
+     */
+    static void ready(Strike k, Vec3 cp, net.minecraft.world.entity.Entity ent, jp.oror.reborn.relic.RelicV9.Tech t, float f, float partial, long now) {
+        com.google.gson.JsonObject o = t.tele;
+        String kind = o.has("k") ? o.get("k").getAsString() : "self";
+        double r = o.has("r") ? o.get("r").getAsDouble() : 4, time = now + partial, go = Math.min(1, f * 1.5);
+        Vec3 pos = ent.getPosition(partial), c = pos.subtract(cp).add(0, 0.06, 0), d = flat(ent.getViewVector(partial)), x = new Vec3(1, 0, 0), z = new Vec3(0, 0, 1), right = new Vec3(-d.z, 0, d.x);
+        int col = t.color, warn = t.slot == 2 ? 0xFF5038 : col;
+        long seed = Math.floorMod(t.id.hashCode(), 97);
+        float beat = 0.85F + 0.15F * (float) Math.sin(time * 0.5);
+        switch (kind) {
+            case "line" -> {
+                double w = o.has("w") ? o.get("w").getAsDouble() : 2.5, len = Math.max(1, r * go);
+                for (int s = -1; s <= 1; s += 2) {
+                    k.of(Strike.CUT, 0.17F, seed + s, warn, 0.9F * beat, 1F);
+                    thread(k, c.add(right.scale(s * w * 0.5)), c.add(right.scale(s * w * 0.5)).add(d.scale(len)), right.scale(-s * Math.min(0.6, 0.12 + w * 0.12)));
+                }
+                for (int i = 0; i < 3; i++) {
+                    double at = (time * 0.055 + i / 3.0) % 1.0;
+                    k.of(Strike.CRESCENT, 0.4F, seed + i, warn, 0.8F * (float) Math.sin(at * Math.PI), 1F).cut(c.add(d.scale(at * len - w * 0.4)), d, right, w * 0.52, Math.min(1.2, w * 0.24), -0.95, 0.95, 0.02);
+                }
+            }
+            case "cone" -> {
+                double half = Math.toRadians(o.has("a") ? o.get("a").getAsDouble() : 110) / 2, base = Math.atan2(d.z, d.x), far = Math.max(1, r * go), wide = Math.min(1.8, far * 0.34);
+                Vec3[] in = new Vec3[37], out = new Vec3[37];
+                for (int i = 0; i <= 36; i++) {
+                    double a = base - half + 2 * half * i / 36;
+                    Vec3 w = new Vec3(Math.cos(a), 0, Math.sin(a));
+                    in[i] = c.add(w.scale(far - wide));
+                    out[i] = c.add(w.scale(far));
+                }
+                k.of(Strike.CUT, 0.18F, seed, warn, 0.95F * beat, 1F).strip(in, out, Vec3.ZERO);
+                for (int s = -1; s <= 1; s += 2) {
+                    double a = base + s * half;
+                    Vec3 w = new Vec3(Math.cos(a), 0, Math.sin(a));
+                    k.of(Strike.CUT, 0.17F, seed + s, warn, 0.7F * beat, 0.9F);
+                    thread(k, c.add(w.scale(0.7)), c.add(w.scale(far)), new Vec3(Math.sin(a) * s, 0, -Math.cos(a) * s).scale(0.32));
+                }
+            }
+            case "circle" -> {
+                double far = Math.max(1, r * Math.min(1, f * 1.3));
+                k.of(Strike.SHOCK, 0.12F + 0.05F * beat, seed, warn, 0.9F, 0.8F).ring(c, x, z, far, Math.min(1.5, far * 0.4));
+                if (t.slot == 2) {
+                    k.of(Strike.CIRCLE, Math.min(0.5F, 0.05F + f * 0.45F), seed, warn, 0.9F, 0.9F).plate(c, x, z, far * 0.96);
+                }
+            }
+            case "target" -> {
+                double ar = o.has("ar") ? o.get("ar").getAsDouble() : 3;
+                Vec3 at = RelicClient.lookPoint(ent, r).subtract(cp).add(0, 0.06, 0);
+                k.of(Strike.CIRCLE, Math.min(0.6F, 0.05F + f * 0.55F), seed, warn, 1F, 1F).plate(at, x, z, ar);
+                k.of(Strike.SHOCK, 0.14F, seed + 1, warn, 0.8F, 0.8F).ring(at.add(0, 0.01, 0), x, z, ar * (1 - f) + 0.4, 0.6);
+            }
+            default -> k.of(Strike.CIRCLE, Math.min(0.6F, 0.05F + f * 0.55F), seed, col, 0.8F, 0.8F).plate(c, x, z, Mth.clamp(r, 1.2, 3.2));
+        }
+        Vec3 hand = pos.add(0, ent.getBbHeight() * 0.64, 0).add(d.scale(0.55)).add(right.scale(0.42)).subtract(cp);
+        double orb = (0.2 + 0.5 * f) * (t.slot == 2 ? 1.5 : 1.0);
+        var mc = Minecraft.getInstance();
+        if (ent == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) {      // (out of his own eyes: small and low, so that he sees whom he strikes)
+            hand = ent.getEyePosition(partial).add(ent.getViewVector(partial).scale(1.5)).add(right.scale(0.75)).add(0, -0.62, 0).subtract(cp);
+            orb *= 0.4;
+        }
+        k.of(Strike.STAR, 0.13F + 0.02F * (float) Math.sin(time * 0.9), seed, col, 0.35F + 0.6F * f, 0.9F).facing(hand, orb * 1.45);
+        for (int i = 0; i < 8; i++) {
+            double at = (time * 0.045 + i / 8.0) % 1.0, a = hash(seed, i) * Math.PI * 2, e = (hash(seed, i + 20) - 0.5) * 2.4;
+            Vec3 w = new Vec3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e));
+            k.of(Strike.STAR, 0.2F, seed + i, col, (float) (0.9 * at), 0.9F).facing(hand.add(w.scale(0.3 + (0.8 + orb) * (1 - at) * 1.5)), 0.1 + 0.16 * at);
+        }
+    }
+
+    /** What stands about him for a while: a crystal of three crossed panes that turns over its small circle; a field: the art's circle over all its ground. */
+    static void thing(Strike k, Vec3 cp, String kind, int col, Vec3 at, float radius, float age, float hp) {
+        Vec3 c = at.subtract(cp), x = new Vec3(1, 0, 0), z = new Vec3(0, 0, 1);
+        long seed = Math.floorMod(kind.hashCode() * 7L + (long) (at.x * 3) + (long) (at.z * 5), 97);
+        float come = Math.min(0.32F, 0.02F + age * 0.02F);
+        if (kind.startsWith("field:")) {
+            k.of(Strike.CIRCLE, come, seed, col, 0.8F, 0.75F).plate(c.add(0, 0.07, 0), x, z, radius);
+            if (kind.equals("field:canopy")) {
+                k.of(Strike.CIRCLE, come, seed + 5, col, 0.5F, 0.6F).plate(c.add(0, radius * 0.5 + 2, 0), x, z, radius * 0.8);
+            }
+            return;
+        }
+        double spin = age * 0.06, bob = Math.sin(age * 0.15) * 0.12;
+        Vec3 mid = c.add(0, 0.95 + bob, 0), up = new Vec3(0, 0.72, 0);
+        float a = 0.5F + 0.45F * hp;
+        int hi = blend(col, 0xFFFFFF, 0.6F);
+        for (int i = 0; i < 3; i++) {
+            double w = spin + i * Math.PI / 3;
+            Vec3 s = new Vec3(Math.cos(w) * 0.3, 0, Math.sin(w) * 0.3);
+            k.of(Strike.GLASS, 0.25F, seed + i, i == 1 ? hi : col, a, 0.9F).quad(mid.subtract(up.scale(0.8)), 0, 0, mid.add(s), 1, 0, mid.add(up), 1, 1, mid.subtract(s), 0, 1);
+        }
+        k.of(Strike.STAR, 0.15F, seed, col, a, 0.7F).facing(mid, 0.55);
+        k.of(Strike.CIRCLE, come, seed, col, 0.8F, 0.7F).plate(c.add(0, 0.06, 0), x, z, 0.9);
+        if (kind.equals("vine")) {
+            k.of(Strike.CIRCLE, come, seed + 3, 0x80FF80, 0.6F, 0.45F).plate(c.add(0, 0.09, 0), x, z, 3.5);
+        }
+    }
+
+    private static int blend(int c, int o, float f) {
+        int r = (int) Mth.lerp(f, c >> 16 & 255, o >> 16 & 255), g = (int) Mth.lerp(f, c >> 8 & 255, o >> 8 & 255), b = (int) Mth.lerp(f, c & 255, o & 255);
+        return r << 16 | g << 8 | b;
+    }
+
     static boolean draw(Strike k, Vec3 cp, RelicClient.Shape s, float age) {
         float t = Mth.clamp(age / s.life, 0F, 1F);
         Vec3 c = s.at.subtract(cp), d = s.dir.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : s.dir.normalize(), up = new Vec3(0, 1, 0), x = new Vec3(1, 0, 0), z = new Vec3(0, 0, 1);

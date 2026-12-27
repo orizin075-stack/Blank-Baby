@@ -393,11 +393,20 @@ public final class RelicClient {
             RelicV9.Tech t = RelicV9.tech(en.getValue().index());
             if (ent != null && t != null) {
                 float f = Mth.clamp((now - en.getValue().start() + partial) / Math.max(1F, en.getValue().release() - en.getValue().start()), 0, 1);
-                RelicShapes.telegraph(vc, m, cp, ent, t, f, partial, now);
+                if (lit) {
+                    RelicLight.ready(strike, cp, ent, t, f, partial, now);
+                } else {
+                    RelicShapes.telegraph(vc, m, cp, ent, t, f, partial, now);
+                }
             }
         }
         for (Thing t : THINGS.values()) {
-            RelicShapes.thing(vc, m, cp, t.kind, t.colour, t.was.lerp(t.at, Mth.clamp(partial, 0, 1)), t.radius, now - t.born + partial, t.hp);
+            Vec3 at = t.was.lerp(t.at, Mth.clamp(partial, 0, 1));
+            if (lit) {
+                RelicLight.thing(strike, cp, t.kind, t.colour, at, t.radius, now - t.born + partial, t.hp);
+            } else {
+                RelicShapes.thing(vc, m, cp, t.kind, t.colour, at, t.radius, now - t.born + partial, t.hp);
+            }
         }
         buffers.endBatch(RenderType.lightning());
         strike.end(m, jp.oror.reborn.fx.client.Strike.clock(partial));

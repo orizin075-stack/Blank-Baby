@@ -54,6 +54,22 @@ window.show = (vsh, fsh, scene) => {
     cell(5, () => { for (let i = 0; i < 60; i++) { const a = i * 2.4, r = .6 + (i % 11) * .42, o = [Math.cos(a) * r * 1.3, 1.7 + Math.sin(a) * r * .8, Math.sin(i * 7.1) * 1.6]; add(face(o, N([Math.cos(i), Math.sin(i * 1.7), .3]), N([-Math.sin(i), Math.cos(i * 1.3), .6]), .12 + (i % 6) * .06), col.blue, .3, 4, i); } add(face([0, 1.7, 0], [1, 0, 0], [0, 1, 0], 3.4), col.blue, .16, 5, 8, 1.4); });
     cell(6, () => { cut(col.red, .3, 30, 3.4, 2.1, 5); cut(col.red, .22, 150, 3.4, 2.1, 9); }); cell(7, () => add(strip(24, t => [[-4 + 8 * t, 1.0, -2 + 4 * t], [-4 + 8 * t, 2.6, -2 + 4 * t]]).map(([p, q]) => [p, [q[0] * 9, q[1]]]), col.gold, .4, 2));
   }
+  if (scene === 'ready') {                                                       // before the blow: the ground it will take, the light that gathers in the hand; what stands about him afterwards; a field
+    const Hh = i => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); }, bm = (p, q, w, c0, age, sd, pw) => { const d = N(V(q, p, -1)), m = V(p, V(q, p, -1), .5), n = N(X(d, V(eye, m, -1))).map(x => x * w / 2), L = Math.hypot(...V(q, p, -1)); add(strip(8, t => { const o = V(p, d, t * L); return [V(o, n), V(o, n, -1)]; }).map(([m_, uv]) => [m_, [uv[0] * L, uv[1]]]), c0, age, 2, sd, pw); };
+    const star = (o, r, c0, age, pw) => { const d = N(V(o, eye, -1)), u = N(X(d, [0, 1, 0])); add(face(o, u, N(X(u, d)), r), c0, age, 5, 5, pw); };
+    const hand = (c0, f) => { const o = [.42, 1.15, .55], orb = .22 + .5 * f; star(o, orb * 1.5, c0, .14, .9); for (let i = 0; i < 7; i++) { const p = (3.7 * 1.1 + i / 7) % 1, a = Hh(i) * 6.28, e = (Hh(i + 9) - .5) * 2.4, w = [Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)]; star(V(o, w, .3 + 1.5 * (1 - p)), .1 + .16 * p, c0, .2, .9 * p); } };
+    const thread = (p, q, sd, w, c0, al) => add(strip(24, t => { const o = V(p, V(q, p, -1), t); return [V(o, sd, w), o]; }), c0, .17, 0, 3, al);
+    const man = () => bm([0, 0, 0], [0, 1.8, 0], .5, [.4, .4, .45], .4, 1, .4);
+    cell(0, () => { const w = 2.4, L = 5; for (const g of [-1, 1]) thread([g * w / 2, .06, .4], [g * w / 2, .06, -L], [-g, 0, 0], .4, col.gold, .9); for (let i = 0; i < 3; i++) { const q = (.2 + i / 3) % 1 * L; add(arc([0, .06, .6 - q], [0, 0, -1], [1, 0, 0], w * .52, .5, -.95, .95, .02), col.gold, .4, 1, 3 + i, .8); } hand(col.gold, .8); });
+    cell(1, () => { const R = 4.4; add(strip(36, t => { const a = -Math.PI / 2 - .96 + 1.92 * t, d = [Math.cos(a), 0, Math.sin(a)]; return [V([0, .06, 0], d, R - 1.5), V([0, .06, 0], d, R)]; }), col.red, .18, 0, 3, .9); for (const g of [-1, 1]) { const a = -Math.PI / 2 + g * .96; thread([Math.cos(a) * .8, .06, Math.sin(a) * .8], [Math.cos(a) * R, .06, Math.sin(a) * R], [Math.sin(a) * g, 0, -Math.cos(a) * g], .3, col.red, .7); } hand(col.red, .8); });
+    cell(2, () => { add(ring([0, .05, 0], 3.4, 1.1), col.blue, .16, 3, 3, .8); hand(col.blue, .5); });
+    cell(3, () => { add(face([0, .06, -1.5], [1, 0, 0], [0, 0, 1], 2.4), col.violet, .4, 7, 3, 1); add(ring([0, .06, -1.5], 1.3, .7), col.violet, .15, 3, 4, .8); hand(col.violet, .7); });
+    const cry = (o, c0, hi) => { for (let j = 0; j < 3; j++) { const a = .5 + j * Math.PI / 3, u = [Math.cos(a) * .3, 0, Math.sin(a) * .3], v = [0, .72, 0], P4 = [[V(o, v, -.8), [0, 0]], [V(o, u), [1, 0]], [V(o, v), [1, 1]], [V(o, u, -1), [0, 1]]]; add([P4[0], P4[1], P4[2], P4[0], P4[2], P4[3]], j === 1 ? hi : c0, .25, 4, 3 + j, .9); } star(o, .55, c0, .15, .7); add(face([o[0], .06, o[2]], [1, 0, 0], [0, 0, 1], .9), c0, .3, 7, 3, .7); };
+    cell(4, () => { cry([-2, 1, 0], col.violet, col.white); cry([2, 1.1, -1], col.violet, col.white); cry([0, 1, 1.4], col.violet, col.white); });
+    cell(5, () => { cry([-1.4, 1, 0], col.gold, col.white); add(ring([-1.4, 1, 0], .01, .005), col.gold, .3, 3); cry([1.6, 1, .5], col.green, col.white); add(face([1.6, .07, .5], [1, 0, 0], [0, 0, 1], 2.6), col.green, .3, 7, 5, .45); });
+    cell(6, () => { add(face([0, .06, 0], [1, 0, 0], [0, 0, 1], 3.6), col.blue, .3, 7, 6, .7); });
+    cell(7, () => { add(face([0, .06, 0], [1, 0, 0], [0, 0, 1], 3.6), col.gold, .3, 7, 2, .7); add(face([0, 3, 0], [1, 0, 0], [0, 0, 1], 2.8), col.gold, .3, 7, 8, .5); });
+  }
   if (scene === 'kinds') {
     cell(0, () => { const o = [0, 1.3, 0]; add(arc(o, [0, 1, 0], [1, 0, 0], 2.2, 1.2, -1.35, 1.35, .1), col.gold, .4, 1); });
     cell(1, () => add(strip(24, t => [[-4 + 8 * t, .9, -2 + 4 * t], [-4 + 8 * t, 2.1, -2 + 4 * t]]).map(([p, q]) => [p, [q[0] * 9, q[1]]]), col.violet, .4, 2));
