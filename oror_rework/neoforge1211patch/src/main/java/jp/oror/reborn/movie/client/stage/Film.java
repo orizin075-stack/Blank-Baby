@@ -105,7 +105,7 @@ public final class Film {
         int room, into, into2 = -1, n, dots, seed;
         double on0 = -1e9, on1 = 1e9;
         Track at, rot, size, tint, light, alpha, go, mix, bare, wind, walk;
-        float[] mid, amb, lamp, other, dir, box, edge;
+        float[] mid, amb, lamp, other, dir, box, edge, eyes;
         boolean out, face, over, solid, nofog, both;
         double r, r0, speed, high, dur, spread, big, fall, drag, delay, close, tall, rise, spin;
         String key;
@@ -233,6 +233,7 @@ public final class Film {
             t.other = fs(o, "other", 1, 1, 1);
             t.dir = fs(o, "dir", 0, 1, 0);
             t.box = fs(o, "box");
+            t.eyes = fs(o, "eyes");
             t.edge = fs(o, "edge", 1, .9F, .6F);
             t.out = b(o, "out");
             t.face = b(o, "face");
@@ -258,7 +259,7 @@ public final class Film {
                 o.getAsJsonArray("blocks").forEach(x -> t.blocks.add(x.getAsString()));
             }
             if ("set".equals(t.k)) {
-                t.key = t.src + Arrays.toString(t.amb) + Arrays.toString(t.lamp) + t.out;
+                t.key = t.src + Arrays.toString(t.amb) + Arrays.toString(t.lamp) + t.out + Arrays.hashCode(t.eyes);
             }
             if (o.has("pose")) {
                 JsonArray a = o.getAsJsonArray("pose");
@@ -366,7 +367,7 @@ public final class Film {
         for (Thing t : sets) {
             MAKING.computeIfAbsent(t.key, k -> CompletableFuture.supplyAsync(() -> {
                 try {
-                    return Place.read(t.src).lay(t.amb, t.lamp, t.out);
+                    return Place.read(t.src).lay(t.amb, t.lamp, t.out, t.eyes);
                 } catch (java.io.IOException | RuntimeException ex) {
                     org.slf4j.LoggerFactory.getLogger("OROR Film").error("set {}", t.src, ex);
                     return null;

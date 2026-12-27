@@ -216,8 +216,13 @@ final class Place {
         return f == Direction.UP ? 1F : f == Direction.DOWN ? 0.5F : f.getAxis() == Direction.Axis.Z ? 0.8F : 0.6F;
     }
 
-    /** amb, lamp: the colour of its day and of its lamps; out: only what is seen from without. */
-    Laid lay(float[] amb, float[] lampC, boolean out) {
+    /** amb, lamp: the colour of its day and of its lamps; out: only what is seen from without; eyes: the places from which it is ever seen (x y z, ...), or none said: a face that looks away from all of them is not laid. */
+    Laid lay(float[] amb, float[] lampC, boolean out, float[] eyes) {
+        float[] lo = {1e9F, 1e9F, 1e9F}, hi = {-1e9F, -1e9F, -1e9F};
+        for (int k = 0; k < eyes.length; k++) {
+            lo[k % 3] = Math.min(lo[k % 3], eyes[k]);
+            hi[k % 3] = Math.max(hi[k % 3], eyes[k]);
+        }
         Look[] look = new Look[this.pal.size()];
         for (int k = 1; k < look.length; k++) {
             look[k] = this.pal.get(k) == null ? null : new Look(this.pal.get(k));
@@ -290,6 +295,12 @@ final class Place {
                     continue;
                 }
                 Direction f = k == 6 ? null : Direction.from3DDataValue(k);
+                if (f != null && eyes.length > 0) {
+                    int ax = f.getAxis().ordinal(), c0 = ax == 0 ? x : ax == 1 ? y : z;
+                    if (f.getAxisDirection() == Direction.AxisDirection.POSITIVE ? hi[ax] < c0 + .9F : lo[ax] > c0 + .1F) {
+                        continue;
+                    }
+                }
                 int q = f == null ? j : this.i(x + f.getStepX(), y + f.getStepY(), z + f.getStepZ());
                 if (f != null && q >= 0) {
                     Look near = look[this.at[q] & 0xFFFF];

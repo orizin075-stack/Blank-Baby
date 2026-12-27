@@ -1,68 +1,51 @@
 C 40 fill ~-4 ~ ~-4 ~70 ~ ~70 minecraft:grass_block
 C 20 kill @e[type=!minecraft:player]
+C 4 place feature minecraft:oak ~14 ~1 ~14
+C 4 place feature minecraft:oak ~52 ~1 ~16
+C 4 place feature minecraft:oak ~20 ~1 ~44
+C 4 place feature minecraft:oak ~48 ~1 ~46
+C 4 place feature minecraft:oak ~10 ~1 ~30
+C 4 place feature minecraft:oak ~58 ~1 ~32
+C 4 place feature minecraft:oak ~24 ~1 ~8
+C 4 place feature minecraft:oak ~42 ~1 ~8
 C 10 kill @e[type=!minecraft:player]
-M art_kokuhaku 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate kokuhaku
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_ouroboros 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate ouroboros
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_elseria 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate elseria
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_lucifara 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate lucifara
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_yggdrasil 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate yggdrasil
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_merlinus 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate merlinus
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_enkou 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate enkou
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_riha 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate riha
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_taika 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate taika
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_mels 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate mels
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_magna_mater 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate magna_mater
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_teia 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate teia
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_nun 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate nun
-C 160 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-M art_tenki 30 1 20 0 4 12,34,56,82,95,101,122,170 oror ultimate tenki
-C 160 kill @e[type=!minecraft:player]
-C 20 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~40 {NoAI:1b}
-M god_kokuhaku 32 1 28 0 0 14,40,58,66,100,150,200,240 oror domain film intro
-M fall_kokuhaku 32 1 28 0 0 30,60,80,110,160 oror domain film fall
-M dom_kokuhaku 32 1 28 0 -20 90,130,200 oror domain open
+C 30 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
+M real_kokuhaku 32 1 34 180 0 10,33,36,39,48,56,64,74,84,94,102,108,114,117,122,132,150,185 oror domain film intro
 C 60 kill @e[type=!minecraft:player]
-C 20 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:ouroboros ~32 ~1 ~40 {NoAI:1b}
-M god_ouroboros 32 1 28 0 0 14,40,58,66,100,150,200,240 oror domain film intro
-M fall_ouroboros 32 1 28 0 0 30,60,80,110,160 oror domain film fall
-M dom_ouroboros 32 1 28 0 -20 90,130,200 oror domain open
+C 10 kill @e[type=!minecraft:player]
+C 30 summon oror_supreme_bosses:ouroboros ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
+M real_ouroboros 32 1 34 180 0 10,17,22,32,44,52,60,72,84,98,109,116,122,126,132,138,146,150,156,166,178,184,192,212 oror domain film intro
 C 60 kill @e[type=!minecraft:player]
-C 20 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:demiurgos ~32 ~1 ~40 {NoAI:1b}
-M god_demiurgos 32 1 28 0 0 14,40,58,66,100,150,200,240 oror domain film intro
-M fall_demiurgos 32 1 28 0 0 30,60,80,110,160 oror domain film fall
-M dom_demiurgos 32 1 28 0 -20 90,130,200 oror domain open
-C 60 kill @e[type=!minecraft:player]
-C 20 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:brutality ~32 ~1 ~40 {NoAI:1b}
-M god_brutality 32 1 28 0 0 14,40,58,66,100,150,200,240 oror domain film intro
-M fall_brutality 32 1 28 0 0 30,60,80,110,160 oror domain film fall
-M dom_brutality 32 1 28 0 -20 90,130,200 oror domain open
-C 60 kill @e[type=!minecraft:player]
+C 3 summon oror_supreme_bosses:kokuhaku ~26 ~1 ~20 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:fallen_savior ~29 ~1 ~20 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:huang_linghua ~32 ~1 ~20 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:merlinus ~35 ~1 ~20 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:mary_sue ~38 ~1 ~20 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:valeria ~26 ~1 ~24 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:tenki ~29 ~1 ~24 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:elseria ~32 ~1 ~24 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:taika ~35 ~1 ~24 {NoAI:1b,Rotation:[0f,0f]}
+C 3 summon oror_supreme_bosses:brutality ~38 ~1 ~24 {NoAI:1b,Rotation:[0f,0f]}
+C 60 time set noon
+V stand_a 32.5 1.2 29.5 180 4
+V stand_b 32.5 3 34 180 12
+V stand_c 27 1.6 23.5 150 6
+V stand_d 33 1.6 23.2 170 6
+C 10 kill @e[type=!minecraft:player]
+C 4 summon oror_supreme_bosses:kokuhaku ~20 ~1 ~20
+C 4 summon minecraft:iron_golem ~20 ~1 ~26 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000.0}]}
+C 4 summon oror_supreme_bosses:fallen_savior ~28 ~1 ~20
+C 4 summon minecraft:iron_golem ~28 ~1 ~26 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000.0}]}
+C 4 summon oror_supreme_bosses:huang_linghua ~36 ~1 ~20
+C 4 summon minecraft:iron_golem ~36 ~1 ~26 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000.0}]}
+C 4 summon oror_supreme_bosses:merlinus ~44 ~1 ~20
+C 4 summon minecraft:iron_golem ~44 ~1 ~26 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000.0}]}
+V fight_0 24 1.8 23 100 6
+V fight_1 32 1.8 23 90 6
+V fight_2 40 1.8 23 100 6
+V fight_3 48 1.8 23 90 6
+V fight_4 24 1.8 23 100 6
+V fight_5 32 1.8 23 90 6
+V fight_6 40 1.8 23 100 6
+V fight_7 48 1.8 23 90 6
+C 10 kill @e[type=!minecraft:player]

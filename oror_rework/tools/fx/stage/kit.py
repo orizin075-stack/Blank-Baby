@@ -23,13 +23,34 @@ def step(l, a=.55):
     return P(leg_l=[-a * l, 0, -.02], leg_r=[a * l, 0, .02], shin_l=[.12 if l > 0 else .42, 0, 0], shin_r=[.42 if l > 0 else .12, 0, 0])
 
 
+def ease(m, u):
+    u = max(0, min(1, u)); return dict(l=lambda: u, i=lambda: u ** 3, o=lambda: 1 - (1 - u) ** 3, e=lambda: 1 if u >= 1 else 1 - 2 ** (-10 * u), b=lambda: 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2, h=lambda: 0).get(m, lambda: u * u * (3 - 2 * u))()
+def track(tr, t, d=None):
+    """As player.js and Track.java read it."""
+    if tr is None: return d
+    if not isinstance(tr, (list, tuple)): return [tr]
+    if not isinstance(tr[0], (list, tuple)): return list(tr)
+    v = lambda i: [x for x in tr[i][1:] if not isinstance(x, str)]; n = len(tr)
+    if t <= tr[0][0]: return v(0)
+    if t >= tr[-1][0]: return v(n - 1)
+    i = 0
+    while i < n - 2 and t >= tr[i + 1][0]: i += 1
+    a, b, m, h = v(i), v(i + 1), tr[i][-1] if isinstance(tr[i][-1], str) else 's', tr[i + 1][0] - tr[i][0]; u = (t - tr[i][0]) / h
+    if m == 'c':
+        p = v(i - 1) if i and tr[i - 1][0] < tr[i][0] else None; q = v(i + 2) if i + 2 < n and tr[i + 2][0] > tr[i + 1][0] else None; h0 = tr[i][0] - tr[i - 1][0] if p else h; h1 = tr[i + 2][0] - tr[i + 1][0] if q else h; o = []
+        for j in range(min(len(a), len(b))): s = b[j] - a[j]; m0 = ((a[j] - p[j]) / h0 * h + s / h * h0) / (h0 + h) * h if p else s; m1 = ((q[j] - b[j]) / h1 * h + s / h * h1) / (h1 + h) * h if q else s; o.append((2 * u ** 3 - 3 * u * u + 1) * a[j] + (u ** 3 - 2 * u * u + u) * m0 + (3 * u * u - 2 * u ** 3) * b[j] + (u ** 3 - u * u) * m1)
+        return o
+    e = ease(m, u); return [x + (y - x) * e for x, y in zip(a, b)]
+moves = lambda tr: isinstance(tr, (list, tuple)) and len(tr) > 1 and isinstance(tr[0], (list, tuple))
+
+
 class Film:
     def __init__(self, who, ticks, kind='intro'): self.j = dict(who=who, kind=kind, ticks=ticks, rooms={'0': {}}, things=[], post=[], shake=[], poses={}, bodies=[who], sounds=[], base=[[0, 0]]); self.sets = {}; self.pre = []; self.lumps = {}
     def cam(self, *k): self.j['cam'] = [list(q) for q in k]; return self
     def base(self, *k): self.j['base'] = [list(q) for q in k]; return self
     def room(self, n, sky=None, fog=(40, 120), **kw): self.j['rooms'][str(n)] = dict(sky=sky, fog=fog, **kw); return self
     def pose(self, **kw): self.j['poses'].update(kw); return self
-    def _mesh(self, src, amb, lamp, piece=None, out=True): k = f'{src}|{amb}|{lamp}|{piece}|{out}'; self.sets.setdefault(k, (src, amb, lamp, piece, out)); return k
+    def _mesh(self, src, amb, lamp, piece=None, out=True, eyes=None): k = f'{src}|{amb}|{lamp}|{piece}|{out}|{hash(eyes)}'; self.sets.setdefault(k, (src, amb, lamp, piece, out, eyes)); return k
     def set(self, src, at=(0, 0, 0), mid=None, amb=(1, 1, 1), lamp=(1, .72, .38), out=True, piece=None, pre=False, **kw):
         o = got(src); mid = mid if mid is not None else [o.w / 2, 0, o.d / 2]; t = dict(k='set', src=src, at=at, mid=list(mid), amb=list(amb), lamp=list(lamp), out=out, mesh=self._mesh(src, tuple(amb), tuple(lamp), piece, out), **kw)
         if piece: t['piece'] = piece
@@ -47,8 +68,29 @@ class Film:
     def shake(self, *k): self.j['shake'] += [list(q) for q in k]; return self
     def sound(self, t, name, vol=1, pitch=1): self.j['sounds'].append([t, name, vol, pitch]); return self
 
+    def eyes(self):
+        """From where each set that stands still is ever seen, in its own blocks: a face that looks away from all of these is not laid at all."""
+        base = lambda t: [b for b in self.j['base'] if t >= b[0]][-1][1]
+        def wanted(t):
+            out, todo = set(), [base(t)] + [o['behind'] for o in self.j['post'] if 'behind' in o and o['on'][0] <= t < o['on'][1]]
+            while todo:
+                n = todo.pop()
+                if n in out: continue
+                out.add(n); todo += [o['into'] for o in self.j['things'] if o['k'] == 'pane' and (o.get('room') or 0) == n and o['on'][0] <= t < o['on'][1]]
+            return out
+        T = np.arange(0, self.j['ticks'], 2); W = [wanted(t) for t in T]; C = [track(self.j['cam'], t) for t in T]
+        for o in self.j['things']:
+            if o['k'] != 'set' or not o.get('room') or any(moves(o.get(q)) for q in ('at', 'rot', 'size')): continue
+            a, ro, sz = track(o.get('at'), 0, [0, 0, 0]), track(o.get('rot'), 0, [0, 0, 0]), track(o.get('size'), 0, [1])[0]; y = math.radians(ro[0])
+            if any(ro[1:]): continue
+            P = [np.array(c[:3]) - a for c, w in zip(C, W) if o['room'] in w]
+            if not P: continue
+            c, s = math.cos(y), math.sin(y); L = np.array([[(p[0] * c - p[2] * s) / sz + o['mid'][0], p[1] / sz + o['mid'][1], (p[0] * s + p[2] * c) / sz + o['mid'][2]] for p in P]); L = L[np.unique(np.linspace(0, len(L) - 1, 24).astype(int))]; o['eyes'] = [round(float(x), 1) for x in L.ravel()]
+            o['mesh'] = self._mesh(o['src'], tuple(o['amb']), tuple(o['lamp']), None, o['out'], tuple(o['eyes']))
+
     # ---- for the game
     def save(self):
+        for n in {t['src'] for t in self.j['things'] if t['k'] == 'set' and t['src'].startswith('films/')}: got(n).save(n[6:])
         j = {k: v for k, v in self.j.items() if k != 'bodies'}; j['things'] = [{a: b for a, b in t.items() if a != 'mesh'} for t in j['things']]
         def tidy(x): return {a: tidy(b) for a, b in x.items() if b is not None} if isinstance(x, dict) else [tidy(b) for b in x] if isinstance(x, (list, tuple)) else (round(x, 4) if isinstance(x, float) else x)
         os.makedirs(B.FILMS, exist_ok=True); p = os.path.join(B.FILMS, f"{j['kind']}_{j['who']}.json"); open(p, 'w', encoding='utf8').write(json.dumps(tidy(j), ensure_ascii=False, separators=(',', ':'))); return p
@@ -56,11 +98,11 @@ class Film:
     # ---- for the previewer
     def pack(self, d):
         import re, time
-        os.makedirs(d, exist_ok=True); P = B.Pictures(); sets = {}; t0 = time.time(); allk = dict(self.sets)
-        for i, (k, (src, amb, lamp, piece, out)) in enumerate(allk.items()):
+        os.makedirs(d, exist_ok=True); P = B.Pictures(); sets = {}; t0 = time.time(); used = {t.get('mesh') for t in self.pre + self.j['things']}; allk = {k: v for k, v in self.sets.items() if k in used}; self.own = {}
+        for i, (k, (src, amb, lamp, piece, out, eyes)) in enumerate(allk.items()):
             o = got(src); m = None
             if piece: x = np.meshgrid(np.arange(o.h) + .5, np.arange(o.d) + .5, np.arange(o.w) + .5, indexing='ij'); nx, ny, nz, dd, sd = piece; m = ((nx * x[2] + ny * x[0] + nz * x[1] - dd) * sd) > 0
-            p, u, c = B.bake(o, P, amb, lamp, m, out); open(f'{d}/s{i}.bin', 'wb').write(p.astype('<f4').tobytes() + u.astype('<f4').tobytes() + c.tobytes()); sets[k] = dict(file=f's{i}.bin', faces=len(p) // 4, src=src)
+            p, u, c = B.bake(o, P, amb, lamp, m, out, eyes); self.own[k] = B.bake.own; open(f'{d}/s{i}.bin', 'wb').write(p.astype('<f4').tobytes() + u.astype('<f4').tobytes() + c.tobytes()); sets[k] = dict(file=f's{i}.bin', faces=len(p) // 4, src=src)
         for n, bl in self.lumps.items(): sets[n] = dict(pics=[[[P.of(B.Set(1, 1, 1).pal and ('minecraft:' + b if ':' not in b else b), s) % B.ATLAS, P.of('minecraft:' + b if ':' not in b else b, s) // B.ATLAS] for s in (0, 1)] for b in bl], atlas=B.ATLAS)
         from PIL import Image
         Image.fromarray(P.im).save(f'{d}/atlas.png'); json.dump(sets, open(f'{d}/sets.json', 'w')); j = dict(self.j); j['things'] = self.pre + j['things']; json.dump(j, open(f'{d}/film.json', 'w'))
@@ -79,12 +121,27 @@ class Film:
         json.dump(S, open(f'{d}/shaders.json', 'w')); print(self.j['who'], len(sets), 'sets', sum(v.get('faces', 0) for v in sets.values()), 'faces', round(time.time() - t0, 1), 's')
 
 
+    def trim(self, d, over=6000, step=1, spread=0):
+        """The sets as light as they can be: of each only what the eye ever sees (kept as films/<who>_<n>)."""
+        import subprocess, time
+        t0 = time.time(); names = [k for k in self.own if len(self.own[k]) > over and any(t.get('mesh') == k and t.get('room') for t in self.j['things']) and not any(t.get('mesh') == k and not t.get('room') for t in self.pre + self.j['things'])]; json.dump(names, open(f'{d}/trim.json', 'w')); print('to trim', len(names))
+        if not names: return self.eyes()
+        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stage.js'), d, f'{d}/seen.json', 'seen', str(step)], check=True, timeout=110, stdout=subprocess.DEVNULL); R = json.load(open(f'{d}/seen.json')); size = 0
+        for i, (k, s) in enumerate(zip(names, R)):
+            b = np.frombuffer(s.encode('latin1'), np.uint8) - 48; m = ((b[:, None] >> np.arange(6)) & 1).astype(bool).ravel()[:len(self.own[k])]; src, amb, lamp, piece, out, _ = self.sets[k]; o, at = B.trimmed(got(src), self.own[k], m, spread); n = made(f"{self.j['who']}_{i}", o); size += len(o.pal)
+            for t in self.j['things']:
+                if t.get('mesh') == k: t['src'] = n; t['mid'] = [a - b for a, b in zip(t['mid'], at)]; t['mesh'] = self._mesh(n, tuple(t['amb']), tuple(t['lamp']), None, out)
+            print('  ', src, len(self.own[k]), 'faces, seen', int(m.sum()))
+        self.eyes()
+        print(self.j['who'], 'trimmed', round(time.time() - t0, 1), 's')
+
+
 HIGH = {c['id']: c['height'] for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
 GOT = {}
 def got(src):
     if src not in GOT: GOT[src] = B.load(src)
     return GOT[src]
-def made(name, o): GOT['films/' + name] = o; o.save(name); return 'films/' + name
+def made(name, o): GOT['films/' + name] = o; return 'films/' + name
 
 # ------------------------------------------------------------------------------------------------ land
 def noise(w, d, cell, seed):

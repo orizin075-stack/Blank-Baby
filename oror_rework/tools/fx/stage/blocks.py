@@ -167,7 +167,7 @@ def corners(f, b):
             4: ([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], [(z0, 16 - y0), (z1, 16 - y0), (z1, 16 - y1), (z0, 16 - y1)]), 5: ([(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], [(16 - z1, 16 - y0), (16 - z0, 16 - y0), (16 - z0, 16 - y1), (16 - z1, 16 - y1)])}[f]
 
 
-def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False):
+def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False, eyes=None):
     """-> positions (n, 3), uv (n, 2), colour (n, 4 bytes): four to a face. piece: only where this is true."""
     a = o.at; H, D, W = a.shape; full = np.zeros(len(o.pal), bool); lit = np.zeros(len(o.pal), int); shp = [None] * len(o.pal); see = np.zeros(len(o.pal), bool)
     for i, n in enumerate(o.pal):
@@ -186,9 +186,11 @@ def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False):
         m = np.where(open_ | (lit[P] > 0), m, 0); 
         if (m == L).all(): break
         L = m
-    pos, uv, col = [], [], []; amb = np.array(amb, float); glow = np.array(glow, float)
+    pos, uv, col, own_ = [], [], [], []; amb = np.array(amb, float); glow = np.array(glow, float)
+    E = None if eyes is None else np.array(eyes, float).reshape(-1, 3)
     def add(ys, zs, xs, f, box, tile, ao=True, own=0):
         """A face for each of these places."""
+        if E is not None and len(ys): ax = (1, 1, 2, 2, 0, 0)[f]; pl = (ys, ys, zs, zs, xs, xs)[f] + (box[1], box[4], box[2], box[5], box[0], box[3])[f] / 16; q_ = E[:, ax].max() > pl - .1 if f % 2 else E[:, ax].min() < pl + .1; ys, zs, xs = ys[q_], zs[q_], xs[q_]
         if not len(ys): return
         (dx, dy, dz), sh = FACE[f]; cs, uvs = corners(f, box); n = len(ys); q = np.zeros((n, 4, 3), np.float32); t = np.zeros((n, 4, 2), np.float32); c = np.ones((n, 4, 3))
         base = np.stack([xs, ys, zs], 1).astype(np.float32); nx, ny, nz = xs + dx + 1, ys + dy + 1, zs + dz + 1; lm = L[ny, nz, nx]; tx, ty = tile % ATLAS, tile // ATLAS
@@ -201,15 +203,15 @@ def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False):
                 else: u, w, uw = (0, s[2], 0), (s[1], 0, 0), (s[1], s[2], 0)
                 fa, fb, fc = (F[ny + o_[0], nz + o_[1], nx + o_[2]] for o_ in (u, w, uw)); dark = np.where(fa & fb, 3, fa * 1 + fb * 1 + fc * 1); ll = (lm + sum(L[ny + o_[0], nz + o_[1], nx + o_[2]] for o_ in (u, w, uw))) / np.maximum(1, 4 - (fa * 1 + fb * 1 + fc * 1)); ll = np.maximum(ll, lm * .8)
             g = (np.maximum(ll, own) / 15) ** 1.6; c[:, k] = sh * (1 - .17 * dark)[:, None] * amb + g[:, None] * glow * (.55 + .45 * sh)
-        pos.append(q); uv.append(t); col.append(c)
+        pos.append(q); uv.append(t); col.append(c); own_.append(np.stack([xs, ys, zs], 1))
     for i in np.unique(a):
-        if not i: continue
+        if not i or o.pal[i] == FILL: continue
         n = o.pal[i]; ys, zs, xs = np.nonzero(a == i); s = shp[i]; tt, ts = pics.of(n, 0), pics.of(n, 1); own = lit[i]
         if s == 'cross':
             for (x0, z0, x1, z1) in ((1, 1, 15, 15), (1, 15, 15, 1)):
                 m = len(ys); q = np.zeros((m, 4, 3), np.float32); t = np.zeros((m, 4, 2), np.float32); tx, ty = ts % ATLAS, ts // ATLAS; lm = L[ys + 1, zs + 1, xs + 1]; g = (np.maximum(lm, own) / 15) ** 1.6
                 for k, (x, y, z, u, v) in enumerate(((x0, 0, z0, .02, 15.98), (x1, 0, z1, 15.98, 15.98), (x1, 16, z1, 15.98, .02), (x0, 16, z0, .02, .02))): q[:, k] = np.stack([xs, ys, zs], 1) + np.array([x, y, z], np.float32) / 16; t[:, k] = ((tx * 16 + u) / (ATLAS * 16), (ty * 16 + v) / (ATLAS * 16))
-                pos.append(q); uv.append(t); col.append(np.repeat((amb + g[:, None] * glow)[:, None], 4, 1))
+                pos.append(q); uv.append(t); col.append(np.repeat((amb + g[:, None] * glow)[:, None], 4, 1)); own_.append(np.stack([xs, ys, zs], 1))
             continue
         boxes = [(0, 0, 0, 16, 14 if s == 'water' else 16, 16)] if s is None or s == 'water' else s
         for bx in boxes:
@@ -224,5 +226,25 @@ def bake(o, pics, amb=(1, 1, 1), glow=(1.0, .72, .38), piece=None, out=False):
                     y, z, x = y[ok], z[ok], x[ok]
                 if s == 'water' and f != 1: continue
                 add(y, z, x, f, bx, tt if f < 2 else ts, whole, own)
+    bake.own = np.zeros((0, 3), np.int32)
     if not pos: return np.zeros((0, 3), np.float32), np.zeros((0, 2), np.float32), np.zeros((0, 4), np.uint8)
+    bake.own = np.concatenate(own_).astype(np.int32)                                              # whose each face is
     p, t, c = np.concatenate(pos).reshape(-1, 3), np.concatenate(uv).reshape(-1, 2), np.concatenate(col).reshape(-1, 3); return p, t, np.concatenate([np.clip(c * 255, 0, 255).astype(np.uint8), np.full((len(c), 1), 255, np.uint8)], 1)
+
+
+FILL = 'minecraft:barrier'                                                                        # stands where a block hides what is behind it and is never seen itself (Place.Look: whole, without a face)
+def trimmed(o, own, seen, spread=1):
+    """Of that set only what the film's eye ever sees. -> the set, where its corner was."""
+    from scipy import ndimage
+    has = np.zeros(o.at.shape, bool); has[own[:, 1], own[:, 2], own[:, 0]] = True; v = np.zeros(o.at.shape, bool); q = own[seen]; v[q[:, 1], q[:, 2], q[:, 0]] = True
+    c = ndimage.convolve(v.astype(np.int16), np.ones((3, 3, 3), np.int16), mode='constant'); v |= has & (c >= 5)                                                     # (what is seen all about it was only missed between two looks)
+    if spread: v = ndimage.binary_dilation(v, np.ones((3, 3, 3), bool), iterations=spread) & has
+    full = np.array([bool(n) and shape(n) is None and not clear(n) for n in o.pal]); lit = np.array([bool(n) and lamp(n) > 0 for n in o.pal]); near = ndimage.binary_dilation(v, np.ones((3, 3, 3), bool)); fill = near & ~v & full[o.at]; lamps = lit[o.at] & ~v & ndimage.binary_dilation(v, np.ones((3, 3, 3), bool), iterations=6)
+    a = np.where(v | lamps, o.at, 0); a[fill & ~lamps] = o.s(FILL); w = np.argwhere(a > 0); lo, hi = w.min(0), w.max(0) + 1; n = Set(hi[2] - lo[2], hi[0] - lo[0], hi[1] - lo[1]); n.pal, n.idx = list(o.pal), dict(o.idx); n.at = a[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]].copy(); return n, (int(lo[2]), int(lo[0]), int(lo[1]))
+
+
+def small(o, k=2):
+    """The same at a k-th of its size: for what is seen as a toy."""
+    H, D, W = [(x + k - 1) // k for x in o.at.shape]; p = np.zeros((H * k, D * k, W * k), np.int32); p[:o.h, :o.d, :o.w] = o.at; full = np.array([bool(n) and shape(n) is None for n in o.pal]); c = p.reshape(H, k, D, k, W, k).transpose(0, 2, 4, 1, 3, 5).reshape(H, D, W, k ** 3); f = np.where(full[c], c, 0); best = np.zeros((H, D, W), np.int32); most = np.zeros((H, D, W), np.int32)
+    for j in range(k ** 3): m = (f == f[..., j:j + 1]).sum(-1) * (f[..., j] > 0); b = m > most; best[b] = f[..., j][b]; most[b] = m[b]
+    n = Set(W, H, D); n.pal, n.idx = list(o.pal), dict(o.idx); n.at = np.where((c > 0).sum(-1) >= k ** 3 // 2, best, 0); return n

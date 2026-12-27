@@ -179,9 +179,9 @@ def ouroboros():
     # all of them, small, go round it and into it
     M = [('growth/folk_wa/keep', (1.05, .95, .95)), ('growth/folk_sand/keep', (1.1, 1.05, .95)), ('fleet/folk', (1, .9, .85)), ('growth/folk_heian/keep', (1, .8, .6)), ('growth/folk_snow/keep', (.7, .8, 1.05)), ('growth/dark/keep', (.8, .55, .5))]
     for i, (k2, am) in enumerate(M):
-        q = got(k2); a0 = i / 6 * 2 * math.pi; tr = []
+        k2 = made('ouroboros_toy_' + str(i), B.small(got(k2), 3 if 'keep' in k2 else 2)); big_ = 3 if 'fleet' not in M[i][0] else 2; q = got(k2); a0 = i / 6 * 2 * math.pi; tr = []
         for j in range(13): t = 131 + j * 1.7; u = j / 12; a = a0 + u * 7.5; rr = 17 * (1 - u ** 2.4) + .05; tr.append([t, C[0] + math.cos(a) * rr, C[1] + math.sin(a) * rr, C[2] + 3 + 2 * math.sin(a * 2), 'l'])
-        f.set(k2, at=tr, mid=(q.w / 2, q.h / 2, q.d / 2), on=[131, 152], size=[[131, .02, 'o'], [136, .085 if 'keep' in k2 else .13, 's'], [146, .07, 'i'], [151.5, .002]], rot=[[131, i * 60, 14, 0, 'l'], [152, i * 60 + 420, 14, 0]], amb=am, room=0)
+        f.set(k2, at=tr, mid=(q.w / 2, q.h / 2, q.d / 2), on=[131, 152], size=[[131, .02 * big_, 'o'], [136, (.085 if big_ == 3 else .13) * big_, 's'], [146, .07 * big_, 'i'], [151.5, .002]], rot=[[131, i * 60, 14, 0, 'l'], [152, i * 60 + 420, 14, 0]], amb=am, room=0)
     f.lump(['cherry_leaves', 'sand', 'orange_wool', 'snow_block', 'blackstone', 'end_stone', 'grass_block', 'gold_block'], 'gather', (132, 152), at=C, n=120, speed=1.5, big=.6, delay=8)
     f.post('tone', (134, 153), v=[[134, 0, 's'], [150, .75, 'h'], [153, .75]], tint=[1, .86, .58]); f.post('pull', (140, 154), at=[C[0], C[1], b + C[2]], v=[[140, 0, 'i'], [152, .62, 'h'], [154, .62]], tint=[1, .8, .4]); f.post('dark', (134, 172), v=[[134, 0, 's'], [150, .35, 'h'], [152, 1, 'o'], [158, .45, 's'], [172, 0]])
     f.post('flash', (152, 160), v=[[152, 1, 'o'], [160, 0]], tint=[1, .96, .86])
@@ -200,4 +200,6 @@ ALL = dict(kokuhaku=kokuhaku, ouroboros=ouroboros)
 if __name__ == '__main__':
     import subprocess
     S = sys.argv[1]
-    for w in sys.argv[2].split(','): f = ALL[w](); print(os.path.getsize(f.save()), 'bytes'); f.pack(f'{S}/film_{w}')
+    for w in sys.argv[2].split(','):
+        f = ALL[w](); d = f'{S}/film_{w}'; f.pack(d)
+        if 'trim' in sys.argv: f.trim(d); f.pack(d); print(os.path.getsize(f.save()), 'bytes', sum(1 for _ in f.j['things']), 'things')

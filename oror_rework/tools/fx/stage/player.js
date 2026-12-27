@@ -132,11 +132,23 @@ function frame(t, X, Y, rows) {
     src = T.t; }
   g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(X * W, (rows - 1 - Y) * H, W, H); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); sheet(prog.show, src);
 }
-window.run = async (T, w, h, cols, rows) => {
+const init = async (w, h, cols, rows) => {
   W = w; H = h; const cv = document.getElementById('c'); cv.width = W * cols; cv.height = H * rows; g = cv.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false }); film = await (await fetch('film.json')).json(); const S = await (await fetch('shaders.json')).json();
   mk('block', VS, FS); mk('flat', QV, `#version 300 es\nprecision highp float; in vec2 texCoord0; in vec4 vertexColor; uniform sampler2D T; out vec4 o; void main(){ o = texture(T, texCoord0) * vertexColor; }`); mk('show', QV, `#version 300 es\nprecision highp float; in vec2 texCoord0; in vec4 vertexColor; uniform sampler2D T; out vec4 o; void main(){ o = vec4(texture(T, texCoord0).rgb, 1.); }`); mk('pix', QV, S.pix); mk('pane', QV, S.pane); mk('post', QV, S.post);
   white = g.createTexture(); g.bindTexture(g.TEXTURE_2D, white); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST); tex.atlas = await picture('atlas.png');
   const X = await (await fetch('sets.json')).json(); for (const n in X) { if (X[n].pics) { sets[n] = X[n]; continue; } const b = await (await fetch(X[n].file)).arrayBuffer(), k = X[n].faces * 4; sets[n] = mesh(new Float32Array(b, 0, k * 3), new Float32Array(b, k * 12, k * 2), new Uint8Array(b, k * 20, k * 4), X[n].faces); }
   for (const n of film.bodies || []) rigs[n] = await rig(n);
-  T.forEach((t, i) => frame(t, i % cols, Math.floor(i / cols), rows)); g.finish(); const e = g.getError(); if (e) console.log('GL ' + e);
+};
+window.run = async (T, w, h, cols, rows) => { await init(w, h, cols, rows); T.forEach((t, i) => frame(t, i % cols, Math.floor(i / cols), rows)); g.finish(); const e = g.getError(); if (e) console.log('GL ' + e); };
+// which faces of which sets the eye ever sees (kit.py: Film.trim)
+window.seen = async (names, w, h, step) => {
+  await init(w, h, 1, 1); mk('id', `#version 300 es\nin vec3 a; in vec2 t; in vec4 c; uniform mat4 V, P; out vec2 uv; flat out uint id; void main(){ gl_Position = P * V * vec4(a, 1.); uv = t; id = uint(gl_VertexID / 4); }`, `#version 300 es\nprecision highp float; precision highp int; in vec2 uv; flat in uint id; uniform sampler2D T; uniform uint Set; out vec4 o; void main(){ if (texture(T, uv).a < .3) discard; o = vec4(float(id & 255u), float((id >> 8) & 255u), float((id >> 16) & 255u), float(Set)) / 255.; }`);
+  const marks = names.map(n => new Uint8Array(sets[n].n / 6)), ix = new Map(names.map((n, i) => [n, i])), buf = new Uint8Array(w * h * 4), sf = target(); g.bindFramebuffer(g.FRAMEBUFFER, sf.f); g.viewport(0, 0, w, h); g.enable(g.DEPTH_TEST); g.disable(g.BLEND); g.disable(g.CULL_FACE);
+  for (let t = 0; t < film.ticks; t += step) {
+    const c = at(film.cam, t), d = [c[3] - c[0], c[4] - c[1], c[5] - c[2]], yaw = Math.atan2(-d[0], d[2]), pit = -Math.atan2(d[1], Math.hypot(d[0], d[2])); let bn = 0; for (const b of film.base) if (t >= b[0]) bn = b[1]; const need = []; const want = n => { if (need.includes(n)) return; need.push(n); for (const o of film.things) if (o.k === 'pane' && (o.room || 0) === n && on(o, t)) { want(o.into); if (o.into2 !== undefined) want(o.into2); } }; want(bn); for (const o of film.post) if (on(o, t) && o.behind !== undefined) want(o.behind);
+    for (const n of need) { if (!n) continue; const L = film.things.filter(o => o.k === 'set' && o.room === n && on(o, t) && sets[o.mesh]); if (!L.length) continue; const V0 = M(rz((c[7] || 0) * R), rx(pit), ry(Math.PI + yaw), tra(-c[0], -c[1], -c[2])), sh = at((film.rooms[n] || {}).shift, t, null), V = sh ? mul(V0, tra(...sh)) : V0, P = persp((c[6] || 60) + 4, w / h, .05, 600);
+      g.clearColor(1, 1, 1, 1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); const p = prog.id; g.useProgram(p); g.uniformMatrix4fv(U(p, 'P'), false, P); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex.atlas); g.uniform1i(U(p, 'T'), 0); for (const o of L) { const i = ix.get(o.mesh); g.uniformMatrix4fv(U(p, 'V'), false, mul(V, stand(o, t))); g.uniform1ui(U(p, 'Set'), i === undefined ? 254 : i); g.bindVertexArray(sets[o.mesh].v); g.drawElements(g.TRIANGLES, sets[o.mesh].n, g.UNSIGNED_INT, 0); } g.bindVertexArray(null); g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, buf);
+      for (let k = 0; k < buf.length; k += 4) { const s = buf[k + 3]; if (s < marks.length) marks[s][buf[k] | buf[k + 1] << 8 | buf[k + 2] << 16] = 1; } }
+  }
+  const e = g.getError(); if (e) console.log('GL ' + e); return marks.map(m => { let s = ''; for (let i = 0; i < m.length; i += 6) s += String.fromCharCode(48 + (m[i] | m[i + 1] << 1 | m[i + 2] << 2 | m[i + 3] << 3 | m[i + 4] << 4 | m[i + 5] << 5)); return s; });
 };

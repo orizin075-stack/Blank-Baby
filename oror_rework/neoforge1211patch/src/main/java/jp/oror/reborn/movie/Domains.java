@@ -811,7 +811,7 @@ public final class Domains {
             return 0;
         }
         Movies.film(src.getLevel(), kind, Movies.who(x), x, x.position(), x.getYRot(), switch (kind) {
-            case "intro" -> Movies.INTRO;
+            case "intro" -> Reels.ticks("intro", Movies.who(x), Movies.INTRO);
             case "domain" -> 68;
             case "fall" -> Movies.FALL;
             case "gate" -> 90;
