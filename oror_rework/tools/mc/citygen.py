@@ -499,7 +499,7 @@ def town(c):
     t = Slum(c)
     keep = K.STYLES[:]; K.STYLES[:] = STYLES
     for x0, x1 in ((25, 70), (123, 167)):                           # (r115: clear of the wall's towers)
-        t.row(x0, x1, 129, 'south', 11, (1, 2, 3, 3)); t.row(x0, x1, 135, 'north', 9, (2, 2, 3, 1))
+        t.row(x0, x1, 129, 'south', 11, (1, 2, 3, 3)); t.row(x0, x1, 135, 'north', 8, (2, 2, 3, 1))       # (r115: a gap behind them, before the next street's houses)
     for x0, x1 in ((25, 88), (104, 167)):
         t.row(x0, x1, 153, 'south', 8, (2, 3, 1, 2)); t.row(x0, x1, 159, 'north', 10, (1, 2, 2, 3))
     K.STYLES[:] = keep
