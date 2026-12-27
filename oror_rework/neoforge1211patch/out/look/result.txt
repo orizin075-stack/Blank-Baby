@@ -1,144 +1,162 @@
-201 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-302 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-362 press selectWorld.create
-363 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-463 screenshot popup_ConfirmScreen
-463 press gui.yes
-464 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-493 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-493 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-493 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-493 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-493 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-493 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-494 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-496 chat: OrorTester has made the advancement [Suit Up]
-496 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-496 chat: OrorTester has made the advancement [Ice and Fire]
-684 screen none in LOADING
-693 chat: Your game mode has been updated to Creative Mode
-714 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-730 stage at 32 108 320
-884 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-924 rooms only: planned to tick 5775
-1852 screenshot m_real_kokuhaku_36
-1872 screenshot m_real_kokuhaku_56
-1900 screenshot m_real_kokuhaku_84
-1930 screenshot m_real_kokuhaku_114
-1933 screenshot m_real_kokuhaku_117
-1938 screenshot m_real_kokuhaku_122
-2001 screenshot m_real_kokuhaku_185
-2003 film real_kokuhaku fps 13
-2188 screenshot m_real_ouroboros_17
-2203 screenshot m_real_ouroboros_32
-2215 screenshot m_real_ouroboros_44
-2231 screenshot m_real_ouroboros_60
-2255 screenshot m_real_ouroboros_84
-2280 screenshot m_real_ouroboros_109
-2297 screenshot m_real_ouroboros_126
-2309 screenshot m_real_ouroboros_138
-2317 screenshot m_real_ouroboros_146
-2321 screenshot m_real_ouroboros_150
-2337 screenshot m_real_ouroboros_166
-2383 screenshot m_real_ouroboros_212
-2385 film real_ouroboros fps 8
-2565 screenshot m_real_tenki_12
-2583 screenshot m_real_tenki_30
-2611 screenshot m_real_tenki_58
-2622 screenshot m_real_tenki_69
-2637 screenshot m_real_tenki_84
-2663 screenshot m_real_tenki_110
-2693 screenshot m_real_tenki_140
-2703 screenshot m_real_tenki_150
-2753 screenshot m_real_tenki_200
-2755 film real_tenki fps 18
-2943 screenshot m_real_brutality_20
-2958 screenshot m_real_brutality_35
-2968 screenshot m_real_brutality_45
-2986 screenshot m_real_brutality_63
-2995 screenshot m_real_brutality_72
-3014 screenshot m_real_brutality_91
-3022 screenshot m_real_brutality_99
-3027 screenshot m_real_brutality_104
-3053 screenshot m_real_brutality_130
-3093 screenshot m_real_brutality_170
-3095 film real_brutality fps 17
-3283 screenshot m_real_hakyoku_20
-3309 screenshot m_real_hakyoku_46
-3327 screenshot m_real_hakyoku_64
-3353 screenshot m_real_hakyoku_90
-3383 screenshot m_real_hakyoku_120
-3423 screenshot m_real_hakyoku_160
-3435 screenshot m_real_hakyoku_172
-3453 screenshot m_real_hakyoku_190
-3455 film real_hakyoku fps 19
-3647 screenshot m_real_chaos_24
-3667 screenshot m_real_chaos_44
-3693 screenshot m_real_chaos_70
-3723 screenshot m_real_chaos_100
-3753 screenshot m_real_chaos_130
-3779 screenshot m_real_chaos_156
-3791 screenshot m_real_chaos_168
-3813 screenshot m_real_chaos_190
-3815 film real_chaos fps 14
-3993 screenshot m_real_taika_10
-4033 screenshot m_real_taika_50
-4045 screenshot m_real_taika_62
-4063 screenshot m_real_taika_80
-4103 screenshot m_real_taika_120
-4133 screenshot m_real_taika_150
-4173 screenshot m_real_taika_190
-4175 film real_taika fps 21
-4373 screenshot m_real_nortia_30
-4393 screenshot m_real_nortia_50
-4413 screenshot m_real_nortia_70
-4443 screenshot m_real_nortia_100
-4455 screenshot m_real_nortia_112
-4478 screenshot m_real_nortia_135
-4523 screenshot m_real_nortia_180
-4525 film real_nortia fps 26
-4713 screenshot m_real_demiurgos_20
-4733 screenshot m_real_demiurgos_40
-4763 screenshot m_real_demiurgos_70
-4798 screenshot m_real_demiurgos_105
-4815 screenshot m_real_demiurgos_122
-4823 screenshot m_real_demiurgos_130
-4845 screenshot m_real_demiurgos_152
-4855 screenshot m_real_demiurgos_162
-4893 screenshot m_real_demiurgos_200
-4895 film real_demiurgos fps 19
-5093 screenshot m_real_miyohime_30
-5113 screenshot m_real_miyohime_50
-5138 screenshot m_real_miyohime_75
-5159 screenshot m_real_miyohime_96
-5193 screenshot m_real_miyohime_130
-5223 screenshot m_real_miyohime_160
-5259 screenshot m_real_miyohime_196
-5261 film real_miyohime fps 20
-5453 screenshot m_real_riha_24
-5473 screenshot m_real_riha_44
-5489 screenshot m_real_riha_60
-5513 screenshot m_real_riha_84
-5529 screenshot m_real_riha_100
-5559 screenshot m_real_riha_130
-5579 screenshot m_real_riha_150
-5629 screenshot m_real_riha_200
-5631 film real_riha fps 24
-5809 screenshot m_real_savior_10
-5839 screenshot m_real_savior_40
-5879 screenshot m_real_savior_80
-5909 screenshot m_real_savior_110
-5939 screenshot m_real_savior_140
-5959 screenshot m_real_savior_160
-5989 screenshot m_real_savior_190
-5991 film real_savior fps 23
-6179 screenshot m_real_lucifara_20
-6209 screenshot m_real_lucifara_50
-6229 screenshot m_real_lucifara_70
-6259 screenshot m_real_lucifara_100
-6289 screenshot m_real_lucifara_130
-6307 screenshot m_real_lucifara_148
-6319 screenshot m_real_lucifara_160
-6349 screenshot m_real_lucifara_190
-6351 film real_lucifara fps 21
-6459 finished: complete (rooms only)
+211 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+312 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+372 press selectWorld.create
+373 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+473 screenshot popup_ConfirmScreen
+473 press gui.yes
+474 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+498 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+498 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+498 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+498 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+498 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+498 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+499 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+506 chat: OrorTester has made the advancement [Suit Up]
+506 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+506 chat: OrorTester has made the advancement [Ice and Fire]
+670 screen none in LOADING
+678 chat: Your game mode has been updated to Creative Mode
+700 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+715 stage at 160 93 -128
+870 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
+910 rooms only: planned to tick 9296
+1838 screenshot m_real_kokuhaku_36
+1841 screenshot m_real_kokuhaku_39
+1919 screenshot m_real_kokuhaku_117
+1987 screenshot m_real_kokuhaku_185
+1989 film real_kokuhaku fps 16
+2179 screenshot m_real_ouroboros_22
+2209 screenshot m_real_ouroboros_52
+2229 screenshot m_real_ouroboros_72
+2266 screenshot m_real_ouroboros_109
+2283 screenshot m_real_ouroboros_126
+2295 screenshot m_real_ouroboros_138
+2303 screenshot m_real_ouroboros_146
+2369 screenshot m_real_ouroboros_212
+2371 film real_ouroboros fps 11
+2623 screenshot m_real_tenki_84
+2649 screenshot m_real_tenki_110
+2689 screenshot m_real_tenki_150
+2739 screenshot m_real_tenki_200
+2741 film real_tenki fps 18
+2989 screenshot m_real_savior_80
+3049 screenshot m_real_savior_140
+3051 film real_savior fps 17
+3259 screenshot m_real_mary_sue_40
+3299 screenshot m_real_mary_sue_80
+3349 screenshot m_real_mary_sue_130
+3389 screenshot m_real_mary_sue_170
+3391 film real_mary_sue fps 21
+3589 screenshot m_real_arcana_30
+3629 screenshot m_real_arcana_70
+3677 screenshot m_real_arcana_118
+3691 screenshot m_real_arcana_132
+3739 screenshot m_real_arcana_180
+3741 film real_arcana fps 20
+3939 screenshot m_real_berit_30
+3969 screenshot m_real_berit_60
+3999 screenshot m_real_berit_90
+4029 screenshot m_real_berit_120
+4079 screenshot m_real_berit_170
+4081 film real_berit fps 20
+4303 screenshot m_real_ferdinand_54
+4333 screenshot m_real_ferdinand_84
+4363 screenshot m_real_ferdinand_114
+4395 screenshot m_real_ferdinand_146
+4429 screenshot m_real_ferdinand_180
+4431 film real_ferdinand fps 24
+4629 screenshot m_real_gokuka_30
+4669 screenshot m_real_gokuka_70
+4703 screenshot m_real_gokuka_104
+4739 screenshot m_real_gokuka_140
+4779 screenshot m_real_gokuka_180
+4781 film real_gokuka fps 24
+4979 screenshot m_real_merlinus_30
+5009 screenshot m_real_merlinus_60
+5045 screenshot m_real_merlinus_96
+5079 screenshot m_real_merlinus_130
+5129 screenshot m_real_merlinus_180
+5131 film real_merlinus fps 24
+5329 screenshot m_real_enkou_30
+5381 screenshot m_real_enkou_82
+5419 screenshot m_real_enkou_120
+5445 screenshot m_real_enkou_146
+5471 screenshot m_real_enkou_172
+5499 screenshot m_real_enkou_200
+5501 film real_enkou fps 20
+5709 screenshot m_real_bahamut_40
+5733 screenshot m_real_bahamut_64
+5769 screenshot m_real_bahamut_100
+5803 screenshot m_real_bahamut_134
+5859 screenshot m_real_bahamut_190
+5861 film real_bahamut fps 27
+6063 screenshot m_real_eomaia_34
+6099 screenshot m_real_eomaia_70
+6139 screenshot m_real_eomaia_110
+6169 screenshot m_real_eomaia_140
+6229 screenshot m_real_eomaia_200
+6231 film real_eomaia fps 21
+6429 screenshot m_real_hephaistos_30
+6479 screenshot m_real_hephaistos_80
+6515 screenshot m_real_hephaistos_116
+6533 screenshot m_real_hephaistos_134
+6595 screenshot m_real_hephaistos_196
+6597 film real_hephaistos fps 19
+6795 screenshot m_real_kurma_30
+6837 screenshot m_real_kurma_72
+6865 screenshot m_real_kurma_100
+6915 screenshot m_real_kurma_150
+6975 screenshot m_real_kurma_210
+6977 film real_kurma fps 23
+7175 screenshot m_real_yggdrasil_30
+7205 screenshot m_real_yggdrasil_60
+7249 screenshot m_real_yggdrasil_104
+7291 screenshot m_real_yggdrasil_146
+7345 screenshot m_real_yggdrasil_200
+7347 film real_yggdrasil fps 22
+7549 screenshot m_real_teia_34
+7595 screenshot m_real_teia_80
+7621 screenshot m_real_teia_106
+7665 screenshot m_real_teia_150
+7701 screenshot m_real_teia_186
+7703 film real_teia fps 20
+7891 screenshot m_real_shinra_20
+7941 screenshot m_real_shinra_70
+7969 screenshot m_real_shinra_98
+7977 screenshot m_real_shinra_106
+8001 screenshot m_real_shinra_130
+8051 screenshot m_real_shinra_180
+8053 film real_shinra fps 23
+8241 screenshot m_real_ain_sof_aur_20
+8265 screenshot m_real_ain_sof_aur_44
+8295 screenshot m_real_ain_sof_aur_74
+8351 screenshot m_real_ain_sof_aur_130
+8411 screenshot m_real_ain_sof_aur_190
+8413 film real_ain_sof_aur fps 19
+8611 screenshot m_real_angra_mainyu_30
+8653 screenshot m_real_angra_mainyu_72
+8689 screenshot m_real_angra_mainyu_108
+8721 screenshot m_real_angra_mainyu_140
+8771 screenshot m_real_angra_mainyu_190
+8773 film real_angra_mainyu fps 26
+8971 screenshot m_real_magna_mater_30
+9017 screenshot m_real_magna_mater_76
+9051 screenshot m_real_magna_mater_110
+9091 screenshot m_real_magna_mater_150
+9141 screenshot m_real_magna_mater_200
+9143 film real_magna_mater fps 26
+9357 screenshot m_real_nun_46
+9381 screenshot m_real_nun_70
+9401 screenshot m_real_nun_90
+9435 screenshot m_real_nun_124
+9501 screenshot m_real_nun_190
+9503 film real_nun fps 24
+9691 screenshot m_real_mels_20
+9730 screenshot m_real_mels_59
+9743 screenshot m_real_mels_72
+9775 screenshot m_real_mels_104
+9801 screenshot m_real_mels_130
+9856 screenshot m_real_mels_185
+9858 film real_mels fps 22
+9966 finished: complete (rooms only)
