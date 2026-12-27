@@ -712,7 +712,7 @@ public final class Realms extends SavedData {
         boolean dock = !mine && !shop && SkyDock.wantsDock(r, now);
         // (r114, the user: "なんか余白多すぎん") what lies bare between the houses is filled as the town grows: gardens, then the small things of a town, in every gap (Infill); when nothing more finds room, the rest is paved and planted
         // (r117) and beyond the walls the works and the quarry, once there is a workshop
-        boolean pit = !mine && !shop && !dock && Quarry.wants(r, now), works = !mine && !shop && !dock && !pit && Factory.wants(r, now);
+        boolean pit = !mine && !shop && !dock && Quarry.wants(r, now), works = !mine && !shop && !dock && !pit && jp.oror.reborn.realm.Factory.wants(r, now);
         dock |= pit || works;                                            // (all three lie out there and wait for the land in the same way)
         String gap = mine || shop || dock ? null : Infill.next(r, r.main(), now);
         boolean garden = gap != null, whole = r.next >= Realm.WORKS.size();
@@ -727,7 +727,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : shop ? "workshop" : pit ? Quarry.PLAN : works ? Factory.PLAN : dock ? SkyDock.DOCK : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : shop ? "workshop" : pit ? Quarry.PLAN : works ? jp.oror.reborn.realm.Factory.PLAN : dock ? SkyDock.DOCK : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -783,7 +783,7 @@ public final class Realms extends SavedData {
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "battery" -> Battery.place(level, r, p, r.batteryMiss);
             case "skydock" -> SkyDock.place(level, r, p, r.dockTries);
-            case Factory.PLAN -> Factory.place(level, r, p, r.worksTries);
+            case jp.oror.reborn.realm.Factory.PLAN -> jp.oror.reborn.realm.Factory.place(level, r, p, r.worksTries);
             case Quarry.PLAN -> Quarry.place(level, r, p, r.pitTries);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
             case "workshop" -> r.shopTries < 4 ? street(level, r, w, p, 8 + 2 * r.shopTries, 11, r.half - 10, 8 + 2 * r.shopTries) : before(level, r, w, p, r.shopTries - 2);
