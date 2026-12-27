@@ -114,6 +114,12 @@ public final class Realm {
     long nextShop;
     int shopTries;
     final transient Workshop shop = new Workshop();
+    /** (r117) The works and the quarry (Factory, Quarry): when ground is next looked for, how often there was none; and what the quarry has brought up. */
+    long nextWorks, nextPit;
+    int worksTries, pitTries;
+    final transient Factory works = new Factory();
+    final transient Quarry pit = new Quarry();
+    final java.util.Map<net.minecraft.world.item.Item, Integer> pile = new java.util.LinkedHashMap<>();
     /** (r116) The dock and its ship (SkyDock): when ground is next looked for, how often there was none; whether a ship is afloat, when the next is laid down, how many there were. */
     long nextDock, nextShip;
     int dockTries, launched;
@@ -136,7 +142,7 @@ public final class Realm {
 
     /** Built beside the list of WORKS, not one of it. */
     static boolean aside(String plan) {
-        return plan.equals("mine") || plan.equals("workshop") || plan.equals("skydock") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
+        return plan.equals("mine") || plan.equals("workshop") || plan.equals(Factory.PLAN) || plan.equals(Quarry.PLAN) || plan.equals("skydock") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
@@ -245,13 +251,28 @@ public final class Realm {
         return x0 <= n[0] + 2 && x1 >= n[0] - 2 || x0 <= n[1] + 2 && x1 >= n[1] - 2 || z0 <= n[2] + 2 && z1 >= n[2] - 2 || z0 <= n[3] + 2 && z1 >= n[3] - 2;
     }
 
+    private transient int farOf = -1;
+    private transient List<Lot> far = List.of();
+
     /** Whether that is in the town or that near it, or by its castle. */
     boolean about(double x, double z, int by) {
         if (Math.abs(center.getX() - x) <= half + by && Math.abs(center.getZ() - z) <= half + by) {
             return true;
         }
         Lot c = castle(), k = work != null && (work.plan.equals(SkyDock.DOCK) || work.plan.equals(SkyDock.SHIP)) ? work : SkyDock.dock(this);
-        return over(c, x, z, by) || over(k, x, z, by);
+        if (over(c, x, z, by) || over(k, x, z, by)) {
+            return true;
+        }
+        if (lots.size() != farOf) {                                      // (r117: the works and the quarry lie out there too; asked for every villager, so they are looked up once)
+            farOf = lots.size();
+            far = lots.stream().filter(o -> o.plan.equals(Factory.PLAN) || o.plan.equals(Quarry.PLAN)).toList();
+        }
+        for (Lot o : far) {
+            if (over(o, x, z, by)) {
+                return true;
+            }
+        }
+        return work != null && (work.plan.equals(Factory.PLAN) || work.plan.equals(Quarry.PLAN)) && over(work, x, z, by);
     }
 
     private static boolean over(Lot c, double x, double z, int by) {
@@ -307,6 +328,10 @@ public final class Realm {
         t.putBoolean("Manned", manned);
         t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries, nextShop, shopTries});
         t.putLongArray("Sky", new long[] {nextDock, dockTries, nextShip, launched, afloat ? 1 : 0, (long) sky, (long) ground});
+        t.putLongArray("Works", new long[] {nextWorks, worksTries, nextPit, pitTries});
+        CompoundTag heap = new CompoundTag();
+        pile.forEach((i, n) -> heap.putInt(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).toString(), n));
+        t.put("Pile", heap);
         t.putLong("NextMade", nextMade);
         t.putInt("Made", made);
         t.putInt("Bred", bred);
@@ -340,6 +365,17 @@ public final class Realm {
         r.style = t.getString("Style");
         r.grand = t.getBoolean("Grand");
         r.manned = t.getBoolean("Manned");
+        long[] w = t.getLongArray("Works");
+        if (w.length >= 4) {
+            r.nextWorks = w[0];
+            r.worksTries = (int) w[1];
+            r.nextPit = w[2];
+            r.pitTries = (int) w[3];
+        }
+        CompoundTag heap = t.getCompound("Pile");
+        for (String i : heap.getAllKeys()) {
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.tryParse(i)).ifPresent(x -> r.pile.put(x, heap.getInt(i)));
+        }
         long[] s = t.getLongArray("Siege");
         if (s.length >= 2) {
             r.nextSiege = s[0];

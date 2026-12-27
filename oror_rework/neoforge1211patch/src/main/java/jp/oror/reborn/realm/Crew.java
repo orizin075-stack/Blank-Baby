@@ -410,7 +410,7 @@ final class Crew {
         }
         BlockPos near = r.site == null ? r.center : r.site.last;
         List<Mob> people = Realms.get(l).people(l, r);
-        people.removeIf(m -> !fit(m, r) || r.shop.has(m) || hands.stream().anyMatch(h -> h.mob == m));
+        people.removeIf(m -> !fit(m, r) || r.shop.has(m) || r.works.has(m) || r.pit.has(m) || hands.stream().anyMatch(h -> h.mob == m));
         people.sort(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(near.getX(), near.getY(), near.getZ())));
         for (int i = 0; i < people.size() && hands.size() < want; i++) {
             hands.add(new Hand(people.get(i)));

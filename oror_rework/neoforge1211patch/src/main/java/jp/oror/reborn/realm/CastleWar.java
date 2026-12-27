@@ -1120,6 +1120,7 @@ public final class CastleWar {
         // (r116, the user: "飛行戦艦とかも") a kingdom that has its own ship is come against from the air too, every other time
         if (c.r.afloat && c.l.random.nextBoolean() && jp.oror.reborn.sky.SkyFleet.raider(c.l, c.mid, !c.r.dark, 100) != null) {
             say(c, 200, "§4【攻城戦】§c敵の飛行戦艦が空から近づいてくる！");
+            jp.oror.reborn.sky.CastleWard.raise(c.l, AABB.of(c.lot.box(0)), c.r.dark, 5000);         // (r117) against what comes from above; whoever comes to the gate walks through it
         }
         say(c, 200, c.r.dark ? "§6【攻城戦】§e国王軍が" + Realms.name(c.l, c.r) + "の城へ攻め寄せる！" : "§4【攻城戦】§c邪悪な軍勢が" + Realms.name(c.l, c.r) + "の城へ攻め寄せる！　三波を退けるか、玉座の間を守り抜け");
         LOG.info("CASTLE-SIEGE-BEGINS {\"style\":\"{}\",\"castle\":\"{}\",\"men\":{},\"way\":{}}", Style.of(c.r).id(), c.mid.toShortString(), c.men.size(), c.siege.way.size());

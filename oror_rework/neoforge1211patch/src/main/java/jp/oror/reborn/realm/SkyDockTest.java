@@ -236,6 +236,10 @@ public final class SkyDockTest {
                 }
             }
             case 5 -> {
+                if (now % 20 == 0) {                                     // (r116's last run: one of eleven had gone to fight somebody's monsters, and was said not to come home)
+                    l.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(BlockPos.containing(r.berth)).inflate(260, 160, 260), m -> m instanceof net.minecraft.world.entity.monster.Enemy && !(m.getVehicle() instanceof SkyShip) && !r.people.contains(m))
+                        .forEach(Entity::discard);
+                }
                 double off = r.ship.position().distanceTo(r.berth);
                 if (off > 0.05 && now - r.since < 4000) {
                     return;

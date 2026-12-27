@@ -84,7 +84,7 @@ final class Works {
                 if (lot.plan.equals("mine")) {
                     Mine.shaft(l, r, lot, plan, earth);
                 }
-                if (lot.plan.equals("workshop") || lot.plan.equals("skydock")) {
+                if (lot.plan.equals("workshop") || lot.plan.equals("skydock") || lot.plan.equals(Factory.PLAN) || lot.plan.equals(Quarry.PLAN)) {
                     woods(l, trunks);
                 }
                 trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));

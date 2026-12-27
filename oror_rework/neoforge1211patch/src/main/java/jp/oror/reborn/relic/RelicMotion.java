@@ -108,18 +108,21 @@ public final class RelicMotion {
     }
 
     /** The crowning of a legend: the stance and the strokes of the same character's third technique, in its own time (the cut at 61, the breaking at 84). */
-    static void crown(ServerLevel sl, Player p, String character) {
+    static void crown(ServerLevel sl, Player p, String character, int wait) {
         Course c = ALL.get(character + "_weapon#2");
         if (c == null) {
             return;
         }
         RelicTech.Ef.play(p, c.stand);
+        if (wait > 0) {                                                 // (the film's act under the sky: he stands so much longer)
+            RelicTech.later(sl, wait, () -> RelicTech.Ef.play(p, c.stand));
+        }
         int i = first(c.stroke), k = first(c.last);
         if (i >= 0) {
-            RelicTech.later(sl, 61 - c.falls[i], () -> RelicTech.Ef.play(p, c.stroke));
+            RelicTech.later(sl, wait + 61 - c.falls[i], () -> RelicTech.Ef.play(p, c.stroke));
         }
         if (k >= 0) {
-            RelicTech.later(sl, Math.max(68, 84 - c.lastFalls[k]), () -> RelicTech.Ef.play(p, c.last));
+            RelicTech.later(sl, wait + Math.max(68, 84 - c.lastFalls[k]), () -> RelicTech.Ef.play(p, c.last));
         }
     }
 

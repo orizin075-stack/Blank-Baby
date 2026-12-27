@@ -115,6 +115,8 @@ public final class CiDriver {
                 case "workshop" -> "oror workshop test";
                 case "skyship" -> "oror shiptest";
                 case "dockyard" -> "oror dockyard test";
+                case "plunder" -> "oror plundertest";
+                case "works" -> "oror workstest";
                 case "castledrake" -> "oror sites drakes folk folk_wa folk_kara folk_sand folk_snow";
                 case "castlewara" -> "oror sites war folk folk_wa folk_kara folk_sand";
                 case "castlewarb" -> "oror sites war folk_terra folk_snow folk_jungle folk_heian";
@@ -219,6 +221,8 @@ public final class CiDriver {
             case "workshop" -> jp.oror.reborn.realm.WorkshopTest.resultLogged;
             case "skyship" -> jp.oror.reborn.sky.SkyShipTest.resultLogged;
             case "dockyard" -> jp.oror.reborn.realm.SkyDockTest.resultLogged;
+            case "plunder" -> jp.oror.reborn.realm.SkyRaidTest.resultLogged;
+            case "works" -> jp.oror.reborn.realm.WorksTest.resultLogged;
             case "sites", "sitesa", "sitesb", "sitesc", "keeps", "castledrake", "castlewara", "castlewarb", "castlewarc" -> jp.oror.reborn.realm.SiteTest.resultLogged;
             case "people" -> jp.oror.reborn.people.PeopleTest.resultLogged;
             case "domains" -> jp.oror.reborn.movie.DomainTest.resultLogged;

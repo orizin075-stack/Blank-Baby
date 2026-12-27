@@ -43,40 +43,47 @@ public final class Flagship {
                 continue;
             }
             Book b = Book.of(l);
-            long next = b.next.getOrDefault(key(c), 0L);
+            // (r117, the user: "飛空要塞や戦艦や空母も　防衛で") the fortress over the city, and the carrier in a wider ring about it: her aircraft are out over the fields before the enemy is at the walls
+            String style = due(b, c, ShipPlan.ROYAL, now) ? ShipPlan.ROYAL : ShipPlan.CARRIER;
+            long next = b.next.getOrDefault(key(c, style), 0L);
             BlockPos at = p.blockPosition();
-            if (next < 0 || now < next || !l.isPositionEntityTicking(at)) {
+            if (!due(b, c, style, now) || !l.isPositionEntityTicking(at)) {
                 continue;
             }
             // she comes over the roofs where he is who sees her first, and takes her round about the middle of the city
             int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());
-            SkyShip s = SkyFleet.launch(l, ShipPlan.ROYAL, new Vec3(at.getX() + .5, y + 96, at.getZ() + .5), l.random.nextFloat() * 360, c.atY(Math.max(c.getY(), 64)), null);
+            SkyShip s = SkyFleet.launch(l, style, new Vec3(at.getX() + .5, y + (style.equals(ShipPlan.ROYAL) ? 96 : 118), at.getZ() + .5), l.random.nextFloat() * 360, c.atY(Math.max(c.getY(), 64)), null);
             if (s == null) {
                 continue;
             }
             s.royal(c);
-            b.next.put(key(c), -1L);
+            b.next.put(key(c, style), -1L);
             b.setDirty();
             if (next > 0) {
-                p.sendSystemMessage(Component.literal("§6【王国】§e新しい空中要塞が王都の空へ上がりました"));
+                p.sendSystemMessage(Component.literal("§6【王国】§e新しい" + s.kind().say + "が王都の空へ上がりました"));
             }
-            ShipPlan.LOG.info("SKYSHIP-FLAG {\"at\":\"{}\",\"capital\":\"{}\"}", s.blockPosition().toShortString(), c.toShortString());
+            ShipPlan.LOG.info("SKYSHIP-FLAG {\"style\":\"{}\",\"at\":\"{}\",\"capital\":\"{}\"}", style, s.blockPosition().toShortString(), c.toShortString());
         }
     }
 
-    static void lost(ServerLevel l, BlockPos capital) {
+    private static boolean due(Book b, BlockPos c, String style, long now) {
+        long next = b.next.getOrDefault(key(c, style), 0L);
+        return next >= 0 && now >= next;
+    }
+
+    static void lost(ServerLevel l, BlockPos capital, SkyShip s) {
         Book b = Book.of(l);
-        b.next.put(key(capital), l.getGameTime() + AGAIN);
+        b.next.put(key(capital, s.style()), l.getGameTime() + AGAIN);
         b.setDirty();
         for (ServerPlayer p : l.players()) {
             if (p.blockPosition().closerThan(capital, 400)) {
-                p.sendSystemMessage(Component.literal("§6【王国】§c王都の空中要塞が落とされました！"));
+                p.sendSystemMessage(Component.literal("§6【王国】§c王都の" + s.kind().say + "が落とされました！"));
             }
         }
     }
 
-    private static long key(BlockPos c) {
-        return BlockPos.asLong(c.getX(), 0, c.getZ());
+    private static long key(BlockPos c, String style) {
+        return BlockPos.asLong(c.getX(), style.equals(ShipPlan.ROYAL) ? 0 : 1, c.getZ());
     }
 
     /** For each capital: -1 while her ship is afloat, else when the next comes. */

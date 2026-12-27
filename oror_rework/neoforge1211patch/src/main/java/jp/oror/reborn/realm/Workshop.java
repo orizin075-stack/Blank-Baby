@@ -376,7 +376,7 @@ final class Workshop {
             return;
         }
         List<Mob> people = Realms.get(l).people(l, r);
-        people.removeIf(m -> !Crew.fit(m, r) || has(m) || r.crew != null && r.crew.hands.stream().anyMatch(h -> h.mob == m));
+        people.removeIf(m -> !Crew.fit(m, r) || has(m) || r.works.has(m) || r.pit.has(m) || r.crew != null && r.crew.hands.stream().anyMatch(h -> h.mob == m));
         for (Post p : posts) {
             if (have >= most || people.isEmpty()) {
                 return;
@@ -798,7 +798,7 @@ final class Workshop {
     }
 
     /** The crank goes on for ten ticks after a hand has been at it: called every fifth, it does not stop. */
-    private static boolean crank(ServerLevel l, BlockPos at, boolean back) {
+    static boolean crank(ServerLevel l, BlockPos at, boolean back) {
         BlockEntity b = l.getBlockEntity(at);
         if (b == null || !id(b.getBlockState()).equals(CREATE + "hand_crank")) {
             return false;

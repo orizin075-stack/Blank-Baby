@@ -82,13 +82,21 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
         if (p == null || Minecraft.getInstance().level == null) {
             return;
         }
-        Baked b = BAKED.computeIfAbsent(p.style, k -> bake(p));
         float t = e.tickCount + partial, turn = Mth.rotLerp(partial, e.yRotO, e.getYRot());
         ps.pushPose();
         ps.translate(0, Math.sin(t * 0.035) * 0.35, 0);
         ps.mulPose(Axis.YP.rotationDegrees(-turn));
         ps.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, e.rollO, e.roll)));
         ps.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partial, e.pitchO, e.pitch)));
+        body(p, ps);
+        wheels(p, ps, buf, light, e.dark(), e.order() == SkyShip.Order.MOOR && !e.moves() ? 0 : t);
+        ps.popPose();
+        super.render(e, yaw, partial, ps, buf, light);
+    }
+
+    /** Her blocks, as they were laid once into the card's memory. */
+    static void body(ShipPlan p, PoseStack ps) {
+        Baked b = BAKED.computeIfAbsent(p.style, k -> bake(p));
         ps.pushPose();
         ps.translate(-p.mid.x, -p.mid.y, -p.mid.z);
         Matrix4f at = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(ps.last().pose());
@@ -97,8 +105,12 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
             draw(b.glass, RenderType.translucentMovingBlock(), at);
         }
         ps.popPose();
+    }
+
+    /** What turns on her; t: 0, and it stands. */
+    static void wheels(ShipPlan p, PoseStack ps, MultiBufferSource buf, int light, boolean dark, float t) {
         BlockRenderDispatcher blocks = Minecraft.getInstance().getBlockRenderer();
-        BlockState blade = (e.dark() ? Blocks.DARK_OAK_PLANKS : Blocks.SPRUCE_PLANKS).defaultBlockState(), hub = Blocks.WAXED_CUT_COPPER.defaultBlockState();
+        BlockState blade = (dark ? Blocks.DARK_OAK_PLANKS : Blocks.SPRUCE_PLANKS).defaultBlockState(), hub = Blocks.WAXED_CUT_COPPER.defaultBlockState();
         for (ShipPlan.Wheel w : p.wheels) {
             Vec3 c = w.at();
             ps.pushPose();
@@ -107,7 +119,7 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
                 ps.mulPose(w.axis() == 'x' ? Axis.YP.rotationDegrees(90F) : Axis.XP.rotationDegrees(-90F));
             }
             boolean paddle = w.axis() == 'x';
-            ps.mulPose(Axis.ZP.rotationDegrees((e.order() == SkyShip.Order.MOOR && !e.moves() ? 0 : t * (paddle ? 7F : 26F)) * w.side()));
+            ps.mulPose(Axis.ZP.rotationDegrees(t * (paddle ? 7F : 26F) * w.side()));
             ps.pushPose();
             ps.scale(.9F, .9F, .9F);
             ps.translate(-.5, -.5, -.5);
@@ -125,8 +137,6 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
             }
             ps.popPose();
         }
-        ps.popPose();
-        super.render(e, yaw, partial, ps, buf, light);
     }
 
     private static void draw(VertexBuffer vb, RenderType rt, Matrix4f at) {
@@ -308,6 +318,8 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
         @SubscribeEvent
         public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(SkyShip.TYPE, SkyShipRenderer::new);
+            e.registerEntityRenderer(jp.oror.reborn.sky.SkyPlane.TYPE, SkyPlaneRenderer::new);
+            e.registerEntityRenderer(jp.oror.reborn.sky.CastleWard.TYPE, net.minecraft.client.renderer.entity.NoopRenderer::new);
         }
 
         /** Other pictures of the blocks: the ships are laid anew. */

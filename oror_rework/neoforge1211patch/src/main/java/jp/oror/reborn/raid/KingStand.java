@@ -140,6 +140,7 @@ public final class KingStand {
         if (king.lifePhase() != life) {
             life = king.lifePhase();
             vigor = 1;
+            jp.oror.reborn.movie.Movies.sky((net.minecraft.server.level.ServerLevel) king.level(), "villager_king", king.position(), 160, 220, null);      // (r117) he stands up again, and the sky is his
             LOG.info("KING-LIFE {\"form\":\"{}\",\"life\":{},\"t\":{},\"gods\":{},\"felled\":{}}", king.getName().getString(), life, t - since, gods.size(), felled);
         }
         gods.sort(Comparator.comparingDouble(g -> g.distanceToSqr(king)));

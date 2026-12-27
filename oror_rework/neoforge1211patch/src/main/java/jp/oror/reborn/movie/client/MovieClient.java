@@ -95,10 +95,63 @@ public final class MovieClient {
         return 1;
     }
 
+    // ------------------------------------------------------------------------------------- (r117) the act under the great skies (fx/client/Cosmos)
+    /** The crowning art: 0 the stance; ART_SKY its sky; ART_CUT the cut, at which the sky breaks; ART_BREAK all breaks. (RelicUltimate has the same.) */
+    private static final int ART_SKY = 22, ART_CUT = 90, ART_BREAK = 114;
+    /** A god's coming begins with its sky. */
+    private static final int LEAD = 62;
+
+    private static int lead(MovieNet.Play p) {
+        return p.kind().equals("intro") && p.length() >= 200 ? LEAD : 0;
+    }
+
+    private static String one(MovieNet.Play p) {
+        int i = p.who().indexOf('|');
+        return i < 0 ? p.who() : p.who().substring(0, i);
+    }
+
+    /** What stands before the whole picture at this moment, or null. */
+    public static jp.oror.reborn.fx.client.Cosmos.Shot shot(float partial) {
+        MovieNet.Play p = now;
+        if (p == null || !jp.oror.reborn.fx.client.Cosmos.has(one(p))) {
+            return null;
+        }
+        float t = age + partial;
+        switch (p.kind()) {
+            case "art" -> {
+                if (t >= ART_SKY && t < ART_CUT + 11) {
+                    return new jp.oror.reborn.fx.client.Cosmos.Shot(one(p), (t - ART_SKY) / (ART_CUT - ART_SKY), Mth.clamp((t - ART_SKY) / 7F, 0, 1), Mth.clamp((t - ART_CUT) / 11F, 0, 1), white(t, ART_CUT), 1);
+                }
+            }
+            case "intro" -> {
+                if (lead(p) > 0 && t < LEAD + 11) {
+                    return new jp.oror.reborn.fx.client.Cosmos.Shot(one(p), t / LEAD, 1, Mth.clamp((t - LEAD) / 11F, 0, 1), white(t, LEAD), 1);
+                }
+            }
+            case "fall" -> {
+                if (t >= 58 && p.length() >= 130) {
+                    return new jp.oror.reborn.fx.client.Cosmos.Shot(one(p), 0.18F + 0.60F * (t - 58) / (p.length() - 58), 1, 0, Mth.clamp(1 - (t - 58) / 16F, 0, 1), Mth.clamp((p.length() - t) / 14F, 0, 1));
+                }
+            }
+            default -> {
+            }
+        }
+        return null;
+    }
+
+    /** The light that swallows all just before the cut, and what is left of it on the pieces. */
+    private static float white(float t, int cut) {
+        return t < cut ? (float) Math.pow(Mth.clamp((t - cut + 6) / 6F, 0, 1), 2) : 0.55F * Mth.clamp(1 - (t - cut) / 5F, 0, 1);
+    }
+
     // ------------------------------------------------------------------------------------- begin and end
     public static void play(MovieNet.Play p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
+            return;
+        }
+        if (p.kind().equals("sky")) {                                    // (r117) nothing but the sky over them
+            jp.oror.reborn.fx.client.Cosmos.heaven(p.who(), 0, p.length(), p.yaw());
             return;
         }
         if (p.kind().equals("card") || p.kind().equals("awake")) {
@@ -106,6 +159,13 @@ public final class MovieClient {
             cardAge = 0;
             if (p.kind().equals("awake")) {
                 jolt = 1;
+                jp.oror.reborn.fx.client.Cosmos.heaven(p.who(), 2, 240, yawTo(p));
+                var g = new Vec3(p.x(), p.y() + p.tall() * 0.6, p.z());
+                float near = jp.oror.reborn.fx.client.Screen.near(g, 60);
+                jp.oror.reborn.fx.client.Screen.ink(near, 4, 0, g);
+                jp.oror.reborn.fx.client.Screen.split(near, 16, 4, g);
+                jp.oror.reborn.fx.client.Screen.lines(near, 14, 4, g);
+                jp.oror.reborn.fx.client.Screen.kick(0.16F * near, 14, 4);
                 sound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.7F, 0.7F);
             }
             return;
@@ -127,14 +187,30 @@ public final class MovieClient {
         last = null;
         card = null;
         switch (p.kind()) {
-            case "intro" -> sound(SoundEvents.WARDEN_AMBIENT, 1F, 0.5F);
+            case "intro" -> {
+                sound(SoundEvents.WARDEN_AMBIENT, 1F, 0.5F);
+                if (lead(p) > 0) {
+                    sound(SoundEvents.CONDUIT_ACTIVATE, 1F, 0.5F);
+                    sound(SoundEvents.BEACON_AMBIENT, 1F, 0.5F);
+                    jp.oror.reborn.fx.client.Cosmos.heaven(p.who(), LEAD - 6, p.length() - LEAD + 120, p.yaw() + 180);
+                }
+            }
             case "fall" -> sound(SoundEvents.WITHER_DEATH, 0.6F, 0.6F);
             case "gate" -> sound(SoundEvents.END_PORTAL_FRAME_FILL, 1F, 0.5F);
             case "domain" -> sound(SoundEvents.RESPAWN_ANCHOR_CHARGE, 1F, 0.5F);
-            case "art" -> sound(SoundEvents.WARDEN_HEARTBEAT, 1.2F, 0.6F);
+            case "art" -> {
+                sound(SoundEvents.WARDEN_HEARTBEAT, 1.2F, 0.6F);
+                jp.oror.reborn.fx.client.Cosmos.heaven(one(p), ART_CUT, 150, p.yaw());
+            }
             default -> {
             }
         }
+    }
+
+    /** From the one who watches to it: there its sky stands. */
+    private static float yawTo(MovieNet.Play p) {
+        var me = Minecraft.getInstance().player;
+        return me == null ? p.yaw() : (float) Math.toDegrees(Math.atan2(-(p.x() - me.getX()), p.z() - me.getZ()));
     }
 
     private static net.minecraft.client.CameraType was;
@@ -170,6 +246,7 @@ public final class MovieClient {
         now = null;
         card = null;
         last = null;
+        jp.oror.reborn.fx.client.Cosmos.clear();
         DomainClient.clear();
     }
 
@@ -201,7 +278,9 @@ public final class MovieClient {
             return;
         }
         age++;
-        light(mc.level, now, age);
+        if (age >= lead(now)) {
+            light(mc.level, now, age - lead(now));
+        }
         beat(now, age);
         held = mc.options.keyJump.isDown() || mc.options.keyShift.isDown() ? held + 1 : 0;
         if (held >= 10 && age > 8) {
@@ -214,6 +293,16 @@ public final class MovieClient {
     private static void beat(MovieNet.Play p, int t) {
         if (p.kind().equals("intro")) {
             int[] c = cuts(way(p));
+            if (lead(p) > 0) {
+                switch (t) {
+                    case 14 -> sound(SoundEvents.BELL_RESONATE, 0.8F, 0.6F);
+                    case 34 -> sound(SoundEvents.WARDEN_SONIC_CHARGE, 0.9F, 0.55F);
+                    case LEAD -> shatter();
+                    default -> {
+                    }
+                }
+                t -= LEAD;
+            }
             if (t == c[0]) {
                 sound(SoundEvents.TRIDENT_THUNDER, 0.5F, 0.6F);
                 jolt = 0.5F;
@@ -228,13 +317,18 @@ public final class MovieClient {
         } else if (p.kind().equals("art")) {                            // still; it gathers; one cut; nothing; and it breaks
             switch (t) {
                 case 10 -> sound(SoundEvents.WARDEN_HEARTBEAT, 1.2F, 0.65F);
-                case 20 -> sound(SoundEvents.BELL_RESONATE, 0.8F, 1.4F);
-                case 44 -> sound(SoundEvents.WARDEN_SONIC_CHARGE, 0.6F, 1.3F);
-                case 60 -> {
+                case 20 -> {
+                    sound(SoundEvents.BELL_RESONATE, 0.9F, 1.4F);
+                    sound(SoundEvents.CONDUIT_ACTIVATE, 1F, 0.5F);
+                }
+                case 38 -> sound(SoundEvents.BEACON_POWER_SELECT, 0.9F, 0.5F);
+                case 58 -> sound(SoundEvents.WARDEN_SONIC_CHARGE, 0.9F, 0.7F);
+                case ART_CUT -> {
+                    shatter();
                     sound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4F, 0.55F);
                     sound(SoundEvents.TRIDENT_RETURN, 1.4F, 1.8F);
                 }
-                case 84 -> {
+                case ART_BREAK -> {
                     sound(SoundEvents.GLASS_BREAK, 1.4F, 0.5F);
                     sound(SoundEvents.GLASS_BREAK, 1.2F, 0.8F);
                     sound(SoundEvents.TRIDENT_THUNDER, 0.8F, 0.7F);
@@ -252,6 +346,14 @@ public final class MovieClient {
                 jolt = 1;
             }
         }
+    }
+
+    /** The sky breaks. */
+    private static void shatter() {
+        sound(SoundEvents.GLASS_BREAK, 1.3F, 0.55F);
+        sound(SoundEvents.AMETHYST_BLOCK_BREAK, 1.4F, 0.5F);
+        sound(SoundEvents.WARDEN_SONIC_BOOM, 0.55F, 1.3F);
+        jolt = Math.max(jolt, 0.8F);
     }
 
     // ------------------------------------------------------------------------------------- light
@@ -338,7 +440,7 @@ public final class MovieClient {
         if (p == null || mc.level == null) {
             return null;
         }
-        float t = age + partial;
+        float t = Math.max(0, age + partial - lead(p));
         float s = size(p);
         Vec3 base = new Vec3(p.x(), p.y(), p.z());
         Entity who = p.entity() < 0 ? null : mc.level.getEntity(p.entity());
@@ -360,20 +462,20 @@ public final class MovieClient {
                     to = base.add(0, p.tall() * (0.7 + 0.1 * k), 0);
                     roll = (float) (-7 * (1 - k));
                     fov = 46;
-                } else if (t < 60) {                                    // round him to his back: there is what he will strike
-                    k = ease((t - 20) / 40);
+                } else if (t < ART_CUT) {                               // round him to his back: there is what he will strike (the sky stands before it)
+                    k = ease((t - 20) / (ART_CUT - 20));
                     double a = Math.toRadians(38 + 142 * k), d = 4.2 + 3.4 * k;
                     at = base.add(f.scale(Math.cos(a) * d)).add(r.scale(Math.sin(a) * d)).add(0, 0.8 + 2.4 * k, 0);
                     to = mix(mid, mix(mid, foe.add(0, 1.4, 0), 0.5), k);
                     fov = (float) (58 + 8 * k);
-                } else if (t < 84) {                                    // from the side, wide: the line of the cut, and nothing moves
-                    k = (t - 60) / 24;
+                } else if (t < ART_BREAK) {                             // from the side, wide: the line of the cut, and nothing moves
+                    k = (t - ART_CUT) / (ART_BREAK - ART_CUT);
                     double far = p.wide() * 0.75 + 8 - 1.6 * k;
                     at = base.add(f.scale(p.wide() * 0.6)).add(r.scale(far)).add(0, 1.5, 0);
                     to = base.add(f.scale(p.wide() * 0.6)).add(0, 1.9, 0);
                     fov = 52;
                 } else {                                                // behind him; it breaks
-                    k = ease((t - 84) / 28);
+                    k = ease((t - ART_BREAK) / 28);
                     at = base.subtract(f.scale(3.2 + 1.8 * k)).add(r.scale(1.3)).add(0, 1.3 + 0.9 * k, 0);
                     to = mix(foe.add(0, 1.6, 0), eye.add(f.scale(6)), k);
                     fov = 68;
@@ -436,7 +538,7 @@ public final class MovieClient {
                         }
                     }
                 } else {
-                    k = ease((t - c[1]) / (p.length() - c[1]));
+                    k = ease((t - c[1]) / (p.length() - lead(p) - c[1]));
                     at = eye.add(f.scale(1.35 * s + 1.1 + 0.5 * k)).add(r.scale(0.85 * s + 0.2)).add(0, -0.12 * s, 0);
                     to = eye.add(r.scale(0.75 * s)).add(0, -0.05 * s, 0);
                     fov = 48;
@@ -449,7 +551,7 @@ public final class MovieClient {
                 }
             }
             case "fall" -> {
-                k = ease(t / p.length());
+                k = ease(t / 100);
                 double a = Math.toRadians(20 + 80 * k), d = 4.5 * s + 3 + 2 * k;
                 at = base.add(f.scale(Math.cos(a) * d)).add(r.scale(Math.sin(a) * d)).add(0, 1.2 * s + 2.2 * k, 0);
                 to = mid.add(0, t > 55 ? ease((t - 55) / 45) * 5 : 0, 0);
@@ -604,97 +706,164 @@ public final class MovieClient {
         return i < 0 ? new String[] {"", n} : new String[] {n.substring(0, i), n.substring(i + 1)};
     }
 
+    /** (r117) The films' own letters: Shippori Mincho, only those that are written (tools/fx/filmfont.py). */
+    private static final net.minecraft.resources.ResourceLocation LETTERS = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "film");
+
+    private static Component said(String s) {
+        return Component.literal(s).withStyle(x -> x.withFont(LETTERS));
+    }
+
+    private static float wide(String s, float gap) {
+        return Minecraft.getInstance().font.width(said(s)) + gap * Math.max(0, s.length() - 1);
+    }
+
     private static void text(GuiGraphics g, String s, float x, float y, float scale, int argb, boolean centred) {
         if ((argb >>> 24) < 8 || s.isEmpty()) {
             return;
         }
         Font f = Minecraft.getInstance().font;
+        Component c = said(s);
         PoseStack ps = g.pose();
         ps.pushPose();
         ps.translate(x, y, 0);
         ps.scale(scale, scale, 1);
-        g.drawString(f, s, centred ? -f.width(s) / 2 : 0, 0, argb, true);
+        g.drawString(f, c, centred ? -f.width(c) / 2 : 0, 0, argb, true);
         ps.popPose();
     }
 
-    private static void screen(GuiGraphics g, MovieNet.Play p, float t) {
-        int w = g.guiWidth(), h = g.guiHeight();
+    /** A title of a film: letter by letter out of the dark, each settling into its place, with light about them; the gaps go on widening while it stands. t: ticks since it began; a: how much of it is there. */
+    private static void title(GuiGraphics g, String s, float x, float y, float scale, int rgb, int glow, float t, float a) {
+        if (s.isEmpty() || a <= 0.02F) {
+            return;
+        }
+        Font f = Minecraft.getInstance().font;
+        float gap = 1.2F + Math.min(3F, t * 0.03F), at = x - wide(s, gap) * scale / 2;
+        PoseStack ps = g.pose();
+        for (int i = 0; i < s.length(); i++) {
+            Component c = said(s.substring(i, i + 1));
+            float in = (float) ease((t - i * Math.min(1.6F, 14F / s.length())) / 9F), w = f.width(c), al = a * in, k = scale * (1 + 0.55F * (1 - in));
+            if (al > 0.03F) {
+                ps.pushPose();
+                ps.translate(at + w * scale / 2, y, 0);
+                ps.scale(k, k, 1);
+                for (int q = 0; q < 8; q++) {                           // its light
+                    double an = q * Math.PI / 4;
+                    ps.pushPose();
+                    ps.translate(Math.cos(an) * (0.5 + 1.6 * (1 - in)), Math.sin(an) * (0.5 + 1.6 * (1 - in)), 0);
+                    g.drawString(f, c, -f.width(c) / 2, 0, argb(al * 0.17F, glow), false);
+                    ps.popPose();
+                }
+                g.drawString(f, c, -f.width(c) / 2, 0, argb(al, rgb), false);
+                ps.popPose();
+            }
+            at += (w + gap) * scale;
+        }
+    }
+
+    /** A hair's line from the middle outward, thinner at its ends. */
+    private static void line(GuiGraphics g, float x, float y, float half, int rgb, float a) {
+        for (int i = 0; i < 12; i++) {
+            float k0 = i / 12F, k1 = (i + 1) / 12F, al = a * (1 - k0) * (1 - k0 * 0.4F);
+            if (al > 0.03F && half * k1 >= 1) {
+                g.fill((int) (x + half * k0), (int) y, (int) (x + half * k1), (int) y + 1, argb(al, rgb));
+                g.fill((int) (x - half * k1), (int) y, (int) (x - half * k0), (int) y + 1, argb(al, rgb));
+            }
+        }
+    }
+
+    private static void words(GuiGraphics g, String s, int w, int h, int bar, float t, float from, float to) {
+        float a = Mth.clamp(Math.min((t - from) / 8F, (to - t) / 8F), 0, 1);
+        text(g, s, w / 2F, h - bar + Math.max(3, bar * 0.30F), 1.2F, argb(a, 0xF4F0E8), true);
+    }
+
+    private static void skip(GuiGraphics g, int w) {
+        String s = held > 0 ? "スキップ " + "●".repeat(Math.min(5, held / 2 + 1)) : "ジャンプ長押しでスキップ";
+        PoseStack ps = g.pose();
+        ps.pushPose();
+        ps.translate(w - Minecraft.getInstance().font.width(s) * 0.8F - 6, 5, 0);
+        ps.scale(0.8F, 0.8F, 1);
+        g.drawString(Minecraft.getInstance().font, s, 0, 0, argb(held > 0 ? 1 : 0.5F, 0xD0D0D0), true);
+        ps.popPose();
+    }
+
+    private static void screen(GuiGraphics g, MovieNet.Play p, float whole) {
+        int w = g.guiWidth(), h = g.guiHeight(), lead = lead(p);
+        float t = whole - lead, end = p.length() - lead;
         String[] of = p.who().split("\\|", 2);
         Cast.Role r = Cast.of(of[0]);
         int c0 = r == null ? 0xFFE0A0 : r.c0(), c1 = r == null ? 0xFFFFFF : r.c1();
-        float in = Mth.clamp(Math.min(t / 10F, (p.length() - t) / 8F), 0, 1);
+        float in = Mth.clamp(Math.min(whole / 10F, (end - t) / 8F), 0, 1);
         int bar = (int) (h * 0.12F * (float) ease(in));
-        g.fill(0, 0, w, bar, 0xFF000000);
-        g.fill(0, h - bar, w, h, 0xFF000000);
         // the cuts: a breath of black
-        float dark = Math.max(1 - t / 8F, 1 - (p.length() - t) / 7F);
+        float dark = Math.max(1 - whole / 8F, 1 - (end - t) / 7F);
         if (p.kind().equals("intro")) {
             for (int c : cuts(way(p))) {
                 dark = Math.max(dark, 1 - Math.abs(t - c) / 3F);
             }
         } else if (p.kind().equals("art")) {
-            dark = Math.max(1 - (p.length() - t) / 7F, 1 - Math.abs(t - 59.5F) / 1.6F);
+            dark = Math.max(1 - (end - t) / 7F, r == null ? 1 - Math.abs(t - ART_CUT + 0.5F) / 1.6F : 0);
         } else if (p.kind().equals("domain")) {
             dark = Math.max(dark, Math.max(1 - Math.abs(t - 21) / 2F, 1 - Math.abs(t - 46) / 3F));
         }
         if (dark > 0) {
             g.fill(0, 0, w, h, argb(dark, 0));
         }
-        float flash = p.kind().equals("fall") ? 1 - Math.abs(t - 57) / 9F : 0;
+        boolean sky = shot(whole - age) != null;
+        float flash = p.kind().equals("fall") && !sky ? 1 - Math.abs(t - 57) / 9F : 0;
         if (flash > 0) {
-            g.fill(0, 0, w, h, argb(flash * 0.85F, 0xFFFFFF));
+            g.fill(0, 0, w, h, argb(flash * 0.95F, 0xFFFFFF));
         }
-        if (p.kind().equals("art")) {
-            if (r != null) {
-                float a = Mth.clamp(Math.min((t - 4) / 6F, (38 - t) / 8F), 0, 1);
-                text(g, "「" + r.line() + "」", w / 2F, h - bar + Math.max(4, bar * 0.35F), 1.15F, argb(a, 0xF4F0E8), true);
+        g.fill(0, 0, w, bar, 0xFF000000);
+        g.fill(0, h - bar, w, h, 0xFF000000);
+        String[] n = name(of[0]);
+        switch (p.kind()) {
+            case "art" -> {
+                if (r != null) {
+                    words(g, "「" + r.line() + "」", w, h, bar, t, 3, ART_SKY + 26);
+                }
+                String title = of.length > 1 ? of[1] : "";
+                float a = Mth.clamp(Math.min((t - ART_SKY - 14) / 5F, (ART_CUT - 3 - t) / 4F), 0, 1), since = t - ART_SKY - 14;
+                float big = Mth.clamp(w * 0.62F / Math.max(1, wide(title, 3)), 1.6F, 5.2F), y = h * 0.5F - big * 5;
+                text(g, "極　致", w / 2F, y - 17, 1.7F, argb(a, c0), true);
+                title(g, title, w / 2F, y, big, 0xFFFFFF, c0, since, a);
+                line(g, w / 2F, y + big * 12, w * 0.30F * (float) ease((since - 6) / 22F), c0, a);
             }
-            String title = of.length > 1 ? of[1] : "";
-            float a = Mth.clamp(Math.min((t - 24) / 6F, (58 - t) / 5F), 0, 1), slide = (1 - (float) ease((t - 24) / 12F)) * 30;
-            float big = Mth.clamp(w * 0.42F / Math.max(1, Minecraft.getInstance().font.width(title)), 1.4F, 4F), x = w * 0.07F, y = h * 0.44F;
-            text(g, "極　致", x - slide, y - 15, 1.6F, argb(a, c0), false);
-            text(g, title, x - slide * 1.6F, y, big, argb(a, 0xFFFFFF), false);
-            int len = (int) (w * 0.44F * ease((t - 28) / 14F));
-            g.fill((int) x, (int) (y + big * 10), (int) x + len, (int) (y + big * 10) + 1, argb(a, c0));
-            if (t > 16 && in > 0.9F) {
-                String s = held > 0 ? "スキップ " + "●".repeat(Math.min(5, held / 2 + 1)) : "ジャンプ長押しでスキップ";
-                text(g, s, w - Minecraft.getInstance().font.width(s) * 0.8F - 6, 5, 0.8F, argb(held > 0 ? 1 : 0.55F, 0xD0D0D0), false);
+            case "intro" -> {
+                int[] c = cuts(way(p));
+                if (r != null) {
+                    words(g, "「" + r.line() + "」", w, h, bar, whole, lead > 0 ? 12 : 14, lead > 0 ? lead - 2 : c[1] - 4);
+                }
+                float a = Mth.clamp((t - c[1] - 6) / 8F, 0, 1), since = t - c[1] - 6;
+                float big = Mth.clamp(w * 0.44F / Math.max(1, wide(n[1], 3)), 1.8F, 5F), y = h * 0.62F, half = wide(n[1], 3) * big / 2, x = w * 0.07F + half;
+                text(g, n[0], w * 0.07F, y - 16, 1.6F, argb(a, c0), false);
+                title(g, n[1], x, y, big, 0xFFFFFF, c0, since, a);
+                line(g, x, y + big * 12, (half + w * 0.05F) * (float) ease((since - 4) / 18F), c0, a);
             }
-            return;
+            case "fall" -> {
+                float a = Mth.clamp(Math.min((t - 66) / 8F, (p.length() - t) / 10F), 0, 1), since = t - 66;
+                text(g, n[0] + "　" + n[1], w / 2F, h * 0.40F - 4, 1.6F, argb(a, c0), true);
+                title(g, "討滅", w / 2F, h * 0.40F + 16, 4.6F, 0xFFFFFF, c0, since, a);
+                line(g, w / 2F, h * 0.40F + 16 + 4.6F * 12, w * 0.24F * (float) ease(since / 20F), c0, a);
+            }
+            case "gate" -> {
+                float a = Mth.clamp(Math.min((t - 54) / 8F, (p.length() - t) / 8F), 0, 1);
+                text(g, "三つの試練を越えし者へ", w / 2F, h * 0.66F, 1.3F, argb(a, c0), true);
+                title(g, "神域開門", w / 2F, h * 0.66F + 16, 3.6F, 0xFFFFFF, c0, t - 54, a);
+            }
+            case "domain" -> {
+                if (r != null) {
+                    float a = Mth.clamp((t - 7) / 4F, 0, 1) * Mth.clamp((22 - t) / 3F, 0, 1), b = Mth.clamp((t - 48) / 5F, 0, 1);
+                    title(g, "領域展開", w / 2F, h * 0.40F, 5F, 0xFFFFFF, c0, (t - 7) * 1.6F, a);
+                    float big = Mth.clamp(w * 0.6F / Math.max(1, wide(r.domain(), 3)), 2F, 6.4F);
+                    title(g, r.domain(), w / 2F, h * 0.28F, big, c1, c0, (t - 48) * 1.6F, b);
+                    line(g, w / 2F, h * 0.28F + big * 12, w * 0.34F * (float) ease((t - 48) / 12F), c0, b);
+                }
+            }
+            default -> {
+            }
         }
-        String[] n = name(p.who());
-        if (p.kind().equals("intro")) {
-            int[] c = cuts(way(p));
-            if (r != null) {
-                float a = Mth.clamp(Math.min((t - 14) / 10F, (c[1] - 4 - t) / 8F), 0, 1);
-                text(g, "「" + r.line() + "」", w / 2F, h - bar + Math.max(4, bar * 0.35F), 1.15F, argb(a, 0xF4F0E8), true);
-            }
-            float a = Mth.clamp((t - c[1] - 6) / 10F, 0, 1), slide = (1 - (float) ease(a)) * 24;
-            float big = Mth.clamp(w * 0.4F / Math.max(1, Minecraft.getInstance().font.width(n[1])), 1.6F, 4.4F), x = w * 0.07F, y = h * 0.46F;
-            text(g, n[0], x - slide, y - 15, 1.6F, argb(a, c0), false);
-            text(g, n[1], x - slide * 1.6F, y, big, argb(a, 0xFFFFFF), false);
-            int len = (int) (w * 0.42F * ease((t - c[1] - 10) / 16F));
-            g.fill((int) x, (int) (y + big * 10), (int) x + len, (int) (y + big * 10) + 1, argb(a, c0));
-            g.fill((int) x, (int) (y + big * 10) + 2, (int) x + len * 2 / 3, (int) (y + big * 10) + 3, argb(a * 0.6F, c1));
-        } else if (p.kind().equals("fall")) {
-            float a = Mth.clamp(Math.min((t - 60) / 8F, (p.length() - t) / 8F), 0, 1);
-            text(g, n[0] + "　" + n[1], w / 2F, h * 0.40F, 1.6F, argb(a, c0), true);
-            text(g, "討　滅", w / 2F, h * 0.40F + 20, 3.4F, argb(a, 0xFFFFFF), true);
-        } else if (p.kind().equals("gate")) {
-            float a = Mth.clamp(Math.min((t - 54) / 8F, (p.length() - t) / 8F), 0, 1);
-            text(g, "三つの試練を越えし者へ", w / 2F, h * 0.70F, 1.3F, argb(a, c0), true);
-            text(g, "神域開門", w / 2F, h * 0.70F + 14, 3.2F, argb(a, 0xFFFFFF), true);
-        } else if (p.kind().equals("domain") && r != null) {
-            float a = Mth.clamp((t - 8) / 5F, 0, 1) * Mth.clamp((22 - t) / 3F, 0, 1), b = Mth.clamp((t - 48) / 5F, 0, 1);
-            text(g, "領　域　展　開", w / 2F, h * 0.44F, 3.4F, argb(a, 0xFFFFFF), true);
-            float big = Mth.clamp(w * 0.6F / Math.max(1, Minecraft.getInstance().font.width(r.domain())), 2F, 6F);
-            text(g, r.domain(), w / 2F, h * 0.30F, big, argb(b, c1), true);
-            int len = (int) (w * 0.34F * ease((t - 48) / 12F));
-            g.fill(w / 2 - len, (int) (h * 0.30F + big * 11), w / 2 + len, (int) (h * 0.30F + big * 11) + 1, argb(b, c0));
-        }
-        if (t > 16 && in > 0.9F) {
-            String s = held > 0 ? "スキップ " + "●".repeat(Math.min(5, held / 2 + 1)) : "ジャンプ長押しでスキップ";
-            text(g, s, w - Minecraft.getInstance().font.width(s) * 0.8F - 6, 5, 0.8F, argb(held > 0 ? 1 : 0.55F, 0xD0D0D0), false);
+        if (whole > 16 && in > 0.9F) {
+            skip(g, w);
         }
     }
 
@@ -708,9 +877,9 @@ public final class MovieClient {
         float y = h * 0.20F;
         boolean awake = p.kind().equals("awake");
         text(g, awake ? "――　覚　醒　――" : n[0], w / 2F, y - 13, 1.2F, argb(a, c0), true);
-        text(g, n[1], w / 2F, y, 2.4F, argb(a, 0xFFFFFF), true);
+        title(g, n[1], w / 2F, y, 2.6F, 0xFFFFFF, c0, t * 1.5F, a);
         int len = (int) (w * 0.22F * ease(t / 14F));
-        g.fill(w / 2 - len, (int) y + 25, w / 2 + len, (int) y + 26, argb(a, c0));
+        line(g, w / 2F, y + 31, len, c0, a);
         if (awake && t < 8) {
             g.fill(0, 0, w, h, argb((1 - t / 8F) * 0.4F, c0));
         }

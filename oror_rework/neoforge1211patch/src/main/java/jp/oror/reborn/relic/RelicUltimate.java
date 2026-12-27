@@ -83,18 +83,17 @@ public final class RelicUltimate {
         // (r117) in acts: he stands still and the world grows dark; it gathers; one cut, for two frames in black and white; nothing moves; and then it breaks
         LivingEntity first = RelicTech.focus(c, 48.0);
         double reach = first == null ? 14 : first.distanceTo(p);
-        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
-            jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach);
-        }
-        RelicMotion.crown(sl, p, info.character);
-        RelicFx.send(p, HUSH, colour, p.position(), dir, 24.0F, 58, 0, 0, "");
+        // (r117) with its film there is an act under the character's own sky before the cut (MovieClient: ART_SKY, ART_CUT, ART_BREAK): all that follows comes so much later
+        final int wait = p instanceof net.minecraft.server.level.ServerPlayer sp && jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach) ? 30 : 0;
+        RelicMotion.crown(sl, p, info.character, wait);
+        RelicFx.send(p, HUSH, colour, p.position(), dir, 24.0F, 58 + wait, 0, 0, "");
         // 0–20: the stance
-        RelicFx.send(p, 4, colour, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 5.0F, 125, 1.0F, 0, "");
+        RelicFx.send(p, 4, colour, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 5.0F, 125 + wait, 1.0F, 0, "");
         RelicFx.send(p, 11, colour, p.position().add(0, p.getBbHeight() + 0.8, 0), dir, 1.6F, 20, 0, 0, "");
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.2F, 0.7F);
         // 21–60: the forming
         RelicTech.later(sl, 21, () -> {
-            RelicFx.send(p, 13, colour, p.position().add(0, p.getBbHeight() * 0.6, 0), dir, 3.0F, 40, 0, 0, "");
+            RelicFx.send(p, 13, colour, p.position().add(0, p.getBbHeight() * 0.6, 0), dir, 3.0F, 40 + wait, 0, 0, "");
             RelicFx.send(p, 3, colour, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 18.0F, 40, 0, 0, "");
             if (k.equals("precise")) {
                 // the foe's special defence read and undone first
@@ -116,7 +115,10 @@ public final class RelicUltimate {
             }
         });
         // 61–100: the attack and the finish
-        RelicTech.later(sl, 61, () -> {
+        RelicTech.later(sl, 61 + wait, () -> {
+            if (info.character != null) {                                // for all who stand by, the sky changes with the cut
+                jp.oror.reborn.movie.Movies.sky(sl, info.character, p.position(), 128, 150, wait > 0 && p instanceof net.minecraft.server.level.ServerPlayer me ? me : null);
+            }
             Vec3 at = point(c), side = new Vec3(-dir.z, 0, dir.x);
             side = side.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : side.normalize();
             RelicFx.send(p, INK, colour, at, dir, 1.0F, 3, 0, 0, "");
@@ -127,7 +129,7 @@ public final class RelicUltimate {
             }
             attack(c, k, u, colour);
         });
-        RelicTech.later(sl, 84, () -> {
+        RelicTech.later(sl, 84 + wait, () -> {
             Vec3 at = point(c);
             RelicFx.send(p, SHARDS, colour, at, dir, k.equals("precise") ? 8.0F : 13.0F, 30, 0, 0, "");
             if (!k.equals("rescue")) {
@@ -135,7 +137,7 @@ public final class RelicUltimate {
             }
         });
         // 101–125: the afterglow
-        RelicTech.later(sl, 101, () -> {
+        RelicTech.later(sl, 101 + wait, () -> {
             RelicFx.send(p, 12, colour, p.position().add(0, p.getBbHeight() * 0.6, 0), dir, 3.0F, 24, 0, 0, "");
             RelicFx.send(p, 3, 0xFFFFFF, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 10.0F, 24, 0, 0, "");
             LOG.add(legend + " " + k + " done");

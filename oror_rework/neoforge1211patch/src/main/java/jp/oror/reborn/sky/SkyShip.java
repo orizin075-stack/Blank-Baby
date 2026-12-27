@@ -47,9 +47,9 @@ import net.minecraft.world.phys.Vec3;
  * over a fight on the ground and helps with its guns and what falls from its keel; goes home to be mended when it is badly hurt; and comes down slowly, burning, when it is lost. Whoever of its own side goes
  * aboard has the helm. It is one body to the game (this, with a dozen lengths to be hit), and one picture (SkyShipRenderer); its people are the ones seen on its deck.
  */
-public final class SkyShip extends Entity {
+public final class SkyShip extends Entity implements Ward.Bearer {
     public enum Order {
-        WATCH("見回り"), MEET("迎撃"), HELP("援護射撃"), MEND("帰って修理"), LOST("沈没"), HELM("操縦中"), MOOR("係留中");
+        WATCH("見回り"), MEET("迎撃"), HELP("援護射撃"), MEND("帰って修理"), LOST("沈没"), HELM("操縦中"), MOOR("係留中"), RAID("略奪");
 
         public final String say;
 
@@ -61,18 +61,35 @@ public final class SkyShip extends Entity {
     public static EntityType<SkyShip> TYPE;
     public static final float MOST = 2400F;
 
+    public ShipPlan.Kind kind() {
+        return ShipPlan.kind(style());
+    }
+
     /** What she can take: the fortress two ships' worth and a half. */
     public float most() {
-        return ShipPlan.ROYAL.equals(style()) ? MOST * 2.5F : MOST;
+        return MOST * kind().life;
     }
 
     private static final EntityDataAccessor<String> STYLE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Float> LIFE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> ORDER = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.INT);
+    /** (r117) How much is left of her ward, and where it was struck last. */
+    private static final EntityDataAccessor<Float> WARD = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<org.joml.Vector3f> STRUCK = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.VECTOR3);
     private static final double FAST = 0.42, SLOW = 0.17;
-    private static final int RELOAD = 130, REACH = 96, LEASH = 230, LENGTHS = 12, ROUND = 4200, REST = 7200;
+    private static final int RELOAD = 130, REACH = 96, LEASH = 230, LENGTHS = 20, ROUND = 4200, REST = 7200;
 
     private final SkyPart[] parts;
+    /** (r117, the user: "バリアも") */
+    public final Ward ward = new Ward(this);
+    /** (r117) A carrier's: how many of her aircraft lie ready in her hangar, those in the air, when the next may start, when the next is ready. */
+    private int ready = AIRCRAFT, nextStart, nextReady;
+    private final List<SkyPlane> out = new java.util.ArrayList<>();
+    static final int AIRCRAFT = 6, ALOFT = 4;
+    /** For the checks: her aircraft that went up, came home, were lost. */
+    public int started, landed, planesLost;
+    /** (r117) What she has come for, if she came to plunder (SkyRaid). */
+    SkyRaid.Errand errand;
     /** The realm it belongs to, and where it is at home (over its dock). */
     UUID realm;
     BlockPos home;
@@ -131,6 +148,68 @@ public final class SkyShip extends Entity {
         b.define(STYLE, "");
         b.define(LIFE, MOST);
         b.define(ORDER, 0);
+        b.define(WARD, 1F);
+        b.define(STRUCK, new org.joml.Vector3f());
+    }
+
+    // ------------------------------------------------------------------------------------- her ward
+    @Override
+    public Vec3 out(Vec3 on) {
+        return world(on);
+    }
+
+    @Override
+    public Vec3 in(Vec3 at) {
+        return local(at);
+    }
+
+    @Override
+    public void tellWard(float left) {
+        this.entityData.set(WARD, left);
+    }
+
+    @Override
+    public void tellStruck(org.joml.Vector3f at) {
+        this.entityData.set(STRUCK, at);
+    }
+
+    @Override
+    public Entity self() {
+        return this;
+    }
+
+    @Override
+    public Ward ward() {
+        return this.ward;
+    }
+
+    @Override
+    public Entity skin(Vec3 at) {
+        SkyPart near = null;
+        double best = Double.MAX_VALUE;
+        for (SkyPart p : this.parts) {
+            double d = p.getBoundingBox().getSize() < 1 ? Double.MAX_VALUE : p.getBoundingBox().distanceToSqr(at);
+            if (d < best) {
+                best = d;
+                near = p;
+            }
+        }
+        return near;
+    }
+
+    /** A shot of the other side's, or of no one's. */
+    private boolean foreign(Projectile q) {
+        Entity by = q.getOwner();
+        return by == null || by.getVehicle() != this && by != this && !(by instanceof LivingEntity x && ours(x));
+    }
+
+    /** Of her own side: her people, their friends, and for the villagers' ships whoever plays. */
+    boolean ours(LivingEntity x) {
+        if (x instanceof Player p) {
+            return p.getVehicle() == this || (dark() ? RebelPact.friend(p) : !p.isCreative());
+        }
+        Mob own = captain();
+        return x.getVehicle() == this || own != null && Sides.friends(own, x);
     }
 
     public UUID realm() {
@@ -146,8 +225,9 @@ public final class SkyShip extends Entity {
 
     void royal(BlockPos of) {
         this.capital = of;
-        this.wide = 108;
-        this.land = 170;
+        boolean far = kind() == ShipPlan.Kind.CARRIER;
+        this.wide = far ? 196 : 108;                                     // (the carrier is a hundred and fifteen wide: the two must never be over the same roof)
+        this.land = far ? 260 : 170;
     }
 
     BlockPos capital() {
@@ -157,6 +237,57 @@ public final class SkyShip extends Entity {
     /** It goes away again at that time, whatever is left to fight. */
     void visits(long until) {
         this.leaves = until;
+    }
+
+    // ------------------------------------------------------------------------------------- the dark ones' errands (r117, SkyRaid)
+    /** For the checks: how far she is with it, how many men went down and came up, what they took; null: she has none. */
+    public String told() {
+        return this.errand == null ? null : this.errand.phase + "/" + this.errand.landed + "/" + this.errand.lifted + "/" + this.errand.took + "/" + this.errand.points;
+    }
+
+    /** She has come to plunder that place. */
+    void raids(SkyRaid.Errand e) {
+        this.errand = e;
+        this.home = e.town;
+        this.land = e.half + 40;
+        this.wide = 52;
+        this.leaves = 0;
+        this.entityData.set(ORDER, Order.RAID.ordinal());
+    }
+
+    /** Out of her dock for a far place: till she is out of sight of her home. */
+    void leavesFor(BlockPos to) {
+        this.homeWas = this.home;
+        this.home = to;
+        this.entityData.set(ORDER, Order.RAID.ordinal());
+        this.spell = 0;
+    }
+
+    private BlockPos homeWas;
+
+    void packBerth(SkyRaid.Errand e) {
+        e.berth = this.berth == null ? null : new long[] {Double.doubleToLongBits(this.berth.x), Double.doubleToLongBits(this.berth.y), Double.doubleToLongBits(this.berth.z)};
+        e.berthYaw = this.berthYaw;
+        this.berth = null;
+    }
+
+    /** What a ship of the book had of life, and of goods. */
+    void takes(CompoundTag was) {
+        life(Math.max(most() * .5F, was.getFloat("Life")));
+        SkyRaid.Errand e = SkyRaid.Errand.load(was, registryAccess());
+        if (this.errand != null && e != null) {
+            this.errand.berth = e.berth;
+            this.errand.berthYaw = e.berthYaw;
+        }
+    }
+
+    void comesHome(long[] b, float yaw, int land) {
+        this.errand = null;
+        this.leaves = 0;
+        if (b.length == 3) {
+            berth(new Vec3(Double.longBitsToDouble(b[0]), Double.longBitsToDouble(b[1]), Double.longBitsToDouble(b[2])), yaw, land);
+        }
+        home();
     }
 
     /** New from her builders' hands: she lies on her trestles a little, then rises for the first time. */
@@ -196,6 +327,13 @@ public final class SkyShip extends Entity {
         if (STYLE.equals(d)) {
             fit();
         }
+        if (this.ward != null && level().isClientSide) {                 // (it is told while she is still being made)
+            if (WARD.equals(d)) {
+                this.ward.hear(this.entityData.get(WARD), level().getGameTime());
+            } else if (STRUCK.equals(d) && this.tickCount > 0) {
+                this.ward.struck(this.entityData.get(STRUCK), level().getGameTime());
+            }
+        }
     }
 
     /** Its lengths as its country's plan has them. */
@@ -203,6 +341,9 @@ public final class SkyShip extends Entity {
         ShipPlan p = plan();
         for (int i = 0; p != null && this.parts != null && i < LENGTHS && i < p.lengths.size(); i++) {
             this.parts[i].fit(p.lengths.get(i));
+        }
+        if (p != null && this.ward != null) {
+            this.ward.shape(p.w * .5 * 1.12 + 3, p.h * .5 * 1.12 + 3, p.d * .5 * 1.1 + 4, new Vec3(p.w * .5 - p.mid.x, p.h * .5 - p.mid.y, p.d * .5 - p.mid.z), kind().ward, kind().rest, dark() ? 0xB060FF : 0x7FD0FF);
         }
     }
 
@@ -259,6 +400,9 @@ public final class SkyShip extends Entity {
         }
         this.spell = t.getInt("Spell");
         this.maiden = t.getBoolean("Maiden");
+        this.ward.load(t);
+        this.ready = t.contains("Ready") ? t.getInt("Ready") : AIRCRAFT;
+        this.errand = SkyRaid.Errand.load(t, registryAccess());
         if (t.getBoolean("Lost")) {
             this.entityData.set(ORDER, Order.LOST.ordinal());
         }
@@ -279,6 +423,11 @@ public final class SkyShip extends Entity {
         t.putInt("Spell", this.spell);
         t.putInt("Land", this.land);
         t.putBoolean("Maiden", this.maiden);
+        this.ward.save(t);
+        t.putInt("Ready", this.ready + this.out.size());
+        if (this.errand != null) {
+            this.errand.save(t, registryAccess());
+        }
         if (this.capital != null) {
             t.putLong("Capital", this.capital.asLong());
         }
@@ -340,7 +489,9 @@ public final class SkyShip extends Entity {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        return new AABB(position(), position()).inflate(62, 52, 62);
+        ShipPlan p = plan();
+        double r = p == null ? 62 : Math.max(62, Math.max(p.w, p.d) * .75), h = p == null ? 52 : Math.max(52, p.h);      // (r117: the carriers are twice as long as a battleship)
+        return new AABB(position(), position()).inflate(r, h, r);
     }
 
     @Override
@@ -533,9 +684,13 @@ public final class SkyShip extends Entity {
             sink(l);
             return;
         }
+        this.ward.tick(l, this::foreign);
         Player at = pilot();
         if (this.tickCount % 20 == 0) {
             think(l, at);
+        }
+        if (this.errand != null && at == null && this.homeWas == null) {
+            this.errand.tick(l, this);
         }
         if (at != null) {
             steer(l, p, at);
@@ -549,6 +704,62 @@ public final class SkyShip extends Entity {
             guns(l, p, this.foe);
         }
         volleys(l, p);
+        if (!p.deck.isEmpty()) {
+            aircraft(l, p);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------- what flies from her
+    /** (r117, the user: "空母も") While there is one to be fought her aircraft go up, one after the other, four at a time; those that come home are filled up and go again; for one that is lost another is made ready. */
+    private void aircraft(ServerLevel l, ShipPlan p) {
+        this.out.removeIf(x -> x.isRemoved() || !x.isAlive());
+        if (this.ready + this.out.size() < AIRCRAFT && --this.nextReady <= 0) {
+            this.ready++;
+            this.nextReady = 900;
+        }
+        Entity x = this.foe;
+        if (x == null || this.ready <= 0 || this.out.size() >= ALOFT || this.tickCount < this.nextStart || order() == Order.MOOR) {
+            return;
+        }
+        SkyPlane q = SkyPlane.start(l, this, dark() ? ShipPlan.DARK_PLANE : ShipPlan.PLANE, world(p.deck.get(0)), world(p.deck.get(1)), x);
+        this.nextStart = this.tickCount + 50;
+        if (q != null) {
+            this.ready--;
+            this.started++;
+            this.out.add(q);
+        }
+    }
+
+    /** One of hers is down on her deck again. */
+    void home(SkyPlane q) {
+        this.out.remove(q);
+        this.landed++;
+        this.ready = Math.min(AIRCRAFT, this.ready + 1);
+    }
+
+    /** Whom one of her aircraft may go for: whom she fights, else one near him. */
+    Entity mark() {
+        return this.foe;
+    }
+
+    public int aloft() {
+        return this.out.size();
+    }
+
+    /** What one of her aircraft lets fall: with the way it had. */
+    boolean drops(ServerLevel l, Vec3 from, Vec3 to, Vec3 way) {
+        return clear(l, new net.minecraft.world.entity.projectile.Snowball(l, to.x, to.y, to.z)) && shell(l, from, to, 0.9, 2F, 24F, 30F, 4F, "mortar_shell");
+    }
+
+    double length() {
+        ShipPlan p = plan();
+        return p == null ? 60 : p.d;
+    }
+
+    /** Where they come in. */
+    Vec3 deck() {
+        ShipPlan p = plan();
+        return p == null || p.down == null ? position() : world(p.down);
     }
 
     /** Once a second: whom it fights, and what it does. */
@@ -590,6 +801,8 @@ public final class SkyShip extends Entity {
         }
         if (at != null) {
             order(Order.HELM);
+        } else if (this.errand != null) {
+            order(Order.RAID);
         } else if (life() < most() * .3F || order() == Order.MEND && life() < most() * .85F) {
             order(Order.MEND);
         } else if (this.foe != null) {
@@ -597,6 +810,9 @@ public final class SkyShip extends Entity {
         } else if (this.berth == null) {
             order(Order.WATCH);
         } else if (order() == Order.MOOR ? this.spell > REST && l.isDay() && !l.isThundering() : order() == Order.WATCH && this.spell < ROUND && (l.isDay() || this.spell < 1200)) {
+            if (dark() && this.realm != null && !this.maiden && order() == Order.MOOR && life() > most() * .9F && SkyRaid.sets(l, this)) {
+                return;                                                  // (r117) not a round over her own roofs: over the hills, to where there is something to be had
+            }
             if (this.maiden && order() == Order.MOOR) {
                 this.maiden = false;
                 if (this.realm != null) {
@@ -632,6 +848,9 @@ public final class SkyShip extends Entity {
         if (x instanceof Player p) {
             return dark() && !p.isCreative() && !p.isSpectator() && !RebelPact.friend(p);
         }
+        if (this.errand != null && !SkyRaid.fights(x)) {                 // (she has come for the store, not for those who live there)
+            return false;
+        }
         Mob own = captain();
         if (own != null && Sides.friends(own, x)) {
             return false;
@@ -657,7 +876,7 @@ public final class SkyShip extends Entity {
         return w * (goes ? 1.3 - far / 320 : 1.3 - far / REACH);
     }
 
-    private Mob captain() {
+    Mob captain() {
         for (Entity e : getPassengers()) {
             if (e instanceof Mob m && m.isAlive()) {
                 return m;
@@ -691,29 +910,58 @@ public final class SkyShip extends Entity {
     }
 
     private double clear;
+    private int over = -1;
+
+    /** (r117: the great ones are a hundred and fifty long) Two ships of one side never run into one another: the lighter goes over the heavier for as long as they are near. */
+    private double clearOf(ServerLevel l, ShipPlan p, double low) {
+        if (this.tickCount % 20 == getId() % 20 || this.over == -1) {
+            this.over = 0;
+            double mine = Math.hypot(p.w, p.d) / 2;
+            for (SkyShip x : l.getEntitiesOfClass(SkyShip.class, new AABB(position(), position()).inflate(mine + 110, 150, mine + 110), x -> x != this && !this.against(x))) {
+                ShipPlan q = x.plan();
+                if (q == null || Math.hypot(x.getX() - getX(), x.getZ() - getZ()) > mine + Math.hypot(q.w, q.d) / 2 + 16) {
+                    continue;
+                }
+                double a = p.w * p.d, b = q.w * q.d;
+                if (a < b || a == b && getId() < x.getId()) {
+                    this.over = Math.max(this.over, (int) (x.getY() + q.h - q.deep + p.deep + 8));
+                }
+            }
+        }
+        return this.over > 0 ? Math.max(low, this.over) : low;
+    }
 
     private void course(ServerLevel l, ShipPlan p) {
         double low = floor(l, 26) + p.deep + 14;                         // (its keel fourteen over whatever is beneath and before it)
+        low = clearOf(l, p, low);
         this.clear = low - 6;
         Vec3 h = Vec3.atCenterOf(this.home);
         Order o = order();
         if (this.leaves > 0 && l.getGameTime() > this.leaves) {          // she has done what she came for: up, and away
             go(FAST * 1.4, getYRot(), Math.max(low + 30, getY() + 6), 0.2);
-            if (l.getGameTime() > this.leaves + 500) {
-                List.copyOf(getPassengers()).forEach(Entity::discard);
-                discard();
+            if (l.getGameTime() > this.leaves + 500 || this.errand != null && !l.isPositionEntityTicking(BlockPos.containing(world(new Vec3(0, 0, 60))))) {
+                if (this.errand != null) {
+                    this.errand.gone(l, this);
+                }
+                if (!isRemoved()) {
+                    List.copyOf(getPassengers()).forEach(Entity::discard);
+                    discard();
+                }
             }
+            return;
+        }
+        if (this.errand != null && o == Order.RAID && plunder(l, low)) {
             return;
         }
         if (this.berth != null && (o == Order.MOOR || o == Order.MEND)) {
             moor(low);
             return;
         }
-        if (this.foe != null && (o == Order.MEET || o == Order.HELP) && Math.hypot(this.foe.getX() - h.x, this.foe.getZ() - h.z) < LEASH) {
+        if (this.foe != null && (o == Order.MEET || o == Order.HELP || o == Order.RAID) && Math.hypot(this.foe.getX() - h.x, this.foe.getZ() - h.z) < LEASH) {
             // round about it, its side to it: nearer when it is far, wider when it is close
-            double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
+            double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = kind() == ShipPlan.Kind.CARRIER ? 88 : o == Order.MEET ? 44 : 34;
             float to = (float) Math.toDegrees(Math.atan2(-dx, dz)), off = (float) Mth.clamp(90 - (far - keep) * 2.2, 25, 130);
-            if (o == Order.HELP && !p.under.isEmpty()) {                 // now and then straight over them, and what she has under her keel falls; once over them she turns her side to them again
+            if (o == Order.HELP && !p.under.isEmpty() && kind() != ShipPlan.Kind.CARRIER) {                 // now and then straight over them, and what she has under her keel falls; once over them she turns her side to them again
                 if (this.runs < 0 && this.tickCount >= this.runNext && far > 30 && far < 120) {
                     this.runs = this.tickCount;
                 }
@@ -736,6 +984,39 @@ public final class SkyShip extends Entity {
         double t = Math.atan2(dz, dx) + 0.5;                             // the ring over its home, always a little ahead of itself
         Vec3 to = far > wide * 2.2 ? h : new Vec3(h.x + Math.cos(t) * wide, 0, h.z + Math.sin(t) * wide);
         go(far > wide * 2.2 ? FAST : SLOW, (float) Math.toDegrees(Math.atan2(-(to.x - getX()), to.z - getZ())), Math.max(low, h.y + (o == Order.MEND ? 30 : 46)), 0.12);
+    }
+
+    /** On her errand; false: she fights, as any ship does. */
+    private boolean plunder(ServerLevel l, double low) {
+        SkyRaid.Errand e = this.errand;
+        float to = (float) Math.toDegrees(Math.atan2(-(e.town.getX() - getX()), e.town.getZ() - getZ()));
+        if (this.homeWas != null) {                                      // leaving her own country
+            go(FAST * 1.2, to, low + 12, 0.16);
+            if (Math.hypot(getX() - this.homeWas.getX(), getZ() - this.homeWas.getZ()) > 240 || !l.isPositionEntityTicking(BlockPos.containing(world(new Vec3(0, 0, 70)))) || this.spell > 2400) {
+                SkyRaid.get(l).fades(l, this, false);
+            }
+            return true;
+        }
+        switch (e.phase) {
+            case COMES -> go(FAST, to, low + 6, 0.16);
+            case LANDS, PLUNDERS, LIFTS -> {
+                if (e.drop == null) {
+                    return false;
+                }
+                double dx = e.drop.getX() + .5 - getX(), dz = e.drop.getZ() + .5 - getZ(), far = Math.hypot(dx, dz);
+                if (far > 44) {
+                    go(FAST * .8, (float) Math.toDegrees(Math.atan2(-dx, dz)), low + 2, 0.16);
+                } else {                                                 // she stands over it, as still as she can
+                    this.speed = 0;
+                    double step = Math.min(far, Math.min(0.3, 0.02 + far * 0.03));
+                    setPos(getX() + (far < 1.0E-4 ? 0 : dx / far * step), getY() + Mth.clamp((low - getY()) * 0.03, -0.16, 0.16), getZ() + (far < 1.0E-4 ? 0 : dz / far * step));
+                }
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Home: over the dock first, there turned as it lay, and down between its piers. */
@@ -789,7 +1070,7 @@ public final class SkyShip extends Entity {
             }
         }
         if (this.tickCount % 20 == 0) {
-            at.displayClientMessage(Component.literal("飛行戦艦　船体 " + (int) (100 * life() / most()) + "%　左舷 " + ready(0) + "　右舷 " + ready(1)), true);
+            at.displayClientMessage(Component.literal(kind().say + "　船体 " + (int) (100 * life() / most()) + "%　障壁 " + (this.ward.stands() ? (int) (100 * this.ward.part()) + "%" : "張り直し中") + (p.deck.isEmpty() ? "" : "　艦載機 " + (this.ready + this.out.size())) + "　左舷 " + ready(0) + "　右舷 " + ready(1)), true);
         }
     }
 
@@ -940,6 +1221,10 @@ public final class SkyShip extends Entity {
         }
         // (a god's blow is millions: no more than a twentieth of her at once, nor more than a sixth in a few seconds)
         float n = Math.min(Math.min(amount, most() / 20F), most() / 6F - this.hurtNow);
+        if (level() instanceof ServerLevel sl && this.ward.stands()) {    // (her ward first; what is over when it breaks is lost with it)
+            Vec3 from = s.getSourcePosition() != null ? s.getSourcePosition() : s.getDirectEntity() != null ? s.getDirectEntity().position() : null;
+            return this.ward.takes(sl, Math.min(amount, most() / 20F), from == null ? null : local(from));
+        }
         if (n <= 0) {
             return false;
         }
@@ -985,6 +1270,9 @@ public final class SkyShip extends Entity {
             for (ItemStack st : List.of(new ItemStack(Items.IRON_INGOT, 24 + l.random.nextInt(24)), new ItemStack(Items.COPPER_INGOT, 32 + l.random.nextInt(32)), new ItemStack(Items.GUNPOWDER, 16 + l.random.nextInt(16)),
                 new ItemStack(Items.GOLD_INGOT, 6 + l.random.nextInt(8)), new ItemStack(Items.EMERALD, 8 + l.random.nextInt(12)))) {
                 spawnAtLocation(st);
+            }
+            if (this.errand != null) {
+                this.errand.lost(l, this, blockPosition());
             }
             discard();
         }

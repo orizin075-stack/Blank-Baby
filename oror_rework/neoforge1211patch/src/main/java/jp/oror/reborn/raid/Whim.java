@@ -117,6 +117,7 @@ public final class Whim {
         l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, g.getX(), g.getY(0.5), g.getZ(), 2, 0.5, 0.5, 0.5, 0);
         l.playSound(null, g.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 5F, 0.5F);
         Cast.Role r = Cast.of(g.spec.id);
+        jp.oror.reborn.movie.Movies.sky(l, g.spec.id, g.position(), 160, 420, null);      // (r117) and the sky over the battle is its own
         if (r != null && RebornConfig.DIVINE_DOMAINS.get() && Domains.of(g) == null) {
             Domains.open(l, g, r);
         }

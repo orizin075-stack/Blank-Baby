@@ -45,6 +45,36 @@ public final class ShipPlan {
     public static final List<String> ALL = List.of("folk", "folk_wa", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle", "dark", "dark_ash", "dark_ice");
     /** The capital's: a flying fortress. */
     public static final String ROYAL = "royal";
+    /** (r117, the user: "飛空要塞や戦艦や空母も　防衛で邪悪は移動略奪") The kingdom's carrier and the dark one's, the dark fortress that wanders, and what flies from the two carriers (tools/mc/fleetgreat.py). */
+    public static final String CARRIER = "carrier", DARK_CARRIER = "dark_carrier", DARK_FORT = "dark_fort", PLANE = "plane", DARK_PLANE = "dark_plane";
+    private static final List<String> GREAT = List.of(ROYAL, CARRIER, DARK_CARRIER, DARK_FORT, PLANE, DARK_PLANE);
+
+    /** What sort of ship: a battleship fights with its sides, a carrier with what flies from it, a fortress on every side at once. */
+    public enum Kind {
+        BATTLESHIP("飛行戦艦", 1F, 700F, 400), CARRIER("飛行空母", 1.25F, 900F, 600), FORTRESS("飛空要塞", 2.5F, 1900F, 900), PLANE("艦載機", 0.03F, 0F, 0);
+
+        public final String say;
+        /** What she can take, against a battleship; what her ward can; how many ticks it is gone once broken. */
+        final float life, ward;
+        final int rest;
+
+        Kind(String say, float life, float ward, int rest) {
+            this.say = say;
+            this.life = life;
+            this.ward = ward;
+            this.rest = rest;
+        }
+    }
+
+    public static Kind kind(String style) {
+        return switch (style) {
+            case ROYAL, DARK_FORT -> Kind.FORTRESS;
+            case CARRIER, DARK_CARRIER -> Kind.CARRIER;
+            case PLANE, DARK_PLANE -> Kind.PLANE;
+            default -> Kind.BATTLESHIP;
+        };
+    }
+
     private static final Map<String, ShipPlan> READ = new ConcurrentHashMap<>();
     public final String style;
     public final int w, h, d;
@@ -56,6 +86,9 @@ public final class ShipPlan {
     public final List<Length> lengths = new ArrayList<>();
     /** Where its funnels smoke, and its furnaces blow. */
     public final List<Vec3> smoke = new ArrayList<>(), jets = new ArrayList<>();
+    /** A carrier's: from where to where her aircraft run before they are in the air, and where they come down again. */
+    public final List<Vec3> deck = new ArrayList<>();
+    public final Vec3 down;
     /** Where the plan's corner lies in the plan of its dock. */
     public final int[] dock = new int[3];
     /** How far down its keel (or what hangs under it) reaches from its deck. */
@@ -84,6 +117,10 @@ public final class ShipPlan {
             JsonArray a = e.getAsJsonArray();
             this.lengths.add(new Length(vec(e).subtract(this.mid), a.get(3).getAsFloat(), a.get(4).getAsFloat()));
         }
+        if (j.has("deck")) {
+            j.getAsJsonArray("deck").forEach(e -> this.deck.add(vec(e).subtract(this.mid)));
+        }
+        this.down = j.has("land") ? vec(j.get("land")).subtract(this.mid) : null;
         for (String s2 : new String[] {"smoke", "jets", "main"}) {
             if (j.has(s2)) {
                 j.getAsJsonArray(s2).forEach(e -> (s2.equals("jets") ? this.jets : s2.equals("main") ? this.main : this.smoke).add(vec(e).subtract(this.mid)));
@@ -114,7 +151,7 @@ public final class ShipPlan {
             return null;
         }
         ShipPlan p = READ.get(style);
-        if (p == null && (ALL.contains(style) || style.equals(ROYAL))) {
+        if (p == null && (ALL.contains(style) || GREAT.contains(style))) {
             try (InputStream in = open(style + ".json")) {
                 if (in != null) {
                     p = new ShipPlan(style, JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());

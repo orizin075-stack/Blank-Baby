@@ -167,6 +167,10 @@ public final class SkyDock {
         if (!r.afloat || now % 200 >= 20) {
             return;
         }
+        if (jp.oror.reborn.sky.SkyRaid.away(l, r.id)) {                   // (r117: out plundering)
+            r.unseen = 0;
+            return;
+        }
         Lot d = dock(r);
         if (d == null || !l.isPositionEntityTicking(d.middle()) || !l.isPositionEntityTicking(r.center)) {
             return;

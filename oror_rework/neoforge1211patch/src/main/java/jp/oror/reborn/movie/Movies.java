@@ -66,7 +66,19 @@ public final class Movies {
     private static final Set<UUID> MET = new HashSet<>();
     public static int played, cards, skips;
 
+    /** (r117) How long they are: each has an act under its one's own sky now (fx/client/Cosmos, MovieClient.shot). */
+    static final int INTRO = 222, FALL = 146, ART = 142;
+
     private Movies() {
+    }
+
+    /** (r117) Nothing but the sky: over all within so many blocks it is that one's, for so many ticks. */
+    public static void sky(ServerLevel level, String who, Vec3 at, double reach, int ticks, ServerPlayer but) {
+        for (ServerPlayer p : level.players()) {
+            if (p != but && !(p instanceof FakePlayer) && p.position().distanceToSqr(at) < reach * reach) {
+                PacketDistributor.sendToPlayer(p, new MovieNet.Play("sky", who, -1, at.x, at.y, at.z, (float) Math.toDegrees(Math.atan2(-(at.x - p.getX()), at.z - p.getZ())), 2, 1, ticks));
+            }
+        }
     }
 
     @SubscribeEvent
@@ -139,13 +151,13 @@ public final class Movies {
         }
         SHOWN.put(key, now);
         String who = character + "|" + title;
-        PacketDistributor.sendToPlayer(p, new MovieNet.Play("art", who.length() > 60 ? who.substring(0, 60) : who, p.getId(), p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getBbHeight(), (float) Math.max(5, Math.min(30, reach)), 112));
+        PacketDistributor.sendToPlayer(p, new MovieNet.Play("art", who.length() > 60 ? who.substring(0, 60) : who, p.getId(), p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getBbHeight(), (float) Math.max(5, Math.min(30, reach)), ART));
         Scene s = new Scene();
-        s.until = now + 112;
+        s.until = now + ART;
         s.viewers.add(p.getUUID());
         SCENES.add(s);
         played++;
-        LOG.info("MOVIE {\"kind\":\"art\",\"who\":\"{}\",\"viewers\":1,\"ticks\":112}", who);
+        LOG.info("MOVIE {\"kind\":\"art\",\"who\":\"{}\",\"viewers\":1,\"ticks\":{}}", who, ART);
         return true;
     }
 
@@ -236,7 +248,7 @@ public final class Movies {
         god.setYBodyRot(yaw);
         god.setYHeadRot(yaw);
         MET.add(god.getUUID());
-        film(level, "intro", who(god), god, god.position(), yaw, 160, true);
+        film(level, "intro", who(god), god, god.position(), yaw, INTRO, true);
     }
 
     /** A god met otherwise shows its name once; one that passes into its next phase, a jolt and its name. */
@@ -269,7 +281,8 @@ public final class Movies {
     public static void fall(LivingDeathEvent e) {
         if (e.getEntity() instanceof SupremeEntity god && god.level() instanceof ServerLevel level && god.owner == null && !god.arena) {
             PHASE.remove(god.getUUID());
-            film(level, "fall", who(god), god, god.position(), god.getYRot(), 100, false);
+            film(level, "fall", who(god), god, god.position(), god.getYRot(), FALL, false);
+            sky(level, who(god), god.position(), 160, 260, null);
         }
     }
 

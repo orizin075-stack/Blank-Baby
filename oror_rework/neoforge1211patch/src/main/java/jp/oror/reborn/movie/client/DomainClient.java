@@ -135,6 +135,10 @@ public final class DomainClient {
         return best;
     }
 
+    public static boolean inside(Vec3 p) {
+        return !LIVE.isEmpty() && within(p) != null;
+    }
+
     // ------------------------------------------------------------------------------------- the sky is the domain's
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fog(ViewportEvent.RenderFog e) {
@@ -200,7 +204,14 @@ public final class DomainClient {
         Live rival = d.state() == 2 ? rival(v) : null;
         Vec3 toward = rival == null ? Vec3.ZERO : new Vec3(rival.d.x() - d.x(), 0, rival.d.z() - d.z()).normalize();
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        RenderSystem.setShaderTexture(0, tex(sky ? r.sky() : "shell"));
+        // (r117) its owner's own sky, alive (fx/client/Cosmos); the painted one only where the card did not take the program
+        int live = sky ? jp.oror.reborn.fx.client.Cosmos.dome(d.who(), d.turn(), 0.35F + 0.6F * Mth.clamp((age - 46) / Math.max(60F, d.life() - 46F), 0, 1)) : -1;
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        if (live >= 0) {
+            RenderSystem.setShaderTexture(0, live);
+        } else {
+            RenderSystem.setShaderTexture(0, tex(sky ? r.sky() : "shell"));
+        }
         RenderSystem.enableDepthTest();
         RenderSystem.disableCull();
         if (alpha < 0.995F) {
@@ -235,7 +246,7 @@ public final class DomainClient {
                     off = mid.scale(over * (3 + 9 * h)).add(0, -over * over * (5 + 9 * h), 0);
                     shrink = over * 0.5;
                 }
-                double uo = spin;
+                double uo = live >= 0 ? 0 : spin;
                 quad(b, m, c, cam, off, s, u0 + (u1 - u0) * shrink / 2, u1 - (u1 - u0) * shrink / 2, v0 + (v1 - v0) * shrink / 2, v1 - (v1 - v0) * shrink / 2, uo, L, A);
             }
         }

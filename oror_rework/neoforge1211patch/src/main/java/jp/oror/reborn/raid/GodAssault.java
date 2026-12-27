@@ -146,6 +146,7 @@ public final class GodAssault {
             }
         }
         l.playSound(null, c.middle, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 6F, 0.7F);
+        jp.oror.reborn.movie.Movies.sky(l, c.gods.get(0), net.minecraft.world.phys.Vec3.atCenterOf(c.middle), 200, omen + 300, null);      // (r117) its own sky goes before it
         LOG.info("GOD-ASSAULT {\"gods\":\"{}\",\"at\":\"{}\",\"people\":{},\"in\":{}}", c.gods, c.middle.toShortString(), GodInvasion.residents(l, c.middle, 96).size(), omen);
         return c;
     }

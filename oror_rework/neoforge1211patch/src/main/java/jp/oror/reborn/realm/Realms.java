@@ -504,6 +504,8 @@ public final class Realms extends SavedData {
         if (!hurry && r.crew != null) {
             r.crew.climb();
             r.shop.climb();
+            r.works.climb();
+            r.pit.climb();
         }
         if (!hurry && now % 5 != 0) {
             return;
@@ -545,6 +547,8 @@ public final class Realms extends SavedData {
         if (!level.isPositionEntityTicking(r.center)) {
             r.crew = null;
             r.shop.disband();
+            r.works.disband();
+            r.pit.disband();
             return;
         }
         if (r.crew == null) {
@@ -554,6 +558,10 @@ public final class Realms extends SavedData {
             done(level, r, now);
         }
         r.shop.tick(level, r, now);
+        long t0 = System.nanoTime();
+        r.works.tick(level, r, now);
+        r.pit.tick(level, r, now);
+        Workshop.spent += System.nanoTime() - t0;
         if (r.site != null) {
             setDirty();
         }
@@ -600,6 +608,8 @@ public final class Realms extends SavedData {
             case "battery" -> "町の外に砲兵陣地が築かれました（対空砲・対地砲）";
             case "mine" -> "坑道が掘られました。採掘精錬師が地下で働きはじめます";
             case "skydock" -> "船渠ができました。ここで飛行戦艦を造ります";
+            case "factory" -> "工廠が建ちました。注文箱にほしい物の見本を入れると、材料から作ってくれます";
+            case "quarry" -> "採掘場ができました。ドリルの枠が、一段ずつ掘り下げていきます";
             case "workshop" -> r.dark ? "機械工房が建ちました。クランクの音がひびきはじめます" : "機械工房が建ちました。水車と手回しの機械で、粉・鉄板・合金を作りはじめます";
             case "keep" -> "城が完成しました";
             default -> lot.plan.equals("run:3") ? "城壁がつながりました" : lot.plan.equals("clear:1") ? "町じゅうの木を切りひらきました" : null;
@@ -701,6 +711,9 @@ public final class Realms extends SavedData {
         }
         boolean dock = !mine && !shop && SkyDock.wantsDock(r, now);
         // (r114, the user: "なんか余白多すぎん") what lies bare between the houses is filled as the town grows: gardens, then the small things of a town, in every gap (Infill); when nothing more finds room, the rest is paved and planted
+        // (r117) and beyond the walls the works and the quarry, once there is a workshop
+        boolean pit = !mine && !shop && !dock && Quarry.wants(r, now), works = !mine && !shop && !dock && !pit && Factory.wants(r, now);
+        dock |= pit || works;                                            // (all three lie out there and wait for the land in the same way)
         String gap = mine || shop || dock ? null : Infill.next(r, r.main(), now);
         boolean garden = gap != null, whole = r.next >= Realm.WORKS.size();
         String yard = mine || shop || dock || garden || !whole ? null : java.util.stream.Stream.of("yard:0", "yard:1", "yard:2", "yard:3").filter(q -> !r.has(q)).findFirst().orElse(null);
@@ -714,7 +727,7 @@ public final class Realms extends SavedData {
         if (r.head < need || r.store < (hurry ? 0 : 120)) {
             return;
         }
-        String w = mine ? "mine" : shop ? "workshop" : dock ? SkyDock.DOCK : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
+        String w = mine ? "mine" : shop ? "workshop" : pit ? Quarry.PLAN : works ? Factory.PLAN : dock ? SkyDock.DOCK : battery ? "battery" : garden ? gap : whole ? yard : Realm.WORKS.get(r.next), name = planName(w);
         int arg = w.indexOf(':') < 0 ? 0 : w.charAt(w.length() - 1) - '0';
         if (Lot.bare(w)) {
             Lot l = new Lot();
@@ -738,6 +751,10 @@ public final class Realms extends SavedData {
                 r.mineTries = 99;
             } else if (shop) {
                 r.shopTries = 99;
+            } else if (pit) {
+                r.pitTries = 99;
+            } else if (works) {
+                r.worksTries = 99;
             } else if (dock) {
                 r.dockTries = 99;
             } else if (garden) {
@@ -766,6 +783,8 @@ public final class Realms extends SavedData {
             case "mine" -> Land.find(level, r, w, p, 16, r.half - 8, 8 + 2 * r.mineTries);
             case "battery" -> Battery.place(level, r, p, r.batteryMiss);
             case "skydock" -> SkyDock.place(level, r, p, r.dockTries);
+            case Factory.PLAN -> Factory.place(level, r, p, r.worksTries);
+            case Quarry.PLAN -> Quarry.place(level, r, p, r.pitTries);
             case "store", "forge", "tavern" -> street(level, r, w, p, 6 + 2 * r.tries, 11, r.half - 12, 6 + 2 * r.tries);
             case "workshop" -> r.shopTries < 4 ? street(level, r, w, p, 8 + 2 * r.shopTries, 11, r.half - 10, 8 + 2 * r.shopTries) : before(level, r, w, p, r.shopTries - 2);
             default -> street(level, r, w, p, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries, 11, r.half - 6, Terrace.soft(r, name) ? 4 + r.tries : 6 + 2 * r.tries);
@@ -783,6 +802,17 @@ public final class Realms extends SavedData {
         if (shop && lot == null) {
             r.shopTries++;
             r.nextShop = now + (hurry ? 40 : 6000);
+            setDirty();
+            return;
+        }
+        if ((pit || works) && lot == null) {
+            if (pit) {
+                r.pitTries++;
+                r.nextPit = now + (hurry ? 40 : 6000);
+            } else {
+                r.worksTries++;
+                r.nextWorks = now + (hurry ? 40 : 6000);
+            }
             setDirty();
             return;
         }

@@ -266,6 +266,7 @@ public final class Calamity {
             p.sendSystemMessage(Component.literal("【凶兆】" + at.name + "の空が、七つに割れた。……逃げろ").withStyle(ChatFormatting.DARK_RED));
         }
         l.setWeatherParameters(0, omen + LASTS, true, true);
+        jp.oror.reborn.movie.Movies.sky(l, "forbidden_arcana", Vec3.atCenterOf(at.middle), at.reach + 160, omen + 60, null);      // (r117) and it is seen that the sky has broken
         l.playSound(null, at.middle, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 12F, 0.5F);
         l.playSound(null, at.middle, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 12F, 0.7F);
         LOG.info("CALAMITY-BEGIN {\"place\":\"{}\",\"at\":\"{}\",\"reach\":{},\"people\":{}}", at.name, at.middle.toShortString(), at.reach, o.people);
@@ -367,6 +368,7 @@ public final class Calamity {
         g.getPersistentData().getCompound(GodInvasion.KEY).putLong("Until", o.first + (long) SEVEN.length * APART + LASTS);
         o.gods.add(g);
         bolt(l, g.getX(), g.getZ());
+        jp.oror.reborn.movie.Movies.sky(l, SEVEN[i][0], g.position(), 240, APART + 80, null);      // seven of them, and seven skies one after the other
         l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, g.getX(), g.getY() + 0.5, g.getZ(), 1, 0, 0, 0, 0);
         for (ServerPlayer p : near(o)) {
             if (i == 0) {

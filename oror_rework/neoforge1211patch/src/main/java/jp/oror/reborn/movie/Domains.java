@@ -777,7 +777,7 @@ public final class Domains {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("domain").requires(s -> s.hasPermission(2))
             .then(Commands.literal("open").executes(c -> command(c.getSource())))
             .then(Commands.literal("film").then(Commands.argument("kind", StringArgumentType.word())
-                .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("intro", "fall", "domain", "gate", "card", "awake"), b))
+                .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("intro", "fall", "domain", "gate", "card", "awake", "sky"), b))
                 .executes(c -> film(c.getSource(), StringArgumentType.getString(c, "kind")))))));
     }
 
@@ -811,9 +811,9 @@ public final class Domains {
             return 0;
         }
         Movies.film(src.getLevel(), kind, Movies.who(x), x, x.position(), x.getYRot(), switch (kind) {
-            case "intro" -> 160;
+            case "intro" -> Movies.INTRO;
             case "domain" -> 68;
-            case "fall" -> 100;
+            case "fall" -> Movies.FALL;
             case "gate" -> 90;
             default -> 60;
         }, false);

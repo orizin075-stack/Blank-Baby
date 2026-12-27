@@ -43,6 +43,12 @@ public final class SkyFleet {
                 SkyShip.TYPE = EntityType.Builder.<SkyShip>of(SkyShip::new, MobCategory.MISC).sized(10F, 10F).fireImmune().clientTrackingRange(24).updateInterval(2).setShouldReceiveVelocityUpdates(false)
                     .build("oror_supreme_bosses:sky_battleship");
                 h.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "sky_battleship"), SkyShip.TYPE);
+                SkyPlane.TYPE = EntityType.Builder.<SkyPlane>of(SkyPlane::new, MobCategory.MISC).sized(3.4F, 1.8F).fireImmune().clientTrackingRange(16).updateInterval(2).setShouldReceiveVelocityUpdates(false).noSummon()
+                    .build("oror_supreme_bosses:sky_plane");
+                h.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "sky_plane"), SkyPlane.TYPE);
+                CastleWard.TYPE = EntityType.Builder.<CastleWard>of(CastleWard::new, MobCategory.MISC).sized(1F, 1F).fireImmune().clientTrackingRange(18).updateInterval(10).setShouldReceiveVelocityUpdates(false).noSummon()
+                    .build("oror_supreme_bosses:castle_ward");
+                h.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "castle_ward"), CastleWard.TYPE);
             });
         }
     }
@@ -110,7 +116,7 @@ public final class SkyFleet {
     /** Those who were aboard go on on their own feet. */
     static void lost(ServerLevel l, SkyShip s) {
         if (s.capital() != null) {
-            Flagship.lost(l, s.capital());
+            Flagship.lost(l, s.capital(), s);
         }
         if (s.realm() != null) {
             jp.oror.reborn.realm.SkyDock.lost(l, s.realm());
@@ -127,23 +133,47 @@ public final class SkyFleet {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("ship").requires(s -> s.hasPermission(2)).then(Commands.literal("launch")
             .then(Commands.argument("country", StringArgumentType.greedyString()).suggests((c, b) -> {
                 jp.oror.reborn.realm.CastleRaise.NAMES.keySet().forEach(b::suggest);
-                b.suggest("要塞");
+                List.of("要塞", "空母", "闇の空母", "闇の移動要塞").forEach(b::suggest);
                 return b.buildFuture();
             }).executes(c -> up(c.getSource(), StringArgumentType.getString(c, "country").trim()))))
+            // (r117) every ward about is struck in many places, or broken: to see what it looks like
+            .then(Commands.literal("strike").requires(s -> s.hasPermission(2)).executes(c -> strike(c.getSource(), false)))
+            .then(Commands.literal("break").requires(s -> s.hasPermission(2)).executes(c -> strike(c.getSource(), true)))
             .then(Commands.literal("show").requires(s -> s.hasPermission(2)).then(Commands.argument("country", StringArgumentType.greedyString()).executes(c -> still(c.getSource(), StringArgumentType.getString(c, "country").trim()))))));
+    }
+
+    private static int strike(CommandSourceStack s, boolean all) {
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : s.getLevel().getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(BlockPos.containing(s.getPosition())).inflate(260), x -> x instanceof Ward.Bearer)) {
+            Ward w = ((Ward.Bearer) e).ward();
+            double a = s.getLevel().random.nextDouble() * Math.PI * 2;
+            w.takes(s.getLevel(), all ? Float.MAX_VALUE : 1F, w.mid.add(Math.cos(a) * w.a, s.getLevel().random.nextGaussian() * w.b * .4, Math.sin(a) * w.c));
+            n++;
+        }
+        return n;
     }
 
     /** Lying still just there, to be looked at. */
     private static int still(CommandSourceStack s, String style) {
-        SkyShip ship = launch(s.getLevel(), jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(style.replace("の国", ""), style), s.getPosition(), 0, BlockPos.containing(s.getPosition()), null);
+        SkyShip ship = launch(s.getLevel(), named(style), s.getPosition(), 0, BlockPos.containing(s.getPosition()), null);
         if (ship != null) {
             ship.lie();
         }
         return ship == null ? 0 : 1;
     }
 
+    private static String named(String name) {
+        return switch (name) {
+            case "要塞", "王都" -> ShipPlan.ROYAL;
+            case "空母" -> ShipPlan.CARRIER;
+            case "闇の空母" -> ShipPlan.DARK_CARRIER;
+            case "闇の移動要塞", "移動要塞" -> ShipPlan.DARK_FORT;
+            default -> jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(name.replace("の国", ""), name);
+        };
+    }
+
     private static int up(CommandSourceStack s, String name) {
-        String style = name.equals("要塞") || name.equals("王都") ? ShipPlan.ROYAL : jp.oror.reborn.realm.CastleRaise.NAMES.getOrDefault(name.replace("の国", ""), name);
+        String style = named(name);
         ServerLevel l = s.getLevel();
         BlockPos at = BlockPos.containing(s.getPosition());
         int g = l.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());
@@ -152,7 +182,7 @@ public final class SkyFleet {
             s.sendFailure(Component.literal("その国の飛行戦艦はまだありません"));
             return 0;
         }
-        s.sendSuccess(() -> Component.literal("飛行戦艦が空に上がりました"), true);
+        s.sendSuccess(() -> Component.literal(ship.kind().say + "が空に上がりました"), true);
         return 1;
     }
 }
