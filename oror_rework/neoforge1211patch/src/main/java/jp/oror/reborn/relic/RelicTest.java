@@ -230,6 +230,41 @@ public final class RelicTest {
         return m;
     }
 
+    /** (r116) Whose blow is followed through the listeners, and what became of it on its way: one charm of forty-one was tried in vain, and nothing said who had refused the blow. */
+    private static Player watched;
+    private static final StringBuilder WAY = new StringBuilder();
+
+    private static void way(String at, LivingIncomingDamageEvent e) {
+        if (watched != null && e.getEntity() == watched) {
+            WAY.append(' ').append(at).append(e.isCanceled() ? ":no" : ":").append((int) e.getAmount());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    public static void way1(LivingIncomingDamageEvent e) {
+        way("first", e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH, receiveCanceled = true)
+    public static void way2(LivingIncomingDamageEvent e) {
+        way("high", e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
+    public static void way3(LivingIncomingDamageEvent e) {
+        way("middle", e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
+    public static void way4(LivingIncomingDamageEvent e) {
+        way("low", e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void way5(LivingIncomingDamageEvent e) {
+        way("last", e);
+    }
+
     /** The dummies' blows are counted (from their lane's player) and refused. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void incoming(LivingIncomingDamageEvent e) {
@@ -388,8 +423,17 @@ public final class RelicTest {
                     }
                     w.append(" invulnerableTo=").append(l.p.isInvulnerableTo(l.p.damageSources().mobAttack(l.dummy)))
                         .append(" abilities=").append(l.p.getAbilities().invulnerable).append(" dummyAlive=").append(l.dummy.isAlive());
+                    w.append(" by=").append(by.getActiveEffects()).append(by == l.dummy ? "" : " other").append(" wearer=").append(l.p.getActiveEffects());
                     l.p.invulnerableTime = 0;
+                    watched = l.p;
+                    WAY.setLength(0);
                     took = l.p.hurt(l.p.damageSources().mobAttack(by), blow);
+                    watched = null;
+                    w.append(" way=[").append(WAY).append(']');
+                    if (!took) {                                        // and one that comes from no one: is it he who strikes, or he who is struck?
+                        l.p.invulnerableTime = 0;
+                        w.append(" fromNoOne=").append(l.p.hurt(l.p.damageSources().generic(), blow));
+                    }
                     j.why += w + " again=" + took;
                 }
             }
