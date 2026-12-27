@@ -168,6 +168,7 @@ final class Keeper {
     private void plan(ServerLevel l, Realm r) {
         errands.clear();
         List<RandomizableContainerBlockEntity> all = chests(l, r);
+        all.removeIf(c -> r.lots.stream().anyMatch(o -> o.plan.equals("workshop") && o.box(0).isInside(c.getBlockPos())));       // (r116: what lies there waits for the machines)
         if (all.isEmpty()) {
             return;
         }

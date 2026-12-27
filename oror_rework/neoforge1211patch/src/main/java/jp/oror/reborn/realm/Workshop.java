@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import jp.oror.reborn.realm.Realm.Lot;
+import jp.oror.reborn.vehicle.Sbw;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,6 +47,71 @@ final class Workshop {
         }
     }
 
+    /**
+     * (r116, the user: "どういうもの作って動かすかも調整お願い") One thing that is made there: of what, and how much of it the place wants to have. What is shortest of its measure is made first; of what there is enough of
+     * nothing is made, and the machine stands. What lies in the workshop's own chests was put there to be worked, and is, whatever the store holds.
+     */
+    private record Make(Job job, List<Item> of, Item out, String say) {
+    }
+
+    private static final List<Make> MAKES = new ArrayList<>();
+
+    private static List<Make> makes() {
+        if (MAKES.isEmpty()) {
+            MAKES.add(new Make(Job.MILL, List.of(Items.WHEAT), Items.BREAD, "パンが足りないので、粉をひきます"));
+            MAKES.add(new Make(Job.MILL, List.of(Items.GRAVEL), Items.FLINT, "矢じりの火打石を作ります"));
+            MAKES.add(new Make(Job.MILL, List.of(Items.SUGAR_CANE), Items.SUGAR, "砂糖をひきます"));
+            for (Item[] f : new Item[][] {{Items.POPPY, Items.RED_DYE}, {Items.CORNFLOWER, Items.BLUE_DYE}, {Items.DANDELION, Items.YELLOW_DYE}, {Items.AZURE_BLUET, Items.LIGHT_GRAY_DYE}, {Items.LILY_OF_THE_VALLEY, Items.WHITE_DYE}}) {
+                MAKES.add(new Make(Job.MILL, List.of(f[0]), f[1], "布を染める染料をひきます"));
+            }
+            MAKES.add(new Make(Job.PRESS, List.of(Items.IRON_INGOT), item("iron_sheet"), "戦車やヘリに使う鉄板を打ちます"));
+            MAKES.add(new Make(Job.PRESS, List.of(Items.COPPER_INGOT), item("copper_sheet"), "船に張る銅板を打ちます"));
+            MAKES.add(new Make(Job.PRESS, List.of(Items.GOLD_INGOT), item("golden_sheet"), "商いに出す金の板を打ちます"));
+            MAKES.add(new Make(Job.MIX, List.of(Items.ANDESITE, Items.IRON_NUGGET), item("andesite_alloy"), "機械の部品にする合金を混ぜます"));
+        }
+        return MAKES;
+    }
+
+    /** So many of it the place wants in its chests. */
+    private static int measure(ServerLevel l, Realm r, Make m) {
+        int guns = Sbw.present() && r.has("forge") ? Arsenal.tanks(r) + Arsenal.helis(r) - Arsenal.machines(l, r).size() : 0;       // machines of war still to be made
+        if (m.out == Items.BREAD) {
+            return Math.max(16, Math.min(96, 4 * r.head));
+        }
+        if (m.job == Job.MIX) {
+            return guns > 0 ? 16 : 8;
+        }
+        if (m.out == item("iron_sheet")) {
+            return guns > 0 ? 32 : 16;
+        }
+        return m.out == item("copper_sheet") ? r.kingdom ? 32 : 8 : 16;
+    }
+
+    /** What is to be made at that machine now; null: nothing. */
+    private static Make choose(ServerLevel l, Realm r, Post p) {
+        List<RandomizableContainerBlockEntity> all = Keeper.chests(l, r);
+        Make best = null;
+        double least = 1;
+        for (Make m : makes()) {
+            if (m.job != p.job) {
+                continue;
+            }
+            boolean here = true, own = true;
+            for (Item i : m.of) {
+                own &= all.stream().filter(c -> p.lot.box(0).isInside(c.getBlockPos())).mapToInt(c -> holds(c, i)).sum() > 0;
+                here &= all.stream().mapToInt(c -> holds(c, i)).sum() > 0;
+            }
+            // (none in the chests: wheat, iron and stone can come out of what the place has in store)
+            boolean owed = !here && r.store >= 200 && (m.of.get(0) == Items.WHEAT || m.of.get(0) == Items.IRON_INGOT || m.of.get(0) == Items.ANDESITE);
+            double full = own ? -1 : here || owed ? all.stream().mapToInt(c -> holds(c, m.out)).sum() / (double) measure(l, r, m) : 1;
+            if (full < least) {
+                least = full;
+                best = m;
+            }
+        }
+        return best;
+    }
+
     private enum Do {
         FETCH, LOAD, RUN, TAKE, BAKE, STORE
     }
@@ -70,6 +136,7 @@ final class Workshop {
         int i, shifts;
         long since, rest;
         final List<ItemStack> bag = new ArrayList<>();
+        Make make;
         BlockPos chest;
         boolean owed;
 
@@ -81,7 +148,8 @@ final class Workshop {
 
     private final List<Post> posts = new ArrayList<>();
     private int seen = -1;
-    private long mustered, mended;
+    private long mustered, mended, spoken;
+    private String said = "";
 
     /** The pack has the machines. */
     static boolean present() {
@@ -199,6 +267,7 @@ final class Workshop {
             if (p == null || !Rampart.fits(p, lot)) {
                 continue;
             }
+            order(l, p, lot);
             Post mill = new Post(Job.MILL, lot), press = new Post(Job.PRESS, lot), mix = new Post(Job.MIX, lot);
             List<BlockPos> cranks = new ArrayList<>();
             for (Plan.Part q : p.parts) {
@@ -227,6 +296,28 @@ final class Workshop {
         }
     }
 
+    /** The chest nearest the mill is for whoever wants something made: it says so on its lid. */
+    private static void order(ServerLevel l, Plan p, Lot lot) {
+        BlockPos mill = null, best = null;
+        for (Plan.Part q : p.parts) {
+            if (id(q.state()).equals(CREATE + "millstone")) {
+                mill = p.at(q, lot.turn, lot.x, lot.y, lot.z);
+            }
+        }
+        for (Plan.Part q : p.parts) {
+            BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
+            if (mill != null && q.state().getBlock() instanceof net.minecraft.world.level.block.ChestBlock && (best == null || at.distSqr(mill) < best.distSqr(mill))) {
+                best = at;
+            }
+        }
+        if (best != null && l.isLoaded(best) && l.getBlockEntity(best) instanceof RandomizableContainerBlockEntity c && !c.hasCustomName()) {
+            net.minecraft.nbt.CompoundTag t = c.saveWithoutMetadata(l.registryAccess());
+            t.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal("工房の注文箱（入れた材料を加工します）"), l.registryAccess()));
+            c.loadWithComponents(t, l.registryAccess());
+            c.setChanged();
+        }
+    }
+
     static String id(BlockState s) {
         return BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
     }
@@ -249,6 +340,10 @@ final class Workshop {
                 return;
             }
             if (p.hand != null || now < p.rest) {
+                continue;
+            }
+            if (p.now == Do.FETCH && p.make == null && choose(l, r, p) == null) {      // nothing wanted of that machine: nobody is called away for it
+                p.rest = now + 1200;
                 continue;
             }
             BlockPos c = p.at.get(0);
@@ -308,7 +403,7 @@ final class Workshop {
                 if (!stand(l, r, p, at, now)) {
                     return;
                 }
-                boolean left = p.at.stream().anyMatch(q -> raw(l, q, p.job));
+                boolean left = p.at.stream().anyMatch(q -> raw(l, q, p.make));
                 if (!left || now - p.since > 2400) {
                     if (left) {
                         Realms.LOG.info("REALM-WORKSHOP-SLOW {\"place\":\"{}\",\"job\":\"{}\",\"at\":\"{}\"}", Realms.name(l, r), p.job, at.toShortString());
@@ -337,7 +432,7 @@ final class Workshop {
                 for (int s = 0; in != null && s < in.getSlots(); s++) {
                     ItemStack got = in.extractItem(s, 64, false);
                     if (!got.isEmpty()) {
-                        if (!raw(got, p.job)) {
+                        if (!p.make.of.contains(got.getItem())) {
                             MADE.merge(p.job, got.getCount(), Integer::sum);
                         }
                         p.bag.add(got);
@@ -348,7 +443,7 @@ final class Workshop {
                 if (++p.i >= p.at.size()) {
                     p.i = 0;
                     Realms.LOG.info("REALM-WORKSHOP {\"place\":\"{}\",\"job\":\"{}\",\"made\":\"{}\",\"seconds\":{}}", Realms.name(l, r), p.job, p.bag, (now - p.since) / 20);
-                    p.now = p.job == Job.MILL && oven(l, r, p) != null ? Do.BAKE : Do.STORE;
+                    p.now = p.make.out == Items.BREAD && oven(l, r, p) != null ? Do.BAKE : Do.STORE;
                     p.chest = null;
                 }
             }
@@ -357,24 +452,11 @@ final class Workshop {
         }
     }
 
-    /** What the machine takes, eight of each. */
-    private static List<Item> needs(Job j) {
-        return switch (j) {
-            case MILL -> List.of(Items.WHEAT);
-            case PRESS -> List.of(Items.IRON_INGOT);
-            case MIX -> List.of(Items.ANDESITE, Items.IRON_NUGGET);
-        };
-    }
-
-    private static boolean raw(ItemStack st, Job j) {
-        return needs(j).contains(st.getItem());
-    }
-
     /** Something that is not worked yet lies in it. */
-    private static boolean raw(ServerLevel l, BlockPos at, Job j) {
+    private static boolean raw(ServerLevel l, BlockPos at, Make m) {
         IItemHandler in = inv(l, at);
         int kinds = 0;
-        for (Item want : needs(j)) {
+        for (Item want : m.of) {
             for (int s = 0; in != null && s < in.getSlots(); s++) {
                 if (in.getStackInSlot(s).is(want)) {
                     kinds++;
@@ -382,12 +464,25 @@ final class Workshop {
                 }
             }
         }
-        return kinds == needs(j).size();                                // (a mixture with one part missing comes to nothing more)
+        return kinds == m.of.size();                                // (a mixture with one part missing comes to nothing more)
     }
 
     private void fetch(ServerLevel l, Realm r, Post p, long now) {
+        if (p.make == null) {
+            // (a slow server has its hands free first)
+            p.make = l.getServer().getAverageTickTimeNanos() > 45_000_000L ? null : choose(l, r, p);
+            if (p.make == null) {                                       // enough of everything: the machine stands, and he goes back to what he did
+                rest(p, now, 1200);
+                return;
+            }
+            if (!p.make.say.equals(said) && now - spoken > 6000) {
+                said = p.make.say;
+                spoken = now;
+                Realms.tell(l, r, "機械工房：" + said, false);
+            }
+        }
         Item want = null;
-        for (Item i : needs(p.job)) {
+        for (Item i : p.make.of) {
             if (p.bag.stream().noneMatch(s -> s.is(i))) {
                 want = i;
                 break;
@@ -404,8 +499,9 @@ final class Workshop {
             p.chest = near(l, r, p, c -> holds(c, w) > 0);
             p.owed = p.chest == null;
             if (p.owed) {                                               // none in the place's chests: out of what it has in store for building, if that is enough
-                p.chest = r.store >= 200 ? near(l, r, p, c -> p.lot.box(0).isInside(c.getBlockPos())) : null;
+                p.chest = r.store >= 200 && (w == Items.WHEAT || p.job != Job.MILL && w != Items.COPPER_INGOT && w != Items.GOLD_INGOT) ? near(l, r, p, c -> p.lot.box(0).isInside(c.getBlockPos())) : null;
                 if (p.chest == null) {
+                    p.make = null;
                     rest(p, now, 2400);
                     return;
                 }
@@ -479,6 +575,7 @@ final class Workshop {
         if (p.bag.isEmpty()) {
             Crew.bare(p.hand.mob);
             p.now = Do.FETCH;
+            p.make = null;
             if (++p.shifts >= 4) {                                      // another's turn, after a while
                 free(p);
                 p.rest = now + 400;
