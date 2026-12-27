@@ -1446,9 +1446,19 @@ def illager():
     return c
 
 
+def stack(c, n):
+    """(r115, "宝箱は無くさないで") n barrels more, each on one that is there: what the towers moved apart cost in the rooms beside them."""
+    free = lambda p: (c.b.get(p) or ('air',))[0] in ('air', None); k = 0
+    for (x, y, z), (s, q) in sorted(c.b.items(), key=lambda e: (e[0][0] * 7 + e[0][2] * 13) % 101):
+        if k >= n: break
+        if (s or '').startswith('barrel') and all(free((x, y + v, z)) for v in (1, 2)) and not any('ladder' in ((c.b.get((x + a, y + v, z + b)) or ('',))[0] or '') for a in (-1, 0, 1) for b in (-1, 0, 1) for v in (0, 1)): c.b[(x, y + 1, z)] = (s, q); k += 1
+    return k
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     for make in (villager,) if len(sys.argv) > 2 and sys.argv[2] == 'v' else (villager, illager):
         c = make()
+        if make is villager: print('barrels more', stack(c, 5))
         # structgen's canvas has no word for doubles' lists of nothing: its own writer
         print(c.save(os.path.join(out, 'data', NS, 'structure', 'royal033', c.name + '.nbt')))

@@ -15,6 +15,7 @@ straight up from it into the town.
 import json
 import math
 import os
+import re
 import random
 import sys
 
@@ -2233,7 +2234,7 @@ def nobones(c):
     """(r114, the user: "いや龍とかはいらんから") No skulls, no bones, no heads of dragons: candles in the niches, courses of dripstone where the bones lay."""
     for p, (s, nbt) in list(c.b.items()):
         n = (s or '').split('[')[0]
-        if n in ('skeleton_wall_skull', 'wither_skeleton_wall_skull'): c.b[p] = ('dripstone_block', None)
+        if n in ('skeleton_wall_skull', 'wither_skeleton_wall_skull'): m = re.search(r'facing=(\w+)', s); c.b[p] = ('polished_blackstone_button[face=wall,facing=%s,powered=false]' % (m[1] if m else 'south'), None)       # (a stud in the wall: nothing one runs against)
         elif n in ('skeleton_skull', 'wither_skeleton_skull', 'dragon_head'):
             u = (c.b.get((p[0], p[1] - 1, p[2])) or ('',))[0] or ''; c.b[p] = ('candle[candles=%d,lit=true,waterlogged=false]' % (1 + (p[0] + p[2]) % 3), None) if u and not any(q in u for q in ('fence', 'wall', 'stairs', 'slab', 'air')) else ('lantern[hanging=false]', None)
         elif n == 'bone_block': c.b[p] = ('dripstone_block' if (p[0] + p[1] * 3 + p[2]) % 4 else 'packed_mud', None)

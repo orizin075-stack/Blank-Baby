@@ -30,7 +30,9 @@ def main():
         for x, y, z in np.argwhere(special).tolist(): posts.add((x, y, z))
         b = np.array(base); V = np.array([W.tall(n) for n in names], np.float32)[g]; best = None
         # from the open sky: the place at the edge from which one gets furthest
-        for x, z in ((w // 2, 2), (w // 2, d - 3), (2, d // 2), (w - 3, d // 2), (w // 2, 8), (w // 2, d - 9), (8, d // 2), (w - 9, d // 2)):
+        # (r115) and from its streets: a dozen places in the open at the height most of them have (the evil city was only entered over the ornament on its gate; that went, and no house was furnished)
+        sky = lambda x, z: next((y for y in range(h - 4, 2, -1) if V[x, y - 1, z] >= .9 and V[x, y, z] == 0 and V[x, y + 1, z] == 0), None); lie = {(x, z): sky(x, z) for x in range(12, w - 12, 9) for z in range(12, d - 12, 9)}; most = __import__('collections').Counter(v for v in lie.values() if v is not None).most_common(1)
+        for x, z in [p for p, v in lie.items() if most and v == most[0][0]][::max(1, len(lie) // 40)][:12] + [(w // 2, 2), (w // 2, d - 3), (2, d // 2), (w - 3, d // 2), (w // 2, 8), (w // 2, d - 9), (8, d // 2), (w - 9, d // 2)]:
             top = next((y for y in range(h - 4, 2, -1) if V[x, y - 1, z] >= .9 and V[x, y, z] == 0 and V[x, y + 1, z] == 0), None)
             if top is None: continue
             s = W.walk(V, (b == 'ladder')[g], (b == 'water')[g], (x, top, z)); k = int(s.sum()); best = (k, s) if best is None or k > best[0] else best
