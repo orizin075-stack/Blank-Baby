@@ -219,6 +219,8 @@ public final class SkyDockTest {
                 r.top = r.berth.y;
                 r.since = now;
                 r.stage = 4;
+                l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 1000);        // (she rises by day, and not in a thunderstorm: two of eleven were laid down toward evening and were said not to leave)
+                l.setWeatherParameters(12000, 0, false, false);
             }
             case 4 -> {                                                 // up, and away over the land
                 r.top = Math.max(r.top, r.ship.getY());
