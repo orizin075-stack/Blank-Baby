@@ -1,4 +1,5 @@
-# One-off look at the names of Epic Fight 21.17.3.1's built-in animations (yesman.epicfight.gameasset.Animations), to
+# (r117) How every animation of the pack moves, in numbers (tools/motion_sheet.py), to choose a technique's motion by.
+# Before: one-off look at the names of Epic Fight 21.17.3.1's built-in animations (yesman.epicfight.gameasset.Animations), to
 # map the relic techniques whose motions are not found (UCHIGATANA_SKILL, FATAL_DRAW, GIANT_WHIRLWIND, GUILLOTINE_AXE,
 # SPEAR_SLASH, SPEAR_THRUST) to ones this version has. javap output goes to the job log only.
 name: EF animation names probe
@@ -20,12 +21,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Fetch and look
+      - name: The pack's own animation jars
         run: |
-          python3 -I tools/cf_fetch.py pack/manifest-0.17.23.json pack/lock-0.17.23.json libs epic-fight-21.17.3.1-mc1.21.1-neoforge.jar
-          J=libs/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar
-          echo "=================== Animations fields"
+          mkdir -p "$RUNNER_TEMP/m" "$RUNNER_TEMP/p"
+          python3 -I - "$RUNNER_TEMP/m" <<'PY'
+          import json, re, sys
+          m = json.load(open('pack/manifest-115.json')); i = json.load(open('pack/index-115.json'))
+          want = re.compile(r'^(epic-fight-|efiscompat|WeaponsOfMiracles|epicfight-extra|CombatEvolution|refm-|p1nero_bow|invincible|epicfight-skilltree)')
+          m['files'] = [f for f in m['files'] if want.match(i.get(f"{f['projectID']}/{f['fileID']}", ''))]
+          print(len(m['files'])); json.dump(m, open(sys.argv[1] + '/manifest.json', 'w'))
+          PY
+          cp pack/index-115.json "$RUNNER_TEMP/p/index.json"
+          python3 -I tools/fetch_pack.py "$RUNNER_TEMP/m/manifest.json" "$RUNNER_TEMP/p" | tail -12
+          python3 -I tools/motion_sheet.py "$RUNNER_TEMP"/p/*.jar ../r60test/mods_r61/*.jar
+          echo "== a joint's sheet, as it is written"
+          unzip -p "$RUNNER_TEMP"/p/efiscompat*.jar "$(unzip -l "$RUNNER_TEMP"/p/efiscompat*.jar | awk '{print $4}' | grep 'animmodels/animations/.*json' | grep -v '/data/' | head -n 1)" | head -c 700
+      - name: Names in code
+        run: |
+          J=$(ls "$RUNNER_TEMP"/p/epic-fight-*.jar)
           javap -p -cp $J yesman.epicfight.gameasset.Animations | grep -E 'static' | grep -vE '\(' | sed -E 's/.* ([A-Z0-9_]+);$/\1/' | sort | tr '\n' ' '
-          echo
-          echo "=================== matching"
-          javap -p -cp $J yesman.epicfight.gameasset.Animations | grep -E 'static' | grep -vE '\(' | grep -iE 'UCHIGATANA|BATTOJUTSU|DRAW|WHIRLWIND|GUILLOTINE|SPEAR|SLASH|THRUST|AXE|GREATSWORD|METEOR|TACHI|LONGSWORD|DAGGER' | head -n 200
