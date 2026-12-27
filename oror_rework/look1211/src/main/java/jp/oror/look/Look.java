@@ -1256,6 +1256,14 @@ public final class Look {
                     double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
                     float yaw = Float.parseFloat(w[5]), pitch = Float.parseFloat(w[6]);
                     plan(at[0], () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f %.1f %.1f", mc.player.getGameProfile().getName(), Math.floor(sx) + vx, 185 + vy, Math.floor(sz) + vz, yaw, pitch))));
+                    for (int k = 1; k < 64; k += 3) {                        // (r116: he who stood beyond the stage's edge to see a ship whole fell for three seconds, and the picture showed her stage from below)
+                        plan(at[0] + k, () -> {
+                            mc.player.getAbilities().mayfly = true;
+                            mc.player.getAbilities().flying = true;
+                            mc.player.setNoGravity(true);
+                            mc.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                        });
+                    }
                     plan(at[0] + 64, () -> shot(mc, "r_" + w[1]));
                     if (w[1].contains("_sky_")) {
                         plan(at[0] + 66, () -> note("fps " + mc.getFps() + " at " + w[1]));

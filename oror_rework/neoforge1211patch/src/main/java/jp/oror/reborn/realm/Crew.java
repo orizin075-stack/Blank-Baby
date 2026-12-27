@@ -63,6 +63,9 @@ final class Crew {
         /** Up a bank or down it to there, where no path leads, and for how long already. */
         BlockPos climb;
         int climbed;
+        /** From what height; and whether his place is within a house, where nobody climbs over what stands in it. */
+        double from;
+        boolean indoors;
 
         Hand(Mob mob) {
             this.mob = mob;
@@ -465,6 +468,7 @@ final class Crew {
         if (h.lost >= 40 && h.lost % 100 == 40) {                       // two seconds no nearer: a bank, a ditch. Up it, or down
             h.climb = to;
             h.climbed = 0;
+            h.from = h.mob.getY();
             return;
         }
         if (h.mob instanceof Villager v) {
@@ -499,7 +503,9 @@ final class Crew {
             v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         }
         m.getLookControl().setLookAt(h.climb.getX() + .5, h.climb.getY() + 1, h.climb.getZ() + .5);
-        double up = m.horizontalCollision ? 0.24 : m.isInWater() ? 0.12 : Math.max(-0.35, m.getDeltaMovement().y);
+        // (r116, seen: those of the workshop climbed the machines that stood in their way as a carpenter does a wall, and sat on the tie beams till evening) indoors no higher than over a bench
+        boolean may = !h.indoors || m.getY() < Math.max(h.from, h.climb.getY()) + 1.2;
+        double up = m.horizontalCollision && may ? 0.24 : m.isInWater() ? 0.12 : Math.max(-0.35, m.getDeltaMovement().y);
         m.setDeltaMovement(dx / d * 0.17, up, dz / d * 0.17);
         m.hasImpulse = true;
         m.resetFallDistance();

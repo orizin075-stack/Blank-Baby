@@ -389,6 +389,7 @@ final class Workshop {
             Mob m = people.stream().min(Comparator.comparingDouble(q -> q.distanceToSqr(c.getX(), c.getY(), c.getZ()))).orElseThrow();
             people.remove(m);
             p.hand = new Crew.Hand(m);
+            p.hand.indoors = true;
             p.shifts = 0;
             have++;
         }
