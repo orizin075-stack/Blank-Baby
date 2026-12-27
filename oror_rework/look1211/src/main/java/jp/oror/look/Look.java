@@ -1229,10 +1229,15 @@ public final class Look {
                             command(server, String.format("fill %d %d %d %d %d %d minecraft:air", x - 4, y, z - 4, x + Math.max(60, bw + 4), Math.min(319, y + 15), z + Math.max(60, bd + 4)));
                         }
                         command(server, String.format("fill %d 185 %d %d 185 %d minecraft:grass_block", x - 4, z - 4, x + Math.max(60, bw + 4), z + Math.max(60, bd + 4)));
+                        if (w[2].equals("workshop")) {              // (r116) with its people, at work
+                            command(server, "time set 2500");
+                            command(server, String.format("execute positioned %d 185 %d run oror workshop show %s", x, z, w[1]));
+                            return;
+                        }
                         command(server, String.format("execute positioned %d 185 %d run oror plan %s %s", x, z, w[1], w[2]));
                         command(server, "kill @e[type=!minecraft:player]");
                     }));
-                    at[0] += bw > 80 ? 420 : 120;
+                    at[0] += w[2].equals("workshop") ? 640 : bw > 80 ? 420 : 120;
                 } else if (w[0].equals("V")) {                              // V <name> <x> <y> <z> <yaw> <pitch>
                     double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
                     float yaw = Float.parseFloat(w[5]), pitch = Float.parseFloat(w[6]);

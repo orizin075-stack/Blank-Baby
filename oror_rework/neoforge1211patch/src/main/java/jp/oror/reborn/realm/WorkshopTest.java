@@ -302,13 +302,7 @@ public final class WorkshopTest {
             return;
         }
         s.realm.store = 100;
-        List<RandomizableContainerBlockEntity> chests = Keeper.chests(l, s.realm);
-        if (!chests.isEmpty()) {
-            RandomizableContainerBlockEntity c = chests.get(0);
-            for (ItemStack st : List.of(new ItemStack(Items.WHEAT, 32), new ItemStack(Items.IRON_INGOT, 24), new ItemStack(Items.ANDESITE, 16), new ItemStack(Items.IRON_NUGGET, 16))) {
-                net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, c, st, null);
-            }
-        }
+        WorkshopShow.stock(l, s.realm);
         BlockPos at = Works.door(s.lot);
         for (int i = 0; i < 8; i++) {
             Mob m = s.realm.dark ? EntityType.VINDICATOR.create(l) : EntityType.VILLAGER.create(l);
