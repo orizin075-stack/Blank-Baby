@@ -141,7 +141,8 @@ class Film:
         print(self.j['who'], 'trimmed', round(time.time() - t0, 1), 's')
 
 
-HIGH = {c['id']: c['height'] for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
+GREAT = dict(kurma=4, yggdrasil=2, bahamut=10 / 3, chaos=7 / 3, enkou=2.5)          # (client/GodScale)
+HIGH = {c['id']: c['height'] * GREAT.get(c['id'], 1) for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
 def slices(o, own, by, n, mid):
     """Which slice each face's block is of, how many there are, and the middle of each (Place.Cut does the same)."""
     x, y, z = own[:, 0] + .5, own[:, 1] + .5, own[:, 2] + .5

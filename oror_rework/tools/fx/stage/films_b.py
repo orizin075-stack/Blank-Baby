@@ -77,7 +77,7 @@ def brutality():
         # whole until it is struck; then in squares, each thrown its own way
         o = got(s); q = B.Set(W, 4, H); q.pal, q.idx = o.pal, o.idx; q.at = np.stack([o.at[:, 3 - zz, :] for zz in range(4)], 0); lay = made(s[6:] + '_l', q)
         f.set(lay, at=(0, -8, z), mid=(W / 2, 4, 0), rot=[0, -90, 0], room=1, on=[0 if i == 0 else T[i - 1] - 1, t + 30], amb=[(1.5, 1.32, 1.2), (1.5, 1.4, 1.5), (1.6, 1.3, 1.15)][i], lamp=(1.3, .62, .25), out=False, move=dict(by='c3', how='out', amp=26, v=[[t, 0, 'o'], [t + 30, 1.0]])) 
-        f.lump(bl, 'burst', (t, t + 34), room=1, at=(0, 2, z - 1), n=150, dir=[0, .12, 1], spread=.36, speed=.95, big=.75, fall=.030, spin=.3)
+        f.lump(bl, 'burst', (t, t + 34), room=1, at=(0, 2, z - 1), n=110, dir=[0, .16, 1], spread=.42, speed=1.05, big=.62, fall=.034, spin=.3)
         f.pix('rays', (t, t + 14), room=1, at=(0, 2, z + .6), face=True, size=[[t, 10, 'o'], [t + 14, 46]], tint=[1, .30, .16], other=[1, .92, .82], dots=140)
         f.pix('ring', (t, t + 12), room=1, at=(0, 2, z + .8), size=[44], tint=[1, .35, .2], dots=128); f.pix('dust', (t + 1, t + 24), room=1, at=(0, 2, z + 1), size=[40], tint=[.42, .33, .30], other=[.74, .62, .55], dots=90, solid=True)
         f.shake([t, 2.2 + .8 * i, 6]); f.post('mono', (t - 1, t + 1), v=1, tint=[1, .88, .84]); f.post('blur', (t, t + 6), v=[[t, .28, 'o'], [t + 6, 0]])
@@ -86,8 +86,8 @@ def brutality():
         if i == 0: [f.sound(k, 'minecraft:entity.ravager.step', 1.4, .5) or f.shake([k, .35, 3]) for k in (6, 14, 22, 30)]
     crk = [f.pix('crack', (t - 9, t), room=1, at=(0, 2, z + .1), rot=[0, 0, a], size=[16, 4], tint=[1, .30, .12], dots=90, seed=int(a) + 3) for t, z in zip(T, Zs) for a in (12, 74, 131, 205, 262, 318)]
     hits = [[0, 'guard', 'h'], [30, 'guard', 'e'], [34, 'blow', 'h'], [44, 'blow', 's'], [54, 'guard', 'h'], [58, 'guard', 'e'], [62, 'blow', 'h'], [72, 'blow', 's'], [82, 'guard', 'h'], [86, 'guard', 'e'], [90, 'blow', 'h'], [118, 'blow', 's'], [130, 'loose', 's'], [138, 'crack', 'h'], [148, 'crack', 's'], [156, 'loose', 'l'], [176, 'loose']]
-    P0 = [[0, 0, .2, -3, 'h'], [30, 0, .2, -2.6, 'e'], [34, 0, .2, -1.3, 'h'], [40, 0, .2, -1.3, 'h'], [42, 0, .2, -12, 'h'], [58, 0, .2, -11.6, 'e'], [62, 0, .2, -10.3, 'h'], [69, 0, .2, -21, 'h'], [86, 0, .2, -20.6, 'e'], [90, 0, .2, -19.3]]
-    f.actor(hits, room=1, on=[34, 40], at=P0, light=[1, .82, .76]); f.actor(hits, room=1, on=[62, 69], at=P0, light=[1, .82, .76]); f.actor(hits, room=1, on=[90, 100], at=P0, light=[1, .82, .76]); f.actor(hits, room=0, on=[96, 176], at=(0, 0, 0), wind=[[96, 1.4, 'o'], [130, .1]])
+    P0 = [[0, 0, .2, -3, 'h'], [30, 0, .2, -2.6, 'e'], [34, 0, .2, -.6, 'l'], [41, 0, .2, .4, 'h'], [42, 0, .2, -12, 'h'], [58, 0, .2, -11.6, 'e'], [62, 0, .2, -9.6, 'l'], [68.9, 0, .2, -8.6, 'h'], [69, 0, .2, -21, 'h'], [86, 0, .2, -20.6, 'e'], [90, 0, .2, -18.6, 'l'], [100, 0, .2, -17.4]]
+    f.actor(hits, room=1, on=[34, 41], at=P0, light=[1, .82, .76]); f.actor(hits, room=1, on=[62, 69], at=P0, light=[1, .82, .76]); f.actor(hits, room=1, on=[90, 100], at=P0, light=[1, .82, .76]); f.actor(hits, room=0, on=[96, 176], at=(0, 0, 0), wind=[[96, 1.4, 'o'], [130, .1]])
     # the fourth thing that breaks is what we look through
     f.post('cubes', (92, 122), nx=26, behind=0, v=[[92, 0, 'l'], [96, .02, 'i'], [122, 1]], span=64, lag=16) if False else None
     f.post('flash', (99, 106), v=[[99, .9, 'o'], [106, 0]], tint=[1, .8, .74]); f.shake([99, 3, 8]); f.pix('ring', (100, 126), at=[0, .1, 0], rot=[0, -90, 0], size=[40], tint=[1, .32, .18], dots=140); f.lump('ground', 'wave', (100, 142), at=(0, 0, 0), r=12, r0=1.4, speed=.9, high=1.5, dur=14); f.lump('ground', 'burst', (100, 140), at=(0, .4, 0), n=90, dir=[0, .9, .4], spread=.45, speed=.55, big=.55)
