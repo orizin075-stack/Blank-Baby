@@ -79,6 +79,31 @@ final class Land {
         return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES);
     }
 
+    static boolean fungus(BlockState s) {
+        return s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.RED_MUSHROOM_BLOCK) || s.is(Blocks.MUSHROOM_STEM);
+    }
+
+    /** All of the great mushroom that has a block here, into the set; what is set in a neighbour's house stays. */
+    static void cap(ServerLevel l, Realm r, Lot mine, BlockPos at, Set<BlockPos> all) {
+        ArrayDeque<BlockPos> todo = new ArrayDeque<>();
+        todo.add(at.immutable());
+        int n = 0;
+        while (!todo.isEmpty() && n < 400) {
+            BlockPos p = todo.poll();
+            if (all.contains(p) || !l.isLoaded(p) || !fungus(l.getBlockState(p)) || Realms.built(l, p)
+                || r.lots.stream().anyMatch(o -> o != mine && !o.bare() && p.getX() >= o.x && p.getX() < o.x + o.w && p.getZ() >= o.z && p.getZ() < o.z + o.d && p.getY() <= o.y + o.h)) {
+                continue;
+            }
+            all.add(p);
+            n++;
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(1, 1, 1))) {
+                if (!all.contains(q)) {
+                    todo.add(q.immutable());
+                }
+            }
+        }
+    }
+
     /** The height of the ground's top block, under trees and grass; WET or BUILT. */
     static int ground(ServerLevel l, int x, int z) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);

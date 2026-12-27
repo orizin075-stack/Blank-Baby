@@ -126,6 +126,7 @@ final class Works {
         BlockState base = (r.dark ? Blocks.COBBLED_DEEPSLATE : Blocks.COBBLESTONE).defaultBlockState();
         int f = lot.y;
         List<Terrace.Op> fill = new ArrayList<>();
+        java.util.Set<BlockPos> caps = new java.util.LinkedHashSet<>();
         List<BlockPos> trunks = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = lot.x - 4; x < lot.x + lot.w + 4; x++) {
@@ -153,13 +154,16 @@ final class Works {
                 BlockState skin = l.getBlockState(m.set(x, g, z));
                 BlockState under = skin.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : skin;
                 if (d <= 1 || g > top || g < low) {
-                    int to = d <= 1 ? f + lot.h : Math.max(g, top) + 1;
+                    int to = d <= 1 ? f + lot.h + (lot.w * lot.d < 2500 ? 12 : 0) : Math.max(g, top) + 1;       // (r115: and what hangs over the roof)
                     for (int y = to; y > Math.min(top, g); y--) {
                         BlockState s = l.getBlockState(m.set(x, y, z));
                         if (s.isAir()) {
                             continue;
                         }
-                        if (Land.tree(s)) {
+                        if (Land.fungus(s)) {
+                            // (r115, the user: "なんか一部の建物重なってない？"; in the tests a great mushroom's cap lay on the roofs of a town in a dark forest) the whole of it goes, wherever it stands
+                            Land.cap(l, r, lot, m, caps);
+                        } else if (Land.tree(s)) {
                             if (s.is(BlockTags.LOGS)) {
                                 if (!l.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LOGS)) {
                                     trunks.add(m.immutable());
@@ -182,6 +186,9 @@ final class Works {
                     fill.add(new Terrace.Op(new BlockPos(x, low, z), d == 0 ? base : skin));
                 }
             }
+        }
+        for (BlockPos p : caps) {
+            earth.add(new Terrace.Op(p, Blocks.AIR.defaultBlockState()));
         }
         earth.addAll(fill);
         trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));

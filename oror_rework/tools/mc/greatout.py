@@ -12,7 +12,7 @@ def stores(k, n):
         if wanting <= 0: break
         f = next((f for f, (a, b) in (('south', (0, 1)), ('north', (0, -1)), ('east', (1, 0)), ('west', (-1, 0))) if g.empty(x + a, y, z + b) and g.empty(x + a, y + 1, z + b)), None)
         if name(s) == 'barrel' and f and g.empty(x, y + 1, z) and not any(name(g.get(x + a, y, z + b) or 'air') == 'chest' for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): g.set(x, y, z, 'chest[facing=%s,type=single,waterlogged=false]' % f, {'id': 'minecraft:chest'}); wanting -= 1
-    short = sum(want.values()) - have('chest') - have('barrel'); add = 0
+    short = want.get('chest', 0) + want.get('barrel', 0) - have('chest') - have('barrel'); add = 0
     held = [(p, s) for p, s in g.c.items() if name(s) in ('chest', 'barrel')]
     for (x, y, z), s in sorted(held, key=lambda p: (p[0][0] * 7 + p[0][2] * 13 + p[0][1]) % 101):
         if add >= short: break

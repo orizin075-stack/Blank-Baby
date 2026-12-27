@@ -121,7 +121,7 @@ def sites(k, L, R, r, shape, want):
             if tall and sum(v > 19 for v in near) < .9 * len(near) or tall and len(near) < N: continue
             if not tall and hs[-1] > (walk[0][0] if walk else wall) + 5: continue                  # a tower stands there
             top = walk[0][0] if walk else 14 if tall else wall; M_ = r + 5                  # (r115, the user: "なんか一部の建物重なってない？") nor so near a tower that its corbels are in the tower's side: moved along the wall below
-            near_[(x, z)] = sum(1 for a in range(-M_, M_ + 1) for b in range(-M_, M_ + 1) if math.hypot(a, b) <= r + 4.2 and 0 <= i + a < L.W and 0 <= j + b < L.D and not L.out[i + a, j + b] and L.H[i + a, j + b] > top + 5)
+            near_[(x, z)] = sum(1 for a in range(-M_, M_ + 1) for b in range(-M_, M_ + 1) if math.hypot(a, b) <= r + 4.2 and 0 <= i + a < L.W and 0 <= j + b < L.D and not L.out[i + a, j + b] and L.H[i + a, j + b] > top + 2)
             can.append((x, z, o - (.9 if tall else 0), walk[0][0] if walk else 0, 14 if tall else wall))      # (the back of a great house is the outer wall itself: a work comes out of its rooms, if nothing better is near)
     if not can: return []
     A = np.array([(c[0], c[1]) for c in can], float); twin = mirrored(L, C); chosen = []; dist = np.full(len(can), 80.); score = np.array([c[2] * 14 + (8 if c[3] else 0) for c in can])
@@ -246,6 +246,11 @@ def places(k, R, way, posts, top, looks, bad, mortars=4):
         s = looks(c); q = np.array(away(c), float); return max(s, key=lambda f: f[0] * q[0] + f[1] * q[1]) if s else (0, 1)
     # mortars: in the open, down in the yards, behind the walls and not under them
     yard = [c for c in free if c[1] <= 12 and flat(c, 1) and L.at(L.into, c[0], c[2]) >= 9]; mo = spread(yard, mortars, lambda c: -.8 * c[1] - .1 * abs(c[2] - mid[1]), 20, [])
+    # never fewer than the release before had (r115; "お城はガッチガチに防御固めときたい"): what the bastions moved apart cost is made up on the walls
+    import json; want = json.load(open(os.path.join(HERE, 'stores114.json'))).get(k.dir, {}).get('arms', 0) - len(aa) - len(k.works) - len(tow) - len(k.guns) - len(mo)
+    if want > 0:
+        more = spread([c for c in free if c[1] >= 6 and not L.at(L.out, c[0], c[2], True)], min(want, 16 - len(aa)), lambda c: .3 * c[1], 11, aa); bed(k, more); aa = list(aa) + more; want -= len(more)
+    if want > 0: tow = tow + spread(edge, want, lambda c: 0, 9, [q for q in k.guns])
     k.watched = L.watched; return [list(c) + away(c) for c in aa], [list(c) + [10 * v for v in out(c)] for c in tow], [list(c) + away(c) for c in mo]
 
 
