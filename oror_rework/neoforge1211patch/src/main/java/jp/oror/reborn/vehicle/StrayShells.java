@@ -29,8 +29,21 @@ public final class StrayShells {
     private static final List<Shot> FLYING = new ArrayList<>();
     /** For the checks. */
     public static int ended;
+    /** Pieces of land asked for ahead of a shell, for which nobody waited (mixin/ShellLandMixin). */
+    public static int asked;
 
     private StrayShells() {
+    }
+
+    /** Superb Warfare's own ticket is over after a second; land that must first be read from the disk may take longer, and the shell would hang where the world ends. Five seconds of our own. */
+    private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> AHEAD =
+        net.minecraft.server.level.TicketType.create("oror_shell_ahead", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 100);
+
+    public static void ahead(ServerLevel l, net.minecraft.world.level.ChunkPos at) {
+        if (l.getChunkSource().getChunkNow(at.x, at.z) == null) {
+            l.getChunkSource().addRegionTicket(AHEAD, at, 2, at);
+            asked++;
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

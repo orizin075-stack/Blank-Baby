@@ -188,7 +188,7 @@ public final class CalamityTest {
                 }
                 int came = CalamityProbe.came();
                 CalamityProbe.stop();
-                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"strayShells\":%d,\"army\":%s,\"inEarnest\":%d,\"king\":%s,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.strayShells(), CalamityProbe.army(), CalamityProbe.earnest(), CalamityProbe.king(), CalamityProbe.last());
+                r.battle = String.format(Locale.ROOT, "{\"came\":%d,\"before\":%d,\"kings\":%d,\"fewest\":%d,\"msAvg\":%.1f,\"msMax\":%.0f,\"strayShells\":%d,\"landAhead\":%d,\"army\":%s,\"inEarnest\":%d,\"king\":%s,\"end\":%s}", came, r.before, r.kings, r.low, r.sum / Math.max(1, r.n), r.worst, CalamityProbe.strayShells(), jp.oror.reborn.vehicle.StrayShells.asked, CalamityProbe.army(), CalamityProbe.earnest(), CalamityProbe.king(), CalamityProbe.last());
                 LOG.info("CALAMITY {}", r.battle);
                 if (came < 7) {
                     r.failed.add("not all seven came");
