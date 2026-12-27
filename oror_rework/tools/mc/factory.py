@@ -37,7 +37,7 @@ def lantern_roof(k, xa, xb, zc, role, A):
         for z in range(zc - 3, zc + 4):
             q = abs(z - zc)
             if q == 2:
-                for v in range(y - 3, y + 2): g.set(x, v, z, A.pillar(k) if (x - xa) % 4 == 0 else 'glass' if v >= y else '#wall')
+                for v in range(y - 3, y + 2): g.set(x, v, z, A.pillar(k) if (x - xa) % 4 == 0 else 'light_gray_stained_glass' if v >= y else '#wall')
             elif q < 2 and e: [g.set(x, v, z, '#wall' if v < y or q else 'glass') for v in range(y - 1, y + 2)]
             elif q < 2: [g.set(x, v, z, AIR) for v in range(y - 1, y + 2)]
             s_ = m.st('south' if z < zc else 'north') if q else None
@@ -59,7 +59,7 @@ def factory(A):
         for z in range(z0 + 1, z0 + d):
             put(x, 0, z, 'polished_andesite' if zb + 2 <= z <= zf - 2 else 'smooth_stone' if (x + z) % 2 else 'stone'); put(x, 0, z, 'polished_deepslate') if z in (zb + 2, zf - 2) else None
     for i in range(0, n + 1):                                                    # its back wall, with a row of high windows
-        for v in range(1, h): put(X(i), v, z0, A.pillar(k) if i % 5 == 0 else 'glass' if v in (5, 6) and i % 5 in (1, 2, 3, 4) else '#wall')
+        for v in range(1, h): put(X(i), v, z0, A.pillar(k) if i % 5 == 0 else 'light_gray_stained_glass' if v in (5, 6) and i % 5 in (1, 2, 3, 4) else '#wall')
     # what the stacks are of: brick in the west, by the river and in the south; the country's own stone elsewhere
     BR, SB, WLL, B2, BAND = ('bricks', 'brick_slab[type=%s,waterlogged=false]', 'brick_wall', 'terracotta', 'polished_granite') if A.n in ('folk', 'folk_terra', 'folk_kara', 'folk_jungle', 'folk_snow') else ('sandstone', 'sandstone_slab[type=%s,waterlogged=false]', 'sandstone_wall', 'smooth_sandstone', 'cut_sandstone') if A.n == 'folk_sand' else ('polished_blackstone_bricks', 'polished_blackstone_brick_slab[type=%s,waterlogged=false]', 'polished_blackstone_brick_wall', 'cracked_polished_blackstone_bricks', 'chiseled_polished_blackstone') if A.n.startswith('dark') else ('stone_bricks', 'stone_brick_slab[type=%s,waterlogged=false]', 'stone_brick_wall', 'andesite', 'polished_andesite')
     # --- the back line: the ore comes in, is crushed, washed, smelted
@@ -115,7 +115,7 @@ def factory(A):
     # --- the desk by the street, at the right hand of whoever comes in: a pattern in the left chest, the goods in the right one
     y = z0 + d + 2
     A.open(k, (X(n) - 9, y, X(n), y + 5), 4, 'x', A.tone()[1], 3)
-    p = X(n) - 5; put(p, 1, y + 2, 'lectern[facing=south,has_book=false,powered=false]'); [put(p + q, 1, y + 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}) for q in (-1, 1)]; k.chest(p - 2, 1, y + 2, 'south'); k.chest(p + 2, 1, y + 2, 'south')
+    p = X(n) - 5; put(p, 1, y + 2, 'lectern[facing=south,has_book=false,powered=false]'); [put(p + q, 1, y + 2, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'}) for q in (-1, 1)]; k.chest(p - 2, 1, y + 2, 'south'); k.chest(p + 2, 1, y + 2, 'south'); put(p + 1, 2, y + 2, C + 'stock_ticker[facing=south]')
     for q in (-3, 3): put(p + q, 1, y + 2, F); put(p + q, 2, y + 2, lantern(k.P['lamp'], False))
     # --- before the hall: ore in heaps, crates, a cart's way in
     for i, st in ((2, 'raw_iron_block'), (4, 'coal_block'), (6, 'raw_copper_block')):
