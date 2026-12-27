@@ -1256,6 +1256,19 @@ public final class Look {
                     String c = String.join(" ", java.util.Arrays.copyOfRange(w, 2, w.length));
                     plan(at[0], () -> server.execute(() -> command(server, String.format("execute positioned %d 185 %d run %s", (int) Math.floor(sx), (int) Math.floor(sz), c))));
                     at[0] += Integer.parseInt(w[1]);
+                } else if (w[0].equals("M")) {                              // (r117) M <name> <x> <y> <z> <yaw> <pitch> <t,t,t> <command>: a film: said once by him who watches, and a picture at each of those ticks after it, with its words
+                    String c = String.join(" ", java.util.Arrays.copyOfRange(w, 8, w.length)), me = mc.player.getGameProfile().getName();
+                    double vx = Double.parseDouble(w[2]), vy = Double.parseDouble(w[3]), vz = Double.parseDouble(w[4]);
+                    plan(at[0], () -> server.execute(() -> command(server, String.format(java.util.Locale.ROOT, "tp %s %.2f %.2f %.2f %s %s", me, Math.floor(sx) + vx, 185 + vy, Math.floor(sz) + vz, w[5], w[6]))));
+                    int go = at[0] + 40, last = 0;
+                    plan(go, () -> server.execute(() -> command(server, "execute as " + me + " at @s run " + c)));
+                    for (String q : w[7].split(",")) {
+                        int k = Integer.parseInt(q);
+                        plan(go + k, () -> shot(mc, "m_" + w[1] + "_" + q));
+                        last = Math.max(last, k);
+                    }
+                    plan(go + last + 2, () -> note("film " + w[1] + " fps " + mc.getFps()));
+                    at[0] = go + last + 30;
                 } else if (w[0].equals("V") || w[0].equals("W")) {          // V <name> <x> <y> <z> <yaw> <pitch>; W the same, then <ticks before the picture> <command>
                     if (w[0].equals("W")) {
                         String c = String.join(" ", java.util.Arrays.copyOfRange(w, 8, w.length));
