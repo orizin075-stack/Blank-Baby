@@ -102,10 +102,14 @@ public final class Film {
 
     private static final class Thing {
         String k, src, shape, how, who;
-        int room, into, into2 = -1, n, dots, seed;
+        int room, into, into2 = -1, n, dots, seed, stepped = -1;
         double on0 = -1e9, on1 = 1e9;
         Track at, rot, size, tint, light, alpha, go, mix, bare, wind, walk;
         float[] mid, amb, lamp, other, dir, box, edge, eyes;
+        Place.Cut cut;
+        String moves;
+        Track move;
+        double amp, over_;
         boolean out, face, over, solid, nofog, both;
         double r, r0, speed, high, dur, spread, big, fall, drag, delay, close, tall, rise, spin;
         String key;
@@ -258,8 +262,16 @@ public final class Film {
                 t.blocks = new ArrayList<>();
                 o.getAsJsonArray("blocks").forEach(x -> t.blocks.add(x.getAsString()));
             }
+            if (o.has("move")) {
+                JsonObject m = o.getAsJsonObject("move");
+                t.cut = new Place.Cut(s(m, "by"), (int) d(m, "n", 16), t.mid);
+                t.moves = s(m, "how");
+                t.move = Track.of(m.get("v"));
+                t.amp = d(m, "amp", 6);
+                t.over_ = d(m, "span", .25);
+            }
             if ("set".equals(t.k)) {
-                t.key = t.src + Arrays.toString(t.amb) + Arrays.toString(t.lamp) + t.out + Arrays.hashCode(t.eyes);
+                t.key = (t.cut == null ? "" : t.cut.by() + t.cut.n()) + t.src + Arrays.toString(t.amb) + Arrays.toString(t.lamp) + t.out + Arrays.hashCode(t.eyes);
             }
             if (o.has("pose")) {
                 JsonArray a = o.getAsJsonArray("pose");
@@ -364,10 +376,11 @@ public final class Film {
         ground();
         List<Thing> sets = new ArrayList<>(now.things.stream().filter(t -> "set".equals(t.k)).toList());
         sets.sort(java.util.Comparator.comparingDouble(t -> now.first(t)));
+        Place land = sets.stream().anyMatch(t -> "land".equals(t.src)) ? Place.land(mc.level, BlockPos.containing(from), !sky) : null;
         for (Thing t : sets) {
             MAKING.computeIfAbsent(t.key, k -> CompletableFuture.supplyAsync(() -> {
                 try {
-                    return Place.read(t.src).lay(t.amb, t.lamp, t.out, t.eyes);
+                    return ("land".equals(t.src) ? land : Place.read(t.src)).lay(t.amb, t.lamp, t.out, t.eyes, t.cut);
                 } catch (java.io.IOException | RuntimeException ex) {
                     org.slf4j.LoggerFactory.getLogger("OROR Film").error("set {}", t.src, ex);
                     return null;
@@ -416,6 +429,7 @@ public final class Film {
         GROUND.clear();
         HIGH.clear();
         LOOKS.clear();
+        OTHERS.clear();
     }
 
     /** The world's own blocks round about: they are what leaps and flies. */
@@ -962,7 +976,12 @@ public final class Film {
                             float[] c = Track.at(o.tint, t, 1, 1, 1);
                             haze(y, o.nofog);
                             RenderSystem.setShaderColor(c[0], c[1], c[2], 1);
-                            m.draw(new Matrix4f(y.view).mul(stand(o.at, o.rot, o.size, o.mid, t)), y.lens);
+                            Matrix4f w = stand(o.at, o.rot, o.size, null, t);
+                            if ("land".equals(o.src)) {                 // (it lies along the world's axes, and he stands somewhere on his block)
+                                w.rotateY((float) Math.toRadians(turn)).translate((float) (.5 - fr(from.x)), (float) -fr(from.y), (float) (.5 - fr(from.z)));
+                            }
+                            w.translate(-o.mid[0], -o.mid[1], -o.mid[2]);
+                            m.draw(new Matrix4f(y.view).mul(w), y.lens, o.cut == null ? null : ways(o, m, t));
                             RenderSystem.setShaderColor(1, 1, 1, 1);
                         }
                     }
@@ -987,6 +1006,40 @@ public final class Film {
                 }
             }
         }
+    }
+
+    /** Where each slice of a set stands beside its place just now (player.js: sliceAt). */
+    private static Matrix4f[] ways(Thing o, Place.Mesh m, double t) {
+        Matrix4f[] out = new Matrix4f[m.solid.length];
+        double v = Track.at(o.move, t, 1)[0], A = o.amp, a0 = "land".equals(o.src) ? Math.toRadians(turn) : 0, cs = Math.cos(a0), sn = Math.sin(a0);
+        for (int i = 0; i < out.length; i++) {
+            float[] q = m.mids[i];
+            double h = hash(i, 31), h2 = hash(i, 32), h3 = hash(i, 33), ex = q[0] - o.mid[0], ez = q[2] - o.mid[2], dx = ex * cs + ez * sn, dz = ez * cs - ex * sn;      // (the place itself lies along the world's axes: its sides are reckoned by the film's)
+            switch (o.moves) {
+                case "fall" -> {
+                    double a = Mth.clamp((v * (1 + o.over_) - i / (double) out.length) / o.over_, 0, 1);
+                    out[i] = a <= 0 ? null : new Matrix4f().translate(0, (float) (A * (1 - Track.ease('o', a))), 0);
+                }
+                case "lift" -> {
+                    double e = Track.ease('s', Mth.clamp(v * 1.35 - h * .35, 0, 1));
+                    out[i] = new Matrix4f().translate(0, (float) (A * e * (.35 + .9 * h2)), 0).translate(q[0], q[1], q[2]).rotateY((float) ((h3 - .5) * e * .5)).rotateX((float) ((h2 - .5) * e * .35)).rotateZ((float) ((h - .5) * e * .35)).translate(-q[0], -q[1], -q[2]);
+                }
+                case "part" -> {
+                    double u = Track.ease('s', Mth.clamp(v * 1.6 - Math.abs(dz) / 36 * .6, 0, 1)), far = (dx < 0 ? -1 : 1) * A * u;
+                    out[i] = new Matrix4f().translate((float) (far * cs), (float) (A * .22 * u * Math.exp(-Math.abs(dx) / 14)), (float) (far * sn));
+                }
+                case "out" -> {
+                    double l = Math.hypot(ex, ez) + .01;
+                    out[i] = new Matrix4f().translate((float) (ex / l * A * v), (float) (A * v * (h - .5) * .5), (float) (ez / l * A * v));
+                }
+                case "glitch" -> {
+                    int k = (int) Math.floor(t / 2.5);
+                    out[i] = dz < 5 && hash(i * 7 + k, 41) < v ? new Matrix4f().translate(Math.round((hash(i + k * 13, 42) - .5) * A * 2), Math.round((hash(i + k * 17, 43) - .35) * A), Math.round((hash(i + k * 19, 44) - .5) * A * 2)) : new Matrix4f();
+                }
+                default -> out[i] = new Matrix4f();
+            }
+        }
+        return out;
     }
 
     private void pane(Thing o, double t, Eye y, List<Integer> need) {
@@ -1070,9 +1123,14 @@ public final class Film {
     // ------------------------------------------------------------------------------------- him
     private void actor(Thing o, double t, Eye y) {
         Minecraft mc = Minecraft.getInstance();
-        LivingEntity who = mc.level != null && mc.level.getEntity(entity) instanceof LivingEntity l ? l : null;
+        LivingEntity who = o.who != null && o.who.indexOf(':') >= 0 ? other(o) : mc.level != null && mc.level.getEntity(entity) instanceof LivingEntity l ? l : null;
         if (who == null) {
             return;
+        }
+        if (o.walk != null && o.stepped != (int) t) {
+            o.stepped = (int) t;
+            who.walkAnimation.update(o.walk.at(t)[0], .4F);
+            who.tickCount++;
         }
         PoseStack ps = new PoseStack();
         ps.mulPose(stand(o.at, o.rot, o.size, null, t));
@@ -1115,6 +1173,18 @@ public final class Film {
             who.setXRot(keep[6]);
             who.xRotO = keep[7];
         }
+    }
+
+    private static final Map<Thing, LivingEntity> OTHERS = new java.util.IdentityHashMap<>();
+
+    /** One of the world's own, for the film only: it is in no world. */
+    private static LivingEntity other(Thing o) {
+        return OTHERS.computeIfAbsent(o, k -> {
+            var l = Minecraft.getInstance().level;
+            ResourceLocation r = ResourceLocation.tryParse(o.who);
+            net.minecraft.world.entity.Entity e = l == null || r == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(r) ? null : BuiltInRegistries.ENTITY_TYPE.get(r).create(l);
+            return e instanceof LivingEntity v ? v : null;
+        });
     }
 
     // ------------------------------------------------------------------------------------- blocks thrown, gathered, leaping

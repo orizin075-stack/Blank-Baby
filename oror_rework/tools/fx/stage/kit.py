@@ -50,9 +50,12 @@ class Film:
     def base(self, *k): self.j['base'] = [list(q) for q in k]; return self
     def room(self, n, sky=None, fog=(40, 120), **kw): self.j['rooms'][str(n)] = dict(sky=sky, fog=fog, **kw); return self
     def pose(self, **kw): self.j['poses'].update(kw); return self
-    def _mesh(self, src, amb, lamp, piece=None, out=True, eyes=None): k = f'{src}|{amb}|{lamp}|{piece}|{out}|{hash(eyes)}'; self.sets.setdefault(k, (src, amb, lamp, piece, out, eyes)); return k
-    def set(self, src, at=(0, 0, 0), mid=None, amb=(1, 1, 1), lamp=(1, .72, .38), out=True, piece=None, pre=False, **kw):
-        o = got(src); mid = mid if mid is not None else [o.w / 2, 0, o.d / 2]; t = dict(k='set', src=src, at=at, mid=list(mid), amb=list(amb), lamp=list(lamp), out=out, mesh=self._mesh(src, tuple(amb), tuple(lamp), piece, out), **kw)
+    def _mesh(self, src, amb, lamp, piece=None, out=True, eyes=None, cut=None): k = f'{src}|{amb}|{lamp}|{piece}|{out}|{hash(eyes)}|{cut}'; self.sets.setdefault(k, (src, amb, lamp, piece, out, eyes, cut)); return k
+    def set(self, src, at=(0, 0, 0), mid=None, amb=(1, 1, 1), lamp=(1, .72, .38), out=True, piece=None, pre=False, move=None, **kw):
+        """move: dict(by, n, how, v, amp, span): it is laid in slices (by 'y': layers from below; 'r': rings from the middle; 'z', 'x': rows; 'c<size>': squares of the ground), and each goes its own way: how 'fall' (each comes down into its place), 'lift', 'part' (to both sides), 'out', 'glitch'."""
+        o = got(src); mid = mid if mid is not None else LAND_MID if src == 'land' else [o.w / 2, 0, o.d / 2]; cut = None
+        if move: move = dict(dict(by='y', n=16, how='fall', amp=6, span=.25), **move); cut = (move['by'], move['n'], tuple(mid)); kw['move'] = move
+        t = dict(k='set', src=src, at=at, mid=list(mid), amb=list(amb), lamp=list(lamp), out=out, mesh=self._mesh(src, tuple(amb), tuple(lamp), piece, out, None, cut), **kw)
         if piece: t['piece'] = piece
         (self.pre if pre else self.j['things']).append(t); return t
     def add(self, k, **kw): t = dict(k=k, **kw); self.j['things'].append(t); return t
@@ -80,7 +83,7 @@ class Film:
             return out
         T = np.arange(0, self.j['ticks'], 2); W = [wanted(t) for t in T]; C = [track(self.j['cam'], t) for t in T]
         for o in self.j['things']:
-            if o['k'] != 'set' or not o.get('room') or any(moves(o.get(q)) for q in ('at', 'rot', 'size')): continue
+            if o['k'] != 'set' or not o.get('room') or o.get('move') or o['src'] == 'land' or any(moves(o.get(q)) for q in ('at', 'rot', 'size')): continue
             a, ro, sz = track(o.get('at'), 0, [0, 0, 0]), track(o.get('rot'), 0, [0, 0, 0]), track(o.get('size'), 0, [1])[0]; y = math.radians(ro[0])
             if any(ro[1:]): continue
             P = [np.array(c[:3]) - a for c, w in zip(C, W) if o['room'] in w]
@@ -99,10 +102,12 @@ class Film:
     def pack(self, d):
         import re, time
         os.makedirs(d, exist_ok=True); P = B.Pictures(); sets = {}; t0 = time.time(); used = {t.get('mesh') for t in self.pre + self.j['things']}; allk = {k: v for k, v in self.sets.items() if k in used}; self.own = {}
-        for i, (k, (src, amb, lamp, piece, out, eyes)) in enumerate(allk.items()):
+        for i, (k, (src, amb, lamp, piece, out, eyes, cut)) in enumerate(allk.items()):
             o = got(src); m = None
             if piece: x = np.meshgrid(np.arange(o.h) + .5, np.arange(o.d) + .5, np.arange(o.w) + .5, indexing='ij'); nx, ny, nz, dd, sd = piece; m = ((nx * x[2] + ny * x[0] + nz * x[1] - dd) * sd) > 0
-            p, u, c = B.bake(o, P, amb, lamp, m, out, eyes); self.own[k] = B.bake.own; open(f'{d}/s{i}.bin', 'wb').write(p.astype('<f4').tobytes() + u.astype('<f4').tobytes() + c.tobytes()); sets[k] = dict(file=f's{i}.bin', faces=len(p) // 4, src=src)
+            p, u, c = B.bake(o, P, amb, lamp, m, out, eyes); self.own[k] = B.bake.own; sl = None
+            if cut: ix, n, mids = slices(o, self.own[k], *cut); od = np.argsort(ix, kind='stable'); q4 = (od[:, None] * 4 + np.arange(4)).ravel(); p, u, c = p[q4], u[q4], c[q4]; ct = np.bincount(ix, minlength=n); st = np.r_[0, np.cumsum(ct)[:-1]]; sl = [[int(a), int(b), *[round(float(x), 2) for x in m_]] for a, b, m_ in zip(st, ct, mids)]
+            open(f'{d}/s{i}.bin', 'wb').write(p.astype('<f4').tobytes() + u.astype('<f4').tobytes() + c.tobytes()); sets[k] = dict(file=f's{i}.bin', faces=len(p) // 4, src=src, slices=sl)
         for n, bl in self.lumps.items(): sets[n] = dict(pics=[[[P.of(B.Set(1, 1, 1).pal and ('minecraft:' + b if ':' not in b else b), s) % B.ATLAS, P.of('minecraft:' + b if ':' not in b else b, s) // B.ATLAS] for s in (0, 1)] for b in bl], atlas=B.ATLAS)
         from PIL import Image
         Image.fromarray(P.im).save(f'{d}/atlas.png'); json.dump(sets, open(f'{d}/sets.json', 'w')); j = dict(self.j); j['things'] = self.pre + j['things']; json.dump(j, open(f'{d}/film.json', 'w'))
@@ -124,11 +129,11 @@ class Film:
     def trim(self, d, over=6000, step=1, spread=0):
         """The sets as light as they can be: of each only what the eye ever sees (kept as films/<who>_<n>)."""
         import subprocess, time
-        t0 = time.time(); names = [k for k in self.own if len(self.own[k]) > over and any(t.get('mesh') == k and t.get('room') for t in self.j['things']) and not any(t.get('mesh') == k and not t.get('room') for t in self.pre + self.j['things'])]; json.dump(names, open(f'{d}/trim.json', 'w')); print('to trim', len(names))
+        t0 = time.time(); names = [k for k in self.own if len(self.own[k]) > over and self.sets[k][6] is None and self.sets[k][0] != 'land' and any(t.get('mesh') == k and t.get('room') for t in self.j['things']) and not any(t.get('mesh') == k and not t.get('room') for t in self.pre + self.j['things'])]; json.dump(names, open(f'{d}/trim.json', 'w')); print('to trim', len(names))
         if not names: return self.eyes()
         subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stage.js'), d, f'{d}/seen.json', 'seen', str(step)], check=True, timeout=110, stdout=subprocess.DEVNULL); R = json.load(open(f'{d}/seen.json')); size = 0
         for i, (k, s) in enumerate(zip(names, R)):
-            b = np.frombuffer(s.encode('latin1'), np.uint8) - 48; m = ((b[:, None] >> np.arange(6)) & 1).astype(bool).ravel()[:len(self.own[k])]; src, amb, lamp, piece, out, _ = self.sets[k]; o, at = B.trimmed(got(src), self.own[k], m, spread); n = made(f"{self.j['who']}_{i}", o); size += len(o.pal)
+            b = np.frombuffer(s.encode('latin1'), np.uint8) - 48; m = ((b[:, None] >> np.arange(6)) & 1).astype(bool).ravel()[:len(self.own[k])]; src, amb, lamp, piece, out, _, _ = self.sets[k]; o, at = B.trimmed(got(src), self.own[k], m, spread); n = made(f"{self.j['who']}_{i}", o); size += len(o.pal)
             for t in self.j['things']:
                 if t.get('mesh') == k: t['src'] = n; t['mid'] = [a - b for a, b in zip(t['mid'], at)]; t['mesh'] = self._mesh(n, tuple(t['amb']), tuple(t['lamp']), None, out)
             print('  ', src, len(self.own[k]), 'faces, seen', int(m.sum()))
@@ -137,8 +142,16 @@ class Film:
 
 
 HIGH = {c['id']: c['height'] for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
+def slices(o, own, by, n, mid):
+    """Which slice each face's block is of, how many there are, and the middle of each (Place.Cut does the same)."""
+    x, y, z = own[:, 0] + .5, own[:, 1] + .5, own[:, 2] + .5
+    if by[0] == 'c':
+        s = int(by[1:]); nx, nz = -(-o.w // s), -(-o.d // s); return (own[:, 2] // s) * nx + own[:, 0] // s, nx * nz, [((i % nx + .5) * s, 0, (i // nx + .5) * s) for i in range(nx * nz)]
+    v = y / o.h if by == 'y' else z / o.d if by == 'z' else x / o.w if by == 'x' else np.hypot(x - mid[0], z - mid[2]) / (math.hypot(max(mid[0], o.w - mid[0]), max(mid[2], o.d - mid[2])) + .01); return np.minimum((v * n).astype(int), n - 1), n, [(mid[0], (i + .5) / n * o.h if by == 'y' else 0, mid[2]) for i in range(n)]
+LAND, LAND_MID = 72, (36.5, 17, 36.5)                                                             # the place itself, as it is copied out of the world (Place.land): so many blocks wide, he stands in its middle upon y = 17
 GOT = {}
 def got(src):
+    if src == 'land' and src not in GOT: import films_a; m = got(films_a.meadow()); o = B.Set(LAND, 60, LAND); q = m.at[0:60, 75 - 36:75 + 36, 75 - 36:75 + 36]; o.pal, o.idx = list(m.pal), dict(m.idx); o.at[2:2 + min(58, q.shape[0])] = q[:58]; GOT[src] = o
     if src not in GOT: GOT[src] = B.load(src)
     return GOT[src]
 def made(name, o): GOT['films/' + name] = o; return 'films/' + name

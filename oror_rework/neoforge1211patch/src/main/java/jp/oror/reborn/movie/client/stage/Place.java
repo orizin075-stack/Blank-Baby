@@ -46,39 +46,84 @@ import org.joml.Matrix4f;
  * that place's own daylight and lamplight put into the colours, so that it is evening there whatever hour it is in the world. (tools/fx/stage/blocks.py does the same for the previewer.)
  */
 final class Place {
-    /** What of it is in the card's memory. */
+    /** How a set is cut into slices, each of which goes its own way (tools/fx/stage/kit.py: slices). */
+    record Cut(String by, int n, float[] mid) {
+        int squares() {
+            return this.by.charAt(0) == 'c' ? Integer.parseInt(this.by.substring(1)) : 0;
+        }
+
+        int many(Place p) {
+            int s = this.squares();
+            return s == 0 ? this.n : Mth.positiveCeilDiv(p.w, s) * Mth.positiveCeilDiv(p.d, s);
+        }
+
+        int of(Place p, int x, int y, int z) {
+            int s = this.squares();
+            if (s > 0) {
+                return z / s * Mth.positiveCeilDiv(p.w, s) + x / s;
+            }
+            double v = switch (this.by) {
+                case "y" -> (y + .5) / p.h;
+                case "z" -> (z + .5) / p.d;
+                case "x" -> (x + .5) / p.w;
+                default -> Math.hypot(x + .5 - this.mid[0], z + .5 - this.mid[2]) / (Math.hypot(Math.max(this.mid[0], p.w - this.mid[0]), Math.max(this.mid[2], p.d - this.mid[2])) + .01);
+            };
+            return Math.min((int) (v * this.n), this.n - 1);
+        }
+
+        float[] middle(Place p, int i) {
+            int s = this.squares();
+            if (s > 0) {
+                int nx = Mth.positiveCeilDiv(p.w, s);
+                return new float[] {(i % nx + .5F) * s, 0, (i / nx + .5F) * s};
+            }
+            return new float[] {this.mid[0], this.by.equals("y") ? (i + .5F) / this.n * p.h : 0, this.mid[2]};
+        }
+    }
+
+    /** What of it is in the card's memory: a buffer for each slice (or one for all). */
     static final class Mesh {
-        VertexBuffer solid, clear;
+        VertexBuffer[] solid, clear;
+        float[][] mids;
         int faces;
 
         void close() {
-            if (this.solid != null) {
-                this.solid.close();
-            }
-            if (this.clear != null) {
-                this.clear.close();
-            }
-            this.solid = this.clear = null;
-        }
-
-        void draw(Matrix4f at, Matrix4f lens) {
-            if (this.solid != null) {
-                draw(this.solid, RenderType.cutoutMipped(), at, lens);
-            }
-            if (this.clear != null) {
-                draw(this.clear, RenderType.translucentMovingBlock(), at, lens);
+            for (VertexBuffer[] a : new VertexBuffer[][] {this.solid, this.clear}) {
+                for (int i = 0; i < a.length; i++) {
+                    if (a[i] != null) {
+                        a[i].close();
+                        a[i] = null;
+                    }
+                }
             }
         }
 
-        private static void draw(VertexBuffer vb, RenderType rt, Matrix4f at, Matrix4f lens) {
+        /** ways: where each slice stands beside its place (null: it is not there), or null for all of it as it is. */
+        void draw(Matrix4f at, Matrix4f lens, Matrix4f[] ways) {
+            draw(this.solid, RenderType.cutoutMipped(), at, lens, ways);
+            draw(this.clear, RenderType.translucentMovingBlock(), at, lens, ways);
+        }
+
+        private static void draw(VertexBuffer[] of, RenderType rt, Matrix4f at, Matrix4f lens, Matrix4f[] ways) {
+            boolean any = false;
+            for (VertexBuffer v : of) {
+                any |= v != null;
+            }
+            if (!any) {
+                return;
+            }
             rt.setupRenderState();
             ShaderInstance sh = RenderSystem.getShader();
             if (sh != null) {
                 if (sh.CHUNK_OFFSET != null) {
                     sh.CHUNK_OFFSET.set(0F, 0F, 0F);
                 }
-                vb.bind();
-                vb.drawWithShader(at, lens, sh);
+                for (int i = 0; i < of.length; i++) {
+                    if (of[i] != null && (ways == null || ways[i] != null)) {
+                        of[i].bind();
+                        of[i].drawWithShader(ways == null ? at : new Matrix4f(at).mul(ways[i]), lens, sh);
+                    }
+                }
                 VertexBuffer.unbind();
             }
             rt.clearRenderState();
@@ -86,32 +131,60 @@ final class Place {
     }
 
     /** What was reckoned beside the game, until it is handed to the card. */
-    record Laid(MeshData solid, MeshData clear, ByteBufferBuilder a, ByteBufferBuilder b, int faces) {
+    record Laid(MeshData[] solid, MeshData[] clear, List<ByteBufferBuilder> hold, float[][] mids, int faces) {
         Mesh up() {
             Mesh m = new Mesh();
             m.faces = this.faces;
+            m.mids = this.mids;
             m.solid = up(this.solid);
             m.clear = up(this.clear);
-            this.a.close();
-            this.b.close();
+            this.drop();
             return m;
         }
 
         void drop() {
-            this.a.close();
-            this.b.close();
+            this.hold.forEach(ByteBufferBuilder::close);
         }
 
-        private static VertexBuffer up(MeshData d) {
-            if (d == null) {
-                return null;
+        private static VertexBuffer[] up(MeshData[] of) {
+            VertexBuffer[] o = new VertexBuffer[of.length];
+            for (int i = 0; i < o.length; i++) {
+                if (of[i] != null) {
+                    o[i] = new VertexBuffer(VertexBuffer.Usage.STATIC);
+                    o[i].bind();
+                    o[i].upload(of[i]);
+                }
             }
-            VertexBuffer v = new VertexBuffer(VertexBuffer.Usage.STATIC);
-            v.bind();
-            v.upload(d);
             VertexBuffer.unbind();
-            return v;
+            return o;
         }
+    }
+
+    /** How large the place itself is copied, and how deep he stands in it. */
+    static final int LAND = 72, UNDER = 17;
+
+    /** The place itself, out of the world as it is there now (the axes are the world's). roof: nothing above him but the sky. */
+    static Place land(net.minecraft.client.multiplayer.ClientLevel l, BlockPos o, boolean roof) {
+        Place p = new Place(LAND, 60, LAND);
+        java.util.Map<BlockState, Short> seen = new java.util.IdentityHashMap<>();
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int z = 0; z < p.d; z++) {
+            for (int x = 0; x < p.w; x++) {
+                for (int y = 0; y < p.h; y++) {
+                    if (roof && y > UNDER + 9 && Math.hypot(x - LAND / 2, z - LAND / 2) < 30) {
+                        break;                                          // (under a roof: it is taken off)
+                    }
+                    BlockState s = l.getBlockState(q.set(o.getX() + x - LAND / 2, o.getY() + y - UNDER, o.getZ() + z - LAND / 2));
+                    if (!s.isAir()) {
+                        p.at[(y * p.d + z) * p.w + x] = seen.computeIfAbsent(s, k -> {
+                            p.pal.add(k);
+                            return (short) (p.pal.size() - 1);
+                        });
+                    }
+                }
+            }
+        }
+        return p;
     }
 
     final int w, h, d;
@@ -217,7 +290,7 @@ final class Place {
     }
 
     /** amb, lamp: the colour of its day and of its lamps; out: only what is seen from without; eyes: the places from which it is ever seen (x y z, ...), or none said: a face that looks away from all of them is not laid. */
-    Laid lay(float[] amb, float[] lampC, boolean out, float[] eyes) {
+    Laid lay(float[] amb, float[] lampC, boolean out, float[] eyes, Cut cut) {
         float[] lo = {1e9F, 1e9F, 1e9F}, hi = {-1e9F, -1e9F, -1e9F};
         for (int k = 0; k < eyes.length; k++) {
             lo[k % 3] = Math.min(lo[k % 3], eyes[k]);
@@ -271,16 +344,24 @@ final class Place {
                 }
             }
         }
-        ByteBufferBuilder a = new ByteBufferBuilder(1 << 20), b = new ByteBufferBuilder(1 << 16);
-        BufferBuilder solid = new BufferBuilder(a, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK), clear = new BufferBuilder(b, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
-        int faces = 0;
+        int many = cut == null ? 1 : cut.many(this), faces = 0;
+        List<ByteBufferBuilder> hold = new ArrayList<>();
+        BufferBuilder[] solids = new BufferBuilder[many], clears = new BufferBuilder[many];
+        for (int k = 0; k < many; k++) {
+            ByteBufferBuilder a = new ByteBufferBuilder(many == 1 ? 1 << 20 : 1 << 16), b = new ByteBufferBuilder(many == 1 ? 1 << 16 : 1 << 12);
+            hold.add(a);
+            hold.add(b);
+            solids[k] = new BufferBuilder(a, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
+            clears[k] = new BufferBuilder(b, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
+        }
         float[] c = new float[3];
         for (int j = 0; j < n; j++) {
             Look l = look[this.at[j] & 0xFFFF];
             if (l == null) {
                 continue;
             }
-            int x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d;
+            int x = j % this.w, y = j / (this.w * this.d), z = j / this.w % this.d, sl = cut == null ? 0 : cut.of(this, x, y, z);
+            BufferBuilder solid = solids[sl], clear = clears[sl];
             if (l.water) {
                 int q = this.i(x, y + 1, z);
                 Look up = q < 0 ? null : look[this.at[q] & 0xFFFF];
@@ -326,7 +407,14 @@ final class Place {
                 }
             }
         }
-        return new Laid(solid.build(), clear.build(), a, b, faces);
+        MeshData[] so = new MeshData[many], cl = new MeshData[many];
+        float[][] mids = new float[many][];
+        for (int k = 0; k < many; k++) {
+            so[k] = solids[k].build();
+            cl[k] = clears[k].build();
+            mids[k] = cut == null ? new float[3] : cut.middle(this, k);
+        }
+        return new Laid(so, cl, hold, mids, faces);
     }
 
     private void pool(VertexConsumer to, int x, int y, int z, Look l, float[] amb, float[] lampC, int light) {
