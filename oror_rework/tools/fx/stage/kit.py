@@ -1,0 +1,114 @@
+"""kit.py: a film's page is written here (films_*.py) and read by movie/client/stage/Film.java in the game and by player.js before it. The film's own room: the one it is about stands at (0, 0, 0) and looks along +z, where the eye mostly is; +y up; a tick is a twentieth."""
+import json, math, os, shutil, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blocks as B
+
+def P(**kw): return {a: list(v) for a, v in kw.items()}
+def join(*d):
+    o = {}
+    for x in d: o.update({a: list(v) for a, v in x.items()})
+    return o
+# plain ones, that need no measure
+HUMAN = {
+    'rest': {},
+    'stand': P(arm_r=[.05, 0, .08], arm_l=[.05, 0, -.08]),
+    'look_up': P(arm_r=[-.05, 0, .16], arm_l=[-.10, 0, -.10], fore_l=[-.4, 0, 0], torso=[-.03, .10, 0], head=[-.18, -.06, 0], leg_r=[-.05, 0, .05], leg_l=[.06, 0, -.05]),
+    'cross': P(arm_r=[-.12, 0, 1.32], fore_r=[-.20, 0, 0], arm_l=[-.12, 0, -1.32], fore_l=[-.20, 0, 0], torso=[-.10, 0, 0], head=[.30, 0, 0], leg_r=[.10, 0, .05], shin_r=[.30, 0, 0], leg_l=[.22, 0, -.05], shin_l=[.45, 0, 0]),
+    'fold': P(arm_r=[-.95, -.35, .20], fore_r=[-1.35, 0, 0], arm_l=[-.95, .35, -.20], fore_l=[-1.35, 0, 0], torso=[.42, 0, 0], head=[.55, 0, 0], leg_r=[-1.25, 0, .08], shin_r=[1.75, 0, 0], leg_l=[-1.05, 0, -.08], shin_l=[1.65, 0, 0]),
+    'offer': P(arm_r=[-.70, 0, .55], fore_r=[-.55, 0, 0], arm_l=[.12, 0, -.14], torso=[-.02, .12, 0], head=[-.04, -.10, 0], leg_r=[-.08, 0, .06], leg_l=[.10, 0, -.06]),
+}
+def step(l, a=.55):
+    """The legs of a stride: l=1 the left before, -1 the right."""
+    return P(leg_l=[-a * l, 0, -.02], leg_r=[a * l, 0, .02], shin_l=[.12 if l > 0 else .42, 0, 0], shin_r=[.42 if l > 0 else .12, 0, 0])
+
+
+class Film:
+    def __init__(self, who, ticks, kind='intro'): self.j = dict(who=who, kind=kind, ticks=ticks, rooms={'0': {}}, things=[], post=[], shake=[], poses={}, bodies=[who], sounds=[], base=[[0, 0]]); self.sets = {}; self.pre = []; self.lumps = {}
+    def cam(self, *k): self.j['cam'] = [list(q) for q in k]; return self
+    def base(self, *k): self.j['base'] = [list(q) for q in k]; return self
+    def room(self, n, sky=None, fog=(40, 120), **kw): self.j['rooms'][str(n)] = dict(sky=sky, fog=fog, **kw); return self
+    def pose(self, **kw): self.j['poses'].update(kw); return self
+    def _mesh(self, src, amb, lamp, piece=None, out=True): k = f'{src}|{amb}|{lamp}|{piece}|{out}'; self.sets.setdefault(k, (src, amb, lamp, piece, out)); return k
+    def set(self, src, at=(0, 0, 0), mid=None, amb=(1, 1, 1), lamp=(1, .72, .38), out=True, piece=None, pre=False, **kw):
+        o = got(src); mid = mid if mid is not None else [o.w / 2, 0, o.d / 2]; t = dict(k='set', src=src, at=at, mid=list(mid), amb=list(amb), lamp=list(lamp), out=out, mesh=self._mesh(src, tuple(amb), tuple(lamp), piece, out), **kw)
+        if piece: t['piece'] = piece
+        (self.pre if pre else self.j['things']).append(t); return t
+    def add(self, k, **kw): t = dict(k=k, **kw); self.j['things'].append(t); return t
+    def actor(self, pose, who=None, **kw):
+        for p in pose:
+            if p[1] in HUMAN: self.j['poses'].setdefault(p[1], HUMAN[p[1]])
+        return self.add('actor', who=who or self.j['who'], pose=[list(p) for p in pose], **kw)
+    def lump(self, blocks, how, on, **kw):
+        n = blocks if isinstance(blocks, str) else 'l:' + ','.join(blocks); self.lumps[n] = ['grass_block', 'grass_block', 'dirt', 'stone', 'grass_block', 'dirt'] if blocks == 'ground' else list(blocks); return self.add('lumps', src=n, blocks=blocks if blocks != 'ground' else None, how=how, on=list(on), **kw)
+    def pix(self, shape, on, **kw): return self.add('pix', shape=shape, on=list(on), **kw)
+    def pane(self, into, on, **kw): return self.add('pane', into=into, on=list(on), **kw)
+    def post(self, op, on, **kw): self.j['post'].append(dict(op=op, on=list(on), **kw)); return self
+    def shake(self, *k): self.j['shake'] += [list(q) for q in k]; return self
+    def sound(self, t, name, vol=1, pitch=1): self.j['sounds'].append([t, name, vol, pitch]); return self
+
+    # ---- for the game
+    def save(self):
+        j = {k: v for k, v in self.j.items() if k != 'bodies'}; j['things'] = [{a: b for a, b in t.items() if a != 'mesh'} for t in j['things']]
+        def tidy(x): return {a: tidy(b) for a, b in x.items() if b is not None} if isinstance(x, dict) else [tidy(b) for b in x] if isinstance(x, (list, tuple)) else (round(x, 4) if isinstance(x, float) else x)
+        os.makedirs(B.FILMS, exist_ok=True); p = os.path.join(B.FILMS, f"{j['kind']}_{j['who']}.json"); open(p, 'w', encoding='utf8').write(json.dumps(tidy(j), ensure_ascii=False, separators=(',', ':'))); return p
+
+    # ---- for the previewer
+    def pack(self, d):
+        import re, time
+        os.makedirs(d, exist_ok=True); P = B.Pictures(); sets = {}; t0 = time.time(); allk = dict(self.sets)
+        for i, (k, (src, amb, lamp, piece, out)) in enumerate(allk.items()):
+            o = got(src); m = None
+            if piece: x = np.meshgrid(np.arange(o.h) + .5, np.arange(o.d) + .5, np.arange(o.w) + .5, indexing='ij'); nx, ny, nz, dd, sd = piece; m = ((nx * x[2] + ny * x[0] + nz * x[1] - dd) * sd) > 0
+            p, u, c = B.bake(o, P, amb, lamp, m, out); open(f'{d}/s{i}.bin', 'wb').write(p.astype('<f4').tobytes() + u.astype('<f4').tobytes() + c.tobytes()); sets[k] = dict(file=f's{i}.bin', faces=len(p) // 4, src=src)
+        for n, bl in self.lumps.items(): sets[n] = dict(pics=[[[P.of(B.Set(1, 1, 1).pal and ('minecraft:' + b if ':' not in b else b), s) % B.ATLAS, P.of('minecraft:' + b if ':' not in b else b, s) // B.ATLAS] for s in (0, 1)] for b in bl], atlas=B.ATLAS)
+        from PIL import Image
+        Image.fromarray(P.im).save(f'{d}/atlas.png'); json.dump(sets, open(f'{d}/sets.json', 'w')); j = dict(self.j); j['things'] = self.pre + j['things']; json.dump(j, open(f'{d}/film.json', 'w'))
+        R = json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/rigs.json')))
+        for w in j['bodies']:
+            r = R[w]; json.dump(r, open(f'{d}/rig_{w}.json', 'w')); shutil.copy(os.path.join(B.OVER, f"assets/oror_supreme_bosses/meshes/{r['mesh']}.bin"), f'{d}/rig_{w}.bin')
+            W = os.path.join(os.environ.get('W3', '/tmp/claude-0/s/744839924422/scratchpad/w3'), 'assets/oror_supreme_bosses')
+            if os.path.exists(f'{W}/models/item/relic3d/{w}_weapon.obj'):
+                q = json.load(open(f'{W}/models/item/{w}_weapon.json')); q = q.get('base', q); json.dump(q['display']['thirdperson_righthand'], open(f'{d}/arm_{w}.json', 'w')); shutil.copy(f'{W}/models/item/relic3d/{w}_weapon.obj', f'{d}/arm_{w}.obj'); shutil.copy(f'{W}/textures/item/relic3d/{w}_weapon.png', f'{d}/arm_{w}.png')
+            for s in ('', '_glow'):
+                q = os.path.join(B.OVER, f"assets/oror_supreme_bosses/textures/entity/{r['texture']}{s}.png")
+                if os.path.exists(q): shutil.copy(q, f'{d}/rig_{w}{s}.png')
+        here = os.path.dirname(os.path.abspath(__file__)); S = {}
+        for n in ('pix', 'pane', 'post'):
+            s = open(f'{here}/{n}.fsh').read().replace('#version 150', '#version 300 es\nprecision highp float;\nprecision highp int;'); s = s.replace('Sampler0', 'T').replace('Sampler1', 'T2').replace('uniform vec4 ColorModulator;', '').replace(' * ColorModulator', ''); S[n] = s
+        json.dump(S, open(f'{d}/shaders.json', 'w')); print(self.j['who'], len(sets), 'sets', sum(v.get('faces', 0) for v in sets.values()), 'faces', round(time.time() - t0, 1), 's')
+
+
+GOT = {}
+def got(src):
+    if src not in GOT: GOT[src] = B.load(src)
+    return GOT[src]
+def made(name, o): GOT['films/' + name] = o; o.save(name); return 'films/' + name
+
+# ------------------------------------------------------------------------------------------------ land
+def noise(w, d, cell, seed):
+    g = np.random.default_rng(seed); a = g.random((d // cell + 3, w // cell + 3)); z, x = np.mgrid[0:d, 0:w] / cell; iz, ix = z.astype(int), x.astype(int); fz, fx = z - iz, x - ix; fz, fx = fz * fz * (3 - 2 * fz), fx * fx * (3 - 2 * fx)
+    return (a[iz, ix] * (1 - fx) + a[iz, ix + 1] * fx) * (1 - fz) + (a[iz + 1, ix] * (1 - fx) + a[iz + 1, ix + 1] * fx) * fz
+def tree(o, x, y, z, log, leaf, g, big=0):
+    h = 5 + big + int(g.integers(0, 3)); r = 2.6 + big * .5 + g.random()
+    for k in range(h): o.put(x, y + k, z, log)
+    for yy in range(-3, 4):
+        for zz in range(-5, 6):
+            for xx in range(-5, 6):
+                if (xx * xx + zz * zz) / (r * r) + (yy / (r * .8)) ** 2 + g.random() * .25 < 1.05 and not (xx == zz == 0 and yy < 1): o.put(x + xx, y + h - 1 + yy, z + zz, leaf)
+def pine(o, x, y, z, g, snow=True):
+    h = 9 + int(g.integers(0, 5))
+    for k in range(h): o.put(x, y + k, z, 'spruce_log')
+    for k in range(3, h + 2):
+        r = (h + 2 - k) * .36 + (.9 if k % 2 else 0)
+        for zz in range(-4, 5):
+            for xx in range(-4, 5):
+                if xx * xx + zz * zz <= r * r and (xx or zz or k >= h): o.put(x + xx, y + k, z + zz, 'spruce_leaves'); snow and k % 2 and o.put(x + xx, y + k + 1, z + zz, 'snow') if o.at[min(o.h - 1, y + k + 1), z + zz, x + xx] == 0 and 0 <= z + zz < o.d and 0 <= x + xx < o.w else None
+def land(w, d, h, seed, top, under, deep='stone', rise=8, base=6, road=None, roadw=3, flat=9, sea=None):
+    """Ground with hills to both sides of a way along z in the middle. -> the set, its heights."""
+    o = Set_ = B.Set(w, h, d); n = noise(w, d, 24, seed) * .65 + noise(w, d, 11, seed + 1) * .35; x = np.abs(np.arange(w) - w / 2 + .5)[None]; k = np.clip((x - flat) / 22, 0, 1); hy = (base + n * rise * k * 2).astype(int); y, z, xx = o.grid(); H = hy[z, xx]
+    o.where(y <= H, deep); o.where((y <= H) & (y > H - 4), under); o.where(y == H, top)
+    if sea is not None: o.where((y > H) & (y <= sea), 'water')
+    if road:
+        m = (y == H) & (np.abs(xx - w / 2 + .5) < roadw); o.where(m, road)
+    return o, hy
