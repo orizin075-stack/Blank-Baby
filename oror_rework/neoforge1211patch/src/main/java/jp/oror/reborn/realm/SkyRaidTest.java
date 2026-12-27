@@ -152,7 +152,6 @@ public final class SkyRaidTest {
                 r.center = r.center.atY(g == Land.WET || g == Land.BUILT ? l.getSeaLevel() + 1 : g + 1);
                 Realm q = new Realm(UUID.randomUUID(), false, r.center);
                 q.style = "folk";
-                q.half = 40;
                 q.store = 2000;
                 q.next = 7;
                 q.settled = true;
@@ -160,13 +159,14 @@ public final class SkyRaidTest {
                 r.realm = q;
                 Plan p = Plan.of(l, q, "store");
                 // (r117, seen: no store is so small any more that it stood between two lanes of a place of forty, and the check went from land to land for ever) in its street as the towns set it; else beside the place
-                for (int m = 0; m < 8 && r.store == null && p != null; m++) {
-                    r.store = Land.row(l, q, "store", p, 5 + 2 * m);
-                    r.store = r.store != null ? r.store : Land.find(l, q, "store", p, q.half + 8 + Math.max(p.w, p.d) / 2, q.half + 44, 5 + 2 * m);
+                for (int m = 0; m < 6 && r.store == null && p != null; m++) {
+                    r.store = Land.find(l, q, "store", p, 4, 28, 6 + 4 * m);
+                    r.store = r.store != null || m < 3 ? r.store : Land.find(l, q, "store", p, 28, 60, 6 + 4 * m);
                 }
                 if (r.store == null) {
                     r.forced.forEach(c -> l.setChunkForced(c.x, c.z, false));
                     r.forced.clear();
+                    Realms.LOG.info("PLUNDER-NO-PLACE {\"at\":\"{}\",\"plan\":\"{}\",\"why\":\"{}\"}", r.center.toShortString(), p == null ? "none" : p.w + "x" + p.d, Land.why());
                     if (++r.places > 12) {
                         r.failed.add("no place for the store in " + r.places + " lands");
                         end(r);
