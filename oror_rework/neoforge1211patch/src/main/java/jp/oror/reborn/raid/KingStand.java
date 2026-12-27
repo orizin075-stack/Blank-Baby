@@ -269,7 +269,8 @@ public final class KingStand {
         try {
             for (MobEffectInstance ef : List.copyOf(king.getActiveEffects())) {
                 var key = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(ef.getEffect().value());
-                if (key != null && (key.getPath().contains("evasion") || key.getPath().contains("abyssal_shroud") || key.getPath().equals("resistance"))) {
+                if (key != null && (key.getPath().contains("evasion") || key.getPath().contains("abyssal_shroud") || key.getPath().equals("resistance")
+                    || key.getPath().equals("heartstop"))) {               // (r115, in the logs: his own Heartstop puts every wound off, this one too, and he stood at one heart for eighteen seconds)
                     king.removeEffect(ef.getEffect());
                 }
             }
