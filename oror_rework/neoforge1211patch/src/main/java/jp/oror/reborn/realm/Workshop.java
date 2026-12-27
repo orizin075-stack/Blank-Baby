@@ -81,7 +81,7 @@ final class Workshop {
 
     private final List<Post> posts = new ArrayList<>();
     private int seen = -1;
-    private long mustered;
+    private long mustered, mended;
 
     /** The pack has the machines. */
     static boolean present() {
@@ -125,11 +125,59 @@ final class Workshop {
             mustered = now;
             muster(l, r, hours, now);
         }
+        if (now - mended >= 200 && posts.stream().anyMatch(p -> p.hand != null)) {
+            mended = now;
+            for (Lot lot : r.lots) {
+                if (lot.done && lot.plan.equals("workshop") && l.isLoaded(lot.middle())) {
+                    mend(l, r, lot);
+                }
+            }
+        }
         for (Post p : posts) {
             if (p.hand != null && now >= p.rest && l.isPositionEntityTicking(p.at.get(0))) {
                 work(l, r, p, now);
             }
         }
+    }
+
+    /** What is gone of the machines (a creeper, a player's hand) they set again, one piece at a time; the wheel only where its room is clear. How many pieces were missing. */
+    static int mend(ServerLevel l, Realm r, Lot lot) {
+        Plan p = Plan.of(l, r, "workshop");
+        int gone = 0;
+        if (p == null || !Rampart.fits(p, lot)) {
+            return 0;
+        }
+        for (Plan.Part q : p.parts) {
+            String want = id(q.state());
+            if (!want.startsWith(CREATE)) {
+                continue;
+            }
+            BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
+            BlockState is = l.getBlockState(at);
+            if (id(is).equals(want) || gone++ > 0 || !is.canBeReplaced()) {
+                continue;
+            }
+            BlockState s = Plan.turned(q.state(), lot.turn);
+            if (want.endsWith("large_water_wheel")) {
+                StringBuilder in = new StringBuilder();
+                for (BlockPos o : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
+                    BlockState t = l.getBlockState(o);
+                    boolean plane = (lot.turn & 1) == 0 ? o.getX() == at.getX() : o.getZ() == at.getZ();
+                    if (plane && !o.equals(at) && !t.canBeReplaced()) {
+                        in.append(o.subtract(at).toShortString()).append(' ').append(id(t)).append("; ");
+                        l.destroyBlock(o, false);
+                    }
+                }
+                Realms.LOG.info("REALM-WORKSHOP-WHEEL {\"place\":\"{}\",\"style\":\"{}\",\"at\":\"{}\",\"inItsRoom\":\"{}\"}", Realms.name(l, r), r.style, at.toShortString(), in.toString().trim());
+            }
+            l.setBlock(at, s, 3);
+            BlockEntity be = q.be() == null ? null : l.getBlockEntity(at);
+            if (be != null) {
+                be.loadWithComponents(q.be(), l.registryAccess());
+                be.setChanged();
+            }
+        }
+        return gone;
     }
 
     void disband() {
@@ -500,7 +548,7 @@ final class Workshop {
             broken(l, r, p, now, "no room");
             return false;
         }
-        return walk(l, r, p, foot, 1.1, now);
+        return walk(l, r, p, foot, 1.45, now);
     }
 
     private static boolean walk(ServerLevel l, Realm r, Post p, BlockPos foot, double within, long now) {

@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class WorkshopTest {
     public static volatile boolean resultLogged;
     private static final String[] ALL = {"folk", "folk_wa", "folk_jungle", "dark", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "dark_ash", "dark_ice"};
-    private static final int PEOPLED = 4, LONG = 7000, MEASURE = 500;
+    private static final int PEOPLED = 4, LONG = 7000, MEASURE = 500, REST = 200;
     private static Run run;
 
     private static final class Site {
@@ -44,13 +44,15 @@ public final class WorkshopTest {
         final List<BlockPos> machines = new ArrayList<>();
         final Map<Workshop.Job, Integer> made = new HashMap<>();
         float wheel, press, crank;
+        boolean mended;
     }
 
     private static final class Run {
         ServerLevel level;
         int stage, n;
         long since, began, sum, count, from;
-        double with, busy, without;
+        double with, busy;
+        final double[] spells = new double[4];
         final List<Site> sites = new ArrayList<>();
         final List<ChunkPos> forced = new ArrayList<>();
         final List<String> failed = new ArrayList<>();
@@ -105,9 +107,9 @@ public final class WorkshopTest {
                 for (int i = 0; i < ALL.length; i++) {
                     double least = Double.MAX_VALUE;
                     BlockPos best = null;
-                    int cx = 26000 + i % 4 * 700, cz = 14000 + i / 4 * 700;
-                    for (int x = -240; x <= 240; x += 80) {
-                        for (int z = -240; z <= 240; z += 80) {
+                    int cx = 26000 + i % 4 * 1400, cz = 14000 + i / 4 * 1400;
+                    for (int x = -600; x <= 600; x += 100) {
+                        for (int z = -600; z <= 600; z += 100) {
                             double w = Land.promise(l, cx + x, cz + z);
                             if (w >= 0 && w < least && !jp.oror.reborn.worldgen.Apart.near(l, cx + x, cz + z, 60)) {
                                 least = w;
@@ -183,6 +185,7 @@ public final class WorkshopTest {
                 if (now - r.since < 260) {                              // the water has to come down the race, and the wheel looks at it every three seconds
                     return;
                 }
+                boolean again = false;
                 for (Site s : r.sites) {
                     int lost = 0;
                     StringBuilder what = new StringBuilder();
@@ -192,6 +195,12 @@ public final class WorkshopTest {
                             lost++;
                             what.append(b.toShortString()).append(' ').append(id).append("; ");
                         }
+                    }
+                    if (s.lot != null && !s.mended && lost > 0) {      // what they would do themselves; and why it was gone is in the log
+                        Workshop.mend(l, s.realm, s.lot);
+                        s.mended = true;
+                        again = true;
+                        continue;
                     }
                     s.wheel = speed(l, s, "large_water_wheel");
                     s.press = speed(l, s, "mechanical_press");
@@ -211,11 +220,16 @@ public final class WorkshopTest {
                         r.failed.add(s.realm.style + ": a crank turns by itself");
                     }
                 }
+                if (again) {
+                    r.failed.clear();
+                    r.since = now;
+                    return;
+                }
                 r.sum = r.count = 0;
                 r.stage = 4;
                 r.since = now;
                 l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 1000);
-                l.getServer().tickRateManager().requestGameToSprint(LONG + 2 * MEASURE + 2000);
+                l.getServer().tickRateManager().requestGameToSprint(LONG + 6 * MEASURE + 2000);
             }
             case 4 -> {                                                 // all eleven, nobody at the cranks
                 if (now - r.since < MEASURE) {
@@ -269,26 +283,34 @@ public final class WorkshopTest {
                 r.stage = 6;
                 r.since = now;
             }
-            case 6 -> {
-                if (now - r.since == 60) {
+            case 6 -> {                                                 // with their machines, without, with, without: a hundred ticks to settle, then the measure
+                long t = now - r.since;
+                if (t == 60) {
                     for (Site s : r.sites) {
                         if (s.lot != null && speed(l, s, "hand_crank") != 0) {
                             r.failed.add(s.realm.style + ": the cranks went on after them");
                         }
-                        for (BlockPos b : s.machines) {
-                            l.setBlock(b, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
-                        }
                     }
                 }
-                if (now - r.since == 200) {
+                int spell = (int) (t / (REST + MEASURE)), in = (int) (t % (REST + MEASURE));
+                if (spell < 4 && in == 1) {
+                    for (Site s : r.sites) {
+                        machines(l, s, spell % 2 == 0);
+                    }
+                }
+                if (in == REST) {
                     r.sum = r.count = 0;
                 }
-                if (now - r.since < 200 + MEASURE) {
+                if (in == REST + MEASURE - 1 && spell < 4) {
+                    r.spells[spell] = r.sum / 1.0E6 / r.count;
+                }
+                if (spell < 4) {
                     return;
                 }
-                r.without = r.sum / 1.0E6 / r.count;
-                Realms.LOG.info(String.format(java.util.Locale.ROOT, "WORKSHOP-WEIGHT {\"workshops\":%d,\"machines\":%d,\"idleMs\":%.3f,\"workingMs\":%.3f,\"withoutMs\":%.3f,\"eachMs\":%.4f}", r.sites.size(),
-                    r.sites.stream().mapToInt(s -> s.machines.size()).sum(), r.with, r.busy, r.without, (r.with - r.without) / Math.max(1, r.sites.size())));
+                double with = (r.spells[0] + r.spells[2]) / 2, without = (r.spells[1] + r.spells[3]) / 2;
+                int n = (int) r.sites.stream().filter(s -> s.lot != null).count();
+                Realms.LOG.info(String.format(java.util.Locale.ROOT, "WORKSHOP-WEIGHT {\"workshops\":%d,\"machines\":%d,\"with\":[%.3f,%.3f],\"without\":[%.3f,%.3f],\"afterBuilding\":%.3f,\"working\":%.3f,\"eachMs\":%.4f}", n,
+                    r.sites.stream().mapToInt(s -> s.machines.size()).sum(), r.spells[0], r.spells[2], r.spells[1], r.spells[3], r.with, r.busy, (with - without) / Math.max(1, n)));
                 end(r);
             }
             default -> {
@@ -321,6 +343,21 @@ public final class WorkshopTest {
             m.getPersistentData().putUUID(Realms.KEY, s.realm.id);
             l.addFreshEntity(m);
             s.people.add(m);
+        }
+    }
+
+    /** Their machines set, or taken out. */
+    private static void machines(ServerLevel l, Site s, boolean in) {
+        if (s.lot == null) {
+            return;
+        }
+        for (BlockPos b : s.machines) {
+            if (in) {
+                for (int k = 0; k < 40 && Workshop.mend(l, s.realm, s.lot) > 0; k++) {
+                }
+                return;
+            }
+            l.setBlock(b, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
         }
     }
 
