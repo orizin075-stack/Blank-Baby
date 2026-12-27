@@ -30,7 +30,7 @@ gokuka: X:dagger_dual_auto1/e:dagger_dual_auto1 | c:chanting_two_hand_stomp > X:
 merlinus: c:casting_one_hand_staff_top_left | c:chanting_one_hand_staff_right > c:casting_one_hand_staff_front_left | c:chanting_two_hand_staff_top > c:casting_two_hand_staff_top > c:casting_two_hand_top
 enkou: X:trident_twohand_auto1/e:trident_auto1 | c:chanting_two_hand_staff_top > X:trident_twohand_auto4/e:trident_auto2 | c:chanting_two_hand_back > K:tsunami/s:tsunami > X:trident_twohand_auto5/e:trident_auto3
 kurma: K:pickaxe_skill/e:axe_auto1 | c:chanting_two_hand_stomp > c:casting_two_hand_stomp | c:chanting_two_hand_staff_top > K:the_guillotine/s:the_guillotine > c:casting_two_hand_stomp
-teia: c:casting_two_hand_bow | c:chanting_two_hand_bow > c:casting_two_hand_bow | c:chanting_two_hand_flying > c:casting_two_hand_bow > c:casting_one_hand_top
+teia: c:casting_two_hand_bow | c:chanting_two_hand_bow > c:casting_two_hand_bow | c:chanting_two_hand_flying/c:chanting_two_hand_bow > c:casting_two_hand_bow > c:casting_one_hand_top
 bahamut: c:casting_one_hand_inward | c:chanting_one_hand_front > c:casting_one_hand_buff | c:chanting_two_hand_top > c:casting_two_hand_top > c:casting_two_hand_explosion
 nun: c:casting_one_hand_staff_front_left | m:hopak > c:casting_two_hand_back | m:hopak > c:casting_two_hand_stomp > c:casting_two_hand_explosion
 arcana: c:casting_one_hand_staff_front_right | c:chanting_one_hand_staff_left > c:casting_two_hand_back | c:chanting_two_hand_explosion > c:casting_two_hand_explosion > c:casting_two_hand_back
