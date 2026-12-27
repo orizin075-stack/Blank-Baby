@@ -7,7 +7,8 @@ import base64, json, re, sys, zipfile, zlib
 
 SHOW = ['Root', 'Chest', 'Head', 'Arm_R', 'Hand_R', 'Tool_R', 'Arm_L', 'Hand_L', 'Tool_L', 'Thigh_R', 'Leg_R', 'Thigh_L', 'Leg_L']
 MOMENTS = 8
-SKIP = re.compile(r'(^|/)(data|living|property|properties)/')
+SKIP = re.compile(r'(^|/)(data|property|properties)/')
+QUIET = re.compile(r'(^|/)living/')
 
 
 def mul(a, b):
@@ -34,6 +35,9 @@ def at(sheet, t):
 
 
 jars = [(p, zipfile.ZipFile(p)) for p in sys.argv[1:]]
+for p, z in jars:
+    if 'efis' in p:
+        print('EFIS', ' '.join(n for n in z.namelist() if 'animmodels' in n)[:6000])
 tree, bind = {}, {}
 for p, z in jars:
     if 'assets/epicfight/animmodels/entity/biped.json' in z.namelist():
@@ -54,7 +58,7 @@ for p, z in jars:
     n0 = len(table)
     for n in sorted(z.namelist()):
         m = re.match(r'assets/([^/]+)/animmodels/animations/(.+)\.json$', n)
-        if not m or SKIP.search(m.group(2)):
+        if not m or SKIP.search(m.group(2)) or QUIET.search(m.group(2)) and m.group(1) == 'epicfight':
             continue
         try:
             d = json.loads(z.read(n))
