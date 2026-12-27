@@ -551,6 +551,10 @@ public final class Film {
                 continue;
             }
             ModelPart m = x.getValue();
+            if (n.startsWith("pod_")) {                                   // what the ball can put forth: only what the film asks for, and as large
+                m.xScale = m.yScale = m.zScale = 0;
+                continue;
+            }
             if (n.contains("_p") && (n.startsWith("skirt") || n.startsWith("robe") || n.startsWith("hakama") || n.startsWith("coat")) || n.startsWith("cape")) {
                 m.xRot += wind * .5F + .06F * Mth.sin((float) when * .35F + m.x * 3 + m.z) * (1 + 2 * Math.abs(wind));
             } else if (n.startsWith("hair") || n.startsWith("tail")) {
@@ -578,7 +582,9 @@ public final class Film {
                 m.x += mix(x, y, 3, u);
                 m.y += mix(x, y, 4, u);
                 m.z += mix(x, y, 5, u);
-                if (!k.equals("saya")) {
+                if (k.startsWith("pod_")) {
+                    m.xScale = m.yScale = m.zScale = mix(x, y, 6, u);
+                } else if (!k.equals("saya")) {
                     m.yScale += mix(x, y, 6, u);
                 }
             }
@@ -690,9 +696,19 @@ public final class Film {
     /** A picture as it is, whole (the game's own shader leaves out every dot without an alpha, such as the void under the world's edge). */
     private static ShaderInstance plain(int tex) {
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        RenderSystem.setShaderTexture(0, tex);
+        hang(0, tex);
         post.safeGetUniform("Op").set(8F);
         return post;
+    }
+
+    /** That picture, on that nail, whatever the game believes to hang there: others hang theirs past its books, and then it thinks ours is there already (seen: the sheet of all blocks over the whole picture, for a tick or two). */
+    private static void hang(int nail, int tex) {
+        GlStateManager._activeTexture(33984 + (nail == 0 ? 1 : 0));
+        GlStateManager._activeTexture(33984 + nail);
+        GlStateManager._bindTexture(0);
+        GlStateManager._bindTexture(tex);
+        GlStateManager._activeTexture(33984);
+        RenderSystem.setShaderTexture(nail, tex);
     }
 
     private RenderTarget target(int n, int w, int h) {
@@ -1046,6 +1062,9 @@ public final class Film {
     }
 
     private void pane(Thing o, double t, Eye y, List<Integer> need) {
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.depthMask(true);
         RenderTarget a = need.contains(o.into) ? SEEN.get(o.into) : null, b = o.into2 >= 0 && need.contains(o.into2) ? SEEN.get(o.into2) : null;
         Matrix4f m = stand(o.at, o.rot, o.size, null, t);
         RenderSystem.disableCull();
@@ -1065,12 +1084,12 @@ public final class Film {
             RenderSystem.setShaderColor(c[0], c[1], c[2], 1);
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
             ShaderInstance s = RenderSystem.getShader();
-            RenderSystem.setShaderTexture(0, white());
+            hang(0, white());
             lay(q, s, y.view, y.lens);
             RenderSystem.setShaderColor(1, 1, 1, 1);
         } else {
-            RenderSystem.setShaderTexture(0, a.getColorTextureId());     // (a draw takes its samplers from here, whatever the shader was told)
-            RenderSystem.setShaderTexture(1, (b == null ? a : b).getColorTextureId());
+            hang(0, a.getColorTextureId());     // (a draw takes its samplers from here, whatever the shader was told)
+            hang(1, (b == null ? a : b).getColorTextureId());
             pane.safeGetUniform("Size").set((float) y.w, (float) y.h);
             pane.safeGetUniform("Life").set((float) t);
             pane.safeGetUniform("Mix").set(b == null ? 0F : Track.at(o.mix, t, 0)[0]);
@@ -1108,6 +1127,8 @@ public final class Film {
         }
         RenderSystem.disableCull();
         RenderSystem.depthMask(false);
+        RenderSystem.enableDepthTest();                                 // (whoever was drawn before has put the test off behind him)
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
         if (o.over) {
             RenderSystem.disableDepthTest();
         }
@@ -1332,7 +1353,7 @@ public final class Film {
                     case "tone" -> 6;
                     default -> 7;
                 };
-                RenderSystem.setShaderTexture(0, src);
+                hang(0, src);
                 post.safeGetUniform("Op").set((float) op);
                 post.safeGetUniform("Amount").set(v);
                 post.safeGetUniform("Clock").set((float) (t / 20));
