@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
  * seven tenths of a second is written down as to where the thread stands, and when it is over the places it was found in most are told. For the checks only.
  */
 public final class StallWatch {
-    private static final Logger LOG = LoggerFactory.getLogger("OROR Stall");
+    private static final Logger LOG = LoggerFactory.getLogger("OROR Raid");
     private static volatile Thread eye;
     private static volatile long since;
 
@@ -81,8 +81,8 @@ public final class StallWatch {
         for (int i = 0; first != null && i < Math.min(26, first.length); i++) {
             c.append(first[i].getClassName().substring(first[i].getClassName().lastIndexOf('.') + 1)).append('.').append(first[i].getMethodName()).append(':').append(first[i].getLineNumber()).append(" < ");
         }
-        LOG.info("STALL-WHERE {\"samples\":{},\"mods\":\"{}\"}", n, a);
-        LOG.info("STALL-GAME {\"samples\":{},\"game\":\"{}\"}", n, b);
-        LOG.info("STALL-FIRST {\"stack\":\"{}\"}", c);
+        LOG.info("CALAMITY-STALL-WHERE {\"samples\":{},\"mods\":\"{}\"}", n, a);
+        LOG.info("CALAMITY-STALL-GAME {\"samples\":{},\"game\":\"{}\"}", n, b);
+        LOG.info("CALAMITY-STALL-FIRST {\"stack\":\"{}\"}", c);
     }
 }
