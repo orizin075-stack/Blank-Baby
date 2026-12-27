@@ -141,7 +141,10 @@ public final class RelicClient {
                 }
                 SHAPES.add(s);
             }
-            motes(l, s);
+            if (s.kind < 18) {
+                motes(l, s);
+            }
+            RelicLight.felt(s);
         } else if (payload instanceof RelicNet.Thing t) {
             if (t.op() == 2) {
                 THINGS.remove(t.id());
@@ -368,6 +371,8 @@ public final class RelicClient {
         PoseStack ps = e.getPoseStack();
         Matrix4f m = ps.last().pose();
         List<Shape> texts = new ArrayList<>();
+        boolean lit = jp.oror.reborn.fx.client.Strike.ready();
+        var strike = jp.oror.reborn.fx.client.Strike.begin();
         synchronized (SHAPES) {
             for (Shape s : SHAPES) {
                 float age = now - s.born + partial;
@@ -378,7 +383,9 @@ public final class RelicClient {
                     texts.add(s);
                     continue;
                 }
-                RelicShapes.draw(l, vc, m, cp, s, age, partial);
+                if (!lit || !RelicLight.draw(strike, cp, s, age)) {
+                    RelicShapes.draw(l, vc, m, cp, s, age, partial);
+                }
             }
         }
         for (Map.Entry<Integer, RelicNet.Show> en : READYING.entrySet()) {
@@ -393,6 +400,7 @@ public final class RelicClient {
             RelicShapes.thing(vc, m, cp, t.kind, t.colour, t.was.lerp(t.at, Mth.clamp(partial, 0, 1)), t.radius, now - t.born + partial, t.hp);
         }
         buffers.endBatch(RenderType.lightning());
+        strike.end(m, jp.oror.reborn.fx.client.Strike.clock(partial));
         if (!texts.isEmpty()) {
             Font font = mc.font;
             for (Shape s : texts) {

@@ -125,6 +125,30 @@ public final class Movies {
         LOG.info("MOVIE {\"kind\":\"{}\",\"who\":\"{}\",\"viewers\":{},\"ticks\":{}}", kind, who, s.viewers.size(), length);
     }
 
+    /**
+     * (r117, the user: "武器のモーションやエフェクトや動画") The crowning attack of a legend's weapon, seen from without: only he who strikes sees it, the first time in five minutes (else he sees it with his own eyes). who: the
+     * character and the weapon's name; reach: how far off what he strikes is.
+     */
+    public static boolean art(ServerPlayer p, String character, String title, double reach) {
+        ServerLevel level = p.serverLevel();
+        long now = level.getGameTime();
+        String key = p.getUUID() + ":art:" + title;
+        Long last = SHOWN.get(key);
+        if (p instanceof FakePlayer || last != null && now - last < AGAIN && last <= now) {
+            return false;
+        }
+        SHOWN.put(key, now);
+        String who = character + "|" + title;
+        PacketDistributor.sendToPlayer(p, new MovieNet.Play("art", who.length() > 60 ? who.substring(0, 60) : who, p.getId(), p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getBbHeight(), (float) Math.max(5, Math.min(30, reach)), 112));
+        Scene s = new Scene();
+        s.until = now + 112;
+        s.viewers.add(p.getUUID());
+        SCENES.add(s);
+        played++;
+        LOG.info("MOVIE {\"kind\":\"art\",\"who\":\"{}\",\"viewers\":1,\"ticks\":112}", who);
+        return true;
+    }
+
     public static boolean watching(ServerPlayer p) {
         for (Scene s : SCENES) {
             if (s.viewers.contains(p.getUUID())) {

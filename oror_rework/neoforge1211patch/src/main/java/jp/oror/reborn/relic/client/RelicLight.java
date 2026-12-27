@@ -1,0 +1,255 @@
+package jp.oror.reborn.relic.client;
+
+import jp.oror.reborn.fx.client.Screen;
+import jp.oror.reborn.fx.client.Strike;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * (r117, the user: "武器のモーションやエフェクトや動画は以下のMOD参考にしてみて") The techniques' shapes in the new light (fx/client/Strike), and what each of them does to the picture (fx/client/Screen). Kinds 0 to 17 are what the
+ * server has always told of (RelicFx.KINDS); 18 and on are the crowning attack's: ink, hush, tear, shards, storm.
+ */
+final class RelicLight {
+    private RelicLight() {
+    }
+
+    private static Vec3 flat(Vec3 d) {
+        Vec3 f = new Vec3(d.x, 0, d.z);
+        return f.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : f.normalize();
+    }
+
+    private static Vec3 side(Vec3 d) {
+        Vec3 f = flat(d);
+        return new Vec3(-f.z, 0, f.x);
+    }
+
+    private static double hash(long seed, int k) {
+        long h = seed * 0x9E3779B97F4A7C15L + k * 0xC2B2AE3D27D4EB4FL;
+        h ^= h >>> 29;
+        h *= 0xBF58476D1CE4E5B9L;
+        h ^= h >>> 32;
+        return (h >>> 11) / (double) (1L << 53);
+    }
+
+    // ------------------------------------------------------------------------------------------- what it does to the picture
+    /** A shape has come: the strongest of what is asked counts (Screen), so a rain of blows is no earthquake. */
+    static void felt(RelicClient.Shape s) {
+        var me = Minecraft.getInstance().player;
+        float near = Screen.near(s.at, 34), own = me != null && s.owner == me.getId() ? 1F : 0.6F, k = near * own;
+        if (k <= 0.02F) {
+            return;
+        }
+        switch (s.kind) {
+            case 0 -> {
+                if (s.size >= 3.5F) {
+                    Screen.shake(0.10F * s.size * k, 5, 0);
+                    Screen.split(0.10F * s.size * k, 5, 0, s.at);
+                    Screen.kick(-0.012F * s.size * own, 5, 0);
+                }
+            }
+            case 1 -> Screen.shake(0.35F * k, 5, 0);
+            case 2 -> {
+                Screen.shake((0.5F + s.a) * k, Math.min(20, s.life), 0);
+                Screen.lines(0.45F * k, 7, 0, s.at);
+            }
+            case 3 -> {
+                if (s.size >= 6) {
+                    Screen.shake(Math.min(2.2F, 0.10F * s.size) * k, 10, 0);
+                }
+            }
+            case 5 -> {
+                if (s.size >= 1.5F) {
+                    Screen.shake(1.6F * k, 14, 0);
+                    Screen.flash(s.colour, 0.30F * k, 8, 0);
+                }
+            }
+            case 6 -> Screen.shake(0.7F * k, 8, 0);
+            case 12 -> {
+                if (s.size >= 2F) {
+                    float n = Math.min(1F, s.size / 5F);
+                    Screen.flash(0xFFFFFF, 0.30F * n * k, 5, 0);
+                    Screen.split(1.1F * n * k, 8, 0, s.at);
+                    Screen.shake(1.3F * n * k, 8, 0);
+                }
+            }
+            case 16 -> {
+                Screen.lines(0.8F * k, 9, 0, s.at);
+                Screen.shake(1.1F * k, 9, 0);
+                Screen.kick(0.06F * own, 8, 0);
+            }
+            case 18 -> {
+                Screen.ink(1F, Math.max(2, s.life), 0, s.at);
+                Screen.split(1.6F * k, 10, s.life, s.at);
+            }
+            case 19 -> {
+                Screen.drain(0.9F * Math.max(own, 0.6F), s.life, 0);
+                Screen.veil(0x02030A, 0.75F * k, s.life, 0);
+            }
+            case 20 -> Screen.split(0.8F * k, s.life, 0, s.at);
+            case 21 -> {
+                Screen.flash(0xFFFFFF, 0.75F * k, 9, 0);
+                Screen.shake(2.6F * k, 18, 0);
+                Screen.lines(0.9F * k, 12, 0, s.at);
+                Screen.kick(0.12F * own, 14, 0);
+            }
+            case 22 -> Screen.shake(0.9F * k, s.life, 0);
+            default -> {
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------------- the shapes
+    /** One cut, and its thin fellow a few degrees off. tilt: 0 level, a quarter turn upright. */
+    static void cut(Strike k, Vec3 c, Vec3 dir, double tilt, float size, float age, long seed, int col, float power) {
+        Vec3 f = dir.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : dir.normalize(), sd = side(f), up = sd.cross(f).normalize();
+        if (up.y < 0) {
+            up = up.scale(-1);
+        }
+        Vec3 s = sd.scale(Math.cos(tilt)).add(up.scale(Math.sin(tilt))), s2 = sd.scale(Math.cos(tilt + .1)).add(up.scale(Math.sin(tilt + .1)));
+        k.of(Strike.CUT, age, seed, col, 1F, power).cut(c, f, s, size, Math.min(size * 0.62, 3.4), -1.8, 1.8, 0.62);
+        k.of(Strike.CUT, Math.min(1F, age * 1.12F), seed + 9, col, 0.8F, power * 0.7F).cut(c, f, s2, size * 1.05, Math.min(size * 0.24, 1.2), -1.65, 1.95, 0.62);
+    }
+
+    /** False: this kind is still drawn the old way. */
+    static boolean draw(Strike k, Vec3 cp, RelicClient.Shape s, float age) {
+        float t = Mth.clamp(age / s.life, 0F, 1F);
+        Vec3 c = s.at.subtract(cp), d = s.dir.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : s.dir.normalize(), up = new Vec3(0, 1, 0), x = new Vec3(1, 0, 0), z = new Vec3(0, 0, 1);
+        int col = s.colour;
+        switch (s.kind) {
+            case 0 -> cut(k, c, d, Math.toRadians(s.a) + (hash(s.seed, 1) - 0.5) * 0.25, Math.max(1.6F, s.size), t, s.seed, col, 1F);
+            case 1 -> {                                                 // a crescent sent out along its way, level or upright
+                double w = 1.9 + s.size * 0.09, go = s.size * Math.min(1, t * 1.25), tilt = Math.toRadians(s.a) + (hash(s.seed, 1) - 0.5) * 0.7;
+                Vec3 sd = side(d), u2 = sd.cross(d).normalize(), across = sd.scale(Math.cos(tilt)).add(u2.scale(Math.sin(tilt)));
+                k.of(Strike.CRESCENT, t, s.seed, col, 1F, 1.1F).cut(c.add(d.scale(go - w)), d, across, w * 1.5, w * 0.95, -1.15, 1.15, 0.45);
+                k.of(Strike.BEAM, Math.min(1F, 0.3F + t * 0.7F), s.seed, col, 0.35F * (1 - t), 0.6F).beam(c.add(d.scale(Math.max(0, go - 7))), c.add(d.scale(go)), 0.7);
+            }
+            case 2 -> {
+                double w = Math.max(0.35, s.a > 0 ? s.a : 0.4) * 5.2;
+                Vec3 b = c.add(d.scale(s.size));
+                k.of(Strike.BEAM, t, s.seed, col, 1F, 1.15F).beam(c, b, w);
+                k.of(Strike.STAR, Math.min(1F, 0.1F + t * 0.7F), s.seed, col, 0.9F, 1F).facing(c, w * 0.75);
+                k.of(Strike.STAR, Math.min(1F, 0.1F + t * 0.6F), s.seed + 5, col, 1F, 1.1F).facing(b, w * 1.1);
+            }
+            case 3 -> {
+                double r = 0.4 + (s.size - 0.4) * (1 - Math.pow(1 - Math.min(1, t * 1.15), 2.4));
+                k.of(Strike.SHOCK, t, s.seed, col, 1F, 1F).ring(c.add(0, 0.09, 0), x, z, r, Math.max(1.0, r * 0.55));
+            }
+            case 5 -> {
+                double h = s.h > 0 ? s.h : 12, r = s.size * (0.6 + 0.4 * Math.min(1, age / 4F));
+                k.of(Strike.BEAM, t, s.seed, col, 1F, 1.2F).beam(c.add(0, -0.4, 0), c.add(0, h, 0), r * 4.6);
+                k.of(Strike.SHOCK, Math.min(1F, t * 1.3F), s.seed, col, 1F, 1F).ring(c.add(0, 0.1, 0), x, z, r * (1.4 + 2.6 * Math.min(1, t * 2)), r * 1.6);
+            }
+            case 6 -> {                                                 // splinters that stand up out of the ground
+                int n = (int) Math.min(26, 5 + s.size * 1.3);
+                boolean round = Math.abs(d.y) > 0.9 || s.size < 2.5;
+                Vec3 f = flat(d), sd = side(d);
+                for (int i = 0; i < n; i++) {
+                    double rise = Mth.clamp(age * 1.6 - i * 0.55, 0, 1);
+                    if (rise <= 0) {
+                        continue;
+                    }
+                    rise = 1 - (1 - rise) * (1 - rise);
+                    double ang = i * 2.39996, rr = s.size * Math.sqrt((i + 0.5) / n), h = (1.3 + hash(s.seed, i + 99) * 2.1) * rise, w = 0.24 + 0.2 * hash(s.seed, i + 3);
+                    Vec3 base = round ? c.add(Math.cos(ang) * rr, 0, Math.sin(ang) * rr) : c.add(f.scale(s.size * (i + 0.5) / n)).add(sd.scale((hash(s.seed, i) - 0.5) * 2.4)).add(0, -1.2, 0);
+                    Vec3 lean = new Vec3((hash(s.seed, i + 7) - 0.5) * 0.7, 1, (hash(s.seed, i + 11) - 0.5) * 0.7).normalize(), tip = base.add(lean.scale(h)), mid = base.add(lean.scale(h * 0.35));
+                    for (int q = 0; q < 2; q++) {
+                        Vec3 a = new Vec3(Math.cos(ang + q * 1.57), 0, Math.sin(ang + q * 1.57)).scale(w);
+                        k.of(Strike.GLASS, t * t, s.seed + i, col, 1F, 1.1F).quad(base, 0, 0, mid.add(a), 1, 0, tip, 1, 1, mid.subtract(a), 0, 1);
+                    }
+                }
+            }
+            case 7 -> {
+                int n = (int) Math.min(34, 8 + s.size * 3);
+                for (int i = 0; i < n; i++) {
+                    double ph = (age * 0.13 + hash(s.seed, i)) % 1.0, ang = hash(s.seed, i + 3) * Math.PI * 2, rr = s.size * Math.sqrt(hash(s.seed, i + 5));
+                    Vec3 g = c.add(Math.cos(ang) * rr, 0, Math.sin(ang) * rr);
+                    k.of(Strike.BEAM, 0.35F, s.seed + i, col, (1 - t) * 0.95F, 1F).beam(g.add(0, 15 * (1 - ph), 0), g.add(0, 15 * (1 - ph) + 3.4, 0), 0.55);
+                    if (ph > 0.86) {
+                        k.of(Strike.SHOCK, (float) ((ph - 0.86) / 0.14), s.seed + i, col, 0.9F, 0.9F).ring(g.add(0, 0.1, 0), x, z, 0.4 + (ph - 0.86) * 9, 0.8);
+                    }
+                }
+            }
+            case 8 -> {
+                Vec3 b = c.add(s.dir), prev = c;
+                int n = 11;
+                for (int i = 1; i <= n; i++) {
+                    Vec3 q = c.add(b.subtract(c).scale(i / (double) n));
+                    if (i < n) {
+                        int step = (int) (age * 0.9);
+                        q = q.add((hash(s.seed + step, i) - 0.5) * 0.95, (hash(s.seed + step, i + 40) - 0.5) * 0.95, (hash(s.seed + step, i + 80) - 0.5) * 0.95);
+                    }
+                    k.of(Strike.BEAM, t * 0.8F + 0.1F, s.seed + i, col, 1F, 1.1F).beam(prev, q, 0.5);
+                    prev = q;
+                }
+            }
+            case 11 -> {
+                double r = s.size * (1.5 - 0.6 * t);
+                k.of(Strike.STAR, 0.22F + 0.05F * Mth.sin(age * 0.9F), s.seed, col, Math.min(1, age / 4F) * Math.min(1, (s.life - age) / 3F), 1F).facing(c, r);
+                for (int i = 0; i < 3; i++) {
+                    Vec3 a = new Vec3(Math.cos(age * 0.35 + i * 2.1), 0.5 * Math.sin(age * 0.2 + i), Math.sin(age * 0.35 + i * 2.1)).normalize(), b = a.cross(new Vec3(0.3, 1, 0.2)).normalize();
+                    k.of(Strike.CRESCENT, 0.3F + 0.4F * t, s.seed + i, col, 0.8F, 0.9F).cut(c, a, b, r * 0.9, r * 0.25, -1.4, 1.4, 0.3);
+                }
+            }
+            case 12 -> {
+                k.of(Strike.STAR, t, s.seed, col, 1F, 1.25F).facing(c, Math.min(8.0, 0.9 + s.size * 1.35));
+                if (s.size >= 2) {
+                    k.shards(c, Math.min(7, s.size * 1.5), (int) Math.min(26, 6 + s.size * 4), t, s.seed, col, 1F);
+                }
+            }
+            case 16 -> {                                                // a blow that goes through the air: rings one behind the other, a star at its head
+                double go = s.size * Math.min(1, t * 1.6), h = 0.9 + s.size * 0.09;
+                Vec3 sd = side(d), u2 = sd.cross(d).normalize();
+                for (int i = 0; i < 3; i++) {
+                    double at = go - i * 1.5;
+                    if (at > 0) {
+                        k.of(Strike.SHOCK, Math.min(1F, t * 0.9F + i * 0.1F), s.seed + i, col, 1F - i * 0.2F, 1.1F).ring(c.add(d.scale(at)), sd, u2, h * (1.7 + i * 0.7 + t * 2), h * 1.1);
+                    }
+                }
+                k.of(Strike.STAR, Math.min(1F, t * 0.8F), s.seed, col, 1F, 1.2F).facing(c.add(d.scale(go)), h * 2.4);
+                k.of(Strike.BEAM, Math.min(1F, 0.25F + t * 0.75F), s.seed, col, 0.7F, 0.9F).beam(c.add(d.scale(Math.max(0, go - 5))), c.add(d.scale(go)), h * 1.3);
+            }
+            case 17 -> {
+                Vec3 sd = side(d);
+                for (int i = -1; i <= 1; i++) {
+                    Vec3 a = c.add(sd.scale(i * 0.8));
+                    double head = s.size * Math.min(1, t * 2.0);
+                    k.of(Strike.BEAM, Math.min(1F, 0.2F + t * 0.8F), s.seed + i, col, 1F, 1.1F).beam(a.add(d.scale(Math.max(0, head - 7))), a.add(d.scale(head)), 0.7);
+                    k.of(Strike.STAR, 0.2F + 0.6F * t, s.seed + i, col, 1F, 1F).facing(a.add(d.scale(head)), 0.8);
+                }
+            }
+            case 18, 19 -> {
+            }
+            case 20 -> {                                                // the air itself is cut: so long, along dir
+                double w = Math.min(4.2, s.a > 0 ? s.a : s.size * 0.2);
+                Vec3 half = d.scale(s.size * 0.5);
+                k.of(Strike.TEAR, t, s.seed, col, 1F, 1.15F).tear(c.subtract(half), c.add(half), w);
+            }
+            case 21 -> {
+                k.shards(c, s.size, (int) Math.min(90, 30 + s.size * 4), t, s.seed, col, 1F);
+                k.of(Strike.STAR, t, s.seed, col, 1F, 1.4F).facing(c, s.size * 0.8);
+                k.of(Strike.SHOCK, t, s.seed, col, 1F, 1.2F).ring(c.add(0, -0.6, 0), x, z, s.size * 1.3 * (1 - Math.pow(1 - t, 2.4)), s.size * 0.6);
+            }
+            case 22 -> {                                                // cuts from every side about one place, one upon the other
+                int n = (int) Mth.clamp(s.life / 1.6F, 6, 22);
+                for (int i = 0; i < n; i++) {
+                    float own = (age - i * s.life * 0.72F / n) / 9F;
+                    if (own <= 0 || own >= 1) {
+                        continue;
+                    }
+                    double a = hash(s.seed, i) * Math.PI * 2, e = (hash(s.seed, i + 50) - 0.5) * 1.5;
+                    Vec3 way = new Vec3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), off = new Vec3(hash(s.seed, i + 9) - 0.5, hash(s.seed, i + 19) - 0.5, hash(s.seed, i + 29) - 0.5).scale(s.size * 0.7);
+                    if (i % 3 == 2) {
+                        k.of(Strike.TEAR, own, s.seed + i, col, 1F, 1F).tear(c.add(off).subtract(way.scale(s.size)), c.add(off).add(way.scale(s.size)), s.size * 0.16);
+                    } else {
+                        cut(k, c.add(off).subtract(way.scale(s.size * 0.5)), way, hash(s.seed, i + 70) * 3.1, (float) (s.size * (0.8 + 0.5 * hash(s.seed, i + 60))), own, s.seed + i, col, 1.1F);
+                    }
+                }
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+}

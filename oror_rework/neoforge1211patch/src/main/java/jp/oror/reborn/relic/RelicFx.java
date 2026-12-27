@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 public final class RelicFx {
     /** The shapes, by the cue op's word (their numbers are the clients'). */
     public static final List<String> KINDS = List.of("slash", "wave", "beam", "ring", "circle", "pillar", "spikes", "rain", "chain", "dome", "text",
-        "orb", "flash", "wings", "tree", "clock", "fist", "arrows");
+        "orb", "flash", "wings", "tree", "clock", "fist", "arrows", "ink", "hush", "tear", "shards", "storm");
     public static int sent;
 
     private RelicFx() {

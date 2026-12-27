@@ -62,6 +62,13 @@ public final class RelicUltimate {
         int colour = c.color;
         Vec3 dir = c.look();
         p.displayClientMessage(Component.literal("第三段階の極致").withStyle(ChatFormatting.GOLD), true);
+        // (r117) in acts: he stands still and the world grows dark; it gathers; one cut, for two frames in black and white; nothing moves; and then it breaks
+        LivingEntity first = RelicTech.focus(c, 48.0);
+        double reach = first == null ? 14 : first.distanceTo(p);
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+            jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach);
+        }
+        RelicFx.send(p, HUSH, colour, p.position(), dir, 24.0F, 58, 0, 0, "");
         // 0–20: the stance
         RelicFx.send(p, 4, colour, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 5.0F, 125, 1.0F, 0, "");
         RelicFx.send(p, 11, colour, p.position().add(0, p.getBbHeight() + 0.8, 0), dir, 1.6F, 20, 0, 0, "");
@@ -90,8 +97,20 @@ public final class RelicUltimate {
             }
         });
         // 61–100: the attack and the finish
-        RelicTech.later(sl, 61, () -> attack(c, k, u, colour));
+        RelicTech.later(sl, 61, () -> {
+            Vec3 at = point(c), side = new Vec3(-dir.z, 0, dir.x);
+            side = side.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : side.normalize();
+            RelicFx.send(p, INK, colour, at, dir, 1.0F, 3, 0, 0, "");
+            RelicFx.send(p, HUSH, colour, at, dir, 24.0F, 23, 0, 0, "");
+            RelicFx.send(p, TEAR, colour, at.add(0, 0.3, 0), side.add(0, 0.22, 0), k.equals("precise") ? 15.0F : 24.0F, 34, k.equals("rescue") ? 0.8F : 2.6F, 0, "");
+            if (!k.equals("rescue") && !k.equals("precise")) {
+                RelicFx.send(p, STORM, colour, at, dir, 6.0F, 24, 0, 0, "");
+            }
+            attack(c, k, u, colour);
+        });
         RelicTech.later(sl, 84, () -> {
+            Vec3 at = point(c);
+            RelicFx.send(p, SHARDS, colour, at, dir, k.equals("precise") ? 8.0F : 13.0F, 30, 0, 0, "");
             if (!k.equals("rescue")) {
                 finish(c, k, u, colour);
             }
@@ -102,6 +121,15 @@ public final class RelicUltimate {
             RelicFx.send(p, 3, 0xFFFFFF, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 10.0F, 24, 0, 0, "");
             LOG.add(legend + " " + k + " done");
         });
+    }
+
+    /** (RelicFx.KINDS) */
+    private static final int INK = 18, HUSH = 19, TEAR = 20, SHARDS = 21, STORM = 22;
+
+    /** Where it falls: on the one he looks at, else fourteen paces before him. */
+    private static Vec3 point(RelicArts.Ctx c) {
+        LivingEntity t = RelicTech.focus(c, 48.0);
+        return t != null ? t.position().add(0, t.getBbHeight() * 0.5, 0) : c.p.getEyePosition().add(c.look().scale(14));
     }
 
     private static List<LivingEntity> foes(RelicArts.Ctx c, double r, int n) {
