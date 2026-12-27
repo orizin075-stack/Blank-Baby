@@ -784,7 +784,7 @@ public final class MovieClient {
                 ps.pushPose();
                 ps.translate(at + w * scale / 2, y, 0);
                 ps.scale(k, k, 1);
-                for (int q = 0; q < 8; q++) {                           // its light
+                for (int q = 0; q < 8 && al * 0.17F > 0.02F; q++) {     // its light (r117, seen: the game writes letters all but transparent as if they were solid, and a word came as one thick blot)
                     double an = q * Math.PI / 4;
                     ps.pushPose();
                     ps.translate(Math.cos(an) * (0.5 + 1.6 * (1 - in)), Math.sin(an) * (0.5 + 1.6 * (1 - in)), 0);

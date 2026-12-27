@@ -6,199 +6,154 @@ C 4 place feature minecraft:oak ~20 ~1 ~10
 C 4 place feature minecraft:oak ~48 ~1 ~8
 C 4 place feature minecraft:oak ~34 ~1 ~10
 C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:tenki ~32 ~1 ~22 {Rotation:[0f,0f]}
+C 4 summon minecraft:iron_golem ~32 ~1 ~44 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
+C 24 summon oror_supreme_bosses:tenki ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:tenki,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_tenki 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:savior ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_tenki 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:tenki] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:savior ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:savior,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_savior 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:ain_sof_aur ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_savior 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:savior] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:ain_sof_aur ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:ain_sof_aur,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_ain_sof_aur 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:arcana ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_ain_sof_aur 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:ain_sof_aur] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:arcana ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_arcana 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:magna_mater ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_arcana 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:arcana] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:magna_mater ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:magna_mater,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_magna_mater 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:riha ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_magna_mater 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:magna_mater] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:riha ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:riha,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_riha 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:ouroboros ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_riha 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:riha] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:ouroboros ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:ouroboros,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_ouroboros 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_ouroboros 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:ouroboros] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:kokuhaku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_kokuhaku 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:elseria ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_kokuhaku 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:kokuhaku] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:elseria ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:elseria,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_elseria 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:valeria ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_elseria 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:elseria] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:valeria ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:valeria,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_valeria 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:huang_linghua ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_valeria 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:valeria] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:huang_linghua ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:huang_linghua,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_huang_linghua 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:ferdinand ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_huang_linghua 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:huang_linghua] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:ferdinand ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:ferdinand,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_ferdinand 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:nortia ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_ferdinand 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:ferdinand] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:nortia ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:nortia,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_nortia 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:lucifara ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_nortia 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:nortia] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:lucifara ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:lucifara,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_lucifara 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:taika ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_lucifara 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:lucifara] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:taika ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:taika,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_taika 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:mary_sue ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_taika 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:taika] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:mary_sue ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:mary_sue,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_mary_sue 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:gokuka ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_mary_sue 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:mary_sue] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:gokuka ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:gokuka,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_gokuka 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:merlinus ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_gokuka 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:gokuka] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:merlinus ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:merlinus,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_merlinus 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:hakyoku ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_merlinus 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:merlinus] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:hakyoku ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:hakyoku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_hakyoku 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:shinra ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_hakyoku 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:hakyoku] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:shinra ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:shinra,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_shinra 27.2 2.4 29.2 -146 6
-C 20 time set 18000
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:angra_mainyu ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_shinra 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:shinra] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:angra_mainyu ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:angra_mainyu,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_angra_mainyu 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:miyohime ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_angra_mainyu 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:angra_mainyu] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:miyohime ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:miyohime,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_miyohime 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:innocence ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_miyohime 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:miyohime] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:innocence ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:innocence,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_innocence 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:brutality ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_innocence 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:innocence] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:brutality ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:brutality,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_brutality 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:cursed_love ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_brutality 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:brutality] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:cursed_love ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:cursed_love,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_cursed_love 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:relentless_research ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_cursed_love 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:cursed_love] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:relentless_research ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:relentless_research,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_relentless_research 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:forbidden_arcana ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_relentless_research 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:relentless_research] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:forbidden_arcana ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:forbidden_arcana,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_forbidden_arcana 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:fallen_savior ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_forbidden_arcana 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:forbidden_arcana] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:fallen_savior ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:fallen_savior,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_fallen_savior 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:sweet_pact ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_fallen_savior 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:fallen_savior] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:sweet_pact ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:sweet_pact,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_sweet_pact 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:berit ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_sweet_pact 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:sweet_pact] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:berit ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:berit,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_berit 27.2 2.4 29.2 -146 6
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:nun ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_berit 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:berit] ~1600 ~ ~
+C 24 summon oror_supreme_bosses:nun ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:nun,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-V sign_nun 27.2 2.4 29.2 -146 6
-C 20 time set 6000
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:tenki ~32 ~1 ~22 {Rotation:[0f,0f]}
+V sign_nun 28.6 2.2 28.6 -153 0
+C 4 tp @e[type=oror_supreme_bosses:nun] ~1600 ~ ~
+C 150 kill @e[type=item]
+C 24 summon oror_supreme_bosses:tenki ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:tenki,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-W break_tenki 27.2 2.4 29.2 -146 6 22 kill @e[type=oror_supreme_bosses:tenki]
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~22 {Rotation:[0f,0f]}
+M break_tenki 28.6 2.2 28.6 -153 0 1,8,14,22,32 kill @e[type=oror_supreme_bosses:tenki]
+C 150 kill @e[type=item]
+C 24 summon oror_supreme_bosses:kokuhaku ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:kokuhaku,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-W break_kokuhaku 27.2 2.4 29.2 -146 6 22 kill @e[type=oror_supreme_bosses:kokuhaku]
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:lucifara ~32 ~1 ~22 {Rotation:[0f,0f]}
+M break_kokuhaku 28.6 2.2 28.6 -153 0 1,8,14,22,32 kill @e[type=oror_supreme_bosses:kokuhaku]
+C 150 kill @e[type=item]
+C 24 summon oror_supreme_bosses:lucifara ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:lucifara,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-W break_lucifara 27.2 2.4 29.2 -146 6 22 kill @e[type=oror_supreme_bosses:lucifara]
-C 6 kill @e[type=!minecraft:player]
-C 4 summon minecraft:iron_golem ~32 ~1 ~25 {NoAI:1b,Health:4000f,attributes:[{id:"minecraft:generic.max_health",base:4000}]}
-C 24 summon oror_supreme_bosses:mary_sue ~32 ~1 ~22 {Rotation:[0f,0f]}
+M break_lucifara 28.6 2.2 28.6 -153 0 1,8,14,22,32 kill @e[type=oror_supreme_bosses:lucifara]
+C 150 kill @e[type=item]
+C 24 summon oror_supreme_bosses:mary_sue ~32 ~1 ~22 {NoAI:1b,Rotation:[20f,0f]}
 C 2 damage @e[type=oror_supreme_bosses:mary_sue,limit=1,sort=nearest] 3 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1,sort=nearest]
-W break_mary_sue 27.2 2.4 29.2 -146 6 22 kill @e[type=oror_supreme_bosses:mary_sue]
-C 10 kill @e[type=!minecraft:player]
+M break_mary_sue 28.6 2.2 28.6 -153 0 1,8,14,22,32 kill @e[type=oror_supreme_bosses:mary_sue]
+C 140 kill @e[type=item]
+C 30 summon oror_supreme_bosses:mary_sue ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
+M real_mary_sue 32 1 34 180 0 190 oror domain film intro
+C 60 tp @e[type=oror_supreme_bosses:mary_sue] ~1600 ~ ~
+C 30 summon oror_supreme_bosses:lucifara ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
+M real_lucifara 32 1 34 180 0 170,190 oror domain film intro
+C 60 tp @e[type=oror_supreme_bosses:lucifara] ~1600 ~ ~
 C 30 summon oror_supreme_bosses:eomaia ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
-M real_eomaia 32 1 34 180 0 70,140 oror domain film intro
-C 60 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:kurma ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
-M real_kurma 32 1 34 180 0 72,150 oror domain film intro
-C 60 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:magna_mater ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
-M real_magna_mater 32 1 34 180 0 110,150 oror domain film intro
-C 60 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:bahamut ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
-M real_bahamut 32 1 34 180 0 100 oror domain film intro
-C 60 kill @e[type=!minecraft:player]
-C 10 kill @e[type=!minecraft:player]
-C 30 summon oror_supreme_bosses:huang_linghua ~32 ~1 ~22 {NoAI:1b,Rotation:[0f,0f]}
-M real_huang_linghua 32 1 34 180 0 200 oror domain film intro
-C 60 kill @e[type=!minecraft:player]
+M real_eomaia 32 1 34 180 0 90,140,208 oror domain film intro
+C 60 tp @e[type=oror_supreme_bosses:eomaia] ~1600 ~ ~
