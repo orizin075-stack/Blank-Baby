@@ -16,6 +16,17 @@ window.show = (vsh, fsh, scene) => {
   const ring = (o, r, w) => strip(72, t => { const a = t * Math.PI * 2, d = [Math.cos(a), 0, Math.sin(a)]; return [V(o, d, Math.max(0, r - w)), V(V(o, d, r), [0, 1, 0], .06)]; });
   const col = { blue: [.35, .65, 1], red: [1, .22, .2], gold: [1, .75, .25], violet: [.7, .35, 1], green: [.35, 1, .55], white: [.9, .95, 1] };
   if (scene === 'cuts') { [.05, .17, .4, .66].forEach((a, i) => { cell(i, () => cut(col.blue, a, 24)); cell(i + 4, () => cut(col.red, a, 128)); }); }
+  if (scene === 'then') {                                                        // the first row as it was (eighteen plates, a star of bars, two flat bands, a ring), the second as it is
+    const F = (m, c0, a) => add(m, [...c0, a], 0, 99), T = 24 * Math.PI / 180;
+    cell(0, () => { const u = [0, .12, -1], v = N([Math.cos(T), Math.sin(T), 0]), o = [0, 1.5, 1.2], r = 3.1; for (let k = 0; k < 18; k++) { const h = .9, a0 = h - 2.76 * k / 18, a1 = h - 2.76 * (k + 1) / 18, w = .31 * (1 - k / 18), P = (a, q) => V(V(o, u, Math.cos(a) * q), v, Math.sin(a) * q); F([[P(a0, r), [0, 0]], [P(a1, r), [0, 0]], [P(a1, r - w), [0, 0]], [P(a0, r), [0, 0]], [P(a1, r - w), [0, 0]], [P(a0, r - w), [0, 0]]], k < 3 ? [1, 1, 1] : col.blue, .86 * (1 - k / 18)); } });
+    const bar = (a, b, w) => { const d = N(V(b, a, -1)), n = N(X(d, [0, 0, 1])).map(x => x * w / 2); return [[V(a, n), [0, 0]], [V(b, n), [0, 0]], [V(b, n, -1), [0, 0]], [V(a, n), [0, 0]], [V(b, n, -1), [0, 0]], [V(a, n, -1), [0, 0]]]; };
+    cell(1, () => { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .4, q = k % 2 ? 1.1 : 1.9; F(bar([0, 1.5, 0], [Math.cos(a) * q, 1.5 + Math.sin(a) * q, 0], .3), k % 2 ? col.gold : [1, 1, 1], .8); } });
+    cell(2, () => { F(bar([-4, 1.4, 0], [4, 1.9, 0], .9), col.violet, .5); F(bar([-4, 1.4, 0], [4, 1.9, 0], .28), [1, 1, 1], .85); });
+    cell(3, () => { F(ring([0, .05, 0], 3.4, .18), col.gold, .8); F(ring([0, .07, 0], 3.1, .08), [1, .95, .8], .9); });
+    cell(4, () => cut(col.blue, .2, 24, 3.1, 2.3)); cell(5, () => { add(face([0, 1.5, 0], [1, 0, 0], [0, 1, 0], 2.7), col.gold, .2, 5, 5, 1.25); for (let i = 0; i < 16; i++) { const a = i * 2.4, q = .7 + (i % 6) * .35, o = [Math.cos(a) * q, 1.5 + Math.sin(a) * q * .8, Math.sin(i * 7.1)]; add(face(o, N([Math.cos(i), Math.sin(i * 1.7), .3]), N([-Math.sin(i), Math.cos(i * 1.3), .6]), .1 + (i % 5) * .05), col.gold, .3, 4, i); } });
+    cell(6, () => { const d = N([8, .5, 0]), n = N(X(d, [0, 0, 1])).map(x => x * 1.15); add(strip(24, t => { const o = [-4 + 8 * t, 1.4 + .5 * t, 0]; return [V(o, n), V(o, n, -1)]; }).map(([p, q]) => [p, [q[0] * 8, q[1]]]), col.violet, .35, 2); add(face([4, 1.9, 0], [1, 0, 0], [0, 1, 0], 1.6), col.violet, .25, 5); });
+    cell(7, () => add(ring([0, .05, 0], 3.5, 2.1), col.gold, .3, 3));
+  }
   if (scene === 'storm') {                                                       // many cuts about one place; the tear; the breaking
     const R = (k => () => { k = (k * 16807) % 2147483647; return k / 2147483647; })(4711);
     [0, 1, 2, 3].forEach(i => cell(i, () => { const c0 = [col.blue, col.violet, col.gold, col.white][i]; for (let q = 0; q < 9; q++) { const a = R() * 6.28, e = (R() - .5) * 1.4, way = N([Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)]), sd = N(X(way, [0, 1, .01])), up = N(X(sd, way)), t = R() * 3.1, v = V(sd.map(x => x * Math.cos(t)), up, Math.sin(t)), o = [(R() - .5) * 2.6, 1.7 + (R() - .5) * 2, (R() - .5) * 2]; add(arc(V(o, way, -1.6), way, v, 2.9, 1.7, -1.8, 1.8, .62), c0, .12 + .5 * R(), 0, q * 7, 1.1); } add(face([0, 1.7, 0], [1, 0, 0], [0, 1, 0], 1.6), c0, .3, 5, 5); }));
@@ -31,17 +42,19 @@ window.show = (vsh, fsh, scene) => {
     cell(4, () => add(face([0, 1.3, 0], [1, 0, 0], [0, 1, 0], 2.6), col.red, .12, 5)); cell(5, () => add(face([0, 1.3, 0], [1, 0, 0], [0, 1, 0], 2.6), col.blue, .4, 5));
     cell(6, () => add(strip(48, t => { const y = -1 + 5 * t, x = (t - .5) * 2.4; return [[x - 1.1, y - .4, 0], [x + 1.1, y + .4, 0]]; }), col.violet, .35, 6)); cell(7, () => { add(strip(48, t => { const y = 3.4 - 4.2 * t, x = (t - .5) * 3.6; return [[x - .9, y - .5, 0], [x + .9, y + .5, 0]]; }), col.blue, .5, 6, 8);  });
   }
-  gl.enable(gl.SCISSOR_TEST); const cw = c.width / W, chh = c.height / H;
+  gl.enable(gl.SCISSOR_TEST); const cw = c.width / W, chh = c.height / H, night = scene === 'then';
   for (let i = 0; i < W * H; i++) {
-    const x = i % W * cw, y = c.height - (Math.floor(i / W) + 1) * chh; gl.viewport(x, y, cw, chh); gl.scissor(x, y, cw, chh); const day = i < W;
+    const x = i % W * cw, y = c.height - (Math.floor(i / W) + 1) * chh; gl.viewport(x, y, cw, chh); gl.scissor(x, y, cw, chh); const day = !night && i < W;
     // a ground and a sky like the game's by day and by night
     const q = (y0, y1, r) => { gl.scissor(x, y + chh * y0, cw, chh * (y1 - y0)); gl.clearColor(...r, 1); gl.clear(gl.COLOR_BUFFER_BIT); };
     for (let k = 0; k < 20; k++) q(.35 + .65 * k / 20, .35 + .65 * (k + 1) / 20, day ? [.72 - .012 * k, .84 - .008 * k, 1] : [.03 + .002 * k, .04, .1]); q(0, .35, day ? [.42, .66, .3] : [.06, .11, .07]); gl.scissor(x, y, cw, chh);
     const asp = cw / chh, f = 1 / Math.tan(.6), n = .1, F = 100, Pr = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (F + n) / (n - F), -1, 0, 0, 2 * F * n / (n - F), 0], pit = .24, cp = Math.cos(pit), sp = Math.sin(pit), M = [1, 0, 0, 0, 0, cp, sp, 0, 0, -sp, cp, 0, 0, -cam[1] * cp + cam[2] * sp, -cam[2] * cp - cam[1] * sp, 1];
+    if (scene === 'then') { if (!window.Q) { const Z = window.Q = gl.createProgram(); gl.attachShader(Z, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec3 Position; in vec4 Color; uniform mat4 M, Pj; out vec4 c; void main(){ gl_Position = Pj * M * vec4(Position, 1.); c = Color; }')); gl.attachShader(Z, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; in vec4 c; out vec4 o; void main(){ o = c; }')); gl.bindAttribLocation(Z, 0, 'Position'); gl.bindAttribLocation(Z, 1, 'Color'); gl.linkProgram(Z); } }
     gl.useProgram(P); gl.uniformMatrix4fv(U('ProjMat'), false, Pr); gl.uniformMatrix4fv(U('ModelViewMat'), false, M); gl.uniform1f(U('Clock'), 3.7); gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     for (const pass of [0, 1]) {
       gl.uniform1f(U('Pass'), pass); pass ? gl.blendFunc(gl.ONE, gl.ONE) : gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      for (const s of S) if (s.cell === i) {
+      for (const s of S) if (s.cell === i && s.kind === 99) { if (!pass) continue; const n = s.m.length, buf = (loc, arr, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STREAM_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); }; for (const l of [2, 3, 4]) gl.disableVertexAttribArray(l); gl.useProgram(window.Q); gl.uniformMatrix4fv(gl.getUniformLocation(window.Q, 'Pj'), false, Pr); gl.uniformMatrix4fv(gl.getUniformLocation(window.Q, 'M'), false, M); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); buf(0, new Float32Array(s.m.flatMap(e => e[0])), 3); buf(1, new Float32Array(Array(n).fill(s.col).flat()), 4); gl.drawArrays(gl.TRIANGLES, 0, n); gl.useProgram(P); gl.blendFunc(gl.ONE, gl.ONE); }
+      else if (s.cell === i) {
         const n = s.m.length, buf = (loc, arr, size, int) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STREAM_DRAW); gl.enableVertexAttribArray(loc); int ? gl.vertexAttribIPointer(loc, size, gl.SHORT, 0, 0) : gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); };
         buf(0, new Float32Array(s.m.flatMap(e => e[0])), 3); buf(1, new Float32Array(Array(n).fill([...s.col, 1]).flat()), 4); buf(2, new Float32Array(s.m.flatMap(e => e[1])), 2);
         buf(3, new Int16Array(Array(n).fill([Math.round(s.age * 1000), s.seed]).flat()), 2, true); buf(4, new Int16Array(Array(n).fill([s.kind, s.power * 100]).flat()), 2, true); gl.drawArrays(gl.TRIANGLES, 0, n);

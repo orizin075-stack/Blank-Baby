@@ -52,6 +52,7 @@ void main() {
         float along = kind == 1 ? bell(u - 0.5, 0.42) : smoothstep(0.0, 0.3, u) * (1.0 - smoothstep(open - 0.05, open, u));
         along *= smoothstep(gone * 1.3 - 0.32 * torn - 0.02, gone * 1.3 + 0.1 - 0.32 * torn, kind == 1 ? 0.5 - abs(u - 0.5) + 0.5 : u);
         float full = kind == 1 ? 1.0 - abs(u - 0.5) * 1.7 : mix(0.3, 1.0, smoothstep(0.0, 0.5, u)) * (1.0 - 0.45 * smoothstep(0.68, 1.0, u));
+        full *= kind == 1 ? 1.0 : 1.0 - 0.94 * smoothstep(open - 0.3, open, u);      // drawn to a point, as a blade is
         float inner = 1.0 - full * (0.86 - 0.34 * torn - 0.45 * gone);
         float shape = along * smoothstep(inner, inner + 0.09, v) * (1.0 - smoothstep(0.975, 1.0, v));
         float rush = noise(vec2(u * 2.2 - t * 3.0 + seed, v * 34.0));
@@ -60,7 +61,7 @@ void main() {
         dark = shape * smoothstep(0.02, 0.35, v - inner + 0.12) * (1.0 - 0.75 * smoothstep(0.88, 0.96, v)) * keep * 0.92;
         light = hot * bell(v - 0.945, 0.022) * 2.3 + tint * bell(v - 0.93, 0.085) * 1.25 + tint * pow(rush, 5.0) * smoothstep(inner, 0.95, v) * 1.7 + vein * crack * 1.3 + tint * bell(v - inner - 0.05, 0.035) * 0.5;
         light *= shape * mix(1.0, keep, 0.8) * power;
-        float tip = kind == 1 ? 0.0 : bell(u - open + 0.02, 0.03) * bell(v - 0.94, 0.12) * (1.0 - smoothstep(0.2, 0.34, age));
+        float tip = kind == 1 ? 0.0 : bell(u - open + 0.03, 0.035) * bell(v - 0.95, 0.035) * (1.0 - smoothstep(0.2, 0.34, age));
         light += hot * tip * 3.0;
     } else if (kind == 2) {                             // a beam: v across it, u along (in blocks)
         float x = abs(v - 0.5) * 2.0, wob = fbm(vec2(u * 0.55 - t * 6.0, v * 3.0 + seed)) - 0.5;
@@ -89,7 +90,7 @@ void main() {
         float r = length(p), a = atan(p.y, p.x), grow = 1.0 - pow(1.0 - min(age / 0.3, 1.0), 3.0), keep = 1.0 - smoothstep(0.25, 1.0, age);
         float arm = max(bell(p.y, 0.018 + 0.05 * (1.0 - abs(p.x))) * smoothstep(1.0, 0.0, abs(p.x)), bell(p.x, 0.012 + 0.03 * (1.0 - abs(p.y))) * smoothstep(0.75, 0.0, abs(p.y)));
         float cell = floor(a * 6.37 + seed), long_ = grow * (0.35 + 0.65 * hash(vec2(cell, seed)));
-        float spokes = bell(fract(a * 6.37 + seed) - 0.5, 0.12 + 0.2 * hash(vec2(cell, 3.0 + seed)) * (1.0 - r)) * smoothstep(long_, long_ * 0.3, r) * smoothstep(0.02, 0.2, r) * step(0.25, hash(vec2(cell, 9.0)));
+        float spokes = bell(fract(a * 6.37 + seed) - 0.5, 0.12 + 0.2 * hash(vec2(cell, 3.0 + seed)) * (1.0 - r)) * smoothstep(long_, long_ * 0.3, r) * smoothstep(0.02, 0.2, r) * step(0.25, hash(vec2(cell, 9.0))) * smoothstep(0.5, 0.33, abs(fract(a * 6.37 + seed) - 0.5));
         float ring = bell(r - grow * (0.86 + 0.05 * noise(vec2(a * 5.0, seed))), 0.012 + 0.02 * age) * smoothstep(0.35, 0.75, noise(vec2(a * 2.6 + seed, 4.0)));
         dark = smoothstep(grow, grow * 0.5, r) * 0.45 * keep * (1.0 - smoothstep(0.0, 0.4, age));
         light = (hot * bell(r, 0.16 * keep + 0.01) * 2.4 + hot * arm * 1.8 + mix(tint, vec3(1.0), 0.25 * (1.0 - r)) * spokes * 1.9 + tint * ring * 0.9) * keep * power;
