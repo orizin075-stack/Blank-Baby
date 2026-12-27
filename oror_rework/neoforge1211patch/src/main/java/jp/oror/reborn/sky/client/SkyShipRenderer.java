@@ -103,7 +103,11 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
             Vec3 c = w.at();
             ps.pushPose();
             ps.translate(c.x, c.y, c.z);
-            ps.mulPose(Axis.ZP.rotationDegrees(t * 26F * w.side()));
+            if (w.axis() != 'z') {
+                ps.mulPose(w.axis() == 'x' ? Axis.YP.rotationDegrees(90F) : Axis.XP.rotationDegrees(-90F));
+            }
+            boolean paddle = w.axis() == 'x';
+            ps.mulPose(Axis.ZP.rotationDegrees((e.order() == SkyShip.Order.MOOR && !e.moves() ? 0 : t * (paddle ? 7F : 26F)) * w.side()));
             ps.pushPose();
             ps.scale(.9F, .9F, .9F);
             ps.translate(-.5, -.5, -.5);
@@ -113,8 +117,8 @@ public final class SkyShipRenderer extends EntityRenderer<SkyShip> {
                 ps.pushPose();
                 ps.mulPose(Axis.ZP.rotationDegrees(360F * i / w.blades()));
                 ps.translate(0, w.r() * .55, 0);
-                ps.mulPose(Axis.YP.rotationDegrees(28F));
-                ps.scale(1.1F, w.r() * .95F, .16F);
+                ps.mulPose(Axis.YP.rotationDegrees(paddle ? 90F : 28F));
+                ps.scale(paddle ? 2.4F : 1.1F, w.r() * .95F, .16F);
                 ps.translate(-.5, -.5, -.5);
                 blocks.renderSingleBlock(blade, ps, buf, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
                 ps.popPose();

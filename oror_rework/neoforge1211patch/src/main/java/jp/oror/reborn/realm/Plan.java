@@ -62,6 +62,9 @@ final class Plan {
     /** As the realm's own country builds it; as the first of them did, if it has no way of its own for that. */
     static Plan of(ServerLevel level, Realm r, String name) {
         String own = Style.of(r).id();
+        if (name.equals(SkyDock.SHIP)) {
+            return ship(level, own);
+        }
         if (r.grand && name.equals("keep")) {
             Plan g = of(level, own + "/castle", true);
             if (g != null) {
@@ -74,6 +77,22 @@ final class Plan {
             return p != null ? p : of(level, r, "tower");
         }
         return p != null ? p : of(level, r.dark, name);
+    }
+
+    /** (r116) The country's sky battleship as something to be built: out of the same drawing as the ship herself (sky/ShipPlan). */
+    private static Plan ship(ServerLevel level, String own) {
+        String key = own + "/skyship*";
+        if (!READ.containsKey(key)) {
+            Plan p = null;
+            jp.oror.reborn.sky.ShipPlan q = jp.oror.reborn.sky.ShipPlan.of(own);
+            try {
+                p = q == null ? null : read(level, q.drawn());
+            } catch (java.io.IOException ex) {
+                Realms.LOG.error("REALM ship of {}", own, ex);
+            }
+            READ.put(key, p);
+        }
+        return READ.get(key);
     }
 
     /** Whether the realm's country has a great castle of its own. */

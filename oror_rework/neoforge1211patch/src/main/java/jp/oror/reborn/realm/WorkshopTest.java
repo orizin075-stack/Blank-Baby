@@ -241,12 +241,13 @@ public final class WorkshopTest {
                 }
                 Workshop.MADE.clear();
                 Workshop.baked = Workshop.turns = 0;
+                Workshop.spent = 0;
                 r.sum = r.count = 0;
                 r.began = now;
                 r.stage = 5;
             }
             case 5 -> {
-                boolean all = true;
+                boolean all = now % 40 == 0;                            // (the looking through all the chests is the check's own work, not theirs)
                 for (int i = 0; i < Math.min(PEOPLED, r.sites.size()); i++) {
                     Site s = r.sites.get(i);
                     if (s.lot == null) {
@@ -257,12 +258,13 @@ public final class WorkshopTest {
                     if (now % 5 == 0) {
                         s.realm.shop.tick(l, s.realm, now);
                     }
-                    all &= made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0;
+                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0;
                 }
                 if (!all && now - r.began < LONG) {
                     return;
                 }
                 r.busy = r.sum / 1.0E6 / r.count;
+                Realms.LOG.info(String.format(java.util.Locale.ROOT, "WORKSHOP-HANDS {\"msATick\":%.4f}", Workshop.spent / 1.0E6 / Math.max(1, r.count)));
                 for (int i = 0; i < Math.min(PEOPLED, r.sites.size()); i++) {
                     Site s = r.sites.get(i);
                     if (s.lot == null) {
@@ -275,7 +277,7 @@ public final class WorkshopTest {
                         r.failed.add(s.realm.style + ": flour " + flour + " bread " + bread + " plates " + plates + " alloy " + alloy);
                     }
                     if (s.people.stream().anyMatch(m -> !m.isAlive())) {
-                        r.failed.add(s.realm.style + ": one of them died");
+                        r.failed.add(s.realm.style + ": one of them died of " + s.people.stream().filter(m -> !m.isAlive()).map(m -> m.getLastDamageSource() == null ? "?" : m.getLastDamageSource().getMsgId() + " " + (m.getLastDamageSource().getEntity() == null ? "" : m.getLastDamageSource().getEntity().getType().toShortString())).toList());
                     }
                     s.realm.shop.disband();
                     s.people.forEach(Entity::discard);

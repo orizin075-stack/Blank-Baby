@@ -74,7 +74,7 @@ final class Workshop {
 
     /** So many of it the place wants in its chests. */
     private static int measure(ServerLevel l, Realm r, Make m) {
-        int guns = Sbw.present() && r.has("forge") ? Arsenal.tanks(r) + Arsenal.helis(r) - Arsenal.machines(l, r).size() : 0;       // machines of war still to be made
+        int guns = Sbw.present() && r.has("forge") ? Needs.tanks(r) + Needs.helis(r) - Arsenal.machines(l, r).size() + (SkyDock.grown(r) && !r.afloat ? 1 : 0) : 0;       // machines of war still to be made
         if (m.out == Items.BREAD) {
             return Math.max(16, Math.min(96, 4 * r.head));
         }
@@ -137,6 +137,7 @@ final class Workshop {
         long since, rest;
         final List<ItemStack> bag = new ArrayList<>();
         Make make;
+        int missed;
         BlockPos chest;
         boolean owed;
 
@@ -179,7 +180,16 @@ final class Workshop {
     }
 
     /** Every fifth tick, while the place's middle is there. */
+    /** For the checks: what all this takes of the server's time. */
+    static long spent;
+
     void tick(ServerLevel l, Realm r, long now) {
+        long t = System.nanoTime();
+        work(l, r, now);
+        spent += System.nanoTime() - t;
+    }
+
+    private void work(ServerLevel l, Realm r, long now) {
         int n = (int) r.lots.stream().filter(o -> o.done && o.plan.equals("workshop")).count();
         if (n != seen) {
             survey(l, r);
@@ -443,7 +453,7 @@ final class Workshop {
                 if (++p.i >= p.at.size()) {
                     p.i = 0;
                     Realms.LOG.info("REALM-WORKSHOP {\"place\":\"{}\",\"job\":\"{}\",\"made\":\"{}\",\"seconds\":{}}", Realms.name(l, r), p.job, p.bag, (now - p.since) / 20);
-                    p.now = p.make.out == Items.BREAD && oven(l, r, p) != null ? Do.BAKE : Do.STORE;
+                    p.now = p.make.out == Items.BREAD && oven(l, r, p) != null && p.missed < 2 ? Do.BAKE : Do.STORE;
                     p.chest = null;
                 }
             }
@@ -659,6 +669,11 @@ final class Workshop {
                 p.hand.mob.blockPosition().toShortString());
             p.hand.lost = 0;
             p.chest = null;
+            if (p.now == Do.BAKE) {                                     // no way to the oven: the flour goes to the store as it is
+                p.missed++;
+                p.now = Do.STORE;
+                return false;
+            }
             free(p);
             p.rest = now + 600;
         }
@@ -717,7 +732,7 @@ final class Workshop {
         for (Plan.Part a : q.parts) {
             if (a.state().is(net.minecraft.world.level.block.Blocks.SMOKER)) {
                 BlockPos at = q.at(a, p.lot.turn, p.lot.x, p.lot.y, p.lot.z);
-                if (l.isLoaded(at) && l.getBlockEntity(at) instanceof AbstractFurnaceBlockEntity && (at.getY() - p.lot.y) < 5) {
+                if (l.isLoaded(at) && l.getBlockEntity(at) instanceof AbstractFurnaceBlockEntity && at.getY() - p.lot.y < 4) {
                     return at;
                 }
             }

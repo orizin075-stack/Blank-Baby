@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SiteTest {
     public static volatile boolean resultLogged;
     /** (r114) As a town grows: its gates and walls, then the castle without them, which has to be reached through a gate. */
-    private static final String[] WHAT = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "workshop", "store", "home_1", "home_2", "bastion", "battery", "clear:1"};
+    private static final String[] WHAT = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep", "home_3", "tavern", "barracks", "tower", "home_2", "forge", "workshop", "store", "home_1", "home_2", "bastion", "battery", "skydock", "clear:1"};
     /** (keeps) Only what tells whether there is ground for a castle and a way to it. */
     private static final String[] FOR_KEEPS = {"square", "gate:0", "gate:1", "gate:2", "gate:3", "corner:0", "corner:1", "corner:2", "corner:3", "run:0", "run:1", "run:2", "run:3", "keep"};
     /** (castlewar) What stands when the castle is fought for. */
@@ -366,9 +366,9 @@ public final class SiteTest {
                     r.realm.tries = t;
                     lot = p == null ? null : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
-                        : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
+                        : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("skydock") ? SkyDock.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);
                 }
-                for (int t = 2; t < 5 && lot == null && p != null && !Land.edge(w) && !List.of("tower", "battery", "bastion", "field").contains(name); t++) {
+                for (int t = 2; t < 5 && lot == null && p != null && !Land.edge(w) && !List.of("tower", "battery", "bastion", "field", "skydock").contains(name); t++) {
                     lot = Realms.before(l, r.realm, w, p, t);           // (as Realms does: no room within the wall, before it)
                 }
                 if (lot == null) {

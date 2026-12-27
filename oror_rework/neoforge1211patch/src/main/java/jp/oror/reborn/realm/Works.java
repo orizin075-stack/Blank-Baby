@@ -62,7 +62,9 @@ final class Works {
         this.lot = lot;
         this.plan = Dyes.of(l, r, lot, plan);
         this.last = lot.middle();
-        if (plan != null && lot.step == 0) {
+        if (lot.plan.equals(SkyDock.SHIP)) {                            // she lies on her trestles, there is no ground to make
+            way = new ArrayList<>();
+        } else if (plan != null && lot.step == 0) {
             for (int x = lot.x - 2; x < lot.x + lot.w + 2; x++) {       // a footpath that ran here is earth again
                 for (int z = lot.z - 2; z < lot.z + lot.d + 2; z++) {
                     BlockPos p = new BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
@@ -82,10 +84,34 @@ final class Works {
                 if (lot.plan.equals("mine")) {
                     Mine.shaft(l, r, lot, plan, earth);
                 }
+                if (lot.plan.equals("workshop") || lot.plan.equals("skydock")) {
+                    woods(l, trunks);
+                }
                 trunks.sort(java.util.Comparator.comparingInt(BlockPos::getY));
                 trees.addAll(new java.util.LinkedHashSet<>(trunks));
                 Land.sure(trunks);
                 foot = end[0];
+            }
+        }
+    }
+
+    /** (r116, seen in the tests: the boughs of the next tree hung in the water wheel's room, and it came off its shaft) Every tree and bough that is over any of the plot, not only over its walls. */
+    private void woods(ServerLevel l, List<BlockPos> trunks) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int x = lot.x - 1; x <= lot.x + lot.w; x++) {
+            for (int z = lot.z - 1; z <= lot.z + lot.d; z++) {
+                int top = Math.min(lot.y + lot.h + 40, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z));
+                for (int y = top; y > lot.y - 4; y--) {
+                    BlockState s = l.getBlockState(m.set(x, y, z));
+                    if (!Land.tree(s)) {
+                        continue;
+                    }
+                    if (!s.is(BlockTags.LOGS)) {
+                        earth.add(new Terrace.Op(m.immutable(), Blocks.AIR.defaultBlockState()));
+                    } else if (!l.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LOGS)) {
+                        trunks.add(m.immutable());
+                    }
+                }
             }
         }
     }

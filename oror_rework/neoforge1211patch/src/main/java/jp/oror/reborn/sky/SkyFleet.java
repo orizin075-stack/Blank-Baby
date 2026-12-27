@@ -87,6 +87,9 @@ public final class SkyFleet {
 
     /** Those who were aboard go on on their own feet. */
     static void lost(ServerLevel l, SkyShip s) {
+        if (s.realm() != null) {
+            jp.oror.reborn.realm.SkyDock.lost(l, s.realm());
+        }
         l.getEntitiesOfClass(Mob.class, s.getBoundingBox().inflate(50), m -> m.getTags().contains(CREW)).forEach(m -> {
             m.setNoAi(false);
             m.removeTag(CREW);

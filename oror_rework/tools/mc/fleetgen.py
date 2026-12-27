@@ -3,6 +3,7 @@ A ship is a hull reckoned from its lines (its half breadth and its keel along th
 at from below more than from anywhere else, so keel, bilge and the works under them are drawn as carefully as the decks. The stern lies at z 0, the bow toward +z: that is the way an entity looks at yaw 0.
 What the ship's own code has to know is said in marks: where shot leaves it on either side, below and upward, where its people stand, where a wheel turns (sky/SkyShip.java reads fleet/<country>.json)."""
 import json, math, os, sys
+import grandkit
 from shops import *  # noqa: F401,F403
 import shops as SH
 
@@ -163,20 +164,105 @@ def folk(A):
 
 
 SHIPS = dict(folk=folk)
+ALL = ('folk', 'folk_wa', 'folk_heian', 'folk_kara', 'folk_sand', 'folk_terra', 'folk_snow', 'folk_jungle', 'dark', 'dark_ash', 'dark_ice')
+
+
+def free(self, x, y, z, s, be=None):
+    """A ship has no ground under it: what hangs below the plan's own zero is kept (Big.set leaves it out)."""
+    if s is None: return
+    k = (int(round(x)), int(round(y)), int(round(z))); self.c[k] = grandkit.B(s); (self.be.__setitem__(k, be) if be is not None else self.be.pop(k, None))
 
 
 def made(n):
-    import grandlook
-    P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); A = OF[n](P); k, M = SHIPS[n](A); k.start = None; k.gate = None
+    import fleetships, grandlook
+    grandkit.Big.set = free
+    SHIPS.update(fleetships.TEN); P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); A = OF[n](P); k, M = SHIPS[n](A); k.start = None; k.gate = None
     k.paint(); k.turn_corners(); connect(k.g); k.done = True
     for c, s in list(k.g.c.items()):
         if s == AIR or 'light[' in s: k.g.c.pop(c)
     return k, M
 
 
+def lengths(c, deck):
+    """What a shot meets: a dozen square lengths of the hull and of what stands on it or holds it: [x, y, z, wide, high]."""
+    out = []; zs = [q[2] for q in c]; z0, z1 = min(zs), max(zs)
+    for low, n in ((True, 6), (False, 6)):
+        band = [q for q in c if (q[1] <= deck + 5) == low]; step = (z1 - z0 + 1) / n
+        for i in range(n):
+            a = [q for q in band if z0 + i * step <= q[2] < z0 + (i + 1) * step]
+            if len(a) < 12: out.append([0, deck, (z0 + z1) / 2, .2, .2]); continue
+            xs = sorted(abs(q[0]) for q in a); ys = sorted(q[1] for q in a); w = min(16, 2 * xs[int(len(xs) * .86)] + 1); y0, y1 = ys[int(len(ys) * .03)], ys[-1 - int(len(ys) * .03)]
+            out.append([.5, y0, round(z0 + (i + .5) * step, 1), w, y1 - y0 + 1])
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------- the dock
+def dock(n, c, J, lo):
+    """Where the ship is laid down, and where she lies when she is not on her watch: two quays, trestles under her keel, scaffold piers with a walk at the height of her deck, a crane, timber and casks. Nothing of it
+    touches her: it stands only where she leaves room."""
+    import grandlook
+    P = dict(grandlook.LAND[n]); P['dir'] = n; P.setdefault('dark', n.startswith('dark')); A = OF[n](P); k = A.H('skydock', 991); g = k.g; LIFT = 3
+    ship = {(x - lo[0], y - lo[1] + LIFT, z - lo[2]) for x, y, z in c}; W, H_, D = J['size']; dk = J['mid'][1] + LIFT - 1; mid = int(J['mid'][0]); lgn = P.get('log') or P['post'].split('[')[0]; L_ = lambda a='y': lgn + '[axis=%s]' % a; PL, ST, FE = P['plank'], P['stone'], P['fence']; LA = P['lamp'] + '[hanging=false,waterlogged=false]'
+    near = lambda x, y, z: any((x + a, y + b, z + e) in ship for a in (-1, 0, 1) for b in (-1, 0, 1) for e in (-1, 0, 1)); put = lambda x, y, z, s: (g.set(x, y, z, s), True)[1] if not near(x, y, z) else False
+    hull = [abs(x - mid) for x, y, z in ship if y <= dk]; hw = sorted(hull)[int(len(hull) * .93)] + 2                                    # beside the hull, under wings and engines
+    for z in range(0, D):
+        for s in (-1, 1):
+            for q in range(0, 6): g.set(mid + s * (hw + q), 0, z, ST if q in (0, 5) or z % 8 == 0 else '#pave')
+        for x in range(mid - 1, mid + 2): g.set(x, 0, z, ST)
+        if z % 8 in (3, 4): [g.set(x, 0, z, ST) for x in range(mid - hw, mid + hw + 1)]
+    for z in range(3, D - 2, 6):                                                 # the trestles
+        top = min([y for y in range(1, 40) if (mid, y, z) in ship] or [0])
+        if 1 < top < 22:
+            for y in range(1, top): g.set(mid, y, z, L_()); (g.set(mid - 1, y, z, L_()), g.set(mid + 1, y, z, L_())) if y < top - 2 or y == 1 else None
+            for q in range(2, 5): (g.set(mid - q, q == 4 and 1 or max(1, top - 1 - q), z, PL), g.set(mid + q, q == 4 and 1 or max(1, top - 1 - q), z, PL)) if top - 1 - q > 0 and not near(mid + q, top - 1 - q, z) else None
+    for s in (-1, 1):                                                            # the piers, the walk, its rail
+        X = lambda q: mid + s * (hw + q)
+        for z in range(2, D - 1, 7):
+            for q in (1, 4):
+                for y in range(1, dk + 4):
+                    if not put(X(q), y, z, L_()): break
+            for y in range(4, dk + 1, 5): [put(X(q), y, z, L_('x')) for q in (2, 3)]
+            for i in range(0, 5): put(X(4), 4 + i, z + 1 + i, PL) if z + 1 + i < D else None
+            put(X(4), dk + 4, z, LA) if (z // 7) % 2 == 0 and not near(X(4), dk + 3, z) else None
+        for z in range(1, D - 1):
+            for q in (1, 2, 3, 4):
+                if put(X(q), dk, z, PL if q in (2, 3) else L_('z')) and q == 4 and z % 7 != 2: put(X(4), dk + 1, z, FE)
+        for y in range(1, dk + 1):                                               # the way up
+            if y <= dk and not near(X(2), y, 3): g.set(X(2), y, 3, 'ladder[facing=%s,waterlogged=false]' % 'south'); g.set(X(2), y, 2, PL) if not near(X(2), y, 2) else None
+        for z0 in (D // 2, D // 2 - 9):                                          # planks across to her
+            for z in (z0, z0 + 1):
+                for q in range(0, -6, -1):
+                    if (X(q), dk, z) in ship or (X(q), dk + 1, z) in ship: break
+                    g.set(X(q), dk, z, P['slab'] + '[type=top,waterlogged=false]')
+        for z in range(5, D - 3, 9):                                             # timber, casks, stones
+            r_ = (z * 7 + (s > 0) * 3) % 4
+            for a in range(0, 3):
+                for b in range(0, 2 if r_ == 1 else 1):
+                    if not g.empty(X(2 + b), 1, z + a): continue
+                    put(X(2 + b), 1, z + a, L_('z') if r_ < 2 else 'barrel[facing=up,open=false]' if r_ == 2 and a < 2 else ST if a < 2 else AIR)
+            put(X(2), 2, z, L_('z')) if r_ == 1 else None
+    s = 1; z = D // 3; x = mid + (hw + 5)                                        # the crane
+    if not any((x, y, z) in ship for y in range(1, dk + 14)):
+        for y in range(1, dk + 14): g.set(x, y, z, L_())
+        for q in range(-3, 8):
+            if not near(x - q, dk + 13, z): g.set(x - q, dk + 13, z, L_('x'))
+        for q in range(1, 4): put(x - q, dk + 9 + q, z, PL)
+        [put(x + 3, dk + 12 - q, z, ST) for q in range(0, 2)]; [put(x - 6, dk + 12 - q, z, 'chain[axis=y,waterlogged=false]') for q in range(0, 3)]
+    col = P['banner']
+    for z in (0, D - 1):
+        for s in (-1, 1):
+            X = mid + s * (hw + 5); n_ = 7
+            if not any(near(X, y, z) for y in range(1, n_ + 2)): [g.set(X, y, z, FE) for y in range(1, n_ + 1)]; [g.set(X, n_ - a, z + (1 if z == 0 else -1) * (b + 1), col) for a in range(0, 3) for b in range(0, 3 - a)]
+    k.start = None; k.gate = None; k.paint(); connect(k.g); k.done = True
+    for q, v in list(k.g.c.items()):
+        if v == AIR or 'light[' in v: k.g.c.pop(q)
+    d0, _ = k.bounds(); size = k.save(sys.argv[1]); J['dock'] = [-d0[0], LIFT - d0[1], -d0[2]]; return size
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
-    for n in sys.argv[2:] or SHIPS:
+    for n in sys.argv[2:] or ALL:
         k, M = made(n); lo, hi = k.bounds(); s = k.save(out); mv = lambda p: [round(p[i] - lo[i], 2) for i in range(3)] + list(p[3:])
-        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items()}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, min(p[1] for p in J['crew']), round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
+        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew', 'smoke', 'jets') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items()}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, min(p[1] for p in J['crew']), round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
+        J['parts'] = [mv(p[:3]) + p[3:] for p in lengths(k.g.c, J['mid'][1] + lo[1] - 1)]; q = dock(n, k.g.c, J, lo); print('   dock', q)
         json.dump(J, open(os.path.join(out, 'growth', n, 'skyship.json'), 'w'), separators=(',', ':')); print(n, s, 'guns', len(J['side']), len(J['up']), len(J['under']), 'crew', len(J['crew']))

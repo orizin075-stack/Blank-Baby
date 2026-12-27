@@ -99,7 +99,7 @@ final class Terrace {
 
     /** What stands for show, or against guns. */
     static boolean grand(String plan) {
-        return plan.startsWith("keep") || plan.startsWith("gate") || plan.startsWith("corner") || plan.startsWith("tower") || plan.startsWith("bastion") || plan.startsWith("battery");
+        return plan.startsWith("keep") || plan.startsWith("gate") || plan.startsWith("corner") || plan.startsWith("tower") || plan.startsWith("bastion") || plan.startsWith("battery") || plan.startsWith("skydock");
     }
 
     // ------------------------------------------------------------------------------------- the way in

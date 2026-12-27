@@ -4,6 +4,7 @@ A house of the country's own kind for the store and the accounts, and beside it 
 - its shaft through the hall, under the beams, with two presses and a flywheel at the end; under each press a depot;
 - two cranks that only turn while somebody stands at them: one drives the mill, one the mixer over its basin.
 Nothing here moves by itself but the wheel and its shaft; what is ground, pressed or mixed is what a villager has brought (realm/Workshop.java). No blocks of our own, no beasts, no clocks."""
+import math
 from shops import *  # noqa: F401,F403
 import shops as SH
 
@@ -84,7 +85,23 @@ def made(A):
     for c in fill: g.set(*c, AIR) if (g.get(*c) or '').endswith('bedrock') else None
     for c in fill:
         if g.get(*c) == AIR: g.c.pop(c, None)
+    if not any('smoker' in v and q[1] < 3 for q, v in g.c.items()): oven(k)
     return k, left
+
+
+def oven(k):
+    """Where the house stands on posts its oven is upstairs, and he who has ground the flour does not find the way: another by the wall of the machine hall."""
+    g = k.g; full = lambda q: (g.get(*q) or AIR) != AIR and not any(w in g.get(*q) for w in ('create:', 'fence', 'slab', 'stairs', 'door', 'lantern', 'carpet', 'pane', 'ladder', 'chain', 'torch', 'wall', 'water')); mill = next(q for q, v in g.c.items() if 'millstone' in v); best = None
+    made_ = [q for q, v in g.c.items() if 'create:' in v]
+    for x in range(mill[0] - 14, mill[0] + 16):
+        for z in range(mill[2] - 12, mill[2] + 12):
+            for f, (dx, dz) in DIRS.items():
+                front = [(x + dx * i, z + dz * i) for i in (1, 2)]
+                if full((x, 0, z)) and all(g.empty(x, y, z) for y in (1, 2)) and full((x - dx, 1, z - dz)) and all(full((a, 0, b)) and g.empty(a, 1, b) and g.empty(a, 2, b) for a, b in front) and min(max(abs(q[0] - x), abs(q[2] - z)) for q in made_) >= 2:
+                    d = math.hypot(x - mill[0], z - mill[2])
+                    if best is None or d < best[0]: best = (d, x, z, f)
+    if best: g.set(best[1], 1, best[2], 'smoker[facing=%s,lit=false]' % best[3]); print('   an oven below at', best[1:], 'the mill at', mill)
+    else: print('   NO ROOM for an oven below')
 
 
 ITEMS['workshop'] = [('smoker', 'low', 1), ('bed', 'high', 2), ('chest', 'low', 1), ('barrel', 'low', 2), ('lectern', 'low', 1), ('shelf', 'high', 1)]

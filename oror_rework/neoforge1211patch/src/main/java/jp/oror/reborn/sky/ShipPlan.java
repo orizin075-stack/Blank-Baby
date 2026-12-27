@@ -33,8 +33,12 @@ public final class ShipPlan {
     public record Gun(Vec3 at, int side) {
     }
 
-    /** A wheel that turns: its hub, how long its blades are and how many. */
-    public record Wheel(Vec3 at, float r, int blades, int side) {
+    /** A wheel that turns: its hub, how long its blades are and how many; about which axis (z: it drives, x: a paddle wheel, y: it lifts). */
+    public record Wheel(Vec3 at, float r, int blades, int side, char axis) {
+    }
+
+    /** A length of the hull, or of what stands on it or holds it: the middle of its foot, how wide and high. */
+    public record Length(Vec3 at, float wide, float high) {
     }
 
     static final Logger LOG = LoggerFactory.getLogger("OROR Fleet");
@@ -47,6 +51,13 @@ public final class ShipPlan {
     public final List<Gun> side = new ArrayList<>();
     public final List<Vec3> under = new ArrayList<>(), up = new ArrayList<>(), crew = new ArrayList<>();
     public final List<Wheel> wheels = new ArrayList<>();
+    public final List<Length> lengths = new ArrayList<>();
+    /** Where its funnels smoke, and its furnaces blow. */
+    public final List<Vec3> smoke = new ArrayList<>(), jets = new ArrayList<>();
+    /** Where the plan's corner lies in the plan of its dock. */
+    public final int[] dock = new int[3];
+    /** How far down its keel (or what hangs under it) reaches from its deck. */
+    public final double deep;
     public final Vec3 helm;
 
     private ShipPlan(String style, JsonObject j) {
@@ -64,9 +75,22 @@ public final class ShipPlan {
         j.getAsJsonArray("crew").forEach(e -> this.crew.add(vec(e).subtract(this.mid)));
         for (JsonElement e : j.getAsJsonArray("wheels")) {
             JsonObject o = e.getAsJsonObject();
-            this.wheels.add(new Wheel(vec(o.get("at")).subtract(this.mid), o.get("r").getAsFloat(), o.get("blades").getAsInt(), o.get("s").getAsInt()));
+            this.wheels.add(new Wheel(vec(o.get("at")).subtract(this.mid), o.get("r").getAsFloat(), o.get("blades").getAsInt(), o.get("s").getAsInt(), o.get("axis").getAsString().charAt(0)));
         }
         this.helm = vec(j.get("helm")).subtract(this.mid);
+        for (JsonElement e : j.getAsJsonArray("parts")) {
+            JsonArray a = e.getAsJsonArray();
+            this.lengths.add(new Length(vec(e).subtract(this.mid), a.get(3).getAsFloat(), a.get(4).getAsFloat()));
+        }
+        for (String s2 : new String[] {"smoke", "jets"}) {
+            if (j.has(s2)) {
+                j.getAsJsonArray(s2).forEach(e -> (s2.equals("jets") ? this.jets : this.smoke).add(vec(e).subtract(this.mid)));
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            this.dock[i] = j.getAsJsonArray("dock").get(i).getAsInt();
+        }
+        this.deep = this.mid.y;
     }
 
     private static Vec3 vec(JsonElement e) {
@@ -106,9 +130,16 @@ public final class ShipPlan {
         void at(int x, int y, int z, BlockState s);
     }
 
-    public boolean blocks(HolderGetter<Block> from, Each to) {
+    /** Its blocks as they are written (tools/mc/structgen.py, dense). */
+    public CompoundTag drawn() throws java.io.IOException {
         try (InputStream in = open(style + ".nbt")) {
-            CompoundTag t = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+            return NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+        }
+    }
+
+    public boolean blocks(HolderGetter<Block> from, Each to) {
+        try {
+            CompoundTag t = drawn();
             ListTag pal = t.getList("palette", Tag.TAG_COMPOUND);
             BlockState[] states = new BlockState[pal.size()];
             for (int i = 0; i < states.length; i++) {

@@ -114,6 +114,13 @@ public final class Realm {
     long nextShop;
     int shopTries;
     final transient Workshop shop = new Workshop();
+    /** (r116) The dock and its ship (SkyDock): when ground is next looked for, how often there was none; whether a ship is afloat, when the next is laid down, how many there were. */
+    long nextDock, nextShip;
+    int dockTries, launched;
+    boolean afloat;
+    transient int unseen;
+    /** What has come against them of late, through the air and over the ground (Needs). */
+    double sky, ground;
     /** (r114) So are the gardens between the houses: what was built when the last was laid out, how often no ground was found for one, when it is next looked for. */
     transient int gardenAt = -1, gardenMiss, nookMiss, miniMiss, homeMiss, cotMiss, shedMiss, filled, batteryMiss;
     transient long nextGarden, nextBattery;
@@ -129,7 +136,7 @@ public final class Realm {
 
     /** Built beside the list of WORKS, not one of it. */
     static boolean aside(String plan) {
-        return plan.equals("mine") || plan.equals("workshop") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
+        return plan.equals("mine") || plan.equals("workshop") || plan.equals("skydock") || plan.equals("battery") || Infill.any(plan) || plan.endsWith(":9") || plan.startsWith("yard");
     }
     /** The country's own way of building and arming (Style); "" until they settle. */
     String style = "";
@@ -243,7 +250,11 @@ public final class Realm {
         if (Math.abs(center.getX() - x) <= half + by && Math.abs(center.getZ() - z) <= half + by) {
             return true;
         }
-        Lot c = castle();
+        Lot c = castle(), k = work != null && (work.plan.equals(SkyDock.DOCK) || work.plan.equals(SkyDock.SHIP)) ? work : SkyDock.dock(this);
+        return over(c, x, z, by) || over(k, x, z, by);
+    }
+
+    private static boolean over(Lot c, double x, double z, int by) {
         return c != null && x >= c.x - by - 6 && x <= c.x + c.w + by + 6 && z >= c.z - by - 6 && z <= c.z + c.d + by + 6;
     }
 
@@ -295,6 +306,7 @@ public final class Realm {
         t.putBoolean("Grand", grand);
         t.putBoolean("Manned", manned);
         t.putLongArray("Siege", new long[] {nextSiege, shaken, nextMine, mineTries, nextShop, shopTries});
+        t.putLongArray("Sky", new long[] {nextDock, dockTries, nextShip, launched, afloat ? 1 : 0, (long) sky, (long) ground});
         t.putLong("NextMade", nextMade);
         t.putInt("Made", made);
         t.putInt("Bred", bred);
@@ -340,6 +352,16 @@ public final class Realm {
         if (s.length >= 6) {
             r.nextShop = s[4];
             r.shopTries = (int) s[5];
+        }
+        long[] k = t.getLongArray("Sky");
+        if (k.length >= 7) {
+            r.nextDock = k[0];
+            r.dockTries = (int) k[1];
+            r.nextShip = k[2];
+            r.launched = (int) k[3];
+            r.afloat = k[4] == 1;
+            r.sky = k[5];
+            r.ground = k[6];
         }
         r.nextMade = t.getLong("NextMade");
         r.made = t.getInt("Made");

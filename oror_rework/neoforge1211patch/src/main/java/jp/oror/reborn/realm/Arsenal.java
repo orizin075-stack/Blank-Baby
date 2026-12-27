@@ -93,7 +93,7 @@ final class Arsenal {
         List<Entity> have = machines(l, r);
         long air = have.stream().filter(Arsenal::flies).count(), ground = have.size() - air;
         Style s = Style.of(r);
-        if (ground >= tanks(r) && air >= helis(r)) {
+        if (ground >= Needs.tanks(r) && air >= Needs.helis(r)) {
             return;
         }
         // (r116) with plates and alloy from the workshop the next is ready in half the time, and for half of what it takes else
@@ -102,7 +102,7 @@ final class Arsenal {
             return;
         }
         int made = r.made;
-        if (ground < tanks(r)) {
+        if (!Needs.air(r, ground, air)) {                               // (r116) what they are most short of, by what has come against them
             build(l, r, pick(l, s.tanks()), 3, false);
         } else {
             build(l, r, pick(l, s.helis()), 4, true);

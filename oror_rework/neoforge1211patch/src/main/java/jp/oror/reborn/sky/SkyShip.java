@@ -49,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class SkyShip extends Entity {
     public enum Order {
-        WATCH("見回り"), MEET("迎撃"), HELP("援護射撃"), MEND("帰って修理"), LOST("沈没"), HELM("操縦中");
+        WATCH("見回り"), MEET("迎撃"), HELP("援護射撃"), MEND("帰って修理"), LOST("沈没"), HELM("操縦中"), MOOR("係留中");
 
         public final String say;
 
@@ -64,15 +64,21 @@ public final class SkyShip extends Entity {
     private static final EntityDataAccessor<Float> LIFE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> ORDER = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.INT);
     private static final double FAST = 0.42, SLOW = 0.17;
-    private static final int RELOAD = 130, REACH = 96, LEASH = 230;
+    private static final int RELOAD = 130, REACH = 96, LEASH = 230, LENGTHS = 12, ROUND = 4200, REST = 7200;
 
     private final SkyPart[] parts;
     /** The realm it belongs to, and where it is at home (over its dock). */
     UUID realm;
     BlockPos home;
     private double speed, ring;
-    private LivingEntity foe;
-    private long said;
+    private Entity foe;
+    /** Where it lies in its dock, and how it lies there; null: it has none, and stays in the air. */
+    Vec3 berth;
+    float berthYaw;
+    /** How long it has kept its watch, or lain in its dock. */
+    private int spell;
+    /** How far from its home it looks out for them, while it lies there and on its round. */
+    int land = 110;
     private final int[] volley = {-1, -1}, loaded = {0, 0};
     private int upNext, underNext, lostFor;
     private float hurtNow;
@@ -88,12 +94,9 @@ public final class SkyShip extends Entity {
         super(type, level);
         this.noPhysics = true;
         this.setNoGravity(true);
-        this.parts = new SkyPart[10];
-        for (int i = 0; i < 6; i++) {
-            this.parts[i] = new SkyPart(this, new Vec3(0, -13, -25 + i * 10), 13F, 15F);
-        }
-        for (int i = 0; i < 4; i++) {
-            this.parts[6 + i] = new SkyPart(this, new Vec3(0, 12, -20 + i * 13), 14F, 15F);
+        this.parts = new SkyPart[LENGTHS];
+        for (int i = 0; i < LENGTHS; i++) {
+            this.parts[i] = new SkyPart(this);
         }
         this.setId(ENTITY_COUNTER.getAndAdd(this.parts.length + 1) + 1);
     }
@@ -113,6 +116,17 @@ public final class SkyShip extends Entity {
         b.define(ORDER, 0);
     }
 
+    public UUID realm() {
+        return this.realm;
+    }
+
+    /** The dock it was built in; how far from its home its people live. */
+    public void berth(Vec3 at, float yaw, int land) {
+        this.berth = at;
+        this.berthYaw = yaw;
+        this.land = land;
+    }
+
     // ------------------------------------------------------------------------------------- what it is
     public String style() {
         return this.entityData.get(STYLE);
@@ -120,6 +134,23 @@ public final class SkyShip extends Entity {
 
     void style(String s) {
         this.entityData.set(STYLE, s);
+        fit();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> d) {
+        super.onSyncedDataUpdated(d);
+        if (STYLE.equals(d)) {
+            fit();
+        }
+    }
+
+    /** Its lengths as its country's plan has them. */
+    private void fit() {
+        ShipPlan p = plan();
+        for (int i = 0; p != null && this.parts != null && i < LENGTHS && i < p.lengths.size(); i++) {
+            this.parts[i].fit(p.lengths.get(i));
+        }
     }
 
     public ShipPlan plan() {
@@ -146,6 +177,7 @@ public final class SkyShip extends Entity {
         if (order() != o) {
             this.entityData.set(ORDER, o.ordinal());
             ShipPlan.LOG.info("SKYSHIP {\"style\":\"{}\",\"order\":\"{}\",\"at\":\"{}\",\"life\":{},\"foe\":\"{}\"}", style(), o, blockPosition().toShortString(), (int) life(), foe == null ? "" : EntityType.getKey(foe.getType()));
+            this.spell = 0;
         }
     }
 
@@ -159,6 +191,16 @@ public final class SkyShip extends Entity {
         if (t.contains("Home")) {
             this.home = BlockPos.of(t.getLong("Home"));
         }
+        if (t.contains("Berth")) {
+            long[] b = t.getLongArray("Berth");
+            this.berth = new Vec3(Double.longBitsToDouble(b[0]), Double.longBitsToDouble(b[1]), Double.longBitsToDouble(b[2]));
+            this.berthYaw = t.getFloat("BerthYaw");
+        }
+        this.land = t.contains("Land") ? t.getInt("Land") : this.land;
+        if (t.getBoolean("Moored")) {
+            this.entityData.set(ORDER, Order.MOOR.ordinal());
+        }
+        this.spell = t.getInt("Spell");
         if (t.getBoolean("Lost")) {
             this.entityData.set(ORDER, Order.LOST.ordinal());
         }
@@ -175,6 +217,13 @@ public final class SkyShip extends Entity {
             t.putLong("Home", this.home.asLong());
         }
         t.putBoolean("Lost", order() == Order.LOST);
+        t.putBoolean("Moored", order() == Order.MOOR);
+        t.putInt("Spell", this.spell);
+        t.putInt("Land", this.land);
+        if (this.berth != null) {
+            t.putLongArray("Berth", new long[] {Double.doubleToLongBits(this.berth.x), Double.doubleToLongBits(this.berth.y), Double.doubleToLongBits(this.berth.z)});
+            t.putFloat("BerthYaw", this.berthYaw);
+        }
     }
 
     // ------------------------------------------------------------------------------------- one body, many lengths
@@ -352,6 +401,11 @@ public final class SkyShip extends Entity {
         lengths();
     }
 
+    /** (client) Whether it is under way. */
+    public boolean moves() {
+        return Math.abs(getX() - this.xOld) + Math.abs(getY() - this.yOld) + Math.abs(getZ() - this.zOld) > 1.0E-3;
+    }
+
     private void seen() {
         this.rollO = this.roll;
         this.pitchO = this.pitch;
@@ -368,9 +422,24 @@ public final class SkyShip extends Entity {
         this.pitch += (Mth.clamp((float) (getY() - up) * -24F, -7F, 7F) + (lost ? 10F : 0F) - this.pitch) * 0.06F;
         ShipPlan p = plan();
         if (p != null && this.tickCount % 3 == 0) {
+            boolean still = order() == Order.MOOR && this.steps == 0;
             for (ShipPlan.Wheel w : p.wheels) {
-                Vec3 at = world(w.at());
-                level().addParticle(ParticleTypes.CLOUD, true, at.x, at.y, at.z, 0, 0, 0);
+                if (!still && this.tickCount % 6 == 0 && w.axis() != 'x') {
+                    Vec3 at = world(w.at());
+                    level().addParticle(ParticleTypes.CLOUD, true, at.x, at.y, at.z, 0, 0, 0);
+                }
+            }
+            for (Vec3 v : p.smoke) {
+                if (this.tickCount % (still ? 24 : 6) == 0) {
+                    Vec3 at = world(v);
+                    level().addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, at.x, at.y, at.z, 0, 0.06, 0);
+                }
+            }
+            for (Vec3 v : p.jets) {
+                if (!still) {
+                    Vec3 at = world(v), back = world(v.add(0, 0, -1)).subtract(at).scale(0.12);
+                    level().addParticle(ParticleTypes.FLAME, true, at.x, at.y, at.z, back.x, back.y, back.z);
+                }
             }
             if (lost || life() < MOST * .35F) {
                 Vec3 at = world(new Vec3(this.random.nextGaussian() * 4, this.random.nextDouble() * 12 - 4, this.random.nextGaussian() * 16));
@@ -403,7 +472,7 @@ public final class SkyShip extends Entity {
         } else {
             course(l, p);
         }
-        if (this.foe != null && (!this.foe.isAlive() || this.foe.level() != l)) {
+        if (this.foe != null && (!this.foe.isAlive() || this.foe.level() != l || this.foe instanceof SkyShip q && q.order() == Order.LOST)) {
             this.foe = null;
         }
         if (this.foe != null) {
@@ -415,26 +484,47 @@ public final class SkyShip extends Entity {
     /** Once a second: whom it fights, and what it does. */
     private void think(ServerLevel l, Player at) {
         this.foe = null;
-        double best = 0;
-        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(REACH, 90, REACH), this::hostile)) {
-            double w = worth(l, x);
-            if (w > best) {
-                best = w;
-                this.foe = x;
+        boolean lies = order() == Order.MOOR && at == null;
+        if (!lies || this.tickCount % 40 == 0) {                         // (in its dock, and on its round, the watch looks over the whole of the place)
+            AABB near = getBoundingBox().inflate(REACH, 90, REACH);
+            double best = 0;
+            for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, at != null ? near : near.minmax(new AABB(this.home).inflate(this.land, 90, this.land)), this::hostile)) {
+                double w = worth(l, x, at == null);
+                if (w > best) {
+                    best = w;
+                    this.foe = x;
+                }
+            }
+            for (SkyShip x : l.getEntitiesOfClass(SkyShip.class, near.inflate(60, 40, 60), this::against)) {
+                if (900 > best) {
+                    best = 900;
+                    this.foe = x;
+                }
             }
         }
+        this.spell += 20;
+        boolean docked = this.berth != null && position().distanceToSqr(this.berth) < 3;
         if (life() < MOST && this.foe == null) {
-            life(life() + (order() == Order.MEND && distanceToSqr(Vec3.atCenterOf(this.home)) < 60 * 60 ? 12F : 1F));
+            life(life() + (docked ? 24F : order() == Order.MEND ? 12F : 1F));
         }
         if (at != null) {
             order(Order.HELM);
         } else if (life() < MOST * .3F || order() == Order.MEND && life() < MOST * .85F) {
             order(Order.MEND);
-        } else if (this.foe == null) {
+        } else if (this.foe != null) {
+            order(this.foe instanceof SkyShip || this.foe instanceof LivingEntity x && flies(x) ? Order.MEET : Order.HELP);
+        } else if (this.berth == null) {
             order(Order.WATCH);
+        } else if (order() == Order.MOOR ? this.spell > REST && l.isDay() && !l.isThundering() : order() == Order.WATCH && this.spell < ROUND && (l.isDay() || this.spell < 1200)) {
+            order(Order.WATCH);                                          // a round over the place by day,
         } else {
-            order(flies(this.foe) ? Order.MEET : Order.HELP);
+            order(Order.MOOR);                                           // and then it lies in its dock again
         }
+    }
+
+    /** A ship of the other side. */
+    boolean against(SkyShip x) {
+        return x != this && x.isAlive() && x.order() != Order.LOST && x.dark() != dark();
     }
 
     boolean hostile(LivingEntity x) {
@@ -456,17 +546,17 @@ public final class SkyShip extends Entity {
     }
 
     /** What is worth a battleship's powder: the great ones first, what flies before what walks; a lone zombie is the watch's business. */
-    private double worth(ServerLevel l, LivingEntity x) {
+    private double worth(ServerLevel l, LivingEntity x, boolean goes) {
         double far = Math.sqrt(x.distanceToSqr(this));
         boolean up = flies(x);
-        if (far > REACH || !up && !l.canSeeSky(x.blockPosition().above())) {
+        if (far > REACH && !goes || !up && !l.canSeeSky(x.blockPosition().above())) {
             return 0;
         }
         double w = Math.min(400, x.getMaxHealth()) * (up ? 2 : 1);
         if (!up && x.getMaxHealth() < 60) {
             w = 20 * l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(9, 5, 9), this::hostile).size() - 60;
         }
-        return w * (1.3 - far / REACH);
+        return w * (goes ? 1.3 - far / 320 : 1.3 - far / REACH);
     }
 
     private Mob captain() {
@@ -496,13 +586,21 @@ public final class SkyShip extends Entity {
         float yaw = Mth.wrapDegrees(getYRot() + turn);
         double a = Math.toRadians(yaw), up = Mth.clamp((wantY - getY()) * 0.03, -quick, quick);
         setYRot(yaw);
+        this.speed *= getY() < wantY - 12 && getY() < this.clear ? 0.9 : 1;      // (first up, out of its dock and over the roofs, then away)
         setPos(getX() - Math.sin(a) * this.speed, Mth.clamp(getY() + up, level().getMinBuildHeight() + 20, level().getMaxBuildHeight() + 40), getZ() + Math.cos(a) * this.speed);
     }
 
+    private double clear;
+
     private void course(ServerLevel l, ShipPlan p) {
-        double low = floor(l, 26) + p.mid.y + 14;                        // (its keel fourteen over whatever is beneath and before it)
+        double low = floor(l, 26) + p.deep + 14;                         // (its keel fourteen over whatever is beneath and before it)
+        this.clear = low - 6;
         Vec3 h = Vec3.atCenterOf(this.home);
         Order o = order();
+        if (this.berth != null && (o == Order.MOOR || o == Order.MEND)) {
+            moor(low);
+            return;
+        }
         if (this.foe != null && (o == Order.MEET || o == Order.HELP) && Math.hypot(this.foe.getX() - h.x, this.foe.getZ() - h.z) < LEASH) {
             // round about it, its side to it: nearer when it is far, wider when it is close
             double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
@@ -518,11 +616,40 @@ public final class SkyShip extends Entity {
         go(far > wide * 2.2 ? FAST : SLOW, (float) Math.toDegrees(Math.atan2(-(to.x - getX()), to.z - getZ())), Math.max(low, h.y + (o == Order.MEND ? 30 : 46)), 0.12);
     }
 
+    /** Home: over the dock first, there turned as it lay, and down between its piers. */
+    private void moor(double low) {
+        double dx = this.berth.x - getX(), dz = this.berth.z - getZ(), far = Math.hypot(dx, dz), turn = Mth.wrapDegrees(this.berthYaw - getYRot());
+        if (far > 34) {
+            go(FAST, (float) Math.toDegrees(Math.atan2(-dx, dz)), Math.max(low, this.berth.y + 24), 0.16);
+            return;
+        }
+        this.speed = 0;
+        if (far < 0.05 && Math.abs(turn) < 0.5 && Math.abs(getY() - this.berth.y) < 0.02) {
+            if (position().distanceToSqr(this.berth) > 1.0E-6) {
+                setPos(this.berth);
+                setYRot(this.berthYaw);
+            }
+            return;
+        }
+        double step = Math.min(far, Math.min(0.22, 0.02 + far * 0.03));
+        boolean over = far < 0.6 && Math.abs(turn) < 2;
+        double y = over ? getY() + Mth.clamp(this.berth.y - getY(), -Math.max(0.03, Math.min(0.12, (getY() - this.berth.y) * 0.03)), 0.1) : getY() < this.berth.y + 20 ? getY() + 0.12 : getY();
+        if (getY() < this.berth.y + 3 && !over) {
+            step = 0;
+        }
+        setYRot(Mth.wrapDegrees(getYRot() + (float) Mth.clamp(turn, -0.8, 0.8)));
+        setPos(getX() + (far < 1.0E-4 ? 0 : dx / far * step), y, getZ() + (far < 1.0E-4 ? 0 : dz / far * step));
+    }
+
     private void steer(ServerLevel l, ShipPlan p, Player at) {
-        double low = floor(l, 10) + p.mid.y + 4, ahead = at.zza, turn = at.xxa;
+        this.clear = -999;
+        double low = floor(l, 10) + p.deep + 4, ahead = at.zza, turn = at.xxa;
         double want = ahead > 0 ? at.isSprinting() ? FAST * 1.5 : FAST : ahead < 0 ? -0.12 : this.speed * 0.6;
         float yaw = getYRot() - (float) Math.signum(turn) * 8;
         double y = getY();
+        if (this.berth != null && Math.hypot(this.berth.x - getX(), this.berth.z - getZ()) < 6) {
+            low = Math.min(low, this.berth.y);                          // (she may lie in her dock)
+        }
         if (ahead > 0 && Math.abs(at.getXRot()) > 12) {
             y -= Math.signum(at.getXRot()) * 6;
         }
@@ -567,25 +694,26 @@ public final class SkyShip extends Entity {
     // ------------------------------------------------------------------------------------- the guns
     private Vec3 mark;
 
-    private void guns(ServerLevel l, ShipPlan p, LivingEntity x) {
+    private void guns(ServerLevel l, ShipPlan p, Entity x) {
+        boolean up = x instanceof SkyShip || x instanceof LivingEntity b && flies(b);
         Vec3 on = local(x.getBoundingBox().getCenter());
         double far = on.length();
         if (pilot() == null) {
             int s = on.x > 0 ? 0 : 1;
-            if (far < REACH && Math.abs(on.z) < Math.abs(on.x) * 1.1 + 8 && this.volley[s] < 0 && this.tickCount >= this.loaded[s] && clear(l, x)) {
+            if (far < REACH && Math.abs(on.z) < Math.abs(on.x) * 1.1 + 8 && this.volley[s] < 0 && this.tickCount >= this.loaded[s] && getPassengers().size() > 1 && clear(l, x)) {
                 this.volley[s] = 0;
                 this.loaded[s] = this.tickCount + RELOAD;
                 this.mark = null;
             }
         }
-        if (!p.up.isEmpty() && flies(x) && far < REACH && this.tickCount >= this.upNext) {
+        if (!p.up.isEmpty() && up && far < REACH && this.tickCount >= this.upNext) {
             this.upNext = this.tickCount + 9;
             Vec3 from = world(p.up.get(this.tickCount / 9 % p.up.size()));
             if (shell(l, from, lead(from, x, 5.5), 5.5, 1.2F, 16F, 12F, 2.5F, "small_cannon_shell", "cannon_shell")) {
                 this.flak++;
             }
         }
-        if (!p.under.isEmpty() && !flies(x) && this.tickCount >= this.underNext && Math.abs(on.x) < 9 && Math.abs(on.z) < 16 && on.y < -10 && clear(l, x)) {
+        if (!p.under.isEmpty() && !up && this.tickCount >= this.underNext && Math.abs(on.x) < 9 && Math.abs(on.z) < 16 && on.y < -10 && clear(l, x)) {
             this.underNext = this.tickCount + 14;
             Vec3 from = world(p.under.get(this.tickCount / 14 % p.under.size()));
             if (shell(l, from, new Vec3(x.getX(), x.getY(), x.getZ()), 0.9, 4F, 30F, 45F, 5F, "mortar_shell")) {
@@ -616,13 +744,16 @@ public final class SkyShip extends Entity {
         }
     }
 
-    private static Vec3 lead(Vec3 from, LivingEntity x, double v) {
+    private Vec3 lead(Vec3 from, Entity x, double v) {
         Vec3 c = x.getBoundingBox().getCenter();
+        if (x instanceof SkyShip q) {                                    // (some length of her, not her middle)
+            c = q.parts[this.random.nextInt(LENGTHS)].getBoundingBox().getCenter();
+        }
         return c.add(x.getDeltaMovement().scale(Math.min(30, c.distanceTo(from) / v)));
     }
 
     /** No one of its own so near the mark that the shell would have him too. */
-    private boolean clear(ServerLevel l, LivingEntity x) {
+    private boolean clear(ServerLevel l, Entity x) {
         Mob own = captain();
         return own == null || l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(6, 4, 6), q -> q != x && q.isAlive() && !(q instanceof net.minecraft.world.entity.animal.Animal) && Sides.friends(own, q)).isEmpty();
     }
@@ -708,7 +839,7 @@ public final class SkyShip extends Entity {
             l.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 4F, 0.8F);
         }
         ShipPlan p = plan();
-        if (getY() - (p == null ? 10 : p.mid.y) <= low - 4 || this.lostFor > 1200) {
+        if (getY() - (p == null ? 10 : p.deep) <= low - 4 || this.lostFor > 1200) {
             for (int z = -20; z <= 20; z += 10) {
                 Vec3 at = world(new Vec3(0, -6, z));
                 l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);

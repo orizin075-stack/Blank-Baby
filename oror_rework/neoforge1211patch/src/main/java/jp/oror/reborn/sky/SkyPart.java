@@ -14,13 +14,17 @@ import net.neoforged.neoforge.entity.PartEntity;
 
 /** (r116) A length of the ship's hull, or of what it hangs from: what a shot or a hand meets. */
 public final class SkyPart extends PartEntity<SkyShip> {
-    final Vec3 at;
-    private final EntityDimensions size;
+    Vec3 at = Vec3.ZERO;
+    private EntityDimensions size = EntityDimensions.fixed(0.2F, 0.2F);
 
-    SkyPart(SkyShip of, Vec3 at, float wide, float high) {
+    SkyPart(SkyShip of) {
         super(of);
-        this.at = at;
-        this.size = EntityDimensions.fixed(wide, high);
+        this.refreshDimensions();
+    }
+
+    void fit(ShipPlan.Length n) {
+        this.at = n.at();
+        this.size = EntityDimensions.fixed(n.wide(), n.high());
         this.refreshDimensions();
     }
 

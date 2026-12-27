@@ -39,7 +39,9 @@ public final class SkyShipTest {
         long since, from, sum, count;
         double way, with, without;
         Vec3 last;
-        final StringBuilder said = new StringBuilder();
+        final StringBuilder said = new StringBuilder(), fleet = new StringBuilder();
+        SkyShip enemy;
+        int shotsThen;
     }
 
     private SkyShipTest() {
@@ -179,7 +181,57 @@ public final class SkyShipTest {
                 }
                 r.stage++;
             }
-            case 6 -> {                                                 // three more, and what the four of them cost
+            case 6 -> {                                                 // one of the other side comes: they fight each other
+                if (r.enemy == null) {
+                    r.enemy = SkyFleet.launch(l, "dark", s.position().add(100, 6, 30), 200, r.home, null);
+                    r.shotsThen = s.shots + s.flak;
+                    r.since = now;
+                    return;
+                }
+                boolean fought = r.enemy.life() < SkyShip.MOST * .8F && s.life() < SkyShip.MOST * .97F;
+                if (!fought && now - r.since < 2400) {
+                    return;
+                }
+                r.said.append(String.format(java.util.Locale.ROOT, "\"shipToShip\":{\"seconds\":%d,\"folk\":%.0f,\"dark\":%.0f,\"shots\":%d,\"theirs\":%d},", (now - r.since) / 20, s.life(), r.enemy.life(), s.shots + s.flak - r.shotsThen, r.enemy.shots + r.enemy.flak));
+                if (!fought) {
+                    r.failed.add("the ships do not hurt each other: " + (int) s.life() + " and " + (int) r.enemy.life());
+                }
+                gone(r.enemy);
+                // and home, to where it is told it lies
+                s.berth(Vec3.atCenterOf(r.home).add(20, 22, -30), 180, 100);
+                r.since = now;
+                r.stage = 7;
+            }
+            case 7 -> {
+                double off = s.position().distanceTo(Vec3.atCenterOf(r.home).add(20, 22, -30));
+                if (off > 0.1 && now - r.since < 3600) {
+                    return;
+                }
+                r.said.append(String.format(java.util.Locale.ROOT, "\"dock\":{\"seconds\":%d,\"off\":%.2f,\"yaw\":%.1f,\"order\":\"%s\"},", (now - r.since) / 20, off, s.getYRot(), s.order()));
+                if (off > 0.1 || Math.abs(net.minecraft.util.Mth.wrapDegrees(s.getYRot() - 180)) > 1) {
+                    r.failed.add("not in its dock: " + String.format(java.util.Locale.ROOT, "%.1f", off) + " off, " + s.order());
+                }
+                for (String c : ShipPlan.ALL) {                          // each country's goes up
+                    SkyShip q = SkyFleet.launch(l, c, Vec3.atCenterOf(r.home).add(0, 90, 60), 90, r.home, null);
+                    int men = q == null ? 0 : q.getPassengers().size(), parts = 0;
+                    double wide = 0;
+                    if (q != null) {
+                        for (SkyPart p : q.getParts()) {
+                            parts += p.getBbHeight() > 1 ? 1 : 0;
+                            wide = Math.max(wide, p.getBbWidth());
+                        }
+                        r.fleet.append(c).append(' ').append(q.plan().side.size()).append('/').append(q.plan().up.size()).append('/').append(q.plan().under.size()).append(" men ").append(men).append(" lengths ").append(parts).append("; ");
+                        gone(q);
+                    }
+                    if (men < 6 || parts < 8 || wide < 5) {
+                        r.failed.add(c + ": men " + men + " lengths " + parts + " wide " + wide);
+                    }
+                }
+                s.berth(null, 0, 60);
+                r.since = now;
+                r.stage = 8;
+            }
+            case 8 -> {                                                 // three more, and what the four of them cost
                 if (r.more.isEmpty()) {
                     for (int i = 0; i < 3; i++) {
                         r.more.add(SkyFleet.launch(l, "folk", Vec3.atCenterOf(r.home).add(30 * i - 30, 70 + 12 * i, -30), 120 * i, r.home, null));
@@ -204,9 +256,9 @@ public final class SkyShipTest {
                     r.failed.add("a blow of a thousand million took " + took);
                 }
                 r.since = now;
-                r.stage = 7;
+                r.stage = 9;
             }
-            case 7 -> {
+            case 9 -> {
                 if (s.isRemoved()) {
                     int things = l.getEntitiesOfClass(ItemEntity.class, s.getBoundingBox().inflate(40, 90, 40)).size();
                     long men = l.getEntitiesOfClass(Mob.class, s.getBoundingBox().inflate(120, 160, 120), m -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath().equals("kingdom_guard") && m.isAlive()).size();
@@ -230,7 +282,16 @@ public final class SkyShipTest {
         }
     }
 
+    private static void gone(SkyShip q) {
+        List.copyOf(q.getPassengers()).forEach(Entity::discard);
+        q.discard();
+    }
+
     private static void end(Run r) {
+        ShipPlan.LOG.info("SKYSHIP-FLEET {\"all\":\"{}\"}", r.fleet);
+        if (r.enemy != null && !r.enemy.isRemoved()) {
+            gone(r.enemy);
+        }
         r.forced.forEach(p -> r.level.setChunkForced(p.x, p.z, false));
         r.foes.forEach(Entity::discard);
         if (r.ship != null && !r.ship.isRemoved()) {
