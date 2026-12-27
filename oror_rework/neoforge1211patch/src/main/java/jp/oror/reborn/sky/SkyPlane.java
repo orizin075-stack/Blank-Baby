@@ -1,6 +1,7 @@
 package jp.oror.reborn.sky;
 
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -46,7 +47,9 @@ public final class SkyPlane extends Entity {
     private float life = MOST;
     private double speed = 0.15;
     private Vec3 dir = new Vec3(0, 0, 1), aim = Vec3.ZERO;
-    private int since, shots = 240, bombs = 3, lostFor, fire;
+    private int since, shots = 240, bombs = 3, lostFor, fire, back;
+    /** The world's time when it last flew: where nothing lives any more it stands still, and its ship asks for that. */
+    long lived;
     // what is seen of it (client)
     private int steps;
     private double lx, ly, lz, lyaw, lxr;
@@ -68,6 +71,7 @@ public final class SkyPlane extends Entity {
         q.ship = of;
         q.mother = of.getUUID();
         q.mark = mark;
+        q.lived = l.getGameTime();
         q.dir = to.subtract(from).normalize();
         q.aim = to.add(q.dir.scale(30)).add(0, 6, 0);
         q.moveTo(from.x, from.y, from.z, (float) Math.toDegrees(Math.atan2(-q.dir.x, q.dir.z)), 0);
@@ -171,6 +175,7 @@ public final class SkyPlane extends Entity {
     // ------------------------------------------------------------------------------------- its flight
     private void fly(ServerLevel l) {
         this.since++;
+        this.lived = l.getGameTime();
         if (this.entityData.get(LOST)) {
             falls(l);
             return;
@@ -180,6 +185,9 @@ public final class SkyPlane extends Entity {
         }
         boolean alone = this.ship == null || this.ship.isRemoved() || this.ship.order() == SkyShip.Order.LOST;
         if (this.tickCount > FUEL + 900 || alone && this.tickCount > 200 && this.since > 300) {
+            if (!alone && this.ship.distanceToSqr(this) < 60 * 60) {
+                this.ship.home(this);
+            }
             discard();
             return;
         }
@@ -188,11 +196,11 @@ public final class SkyPlane extends Entity {
         }
         double top = this.way == Way.START ? 0.95 : this.way == Way.FINAL ? 0.5 : 0.95;
         this.speed += Mth.clamp(top - this.speed, -0.02, this.way == Way.START ? 0.03 : 0.02);
-        Vec3 want = this.aim.subtract(position());
+        Vec3 want = (this.back > 0 && !alone && this.way != Way.FINAL ? this.ship.position().add(0, 14, 0) : this.aim).subtract(position());
         if (want.lengthSqr() > 1) {
             // it cannot turn on the spot: so much of a circle a tick
             Vec3 w = want.normalize();
-            double turn = this.way == Way.START ? 0.02 : this.way == Way.FINAL ? 0.12 : 0.062, dot = Mth.clamp(this.dir.dot(w), -1, 1), ang = Math.acos(dot);
+            double turn = this.way == Way.START ? 0.02 : this.way == Way.FINAL || this.back > 0 ? 0.12 : 0.062, dot = Mth.clamp(this.dir.dot(w), -1, 1), ang = Math.acos(dot);
             if (ang > 1.0E-3) {
                 Vec3 off = w.subtract(this.dir.scale(dot));
                 off = off.lengthSqr() < 1.0E-6 ? new Vec3(-this.dir.z, 0, this.dir.x) : off.normalize();
@@ -202,6 +210,10 @@ public final class SkyPlane extends Entity {
         }
         Vec3 to = position().add(this.dir.scale(this.speed));
         if (this.way != Way.START && this.way != Way.FINAL && this.tickCount % 3 == 0) {      // never into the ground
+            // (r117, seen: they flew out of the land that is awake, stood still in the air there, and none ever came home) before its edge they turn back to their ship
+            if (--this.back <= 0 && !l.isPositionEntityTicking(BlockPos.containing(position().add(this.dir.x * 30, 0, this.dir.z * 30)))) {
+                this.back = 12;
+            }
             Vec3 a = position().add(this.dir.scale(14));
             int x = Mth.floor(a.x), z = Mth.floor(a.z);
             if (l.hasChunk(x >> 4, z >> 4)) {
@@ -213,12 +225,27 @@ public final class SkyPlane extends Entity {
                 this.way = Way.HOME;
             }
         }
+        if (!l.isPositionEntityTicking(BlockPos.containing(to))) {        // at the very edge: not over it
+            if (alone) {
+                discard();
+                return;
+            }
+            Vec3 in = this.ship.position().add(0, 14, 0).subtract(position());
+            this.dir = in.lengthSqr() < 1 ? this.dir.scale(-1) : in.normalize();
+            to = position();
+            this.back = 12;
+        }
         setPos(to);
         setYRot((float) Math.toDegrees(Math.atan2(-this.dir.x, this.dir.z)));
         setXRot((float) -Math.toDegrees(Math.asin(this.dir.y)));
         if (this.way == Way.SEEK && this.mark != null) {
             guns(l);
         }
+    }
+
+    /** (the checks) What it is about. */
+    public String told() {
+        return this.way + " " + this.since + " of " + this.tickCount + (this.ship == null ? " no ship" : " " + (int) this.ship.distanceTo(this) + " from her") + " shots " + this.shots + " bombs " + this.bombs;
     }
 
     private void go(Way w) {
@@ -284,7 +311,7 @@ public final class SkyPlane extends Entity {
                 }
                 Vec3 deck = this.ship.deck(), back = this.ship.world(new Vec3(0, 16, (dark() ? 1 : -1) * (this.ship.length() / 2 + 26))).subtract(this.ship.position());
                 this.aim = this.ship.position().add(back);
-                if (Math.hypot(this.aim.x - getX(), this.aim.z - getZ()) < 22) {
+                if (Math.hypot(this.aim.x - getX(), this.aim.z - getZ()) < 22 || this.since > 400 || !l.isPositionEntityTicking(BlockPos.containing(this.aim))) {        // (no round behind her stern where nothing lives)
                     go(Way.FINAL);
                     this.aim = deck;
                 }

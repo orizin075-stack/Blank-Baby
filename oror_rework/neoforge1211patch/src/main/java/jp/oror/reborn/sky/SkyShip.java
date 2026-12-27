@@ -712,7 +712,13 @@ public final class SkyShip extends Entity implements Ward.Bearer {
     // ------------------------------------------------------------------------------------- what flies from her
     /** (r117, the user: "空母も") While there is one to be fought her aircraft go up, one after the other, four at a time; those that come home are filled up and go again; for one that is lost another is made ready. */
     private void aircraft(ServerLevel l, ShipPlan p) {
-        this.out.removeIf(x -> x.isRemoved() || !x.isAlive());
+        this.out.removeIf(x -> {
+            if (!x.isRemoved() && l.getGameTime() - x.lived > 80) {      // it stands where nothing lives any more: back into the hangar with it
+                x.discard();
+                this.ready = Math.min(AIRCRAFT, this.ready + 1);
+            }
+            return x.isRemoved() || !x.isAlive();
+        });
         if (this.ready + this.out.size() < AIRCRAFT && --this.nextReady <= 0) {
             this.ready++;
             this.nextReady = 900;

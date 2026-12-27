@@ -386,6 +386,7 @@ public final class SkyRaidTest {
                 if (r.burst == 0) {
                     r.failed.add("no shot burst on a ward");
                 }
+                up.forEach(q -> Realms.LOG.info("PLUNDER-PLANE {\"dark\":{},\"told\":\"{}\"}", q.dark(), q.told()));
                 r.beasts.forEach(Entity::discard);
                 up.forEach(Entity::discard);
                 gone(r.ship);
