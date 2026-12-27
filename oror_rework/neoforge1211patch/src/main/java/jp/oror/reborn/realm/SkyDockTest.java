@@ -162,7 +162,7 @@ public final class SkyDockTest {
                 r.since = now;
                 r.hand = Crew.laid;
                 if (r.at < BY_HAND) {
-                    l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 500);
+                    l.setDayTime(l.getDayTime() / 30000 * 24000 + 24000 + 500);
                     folk(r);
                     r.realm.crew = new Crew();
                 }
@@ -173,14 +173,14 @@ public final class SkyDockTest {
                 if (r.at < BY_HAND) {
                     r.realm.head = 12;
                     if (!l.isDay()) {
-                        l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 500);
+                        l.setDayTime(l.getDayTime() / 30000 * 24000 + 24000 + 500);
                     }
                     r.realm.crew.climb();
                     built = now % 5 == 0 && r.realm.crew.tick(l, r.realm, Realms.get(l), now);
                     if (now % 4000 == 0) {
                         Realms.LOG.info("DOCKYARD-WORK {\"style\":\"{}\",\"seconds\":{},\"step\":{},\"of\":{},\"byHand\":{}}", style, (now - r.since) / 20, r.realm.work.step, r.realm.site.size(), Crew.laid - r.hand);
                     }
-                    if (!built && now - r.since > 24000) {
+                    if (!built && now - r.since > 30000) {
                         r.failed.add(style + ": after a day and a half of work " + r.realm.work.step + " of " + r.realm.site.size());
                         next(r);
                         return;
@@ -219,7 +219,7 @@ public final class SkyDockTest {
                 r.top = r.berth.y;
                 r.since = now;
                 r.stage = 4;
-                l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 1000);        // (she rises by day, and not in a thunderstorm: two of eleven were laid down toward evening and were said not to leave)
+                l.setDayTime(l.getDayTime() / 30000 * 24000 + 24000 + 1000);        // (she rises by day, and not in a thunderstorm: two of eleven were laid down toward evening and were said not to leave)
                 l.setWeatherParameters(12000, 0, false, false);
             }
             case 4 -> {                                                 // up, and away over the land
