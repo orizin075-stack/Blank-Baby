@@ -778,6 +778,9 @@ final class Workshop {
             Realms.LOG.info("REALM-WORKSHOP-LOST {\"place\":\"{}\",\"job\":\"{}\",\"doing\":\"{}\",\"to\":\"{}\",\"from\":\"{}\"}", Realms.name(l, r), p.job, p.now, foot.toShortString(),
                 p.hand.mob.blockPosition().toShortString());
             p.hand.lost = 0;
+            if (Crew.pull(l, p.hand, foot)) {                           // (r117: a workshop on stilts, and he below it with no way up: a rope is let down to him, as to those who build)
+                return false;
+            }
             if (p.chest != null) {
                 p.shut.put(p.chest, now + 12000);
             }

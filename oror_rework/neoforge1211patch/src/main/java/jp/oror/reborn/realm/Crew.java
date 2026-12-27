@@ -521,7 +521,7 @@ final class Crew {
     }
 
     /** To the work, if there is room to stand there. */
-    private static boolean pull(ServerLevel l, Hand h, BlockPos to) {
+    static boolean pull(ServerLevel l, Hand h, BlockPos to) {
         Mob m = h.mob;
         for (int up = 0; up <= 2; up++) {
             BlockPos p = to.above(up);
