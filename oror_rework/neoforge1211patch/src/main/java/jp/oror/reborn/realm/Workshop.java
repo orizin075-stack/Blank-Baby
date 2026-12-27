@@ -156,6 +156,8 @@ final class Workshop {
         int missed;
         BlockPos chest;
         boolean owed;
+        /** (r117) Chests he found no way to, and until when he does not try them again: the mill of one town went to the same one for ever. */
+        final Map<BlockPos, Long> shut = new java.util.HashMap<>();
 
         Post(Job job, Lot lot) {
             this.job = job;
@@ -776,7 +778,13 @@ final class Workshop {
             Realms.LOG.info("REALM-WORKSHOP-LOST {\"place\":\"{}\",\"job\":\"{}\",\"doing\":\"{}\",\"to\":\"{}\",\"from\":\"{}\"}", Realms.name(l, r), p.job, p.now, foot.toShortString(),
                 p.hand.mob.blockPosition().toShortString());
             p.hand.lost = 0;
+            if (p.chest != null) {
+                p.shut.put(p.chest, now + 12000);
+            }
             p.chest = null;
+            if (p.now == Do.STORE || p.now == Do.FETCH) {               // (the next one, at once)
+                return false;
+            }
             if (p.now == Do.BAKE) {                                     // no way to the oven: the flour goes to the store as it is
                 p.missed++;
                 p.now = Do.STORE;
@@ -828,7 +836,8 @@ final class Workshop {
 
     private static BlockPos near(ServerLevel l, Realm r, Post p, java.util.function.Predicate<RandomizableContainerBlockEntity> of) {
         BlockPos at = p.at.get(0);
-        return Keeper.chests(l, r).stream().filter(of).map(BlockEntity::getBlockPos)
+        p.shut.values().removeIf(t -> t < l.getGameTime());
+        return Keeper.chests(l, r).stream().filter(c -> !p.shut.containsKey(c.getBlockPos())).filter(of).map(BlockEntity::getBlockPos)
             .min(Comparator.comparingDouble(c -> c.distSqr(at) + (p.lot.box(0).isInside(c) ? 0 : 400) + 6.0 * Math.abs(c.getY() - at.getY()))).orElse(null);
     }
 
