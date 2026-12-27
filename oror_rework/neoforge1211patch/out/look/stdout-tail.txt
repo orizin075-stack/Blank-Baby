@@ -1,200 +1,200 @@
-[09:07:03] [_stdout_] [INFO] 19: net.neoforged.bus.EventListenerFactory$imbuedWeaponTooltips/0x00007f4366a12800@6a185c3f
-[09:07:03] [_stdout_] [INFO] 20: net.neoforged.bus.EventListenerFactory$customPotionTooltips/0x00007f4366a12c00@7af8d736
-[09:07:03] [_stdout_] [INFO] 21: net.neoforged.bus.EventListenerFactory$tooltip/0x00007f4366d93400@31a2b2d5
-[09:07:03] [_stdout_] [INFO] 22: net.neoforged.bus.EventListenerFactory$tooltip/0x00007f4366ea9800@6ff2cbf0
-[09:07:03] [_stdout_] [INFO] 23: net.neoforged.bus.EventListenerFactory$addToItemTooltip/0x00007f4366eba800@47a39b95
-[09:07:03] [_stdout_] [INFO] 24: net.neoforged.bus.EventListenerFactory$tooltip/0x00007f4366ec2400@7b5ea530
-[09:07:03] [_stdout_] [INFO] 25: net.neoforged.bus.EventListenerFactory$tooltip/0x00007f4366ed3400@5f4e8494
-[09:07:03] [_stdout_] [INFO] 26: dev.shadowsoffire.placebo.PlaceboClient$$Lambda/0x00007f43681c5e68@524fdfeb
-[09:07:03] [_stdout_] [INFO] 27: net.neoforged.bus.EventListenerFactory$onTooltip/0x00007f43681fc800@261a69c6
-[09:07:03] [_stdout_] [INFO] 28: net.neoforged.bus.EventListenerFactory$tooltips/0x00007f4368204800@7dbe31a3
-[09:07:03] [_stdout_] [INFO] 29: net.neoforged.bus.EventListenerFactory$modifyItemTooltip/0x00007f4366806400@73476c01
-[09:07:03] [_stdout_] [INFO] 30: snownee.jade.util.ClientProxy$$Lambda/0x00007f43662b2c10@6f736d82
-[09:07:03] [_stdout_] [INFO] java.lang.NoClassDefFoundError: com/nameless/falchion/gameasset/FalchionSkills
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/oror_supreme_bosses@0.17.39-059-preview/jp.oror.reborn.compat.NightfallWeaponPresets.lambda$register$1(NightfallWeaponPresets.java:15)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.item.WeaponCapability.getInnateSkill(WeaponCapability.java:201)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.lambda$epicfight$itemTooltip$8(RenderEngine.java:518)
-[09:07:03] [_stdout_] [INFO] at java.base/java.util.Optional.ifPresent(Optional.java:178)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.lambda$epicfight$itemTooltip$9(RenderEngine.java:467)
-[09:07:03] [_stdout_] [INFO] at java.base/java.util.Optional.ifPresent(Optional.java:178)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.epicfight$itemTooltip(RenderEngine.java:466)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/neoforge@21.1.262/net.neoforged.neoforge.event.EventHooks.onItemTooltip(EventHooks.java:442)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.ItemStack.getTooltipLines(ItemStack.java:813)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.render.ItemStackRenderer.getTooltip(ItemStackRenderer.java:68)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.render.ItemStackRenderer.getTooltip(ItemStackRenderer.java:22)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.common.util.SafeIngredientUtil.getPlainTooltipForSearch(SafeIngredientUtil.java:126)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.ListElementInfo.getTooltipStrings(ListElementInfo.java:166)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementPrefixParser.lambda$new$3(ElementPrefixParser.java:71)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.common.search.PrefixInfo.getStrings(PrefixInfo.java:60)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.createSearchable(ElementSearch.java:87)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.rebuildSearchIndex(ElementSearch.java:69)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.
-[09:07:03] [_stdout_] [INFO] (ElementSearch.java:51)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.IngredientFilter.createElementSearch(IngredientFilter.java:153)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.IngredientFilter.
-[09:07:03] [_stdout_] [INFO] (IngredientFilter.java:105)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.startup.JeiGuiStarter.start(JeiGuiStarter.java:134)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.plugins.neoforge.NeoForgeGuiPlugin.registerRuntime(NeoForgeGuiPlugin.java:53)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.startup.JeiStarter.lambda$start$3(JeiStarter.java:182)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.load.PluginCaller.callOnPlugins(PluginCaller.java:26)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.startup.JeiStarter.start(JeiStarter.java:182)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.transitionState(StartEventObserver.java:200)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.startIfReady(StartEventObserver.java:112)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.onRecipesUpdatedEvent(StartEventObserver.java:101)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/neoforge@21.1.262/net.neoforged.neoforge.client.ClientHooks.onRecipesUpdated(ClientHooks.java:664)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.multiplayer.ClientPacketListener.handleUpdateRecipes(ClientPacketListener.java:1506)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.handle(ClientboundUpdateRecipesPacket.java:32)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.handle(ClientboundUpdateRecipesPacket.java:13)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.PacketUtils.lambda$ensureRunningOnSameThread$0(PacketUtils.java:27)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230)
-[09:07:03] [_stdout_] [INFO] at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-[09:07:03] [_stdout_] [INFO] at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService(CommonClientLaunchHandler.java:32)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
-[09:07:03] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210)
-[09:07:03] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69)
-[09:07:03] [_stdout_] [INFO] Caused by: java.lang.ClassNotFoundException: com.nameless.falchion.gameasset.FalchionSkills
-[09:07:03] [_stdout_] [INFO] ... 61 more
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/ERROR] [me.je.co.ut.ErrorUtil/]: Caught an error getting an Ingredient's tooltip:
-[09:07:03] [_stdout_] [INFO] -- Ingredient --
-[09:07:03] [_stdout_] [INFO] Details:
-[09:07:03] [_stdout_] [INFO] Name: Ashen Crescent
-[09:07:03] [_stdout_] [INFO] Mod's Name: Tcrcore
-[09:07:03] [_stdout_] [INFO] Registry Name: tcrcore:ashen_crescent
-[09:07:03] [_stdout_] [INFO] Class Name: class net.minecraft.world.item.ItemStack
-[09:07:03] [_stdout_] [INFO] toString Name: 1 tcrcore:ashen_crescent
-[09:07:03] [_stdout_] [INFO] JSON: {"id":"tcrcore:ashen_crescent"}
-[09:07:03] [_stdout_] [INFO] Ingredient Type for JEI: class net.minecraft.world.item.ItemStack
-[09:07:03] [_stdout_] [INFO] Error Info gathered from JEI: 1 tcrcore:ashen_crescent tcrcore:ashen_crescent components:{}
-[09:07:03] [_stdout_] [INFO] -- Stack Trace --
-[09:07:03] [_stdout_] [INFO] java.lang.NoClassDefFoundError: com/nameless/falchion/gameasset/FalchionSkills
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/oror_supreme_bosses@0.17.39-059-preview/jp.oror.reborn.compat.NightfallWeaponPresets.lambda$register$1(NightfallWeaponPresets.java:15)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.world.capabilities.item.WeaponCapability.getInnateSkill(WeaponCapability.java:201)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.lambda$epicfight$itemTooltip$8(RenderEngine.java:518)
-[09:07:03] [_stdout_] [INFO] at java.base/java.util.Optional.ifPresent(Optional.java:178)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.lambda$epicfight$itemTooltip$9(RenderEngine.java:467)
-[09:07:03] [_stdout_] [INFO] at java.base/java.util.Optional.ifPresent(Optional.java:178)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.client.events.engine.RenderEngine.epicfight$itemTooltip(RenderEngine.java:466)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/neoforge@21.1.262/net.neoforged.neoforge.event.EventHooks.onItemTooltip(EventHooks.java:442)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.ItemStack.getTooltipLines(ItemStack.java:813)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.render.ItemStackRenderer.getTooltip(ItemStackRenderer.java:68)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.render.ItemStackRenderer.getTooltip(ItemStackRenderer.java:22)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.common.util.SafeIngredientUtil.getPlainTooltipForSearch(SafeIngredientUtil.java:126)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.ListElementInfo.getTooltipStrings(ListElementInfo.java:166)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementPrefixParser.lambda$new$3(ElementPrefixParser.java:71)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.common.search.PrefixInfo.getStrings(PrefixInfo.java:60)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.createSearchable(ElementSearch.java:87)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.rebuildSearchIndex(ElementSearch.java:69)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.search.ElementSearch.
-[09:07:03] [_stdout_] [INFO] (ElementSearch.java:51)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.IngredientFilter.createElementSearch(IngredientFilter.java:153)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.ingredients.IngredientFilter.
-[09:07:03] [_stdout_] [INFO] (IngredientFilter.java:105)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.gui.startup.JeiGuiStarter.start(JeiGuiStarter.java:134)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.plugins.neoforge.NeoForgeGuiPlugin.registerRuntime(NeoForgeGuiPlugin.java:53)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.startup.JeiStarter.lambda$start$3(JeiStarter.java:182)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.load.PluginCaller.callOnPlugins(PluginCaller.java:26)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.library.startup.JeiStarter.start(JeiStarter.java:182)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.transitionState(StartEventObserver.java:200)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.startIfReady(StartEventObserver.java:112)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/jei@19.64.0.453/mezz.jei.neoforge.startup.StartEventObserver.onRecipesUpdatedEvent(StartEventObserver.java:101)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/neoforge@21.1.262/net.neoforged.neoforge.client.ClientHooks.onRecipesUpdated(ClientHooks.java:664)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.multiplayer.ClientPacketListener.handleUpdateRecipes(ClientPacketListener.java:1506)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.handle(ClientboundUpdateRecipesPacket.java:32)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket.handle(ClientboundUpdateRecipesPacket.java:13)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.network.protocol.PacketUtils.lambda$ensureRunningOnSameThread$0(PacketUtils.java:27)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807)
-[09:07:03] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230)
-[09:07:03] [_stdout_] [INFO] at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-[09:07:03] [_stdout_] [INFO] at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService(CommonClientLaunchHandler.java:32)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
-[09:07:03] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
-[09:07:03] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210)
-[09:07:03] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69)
-[09:07:03] [_stdout_] [INFO] Caused by: java.lang.ClassNotFoundException: com.nameless.falchion.gameasset.FalchionSkills
-[09:07:03] [_stdout_] [INFO] ... 61 more
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 9025 ingredients
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 9025 ingredients
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 2.362 seconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 2.701 seconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 2.706 seconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 2.723 seconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 2.621 milliseconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 9.304 seconds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Minimap updated server level id: 1105028192 for world ResourceKey[minecraft:dimension / minecraft:overworld]
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [FTB Library/]: received server config settings for config: ftbultimine-server
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [sn.ja.Jade/]: Received config from the server:
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [co.fi.fd.FDLib/]: Loading config fdlib:fdlib_client
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [de.ke.fa.ne.pa.ha.ClientSideHandshakePacketLogic/]: [FANCYMENU] Connected to a server with FancyMenu installed: local:E:e0d71547
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: Weapon controls activate automatically. Press guard just before impact to parry.
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Server thread/INFO] [OROR Perf/]: SPAWN-THROTTLE natural spawning tried in each chunk on every other tick for monsters, every fourth for the other kinds
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Suit Up]
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Isn't It Iron Pick]
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Render thread/INFO] [jp.or.lo.Look/]: [look] screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-[09:07:03] [_stdout_] [INFO] [09:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Ice and Fire]
-[09:07:04] [_stdout_] [INFO] [09:07:04] [Render thread/INFO] [STDOUT/]: [jp.oror.reborn.compat.NightfallParticleDepth:match:30]: [OROR] Matched AAA particle depth format: 6402 -> 36013
-[09:07:04] [_stdout_] [INFO] [09:07:04] [Render thread/INFO] [OROR Perf/]: AAA-IDLE-SKIP no AAA Particles effect about: its depth copy left out until one is made
-[09:07:04] [_stdout_] [INFO] [09:07:04] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Reloading radar icon resources...
-[09:07:04] [_stdout_] [INFO] [09:07:04] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Reloaded radar icon resources!
-[09:07:04] [_stdout_] [INFO] [09:07:04] [Server thread/INFO] [OROR Perf/]: TARGET-SHARE a mob's target goals share one search for entities for four ticks
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Suit Up]
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Isn't It Iron Pick]
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Ice and Fire]
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 190 advancements
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Server thread/INFO] [OROR Perf/]: POI-BACKOFF a villager that found no way to a bed or workstation waits eight seconds to look again
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 1.277 ms
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/WARN] [patchouli/]: Queried for unknown config flag: apotheosis:village
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 3.646 ms
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/WARN] [patchouli/]: Queried for unknown config flag: apotheosis:village
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 807.0 μs
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 372.9 μs
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 354.3 μs
-[09:07:05] [_stdout_] [INFO] [09:07:05] [Render thread/WARN] [patchouli/]: Invalid icon item stack: com.mojang.brigadier.exceptions.CommandSyntaxException: Unknown item 'modulargolems:freezing' at position 0:
+[09:25:55] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[client-1.21.1-20240808.144430-srg.jar%23339!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+[09:25:55] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[client-1.21.1-20240808.144430-srg.jar%23339!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:alexscaves.mixins.json:client.MinecraftMixin from mod alexscaves,pl:mixin:APP:owo.mixins.json:MinecraftClientMixin from mod owo,pl:mixin:APP:mixins.modernui-neoforge.json:MixinMinecraft from mod modernui,pl:mixin:APP:awakened.mixins.json:ClickClaimFirstMixin from mod awakened,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.encoder_cache_leak.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.suspend_integrated_server_during_load.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.world_leaks.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin_Forge from mod modernfix,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftMixin from mod balm,pl:mixin:APP:sound_physics_remastered.mixins.json:MinecraftMixin from mod sound_physics_remastered,pl:mixin:APP:supplementaries-common.mixins.json:MinecraftMixin from mod supplementaries,pl:mixin:APP:fancytoasts.mixins.json:MinecraftMixin from mod fancytoasts,pl:mixin:APP:resourcefulconfig.mixins.json:client.MinecraftMixin from mod resourcefulconfig,pl:mixin:APP:transition.mixins.json:EntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:EntityRendererMixin from mod transition,pl:mixin:APP:transition.mixins.json:BlockEntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:MinecraftMixin from mod transition,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:aaa_particles-common.mixins.json:client.ClientShutdownHookMixin from mod aaa_particles,pl:mixin:APP:aaa_particles-common.mixins.json:client.MixinMinecraft from mod aaa_particles,pl:mixin:APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.EntrypointMixin from mod sodium,pl:mixin:APP:drippyloadingscreen.mixins.json:client.IMixinMinecraft from mod drippyloadingscreen,pl:mixin:APP:fdlib.mixins.json:MinecraftMixin from mod fdlib,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin from mod flywheel,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin from mod ponder,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftClient from mod xaerominimap,pl:mixin:APP:entityculling.mixins.json:DebugScreenEntriesAccessor from mod entityculling,pl:mixin:APP:entityculling.mixins.json:LivingEntityRendererAccessor from mod entityculling,pl:mixin:APP:extrasounds.mixins.json:core.MinecraftClientMixin from mod extrasounds,pl:mixin:APP:immersive_aircraft.mixins.json:client.AircraftControlsMixin from mod immersive_aircraft,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftClient from mod xaeroworldmap,pl:mixin:APP:xaeroworldmap.neoforge.mixins.json:MixinForgeMinecraftClient from mod xaeroworldmap,pl:mixin:APP:prism.mixins.json:MinecraftMixin from mod prism,pl:mixin:APP:bookshelf.mixins.json:access.client.AccessorMinecraft from mod bookshelf,pl:mixin:APP:mixins.superbwarfare.json:MinecraftMixin from mod superbwarfare,pl:mixin:APP:mixins.sodiumdynamiclights.json:MinecraftClientMixin from mod sodiumdynamiclights,pl:mixin:APP:konkrete.mixins.json:client.MixinMinecraft from mod konkrete,pl:mixin:APP:architectury.mixins.json:MixinMinecraft from mod architectury,pl:mixin:APP:l2menustacker.mixins.json:MinecraftMixin from mod l2menustacker,pl:mixin:APP:owo.mixins.json:ui.MinecraftClientMixin from mod owo,pl:mixin:APP:create.mixins.json:accessor.MinecraftAccessor from mod create,pl:mixin:APP:bosses_of_mass_destruction.mixins.json:test.TestMixin from mod bosses_of_mass_destruction,pl:mixin:APP:bosses_of_mass_destruction-common.mixins.json:test.TestMixin from mod bosses_of_mass_destruction,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin from mod azurelib,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin_AzHitboxOffscreen from mod azurelib,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin_AzMorphCompat from mod azurelib,pl:mixin:APP:awakened.mixins.json:MinecraftAppearGlowingMixin from mod awakened,pl:mixin:APP:moonlight-common.mixins.json:MinecraftMixin from mod moonlight,pl:mixin:APP:iceberg.mixins.json:MinecraftMixin from mod iceberg,pl:mixin:APP:quark.mixins.json:client.MinecraftMixin from mod quark,pl:mixin:APP:irons_spellbooks.mixins.json:MinecraftMixin from mod irons_spellbooks,pl:mixin:APP:fancymenu.mixins.json:client.IMixinMinecraft from mod fancymenu,pl:mixin:APP:fancymenu.mixins.json:client.MixinMinecraft from mod fancymenu,pl:mixin:APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3,pl:mixin:APP:collective_neoforge.mixins.json:MinecraftMixin from mod collective,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.remove_telemetry.MinecraftMixin_Telemetry from mod modernfix,pl:mixin:A,pl:runtimedistcleaner:A}
+[09:25:55] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[client-1.21.1-20240808.144430-srg.jar%23339!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:alexscaves.mixins.json:client.MinecraftMixin from mod alexscaves,pl:mixin:APP:owo.mixins.json:MinecraftClientMixin from mod owo,pl:mixin:APP:mixins.modernui-neoforge.json:MixinMinecraft from mod modernui,pl:mixin:APP:awakened.mixins.json:ClickClaimFirstMixin from mod awakened,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.encoder_cache_leak.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.suspend_integrated_server_during_load.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.world_leaks.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin_Forge from mod modernfix,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftMixin from mod balm,pl:mixin:APP:sound_physics_remastered.mixins.json:MinecraftMixin from mod sound_physics_remastered,pl:mixin:APP:supplementaries-common.mixins.json:MinecraftMixin from mod supplementaries,pl:mixin:APP:fancytoasts.mixins.json:MinecraftMixin from mod fancytoasts,pl:mixin:APP:resourcefulconfig.mixins.json:client.MinecraftMixin from mod resourcefulconfig,pl:mixin:APP:transition.mixins.json:EntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:EntityRendererMixin from mod transition,pl:mixin:APP:transition.mixins.json:BlockEntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:MinecraftMixin from mod transition,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:aaa_particles-common.mixins.json:client.ClientShutdownHookMixin from mod aaa_particles,pl:mixin:APP:aaa_particles-common.mixins.json:client.MixinMinecraft from mod aaa_particles,pl:mixin:APP:sodium-common.mixins.json:core.MinecraftMixin from mod sodium,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.EntrypointMixin from mod sodium,pl:mixin:APP:drippyloadingscreen.mixins.json:client.IMixinMinecraft from mod drippyloadingscreen,pl:mixin:APP:fdlib.mixins.json:MinecraftMixin from mod fdlib,pl:mixin:APP:flywheel.impl.mixins.json:MinecraftMixin from mod flywheel,pl:mixin:APP:ponder-common.mixins.json:client.WindowResizeMixin from mod ponder,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftClient from mod xaerominimap,pl:mixin:APP:entityculling.mixins.json:DebugScreenEntriesAccessor from mod entityculling,pl:mixin:APP:entityculling.mixins.json:LivingEntityRendererAccessor from mod entityculling,pl:mixin:APP:extrasounds.mixins.json:core.MinecraftClientMixin from mod extrasounds,pl:mixin:APP:immersive_aircraft.mixins.json:client.AircraftControlsMixin from mod immersive_aircraft,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftClient from mod xaeroworldmap,pl:mixin:APP:xaeroworldmap.neoforge.mixins.json:MixinForgeMinecraftClient from mod xaeroworldmap,pl:mixin:APP:prism.mixins.json:MinecraftMixin from mod prism,pl:mixin:APP:bookshelf.mixins.json:access.client.AccessorMinecraft from mod bookshelf,pl:mixin:APP:mixins.superbwarfare.json:MinecraftMixin from mod superbwarfare,pl:mixin:APP:mixins.sodiumdynamiclights.json:MinecraftClientMixin from mod sodiumdynamiclights,pl:mixin:APP:konkrete.mixins.json:client.MixinMinecraft from mod konkrete,pl:mixin:APP:architectury.mixins.json:MixinMinecraft from mod architectury,pl:mixin:APP:l2menustacker.mixins.json:MinecraftMixin from mod l2menustacker,pl:mixin:APP:owo.mixins.json:ui.MinecraftClientMixin from mod owo,pl:mixin:APP:create.mixins.json:accessor.MinecraftAccessor from mod create,pl:mixin:APP:bosses_of_mass_destruction.mixins.json:test.TestMixin from mod bosses_of_mass_destruction,pl:mixin:APP:bosses_of_mass_destruction-common.mixins.json:test.TestMixin from mod bosses_of_mass_destruction,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin from mod azurelib,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin_AzHitboxOffscreen from mod azurelib,pl:mixin:APP:azurelib.neo.mixins.json:MinecraftMixin_AzMorphCompat from mod azurelib,pl:mixin:APP:awakened.mixins.json:MinecraftAppearGlowingMixin from mod awakened,pl:mixin:APP:moonlight-common.mixins.json:MinecraftMixin from mod moonlight,pl:mixin:APP:iceberg.mixins.json:MinecraftMixin from mod iceberg,pl:mixin:APP:quark.mixins.json:client.MinecraftMixin from mod quark,pl:mixin:APP:irons_spellbooks.mixins.json:MinecraftMixin from mod irons_spellbooks,pl:mixin:APP:fancymenu.mixins.json:client.IMixinMinecraft from mod fancymenu,pl:mixin:APP:fancymenu.mixins.json:client.MixinMinecraft from mod fancymenu,pl:mixin:APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3,pl:mixin:APP:collective_neoforge.mixins.json:MinecraftMixin from mod collective,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.remove_telemetry.MinecraftMixin_Telemetry from mod modernfix,pl:mixin:A,pl:runtimedistcleaner:A}
+[09:25:55] [_stdout_] [INFO] at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[client-1.21.1-20240808.144430-srg.jar%23339!/:?] {re:mixin,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:chatplus-common.mixins.json:AWTHackMixin from mod chatplus,pl:mixin:A,pl:runtimedistcleaner:A}
+[09:25:55] [_stdout_] [INFO] at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+[09:25:55] [_stdout_] [INFO] at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%2393!/:4.0] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%2393!/:4.0] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService(CommonClientLaunchHandler.java:32) ~[loader-4.0.45.jar%2393!/:4.0] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%2393!/:4.0] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2398!/:?] {}
+[09:25:55] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+[09:25:55] [_stdout_] [INFO] at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+[09:25:55] [_stdout_] [INFO] [09:25:55] [Render thread/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /home/runner/work/_temp/game/tacz
+[09:25:55] [_stdout_] [INFO] [09:25:55] [Render thread/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[09:25:55] [_stdout_] [INFO] [09:25:55] [Render thread/INFO] [tacz/GunPackFinder]: Found 1 possible gunpack(s) and added them to resource set.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Server thread/INFO] [minecraft/PlayerList]: OrorTester[local:E:6e457c25] logged in with entity id 47 at (126.5, 71.0, -199.5)
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Minimap required item set to nothing.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: New Xaero hud session initialized!
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [xa.ma.WorldMap/]: Fullscreen map required item set to nothing.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [xa.ma.WorldMap/]: New world map session initialized!
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester joined the game
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [de.ke.fa.cu.la.ScreenCustomizationLayerHandler/]: [FANCYMENU] ScreenCustomizationLayer registered: receiving_level_screen
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Server thread/INFO] [nl.sm.sb.SbwDroneRangeConfig/]: Detected Superb Warfare version '0.8.9.2'; selected compat adapter 'Superb Warfare 0.8.9 final'
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Server thread/INFO] [nl.sm.sb.SbwDroneRangeConfig/]: SBW compat classes: monitor=true, droneItem=true, deployer=true
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Server thread/INFO] [OROR Summoning/]: SUMMONED {"player":"OrorTester","at":[128,56,-208]}
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [mixin/]: Error loading class: me/jellysquid/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.model.light.data.LightDataAccess)
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [mixin/]: Error loading class: me/jellysquid/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [mixin/]: Error loading class: me/jellysquid/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [flywheel/]: Started 1 worker threads
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [Supplementaries/]: Synced Captured Mobs settings
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [Supplementaries/]: Synced Hourglass data
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [Moonlight/]: Synced Custom World Data [supplementaries_globe_data]
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [io.re.ir.IronsSpellbooks/]: Handling spell config sync 3 files
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for enchanting_stats
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [Apotheosis : Enchantment/]: Registered 26 enchanting_stats.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for enchanting_stats
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for brewing_mixes
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Registered 37 brewing_mixes.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for brewing_mixes
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for rarities
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 5 rarities.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for rarities
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for rarity_override
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 1 rarity_override.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for rarity_override
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for affixes
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 99 affixes.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for affixes
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for extra_gem_bonuses
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 0 extra_gem_bonuses.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for extra_gem_bonuses
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for gems
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 21 gems.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for gems
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for purity_weights
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 1 purity_weights.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for purity_weights
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Starting sync for tier_augments
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [apotheosis/]: Registered 27 tier_augments.
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/INFO] [placebo/]: Completed sync for tier_augments
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/wrath_of_the_desert
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_assault_shoulder_weapon
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/brontes
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/void_forge
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_bulwark
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/gauntlet_of_maelstrom
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/ignitium_elytra_chestplate
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:weapon_fusion/cataclysm:weapon_infusion/the_immolator
+[09:25:56] [_stdout_] [INFO] [09:25:56] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: cataclysm:amethyst_bless/cataclysm:amethyst_bless/blessed_amethyst_crab_meat
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Configuring JEI took 912.3 microseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes took 14.09 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes took 1.405 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/WARN] [me.je.li.pl.va.in.ItemStackListFactory/]: Item Group has no display items and no search tab display items. Items from this group will be missing from the JEI ingredient list. FTB Suite
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 801.4 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients took 806.5 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering extra ingredients took 4.182 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering search ingredient aliases took 441.0 microseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Mod Info took 544.4 microseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced search...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced search took 603.5 microseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories...
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 62.16 milliseconds
+[09:25:57] [_stdout_] [INFO] [09:25:57] [Server thread/INFO] [ar.Artifacts/]: Sending item configs to client
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Server thread/INFO] [OROR/]: STARTER-KIT OrorTester [minecraft:iron_helmetx1, minecraft:iron_chestplatex1, minecraft:iron_leggingsx1, minecraft:iron_bootsx1, minecraft:iron_swordx1, minecraft:shieldx1, minecraft:iron_pickaxex1, minecraft:torchx32, minecraft:cooked_beefx32, waystones:warp_stonex1, sophisticatedbackpacks:iron_backpackx1, superbwarfare:glock_17x1, superbwarfare:handgun_ammox96]
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2026ms or 40 ticks behind
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Server thread/INFO] [de.ke.fa.ne.pa.ha.ServerSideHandshakePacketLogic/]: [FANCYMENU] A client with FancyMenu installed joined the server: OrorTester
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jeresources:minecraft took 530.9 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: create:jei_plugin took 35.21 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories took 650.6 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions...
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: sophisticatedbackpacks:default took 33.42 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions took 47.89 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts...
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts took 2.645 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry...
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry took 42.21 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins...
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkRocketRecipeManagerPlugin
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft took 29.60 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.GroupedCraftingRecipeManagerPlugin
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.CraftingDisplayCatalogRecipeManagerPlugin
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.SmithingSpecRecipeManagerPlugin
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added typed recipe manager plugin: class io.redspace.ironsspellbooks.jei.AlchemistCauldronAdvancedHandler
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins took 33.90 milliseconds
+[09:25:58] [_stdout_] [INFO] [09:25:58] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes...
+[09:25:59] [_stdout_] [INFO] [09:25:59] [Render thread/INFO] [ne.ne.co.Co.apothic_enchanting/COREMODLOG]: Replaced 1 calls to Enchantment#getMaxLevel() in mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData
+[09:26:03] [_stdout_] [INFO] [09:26:03] [pool-29-thread-1/ERROR] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft is running and has taken 5.100 seconds so far
+[09:26:04] [_stdout_] [INFO] [09:26:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 5.405 seconds
+[09:26:04] [_stdout_] [INFO] [09:26:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jeresources:minecraft took 907.4 milliseconds
+[09:26:04] [_stdout_] [INFO] [09:26:04] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: supplementaries:jei_plugin took 11.00 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: zeta:zeta took 18.47 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [co.at.su.Mod/]: Perk superbwarfare:butterfly_bullet not found
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: superbwarfare:jei_plugin took 40.61 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: tacz:jei took 78.45 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: create:jei_plugin took 246.7 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: apothic_spawners:spawner took 17.52 milliseconds
+[09:26:05] [_stdout_] [INFO] [09:26:05] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: apotheosis:adventure_module took 24.00 milliseconds
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Worker-Main-2/INFO] [OROR Structures/]: ORE-GUARD 1 ore placements kept out of OROR's buildings
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: irons_spellbooks:jei_plugin took 2.510 seconds
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes took 9.290 seconds
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers...
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers took 7.844 milliseconds
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime...
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers...
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers took 15.54 milliseconds
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime...
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+[09:26:07] [_stdout_] [INFO] [09:26:07] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list...
+[09:26:08] [_stdout_] [INFO] [09:26:08] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list took 104.0 milliseconds
+[09:26:08] [_stdout_] [INFO] [09:26:08] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter...
+[09:26:10] [_stdout_] [INFO] [09:26:10] [Render thread/INFO] [co.cm.ha.Halovecs/]: [T77hEntity] Constructor called
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 10404 ingredients
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 10404 ingredients
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 3.079 seconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 3.618 seconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 3.619 seconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 3.640 seconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Worker-Main-1/INFO] [OROR Structures/]: STRUCT-FOOTING on (first piece BlockPos{x=288, y=41, z=-496})
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: quark:quark took 318.2 milliseconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 320.2 milliseconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 14.93 seconds
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Minimap updated server level id: 81505501 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [FTB Library/]: received server config settings for config: ftbultimine-server
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [FTB Library/]: received server config settings for config: ftbteams-server
+[09:26:11] [_stdout_] [INFO] [09:26:11] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [Moonlight/]: Overriding configs supplementaries-common.toml with synced configs (editable)
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [Moonlight/]: Synced supplementaries-common.toml configs
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [co.fi.fd.FDLib/]: Loading config fdlib:fdlib_client
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [Moonlight/]: Overriding configs moonlight-common.toml with synced configs (editable)
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [Moonlight/]: Synced moonlight-common.toml configs
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [sn.ja.Jade/]: Received config from the server:
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [de.ke.fa.ne.pa.ha.ClientSideHandshakePacketLogic/]: [FANCYMENU] Connected to a server with FancyMenu installed: local:E:957c9df8
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Server thread/INFO] [OROR Perf/]: SPAWN-THROTTLE natural spawning tried in each chunk on every other tick for monsters, every fourth for the other kinds
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Suit Up]
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Isn't It Iron Pick]
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Server thread/INFO] [minecraft/MinecraftServer]: OrorTester has made the advancement [Ice and Fire]
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Render thread/INFO] [jp.or.lo.Look/]: [look] screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+[09:26:12] [_stdout_] [INFO] [09:26:12] [Server thread/INFO] [OROR Perf/]: MAGNET-PALETTE magnet searches answered from the sections' block palettes where no magnet block is near
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Render thread/INFO] [STDOUT/]: [jp.oror.reborn.compat.NightfallParticleDepth:match:30]: [OROR] Matched AAA particle depth format: 6402 -> 36013
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Render thread/INFO] [OROR Perf/]: AAA-IDLE-SKIP no AAA Particles effect about: its depth copy left out until one is made
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Reloading radar icon resources...
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Render thread/INFO] [xa.hu.mi.MinimapLogs/]: Reloaded radar icon resources!
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Server thread/INFO] [OROR Perf/]: ABSENT-EFFECT taking off an effect an entity does not have no longer asks every mod first
+[09:26:13] [_stdout_] [INFO] [09:26:13] [Server thread/INFO] [OROR Perf/]: TARGET-SHARE a mob's target goals share one search for entities for four ticks
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Suit Up]
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Isn't It Iron Pick]
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [jp.or.lo.Look/]: [look] chat: OrorTester has made the advancement [Ice and Fire]
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 4705 advancements
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 2.770 ms
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/WARN] [patchouli/]: Queried for unknown config flag: apotheosis:village
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 2.711 ms
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/WARN] [patchouli/]: Queried for unknown config flag: apotheosis:village
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 3.624 ms
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/WARN] [patchouli/]: Recipe minecraft:bookshelf (of type minecraft:crafting) not found
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 895.4 μs
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/INFO] [patchouli/]: BookContentResourceListenerLoader: Files found in 466.8 μs
+[09:26:14] [_stdout_] [INFO] [09:26:14] [Render thread/WARN] [patchouli/]: Invalid icon item stack: com.mojang.brigadier.exceptions.CommandSyntaxException: Unknown item 'modulargolems:freezing' at position 0:

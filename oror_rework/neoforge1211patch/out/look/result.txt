@@ -1,531 +1,173 @@
-212 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-313 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-373 press selectWorld.create
-374 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-474 screenshot popup_ConfirmScreen
-474 press gui.yes
-475 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-501 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-501 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-501 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-501 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-501 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-501 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-502 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-504 chat: OrorTester has made the advancement [Suit Up]
-504 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-504 chat: OrorTester has made the advancement [Ice and Fire]
-504 chat: 【月の村】村が「村」に発展しました（村人17人）
-555 screen none in LOADING
-564 chat: Your game mode has been updated to Creative Mode
-585 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-598 stage at 0 119 0
-755 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
-795 motions only: planned to tick 13755
-837 relic technique 0 started: true
-837 bar: 特殊技Ⅰ「断装・水鏡」
-857 chat: OrorTester has made the advancement [Monster Hunter]
-858 screenshot 90_kokuhaku_0b
-906 relic technique 1 started: true
-906 bar: 特殊技Ⅱ「影縫い・無音」
-920 screenshot 90_kokuhaku_1a
-938 screenshot 90_kokuhaku_1b
-984 relic technique 2 started: true
-984 bar: 必殺技「終ノ太刀・無我」
-1017 screenshot 90_kokuhaku_2a
-1052 screenshot 90_kokuhaku_2b
-1100 screenshot 90_kokuhaku_2c
-1167 relic technique 0 started: true
-1167 bar: 特殊技Ⅰ「「とまれ」」
-1188 screenshot 90_riha_0b
-1235 relic technique 1 started: true
-1235 bar: 特殊技Ⅱ「「逆になあれ」」
-1250 screenshot 90_riha_1a
-1268 screenshot 90_riha_1b
-1314 relic technique 2 started: true
-1314 bar: 必殺技「「ほんとうになあれ」」
-1347 screenshot 90_riha_2a
-1382 screenshot 90_riha_2b
-1430 screenshot 90_riha_2c
-1498 relic technique 0 started: true
-1498 bar: 特殊技Ⅰ「唯我・拒絶」
-1518 screenshot 90_tenki_0b
-1563 relic technique 1 started: true
-1563 bar: 特殊技Ⅱ「宣拳・万障」
-1580 screenshot 90_tenki_1a
-1598 screenshot 90_tenki_1b
-1644 relic technique 2 started: true
-1644 bar: 必殺技「我は在る、故に成る」
-1677 screenshot 90_tenki_2a
-1712 screenshot 90_tenki_2b
-1760 screenshot 90_tenki_2c
-1827 relic technique 0 started: true
-1828 bar: 特殊技Ⅰ「異相侵食」
-1848 screenshot 90_chaos_0b
-1893 relic technique 1 started: true
-1894 bar: 特殊技Ⅱ「混沌胞子」
-1910 screenshot 90_chaos_1a
-1928 screenshot 90_chaos_1b
-1973 relic technique 2 started: true
-1976 bar: 必殺技「万象再分化」
-2007 screenshot 90_chaos_2a
-2042 screenshot 90_chaos_2b
-2090 screenshot 90_chaos_2c
-2158 relic technique 0 started: true
-2161 bar: 特殊技Ⅰ「金晶・瞬成」
-2178 screenshot 90_berit_0b
-2224 relic technique 1 started: true
-2228 bar: 特殊技Ⅱ「概念合金」
-2240 screenshot 90_berit_1a
-2258 screenshot 90_berit_1b
-2305 relic technique 2 started: true
-2305 bar: 必殺技「完全なる新物質」
-2337 screenshot 90_berit_2a
-2372 screenshot 90_berit_2b
-2422 screenshot 90_berit_2c
-2491 relic technique 0 started: true
-2491 bar: 特殊技Ⅰ「七曜魔陣」
-2510 screenshot 90_elseria_0b
-2559 relic technique 1 started: true
-2559 bar: 特殊技Ⅱ「九霆雷雲」
-2572 screenshot 90_elseria_1a
-2590 screenshot 90_elseria_1b
-2636 relic technique 2 started: true
-2636 bar: 必殺技「原初星魔・万界星脈降臨」
-2669 screenshot 90_elseria_2a
-2704 screenshot 90_elseria_2b
-2752 screenshot 90_elseria_2c
-2822 relic technique 0 started: true
-2822 bar: 特殊技Ⅰ「磁軌斉射」
-2840 screenshot 90_valeria_0b
-2885 relic technique 1 started: true
-2887 bar: 特殊技Ⅱ「重装換装」
-2902 screenshot 90_valeria_1a
-2908 bar: Nightfall：受け取れる任務報酬 5件 /oror quest list
-2920 screenshot 90_valeria_1b
-2965 relic technique 2 started: true
-2965 bar: 必殺技「零式機神・万機統合」
-2999 screenshot 90_valeria_2a
-3034 screenshot 90_valeria_2b
-3082 screenshot 90_valeria_2c
-3149 relic technique 0 started: true
-3149 bar: 特殊技Ⅰ「黄龍掌」
-3170 screenshot 90_huang_linghua_0b
-3215 relic technique 1 started: true
-3217 bar: 特殊技Ⅱ「九霄雷陣」
-3232 screenshot 90_huang_linghua_1a
-3250 screenshot 90_huang_linghua_1b
-3295 relic technique 2 started: true
-3296 bar: 必殺技「九龍天帝降臨」
-3329 screenshot 90_huang_linghua_2a
-3364 screenshot 90_huang_linghua_2b
-3412 screenshot 90_huang_linghua_2c
-3479 relic technique 0 started: true
-3479 bar: 特殊技Ⅰ「工業斉射」
-3500 screenshot 90_ferdinand_0b
-3545 relic technique 1 started: true
-3547 bar: 特殊技Ⅱ「補給線再構」
-3562 screenshot 90_ferdinand_1a
-3580 screenshot 90_ferdinand_1b
-3625 relic technique 2 started: true
-3626 bar: 必殺技「万界産業連合」
-3659 screenshot 90_ferdinand_2a
-3694 screenshot 90_ferdinand_2b
-3742 screenshot 90_ferdinand_2c
-3810 relic technique 0 started: true
-3810 bar: 特殊技Ⅰ「流体崩拳」
-3830 screenshot 90_mels_0b
-3875 relic technique 1 started: true
-3876 bar: 特殊技Ⅱ「水月空転」
-3892 screenshot 90_mels_1a
-3910 screenshot 90_mels_1b
-3955 relic technique 2 started: true
-3955 bar: 必殺技「武王極意・万法一触」
-3989 screenshot 90_mels_2a
-4024 screenshot 90_mels_2b
-4048 screenshot 90_mels_2c
-4115 relic technique 0 started: true
-4116 bar: 特殊技Ⅰ「構造測量」
-4136 screenshot 90_hephaistos_0b
-4181 relic technique 1 started: true
-4182 bar: 特殊技Ⅱ「対属性兵装」
-4198 screenshot 90_hephaistos_1a
-4216 screenshot 90_hephaistos_1b
-4261 relic technique 2 started: true
-4261 bar: 必殺技「全機神兵装解放」
-4295 screenshot 90_hephaistos_2a
-4330 screenshot 90_hephaistos_2b
-4356 chat: OrorTester has made the advancement [Acquire Hardware]
-4378 screenshot 90_hephaistos_2c
-4445 relic technique 0 started: true
-4445 bar: 特殊技Ⅰ「色鬼」
-4464 bar: 色鬼――緑だけが安全
-4466 screenshot 90_nortia_0b
-4506 bar: Boing!!
-4511 relic technique 1 started: true
-4512 bar: 特殊技Ⅱ「じゃんけん宣告」
-4528 screenshot 90_nortia_1a
-4545 bar: じゃんけん――チョキ！
-4546 screenshot 90_nortia_1b
-4591 relic technique 2 started: true
-4591 bar: 必殺技「万界遊園」
-4625 screenshot 90_nortia_2a
-4660 screenshot 90_nortia_2b
-4708 screenshot 90_nortia_2c
-4775 relic technique 0 started: true
-4775 bar: 特殊技Ⅰ「欲望の鏡」
-4796 screenshot 90_lucifara_0b
-4841 relic technique 1 started: true
-4843 bar: 特殊技Ⅱ「黒翼円舞」
-4858 screenshot 90_lucifara_1a
-4876 screenshot 90_lucifara_1b
-4921 relic technique 2 started: true
-4921 bar: 必殺技「失楽女王・万願王冠」
-4955 screenshot 90_lucifara_2a
-4990 screenshot 90_lucifara_2b
-5038 screenshot 90_lucifara_2c
-5105 relic technique 0 started: true
-5105 bar: 特殊技Ⅰ「覇王崩拳」
-5126 screenshot 90_taika_0b
-5171 relic technique 1 started: true
-5171 bar: 特殊技Ⅱ「百家返し」
-5188 screenshot 90_taika_1a
-5206 screenshot 90_taika_1b
-5251 relic technique 2 started: true
-5253 bar: 必殺技「百錬超克天衝」
-5285 screenshot 90_taika_2a
-5308 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
-5320 screenshot 90_taika_2b
-5368 screenshot 90_taika_2c
-5435 relic technique 0 started: true
-5436 bar: 特殊技Ⅰ「英雄覚醒」
-5456 screenshot 90_mary_sue_0b
-5501 relic technique 1 started: true
-5501 bar: 特殊技Ⅱ「忘れていた切札」
-5518 screenshot 90_mary_sue_1a
-5536 screenshot 90_mary_sue_1b
-5583 relic technique 2 started: true
-5583 bar: 必殺技「万界英雄譚」
-5615 screenshot 90_mary_sue_2a
-5650 screenshot 90_mary_sue_2b
-5698 screenshot 90_mary_sue_2c
-5766 relic technique 0 started: true
-5767 bar: 特殊技Ⅰ「守護光翼」
-5786 screenshot 90_savior_0b
-5832 relic technique 1 started: true
-5833 bar: 特殊技Ⅱ「絶対救命」
-5848 screenshot 90_savior_1a
-5866 screenshot 90_savior_1b
-5911 relic technique 2 started: true
-5914 bar: 必殺技「万象救済」
-5945 screenshot 90_savior_2a
-5980 screenshot 90_savior_2b
-6014 screenshot 90_savior_2c
-6082 relic technique 0 started: true
-6082 bar: 特殊技Ⅰ「呪紋爪」
-6102 screenshot 90_gokuka_0b
-6147 relic technique 1 started: true
-6149 bar: 特殊技Ⅱ「千呪連鎖」
-6164 screenshot 90_gokuka_1a
-6182 screenshot 90_gokuka_1b
-6227 relic technique 2 started: true
-6229 bar: 必殺技「獄華開門」
-6261 screenshot 90_gokuka_2a
-6296 screenshot 90_gokuka_2b
-6344 screenshot 90_gokuka_2c
-6412 relic technique 0 started: true
-6412 bar: 特殊技Ⅰ「逆算術式」
-6432 screenshot 90_merlinus_0b
-6477 relic technique 1 started: true
-6478 bar: 特殊技Ⅱ「術理反証」
-6494 screenshot 90_merlinus_1a
-6512 screenshot 90_merlinus_1b
-6557 relic technique 2 started: true
-6557 bar: 必殺技「全法則術式化」
-6591 screenshot 90_merlinus_2a
-6626 screenshot 90_merlinus_2b
-6674 screenshot 90_merlinus_2c
-6741 relic technique 0 started: true
-6743 bar: 特殊技Ⅰ「深海電界」
-6762 screenshot 90_enkou_0b
-6807 relic technique 1 started: true
-6807 bar: 特殊技Ⅱ「圧壊渦潮」
-6824 screenshot 90_enkou_1a
-6842 screenshot 90_enkou_1b
-6887 relic technique 2 started: true
-6888 bar: 必殺技「原初深淵形態」
-6921 screenshot 90_enkou_2a
-6956 screenshot 90_enkou_2b
-7004 screenshot 90_enkou_2c
-7071 relic technique 0 started: true
-7073 bar: 特殊技Ⅰ「地脈破砕」
-7092 screenshot 90_kurma_0b
-7137 relic technique 1 started: true
-7137 bar: 特殊技Ⅱ「万晶砲台」
-7154 screenshot 90_kurma_1a
-7172 screenshot 90_kurma_1b
-7218 relic technique 2 started: true
-7218 bar: 必殺技「大地そのもの」
-7251 screenshot 90_kurma_2a
-7286 screenshot 90_kurma_2b
-7334 screenshot 90_kurma_2c
-7404 relic technique 0 started: true
-7404 bar: 特殊技Ⅰ「光速閃航」
-7422 screenshot 90_teia_0b
-7467 relic technique 1 started: true
-7467 bar: 特殊技Ⅱ「未来航路」
-7484 screenshot 90_teia_1a
-7502 screenshot 90_teia_1b
-7547 relic technique 2 started: true
-7547 bar: 必殺技「無限次元天航」
-7581 screenshot 90_teia_2a
-7616 screenshot 90_teia_2b
-7664 screenshot 90_teia_2c
-7709 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
-7732 relic technique 0 started: true
-7733 bar: 特殊技Ⅰ「潮声波」
-7752 screenshot 90_bahamut_0b
-7799 relic technique 1 started: true
-7799 bar: 特殊技Ⅱ「生命の返歌」
-7814 screenshot 90_bahamut_1a
-7832 screenshot 90_bahamut_1b
-7878 relic technique 2 started: true
-7878 bar: 必殺技「九洋共鳴」
-7911 screenshot 90_bahamut_2a
-7946 screenshot 90_bahamut_2b
-7991 screenshot 90_bahamut_2c
-8058 relic technique 0 started: true
-8060 bar: 特殊技Ⅰ「全態擬態」
-8079 screenshot 90_nun_0b
-8125 relic technique 1 started: true
-8125 bar: 特殊技Ⅱ「万形同化」
-8141 screenshot 90_nun_1a
-8159 screenshot 90_nun_1b
-8205 relic technique 2 started: true
-8205 bar: 必殺技「万象同体」
-8238 screenshot 90_nun_2a
-8273 screenshot 90_nun_2b
-8321 screenshot 90_nun_2c
-8388 relic technique 0 started: true
-8389 bar: 特殊技Ⅰ「因果針」
-8409 screenshot 90_arcana_0b
-8454 relic technique 1 started: true
-8455 bar: 特殊技Ⅱ「凶兆の収束」
-8471 screenshot 90_arcana_1a
-8489 screenshot 90_arcana_1b
-8534 relic technique 2 started: true
-8535 bar: 必殺技「唯一絶対の結末」
-8568 screenshot 90_arcana_2a
-8603 screenshot 90_arcana_2b
-8651 screenshot 90_arcana_2c
-8718 relic technique 0 started: true
-8719 bar: 特殊技Ⅰ「祖獣裂爪」
-8739 screenshot 90_eomaia_0b
-8785 relic technique 1 started: true
-8785 bar: 特殊技Ⅱ「万獣招来」
-8801 screenshot 90_eomaia_1a
-8819 screenshot 90_eomaia_1b
-8864 relic technique 2 started: true
-8864 bar: 必殺技「生命系譜の頂点」
-8898 screenshot 90_eomaia_2a
-8933 screenshot 90_eomaia_2b
-8981 screenshot 90_eomaia_2c
-9048 relic technique 0 started: true
-9048 bar: 特殊技Ⅰ「創造星弾」
-9069 screenshot 90_demiurgos_0b
-9114 relic technique 1 started: true
-9114 bar: 特殊技Ⅱ「独立世界」
-9131 screenshot 90_demiurgos_1a
-9149 screenshot 90_demiurgos_1b
-9194 relic technique 2 started: true
-9194 bar: 必殺技「無限世界原典」
-9228 screenshot 90_demiurgos_2a
-9263 screenshot 90_demiurgos_2b
-9311 screenshot 90_demiurgos_2c
-9378 relic technique 0 started: true
-9378 bar: 特殊技Ⅰ「捕食砲」
-9399 screenshot 90_hakyoku_0b
-9444 relic technique 1 started: true
-9444 bar: 特殊技Ⅱ「敗因解析」
-9461 screenshot 90_hakyoku_1a
-9479 screenshot 90_hakyoku_1b
-9524 relic technique 2 started: true
-9524 bar: 必殺技「終わらない超克」
-9558 screenshot 90_hakyoku_2a
-9593 screenshot 90_hakyoku_2b
-9642 screenshot 90_hakyoku_2c
-9709 relic technique 0 started: true
-9710 bar: 特殊技Ⅰ「天敵識別」
-9730 screenshot 90_shinra_0b
-9777 relic technique 1 started: true
-9777 bar: 特殊技Ⅱ「法則喰い」
-9792 screenshot 90_shinra_1a
-9810 screenshot 90_shinra_1b
-9856 relic technique 2 started: true
-9856 bar: 必殺技「存在の反証」
-9889 screenshot 90_shinra_2a
-9924 screenshot 90_shinra_2b
-9972 screenshot 90_shinra_2c
-10040 relic technique 0 started: true
-10041 bar: 特殊技Ⅰ「異界分岐」
-10060 screenshot 90_ain_sof_aur_0b
-10105 relic technique 1 started: true
-10105 bar: 特殊技Ⅱ「同位体合流」
-10110 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
-10122 screenshot 90_ain_sof_aur_1a
-10140 screenshot 90_ain_sof_aur_1b
-10186 relic technique 2 started: true
-10186 bar: 必殺技「無限可能性統合」
-10219 screenshot 90_ain_sof_aur_2a
-10254 screenshot 90_ain_sof_aur_2b
-10302 screenshot 90_ain_sof_aur_2c
-10369 relic technique 0 started: true
-10370 bar: 特殊技Ⅰ「罪業吸収」
-10390 screenshot 90_angra_mainyu_0b
-10435 relic technique 1 started: true
-10437 bar: 特殊技Ⅱ「七罪天蓋」
-10452 screenshot 90_angra_mainyu_1a
-10470 screenshot 90_angra_mainyu_1b
-10515 relic technique 2 started: true
-10515 bar: 必殺技「万悪抱擁」
-10549 screenshot 90_angra_mainyu_2a
-10584 screenshot 90_angra_mainyu_2b
-10632 screenshot 90_angra_mainyu_2c
-10699 relic technique 0 started: true
-10701 bar: 特殊技Ⅰ「母樹縛根」
-10720 screenshot 90_magna_mater_0b
-10765 relic technique 1 started: true
-10767 bar: 特殊技Ⅱ「生命軍団」
-10782 screenshot 90_magna_mater_1a
-10800 screenshot 90_magna_mater_1b
-10845 relic technique 2 started: true
-10846 bar: 必殺技「万象生命創世」
-10879 screenshot 90_magna_mater_2a
-10914 screenshot 90_magna_mater_2b
-10962 screenshot 90_magna_mater_2c
-11029 relic technique 0 started: true
-11031 bar: 特殊技Ⅰ「円環刃」
-11050 screenshot 90_ouroboros_0b
-11095 relic technique 1 started: true
-11096 bar: 特殊技Ⅱ「初めに戻る」
-11112 screenshot 90_ouroboros_1a
-11130 screenshot 90_ouroboros_1b
-11175 relic technique 2 started: true
-11177 bar: 必殺技「始終同一」
-11209 screenshot 90_ouroboros_2a
-11244 screenshot 90_ouroboros_2b
-11292 screenshot 90_ouroboros_2c
-11359 relic technique 0 started: true
-11360 bar: 特殊技Ⅰ「世界根」
-11380 screenshot 90_yggdrasil_0b
-11425 relic technique 1 started: true
-11427 bar: 特殊技Ⅱ「九界霊葉」
-11442 screenshot 90_yggdrasil_1a
-11460 screenshot 90_yggdrasil_1b
-11505 relic technique 2 started: true
-11508 bar: 必殺技「世界生命の大樹冠」
-11539 screenshot 90_yggdrasil_2a
-11574 screenshot 90_yggdrasil_2b
-11603 screenshot 90_yggdrasil_2c
-11670 relic technique 0 started: true
-11672 bar: 特殊技Ⅰ「逆さの決まり」
-11691 screenshot 90_miyohime_0b
-11738 relic technique 1 started: true
-11738 bar: 特殊技Ⅱ「法則交換」
-11753 screenshot 90_miyohime_1a
-11771 screenshot 90_miyohime_1b
-11819 relic technique 2 started: true
-11819 bar: 必殺技「全存在法則再定義」
-11850 screenshot 90_miyohime_2a
-11885 screenshot 90_miyohime_2b
-11933 screenshot 90_miyohime_2c
-12000 relic technique 0 started: true
-12000 bar: 特殊技Ⅰ「玩具の約束」
-12021 screenshot 90_innocence_0b
-12066 relic technique 1 started: true
-12068 bar: 特殊技Ⅱ「お人形箱」
-12083 screenshot 90_innocence_1a
-12101 screenshot 90_innocence_1b
-12146 relic technique 2 started: true
-12146 bar: 必殺技「世界はわたしのおもちゃ」
-12180 screenshot 90_innocence_2a
-12215 screenshot 90_innocence_2b
-12263 screenshot 90_innocence_2c
-12331 relic technique 0 started: true
-12331 bar: 特殊技Ⅰ「城壁砕拳」
-12351 screenshot 90_brutality_0b
-12396 relic technique 1 started: true
-12396 bar: 特殊技Ⅱ「万象殴滅」
-12413 screenshot 90_brutality_1a
-12431 screenshot 90_brutality_1b
-12476 relic technique 2 started: true
-12476 bar: 必殺技「万象を殴り砕く拳」
-12508 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
-12510 screenshot 90_brutality_2a
-12545 screenshot 90_brutality_2b
-12595 screenshot 90_brutality_2c
-12662 relic technique 0 started: true
-12665 bar: 特殊技Ⅰ「慈愛の花」
-12683 screenshot 90_cursed_love_0b
-12729 relic technique 1 started: true
-12729 bar: 特殊技Ⅱ「悲劇の継章」
-12745 screenshot 90_cursed_love_1a
-12763 screenshot 90_cursed_love_1b
-12808 relic technique 2 started: true
-12809 bar: 必殺技「愛と悲劇の永遠」
-12842 screenshot 90_cursed_love_2a
-12877 screenshot 90_cursed_love_2b
-12925 screenshot 90_cursed_love_2c
-12992 relic technique 0 started: true
-12992 bar: 特殊技Ⅰ「診断針」
-13013 screenshot 90_relentless_research_0b
-13058 relic technique 1 started: true
-13058 bar: 特殊技Ⅱ「強制適応」
-13075 screenshot 90_relentless_research_1a
-13093 screenshot 90_relentless_research_1b
-13138 relic technique 2 started: true
-13140 bar: 必殺技「全存在治療計画」
-13172 screenshot 90_relentless_research_2a
-13207 screenshot 90_relentless_research_2b
-13255 screenshot 90_relentless_research_2c
-13324 relic technique 0 started: true
-13324 bar: 特殊技Ⅰ「術式分裂」
-13343 screenshot 90_forbidden_arcana_0b
-13388 relic technique 1 started: true
-13388 bar: 特殊技Ⅱ「研究者の消失」
-13405 screenshot 90_forbidden_arcana_1a
-13423 screenshot 90_forbidden_arcana_1b
-13468 relic technique 2 started: true
-13469 bar: 必殺技「魔導そのもの」
-13502 screenshot 90_forbidden_arcana_2a
-13537 screenshot 90_forbidden_arcana_2b
-13585 screenshot 90_forbidden_arcana_2c
-13652 relic technique 0 started: true
-13654 bar: 特殊技Ⅰ「慈悲の拘束」
-13673 screenshot 90_fallen_savior_0b
-13718 relic technique 1 started: true
-13718 bar: 特殊技Ⅱ「神殺しの聖剣」
-13735 screenshot 90_fallen_savior_1a
-13753 screenshot 90_fallen_savior_1b
-13799 relic technique 2 started: true
-13799 bar: 必殺技「最後の断罪」
-13832 screenshot 90_fallen_savior_2a
-13867 screenshot 90_fallen_savior_2b
-13915 screenshot 90_fallen_savior_2c
-13982 relic technique 0 started: true
-13982 bar: 特殊技Ⅰ「救いの前借り」
-14001 screen jp.oror.reborn.waza.client.PactScreen in PLAY
-14021 screenshot 62_pact_screen
-14022 screen none in PLAY
-14023 bar: 契約を断った。何も起きない。
-14024 screenshot 90_sweet_pact_0b
-14069 relic technique 1 started: true
-14069 bar: 特殊技Ⅱ「契約の期限」
-14086 screenshot 90_sweet_pact_1a
-14104 screenshot 90_sweet_pact_1b
-14150 relic technique 2 started: true
-14151 bar: 必殺技「万未来所有」
-14183 screenshot 90_sweet_pact_2a
-14218 screenshot 90_sweet_pact_2b
-14266 screenshot 90_sweet_pact_2c
-14331 finished: complete (motions only)
+423 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+524 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+554 stand seed villagercraft-stand
+584 press selectWorld.create
+585 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+685 screenshot popup_ConfirmScreen
+685 press gui.yes
+686 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+714 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+714 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+714 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+714 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+714 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+715 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+715 chat: OrorTester has made the advancement [Suit Up]
+715 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+715 chat: OrorTester has made the advancement [Ice and Fire]
+715 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+756 screen none in LOADING
+764 stand at 120 68 -200 biome minecraft:dark_forest
+765 chat: Your game mode has been updated to Creative Mode
+765 chat: Your game mode has been updated to Survival Mode
+799 chat: Battle dimension backup completed.
+1656 frame s01_stand after 540 ticks (not all drawn)
+1656 screenshot s01_stand
+1957 stand: the server's profiler started
+2156 stand 14000 fps 5 mspt 31.1 max 100.7 entities 351 mobs40 39 hostile 23 after 0 blows 0 stood 0 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=9/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:zombie=7/after 0/blows 0; 
+2156 stand idle hostile: minecraft:zombie dist 19.7 dy -6.0 seen false target none moved 6.1 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+2156 stand kinds: minecraft:item=86 (oldest 67s) minecraft:skeleton=46 (oldest 64s) minecraft:zombie=33 (oldest 65s) minecraft:pillager=23 (oldest 0s) minecraft:cod=20 (oldest 62s) minecraft:sheep=16 (oldest 67s) minecraft:spider=13 (oldest 62s) mowziesmobs:lantern=12 (oldest 63s) minecraft:chicken=11 (oldest 67s) minecraft:vindicator=10 (oldest 0s) minecraft:pig=9 (oldest 67s) iceandfire:pixie=7 (oldest 67s) minecraft:glow_squid=6 (oldest 66s) lootr:lootr_minecart=6 (oldest 47s) minecraft:squid=5 (oldest 65s) minecraft:cow=5 (oldest 64s) minecraft:axolotl=5 (oldest 66s) minecraft:witch=4 (oldest 0s) friendsandfoes:copper_golem=3 (oldest 0s) minecraft:creeper=3 (oldest 22s) minecraft:bat=3 (oldest 67s) minecraft:silverfish=3 (oldest 0s) artifacts:mimic=3 (oldest 50s) minecraft:enderman=2 (oldest 56s) minecraft:dolphin=2 (oldest 66s) 
+2156 stand items: minecraft:moss_carpet=44 (age 1294, water 10) minecraft:wheat_seeds=16 (age 1267, water 4) minecraft:azalea=8 (age 1224, water 3) minecraft:flowering_azalea=4 (age 1268, water 1) minecraft:redstone=1 (age -32768, never 1) minecraft:oak_sapling=1 (age 902) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:dark_oak_sapling=1 (age 0) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:stick=1 (age 903) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) irons_spellbooks:common_ink=1 (age -32768, never 1) 
+2156 stand spawn caps: chunks 289 monster 103/105 creature 46/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 2/15 friendsandfoes:rascals 0/1
+2356 stand 14000 fps 6 mspt 30.3 max 87.7 entities 355 mobs40 42 hostile 24 after 1 blows 0 stood 1 noblow 0 spin 0 | iceandfire:pixie=6/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=10/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:zombie=7/after 1/blows 0/stood 1; mowziesmobs:lantern=5/after 0/blows 0; 
+2356 stand odd: minecraft:zombie after the player but stood dist 19.8 moved 0.2 seen false noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 107, 62, -186
+2356 stand spawn caps: chunks 289 monster 105/105 creature 47/10 ambient 16/15 axolotls 5/5 underground_water_creature 6/5 water_creature 7/5 water_ambient 20/20 friendsandfoes:glares 2/15 friendsandfoes:rascals 0/1
+2556 stand 14000 fps 6 mspt 35.4 max 128.2 entities 381 mobs40 36 hostile 21 after 1 blows 0 stood 1 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=9/after 0/blows 0; minecraft:zombie=6/after 1/blows 0/stood 1; 
+2556 stand odd: minecraft:zombie after the player but stood dist 19.8 moved 0.0 seen false noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 107, 62, -186
+2556 stand idle hostile: minecraft:creeper dist 21.8 dy 7.0 seen false target none moved 2.4 noAi false persistent false goals [] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+2556 stand idle hostile: minecraft:zombie dist 19.7 dy 4.0 seen false target none moved 10.0 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+2556 stand idle hostile: minecraft:zombie dist 21.5 dy 2.0 seen false target none moved 6.6 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+2556 stand spawn caps: chunks 289 monster 104/105 creature 47/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 5/5 water_ambient 20/20 friendsandfoes:glares 2/15 friendsandfoes:rascals 0/1
+2757 stand 14000 fps 5 mspt 31.1 max 142.3 entities 393 mobs40 36 hostile 20 after 1 blows 0 stood 1 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=6/after 0/blows 0; minecraft:spider=4/after 0/blows 0; minecraft:zombie=8/after 1/blows 0/stood 1; 
+2757 stand odd: minecraft:zombie after the player but stood dist 19.8 moved 0.0 seen false noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 107, 62, -186
+2757 stand idle hostile: minecraft:creeper dist 17.7 dy 8.0 seen false target none moved 5.4 noAi false persistent false goals [] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+2757 stand idle hostile: minecraft:zombie dist 11.5 dy 3.0 seen false target none moved 9.2 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+2757 stand spawn caps: chunks 289 monster 107/105 creature 48/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 2/15 friendsandfoes:rascals 0/1
+2956 stand 14000 fps 3 mspt 39.3 max 180.7 entities 444 mobs40 36 hostile 21 after 1 blows 0 stood 0 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:zombie=8/after 1/blows 0; 
+2956 stand idle hostile: minecraft:creeper dist 17.7 dy 8.0 seen false target none moved 0.0 noAi false persistent false goals [] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+2956 stand idle hostile: minecraft:zombie dist 14.6 dy 4.0 seen false target none moved 3.0 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+2956 stand spawn caps: chunks 289 monster 105/105 creature 51/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 3/15 friendsandfoes:rascals 0/1
+3156 stand 14000 fps 5 mspt 30.2 max 91.9 entities 445 mobs40 35 hostile 22 after 1 blows 0 stood 0 noblow 0 spin 0 | iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=6/after 0/blows 0; minecraft:spider=7/after 0/blows 0; minecraft:zombie=8/after 1/blows 0; 
+3156 stand idle hostile: minecraft:spider dist 13.8 dy 3.0 seen false target none moved 13.2 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+3156 stand idle hostile: minecraft:creeper dist 18.8 dy 8.0 seen false target none moved 2.4 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+3156 stand idle hostile: minecraft:zombie dist 19.5 dy -6.0 seen false target none moved 4.0 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+3156 stand kinds: minecraft:item=88 (oldest 117s) minecraft:pillager=54 (oldest 0s) minecraft:skeleton=41 (oldest 110s) minecraft:zombie=37 (oldest 105s) minecraft:vindicator=25 (oldest 0s) minecraft:cod=20 (oldest 112s) minecraft:spider=18 (oldest 112s) minecraft:sheep=16 (oldest 117s) minecraft:pig=13 (oldest 117s) mowziesmobs:lantern=12 (oldest 106s) lootr:lootr_minecart=12 (oldest 97s) minecraft:chicken=11 (oldest 117s) minecraft:squid=8 (oldest 0s) minecraft:glow_squid=8 (oldest 116s) minecraft:evoker=8 (oldest 0s) iceandfire:pixie=7 (oldest 117s) minecraft:cow=6 (oldest 114s) minecraft:witch=6 (oldest 0s) minecraft:villager=6 (oldest 0s) friendsandfoes:copper_golem=5 (oldest 0s) artifacts:mimic=5 (oldest 100s) minecraft:axolotl=5 (oldest 116s) iceandfire:hippocampus=4 (oldest 0s) minecraft:enderman=4 (oldest 106s) friendsandfoes:illusioner=3 (oldest 0s) 
+3156 stand items: minecraft:moss_carpet=44 (age 2293, water 10) minecraft:wheat_seeds=16 (age 2266, water 4) minecraft:azalea=8 (age 2223, water 3) minecraft:flowering_azalea=4 (age 2267, water 1) minecraft:oak_sapling=3 (age 1901) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:dark_oak_sapling=1 (age 0) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:stick=1 (age 1902) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) irons_spellbooks:common_ink=1 (age -32768, never 1) 
+3156 stand spawn caps: chunks 289 monster 105/105 creature 50/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 3/15 friendsandfoes:rascals 0/1
+3357 stand 14000 fps 4 mspt 30.6 max 71.3 entities 450 mobs40 35 hostile 21 after 2 blows 12 stood 1 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=5/after 0/blows 0; minecraft:spider=7/after 0/blows 0; minecraft:zombie=8/after 2/blows 12/stood 1; 
+3357 stand odd: minecraft:zombie after the player but stood dist 18.9 moved 0.5 seen true noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 107, 62, -187
+3357 stand idle hostile: minecraft:creeper dist 18.7 dy 8.0 seen false target none moved 0.0 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+3357 stand idle hostile: minecraft:spider dist 21.8 dy 3.0 seen false target none moved 9.3 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+3357 stand spawn caps: chunks 289 monster 106/105 creature 51/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 4/15 friendsandfoes:rascals 0/1
+3556 stand 14000 fps 5 mspt 28.2 max 65.5 entities 452 mobs40 36 hostile 21 after 2 blows 13 stood 1 noblow 0 spin 0 | iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=5/after 0/blows 0; minecraft:spider=8/after 0/blows 0; minecraft:zombie=7/after 2/blows 13/stood 1; 
+3556 stand odd: minecraft:zombie after the player but stood dist 18.5 moved 0.7 seen true noAi false navDone false hand iron_sword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 108, 62, -188
+3556 stand idle hostile: minecraft:zombie dist 21.8 dy 0.4 seen false target none moved 3.8 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+3556 stand idle hostile: minecraft:creeper dist 17.0 dy 7.4 seen false target none moved 3.9 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+3556 stand spawn caps: chunks 289 monster 107/105 creature 51/10 ambient 16/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 5/15 friendsandfoes:rascals 0/1
+3756 stand 14000 fps 5 mspt 28.6 max 97.2 entities 492 mobs40 35 hostile 19 after 2 blows 9 stood 0 noblow 0 spin 0 | iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:spider=8/after 0/blows 0; minecraft:zombie=7/after 2/blows 9; mowziesmobs:lantern=4/after 0/blows 0; 
+3756 stand idle hostile: minecraft:spider dist 21.0 dy 3.2 seen false target none moved 12.4 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+3756 stand idle hostile: minecraft:creeper dist 12.3 dy 6.0 seen false target none moved 4.9 noAi false persistent false goals [] targetGoals [NearestAttackableTargetGoal, HurtByTargetGoal]
+3756 stand spawn caps: chunks 289 monster 106/105 creature 53/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 5/15 friendsandfoes:rascals 0/1
+3777 frame s02_stand_night after 60 ticks
+3777 screenshot s02_stand_night
+3957 stand 14000 fps 4 mspt 31.9 max 104.6 entities 495 mobs40 37 hostile 20 after 3 blows 12 stood 0 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:creeper=1/after 1/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=4/after 0/blows 0; minecraft:spider=7/after 0/blows 0; minecraft:zombie=8/after 2/blows 12; mowziesmobs:lantern=4/after 0/blows 0; 
+3958 stand idle hostile: minecraft:spider dist 20.5 dy 2.1 seen false target none moved 5.1 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+3958 stand idle hostile: minecraft:spider dist 23.2 dy 4.0 seen false target none moved 5.9 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+3958 stand falling blocks: 1 (older than 5 s 0, still 0, no gravity 0) {supplementaries:ash=1}; first Block{supplementaries:ash}[layers=1] at 83.5 73.6 -262.5 age 0 motion (0.0, -0.15215840639999997, 0.0) tags []
+3958 stand spawn caps: chunks 289 monster 106/105 creature 53/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 5/15 friendsandfoes:rascals 0/1
+4156 stand 14000 fps 4 mspt 30.8 max 93.5 entities 511 mobs40 38 hostile 20 after 2 blows 8 stood 0 noblow 0 spin 0 | iceandfire:pixie=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=6/after 0/blows 0; minecraft:spider=6/after 0/blows 0; minecraft:zombie=8/after 2/blows 8; mowziesmobs:lantern=4/after 0/blows 0; 
+4156 stand idle hostile: minecraft:spider dist 22.4 dy 3.1 seen false target none moved 0.0 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+4156 stand idle hostile: minecraft:spider dist 23.9 dy 5.0 seen false target none moved 0.0 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+4156 stand kinds: minecraft:item=91 (oldest 167s) minecraft:pillager=66 (oldest 0s) minecraft:skeleton=56 (oldest 157s) minecraft:vindicator=35 (oldest 0s) minecraft:zombie=35 (oldest 152s) minecraft:cod=20 (oldest 162s) lootr:lootr_minecart=20 (oldest 147s) minecraft:sheep=18 (oldest 167s) minecraft:spider=17 (oldest 162s) minecraft:pig=13 (oldest 167s) mowziesmobs:lantern=12 (oldest 132s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 167s) artifacts:mimic=9 (oldest 151s) minecraft:squid=8 (oldest 0s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 167s) iceandfire:hippocampus=7 (oldest 0s) minecraft:cow=6 (oldest 164s) minecraft:witch=6 (oldest 0s) minecraft:villager=6 (oldest 0s) minecraft:glow_squid=5 (oldest 166s) lootr:item_frame=5 (oldest 0s) minecraft:enderman=5 (oldest 156s) friendsandfoes:glare=5 (oldest 144s) 
+4156 stand items: minecraft:moss_carpet=44 (age 3295, water 10) minecraft:wheat_seeds=16 (age 3268, water 4) minecraft:azalea=8 (age 3225, water 3) minecraft:flowering_azalea=4 (age 3269, water 1) minecraft:oak_sapling=3 (age 2903) minecraft:dirt=2 (age 120) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:dark_oak_sapling=1 (age 0) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:stick=1 (age 2904) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) 
+4156 stand spawn caps: chunks 289 monster 105/105 creature 53/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 5/15 friendsandfoes:rascals 0/1
+4356 stand 14000 fps 4 mspt 34.7 max 82.3 entities 516 mobs40 33 hostile 18 after 2 blows 15 stood 0 noblow 0 spin 0 | minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=5/after 0/blows 0; minecraft:spider=6/after 0/blows 0; minecraft:zombie=7/after 2/blows 15; 
+4356 stand idle hostile: minecraft:spider dist 22.2 dy 3.1 seen false target none moved 0.0 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+4356 stand idle hostile: minecraft:zombie dist 19.1 dy 5.0 seen false target none moved 7.8 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+4356 stand idle hostile: minecraft:spider dist 15.9 dy 4.0 seen false target none moved 14.0 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+4356 stand spawn caps: chunks 289 monster 105/105 creature 53/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 5/15 friendsandfoes:rascals 0/1
+4556 stand 14000 fps 4 mspt 32.0 max 107.8 entities 550 mobs40 31 hostile 17 after 3 blows 24 stood 0 noblow 0 spin 0 | iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=6/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:zombie=6/after 3/blows 24; 
+4556 stand idle hostile: minecraft:spider dist 16.1 dy 3.0 seen false target none moved 9.2 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, SpiderTargetGoal, SpiderTargetGoal, NearestAttackableTargetGoal]
+4556 stand idle hostile: minecraft:skeleton dist 17.2 dy 3.0 seen false target none moved 13.2 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+4556 stand spawn caps: chunks 289 monster 105/105 creature 58/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 6/15 friendsandfoes:rascals 0/1
+4756 stand 14000 fps 4 mspt 33.5 max 102.8 entities 565 mobs40 31 hostile 16 after 3 blows 27 stood 0 noblow 0 spin 0 | iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=6/after 0/blows 0; minecraft:spider=5/after 0/blows 0; minecraft:zombie=4/after 3/blows 27; mowziesmobs:lantern=4/after 0/blows 0; 
+4756 stand idle hostile: minecraft:skeleton dist 23.7 dy 0.9 seen false target none moved 9.2 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+4756 stand spawn caps: chunks 289 monster 105/105 creature 64/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 6/15 friendsandfoes:rascals 0/1
+4956 stand 14000 fps 4 mspt 32.3 max 98.2 entities 562 mobs40 30 hostile 16 after 4 blows 16 stood 1 noblow 0 spin 0 | awakened:stalker=1/after 1/blows 0; iceandfire:pixie=4/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:zombie=5/after 3/blows 16/stood 1; 
+4956 stand odd: minecraft:zombie after the player but stood dist 23.0 moved 0.4 seen false noAi false navDone false hand stone_longsword goals [AdvancedCombatGoal, AdvancedChasingGoal] at 102, 63, -189
+4956 stand idle hostile: minecraft:zombie dist 2.8 dy 2.0 seen false target none moved 1.5 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+4956 stand spawn caps: chunks 289 monster 105/105 creature 64/10 ambient 14/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 6/15 friendsandfoes:rascals 0/1
+5158 stand 14000 fps 2 mspt 37.0 max 76.6 entities 568 mobs40 30 hostile 14 after 5 blows 14 stood 0 noblow 1 spin 0 | awakened:stalker=1/after 1/blows 0/noblow 1; minecraft:cod=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:zombie=4/after 4/blows 14; 
+5158 stand odd: awakened:stalker next to the player, no blow dist 1.9 moved 14.9 seen true noAi false navDone false hand air goals [MeleeAttackGoal] at 119, 65, -189
+5158 stand kinds: minecraft:item=94 (oldest 217s) minecraft:pillager=71 (oldest 0s) minecraft:skeleton=63 (oldest 113s) minecraft:zombie=40 (oldest 201s) minecraft:vindicator=38 (oldest 0s) lootr:lootr_minecart=27 (oldest 197s) minecraft:sheep=23 (oldest 217s) minecraft:cod=20 (oldest 212s) minecraft:pig=17 (oldest 217s) minecraft:spider=15 (oldest 128s) mowziesmobs:lantern=12 (oldest 182s) artifacts:mimic=12 (oldest 201s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 217s) iceandfire:hippocampus=9 (oldest 0s) minecraft:squid=8 (oldest 0s) minecraft:cow=8 (oldest 214s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 217s) minecraft:witch=7 (oldest 0s) minecraft:enderman=7 (oldest 206s) friendsandfoes:glare=7 (oldest 194s) minecraft:glow_squid=6 (oldest 216s) efn:trigger=6 (oldest 213s) minecraft:villager=6 (oldest 0s) 
+5158 stand items: minecraft:moss_carpet=44 (age 4297, water 10) minecraft:wheat_seeds=16 (age 4270, water 4) minecraft:azalea=8 (age 4227, water 3) minecraft:flowering_azalea=4 (age 4271, water 1) minecraft:oak_sapling=3 (age 3710) minecraft:birch_sapling=2 (age 831) minecraft:dirt=2 (age 1122) minecraft:stick=2 (age 3711) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:dark_oak_sapling=1 (age 0) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) 
+5158 stand spawn caps: chunks 289 monster 105/105 creature 64/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 7/15 friendsandfoes:rascals 0/1
+5356 stand 14000 fps 3 mspt 27.9 max 58.6 entities 579 mobs40 28 hostile 13 after 1 blows 4 stood 0 noblow 0 spin 0 | minecraft:cod=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:zombie=3/after 1/blows 4; 
+5356 stand idle hostile: minecraft:zombie dist 19.3 dy -2.0 seen false target awakened:stalker moved 5.9 noAi false persistent false goals [WaterAvoidingRandomStrollGoal, AdvancedCombatGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+5356 stand idle hostile: awakened:stalker dist 1.3 dy 0.0 seen true target minecraft:zombie moved 2.9 noAi false persistent false goals [] targetGoals [HurtByTargetGoal*, NearestAttackableTargetGoal]
+5356 stand idle hostile: minecraft:zombie dist 1.0 dy 0.5 seen true target awakened:stalker moved 1.5 noAi false persistent false goals [AdvancedCombatGoal, AdvancedChasingGoal] targetGoals [HurtByTargetGoal*, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+5356 stand spawn caps: chunks 289 monster 105/105 creature 73/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 7/15 friendsandfoes:rascals 0/1
+5556 stand 14000 fps 2 mspt 35.3 max 73.2 entities 586 mobs40 29 hostile 13 after 2 blows 4 stood 0 noblow 0 spin 0 | awakened:stalker=1/after 1/blows 4; minecraft:cod=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=9/after 0/blows 0; minecraft:zombie=1/after 1/blows 0; 
+5556 stand spawn caps: chunks 289 monster 105/105 creature 73/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 7/15 friendsandfoes:rascals 0/1
+5758 stand 14000 fps 4 mspt 27.9 max 100.5 entities 588 mobs40 28 hostile 11 after 1 blows 3 stood 0 noblow 0 spin 0 | minecraft:cod=5/after 0/blows 0; minecraft:sheep=5/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:zombie=1/after 1/blows 3; 
+5758 stand spawn caps: chunks 289 monster 107/105 creature 73/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 7/15 friendsandfoes:rascals 0/1
+5956 stand 14000 fps 3 mspt 31.0 max 79.3 entities 587 mobs40 27 hostile 11 after 1 blows 8 stood 0 noblow 0 spin 0 | minecraft:cod=6/after 0/blows 0; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=7/after 0/blows 0; minecraft:zombie=2/after 1/blows 8; 
+5956 stand spawn caps: chunks 289 monster 107/105 creature 73/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 8/15 friendsandfoes:rascals 0/1
+6156 stand 14000 fps 7 mspt 22.8 max 57.1 entities 586 mobs40 34 hostile 10 after 1 blows 3 stood 0 noblow 0 spin 0 | minecraft:cod=12/after 0/blows 0; minecraft:sheep=4/after 0/blows 0; minecraft:skeleton=5/after 0/blows 0; minecraft:zombie=2/after 1/blows 3; 
+6156 stand kinds: minecraft:item=95 (oldest 267s) minecraft:pillager=71 (oldest 0s) minecraft:skeleton=70 (oldest 162s) minecraft:vindicator=38 (oldest 0s) lootr:lootr_minecart=28 (oldest 247s) minecraft:sheep=27 (oldest 267s) minecraft:zombie=24 (oldest 116s) minecraft:spider=21 (oldest 178s) minecraft:pig=21 (oldest 267s) minecraft:cod=20 (oldest 262s) iceandfire:hippocampus=15 (oldest 0s) artifacts:mimic=14 (oldest 251s) mowziesmobs:lantern=12 (oldest 232s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 267s) minecraft:cow=9 (oldest 264s) minecraft:squid=8 (oldest 0s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 267s) friendsandfoes:glare=8 (oldest 244s) minecraft:witch=7 (oldest 0s) minecraft:glow_squid=6 (oldest 266s) minecraft:villager=6 (oldest 0s) lootr:item_frame=5 (oldest 0s) minecraft:enderman=5 (oldest 256s) 
+6156 stand items: minecraft:moss_carpet=44 (age 5298, water 10) minecraft:wheat_seeds=16 (age 5271, water 4) minecraft:azalea=8 (age 5228, water 3) minecraft:flowering_azalea=4 (age 5272, water 1) minecraft:oak_sapling=3 (age 3710) minecraft:birch_sapling=2 (age 1832) minecraft:dirt=2 (age 2123) minecraft:stick=2 (age 3711) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:dark_oak_sapling=1 (age 0) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) 
+6156 stand spawn caps: chunks 289 monster 105/105 creature 74/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 8/15 friendsandfoes:rascals 0/1
+6356 stand 14000 fps 5 mspt 26.1 max 97.3 entities 569 mobs40 33 hostile 6 after 2 blows 6 stood 0 noblow 0 spin 0 | minecraft:cod=16/after 0/blows 0; minecraft:sheep=4/after 0/blows 0; minecraft:zombie=2/after 2/blows 6; 
+6356 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+6558 stand 14000 fps 6 mspt 23.5 max 82.8 entities 569 mobs40 31 hostile 5 after 1 blows 7 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:zombie=2/after 1/blows 7; 
+6558 stand idle hostile: minecraft:zombie dist 17.0 dy 2.1 seen false target none moved 3.3 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+6558 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 14/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+6756 stand 14000 fps 15 mspt 22.5 max 74.1 entities 573 mobs40 33 hostile 7 after 1 blows 5 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:zombie=4/after 1/blows 5; 
+6756 stand idle hostile: minecraft:zombie dist 20.0 dy 3.0 seen false target none moved 3.1 noAi false persistent false goals [RandomLookAroundGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+6756 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 8/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+6956 stand 14000 fps 5 mspt 22.6 max 44.8 entities 552 mobs40 33 hostile 7 after 1 blows 8 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:zombie=4/after 1/blows 8; 
+6956 stand idle hostile: minecraft:zombie dist 20.0 dy 3.0 seen false target none moved 0.0 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+6956 stand spawn caps: chunks 289 monster 104/105 creature 68/10 ambient 16/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+7156 stand 14000 fps 11 mspt 20.7 max 58.0 entities 512 mobs40 34 hostile 8 after 1 blows 6 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:zombie=4/after 1/blows 6; 
+7156 stand idle hostile: minecraft:zombie dist 16.2 dy 1.9 seen false target none moved 4.5 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+7156 stand kinds: minecraft:skeleton=77 (oldest 212s) minecraft:pillager=66 (oldest 0s) minecraft:item=37 (oldest 317s) minecraft:vindicator=35 (oldest 0s) minecraft:zombie=28 (oldest 164s) lootr:lootr_minecart=25 (oldest 297s) minecraft:sheep=22 (oldest 317s) minecraft:pig=21 (oldest 317s) minecraft:cod=20 (oldest 312s) iceandfire:hippocampus=15 (oldest 1s) artifacts:mimic=14 (oldest 301s) mowziesmobs:lantern=12 (oldest 244s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 317s) minecraft:cow=9 (oldest 314s) friendsandfoes:glare=9 (oldest 294s) minecraft:squid=8 (oldest 0s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 317s) minecraft:glow_squid=7 (oldest 36s) minecraft:spider=7 (oldest 228s) minecraft:witch=7 (oldest 41s) minecraft:villager=6 (oldest 0s) lootr:item_frame=5 (oldest 0s) minecraft:enderman=5 (oldest 266s) 
+7156 stand items: minecraft:moss_carpet=10 (age 5998, water 1) minecraft:oak_sapling=3 (age 4228) minecraft:birch_sapling=2 (age 2832) minecraft:dirt=2 (age 3123) minecraft:dark_oak_sapling=2 (age 954) minecraft:stick=2 (age 3711) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:wheat_seeds=1 (age 5945, water 1) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) minecraft:egg=1 (age 71) 
+7156 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+7356 stand 14000 fps 15 mspt 22.5 max 43.7 entities 502 mobs40 34 hostile 8 after 1 blows 1 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 1; 
+7356 stand idle hostile: minecraft:zombie dist 9.0 dy 2.4 seen false target none moved 8.8 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+7356 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+7556 stand 14000 fps 12 mspt 23.4 max 85.2 entities 502 mobs40 33 hostile 8 after 1 blows 4 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 4; 
+7556 stand idle hostile: minecraft:zombie dist 9.0 dy 3.0 seen false target none moved 6.6 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+7556 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+7756 stand 14000 fps 12 mspt 21.8 max 80.5 entities 504 mobs40 34 hostile 9 after 1 blows 8 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 8; 
+7756 stand idle hostile: minecraft:zombie dist 5.7 dy 3.0 seen false target none moved 3.8 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+7756 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+7956 stand 14000 fps 6 mspt 20.5 max 42.6 entities 508 mobs40 36 hostile 11 after 1 blows 5 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 5; 
+7956 stand idle hostile: minecraft:zombie dist 6.4 dy 3.3 seen false target none moved 5.2 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+7956 stand spawn caps: chunks 289 monster 106/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+8156 stand 14000 fps 16 mspt 19.7 max 48.8 entities 506 mobs40 37 hostile 12 after 1 blows 5 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 5; minecraft:spider=4/after 0/blows 0; 
+8156 stand idle hostile: minecraft:zombie dist 12.3 dy 4.0 seen false target none moved 7.1 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+8156 stand kinds: minecraft:skeleton=72 (oldest 220s) minecraft:pillager=66 (oldest 0s) minecraft:vindicator=35 (oldest 0s) minecraft:zombie=30 (oldest 214s) minecraft:item=28 (oldest 367s) lootr:lootr_minecart=25 (oldest 347s) minecraft:sheep=22 (oldest 367s) minecraft:pig=21 (oldest 367s) minecraft:cod=20 (oldest 362s) iceandfire:hippocampus=15 (oldest 1s) artifacts:mimic=14 (oldest 351s) mowziesmobs:lantern=12 (oldest 294s) minecraft:spider=12 (oldest 102s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 367s) minecraft:cow=9 (oldest 364s) friendsandfoes:glare=9 (oldest 344s) minecraft:squid=8 (oldest 0s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 367s) minecraft:glow_squid=7 (oldest 86s) minecraft:witch=7 (oldest 90s) minecraft:villager=6 (oldest 0s) lootr:item_frame=5 (oldest 0s) minecraft:axolotl=5 (oldest 366s) 
+8156 stand items: minecraft:dark_oak_sapling=4 (age 1952) minecraft:oak_sapling=3 (age 5226) minecraft:egg=3 (age 1069) minecraft:birch_sapling=2 (age 3830) minecraft:dirt=2 (age 4121) minecraft:stick=2 (age 3877) minecraft:redstone=1 (age -32768, never 1) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) irons_spellbooks:common_ink=1 (age -32768, never 1) minecraft:emerald=1 (age -32768, never 1) 
+8156 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 7/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+8356 stand 14000 fps 3 mspt 24.2 max 48.4 entities 505 mobs40 35 hostile 11 after 1 blows 8 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 8; 
+8356 stand idle hostile: minecraft:zombie dist 18.4 dy 3.0 seen false target none moved 9.7 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+8356 stand spawn caps: chunks 289 monster 106/105 creature 68/10 ambient 14/15 axolotls 5/5 underground_water_creature 6/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+8556 stand 14000 fps 9 mspt 19.4 max 60.3 entities 505 mobs40 33 hostile 9 after 1 blows 6 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 6; 
+8556 stand idle hostile: minecraft:zombie dist 9.8 dy 2.9 seen false target none moved 9.1 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+8556 stand spawn caps: chunks 289 monster 105/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 9/15 friendsandfoes:rascals 0/1
+8756 stand 14000 fps 15 mspt 20.2 max 91.5 entities 506 mobs40 33 hostile 9 after 1 blows 6 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 6; minecraft:zombie=4/after 0/blows 0; 
+8756 stand idle hostile: minecraft:zombie dist 8.5 dy 3.0 seen false target none moved 2.7 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+8756 stand spawn caps: chunks 289 monster 106/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 10/15 friendsandfoes:rascals 0/1
+8956 stand 14000 fps 5 mspt 22.4 max 98.0 entities 506 mobs40 32 hostile 7 after 1 blows 8 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 8; 
+8956 stand idle hostile: minecraft:zombie dist 23.3 dy 2.9 seen false target none moved 15.5 noAi false persistent false goals [] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+8956 stand spawn caps: chunks 289 monster 106/105 creature 68/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 10/15 friendsandfoes:rascals 0/1
+9156 stand 14000 fps 13 mspt 21.3 max 51.9 entities 506 mobs40 32 hostile 7 after 1 blows 6 stood 0 noblow 0 spin 0 | minecraft:cod=17/after 0/blows 0; minecraft:drowned=1/after 1/blows 6; 
+9156 stand idle hostile: minecraft:zombie dist 18.1 dy 2.8 seen false target none moved 5.3 noAi false persistent false goals [WaterAvoidingRandomStrollGoal] targetGoals [HurtByTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal, NearestAttackableTargetGoal]
+9156 stand kinds: minecraft:pillager=66 (oldest 0s) minecraft:skeleton=57 (oldest 120s) minecraft:zombie=41 (oldest 147s) minecraft:vindicator=35 (oldest 0s) minecraft:item=26 (oldest 417s) lootr:lootr_minecart=25 (oldest 397s) minecraft:sheep=22 (oldest 417s) minecraft:pig=21 (oldest 417s) minecraft:cod=20 (oldest 412s) iceandfire:hippocampus=15 (oldest 1s) artifacts:mimic=14 (oldest 401s) minecraft:spider=13 (oldest 152s) mowziesmobs:lantern=12 (oldest 344s) minecraft:evoker=11 (oldest 0s) minecraft:chicken=11 (oldest 417s) friendsandfoes:glare=10 (oldest 394s) minecraft:cow=9 (oldest 414s) minecraft:squid=8 (oldest 0s) friendsandfoes:copper_golem=8 (oldest 0s) iceandfire:pixie=8 (oldest 417s) minecraft:witch=7 (oldest 18s) minecraft:villager=6 (oldest 0s) minecraft:enderman=6 (oldest 266s) minecraft:glow_squid=5 (oldest 136s) lootr:item_frame=5 (oldest 0s) 
+9156 stand items: minecraft:dark_oak_sapling=4 (age 2954) minecraft:egg=3 (age 2071) minecraft:birch_sapling=2 (age 4832) minecraft:dirt=2 (age 5123) minecraft:stick=2 (age 4879) minecraft:redstone=1 (age -32768, never 1) minecraft:oak_sapling=1 (age 3710) minecraft:amethyst_shard=1 (age -32768, never 1) minecraft:gold_nugget=1 (age -32768, never 1) minecraft:diamond=1 (age -32768, never 1) minecraft:lapis_lazuli=1 (age -32768, never 1) minecraft:book=1 (age -32768, never 1) minecraft:glowstone_dust=1 (age -32768, never 1) irons_spellbooks:common_ink=1 (age -32768, never 1) minecraft:emerald=1 (age -32768, never 1) 
+9156 stand spawn caps: chunks 289 monster 105/105 creature 70/10 ambient 15/15 axolotls 5/5 underground_water_creature 5/5 water_creature 8/5 water_ambient 20/20 friendsandfoes:glares 10/15 friendsandfoes:rascals 0/1
+9176 stand: profile of 7220 ticks over 361.0 s saved
+9176 stand: blows on the player by kind over the window [minecraft:zombie=237, minecraft:drowned=58, awakened:stalker=9, minecraft:creeper=1]
+9216 audit stand end at 117, 61, -171 chunks 0 unbuilt 0 integrity {"compared":0,"differ":0,"nearPalace":0,"pairs":{},"worstChunks":{}} mspt 21.5 max 50.4 entities 508 near 253 [minecraft:zombie=43, minecraft:skeleton=32, minecraft:item=26, minecraft:cod=20, minecraft:spider=13, mowziesmobs:lantern=12, minecraft:sheep=12, friendsandfoes:glare=10, minecraft:squid=8, iceandfire:pixie=8]
+9356 finished: complete (stand)
