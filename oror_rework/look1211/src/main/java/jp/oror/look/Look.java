@@ -493,6 +493,14 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("motions") && t >= 240) {
+            if (t == 240) {
+                int end = motionScenes(mc, 260);
+                PLAN.put(end, () -> finish(mc, "complete (motions only)"));
+                note("motions only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("relics") && t >= 240) {
             // the stage stands and the player has joined (ticks 2 to 200): the capital's tour and the rest are left out
             if (t == 240) {
@@ -1840,6 +1848,54 @@ public final class Look {
         });
         note("relic scenes planned to tick " + (g + 80));
         return g + 85;
+    }
+
+    /** (r117) All 123 techniques, how the body goes with them: from before and a little aside, while it gathers, at the stroke, and at the last movement. */
+    private static int motionScenes(Minecraft mc, int from) {
+        int at = from;
+        Class<?> v9;
+        List<String> weapons = new java.util.ArrayList<>();
+        try {
+            v9 = Class.forName("jp.oror.reborn.relic.RelicV9");
+            for (Object k : ((java.util.Map<?, ?>) v9.getField("RELICS").get(null)).keySet()) {
+                if (k.toString().endsWith("_weapon")) {
+                    weapons.add(k.toString());
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            note("motions: " + ex);
+            return at;
+        }
+        for (String w : weapons) {
+            int t0 = at;
+            PLAN.put(t0, () -> {
+                relicStage(mc, w);
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            });
+            at += 22;
+            for (int slot = 0; slot < 3; slot++) {
+                int windup, forming, s = slot, a = at;
+                try {
+                    Object t = ((Object[]) v9.getMethod("of", String.class).invoke(null, w))[slot];
+                    windup = ((Number) t.getClass().getMethod("windup").invoke(t)).intValue();
+                    forming = ((Number) t.getClass().getMethod("forming").invoke(t)).intValue();
+                } catch (ReflectiveOperationException | RuntimeException ex) {
+                    note("motions " + w + "#" + slot + ": " + ex);
+                    continue;
+                }
+                String name = "90_" + w.replace("_weapon", "") + "_" + slot;
+                PLAN.put(a, () -> relicStart(mc, s));
+                if (slot > 0) {
+                    PLAN.put(a + windup / 2, () -> shot(mc, name + "a"));
+                }
+                PLAN.put(a + windup + 1, () -> shot(mc, name + "b"));
+                if (slot == 2) {
+                    PLAN.put(a + windup + forming + 1, () -> shot(mc, name + "c"));
+                }
+                at = a + windup + (slot == 2 ? forming : 0) + 46;
+            }
+        }
+        return at + 20;
     }
 
     /** (r117) Five crowning attacks through their acts: the stance, the gathering, the cut in black and white, the silence, the breaking, what is left. */

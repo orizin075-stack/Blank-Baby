@@ -86,6 +86,7 @@ public final class RelicUltimate {
         if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
             jp.oror.reborn.movie.Movies.art(sp, info.character, info.name == null ? "" : info.name, reach);
         }
+        RelicMotion.crown(sl, p, info.character);
         RelicFx.send(p, HUSH, colour, p.position(), dir, 24.0F, 58, 0, 0, "");
         // 0–20: the stance
         RelicFx.send(p, 4, colour, p.position().add(0, 0.05, 0), new Vec3(0, 1, 0), 5.0F, 125, 1.0F, 0, "");

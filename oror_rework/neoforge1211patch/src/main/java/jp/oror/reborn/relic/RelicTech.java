@@ -146,6 +146,7 @@ public final class RelicTech {
         }
         Cast c = new Cast(p, t, now, now + t.windup());
         CASTS.put(p.getUUID(), c);
+        RelicMotion.stand(p, t);
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null && !speed.hasModifier(STANCE)) {
             speed.addTransientModifier(new AttributeModifier(STANCE, t.slot == 2 ? -0.6 : -0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -235,9 +236,9 @@ public final class RelicTech {
                         endCast(sl, p, c, 1);
                         continue;
                     }
-                    if (!c.animated && now >= c.release - 6) {
+                    if (!c.animated && now >= c.release - RelicMotion.before(c.t)) {
                         c.animated = true;
-                        Ef.play(p, c.t.anim);
+                        RelicMotion.stroke(sl, p, c.t);
                     }
                     if (now >= c.release) {
                         release(sl, p, c);
@@ -1030,6 +1031,7 @@ public final class RelicTech {
             "GUILLOTINE_AXE", "THE_GUILLOTINE",
             "SPEAR_SLASH", "SPEAR_TWOHAND_AUTO2",
             "SPEAR_THRUST", "SPEAR_DASH");
+        private static java.lang.invoke.MethodHandle byKey;
         static int played;
         static String playWhy = "";
 
@@ -1123,6 +1125,22 @@ public final class RelicTech {
             }
             Object a = null;
             try {
+                if (name.indexOf(':') > 0) {                            // (r117) any animation of the pack, by the name it is registered with
+                    if (byKey == null) {
+                        byKey = java.lang.invoke.MethodHandles.publicLookup().findStatic(Class.forName("yesman.epicfight.api.animation.AnimationManager"), "byKey",
+                            java.lang.invoke.MethodType.methodType(Class.forName("yesman.epicfight.api.animation.AnimationManager$AnimationAccessor"), String.class));
+                    }
+                    try {
+                        a = byKey.invoke(name);
+                    } catch (Throwable ex) {
+                        a = null;
+                    }
+                    if (a == null) {
+                        MISSING.add(name);
+                    }
+                    FOUND.put(name, a);
+                    return a;
+                }
                 Field f = animations.getField(name);
                 a = f.get(null);
             } catch (ReflectiveOperationException | LinkageError | RuntimeException ex) {

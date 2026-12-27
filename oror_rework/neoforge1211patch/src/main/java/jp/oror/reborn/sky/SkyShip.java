@@ -685,7 +685,7 @@ public final class SkyShip extends Entity {
             // round about it, its side to it: nearer when it is far, wider when it is close
             double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
             float to = (float) Math.toDegrees(Math.atan2(-dx, dz)), off = (float) Mth.clamp(90 - (far - keep) * 2.2, 25, 130);
-            if (o == Order.HELP && this.tickCount % 900 < 300 && !p.under.isEmpty()) {      // now and then straight over them, and what she has under her keel falls
+            if (o == Order.HELP && this.tickCount % 700 < 260 && !p.under.isEmpty()) {      // now and then straight over them, and what she has under her keel falls
                 go(FAST * .8, to, low + 4, 0.16);
                 return;
             }
@@ -808,9 +808,9 @@ public final class SkyShip extends Entity {
                 this.flak++;
             }
         }
-        if (!p.under.isEmpty() && !up && this.tickCount >= this.underNext && Math.abs(on.x) < 9 && Math.abs(on.z) < 16 && on.y < -10 && clear(l, x)) {
-            this.underNext = this.tickCount + 14;
-            Vec3 from = world(p.under.get(this.tickCount / 14 % p.under.size()));
+        if (!p.under.isEmpty() && !up && this.tickCount >= this.underNext && Math.abs(on.x) < 10 && Math.abs(on.z) < 20 && on.y < -10 && clear(l, x)) {
+            this.underNext = this.tickCount + 5;                          // a stick of them, close together (seen: two bombs a second did less than the broadsides she gave up for them)
+            Vec3 from = world(p.under.get(this.tickCount / 5 % p.under.size()));
             if (shell(l, from, new Vec3(x.getX(), x.getY(), x.getZ()), 0.9, 4F, 30F, 45F, 5F, "mortar_shell")) {
                 this.bombs++;
             }

@@ -164,6 +164,9 @@ public final class SkyShipTest {
                 r.stage = 4;
             }
             case 4, 5 -> {
+                if (now - r.since < 60) {                                // (the pack makes a beast now and then three times as strong: here all five are alike)
+                    r.foes.stream().filter(m -> m.isAlive() && m.getHealth() > (r.stage == 4 ? 900 : 150)).forEach(m -> m.setHealth(r.stage == 4 ? 900 : 150));
+                }
                 long left = r.foes.stream().filter(Mob::isAlive).count();
                 if (left > 0 && now - r.since < 1800) {
                     return;

@@ -199,7 +199,7 @@ public final class RelicTest {
         started = level.getGameTime();
         EXTRA.put("punishClock", punishClock());
         EXTRA.put("enchant", enchantCheck());
-        EXTRA.put("anims", RelicTech.Ef.census());
+        EXTRA.put("anims", RelicTech.Ef.census() + "; " + RelicMotion.census());
         LOG.info("RELIC-START {} jobs in {} lanes at {}", all.size(), LANES, o);
         return 1;
     }
