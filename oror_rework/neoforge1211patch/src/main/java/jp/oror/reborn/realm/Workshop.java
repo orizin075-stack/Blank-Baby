@@ -296,7 +296,7 @@ final class Workshop {
             order(l, p, lot);
             Post mill = new Post(Job.MILL, lot), press = new Post(Job.PRESS, lot), mix = new Post(Job.MIX, lot), saw = new Post(Job.SAW, lot), roast = new Post(Job.ROAST, lot);
             List<BlockPos> cranks = new ArrayList<>(), trays = new ArrayList<>(), presses = new ArrayList<>();
-            BlockPos[] fire = new BlockPos[1];
+            BlockPos[] fire = new BlockPos[1], fan = new BlockPos[1];
             for (Plan.Part q : p.parts) {
                 BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
                 switch (id(q.state())) {
@@ -305,6 +305,7 @@ final class Workshop {
                     case CREATE + "mechanical_press" -> presses.add(at);
                     case CREATE + "mechanical_saw" -> saw.at.add(at);
                     case "minecraft:campfire" -> fire[0] = at;
+                    case CREATE + "encased_fan" -> fan[0] = at;
                     case CREATE + "basin" -> mix.at.add(at);
                     case CREATE + "hand_crank" -> cranks.add(at);
                     default -> {
@@ -325,7 +326,9 @@ final class Workshop {
                     continue;
                 }
                 if (m.job != Job.PRESS) {
-                    m.crank = cranks.stream().min(Comparator.comparingDouble(c -> c.distSqr(m.at.get(0)))).orElse(null);
+                    // (seen: the crank nearest the tray before the fire was the mixer's; whoever roasted turned that, and the wrong way round: no meat, and no alloy either)
+                    BlockPos of = m.job == Job.ROAST && fan[0] != null ? fan[0] : m.at.get(0);
+                    m.crank = cranks.stream().min(Comparator.comparingDouble(c -> c.distSqr(of))).orElse(null);
                     if (m.crank == null) {
                         continue;
                     }
@@ -389,7 +392,7 @@ final class Workshop {
             Mob m = people.stream().min(Comparator.comparingDouble(q -> q.distanceToSqr(c.getX(), c.getY(), c.getZ()))).orElseThrow();
             people.remove(m);
             p.hand = new Crew.Hand(m);
-            p.hand.indoors = true;
+            p.hand.indoors = p.lot.box(1);
             p.shifts = 0;
             have++;
         }

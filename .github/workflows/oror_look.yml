@@ -188,6 +188,7 @@ jobs:
             ls -la $RUNNER_TEMP/look.jfr
           fi
           mkdir -p $OUT/crash-reports; cp $G/crash-reports/* $OUT/crash-reports/ 2>/dev/null || true
+          for c in $G/crash-reports/*.txt $G/hs_err*.log; do [ -f "$c" ] && { echo "== $c"; head -n 90 "$c"; }; done || true
           tail -n 200 $RUNNER_TEMP/client.out > $OUT/stdout-tail.txt 2>/dev/null || true
           L=$G/logs/latest.log
           if [ -f $L ]; then
@@ -204,7 +205,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for i in 1 2 3 4; do
-            git fetch -q origin "${GITHUB_REF_NAME}"
+            # (r116: once the line to GitHub hung for an hour, broke off, and everything the client had shown was lost)
+            timeout 240 git fetch -q --depth=1 origin "${GITHUB_REF_NAME}" || { sleep 10; continue; }
             git reset -q FETCH_HEAD
             git add -A -f "$OUT"
             git diff --cached --quiet && exit 0
