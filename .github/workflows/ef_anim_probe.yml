@@ -44,6 +44,20 @@ jobs:
           C=$(unzip -l "$J" | awk '{print $4}' | grep -E '/TrailInfo\.class|ItemSkins?[A-Za-z]*\.class' | sed 's/.class$//;s#/#.#g'); echo "classes $C"
           for c in $C; do echo "== $c"; javap -p -c -cp "$J" "$c" | grep -E '^  (public|private|static|protected)|ldc .*String|getstatic.*PARTICLE|fconst|ldc .*float' | head -90; done
           unzip -l "$J" | awk '{print $4}' | grep -E 'textures/particle/.*(trail|swing)' | head -20
+      - name: Which way a trail's picture lies
+        run: |
+          J=$(ls "$RUNNER_TEMP"/p/epic-fight-*.jar); pip install -q pillow
+          python3 - "$J" <<'PY'
+          import io, sys, zipfile
+          from PIL import Image
+          z = zipfile.ZipFile(sys.argv[1])
+          for n in ('assets/epicfight/textures/particle/swing_trail.png', 'assets/epicfight/textures/particle/swordmaster_trail.png'):
+              if n not in z.namelist(): print('no', n); continue
+              im = Image.open(io.BytesIO(z.read(n))).convert('RGBA'); w, h = im.size; p = im.load(); print(n, w, h)
+              g = lambda x, y: p[x, y][3] * sum(p[x, y][:3]) // 765
+              print('across (u)', [sum(g(x * w // 16, y) for y in range(h)) // h for x in range(16)]); print('down (v)', [sum(g(x, y * h // 16) for x in range(w)) // w for y in range(16)])
+          PY
+          C=$(unzip -l "$J" | awk '{print $4}' | grep -E '/[A-Za-z]*TrailParticle\.class' | sed 's/.class$//;s#/#.#g'); for c in $C; do echo "== $c"; javap -p -c -cp "$J" "$c" | awk '/void render\(|void m_5744_/,/return$/' | grep -E 'setUv|addVertex|fconst|setColor|Field .*(Corner|start|end|Alpha|alpha)' | head -60; done
       - name: Names in code
         run: |
           J=$(ls "$RUNNER_TEMP"/p/epic-fight-*.jar)
