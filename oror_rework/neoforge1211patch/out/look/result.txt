@@ -1,170 +1,530 @@
-232 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-333 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-393 press selectWorld.create
-394 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-494 screenshot popup_ConfirmScreen
-494 press gui.yes
-495 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-519 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-519 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-519 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-519 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-519 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-519 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-520 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-521 chat: OrorTester has made the advancement [Suit Up]
-521 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-521 chat: OrorTester has made the advancement [Ice and Fire]
-669 screen none in LOADING
-678 chat: Your game mode has been updated to Creative Mode
-699 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-710 stage at 288 99 -224
-869 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, friendsandfoes:crab -> com.faboslav.friendsandfoes.common.client.render.entity.renderer.CrabEntityRenderer holding 0 minecraft:air, friendsandfoes:crab -> com.faboslav.friendsandfoes.common.client.render.entity.renderer.CrabEntityRenderer holding 0 minecraft:air, friendsandfoes:crab -> com.faboslav.friendsandfoes.common.client.render.entity.renderer.CrabEntityRenderer holding 0 minecraft:air]
-909 rooms only: planned to tick 16636
-1645 chat: 【岩台】村が「村」に発展しました（村人5人）
-2333 screenshot r_folk_ws_1
-2401 screenshot r_folk_ws_2
-2469 screenshot r_folk_ws_3
-2537 screenshot r_folk_ws_4
-3245 screenshot r_folk_wa_ws_1
-3313 screenshot r_folk_wa_ws_2
-3381 screenshot r_folk_wa_ws_3
-3449 screenshot r_folk_wa_ws_4
-4157 screenshot r_folk_heian_ws_1
-4225 screenshot r_folk_heian_ws_2
-4293 screenshot r_folk_heian_ws_3
-4361 screenshot r_folk_heian_ws_4
-5069 screenshot r_folk_kara_ws_1
-5137 screenshot r_folk_kara_ws_2
-5205 screenshot r_folk_kara_ws_3
-5273 screenshot r_folk_kara_ws_4
-5981 screenshot r_folk_sand_ws_1
-6049 screenshot r_folk_sand_ws_2
-6117 screenshot r_folk_sand_ws_3
-6185 screenshot r_folk_sand_ws_4
-6893 screenshot r_folk_terra_ws_1
-6961 screenshot r_folk_terra_ws_2
-7029 screenshot r_folk_terra_ws_3
-7097 screenshot r_folk_terra_ws_4
-7805 screenshot r_folk_snow_ws_1
-7873 screenshot r_folk_snow_ws_2
-7941 screenshot r_folk_snow_ws_3
-8009 screenshot r_folk_snow_ws_4
-8717 screenshot r_folk_jungle_ws_1
-8785 screenshot r_folk_jungle_ws_2
-8853 screenshot r_folk_jungle_ws_3
-8921 screenshot r_folk_jungle_ws_4
-8932 chat: §8【亡霊坂の野営地】機械工房：戦車やヘリに使う鉄板を打ちます
-9629 screenshot r_dark_ws_1
-9697 screenshot r_dark_ws_2
-9765 screenshot r_dark_ws_3
-9833 screenshot r_dark_ws_4
-9856 chat: §8【黒牙の野営地】機械工房：戦車やヘリに使う鉄板を打ちます
-9859 chat: §8【偵察】王国の偵察兵は、戻らなかった。襲撃者の野営のことは、まだ王国に知られていない
-10541 screenshot r_dark_ash_ws_1
-10609 screenshot r_dark_ash_ws_2
-10677 screenshot r_dark_ash_ws_3
-10745 screenshot r_dark_ash_ws_4
-10754 chat: §8【鉄棘の野営地】機械工房：戦車やヘリに使う鉄板を打ちます
-11453 screenshot r_dark_ice_ws_1
-11521 screenshot r_dark_ice_ws_2
-11589 screenshot r_dark_ice_ws_3
-11657 screenshot r_dark_ice_ws_4
-11885 screenshot r_folk_sky_1
-11887 fps 14 at folk_sky_1
-11993 screenshot r_folk_sky_2
-11995 fps 14 at folk_sky_2
-12061 screenshot r_folk_sky_3
-12063 fps 25 at folk_sky_3
-12129 screenshot r_folk_sky_4
-12131 fps 12 at folk_sky_4
-12357 screenshot r_folk_wa_sky_1
-12359 fps 14 at folk_wa_sky_1
-12465 screenshot r_folk_wa_sky_2
-12467 fps 16 at folk_wa_sky_2
-12533 screenshot r_folk_wa_sky_3
-12535 fps 30 at folk_wa_sky_3
-12601 screenshot r_folk_wa_sky_4
-12603 fps 10 at folk_wa_sky_4
-12726 chat: 【岩台】住人がいなくなり、廃村になりました
-12829 screenshot r_folk_heian_sky_1
-12831 fps 13 at folk_heian_sky_1
-12937 screenshot r_folk_heian_sky_2
-12939 fps 13 at folk_heian_sky_2
-13005 screenshot r_folk_heian_sky_3
-13007 fps 31 at folk_heian_sky_3
-13073 screenshot r_folk_heian_sky_4
-13075 fps 8 at folk_heian_sky_4
-13301 screenshot r_folk_kara_sky_1
-13303 fps 17 at folk_kara_sky_1
-13409 screenshot r_folk_kara_sky_2
-13411 fps 16 at folk_kara_sky_2
-13477 screenshot r_folk_kara_sky_3
-13479 fps 30 at folk_kara_sky_3
-13545 screenshot r_folk_kara_sky_4
-13547 fps 11 at folk_kara_sky_4
-13773 screenshot r_folk_sand_sky_1
-13775 fps 28 at folk_sand_sky_1
-13881 screenshot r_folk_sand_sky_2
-13883 fps 21 at folk_sand_sky_2
-13949 screenshot r_folk_sand_sky_3
-13951 fps 26 at folk_sand_sky_3
-14017 screenshot r_folk_sand_sky_4
-14019 fps 11 at folk_sand_sky_4
-14245 screenshot r_folk_terra_sky_1
-14247 fps 22 at folk_terra_sky_1
-14353 screenshot r_folk_terra_sky_2
-14355 fps 17 at folk_terra_sky_2
-14421 screenshot r_folk_terra_sky_3
-14423 fps 32 at folk_terra_sky_3
-14489 screenshot r_folk_terra_sky_4
-14491 fps 12 at folk_terra_sky_4
-14717 screenshot r_folk_snow_sky_1
-14719 fps 14 at folk_snow_sky_1
-14825 screenshot r_folk_snow_sky_2
-14827 fps 16 at folk_snow_sky_2
-14893 screenshot r_folk_snow_sky_3
-14895 fps 32 at folk_snow_sky_3
-14961 screenshot r_folk_snow_sky_4
-14963 fps 12 at folk_snow_sky_4
-15189 screenshot r_folk_jungle_sky_1
-15191 fps 16 at folk_jungle_sky_1
-15297 screenshot r_folk_jungle_sky_2
-15299 fps 19 at folk_jungle_sky_2
-15365 screenshot r_folk_jungle_sky_3
-15367 fps 35 at folk_jungle_sky_3
-15433 screenshot r_folk_jungle_sky_4
-15435 fps 12 at folk_jungle_sky_4
-15661 screenshot r_dark_sky_1
-15663 fps 23 at dark_sky_1
-15769 screenshot r_dark_sky_2
-15771 fps 17 at dark_sky_2
-15837 screenshot r_dark_sky_3
-15839 fps 30 at dark_sky_3
-15905 screenshot r_dark_sky_4
-15907 fps 11 at dark_sky_4
-16133 screenshot r_dark_ash_sky_1
-16135 fps 14 at dark_ash_sky_1
-16241 screenshot r_dark_ash_sky_2
-16243 fps 16 at dark_ash_sky_2
-16309 screenshot r_dark_ash_sky_3
-16311 fps 32 at dark_ash_sky_3
-16377 screenshot r_dark_ash_sky_4
-16379 fps 13 at dark_ash_sky_4
-16605 screenshot r_dark_ice_sky_1
-16607 fps 23 at dark_ice_sky_1
-16713 screenshot r_dark_ice_sky_2
-16715 fps 17 at dark_ice_sky_2
-16781 screenshot r_dark_ice_sky_3
-16783 fps 31 at dark_ice_sky_3
-16849 screenshot r_dark_ice_sky_4
-16851 fps 11 at dark_ice_sky_4
-17077 screenshot r_royal_sky_1
-17079 fps 7 at royal_sky_1
-17145 screenshot r_royal_sky_2
-17147 fps 15 at royal_sky_2
-17213 screenshot r_royal_sky_3
-17215 fps 8 at royal_sky_3
-17281 screenshot r_royal_sky_4
-17283 fps 11 at royal_sky_4
-17305 finished: complete (rooms only)
+217 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+318 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+378 press selectWorld.create
+379 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+479 screenshot popup_ConfirmScreen
+479 press gui.yes
+480 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+503 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+503 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+503 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+503 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+503 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+503 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+504 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+505 chat: OrorTester has made the advancement [Suit Up]
+505 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+505 chat: OrorTester has made the advancement [Ice and Fire]
+543 screen none in LOADING
+552 chat: Your game mode has been updated to Creative Mode
+573 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+585 stage at -32 93 -80
+743 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:chicken -> net.minecraft.client.renderer.entity.ChickenRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air, minecraft:chicken -> net.minecraft.client.renderer.entity.ChickenRenderer holding 0 minecraft:air, minecraft:pig -> net.minecraft.client.renderer.entity.PigRenderer holding 0 minecraft:air]
+783 motions only: planned to tick 13755
+825 relic technique 0 started: true
+825 bar: 特殊技Ⅰ「断装・水鏡」
+845 chat: OrorTester has made the advancement [Monster Hunter]
+846 screenshot 90_kokuhaku_0b
+892 relic technique 1 started: true
+893 bar: 特殊技Ⅱ「影縫い・無音」
+908 screenshot 90_kokuhaku_1a
+926 screenshot 90_kokuhaku_1b
+971 relic technique 2 started: true
+973 bar: 必殺技「終ノ太刀・無我」
+1005 screenshot 90_kokuhaku_2a
+1040 screenshot 90_kokuhaku_2b
+1088 screenshot 90_kokuhaku_2c
+1155 relic technique 0 started: true
+1158 bar: 特殊技Ⅰ「「とまれ」」
+1176 screenshot 90_riha_0b
+1221 relic technique 1 started: true
+1222 bar: 特殊技Ⅱ「「逆になあれ」」
+1238 screenshot 90_riha_1a
+1256 screenshot 90_riha_1b
+1301 relic technique 2 started: true
+1304 bar: 必殺技「「ほんとうになあれ」」
+1335 screenshot 90_riha_2a
+1370 screenshot 90_riha_2b
+1418 screenshot 90_riha_2c
+1485 relic technique 0 started: true
+1485 bar: 特殊技Ⅰ「唯我・拒絶」
+1506 screenshot 90_tenki_0b
+1551 relic technique 1 started: true
+1552 bar: 特殊技Ⅱ「宣拳・万障」
+1568 screenshot 90_tenki_1a
+1586 screenshot 90_tenki_1b
+1632 relic technique 2 started: true
+1632 bar: 必殺技「我は在る、故に成る」
+1665 screenshot 90_tenki_2a
+1700 screenshot 90_tenki_2b
+1748 screenshot 90_tenki_2c
+1816 relic technique 0 started: true
+1817 bar: 特殊技Ⅰ「異相侵食」
+1836 screenshot 90_chaos_0b
+1881 relic technique 1 started: true
+1885 bar: 特殊技Ⅱ「混沌胞子」
+1898 screenshot 90_chaos_1a
+1916 screenshot 90_chaos_1b
+1961 relic technique 2 started: true
+1965 bar: 必殺技「万象再分化」
+1995 screenshot 90_chaos_2a
+2030 screenshot 90_chaos_2b
+2078 screenshot 90_chaos_2c
+2145 relic technique 0 started: true
+2146 bar: 特殊技Ⅰ「金晶・瞬成」
+2166 screenshot 90_berit_0b
+2212 relic technique 1 started: true
+2213 bar: 特殊技Ⅱ「概念合金」
+2228 screenshot 90_berit_1a
+2246 screenshot 90_berit_1b
+2291 relic technique 2 started: true
+2292 bar: 必殺技「完全なる新物質」
+2325 screenshot 90_berit_2a
+2360 screenshot 90_berit_2b
+2410 screenshot 90_berit_2c
+2477 relic technique 0 started: true
+2479 bar: 特殊技Ⅰ「七曜魔陣」
+2498 screenshot 90_elseria_0b
+2543 relic technique 1 started: true
+2543 bar: 特殊技Ⅱ「九霆雷雲」
+2560 screenshot 90_elseria_1a
+2578 screenshot 90_elseria_1b
+2623 relic technique 2 started: true
+2623 bar: 必殺技「原初星魔・万界星脈降臨」
+2657 screenshot 90_elseria_2a
+2692 screenshot 90_elseria_2b
+2740 screenshot 90_elseria_2c
+2807 relic technique 0 started: true
+2807 bar: 特殊技Ⅰ「磁軌斉射」
+2828 screenshot 90_valeria_0b
+2834 bar: Nightfall：受け取れる任務報酬 5件 /oror quest list
+2873 relic technique 1 started: true
+2873 bar: 特殊技Ⅱ「重装換装」
+2890 screenshot 90_valeria_1a
+2908 screenshot 90_valeria_1b
+2953 relic technique 2 started: true
+2953 bar: 必殺技「零式機神・万機統合」
+2987 screenshot 90_valeria_2a
+3022 screenshot 90_valeria_2b
+3070 screenshot 90_valeria_2c
+3137 relic technique 0 started: true
+3138 bar: 特殊技Ⅰ「黄龍掌」
+3158 screenshot 90_huang_linghua_0b
+3203 relic technique 1 started: true
+3204 bar: 特殊技Ⅱ「九霄雷陣」
+3220 screenshot 90_huang_linghua_1a
+3238 screenshot 90_huang_linghua_1b
+3283 relic technique 2 started: true
+3283 bar: 必殺技「九龍天帝降臨」
+3317 screenshot 90_huang_linghua_2a
+3352 screenshot 90_huang_linghua_2b
+3400 screenshot 90_huang_linghua_2c
+3467 relic technique 0 started: true
+3469 bar: 特殊技Ⅰ「工業斉射」
+3488 screenshot 90_ferdinand_0b
+3533 relic technique 1 started: true
+3533 bar: 特殊技Ⅱ「補給線再構」
+3550 screenshot 90_ferdinand_1a
+3568 screenshot 90_ferdinand_1b
+3614 relic technique 2 started: true
+3616 bar: 必殺技「万界産業連合」
+3647 screenshot 90_ferdinand_2a
+3682 screenshot 90_ferdinand_2b
+3730 screenshot 90_ferdinand_2c
+3797 relic technique 0 started: true
+3799 bar: 特殊技Ⅰ「流体崩拳」
+3818 screenshot 90_mels_0b
+3863 relic technique 1 started: true
+3864 bar: 特殊技Ⅱ「水月空転」
+3880 screenshot 90_mels_1a
+3898 screenshot 90_mels_1b
+3943 relic technique 2 started: true
+3944 bar: 必殺技「武王極意・万法一触」
+3977 screenshot 90_mels_2a
+4012 screenshot 90_mels_2b
+4036 screenshot 90_mels_2c
+4103 relic technique 0 started: true
+4107 bar: 特殊技Ⅰ「構造測量」
+4124 screenshot 90_hephaistos_0b
+4169 relic technique 1 started: true
+4171 bar: 特殊技Ⅱ「対属性兵装」
+4186 screenshot 90_hephaistos_1a
+4204 screenshot 90_hephaistos_1b
+4249 relic technique 2 started: true
+4250 bar: 必殺技「全機神兵装解放」
+4283 screenshot 90_hephaistos_2a
+4318 screenshot 90_hephaistos_2b
+4342 chat: OrorTester has made the advancement [Acquire Hardware]
+4366 screenshot 90_hephaistos_2c
+4433 relic technique 0 started: true
+4433 bar: 特殊技Ⅰ「色鬼」
+4452 bar: 色鬼――緑だけが安全
+4454 screenshot 90_nortia_0b
+4493 bar: Boing!!
+4500 relic technique 1 started: true
+4500 bar: 特殊技Ⅱ「じゃんけん宣告」
+4516 screenshot 90_nortia_1a
+4533 bar: じゃんけん――チョキ！
+4534 screenshot 90_nortia_1b
+4579 relic technique 2 started: true
+4579 bar: 必殺技「万界遊園」
+4613 screenshot 90_nortia_2a
+4648 screenshot 90_nortia_2b
+4696 screenshot 90_nortia_2c
+4763 relic technique 0 started: true
+4763 bar: 特殊技Ⅰ「欲望の鏡」
+4784 screenshot 90_lucifara_0b
+4829 relic technique 1 started: true
+4829 bar: 特殊技Ⅱ「黒翼円舞」
+4846 screenshot 90_lucifara_1a
+4864 screenshot 90_lucifara_1b
+4909 relic technique 2 started: true
+4910 bar: 必殺技「失楽女王・万願王冠」
+4943 screenshot 90_lucifara_2a
+4978 screenshot 90_lucifara_2b
+5026 screenshot 90_lucifara_2c
+5093 relic technique 0 started: true
+5094 bar: 特殊技Ⅰ「覇王崩拳」
+5114 screenshot 90_taika_0b
+5159 relic technique 1 started: true
+5159 bar: 特殊技Ⅱ「百家返し」
+5176 screenshot 90_taika_1a
+5194 screenshot 90_taika_1b
+5234 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
+5239 relic technique 2 started: true
+5241 bar: 必殺技「百錬超克天衝」
+5273 screenshot 90_taika_2a
+5308 screenshot 90_taika_2b
+5356 screenshot 90_taika_2c
+5423 relic technique 0 started: true
+5424 bar: 特殊技Ⅰ「英雄覚醒」
+5444 screenshot 90_mary_sue_0b
+5489 relic technique 1 started: true
+5490 bar: 特殊技Ⅱ「忘れていた切札」
+5506 screenshot 90_mary_sue_1a
+5524 screenshot 90_mary_sue_1b
+5569 relic technique 2 started: true
+5569 bar: 必殺技「万界英雄譚」
+5603 screenshot 90_mary_sue_2a
+5638 screenshot 90_mary_sue_2b
+5686 screenshot 90_mary_sue_2c
+5753 relic technique 0 started: true
+5753 bar: 特殊技Ⅰ「守護光翼」
+5774 screenshot 90_savior_0b
+5819 relic technique 1 started: true
+5821 bar: 特殊技Ⅱ「絶対救命」
+5836 screenshot 90_savior_1a
+5854 screenshot 90_savior_1b
+5899 relic technique 2 started: true
+5899 bar: 必殺技「万象救済」
+5933 screenshot 90_savior_2a
+5968 screenshot 90_savior_2b
+6002 screenshot 90_savior_2c
+6069 relic technique 0 started: true
+6069 bar: 特殊技Ⅰ「呪紋爪」
+6090 screenshot 90_gokuka_0b
+6135 relic technique 1 started: true
+6136 bar: 特殊技Ⅱ「千呪連鎖」
+6152 screenshot 90_gokuka_1a
+6170 screenshot 90_gokuka_1b
+6215 relic technique 2 started: true
+6216 bar: 必殺技「獄華開門」
+6249 screenshot 90_gokuka_2a
+6284 screenshot 90_gokuka_2b
+6332 screenshot 90_gokuka_2c
+6399 relic technique 0 started: true
+6399 bar: 特殊技Ⅰ「逆算術式」
+6420 screenshot 90_merlinus_0b
+6465 relic technique 1 started: true
+6466 bar: 特殊技Ⅱ「術理反証」
+6482 screenshot 90_merlinus_1a
+6500 screenshot 90_merlinus_1b
+6545 relic technique 2 started: true
+6546 bar: 必殺技「全法則術式化」
+6579 screenshot 90_merlinus_2a
+6614 screenshot 90_merlinus_2b
+6662 screenshot 90_merlinus_2c
+6729 relic technique 0 started: true
+6730 bar: 特殊技Ⅰ「深海電界」
+6750 screenshot 90_enkou_0b
+6795 relic technique 1 started: true
+6797 bar: 特殊技Ⅱ「圧壊渦潮」
+6812 screenshot 90_enkou_1a
+6830 screenshot 90_enkou_1b
+6875 relic technique 2 started: true
+6875 bar: 必殺技「原初深淵形態」
+6909 screenshot 90_enkou_2a
+6944 screenshot 90_enkou_2b
+6992 screenshot 90_enkou_2c
+7059 relic technique 0 started: true
+7062 bar: 特殊技Ⅰ「地脈破砕」
+7080 screenshot 90_kurma_0b
+7125 relic technique 1 started: true
+7126 bar: 特殊技Ⅱ「万晶砲台」
+7142 screenshot 90_kurma_1a
+7160 screenshot 90_kurma_1b
+7205 relic technique 2 started: true
+7207 bar: 必殺技「大地そのもの」
+7239 screenshot 90_kurma_2a
+7274 screenshot 90_kurma_2b
+7322 screenshot 90_kurma_2c
+7390 relic technique 0 started: true
+7390 bar: 特殊技Ⅰ「光速閃航」
+7410 screenshot 90_teia_0b
+7456 relic technique 1 started: true
+7456 bar: 特殊技Ⅱ「未来航路」
+7472 screenshot 90_teia_1a
+7490 screenshot 90_teia_1b
+7535 relic technique 2 started: true
+7537 bar: 必殺技「無限次元天航」
+7569 screenshot 90_teia_2a
+7604 screenshot 90_teia_2b
+7632 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
+7652 screenshot 90_teia_2c
+7719 relic technique 0 started: true
+7720 bar: 特殊技Ⅰ「潮声波」
+7740 screenshot 90_bahamut_0b
+7785 relic technique 1 started: true
+7786 bar: 特殊技Ⅱ「生命の返歌」
+7802 screenshot 90_bahamut_1a
+7820 screenshot 90_bahamut_1b
+7865 relic technique 2 started: true
+7867 bar: 必殺技「九洋共鳴」
+7899 screenshot 90_bahamut_2a
+7934 screenshot 90_bahamut_2b
+7979 screenshot 90_bahamut_2c
+8046 relic technique 0 started: true
+8047 bar: 特殊技Ⅰ「全態擬態」
+8067 screenshot 90_nun_0b
+8112 relic technique 1 started: true
+8114 bar: 特殊技Ⅱ「万形同化」
+8129 screenshot 90_nun_1a
+8147 screenshot 90_nun_1b
+8192 relic technique 2 started: true
+8193 bar: 必殺技「万象同体」
+8226 screenshot 90_nun_2a
+8261 screenshot 90_nun_2b
+8309 screenshot 90_nun_2c
+8376 relic technique 0 started: true
+8377 bar: 特殊技Ⅰ「因果針」
+8397 screenshot 90_arcana_0b
+8442 relic technique 1 started: true
+8443 bar: 特殊技Ⅱ「凶兆の収束」
+8459 screenshot 90_arcana_1a
+8477 screenshot 90_arcana_1b
+8522 relic technique 2 started: true
+8522 bar: 必殺技「唯一絶対の結末」
+8556 screenshot 90_arcana_2a
+8591 screenshot 90_arcana_2b
+8639 screenshot 90_arcana_2c
+8706 relic technique 0 started: true
+8707 bar: 特殊技Ⅰ「祖獣裂爪」
+8727 screenshot 90_eomaia_0b
+8772 relic technique 1 started: true
+8774 bar: 特殊技Ⅱ「万獣招来」
+8789 screenshot 90_eomaia_1a
+8807 screenshot 90_eomaia_1b
+8852 relic technique 2 started: true
+8853 bar: 必殺技「生命系譜の頂点」
+8886 screenshot 90_eomaia_2a
+8921 screenshot 90_eomaia_2b
+8969 screenshot 90_eomaia_2c
+9036 relic technique 0 started: true
+9038 bar: 特殊技Ⅰ「創造星弾」
+9057 screenshot 90_demiurgos_0b
+9102 relic technique 1 started: true
+9102 bar: 特殊技Ⅱ「独立世界」
+9119 screenshot 90_demiurgos_1a
+9137 screenshot 90_demiurgos_1b
+9182 relic technique 2 started: true
+9184 bar: 必殺技「無限世界原典」
+9216 screenshot 90_demiurgos_2a
+9251 screenshot 90_demiurgos_2b
+9299 screenshot 90_demiurgos_2c
+9366 relic technique 0 started: true
+9367 bar: 特殊技Ⅰ「捕食砲」
+9387 screenshot 90_hakyoku_0b
+9432 relic technique 1 started: true
+9434 bar: 特殊技Ⅱ「敗因解析」
+9449 screenshot 90_hakyoku_1a
+9467 screenshot 90_hakyoku_1b
+9512 relic technique 2 started: true
+9513 bar: 必殺技「終わらない超克」
+9546 screenshot 90_hakyoku_2a
+9581 screenshot 90_hakyoku_2b
+9630 screenshot 90_hakyoku_2c
+9697 relic technique 0 started: true
+9698 bar: 特殊技Ⅰ「天敵識別」
+9718 screenshot 90_shinra_0b
+9765 relic technique 1 started: true
+9765 bar: 特殊技Ⅱ「法則喰い」
+9780 screenshot 90_shinra_1a
+9798 screenshot 90_shinra_1b
+9843 relic technique 2 started: true
+9843 bar: 必殺技「存在の反証」
+9877 screenshot 90_shinra_2a
+9912 screenshot 90_shinra_2b
+9960 screenshot 90_shinra_2c
+10027 relic technique 0 started: true
+10028 bar: 特殊技Ⅰ「異界分岐」
+10034 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
+10048 screenshot 90_ain_sof_aur_0b
+10093 relic technique 1 started: true
+10094 bar: 特殊技Ⅱ「同位体合流」
+10110 screenshot 90_ain_sof_aur_1a
+10128 screenshot 90_ain_sof_aur_1b
+10173 relic technique 2 started: true
+10174 bar: 必殺技「無限可能性統合」
+10207 screenshot 90_ain_sof_aur_2a
+10242 screenshot 90_ain_sof_aur_2b
+10290 screenshot 90_ain_sof_aur_2c
+10357 relic technique 0 started: true
+10358 bar: 特殊技Ⅰ「罪業吸収」
+10378 screenshot 90_angra_mainyu_0b
+10423 relic technique 1 started: true
+10423 bar: 特殊技Ⅱ「七罪天蓋」
+10440 screenshot 90_angra_mainyu_1a
+10458 screenshot 90_angra_mainyu_1b
+10503 relic technique 2 started: true
+10505 bar: 必殺技「万悪抱擁」
+10537 screenshot 90_angra_mainyu_2a
+10572 screenshot 90_angra_mainyu_2b
+10620 screenshot 90_angra_mainyu_2c
+10687 relic technique 0 started: true
+10688 bar: 特殊技Ⅰ「母樹縛根」
+10708 screenshot 90_magna_mater_0b
+10753 relic technique 1 started: true
+10753 bar: 特殊技Ⅱ「生命軍団」
+10770 screenshot 90_magna_mater_1a
+10788 screenshot 90_magna_mater_1b
+10833 relic technique 2 started: true
+10836 bar: 必殺技「万象生命創世」
+10867 screenshot 90_magna_mater_2a
+10902 screenshot 90_magna_mater_2b
+10950 screenshot 90_magna_mater_2c
+11017 relic technique 0 started: true
+11019 bar: 特殊技Ⅰ「円環刃」
+11038 screenshot 90_ouroboros_0b
+11083 relic technique 1 started: true
+11083 bar: 特殊技Ⅱ「初めに戻る」
+11100 screenshot 90_ouroboros_1a
+11118 screenshot 90_ouroboros_1b
+11163 relic technique 2 started: true
+11163 bar: 必殺技「始終同一」
+11197 screenshot 90_ouroboros_2a
+11232 screenshot 90_ouroboros_2b
+11280 screenshot 90_ouroboros_2c
+11347 relic technique 0 started: true
+11347 bar: 特殊技Ⅰ「世界根」
+11368 screenshot 90_yggdrasil_0b
+11413 relic technique 1 started: true
+11414 bar: 特殊技Ⅱ「九界霊葉」
+11430 screenshot 90_yggdrasil_1a
+11448 screenshot 90_yggdrasil_1b
+11494 relic technique 2 started: true
+11494 bar: 必殺技「世界生命の大樹冠」
+11527 screenshot 90_yggdrasil_2a
+11562 screenshot 90_yggdrasil_2b
+11591 screenshot 90_yggdrasil_2c
+11658 relic technique 0 started: true
+11660 bar: 特殊技Ⅰ「逆さの決まり」
+11679 screenshot 90_miyohime_0b
+11724 relic technique 1 started: true
+11724 bar: 特殊技Ⅱ「法則交換」
+11741 screenshot 90_miyohime_1a
+11759 screenshot 90_miyohime_1b
+11804 relic technique 2 started: true
+11804 bar: 必殺技「全存在法則再定義」
+11838 screenshot 90_miyohime_2a
+11873 screenshot 90_miyohime_2b
+11921 screenshot 90_miyohime_2c
+11989 relic technique 0 started: true
+11989 bar: 特殊技Ⅰ「玩具の約束」
+12009 screenshot 90_innocence_0b
+12054 relic technique 1 started: true
+12055 bar: 特殊技Ⅱ「お人形箱」
+12071 screenshot 90_innocence_1a
+12089 screenshot 90_innocence_1b
+12134 relic technique 2 started: true
+12134 bar: 必殺技「世界はわたしのおもちゃ」
+12168 screenshot 90_innocence_2a
+12203 screenshot 90_innocence_2b
+12251 screenshot 90_innocence_2c
+12318 relic technique 0 started: true
+12319 bar: 特殊技Ⅰ「城壁砕拳」
+12339 screenshot 90_brutality_0b
+12384 relic technique 1 started: true
+12384 bar: 特殊技Ⅱ「万象殴滅」
+12401 screenshot 90_brutality_1a
+12419 screenshot 90_brutality_1b
+12434 bar: Nightfall：受け取れる任務報酬 6件 /oror quest list
+12464 relic technique 2 started: true
+12464 bar: 必殺技「万象を殴り砕く拳」
+12498 screenshot 90_brutality_2a
+12533 screenshot 90_brutality_2b
+12583 screenshot 90_brutality_2c
+12650 relic technique 0 started: true
+12651 bar: 特殊技Ⅰ「慈愛の花」
+12671 screenshot 90_cursed_love_0b
+12716 relic technique 1 started: true
+12717 bar: 特殊技Ⅱ「悲劇の継章」
+12733 screenshot 90_cursed_love_1a
+12751 screenshot 90_cursed_love_1b
+12796 relic technique 2 started: true
+12797 bar: 必殺技「愛と悲劇の永遠」
+12830 screenshot 90_cursed_love_2a
+12865 screenshot 90_cursed_love_2b
+12913 screenshot 90_cursed_love_2c
+12980 relic technique 0 started: true
+12980 bar: 特殊技Ⅰ「診断針」
+13001 screenshot 90_relentless_research_0b
+13046 relic technique 1 started: true
+13047 bar: 特殊技Ⅱ「強制適応」
+13063 screenshot 90_relentless_research_1a
+13081 screenshot 90_relentless_research_1b
+13126 relic technique 2 started: true
+13127 bar: 必殺技「全存在治療計画」
+13160 screenshot 90_relentless_research_2a
+13195 screenshot 90_relentless_research_2b
+13243 screenshot 90_relentless_research_2c
+13310 relic technique 0 started: true
+13310 bar: 特殊技Ⅰ「術式分裂」
+13331 screenshot 90_forbidden_arcana_0b
+13376 relic technique 1 started: true
+13376 bar: 特殊技Ⅱ「研究者の消失」
+13393 screenshot 90_forbidden_arcana_1a
+13411 screenshot 90_forbidden_arcana_1b
+13456 relic technique 2 started: true
+13457 bar: 必殺技「魔導そのもの」
+13490 screenshot 90_forbidden_arcana_2a
+13525 screenshot 90_forbidden_arcana_2b
+13573 screenshot 90_forbidden_arcana_2c
+13640 relic technique 0 started: true
+13641 bar: 特殊技Ⅰ「慈悲の拘束」
+13661 screenshot 90_fallen_savior_0b
+13706 relic technique 1 started: true
+13708 bar: 特殊技Ⅱ「神殺しの聖剣」
+13723 screenshot 90_fallen_savior_1a
+13741 screenshot 90_fallen_savior_1b
+13786 relic technique 2 started: true
+13786 bar: 必殺技「最後の断罪」
+13820 screenshot 90_fallen_savior_2a
+13855 screenshot 90_fallen_savior_2b
+13903 screenshot 90_fallen_savior_2c
+13970 relic technique 0 started: true
+13970 bar: 特殊技Ⅰ「救いの前借り」
+13989 screen jp.oror.reborn.waza.client.PactScreen in PLAY
+14009 screenshot 62_pact_screen
+14009 bar: 契約を断った。何も起きない。
+14010 screen none in PLAY
+14012 screenshot 90_sweet_pact_0b
+14057 relic technique 1 started: true
+14057 bar: 特殊技Ⅱ「契約の期限」
+14074 screenshot 90_sweet_pact_1a
+14092 screenshot 90_sweet_pact_1b
+14137 relic technique 2 started: true
+14137 bar: 必殺技「万未来所有」
+14171 screenshot 90_sweet_pact_2a
+14206 screenshot 90_sweet_pact_2b
+14254 screenshot 90_sweet_pact_2c
+14319 finished: complete (motions only)
