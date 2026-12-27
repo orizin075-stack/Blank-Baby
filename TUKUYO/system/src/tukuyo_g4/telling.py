@@ -143,13 +143,16 @@ def _happened(x,ev,entries,wordings,villages):
         return w+({'discovery':'試しているうちに、いいやり方を自分で見つけました。','learning':f'{n}の言うとおりにして、本当だとたしかめました。','parent_help':f'{n}の言ったことは、本当でした。','parent_error':f'{n}の言ったことは、本当ではありませんでした。','self_error':'見つけたと思ったことが、思いちがいだったと分かりました。'}.get(e['kind']) or WHAT.get(e['kind'],('できごと',))[0]+'がありました。')
     odd='@odd' in str(e.get('theme'))
     return {'parent_help':f'{n}の答えが、合っていました。','parent_error':f'{n}の答えを聞いて、変だと思いました。' if odd else f'{n}の答えが、まちがっていたと分かりました。','learning':f'{n}に{text or "新しい言い方"}を教わって、読めるようになりました。','looked_again':'覚えたと喜んでいたことが、ちがっていたと分かって、思い出を見直しました。'}.get(e['kind']) or f"{WHAT.get(e['kind'],('できごと',))[0]}がありました。"
+def _in_order(villages):
+    """the names of the villages in the order it came to them (kept by name, they are not)"""
+    return [n for n,_ in sorted(villages.items(),key=lambda kv:kv[1]['stays'][0]['from'] if kv[1]['stays'] else 0)]
 def _that_day(n,events,villages):
     """a day of the village in a few words, by the seq of what was there"""
     x=next((x for x in episodes(events,villages) if n in x['seqs']),{});d=next((r for z in (villages.get(x.get('of')) or {'stays':[]})['stays'] for r in z['days'] if r['day']==x.get('day')),None)
     if d is None:return '約束の村での、ある日'
     names=[*V.PEOPLE]
     if 'with' in villages[x['of']]:names[0]=villages[x['of']]['with']
-    who=_name(names[d['who']]) if 'who' in d else '';k=list(villages).index(x['of']);return ('' if len(villages)<2 else 'はじめの村の、' if k==0 else f'{k+1}つめの村の、')+f"{d['day']+1}日目（"+{'keep':f'{who}との約束を守った日','help':f'困っている{who}のところへ行った日','chance':'たくわえをふやしに行った日','amends':f'{who}に、あやまりに行った日','rest':f"{d['at'][1]}へ行った日" if 'at' in d else 'ゆっくりした日'}[d['did']]+'）'
+    who=_name(names[d['who']]) if 'who' in d else '';k=_in_order(villages).index(x['of']);return ('' if len(villages)<2 else 'はじめの村の、' if k==0 else f'{k+1}つめの村の、')+f"{d['day']+1}日目（"+{'keep':f'{who}との約束を守った日','help':f'困っている{who}のところへ行った日','chance':'たくわえをふやしに行った日','amends':f'{who}に、あやまりに行った日','rest':f"{d['at'][1]}へ行った日" if 'at' in d else 'ゆっくりした日'}[d['did']]+'）'
 def _title(c,before):
     if c['what']=='lessons':return (f"{_name(c['of'][0])}が来てからの日々" if any(b['what']=='lessons' for b in before) else f"{_name(c['of'][0])}に教わった日々")
     if c['what']=='village':n=len({b['of'][0] for b in before if b['what']=='village'}-{c['of'][0]});return ('約束の村' if not n else f'{n+1}つめの約束の村')+(f"（{_name(c['of'][0].partition('@')[2])}といっしょ）" if '@' in c['of'][0] else '')
@@ -183,7 +186,7 @@ def _say(s,events,entries,wordings,villages,before=None):
                     if r_.get('broke'):why[r_['did']]=why.get(r_['did'],0)+len(r_['broke'])
         top=max(why,key=lambda k:(why[k],k)) if why else None;out.append(f'　約束は、{kept+broke}のうち{kept}、守りました。'+(f"守れなかったのは、たいてい、{ {'keep':'ほかの約束と重なった','help':'困っている人のところへ行った','chance':'たくわえをふやしに行った','rest':'休んだ','amends':'あやまりに行った'}[top]}日です。" if top else ''))
     out.append('【これから】');now=[]
-    for i,(name,e) in enumerate(sorted(villages.items(),key=lambda kv:kv[1]['stays'][0]['from'] if kv[1]['stays'] else 0),1):
+    for i,(name,e) in enumerate(((n,villages[n]) for n in _in_order(villages)),1):
         ns=[*V.PEOPLE];at='' if len(villages)<2 else '約束の村の、' if i==1 else f'{i}つめの約束の村の、'
         if 'with' in e:ns[0]=e['with']
         now+=[f"　{at}{_name(ns[p['who']])}と、{p['due']+1}日目の約束があります。" for p in sorted(e['w']['due'],key=lambda p:p['due']) if e['w']['people'][p['who']]['gone'] is None][:2]+[f'　{at}{_name(ns[q])}に、まだあやまれていません。' for q,x in enumerate(e['w']['people']) if x['against']>0.5 and x['gone'] is None][:2]

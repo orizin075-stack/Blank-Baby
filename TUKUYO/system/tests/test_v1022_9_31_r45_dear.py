@@ -70,6 +70,11 @@ def test_it_tells_it_and_that_it_cannot_know_why():
     x,ev,vs,d=some();s=T.story(ev,'MODEL',vs);assert s['dear']==d;ls=T._say(s,ev,{},{},vs);i=ls.index('【いつのまにか、大切になったもの】');assert ls[i+1].startswith('　'+D.called(d[0][0],T._name)) and '日目（' in ls[i+1] and any('たまたま、そこにあっただけなのかは、わたしには分かりません' in l for l in ls) and not re.search('×|None|g4:',''.join(ls))
     before={**s,'at':s['at']-1,'dear':[['池×猫',.1,3,[]],d[0]]};l2=T._say(s,ev,{},{},vs,before);assert any('「池と、猫」は、いまは' in l for l in l2) and any('いまも、大切です' in l for l in l2)
     assert 'dear' not in T.story([e for e in ev if not e.get('met')],'MODEL')                                                 # one that has met nothing has nothing to say of it
+def test_the_village_it_names_is_the_one_it_was():
+    x,ev,vs,_=some();n=len(ev);m,e=P.place(1);y=P.go(P.Stay(m,e,copy.deepcopy(x.soul),x.heart,remembers=x.remembers),150);ev2=ev+[{**q,'seq':n+q['seq']} for q in Z.journal(y)]
+    two=dict(sorted({**vs,m:{'seed':1,'stays':[{'from':n,'lived':len(y.lived),'days':y.steps}],'w':y.w}}.items()));assert next(iter(two))==m and T._in_order(two)==[x.name,m]      # kept by name, the second comes first
+    assert T._that_day(next(e['seq'] for e in ev2 if e.get('met')),ev2,two).startswith('はじめの村の、1日目') and T._that_day([e['seq'] for e in ev2 if e.get('met')][-1],ev2,two).startswith('2つめの村の、150日目')
+    s=T.story(ev2,'MODEL',two);ls=T._say(s,ev2,{},{},two);assert all(Z.named(ls,d,ev2,(x,y),n) for d in s['dear'])
 def test_words():
     n=lambda k:k+'さん';assert D.called('アキ×猫',n)=='アキさんと、猫' and D.called('手伝い×雨',n)=='だれかを手伝うことと、雨の日' and D.called('池')=='池' and set(D.SAW)==set(V.THINGS) and set(D.SKIES)==set(V.SKIES) and set(D.DOINGS)==set(P.DOING.values())
 # ------------------------------------------------------------------ kept in the individual

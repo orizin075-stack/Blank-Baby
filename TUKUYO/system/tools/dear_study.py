@@ -33,7 +33,7 @@ HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/
 import story_study as S
 from story_study import R,L,M,P,V,W,H,T,Z,newborn,stranger,tally,paired,_copy,_heart,_events,Person
 from tukuyo_g4 import dear as D
-SEED='r45 judge';VILLAGES=400;KINDS=S.KINDS
+SEED='r45 judge 2';VILLAGES=400;KINDS=S.KINDS
 def seeds(n,what=''):S.SEED=SEED;return S.seeds(n,what)
 def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enumerate(seeds(n,what)) if k%m==i-1]
 def life(sd,days=200,start=0,frm=None,cls=P.Stay,**k):
@@ -84,8 +84,23 @@ def part_lives(a):
             ok=len(l)==1 and f"日は{sum(e.get('met') is not None and all(t in e['met']['here'] for t in what.split('×')) for e in ev)}日あって" in l[0] and [int(q)-1 for q in re.findall(r'(\d+)日目（',l[0])]==[day(q) for q in why] and all(map(here,why)) and abs(reckon(ev,what)-v)<2e-3
             row.setdefault('true',[]).append(ok)
             if not ok:bad.append([k,what,v,reckon(ev,what),l])
+        # it lives on in a second village: the days it names then, by village, day and what it did
+        if k%2==0:
+            n=len(ev);sd2=seeds(VILLAGES,'second')[k];n2,e2=P.place(sd2);y=P.go(P.Stay(n2,e2,copy.deepcopy(x.soul),x.heart,remembers=x.remembers),200);ev2=ev+[{**e,'seq':n+e['seq']} for e in journal(y)];vs2=dict(sorted({**vs,n2:{'seed':0,'stays':[{'from':n,'lived':len(y.lived),'days':y.steps}],'w':y.w}}.items()));st2=T.story(ev2,'me',vs2);ls=T._say(st2,ev2,{},{},vs2);row['two']=[named(ls,d,ev2,(x,y),n) for d in st2['dear']];row['kept_by_name_in_another_order']=list(vs2)[0]==n2
+            if not all(row['two']):bad.append([k,'two villages',ls[-12:]])
         rows.append(row)
     return {'rows':rows,'not_so':bad[:5]}
+DID={'keep':'との約束を守った日','help':'のところへ行った日','chance':'たくわえをふやしに行った日','amends':'に、あやまりに行った日','rest':'へ行った日'}
+def named(lines,d,ev,lives_,n):
+    """is what it says of the days that made this dear so: in which village, which day, what it did, with whom"""
+    what,v,m,why=d;l=[p for p in lines if p.startswith('　'+D.called(what,T._name)+'。')];said=re.findall(r'(はじめ|2つめ)の村の、(\d+)日目（([^）]*)）',l[0]) if len(l)==1 else [];real=[]
+    for q in why:
+        w,q_=(lives_[0],q) if q<=n else (lives_[1],q-n);a=0
+        for r in w.steps:
+            a+=r['lived']
+            if q_<=a:break
+        real.append(('はじめ' if q<=n else '2つめ',str(r['day']+1),DID[r['did']],V.PEOPLE[r['who']] if 'who' in r else ''))
+    return len(l)==1 and f"日は{sum(bool(e.get('met')) and all(t in e['met']['here'] for t in what.split('×')) for e in ev)}日あって" in l[0] and len(said)==len(real) and all(a==c and b==d_ and w.endswith(x) and p in w for (a,b,w),(c,d_,x,p) in zip(said,real)) and abs(reckon(ev,what)-v)<2e-3
 def part_elsewhere(a):
     rows=[];B=seeds(200,'elsewhere')
     for k,sd in shard(a,200,'home'):
@@ -186,7 +201,7 @@ def join(a):
     ps=[json.loads(p.read_text(encoding='utf-8')) for p in a.join];of=lambda k:[p for p in ps if p.get('part')==k];rows=lambda k:[r for p in of(k) for r in p['rows']];c={}
     l=rows('lives');some=[r for r in l if r['dear']];b=[x for r in l for x in r['because']];KEYS=('felt','kept','broke','hungry','friends');tops=Counter(r['dearest'] for r in l);told=Counter(kind(d[0]) for r in l for d in r['dear']);pct=lambda x,n:round(100*x/max(1,n),1)
     out={'lives':{'children':len(l),'with_something_dear':len(some),'told':sum(len(r['dear']) for r in l),'different_dearest':len(tops),'most_often_the_dearest':tops.most_common(5),'what_kind_is_told':told.most_common(),'how_dear_the_dearest':round(st.mean(r['how'] for r in l),4),'by_chance_alone':round(st.mean(r['by_chance'] for r in l),4),'more_than_by_chance':paired([r['how'] for r in l],[r['by_chance'] for r in l]),
-        'sentences_true':[sum(map(sum,(r.get('true',[]) for r in l))),len(b)],'less_without_the_named_days':pct(sum(x[1]<x[0] for x in b),len(b)),'dear':round(st.mean(x[0] for x in b),4),'without_the_named':round(st.mean(x[1] for x in b),4),'without_as_many_others':round(st.mean(x[2] for x in b),4),'named_took_more_than_others':paired([x[2] for x in b],[x[1] for x in b]),'without_any_day_with_it':round(st.mean(x[3] for x in b),4),'names_do_not_matter':[sum(r['names_do_not_matter'] for r in l if 'names_do_not_matter' in r),sum('names_do_not_matter' in r for r in l)],
+        'sentences_true':[sum(map(sum,(r.get('true',[]) for r in l))),len(b)],'after_a_second_village_true':[sum(map(sum,(r.get('two',[]) for r in l))),sum(len(r.get('two',[])) for r in l)],'of_them_kept_by_name_in_another_order':sum(bool(r.get('kept_by_name_in_another_order')) for r in l),'less_without_the_named_days':pct(sum(x[1]<x[0] for x in b),len(b)),'dear':round(st.mean(x[0] for x in b),4),'without_the_named':round(st.mean(x[1] for x in b),4),'without_as_many_others':round(st.mean(x[2] for x in b),4),'named_took_more_than_others':paired([x[2] for x in b],[x[1] for x in b]),'without_any_day_with_it':round(st.mean(x[3] for x in b),4),'names_do_not_matter':[sum(r['names_do_not_matter'] for r in l if 'names_do_not_matter' in r),sum('names_do_not_matter' in r for r in l)],
         'days_otherwise':round(st.mean(r['otherwise'] for r in l),2),'days_decided_by_it':round(st.mean(r['decided_by_it'] for r in l),2),'days_it_chose_where':round(st.mean(r['chose_where'] for r in l),2),'children_for_whom_it_decided':sum(r['decided_by_it']>0 for r in l),'its_life':{k:[round(st.mean(r['tally'][k] for r in l),2),round(st.mean(r['without'][k] for r in l),2),paired([r['tally'][k] for r in l],[r['without'][k] for r in l])] for k in KEYS}}}
     e=rows('elsewhere');ago=['1-100','101-200','201-300','301-400'];rate=lambda who,i:pct(sum(r[who][i][1] for r in e),sum(r[who][i][0] for r in e));each=lambda who,i:[100*r[who][i][1]/r[who][i][0] if r[who][i][0] else None for r in e]
     def diff(i):q=[(x,y) for x,y in zip(each('moved',i),each('native',i)) if x is not None and y is not None];return paired([x for x,_ in q],[y for _,y in q])
@@ -201,7 +216,7 @@ def criteria(o,of,lk):
     l,e,r=o['lives'],o['elsewhere'],o['real'];c={};q=[v for p in o['odd'] for v in p['ways'].values()];one=lambda k,n=1:len(of(k))>=n and all(p['ok'] for p in of(k));f=lambda k:l['its_life'][k][2]
     c['Y1']=l['names_do_not_matter']==[VILLAGES//2]*2
     c['Y2']=l['children']==VILLAGES and l['different_dearest']>=100 and l['most_often_the_dearest'][0][1]<=.05*VILLAGES
-    c['Y3']=l['sentences_true'][0]==l['sentences_true'][1]>=300
+    t2=l['after_a_second_village_true'];c['Y3']=l['sentences_true'][0]==l['sentences_true'][1]>=300 and t2[0]==t2[1]>=150 and l['of_them_kept_by_name_in_another_order']>=50
     c['Y4']=l['less_without_the_named_days']>=95 and l['named_took_more_than_others']['from']>0 and l['without_any_day_with_it']<=l['dear']/2
     c['Y5']=l['more_than_by_chance']['from']>0
     w=[v[2] for v in e['goes_to_what_it_liked_at_home'].values()];c['Y6']=e['children']==200 and all(x['from']>0 for x in w) and w[-1]['more']>=5
