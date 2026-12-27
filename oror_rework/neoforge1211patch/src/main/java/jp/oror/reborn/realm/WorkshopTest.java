@@ -258,7 +258,7 @@ public final class WorkshopTest {
                     if (now % 5 == 0) {
                         s.realm.shop.tick(l, s.realm, now);
                     }
-                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0 && made(l, s, "minecraft:spruce_planks") >= 24 && made(l, s, "minecraft:cooked_beef") >= 8;
+                    all = all && made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread") >= 8 && made(l, s, "create:iron_sheet") >= 8 && made(l, s, "create:andesite_alloy") >= 4 && made(l, s, "minecraft:bread") > 0 && made(l, s, PLANKS) >= 24 && made(l, s, "minecraft:cooked_beef") >= 8;
                 }
                 if (!all && now - r.began < LONG) {
                     return;
@@ -271,7 +271,7 @@ public final class WorkshopTest {
                         continue;
                     }
                     int flour = made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread"), bread = made(l, s, "minecraft:bread"), plates = made(l, s, "create:iron_sheet"), alloy = made(l, s, "create:andesite_alloy");
-                    int planks = made(l, s, "minecraft:spruce_planks"), meat = made(l, s, "minecraft:cooked_beef");
+                    int planks = made(l, s, PLANKS), meat = made(l, s, "minecraft:cooked_beef");
                     Realms.LOG.info("WORKSHOP-MADE {\"planks\":" + planks + ",\"meat\":" + meat + ",\"style\":\"{}\",\"flour\":{},\"bread\":{},\"plates\":{},\"alloy\":{},\"parts\":{},\"seconds\":{},\"people\":\"{}\"}", s.realm.style, flour, bread, plates, alloy, Workshop.parts(l, s.realm, false),
                         (now - r.began) / 20, s.people.stream().map(m -> (dead(m) ? "dead " : "") + m.blockPosition().toShortString()).toList());
                     if (flour < 8 || plates < 8 || alloy < 4 || bread < 1 || planks < 24 || meat < 8) {
@@ -368,6 +368,9 @@ public final class WorkshopTest {
     private static boolean dead(Mob m) {
         return m.getHealth() <= 0 || m.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.KILLED;
     }
+
+    /** (r117: whatever wood the place has: that of the jungle sawed its own oaks, and was said to have sawn nothing.) */
+    private static final String[] PLANKS = {"minecraft:spruce_planks", "minecraft:oak_planks", "minecraft:birch_planks", "minecraft:jungle_planks", "minecraft:acacia_planks", "minecraft:dark_oak_planks", "minecraft:mangrove_planks", "minecraft:cherry_planks"};
 
     private static int made(ServerLevel l, Site s, String... of) {
         List<String> want = List.of(of);
