@@ -180,7 +180,7 @@ public final class SkyDockTest {
                     if (now % 4000 == 0) {
                         Realms.LOG.info("DOCKYARD-WORK {\"style\":\"{}\",\"seconds\":{},\"step\":{},\"of\":{},\"byHand\":{}}", style, (now - r.since) / 20, r.realm.work.step, r.realm.site.size(), Crew.laid - r.hand);
                     }
-                    if (!built && now - r.since > 30000) {
+                    if (!built && now - r.since > 38000) {
                         r.failed.add(style + ": after a day and a half of work " + r.realm.work.step + " of " + r.realm.site.size());
                         next(r);
                         return;

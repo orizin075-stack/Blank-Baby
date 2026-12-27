@@ -53,6 +53,7 @@ public final class Makings {
     private static volatile boolean busy;
     final Map<Item, Double> cost = new HashMap<>();
     final Map<Item, Way> best = new HashMap<>();
+    private final Map<Item, List<Way>> known = new HashMap<>();
     /** What is brought in as it is, and by whom. */
     final Map<Item, String> land = new HashMap<>();
     int recipes, unread;
@@ -186,6 +187,9 @@ public final class Makings {
             }
         }
         recipes = ways.size();
+        for (Way w : ways) {
+            known.computeIfAbsent(w.out, k -> new ArrayList<>()).add(w);
+        }
         // the least labour of each, over and over till nothing gets less
         for (int round = 0; round < 40; round++) {
             boolean less = false;
@@ -223,7 +227,7 @@ public final class Makings {
     private Way way(ResourceLocation id, Recipe<?> r, RegistryAccess reg) throws ReflectiveOperationException {
         ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(r.getType());
         String kind = type == null ? "" : type.getPath(), how = CRAFTS.getOrDefault(kind, "組立");
-        if (type == null || !kind.equals("crafting") && !CRAFTS.containsKey(kind) || r.isSpecial()) {
+        if (type == null || !kind.equals("crafting") && !CRAFTS.containsKey(kind) || r.isSpecial() && !type.getNamespace().equals("create")) {      // (r117: every recipe of Create's machines calls itself special: brass and all that is made of it could not be made)
             return null;                                                // (altars, rituals, brewings of other mods are not for them)
         }
         ItemStack out = r.getResultItem(reg);
@@ -307,6 +311,21 @@ public final class Makings {
             }
         }
         return true;
+    }
+
+    /** For the check: why it cannot be made (the first way to it, and what is wanting there). */
+    String why(Item i) {
+        List<Way> w = known.get(i);
+        if (w == null) {
+            return "no recipe";
+        }
+        StringBuilder b = new StringBuilder(w.get(0).id.toString()).append(" wants");
+        for (Item[] any : w.get(0).of) {
+            if (Arrays.stream(any).noneMatch(cost::containsKey)) {
+                b.append(' ').append(BuiltInRegistries.ITEM.getKey(any[0]));
+            }
+        }
+        return b.toString();
     }
 
     // ------------------------------------------------------------------------------------- one order

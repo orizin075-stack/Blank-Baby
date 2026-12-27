@@ -258,6 +258,9 @@ public final class SkyShipTest {
                     List.copyOf(q.getPassengers()).forEach(Entity::discard);
                     q.discard();
                 });
+                for (int i = 0; i < 400 && s.ward.stands(); i++) {      // (r117: her ward first)
+                    s.hurt(l.damageSources().magic(), 1.0E9F);
+                }
                 float was = s.life();
                 s.hurt(l.damageSources().magic(), 1.0E9F);
                 float took = was - s.life();

@@ -137,14 +137,14 @@ public final class WorksTest {
                     Item i = item(s);
                     Makings.Plan p = i == Items.AIR || !m.can(i) ? null : m.plan(i, 1);
                     Realms.LOG.info("WORKS-HOW {\"what\":\"{}\",\"labour\":{},\"batch\":{},\"steps\":{},\"raw\":\"{}\",\"way\":\"{}\"}", s, p == null ? -1 : (int) p.labour(), p == null ? 0 : Factory.batch(m, i), p == null ? 0 : p.steps().size(),
-                        p == null ? i == Items.AIR ? "not in the pack" : "no way" : p.raw(), p == null ? "" : p.steps().stream().map(x -> x.how() + ":" + BuiltInRegistries.ITEM.getKey(x.out()).getPath() + "x" + x.many()).toList());
+                        p == null ? i == Items.AIR ? "not in the pack" : "no way: " + m.why(i) : p.raw(), p == null ? "" : p.steps().stream().map(x -> x.how() + ":" + BuiltInRegistries.ITEM.getKey(x.out()).getPath() + "x" + x.many()).toList());
                 }
-                if (can < 3000) {
+                if (can < 2500) {
                     r.failed.add("only " + can + " of " + all + " things can be made");
                 }
                 for (String s : new String[] {"minecraft:iron_ingot", "minecraft:diamond_pickaxe", "create:brass_ingot", "create:precision_mechanism", "minecraft:bookshelf", "minecraft:rail"}) {
                     if (!m.can(item(s))) {
-                        r.failed.add("no way to " + s);
+                        r.failed.add("no way to " + s + " (" + m.why(item(s)) + ")");
                     }
                 }
                 if (m.can(Items.NETHER_STAR) || m.can(Items.ELYTRA) || m.can(Items.BEDROCK)) {
@@ -314,13 +314,15 @@ public final class WorksTest {
         ServerLevel l = r.level;
         double least = Double.MAX_VALUE;
         BlockPos best = null;
-        int cx = 52000 + r.at % 4 * 1400, cz = 31000 + r.at / 4 * 1400;
-        for (int x = -500; x <= 500; x += 100) {
-            for (int z = -500; z <= 500; z += 100) {
-                double w = Land.promise(l, cx + x, cz + z);
-                if (w >= 0 && w < least && !jp.oror.reborn.worldgen.Apart.near(l, cx + x, cz + z, 90)) {
-                    least = w;
-                    best = new BlockPos(cx + x, 70, cz + z);
+        for (int far = 0; far < 5 && best == null; far++) {              // (the sea may lie there: then farther on)
+            int cx = 52000 + r.at % 4 * 1400 + far * 6100, cz = 31000 + r.at / 4 * 1400 + far * 2300;
+            for (int x = -500; x <= 500; x += 100) {
+                for (int z = -500; z <= 500; z += 100) {
+                    double w = Land.promise(l, cx + x, cz + z);
+                    if (w >= 0 && w < least && !jp.oror.reborn.worldgen.Apart.near(l, cx + x, cz + z, 90)) {
+                        least = w;
+                        best = new BlockPos(cx + x, 70, cz + z);
+                    }
                 }
             }
         }

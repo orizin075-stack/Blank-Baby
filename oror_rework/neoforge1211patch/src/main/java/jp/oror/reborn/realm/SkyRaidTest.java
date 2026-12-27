@@ -123,7 +123,13 @@ public final class SkyRaidTest {
                         }
                     }
                 }
-                if (best == null || r.tries > 4) {
+                if (best == null && r.before < 6) {                      // (the sea may lie there: then farther on)
+                    r.before++;
+                    r.tries += 7;
+                    return;
+                }
+                r.before = 0;
+                if (best == null) {
                     r.failed.add("no land");
                     end(r);
                     return;
