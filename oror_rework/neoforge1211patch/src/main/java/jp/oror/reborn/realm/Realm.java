@@ -158,6 +158,7 @@ public final class Realm {
     long arriveAt;
     // while the world runs only
     transient Works site;
+    transient int dryAt;
     transient Trek trek;
     /** Seconds with every bed taken; when a party last went out. */
     transient int full;

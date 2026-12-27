@@ -513,7 +513,7 @@ public final class Realms extends SavedData {
         if (r.site != null && (r.work == null || !Works.loaded(level, r, r.work))) {
             r.site = null;
         }
-        if (r.work != null && r.site == null && r.work.plan.equals("keep")) {
+        if (r.work != null && r.site == null && afar(r, r.work)) {
             reach(level, r, r.work);
         }
         if (r.work != null && r.site == null && Works.loaded(level, r, r.work)) {
@@ -531,7 +531,7 @@ public final class Realms extends SavedData {
             }
             r.site = new Works(level, r, r.work, p);
         }
-        if (r.work != null && r.work.plan.equals("keep") && now % 40 == 0 && level.isPositionEntityTicking(r.center)) {
+        if (r.work != null && now % 40 == 0 && afar(r, r.work) && level.isPositionEntityTicking(r.center)) {
             reach(level, r, r.work);
         }
         if (hurry) {                                                    // the check's fast days: at once
@@ -898,10 +898,18 @@ public final class Realms extends SavedData {
         return r.center.offset(side == 0 ? across : side == 1 ? q : side == 2 ? -across : -q, 0, side == 0 ? -q : side == 1 ? across : side == 2 ? q : -across);
     }
 
+    /**
+     * Whether it is built so far out that its land may sleep while its town is awake. (r117, seen: the dock's ground is up to a hundred and fifty blocks from the middle of the town; its land was not there when its turn came,
+     * the work was never begun, and the whole town waited for it: no castle's guns, no kingdom)
+     */
+    static boolean afar(Realm r, Lot k) {
+        return !k.bare() && (k.plan.equals("keep") || Math.max(Math.abs(k.x + k.w / 2 - r.center.getX()), Math.abs(k.z + k.d / 2 - r.center.getZ())) > 64);
+    }
+
     /** Its land, and the land between it and the town, over which the way goes. */
     static void reach(ServerLevel level, Realm r, Lot k) {
         BlockPos a = r.center, b = k.middle();
-        land(level, b, Math.max(6, wide(k.w, k.d)));
+        land(level, b, k.plan.equals("keep") ? Math.max(6, wide(k.w, k.d)) : wide(k.w, k.d) + 2);
         land(level, new BlockPos((a.getX() + b.getX()) / 2, a.getY(), (a.getZ() + b.getZ()) / 2), Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getZ() - b.getZ())) / 32 + 3);
     }
 
@@ -1089,6 +1097,7 @@ public final class Realms extends SavedData {
         }
         plan(level, r, now);
         Needs.fade(r);
+        Terrace.dry(level, r);
         Arsenal.second(level, r, now);
         SkyDock.second(level, r, now);
         if (!r.dark && now % 400 < 20 && r.has("mine")) {

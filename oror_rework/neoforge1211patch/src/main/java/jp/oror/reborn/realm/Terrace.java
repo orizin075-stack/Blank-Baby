@@ -409,6 +409,49 @@ final class Terrace {
     }
 
     /**
+     * (r117, seen twice in ten tests: long after a castle by the sea was built, a dozen blocks in a row of its moat's kerb were gone and the water ran out over its yard; a shot, or something out of the sea) They look their
+     * castle's floor over, twelve hundred blocks a second, and where water stands that has no place in it, the stone is put back. What is dry is left as it is: whoever digs there digs in peace.
+     */
+    static void dry(ServerLevel l, Realm r) {
+        Realm.Lot k = r.castle();
+        if (k == null || !k.done || r.store < 60) {
+            return;
+        }
+        Plan p = Plan.of(l, r, "keep");
+        if (p == null || !Rampart.fits(p, k)) {
+            return;
+        }
+        int back = 0;
+        StringBuilder where = new StringBuilder();
+        for (int n = 0; n < 1200; n++) {
+            if (r.dryAt >= p.parts.size() || p.parts.get(r.dryAt).y() != 0) {      // (the lowest course comes first in a plan)
+                r.dryAt = 0;
+                break;
+            }
+            Plan.Part q = p.parts.get(r.dryAt++);
+            if (q.state().isAir() || !q.state().getFluidState().isEmpty()) {
+                continue;
+            }
+            BlockPos b = p.at(q, k.turn, k.x, k.y, k.z);
+            if (!l.isLoaded(b) || l.getFluidState(b).isEmpty() || back >= 16) {
+                continue;
+            }
+            if (back++ < 3) {
+                where.append(b.toShortString()).append("; ");
+                if (back == 1) {                                            // (the checks: who was it?)
+                    l.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(b).inflate(28), x -> !(x instanceof net.minecraft.world.entity.item.ItemEntity)).stream()
+                        .map(x -> net.minecraft.world.entity.EntityType.getKey(x.getType()).toString()).distinct().limit(12).forEach(x -> where.append(x).append(' '));
+                }
+            }
+            Land.put(l, b, Plan.turned(q.state(), k.turn));
+            r.store -= 1;
+        }
+        if (back > 0) {
+            Realms.LOG.info("REALM-DRY {\"place\":\"{}\",\"putBack\":{},\"where\":\"{}\"}", Realms.name(l, r), back, where);
+        }
+    }
+
+    /**
      * (r114, in the tests: a groove a block deep between a house's wall and the steps of its neighbour; who fell into it had walls on three sides and a stair two high on the fourth, and stood there all day) Round about a new
      * building: a hollow of a few places that one can get into but not out of is filled as high as its lowest edge wants it.
      */
