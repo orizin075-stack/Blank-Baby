@@ -1,138 +1,72 @@
-171 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-272 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-332 press selectWorld.create
-333 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-433 screenshot popup_ConfirmScreen
-433 press gui.yes
-434 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-462 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-462 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-462 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-462 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-462 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-462 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-462 chat: OrorTester has made the advancement [Feed The Machine]
-463 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-465 chat: OrorTester has made the advancement [Suit Up]
-465 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-465 chat: OrorTester has made the advancement [Ice and Fire]
-504 screen none in LOADING
-513 chat: Your game mode has been updated to Creative Mode
-534 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-546 stage at 0 194 0
-704 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:pillager -> net.minecraft.client.renderer.entity.PillagerRenderer holding 1 superbwarfare:vector, minecraft:pillager -> net.minecraft.client.renderer.entity.PillagerRenderer holding 1 minecraft:crossbow, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:stone_axe, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:stone_sword, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:stone_sword]
-744 rooms only: planned to tick 12398
-1675 screenshot m_real_kokuhaku_39
-1822 screenshot m_real_kokuhaku_186
-1824 film real_kokuhaku fps 17
-2014 screenshot m_real_ouroboros_22
-2064 screenshot m_real_ouroboros_72
-2108 screenshot m_real_ouroboros_116
-2198 screenshot m_real_ouroboros_206
-2200 film real_ouroboros fps 5
-2518 screenshot m_real_tenki_150
-2574 screenshot m_real_tenki_206
-2576 film real_tenki fps 16
-2934 screenshot m_real_savior_190
-2936 film real_savior fps 22
-3294 screenshot m_real_arcana_190
-3296 film real_arcana fps 15
-3528 screenshot m_real_elseria_64
-3564 screenshot m_real_elseria_100
-3600 screenshot m_real_elseria_136
-3660 screenshot m_real_elseria_196
-3662 film real_elseria fps 21
-3864 screenshot m_real_valeria_34
-3896 screenshot m_real_valeria_66
-3930 screenshot m_real_valeria_100
-4000 screenshot m_real_valeria_170
-4036 screenshot m_real_valeria_206
-4038 film real_valeria fps 20
-4236 screenshot m_real_huang_linghua_30
-4282 screenshot m_real_huang_linghua_76
-4318 screenshot m_real_huang_linghua_112
-4346 screenshot m_real_huang_linghua_140
-4406 screenshot m_real_huang_linghua_200
-4408 film real_huang_linghua fps 21
-4606 screenshot m_real_innocence_30
-4636 screenshot m_real_innocence_60
-4666 screenshot m_real_innocence_90
-4686 screenshot m_real_innocence_110
-4712 screenshot m_real_innocence_136
-4772 screenshot m_real_innocence_196
-4774 film real_innocence fps 24
-4972 screenshot m_real_fallen_savior_30
-5016 screenshot m_real_fallen_savior_74
-5046 screenshot m_real_fallen_savior_104
-5082 screenshot m_real_fallen_savior_140
-5142 screenshot m_real_fallen_savior_200
-5144 film real_fallen_savior fps 26
-5342 screenshot m_real_cursed_love_30
-5392 screenshot m_real_cursed_love_80
-5420 screenshot m_real_cursed_love_108
-5436 screenshot m_real_cursed_love_124
-5512 screenshot m_real_cursed_love_200
-5514 film real_cursed_love fps 23
-5706 screenshot m_real_relentless_research_24
-5740 screenshot m_real_relentless_research_58
-5792 screenshot m_real_relentless_research_110
-5822 screenshot m_real_relentless_research_140
-5882 screenshot m_real_relentless_research_200
-5884 film real_relentless_research fps 26
-6092 screenshot m_real_forbidden_arcana_40
-6132 screenshot m_real_forbidden_arcana_80
-6164 screenshot m_real_forbidden_arcana_112
-6182 screenshot m_real_forbidden_arcana_130
-6248 screenshot m_real_forbidden_arcana_196
-6250 film real_forbidden_arcana fps 19
-6448 screenshot m_real_sweet_pact_30
-6478 screenshot m_real_sweet_pact_60
-6502 screenshot m_real_sweet_pact_84
-6536 screenshot m_real_sweet_pact_118
-6564 screenshot m_real_sweet_pact_146
-6618 screenshot m_real_sweet_pact_200
-6620 film real_sweet_pact fps 23
-6978 screenshot m_real_lucifara_190
-6980 film real_lucifara fps 20
-7338 screenshot m_real_hakyoku_190
-7340 film real_hakyoku fps 20
-7708 screenshot m_real_angra_mainyu_200
-7710 film real_angra_mainyu fps 27
-8074 screenshot m_real_ferdinand_196
-8076 film real_ferdinand fps 22
-8434 screenshot m_real_mary_sue_190
-8436 film real_mary_sue fps 22
-8804 screenshot m_real_shinra_200
-8806 film real_shinra fps 24
-9018 screenshot r_sign_tenki
-9146 screenshot r_sign_savior
-9274 screenshot r_sign_ain_sof_aur
-9402 screenshot r_sign_arcana
-9530 screenshot r_sign_magna_mater
-9658 screenshot r_sign_riha
-9786 screenshot r_sign_ouroboros
-9914 screenshot r_sign_kokuhaku
-10042 screenshot r_sign_elseria
-10170 screenshot r_sign_valeria
-10298 screenshot r_sign_huang_linghua
-10426 screenshot r_sign_ferdinand
-10554 screenshot r_sign_nortia
-10682 screenshot r_sign_lucifara
-10810 screenshot r_sign_taika
-10938 screenshot r_sign_mary_sue
-11086 screenshot r_sign_gokuka
-11214 screenshot r_sign_merlinus
-11342 screenshot r_sign_hakyoku
-11470 screenshot r_sign_shinra
-11598 screenshot r_sign_angra_mainyu
-11726 screenshot r_sign_miyohime
-11854 screenshot r_sign_innocence
-11982 screenshot r_sign_brutality
-12110 screenshot r_sign_cursed_love
-12238 screenshot r_sign_relentless_research
-12366 screenshot r_sign_forbidden_arcana
-12494 screenshot r_sign_fallen_savior
-12622 screenshot r_sign_sweet_pact
-12750 screenshot r_sign_berit
-12878 screenshot r_sign_nun
-12902 finished: complete (rooms only)
+212 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+313 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+373 press selectWorld.create
+374 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+474 screenshot popup_ConfirmScreen
+474 press gui.yes
+475 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+498 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+498 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+498 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+498 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+498 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+498 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+499 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+503 chat: OrorTester has made the advancement [Suit Up]
+503 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+503 chat: OrorTester has made the advancement [Ice and Fire]
+688 screen none in LOADING
+697 chat: Your game mode has been updated to Creative Mode
+718 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+733 stage at 304 88 27
+888 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air]
+928 rooms only: planned to tick 6330
+1828 screenshot r_sign_tenki
+1932 screenshot r_sign_savior
+2036 screenshot r_sign_ain_sof_aur
+2140 screenshot r_sign_arcana
+2244 screenshot r_sign_magna_mater
+2348 screenshot r_sign_riha
+2452 screenshot r_sign_ouroboros
+2556 screenshot r_sign_kokuhaku
+2660 screenshot r_sign_elseria
+2764 screenshot r_sign_valeria
+2868 screenshot r_sign_huang_linghua
+2972 screenshot r_sign_ferdinand
+3076 screenshot r_sign_nortia
+3180 screenshot r_sign_lucifara
+3284 screenshot r_sign_taika
+3388 screenshot r_sign_mary_sue
+3492 screenshot r_sign_gokuka
+3596 screenshot r_sign_merlinus
+3700 screenshot r_sign_hakyoku
+3804 screenshot r_sign_shinra
+3928 screenshot r_sign_angra_mainyu
+4032 screenshot r_sign_miyohime
+4136 screenshot r_sign_innocence
+4240 screenshot r_sign_brutality
+4344 screenshot r_sign_cursed_love
+4448 screenshot r_sign_relentless_research
+4552 screenshot r_sign_forbidden_arcana
+4656 screenshot r_sign_fallen_savior
+4760 screenshot r_sign_sweet_pact
+4864 screenshot r_sign_berit
+4968 screenshot r_sign_nun
+5092 screenshot r_break_tenki
+5196 screenshot r_break_kokuhaku
+5300 screenshot r_break_lucifara
+5404 screenshot r_break_mary_sue
+5558 screenshot m_real_eomaia_70
+5628 screenshot m_real_eomaia_140
+5630 film real_eomaia fps 8
+5870 screenshot m_real_kurma_72
+5948 screenshot m_real_kurma_150
+5950 film real_kurma fps 11
+6228 screenshot m_real_magna_mater_110
+6268 screenshot m_real_magna_mater_150
+6270 film real_magna_mater fps 14
+6538 screenshot m_real_bahamut_100
+6540 film real_bahamut fps 22
+6908 screenshot m_real_huang_linghua_200
+6910 film real_huang_linghua fps 22
+7018 finished: complete (rooms only)
