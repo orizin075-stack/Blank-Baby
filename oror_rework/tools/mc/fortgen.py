@@ -700,11 +700,11 @@ def villager():
     c.round_tower(24, 103, 8, G + 20, None, None, doors2=[('east', T + 1), ('north', T + 1)])
     c.round_tower(103, 103, 8, G + 20, None, None, doors2=[('west', T + 1), ('north', T + 1)])
     # half way along: smaller drums
-    for cx, cz, a, b in ((22, 63, 'north', 'south'), (105, 63, 'north', 'south'), (63, 22, 'west', 'east')):
+    for cx, cz, a, b in ((22, 69, 'north', 'south'), (105, 69, 'north', 'south'), (63, 22, 'west', 'east')):     # (r115: between the long houses; they stood in the corners of two)
         c.round_tower(cx, cz, 6, G + 18, None, None, doors2=[(a, T + 1), (b, T + 1)])
     K = NS + ':kingdom_guard'
     gun(c, 24, G + 21, 103, 'mle_1934', 'south', K); gun(c, 103, G + 21, 103, 'mle_1934', 'south', K)
-    gun(c, 22, G + 19, 63, 'bl_132', 'west', K); gun(c, 105, G + 19, 63, 'bl_132', 'east', K); gun(c, 63, G + 19, 22, 'mk_42', 'north', K)
+    gun(c, 22, G + 19, 69, 'bl_132', 'west', K); gun(c, 105, G + 19, 69, 'bl_132', 'east', K); gun(c, 63, G + 19, 22, 'mk_42', 'north', K)
     # the gate: two drums, the passage between them, two grates, the room over it
     c.box(56, G - 3, 99, 71, G + 17, 107)
     c.round_tower(54, 104, 6, G + 23, 1.4, None, doors2=[('north', S), ('west', T + 1), ('east', G + 9)])

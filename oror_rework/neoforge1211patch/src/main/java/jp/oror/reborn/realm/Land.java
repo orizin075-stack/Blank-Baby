@@ -260,13 +260,20 @@ final class Land {
         if (set && !edge && (!quay || house) && Terrace.approach(l, r, lot, p) < 0) {
             return no(5);                                               // no way up to its door
         }
-        BoundingBox mine = lot.box(edge ? 0 : Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? lot.aux <= 2 ? 0 : lot.aux <= 4 ? 1 : 2 : 3);           // (r114) in a street they stand close
+        // (r114) in a street they stand close; (r115, the user: "なんか一部の建物重なってない？") but not eaves in eaves, nor a roof against the next tower's wall: an alley a block wide is left between any two of them, two beside what is tall
+        int alley = tall(lot.plan) ? 2 : 1;
+        BoundingBox mine = lot.box(edge ? 0 : Infill.any(lot.plan) ? 1 : set && !Terrace.grand(lot.plan) ? Math.max(alley, lot.aux <= 4 ? 1 : 2) : 3);
         for (Lot o : r.lots) {
-            if (!o.bare() && meets(o.box(0), mine)) {
+            if (!o.bare() && meets(o.box(!edge && tall(o.plan) && !Infill.any(lot.plan) ? 1 : 0), mine)) {
                 return no(6);
             }
         }
         return !BuildingGuard.inCapital(new BlockPos(cx, lot.y, cz), 64);
+    }
+
+    /** What rises over the roofs about it. */
+    private static boolean tall(String plan) {
+        return plan != null && (plan.startsWith("tower") || plan.startsWith("hall_") || plan.startsWith("corner") || plan.startsWith("gate"));
     }
 
     private static int lies(ServerLevel l, Realm r, Lot lot, int x, int z) {
@@ -384,9 +391,10 @@ final class Land {
                             continue;
                         }
                         int gap = s[0] == 0 ? Math.max(oz - (z0 + d), z0 - (oz + o.d)) : Math.max(ox - (x0 + w), x0 - (ox + o.w));
-                        // (r114, the user: "実際の街並みとかも調べてみ") the houses of an old town stand wall to wall along the street, on narrow deep plots; between every third pair a passage leads to the workshops and sheds behind
+                        // (r114, the user: "実際の街並みとかも調べてみ") the houses of an old town stand close along the street, on narrow deep plots; between every third pair a broader passage leads to the workshops and sheds behind
+                        // (r115: their eaves were in one another's roofs) an alley's breadth apart, never wall to wall
                         boolean way = Math.floorMod(o.x * 31 + o.z * 17, 3) == 0;
-                        score += gap < 0 || gap > 6 ? 0 : gap == 0 ? way ? 5 : -12 : gap == 1 ? -3 : gap == 2 ? way ? -12 : -7 : gap == 3 ? -3 : 4;
+                        score += gap < 0 || gap > 6 ? 0 : gap == 0 ? 6 : gap == 1 ? way ? -4 : -12 : gap == 2 ? way ? -12 : -9 : gap == 3 ? -4 : 4;
                     }
                     int c1 = s[0] == 0 ? n[2] : n[0], c2 = s[0] == 0 ? n[3] : n[1], e = a + along - 1;       // the ends of the block: the streets that cross
                     for (int[] c : new int[][] {{0, 3}, {c1, 2}, {c2, 2}}) {

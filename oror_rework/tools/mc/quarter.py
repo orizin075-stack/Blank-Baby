@@ -101,11 +101,11 @@ class Yard:
         for x0, z0, x1, z1 in fields: may[max(0, x0 - ox):max(0, x1 - ox + 1), max(0, z0 - oz):max(0, z1 - oz + 1)] = True
         for x0, z0, x1, z1 in keep: hold[max(0, x0 - ox):max(0, x1 - ox + 1), max(0, z0 - oz):max(0, z1 - oz + 1)] = True
         if k.gate: hold[max(0, k.gate['x'] - 4 - ox):k.gate['x'] + 5 - ox, max(0, k.gate['z'] - 9 - oz):] = True                     # the way in, and what leads to it
-        self.F = F & way; self.may, self.hold, self.lanes = may, hold, np.zeros_like(F)
+        self.F = F & way; self.may, self.hold, self.lanes, self.gap = may, hold, np.zeros_like(F), np.zeros_like(F)
 
     def place(self, w, d, t, lane, tries=6, wild=5.):
         """The best place for something w by d (as it stands turned) that looks towards OUT[t]: (score, a, b, y), a and b in the map."""
-        F, L = self.F, self.L; dx, dz = OUT[t]; free = F & self.may & ~self.hold & ~self.lanes; best = None; Wd, Dp = self.shape
+        F, L = self.F, self.L; dx, dz = OUT[t]; free = F & self.may & ~self.hold & ~self.lanes & ~self.gap; best = None; Wd, Dp = self.shape
         if not free.any(): return None
         B = np.pad(np.pad(~F, 1, constant_values=True).cumsum(0).cumsum(1), ((1, 0), (1, 0))); rect = lambda x0, z0, x1, z1: B[x1 + 1, z1 + 1] - B[x0, z1 + 1] - B[x1 + 1, z0] + B[x0, z0]
         for y in {int(v) for v in np.unique(L[free])}:
@@ -120,7 +120,8 @@ class Yard:
         return best
 
     def take(self, a, b, w, d, t, lane):
-        dx, dz = OUT[t]; self.F[a:a + w, b:b + d] = False; sa, sb, sw, sd = (a, b + d, w, lane) if dz > 0 else (a, b - lane, w, lane) if dz < 0 else (a - lane, b, lane, d) if dx < 0 else (a + w, b, lane, d); self.lanes[sa:sa + sw, sb:sb + sd] = True
+        dx, dz = OUT[t]; self.F[a:a + w, b:b + d] = False; self.gap[max(0, a - 1):a + w + 1, max(0, b - 1):b + d + 1] = True       # (r115, the user: "なんか一部の建物重なってない？") an alley's breadth about every house: no eaves in another's roof
+        sa, sb, sw, sd = (a, b + d, w, lane) if dz > 0 else (a, b - lane, w, lane) if dz < 0 else (a - lane, b, lane, d) if dx < 0 else (a + w, b, lane, d); self.lanes[sa:sa + sw, sb:sb + sd] = True
 
     def houses(self, most=40, each=None, order=ORDER, lane=2, high=99, colour=True):
         lib = library(self.k.P); out = []; used = {}; [used.__setitem__(q[0], used.get(q[0], 0) + 1) for q in getattr(self.k, 'packed', [])] if False else None; big = ('tavern', 'home_3', 'forge', 'store', 'barracks', 'hall_2', 'hall_4', 'tower', 'hall_1'); names = [n for n in order if n in lib and max(y for _x, y, _z in lib[n].c) <= high]

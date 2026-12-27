@@ -110,7 +110,7 @@ class Town(K.City):
         self.roofs = 'deepslate_tile'
         self.stock, self.posts, self.beds = [], [], 0
         self.jobs = Hung(self)
-        self.taken = np.zeros((2 * LIM + 1, 2 * LIM + 1), bool)
+        self.taken = np.zeros((2 * LIM + 1, 2 * LIM + 1), bool); self.plots = self.taken.copy()
         for x0, z0, x1, z1 in KEEP:
             self.take(x0, z0, x1, z1)
 
@@ -195,24 +195,35 @@ class Homes(K.Town):
 
     main = 0
 
-    def put(self, x0, z0, w, d, side, storeys, styles):
-        c = self.c
-        if w < 7 or d < 7 or not c.clear(x0, z0, x0 + w - 1, z0 + d - 1):
+    def put(self, x0, z0, w, d, side, storeys, styles, row=None):
+        """row: 'x' or 'z', the way the houses of its row stand wall to wall; to every other house an alley stays open between the eaves (r115)."""
+        c = self.c; mx, mz = 0 if row == 'x' else 3, 0 if row == 'z' else 3
+        if w < 7 or d < 7 or not c.clear(x0, z0, x0 + w - 1, z0 + d - 1) or c.plots[max(0, x0 - mx + LIM):x0 + w + mx + LIM, max(0, z0 - mz + LIM):z0 + d + mz + LIM].any():
             return False
+        c.plots[x0 + LIM:x0 + w + LIM, z0 + LIM:z0 + d + LIM] = True
+        mine = (slice(x0 + LIM, x0 + w + LIM), slice(z0 + LIM, z0 + d + LIM)); theirs = c.taken.copy(); self.over(c.b, mine)
         c.take(x0, z0, x0 + w - 1, z0 + d - 1); box = slice(max(0, x0 - 3 + LIM), x0 + w + 3 + LIM), slice(None), slice(max(0, z0 - 3 + LIM), z0 + d + 3 + LIM); was = c.b.a[box].copy()
         self.r.shuffle(self.bag)
         self.jobs = [self.bag[0]] * 4; self.homes = 0
         keep = K.STYLES[:]; K.STYLES[:] = styles
         i = self.main % len(styles) if self.r.random() < .7 else self.r.randrange(len(styles)); self.house(x0, z0, w, d, side, storeys, i)        # (r114) a quarter has a face of its own: seven houses in ten alike
-        K.STYLES[:] = keep; self.dye(c.b, box, was, styles[i], styles is CANAL)
+        K.STYLES[:] = keep; self.within(c.b, box, was, theirs); self.dye(c.b, box, was, styles[i], styles is CANAL)
         self.count += 1
         n = 0                                                           # what a household keeps: a barrel or two more
         for y in ([S + 5, S] if storeys > 1 else [S]):
-            for x, z in ((x0 + w - 2, z0 + d - 2), (x0 + 1, z0 + d - 2), (x0 + w - 2, z0 + 1)):
-                if n < 2 and c.get(x, y, z) is None and c.get(x, y + 1, z) is None and c.get(x, y - 1, z) and sum(1 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if c.get(x + a, y, z + b) is None) >= 1 \
+            for x, z in ((x0 + w - 2, z0 + d - 2), (x0 + 1, z0 + d - 2), (x0 + w - 2, z0 + 1), (x0 + 1, z0 + 1)):
+                if n < 4 and c.get(x, y, z) is None and c.get(x, y + 1, z) is None and c.get(x, y - 1, z) and sum(1 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if c.get(x + a, y, z + b) is None) >= 1 \
                         and not any((c.get(x + a, y, z + b) or '').find('door') >= 0 for a in (-1, 0, 1) for b in (-1, 0, 1)):
-                    c.keep('home', x, y, z, 'south', 'barrel'); n += 1; break
+                    c.keep('home', x, y, z, 'south', 'barrel'); n += 1
         return True
+
+    def over(self, b, mine):
+        """(r115, the user: "なんか一部の建物重なってない？") Wall to wall they stand, and each had its eaves in the next one's roof. What a neighbour's eaves have put over this plot goes..."""
+        a = b.a[mine[0], S - Y0 + 1:, mine[1]]; k = int((a > 0).sum()); a[:] = 0; self.cut = getattr(self, 'cut', 0) + k
+
+    def within(self, b, box, was, theirs):
+        """... and this one's eaves end where the next house's plot begins: a gable wall shows over the lower roof, as in any old street."""
+        a = b.a[box]; t = theirs[box[0], box[2]][:, None, :] & (a != was); self.cut += int(t.sum()); a[t] = was[t]
 
     def dye(self, b, box, was, style, quay):
         """This house's own plaster and shutters: not those of the one before it."""
@@ -236,10 +247,10 @@ class Homes(K.Town):
             d = depth - self.r.choice((0, 0, 1))
             t = self.r.choice(tall)
             if side in ('north', 'south'):
-                ok = self.put(a, at if side == 'north' else at - d + 1, w, d, side, t, styles)
+                ok = self.put(a, at if side == 'north' else at - d + 1, w, d, side, t, styles, 'x')
             else:
-                ok = self.put(at if side == 'west' else at - d + 1, a, d, w, side, t, styles)
-            a += w + (self.r.choice((1, 2)) if self.r.random() < gap else 0) if ok else 3
+                ok = self.put(at if side == 'west' else at - d + 1, a, d, w, side, t, styles, 'z')
+            a += w + (3 if self.r.random() < gap else 0) if ok else 1
 
 
 # ================================================================================================ the ground
@@ -380,7 +391,7 @@ def insula(c, h, x0, z0, x1, z1, styles, tall, depth=10, kind=0):
     if z1 - z0 >= 2 * depth + 2:
         h.edge(x0, x1, z0, 'north', depth, tall, styles); h.edge(x0, x1, z1, 'south', depth, tall, styles)
         if x1 - x0 >= 2 * depth + 4:
-            h.edge(z0 + depth + 1, z1 - depth - 1, x0, 'west', depth, tall, styles); h.edge(z0 + depth + 1, z1 - depth - 1, x1, 'east', depth, tall, styles)
+            h.edge(z0 + depth + 3, z1 - depth - 3, x0, 'west', depth, tall, styles); h.edge(z0 + depth + 3, z1 - depth - 3, x1, 'east', depth, tall, styles)
         garden(c, x0 + depth + 1, z0 + depth + 1, x1 - depth - 1, z1 - depth - 1, kind)
     else:
         h.edge(z0, z1, x0, 'west', depth, tall, styles); h.edge(z0, z1, x1, 'east', depth, tall, styles)
@@ -1096,11 +1107,11 @@ def corners_inner(c, h):
     h.edge(162, 190, -206, 'north', 10, (2, 2, 3), GUILD, .1); h.edge(-190, -162, 206, 'east', 10, (2, 2, 3), GUILD, .1)
 
 
-def fill_in(c, h, x0, z0, x1, z1, styles, tall, tries, seed):
+def fill_in(c, h, x0, z0, x1, z1, styles, tall, tries, seed, small=False):
     """Houses wherever there is room left beside a way, as a town grows: each with its door on the open side."""
     r = random.Random(seed)
     for _ in range(tries):
-        w, d = r.choice((7, 8, 8, 9, 10)), r.choice((7, 8, 9, 10))
+        w, d = (r.choice((7, 7, 8)), r.choice((7, 7, 8))) if small else (r.choice((7, 8, 8, 9, 10)), r.choice((7, 8, 9, 10)))
         x, z = r.randint(x0, x1 - w), r.randint(z0, z1 - d)
         if not c.clear(x - 1, z - 1, x + w, z + d):
             continue
@@ -1177,7 +1188,9 @@ def town(cath):
     barracks(c, h); canals(c, h); park(c); oldtown(c, h); quarters(c, h); corners_inner(c, h)
     fill_in(c, h, -270, -270, -149, -149, OLD, (1, 2, 2, 3), 3000, 3); fill_in(c, h, 149, 149, 270, 270, CANAL, (2, 3), 3000, 4)
     fill_in(c, h, 149, -270, 270, -149, GUILD, (2, 2), 900, 5); fill_in(c, h, -270, -148, -218, 148, CRAFT, (1, 2), 500, 6); fill_in(c, h, 218, -148, 270, 148, CRAFT, (1, 2), 500, 8)
+    for i, (q, st) in enumerate((((-270, -270, -149, -149), OLD), ((149, 149, 270, 270), CANAL), ((149, -270, 270, -149), GUILD), ((-270, -148, -149, 148), CRAFT), ((149, -148, 270, 148), CRAFT), ((-148, 149, 148, 270), FINE), ((-148, -270, 148, -149), GUILD))): fill_in(c, h, *q, st, (1, 2, 2), 2500, 20 + i, True)      # (r115) small houses where the alleys have left room
     lamps(c); by_the_wall(c); greens(c); print('leaded', Y.leaded(c))
+    print('eaves cut at the party walls', getattr(h, 'cut', 0)); [c.b.n.pop(p) for p in [p for p in c.b.n if p not in c.b]]
     return c, h
 
 

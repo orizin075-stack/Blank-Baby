@@ -33,7 +33,7 @@ def cite(P):
     def along(f, a, b, n, off=0., gap=.13):                             # towers at uneven steps round an oval, none where the gate is
         for i in range(n):
             t = (i + off) / n * 2 * math.pi + R.uniform(-.05, .05); u, v = math.cos(t), math.sin(t); r = (abs(u) ** 2.3 + abs(v) ** 2.3) ** (-1 / 2.3); x, z = round(C + u * r * a), round(CZ + v * r * b)
-            if abs(x - C) < 16 and z > CZ: continue
+            if abs(x - C) < 16 and z > CZ or any(math.hypot(x - a_, z - b_) < 15 for a_, b_ in ((C - 36, 74), (C + 37, 72), (C - 33, 38), (C + 33, 37))): continue      # (r115: nor in the side of a pylon)
             f(x, z, i, 'south' if v < -.7 else 'north' if v > .7 else 'east' if u < 0 else 'west')
     def low(x, z, i, f): h = R.choice((13, 14, 16, 19, 22)); r = R.choice((3, 4, 4, 5)); k.tower(x, z, r, 0, h, belts=(H1,), headh=4, foot=1.6, footh=6, n=4, a0=0, win=6, roof=R.choice((9, 12, 15)) if i % 3 else None, crown=not i % 3, floors=(6, 12) if r > 3 else (), door=f if r > 3 else None)
     def tall(x, z, i, f):
@@ -69,7 +69,7 @@ def cite(P):
 
     for x, z in ((C - 9, 96), (C + 9, 96), (C - 9, 112), (C + 9, 112), (C - 10, 128), (C + 10, 128)): k.lamp(x, z, 0)
     k.gate = dict(z=zo - 2, half=2, y=(1, 7), under=(zo + 2, zo + 10), x=C); k.start = (C, 1, zo + 13)
-    Q.pack(k, [(0, 0, W, 150)], keep=[(C - 6, 84, C + 6, zo), (C - 12, 90, C + 12, 100)], seed=3, most=60, high=44)
+    Q.pack(k, [(0, 0, W, 150)], keep=[(C - 6, 84, C + 6, zo), (C - 12, 90, C + 12, 100)], seed=5, most=60, high=44)
     fl = lambda f, **o: (lambda k, x, z, y, r: f(k, x, z, y, r, **o))
     KD = [(2, lambda k, x, z, y, r: brazier(k, x, z, y)), (2, fl(FY.stores)), (3, fl(FY.bed, tree=None, soil='crimson_nylium', flowers=('crimson_fungus', 'crimson_roots', 'warped_fungus'), hedge=None, dens=.6)), (2, fl(FY.wagon, load='raw_iron_block')), (2, fl(FY.booth)), (1, fl(FY.crate))]
     FY.fill(k, C, [(8, 8, W - 8, 146)], KD, gap=1, pairs=False)

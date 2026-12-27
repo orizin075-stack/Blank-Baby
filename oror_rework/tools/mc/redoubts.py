@@ -16,7 +16,7 @@ from grandkit import AIR, DIRS, OPP, Mat, metric, outward  # noqa: E402
 #            shape   r  head  how many; what the ring over the corbels is
 KIND = {
     'folk': dict(shape='round', r=5, n=16), 'folk_wa': dict(shape='sq', r=5, n=18, head=0), 'folk_heian': dict(shape='sq', r=5, n=18, head=0), 'folk_kara': dict(shape='sq', r=5, n=18, head=0), 'folk_sand': dict(shape='round', r=5, n=16),
-    'folk_terra': dict(shape='sq', r=5, n=16, head=0), 'folk_snow': dict(shape='oct', r=5, n=16), 'folk_jungle': dict(shape='oct', r=5, n=16), 'dark': dict(shape='oct', r=5, n=16), 'dark_ash': dict(shape='oct', r=5, n=16), 'dark_ice': dict(shape='oct', r=5, n=16)}
+    'folk_terra': dict(shape='sq', r=5, n=16, head=0), 'folk_snow': dict(shape='oct', r=5, n=17, far=0), 'folk_jungle': dict(shape='oct', r=5, n=16), 'dark': dict(shape='oct', r=5, n=16), 'dark_ash': dict(shape='oct', r=5, n=16), 'dark_ice': dict(shape='oct', r=5, n=16)}
 PAD = 6                                                                 # (some walls stand at the very edge of the plan: there the works come out over it)
 
 
@@ -71,7 +71,7 @@ def arm(k):
 
 def courts(k, kk, L, R, r=4):
     """Where in its courts a slender tower may stand: level, open to the sky, nothing there but a lamp or a bush, off the axis of the gate."""
-    C, ZG = k.gate['x'], k.gate['z']; N = r + 2; disc = [(a, b) for a in range(-N, N + 1) for b in range(-N, N + 1) if math.hypot(a, b) <= N + .3]; by = {}; g = kk.g; box = {(c[0], c[2]) for c, s in g.c.items() if any(q in s for q in ('chest[', 'barrel[', 'bed['))}; flights = {(c[0] + a, c[2] + b) for c, s in g.c.items() if 'stairs[' in s and 'half=bottom' in s and c in R for a in (-3, 0, 3) for b in (-3, 0, 3)}; can = []
+    C, ZG = k.gate['x'], k.gate['z']; N = r + 3; disc = [(a, b) for a in range(-N, N + 1) for b in range(-N, N + 1) if math.hypot(a, b) <= N + .3]; by = {}; g = kk.g; box = {(c[0], c[2]) for c, s in g.c.items() if any(q in s for q in ('chest[', 'barrel[', 'bed['))}; flights = {(c[0] + a, c[2] + b) for c, s in g.c.items() if 'stairs[' in s and 'half=bottom' in s and c in R for a in (-3, 0, 3) for b in (-3, 0, 3)}; can = []
     for x, y, z in R:
         if y <= 14 and L.at(L.H, x, z) < y + 1: by[(x, z)] = y
     for (x, z), y in by.items():
@@ -101,7 +101,7 @@ def mast(k, L, R, c, r=4):
 
 
 def sites(k, L, R, r, shape, want):
-    D = metric(shape); C, ZG = k.gate['x'], k.gate['z']; N = r + 3; full = [(a, b) for a in range(-N, N + 1) for b in range(-N, N + 1) if D(a, b) <= r + 1.32]; sky = {}
+    D = metric(shape); C, ZG = k.gate['x'], k.gate['z']; N = r + 3; full = [(a, b) for a in range(-N, N + 1) for b in range(-N, N + 1) if D(a, b) <= r + 1.32]; sky = {}; near_ = {}
     for x, y, z in R:
         if y >= 6 and L.at(L.H, x, z) < y: sky.setdefault((x, z), []).append(y)
     guns = [(c[0], c[2]) for c in k.guns]; can = []
@@ -120,6 +120,8 @@ def sites(k, L, R, r, shape, want):
             tall = not walk and wall > 19
             if tall and sum(v > 19 for v in near) < .9 * len(near) or tall and len(near) < N: continue
             if not tall and hs[-1] > (walk[0][0] if walk else wall) + 5: continue                  # a tower stands there
+            top = walk[0][0] if walk else 14 if tall else wall; M_ = r + 5                  # (r115, the user: "なんか一部の建物重なってない？") nor so near a tower that its corbels are in the tower's side: moved along the wall below
+            near_[(x, z)] = sum(1 for a in range(-M_, M_ + 1) for b in range(-M_, M_ + 1) if math.hypot(a, b) <= r + 4.2 and 0 <= i + a < L.W and 0 <= j + b < L.D and not L.out[i + a, j + b] and L.H[i + a, j + b] > top + 5)
             can.append((x, z, o - (.9 if tall else 0), walk[0][0] if walk else 0, 14 if tall else wall))      # (the back of a great house is the outer wall itself: a work comes out of its rooms, if nothing better is near)
     if not can: return []
     A = np.array([(c[0], c[1]) for c in can], float); twin = mirrored(L, C); chosen = []; dist = np.full(len(can), 80.); score = np.array([c[2] * 14 + (8 if c[3] else 0) for c in can])
@@ -130,6 +132,13 @@ def sites(k, L, R, r, shape, want):
         i = int(v.argmax())
         if v[i] < 0: break
         for c in sorted({can[i], (2 * C - can[i][0],) + can[i][1:]} if twin else {can[i]}): chosen.append(c); dist = np.minimum(dist, np.hypot(A[:, 0] - c[0], A[:, 1] - c[1]))
+    for i, c in enumerate(chosen):                                          # (r115) a few paces along the wall, away from the tower it would stand in
+        if not near_.get((c[0], c[1]), 0) or twin and c[0] > C + .6: continue
+        others = [q for j, q in enumerate(chosen) if j != i and not (twin and abs(2 * C - c[0] - q[0]) < .6 and q[1] == c[1])]
+        alt = [q for q in can if math.dist(q[:2], c[:2]) <= KIND[k.dir].get('far', 15) and near_[(q[0], q[1])] < near_[(c[0], c[1])] and abs(q[3] - c[3]) <= 1 and q[2] >= c[2] - .3 and all(math.dist(q[:2], o[:2]) > 2 * r + 5 for o in others) and (not twin or abs(q[0] - C) > r + 3)]
+        if not alt: continue
+        q = min(alt, key=lambda q: near_[(q[0], q[1])] * 1.5 + math.dist(q[:2], c[:2])); chosen[i] = q
+        if twin: chosen = [((2 * C - q[0],) + q[1:]) if j != i and abs(2 * C - c[0] - o[0]) < .6 and o[1] == c[1] else o for j, o in enumerate(chosen)]
     return chosen
 
 

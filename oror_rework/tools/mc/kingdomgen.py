@@ -1778,16 +1778,27 @@ class Town:
                 if c.get(x, S, z) is None:
                     c.chest(x, S, z, 'south', 'royal_house'); break
 
+    def beside(self, x, z0, z1, way):
+        """What stands in the columns next to a plot: (r115, the user: "なんか一部の建物重なってない？") a house's eaves end at its own wall where the next one stands against it."""
+        return {(x + way * i, y, z): self.c.b.get((x + way * i, y, z)) for i in (0, 1) for z in range(z0 - 2, z1 + 3) for y in range(S, S + 32)}
+
     def row(self, x0, x1, z, side, depth=10, tall=(1, 2, 2, 3)):
-        """Houses along a street that runs east and west, their fronts on it at z."""
-        x = x0
+        """Houses along a street that runs east and west, their fronts on it at z: wall to wall, or with an alley between that shows the sky between the eaves."""
+        x, last = x0, None
         while x1 - x >= 7:
             w = min(self.c.r.choice((8, 9, 9, 10, 11, 12)), x1 - x)
             if x1 - (x + w) < 7 and x1 - (x + w) > 0:
                 w = min(13, x1 - x) if x1 - x <= 13 else w
             d = depth - self.c.r.choice((0, 0, 1, 2))
-            self.house(x, z if side == 'north' else z - d + 1, w, d, side, self.c.r.choice(tall))
-            x += w + self.c.r.choice((1, 1, 2, 3))
+            z0 = z if side == 'north' else z - d + 1; b = self.c.b
+            if last == x:
+                for i in (0, 1):                                      # the neighbour's eaves over this plot
+                    for q in [(x + i, y, k) for k in range(z0, z0 + d) for y in range(S + 1, S + 32)]: b.pop(q, None)
+                kept = self.beside(x - 1, z0, z0 + d, -1)
+            self.house(x, z0, w, d, side, self.c.r.choice(tall))
+            if last == x:
+                for q, v in kept.items(): b.pop(q, None) if v is None else b.__setitem__(q, v)
+            x += w; last = x; x += self.c.r.choice((0, 0, 3))
 
 
 def ground_of(c):
@@ -1934,9 +1945,9 @@ def quarters(c):
     # ---- houses
     t.row(70, 104, 139, 'north'); t.row(96, 106, 172, 'south', 9)
     t.row(151, 187, 139, 'north'); t.row(150, 187, 172, 'south')
-    for x0, x1 in ((69, 117), (139, 187), (18, 60), (196, 238)):
+    for x0, x1 in ((69, 117), (139, 187), (22, 60), (196, 234)):    # (r115: the towers of the wall stood in the last houses)
         t.row(x0, x1, 184, 'north'); t.row(x0, x1, 211, 'south')
-    for x0, x1 in ((18, 60), (70, 106), (150, 187), (196, 238)):
+    for x0, x1 in ((24, 60), (70, 106), (150, 187), (196, 232)):
         t.row(x0, x1, 219, 'north', 11)
     # behind the houses: yards, trees, wells
     for x0, x1 in ((72, 114), (142, 184), (22, 58), (200, 236)):
@@ -2218,8 +2229,19 @@ def kingdom():
     return c
 
 
+def nobones(c):
+    """(r114, the user: "いや龍とかはいらんから") No skulls, no bones, no heads of dragons: candles in the niches, courses of dripstone where the bones lay."""
+    for p, (s, nbt) in list(c.b.items()):
+        n = (s or '').split('[')[0]
+        if n in ('skeleton_wall_skull', 'wither_skeleton_wall_skull'): c.b[p] = ('dripstone_block', None)
+        elif n in ('skeleton_skull', 'wither_skeleton_skull', 'dragon_head'):
+            u = (c.b.get((p[0], p[1] - 1, p[2])) or ('',))[0] or ''; c.b[p] = ('candle[candles=%d,lit=true,waterlogged=false]' % (1 + (p[0] + p[2]) % 3), None) if u and not any(q in u for q in ('fence', 'wall', 'stairs', 'slab', 'air')) else ('lantern[hanging=false]', None)
+        elif n == 'bone_block': c.b[p] = ('dripstone_block' if (p[0] + p[1] * 3 + p[2]) % 4 else 'packed_mud', None)
+
+
 def save(c, out):
     """The four pieces."""
+    nobones(c)
     for i in (0, 1):
         for j in (0, 1):
             p = F.Fort(f'kingdom_{i}_{j}', 128, 158, 128, 1, c.stones, c.base, c.trim, c.plank, c.log, c.wood, c.stair, c.slab, c.wallb, c.lamp, c.ban)

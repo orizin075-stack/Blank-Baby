@@ -36,7 +36,7 @@ def baghdad(P):
     n = 22
     for i in range(n):
         t = (i + .5) / n * 2 * math.pi; u, v = math.cos(t), math.sin(t); x, z = round(C + u * (RO - 1)), round(CZ + v * (RO - 1))
-        if min(abs(x - C), abs(z - CZ)) < 14: continue
+        if min(abs(x - C), abs(z - CZ)) < 14 or math.hypot(x - C + (19 if x < C else -19), z - 183) < 15: continue        # (r115: nor in the flank of the gate's own two)
         big = i % 4 == 1; r = 6 if big else (4, 5, 4)[i % 3]; h = F + H + ((13, 9, 17)[i % 3] if big else (2, 5, 3)[i % 3]); f = 'south' if v < -.7 else 'north' if v > .7 else 'east' if u < 0 else 'west'
         t_ = k.tower(x, z, r, F, h, belts=(9,), headh=5, foot=2, footh=7, n=4, a0=0, win=7, crown=True, floors=(9, 16, 23) if big else (9, 16), door=f); band(k, x, z, r, F + 12); (k.cupola(x, z, r - 2, t_ - 1, 5) if big else k.chattri(x, z, t_ - 1, 2, 4) if i % 2 else None)
     with SH.at(k, 0, 0, ZF - 185): gate(k, F + H)

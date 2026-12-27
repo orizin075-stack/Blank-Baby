@@ -31,7 +31,7 @@ def edo(P):
     k.ishi(12, 12, 138, 186, 0, A, 3, corner='quoin'); [k.ishi(x, 176, x + 16, 191, 0, A, 3, corner='quoin') for x in (12, 122)]; [k.ishi(8, z, 14, z + 14, 0, A, 3, corner='quoin', sides='wns') for z in (100, 40)]; [k.ishi(136, z, 142, z + 14, 0, A, 3, corner='quoin', sides='ens') for z in (100, 40)]
     great_gate(k)
     for a in ((29, 186, 58, 186, 'south'), (92, 186, 121, 186, 'south'), (12, 17, 12, 116, 'west'), (12, 124, 12, 175, 'west'), (138, 175, 138, 17, 'east'), (138, 12, 12, 12, 'north')): k.dobei(*a[:4], A, a[4])
-    for x, z, a, b, n in ((21, 183, 6, 6, 3), (129, 183, 6, 6, 3), (15, 107, 4, 5, 2), (135, 107, 4, 5, 2), (15, 47, 4, 5, 2), (135, 47, 4, 5, 2), (18, 18, 5, 5, 2), (132, 18, 5, 5, 2)): GW.yagura(k, x, z, a, b, A, n)
+    for x, z, a, b, n in ((21, 183, 6, 6, 3), (129, 183, 6, 6, 3), (15, 107, 4, 5, 2), (135, 107, 4, 5, 2), (15, 47, 4, 5, 2), (135, 47, 4, 5, 2), (16, 16, 4, 4, 2), (134, 16, 4, 4, 2)): GW.yagura(k, x, z, a, b, A, n)
     # ------------------------------------------------------------------------------------ the outer yard
     long_house(k, 24, 150, 58, 156, A, 'the hundred guards'); [GW.storehouse(k, 16 + i * 10, 132, A) for i in range(3)]; long_house(k, 24, 166, 52, 171, A); garden(k, 116, 150, A)
     for x, z, h, r in ((20, 122, 8, 5), (60, 160, 8, 5), (30, 177, 7, 4), (64, 128, 7, 4), (92, 172, 8, 5), (130, 128, 7, 4), (16, 80, 8, 4), (134, 80, 8, 4), (16, 30, 7, 4), (134, 30, 7, 4), (16, 62, 7, 4), (134, 62, 7, 4)): k.tree(x, z, A, 'pine', h, r)
@@ -51,7 +51,7 @@ def edo(P):
     k.ishi(24, 17, 126, 114, A, B, 3, corner='quoin'); k.ishi(24, 104, 38, 118, A, B, 3, corner='quoin', sides='ws')
     middle_gate(k)
     for a in ((39, 114, 45, 114, 'south'), (59, 114, 126, 114, 'south'), (24, 17, 24, 103, 'west'), (126, 113, 126, 17, 'east'), (126, 17, 24, 17, 'north')): k.dobei(*a[:4], B, a[4])
-    fujimi(k, 31, 111); GW.yagura(k, 119, 108, 5, 5, B, 3); GW.yagura(k, 30, 24, 5, 5, B, 2); GW.yagura(k, 120, 24, 5, 5, B, 2)
+    fujimi(k, 31, 111); GW.yagura(k, 119, 108, 5, 5, B, 3); GW.yagura(k, 31, 25, 5, 5, B, 2); GW.yagura(k, 119, 25, 5, 5, B, 2)     # (r115, the user: "なんか一部の建物重なってない？") their eaves clear of the outer corner's
     gallery(k, 70, 109, 112, 113, B)                                    # the long turret on its wall
     palace(k, P)
     # ------------------------------------------------------------------------------------ the keep on its foot
@@ -82,10 +82,10 @@ def west(k, P):
             z = 120 + q; g.set(x, A, z, D_.b if x < 12 else '#flag'); g.set(x, A - 1, z, D_.sb('top')) if x in (5, 9) else None; [g.set(x, A + v, z, AIR) for v in range(1, 6)]; g.set(x, A + 1, z, 'dark_oak_fence') if abs(q) == 3 and 3 < x < 12 else None
     for z in (117, 123): [g.set(3, A + v, z, D_.b) for v in range(1, 6)]; [g.set(0, A + v, z, D_.b) for v in range(1, 6)]
     k.sweep(-1, 116, 4, 124, A + 6, 2, gable='z', rise=.5, curl=.4)
-    for i, (x0, z0, x1, z1, ax, ka, h) in enumerate(((-40, 74, -20, 88, 'x', 'south', 6), (-14, 74, -4, 92, 'z', None, 5), (-42, 94, -30, 110, 'z', None, 5))): hall(k, x0, z0, x1, z1, A, h, ax, ka, 'bark' if i == 2 else 'roof')
+    for i, (x0, z0, x1, z1, ax, ka, h) in enumerate(((-40, 78, -20, 89, 'x', 'south', 6), (-14, 77, -4, 93, 'z', None, 5), (-42, 96, -30, 110, 'z', None, 5))): hall(k, x0, z0, x1, z1, A, h, ax, ka, 'bark' if i == 2 else 'roof')
     with SH.at(k, -132, 0, -16): garden(k, 116, 150, A, False)
     for x, z, h, r_ in ((-22, 96, 8, 4), (-40, 116, 7, 4), (-10, 100, 7, 4)): k.tree(x, z, A, 'pine' if h != 7 or x < -30 else 'cherry', h, r_)
-    for x, z in ((-28, 80), (-34, 78), (-38, 100), (-8, 86)): k.chest(x, A + 2, z, 'south')
+    for x, z in ((-28, 80), (-34, 80), (-38, 100), (-8, 86)): k.chest(x, A + 2, z, 'south')
     k.table(-28, 82, -24, 82, A + 2); k.bed(-38, A + 2, 104, 'east')
 
 
@@ -184,7 +184,7 @@ def palace(k, P):
     """The palace of the inner bailey (本丸御殿): the great hall of audience to the south-east, the white room and the black behind it, the lord's own rooms, the women's quarters; walks between, small courts with a tree or a rock in each."""
     g = k.g; y = B
     for x, z0, z1 in ((C, 56, 113), (52, 76, 100)): pass
-    H = [(84, 88, 114, 103, 'x', 'south', 6), (96, 68, 114, 82, 'z', None, 5), (102, 44, 118, 62, 'z', None, 5), (62, 80, 78, 96, 'z', None, 5), (32, 84, 44, 98, 'z', None, 5), (32, 62, 50, 76, 'x', None, 5), (32, 40, 46, 56, 'z', None, 5), (104, 22, 116, 38, 'z', None, 4), (34, 32, 48, 36, 'x', None, 4)]
+    H = [(84, 88, 108, 103, 'x', 'south', 6), (96, 66, 114, 80, 'z', None, 5), (102, 42, 118, 58, 'z', None, 5), (62, 80, 78, 96, 'z', None, 5), (32, 85, 44, 97, 'z', None, 5), (32, 63, 50, 76, 'x', None, 5), (32, 39, 46, 55, 'z', None, 5), (100, 20, 108, 34, 'z', None, 4)]      # (r115: three blocks of eaves to every one of them, and a strip of sky between)
     for i, (x0, z0, x1, z1, ax, ka, h) in enumerate(H): hall(k, x0, z0, x1, z1, y, h, ax, ka, 'bark' if i in (5, 6) else 'roof')
     def link(x0, z0, x1, z1):                                           # walks under roofs from house to house
         ax = 'x' if x1 - x0 > z1 - z0 else 'z'
@@ -193,7 +193,7 @@ def palace(k, P):
         for u in range(0, (x1 - x0 if ax == 'x' else z1 - z0) + 1, 3):
             for s in (0, 1): x, z = (x0 + u, (z0, z1)[s]) if ax == 'x' else ((x0, x1)[s], z0 + u); [g.set(x, y + 1 + v, z, '#wood') for v in (1, 2, 3)]
         k.kiri(x0, z0, x1, z1, y + 5, ax, 1, 0)
-    for a in ((104, 83, 107, 87), (108, 63, 111, 67), (79, 91, 83, 94), (45, 88, 61, 91), (38, 77, 41, 83), (36, 57, 39, 61), (109, 39, 112, 43)): link(*a)
+    for a in ((104, 81, 107, 87), (108, 59, 111, 65), (79, 91, 83, 94), (45, 88, 61, 91), (38, 77, 41, 84), (36, 56, 39, 62), (104, 35, 107, 41)): link(*a)
     for x in range(26, 125):                                            # what lies between: raked gravel, moss, stones, a tree here and there
         for z in range(19, 113):
             if g.get(x, y, z) == '#pave' and g.empty(x, y + 1, z) and (x * 7 + z * 3) % 37 == 0 and not (50 < x < 100 and 20 < z < 78): g.set(x, y, z, 'moss_block'); g.set(x, y + 1, z, ('azalea', 'fern', 'andesite')[(x + z) % 3])
@@ -203,7 +203,7 @@ def palace(k, P):
     for x in (80, 81, 82): [g.set(x, y, z, '#flag') for z in range(74, 101)]
     for x in range(72, 83): [g.set(x, y, z, '#flag') for z in (75, 76, 77)]
     GW.stage(k, 88, 73, y) if False else None; k.bed(37, y + 2, 64, 'east'); k.bed(37, y + 2, 66, 'east'); k.bed(35, y + 2, 44, 'east'); k.bed(35, y + 2, 47, 'east'); k.bed(106, y + 2, 50, 'east')
-    for x, z in ((86, 90), (112, 90), (98, 70), (112, 70), (104, 46), (116, 46), (64, 82), (76, 82), (34, 86), (42, 86), (48, 64), (34, 53), (44, 53), (106, 24), (114, 24)): k.chest(x, y + 2, z, 'south')
+    for x, z in ((86, 90), (106, 90), (98, 70), (112, 70), (104, 46), (116, 46), (64, 82), (76, 82), (34, 86), (42, 86), (48, 64), (34, 53), (44, 53), (102, 24), (106, 24)): k.chest(x, y + 2, z, 'south')
     k.table(92, 95, 98, 95, y + 2); k.table(104, 74, 106, 74, y + 2); k.table(68, 88, 70, 88, y + 2)
 
 

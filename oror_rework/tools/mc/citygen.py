@@ -106,15 +106,9 @@ def walls(c):
             for y in range(S + 7, S + 12):
                 if c.get(x, y, z) is None:
                     c.set(x, y, z, 'iron_bars')
-    for i in range(9):                                              # a horned head over the arch: brow, horns of bone, eyes of fire
-        for s in (-1, 1):
-            c.fill(M + s * (4 + i // 2), G + 22 + i, 184, M + s * (5 + i // 2 + (i < 5)), G + 22 + i, 184, 'bone_block[axis=y]')
-    for x in range(-5, 6):
-        for y in range(G + 13, G + 24):
-            w = 5.4 - abs(y - G - 19) * .42 - (max(0, G + 17 - y) * .3)
-            if abs(x) <= w:
-                eye = y in (G + 19, G + 18) and 1.5 < abs(x) < 4.5 and not (y == G + 18 and abs(x) == 4)
-                c.set(M + x, y, 184, 'polished_blackstone_bricks' if not eye else 'shroomlight'); c.set(M + x, y, 185, 'chiseled_polished_blackstone' if y == G + 21 else 'polished_blackstone') if not eye else None
+    for x in (-3, 3):                                               # (r115: a head with horns was here) two narrow lights over the arch, the lord's cloth between them
+        c.fill(M + x, G + 16, 184, M + x, G + 21, 184, 'shroomlight'); c.fill(M + x, G + 16, 185, M + x, G + 21, 185, 'iron_bars')
+    F.hanging(c, M - 1, G + 23, 184, 3, 8, 'black', 'red')
     F.corbelled_ = K.corbelled(c, [(x, 184) for x in range(90, 103) if abs(x - M) > 6], G + 27, None, 2, 3, 2)
     c.merlons(frame(90, 172, 102, 183), G + 28, 3, 1); c.fill(91, G + 27, 173, 101, G + 27, 182, 'polished_blackstone')
     for y in range(T + 1, G + 28):                                  # from the guardroom to its roof
@@ -504,9 +498,9 @@ def catacombs(c):
 def town(c):
     t = Slum(c)
     keep = K.STYLES[:]; K.STYLES[:] = STYLES
-    for x0, x1 in ((23, 70), (123, 169)):
+    for x0, x1 in ((25, 70), (123, 167)):                           # (r115: clear of the wall's towers)
         t.row(x0, x1, 129, 'south', 11, (1, 2, 3, 3)); t.row(x0, x1, 135, 'north', 9, (2, 2, 3, 1))
-    for x0, x1 in ((23, 88), (104, 169)):
+    for x0, x1 in ((25, 88), (104, 167)):
         t.row(x0, x1, 153, 'south', 8, (2, 3, 1, 2)); t.row(x0, x1, 159, 'north', 10, (1, 2, 2, 3))
     K.STYLES[:] = keep
     # the place of the gallows
@@ -650,7 +644,7 @@ def city(only=False):
             if c.get(x, S, z) is None and c.get(x, S + 1, z) is None:
                 c.set(x, S, z, 'polished_blackstone_brick_wall[up=true]'); c.set(x, S + 1, z, 'polished_blackstone_brick_wall[up=true]'); c.set(x, S + 2, z, 'soul_lantern[hanging=false]')
     age(c, {D1, D2}, set(DARK) | {'deepslate_bricks', 'cracked_deepslate_bricks', 'cobbled_deepslate', 'polished_deepslate', 'deepslate_tiles'}, rubble='blackstone')
-    m = horde(c, T)
+    m = horde(c, T); K.nobones(c)
     c.close()
     print('garrison', m, 'guns', c.guns, 'beds', sum('part=foot' in s for s, _ in c.b.values()))
     return c
