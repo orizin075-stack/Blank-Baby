@@ -197,6 +197,34 @@ final class RelicLight {
                     k.shards(c, Math.min(7, s.size * 1.5), (int) Math.min(26, 6 + s.size * 4), t, s.seed, col, 1F);
                 }
             }
+            case 4 -> {                                                 // a circle of the art, flat or upright as it was asked for
+                boolean stands = s.a >= 1 && Math.abs(d.y) < 0.9;
+                Vec3 u = stands ? side(d) : x, w = stands ? u.cross(d).normalize() : z;
+                k.of(Strike.CIRCLE, t, s.seed, col, 1F, 1F).plate(stands ? c.add(flat(d).scale(1.2)) : c.add(0, 0.05, 0), u, w, Math.max(0.6, s.size));
+                if (s.size >= 5 && !stands) {                           // a great one has a lesser over it, the other way round
+                    k.of(Strike.CIRCLE, t, s.seed + 11, col, 0.6F, 0.9F).plate(c.add(0, 0.5 + 0.9 * Math.min(1, t * 5), 0), u, w, s.size * 0.62);
+                }
+            }
+            case 13 -> {                                                // two wings of nine blades of light, that open, stand and fall away
+                double open = 1 - Math.pow(1 - Math.min(1, age / 9), 3), beat = 0.03 * Math.sin(age * 0.28);
+                float at = t < 0.72F ? Math.min(0.2F, age * 0.03F) : 0.2F + (t - 0.72F) / 0.28F * 0.8F;
+                Vec3 f = flat(d), sd = side(d), back = c.subtract(f.scale(0.45)).add(0, 0.3, 0);
+                for (int g = -1; g <= 1; g += 2) {
+                    for (int i = 0; i < 9; i++) {
+                        double ang = (0.33 - 0.066 * i + beat) * Math.PI * open + (0.42 - 0.03 * i) * Math.PI * (1 - open), len = Math.min(7.5, s.size * (2.05 - 0.17 * i)) * (0.35 + 0.65 * open);        // (the uppermost the longest)
+                        Vec3 way = sd.scale(g * Math.cos(ang)).add(up.scale(Math.sin(ang))).add(f.scale(-0.22)).normalize(), edge = sd.scale(-g * Math.sin(ang)).add(up.scale(Math.cos(ang)));
+                        Vec3[] in = new Vec3[13], out = new Vec3[13];
+                        for (int q = 0; q <= 12; q++) {
+                            double b = q / 12.0;
+                            Vec3 p = back.add(sd.scale(g * 0.10 * (8 - i) * open)).add(up.scale(0.05 * (4 - i))).add(way.scale(0.3 + len * b)).subtract(edge.scale(len * 0.36 * b * b - len * 0.10 * b));
+                            in[q] = p.subtract(edge.scale(0.30 + 0.05 * len));
+                            out[q] = p.add(edge.scale(0.22));
+                        }
+                        k.of(Strike.CUT, at, s.seed + i * 3 + g, i % 3 == 1 ? 0xFFFFFF : col, 0.9F, 0.8F).strip(in, out, Vec3.ZERO);
+                    }
+                }
+            }
+            case 15 -> k.rewind(c.add(0, 1.3, 0), Math.max(1.4, s.size), t, s.seed, col, 1F);
             case 16 -> {                                                // a blow that goes through the air: rings one behind the other, a star at its head
                 double go = s.size * Math.min(1, t * 1.6), h = 0.9 + s.size * 0.09;
                 Vec3 sd = side(d), u2 = sd.cross(d).normalize();

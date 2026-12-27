@@ -55,7 +55,7 @@ public final class RelicFx {
             }
             case "at" -> send(p, kind, colour, RelicTech.at(c).add(0, 0.05, 0), c.look(), s, life, a, h, text);
             case "line" -> send(p, kind, colour, c.eye().add(0, -0.3, 0), c.look(), s, life, a, h, text);
-            default -> send(p, kind, colour, kind == kind("ring") || kind == kind("circle") || kind == kind("dome") || kind == kind("spikes")
+            default -> send(p, kind, colour, kind == kind("ring") || kind == kind("circle") && a < 1 || kind == kind("dome") || kind == kind("spikes")
                 || kind == kind("tree") || kind == kind("pillar") ? p.position().add(0, 0.05, 0) : chest, c.look(), s, life, a, h, text);
         }
     }

@@ -30,7 +30,7 @@ import org.joml.Matrix4f;
  * its edge and fading in a few ticks; the crescent wave a great cut sends out; the ring an impact spreads on the ground;
  * the turning magic circle under a caster through its windup (upright before it for a shot or a beam); a beam's
  * body and white core, pulsing; a field's edge and its runes; a song's spreading ring; a guard's six-sided screen,
- * cracking; a summoning circle; a curse's sigil over its bearer; a rewind's clock face turning backwards.
+ * cracking; a summoning circle; a curse's sigil over its bearer; a rewind's arcs winding themselves in.
  *
  * <p>Particles: every simple particle type registered in the game (Minecraft's and every mod's: Iron's Spells, Epic
  * Fight, Alex's Caves, Ice and Fire and the rest) is sorted by its name into themes (a cut, sparks, fire, frost,
@@ -556,20 +556,12 @@ public final class WazaVisuals {
                             new Vec3(0, 1, 0), 0.06, argb(s.c0, fade));
                     }
                 }
-                case CLOCK -> {
-                    Vec3 c = at.subtract(cam).add(0, 1.2, 0);
-                    Vec3 x = new Vec3(1, 0, 0), y = new Vec3(0, 1, 0);
-                    ring(vc, m, c, x, y, s.r0, 0.08, 36, argb(s.c0, fade), 0, Mth.TWO_PI);
-                    for (int i = 0; i < 12; i++) {
-                        double a = i * Mth.TWO_PI / 12;
-                        bar(vc, m, c.add(x.scale(Math.cos(a) * s.r0 * 0.85)).add(y.scale(Math.sin(a) * s.r0 * 0.85)),
-                            c.add(x.scale(Math.cos(a) * s.r0 * 0.97)).add(y.scale(Math.sin(a) * s.r0 * 0.97)), new Vec3(0, 0, 1), 0.05, argb(s.c1, fade));
+                case CLOCK -> {                                         // (without the shaders: three rings that wind themselves in)
+                    Vec3 c = at.subtract(cam).add(0, 1.1, 0);
+                    for (int i = 0; i < 3; i++) {
+                        double a = i * 1.05, r = s.r0 * (1.2 - u) * (0.7 + 0.3 * i);
+                        ring(vc, m, c, new Vec3(Math.cos(a), 0, Math.sin(a)), new Vec3(-Math.sin(a) * 0.4, 0.9, Math.cos(a) * 0.4).normalize(), r, 0.07, 28, argb(i == 1 ? 0xFFFFFF : s.c0, fade), -age * 0.4, 4.4);
                     }
-                    double hand = -age * 0.5;
-                    bar(vc, m, c, c.add(x.scale(Math.cos(hand) * s.r0 * 0.8)).add(y.scale(Math.sin(hand) * s.r0 * 0.8)), new Vec3(0, 0, 1), 0.07,
-                        argb(0xFFFFFF, fade));
-                    bar(vc, m, c, c.add(x.scale(Math.cos(hand / 12) * s.r0 * 0.5)).add(y.scale(Math.sin(hand / 12) * s.r0 * 0.5)), new Vec3(0, 0, 1),
-                        0.1, argb(s.c0, fade));
                 }
                 case FLASH -> {
                     Vec3 c = at.subtract(cam);
@@ -590,7 +582,7 @@ public final class WazaVisuals {
         }
     }
 
-    /** (r117) A blade's way, a crescent, a shock, a blow's star as fx/client/Strike draws them; the circles and signs stay lines of light. */
+    /** (r117) A blade's way, a crescent, a shock, a blow's star, a circle of the art as fx/client/Strike draws them; the signs stay lines of light. */
     private static boolean lit(jp.oror.reborn.fx.client.Strike k, Shape s, Vec3 at, Vec3 cam, float u, float age) {
         long seed = s.born * 31 + s.life + (at == null ? 0 : (long) (at.x * 7));
         switch (s.kind) {
@@ -604,6 +596,12 @@ public final class WazaVisuals {
                 double r = Mth.lerp(1 - Math.pow(1 - u, 2.2), s.r0, s.r1);
                 k.of(jp.oror.reborn.fx.client.Strike.SHOCK, u, seed, s.c0, 1F, 1F).ring(at.subtract(cam).add(0, 0.09, 0), new Vec3(1, 0, 0), new Vec3(0, 0, 1), r, Math.max(0.7, r * 0.5));
             }
+            case CIRCLE -> {
+                Vec3 n = s.dir.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : s.dir.normalize(), a = s.upright ? n.cross(new Vec3(0, 1, 0)) : new Vec3(1, 0, 0);
+                a = a.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : a.normalize();
+                k.of(jp.oror.reborn.fx.client.Strike.CIRCLE, u, s.points * 13L + (s.spin > 0 ? 1 : 2), s.c0, 1F, 1F).plate(at.subtract(cam).add(0, s.upright ? 0 : 0.03, 0), a, s.upright ? a.cross(n).normalize() : new Vec3(0, 0, 1), s.r0 * 1.05);
+            }
+            case CLOCK -> k.rewind(at.subtract(cam).add(0, 1.1, 0), 1.9, u, seed, s.c0, 1F);
             case FLASH -> k.of(jp.oror.reborn.fx.client.Strike.STAR, u, seed, s.c0, 1F, 1.1F).facing(at.subtract(cam), 0.5 + s.r0 * 1.7);
             default -> {
                 return false;
@@ -658,6 +656,11 @@ public final class WazaVisuals {
         float age = l.getGameTime() - o.born + partial;
         float fade = Mth.clamp(Math.min(age / 4F, (o.life - age) / 8F), 0, 1);
         int c0 = w.colours()[0], c1 = w.colours()[1];
+        if (k != null && (o.kind == 2 || o.kind == 8)) {                  // a field, a summoning: the circle of it, as long as it stands
+            float u = age < 4 ? age * 0.04F : age > o.life - 10 ? 0.78F + 0.22F * Mth.clamp((age - o.life + 10) / 10, 0, 1) : 0.17F + 0.6F * age / Math.max(1F, o.life);
+            k.of(jp.oror.reborn.fx.client.Strike.CIRCLE, u, w.id().hashCode() & 1023, c0, 1F, o.kind == 2 ? 0.85F : 1F).plate(o.pos.subtract(cam).add(0, 0.08, 0), new Vec3(1, 0, 0), new Vec3(0, 0, 1), o.radius * 1.04);
+            return;
+        }
         if (k != null && (o.kind == 1 || o.kind == 3)) {
             float u = Mth.clamp(age / Math.max(1F, o.life), 0F, 1F);
             Vec3 a = o.pos.subtract(cam);

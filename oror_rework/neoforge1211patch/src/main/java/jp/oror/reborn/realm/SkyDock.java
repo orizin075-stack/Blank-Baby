@@ -10,6 +10,7 @@ import jp.oror.reborn.vehicle.Sbw;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
@@ -37,7 +38,7 @@ public final class SkyDock {
     }
 
     static boolean wantsDock(Realm r, long now) {
-        return grown(r) && !r.has(DOCK) && now >= r.nextDock && r.dockTries < 10;
+        return grown(r) && !Land.keepGround(r) && !r.has(DOCK) && now >= r.nextDock && r.dockTries < 10;      // (the castle first: till it stands the ground before the gates is kept for it)
     }
 
     /** The dock stands empty, and there is what a ship is made of. */
@@ -46,7 +47,8 @@ public final class SkyDock {
     }
 
     static Lot place(ServerLevel l, Realm r, Plan p, int miss) {
-        return Land.find(l, r, DOCK, p, r.half + 14 + Math.min(p.w, p.d) / 2, r.half + 64, 6 + 3 * Math.min(miss, 4));
+        // (seen: a town of the ice between its castle, a river and crags had none within sixty-four blocks of the wall) from the fifth look on farther out
+        return Land.find(l, r, DOCK, p, r.half + 14 + Math.min(p.w, p.d) / 2, r.half + 64 + 16 * Mth.clamp(miss - 3, 0, 4), 6 + 3 * Math.min(miss, 4));
     }
 
     static Lot dock(Realm r) {

@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
  * showing, nothing else: no line of it, no picture. All shapes of a frame go to the card in two draws.
  */
 public final class Strike {
-    public static final int CUT = 0, CRESCENT = 1, BEAM = 2, SHOCK = 3, GLASS = 4, STAR = 5, TEAR = 6;
+    public static final int CUT = 0, CRESCENT = 1, BEAM = 2, SHOCK = 3, GLASS = 4, STAR = 5, TEAR = 6, CIRCLE = 7;
     private static final int FLOATS = 13, MOST = 60000;
     static ShaderInstance body, light, screen;
 
@@ -125,6 +125,23 @@ public final class Strike {
             }
             pi = q;
             po = o;
+        }
+    }
+
+    /**
+     * Time taken back (there was a clock face with hands here; no clocks): the cuts that were made come again out of the air the wrong way round, wind themselves in, each on its own slant, and close to a point.
+     * c: relative to the eye; age: 0 to 1.
+     */
+    public void rewind(Vec3 c, double r, float age, long seed, int rgb, float alpha) {
+        double in = 1 - Math.pow(age, 1.7);
+        for (int i = 0; i < 5; i++) {
+            double way = seed % 7 + i * 1.257, slant = 0.25 + 0.32 * (i % 3);
+            Vec3 f = new Vec3(Math.cos(way) * Math.cos(slant), Math.sin(slant), Math.sin(way) * Math.cos(slant)), s = new Vec3(-Math.sin(way), 0, Math.cos(way));
+            double turn = -5.2 * age - i * 0.9, q = r * (0.25 + in * (0.75 + 0.16 * i));
+            of(CUT, Math.max(0.12F, 0.9F - age * 0.8F), seed + i, rgb, alpha, 1F).cut(c, f, s, q, q * 0.5, turn + 1.5, turn - 1.5, 0.35);
+        }
+        if (age > 0.72F) {
+            of(STAR, (age - 0.72F) / 0.28F, seed, rgb, alpha, 1.1F).facing(c, r * 0.9);
         }
     }
 

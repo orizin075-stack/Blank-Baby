@@ -362,8 +362,8 @@ public final class SiteTest {
                 r.wanted++;
                 Lot lot = null;
                 Land.why();
-                for (int t = 0; t < 4 && lot == null; t++) {
-                    r.realm.tries = t;
+                for (int t = 0; t < (name.equals("skydock") ? 10 : 4) && lot == null; t++) {       // (as often as they look for it in a realm: SkyDock.wantsDock)
+                    r.realm.tries = Math.min(t, 3);
                     lot = p == null ? null : name.equals("gate") ? Realms.edge(l, r.realm, p, w, new int[] {0, r.realm.half, 0, -r.realm.half}[side], new int[] {-r.realm.half, 0, r.realm.half, 0}[side], new int[] {2, 3, 0, 1}[side], 16)
                         : name.equals("corner") ? Realms.edge(l, r.realm, p, w, side == 1 || side == 2 ? r.realm.half : -r.realm.half, side >= 2 ? r.realm.half : -r.realm.half, side < 2 ? 0 : 2, 18)
                         : name.equals("battery") ? Battery.place(l, r.realm, p, t) : name.equals("skydock") ? SkyDock.place(l, r.realm, p, t) : name.equals("bastion") || name.equals("field") ? Land.find(l, r.realm, w, p, 12, r.realm.half + 16, 6 + 2 * t) : Realms.street(l, r.realm, w, p, 6 + 2 * t, 12, r.realm.half + 16, 6 + 2 * t);

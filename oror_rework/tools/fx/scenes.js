@@ -16,6 +16,19 @@ window.show = (vsh, fsh, scene) => {
   const ring = (o, r, w) => strip(72, t => { const a = t * Math.PI * 2, d = [Math.cos(a), 0, Math.sin(a)]; return [V(o, d, Math.max(0, r - w)), V(V(o, d, r), [0, 1, 0], .06)]; });
   const col = { blue: [.35, .65, 1], red: [1, .22, .2], gold: [1, .75, .25], violet: [.7, .35, 1], green: [.35, 1, .55], white: [.9, .95, 1] };
   if (scene === 'cuts') { [.05, .17, .4, .66].forEach((a, i) => { cell(i, () => cut(col.blue, a, 24)); cell(i + 4, () => cut(col.red, a, 128)); }); }
+  if (scene === 'wings') {                                                       // the wings as they open, stand and fall away; the time taken back
+    const wing = (age, life, size, c0) => { const t = age / life, open = 1 - Math.pow(1 - Math.min(1, age / 9), 3), at = t < .72 ? Math.min(.2, age * .03) : .2 + (t - .72) / .28 * .8;
+      for (const g of [-1, 1]) for (let i = 0; i < 9; i++) { const an = (.33 - .066 * i) * Math.PI * open + (.42 - .03 * i) * Math.PI * (1 - open), len = Math.min(7.5, size * (2.05 - .17 * i)) * (.35 + .65 * open), way = N([g * Math.cos(an), Math.sin(an), .22]), ed = [-g * Math.sin(an), Math.cos(an), 0];
+        add(strip(12, b => { const p = V(V([g * .10 * (8 - i) * open, 1.5 + .05 * (4 - i), 0], way, .3 + len * b), ed, -len * .36 * b * b + len * .1 * b); return [V(p, ed, -.3 - .05 * len), V(p, ed, .22)]; }), i % 3 === 1 ? col.white : c0, at, 0, i * 3 + g, .8); } };
+    [[4, col.gold], [20, col.gold], [20, col.violet], [36, col.gold]].forEach(([a, c0], i) => cell(i, () => wing(a, 40, 2.2, c0)));
+    const back = (age, c0, r, sd) => { const inn = 1 - Math.pow(age, 1.7); for (let i = 0; i < 5; i++) { const w = sd % 7 + i * 1.257, sl = .25 + .32 * (i % 3), f = [Math.cos(w) * Math.cos(sl), Math.sin(sl), Math.sin(w) * Math.cos(sl)], s = [-Math.sin(w), 0, Math.cos(w)], turn = -5.2 * age - i * .9, q = r * (.25 + inn * (.75 + .16 * i)); add(arc([0, 1.6, 0], f, s, q, q * .5, turn + 1.5, turn - 1.5, .35), c0, Math.max(.12, .9 - age * .8), 0, sd + i); } if (age > .72) add(face([0, 1.6, 0], [1, 0, 0], [0, 1, 0], r * .9), c0, (age - .72) / .28, 5, sd, 1.1); };
+    [.1, .4, .65, .85].forEach((a, k) => cell(4 + k, () => back(a, col.violet, 1.9, 5)));
+  }
+  if (scene === 'circles') {                                                     // the circles of the art, on the ground and upright, as they come, stand and go
+    const G = (i, c0, a, sd, s) => cell(i, () => add(face([0, .06, 0], [1, 0, 0], [0, 0, 1], s), c0, a, 7, sd));
+    G(0, col.blue, .06, 1, 3.4); G(1, col.gold, .4, 2, 3.4); G(2, col.violet, .5, 3, 3.4); G(3, col.red, .9, 4, 3.4);
+    [5, 6, 7, 8].forEach((sd, k) => cell(4 + k, () => { add(face([0, 1.6, 0], N([1, 0, .25 * (k - 1)]), [0, 1, 0], 2.5), [col.gold, col.blue, col.white, col.violet][k], .3 + .1 * k, 7, sd); }));
+  }
   if (scene === 'then') {                                                        // the first row as it was (eighteen plates, a star of bars, two flat bands, a ring), the second as it is
     const F = (m, c0, a) => add(m, [...c0, a], 0, 99), T = 24 * Math.PI / 180;
     cell(0, () => { const u = [0, .12, -1], v = N([Math.cos(T), Math.sin(T), 0]), o = [0, 1.5, 1.2], r = 3.1; for (let k = 0; k < 18; k++) { const h = .9, a0 = h - 2.76 * k / 18, a1 = h - 2.76 * (k + 1) / 18, w = .31 * (1 - k / 18), P = (a, q) => V(V(o, u, Math.cos(a) * q), v, Math.sin(a) * q); F([[P(a0, r), [0, 0]], [P(a1, r), [0, 0]], [P(a1, r - w), [0, 0]], [P(a0, r), [0, 0]], [P(a1, r - w), [0, 0]], [P(a0, r - w), [0, 0]]], k < 3 ? [1, 1, 1] : col.blue, .86 * (1 - k / 18)); } });

@@ -37,8 +37,31 @@ vec3 lean(vec3 c) {
     return mix(k, vec3(max(max(k.r, k.g), k.b)), 0.1);
 }
 
+float bar(vec2 p, vec2 a, vec2 b) {
+    vec2 q = p - a, d = b - a;
+    return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0));
+}
+
+// a letter nobody can read: strokes of a small grid, some there and some not
+float rune(vec2 p, float n) {
+    vec2 g = abs(p);
+    if (g.x > 0.5 || g.y > 0.5) {
+        return 0.0;
+    }
+    float l = 0.0;
+    vec2 a = vec2(-0.26, -0.36), b = vec2(0.26, -0.36), c = vec2(-0.26, 0.0), d = vec2(0.26, 0.0), e = vec2(-0.26, 0.36), f = vec2(0.26, 0.36);
+    if (hash(vec2(n, 1.0)) > 0.4) l = max(l, bell(bar(p, a, c), 0.055));
+    if (hash(vec2(n, 2.0)) > 0.5) l = max(l, bell(bar(p, b, d), 0.055));
+    if (hash(vec2(n, 3.0)) > 0.4) l = max(l, bell(bar(p, c, f), 0.055));
+    if (hash(vec2(n, 4.0)) > 0.5) l = max(l, bell(bar(p, e, d), 0.055));
+    if (hash(vec2(n, 5.0)) > 0.45) l = max(l, bell(bar(p, vec2(0.0, -0.36), vec2(0.0, 0.36)), 0.055));
+    if (hash(vec2(n, 6.0)) > 0.6) l = max(l, bell(bar(p, a, b), 0.055));
+    if (hash(vec2(n, 7.0)) > 0.6) l = max(l, bell(abs(length(p) - 0.2), 0.055));
+    return l;
+}
+
 void main() {
-    float u = vUv.x, v = vUv.y, age = clamp(vLife.x, 0.0, 1.0), seed = vLife.y, power = vLife.w;
+    float u = vUv.x, v = vUv.y, age = clamp(vLife.x, 0.0, 1.0), seed = floor(vLife.y + 0.5), power = vLife.w;
     int kind = int(vLife.z + 0.5);
     vec3 tint = vTint.rgb, vein = lean(tint), hot = mix(vec3(1.0), tint, 0.12);
     float dark = 0.0;
@@ -106,6 +129,38 @@ void main() {
         dark = in_;
         body = tint * 0.03 + vein * 0.16 * pow(fbm(vec2(u * 6.0 - t * 0.2, v * 4.0 + t * 0.1)), 2.0);
         light = (hot * bell(x - wide - jag, 0.045) * 2.0 + tint * bell(x - wide - jag, 0.2) * 1.0) * step(0.02, wide) * ends * power + vec3(1.0) * star * in_ * 0.9 * o;
+    }
+
+    if (kind == 7) {                                    // a circle of the art: it draws itself round, turns ring against ring, and goes out from its rim
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p), a = atan(p.y, p.x), way = hash(vec2(seed, 5.0)) > 0.5 ? 1.0 : -1.0;
+        if (r < 1.0) {
+            float grow = 1.0 - pow(1.0 - min(age / 0.16, 1.0), 3.0), gone = smoothstep(0.78, 1.0, age);
+            float drawn = smoothstep(0.0, 0.06, grow * 1.08 - fract(a / 6.28319 * way + 0.25 + hash(vec2(seed, 9.0))));
+            float px = 0.007, spin = t * 0.35 * way, l = 0.0, s = 0.0;
+            l += bell(r - 0.965, px) + 0.7 * bell(r - 0.925, px * 0.7) + 0.9 * bell(r - 0.755, px * 0.8) + 0.8 * bell(r - 0.36, px);
+            float n = 20.0 + floor(hash(vec2(seed, 6.0)) * 3.0) * 4.0, w = (a + spin) / 6.28319 * n, k = floor(w);           // the band of letters
+            s += rune(vec2(fract(w) - 0.5, (r - 0.84) / 0.13) * vec2(1.35, 1.0), mod(k, n) + seed) * 1.25;
+            float m = 3.0 + floor(hash(vec2(seed, 7.0)) * 5.0), step_ = m < 5.0 ? 1.0 : 2.0;                                 // the star, and its smaller self the other way round
+            for (int q = 0; q < 2; q++) {
+                float R = q == 0 ? 0.75 : 0.36, turn = (q == 0 ? -0.5 : 0.8) * spin + float(q) * 0.5, best = 9.0, knob = 9.0;
+                for (float i = 0.0; i < m; i += 1.0) {
+                    float a0 = turn + i * 6.28319 / m, a1 = turn + (i + step_) * 6.28319 / m;
+                    vec2 v0 = vec2(cos(a0), sin(a0)) * R;
+                    best = min(best, bar(p, v0, vec2(cos(a1), sin(a1)) * R));
+                    knob = min(knob, abs(length(p - v0 * 0.98) - 0.055));
+                }
+                l += bell(best, px * 0.75) * step(r, 0.76) * 0.9;
+                l += q == 0 ? bell(knob, px * 0.8) * step(r, 0.92) : 0.0;
+            }
+            float ray = bell(fract((a - spin * 0.6) / 6.28319 * 48.0) - 0.5, 0.09) * step(0.375, r) * step(r, 0.42 + 0.05 * hash(vec2(floor((a - spin * 0.6) / 6.28319 * 48.0), seed)));
+            float flow = 0.65 + 0.35 * noise(vec2(a * 3.0 - t * 2.0, r * 4.0 + seed));
+            float edge = 1.0 - smoothstep(1.25 - gone * 1.4, 1.3 - gone * 1.4, r + 0.12 * noise(p * 9.0 + seed));
+            float all_ = drawn * edge;
+            float soft = bell(r - 0.945, 0.07) * 0.32 + bell(r - 0.755, 0.05) * 0.2 + bell(r - 0.36, 0.06) * 0.22 + 0.05;
+            dark = (0.34 * smoothstep(1.0, 0.9, r) + 0.2 * bell(r - 0.84, 0.1)) * all_;
+            light = (mix(tint, vec3(1.0), 0.45) * (l * 1.25 + s + ray * 0.8) * flow + tint * soft + hot * bell(age - 0.17, 0.03) * bell(r - 0.945, 0.05) * 1.5) * all_ * power;
+        }
     }
 
     float a = vTint.a;

@@ -14,7 +14,7 @@ import org.joml.Matrix4f;
  * the blade's crescent sweeping its arc, the travelling wave, the beam with its white core, the ring spreading on the
  * ground, the magic circle turning (flat, or upright before the bearer), the pillar of light, the spikes rising along a
  * line, the rain of streaks, the jagged chain, the dome of bands, the orb gathering, the star of a flash, the wings,
- * the branching tree, the clock with its hands, the fist, the volley of arrows; and the warnings while a technique is
+ * the branching tree, the rings of time taken back, the fist, the volley of arrows; and the warnings while a technique is
  * readied, and the units and fields set down.
  */
 final class RelicShapes {
@@ -278,20 +278,11 @@ final class RelicShapes {
             case 14 -> { // tree: a trunk and branching limbs
                 branch(vc, m, c, up, s.size * 1.6 * Math.min(1, age / 10F), 0, s.seed, col, hi, fade);
             }
-            case 15 -> { // clock: a face and its hands
-                Vec3 at = c.add(0, 1.6, 0);
-                Vec3 u = side(d), v = up;
-                double r = s.size;
-                ring(vc, m, at, u, v, r, 0.1, 48, argb(col, fade), 0, Math.PI * 2);
-                for (int k = 0; k < 12; k++) {
-                    double a = k * Math.PI / 6;
-                    Vec3 o = at.add(u.scale(Math.cos(a) * r)).add(v.scale(Math.sin(a) * r));
-                    Vec3 i = at.add(u.scale(Math.cos(a) * r * 0.85)).add(v.scale(Math.sin(a) * r * 0.85));
-                    beam(vc, m, i, o, 0.08, argb(hi, fade));
+            case 15 -> { // time taken back: rings that wind themselves in (no clock)
+                for (int k = 0; k < 3; k++) {
+                    double a = k * 1.05, r = s.size * (1.2 - t) * (0.7 + 0.3 * k);
+                    ring(vc, m, c.add(0, 1.3, 0), new Vec3(Math.cos(a), 0, Math.sin(a)), new Vec3(-Math.sin(a) * 0.4, 0.9, Math.cos(a) * 0.4).normalize(), r, 0.08, 28, argb(k == 1 ? 0xFFFFFF : col, fade), -age * 0.4, 4.4);
                 }
-                double hand = -age * 0.35, hand2 = -age * 0.03;
-                beam(vc, m, at, at.add(u.scale(Math.cos(hand) * r * 0.8)).add(v.scale(Math.sin(hand) * r * 0.8)), 0.1, argb(0xFFFFFF, fade));
-                beam(vc, m, at, at.add(u.scale(Math.cos(hand2) * r * 0.55)).add(v.scale(Math.sin(hand2) * r * 0.55)), 0.14, argb(col, fade));
             }
             case 16 -> { // fist: a block of force driven along the way
                 Vec3 at = c.add(d.scale(s.size * Math.min(1, t * 1.5)));

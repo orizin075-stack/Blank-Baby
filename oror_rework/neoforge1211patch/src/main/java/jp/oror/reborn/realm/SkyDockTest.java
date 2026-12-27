@@ -107,6 +107,14 @@ public final class SkyDockTest {
                 r.realm.store = 1.0E9;
                 r.realm.next = Realm.WORKS.size();
                 r.realm.nextFound = r.realm.nextBirth = Long.MAX_VALUE;
+                Lot castle = new Lot();                                 // (they have their castle: till it stands the ground before the gates is kept for it, Land.keepGround, and a dock finds none)
+                castle.plan = "keep";
+                castle.x = best.getX();
+                castle.y = 60;
+                castle.z = best.getZ();
+                castle.w = castle.d = castle.h = 1;
+                castle.done = true;
+                r.realm.lots.add(castle);
                 for (int a = -8; a <= 8; a++) {
                     for (int b = -8; b <= 8; b++) {
                         ChunkPos p = new ChunkPos((best.getX() >> 4) + a, (best.getZ() >> 4) + b);
@@ -123,7 +131,7 @@ public final class SkyDockTest {
                     r.realm.center = r.realm.center.atY(g == Land.WET || g == Land.BUILT ? l.getSeaLevel() + 1 : g);
                     Plan p = Plan.of(l, r.realm, SkyDock.DOCK);
                     r.dock = null;
-                    for (int t = 0; t < 5 && r.dock == null && p != null; t++) {
+                    for (int t = 0; t < 10 && r.dock == null && p != null; t++) {
                         r.dock = SkyDock.place(l, r.realm, p, t);
                     }
                     if (r.dock == null) {

@@ -665,10 +665,10 @@ public final class WazaClient {
                     sound(l, at, "item.shield.break", 1, 0.8F);
                 }
             }
-            case 3 -> { // a rewind: a clock face turning backwards where it was
+            case 3 -> { // a rewind: what was scattered comes back to where it was
                 for (int k = 0; k < 24; k++) {
-                    double a = -k * Mth.TWO_PI / 24;
-                    put(l, dust(w, 0, 1.0F), at.add(Math.cos(a) * 1.2, 1 + Math.sin(a) * 1.2, 0), 0, 0, 0);
+                    double a = -k * Mth.TWO_PI / 24, h = (k % 5 - 2) * 0.35, x = Math.cos(a) * 1.8, z = Math.sin(a) * 1.8;
+                    put(l, dust(w, 0, 1.0F), at.add(x, 1 + h, z), -x * 0.12, -h * 0.12, -z * 0.12);
                 }
                 sound(l, at, "block.respawn_anchor.charge", 0.8F, 1.6F);
             }
