@@ -160,6 +160,12 @@ public final class SkyShip extends Entity {
         this.spell = REST - 220;
     }
 
+    /** Her round is over: home. */
+    public void home() {
+        this.entityData.set(ORDER, Order.WATCH.ordinal());
+        this.spell = ROUND + REST;
+    }
+
     /** It lies where it is and stays there. */
     void lie() {
         berth(position(), getYRot(), 20);
@@ -679,6 +685,10 @@ public final class SkyShip extends Entity {
             // round about it, its side to it: nearer when it is far, wider when it is close
             double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
             float to = (float) Math.toDegrees(Math.atan2(-dx, dz)), off = (float) Mth.clamp(90 - (far - keep) * 2.2, 25, 130);
+            if (o == Order.HELP && this.tickCount % 900 < 300 && !p.under.isEmpty()) {      // now and then straight over them, and what she has under her keel falls
+                go(FAST * .8, to, low + 4, 0.16);
+                return;
+            }
             float left = Mth.wrapDegrees(to - off), right = Mth.wrapDegrees(to + off);
             float want = Math.abs(Mth.wrapDegrees(left - getYRot())) < Math.abs(Mth.wrapDegrees(right - getYRot())) ? left : right;
             go(far > keep * 1.6 ? FAST : 0.26, want, Math.max(low, o == Order.MEET ? this.foe.getY() + 2 : low + 6), 0.16);
@@ -885,6 +895,9 @@ public final class SkyShip extends Entity {
         }
         if (s.getEntity() instanceof LivingEntity by && (by.getVehicle() == this || by instanceof Player p && !dark() && !p.isCreative() || captain() != null && Sides.friends(captain(), by))) {
             return false;
+        }
+        if (s.getEntity() != null && s.getEntity().getVehicle() instanceof SkyShip) {
+            amount *= 0.3F;                                             // (planks and plates against the like of her own guns: a fight of a minute or two)
         }
         // (a god's blow is millions: no more than a twentieth of her at once, nor more than a sixth in a few seconds)
         float n = Math.min(Math.min(amount, most() / 20F), most() / 6F - this.hurtNow);

@@ -159,7 +159,7 @@ public final class SkyShipTest {
                 if (r.way < 60 || r.low < 6 || far > 200) {
                     r.failed.add("the watch: way " + (int) r.way + ", keel " + r.low + " over the ground, " + (int) far + " from home");
                 }
-                foes(r, EntityType.RAVAGER, 5, 200, 0);
+                foes(r, EntityType.RAVAGER, 5, 900, 0);
                 r.since = now;
                 r.stage = 4;
             }
@@ -170,6 +170,9 @@ public final class SkyShipTest {
                 }
                 r.said.append(String.format(java.util.Locale.ROOT, "\"%s\":{\"left\":%d,\"seconds\":%d,\"shots\":%d,\"flak\":%d,\"bombs\":%d,\"hurt\":\"%s\"},", r.stage == 4 ? "ravagers" : "flying", left, (now - r.since) / 20, s.shots, s.flak, s.bombs,
                     r.foes.stream().map(m -> String.valueOf((int) m.getHealth())).toList()));
+                if (r.stage == 4 && s.bombs == 0) {
+                    r.failed.add("no bomb fell on the ravagers");
+                }
                 if (left > 2 || (r.stage == 4 ? s.shots + s.bombs : s.flak) < 5) {
                     r.failed.add((r.stage == 4 ? "ravagers" : "flying") + ": " + left + " left, shots " + s.shots + " flak " + s.flak + " bombs " + s.bombs);
                 }
@@ -188,7 +191,7 @@ public final class SkyShipTest {
                     r.since = now;
                     return;
                 }
-                boolean fought = r.enemy.life() < SkyShip.MOST * .8F && s.life() < SkyShip.MOST * .97F;
+                boolean fought = r.enemy.life() < SkyShip.MOST * .85F && s.life() < SkyShip.MOST * .95F;
                 if (!fought && now - r.since < 2400) {
                     return;
                 }

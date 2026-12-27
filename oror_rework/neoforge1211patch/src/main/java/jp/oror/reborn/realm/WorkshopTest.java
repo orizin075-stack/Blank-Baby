@@ -107,7 +107,7 @@ public final class WorkshopTest {
                 for (int i = 0; i < ALL.length; i++) {
                     double least = Double.MAX_VALUE;
                     BlockPos best = null;
-                    int cx = 26000 + i % 4 * 1400, cz = 14000 + i / 4 * 1400;
+                    int cx = 26000 + i % 4 * 1400 + (i == 5 ? 9000 : 0), cz = 14000 + i / 4 * 1400;       // (the sixth's square is a lake and its cliffs)
                     for (int x = -600; x <= 600; x += 100) {
                         for (int z = -600; z <= 600; z += 100) {
                             double w = Land.promise(l, cx + x, cz + z);
@@ -273,12 +273,12 @@ public final class WorkshopTest {
                     int flour = made(l, s, "create:wheat_flour", "create:dough", "minecraft:bread"), bread = made(l, s, "minecraft:bread"), plates = made(l, s, "create:iron_sheet"), alloy = made(l, s, "create:andesite_alloy");
                     int planks = made(l, s, "minecraft:spruce_planks"), meat = made(l, s, "minecraft:cooked_beef");
                     Realms.LOG.info("WORKSHOP-MADE {\"planks\":" + planks + ",\"meat\":" + meat + ",\"style\":\"{}\",\"flour\":{},\"bread\":{},\"plates\":{},\"alloy\":{},\"parts\":{},\"seconds\":{},\"people\":\"{}\"}", s.realm.style, flour, bread, plates, alloy, Workshop.parts(l, s.realm, false),
-                        (now - r.began) / 20, s.people.stream().map(m -> (m.isAlive() ? "" : "dead ") + m.blockPosition().toShortString()).toList());
+                        (now - r.began) / 20, s.people.stream().map(m -> (dead(m) ? "dead " : "") + m.blockPosition().toShortString()).toList());
                     if (flour < 8 || plates < 8 || alloy < 4 || bread < 1 || planks < 24 || meat < 8) {
                         r.failed.add(s.realm.style + ": flour " + flour + " bread " + bread + " plates " + plates + " alloy " + alloy + " planks " + planks + " meat " + meat);
                     }
-                    if (s.people.stream().anyMatch(m -> !m.isAlive())) {
-                        r.failed.add(s.realm.style + ": one of them died of " + s.people.stream().filter(m -> !m.isAlive()).map(m -> m.getLastDamageSource() == null ? "?" : m.getLastDamageSource().getMsgId() + " " + (m.getLastDamageSource().getEntity() == null ? "" : m.getLastDamageSource().getEntity().getType().toShortString())).toList());
+                    if (s.people.stream().anyMatch(m -> dead(m))) {
+                        r.failed.add(s.realm.style + ": one of them died of " + s.people.stream().filter(m -> dead(m)).map(m -> m.getLastDamageSource() == null ? "?" : m.getLastDamageSource().getMsgId() + " " + (m.getLastDamageSource().getEntity() == null ? "" : m.getLastDamageSource().getEntity().getType().toShortString())).toList());
                     }
                     s.realm.shop.disband();
                     s.people.forEach(Entity::discard);
@@ -362,6 +362,11 @@ public final class WorkshopTest {
             }
             l.setBlock(b, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
         }
+    }
+
+    /** Killed (and not only gone out of the loaded land). */
+    private static boolean dead(Mob m) {
+        return m.getHealth() <= 0 || m.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.KILLED;
     }
 
     private static int made(ServerLevel l, Site s, String... of) {
