@@ -1056,12 +1056,20 @@ def one_(a):
         for v in J_.values():
             for q in v if isinstance(v, list) and v and isinstance(v[0], list) else [v] if isinstance(v, list) and len(v) >= 3 else []:
                 if len(q) >= 3 and all(isinstance(t, (int, float)) for t in q[:3]): h.marks |= {(int(q[0]) + dx, int(q[1]) + dy, int(q[2]) + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
+    # (r116) a hall of machines is no parlour: nothing is set, hung or walled off there (seen: a partition through the smaller hall had taken the saw, a cogwheel and a press from eight of eleven workshops)
+    mach = {q: s for q, s in g.c.items() if s.startswith('create:')}; was = {}
+    if mach:
+        lo_, hi_ = [min(q[i] for q in mach) - 1 for i in range(3)], [max(q[i] for q in mach) + 1 for i in range(3)]
+        cells_ = [(x, y, z) for x in range(lo_[0], hi_[0] + 1) for y in range(0, size[1]) for z in range(lo_[2] - 3, hi_[2] + 4)]; h.marks |= set(cells_); was = {q: g.c.get(q) for q in cells_}
     R0 = set(h.R); h.run(); h.b.start = h.start; pit = pits.fill(h, size) if h.start else (0, 0); n_ = h.hide({'castle': 8, 'keep': 3}[p]) if p in ('castle', 'keep') and h.start else 0; bad = ['hidden %d' % n_] if p in ('castle', 'keep') and n_ < 3 else []; h.log += [(y, 0, 'STAIR') for y in h.made]
     if h.start:
         Q = h.b.reach(); lost = [c for c in had if not any((c[0] + dx, c[1] + dy, c[2] + dz) in Q for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1)) and any((c[0] + dx, c[1] + dy, c[2] + dz) in R0 for dx in (-1, 0, 1) for dy in (-1, 0, 1, 2) for dz in (-1, 0, 1))]
         if lost: bad.append('out of reach %s' % lost[:3])
         ys0 = {y for _x, y, _z in R0}; ys1 = {y for _x, y, _z in Q}
         if ys0 - ys1: bad.append('floors lost %s' % sorted(ys0 - ys1)[:5])
+    for q, s in was.items():
+        if g.c.get(q) != s: g.c.pop(q, None) if s is None else g.c.__setitem__(q, s); bad.append('machine hall mended') if 'machine hall mended' not in bad else None
+    if any(g.c.get(q) != s for q, s in mach.items()): bad.append('MACHINES LOST')
     gone = [(q, s.split('[')[0][10:], g.c.get(q, 'none').split('[')[0]) for q, s in had.items() if g.c.get(q, '').split('[')[0] != s.split('[')[0]]
     if gone: bad.append('gone: %s' % gone[:3])
     if pit != (0, 0): h.log.append((0, pit[0], 'PITS%s' % ('' if not pit[1] else '_LEFT%d' % pit[1])))

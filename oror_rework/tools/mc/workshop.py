@@ -31,12 +31,13 @@ def machines(k, A, x0, z0, n, d, h):
         for q in (-1, 1): g_(X(i + q), 1, zb, k.wsb('top'))                    # a shelf on either hand, for what waits and what is done
     g_(X(4), 2, zb, 'iron_bars'); g_(X(10), 2, zb, 'iron_bars') if False else None; g_(X(4), 2, zb, AIR)
     # the mill and its crank, the mixer and its own
-    a = 3; g_(X(a), 1, zf, Mat('base').b); g_(X(a), 2, zf, C + 'millstone'); g_(X(a + 1), 1, zf, Mat('base').b); g_(X(a + 1), 2, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(a + 1), 3, zf, C + 'hand_crank[facing=up,waterlogged=false]')
+    # (r116: the hall was seventeen long for them, the whole broader than a block of the town, and no country found ground for it) side by side along the front: the mill, the saw, the mixer, the fire
+    a = 2; g_(X(a), 1, zf, Mat('base').b); g_(X(a), 2, zf, C + 'millstone'); g_(X(a + 1), 1, zf, Mat('base').b); g_(X(a + 1), 2, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(a + 1), 3, zf, C + 'hand_crank[facing=up,waterlogged=false]')
     b = 9; g_(X(b), 1, zf, case); g_(X(b), 2, zf, C + 'basin[facing=down]'); g_(X(b), cy, zf, C + 'mechanical_mixer'); g_(X(b), cy + 1, zf, case); g_(X(b + 1), cy + 1, zf, case); g_(X(b + 1), cy, zf, C + 'cogwheel[axis=y,waterlogged=false]'); g_(X(b + 1), 3, zf, C + 'hand_crank[facing=down,waterlogged=false]')
     # (the user: "ついでにクリエイトの装置各種調べて") the saw on its bench, a tray on either hand for what comes off it; the fan that blows through a fire upon a tray: bread and meat for many at once. A crank for each
-    c = 13; g_(X(c), 1, zf, case); g_(X(c), 2, zf, C + 'mechanical_saw[axis_along_first=false,facing=up,flipped=false]'); g_(X(c), 2, zf + 1, C + 'hand_crank[facing=south,waterlogged=false]')
+    c = 6; g_(X(c), 1, zf, case); g_(X(c), 2, zf, C + 'mechanical_saw[axis_along_first=false,facing=up,flipped=false]'); g_(X(c), 2, zf + 1, C + 'hand_crank[facing=south,waterlogged=false]')
     for q in (-1, 1): g_(X(c + q), 1, zf, case); g_(X(c + q), 2, zf, C + 'depot[waterlogged=false]')
-    e = 16; g_(X(e), 1, zf + 1, case); g_(X(e), 2, zf + 1, C + 'encased_fan[facing=north]'); g_(X(e), 2, zf + 2, C + 'hand_crank[facing=south,waterlogged=false]')
+    e = 12; g_(X(e), 1, zf + 1, case); g_(X(e), 2, zf + 1, C + 'encased_fan[facing=north]'); g_(X(e), 2, zf + 2, C + 'hand_crank[facing=south,waterlogged=false]')
     g_(X(e), 1, zf, S0 := Mat('base').b); g_(X(e), 2, zf, 'campfire[facing=south,lit=true,signal_fire=false,waterlogged=false]'); g_(X(e), 1, zf - 1, case); g_(X(e), 2, zf - 1, C + 'depot[waterlogged=false]')
     for z in (zf, zf + 1): g.put(X(e) + 1, 1, z, S0); g.put(X(e) + 1, 2, z, 'iron_bars')
     # the wheel in its race: a trestle, a covered spring, the fall behind the wheel, the bed under it, the run to the street
@@ -64,14 +65,14 @@ def machines(k, A, x0, z0, n, d, h):
 def workshop(A):
     k = A.H('workshop', 514); A.col = A.c[0]; g = k.g; F = k.P.get('fence', 'oak_fence')
     a = (19, 14, 27, 23) if A.n not in ('folk_kara',) else (18, 14, 26, 23); y, b = A.house(k, a, 1 if A.f0 == 3 else 2, 23, 'x' if A.f0 == 3 else 'z', A.tone()[0]); z = b + 1
-    x0 = a[2] + 3 + (1 if A.f0 == 3 or A.n in EAST else 0); n, d, h = 17, 10, 7; z0 = 13
+    x0 = a[2] + 3 + (1 if A.f0 == 3 or A.n in EAST else 0); n, d, h = 13, 10, 7; z0 = 13
     A.open(k, (x0, z0, x0 + n, z0 + d), h, 'x', A.tone()[1], 4)
     zb, zf, wx, end = machines(k, A, x0, z0, n, d, h)
     # a wall at its back, with the stores before it
     for x in range(x0, x0 + n + 1): [g.set(x, v, z0, '#wall' if (x - x0) % 4 else A.pillar(k)) for v in range(1, 5)]
     for i, x in enumerate(range(x0 + 1, x0 + n)):
-        if i in (1, 5, 9, 13): k.chest(x, 1, z0 + 1, 'south')
-        elif i in (2, 6, 10, 14): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
+        if i in (1, 4, 7, 10): k.chest(x, 1, z0 + 1, 'south')
+        elif i in (2, 5, 8): g.put(x, 1, z0 + 1, 'barrel[facing=up,open=false]', {'id': 'minecraft:barrel'})
     k.pavement(18, min(z, z0 + d + 1), wx + 1, z + 4); k.start = (x0 + 6, 1, z0 + d + 1); k.home = a; k.hall = (x0 - 1, z0 - 5, wx + 2, z0 + d + 2)
     for x in (x0 + 1, x0 + 7, x0 + n - 1): g.put(x, h - 1, zf - 2, lantern(k.P['lamp'], True))
     g.put(x0 + 12, 1, z0 + 1, 'smithing_table'); g.put(x0 + 6, 1, z0 + d - 1, AIR); return k
