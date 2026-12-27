@@ -112,6 +112,29 @@ final class RelicLight {
     }
 
     /** False: this kind is still drawn the old way. */
+    /** A tree of light: each limb grows out of the last, and panes stand for its leaves. */
+    private static void limb(Strike k, Vec3 from, Vec3 way, double len, int depth, float age, float t, long seed, int col) {
+        double grow = Mth.clamp((age - depth * 3.5) / 5, 0, 1);
+        if (grow <= 0 || len < 0.25) {
+            return;
+        }
+        Vec3 to = from.add(way.scale(len * grow));
+        float at = t < 0.75F ? 0.3F : 0.3F + (t - 0.75F) / 0.25F * 0.7F;
+        k.of(Strike.BEAM, at, seed, col, 1F, depth == 0 ? 1F : 0.8F).beam(from, to, Math.max(0.24, 1.15 - depth * 0.32) * Math.min(1.4, 0.5 + len * 0.14));
+        if (depth == 3) {
+            for (int i = 0; i < 2; i++) {
+                double a = hash(seed, i) * Math.PI * 2;
+                Vec3 u = new Vec3(Math.cos(a), 0.4, Math.sin(a)).normalize(), w = u.cross(way).normalize();
+                k.of(Strike.GLASS, t < 0.75F ? 0.2F : at, seed + i, i == 0 ? 0xFFFFFF : col, 1F, 1.2F).plate(to.add(u.scale(0.25)).add(0, t < 0.75F ? 0 : -(t - 0.75F) * 6, 0), u, w, 0.12 + 0.10 * len);
+            }
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            double a = (i + hash(seed, depth * 7 + i) * 0.8) * Math.PI * 2 / 3;
+            limb(k, to, way.add(Math.cos(a) * 0.95, 0.12, Math.sin(a) * 0.95).normalize(), len * 0.66, depth + 1, age, t, seed * 31 + i, col);
+        }
+    }
+
     static boolean draw(Strike k, Vec3 cp, RelicClient.Shape s, float age) {
         float t = Mth.clamp(age / s.life, 0F, 1F);
         Vec3 c = s.at.subtract(cp), d = s.dir.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : s.dir.normalize(), up = new Vec3(0, 1, 0), x = new Vec3(1, 0, 0), z = new Vec3(0, 0, 1);
@@ -205,6 +228,25 @@ final class RelicLight {
                     k.of(Strike.CIRCLE, t, s.seed + 11, col, 0.6F, 0.9F).plate(c.add(0, 0.5 + 0.9 * Math.min(1, t * 5), 0), u, w, s.size * 0.62);
                 }
             }
+            case 9 -> {                                                 // a dome of panes, that rises from the ground up and at its end flies apart
+                double q = s.size * (1 - Math.pow(1 - Math.min(1, age / 6), 3)), end = t < 0.8F ? 0 : (t - 0.8) / 0.2;
+                for (int row = 0; row < 5; row++) {
+                    double lat = (row * 19 + 7) * Math.PI / 180;
+                    int n = Math.max(3, (int) Math.round(11 * Math.cos(lat)));
+                    for (int i = 0; i < n; i++) {
+                        double late = age - row * 1.1 - hash(s.seed, row * 20 + i) * 2.5;
+                        if (late < 0) {
+                            continue;
+                        }
+                        double lon = (i + (row & 1) * 0.5) * Math.PI * 2 / n + age * 0.006 * ((row & 1) == 0 ? 1 : -1);
+                        Vec3 o = new Vec3(Math.cos(lon) * Math.cos(lat), Math.sin(lat), Math.sin(lon) * Math.cos(lat)), u = new Vec3(-Math.sin(lon), 0, Math.cos(lon)), w = u.cross(o);
+                        double part = q * (1 + end * (0.25 + 0.5 * hash(s.seed, row * 20 + i + 7))), big = q * 0.185 * Math.min(1, late / 3);
+                        k.of(Strike.GLASS, end > 0 ? (float) (0.4 + 0.6 * end) : 0.2F, s.seed + row * 20 + i, col, 0.62F, late < 4 ? 1.6F : 1F).plate(c.add(o.scale(part)), u, w, big);
+                    }
+                }
+                k.of(Strike.SHOCK, Math.min(0.95F, t * 0.5F + (float) end * 0.4F), s.seed, col, 0.8F, 1F).ring(c.add(0, 0.05, 0), x, z, q * 1.03, Math.min(1.2, q * 0.35));
+            }
+            case 14 -> limb(k, c, up, s.size * 0.95, 0, age, t, s.seed, col);
             case 13 -> {                                                // two wings of nine blades of light, that open, stand and fall away
                 double open = 1 - Math.pow(1 - Math.min(1, age / 9), 3), beat = 0.03 * Math.sin(age * 0.28);
                 float at = t < 0.72F ? Math.min(0.2F, age * 0.03F) : 0.2F + (t - 0.72F) / 0.28F * 0.8F;
