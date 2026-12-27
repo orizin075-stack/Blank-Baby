@@ -433,7 +433,8 @@ final class Terrace {
                 continue;
             }
             BlockPos b = p.at(q, k.turn, k.x, k.y, k.z);
-            if (!l.isLoaded(b) || l.getFluidState(b).isEmpty() || back >= 16) {
+            // (nothing there but water: the steps down to a moat are wet with the block still there, and look well so)
+            if (!l.isLoaded(b) || back >= 16 || !(l.getBlockState(b).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)) {
                 continue;
             }
             if (back++ < 3) {
