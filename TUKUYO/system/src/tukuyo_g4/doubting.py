@@ -107,15 +107,14 @@ def _as_examples(text,use,tree):
         taken.add(tuple(v));out.append({'text':M.write(p,v,M.words(p,0,k)),'answer':str(M.sensible(tree,[v[i] for i in use]))})
     return out
 
-def _tree(t):return t if isinstance(t,int) else (t[0],_tree(t[1]),_tree(t[2]))
 
 def weigh(text,examples=None,form=None):
     """{'units', 'words'} of a lesson: its examples [{'text','answer'}] with the problem itself first, or the form it was learned as; None when it cannot tell"""
-    from .taught import induce,Refused
+    from .taught import induce,fitting,_tree,Refused
     if form is not None:use,tree=form['use'],_tree(form['tree']);examples=_as_examples(text,use,tree)
     if not examples:return None
     if form is None:
-        try:f=induce(examples)
+        try:examples=fitting(examples);f=induce(examples)      # r45: without one that is put another way
         except Refused:return None
         use,tree=f['use'],_tree(f['tree'])
     u=strain(examples);return None if u is None else {'units':u,'words':words_say(text,tree,len(use))}

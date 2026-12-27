@@ -120,7 +120,7 @@ def part_reasons(a):
             q=newborn()
             for e in ev[:n0]:
                 if r.random()<.1:continue
-                q=W._chose(q,e[1],e[2],e[5]) if e[5] else W._apply_experience_mutation(q,*e[:5],law=P.LAW)
+                q=W._chose(q,e[1],e[2],e[5]) if e[5] else W._was_there(q,e[1],e[6]) if e[6] else W._apply_experience_mutation(q,*e[:5],law=P.LAW)
             for soul,stores,o,real,torn,why in last:
                 if real:z=M.ponder(o,M.cares(q,stores,x.rel))[0]!=M.ponder(o,M.cares(soul,stores,x.rel))[0];tip[bool(torn)][0]+=z;tip[bool(torn)][1]+=1
     p=lambda c:round(c[0]/max(1,c[1]),4);return {'choices':all_,'with_no_single_reason':none,'named_value_out_it_chooses_otherwise':p(named),'of_so_many':named[1],'other_value_out_it_chooses_otherwise':p(other),'of_so_many_others':other[1],'torn_choices_that_tip':p(tip[True]),'torn':tip[True][1],'sure_choices_that_tip':p(tip[False]),'sure':tip[False][1]}
@@ -138,7 +138,7 @@ def part_parting(a):
             r=y.live();z=lives(sd+1,y.soul,heart=y.heart);out.append((y,z,r))
         (y,z,r),(y2,z2,r2)=out;less=copy.deepcopy(x.soul)
         for e in y2.lived[len(x.lived):]:                             # the same evening, but for what it lived of its being too late
-            if not(e[0]=='regret' or e[3]=='g4:village/too_late' or e[0]=='vow'):less=W._chose(less,e[1],e[2],e[5]) if e[5] else W._apply_experience_mutation(less,*e[:5],law=P.LAW)
+            if not(e[0]=='regret' or e[3]=='g4:village/too_late' or e[0]=='vow'):less=W._chose(less,e[1],e[2],e[5]) if e[5] else W._was_there(less,e[1],e[6]) if e[6] else W._apply_experience_mutation(less,*e[:5],law=P.LAW)
         z3=lives(sd+1,less,heart=y2.heart);regret+='too_late' in r2 and 'too_late' not in r and any(e[0]=='regret' for e in y2.lived[len(x.lived):]) and bool(y2.soul['vows']);pairs.append((tally(z),tally(z2),tally(z3),z.steps!=z2.steps,r2['too_late'][1]))
     of={k:[p for p in pairs if p[4]==k] for k in ('word','people')};d=lambda ps,k,j=0:paired([p[1][k] for p in ps],[p[j][k] for p in ps]) if len(ps)>1 else None
     return {'partings':len(pairs),'regret_and_a_vow_only_when_it_was_too_late':regret,'another_life_after_it':sum(p[3] for p in pairs),**{f'too_late_for_{k}':{'partings':len(ps),**{x:d(ps,x) for x in ('broke','kept','helped','gained','hungry','hurt','amends','felt')},'broke_after':{n:round(st.mean(p[j]['broke'] for p in ps),2) for j,n in enumerate(('forgiven','too_late','too_late_taken_out'))},'broke_more_than_with_it_taken_out':d(ps,'broke',2)} for k,ps in of.items()}}
@@ -198,7 +198,7 @@ def part_life(a):
     o=_copy(a,'one');rows=[]
     for seed,n in STAYS:
         es=P.Store(o.d).load()['entries'];name,new=P.place(seed);w=P.Stay(name,copy.deepcopy(es.get(name) or new),o.soul(),now(o.d));before=len(o.events());P.go(w,n);r=o('g4-village','--seed',seed,'--days',n);ev=o.events()[before:]
-        rows.append({'place':name,'days':n,'seconds':round(r['_s'],2),'the_same_record':json.loads(json.dumps(w.w))==P.Store(o.d).load()['entries'][name]['w'] and json.loads(json.dumps(w.steps))==P.Store(o.d).load()['entries'][name]['stays'][-1]['days'],'the_same_lived':[(e['kind'],e['valence'],e['importance'],e['theme'],e['relation'],e.get('weighed')) for e in ev]==[x for x in w.lived],'the_same_soul':w.soul==o.soul(),'the_same_heart':w.heart==now(o.d)})
+        rows.append({'place':name,'days':n,'seconds':round(r['_s'],2),'the_same_record':json.loads(json.dumps(w.w))==P.Store(o.d).load()['entries'][name]['w'] and json.loads(json.dumps(w.steps))==P.Store(o.d).load()['entries'][name]['stays'][-1]['days'],'the_same_lived':[(e['kind'],e['valence'],e['importance'],e['theme'],e['relation'],e.get('weighed'),e.get('met')) for e in ev]==[x for x in w.lived],'the_same_soul':w.soul==o.soul(),'the_same_heart':w.heart==now(o.d)})
     ev=load_events(W.event_path(o.d));r={'soul_the_same_by_another_sum':alike(own_refold(ev,W.seen_otherwise(ev)),o.soul()),'all_simulated':all(e.get('origin')=='simulated' for e in ev if str(e['theme']).startswith('g4:village/')),'audits':_audits(o),'then':{k:v for k,v in o('g4-promises').items() if k in ('counts_for_it','vowed','villages')}}
     t=o('g4-self');r['why_it_is_so_names_no_inner_name']='#' not in json.dumps(t.get('why_it_is_so') or {}) and bool(t.get('ok',True))
     return {'ok':all(x[k] for x in rows for k in ('the_same_record','the_same_lived','the_same_soul','the_same_heart')) and r['soul_the_same_by_another_sum'] and r['all_simulated'] and all(r['audits'].values()),**r,'stays':rows}

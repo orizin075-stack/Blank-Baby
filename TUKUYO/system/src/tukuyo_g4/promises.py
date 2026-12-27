@@ -14,7 +14,8 @@ from pathlib import Path
 from . import own,explored as E,minding as M,village as V
 from .minding import PLAY
 
-SCHEMA='tukuyo.g4.promised/1';MOST=2000;LAW=8;CHOSE=10
+SCHEMA='tukuyo.g4.promised/1';MOST=2000;LAW=8;CHOSE=10;MET=11
+DOING={'keep':'約束','help':'手伝い','chance':'たくわえ','amends':'仲直り','rest':'ひとり'};FREE=3                  # r45: what it does, as something it meets like any other; so many places it could go on a day of its own
 REMEMBERS,FEW=100,8                                                        # r44: so many of its last days it can imagine a coming one from; with fewer than so many it goes by how often it has kept its word
 LIMIT,HUNGRY,LONG,SAD=6.0,5.0,5,0.3                                        # who has so much against it wants nothing more to do with it; little left in store; so many days with nothing are long; how sad it thinks a no makes them
 FEELS=('made_glad','hurt_them','forgiven','full','hungry')
@@ -42,18 +43,18 @@ class Again(Folk):
     def answers(s,t,i,what,n=0,size=1):return s.steps[t]['said'][f'{what}:{i}']
 
 class Stay:
-    def __init__(s,name,e,soul,heart,folk=None,moves=True,vows=True,trace=True,remembers=()):
-        s.name,s.e,s.w,s.soul,s.heart=name,e,e['w'],soul,dict(heart);s.folk=folk or Folk(e['seed']);s.moves=moves;s.vows=vows;s.fades=M.FADES if trace else 0.0;s.lived=[];s.steps=[];s.began=soul['update_seq'];s.remembers=None if remembers is None else list(remembers)[-REMEMBERS:]      # None: as it was before r44
+    def __init__(s,name,e,soul,heart,folk=None,moves=True,vows=True,trace=True,remembers=(),met=True):
+        s.name,s.e,s.w,s.soul,s.heart=name,e,e['w'],soul,dict(heart);s.folk=folk or Folk(e['seed']);s.moves=moves;s.vows=vows;s.met=met;s.fades=M.FADES if trace else 0.0;s.lived=[];s.steps=[];s.began=soul['update_seq'];s.remembers=None if remembers is None else list(remembers)[-REMEMBERS:]      # None: as it was before r44
         s.names=[*V.PEOPLE];s.rel=[f'{PLAY}{n}#{e["seed"]}' for n in s.names]
         if 'with' in e:s.names[0]=e['with'];s.rel[0]=PLAY+E._rel(e['with'])
-    def _live(s,kind,v,imp,theme,rel='',weighed=None):
-        x=(kind,round(v,6),round(min(1.0,max(.01,imp)),6),theme,rel,weighed);s.lived.append(x);s.today.append(x)
+    def _live(s,kind,v,imp,theme,rel='',weighed=None,met=None):
+        x=(kind,round(v,6),round(min(1.0,max(.01,imp)),6),theme,rel,weighed,met);s.lived.append(x);s.today.append(x)
         if kind in FEELS:s.felt+=x[1]*x[2]
         if s.moves:
             import copy
-            from tukuyo_v977.whole_state import _apply_experience_mutation,_chose
+            from tukuyo_v977.whole_state import _apply_experience_mutation,_chose,_was_there
             from tukuyo_v978.heart_loop import step,took
-            s.soul=_chose(copy.deepcopy(s.soul),x[1],x[2],weighed) if weighed else _apply_experience_mutation(s.soul,*x[:5],law=LAW);s.heart=step(s.heart,took(*x[:3],x[4],s.soul))
+            s.soul=_chose(copy.deepcopy(s.soul),x[1],x[2],weighed) if weighed else _was_there(copy.deepcopy(s.soul),x[1],met) if met else _apply_experience_mutation(s.soul,*x[:5],law=LAW);s.heart=step(s.heart,took(*x[:3],x[4],s.soul))
     def _asks(s,i,what,n=0,size=1):
         x=s.r['said'].get(f'{what}:{i}');x=s.folk.answers(s.t,i,what,n,size) if x is None else x;s.r['said'][f'{what}:{i}']=x;return x
     def _vow(s,k):
@@ -79,7 +80,21 @@ class Stay:
             out.append((what,x,f))
         return out,due,tr
     def _choose(s,d):
-        o,due,tr=s._options(d);a,b,near,why=M.ponder([x[2] for x in o],s.c);return o,due,tr,o[a],None if b is None else o[b],near
+        o,due,tr=s._options(d)
+        if s.met:o=s._where(o)
+        a,b,near,why=M.ponder([x[2] for x in o],s.c);s.did=a;return o,due,tr,o[a],None if b is None else o[b],near
+    def _there(s,what,x,n=0):
+        """what would be around it, did it do this"""
+        who=[s.names[x['who'] if what=='keep' else x]] if what in ('keep','help','amends') else []
+        return list(dict.fromkeys([DOING[what],*V.around(s.e['seed'],s.t,what if not who else f"{what}:{x['who'] if what=='keep' else x}",n),*(w.replace('×','x') for w in who)]))
+    def _where(s,o):
+        """the same, each with where it would be; on a day of its own it goes where it likes best of what there is (r45, soul law 11)"""
+        from tukuyo_v977.whole_state import dear,together
+        d=dear(s.soul);like=lambda ts:round(sum(d.get(k,0.0) for k in together(ts)),6);out=[];s.ways=[];s.c['liked']=M.LIKED
+        for what,x,f in o:
+            ts=[s._there(what,x,n) for n in range(FREE if what=='rest' else 1)];l=[like(t) for t in ts];i=max(range(len(ts)),key=lambda j:(l[j],-j))
+            s.ways.append((ts,i,l));out.append((what,x,{**f,**({'liked':l[i]} if l[i] else {})}))
+        return out
     def imagine(s,q):
         """the day it is asked to promise something for, as each of the days it remembers was: (on how many it would keep it, what having
         promised is worth to it, by what it values now; the days on which it would not, and what it would do instead)"""
@@ -109,7 +124,7 @@ class Stay:
             if p:
                 s.r['asked_to_move']=[p['who'],ok:=bool(s._asks(p['who'],'moves'))]
                 if ok:p['due']=t+2;p['moved']=True;o,due,tr,a,b,near=s._choose(d)
-        what,x,f=a;s.r.update(did=what,near=near,why=M.why([y[2] for y in o],s.c),**({'who':x['who'] if what=='keep' else x} if what in ('keep','help','amends') else {}),**({'over':b[0]} if b else {}));dif,stake=M.gave_up(f,b[2]) if b and b[0]!='rest' and what!='rest' else ({},0.0)
+        s.r.update(near=near,why=M.why([y[2] for y in o],s.c));a,b=(y and (y[0],y[1],{k:v for k,v in y[2].items() if k!='liked'}) for y in (a,b));what,x,f=a;s.r.update(did=what,**({'who':x['who'] if what=='keep' else x} if what in ('keep','help','amends') else {}),**({'over':b[0]} if b else {}));dif,stake=M.gave_up(f,b[2]) if b and b[0]!='rest' and what!='rest' else ({},0.0)
         for p in due:
             i=p['who'];q=w['people'][i]
             if what=='keep' and x is p:w['word'][0]+=1;s._live('made_glad',.5,.15*p['size'],'g4:village/kept_word',s.rel[i]);q['against']=max(0.0,q['against']-.5);continue
@@ -141,6 +156,10 @@ class Stay:
         v=round(max(-1.0,min(1.0,2*(s.felt-w['usual']))),6);w['usual']=round(w['usual']+M.USED*(s.felt-w['usual']),6);s.r['felt']=round(s.felt,6)
         if dif and v<-.05 and M.worth(b[2],s.c)-M.worth(f,s.c)+sum(s.c[f'p{i}']*max(0.0,q['against']-1) for i,q in enumerate(w['people']))>0:s.r['regrets']=True
         if abs(v)>.05 and max(map(abs,tr_.values()),default=0)>.05:s._live('chose',v,.3,'g4:village/chose','',{k:max(-1.0,min(1.0,x)) for k,x in sorted(tr_.items())})
+        if s.met:
+            ts,i,l=s.ways[s.did];s.r['at']=ts[i];other=[y for j,(z,_,_) in enumerate(s.ways) for k,y in enumerate(z) if (j,k)!=(s.did,i)]
+            if len(ts)>1 and max(l)>min(l):s.r['liked']=l[i]                                       # it went where it likes it better
+            s._live('met',max(-1.0,min(1.0,s.felt)),.1,'g4:village/met','',None,{'here':ts[i],'else':other})
         q=d.get('asks')
         if q and s._here(q['who']):
             i=q['who'];n=q['size'];a={f'p{i}':-SAD*n};old=next((p for p in w['due'] if p['due']==q['due']),None);may=(1+w['word'][0])/(1.25+sum(w['word']));hard=s._hard(i)      # may: how often it has kept its word (a newborn thinks: four times in five)
@@ -180,17 +199,17 @@ def _keep(data,stay):
     st=Store(data);o=st.load();old=o['entries'].get(stay.name)
     if load_soul(data)['update_seq']!=stay.began or (E._seal(old) if old else None)!=stay.of:raise ValueError('VILLAGE_NOT_FROM_NOW')
     if not stay.steps:return {'ok':True,'place':stay.name,'days':stay.w['day'],'lived':0}
-    e=stay.e;e['stays'].append({'from':stay.began,'lived':len(stay.lived),'days':stay.steps,'remembers':remembered(o['entries'])})
+    e=stay.e;e['stays'].append({'from':stay.began,'lived':len(stay.lived),'days':stay.steps,'remembers':remembered(o['entries']),**({'met':True} if stay.met else {})})
     while len(e['stays'])>1 and sum(len(z['days']) for z in e['stays'])>MOST:                     # the oldest stays go into what it holds; the journal has what it lived of them
         z=e['stays'][0];x=_again(data,e,z,json.loads(json.dumps(e['base'])));e['base']=json.loads(json.dumps(x.w));e['stays'].pop(0);e.setdefault('earlier',[]).append([z['from'],z['lived']])
     o['entries'][stay.name]=e;st.save(o);maybe_crash('village:after_store')
-    for x in stay.lived:process_experience(data,*x[:5],law=CHOSE if x[5] else LAW,origin='simulated',weighed=x[5]);maybe_crash('village:after_experience')
+    for x in stay.lived:process_experience(data,*x[:5],law=CHOSE if x[5] else MET if x[6] else LAW,origin='simulated',weighed=x[5],met=x[6]);maybe_crash('village:after_experience')
     if (Path(data)/'v977'/'UNIFIED_STATE.json').is_file():sync(data)
     return {'ok':True,'place':stay.name,'days':stay.w['day'],'lived':len(stay.lived)}
 def alone(data,seed,days):
     """g4-village: so many days in a closed village, kept"""
     if not 1<=days<=1000:raise ValueError('VILLAGE_DAYS_1_TO_1000')
-    x=go(draft(data,seed),days);r=keep(data,x);return {**r,**status(data)['villages'][x.name]}
+    x=go(draft(data,seed),days);r=keep(data,x);z=status(data);return {**r,**z['villages'][x.name],**({'dear':z['dear']} if 'dear' in z else {})}
 
 # ----------------------------------------------------------------------------- lived again
 def _souls(data,at):
@@ -207,7 +226,7 @@ def _souls(data,at):
 def _again(data,e,z,w,soul=None):
     if soul is None:soul=_souls(data,{z['from']})[0][z['from']]
     from tukuyo_v978.heart_loop import AT_FIRST
-    x=Stay('again',{**{k:v for k,v in e.items() if k in ('seed','with')},'w':w},soul,AT_FIRST,Again(e['seed'],{r['day']:r for r in z['days']}),remembers=z.get('remembers'));return go(x,len(z['days']))
+    x=Stay('again',{**{k:v for k,v in e.items() if k in ('seed','with')},'w':w},soul,AT_FIRST,Again(e['seed'],{r['day']:r for r in z['days']}),remembers=z.get('remembers'),met=bool(z.get('met')));return go(x,len(z['days']))
 def audit(data):
     """[what is not so]: every stay lived again from its soul as it was then"""
     try:es=Store(data).load()['entries']
@@ -226,11 +245,11 @@ def audit(data):
                     if len(z['remembers'])<len(b) or k and z['remembers'][-k:]!=b[-k:]:out.append(f'PROMISED_REMEMBERS:{name}:{n}')
                 x=_again(data,e,z,w,souls[z['from']]);w=json.loads(json.dumps(x.w));rows=ev[z['from']:z['from']+z['lived']];mine|={r['seq'] for r in rows}
                 if json.loads(json.dumps(x.steps))!=z['days']:out.append(f'PROMISED_DAYS:{name}:{n}')
-                if [(r['kind'],r['valence'],r['importance'],r['theme'],r['relation'],r.get('weighed')) for r in rows]!=[(*q[:5],q[5]) for q in x.lived]:out.append(f'PROMISED_LIVED:{name}:{n}')
+                if [(r['kind'],r['valence'],r['importance'],r['theme'],r['relation'],r.get('weighed'),r.get('met')) for r in rows]!=[tuple(q) for q in x.lived]:out.append(f'PROMISED_LIVED:{name}:{n}')
             if w!=e['w']:out.append(f'PROMISED_STATE:{name}')
         except (KeyError,TypeError,ValueError,IndexError,ZeroDivisionError,AttributeError) as x:out.append(f'PROMISED_SHAPE:{name}:{type(x).__name__}')
     mine|={k for e in es.values() for f,n in e.get('earlier') or () for k in range(f+1,f+n+1)}
-    if any((r.get('law')==CHOSE or str(r.get('theme') or '').startswith('g4:village/')) and r['seq'] not in mine for r in ev):out.append('PROMISED_SOUL')      # something lived there that no day tells of
+    if any((r.get('law') in (CHOSE,MET) or str(r.get('theme') or '').startswith('g4:village/')) and r['seq'] not in mine for r in ev):out.append('PROMISED_SOUL')      # something lived there that no day tells of
     return out
 
 def status(data):
@@ -242,4 +261,10 @@ def status(data):
         if 'with' in e:names[0]=e['with']
         out[name]={'days':w['day'],'kept':w['word'][0],'broken':w['word'][1],'declined':n(lambda r:r.get('promised') is False),'excuses':w['excuses'][0],'found_out':w['excuses'][1],'torn':n(lambda r:r['torn']),'asked_to_move':n(lambda r:'asked_to_move' in r),'helped':n(lambda r:r['did']=='help'),'took_a_chance':n(lambda r:r['did']=='chance'),'made_amends':n(lambda r:r['did']=='amends'),'was_forgiven':n(lambda r:r.get('forgiven')),'forgave':n(lambda r:r.get('forgave')),'did_not_forgive':n(lambda r:r.get('forgave') is False),'regrets':n(lambda r:r.get('regrets')),
             'gone':{names[i]:q['gone'] for i,q in enumerate(w['people']) if q['gone']},'too_late':[names[r['too_late'][0]] for r in d if 'too_late' in r],'owes_amends':[names[i] for i,q in enumerate(w['people']) if q['against']>0.5 and q['gone'] is None],'still_promised':[{'to':names[p['who']],'day':p['due']} for p in w['due']]}
-    return {'ok':True,'villages':out,'counts_for_it':{k:round(M.counts(s,k),3) for k in M.VALUE},'vowed':[k for k in M.VOWS if M.vowed(s,k)]}
+    return {'ok':True,'villages':out,'counts_for_it':{k:round(M.counts(s,k),3) for k in M.VALUE},'vowed':[k for k in M.VOWS if M.vowed(s,k)],**({'dear':_dear(data,s)} if 'dear' in s else {})}
+def _dear(data,soul):
+    """what has become dear to it (dear.dearest)"""
+    from tukuyo_common.journal import load_events
+    from tukuyo_v977.whole_state import event_path
+    from .dear import dearest
+    return [{'what':k,'how_dear':v,'days':n,'because_of':why} for k,v,n,why in dearest(load_events(event_path(data)),soul)]

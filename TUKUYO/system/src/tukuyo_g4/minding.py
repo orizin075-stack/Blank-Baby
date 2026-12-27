@@ -14,6 +14,7 @@ from __future__ import annotations
 PLAY='play:'
 VOWED,TORN,SELF,PLENTY=0.5,0.15,2.5,40.0                          # what a vow adds; how near is torn; a chance against a promise of the same size, at birth; so much in store is plenty
 FADES,USED,AMENDS=0.9,0.1,1.5                                     # of yesterday's share this much is left; how fast it gets used to how days feel; how much of what somebody holds against it one day can make good, as it sees it
+LIKED=4.0                                                         # r45: how much what is dear to it counts against a promise, by how dear it is (soul law 11: at most 1, rarely above 0.2)
 VALUE={'word':'integrity','people':'relationship','self':'survival','truth':'truthfulness'}
 VOWS={'word':'keep_my_word','people':'be_there','self':'look_after_myself'}
 

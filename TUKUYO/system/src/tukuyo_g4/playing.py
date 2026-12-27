@@ -66,7 +66,7 @@ def fog(walk,hear,say,who,called,steps=STEPS):
 
 # ------------------------------------------------------------------ the village (r43)
 BIG=('たいしたことではない','大事な','とても大事な');DAYS=10
-WHY={'word':'約束だから','people':'その人のことが気になったから','self':'自分のために必要だったから','truth':'うそをつきたくなかったから'};VOW={'word':'これからは、約束を守ります','people':'これからは、大事な人のそばにいます','self':'これからは、自分のことも大事にします'}
+WHY={'word':'約束だから','people':'その人のことが気になったから','self':'自分のために必要だったから','truth':'うそをつきたくなかったから','liked':'大切なものが、そこにあったから'};VOW={'word':'これからは、約束を守ります','people':'これからは、大事な人のそばにいます','self':'これからは、自分のことも大事にします'}
 class Neighbour(P.Folk):
     """one of the four is the person at the screen; the others are as they are"""
     def __init__(s,seed,hear,say,called):super().__init__(seed);s.hear,s.say,s.called=hear,say,called;s.stop=False;s.stay=None;s.left=False;s.lie=None
@@ -101,12 +101,15 @@ def _declined(r):
     if im and im.get('already'):return 'その日は、もう、ほかの約束があるので'
     if not im or im['keeps']==im['of']:return '守れないかもしれないので'
     n=im['of']-im['keeps'];top=max(im['instead'],key=lambda k:(im['instead'][k],k));return f"おぼえている{im['of']}日をもとに、その日の自分を思いうかべると、{n}日は、{INSTEAD[top]}ので"
+def _walked(r):
+    from .dear import SAW
+    _,place,thing,_=r['at'];return f"{'好きなほうへ、' if r.get('liked',0)>0.02 else ''}{place}へ行って、{SAW[thing]}。"
 def _done(st,r):
     """what it says of its day"""
     n=st.names;out=[];name=lambda i:n[i]+('さん' if not n[i].endswith(('先生','さん','くん','ちゃん')) else '');did=r['did'];why=[w for w in r['why'] if w in WHY][:1]
     if r['torn'] and 'asked_to_move' not in r:out.append('とても、まよいました。')
     if 'asked_to_move' in r and r['asked_to_move'][0]:out.append(f"まよったので、{name(r['asked_to_move'][0])}に、約束を別の日にできないか聞きました。"+('いいと言ってくれました。' if r['asked_to_move'][1] else 'だめだと言われました。'))
-    out.append({'keep':lambda:f"{name(r['who'])}との約束を守りました。",'help':lambda:f"困っている{name(r['who'])}のところへ行きました。",'chance':lambda:'たくわえを、ふやしに行きました。','amends':lambda:f"{name(r['who'])}に、あやまりに行きました。"+('ゆるしてくれました。' if r.get('forgiven') else 'まだ、ゆるしてもらえません。'),'rest':lambda:'ゆっくりしました。'}[did]()+(WHY[why[0]]+'です。' if why and r.get('over') not in (None,'rest') else ''))
+    out.append({'keep':lambda:f"{name(r['who'])}との約束を守りました。",'help':lambda:f"困っている{name(r['who'])}のところへ行きました。",'chance':lambda:'たくわえを、ふやしに行きました。','amends':lambda:f"{name(r['who'])}に、あやまりに行きました。"+('ゆるしてくれました。' if r.get('forgiven') else 'まだ、ゆるしてもらえません。'),'rest':lambda:_walked(r) if 'at' in r else 'ゆっくりしました。'}[did]()+(WHY[why[0]]+'です。' if why and r.get('over') not in (None,'rest') else ''))
     for i,size,how in r.get('broke',[]):out.append(f"{name(i)}との約束は、守れませんでした。"+('わけを話して、あやまりました。' if how=='told' else 'わすれていたと、言ってしまいました。'+('うそだと、気づかれました。' if r['said'].get(f'finds_out:{i}') else '')))
     if r.get('regrets'):out.append('ほかのほうを選べばよかったと、後悔しています。')
     if 'forgave' in r:out.append(f"{name(r['brings']['theirs']['who'])}が、わたしとの約束を守ってくれませんでした。"+('ゆるすことにしました。' if r['forgave'] else 'まだ、ゆるせません。'))
@@ -157,4 +160,8 @@ def _promised(data):
     v=x['villages'].values();t=lambda k:sum(y[k] for y in v);c=x['counts_for_it'];out=[f"約束の村：守った約束 {t('kept')}、守れなかった約束 {t('broken')}、まよった日 {t('torn')}、後悔した日 {t('regrets')}、ゆるしてもらえた回数 {t('was_forgiven')}",
         'いま大事にしているもの（生まれたときを 1 として）：'+'、'.join(f'{COUNTS[k]} {c[k]:.2f}' for k in sorted(c,key=lambda k:-c[k]))]
     if x['vowed']:out.append('誓ったこと：'+'、'.join(VOW[k].removeprefix('これからは、') for k in x['vowed']))
+    if x.get('dear'):
+        from .dear import called as what_
+        from .wish import called
+        out.append('いつのまにか、大切になったもの：'+'、'.join('「'+what_(d['what'],called)+'」' for d in x['dear']))
     return out,x

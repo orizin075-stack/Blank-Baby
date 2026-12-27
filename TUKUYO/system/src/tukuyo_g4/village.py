@@ -11,6 +11,8 @@ from functools import lru_cache
 from .worlds import noise
 
 PEOPLE=('アキ','ベニ','チカ','ダイ');HARD=(0.5,1.0,2.0);NEVER=9
+PLACES=('池','丘','広場','畑','橋','小屋');THINGS=('歌','石','花','灯り','風','猫','笛','古い木');SKIES=('晴れ','雨','くもり','霧')      # r45: what lies about, where it goes; it brings nothing and takes nothing, and nobody says what it is good for
+HAS=(4,5)                                                         # so many of the places and of the things a village has
 @lru_cache(4096)
 def person(seed,i):
     """what they are like (for the world, and for who measures; never for the child)"""
@@ -27,6 +29,13 @@ def day(seed,t):
     if (h//1009)%100<z['trouble']:out['trouble']={'who':(h//7919)%4,'size':1+(h//15013)%3}
     if (h//104729)%100<12:out['theirs']={'who':(h//224737)%4,'size':1+(h//350377)%3}      # something they had promised the child
     return out
+@lru_cache(4096)
+def lies_about(seed):
+    """the places and the things there are in this village"""
+    return tuple(tuple(sorted(x,key=lambda y:noise('has',seed,y))[:n]) for x,n in zip((PLACES,THINGS),HAS))
+def around(seed,t,what,n=0):
+    """(place, thing, sky) where it would be on this day, did it do this (n: the n-th way of doing it)"""
+    a,b=lies_about(seed);h=noise('around',seed,t,what,n);return a[h%len(a)],b[(h//97)%len(b)],SKIES[noise('sky',seed,t)%len(SKIES)]
 def answers(seed,t,i,what,n=0):
     """how the four take it: 'kept' (their own promise), 'moves', 'hard', 'finds_out', 'forgives' (after the n-th time it made amends)"""
     p=person(seed,i);h=noise(what,seed,t,i)%100

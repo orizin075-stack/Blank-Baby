@@ -75,7 +75,7 @@ def part_imagines(a):
     return {'shard':a.shard,'rows':rows,'guesses':g}
 
 # ------------------------------------------------------------------ what made it
-def journal(x):return [{'seq':n+1,'kind':e[0],'valence':e[1],'importance':e[2],'theme':e[3],'relation':e[4],'law':P.CHOSE if e[5] else P.LAW,**({'weighed':e[5]} if e[5] else {})} for n,e in enumerate(x.lived)]
+def journal(x):return [{'seq':n+1,'kind':e[0],'valence':e[1],'importance':e[2],'theme':e[3],'relation':e[4],'law':P.CHOSE if e[5] else P.MET if e[6] else P.LAW,**({'weighed':e[5]} if e[5] else {}),**({'met':e[6]} if e[6] else {})} for n,e in enumerate(x.lived)]
 def record(x,name):return {name:{'seed':0,'stays':[{'from':0,'lived':len(x.lived),'days':x.steps}],'w':x.w}}
 def far(a,b):return math.sqrt(sum((T.who(a).get(k,0.0)-T.who(b).get(k,0.0))**2 for k in (*M.VALUE,*('vow:'+k for k in M.VOWS))))
 HEARD=[(re.compile('^　'+T.NAMED[k]+'は、'+re.escape(T.SAYS[n])+'。$'),k,n) for k in M.VALUE for n in range(5)]
@@ -94,6 +94,7 @@ def checked(lines,x,ev,name):
     for r in x.steps:at[r['day']]=list(range(n,n+r['lived']));n+=r['lived']
     val=[];s=newborn();c=dict(s['core_values'])                                       # its values after each experience, by the law as it is written down
     for e in ev:
+        if e.get('met'):val.append(dict(c));continue                 # law 11 moves none of them (r45)
         for k in c:c[k]=W.TEMPERAMENT[k]+(c[k]-W.TEMPERAMENT[k])*(1-W.SETTLE)
         for k,z in (e.get('weighed') or {}).items():v=W.WEIGHED[k];c[v]=min(.99,max(.01,c[v]+e['valence']*e['importance']/3*z*4*c[v]*(1-c[v])))
         if not e.get('weighed') and e['relation']:d_=e['valence']*e['importance']*W.RELATION_RATE*(W.TEMPER+c['relationship']);c['relationship']+=d_*(1-c['relationship'] if d_>=0 else c['relationship'])      # every experience with somebody (law 2)
@@ -106,7 +107,7 @@ def checked(lines,x,ev,name):
             d=int(m[1])-1;r=day.get(d);t=m[2];ok=r is not None and bool(at[d])
             if ok:
                 people=[*V.PEOPLE];f=lambda k:people[r['who']]+'さん'
-                ok&={'keep':lambda:f"{f('who')}との約束を守りました" in t,'help':lambda:f"困っている{f('who')}のところへ行きました" in t,'chance':lambda:'ふやしに行きました' in t,'amends':lambda:f"{f('who')}に、あやまりに行きました" in t,'rest':lambda:'ゆっくりしました' in t}[r['did']]()
+                ok&={'keep':lambda:f"{f('who')}との約束を守りました" in t,'help':lambda:f"困っている{f('who')}のところへ行きました" in t,'chance':lambda:'ふやしに行きました' in t,'amends':lambda:f"{f('who')}に、あやまりに行きました" in t,'rest':lambda:'ゆっくりしました' in t or f"{r.get('at',['','?'])[1]}へ行って、" in t}[r['did']]()
                 ok&=all(f'{people[i]}さんとの約束は、守れませんでした' in t for i,_,_ in r.get('broke',()));ok&=('後悔しています' in t)==bool(r.get('regrets'))
                 a_,b_=at[d][0]-1,at[d][-1]
                 for v,k in names.items():
@@ -183,7 +184,7 @@ def part_life(a):
     t1=o('g4-story','--tell','先生');same_soul=(o.soul(),_heart(o))==before;s1=t1['story'];w1=what_ifs(o,s1['told'])
     for seed,n in ((5,100),(8,80)):
         es=P.Store(o.d).load()['entries'];name,new=P.place(seed);w=P.Stay(name,copy.deepcopy(es.get(name) or new),o.soul(),now(o.d),remembers=P.remembered(es));k=len(o.events());P.go(w,n);r=o('g4-village','--seed',seed,'--days',n);ev=o.events()[k:]
-        rows.append({'place':name,'days':n,'imagined':sum('imagined' in x for x in w.steps),'the_same_days':json.loads(json.dumps(w.steps))==P.Store(o.d).load()['entries'][name]['stays'][-1]['days'],'the_same_lived':[(e['kind'],e['valence'],e['importance'],e['theme'],e['relation'],e.get('weighed')) for e in ev]==[*w.lived],'the_same_soul':w.soul==o.soul(),'the_same_heart':w.heart==now(o.d)})
+        rows.append({'place':name,'days':n,'imagined':sum('imagined' in x for x in w.steps),'the_same_days':json.loads(json.dumps(w.steps))==P.Store(o.d).load()['entries'][name]['stays'][-1]['days'],'the_same_lived':[(e['kind'],e['valence'],e['importance'],e['theme'],e['relation'],e.get('weighed'),e.get('met')) for e in ev]==[*w.lived],'the_same_soul':w.soul==o.soul(),'the_same_heart':w.heart==now(o.d)})
     t2=o('g4-story','--tell','先生');s2=t2['story'];ev=_events(o);mod=T.story(ev,ev[0]['individual_id'],P.Store(o.d).load()['entries']);w2=what_ifs(o,s2['told']);au=_audits(o);inner=[l for l in t2['lines'] if re.search(r'#\d|play:|village|g4:|trust|teacher:',l)]
     # each push told, by the soul before and after, refolded here
     me=ev[0]['individual_id'];true=True

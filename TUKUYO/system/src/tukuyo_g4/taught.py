@@ -113,6 +113,9 @@ def _val(t,v):
     if a is None or b is None or op=='/' and b==0:return None
     return a+b if op=='+' else a-b if op=='-' else a*b if op=='*' else a/b
 
+def _tree(t):
+    """a calculation as it is kept in a form (JSON)"""
+    return t if isinstance(t,int) else (t[0],_tree(t[1]),_tree(t[2]))
 def _meaning(values,answers,fixed):
     """(the amounts used, tree): values[example][amount]. Every amount that changed is used; one that never did (three
     friends) only when the rest alone cannot give the answers. More than one meaning: nothing"""
@@ -462,12 +465,28 @@ def altered(form,examples):
         out+=[t+(' そのあと2つなくしました。' if ja else ' Then 2 more were lost.'),('きのうのことです。' if ja else 'It was not so. ')+t]
     return list(dict.fromkeys(out))
 
+PUT_ANOTHER_WAY=('A_PLACE_IS_EMPTY_IN_AN_EXAMPLE','NOT_ONE_WORDING')
+def fitting(examples):
+    """the examples without the one that is put another way than all the others (r45: 'there are 12 rooms' said without its counter among 'there are
+    7つ rooms'), when it is only one, at least MIN_EXAMPLES are left, and the calculation of the others gives its answer as well. The first is
+    the problem itself: it is never left out. Else all of them. When answers do not fit together nothing is ever left out"""
+    try:induce(examples);return examples
+    except Refused as e:
+        if str(e) not in PUT_ANOTHER_WAY or len(examples)<=MIN_EXAMPLES:return examples
+    out=[]
+    for i in range(1,len(examples)):
+        rest=examples[:i]+examples[i+1:]
+        try:f=induce(rest)
+        except Refused:continue
+        v=[x.value for x in N.find(examples[i]['text'])]
+        if len(v)==len(f['whole']) and _val(_tree(f['tree']),[v[j] for j in f['use']])==Fraction(examples[i]['answer'].replace(',','')):out.append(rest)
+    return out[0] if len(out)==1 else examples
 def why_not(examples):
     """why no way of reading can be found in these examples ([{'text','answer'}]), or None when one can (nothing is written or tried)"""
     from . import api
     examples=[{'text':' '.join(str(e['text']).split()),'answer':str(e['answer'])} for e in examples[:MAX_EXAMPLES]]
     if len(examples)<MIN_EXAMPLES:return 'THREE_EXAMPLES_NEEDED'
-    try:induce(examples)
+    try:examples=fitting(examples);induce(examples)
     except Refused as e:return str(e)
     for i,e in enumerate(examples):
         try:f=_hearing(induce(examples[:i]+examples[i+1:]),e['text']);r=read_form(f,e['text']);ev=api.evaluate(r,'self') if r else None
@@ -488,7 +507,7 @@ def learn(data,examples,note=''):
         return {'ok':True,'decision':'skipped','reason':'ALREADY_READS_IT' if right else 'READS_IT_TO_ANOTHER_ANSWER'}
     active=S.Store(data).load()['entries']['active']
     if sum(1 for e in active if e['name'].startswith('taught-'))>=MAX_FORMS:return {'ok':True,'decision':'skipped','reason':'ACTIVE_LIMIT'}
-    try:form=induce(examples)
+    try:whole=examples;examples=fitting(examples);met=[r for e,r in zip(whole,met) if e in examples];form=induce(examples)
     except Refused as e:return {'ok':True,'decision':'skipped','reason':str(e)}
     # a form found without one of them reads that one to its answer
     shown=0

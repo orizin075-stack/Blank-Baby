@@ -13,7 +13,7 @@ since, and what it sees otherwise now. audit() makes every telling again from th
 from __future__ import annotations
 import json,math
 from pathlib import Path
-from . import own,explored as E,minding as M,promises as P,village as V
+from . import own,dear as D,explored as E,minding as M,promises as P,village as V
 
 SCHEMA='tukuyo.g4.story/1';MOST=7;WORTH=0.05;GREW=0.15;KEPT=50
 WEIGHT={'temper':4.0,'trust':0.6,'vow':round(math.log(1+M.VOWED),6),'scar':0.4}                    # a value: how many times as much it counts (log); the others on the same scale
@@ -43,7 +43,7 @@ def replay(events,individual_id):
 def _where(e):
     """(what kind of time it was, with whom or where)"""
     t,r=str(e.get('theme') or ''),str(e.get('relation') or '')
-    if t.startswith('g4:village/') or e.get('law')==10:return 'village','#'.join(r.removeprefix('play:').split('#')[1:]) and 'village#'+r.split('#')[1]
+    if t.startswith('g4:village/') or e.get('law') in (10,11):return 'village','#'.join(r.removeprefix('play:').split('#')[1:]) and 'village#'+r.split('#')[1]
     if t.startswith('g4:explored'):return 'walk',t.partition('/')[2].partition('@')[0] or t.partition('@')[2]
     if t.partition('@')[0].partition('/')[0]=='g4:asked':return 'lessons',r
     return 'other',''
@@ -97,7 +97,7 @@ def story(events,individual_id,villages=None,most=MOST):
     for x in eps:x['made']=add(by[n] for n in x['seqs'] if n not in void);x['size']=size(x['made'])
     best=sorted((x for x in eps if x['size']>=WORTH),key=lambda x:(-round(x['size'],9),x['seqs'][0]))[:most];told=sorted(best,key=lambda x:x['seqs'][0]);at=[x['seqs'] for x in told];ev={e['seq']:e for e in events};cs=chapters(eps)
     return {'at':events[-1]['seq'] if events else 0,'told':[{**{k:x[k] for k in ('seqs','what','of','day') if k in x},'made':{k:round(v,4) for k,v in sorted(x['made'].items(),key=lambda kv:(-abs(kv[1]),kv[0]))[:3] if abs(v)>=0.01}} for x in told],
-        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE}}
+        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**({'dear':D.dearest(events,s)} if 'dear' in s else {})}
 
 # ----------------------------------------------------------------------------- in words
 NAMED={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};SAYS=('生まれたときより、ずっと軽くなりました','生まれたときより、すこし軽くなりました','生まれたときのままです','生まれたときより、すこし大事になりました','生まれたときより、ずっと大事になりました')
@@ -143,6 +143,13 @@ def _happened(x,ev,entries,wordings,villages):
         return w+({'discovery':'試しているうちに、いいやり方を自分で見つけました。','learning':f'{n}の言うとおりにして、本当だとたしかめました。','parent_help':f'{n}の言ったことは、本当でした。','parent_error':f'{n}の言ったことは、本当ではありませんでした。','self_error':'見つけたと思ったことが、思いちがいだったと分かりました。'}.get(e['kind']) or WHAT.get(e['kind'],('できごと',))[0]+'がありました。')
     odd='@odd' in str(e.get('theme'))
     return {'parent_help':f'{n}の答えが、合っていました。','parent_error':f'{n}の答えを聞いて、変だと思いました。' if odd else f'{n}の答えが、まちがっていたと分かりました。','learning':f'{n}に{text or "新しい言い方"}を教わって、読めるようになりました。','looked_again':'覚えたと喜んでいたことが、ちがっていたと分かって、思い出を見直しました。'}.get(e['kind']) or f"{WHAT.get(e['kind'],('できごと',))[0]}がありました。"
+def _that_day(n,events,villages):
+    """a day of the village in a few words, by the seq of what was there"""
+    x=next((x for x in episodes(events,villages) if n in x['seqs']),{});d=next((r for z in (villages.get(x.get('of')) or {'stays':[]})['stays'] for r in z['days'] if r['day']==x.get('day')),None)
+    if d is None:return '約束の村での、ある日'
+    names=[*V.PEOPLE]
+    if 'with' in villages[x['of']]:names[0]=villages[x['of']]['with']
+    who=_name(names[d['who']]) if 'who' in d else '';k=list(villages).index(x['of']);return ('' if len(villages)<2 else 'はじめの村の、' if k==0 else f'{k+1}つめの村の、')+f"{d['day']+1}日目（"+{'keep':f'{who}との約束を守った日','help':f'困っている{who}のところへ行った日','chance':'たくわえをふやしに行った日','amends':f'{who}に、あやまりに行った日','rest':f"{d['at'][1]}へ行った日" if 'at' in d else 'ゆっくりした日'}[d['did']]+'）'
 def _title(c,before):
     if c['what']=='lessons':return (f"{_name(c['of'][0])}が来てからの日々" if any(b['what']=='lessons' for b in before) else f"{_name(c['of'][0])}に教わった日々")
     if c['what']=='village':n=len({b['of'][0] for b in before if b['what']=='village'}-{c['of'][0]});return ('約束の村' if not n else f'{n+1}つめの約束の村')+(f"（{_name(c['of'][0].partition('@')[2])}といっしょ）" if '@' in c['of'][0] else '')
@@ -166,6 +173,7 @@ def _say(s,events,entries,wordings,villages,before=None):
             i+=1;out.append(f"　{i}. "+(f"{x['day']+1}日目。" if 'day' in x else '')+_happened(x,ev,entries,wordings,villages)+'それから、'+_changes([(k,v) for k,v in list(x['made'].items())[:2] if abs(v)>=0.6*max(map(abs,x['made'].values()))]))
         for how in dict.fromkeys(g[2] for g in c['grew']):gs=[g for g in c['grew'] if g[2]==how];out.append('　'+LITTLE[how].format(n=max(g[3] for g in gs))+'、すこしずつ、'+_changes([(g[0],g[1]) for g in gs]))
     out+=['【いまのわたし】','　約束・人・自分・正直を大事にすることは、生まれたときに、もらったものです。'+('どれをどれだけ大事にするかは、くらすうちに、変わりました。' if any(s['now'][k]!=2 for k in M.VALUE) else 'まだ、ほとんど、もらったときのままです。')];out+=[f"　{NAMED[k]}は、{SAYS[s['now'][k]]}。" for k in M.VALUE]
+    if 'dear' in s:out+=D.say(s['dear'],lambda n:_that_day(n,events,villages),_name,[x[0] for x in before.get('dear') or ()] if before and before['at']<s['at'] else None)
     kept=sum(e['w']['word'][0] for e in villages.values());broke=sum(e['w']['word'][1] for e in villages.values())
     if kept+broke:
         why={}
@@ -194,7 +202,7 @@ def options(due=0,trouble=0,chance=0,stores=20.0):
 def would(soul,e,d):
     """(what it would do, by which of its values, how near it is)"""
     from tukuyo_v978.heart_loop import AT_FIRST
-    s=P.Stay('what if',json.loads(json.dumps(e)),{**soul,'attachments':{}},AT_FIRST);s.t=0;s.c=M.cares(s.soul,s.w['stores'],s.rel);o,_,_,a,b,near=s._choose(d);return a[0],M.why([x[2] for x in o],s.c),near<M.TORN and b is not None and a[0]!='rest' and b[0]!='rest'
+    s=P.Stay('what if',json.loads(json.dumps(e)),{**soul,'attachments':{}},AT_FIRST,met=False);s.t=0;s.c=M.cares(s.soul,s.w['stores'],s.rel);o,_,_,a,b,near=s._choose(d);return a[0],M.why([x[2] for x in o],s.c),near<M.TORN and b is not None and a[0]!='rest' and b[0]!='rest'
 def what_if(events,individual_id,told,e,d):
     """{'does', 'why', 'torn', 'at_birth': what it would have done as it was born, 'without': the told ones without which it would do something else (their places in told)}"""
     from tukuyo_v977.whole_state import refold,seen_otherwise,_default_soul

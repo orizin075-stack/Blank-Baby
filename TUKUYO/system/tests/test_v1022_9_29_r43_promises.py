@@ -18,6 +18,7 @@ class Days(P.Folk):
     def brings(s,t,w):return s.days.get(t,{})
     def answers(s,t,i,what,n=0,size=1):return s.how[what]
 def ask(who,size,due):return {'asks':{'who':who,'size':size,'due':due}}
+felt=lambda s:[x for x in s.lived if x[0]!='met']               # besides what was there on each day (law 11, r45)
 def soul(**v):s=BORN();s['core_values'].update(v);return s
 
 # ------------------------------------------------------------------ the village, and what counts
@@ -75,12 +76,12 @@ def test_an_excuse_or_the_truth():
 def test_too_late():
     sd=next(s for s in range(99) if V.person(s,1)['leaves'] is not None);t=V.person(sd,1)['leaves']
     def evening(against,last):s=stay(sd,day=t,folk=Days({}));s.folk.seed=sd;s.w['people'][1].update(against=against,last=last);s.live();return s
-    s=evening(2.0,'word');assert s.steps[0]['too_late']==[1,'word'] and s.steps[0]['gone']=={'1':'moved'} and s.steps[0]['vowed']==['word'] and [x[0] for x in s.lived]==['regret','chose','vow'] and s.soul['core_values']['integrity']>W.TEMPERAMENT['integrity'] and M.vowed(s.soul,'word')
-    s=evening(0.0,None);assert s.lived==[] and 'too_late' not in s.steps[0] and s.w['people'][1]['gone']=='moved'
+    s=evening(2.0,'word');assert s.steps[0]['too_late']==[1,'word'] and s.steps[0]['gone']=={'1':'moved'} and s.steps[0]['vowed']==['word'] and [x[0] for x in felt(s)]==['regret','chose','vow'] and s.soul['core_values']['integrity']>W.TEMPERAMENT['integrity'] and M.vowed(s.soul,'word')
+    s=evening(0.0,None);assert felt(s)==[] and 'too_late' not in s.steps[0] and s.w['people'][1]['gone']=='moved'
     s=stay(folk=Days({},forgives=False));s.w['people'][2].update(against=P.LIMIT,last='word');s.live();assert s.steps[0]['gone']=={'2':'broke off'} and s.steps[0]['too_late']==[2,'word']
 def test_the_days_before_share_in_it():
     f={0:{'chance':3,'trouble':{'who':1,'size':2}}};s=stay(folk=Days(f));P.go(s,3);tr=[x for x in s.lived if x[0]=='chose'];assert s.steps[0]['did']=='chance' and tr and tr[0][5]['self']>0>tr[0][5]['people']
-    assert len([x for x in P.go(stay(folk=Days(f)),30).lived if x[0]=='chose'])<30 and not P.go(stay(folk=Days({})),5).lived
+    assert len([x for x in P.go(stay(folk=Days(f)),30).lived if x[0]=='chose'])<30 and not felt(P.go(stay(folk=Days({})),5))
 def test_the_same_life_twice_and_a_soul_that_never_moves():
     a,b=(P.go(stay(11),150) for _ in 'ab');assert a.steps==b.steps and a.soul==b.soul and a.heart==b.heart and a.soul['core_values']!=BORN()['core_values'];c=P.go(stay(11,moves=False),150);assert c.soul==BORN() and c.steps!=a.steps and 'vows' not in c.soul or c.soul['vows']==[]
     p=P.go(stay(11),150);t=P.go(stay(11,trace=False),150);assert p.soul['core_values']!=t.soul['core_values']
@@ -95,7 +96,7 @@ def child(tmp_path_factory):
 def twin(child,tmp_path,name='t'):d=tmp_path/name;shutil.copytree(child,d);return d
 def test_the_same_as_in_the_model(child):
     w=P.go(stay(7),110);e=P.Store(child).load()['entries']['village#7'];assert json.loads(json.dumps(w.w))==e['w'] and json.loads(json.dumps(w.steps))==[r for z in e['stays'] for r in z['days']] and [len(z['days']) for z in e['stays']]==[70,40]
-    ev=load_events(W.event_path(child));assert [(x['kind'],x['theme'],x['relation'],x.get('weighed')) for x in ev]==[(x[0],*x[3:]) for x in w.lived] and all(x['law']==(10 if x['kind']=='chose' else 8) and x['origin']=='simulated' for x in ev);assert {**w.soul,'individual_id':0}=={**W.load_soul(child),'individual_id':0} and feeling.now(child)==w.heart
+    ev=load_events(W.event_path(child));assert [(x['kind'],x['theme'],x['relation'],x.get('weighed'),x.get('met')) for x in ev]==[(x[0],*x[3:]) for x in w.lived] and all(x['law']==({'chose':10,'met':11}.get(x['kind'],8)) and x['origin']=='simulated' for x in ev);assert {**w.soul,'individual_id':0}=={**W.load_soul(child),'individual_id':0} and feeling.now(child)==w.heart
 def test_the_audits(child):
     for c in ('whole-audit','soul-identity-audit','heart-audit','g4-promises'):assert cli(child,c)['ok'],c
     assert 'g4_promised' in W._component_hashes(child) and own.not_its_own(child)==[] and P.audit(child)==[]

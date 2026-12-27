@@ -121,9 +121,17 @@ def load_soul(data):
 #          for counts more from then on, what was given up for it less; after a bad one the other way round. The step is even on both
 #          sides and shrinks toward the bounds; with it the values settle a little toward the temperament, as under law 2. It moves
 #          integrity, relationship, survival and truthfulness, and nothing else
+#   law 11 (generation 4, r45; evidence_gen4/DEAR_R45_2026-12-27.md) law 10, and what was there. An event of this law (met) says what was
+#          around it on a day, what would have been around it had it done otherwise (met: here, else), and how the day felt (valence).
+#          What it has met is dear to it as far as the days with it felt better than its days usually do: the mean over all of them, counted
+#          as if MEANT days that were as usual came before (one good day is not yet much). A day also belongs, each day less, to what was
+#          there on the days before (MET_FADES); to what it left aside, only the day itself. Nobody says what may become dear: a place, a thing, a weather, somebody, something it does,
+#          or two of them together. The soul keeps, of everything it has met, the sum and the days (dear); nothing else in it moves
 LAWS=(1,2,3,4,5,6,7,8)
 LOOK_AGAIN=9     # law 9: only for an event that looks at others again
 CHOSE=10         # law 10: only for an event that says what was weighed
+MET=11           # law 11: only for an event that says what was there
+MET_FADES,MET_LEAST,MET_USED,MEANT=0.9,0.05,0.05,30.0      # how much of a day belongs to the day before; less than this is nothing; how fast it gets used to how days feel; so many days as usual come first
 WEIGHED={'word':'integrity','people':'relationship','self':'survival','truth':'truthfulness'}
 CHOICE_RATE=1/3     # law 10: at importance 0.3, a tenth of an even step
 LAW5_REVISION=2  # untagged law 5 events permanently replay at revision 1
@@ -362,11 +370,40 @@ def _chose(s,v,imp,weighed):
     for k,x in sorted(weighed.items()):y=cv[WEIGHED[k]];cv[WEIGHED[k]]=min(0.99,max(0.01,y+CHOICE_RATE*float(v)*float(imp)*x*4*y*(1-y)))
     return s
 
+def _met(x):
+    ok=lambda l:isinstance(l,list) and 0<len(l)<=8 and len(set(l))==len(l) and all(isinstance(t,str) and 0<len(t)<=48 and '×' not in t for t in l)
+    return isinstance(x,dict) and set(x)=={'here','else'} and ok(x['here']) and isinstance(x['else'],list) and len(x['else'])<=12 and all(map(ok,x['else']))
+def together(ts):
+    """what was there, and every two of it together"""
+    return [*ts,*('×'.join(sorted((ts[i],ts[j]))) for i in range(len(ts)) for j in range(i))]
+def _was_there(s,v,met):
+    """law 11: what is dear to it after a day that felt so, with this around it"""
+    if not _met(met):raise ValueError('SOUL_MET')
+    s['update_seq']+=1;d=s.setdefault('dear',{'usual':0.0,'met':0,'near':{},'sum':{},'days':{}});near=d['near'];d['met']+=1;x=0.0 if d['met']==1 else max(-1.0,min(1.0,2*(float(v)-d['usual'])));d['usual']=round(d['usual']+max(MET_USED,1/d['met'])*(float(v)-d['usual']),6)      # its first day is the first usual one
+    for k in list(near):
+        near[k]=round(near[k]*MET_FADES,6)
+        if near[k]<MET_LEAST:del near[k]
+    today={}
+    for ts,w in [(met['here'],1.0),*((o,-1/len(met['else'])) for o in met['else'])]:
+        for k in together(ts):today[k]=today.get(k,0.0)+w
+    for k,w in today.items():
+        if w>1e-9:near[k]=near.get(k,0.0)+w                        # what was there goes on into the days after; what it did not choose counts for this day only
+    for k in {**near,**today}:
+        near_=round(near.get(k,0.0),6);w=near_+min(0.0,today.get(k,0.0))
+        if near_:near[k]=near_
+        if abs(w)>1e-9:d['sum'][k]=round(d['sum'].get(k,0.0)+x*w,6);d['days'][k]=round(d['days'].get(k,0.0)+abs(w),6)
+    return s
+def dear(s):
+    """{what it has met: how dear it is to it (below 0: it would rather be without it)}"""
+    d=s.get('dear') or {'sum':{},'days':{}};return {k:v/(MEANT+d['days'][k]) for k,v in d['sum'].items()}
+
 def _replay_experience(s,event,before=None):
     """Mutate a private, freshly reconstructed replay state; never pass a live snapshot. before: the journal it comes from (law 9)"""
     law=event.get('law',1)
     if (law==CHOSE)!=(event.get('weighed') is not None):raise ValueError('SOUL_WEIGHED')
     if law==CHOSE:return _chose(s,event['valence'],event['importance'],event['weighed'])
+    if (law==MET)!=(event.get('met') is not None):raise ValueError('SOUL_MET')
+    if law==MET:return _was_there(s,event['valence'],event['met'])
     if event.get('again') is not None:s=_look_again(s,event,before);law=8      # what is lived of it, under law 8
     revision=event.get('law5_revision',1)
     if 'law5_revision' in event:
@@ -410,18 +447,19 @@ def _advance_soul(s,kind,valence,importance,theme,relation,law,*,law5_revision):
 # v1022.7.9: where an experience came from (tukuyo_v1022.provenance). The path that writes it says so; only the
 # observation path (with its evidence) may say 'observed'. An event written before v1022.7.9 has no origin.
 ORIGINS=('observed','checked','teacher','told','self_report','simulated')
-def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None):
+def experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None,met=None):
     from tukuyo_v1019.transaction import _writer_lock
     with _writer_lock(data):
-        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed)
+        return _experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed,met)
 
-def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None):
+def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None,met=None):
     """about: the problems it was about (r41, tukuyo_g4.looking_again); again: the gains it looks at again (law 9)"""
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     if not (-1<=float(valence)<=1) or not (0<=float(importance)<=1):raise ValueError('EXPERIENCE_RANGE')
-    if type(law) is not int or law not in LAWS and not (law==LOOK_AGAIN and again is not None) and not (law==CHOSE and weighed is not None):raise ValueError('SOUL_LAW')
+    if type(law) is not int or law not in LAWS and not (law==LOOK_AGAIN and again is not None) and not (law==CHOSE and weighed is not None) and not (law==MET and met is not None):raise ValueError('SOUL_LAW')
     if (law==CHOSE)!=(weighed is not None) or weighed is not None and not _weighed(weighed):raise ValueError('SOUL_WEIGHED')
+    if (law==MET)!=(met is not None) or met is not None and not _met(met):raise ValueError('SOUL_MET')
     if law>=5:
         if float(importance)==0:raise ValueError('ZERO_IMPORTANCE')
         if (kind in ('parent_help','self_confirmed') and float(valence)<0 or kind in ('parent_error','self_error') and float(valence)>0 or kind in ('harm','betrayal') and float(valence)>=0):raise ValueError('EXPERIENCE_VALENCE_CONFLICT')
@@ -435,7 +473,7 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
         from tukuyo_common.journal import load_events
         s=_look_again(s,{'law':law,'origin':origin,'again':again},load_events(event_path(data)))
     import copy
-    new_s=_chose(copy.deepcopy(s),v,imp,weighed) if weighed is not None else _apply_experience_mutation(s,kind,v,imp,theme,relation,8 if again is not None else law)
+    new_s=_chose(copy.deepcopy(s),v,imp,weighed) if weighed is not None else _was_there(copy.deepcopy(s),v,met) if met is not None else _apply_experience_mutation(s,kind,v,imp,theme,relation,8 if again is not None else law)
     from tukuyo_common.journal import migrate_boxed_json,last_event,append_event
     ep=event_path(data);hp=event_head_path(data);migrate_boxed_json(legacy_event_path(data),ep,hp,'tukuyo.v1011.soul_event_head/1',sha_obj)
     last=last_event(ep);prev=last.get('event_sha256',ZERO) if last else ZERO;seq=int(last.get('seq',0))+1 if last else 1
@@ -447,6 +485,7 @@ def _experience(data,kind,valence,importance,theme='',relation='',law=1,origin=N
     if about is not None:e['about']=list(about)
     if again is not None:e['again']=[list(x) for x in again]
     if weighed is not None:e['weighed']={k:float(x) for k,x in weighed.items()}
+    if met is not None:e['met']={'here':list(met['here']),'else':[list(o) for o in met['else']]}
     e['event_sha256']=sha_obj(e)
     # v1014.4: canonical event first, then materialized soul. If process death occurs
     # between them, startup can deterministically rematerialize from the journal.
@@ -635,7 +674,7 @@ def _audit_once(data):
     except Exception as e:errs.append('EXPLORED_AUDIT:'+type(e).__name__)
     # r43: its days in the village, every one lived again from its soul as it was then
     try:
-        if (Path(data)/'g4'/'promised.json').exists() or any(x.get('law')==CHOSE or str(x.get('theme') or '').startswith('g4:village/') for x in load_events(event_path(data))):
+        if (Path(data)/'g4'/'promised.json').exists() or any(x.get('law') in (CHOSE,MET) or str(x.get('theme') or '').startswith('g4:village/') for x in load_events(event_path(data))):
             from tukuyo_g4.promises import audit as promised_audit
             errs.extend(promised_audit(data)[:5])
     except Exception as e:errs.append('PROMISED_AUDIT:'+type(e).__name__)
