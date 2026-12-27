@@ -42,10 +42,9 @@ public abstract class MinerGuardMixin {
         }
     }
 
-    @Inject(method = "scan", at = @At("RETURN"), cancellable = true, remap = false)
-    private static void oror$other(Villager v, ServerLevel sl, CallbackInfoReturnable<BlockPos> cir) {
-        if (cir.getReturnValue() != null && jp.oror.reborn.realm.Realms.left(sl, v, cir.getReturnValue())) {
-            cir.setReturnValue(jp.oror.reborn.realm.Realms.other(sl, v));
-        }
+    /** (r116) The nearest places first (OreSearch); what he has left for a while is passed over for another. */
+    @Inject(method = "scan", at = @At("HEAD"), cancellable = true, remap = false)
+    private static void oror$nearestFirst(Villager v, ServerLevel sl, CallbackInfoReturnable<BlockPos> cir) {
+        cir.setReturnValue(jp.oror.reborn.realm.OreSearch.next(v, sl));
     }
 }

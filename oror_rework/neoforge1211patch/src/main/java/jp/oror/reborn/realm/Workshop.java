@@ -465,7 +465,7 @@ final class Workshop {
                 }
                 still(p.hand.mob, at);
                 if (p.crank != null) {
-                    if (!crank(l, p.crank)) {
+                    if (!crank(l, p.crank, p.job == Job.ROAST)) {
                         broken(l, r, p, now, "crank");
                         return;
                     }
@@ -506,7 +506,7 @@ final class Workshop {
     /** He turns the saw's crank; what lies on its trays he takes up, a peeled log he lays on again, and the next one when it is empty. */
     private void saw(ServerLevel l, Realm r, Post p, long now) {
         still(p.hand.mob, p.at.get(0));
-        if (!crank(l, p.crank)) {
+        if (!crank(l, p.crank, p.job == Job.ROAST)) {
             broken(l, r, p, now, "crank");
             return;
         }
@@ -794,7 +794,7 @@ final class Workshop {
     }
 
     /** The crank goes on for ten ticks after a hand has been at it: called every fifth, it does not stop. */
-    private static boolean crank(ServerLevel l, BlockPos at) {
+    private static boolean crank(ServerLevel l, BlockPos at, boolean back) {
         BlockEntity b = l.getBlockEntity(at);
         if (b == null || !id(b.getBlockState()).equals(CREATE + "hand_crank")) {
             return false;
@@ -807,7 +807,7 @@ final class Workshop {
             if (turn == null) {
                 return false;
             }
-            turn.invoke(b, false);
+            turn.invoke(b, back);                                       // (the fan's the other way: turned as the rest it draws the air to itself, and nothing on the tray before the fire was ever roasted)
             turns++;
             return true;
         } catch (ReflectiveOperationException | RuntimeException ex) {

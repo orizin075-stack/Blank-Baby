@@ -36,6 +36,14 @@ jobs:
           python3 -I tools/motion_sheet.py "$RUNNER_TEMP"/p/*.jar ../r60test/mods_r61/*.jar
           echo "== a joint's sheet, as it is written"
           unzip -p "$RUNNER_TEMP"/p/efiscompat*.jar "$(unzip -l "$RUNNER_TEMP"/p/efiscompat*.jar | awk '{print $4}' | grep 'animmodels/animations/.*json' | grep -v '/data/' | head -n 1)" | head -c 700
+      - name: How a weapon's trail is told (item skins)
+        run: |
+          J=$(ls "$RUNNER_TEMP"/p/epic-fight-*.jar)
+          for j in "$RUNNER_TEMP"/p/*.jar; do echo "== $(basename $j)"; unzip -l "$j" | awk '{print $4}' | grep -i 'item_skin' | head -12; done
+          f=$(unzip -l "$J" | awk '{print $4}' | grep 'item_skins/.*json' | head -1); for n in $f $(unzip -l "$J" | awk '{print $4}' | grep -E 'item_skins/.*(sword|spear|scythe|greatsword|trident).*json' | head -4); do echo "-- $n"; unzip -p "$J" "$n"; echo; done
+          C=$(unzip -l "$J" | awk '{print $4}' | grep -E '/TrailInfo\.class|ItemSkins?[A-Za-z]*\.class' | sed 's/.class$//;s#/#.#g'); echo "classes $C"
+          for c in $C; do echo "== $c"; javap -p -c -cp "$J" "$c" | grep -E '^  (public|private|static|protected)|ldc .*String|getstatic.*PARTICLE|fconst|ldc .*float' | head -90; done
+          unzip -l "$J" | awk '{print $4}' | grep -E 'textures/particle/.*(trail|swing)' | head -20
       - name: Names in code
         run: |
           J=$(ls "$RUNNER_TEMP"/p/epic-fight-*.jar)
