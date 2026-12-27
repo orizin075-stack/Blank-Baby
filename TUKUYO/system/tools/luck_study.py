@@ -31,7 +31,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/'tools')]
 import dear_study as Q
 from dear_study import S,R,L,M,P,V,W,H,T,D,newborn,stranger,tally,paired,_copy,_heart,_events,_audits,Person,journal,own_days
-SEED='r46 judge';KINDS=Q.KINDS
+SEED='r46 judge 2';KINDS=Q.KINDS
 def seeds(n,what=''):Q.SEED=SEED;return Q.seeds(n,what)
 def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enumerate(seeds(n,what)) if k%m==i-1]
 class Before(P.Stay):

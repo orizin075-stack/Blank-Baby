@@ -46,24 +46,37 @@ def compare(days):
     without]}. It compares only days on which it did the same (with the same person): what lay about there was nobody's choice. What it is sure of it
     takes away before it looks at the next. 'because': the days with it are better for it; 'worse'; 'luck': it makes no difference; 'unknown'"""
     import math
-    y=[float(v) for _,v in days];groups={}
+    y0=[float(v) for _,v in days];y=list(y0);groups={}
     for i,(h,_) in enumerate(days):groups.setdefault((h[0],*h[4:]),[]).append(i)
-    ks=list(dict.fromkeys(k for h,_ in days for k in h[1:4]));out={}
+    ks=list(dict.fromkeys(k for h,_ in days for k in h[1:4]));out={};has={k:[k in h[1:4] for h,_ in days] for k in ks};how={}
     def look(k):
         w=d=q=0.0;n=[0,0]
         for g in groups.values():
-            s=[[y[i] for i in g if (k in days[i][0][1:4])==b] for b in (False,True)];a,b=len(s[0]),len(s[1]);n[0]+=a;n[1]+=b
+            s=[[y[i] for i in g if has[k][i]==b] for b in (False,True)];a,b=len(s[0]),len(s[1]);n[0]+=a;n[1]+=b
             if a<2 or b<2:continue
             m=[sum(x)/len(x) for x in s];v=sum((x-m[j])**2 for j in (0,1) for x in s[j])/(a+b-2)+1e-4;c=a*b/(a+b);w+=c;d+=c*(m[1]-m[0]);q+=c*c*v*(1/a+1/b)
         return (d/w,math.sqrt(q)/w,n[1],n[0]) if w else (0.0,9.0,n[1],n[0])
-    while len(out)<4:
-        z={k:v for k in ks if k not in out and abs((v:=look(k))[0])>=WORTH}
+    def leave(but=None):
+        """how its days felt without what the things found so far (all but this one) did to them"""
+        for i in range(len(y)):y[i]=y0[i]-sum(d for k,d in how.items() if k!=but and has[k][i])
+    def weigh():
+        """all that it found, against each other: what one was thought to do too much of was not left to the next"""
+        for _ in range(12):
+            for k in how:leave(k);how[k]=look(k)[0]
+        leave()
+    sure=lambda v:abs(v[0])>=WORTH and abs(v[0])/v[1]>=SURE and min(v[2:])>=EACH
+    while len(how)<4:
+        z={k:v for k in ks if k not in how and sure(v:=look(k))}
         if not z:break
-        k=max(z,key=lambda k:(round(abs(z[k][0])/z[k][1],6),-ks.index(k)));d,e,a,b=z[k]
-        if abs(d)/e<SURE or min(a,b)<EACH:break
-        out[k]=['because' if d>0 else 'worse',round(d,3),a,b]
-        for i,(h,_) in enumerate(days):
-            if k in h[1:4]:y[i]-=d
+        k=max(z,key=lambda k:(round(abs(z[k][0])/z[k][1],6),-ks.index(k)));how[k]=z[k][0];weigh()
+    while how:                                                    # each once more, now that the others are weighed
+        z={}
+        for k in how:leave(k);z[k]=look(k)
+        bad=[k for k in how if not sure(z[k])]
+        if not bad:break
+        del how[min(bad,key=lambda k:abs(z[k][0]))];weigh()
+    for k in how:d,_,a,b=z[k];out[k]=['because' if d>0 else 'worse',round(d,3),a,b]
+    leave()
     for k in ks:
         if k not in out:d,e,a,b=look(k);out[k]=['luck' if min(a,b)>=EACH and abs(d)+2*e<NOTHING else 'unknown',round(d,3),a,b]
     return out

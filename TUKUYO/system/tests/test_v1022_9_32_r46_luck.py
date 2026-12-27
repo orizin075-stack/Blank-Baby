@@ -25,6 +25,11 @@ def test_it_compares_only_days_on_which_it_did_the_same():
     ds=[(['手伝い','池',k,'雨'],.5) for k in ('猫','歌')*20]+[(['ひとり','池','歌','雨'],0.)]*40;assert D.compare(ds)['猫'][0]=='luck'            # most of the days with the cat were good ones, for the helping
 def test_a_difference_too_small_is_not_worth_a_word():
     ds=[(['ひとり','池',k,'雨'],.03*(k=='猫')) for k in ('猫','歌')*60];assert D.compare(ds)['猫'][0]=='luck'
+def test_what_it_takes_too_much_of_one_is_not_given_to_the_next():
+    Z.SEED='r46 judge'
+    try:x=lived(Z.seeds(400,'said')[56])                          # the child that believed in the lamp (section 5.6)
+    finally:Z.SEED='r46 judge 2'
+    c=D.compare(x.knows.days);assert {k:v[0] for k,v in c.items() if v[0]!='luck'}=={'石':'because','笛':'worse'} and abs(c['石'][1]-.2)<.03 and abs(c['笛'][1]+.25)<.05
 def test_in_another_village_it_looks_again():
     b=[('a',h,v) for h,v in days(200,['歌'])];k=D.Knows(b).at('b');assert k.of('歌')[0]=='because' and k.of('橋')[0]=='unknown'
     for h,v in days(200,['花'],seed=2):k.lived(h,v)
