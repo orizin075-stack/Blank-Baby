@@ -79,6 +79,10 @@ public final class SkyShip extends Entity {
     private int spell;
     /** How far from its home it looks out for them, while it lies there and on its round. */
     int land = 110;
+    /** How wide the ring of its watch is. The capital whose flagship it is. A ship that came to fight for a while: when it goes. */
+    private double wide = 74;
+    private BlockPos capital;
+    private long leaves;
     private final int[] volley = {-1, -1}, loaded = {0, 0};
     private int upNext, underNext, lostFor;
     private float hurtNow;
@@ -125,6 +129,21 @@ public final class SkyShip extends Entity {
         this.berth = at;
         this.berthYaw = yaw;
         this.land = land;
+    }
+
+    void royal(BlockPos of) {
+        this.capital = of;
+        this.wide = 108;
+        this.land = 170;
+    }
+
+    BlockPos capital() {
+        return this.capital;
+    }
+
+    /** It goes away again at that time, whatever is left to fight. */
+    void visits(long until) {
+        this.leaves = until;
     }
 
     /** It lies where it is and stays there. */
@@ -204,6 +223,10 @@ public final class SkyShip extends Entity {
             this.berthYaw = t.getFloat("BerthYaw");
         }
         this.land = t.contains("Land") ? t.getInt("Land") : this.land;
+        if (t.contains("Capital")) {
+            royal(BlockPos.of(t.getLong("Capital")));
+        }
+        this.leaves = t.getLong("Leaves");
         if (t.getBoolean("Moored")) {
             this.entityData.set(ORDER, Order.MOOR.ordinal());
         }
@@ -227,6 +250,10 @@ public final class SkyShip extends Entity {
         t.putBoolean("Moored", order() == Order.MOOR);
         t.putInt("Spell", this.spell);
         t.putInt("Land", this.land);
+        if (this.capital != null) {
+            t.putLong("Capital", this.capital.asLong());
+        }
+        t.putLong("Leaves", this.leaves);
         if (this.berth != null) {
             t.putLongArray("Berth", new long[] {Double.doubleToLongBits(this.berth.x), Double.doubleToLongBits(this.berth.y), Double.doubleToLongBits(this.berth.z)});
             t.putFloat("BerthYaw", this.berthYaw);
@@ -604,6 +631,14 @@ public final class SkyShip extends Entity {
         this.clear = low - 6;
         Vec3 h = Vec3.atCenterOf(this.home);
         Order o = order();
+        if (this.leaves > 0 && l.getGameTime() > this.leaves) {          // she has done what she came for: up, and away
+            go(FAST * 1.4, getYRot(), Math.max(low + 30, getY() + 6), 0.2);
+            if (l.getGameTime() > this.leaves + 500) {
+                List.copyOf(getPassengers()).forEach(Entity::discard);
+                discard();
+            }
+            return;
+        }
         if (this.berth != null && (o == Order.MOOR || o == Order.MEND)) {
             moor(low);
             return;
@@ -617,7 +652,7 @@ public final class SkyShip extends Entity {
             go(far > keep * 1.6 ? FAST : 0.26, want, Math.max(low, o == Order.MEET ? this.foe.getY() + 2 : low + 6), 0.16);
             return;
         }
-        double dx = getX() - h.x, dz = getZ() - h.z, far = Math.hypot(dx, dz), wide = o == Order.MEND ? 26 : 74;
+        double dx = getX() - h.x, dz = getZ() - h.z, far = Math.hypot(dx, dz), wide = o == Order.MEND ? 26 : this.wide;
         double t = Math.atan2(dz, dx) + 0.5;                             // the ring over its home, always a little ahead of itself
         Vec3 to = far > wide * 2.2 ? h : new Vec3(h.x + Math.cos(t) * wide, 0, h.z + Math.sin(t) * wide);
         go(far > wide * 2.2 ? FAST : SLOW, (float) Math.toDegrees(Math.atan2(-(to.x - getX()), to.z - getZ())), Math.max(low, h.y + (o == Order.MEND ? 30 : 46)), 0.12);

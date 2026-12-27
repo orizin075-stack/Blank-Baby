@@ -1,6 +1,7 @@
 package jp.oror.reborn.sky;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -85,8 +86,32 @@ public final class SkyFleet {
         return s;
     }
 
+    /** With an army that comes against a kingdom's castle, now and then: a ship of the other side, for four minutes. */
+    public static SkyShip raider(ServerLevel l, BlockPos castle, boolean dark, int reach) {
+        List<String> of = ShipPlan.ALL.stream().filter(c -> c.startsWith("dark") == dark).toList();
+        double a = l.random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 12; i++) {
+            int x = castle.getX() + (int) (Math.cos(a + i * .5) * 125), z = castle.getZ() + (int) (Math.sin(a + i * .5) * 125);
+            if (!l.isPositionEntityTicking(new BlockPos(x, 0, z))) {
+                continue;
+            }
+            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+            float yaw = (float) Math.toDegrees(Math.atan2(-(castle.getX() - x), castle.getZ() - z));
+            SkyShip s = launch(l, of.get(l.random.nextInt(of.size())), new Vec3(x + .5, y + 62, z + .5), yaw, castle, null);
+            if (s != null) {
+                s.visits(l.getGameTime() + 4800);
+                s.land = reach;
+            }
+            return s;
+        }
+        return null;
+    }
+
     /** Those who were aboard go on on their own feet. */
     static void lost(ServerLevel l, SkyShip s) {
+        if (s.capital() != null) {
+            Flagship.lost(l, s.capital());
+        }
         if (s.realm() != null) {
             jp.oror.reborn.realm.SkyDock.lost(l, s.realm());
         }
