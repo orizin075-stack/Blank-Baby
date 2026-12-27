@@ -74,6 +74,7 @@ public final class CalamityTest {
     public static void before(ServerTickEvent.Pre e) {
         if (run != null) {
             run.t0 = System.nanoTime();
+            StallWatch.begin(Thread.currentThread());
         }
     }
 
@@ -253,5 +254,6 @@ public final class CalamityTest {
         LOG.info("CALAMITY-VILLAGERS {}", jp.oror.reborn.perf.VillagerThrottle.summary());
         LOG.info((r.capital ? "CALAMITY-CAPITAL-RESULT" : "CALAMITY-RESULT") + " {\"battle\":{},\"back\":{},\"failed\":\"{}\",\"pass\":{}}", r.battle, back, String.join("; ", r.failed), r.failed.isEmpty());
         resultLogged = true;
+        StallWatch.stop();
     }
 }
