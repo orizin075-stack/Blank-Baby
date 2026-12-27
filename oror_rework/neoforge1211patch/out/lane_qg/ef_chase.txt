@@ -1,0 +1,78 @@
+== /home/runner/work/_temp/pack053/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar
+Compiled from "TargetChasingGoal.java"
+public class yesman.epicfight.world.entity.ai.goal.TargetChasingGoal extends net.minecraft.world.entity.ai.goal.MeleeAttackGoal {
+  protected final yesman.epicfight.world.capabilities.entitypatch.MobPatch<? extends net.minecraft.world.entity.PathfinderMob> mobpatch;
+
+  protected final double attackRadiusSqr;
+
+  public yesman.epicfight.world.entity.ai.goal.TargetChasingGoal(yesman.epicfight.world.capabilities.entitypatch.MobPatch<? extends net.minecraft.world.entity.PathfinderMob>, net.minecraft.world.entity.PathfinderMob, double, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: dload_3
+       4: iload         5
+       6: dconst_0
+       7: invokespecial #1                  // Method "<init>":(Lyesman/epicfight/world/capabilities/entitypatch/MobPatch;Lnet/minecraft/world/entity/PathfinderMob;DZD)V
+      10: return
+
+  public yesman.epicfight.world.entity.ai.goal.TargetChasingGoal(yesman.epicfight.world.capabilities.entitypatch.MobPatch<? extends net.minecraft.world.entity.PathfinderMob>, net.minecraft.world.entity.PathfinderMob, double, boolean, double);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: dload_3
+       3: iload         5
+       5: invokespecial #7                  // Method net/minecraft/world/entity/ai/goal/MeleeAttackGoal."<init>":(Lnet/minecraft/world/entity/PathfinderMob;DZ)V
+       8: aload_0
+       9: aload_1
+      10: putfield      #12                 // Field mobpatch:Lyesman/epicfight/world/capabilities/entitypatch/MobPatch;
+      13: aload_0
+      14: dload         6
+      16: dload         6
+      18: dmul
+      19: putfield      #16                 // Field attackRadiusSqr:D
+      22: return
+
+  public void tick();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field mob:Lnet/minecraft/world/entity/PathfinderMob;
+       4: invokevirtual #24                 // Method net/minecraft/world/entity/PathfinderMob.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+       7: astore_1
+       8: aload_1
+       9: ifnull        73
+      12: aload_0
+      13: getfield      #20                 // Field mob:Lnet/minecraft/world/entity/PathfinderMob;
+      16: aload_1
+      17: invokevirtual #30                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      20: aload_1
+      21: invokevirtual #36                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      24: aload_1
+      25: invokevirtual #39                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      28: invokevirtual #42                 // Method net/minecraft/world/entity/PathfinderMob.distanceToSqr:(DDD)D
+      31: dstore_2
+      32: dload_2
+      33: aload_0
+      34: getfield      #16                 // Field attackRadiusSqr:D
+      37: dcmpl
+      38: ifgt          69
+      41: aload_0
+      42: getfield      #20                 // Field mob:Lnet/minecraft/world/entity/PathfinderMob;
+      45: invokevirtual #46                 // Method net/minecraft/world/entity/PathfinderMob.getNavigation:()Lnet/minecraft/world/entity/ai/navigation/PathNavigation;
+      48: invokevirtual #50                 // Method net/minecraft/world/entity/ai/navigation/PathNavigation.stop:()V
+      51: aload_0
+      52: getfield      #20                 // Field mob:Lnet/minecraft/world/entity/PathfinderMob;
+      55: invokevirtual #56                 // Method net/minecraft/world/entity/PathfinderMob.getLookControl:()Lnet/minecraft/world/entity/ai/control/LookControl;
+      58: aload_1
+      59: ldc           #60                 // float 30.0f
+      61: ldc           #60                 // float 30.0f
+      63: invokevirtual #61                 // Method net/minecraft/world/entity/ai/control/LookControl.setLookAt:(Lnet/minecraft/world/entity/Entity;FF)V
+      66: goto          73
+      69: aload_0
+      70: invokespecial #67                 // Method net/minecraft/world/entity/ai/goal/MeleeAttackGoal.tick:()V
+      73: return
+
+  protected void checkAndPerformAttack(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: return
+}
