@@ -1,0 +1,724 @@
+package jp.oror.reborn.sky;
+
+import java.util.List;
+import java.util.UUID;
+import jp.oror.reborn.combat.Sides;
+import jp.oror.reborn.king.RebelPact;
+import jp.oror.reborn.royal.RoyalMob;
+import jp.oror.reborn.royal.RoyalSovereign;
+import jp.oror.reborn.vehicle.Sbw;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * (r116, the user: "飛行戦艦とかも作って欲しいな", "どういうもの作って動かすかも調整お願い") A sky battleship. It keeps watch in a wide ring over its home; goes to meet what flies against it, and turns its side to it; stands
+ * over a fight on the ground and helps with its guns and what falls from its keel; goes home to be mended when it is badly hurt; and comes down slowly, burning, when it is lost. Whoever of its own side goes
+ * aboard has the helm. It is one body to the game (this, with a dozen lengths to be hit), and one picture (SkyShipRenderer); its people are the ones seen on its deck.
+ */
+public final class SkyShip extends Entity {
+    public enum Order {
+        WATCH("見回り"), MEET("迎撃"), HELP("援護射撃"), MEND("帰って修理"), LOST("沈没"), HELM("操縦中");
+
+        public final String say;
+
+        Order(String say) {
+            this.say = say;
+        }
+    }
+
+    public static EntityType<SkyShip> TYPE;
+    public static final float MOST = 2400F;
+    private static final EntityDataAccessor<String> STYLE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Float> LIFE = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> ORDER = SynchedEntityData.defineId(SkyShip.class, EntityDataSerializers.INT);
+    private static final double FAST = 0.42, SLOW = 0.17;
+    private static final int RELOAD = 130, REACH = 96, LEASH = 230;
+
+    private final SkyPart[] parts;
+    /** The realm it belongs to, and where it is at home (over its dock). */
+    UUID realm;
+    BlockPos home;
+    private double speed, ring;
+    private LivingEntity foe;
+    private long said;
+    private final int[] volley = {-1, -1}, loaded = {0, 0};
+    private int upNext, underNext, lostFor;
+    private float hurtNow;
+    /** For the checks: shots from the sides, upward, downward; hits taken. */
+    public int shots, flak, bombs, hits;
+
+    // what is seen of it (client)
+    private int steps;
+    private double lx, ly, lz, lyaw;
+    public float roll, rollO, pitch, pitchO;
+
+    public SkyShip(EntityType<? extends SkyShip> type, Level level) {
+        super(type, level);
+        this.noPhysics = true;
+        this.setNoGravity(true);
+        this.parts = new SkyPart[10];
+        for (int i = 0; i < 6; i++) {
+            this.parts[i] = new SkyPart(this, new Vec3(0, -13, -25 + i * 10), 13F, 15F);
+        }
+        for (int i = 0; i < 4; i++) {
+            this.parts[6 + i] = new SkyPart(this, new Vec3(0, 12, -20 + i * 13), 14F, 15F);
+        }
+        this.setId(ENTITY_COUNTER.getAndAdd(this.parts.length + 1) + 1);
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        for (int i = 0; this.parts != null && i < this.parts.length; i++) {
+            this.parts[i].setId(id + i + 1);
+        }
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        b.define(STYLE, "");
+        b.define(LIFE, MOST);
+        b.define(ORDER, 0);
+    }
+
+    // ------------------------------------------------------------------------------------- what it is
+    public String style() {
+        return this.entityData.get(STYLE);
+    }
+
+    void style(String s) {
+        this.entityData.set(STYLE, s);
+    }
+
+    public ShipPlan plan() {
+        return ShipPlan.of(this.style());
+    }
+
+    public boolean dark() {
+        return this.style().startsWith("dark");
+    }
+
+    public float life() {
+        return this.entityData.get(LIFE);
+    }
+
+    void life(float f) {
+        this.entityData.set(LIFE, Mth.clamp(f, 0F, MOST));
+    }
+
+    public Order order() {
+        return Order.values()[Mth.clamp(this.entityData.get(ORDER), 0, Order.values().length - 1)];
+    }
+
+    private void order(Order o) {
+        if (order() != o) {
+            this.entityData.set(ORDER, o.ordinal());
+            ShipPlan.LOG.info("SKYSHIP {\"style\":\"{}\",\"order\":\"{}\",\"at\":\"{}\",\"life\":{},\"foe\":\"{}\"}", style(), o, blockPosition().toShortString(), (int) life(), foe == null ? "" : EntityType.getKey(foe.getType()));
+        }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag t) {
+        style(t.getString("Style"));
+        life(t.contains("Life") ? t.getFloat("Life") : MOST);
+        if (t.hasUUID("Realm")) {
+            this.realm = t.getUUID("Realm");
+        }
+        if (t.contains("Home")) {
+            this.home = BlockPos.of(t.getLong("Home"));
+        }
+        if (t.getBoolean("Lost")) {
+            this.entityData.set(ORDER, Order.LOST.ordinal());
+        }
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag t) {
+        t.putString("Style", style());
+        t.putFloat("Life", life());
+        if (this.realm != null) {
+            t.putUUID("Realm", this.realm);
+        }
+        if (this.home != null) {
+            t.putLong("Home", this.home.asLong());
+        }
+        t.putBoolean("Lost", order() == Order.LOST);
+    }
+
+    // ------------------------------------------------------------------------------------- one body, many lengths
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public SkyPart[] getParts() {
+        return this.parts;
+    }
+
+    @Override
+    public void recreateFromPacket(ClientboundAddEntityPacket p) {
+        super.recreateFromPacket(p);
+        for (int i = 0; i < this.parts.length; i++) {
+            this.parts[i].setId(p.getId() + i + 1);
+        }
+    }
+
+    /** From the ship's own measure (x to its left hand, z ahead) to the world. */
+    public Vec3 world(Vec3 on) {
+        return world(on, getYRot(), position());
+    }
+
+    private static Vec3 world(Vec3 on, float yaw, Vec3 from) {
+        double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
+        return new Vec3(from.x + on.x * c - on.z * s, from.y + on.y, from.z + on.x * s + on.z * c);
+    }
+
+    private Vec3 local(Vec3 at) {
+        double a = Math.toRadians(getYRot()), c = Math.cos(a), s = Math.sin(a), dx = at.x - getX(), dz = at.z - getZ();
+        return new Vec3(dx * c + dz * s, at.y - getY(), -dx * s + dz * c);
+    }
+
+    private void lengths() {
+        for (SkyPart p : this.parts) {
+            Vec3 was = p.position(), at = world(p.at);
+            p.setPos(at.x, at.y, at.z);
+            p.xo = p.xOld = was.x;
+            p.yo = p.yOld = was.y;
+            p.zo = p.zOld = was.z;
+        }
+    }
+
+    @Override
+    public boolean isPickable() {
+        return false;                                                   // (its lengths are)
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return new AABB(position(), position()).inflate(42, 40, 42);
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double d) {
+        return d < 420 * 420;
+    }
+
+    @Override
+    public boolean isOnFire() {
+        return false;
+    }
+
+    // ------------------------------------------------------------------------------------- aboard
+    @Override
+    protected boolean canAddPassenger(Entity e) {
+        ShipPlan p = plan();
+        return p != null && order() != Order.LOST && getPassengers().size() < p.crew.size() + 1;
+    }
+
+    @Override
+    public boolean shouldRiderSit() {
+        return false;
+    }
+
+    /** Who has the helm, if a player has. */
+    public Player pilot() {
+        for (Entity e : getPassengers()) {
+            if (e instanceof Player p) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    private Vec3 place(Entity e) {
+        ShipPlan p = plan();
+        if (p == null) {
+            return Vec3.ZERO;
+        }
+        Entity helm = pilot() != null ? pilot() : getFirstPassenger();
+        if (e == helm) {
+            return p.helm;
+        }
+        int i = 0;
+        for (Entity q : getPassengers()) {
+            if (q == e) {
+                break;
+            }
+            i += q == helm ? 0 : 1;
+        }
+        return p.crew.isEmpty() ? p.helm : p.crew.get(i % p.crew.size());
+    }
+
+    @Override
+    protected void positionRider(Entity e, MoveFunction f) {
+        if (hasPassenger(e)) {
+            Vec3 at = world(place(e));
+            f.accept(e, at.x, at.y, at.z);
+            if (!(e instanceof Player)) {
+                e.setYBodyRot(getYRot());
+            }
+        }
+    }
+
+    @Override
+    public InteractionResult interact(Player p, InteractionHand hand) {
+        if (p.isSecondaryUseActive() || p.isPassenger()) {
+            return InteractionResult.PASS;
+        }
+        if (level().isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (dark() && !p.isCreative() && !RebelPact.friend(p)) {
+            p.displayClientMessage(Component.literal("敵の船です。乗せてもらえません"), true);
+            return InteractionResult.CONSUME;
+        }
+        if (pilot() != null) {
+            p.displayClientMessage(Component.literal("舵は、もうほかの人が握っています"), true);
+            return InteractionResult.CONSUME;
+        }
+        if (!canAddPassenger(p) && getPassengers().size() > 1) {
+            getPassengers().get(getPassengers().size() - 1).discard();
+        }
+        if (p.startRiding(this)) {
+            p.displayClientMessage(Component.literal("舵を取りました　前後左右：進む・曲がる　見上げる/見下ろす：上昇・下降　ジャンプ：真上へ　攻撃：砲撃"), false);
+        }
+        return InteractionResult.CONSUME;
+    }
+
+    @Override
+    protected void removePassenger(Entity e) {
+        super.removePassenger(e);
+        if (!level().isClientSide && e instanceof LivingEntity l && l.isAlive()) {
+            l.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 900, 0, false, false));
+        }
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity e) {
+        return e.position();
+    }
+
+    // ------------------------------------------------------------------------------------- the day of a ship
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float xRot, int n) {
+        this.lx = x;
+        this.ly = y;
+        this.lz = z;
+        this.lyaw = yaw;
+        this.steps = 4;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            seen();
+        } else if (level() instanceof ServerLevel l) {
+            sail(l);
+        }
+        lengths();
+    }
+
+    private void seen() {
+        this.rollO = this.roll;
+        this.pitchO = this.pitch;
+        float was = getYRot();
+        double up = getY();
+        if (this.steps > 0) {
+            float f = 1F / this.steps;
+            setPos(getX() + (this.lx - getX()) * f, getY() + (this.ly - getY()) * f, getZ() + (this.lz - getZ()) * f);
+            setYRot(was + (float) Mth.wrapDegrees(this.lyaw - was) * f);
+            this.steps--;
+        }
+        boolean lost = order() == Order.LOST;
+        this.roll += (Mth.clamp(Mth.wrapDegrees(getYRot() - was) * 7F, -9F, 9F) + (lost ? 14F : 0F) - this.roll) * 0.06F;
+        this.pitch += (Mth.clamp((float) (getY() - up) * -24F, -7F, 7F) + (lost ? 10F : 0F) - this.pitch) * 0.06F;
+        ShipPlan p = plan();
+        if (p != null && this.tickCount % 3 == 0) {
+            for (ShipPlan.Wheel w : p.wheels) {
+                Vec3 at = world(w.at());
+                level().addParticle(ParticleTypes.CLOUD, true, at.x, at.y, at.z, 0, 0, 0);
+            }
+            if (lost || life() < MOST * .35F) {
+                Vec3 at = world(new Vec3(this.random.nextGaussian() * 4, this.random.nextDouble() * 12 - 4, this.random.nextGaussian() * 16));
+                level().addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, at.x, at.y, at.z, 0, 0.08, 0);
+                level().addParticle(ParticleTypes.FLAME, true, at.x, at.y, at.z, 0, 0.02, 0);
+            }
+        }
+    }
+
+    private void sail(ServerLevel l) {
+        ShipPlan p = plan();
+        if (p == null) {
+            discard();
+            return;
+        }
+        if (this.home == null) {
+            this.home = blockPosition();
+        }
+        this.hurtNow = Math.max(0, this.hurtNow - MOST / 200F);
+        if (order() == Order.LOST) {
+            sink(l);
+            return;
+        }
+        Player at = pilot();
+        if (this.tickCount % 20 == 0) {
+            think(l, at);
+        }
+        if (at != null) {
+            steer(l, p, at);
+        } else {
+            course(l, p);
+        }
+        if (this.foe != null && (!this.foe.isAlive() || this.foe.level() != l)) {
+            this.foe = null;
+        }
+        if (this.foe != null) {
+            guns(l, p, this.foe);
+        }
+        volleys(l, p);
+    }
+
+    /** Once a second: whom it fights, and what it does. */
+    private void think(ServerLevel l, Player at) {
+        this.foe = null;
+        double best = 0;
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(REACH, 90, REACH), this::hostile)) {
+            double w = worth(l, x);
+            if (w > best) {
+                best = w;
+                this.foe = x;
+            }
+        }
+        if (life() < MOST && this.foe == null) {
+            life(life() + (order() == Order.MEND && distanceToSqr(Vec3.atCenterOf(this.home)) < 60 * 60 ? 12F : 1F));
+        }
+        if (at != null) {
+            order(Order.HELM);
+        } else if (life() < MOST * .3F || order() == Order.MEND && life() < MOST * .85F) {
+            order(Order.MEND);
+        } else if (this.foe == null) {
+            order(Order.WATCH);
+        } else {
+            order(flies(this.foe) ? Order.MEET : Order.HELP);
+        }
+    }
+
+    boolean hostile(LivingEntity x) {
+        if (!x.isAlive() || x.getVehicle() == this || x.isInvulnerable()) {
+            return false;
+        }
+        if (x instanceof Player p) {
+            return dark() && !p.isCreative() && !p.isSpectator() && !RebelPact.friend(p);
+        }
+        Mob own = captain();
+        if (own != null && Sides.friends(own, x)) {
+            return false;
+        }
+        return dark() ? RoyalMob.civilian(x) || x instanceof AbstractVillager : RoyalSovereign.hostile(x);
+    }
+
+    private static boolean flies(LivingEntity x) {
+        return !x.onGround() && x.getY() > x.level().getHeight(Heightmap.Types.MOTION_BLOCKING, x.getBlockX(), x.getBlockZ()) + 5;
+    }
+
+    /** What is worth a battleship's powder: the great ones first, what flies before what walks; a lone zombie is the watch's business. */
+    private double worth(ServerLevel l, LivingEntity x) {
+        double far = Math.sqrt(x.distanceToSqr(this));
+        boolean up = flies(x);
+        if (far > REACH || !up && !l.canSeeSky(x.blockPosition().above())) {
+            return 0;
+        }
+        double w = Math.min(400, x.getMaxHealth()) * (up ? 2 : 1);
+        if (!up && x.getMaxHealth() < 60) {
+            w = 20 * l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(9, 5, 9), this::hostile).size() - 60;
+        }
+        return w * (1.3 - far / REACH);
+    }
+
+    private Mob captain() {
+        for (Entity e : getPassengers()) {
+            if (e instanceof Mob m && m.isAlive()) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------------------------- the helm
+    private double floor(ServerLevel l, double ahead) {
+        double y = l.getMinBuildHeight();
+        for (double z = -24; z <= 24 + ahead; z += 12) {
+            Vec3 at = world(new Vec3(0, 0, z));
+            if (l.hasChunk((int) Math.floor(at.x) >> 4, (int) Math.floor(at.z) >> 4)) {
+                y = Math.max(y, l.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(at.x), (int) Math.floor(at.z)));
+            }
+        }
+        return y;
+    }
+
+    private void go(double wantSpeed, float wantYaw, double wantY, double quick) {
+        this.speed += Mth.clamp(wantSpeed - this.speed, -0.006, 0.006);
+        float turn = (float) (Mth.clamp(Mth.wrapDegrees(wantYaw - getYRot()), -1, 1) * (0.35 + Math.abs(this.speed) * 1.3));
+        float yaw = Mth.wrapDegrees(getYRot() + turn);
+        double a = Math.toRadians(yaw), up = Mth.clamp((wantY - getY()) * 0.03, -quick, quick);
+        setYRot(yaw);
+        setPos(getX() - Math.sin(a) * this.speed, Mth.clamp(getY() + up, level().getMinBuildHeight() + 20, level().getMaxBuildHeight() + 40), getZ() + Math.cos(a) * this.speed);
+    }
+
+    private void course(ServerLevel l, ShipPlan p) {
+        double low = floor(l, 26) + p.mid.y + 14;                        // (its keel fourteen over whatever is beneath and before it)
+        Vec3 h = Vec3.atCenterOf(this.home);
+        Order o = order();
+        if (this.foe != null && (o == Order.MEET || o == Order.HELP) && Math.hypot(this.foe.getX() - h.x, this.foe.getZ() - h.z) < LEASH) {
+            // round about it, its side to it: nearer when it is far, wider when it is close
+            double dx = this.foe.getX() - getX(), dz = this.foe.getZ() - getZ(), far = Math.hypot(dx, dz), keep = o == Order.MEET ? 44 : 34;
+            float to = (float) Math.toDegrees(Math.atan2(-dx, dz)), off = (float) Mth.clamp(90 - (far - keep) * 2.2, 25, 130);
+            float left = Mth.wrapDegrees(to - off), right = Mth.wrapDegrees(to + off);
+            float want = Math.abs(Mth.wrapDegrees(left - getYRot())) < Math.abs(Mth.wrapDegrees(right - getYRot())) ? left : right;
+            go(far > keep * 1.6 ? FAST : 0.26, want, Math.max(low, o == Order.MEET ? this.foe.getY() + 2 : low + 6), 0.16);
+            return;
+        }
+        double dx = getX() - h.x, dz = getZ() - h.z, far = Math.hypot(dx, dz), wide = o == Order.MEND ? 26 : 74;
+        double t = Math.atan2(dz, dx) + 0.5;                             // the ring over its home, always a little ahead of itself
+        Vec3 to = far > wide * 2.2 ? h : new Vec3(h.x + Math.cos(t) * wide, 0, h.z + Math.sin(t) * wide);
+        go(far > wide * 2.2 ? FAST : SLOW, (float) Math.toDegrees(Math.atan2(-(to.x - getX()), to.z - getZ())), Math.max(low, h.y + (o == Order.MEND ? 30 : 46)), 0.12);
+    }
+
+    private void steer(ServerLevel l, ShipPlan p, Player at) {
+        double low = floor(l, 10) + p.mid.y + 4, ahead = at.zza, turn = at.xxa;
+        double want = ahead > 0 ? at.isSprinting() ? FAST * 1.5 : FAST : ahead < 0 ? -0.12 : this.speed * 0.6;
+        float yaw = getYRot() - (float) Math.signum(turn) * 8;
+        double y = getY();
+        if (ahead > 0 && Math.abs(at.getXRot()) > 12) {
+            y -= Math.signum(at.getXRot()) * 6;
+        }
+        boolean jump = jumps(at);
+        go(want, turn == 0 ? getYRot() : yaw, Math.max(low, jump ? getY() + 8 : y), 0.22);
+        if (at.swinging && at.swingTime <= 1) {
+            Vec3 eye = at.getEyePosition(), to = eye.add(at.getLookAngle().scale(REACH + 30));
+            var hit = l.clip(new net.minecraft.world.level.ClipContext(eye, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, at));
+            Vec3 on = local(hit.getLocation());
+            int s = on.x > 0 ? 0 : 1;
+            this.mark = hit.getLocation();
+            if (Math.abs(on.x) > 8 && this.tickCount >= this.loaded[s]) {
+                this.volley[s] = 0;
+                this.loaded[s] = this.tickCount + RELOAD / 2;
+            }
+        }
+        if (this.tickCount % 20 == 0) {
+            at.displayClientMessage(Component.literal("飛行戦艦　船体 " + (int) (100 * life() / MOST) + "%　左舷 " + ready(0) + "　右舷 " + ready(1)), true);
+        }
+    }
+
+    private static java.lang.reflect.Field jumping;
+
+    /** The key to jump, as the server has it of a rider. */
+    private static boolean jumps(Player p) {
+        try {
+            if (jumping == null) {
+                jumping = LivingEntity.class.getDeclaredField("jumping");
+                jumping.setAccessible(true);
+            }
+            return jumping.getBoolean(p);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return false;
+        }
+    }
+
+    private String ready(int s) {
+        int t = this.loaded[s] - this.tickCount;
+        return t <= 0 ? "装填済み" : "装填 " + (t / 20 + 1) + "秒";
+    }
+
+    // ------------------------------------------------------------------------------------- the guns
+    private Vec3 mark;
+
+    private void guns(ServerLevel l, ShipPlan p, LivingEntity x) {
+        Vec3 on = local(x.getBoundingBox().getCenter());
+        double far = on.length();
+        if (pilot() == null) {
+            int s = on.x > 0 ? 0 : 1;
+            if (far < REACH && Math.abs(on.z) < Math.abs(on.x) * 1.1 + 8 && this.volley[s] < 0 && this.tickCount >= this.loaded[s] && clear(l, x)) {
+                this.volley[s] = 0;
+                this.loaded[s] = this.tickCount + RELOAD;
+                this.mark = null;
+            }
+        }
+        if (!p.up.isEmpty() && flies(x) && far < REACH && this.tickCount >= this.upNext) {
+            this.upNext = this.tickCount + 9;
+            Vec3 from = world(p.up.get(this.tickCount / 9 % p.up.size()));
+            if (shell(l, from, lead(from, x, 5.5), 5.5, 1.2F, 16F, 12F, 2.5F, "small_cannon_shell", "cannon_shell")) {
+                this.flak++;
+            }
+        }
+        if (!p.under.isEmpty() && !flies(x) && this.tickCount >= this.underNext && Math.abs(on.x) < 9 && Math.abs(on.z) < 16 && on.y < -10 && clear(l, x)) {
+            this.underNext = this.tickCount + 14;
+            Vec3 from = world(p.under.get(this.tickCount / 14 % p.under.size()));
+            if (shell(l, from, new Vec3(x.getX(), x.getY(), x.getZ()), 0.9, 4F, 30F, 45F, 5F, "mortar_shell")) {
+                this.bombs++;
+            }
+        }
+    }
+
+    /** The guns of a side go off one after the other, from the bow aft. */
+    private void volleys(ServerLevel l, ShipPlan p) {
+        for (int s = 0; s < 2; s++) {
+            if (this.volley[s] < 0) {
+                continue;
+            }
+            int n = this.volley[s]++, side = s == 0 ? 1 : -1;
+            List<ShipPlan.Gun> of = p.side.stream().filter(g -> g.side() == side).toList();
+            if (n % 2 != 0) {
+                continue;
+            }
+            if (n / 2 >= of.size()) {
+                this.volley[s] = -1;
+                continue;
+            }
+            Vec3 from = world(of.get(of.size() - 1 - n / 2).at()), to = this.mark != null ? this.mark : this.foe != null ? lead(from, this.foe, 4.2) : null;
+            if (to != null && shell(l, from, to, 4.2, 1.6F, 26F, 22F, 3.5F, "cannon_shell", "small_cannon_shell", "mortar_shell")) {
+                this.shots++;
+            }
+        }
+    }
+
+    private static Vec3 lead(Vec3 from, LivingEntity x, double v) {
+        Vec3 c = x.getBoundingBox().getCenter();
+        return c.add(x.getDeltaMovement().scale(Math.min(30, c.distanceTo(from) / v)));
+    }
+
+    /** No one of its own so near the mark that the shell would have him too. */
+    private boolean clear(ServerLevel l, LivingEntity x) {
+        Mob own = captain();
+        return own == null || l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(6, 4, 6), q -> q != x && q.isAlive() && !(q instanceof net.minecraft.world.entity.animal.Animal) && Sides.friends(own, q)).isEmpty();
+    }
+
+    private boolean shell(ServerLevel l, Vec3 from, Vec3 to, double v, float spread, float hit, float boom, float wide, String... kinds) {
+        Projectile s = null;
+        for (String k : kinds) {
+            EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath("superbwarfare", k)).orElse(null);
+            if (t != null && t.create(l) instanceof Projectile q) {
+                s = q;
+                break;
+            }
+        }
+        if (s == null) {
+            return false;
+        }
+        Player at = pilot();
+        s.setPos(from.x, from.y, from.z);
+        s.setOwner(at != null ? at : captain());
+        Sbw.call(s, "setDamage", hit);
+        Sbw.call(s, "setExplosionDamage", boom);
+        Sbw.call(s, "setExplosionRadius", wide);
+        Sbw.call(s, "setExplosionDestroy", false);
+        Vec3 d = to.subtract(from);
+        double t = d.length() / v, g = s.isNoGravity() ? 0 : s.getGravity();
+        d = d.add(0, 0.5 * g * t * t, 0);
+        s.shoot(d.x, d.y, d.z, (float) v, spread);
+        if (!l.addFreshEntity(s)) {
+            return false;
+        }
+        SoundEvent bang = BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.fromNamespaceAndPath("superbwarfare", "mortar_fire")).orElse(SoundEvents.GENERIC_EXPLODE.value());
+        l.playSound(null, from.x, from.y, from.z, bang, dark() ? SoundSource.HOSTILE : SoundSource.NEUTRAL, 5F, 0.7F + l.random.nextFloat() * 0.2F);
+        Vec3 o = d.normalize();
+        l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, from.x + o.x, from.y + o.y, from.z + o.z, 4, .3, .3, .3, .02);
+        l.sendParticles(ParticleTypes.FLASH, from.x + o.x, from.y + o.y, from.z + o.z, 1, 0, 0, 0, 0);
+        return true;
+    }
+
+    // ------------------------------------------------------------------------------------- hurt, and lost
+    @Override
+    public boolean hurt(DamageSource s, float amount) {
+        if (level().isClientSide || isRemoved() || order() == Order.LOST || s.is(DamageTypeTags.IS_FALL) || s.is(DamageTypeTags.IS_DROWNING) || s.is(DamageTypeTags.IS_FIRE) && s.getEntity() == null) {
+            return false;
+        }
+        if (s.getEntity() instanceof LivingEntity by && (by.getVehicle() == this || by instanceof Player p && !dark() && !p.isCreative() || captain() != null && Sides.friends(captain(), by))) {
+            return false;
+        }
+        // (a god's blow is millions: no more than a twentieth of her at once, nor more than a sixth in a few seconds)
+        float n = Math.min(Math.min(amount, MOST / 20F), MOST / 6F - this.hurtNow);
+        if (n <= 0) {
+            return false;
+        }
+        this.hurtNow += n;
+        this.hits++;
+        life(life() - n);
+        level().playSound(null, blockPosition(), SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.NEUTRAL, 3F, 0.5F);
+        if (life() <= 0) {
+            lose((ServerLevel) level());
+        }
+        return true;
+    }
+
+    private void lose(ServerLevel l) {
+        order(Order.LOST);
+        this.lostFor = 0;
+        for (Entity e : List.copyOf(getPassengers())) {
+            e.stopRiding();
+        }
+        SkyFleet.lost(l, this);
+        l.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 8F, 0.5F);
+    }
+
+    /** Slowly down, afire, and the ground has what is left of her. */
+    private void sink(ServerLevel l) {
+        this.lostFor++;
+        this.speed *= 0.995;
+        double a = Math.toRadians(getYRot()), low = floor(l, 0) + 4;
+        setYRot(Mth.wrapDegrees(getYRot() + 0.25F));
+        setPos(getX() - Math.sin(a) * this.speed, getY() - Math.min(0.45, this.lostFor * 0.004), getZ() + Math.cos(a) * this.speed);
+        if (this.lostFor % 12 == 0) {
+            Vec3 at = world(new Vec3(this.random.nextGaussian() * 5, this.random.nextDouble() * 14 - 6, this.random.nextGaussian() * 16));
+            l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, 1, 1, 1, 0);
+            l.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 4F, 0.8F);
+        }
+        ShipPlan p = plan();
+        if (getY() - (p == null ? 10 : p.mid.y) <= low - 4 || this.lostFor > 1200) {
+            for (int z = -20; z <= 20; z += 10) {
+                Vec3 at = world(new Vec3(0, -6, z));
+                l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+            }
+            l.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 10F, 0.6F);
+            for (ItemStack st : List.of(new ItemStack(Items.IRON_INGOT, 24 + l.random.nextInt(24)), new ItemStack(Items.COPPER_INGOT, 32 + l.random.nextInt(32)), new ItemStack(Items.GUNPOWDER, 16 + l.random.nextInt(16)),
+                new ItemStack(Items.GOLD_INGOT, 6 + l.random.nextInt(8)), new ItemStack(Items.EMERALD, 8 + l.random.nextInt(12)))) {
+                spawnAtLocation(st);
+            }
+            discard();
+        }
+    }
+}

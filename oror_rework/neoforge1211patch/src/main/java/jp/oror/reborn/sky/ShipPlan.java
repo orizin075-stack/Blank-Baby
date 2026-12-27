@@ -1,0 +1,133 @@
+package jp.oror.reborn.sky;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * (r116) One country's sky battleship as it is drawn (tools/mc/fleetgen.py): its blocks, and what the ship has to know of itself, both out of the mod's own jar (assets/oror_supreme_bosses/fleet), so
+ * that the server and whoever looks at it have the same. In the plan the stern lies at z 0 and the bow toward +z; a place on the ship is told from its middle, the way it looks at yaw 0.
+ */
+public final class ShipPlan {
+    /** A gun on its side: where the shot leaves it, and which side (1: +x, -1: -x). */
+    public record Gun(Vec3 at, int side) {
+    }
+
+    /** A wheel that turns: its hub, how long its blades are and how many. */
+    public record Wheel(Vec3 at, float r, int blades, int side) {
+    }
+
+    static final Logger LOG = LoggerFactory.getLogger("OROR Fleet");
+    public static final List<String> ALL = List.of("folk", "folk_wa", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "folk_jungle", "dark", "dark_ash", "dark_ice");
+    private static final Map<String, ShipPlan> READ = new ConcurrentHashMap<>();
+    public final String style;
+    public final int w, h, d;
+    /** The middle it turns about, in the plan's own coordinates; y: the main deck's planks. */
+    public final Vec3 mid;
+    public final List<Gun> side = new ArrayList<>();
+    public final List<Vec3> under = new ArrayList<>(), up = new ArrayList<>(), crew = new ArrayList<>();
+    public final List<Wheel> wheels = new ArrayList<>();
+    public final Vec3 helm;
+
+    private ShipPlan(String style, JsonObject j) {
+        this.style = style;
+        JsonArray s = j.getAsJsonArray("size");
+        this.w = s.get(0).getAsInt();
+        this.h = s.get(1).getAsInt();
+        this.d = s.get(2).getAsInt();
+        this.mid = vec(j.get("mid"));
+        for (JsonElement e : j.getAsJsonArray("side")) {
+            this.side.add(new Gun(vec(e).subtract(this.mid), e.getAsJsonArray().get(3).getAsInt()));
+        }
+        j.getAsJsonArray("under").forEach(e -> this.under.add(vec(e).subtract(this.mid)));
+        j.getAsJsonArray("up").forEach(e -> this.up.add(vec(e).subtract(this.mid)));
+        j.getAsJsonArray("crew").forEach(e -> this.crew.add(vec(e).subtract(this.mid)));
+        for (JsonElement e : j.getAsJsonArray("wheels")) {
+            JsonObject o = e.getAsJsonObject();
+            this.wheels.add(new Wheel(vec(o.get("at")).subtract(this.mid), o.get("r").getAsFloat(), o.get("blades").getAsInt(), o.get("s").getAsInt()));
+        }
+        this.helm = vec(j.get("helm")).subtract(this.mid);
+    }
+
+    private static Vec3 vec(JsonElement e) {
+        JsonArray a = e.getAsJsonArray();
+        return new Vec3(a.get(0).getAsDouble(), a.get(1).getAsDouble(), a.get(2).getAsDouble());
+    }
+
+    private static InputStream open(String file) {
+        return ShipPlan.class.getResourceAsStream("/assets/oror_supreme_bosses/fleet/" + file);
+    }
+
+    public static boolean has(String style) {
+        return of(style) != null;
+    }
+
+    /** null if that country has none. */
+    public static ShipPlan of(String style) {
+        if (style == null || style.isEmpty()) {
+            return null;
+        }
+        ShipPlan p = READ.get(style);
+        if (p == null && ALL.contains(style)) {
+            try (InputStream in = open(style + ".json")) {
+                if (in != null) {
+                    p = new ShipPlan(style, JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());
+                    READ.put(style, p);
+                }
+            } catch (Exception ex) {
+                LOG.error("fleet {}", style, ex);
+            }
+        }
+        return p;
+    }
+
+    /** What takes a block and its place in the plan. */
+    public interface Each {
+        void at(int x, int y, int z, BlockState s);
+    }
+
+    public boolean blocks(HolderGetter<Block> from, Each to) {
+        try (InputStream in = open(style + ".nbt")) {
+            CompoundTag t = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+            ListTag pal = t.getList("palette", Tag.TAG_COMPOUND);
+            BlockState[] states = new BlockState[pal.size()];
+            for (int i = 0; i < states.length; i++) {
+                states[i] = NbtUtils.readBlockState(from, pal.getCompound(i));
+            }
+            int at = 0;
+            for (int v : t.getIntArray("cells")) {
+                int n = v >>> 12, k = v & 4095;
+                for (int i = at; k > 0 && i < at + n; i++) {
+                    if (!states[k - 1].isAir()) {
+                        to.at(i % w, i / (w * d), i / w % d, states[k - 1]);
+                    }
+                }
+                at += n;
+            }
+            return true;
+        } catch (Exception ex) {
+            LOG.error("fleet {}", style, ex);
+            return false;
+        }
+    }
+}

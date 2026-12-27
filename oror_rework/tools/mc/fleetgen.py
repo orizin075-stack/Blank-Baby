@@ -178,5 +178,5 @@ if __name__ == '__main__':
     out = sys.argv[1]
     for n in sys.argv[2:] or SHIPS:
         k, M = made(n); lo, hi = k.bounds(); s = k.save(out); mv = lambda p: [round(p[i] - lo[i], 2) for i in range(3)] + list(p[3:])
-        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items()}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, -lo[1], round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
+        J = {q: [mv(p) for p in v] if q in ('side', 'under', 'up', 'crew') else mv(v) if q == 'helm' else [dict(w, at=mv(w['at'])) for w in v] if q == 'wheels' else v for q, v in M.items()}; J['size'] = list(s[:3]); J['mid'] = [-lo[0] + .5, min(p[1] for p in J['crew']), round(sum(p[2] for p in k.g.c) / len(k.g.c) - lo[2], 1)]
         json.dump(J, open(os.path.join(out, 'growth', n, 'skyship.json'), 'w'), separators=(',', ':')); print(n, s, 'guns', len(J['side']), len(J['up']), len(J['under']), 'crew', len(J['crew']))

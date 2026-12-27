@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /** (r114) /oror castle 和: one of the ten countries' castles before him who asks, in a few seconds, on the ground as it is there; for a look at them, and for whoever wants to live in one. It belongs to nobody. */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class CastleRaise {
-    static final Map<String, String> NAMES = new LinkedHashMap<>();
+    public static final Map<String, String> NAMES = new LinkedHashMap<>();
 
     static {
         String[] n = {"西", "folk", "和", "folk_wa", "江戸", "folk_wa", "雅", "folk_heian", "平安", "folk_heian", "華", "folk_kara", "砂", "folk_sand", "赤土", "folk_terra", "北", "folk_snow", "密林", "folk_jungle", "闇", "dark", "灰", "dark_ash", "氷", "dark_ice"};
