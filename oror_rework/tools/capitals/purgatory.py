@@ -168,7 +168,7 @@ def houses(c, P):
     n = PP.HALF - 150
     for k in range(-26, 27): T.grid((-n, k * 40 - 20, n, k * 40 + 19), 57, 40, 3, ROAD['homes'], 'homes', least=26, jitter=0) if False else None
     T.grid((-n, -n, n, n), 54, 38, 3, ROAD['homes'], 'homes', least=26, jitter=6); T.line(names)
-    small = yards(c); T.infill(small, (-n, -n, n, n), 4); print('houses', sum(v for k, v in T.count.items()), 'kinds', len(T.count)); return T
+    small = yards(c); T.infill(small, (-n, -n, n, n), 7, margin=3); print('houses', sum(v for k, v in T.count.items()), 'kinds', len(T.count)); return T
 
 
 def landmarks(c, T, SITE):

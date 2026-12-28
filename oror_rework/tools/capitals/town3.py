@@ -72,7 +72,7 @@ class Town:
                         if level and self.lots.ok(X0, Z0, X1 - X0 + 1, Z1 - Z0 + 1) and self.put(n, x, None, z, turn, 0): s += w + r.choice(gap); last = n; done = True; break
                     if not done: s += 3
 
-    def infill(self, names, box, step=3, tries=1):
+    def infill(self, names, box, step=3, tries=1, margin=1):
         """Small things on what is left."""
         c, r = self.c, self.r; x0, z0, x1, z1 = box; L = [n for n, w in names for _ in range(w)]; size = {n: [c.ground(n, 0, 0, t) for t in range(4)] for n, _ in names}; self.fresh()
         for z in range(z0, z1, step):
@@ -80,9 +80,42 @@ class Town:
                 if not self.lots.free[z + c.half, x + c.half]: continue
                 for _ in range(tries):
                     n = r.choice(L); t = r.randrange(4); a, b, e, f = size[n][t]
-                    if self.put(n, x - a, None, z - b, t, 1): break
+                    if self.put(n, x - a, None, z - b, t, margin): break
 
 
 def paving(half, period, f):
     """f(distance from the middle, way along) -> the block of the street's top."""
     return [[f(abs(v), u) for u in range(period)] for v in range(-half, half + 1)]
+
+
+def _along(self, line, half, names, closed=False, step=3, sides=(-1, 1), slack=9, gap=(0, 1, 2)):
+    """Houses along a road that bends: each faces the road as nearly as four ways allow, as close to it as its ground lets it."""
+    import math
+    c, r = self.c, self.r; P = [tuple(map(float, p)) for p in line]; P += [P[0]] if closed else []; L = [n for n, w in names for _ in range(w)]
+    for side in sides:
+        s0 = 0.; nxt = r.random() * 6; last = None
+        for a, b in zip(P, P[1:]):
+            l = math.hypot(b[0] - a[0], b[1] - a[1])
+            if l < 1e-6: continue
+            u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); v = (-u[1] * side, u[0] * side)
+            while nxt < s0 + l:
+                t = nxt - s0; q = r.sample(L, len(L)); done = False; turn = 0 if abs(v[1]) >= abs(v[0]) and v[1] < 0 else 2 if abs(v[1]) >= abs(v[0]) else 3 if v[0] < 0 else 1; seen = set()
+                for n in q:
+                    if n == last or n in seen: continue
+                    seen.add(n); x0, z0, x1, z1 = c.ground(n, 0, 0, turn); w = max(x1 - x0, z1 - z0) + 1
+                    for off in range(0, slack):                          # its middle so far from the road's middle
+                        m = half + 1 + off + (abs(v[0]) * (x1 - x0 + 1) + abs(v[1]) * (z1 - z0 + 1)) / 2; mx, mz = a[0] + u[0] * (t + w / 2) + v[0] * m, a[1] + u[1] * (t + w / 2) + v[1] * m; x, z = round(mx - (x0 + x1) / 2), round(mz - (z0 + z1) / 2)
+                        if self.put(n, x, None, z, turn, 1): done = True; break
+                    if done or len(seen) > 5: break
+                if done: nxt += w + r.choice(gap); last = n
+                else: nxt += step
+            s0 += l
+
+
+Town.along = _along
+
+
+def ring(r, n=96, star=0.0, k=8, x=0, z=0):
+    """A closed line about the middle; star: how far its points stand out (at the k ways, the first along +x)."""
+    import math
+    return [(round(x + r * (1 + star * math.cos(k * a)) * math.cos(a)), round(z + r * (1 + star * math.cos(k * a)) * math.sin(a))) for a in (2 * math.pi * i / n for i in range(n))]
