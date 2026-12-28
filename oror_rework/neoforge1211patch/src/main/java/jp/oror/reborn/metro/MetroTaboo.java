@@ -223,7 +223,7 @@ public final class MetroTaboo {
 
     static String text(String s, float size) {
         String j = Component.Serializer.toJson(Component.literal(s), net.minecraft.core.RegistryAccess.EMPTY).replace("\\", "\\\\").replace("'", "\\'");
-        return String.format(Locale.ROOT, "{id:\"minecraft:text_display\",text:'%s',billboard:\"center\",background:1610612736,view_range:1.2f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.2ff,%.2ff,%.2ff]}}", j, size, size, size);
+        return String.format(Locale.ROOT, "{id:\"minecraft:text_display\",text:'%s',alignment:\"center\",billboard:\"center\",background:1610612736,view_range:1.2f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.2ff,%.2ff,%.2ff]}}", j, size, size, size);
     }
 
     static String block(String name, float x, float y, float z, float w, float t, float d, float range) {

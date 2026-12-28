@@ -172,6 +172,9 @@ public final class MetroTest {
             return;
         }
         long took = s.getTickTimesNanos()[s.getTickCount() % 100], n = l.getGameTime() - r.lived;
+        if (n == 100) {
+            Sampler.begin(Thread.currentThread());
+        }
         if (n == 100 || n == 440) {                                    // (the land has been made by now; and the second time: with nobody in it)
             r.spent = r.longest = 0;
         }
@@ -193,6 +196,7 @@ public final class MetroTest {
         if (n < 400) {
             return;
         }
+        Sampler.end(m.id);
         int folk = 0, watch = 0, cross = 0, low = 0;
         java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
         for (net.minecraft.world.entity.Mob b : MetroLife.all(l)) {
@@ -294,5 +298,46 @@ public final class MetroTest {
         run = null;
         LOG.info("METRO-RESULT {\"failed\":\"{}\",\"pass\":{}}", String.join("; ", r.failed), r.failed.isEmpty());
         resultLogged = true;
+    }
+
+    /** Where the server's own thread stands, looked at every four thousandths of a second (METRO-WHERE): what the people of a city cost, and by whose hand. */
+    private static final class Sampler {
+        private static volatile Thread eye;
+        private static final java.util.Map<String, Integer> WHERE = new java.util.concurrent.ConcurrentHashMap<>();
+        private static volatile int looks;
+
+        static void begin(Thread server) {
+            WHERE.clear();
+            looks = 0;
+            Thread t = new Thread(() -> {
+                while (eye == Thread.currentThread()) {
+                    try {
+                        Thread.sleep(4);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    StackTraceElement[] a = server.getStackTrace();
+                    looks++;
+                    java.util.Set<String> seen = new java.util.HashSet<>();
+                    for (StackTraceElement f : a) {
+                        String c = f.getClassName();
+                        if (!c.startsWith("java.") && !c.startsWith("jdk.")) {
+                            seen.add(c.substring(c.lastIndexOf('.') + 1) + "." + f.getMethodName());
+                        }
+                    }
+                    seen.forEach(k -> WHERE.merge(k, 1, Integer::sum));
+                }
+            }, "OROR metro sampler");
+            t.setDaemon(true);
+            eye = t;
+            t.start();
+        }
+
+        static void end(String city) {
+            eye = null;
+            StringBuilder b = new StringBuilder();
+            WHERE.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(70).forEach(e -> b.append(' ').append(e.getKey()).append('=').append(e.getValue()));
+            LOG.info("METRO-WHERE {} looks={}{}", city, looks, b);
+        }
     }
 }

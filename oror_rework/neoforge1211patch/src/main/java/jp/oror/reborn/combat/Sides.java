@@ -50,6 +50,9 @@ public final class Sides {
         if (a == b) {
             return "self";
         }
+        if (jp.oror.reborn.metro.MetroLife.watchman(a) || jp.oror.reborn.metro.MetroLife.watchman(b)) {     // (r118) the watch of the great cities: of the guards' make, but neither the kingdom's nor its friends'
+            return jp.oror.reborn.metro.MetroLife.citizen(a) && jp.oror.reborn.metro.MetroLife.citizen(b) ? "city" : null;
+        }
         if (a.isAlliedTo(b) || b.isAlliedTo(a)) {
             return "allied";
         }
