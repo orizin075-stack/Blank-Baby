@@ -184,14 +184,14 @@ def chips():
 
 
 def wheel():
-    """The great wheel: two rims of light, spokes as thin as they can be, twenty-eight cabins of glass."""
+    """The great wheel: two rims of light, spokes as thin as they can be. Its twenty-eight cabins go round (metro/MetroWheel): here are only the rims they hang on."""
     R, Y = 62, 74; V = Vol(-16, 0, -R - 8, 16, Y + R + 9, R + 8); yy = np.arange(V.h)[:, None] + V.y0; zz = np.arange(V.z0, V.z0 + V.d)[None]; q = np.hypot(yy - Y, zz); t = np.arctan2(yy - Y, zz)
     def plane(x, m, s): V.a[:, :, x - V.x0][m] = V.id(s)
     for x in (-3, 3): plane(x, np.abs(q - R) < 1.1, G('magenta')); plane(x, np.abs(q - R + 3) < .7, 'white_concrete'); plane(x, (np.abs(q - R + 1.5) < .8) & (np.floor(t * 28 / math.pi) % 2 == 0), 'white_concrete')
     for x in (-2, 2): plane(x, np.abs(q - R) < 1.1, np and PINK); k = np.floor((t / math.pi + 1) * 6).astype(int) % 6; [plane(x, (np.abs(q - R) < 1.1) & (k == i), s) for i, s in enumerate((PINK, COOL, PINK, COOL, PINK, COOL))]; [plane(int(math.copysign(3, x)), (np.abs(q - R) < 1.1) & (k == i), G(s)) for i, s in enumerate(('magenta', 'blue', 'purple', 'light_blue', 'pink', 'blue'))]
     for x in (-1, 1): s = np.abs(((t * 28 / math.pi) + .5) % 1 - .5) * q * math.pi / 28; plane(x, (s < .55) & (q < R - 2) & (q > 6) & (np.floor(t * 28 / math.pi + .5) % 2 == (0 if x > 0 else 1)), 'light_gray_concrete')
     for x in range(-6, 7): plane(x, q < (6.5 if abs(x) < 4 else 4.5), 'white_concrete'); plane(x, (q < 5) & (q > 3.6), COOL) if abs(x) == 6 or abs(x) == 3 else None
-    for i in range(28):
+    for i in ():
         a = i / 28 * 2 * math.pi; cy, cz = Y + (R + 4) * math.sin(a), (R + 4) * math.cos(a)
         for x in range(-3, 4):
             m = np.sqrt((yy - cy) ** 2 + (zz - cz) ** 2 + (x * 1.0) ** 2); plane(x, m < 3.7, G('light_blue')); plane(x, m < 2.7, 'air'); plane(x, (m < 3.7) & (np.abs(yy - round(cy) + 3) < .6), 'white_concrete'); x == 0 and plane(x, (np.abs(yy - round(cy) + 2) < .6) & (np.abs(zz - round(cz)) < .6), COOL)
