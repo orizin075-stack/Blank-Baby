@@ -1,144 +1,177 @@
-235 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-336 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-396 press selectWorld.create
-397 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-497 screenshot popup_ConfirmScreen
-497 press gui.yes
-498 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-532 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-532 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-532 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-532 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-532 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-532 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-533 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-535 chat: OrorTester has made the advancement [Suit Up]
-535 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-535 chat: OrorTester has made the advancement [Ice and Fire]
-576 screen none in LOADING
-585 chat: Your game mode has been updated to Creative Mode
-606 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-621 stage at -80 94 -16
-776 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:zombie -> net.minecraft.client.renderer.entity.ZombieRenderer holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 epicfight:stone_spear]
-816 metro only: planned to tick 16760
-837 in purgatory 9 164 1100
-838 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-888 screen none in PLAY
-1037 frame metro_purgatory_a_arrival after 121 ticks
-1037 screenshot metro_purgatory_a_arrival
-1616 in purgatory 168 214 668
-1620 bar: §e― 鍛金市場・黄金礼拝広場 ―
-1839 frame metro_purgatory_b_gold_square after 203 ticks
-1839 screenshot metro_purgatory_b_gold_square
-2333 in purgatory -240 186 640
-2443 frame metro_purgatory_c_street after 87 ticks
-2443 screenshot metro_purgatory_c_street
-3046 in purgatory 60 262 420
-3136 frame metro_purgatory_d_palace after 60 ticks
-3136 screenshot metro_purgatory_d_palace
-3775 in purgatory 30 220 70
-3801 bar: §e― 黄金王宮 ―
-3867 frame metro_purgatory_e_court after 71 ticks
-3867 screenshot metro_purgatory_e_court
-4493 in purgatory 396 190 -285
-4495 bar: §e― 錬金・炎術区 ―
-4592 frame metro_purgatory_f_crucibles after 76 ticks
-4592 screenshot metro_purgatory_f_crucibles
-5207 in terminus 10 99 1052
-5209 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-5224 bar: §e― 南正門・紫門観光駅 ―
-5230 screen none in PLAY
-5317 frame metro_terminus_a_arrival after 60 ticks
-5317 screenshot metro_terminus_a_arrival
-5953 in terminus -6 103 690
-6037 frame metro_terminus_b_avenue after 60 ticks
-6037 screenshot metro_terminus_b_avenue
-6667 in terminus 70 128 800
-6757 frame metro_terminus_c_canal after 60 ticks
-6757 screenshot metro_terminus_c_canal
-7393 in terminus 90 150 330
-7494 frame metro_terminus_d_lily after 77 ticks
-7494 screenshot metro_terminus_d_lily
-8107 in terminus 0 426 96
-8119 bar: §e― 終焉宮 ―
-8197 frame metro_terminus_e_kings_floor after 60 ticks
-8197 screenshot metro_terminus_e_kings_floor
-8833 in terminus -250 106 -492
-8847 bar: §e― 虚数学府・大魔導院 ―
-9006 frame metro_terminus_f_academy after 149 ticks
-9006 screenshot metro_terminus_f_academy
-9548 in jackpot 12 102 1252
-9549 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-9588 screen none in PLAY
-9676 frame metro_jackpot_a_arrival after 60 ticks
-9676 screenshot metro_jackpot_a_arrival
-9776 chat: 【石の里】村が「村」に発展しました（村人13人）
-10309 in jackpot 7 104 470
-10377 chat: 【灯野】村が「村」に発展しました（村人4人）
-10445 frame metro_jackpot_b_avenue after 109 ticks
-10445 screenshot metro_jackpot_b_avenue
-10573 chat: 【北台】村が「村」に発展しました（村人9人）
-11046 in jackpot 30 184 36
-11120 bar: §e― 天運大楼・王冠広場 ―
-11278 frame metro_jackpot_c_storey after 222 ticks
-11278 screenshot metro_jackpot_c_storey
-11746 in jackpot -100 -46 196
-11836 frame metro_jackpot_d_wheel after 60 ticks
-11836 screenshot metro_jackpot_d_wheel
-11846 chat: 【苔崎】村が「村」に発展しました（村人3人）
-12466 in jackpot 44 734 44
-12556 frame metro_jackpot_e_crown after 60 ticks
-12556 screenshot metro_jackpot_e_crown
-12651 chat: 【西の里】村が「村」に発展しました（村人5人）
-13186 in jackpot -250 104 330
-13250 chat: 【樺の里】村が「村」に発展しました（村人3人）
-13276 frame metro_jackpot_f_street after 60 ticks
-13276 screenshot metro_jackpot_f_street
-13850 chat: 【柊台】村が「村」に発展しました（村人7人）
-13906 in terminus -250 99 -534
-13907 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-13910 bar: §f中央の光の中で§e2秒しゃがむ§fと、§c終焉大魔導士§fに挑みます
-13910 bar: §e― 虚数学府・大魔導院 ―
-13918 screen none in PLAY
-14047 frame metro_who_end_mage after 60 ticks
-14047 screenshot metro_who_end_mage
-14349 bar: §7終焉大魔導士は、いま席を空けています（あと2日ほど）
-14367 in terminus 562 99 -84
-14387 bar: §e― 月蝕練兵区・将軍府 ―
-14487 frame metro_who_end_general after 60 ticks
-14487 screenshot metro_who_end_general
-14788 bar: §7終焉将軍は、いま席を空けています（あと2日ほど）
-14797 in terminus 0 423 46
-14806 bar: §e― 終焉宮 ―
-14927 frame metro_who_end_king after 60 ticks
-14927 screenshot metro_who_end_king
-15237 in purgatory 396 187 -284
-15238 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-15239 bar: §e― 錬金・炎術区 ―
-15250 screen none in PLAY
-15379 frame metro_who_hell_mage after 60 ticks
-15379 screenshot metro_who_hell_mage
-15694 in purgatory -470 187 -274
-15701 bar: §f中央の光の中で§e2秒しゃがむ§fと、§c煉獄将軍§fに挑みます
-15710 bar: §e― 王国軍営 ―
-15819 frame metro_who_hell_general after 60 ticks
-15819 screenshot metro_who_hell_general
-16128 bar: §7煉獄将軍は、いま席を空けています（あと2日ほど）
-16130 in purgatory 0 213 36
-16132 bar: §e― 黄金王宮 ―
-16259 frame metro_who_hell_king after 60 ticks
-16259 screenshot metro_who_hell_king
-16569 in jackpot 0 729 36
-16569 bar: §7煉獄王は、いま席を空けています（あと2日ほど）
-16570 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-16578 bar: §e― 天運大楼・王冠広場 ―
-16586 screen none in PLAY
-16650 chat: 【麦の村】村が「村」に発展しました（村人5人）
-16715 frame metro_who_luck_king after 60 ticks
-16715 screenshot metro_who_luck_king
-17018 bar: §7賭博王は、いま席を空けています（あと2日ほど）
-17025 in jackpot -132 -59 196
-17155 frame metro_who_luck_mad after 60 ticks
-17155 screenshot metro_who_luck_mad
-17250 chat: 【北谷】村が「村」に発展しました（村人6人）
-17485 finished: complete (metro only)
+214 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+315 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+375 press selectWorld.create
+376 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+476 screenshot popup_ConfirmScreen
+476 press gui.yes
+477 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+506 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+506 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+506 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+506 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+506 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+506 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+507 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+508 chat: OrorTester has made the advancement [Suit Up]
+508 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+508 chat: OrorTester has made the advancement [Ice and Fire]
+701 screen none in LOADING
+709 chat: Your game mode has been updated to Creative Mode
+731 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+745 stage at 64 87 -160
+901 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:drowned -> net.minecraft.client.renderer.entity.DrownedRenderer holding 0 minecraft:air]
+941 metro only: planned to tick 21800
+963 in purgatory 9 164 1100
+964 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1019 screen none in PLAY
+1142 frame metro_purgatory_a_arrival after 96 ticks
+1142 screenshot metro_purgatory_a_arrival
+1746 in purgatory 168 214 668
+1762 bar: §e― 鍛金市場・黄金礼拝広場 ―
+1855 frame metro_purgatory_b_gold_square after 89 ticks
+1855 screenshot metro_purgatory_b_gold_square
+2462 in purgatory -240 186 640
+2553 frame metro_purgatory_c_street after 67 ticks
+2553 screenshot metro_purgatory_c_street
+3176 in purgatory 60 262 420
+3266 frame metro_purgatory_d_palace after 60 ticks
+3266 screenshot metro_purgatory_d_palace
+3904 in purgatory 30 220 70
+3928 bar: §e― 黄金王宮 ―
+4003 frame metro_purgatory_e_court after 77 ticks
+4003 screenshot metro_purgatory_e_court
+4640 in purgatory 396 190 -285
+4655 bar: §e― 錬金・炎術区 ―
+4751 frame metro_purgatory_f_crucibles after 105 ticks
+4751 screenshot metro_purgatory_f_crucibles
+5337 in terminus 10 99 1052
+5340 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+5356 bar: §e― 南正門・紫門観光駅 ―
+5364 screen none in PLAY
+5450 frame metro_terminus_a_arrival after 60 ticks
+5450 screenshot metro_terminus_a_arrival
+6086 in terminus -6 103 690
+6170 frame metro_terminus_b_avenue after 60 ticks
+6170 screenshot metro_terminus_b_avenue
+6800 in terminus 70 128 800
+6890 frame metro_terminus_c_canal after 60 ticks
+6890 screenshot metro_terminus_c_canal
+7528 in terminus 90 150 330
+7637 frame metro_terminus_d_lily after 87 ticks
+7637 screenshot metro_terminus_d_lily
+8240 in terminus 0 426 96
+8248 bar: §e― 終焉宮 ―
+8371 frame metro_terminus_e_kings_floor after 101 ticks
+8371 screenshot metro_terminus_e_kings_floor
+8965 in terminus -250 106 -492
+8970 bar: §e― 虚数学府・大魔導院 ―
+9158 frame metro_terminus_f_academy after 168 ticks
+9158 screenshot metro_terminus_f_academy
+9681 in jackpot 6 124 1128
+9682 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+9715 bar: §e― 南正門・大環状駅 ―
+9730 chat: 【月沢】村が「村」に発展しました（村人3人）
+9731 screen none in PLAY
+9819 frame metro_jackpot_a_welcome after 60 ticks
+9819 screenshot metro_jackpot_a_welcome
+10453 in jackpot 23 101 700
+10455 bar: §e― 煌楽大通り（ストリップ） ―
+10520 chat: 【西の村】村が「村」に発展しました（村人3人）
+10574 frame metro_jackpot_b_strip after 95 ticks
+10574 screenshot metro_jackpot_b_strip
+11120 chat: 【柊の里】村が「村」に発展しました（村人4人）
+11169 in jackpot -22 112 505
+11259 frame metro_jackpot_c_lake after 60 ticks
+11259 screenshot metro_jackpot_c_lake
+11907 in jackpot 30 184 36
+11918 bar: §e― 天運大楼・王冠広場 ―
+12119 frame metro_jackpot_d_storey after 200 ticks
+12119 screenshot metro_jackpot_d_storey
+12177 chat: 【東谷】村が「村」に発展しました（村人6人）
+12177 chat: 【西谷】村が「村」に発展しました（村人3人）
+12614 in jackpot 4 99 -890
+12627 bar: §e― 旧市街・天蓋街 ―
+12733 frame metro_jackpot_e_old_street after 94 ticks
+12733 screenshot metro_jackpot_e_old_street
+12782 chat: 【杉野】村が「村」に発展しました（村人12人）
+12979 chat: 【麦崎】村が「村」に発展しました（村人3人）
+13331 in jackpot 40 99 220
+13347 bar: §e― 煌楽大通り（ストリップ） ―
+13419 frame metro_jackpot_f_tower after 60 ticks
+13419 screenshot metro_jackpot_f_tower
+13581 chat: 【朝ヶ原】村が「村」に発展しました（村人7人）
+13979 chat: 【苔野】村が「村」に発展しました（村人10人）
+14049 in jackpot 120 130 150
+14066 bar: §e― 天運大楼・王冠広場 ―
+14139 frame metro_jackpot_g_wheel after 60 ticks
+14139 screenshot metro_jackpot_g_wheel
+14770 in jackpot 118 99 660
+14790 bar: §e― 煌楽大通り（ストリップ） ―
+14859 frame metro_jackpot_h_casino after 60 ticks
+14859 screenshot metro_jackpot_h_casino
+14979 chat: 【朝ヶ原】村が「村」に発展しました（村人8人）
+14979 chat: 【月台】村が「村」に発展しました（村人5人）
+15496 in jackpot -840 140 560
+15519 bar: §e― 彩灯住宅区 ―
+15621 frame metro_jackpot_i_homes after 102 ticks
+15621 screenshot metro_jackpot_i_homes
+16181 chat: 【王都・南区】村が「村」に発展しました（村人3人）
+16209 in jackpot -60 260 560
+16219 bar: §e― 煌楽大通り（ストリップ） ―
+16299 frame metro_jackpot_j_above after 60 ticks
+16299 screenshot metro_jackpot_j_above
+16929 in jackpot -100 -46 196
+17019 frame metro_jackpot_k_wheel_below after 60 ticks
+17019 screenshot metro_jackpot_k_wheel_below
+17181 chat: 【岩沢】村が「村」に発展しました（村人4人）
+17380 chat: 【灯台】村が「村」に発展しました（村人5人）
+17650 in jackpot 44 734 44
+17663 bar: §e― 天運大楼・王冠広場 ―
+17739 frame metro_jackpot_l_crown after 60 ticks
+17739 screenshot metro_jackpot_l_crown
+18369 in terminus -250 99 -534
+18369 bar: §f中央の光の中で§e2秒しゃがむ§fと、§c終焉大魔導士§fに挑みます
+18370 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+18382 bar: §e― 虚数学府・大魔導院 ―
+18383 screen none in PLAY
+18512 frame metro_who_end_mage after 60 ticks
+18512 screenshot metro_who_end_mage
+18909 bar: §7終焉大魔導士は、いま席を空けています（あと2日ほど）
+18919 in terminus 562 99 -84
+18934 bar: §e― 月蝕練兵区・将軍府 ―
+19052 frame metro_who_end_general after 70 ticks
+19052 screenshot metro_who_end_general
+19440 bar: §7終焉将軍は、いま席を空けています（あと2日ほど）
+19442 in terminus 0 423 46
+19455 bar: §e― 終焉宮 ―
+19572 frame metro_who_end_king after 60 ticks
+19572 screenshot metro_who_end_king
+19972 in purgatory 396 187 -284
+19972 bar: §e― 錬金・炎術区 ―
+19973 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+19987 screen none in PLAY
+20116 frame metro_who_hell_mage after 60 ticks
+20116 screenshot metro_who_hell_mage
+20520 in purgatory -470 187 -274
+20527 bar: §f中央の光の中で§e2秒しゃがむ§fと、§c煉獄将軍§fに挑みます
+20539 bar: §e― 王国軍営 ―
+20646 frame metro_who_hell_general after 60 ticks
+20646 screenshot metro_who_hell_general
+21039 bar: §7煉獄将軍は、いま席を空けています（あと2日ほど）
+21047 in purgatory 0 213 36
+21061 bar: §e― 黄金王宮 ―
+21176 frame metro_who_hell_king after 60 ticks
+21176 screenshot metro_who_hell_king
+21568 bar: §7煉獄王は、いま席を空けています（あと2日ほど）
+21576 in jackpot 0 729 36
+21577 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+21579 bar: §e― 天運大楼・王冠広場 ―
+21593 screen none in PLAY
+21722 frame metro_who_luck_king after 60 ticks
+21722 screenshot metro_who_luck_king
+22120 bar: §7賭博王は、いま席を空けています（あと2日ほど）
+22122 in jackpot -132 -59 196
+22122 bar: §e― 煌楽大通り（ストリップ） ―
+22252 frame metro_who_luck_mad after 60 ticks
+22252 screenshot metro_who_luck_mad
+22672 finished: complete (metro only)
