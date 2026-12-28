@@ -221,6 +221,61 @@ public final class Look {
             tourScene(mc, t);
             return;
         }
+        if (ONLY.equals("metro") && t >= 240) {
+            // (r118) the three great cities as a player meets them, and the eight who rule them
+            if (t == 240) {
+                int at = 260;
+                Object[][] tour = {
+                    {"purgatory", "a_arrival", 9, 164, 1100, 176F, -10F},
+                    {"purgatory", "b_gold_square", 168, 214, 668, 142F, 14F},
+                    {"purgatory", "c_street", -240, 186, 640, 60F, 4F},
+                    {"purgatory", "d_palace", 60, 262, 420, 168F, 2F},
+                    {"purgatory", "e_court", 30, 220, 70, 160F, -6F},
+                    {"purgatory", "f_crucibles", 396, 190, -285, 180F, -8F},
+                    {"terminus", "a_arrival", 10, 99, 1052, 176F, -8F},
+                    {"terminus", "b_avenue", -6, 103, 690, 178F, -6F},
+                    {"terminus", "c_canal", 70, 128, 800, 140F, 16F},
+                    {"terminus", "d_lily", 90, 150, 330, 166F, -22F},
+                    {"terminus", "e_kings_floor", 0, 426, 96, 180F, -8F},
+                    {"terminus", "f_academy", -250, 106, -492, 180F, -12F},
+                    {"jackpot", "a_arrival", 12, 102, 1252, 176F, -8F},
+                    {"jackpot", "b_avenue", 7, 104, 470, 179F, -24F},
+                    {"jackpot", "c_storey", 30, 184, 36, 140F, 6F},
+                    {"jackpot", "d_wheel", -100, -46, 196, 150F, -4F},
+                    {"jackpot", "e_crown", 44, 734, 44, 136F, 4F},
+                    {"jackpot", "f_street", -250, 104, 330, 110F, -4F}};
+                for (Object[] v : tour) {
+                    String name = "metro_" + v[0] + "_" + v[1];
+                    PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
+                    int from = at + 70, deadline = at + 700;
+                    PLAN.put(from, () -> shotWhenDrawn(name, from, deadline));
+                    at += 720;
+                }
+                Object[][] eight = {
+                    {"terminus", "end_mage", -250, 97, -540},
+                    {"terminus", "end_general", 562, 97, -90},
+                    {"terminus", "end_king", 0, 421, 40},
+                    {"purgatory", "hell_mage", 396, 0, -290},
+                    {"purgatory", "hell_general", -470, 0, -280},
+                    {"purgatory", "hell_king", 0, 211, 30},
+                    {"jackpot", "luck_king", 0, 727, 30},
+                    {"jackpot", "luck_mad", -132, -61, 190}};
+                for (Object[] v : eight) {
+                    int x = (Integer) v[2], z = (Integer) v[4], y0 = (Integer) v[3];
+                    int y = y0 != 0 ? y0 : 185;
+                    PLAN.put(at, () -> inCity(mc, (String) v[0], x, y + 2, z + 6, 180F, 4F));
+                    PLAN.put(at + 60, () -> command(mc.getSingleplayerServer(), "execute in oror_supreme_bosses:" + v[0] + " run summon oror_supreme_bosses:" + v[1] + " " + x + " " + y + " " + z + " {NoAI:1b,Rotation:[0f,0f]}"));
+                    int from = at + 110, deadline = at + 420;
+                    PLAN.put(from, () -> shotWhenDrawn("metro_who_" + v[1], from, deadline));
+                    PLAN.put(at + 430, () -> command(mc.getSingleplayerServer(), "kill @e[type=oror_supreme_bosses:" + v[1] + "]"));
+                    at += 440;
+                }
+                int end = at + 20;
+                PLAN.put(end, () -> finish(mc, "complete (metro only)"));
+                note("metro only: planned to tick " + end);
+            }
+            return;
+        }
         if (ONLY.equals("royal") && t >= 240) {
             // (r114) the capital as rebuilt: the palace over its new wall, its gate, its court, the cathedral, the streets, the hall of the throne
             if (t == 240) {
@@ -3818,6 +3873,19 @@ public final class Look {
             } catch (Throwable error) {
                 note("capital lookup failed: " + error);
             }
+        });
+    }
+
+    /** (r118) Into one of the great cities, hanging in the air at that place of it. */
+    private static void inCity(Minecraft mc, String city, int x, int y, int z, float yaw, float pitch) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        String name = mc.player.getGameProfile().getName();
+        mc.player.getAbilities().flying = true;
+        mc.player.onUpdateAbilities();
+        mc.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        server.execute(() -> {
+            command(server, String.format(java.util.Locale.ROOT, "execute in oror_supreme_bosses:%s run tp %s %d %d %d %.1f %.1f", city, name, x, y, z, yaw, pitch));
+            note("in " + city + " " + x + " " + y + " " + z);
         });
     }
 

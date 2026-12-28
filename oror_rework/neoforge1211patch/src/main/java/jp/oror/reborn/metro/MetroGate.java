@@ -71,16 +71,16 @@ public final class MetroGate extends Structure {
             }
         } else {
             int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
-            for (int k = 0; k < 5; k++) {
-                int h = c.chunkGenerator().getFirstOccupiedHeight(x + (k == 4 ? 0 : k % 2 == 0 ? -9 : 9), z + (k == 4 ? 0 : k < 2 ? -9 : 9), Heightmap.Types.OCEAN_FLOOR_WG, c.heightAccessor(), c.randomState());
+            for (int k = 0; k < 9; k++) {                               // (level ground wider than the door: it is to be seen, not dug into a hill)
+                int h = c.chunkGenerator().getFirstOccupiedHeight(x + (k % 3 - 1) * 14, z + (k / 3 - 1) * 14, Heightmap.Types.OCEAN_FLOOR_WG, c.heightAccessor(), c.randomState());
                 lo = Math.min(lo, h);
                 hi = Math.max(hi, h);
             }
             boolean end = this.city.equals("terminus");
-            if (hi - lo > 6 || lo < (end ? 40 : c.chunkGenerator().getSeaLevel())) {
+            if (hi - lo > (end ? 7 : 4) || lo < (end ? 40 : c.chunkGenerator().getSeaLevel())) {
                 return Optional.empty();
             }
-            y = (hi + lo) / 2;
+            y = hi;
         }
         int at = y;
         return Optional.of(new GenerationStub(new BlockPos(x, y, z), b -> b.addPiece(new Piece(this.city, x, at, z))));

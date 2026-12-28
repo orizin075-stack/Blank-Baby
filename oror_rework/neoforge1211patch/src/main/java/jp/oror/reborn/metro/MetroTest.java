@@ -233,6 +233,9 @@ public final class MetroTest {
         BlockState mid = p == null ? null : l.getBlockState(new BlockPos(p.x, p.y, p.z));
         boolean asked = p != null && MetroTravel.gate(l, new BlockPos(p.x, p.y + 1, p.z), m) != null, light = mid != null && mid.getLightEmission(l, new BlockPos(p.x, p.y, p.z)) >= 15;
         LOG.info("METRO-GATE {\"city\":\"{}\",\"at\":\"{}\",\"middle\":\"{}\",\"asked\":{},\"ms\":{}}", m.id, p == null ? found.getFirst().toShortString() : p.x + " " + p.y + " " + p.z, mid, asked, (System.nanoTime() - t0) / 1000000);
+        if (p != null && m != Metro.PURGATORY && !l.canSeeSky(new BlockPos(p.x, p.y + 22, p.z))) {
+            r.failed.add("the door to " + m.id + " lies under something");
+        }
         if (!light || !asked) {
             r.failed.add("the door to " + m.id + " is not as it should be");
         } else {
