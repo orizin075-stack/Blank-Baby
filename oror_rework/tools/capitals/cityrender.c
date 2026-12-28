@@ -103,7 +103,7 @@ static V look(V o, V d, uint32_t *s) {
         }
         amb = mul(amb, .5f); int lx = (int)floorf(p.x + nn.x * .5f), ly = (int)floorf(p.y + nn.y * .5f), lz = (int)floorf(p.z + nn.z * .5f); uint8_t *lp = lbrick ? lit_(lx, ly, lz, 0) : 0; float bl = lp ? *lp / 15.f : 0; bl = bl * bl * .85f + bl * .18f;
         float face = nn.y > .5f ? 1 : nn.y < -.5f ? .7f : fabsf(nn.x) > .5f ? .86f : .93f; V e = add(add(mul(suncol, nl * sh * sunk), mul(amb, .72f)), mul(v(1.0f, .76f, .48f), bl * blk)); e = add(e, base);
-        V out = add(mul(had(c, e), face), mul(c, light > 0 ? (.35f + .85f * light) * (blk > 1 ? 1.25f : 1) : 0)); float f = 1 - expf(-gone * fog); out = add(mul(out, 1 - f), mul(fogc, f));
+        V out = light > .4f ? mul(c, .55f + .62f * light) : add(mul(had(c, e), face), mul(c, light > 0 ? .5f * light : 0)); float f = 1 - expf(-gone * fog); out = add(mul(out, 1 - f), mul(fogc, f));
         col = add(col, mul(had(tint, out), through * alpha)); through *= 1 - alpha; if (alpha >= .99f || through < .03f) return col;
         tint = had(tint, add(mul(v(1, 1, 1), .5f), mul(c, .5f))); o = add(p, mul(d, 1e-3f)); skip = h.p;
     }

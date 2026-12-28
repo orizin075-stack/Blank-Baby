@@ -81,7 +81,7 @@ class City:
         m = fill(self, pts); a, b = self.col(a), self.col(b if b else a); self.H[m] = h; self.C[m] = np.where((self.X[m] % every == 0) | (self.Z[m] % every == 0), b, a) if every else a; self.kind[m] = kind
         self.ops.append(dict(t='poly', p=[int(round(v)) for q in pts for v in q], h=int(h), e=every, a=a, b=b, k=kind)); return m
 
-    def stroke(self, pts, tab, v0, h=None, closed=False, signed=False, kind=1, on=None, start=0):
+    def stroke(self, pts, tab, v0, h=None, closed=False, signed=False, kind=1, on=None, start=0, deep=None):
         """Along a line: tab[row][u], row by the distance from the line less v0 (signed: outward of the closed line positive; else without its sign), u by the way along it; an entry is a column's runs or None (left as it is)."""
         from raster import fill, stroke as run
         T = np.array([[-1 if q is None else self.col(q) for q in row] for row in tab]); wide = max(abs(v0), v0 + len(tab) - 1) + 1; pts = [(int(round(x)), int(round(z))) for x, z in pts]
@@ -91,16 +91,20 @@ class City:
         if on is not None: ok &= np.isin(self.kind[z, x], on)
         z, x, t = z[ok], x[ok], t[ok]; self.C[z, x] = t; self.kind[z, x] = kind
         if h is not None: self.H[z, x] = h
-        self.ops.append(dict(t='line', p=[v for q in pts for v in q], c=int(closed), s=int(signed), v=int(v0), m=[int(q) for q in T.reshape(-1)], w=T.shape[1], h=None if h is None else int(h), k=kind, on=on, o=int(start))); return z, x
+        if deep is not None: self.B[z, x] = np.maximum(self.low, self.H[z, x].astype(int) - deep)      # (a bridge: so much of it, and nothing under)
+        self.ops.append(dict(t='line', d=deep, p=[v for q in pts for v in q], c=int(closed), s=int(signed), v=int(v0), m=[int(q) for q in T.reshape(-1)], w=T.shape[1], h=None if h is None else int(h), k=kind, on=on, o=int(start))); return z, x
 
-    def band(self, axis, at, half, lo, hi, tabs, heights=None, kind=1):
-        """A straight road along an axis: tabs {kind of the ground there: tab[distance from its middle, from -half][way along it]}; heights {kind: height}."""
+    def band(self, axis, at, half, lo, hi, tabs, heights=None, kind=1, deep=None, rise=None):
+        """A straight road along an axis: tabs {kind of the ground there: tab[distance from its middle, from -half][way along it]}; heights {kind: height}; deep {kind: how thick, with nothing under it}; rise: (the height at its low end, how many blocks to a step, 1 up along the
+        axis or -1 down): a flight of steps instead."""
         box = (slice(at - half + self.half, at + half + 1 + self.half), slice(lo + self.half, hi + 1 + self.half)) if axis == 'x' else (slice(lo + self.half, hi + 1 + self.half), slice(at - half + self.half, at + half + 1 + self.half))
         d = ((self.Z if axis == 'x' else self.X)[box] - at) + half; s = (self.X if axis == 'x' else self.Z)[box]; was = self.kind[box].copy(); out = {}
         for k, tab in tabs.items():
             T = np.array([[self.col(q) for q in row] for row in tab]); m = was == k; self.C[box] = np.where(m, T[d, s % T.shape[1]], self.C[box]); out[str(k)] = dict(m=[int(v) for v in T.reshape(-1)], w=T.shape[1])
+            if rise: self.H[box] = np.where(m, rise[0] + ((s - lo) if rise[2] > 0 else (hi - s)) // rise[1], self.H[box])
             if heights and heights.get(k) is not None: self.H[box] = np.where(m, heights[k], self.H[box]); out[str(k)]['h'] = int(heights[k])
-        self.kind[box] = np.where(np.isin(was, list(tabs)), kind, was); self.ops.append(dict(t='band', x=int(axis == 'x'), at=at, half=half, lo=lo, hi=hi, k=kind, tabs=out))
+            if deep and deep.get(k) is not None: self.B[box] = np.where(m, np.maximum(self.low, self.H[box].astype(int) - deep[k]), self.B[box]); out[str(k)]['d'] = int(deep[k])
+        self.kind[box] = np.where(np.isin(was, list(tabs)), kind, was); self.ops.append(dict(t='band', x=int(axis == 'x'), at=at, half=half, lo=lo, hi=hi, k=kind, tabs=out, r=list(rise) if rise else None))
 
     def over(self, mask, runs, h=None):
         """Painted by hand, on top of all rules (kept as a map: only for what no rule can say)."""
@@ -117,6 +121,18 @@ class City:
     def place(self, name, x, y, z, turn=0, mirror=False):
         """Its low corner after the turn stands at x, y, z."""
         self.places.append((self.tpl[name]['i'], int(x), int(y), int(z), turn % 4 + (4 if mirror else 0)))
+
+    def draw(self, name, d):
+        """A finished drawing of kit3 (D), kept once under that name."""
+        return self.tpl.get(name) or self.template(name, d.c, d.be)
+
+    def stand(self, name, x, y, z, turn=0, mirror=False):
+        """The drawing's own middle (its 0, 0, 0) at x, y, z; its front, south as it is drawn, after so many quarter turns: 1 west, 2 north, 3 east."""
+        t = self.tpl[name]; (h, d, w), (lx, ly, lz) = t['cells'].shape, t['at']; a, b = -lx, -lz; a = w - 1 - a if mirror else a; ox, oz = [(a, b), (d - 1 - b, a), (w - 1 - a, d - 1 - b), (b, w - 1 - a)][turn % 4]; self.place(name, x - ox, y + ly, z - oz, turn, mirror)
+
+    def ground(self, name, x, z, turn=0):
+        """What a drawing covers when it stands there: x0, z0, x1, z1."""
+        t = self.tpl[name]; (h, d, w), (lx, ly, lz) = t['cells'].shape, t['at']; a, b = -lx, -lz; ox, oz = [(a, b), (d - 1 - b, a), (w - 1 - a, d - 1 - b), (b, w - 1 - a)][turn % 4]; W, L = (w, d) if turn % 2 == 0 else (d, w); return x - ox, z - oz, x - ox + W - 1, z - oz + L - 1
 
     def size(self, name, turn=0):
         h, d, w = self.tpl[name]['cells'].shape; return (w, h, d) if turn % 2 == 0 else (d, h, w)

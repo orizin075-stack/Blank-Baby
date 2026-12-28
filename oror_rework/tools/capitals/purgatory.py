@@ -67,7 +67,7 @@ def build(quarters=True):
     P = PP.plan(); c = City('purgatory', PP.HALF, -64, 736, 'blackstone'); c.wild(land.purgatory, land.PURGATORY)
     # the terraces: great slabs, a joint every ninth block, another stone on each step
     inside = [c.poly(w, G0 + STEP * k, 9 if k < 5 else 7, [*UNDER, (0, 0, a)], [*UNDER, (0, 0, b)]) for k, (w, (a, b)) in enumerate(zip(P['walls'], S))]
-    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); return c, P
+    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); gates(c, P); return c, P
 
 
 def river(c):
@@ -100,7 +100,34 @@ def avenues(c):
 def walls(c, P):
     for k, (w, W) in enumerate(zip(P['walls'], WALL)):
         g = G0 + STEP * (k - 1) if k else G0; tab = [[(lambda R: [(-6, 0, W['base']), *R] if R or a <= 8 else None)(wall_column(W, a, b)) for b in range(W['p'])] for a in range(-8, 11)]
-        z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3); c.free[z, x] = False
+        z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3, on=[0, 1]); c.free[z, x] = False
+        rise = STEP if k else 0; tab = [[watergate(W, a, b, rise) for b in range(8)] for a in range(-8, 11)]; z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3, on=[2]); c.free[z, x] = False
+
+
+def watergate(W, d, u, rise):
+    """Where the river goes under a wall: arches between piers that stand in the fire, a grille in each, and behind it the fall from the step above."""
+    h = W['h']; q = min(u, 8 - u); top = [None, 4, 6, 8, 9][q] if q else None; up = d <= -4; lava = (-6, rise - 5 if up else -5, 'lava'); body = wall_column(W, 9 if d >= 9 else d, 5)
+    if d >= 9: return [r for r in body if r[0] > 9] and [(-12, -9, 'blackstone'), (-8, -7, 'magma_block'), (-6, -5, 'lava'), (-4, 12, 'air'), *[r for r in body if r[0] > 9]]
+    if q == 0: return [(-12, h - 1, W['base']), (h, h, W['walk']), *[r for r in body if r[1] >= h - 7]]
+    return [(-12, -9, 'blackstone'), (-8, -7, 'magma_block'), lava, (lava[1] + 1, top + (rise if up else 0), 'iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]' if d == 3 and u % 2 == 0 else 'air'), (top + 1 + (rise if up else 0), h - 1, W['body']), (top + 1 + (rise if up else 0), top + 1 + (rise if up else 0), W['trim']), (h, h, W['walk']), *[r for r in body if r[0] >= h - 7]]
+
+
+GATES = [(86, 65, 17, 11, 26), (74, 50, 15, 9, 21), (72, 52, 15, 9, 22), (76, 56, 15, 9, 23), (78, 58, 16, 9, 24), (80, 62, 16, 10, 25), (90, 78, 18, 11, 30)]
+
+
+def gates(c, P):
+    """Seven gates on each of the four avenues; towers on the walls' corners and along them."""
+    import purgatory_parts as PA
+    turn = dict(s=0, w=1, n=2, e=3); taken = []
+    for k, (w, W, G) in enumerate(zip(P['walls'], WALL, GATES)):
+        g = G0 + STEP * (k - 1) if k else G0; c.draw('gate%d' % k, PA.gate(W, *G, step=STEP if k else 0, way=k)); at = []
+        for a, v in P['gates'][k].items():
+            axis, line, _ = PP.AVENUES[a]; x, z = (line, v) if axis == 'z' else (v, line); c.stand('gate%d' % k, x, g, z, turn[a]); at.append((x, z)); x0, z0, x1, z1 = c.ground('gate%d' % k, x, z, turn[a]); c.free[rect(c, x0 - 3, z0 - 3, x1 + 3, z1 + 3)] = False
+        kind, r, hi = [('oct', 13, 64), ('disc', 9, 42), ('square', 9, 44), ('oct', 10, 46), ('square', 10, 50), ('disc', 11, 54), ('oct', 12, 74)][k]; c.draw('tower%d' % k, PA.tower(W, kind, r, hi)); kind, r, hi = [('square', 8, 54), ('square', 7, 36), ('disc', 7, 37), ('square', 8, 39), ('oct', 8, 42), ('square', 8, 46), ('disc', 9, 62)][k]; c.draw('turret%d' % k, PA.tower(W, kind, r, hi)); n = len(w)
+        for i in range(n):
+            a, b, e = w[i - 1], w[i], w[(i + 1) % n]; u, v = b - a, e - b; bend = abs(math.degrees(math.atan2(u[0] * v[1] - u[1] * v[0], float(u @ v)))); x, z = int(b[0]), int(b[1])
+            if any(abs(x - p) < 62 and abs(z - q) < 62 for p, q in at) or c.kind[z + c.half, x + c.half] == 2 or (c.kind[z - 14 + c.half:z + 15 + c.half, x - 14 + c.half:x + 15 + c.half] == 2).any() or any(math.hypot(x - p, z - q) < 58 for p, q, _ in taken if _ == k): continue
+            name = ('tower%d' if bend > 24 or k in (0, 6) and i % 3 == 0 else 'turret%d') % k; c.stand(name, x, g, z); taken.append((x, z, k)); x0, z0, x1, z1 = c.ground(name, x, z); c.free[rect(c, x0 - 1, z0 - 1, x1 + 1, z1 + 1)] = False
 
 
 SHOTS = {

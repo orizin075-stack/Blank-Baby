@@ -48,29 +48,31 @@ public final class MetroPlan {
      * them only. An entry of a table is a column, or -1: left as it is.
      */
     private record Op(char what, int[] p, int h, boolean high, int kind, int a, int b, int every, boolean closed, boolean signed, int v0, int wide, int[] table, int[] on, int start, boolean alongX, int half, int[][] tabs, int[] tabWide,
-                      int[] tabHigh) {
+                      int[] tabHigh, int[] tabDeep, int deep, int[] rise) {
         static Op read(JsonObject j) {
             char t = j.get("t").getAsString().charAt(0);
             JsonElement h = j.get("h"), on = j.get("on");
             boolean high = h != null && !h.isJsonNull();
             int k = j.get("k").getAsInt();
             if (t == 'p') {
-                return new Op(t, ints(j.get("p")), h.getAsInt(), true, k, j.get("a").getAsInt(), j.get("b").getAsInt(), j.get("e").getAsInt(), true, false, 0, 0, null, null, 0, false, 0, null, null, null);
+                return new Op(t, ints(j.get("p")), h.getAsInt(), true, k, j.get("a").getAsInt(), j.get("b").getAsInt(), j.get("e").getAsInt(), true, false, 0, 0, null, null, 0, false, 0, null, null, null, null, -1, null);
             }
             if (t == 'l') {
                 return new Op(t, ints(j.get("p")), high ? h.getAsInt() : 0, high, k, 0, 0, 0, j.get("c").getAsInt() == 1, j.get("s").getAsInt() == 1, j.get("v").getAsInt(), j.get("w").getAsInt(), ints(j.get("m")),
-                    on == null || on.isJsonNull() ? null : ints(on), j.get("o").getAsInt(), false, 0, null, null, null);
+                    on == null || on.isJsonNull() ? null : ints(on), j.get("o").getAsInt(), false, 0, null, null, null, null, j.has("d") && !j.get("d").isJsonNull() ? j.get("d").getAsInt() : -1, null);
             }
             int[][] m = new int[4][];
-            int[] w = new int[4], hs = {VOID, VOID, VOID, VOID};
+            int[] w = new int[4], hs = {VOID, VOID, VOID, VOID}, ds = {-1, -1, -1, -1};
             for (Map.Entry<String, JsonElement> e : j.getAsJsonObject("tabs").entrySet()) {
                 int q = Integer.parseInt(e.getKey());
                 JsonObject o = e.getValue().getAsJsonObject();
                 m[q] = ints(o.get("m"));
                 w[q] = o.get("w").getAsInt();
                 hs[q] = o.has("h") ? o.get("h").getAsInt() : VOID;
+                ds[q] = o.has("d") ? o.get("d").getAsInt() : -1;
             }
-            return new Op(t, new int[] {j.get("at").getAsInt(), j.get("lo").getAsInt(), j.get("hi").getAsInt()}, 0, false, k, 0, 0, 0, false, false, 0, 0, null, null, 0, j.get("x").getAsInt() == 1, j.get("half").getAsInt(), m, w, hs);
+            return new Op(t, new int[] {j.get("at").getAsInt(), j.get("lo").getAsInt(), j.get("hi").getAsInt()}, 0, false, k, 0, 0, 0, false, false, 0, 0, null, null, 0, j.get("x").getAsInt() == 1, j.get("half").getAsInt(), m, w, hs, ds, -1,
+                j.has("r") && !j.get("r").isJsonNull() ? ints(j.get("r")) : null);
         }
 
         void draw(Tile t, byte[] kinds, int x0, int z0) {
@@ -97,8 +99,14 @@ public final class MetroPlan {
                             continue;
                         }
                         t.c[q] = (short) this.tabs[k][d * this.tabWide[k] + Math.floorMod(s, this.tabWide[k])];
+                        if (this.rise != null) {
+                            t.h[q] = (short) (this.rise[0] + (this.rise[2] > 0 ? s - lo : hi - s) / this.rise[1]);
+                        }
                         if (this.tabHigh[k] != VOID) {
                             t.h[q] = (short) this.tabHigh[k];
+                        }
+                        if (this.tabDeep[k] >= 0) {
+                            t.b[q] = (short) (t.h[q] - this.tabDeep[k]);
                         }
                         kinds[q] = (byte) this.kind;
                     }
@@ -186,6 +194,9 @@ public final class MetroPlan {
                         kinds[k] = (byte) this.kind;
                         if (this.high) {
                             t.h[k] = (short) this.h;
+                        }
+                        if (this.deep >= 0) {
+                            t.b[k] = (short) (t.h[k] - this.deep);
                         }
                     }
                 }
