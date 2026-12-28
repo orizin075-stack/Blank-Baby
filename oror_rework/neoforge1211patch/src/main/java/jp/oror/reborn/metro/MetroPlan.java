@@ -499,6 +499,14 @@ public final class MetroPlan {
         return this.near.getOrDefault(ChunkPos.asLong(cx, cz), List.of());
     }
 
+    /** What ground a place's drawing covers: from x, z to x, z. */
+    public int[] span(int i) {
+        JsonArray s = this.drawn.get(this.places[i]).getAsJsonObject().getAsJsonArray("s");
+        boolean side = (this.places[i + 4] & 1) == 1;
+        int w = s.get(side ? 2 : 0).getAsInt(), d = s.get(side ? 0 : 2).getAsInt();
+        return new int[] {this.places[i + 1], this.places[i + 3], this.places[i + 1] + w - 1, this.places[i + 3] + d - 1};
+    }
+
     public int place(int i) {
         return this.places[i];
     }

@@ -119,6 +119,7 @@ public final class CiDriver {
                 case "metro" -> "oror metrotest";
                 case "metroarts" -> "oror metroartstest";
                 case "metrotaboo" -> "oror metrotabootest";
+                case "metroworks" -> "oror metroworkstest";
                 case "works" -> "oror workstest";
                 case "castledrake" -> "oror sites drakes folk folk_wa folk_kara folk_sand folk_snow";
                 case "castlewara" -> "oror sites war folk folk_wa folk_kara folk_sand";
@@ -228,6 +229,7 @@ public final class CiDriver {
             case "metro" -> jp.oror.reborn.metro.MetroTest.resultLogged;
             case "metroarts" -> jp.oror.reborn.metro.MetroArtsTest.resultLogged;
             case "metrotaboo" -> jp.oror.reborn.metro.MetroTabooTest.resultLogged;
+            case "metroworks" -> jp.oror.reborn.metro.MetroWorksTest.resultLogged;
             case "works" -> jp.oror.reborn.realm.WorksTest.resultLogged;
             case "sites", "sitesa", "sitesb", "sitesc", "keeps", "castledrake", "castlewara", "castlewarb", "castlewarc" -> jp.oror.reborn.realm.SiteTest.resultLogged;
             case "people" -> jp.oror.reborn.people.PeopleTest.resultLogged;

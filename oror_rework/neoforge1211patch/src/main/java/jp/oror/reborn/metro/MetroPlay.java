@@ -168,7 +168,7 @@ public final class MetroPlay {
         return n <= 10 || n >= 19 && n <= 28 ? n % 2 == 1 : n % 2 == 0;
     }
 
-    private static String card(int n) {
+    static String card(int n) {
         return n == 1 ? "A" : n == 11 ? "J" : n == 12 ? "Q" : n == 13 ? "K" : Integer.toString(n);
     }
 
@@ -209,7 +209,7 @@ public final class MetroPlay {
         return 3 + storey / 4;
     }
 
-    private static void points(ServerPlayer p, ServerLevel l, int n) {
+    static void points(ServerPlayer p, ServerLevel l, int n) {
         MetroPlan plan = l.getChunkSource().getGenerator() instanceof MetroGenerator g ? g.plan() : null;
         int s = plan == null ? -1 : storey(plan, p.getX(), p.getY(), p.getZ());
         MetroLaw law = MetroLaw.of(l);
