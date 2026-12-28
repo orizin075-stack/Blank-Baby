@@ -260,6 +260,16 @@ public final class MetroWorksTest {
                     MetroMenu.last.get(0).does().accept(p);
                     bad = MetroWorks.purse(p, m) >= purse ? "takes no stake" : null;
                 }
+                case DRAW -> {
+                    MetroWorks.use(p, l, w);
+                    MetroMenu.last.get(3).does().accept(p);
+                    MetroMenu.last.get(1).does().accept(p);             // (an eleventh is not sold)
+                    int back = 0;
+                    for (int i = 0; i < 1000; i++) {
+                        back += MetroDraw.pays(i, 370);
+                    }
+                    bad = MetroWorks.purse(p, m) != purse - 20 ? "ten tickets for " + (purse - MetroWorks.purse(p, m)) : back != 1880 ? "gives back " + back + " of 2000" : null;
+                }
                 case CROWN -> {
                     for (int i = 0; i < 60; i++) {
                         MetroRace.crown(p, l, 0, 0);

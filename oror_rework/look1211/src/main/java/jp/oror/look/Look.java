@@ -250,7 +250,10 @@ public final class Look {
                     {"jackpot", "i_homes", -840, 140, 560, 235F, 16F},
                     {"jackpot", "j_above", -60, 260, 560, 190F, 28F},
                     {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F},
-                    {"jackpot", "l_crown", 44, 734, 44, 136F, 4F}};
+                    {"jackpot", "l_crown", 44, 734, 44, 136F, 4F},
+                    {"jackpot", "m_draw", 4, 106, 192, 176F, -22F},
+                    {"jackpot", "n_garden", -262, 100, 452, 170F, -10F},
+                    {"jackpot", "o_canal", 96, 100, -455, 200F, -8F}};
                 if (ONLY.equals("metrofar")) {                          // (the skylines, and what they cost)
                     tour = new Object[][] {
                         {"jackpot", "far_a_south", 0, 190, 1290, 180F, 4F},

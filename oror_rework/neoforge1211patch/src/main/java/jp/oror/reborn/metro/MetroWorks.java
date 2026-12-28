@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -96,6 +96,7 @@ public final class MetroWorks {
         ride(c, "大環状駅", 20, 1240, "王冠広場駅", 0, 128, "ストリップ中央駅", 23, 590, "ストリップ北駅", 23, -570, "旧市街駅", 0, -868, "金融区駅", 540, -470, "競技場駅", 640, 180, "水上競走駅", 920, -108, "競走苑駅", -690, -200, "空の港駅", 700, 646, "彩灯住宅駅", -800, 640);
         add(c, Kind.CROWN, "天運機関《ミリオン・クラウン》", 60, 120, "");
         add(c, Kind.MATCH, "賭博王との四番勝負の卓", 0, 0, "");
+        add(c, Kind.DRAW, "王冠広場の大抽選", -20, 132, "");
         add(c, Kind.WHEEL, "大観覧車のりば", 214, 14, "");
         add(c, Kind.BANK, "連動チップ銀行", 560, -440, "");
         add(c, Kind.RACE, "水上競走場の投票所", 900, -112, "boats");
@@ -230,7 +231,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -384,6 +385,7 @@ public final class MetroWorks {
             case MUSIC -> MetroErrands.music(p, l, w);
             case MATCH -> MetroRace.match(p, l);
             case WHEEL -> MetroWheel.board(p, l);
+            case DRAW -> MetroDraw.open(p, l, w);
         }
     }
 
@@ -724,6 +726,9 @@ public final class MetroWorks {
         long now = l.getGameTime();
         MetroRace.tick(l, m);
         MetroWheel.tick(l, m);
+        if (m == Metro.JACKPOT) {
+            MetroDraw.tick(l);
+        }
         MetroErrands.tick(l);
         if (now % 20 == 3) {
             signs(l, g.plan(), m);
