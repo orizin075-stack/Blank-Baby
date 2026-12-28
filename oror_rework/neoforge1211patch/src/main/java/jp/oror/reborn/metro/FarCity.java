@@ -122,7 +122,7 @@ public final class FarCity {
     /** cells: the block's number + 1 (0: nothing), by y, z, x. */
     public Shape shape(int w, int h, int d, char[] cells) {
         Shape o = new Shape(w, d);
-        int cell = h > 40 ? 4 : h > 11 ? 6 : 8, least = cell * cell / 2;          // (what is low is seen over the roofs of others only)
+        int cell = h > 40 ? 4 : h > 11 ? 6 : 8, least = cell == 4 ? 3 : cell * cell / 2;          // (what is low is seen over the roofs of others only)
         int nx = (w + cell - 1) / cell, ny = (h + cell - 1) / cell, nz = (d + cell - 1) / cell, n = nx * ny * nz;
         int[] many = new int[n];
         float[] lit = new float[n];
