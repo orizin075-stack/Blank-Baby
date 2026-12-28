@@ -1,143 +1,155 @@
 window CAPITAL-LOAD-START -> CAPITAL-LOAD { None None
-server thread samples in the window 6226
+server thread samples in the window 6076
 
 == packages anywhere in the stack (share of samples)
 100.0%  net.minecraft
- 80.8%  net.neoforged
- 79.0%  jp.oror
+ 78.5%  net.neoforged
+ 76.8%  jp.oror
   0.1%  com.atsuishio
   0.1%  yesman.epicfight
   0.1%  dev.shadowsoffire
-  0.0%  io.redspace
   0.0%  top.theillusivec4
-  0.0%  com.github.alexthe666
+  0.0%  io.redspace
 
 == on top of the stack (self)
 100.0%  state = "STATE_RUNNABLE"
 
 == anywhere in the stack (inclusive), mods only
 100.0%  state = "STATE_RUNNABLE"
- 72.9%  jp.oror.reborn.metro.MetroTest.tick
- 72.9%  jp.oror.reborn.metro.MetroTest.step
- 70.1%  jp.oror.reborn.metro.MetroTest.same
- 69.9%  jp.oror.reborn.metro.MetroPlan.tile
- 32.4%  jp.oror.reborn.metro.MetroLand.lambda$of$1
- 32.4%  jp.oror.reborn.metro.MetroLand.jackpot
- 17.6%  jp.oror.reborn.metro.MetroLand.terminus
- 10.8%  jp.oror.reborn.metro.MetroLand.lambda$of$0
-  9.9%  com.mojang.serialization.Encoder.encodeStart
-  9.9%  com.mojang.serialization.Codec$2.encode
-  9.9%  com.mojang.serialization.Encoder$1.encode
-  9.8%  jp.oror.reborn.metro.MetroPlan.unlike
-  7.9%  jp.oror.reborn.metro.MetroPlan$Op.draw
-  5.9%  jp.oror.reborn.metro.MetroPlan$Op.line
+ 70.8%  jp.oror.reborn.metro.MetroTest.step
+ 70.8%  jp.oror.reborn.metro.MetroTest.tick
+ 68.2%  jp.oror.reborn.metro.MetroTest.same
+ 67.9%  jp.oror.reborn.metro.MetroPlan.tile
+ 27.8%  jp.oror.reborn.metro.MetroLand.jackpot
+ 27.8%  jp.oror.reborn.metro.MetroLand.lambda$of$1
+ 18.9%  jp.oror.reborn.metro.MetroLand.terminus
+ 11.2%  com.mojang.serialization.Encoder.encodeStart
+ 11.2%  com.mojang.serialization.Codec$2.encode
+ 11.2%  com.mojang.serialization.Encoder$1.encode
+ 11.0%  jp.oror.reborn.metro.MetroLand.lambda$of$0
+ 10.9%  jp.oror.reborn.metro.MetroLand.purgatory
+  9.1%  jp.oror.reborn.metro.MetroPlan$Op.draw
+  9.0%  jp.oror.reborn.metro.MetroPlan.unlike
+  6.8%  jp.oror.reborn.metro.MetroPlan$Op.line
   4.7%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
-  4.7%  jp.oror.reborn.citadel.CitadelSites.bind
-  4.6%  jp.oror.reborn.citadel.CitadelEvents.load
-  2.6%  jp.oror.reborn.citadel.CitadelSites.glance
-  2.2%  jp.oror.reborn.citadel.CitadelSites.survey
-  1.5%  jp.oror.reborn.metro.MetroGate.findGenerationPoint
-  1.5%  jp.oror.reborn.metro.MetroTest.gate
-  1.1%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
-  1.1%  jp.oror.reborn.metro.MetroPlan$Op.crossings
-  1.0%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
-  0.9%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
-  0.9%  com.mojang.serialization.codecs.FieldEncoder.encode
-  0.9%  com.mojang.serialization.MapCodec$2.encode
-  0.8%  com.mojang.serialization.codecs.ListCodec.encode
+  4.6%  jp.oror.reborn.citadel.CitadelSites.bind
+  4.5%  jp.oror.reborn.citadel.CitadelEvents.load
+  2.7%  jp.oror.reborn.citadel.CitadelSites.glance
+  2.0%  jp.oror.reborn.citadel.CitadelSites.survey
+  1.4%  jp.oror.reborn.metro.MetroGate.findGenerationPoint
+  1.3%  com.mojang.serialization.MapCodec$MapCodecCodec.encode
+  1.2%  jp.oror.reborn.metro.MetroPlan$Op.crossings
+  1.2%  jp.oror.reborn.metro.MetroTest.gate
+  1.2%  com.mojang.serialization.codecs.RecordCodecBuilder$2.encode
+  1.1%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$4.encode
+  1.1%  com.mojang.serialization.MapCodec$2.encode
+  1.1%  com.mojang.serialization.codecs.FieldEncoder.encode
+  1.0%  com.mojang.serialization.codecs.ListCodec.encode
+  0.9%  com.mojang.serialization.DataResult$Success.flatMap
+  0.7%  com.mojang.serialization.Codec$4.encode
   0.7%  jp.oror.reborn.metro.MetroTest.live
-  0.7%  jp.oror.reborn.metro.MetroLand.purgatory
-  0.5%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
-  0.5%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
-  0.5%  com.mojang.serialization.Codec$4.encode
-  0.5%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
-  0.5%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
-  0.5%  com.mojang.serialization.Codec$1.encode
-  0.5%  com.mojang.serialization.DataResult$Success.flatMap
-  0.4%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
+  0.6%  com.mojang.serialization.Codec$1.encode
+  0.5%  com.mojang.serialization.codecs.KeyDispatchCodec.encode
+  0.5%  jp.oror.reborn.metro.MetroLand.noise
+  0.4%  com.serilum.oreharvester_common_neoforge.processing.PickaxeWhitelist.processPickaxeWhitelist
+  0.4%  com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  0.4%  com.serilum.oreharvester_common_neoforge.events.WorldEvents.onWorldLoad
   0.4%  com.serilum.treeharvester_common_neoforge.events.WorldEvents.onWorldLoad
-  0.4%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
-  0.4%  jp.oror.reborn.ci.WorldShot.take
   0.4%  com.serilum.treeharvester_common_neoforge.processing.ConfigLists.processConfigLists
-  0.4%  com.mojang.serialization.DataResult.apply2stable
-  0.3%  com.mojang.serialization.DataResult$Instance.ap2
+  0.4%  com.serilum.treeharvester.neoforge.events.NeoForgeWorldEvents.onWorldLoad
+  0.3%  com.serilum.oreharvester_common_neoforge.util.Util.isInIdList
   0.3%  com.serilum.treeharvester_common_neoforge.util.Util.isInIdList
-  0.3%  com.mojang.serialization.RecordBuilder$AbstractStringBuilder.add
-  0.3%  jp.oror.reborn.metro.MetroLife.people
-  0.3%  jp.oror.reborn.metro.MetroLife.tick
-  0.2%  jp.oror.reborn.metro.MetroLife.put
-  0.2%  jp.oror.reborn.metro.MetroLife.one
-  0.2%  jp.oror.reborn.metro.MetroLand.noise
-  0.1%  com.mojang.serialization.Encoder$2.encode
-  0.1%  org.objectweb.asm.tree.ClassNode.accept
-  0.1%  org.objectweb.asm.tree.MethodNode.accept
-  0.1%  com.mojang.serialization.codecs.OptionalFieldCodec.encode
-  0.1%  com.mojang.serialization.Decoder.parse
-  0.1%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
-  0.1%  jp.oror.reborn.royal.RoyalGuns.tick
-  0.1%  jp.oror.reborn.king.SummoningChamber.build
-  0.1%  jp.oror.reborn.king.SummoningChamber.opened
-  0.1%  com.mojang.serialization.ListBuilder$Builder.build
-  0.1%  com.mojang.serialization.codecs.KeyDispatchCodec.lambda$encode$6
-  0.1%  com.mojang.serialization.MapDecoder.lambda$compressedDecode$1
-  0.1%  com.mojang.serialization.MapCodec$MapCodecCodec.decode
-  0.1%  com.mojang.serialization.MapCodec$2.decode
-  0.1%  com.mojang.serialization.MapDecoder.compressedDecode
-  0.1%  com.mojang.serialization.Codec$2.decode
-  0.1%  com.mojang.serialization.Decoder$1.decode
-  0.1%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.3%  com.mojang.serialization.Decoder.parse
+  0.3%  com.mojang.serialization.MapDecoder.lambda$compressedDecode$1
+  0.3%  com.mojang.serialization.MapCodec$MapCodecCodec.decode
+  0.3%  com.mojang.serialization.Codec$2.decode
+  0.3%  com.mojang.serialization.MapDecoder.compressedDecode
+  0.3%  jp.oror.reborn.ci.WorldShot.take
+  0.3%  com.mojang.serialization.Encoder$2.encode
+  0.2%  com.mojang.serialization.Decoder$1.decode
+  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder$2.decode
+  0.2%  com.mojang.serialization.MapCodec$2.decode
+  0.2%  com.mojang.serialization.DataResult$Instance.ap2
+  0.2%  com.mojang.serialization.Encoder$2.lambda$encode$0
+  0.2%  com.mojang.serialization.DataResult.apply2stable
+  0.2%  com.mojang.serialization.codecs.RecordCodecBuilder$Instance$3.decode
+  0.2%  com.mojang.serialization.codecs.FieldDecoder.decode
+  0.2%  jp.oror.reborn.metro.MetroGenerator.plan
+  0.2%  com.mojang.serialization.ListBuilder$Builder.build
+  0.2%  com.mojang.serialization.RecordBuilder$AbstractStringBuilder.add
+  0.2%  com.mojang.serialization.Decoder$2.decode
+  0.2%  jp.oror.reborn.metro.MetroPlan.lambda$of$0
+  0.2%  jp.oror.reborn.metro.MetroPlan.of
+  0.2%  jp.oror.reborn.metro.MetroPlan.<init>
+  0.2%  com.mojang.serialization.codecs.ListCodec.lambda$decode$2
+  0.2%  com.mojang.serialization.codecs.ListCodec.decode
+  0.1%  com.mojang.serialization.codecs.KeyDispatchCodec.lambda$new$0
+  0.1%  com.mojang.serialization.codecs.KeyDispatchCodec.getCodec
 
 == anywhere in the stack (inclusive), Minecraft
- 94.2%  net.minecraft.server.MinecraftServer.runServer
- 94.1%  net.minecraft.server.MinecraftServer.lambda$spin$2
- 87.6%  net.minecraft.server.MinecraftServer.tickServer
- 14.3%  net.minecraft.server.MinecraftServer.tickChildren
- 14.3%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
- 13.8%  net.minecraft.server.level.ServerLevel.tick
- 11.6%  net.minecraft.server.level.ServerChunkCache.tick
- 11.1%  net.minecraft.server.level.ChunkMap.tick
- 11.1%  net.minecraft.server.level.ChunkMap.processUnloads
- 10.6%  net.minecraft.server.level.ChunkMap.save
- 10.6%  net.minecraft.world.level.chunk.storage.ChunkSerializer.write
- 10.5%  net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12
-  8.8%  net.minecraft.world.level.chunk.PalettedContainer.lambda$codec$5
-  8.8%  net.minecraft.world.level.chunk.PalettedContainer.pack
-  7.6%  net.minecraft.world.level.chunk.PalettedContainer.swapPalette
-  7.6%  net.minecraft.world.level.chunk.PalettedContainer.lambda$pack$11
-  6.5%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
-  6.4%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
-  5.7%  net.minecraft.server.dedicated.DedicatedServer.initServer
-  5.6%  net.minecraft.server.MinecraftServer.createLevels
-  5.5%  net.minecraft.server.MinecraftServer.loadLevel
-  4.7%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
-  4.7%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
-  4.6%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
-  4.5%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
-  4.1%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
-  4.0%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
-  3.8%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
-  3.8%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
-  3.8%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
-  3.5%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
-  3.1%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
-  3.0%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
+ 93.4%  net.minecraft.server.MinecraftServer.runServer
+ 93.3%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 87.0%  net.minecraft.server.MinecraftServer.tickServer
+ 15.7%  net.minecraft.server.MinecraftServer.tickChildren
+ 15.7%  net.minecraft.server.dedicated.DedicatedServer.tickChildren
+ 15.3%  net.minecraft.server.level.ServerLevel.tick
+ 13.2%  net.minecraft.server.level.ServerChunkCache.tick
+ 12.4%  net.minecraft.server.level.ChunkMap.tick
+ 12.3%  net.minecraft.server.level.ChunkMap.processUnloads
+ 11.9%  net.minecraft.server.level.ChunkMap.save
+ 11.8%  net.minecraft.world.level.chunk.storage.ChunkSerializer.write
+ 11.5%  net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12
+ 10.0%  net.minecraft.world.level.chunk.PalettedContainer.lambda$codec$5
+ 10.0%  net.minecraft.world.level.chunk.PalettedContainer.pack
+  6.4%  net.minecraft.world.level.chunk.HashMapPalette.getEntries
+  6.2%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
+  6.2%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
+  5.3%  net.minecraft.server.dedicated.DedicatedServer.initServer
+  5.2%  net.minecraft.server.MinecraftServer.createLevels
+  5.1%  net.minecraft.server.MinecraftServer.loadLevel
+  4.5%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
+  4.3%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+  4.2%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+  4.1%  net.minecraft.world.level.levelgen.DensityFunctions$MarkerOrMarked.mapAll
+  3.7%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.fillArray
+  3.7%  net.minecraft.world.level.levelgen.NoiseChunk.fillSlice
+  3.5%  net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll
+  3.5%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.fillArray
+  3.3%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.mapAll
+  3.3%  net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
+  3.2%  net.minecraft.util.CubicSpline$Multipoint.mapAll
+  3.2%  net.minecraft.util.CubicSpline$Multipoint.lambda$mapAll$3
+  3.1%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.fillArray
+  3.1%  net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll
+  3.1%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
+  3.0%  net.minecraft.world.level.levelgen.DensityFunctions$TransformerWithContext.fillArray
   2.8%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
-  2.8%  net.minecraft.world.level.entity.EntityTickList.forEach
-  2.8%  net.minecraft.server.level.ServerLevel.lambda$tick$2
-  2.8%  net.minecraft.world.level.Level.guardEntityTick
-  2.8%  net.minecraft.server.level.ServerLevel.tickNonPassenger
-  2.7%  net.minecraft.world.level.levelgen.NoiseChunk.wrap
-  2.7%  net.minecraft.util.CubicSpline$Multipoint.mapAll
+  2.6%  net.minecraft.world.level.levelgen.synth.NormalNoise.getValue
+  2.6%  net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue
+  2.6%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
 
 == what the busiest calls spend their time in (callee, share of all samples) and who calls them
   0.1%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
           0.1%  -> jp.oror.reborn.royal.RoyalGuns.tick
           0.1%  <- net.minecraft.world.entity.Mob.serverAiStep
-  0.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          0.1%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-          0.1%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
-          0.1%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
-          0.1%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
-  0.0%  jp.oror.reborn.AdaptiveCombat.tick
-          0.0%  -> jp.oror.reborn.VillageAI.tick
+  0.0%  jp.oror.reborn.VillagerLife.tick
+          0.0%  -> java.lang.ClassLoader.loadClass
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  -> jp.oror.reborn.VillageVehicles.tick
           0.0%  <- net.neoforged.bus.ConsumerEventHandler.invoke
+  0.1%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          0.1%  -> net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+          0.0%  -> net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          0.1%  <- net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath
+          0.0%  <- net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo
+  0.0%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getNearbyAttractingMagnets
+          0.0%  -> com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.attachesToMagnets
+          0.0%  -> state = "STATE_RUNNABLE"
+          0.0%  <- net.minecraft.world.entity.Entity.handler$bmo001$alexscaves$ac_tick
+  0.1%  jp.oror.reborn.AdaptiveCombat.tick
+          0.0%  -> jp.oror.reborn.MobLevels.refresh
+          0.0%  -> jp.oror.reborn.VillageAI.tick
+          0.0%  -> jp.oror.reborn.MobLevels.initialize
+          0.0%  -> java.lang.ClassLoader.loadClass
+          0.1%  <- net.neoforged.bus.ConsumerEventHandler.invoke
