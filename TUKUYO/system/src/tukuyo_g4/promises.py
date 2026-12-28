@@ -87,9 +87,13 @@ class Stay:
         o,due,tr=s._options(d)
         if s.met:o=s._where(o)
         a,b,near,why=M.ponder([x[2] for x in o],s.c);s.did=a
-        if s.now:                                                 # r47: in the mood it is always in, would it have done something else?
-            k=M.ponder([x[2] for x in o],{**s.calm,**({'liked':s.c['liked']} if 'liked' in s.c else {})})[0];s.other=None if o[k][:2]==o[a][:2] else [o[k][0],*([o[k][1]['who'] if o[k][0]=='keep' else o[k][1]] if o[k][0] in ('keep','help','amends') else [])]
+        if s.now:                                                 # r47: in the mood it is always in, what would it have done, and whom would it have asked for another day first?
+            k,j,n,_=M.ponder([x[2] for x in o],{**s.calm,**({'liked':s.c['liked']} if 'liked' in s.c else {})});s.quiet=s._did(o[k]),s._moves(o[k],None if j is None else o[j],n)
         return o,due,tr,o[a],None if b is None else o[b],near
+    def _did(s,x):return [x[0],*([x[1]['who'] if x[0]=='keep' else x[1]] if x[0] in ('keep','help','amends') else [])]
+    def _moves(s,a,b,near):
+        """the promise it would like to have on another day, when it is torn"""
+        return next((x[1] for x in (b,a) if x[0]=='keep' and not x[1].get('moved')),None) if near<M.TORN and b is not None and a[0]!='rest' and b[0]!='rest' else None
     def _there(s,what,x,n=0):
         """what would be around it, did it do this"""
         who=[s.names[x['who'] if what=='keep' else x]] if what in ('keep','help','amends') else []
@@ -122,7 +126,7 @@ class Stay:
         w=s.w;s.t=t=w['day'];s.today=[];s.felt=0.0;s.r={'day':t,'said':{}};s.steps.append(s.r);s.r['brings']=d=s.folk.brings(t,w);z=V.place(s.e['seed']);w['stores']=max(-5.0,round(w['stores']-z['takes'],6))
         for i in range(4):
             if s._here(i) and not (i==0 and 'with' in s.e) and V.person(s.e['seed'],i)['leaves']==t:s._gone(i,'moved')
-        w['due']=[p for p in w['due'] if s._here(p['who'])];s.c=s.calm=M.cares(s.soul,w['stores'],s.rel);s.mood=dict(s.heart);s.other=None;th=d.get('theirs')
+        w['due']=[p for p in w['due'] if s._here(p['who'])];s.c=s.calm=M.cares(s.soul,w['stores'],s.rel);s.mood=dict(s.heart);s.other=s.quiet=None;th=d.get('theirs')
         if s.now:
             from tukuyo_v978.heart_loop import AT_FIRST
             s.used=dict(w.get('mood') or AT_FIRST);s.c=M.stirred(s.c,s.soul,s.mood,s.used);w['mood']={m:round(x+M.SETTLES*(s.mood[m]-x),6) for m,x in s.used.items()}
@@ -134,11 +138,12 @@ class Stay:
                 q['owes']+=th['size'];s.r['forgave']=fg=s.c[f'p{i}']*(0.5+trust_record(s.soul,s.rel[i]))>.45*q['owes']
                 if fg:q['owes']=0;s._live('forgave',.3,.2,'g4:village/forgave',s.rel[i])
         o,due,tr,a,b,near=s._choose(d);s.r['torn']=torn=near<M.TORN and b is not None and a[0]!='rest' and b[0]!='rest'
-        if torn:
-            p=next((x[1] for x in (b,a) if x[0]=='keep' and not x[1].get('moved')),None)
-            if p:
-                s.r['asked_to_move']=[p['who'],ok:=bool(s._asks(p['who'],'moves'))]
-                if ok:p['due']=t+2;p['moved']=True;o,due,tr,a,b,near=s._choose(d)
+        p=s._moves(a,b,near);calm=s.quiet
+        if p:
+            s.r['asked_to_move']=[p['who'],ok:=bool(s._asks(p['who'],'moves'))]
+            if ok:p['due']=t+2;p['moved']=True;o,due,tr,a,b,near=s._choose(d)
+        if s.now:                                                 # had it asked somebody whom it did not ask, it cannot know what that one would have said
+            q=(s.quiet if calm[1] is p else (None,)) if calm[1] else calm;s.other=q[0] if q[0]!=s._did(a) else None
         s.r.update(near=near,why=M.why([y[2] for y in o],s.c));a,b=(y and (y[0],y[1],{k:v for k,v in y[2].items() if k!='liked'}) for y in (a,b));what,x,f=a;s.r.update(did=what,**({'who':x['who'] if what=='keep' else x} if what in ('keep','help','amends') else {}),**({'over':b[0]} if b else {}));dif,stake=M.gave_up(f,b[2]) if b and b[0]!='rest' and what!='rest' else ({},0.0)
         for p in due:
             i=p['who'];q=w['people'][i]

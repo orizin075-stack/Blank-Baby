@@ -6,6 +6,7 @@ As in r46 it compares only days on which it did the same, with the same person. 
   either    two things that were nearly always there together explain the days equally well: it does not choose one, it says that it cannot tell
   since     what a thing does can change. When the days with it are no longer as they were, it looks for the day since which, and what holds now is told
             by the days since; what held before is not forgotten, and not mixed with it
+  shaky     long before it is sure that a thing has changed it may look so: then it holds neither that it is as it was, nor that it is not
   young     with few days a chance difference looks sure among so many things: the fewer the days, the more it takes
 
 Pure functions over days as they can be written in JSON; the same days give the same answer.
@@ -14,7 +15,7 @@ from __future__ import annotations
 import math
 
 SURE,YOUNG,WORTH,NOTHING,EACH,EVERY=3.2,18.0,0.05,0.08,8,10      # so many times the doubt is sure, and so much more with few days (divided by them); less is not worth a word; up to so much may be nothing; on so many days with and without; it looks again after so many days
-TURNED,KNOWN,MUCH,SIDE,TURNS=5.5,4.0,0.1,5,3                                         # so many times the doubt the days with it have changed (so many when it is a thing that mattered: one question, not one of many); on so many days before and since; so often at most
+TURNED,KNOWN,SHAKY,MUCH,SIDE,TURNS=5.5,4.0,0.7,0.1,5,3                                         # so many times the doubt the days with it have changed (so many when it is a thing that mattered: one question, not one of many); from so much of it on it is no longer sure; on so many days before and since; so often at most
 def _solve(A,b):
     n=len(b);M=[[*A[i],b[i]] for i in range(n)]
     for i in range(n):
@@ -79,6 +80,12 @@ def compare(days):
             found.append(max(z,key=lambda c:(round(z[c],6),f.look(c,found)[0]>0,-f.names.index(c))))
             for c in list(found):                                # each once more, now that the others are there
                 if c[0]!=ALL and not sure(c,found):found.remove(c)
+        # one place there is every day: that the pond is bad and that all places but the pond are good explain the days alike. It takes what says less
+        for ps in ({h[i] for h,_ in days} for i in (1,2,3)):
+            b=f.fit(found)[0];v={c:b.get(c,0.0) for c in columns if c[0] in ps and (c in found or sum(columns[c])>=SIDE)};size=lambda m:sum(abs(x-m) for x in v.values());m=min(v.values(),key=lambda m:(round(size(m),9),abs(m)),default=0.0)
+            if size(0.0)-size(m)>=WORTH:
+                less=[*[c for c in found if c not in v],*[c for c in columns if c in v and abs(v[c]-m)>=WORTH]];less=[c for c in less if c[0]==ALL or sure(c,less)];g=f.fit(less)
+                if len(less)<=len(found) and g is not None and g[1]<=1.02*f.fit(found)[1]:found=less
         # has what one of them does changed? the days with it, in their order, against what they should be. What stopped being bad looks, from the
         # other places, as if all of those had turned bad: of what may have turned that one is taken after which the least is left to explain
         if sum(map(len,turn.values()))+len(life)<TURNS:
@@ -100,6 +107,8 @@ def compare(days):
                     c=last(k);g=_Fit(days,{**{x:columns[x] for x in found if x!=c},(k,8):[q if i<at else 0.0 for i,q in enumerate(columns[c])],(k,9):[q if i>=at else 0.0 for i,q in enumerate(columns[c])]});w=g.fit(g.names);return w[1] if w else left
                 z=min(may,key=lambda z:(round(rest(z),9),z[1]!=ALL,z[1]))
                 (life if z[1]==ALL else turn.setdefault(z[1],[])).append(z[2]);continue
+            shaky={z[1] for z in may if z[0]>=SHAKY}
+        else:shaky=()
         break
     out={}
     for k in ks:
@@ -110,6 +119,7 @@ def compare(days):
                 if o in found or o[0]==ALL or o!=last(o[0]):continue
                 if not sure(c,[*[q for q in found if q!=c],o],2.0) and sure(o,[q for q in found if q!=c]) and (f.look(o,[q for q in found if q!=c])[0]>0)==(d>0):alike.append(o[0])      # as good, or as bad: not that the hill is bad where the pond is good
             if alike:x.update({'is':'either','or':sorted(alike)})
+            elif k in shaky:x.update({'is':'unknown','shaky':True})      # it looks as if this had changed, and is not sure yet: then it does not say that it still holds
         elif min(a,b)>=EACH and abs(d)+2*e<NOTHING:x['is']='luck'
         if k in turn:
             w=(k,c[1]-1);x['since']=turn[k][-1];x['was']=round(f.look(w,found)[0],3)
@@ -135,7 +145,7 @@ class Knows:
     def lived(s,here,felt):
         s.days.append((here,felt))
         if len(s.days)%EVERY==0:s._look()
-    def about(s,k):x=s.here.get(k);return x if x and x['is']!='unknown' else s.old.get(k) or x or {'is':'unknown','by':0.0,'with':0,'without':0}
+    def about(s,k):x=s.here.get(k);return x if x and (x['is']!='unknown' or 'shaky' in x) else s.old.get(k) or x or {'is':'unknown','by':0.0,'with':0,'without':0}
     def of(s,k):x=s.about(k);return [x['is'],x['by'],x['with'],x['without']]
     def worth(s,ts):
         """how much better or worse a day is where these are, as far as it knows (of two of which it cannot tell which it is, each a share)"""

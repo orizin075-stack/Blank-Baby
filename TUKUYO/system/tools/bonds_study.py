@@ -30,7 +30,7 @@ HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/
 import luck_study as Z
 from luck_study import Q,S,R,L,M,P,V,W,H,T,D,newborn,stranger,tally,paired,_copy,_heart,_events,_audits,Person,journal,clauses,parts,BACK,VILLAGE
 from tukuyo_g4 import causes as C
-SEED='r47 judge';KINDS=Z.KINDS
+SEED='r47 judge 2';KINDS=Z.KINDS
 def seeds(n,what=''):Z.SEED=SEED;return Z.seeds(n,what)
 def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enumerate(seeds(n,what)) if k%m==i-1]
 def life(sd,days=200,cls=P.Stay,frm=None,before=(),folk=None):
@@ -98,6 +98,8 @@ def check(lines,told,looked,before=None,earlier=None,soul=None):
                 out.append((m[0],k0 in (ps or ()) and bool(so)));t=t[m.end():]
             m=re.fullmatch(r'(前の村で、)?同じことをした日どうしで、くらべました。(.+?)（(\d+)日）は、そうでない日（(\d+)日）(より、いい日でした。それのおかげだと思います|より、よくない日でした|と、ほとんど変わりませんでした。(.+?)は、たまたま、そこにあっただけだと思います)。',t)
             if m:k=BACK.get(m[2]);out.append((t,k in (ps or ()) and (k0 in (None,k)) and (m[6] is None or m[6]==k) and compared(k,int(m[3]),int(m[4]),'いい' if 'より、いい' in m[5] else 'よくない' if 'よくない' in m[5] else '',told.names[:-1] if m[1] or old else [last])));continue
+            m=re.fullmatch(r'(前の村で、)?(.+?)は、(いい日|よくない日)でしたが、このごろは、変わってきたかもしれません。まだ、分かりません。',t)
+            if m:k=BACK.get(m[2]);out.append((t,k in (ps or ()) and any(wavers(told,v,k,m[3]=='いい日',turns[v].get(k,[])) for v in (told.names[:-1] if m[1] or old else [last]))));continue
             m=re.fullmatch(r'(.+?)のおかげか、たまたまかは、まだ、くらべられるほどの日がなくて、分かりません。',t)
             if m:out.append((t,m[1] in (ps or ())));continue
             m=re.fullmatch(r'(前の村で、)?(.+?)か、どちらかの(おかげで、いい日になりました|せいで、よくない日になりました)。いつも、いっしょだったので、どちらなのかは、分かりません。',t)
@@ -122,6 +124,14 @@ def check(lines,told,looked,before=None,earlier=None,soul=None):
 def changed(told,v,k,since):
     """were the days with it another thing before that day than since? by how they felt, by themselves"""
     a=told.fit(v,{k:[since]})[0];return abs(a.get((k,1),0)-a.get((k,0),0))>=.07
+def wavers(told,v,k,good,since):
+    """were the days with it good (bad), all together, and is there a day before and since which they were another thing?"""
+    a=told.fit(v,{k:since} if since else {})[0].get((k,len(since)),0);ds=[i for i,r in enumerate(r for r in told.rows if r[1]==v) if k in r[5][1:4] and i>=(since or [0])[-1]]
+    if not (a>.02 if good else a<-.02):return False
+    for d in ds[5:-4]:
+        b=told.fit(v,{k:[*since,d]})[0]
+        if abs(b.get((k,len(since)+1),0)-b.get((k,len(since)),0))>=.07:return True
+    return False
 def hearts(ev):
     """what its heart does to its choices, by the law as it is written down"""
     w={}

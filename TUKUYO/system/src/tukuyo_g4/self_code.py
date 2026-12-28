@@ -383,7 +383,7 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
     if with_it.get('fault'):return finish('refused','trial',['TRIAL:'+with_it['fault']])
     trial={'base':base['answers'],'with':with_it['answers']}
     m=_measure(trial,own_texts,list(tests))
-    reasons=[];untold=_not_to_be_told(data)
+    reasons=[];new=[];untold=_not_to_be_told(data)
     if untold:
         n=sum(t in untold and trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None for i,t in enumerate(own_texts))
         m['own_read_now']-=n
@@ -399,12 +399,12 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
             from .rivals import amounts,leaves_its_rule,rivals,telling,varied           # r46: each of them alone may prove something, and all of them together nothing
             rows=[(amounts(t),_gold(gold[t])) for t in new];q=None
             if all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1 and len(rivals((z:=varied(rows))[1]))>1:reasons.append('ANOTHER_RULE_FITS:%d'%len(new));q=telling(new[0],z[1],z[0])
-            if not reasons and all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1:
-                use,few=varied(rows);q=leaves_its_rule(source,new,few,use)      # r47
-                if q:reasons.append('LEAVES_ITS_RULE')
             if q:rec['would_tell']=q                              # the problem it would like to be told the answer of
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])
+    if not reasons and new and all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1:      # r47: right in all it was shown; does it keep its rule beyond that?
+        use,few=varied(rows);q=leaves_its_rule(source,new,few,use)
+        if q:reasons.append('LEAVES_ITS_RULE');rec['would_tell']=q
     if reasons:return finish('refused','decide',reasons,m)
     o['entries']['active'].append({**cand,'adopted_seq':rec['seq'],'adopted_utc':rec['utc']})
     res=finish('adopted','adopt',[],m)

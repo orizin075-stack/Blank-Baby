@@ -85,3 +85,20 @@ def _broken(child,tmp_path,St,f):d=tmp_path/'t';shutil.copytree(child,d);st=St.S
 def test_a_changed_telling_is_seen(child,tmp_path,f):assert _broken(child,tmp_path,T,lambda e:f(e['mine']['tellings'][-1]))
 @pytest.mark.parametrize('f',[lambda z:z['heart'].update(threat=.9),lambda z:z.pop('heart'),lambda z:z.update(knows=True),lambda z:z['days'][5].update(calm=['rest'])])
 def test_a_changed_stay_is_seen(child,tmp_path,f):assert _broken(child,tmp_path,P,lambda e:f(e['village#24']['stays'][-1]))
+# ------------------------------------------------------------------ found by the first judgement (section 5.6)
+def _life(what,n,k):
+    was=Z.SEED;Z.SEED='r47 judge'                                 # the seeds of the first judgement
+    try:return Z.life(Z.seeds(n,what)[k],200)
+    finally:Z.SEED=was
+def test_of_what_there_is_one_every_day_it_takes_what_says_less():
+    r=random.Random(3);ds=[]
+    for _ in range(160):p=r.choice(V.PLACES[:4]);ds.append((['ひとり',p,r.choice(V.THINGS[:4]),r.choice(V.SKIES)],-.2*(p==V.PLACES[0])+r.gauss(0,.04)))
+    c=C.compare(ds);assert c[V.PLACES[0]]['is']=='worse' and all(c[p]['is']=='luck' for p in V.PLACES[1:4])
+    x=_life('said',400,180);m=V.matters_at(x.folk.seed,199);assert m=={'池':-.2,'丘':-.2};assert {k:v['is'] for k,v in C.compare(x.knows.days).items() if v['is'] in ('because','worse')}=={k:'worse' if v<0 else 'because' for k,v in m.items()}      # it had said that all the places but the pond were good
+def test_what_a_calm_one_would_have_done_is_said_only_if_it_can_know():
+    f=lambda:Days({0:{**ask(1,2,1)},1:{'trouble':{'who':0,'size':2}}},moves=True);x=stay(folk=f(),knows=C.Knows());x.live();x.soul['stirs']={'threat/people':2.};x.heart['threat']=1.;x.w['mood']['threat']=0.;y=copy.deepcopy(x);y.soul.pop('stirs');r,q=x.live(),y.live()
+    assert r['did']=='help' and ('calm' in r)==('asked_to_move' not in q) and (not 'calm' in r or r['calm'][0]==q['did'])
+def test_it_is_not_sure_any_more_before_it_is_sure_that_it_changed():
+    a=days(150,['歌']);b=[(h,v-.1*('歌' in h)) for h,v in days(60,['歌'],seed=2)];seen=[(lambda x:'changed' if 'since' in x else 'shaky' if 'shaky' in x else x['is'])(C.compare(a+b[:n])['歌']) for n in range(15,40)]
+    assert seen[0]=='because' and seen[-1]=='changed' and seen.index('shaky')<seen.index('changed')
+    k=C.Knows([('v',h,v) for h,v in a+b[:15+seen.index('shaky')]]).at('v');k.here=C.compare(k.days);assert k.about('歌').get('shaky') and k.worth(['歌'])==0 and '変わってきたかもしれません' in D._held('歌',{**k.about('歌'),'here':True})

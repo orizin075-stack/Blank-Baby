@@ -144,7 +144,7 @@ def looked(events,villages,ds,v=2):
     from . import causes
     b=before(events,villages);names=list(dict.fromkeys(x for x,_,_ in b));k=causes.Knows(b);k.at(names[-1] if names else '');k.here=causes.compare(k.days)      # when it is asked it looks at all of them
     sure=[[n,t,x] for n in names for t,x in causes.compare(k.vs[n]).items() if x['is'] in ('because','worse')]
-    return {'v':2,'days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:{**k.about(p),'here':k.here.get(p,{'is':'unknown'})['is']!='unknown' or p not in k.old} for d in ds for p in world(d[0])},'sure':sure}
+    return {'v':2,'days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:{**k.about(p),'here':(q:=k.here.get(p,{'is':'unknown'}))['is']!='unknown' or 'shaky' in q or p not in k.old} for d in ds for p in world(d[0])},'sure':sure}
 MOOD={('threat',1):'不安なとき',('valence',1):'うれしいとき',('valence',-1):'つらいとき',('arousal',1):'気持ちがたかぶっているとき',('trust',1):'人を信じているとき',('trust',-1):'人を信じられないとき'}
 WHAT={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};HALF,MARK=0.5,0.2      # so far from at rest; so much more or less (log) is worth a word
 def moods(soul):
@@ -162,6 +162,7 @@ def _held(k,x):
     """what it holds of a thing now, how it was before, and that it may be another: in words"""
     w='' if x['here'] else '前の村で、';how=x['is'];turned=f"{w}{x['since']+1}日目ごろから、変わりました。それまでは、{_day_with(k)}は、{'いい日でした' if x['was']>=.05 else 'よくない日でした' if x['was']<=-.05 else 'ふつうの日でした'}。そのあとの日々で、" if 'since' in x else ''
     if turned:w=''
+    if 'shaky' in x:return turned+f"{w}{_day_with(k)}は、{'いい日' if x['by']>0 else 'よくない日'}でしたが、このごろは、変わってきたかもしれません。まだ、分かりません。"
     if how=='unknown':return turned.removesuffix('そのあとの日々で、')+f'{k}のおかげか、たまたまかは、まだ、くらべられるほどの日がなくて、分かりません。'
     if how=='either':return turned+f"{w}{k}か、{'か、'.join(x['or'])}か、どちらかの{'おかげで、いい日になりました' if x['by']>0 else 'せいで、よくない日になりました'}。いつも、いっしょだったので、どちらなのかは、分かりません。"
     return turned+f"{w}同じことをした日どうしで、くらべました。{_day_with(k)}（{x['with']}日）は、そうでない日（{x['without']}日）"+('より、いい日でした。それのおかげだと思います。' if how=='because' else 'より、よくない日でした。' if how=='worse' else f'と、ほとんど変わりませんでした。{k}は、たまたま、そこにあっただけだと思います。')
