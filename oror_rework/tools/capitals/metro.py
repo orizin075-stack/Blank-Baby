@@ -52,7 +52,7 @@ class City:
         self.name, self.half, self.n, self.low, self.high, self.rock = name, half, 2 * half, low, high, rock
         self.H = np.full((self.n, self.n), VOID, np.int16); self.B = np.full((self.n, self.n), low, np.int16); self.C = np.zeros((self.n, self.n), np.uint16)
         self.pal, self.pid = ['air'], {'air': 0}; self.cols, self.cid = [()], {(): 0}; self.tpl, self.places = {}, []
-        ax = np.arange(self.n) - half; self.X, self.Z = np.meshgrid(ax, ax); self.kind = np.zeros((self.n, self.n), np.uint8); self.ops = []; self.OH = np.full((self.n, self.n), VOID, np.int16); self.OC = np.zeros((self.n, self.n), np.uint16); self.landcols = []
+        ax = np.arange(self.n) - half; self.X, self.Z = np.meshgrid(ax, ax); self.kind = np.zeros((self.n, self.n), np.uint8); self.ops = []; self.tabs = {}; self.OH = np.full((self.n, self.n), VOID, np.int16); self.OC = np.zeros((self.n, self.n), np.uint16); self.landcols = []
 
     def st(self, s):
         s = join(*split(s))
@@ -104,7 +104,7 @@ class City:
             if rise: self.H[box] = np.where(m, rise[0] + ((s - lo) if rise[2] > 0 else (hi - s)) // rise[1], self.H[box])
             if heights and heights.get(k) is not None: self.H[box] = np.where(m, heights[k], self.H[box]); out[str(k)]['h'] = int(heights[k])
             if deep and deep.get(k) is not None: self.B[box] = np.where(m, np.maximum(self.low, self.H[box].astype(int) - deep[k]), self.B[box]); out[str(k)]['d'] = int(deep[k])
-        self.kind[box] = np.where(np.isin(was, list(tabs)), kind, was); self.ops.append(dict(t='band', x=int(axis == 'x'), at=at, half=half, lo=lo, hi=hi, k=kind, tabs=out, r=list(rise) if rise else None))
+        self.kind[box] = np.where(np.isin(was, list(tabs)), kind, was); key = json.dumps(out); self.tabs.setdefault(key, len(self.tabs)); self.ops.append(dict(t='band', x=int(axis == 'x'), at=int(at), half=int(half), lo=int(lo), hi=int(hi), k=kind, tabs=self.tabs[key], r=list(rise) if rise else None))
 
     def over(self, mask, runs, h=None):
         """Painted by hand, on top of all rules (kept as a map: only for what no rule can say)."""
@@ -169,6 +169,9 @@ class City:
             f.write(np.array(self.places, '<i4').reshape(-1, 5).tobytes())
 
     # ------------------------------------------------------------------------------------------------ for the game
+    def samples(self, n=3000):
+        r = np.random.default_rng(7); i, k = r.integers(0, self.n, n), r.integers(0, self.n, n); return np.stack([i - self.half, k - self.half, self.H[k, i], self.B[k, i], self.C[k, i]], 1).astype(int).reshape(-1).tolist()
+
     def pack(self, path):
         """metro/<name>.omt: a head in JSON (palette, columns, drawings, places), then the maps in tiles of 256 and the drawings, each packed by itself."""
         z = lambda b: lzma.compress(b, format=lzma.FORMAT_ALONE, filters=[dict(id=lzma.FILTER_LZMA1, dict_size=1 << 18, lc=3, lp=0, pb=0, mode=lzma.MODE_NORMAL, nice_len=273, mf=lzma.MF_BT4, depth=512)]); blobs, off = [], [0]
@@ -184,7 +187,7 @@ class City:
         for n, t in T:
             a = t['cells']; h, d, w = a.shape; u, inv = np.unique(a, return_inverse=True); inv = inv.reshape(-1); wide = len(u) > 256
             tp.append(dict(n=n, s=[w, h, d], b=add(inv.astype('<u2').tobytes() if wide else inv.astype(np.uint8).tobytes()), u=[int(v) for v in u], be=[[*at, v] for at, v in t['be']]))
-        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, places=[v for p in self.places for v in p], blobs=off), separators=(',', ':')).encode()
+        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), places=[v for p in self.places for v in p], blobs=off), separators=(',', ':')).encode()
         hz = z(head); out = b'OMT1' + struct.pack('>i', len(hz)) + hz + b''.join(blobs); open(path, 'wb').write(out); return len(out), len(hz), sum(len(b) for b in blobs)
 
 

@@ -43,35 +43,36 @@ public final class MetroPlan {
     public record Tile(short[] h, short[] b, short[] c) {
     }
 
+    /** What a band lays on one kind of ground: a column for each distance from its edge and each step along it, how high (VOID: as it was), how deep (-1: all the way). */
+    private record Tab(int[] m, int wide, int high, int deep) {
+        static Tab[] read(JsonObject j) {
+            Tab[] t = new Tab[8];
+            for (Map.Entry<String, JsonElement> e : j.entrySet()) {
+                JsonObject o = e.getValue().getAsJsonObject();
+                t[Integer.parseInt(e.getKey())] = new Tab(ints(o.get("m")), o.get("w").getAsInt(), o.has("h") ? o.get("h").getAsInt() : VOID, o.has("d") ? o.get("d").getAsInt() : -1);
+            }
+            return t;
+        }
+    }
+
     /**
-     * Something drawn by a rule (the same as City.poly, stroke and band in tools/capitals/metro.py). Each place has a kind: 0 the wild land, 1 the city's ground, 2 water or fire in it, 3 a wall; a later rule may be for some of
+     * Something drawn by a rule (the same as City.poly, stroke and band in tools/capitals/metro.py). Each place has a kind: 0 the wild land, 1 the city's ground, 2 water or fire in it, 3 a wall, 4 a great road, 5 a square; a later rule may be for some of
      * them only. An entry of a table is a column, or -1: left as it is.
      */
-    private record Op(char what, int[] p, int h, boolean high, int kind, int a, int b, int every, boolean closed, boolean signed, int v0, int wide, int[] table, int[] on, int start, boolean alongX, int half, int[][] tabs, int[] tabWide,
-                      int[] tabHigh, int[] tabDeep, int deep, int[] rise) {
-        static Op read(JsonObject j) {
+    private record Op(char what, int[] p, int h, boolean high, int kind, int a, int b, int every, boolean closed, boolean signed, int v0, int wide, int[] table, int[] on, int start, boolean alongX, int half, Tab[] tabs, int deep, int[] rise) {
+        static Op read(JsonObject j, List<Tab[]> tabs) {
             char t = j.get("t").getAsString().charAt(0);
             JsonElement h = j.get("h"), on = j.get("on");
             boolean high = h != null && !h.isJsonNull();
             int k = j.get("k").getAsInt();
             if (t == 'p') {
-                return new Op(t, ints(j.get("p")), h.getAsInt(), true, k, j.get("a").getAsInt(), j.get("b").getAsInt(), j.get("e").getAsInt(), true, false, 0, 0, null, null, 0, false, 0, null, null, null, null, -1, null);
+                return new Op(t, ints(j.get("p")), h.getAsInt(), true, k, j.get("a").getAsInt(), j.get("b").getAsInt(), j.get("e").getAsInt(), true, false, 0, 0, null, null, 0, false, 0, null, -1, null);
             }
             if (t == 'l') {
                 return new Op(t, ints(j.get("p")), high ? h.getAsInt() : 0, high, k, 0, 0, 0, j.get("c").getAsInt() == 1, j.get("s").getAsInt() == 1, j.get("v").getAsInt(), j.get("w").getAsInt(), ints(j.get("m")),
-                    on == null || on.isJsonNull() ? null : ints(on), j.get("o").getAsInt(), false, 0, null, null, null, null, j.has("d") && !j.get("d").isJsonNull() ? j.get("d").getAsInt() : -1, null);
+                    on == null || on.isJsonNull() ? null : ints(on), j.get("o").getAsInt(), false, 0, null, j.has("d") && !j.get("d").isJsonNull() ? j.get("d").getAsInt() : -1, null);
             }
-            int[][] m = new int[4][];
-            int[] w = new int[4], hs = {VOID, VOID, VOID, VOID}, ds = {-1, -1, -1, -1};
-            for (Map.Entry<String, JsonElement> e : j.getAsJsonObject("tabs").entrySet()) {
-                int q = Integer.parseInt(e.getKey());
-                JsonObject o = e.getValue().getAsJsonObject();
-                m[q] = ints(o.get("m"));
-                w[q] = o.get("w").getAsInt();
-                hs[q] = o.has("h") ? o.get("h").getAsInt() : VOID;
-                ds[q] = o.has("d") ? o.get("d").getAsInt() : -1;
-            }
-            return new Op(t, new int[] {j.get("at").getAsInt(), j.get("lo").getAsInt(), j.get("hi").getAsInt()}, 0, false, k, 0, 0, 0, false, false, 0, 0, null, null, 0, j.get("x").getAsInt() == 1, j.get("half").getAsInt(), m, w, hs, ds, -1,
+            return new Op(t, new int[] {j.get("at").getAsInt(), j.get("lo").getAsInt(), j.get("hi").getAsInt()}, 0, false, k, 0, 0, 0, false, false, 0, 0, null, null, 0, j.get("x").getAsInt() == 1, j.get("half").getAsInt(), tabs.get(j.get("tabs").getAsInt()), -1,
                 j.has("r") && !j.get("r").isJsonNull() ? ints(j.get("r")) : null);
         }
 
@@ -92,23 +93,26 @@ public final class MetroPlan {
                 }
                 case 'l' -> line(t, kinds, x0, z0);
                 default -> {
-                    int at = this.p[0], lo = this.p[1], hi = this.p[2];
-                    for (int q = 0; q < TILE * TILE; q++) {
-                        int x = x0 + q % TILE, z = z0 + q / TILE, d = (this.alongX ? z : x) - at + this.half, s = this.alongX ? x : z, k = kinds[q];
-                        if (d < 0 || d > 2 * this.half || s < lo || s > hi || this.tabs[k] == null) {
-                            continue;
+                    int at = this.p[0], lo = this.p[1], hi = this.p[2], xa = this.alongX ? lo : at - this.half, xb = this.alongX ? hi : at + this.half, za = this.alongX ? at - this.half : lo, zb = this.alongX ? at + this.half : hi;
+                    for (int z = Math.max(z0, za); z <= Math.min(z0 + TILE - 1, zb); z++) {
+                        for (int x = Math.max(x0, xa); x <= Math.min(x0 + TILE - 1, xb); x++) {
+                            int q = (z - z0) * TILE + x - x0, d = (this.alongX ? z : x) - at + this.half, s = this.alongX ? x : z;
+                            Tab b = this.tabs[kinds[q]];
+                            if (b == null) {
+                                continue;
+                            }
+                            t.c[q] = (short) b.m[d * b.wide + Math.floorMod(s, b.wide)];
+                            if (this.rise != null) {
+                                t.h[q] = (short) (this.rise[0] + (this.rise[2] > 0 ? s - lo : hi - s) / this.rise[1]);
+                            }
+                            if (b.high != VOID) {
+                                t.h[q] = (short) b.high;
+                            }
+                            if (b.deep >= 0) {
+                                t.b[q] = (short) (t.h[q] - b.deep);
+                            }
+                            kinds[q] = (byte) this.kind;
                         }
-                        t.c[q] = (short) this.tabs[k][d * this.tabWide[k] + Math.floorMod(s, this.tabWide[k])];
-                        if (this.rise != null) {
-                            t.h[q] = (short) (this.rise[0] + (this.rise[2] > 0 ? s - lo : hi - s) / this.rise[1]);
-                        }
-                        if (this.tabHigh[k] != VOID) {
-                            t.h[q] = (short) this.tabHigh[k];
-                        }
-                        if (this.tabDeep[k] >= 0) {
-                            t.b[q] = (short) (t.h[q] - this.tabDeep[k]);
-                        }
-                        kinds[q] = (byte) this.kind;
                     }
                 }
             }
@@ -219,6 +223,8 @@ public final class MetroPlan {
     private final int[] landCols;
     private final MetroLand.Rule land;
     private final List<Op> ops = new ArrayList<>();
+    /** (for the checks) What the tools that drew the city say of some places: x, z, height, depth, column. */
+    public final int[] check;
     private final int[] tileAt, blobs, places;
     private final byte[] file;
     private final int base;
@@ -284,8 +290,13 @@ public final class MetroPlan {
         this.drawn = j.getAsJsonArray("templates");
         this.landCols = ints(j.get("land"));
         this.land = MetroLand.of(name, this.low);
+        List<Tab[]> tabs = new ArrayList<>();                          // (streets of one kind share their pattern)
+        for (JsonElement e : j.getAsJsonArray("tabs")) {
+            tabs.add(Tab.read(e.getAsJsonObject()));
+        }
+        this.check = ints(j.get("check"));
         for (JsonElement e : j.getAsJsonArray("ops")) {
-            this.ops.add(Op.read(e.getAsJsonObject()));
+            this.ops.add(Op.read(e.getAsJsonObject(), tabs));
         }
         this.tileAt = ints(j.get("tiles"));
         this.blobs = ints(j.get("blobs"));

@@ -78,6 +78,9 @@ public final class MetroTest {
             next(r);
             return;
         }
+        if (r.spot == 0 && r.want.isEmpty()) {
+            same(r, m, g.plan());
+        }
         int[] q = SEEN[r.city][r.spot];
         if (r.want.isEmpty()) {
             for (int x = q[0] - q[2] >> 4; x <= q[0] + q[2] >> 4; x++) {
@@ -102,7 +105,7 @@ public final class MetroTest {
         double whole = (System.nanoTime() - r.since) / 1.0E6 / r.want.size(), own = MetroGenerator.NANOS.sum() / 1.0E6 / Math.max(1, MetroGenerator.MADE.sum());
         int y = Math.max(l.getMinBuildHeight() + 60, g.ground(q[0], q[1]));
         LOG.info(String.format(Locale.ROOT, "METRO-SPOT {\"city\":\"%s\",\"at\":\"%d %d\",\"ground\":%d,\"chunks\":%d,\"made\":%d,\"msOwn\":%.2f,\"msWhole\":%.1f,\"looked\":%d,\"wrong\":%d}", m.id, q[0], q[1], y, r.want.size(), MetroGenerator.MADE.sum(), own, whole, r.looked, r.wrong));
-        jp.oror.reborn.ci.WorldShot.take(l, "metro_" + m.id + "_" + r.spot, new BoundingBox(q[0] - q[2] + 8, y - 6, q[1] - q[2] + 8, q[0] + q[2] - 8, y + 60, q[1] + q[2] - 8), 0);
+        jp.oror.reborn.ci.WorldShot.take(l, "st_metro_" + m.id + "_" + r.spot, new BoundingBox(q[0] - q[2] + 8, y - 6, q[1] - q[2] + 8, q[0] + q[2] - 8, y + 60, q[1] + q[2] - 8), 0);
         if (r.wrong > 0) {
             r.failed.add(m.id + " at " + q[0] + " " + q[1] + ": " + r.wrong + " of " + r.looked + " blocks are not as planned");
         }
@@ -110,6 +113,25 @@ public final class MetroTest {
         r.want.clear();
         if (++r.spot >= SEEN[r.city].length) {
             next(r);
+        }
+    }
+
+    /** Do the rules here draw what the tools drew? */
+    private static void same(Run r, Metro m, MetroPlan p) {
+        int bad = 0;
+        long t0 = System.nanoTime();
+        for (int i = 0; i + 4 < p.check.length; i += 5) {
+            int x = p.check[i], z = p.check[i + 1], k = p.index(x, z);
+            MetroPlan.Tile t = p.tile(x, z);
+            if (t.h()[k] != p.check[i + 2] || t.h()[k] != MetroPlan.VOID && (t.b()[k] != p.check[i + 3] || (t.c()[k] & 0xffff) != p.check[i + 4])) {
+                if (bad++ < 6) {
+                    LOG.info("METRO-UNLIKE {\"city\":\"{}\",\"at\":\"{} {}\",\"is\":\"{} {} {}\",\"drawn\":\"{} {} {}\"}", m.id, x, z, t.h()[k], t.b()[k], t.c()[k] & 0xffff, p.check[i + 2], p.check[i + 3], p.check[i + 4]);
+                }
+            }
+        }
+        LOG.info("METRO-SAME {\"city\":\"{}\",\"places\":{},\"unlike\":{},\"ms\":{}}", m.id, p.check.length / 5, bad, (System.nanoTime() - t0) / 1000000);
+        if (bad * 200 > p.check.length / 5) {                          // (a rounding here and there is nobody's harm)
+            r.failed.add(m.id + ": " + bad + " places are not as they were drawn");
         }
     }
 

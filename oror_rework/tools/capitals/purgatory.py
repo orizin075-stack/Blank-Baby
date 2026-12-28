@@ -67,7 +67,7 @@ def build(quarters=True):
     P = PP.plan(); c = City('purgatory', PP.HALF, -64, 736, 'blackstone'); c.wild(land.purgatory, land.PURGATORY)
     # the terraces: great slabs, a joint every ninth block, another stone on each step
     inside = [c.poly(w, G0 + STEP * k, 9 if k < 5 else 7, [*UNDER, (0, 0, a)], [*UNDER, (0, 0, b)]) for k, (w, (a, b)) in enumerate(zip(P['walls'], S))]
-    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); gates(c, P); return c, P
+    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); gates(c, P); houses(c, P) if quarters else None; return c, P
 
 
 def river(c):
@@ -94,13 +94,13 @@ def avenues(c):
                 rows[1].append([(-5, -1, 'polished_blackstone_bricks'), (0, 0, t)]); rows[2].append([(-12, -9, 'blackstone'), (-8, -7, 'magma_block'), (-6, -5, 'lava'), (-4, -3, 'air'), (-2, -1, 'polished_blackstone_bricks'), (0, 0, t), *rail])
                 rows[0].append(([(-34, -14, 'blackstone'), (-14, -13, 'lava'), (-12, -13 + arch, 'air'), (-12 + arch, -1, 'polished_blackstone_bricks')] if arch else [(-34, -1, 'polished_blackstone_bricks')]) + [(0, 0, t), *rail])
             for k in tabs: tabs[k].append(rows[k])
-        c.band(axis if axis == 'x' else 'z', at, half, lo, hi, tabs, {0: G0}); box = rect(c, at - half, lo, at + half, hi) if axis == 'z' else rect(c, lo, at - half, hi, at + half); c.free[box] = False
+        c.band(axis if axis == 'x' else 'z', at, half, lo, hi, tabs, {0: G0}, kind=4); box = rect(c, at - half, lo, at + half, hi) if axis == 'z' else rect(c, lo, at - half, hi, at + half); c.free[box] = False
 
 
 def walls(c, P):
     for k, (w, W) in enumerate(zip(P['walls'], WALL)):
         g = G0 + STEP * (k - 1) if k else G0; tab = [[(lambda R: [(-6, 0, W['base']), *R] if R or a <= 8 else None)(wall_column(W, a, b)) for b in range(W['p'])] for a in range(-8, 11)]
-        z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3, on=[0, 1]); c.free[z, x] = False
+        z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3, on=[0, 1, 4]); c.free[z, x] = False
         rise = STEP if k else 0; tab = [[watergate(W, a, b, rise) for b in range(8)] for a in range(-8, 11)]; z, x = c.stroke(w, tab, -8, h=g, closed=True, signed=True, kind=3, on=[2]); c.free[z, x] = False
 
 
@@ -130,8 +130,89 @@ def gates(c, P):
             name = ('tower%d' if bend > 24 or k in (0, 6) and i % 3 == 0 else 'turret%d') % k; c.stand(name, x, g, z); taken.append((x, z, k)); x0, z0, x1, z1 = c.ground(name, x, z); c.free[rect(c, x0 - 1, z0 - 1, x1 + 1, z1 + 1)] = False
 
 
+def houses(c, P):
+    """The streets of every quarter, the houses along them and what stands between."""
+    import purgatory_houses as PH
+    from kit3 import D, lamp, sb, st
+    from town3 import Town, paving
+    T = Town(c, 5); top = lambda s, *more: [(-2, -1, 'blackstone'), (0, 0, s), *more]
+    ROAD = {
+        'market': paving(4, 12, lambda d, u: top('gold_block' if d == 4 and u % 6 == 0 else 'polished_blackstone' if d == 4 else 'red_nether_bricks' if d + abs(u - 6) == 4 else 'polished_blackstone_bricks')),
+        'forge': paving(5, 8, lambda d, u: top('polished_basalt[axis=y]' if d == 5 else 'waxed_cut_copper' if d == 2 else 'polished_deepslate' if (u + d) % 4 else 'deepslate_tiles')),
+        'alchemy': paving(4, 10, lambda d, u: top('waxed_oxidized_cut_copper' if d == 4 else 'verdant_froglight[axis=y]' if d == 0 and u == 5 else 'deepslate_tiles' if (d + u) % 2 else 'polished_deepslate')),
+        'farms': paving(3, 9, lambda d, u: top('stripped_crimson_hyphae[axis=x]' if d == 3 else 'packed_mud' if (d * 3 + u) % 4 else 'coarse_dirt')),
+        'camp': paving(5, 10, lambda d, u: top('red_nether_bricks' if d == 5 and u % 5 < 3 else 'polished_blackstone' if d == 5 else 'deepslate_bricks' if u % 10 in (0, 1) else 'deepslate_tiles')),
+        'harbour': paving(4, 8, lambda d, u: top('waxed_oxidized_cut_copper' if d == 4 and u % 4 == 0 else 'polished_basalt[axis=y]' if d == 4 else 'smooth_basalt' if (d + u) % 3 else 'polished_blackstone_bricks')),
+        'homes': paving(3, 8, lambda d, u: top('polished_blackstone' if d == 3 else 'nether_bricks' if d == 0 or u % 8 == 0 else 'polished_blackstone_bricks')),
+        'embassy': paving(4, 10, lambda d, u: top('quartz_bricks' if d == 4 else 'gold_block' if d == 0 and u % 5 == 0 else 'polished_deepslate')),
+        'stores': paving(4, 8, lambda d, u: top('polished_blackstone' if d == 4 else 'polished_blackstone_bricks' if (d + u) % 4 else 'chiseled_polished_blackstone'))}
+    KIT = {                                                              # width, depth, storeys, roof, the rest
+        'market': [(17, 13, 3, 'vault', dict(arcade=True, bow=True)), (21, 15, 4, 'step', dict(arcade=True)), (13, 13, 3, 'flat', dict(arcade=True)), (11, 11, 4, 'hip', dict(bow=True)), (15, 13, 5, 'step', dict(bow=True)), (23, 15, 3, 'vault', dict(arcade=True))],
+        'forge': [(19, 15, 2, 'stack', dict(chimney=2)), (15, 13, 3, 'stack', dict(chimney=1)), (23, 17, 2, 'vault', dict(chimney=2, high=6)), (13, 13, 3, 'flat', dict(chimney=1)), (17, 13, 2, 'hip', dict(chimney=2))],
+        'alchemy': [(15, 13, 4, 'hip', dict(bow=True)), (13, 13, 5, 'step', {}), (19, 13, 3, 'vault', dict(bow=True)), (11, 11, 6, 'hip', {}), (17, 15, 3, 'flat', dict(bow=True))],
+        'farms': [(17, 13, 2, 'vault', {}), (13, 11, 2, 'hip', {}), (21, 13, 2, 'vault', dict(high=6)), (11, 9, 2, 'hip', {})],
+        'camp': [(23, 11, 2, 'step', dict(chimney=2)), (27, 11, 2, 'flat', {}), (17, 13, 3, 'flat', {}), (13, 13, 4, 'step', {})],
+        'harbour': [(19, 13, 3, 'vault', dict(arcade=True)), (23, 15, 2, 'vault', dict(high=7)), (13, 11, 3, 'hip', dict(bow=True)), (15, 13, 4, 'step', dict(bow=True))],
+        'homes': [(13, 11, 3, 'vault', {}), (11, 11, 2, 'hip', {}), (15, 13, 3, 'flat', dict(bow=True)), (9, 11, 3, 'hip', {}), (11, 9, 2, 'vault', {}), (13, 13, 4, 'step', {}), (9, 9, 2, 'flat', {}), (17, 13, 3, 'vault', dict(bow=True)), (19, 13, 4, 'flat', {})],
+        'embassy': [(15, 13, 3, 'hip', dict(bow=True)), (19, 15, 3, 'step', dict(bow=True)), (13, 13, 4, 'hip', {})]}
+    KIT['stores'] = KIT['camp']; names = {}
+    for q, L in KIT.items():
+        if q == 'stores': names[q] = names['camp']; continue
+        names[q] = []
+        for i, (w, l, f, roof, k) in enumerate(L):
+            for v in range(2 if q == 'homes' or w < 16 else 1): n = '%s%d%s' % (q, i, 'ab'[v]); c.draw(n, PH.house(q, w, l, f, roof, 11 * i + v * 101 + 3, **k)); names[q].append((n, 3 if w < 16 else 2))
+    SITE = {q: (x - w, z - d, x + w, z + d) for q, (x, z, w, d, *_) in PP.QUARTERS.items()}
+    landmarks(c, T, SITE)
+    pitch = dict(market=(58, 44), forge=(62, 46), alchemy=(56, 42), farms=(70, 60), camp=(76, 44), harbour=(62, 44), stores=(66, 42), embassy=(56, 40))
+    for q, box in SITE.items(): T.grid(box, *pitch[q], (len(ROAD[q]) - 1) // 2, ROAD[q], q)
+    n = PP.HALF - 150
+    for k in range(-26, 27): T.grid((-n, k * 40 - 20, n, k * 40 + 19), 57, 40, 3, ROAD['homes'], 'homes', least=26, jitter=0) if False else None
+    T.grid((-n, -n, n, n), 54, 38, 3, ROAD['homes'], 'homes', least=26, jitter=6); T.line(names)
+    small = yards(c); T.infill(small, (-n, -n, n, n), 4); print('houses', sum(v for k, v in T.count.items()), 'kinds', len(T.count)); return T
+
+
+def landmarks(c, T, SITE):
+    import purgatory_palace as PL
+    PL.build(c, 0, G0 + STEP * 6, 0); T.lots.take(-162, -162, 324, 324); T.lots.take(-36, 120, 72, 200)
+
+
+
+def yards(c):
+    """What stands between the houses: a brazier, a stall, a well of fire with its grille, crates, a fungus in its bed, a lamp."""
+    from kit3 import D, lamp, sb, st, wl, trap
+    L = []; F = 'fire[age=0,east=false,north=false,south=false,up=false,west=false]'
+
+    def add(n, w, f): d = D(); f(d); c.draw(n, d.done()); L.append((n, w))
+    add('y_lamp', 5, lambda d: (d.set(0, 1, 0, 'polished_blackstone'), d.box(0, 2, 0, 0, 4, 0, 'polished_blackstone_wall'), d.set(0, 5, 0, 'polished_blackstone'), [(d.set(a, 5, b, 'crimson_fence'), d.set(a, 4, b, lamp(True))) for a, b in ((1, 0), (-1, 0))]))
+    add('y_fire', 3, lambda d: (d.box(-1, 0, -1, 1, 0, 1, 'polished_blackstone'), d.box(-1, 1, -1, 1, 1, 1, 'polished_blackstone_bricks'), [d.set(a, 1, b, st('polished_blackstone_bricks', f)) for f, a, b in (('south', 0, -1), ('north', 0, 1), ('east', -1, 0), ('west', 1, 0))], d.set(0, 1, 0, 'netherrack'), d.set(0, 2, 0, F), [d.box(a, 2, b, a, 3, b, 'polished_blackstone_wall') for a in (-1, 1) for b in (-1, 1)], d.box(-1, 4, -1, 1, 4, 1, sb('nether_bricks')), d.set(0, 4, 0, 'waxed_cut_copper')))
+    for n, a, b in (('y_stall1', 'red_wool', 'yellow_wool'), ('y_stall2', 'orange_wool', 'black_wool')):
+        def stall(d, a=a, b=b):
+            for x in (-2, 2): d.box(x, 1, -1, x, 3, -1, 'crimson_fence'); d.box(x, 1, 1, x, 2, 1, 'crimson_fence')
+            for x in range(-2, 3): d.set(x, 4, -1, a if x % 2 else b); d.set(x, 4, 0, a if x % 2 else b); d.set(x, 3, 1, a if x % 2 else b); d.set(x, 1, 1, sb('crimson_planks', 'top')) if abs(x) < 2 else None; d.set(x, 1, -2, ['barrel[facing=up,open=false]', 'raw_gold_block', 'nether_wart_block', 'crimson_stem[axis=y]', 'barrel[facing=south,open=false]'][x + 2])
+            d.set(0, 3, 0, lamp(True))
+        add(n, 2, stall)
+    add('y_crates', 4, lambda d: (d.set(0, 1, 0, 'barrel[facing=up,open=false]'), d.set(1, 1, 0, 'crimson_stem[axis=x]'), d.set(0, 1, 1, 'barrel[facing=south,open=false]'), d.set(0, 2, 0, 'crimson_stem[axis=z]'), d.set(1, 1, 1, 'raw_copper_block')))
+    def bed(d, n='crimson'):
+        for x in range(-2, 3):
+            for z in range(-2, 3): e = max(abs(x), abs(z)) == 2; d.set(x, 1, z, 'polished_blackstone' if e and (abs(x) == abs(z)) else sb('polished_blackstone', 'top') if e else n + '_nylium'); d.set(x, 2, z, n + '_roots') if not e and (x or z) and (x + z) % 2 else None
+        d.box(0, 2, 0, 0, 7, 0, n + '_stem[axis=y]'); w = 'nether_wart_block' if n == 'crimson' else 'warped_wart_block'
+        for y, r in ((5, 2), (6, 2), (7, 2), (8, 1)):
+            for x in range(-r, r + 1):
+                for z in range(-r, r + 1):
+                    if (x or z) and not (abs(x) == r and abs(z) == r and r > 1) and (y > 5 or max(abs(x), abs(z)) == 2): d.set(x, y, z, 'shroomlight' if (x * 3 + z * 5 + y) % 9 == 0 else w)
+        d.set(0, 8, 0, w)
+    add('y_fungus', 2, bed)
+    def well(d):
+        for x in range(-2, 3):
+            for z in range(-2, 3): e = max(abs(x), abs(z)) == 2; d.set(x, 0, z, 'polished_blackstone'); d.set(x, 1, z, 'polished_blackstone_brick_wall' if e else 'magma_block' if x == z == 0 else 'polished_blackstone'); d.set(x, 2, z, 'iron_bars') if not e and (x or z) else None
+        for x in (-2, 2):
+            for z in (-2, 2): d.box(x, 1, z, x, 3, z, 'polished_basalt[axis=y]'); d.set(x, 4, z, lamp())
+    add('y_well', 1, well); return L
+
+
 SHOTS = {
-    'air': ((0, 1180, 1500), (0, 150, 120), 50), 'south': ((120, 330, 1330), (0, 200, 500), 58), 'gate': ((34, 178, 1140), (0, 200, 700), 66), 'east': ((1180, 420, 560), (500, 170, 0), 56), 'wall': ((110, 190, 1090), (-60, 185, 1010), 62), 'river': ((210, 196, 470), (-60, 176, 380), 62), 'street': ((14, 173, 900), (0, 184, 600), 70),
+    'palace': ((250, 420, 700), (0, 290, 60), 60), 'over': ((520, 560, 900), (-20, 200, 60), 58), 'court': ((40, 214, 420), (0, 300, 100), 70), 'port': ((880, 260, 160), (640, 180, -40), 64), 'forge': ((-330, 230, 420), (-460, 175, 160), 64),
+    'air': ((0, 1180, 1500), (0, 150, 120), 50), 'south': ((120, 330, 1330), (0, 200, 500), 58), 'gate': ((34, 178, 1140), (0, 200, 700), 66), 'east': ((1180, 420, 560), (500, 170, 0), 56), 'wall': ((110, 190, 1090), (-60, 185, 1010), 62), 'homes': ((-262, 196, 760), (-330, 184, 690), 66), 'market': ((60, 196, 690), (0, 184, 590), 70), 'river': ((210, 196, 470), (-60, 176, 380), 62), 'street': ((14, 173, 900), (0, 184, 600), 70),
 }
 
 
