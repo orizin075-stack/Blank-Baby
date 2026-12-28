@@ -335,3 +335,11 @@ def needle():
         v = y - 236; R = 7 + 23 * min(1, v / 14.) ** .7 if v < 16 else 30 - (v - 16) * .30 if v < 28 else 26 - (v - 28) * 1.7; S = (q <= R) & (q > R - 1.6); V.lay(y, q <= R - 1.6, 'air' if v % 8 else 'smooth_quartz'); V.lay(y, S, 'white_concrete'); (v in (17, 18, 19, 25, 26, 27)) and V.lay(y, S, G('light_blue')); (v in (15, 23)) and V.lay(y, S, np and PINK if v == 15 else COOL); V.lay(y, S & (np.floor(t * 16 / math.pi) % 4 == 0) & (v in (17, 18, 19, 25, 26, 27)), 'white_concrete'); v % 8 == 1 and V.lay(y, (q <= R - 2), 'blue_carpet')
     for y in range(276, 330): V.lay(y, q <= 3.4 * (1 - (y - 276) / 60), 'red_concrete' if (y // 8) % 2 else 'white_concrete')
     V.set(0, 329, 0, ROSY); V.rise((q <= 3), 1, 244, 'air'); V.rise((V.xi == 0) & (V.zi == 2), 1, 262, 'ladder[facing=north,waterlogged=false]'); V.rise((V.xi == 0) & (V.zi == 3), 1, 262, 'white_concrete'); hall(V, (q <= 32) & (q > 7), 0, 9, 'white_concrete', G('blue'), carpets=('blue', 'red'), light=COOL); door(V, 30, 0, 9, 7, 0, 'z', 5); return V
+
+
+def _dressed(f):
+    import vegas_halls
+    return lambda: vegas_halls.dress(f(), f.__name__)
+
+
+for _n in ('pyramid', 'castle', 'skyline', 'lakeside', 'paris', 'emerald', 'chips', 'rome', 'venice', 'volcano', 'bronze', 'bigtop', 'lyre'): globals()[_n] = _dressed(globals()[_n])
