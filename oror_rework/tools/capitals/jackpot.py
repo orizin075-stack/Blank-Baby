@@ -82,8 +82,16 @@ def parts(c, T):
     for on, pier in (([4], False), ([1, 2, 5], True)): zz, xx = c.stroke(line, [[deck(d, u, pier) for u in range(16)] for d in range(6)], 0, closed=True, kind=5, on=on); T.lots.free[zz, xx] = False
     x, z, *_ = q['stadium']; mirror(c, 'bowl', JS.bowl(), x, G, z); T.lots.take(x - 184, z - 144, 369, 289)
     x, z, *_ = q['market']; m = JS.market(); mirror(c, 'market', m, x, G, z); T.lots.take(x - 80, z - 60, 161, 121)
+    def big(name, v, x, z, margin=3, foot=None):
+        a, b, w, d = (v.x0, v.z0, v.w, v.d) if foot is None else (-foot, -foot, 2 * foot + 1, 2 * foot + 1); X, Z = T.spot(x, z, a - margin, b - margin, w + 2 * margin, d + 2 * margin); stand(c, name, v, X, G, Z, (0,)); return X, Z
+    c.under = big('under', JS.underworld(), -120, 152, 2, 15); o, h = JS.opera(), JS.resort(); print('opera', big('opera', o, -290, 92), 'resorts', big('resort', h, -250, 240), big('resort', h, -470, -395), 'under', c.under)
     race(c, T); c.draw('palm', JS.palm()); x, z, *_ = q['water']
     for i in range(40): a = i * 2.4; r = .82 * math.sqrt((i + 1) / 41); c.stand('palm', round(x + 104 * r * math.cos(a)), G, round(z + 48 * r * math.sin(a)), i % 4)
+    b = D()                                                             # the gates of the race on the water
+    for s in (-1, 1): b.box(s * 7, -1, 0, s * 7, 8, 0, 'red_concrete'); b.box(s * 7, 3, 0, s * 7, 5, 0, 'white_concrete'); b.set(s * 7, 9, 0, 'sea_lantern')
+    for a in range(-6, 7): b.set(a, 9 + round(2.5 * math.cos(a / 7 * 1.5)), 0, 'red_concrete' if a % 4 < 2 else 'white_concrete')
+    c.draw('buoy', b.done())
+    for i in range(12): a = i * math.pi / 6; c.stand('buoy', round(x + 158 * math.cos(a)), G, round(z + 98 * math.sin(a)), 0 if abs(math.cos(a)) > .7 else 1)
     c.draw('stand', JS.grandstand()); c.stand('stand', x, G, z - 164 + 12 if False else z - 160, 0); T.lots.take(x - 66, z - 182, 133, 30)
 
 
@@ -101,7 +109,7 @@ def race(c, T):
     """The jewelled course: a track of sand round a garden, rails, a stand."""
     x, z, w, d = QUARTERS['race']; oval = lambda a, b, n=72: [(round(x + a * math.copysign(abs(math.cos(t)) ** .72, math.cos(t))), round(z + b * math.copysign(abs(math.sin(t)) ** .72, math.sin(t)))) for t in (math.pi * 2 * i / n for i in range(n))]
     c.poly(oval(178, 128), G, 0, [*UNDER, (0, 0, 'grass_block[snowy=false]')], None, kind=6); zz, xx = c.stroke(oval(146, 98), [[[*UNDER, (0, 0, 'smooth_sandstone' if u % 40 == 0 and d < 11 else 'sand' if False else 'packed_mud' if (d * 5 + u) % 7 else 'coarse_dirt'), *([(1, 1, 'birch_fence')] if d == 11 else [])] for u in range(40)] for d in range(12)], 0, closed=True, kind=5, on=[6]); T.lots.free[rect(c, x - 184, z - 134, x + 184, z + 134)] = False
-    pond = [(round(x + 62 * math.cos(t)), round(z + 30 * math.sin(t))) for t in (math.pi * 2 * i / 40 for i in range(40))]; c.poly(pond, G, 0, [(-4, -4, 'clay'), (-3, 0, 'water')], None, kind=2); c.draw('stand', JS.grandstand()); c.stand('stand', x, G, z - 128, 0) if False else None; c.stand('stand', x, G, z + 146, 2); T.lots.take(x - 64, z + 138, 129, 24)
+    pond = [(round(x + 62 * math.cos(t)), round(z + 30 * math.sin(t))) for t in (math.pi * 2 * i / 40 for i in range(40))]; c.poly(pond, G, 0, [(-4, -4, 'clay'), (-3, 0, 'water')], None, kind=2); c.draw('stand', JS.grandstand()); c.stand('stand', x, G, z - 128, 0) if False else None; c.stand('stand', x, G, z + 146, 2); c.draw('garden', JS.garden()); [c.stand('garden', x + a, G, z + b, 0) for a, b in ((-92, 0), (92, 0), (-62, -52), (0, -56), (62, -52), (-62, 52), (0, 56), (62, 52))]; T.lots.take(x - 64, z + 138, 129, 24)
 
 
 def town(c, T):
@@ -161,7 +169,7 @@ def yards(c):
     add('j_fountain', 1, fountain); return L
 
 
-SHOTS = {'air': ((0, 1100, 1700), (0, 200, 80), 54), 'south': ((160, 330, 1560), (0, 330, 200), 62), 'over': ((560, 620, 900), (0, 230, 0), 62), 'avenue': ((7, 103, 520), (0, 240, 100), 78), 'street': ((-5, 101, 330), (-90, 112, 215), 80), 'finance': ((640, 240, 260), (400, 160, -40), 66), 'race': ((-700, 190, 60), (-850, 100, -190), 66), 'stadium': ((1010, 300, 480), (800, 110, 170), 60), 'station': ((120, 170, 1370), (0, 110, 1150), 62), 'homes': ((-40, 150, -640), (-160, 100, -790), 70), 'market': ((190, 180, 800), (30, 110, 600), 64), 'water': ((1080, 230, -20), (910, 96, -290), 62)}
+SHOTS = {'air': ((0, 1100, 1700), (0, 200, 80), 54), 'south': ((160, 330, 1560), (0, 330, 200), 62), 'over': ((560, 620, 900), (0, 230, 0), 62), 'avenue': ((7, 103, 520), (0, 240, 100), 78), 'street': ((-5, 101, 330), (-90, 112, 215), 80), 'finance': ((640, 240, 260), (400, 160, -40), 66), 'race': ((-700, 190, 60), (-850, 100, -190), 66), 'stadium': ((1010, 300, 480), (800, 110, 170), 60), 'station': ((120, 170, 1370), (0, 110, 1150), 62), 'homes': ((-40, 150, -640), (-160, 100, -790), 70), 'market': ((190, 180, 800), (30, 110, 600), 64), 'casino': ((-150, 200, 330), (-290, 120, 190), 68), 'wheel': ((-66, -34, 196), (-150, -30, 130), 84), 'water': ((1080, 230, -20), (910, 96, -290), 62)}
 
 
 if __name__ == '__main__':

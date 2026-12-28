@@ -172,6 +172,15 @@ class City:
     # ------------------------------------------------------------------------------------------------ for the game
     def order(self): self.places.sort(key=lambda p: (p[0], p[1]))              # (what was drawn later stands over what was drawn earlier)
 
+    def sums(self):
+        """A checksum of every tile's ground (height, depth, column), so that the game can say whether its rules draw the very same."""
+        import zlib
+        o = []
+        for tz in range(0, self.n, 256):
+            for tx in range(0, self.n, 256):
+                h, b, c = (a[tz:tz + 256, tx:tx + 256].astype(np.int32) for a in (self.H, self.B, self.C)); v = h == VOID; o.append(zlib.crc32(np.stack([h, np.where(v, 0, b), np.where(v, 0, c)]).astype('>u2').tobytes()))
+        return o
+
     def samples(self, n=900):
         r = np.random.default_rng(7); i, k = r.integers(0, self.n, n), r.integers(0, self.n, n); return np.stack([i - self.half, k - self.half, self.H[k, i], self.B[k, i], self.C[k, i]], 1).astype(int).reshape(-1).tolist()
 
@@ -199,7 +208,7 @@ class City:
             if room + len(raw) > 768 << 10: close()
             bag.append((e, raw)); room += len(raw)
         close(); P = np.array(self.places, np.int64).reshape(-1, 5); planes = [np.diff(P[:, 0], prepend=0), np.diff(P[:, 1], prepend=0), P[:, 2], P[:, 3], P[:, 4]]; pl = add(b''.join((p & 255).astype(np.uint8).tobytes() + (p >> 8 & 255).astype(np.uint8).tobytes() for p in planes))
-        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode()
+        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), crc=self.sums(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode()
         hz = z(head); out = b'OMT1' + struct.pack('>i', len(hz)) + hz + b''.join(blobs); open(path, 'wb').write(out); return len(out), len(hz), sum(len(b) for b in blobs)
 
 

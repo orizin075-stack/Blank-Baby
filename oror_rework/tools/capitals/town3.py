@@ -50,6 +50,15 @@ class Town:
         if not self.lots.ok(x0, z0, x1 - x0 + 1, z1 - z0 + 1): return False
         self.c.stand(name, x, self.height(x0, z0) if y is None else y, z, turn); self.lots.take(x0 - margin, z0 - margin, x1 - x0 + 1 + 2 * margin, z1 - z0 + 1 + 2 * margin); self.count[name] = self.count.get(name, 0) + 1; self.guests.append((name, x, z, turn)); return True
 
+    def spot(self, x, z, x0, z0, w, d, far=160):
+        """The nearest place to x, z where a building whose ground runs from x0, z0 for w by d finds room."""
+        self.fresh()
+        for q in range(0, far, 4):
+            L = [(x, z)] if q == 0 else [(x + a, z + b) for a in range(-q, q + 1, 4) for b in range(-q, q + 1, 4) if max(abs(a), abs(b)) == q]
+            for a, b in sorted(L, key=lambda p: (p[0] - x) ** 2 + (p[1] - z) ** 2):
+                if self.lots.ok(a + x0, b + z0, w, d): self.lots.take(a + x0, b + z0, w, d); return a, b
+        raise ValueError('no room by %d %d for %d by %d' % (x, z, w, d))
+
     def height(self, x, z): return int(self.c.H[z + self.c.half, x + self.c.half])
 
     def line(self, names, streets=None, gap=(0, 1, 2), setback=0, level=True):

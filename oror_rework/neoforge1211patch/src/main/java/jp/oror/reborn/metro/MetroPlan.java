@@ -225,6 +225,7 @@ public final class MetroPlan {
     private final List<Op> ops = new ArrayList<>();
     /** (for the checks) What the tools that drew the city say of some places: x, z, height, depth, column. */
     public final int[] check;
+    public final long[] crc;
     private final int[] tileAt, blobs, places;
     private final byte[] file;
     private final int base;
@@ -301,6 +302,11 @@ public final class MetroPlan {
             tabs.add(Tab.read(e.getAsJsonObject()));
         }
         this.check = ints(j.get("check"));
+        JsonArray sums = j.getAsJsonArray("crc");
+        this.crc = new long[sums.size()];
+        for (int i = 0; i < this.crc.length; i++) {
+            this.crc[i] = sums.get(i).getAsLong();
+        }
         for (JsonElement e : j.getAsJsonArray("ops")) {
             this.ops.add(Op.read(e.getAsJsonObject(), tabs));
         }
@@ -410,6 +416,32 @@ public final class MetroPlan {
             this.tiles.put(at, t);
         }
         return t;
+    }
+
+    /** (for the checks) Which of the tiles are not, place for place, what the tools drew. */
+    public List<String> unlike() {
+        List<String> bad = new ArrayList<>();
+        int wide = 2 * this.half, row = (wide + TILE - 1) / TILE;
+        for (int at = 0; at < this.crc.length; at++) {
+            int i = at % row * TILE, k = at / row * TILE, w = Math.min(TILE, wide - i), d = Math.min(TILE, wide - k);
+            Tile t = tile(i - this.half, k - this.half);
+            byte[] b = new byte[w * d * 6];
+            for (int v = 0; v < w * d; v++) {
+                int q = v / w * TILE + v % w;
+                boolean none = t.h[q] == VOID;
+                short[] s = {t.h[q], none ? 0 : t.b[q], none ? 0 : t.c[q]};
+                for (int p = 0; p < 3; p++) {
+                    b[(p * w * d + v) * 2] = (byte) (s[p] >> 8);
+                    b[(p * w * d + v) * 2 + 1] = (byte) s[p];
+                }
+            }
+            java.util.zip.CRC32 c = new java.util.zip.CRC32();
+            c.update(b);
+            if (c.getValue() != this.crc[at]) {
+                bad.add((i - this.half) + " " + (k - this.half));
+            }
+        }
+        return bad;
     }
 
     public int index(int x, int z) {

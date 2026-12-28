@@ -129,7 +129,12 @@ public final class MetroTest {
                 }
             }
         }
-        LOG.info("METRO-SAME {\"city\":\"{}\",\"places\":{},\"unlike\":{},\"ms\":{}}", m.id, p.check.length / 5, bad, (System.nanoTime() - t0) / 1000000);
+        long t1 = System.nanoTime();
+        List<String> tiles = p.unlike();
+        LOG.info("METRO-SAME {\"city\":\"{}\",\"places\":{},\"unlike\":{},\"ms\":{},\"tiles\":{},\"tilesUnlike\":\"{}\",\"msTiles\":{}}", m.id, p.check.length / 5, bad, (t1 - t0) / 1000000, p.crc.length, String.join(", ", tiles), (System.nanoTime() - t1) / 1000000);
+        if (!tiles.isEmpty()) {
+            r.failed.add(m.id + ": " + tiles.size() + " tiles are not as they were drawn");
+        }
         if (bad * 200 > p.check.length / 5) {                          // (a rounding here and there is nobody's harm)
             r.failed.add(m.id + ": " + bad + " places are not as they were drawn");
         }

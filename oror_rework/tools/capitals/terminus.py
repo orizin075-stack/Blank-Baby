@@ -125,7 +125,14 @@ def parts(c, T, W):
     landmarks(c, T)
 
 
-def landmarks(c, T): pass
+def landmarks(c, T):
+    import terminus_sites as TS
+    def big(name, f, x, z, margin=5, foot=None):
+        v = f(); stand(c, name, v, x, G, z, (0,)); a, b, w, d = (v.x0, v.z0, v.w, v.d) if foot is None else (-foot, -foot, 2 * foot + 1, 2 * foot + 1); q = rect(c, x + a - margin, z + b - margin, x + a + w + margin, z + b + d + margin); T.lots.free[q] = False
+    big('academy', TS.academy, -250, -540); big('court', TS.court, 562, -114); big('pearl', TS.pearl, -442, 192); big('phase', TS.phase, 530, 330); big('observatory', TS.observatory, -110, -800); big('shaft', TS.shaft, 120, -262, 2, 29)
+    c.draw('dock', TS.dock()); c.draw('skyboat', TS.skyboat())
+    for x, z, t in ((836, 50, 0), (920, 34, 0), (1004, 18, 0), (836, 250, 2), (920, 266, 2), (1004, 282, 2)): c.stand('dock', x, G, z, t); x0, z0, x1, z1 = c.ground('dock', x, z, t); T.lots.free[rect(c, x0 - 3, z0 - 3, x1 + 3, z1 + 3)] = False
+    for i, (x, z, t, y) in enumerate(((862, 82, 0, 1), (946, 66, 2, 2), (1030, 50, 0, 1), (862, 220, 2, 1), (946, 236, 0, 0), (760, 150, 1, 6), (1090, 160, 3, 14))): c.stand('skyboat', x, G + y, z, t)
 
 
 def town(c, T):
@@ -222,7 +229,7 @@ def yards(c):
     add('t_stall', 1, stall); return L
 
 
-SHOTS = {'air': ((0, 1100, 1500), (0, 60, 80), 54), 'south': ((130, 300, 1330), (0, 230, 200), 60), 'gate': ((40, 112, 1090), (0, 130, 900), 70), 'street': ((-30, 100, 560), (0, 130, 300), 74), 'canal': ((60, 130, 800), (-140, 90, 640), 72), 'lane': ((-248, 101, 620), (-180, 108, 640), 76), 'bay': ((1050, 260, 420), (780, 90, 130), 62), 'over': ((420, 420, 760), (0, 220, 0), 60), 'market': ((-300, 170, 300), (-420, 100, 170), 66)}
+SHOTS = {'air': ((0, 1100, 1500), (0, 60, 80), 54), 'south': ((130, 300, 1330), (0, 230, 200), 60), 'gate': ((40, 112, 1090), (0, 130, 900), 70), 'street': ((-30, 100, 560), (0, 130, 300), 74), 'canal': ((60, 130, 800), (-140, 90, 640), 72), 'lane': ((-248, 101, 620), (-180, 108, 640), 76), 'bay': ((1050, 260, 420), (780, 90, 130), 62), 'over': ((420, 420, 760), (0, 220, 0), 60), 'academy': ((-60, 260, -330), (-250, 160, -540), 64), 'court': ((400, 210, 40), (560, 120, -110), 64), 'pearl': ((-350, 160, 300), (-450, 110, 180), 66), 'under': ((330, -60, 60), (120, -40, -262), 60), 'works': ((420, 180, 470), (530, 130, 330), 66), 'market': ((-300, 170, 300), (-420, 100, 170), 66)}
 
 
 if __name__ == '__main__':
