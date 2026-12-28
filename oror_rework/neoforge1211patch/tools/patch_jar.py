@@ -13,6 +13,7 @@ import json, os, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # (r113) run with -I: its own neighbour is not found otherwise
 import pack_mesh
 import pack_citadel
+import pack_towns
 
 # (057) entries the shipped jar carries that nothing reads any more, left out to keep the import zip under 30 MB: the
 # 034 kingdom (four 848 KB pieces), replaced by royal036 (GrandRealmStructure names only royal036/kingdom_<x>_<z>; no
@@ -46,6 +47,7 @@ def main(base, classes, lang, out, old, new, overlay=None):
                 path = os.path.join(root, f)
                 files[os.path.relpath(path, overlay).replace(os.sep, '/')] = open(path, 'rb').read()
     packed = {n for n in files if n.endswith('.osb')}
+    towns = {n: files.pop(n) for n in list(files) if pack_towns.takes(n)}      # (r118) the towns' plans go in a country at a time
     replaced, merged, overlaid, dropped = [], [], 0, []
     with zipfile.ZipFile(base) as src, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as dst:
         for info in src.infolist():
@@ -56,6 +58,9 @@ def main(base, classes, lang, out, old, new, overlay=None):
             # (r113) a structure packed small (tools/citadel/osb.py) stands for its old template
             if '/structure/' in name and name.endswith('.nbt') and name.replace('/structure/', '/structure_packed/')[:-4] + '.osb' in packed:
                 dropped.append(name)
+                continue
+            if pack_towns.takes(name):
+                towns.setdefault(name, src.read(info))
                 continue
             if name.startswith(DROPPED):
                 dropped.append(name)
@@ -78,6 +83,7 @@ def main(base, classes, lang, out, old, new, overlay=None):
             dst.writestr(info, small(name, data))
         for name in sorted(compiled):
             dst.writestr(name, compiled[name])
+        files.update(pack_towns.pack(towns))
         for name in sorted(files):
             dst.writestr(name, small(name, files[name]))
             overlaid += 1

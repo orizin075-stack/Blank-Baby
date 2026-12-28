@@ -110,8 +110,15 @@ final class Plan {
         }
         Plan p = null;
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "structure/growth/" + key + ".nbt");
-        try (InputStream in = level.getServer().getResourceManager().open(id)) {
-            p = read(level, NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
+        try {
+            var own = level.getServer().getResourceManager().getResource(id);  // (a data pack's own plan goes before the mod's)
+            if (own.isPresent()) {
+                try (InputStream in = own.get().open()) {
+                    p = read(level, NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
+                }
+            } else {
+                p = read(level, Towns.read(key));
+            }
         } catch (Exception ex) {
             if (!quiet) {
                 Realms.LOG.error("REALM plan {} cannot be read", id, ex);

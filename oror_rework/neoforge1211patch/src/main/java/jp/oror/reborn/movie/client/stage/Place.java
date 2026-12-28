@@ -237,10 +237,10 @@ final class Place {
         int i = src.indexOf('/');
         String k = src.substring(0, i), n = src.substring(i + 1), p = (k.equals("growth") ? "/data/oror_supreme_bosses/structure/growth/" : "/assets/oror_supreme_bosses/" + k + "/") + n + ".nbt";
         try (InputStream in = Place.class.getResourceAsStream(p)) {
-            if (in == null) {
+            if (in == null && !k.equals("growth")) {
                 throw new java.io.FileNotFoundException(p);
             }
-            CompoundTag t = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+            CompoundTag t = in == null ? jp.oror.reborn.realm.Towns.read(n) : NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
             ListTag size = t.getList("size", Tag.TAG_INT), pal = t.getList("palette", Tag.TAG_COMPOUND);
             Place o = new Place(size.getInt(0), size.getInt(1), size.getInt(2));
             HolderGetter<Block> from = BuiltInRegistries.BLOCK.asLookup();
