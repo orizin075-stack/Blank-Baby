@@ -101,7 +101,7 @@ final class MetroRace {
     static Vec3 on(String of, double part, int lane) {
         double t = part * Math.PI * 2 - Math.PI / 2;
         if (of.equals("boats")) {
-            return new Vec3(920.5 + (158 + (lane - 2) * 2.4) * Math.cos(t), 97, -289.5 + (98 + (lane - 2) * 2.4) * Math.sin(t));
+            return new Vec3(920.5 + (158 + (lane - 2) * 2.4) * Math.cos(t), 96, -289.5 + (98 + (lane - 2) * 2.4) * Math.sin(t));
         }
         double a = 146 + (lane - 2) * 1.9, b = 98 + (lane - 2) * 1.9, c = Math.cos(t), s = Math.sin(t);
         return new Vec3(-849.5 + a * Math.copySign(Math.pow(Math.abs(c), .72), c), 97, -199.5 + b * Math.copySign(Math.pow(Math.abs(s), .72), s));
@@ -148,7 +148,7 @@ final class MetroRace {
                 Vec3 a = on(r.of, r.at[i], i), b = on(r.of, r.at[i] + .004, i);
                 float yaw = (float) (Math.toDegrees(Math.atan2(b.z - a.z, b.x - a.x)) - 90);
                 if (!e.isRemoved()) {
-                    e.moveTo(a.x, a.y + (r.of.equals("boats") ? -.45 : 0), a.z, yaw, 0);
+                    e.moveTo(a.x, a.y + (r.of.equals("boats") ? -.35 : 0), a.z, yaw, 0);
                     e.setYHeadRot(yaw);
                     if (e instanceof net.minecraft.world.entity.LivingEntity v) {
                         v.setYBodyRot(yaw);

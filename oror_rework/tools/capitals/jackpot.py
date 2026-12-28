@@ -7,6 +7,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import ndimage as nd
 
 import jackpot_sites as JS
 import land
@@ -103,8 +104,8 @@ def parts(c, T):
     JT.build(c, 0, G, 0); T.lots.take(-114, -114, 229, 229)
     def big(n, v, x, z, turn=0):
         """turn 2: it looks to the west, across the way."""
-        c.solids[n] = v; stand(c, n, v, x, G, z, (turn,)); a, b, w, d = (v.x0, v.z0, v.w, v.d) if turn == 0 else (-(v.x0 + v.w - 1), -(v.z0 + v.d - 1), v.w, v.d); T.lots.take(x + a - 1, z + b - 1, w + 2, d + 2)
-    c.solids = {}; q = QUARTERS
+        c.solids[n] = v; stand(c, n, v, x, G, z, (turn,)); a, b, w, d = (v.x0, v.z0, v.w, v.d) if turn == 0 else (-(v.x0 + v.w - 1), -(v.z0 + v.d - 1), v.w, v.d); T.lots.take(x + a - 1, z + b - 1, w + 2, d + 2); F = nd.binary_dilation((v.a > 0).any(0), iterations=2); F = F if turn == 0 else F[::-1, ::-1]; c.gaps.append((x + a, z + b, ~F))
+    c.solids, c.gaps = {}, []; q = QUARTERS
     # from the south, on the west side of the avenue
     big('pyramid', VS.pyramid(), -190, 985); big('castle', VS.castle(), -140, 652); big('skyline', VS.skyline(), -142, 798)
     lake = [(round(-118 + 78 * math.copysign(abs(math.cos(a)) ** .8, math.cos(a))), round(432 + 96 * math.copysign(abs(math.sin(a)) ** .8, math.sin(a)))) for a in (math.pi * 2 * i / 48 for i in range(48))]; c.poly(lake, G, 0, [(-6, -6, 'smooth_stone'), (-5, -5, 'prismarine_bricks'), (-4, -1, 'water'), (0, 0, 'air')], None, kind=2); bank(c, lake, 5); T.lots.free[rect(c, -204, 330, -34, 534)] = False
@@ -232,10 +233,12 @@ def town(c, T):
     first = lines('x', [(z, a, b, q) for z, q in ((884, 'road'), (566, 'second'), (300, 'second'), (-330, 'second'), (-620, 'second'), (-862, 'road')) for a, b, q in ((370, 640, q), (660, 1180, 'road'), (-1180, -432, 'road'), (32, 336, q), (-392, -32, q))], 16) + lines('z', [(340, -870, 1080, 'second'), (640, -640, 640, 'money'), (-690, -1190, 1180, 'road')], 11)
     T.line(N, [s for s in first if s[5] == 'second' or s[0] == 'z'], gap=(1, 2, 4), setback=1); T.line(N, [s for s in first if s[5] == 'road' and s[0] == 'x'], gap=(1, 2, 3), setback=1)
     for box, q, px, pz in (((380, -600, 628, -345), 'money', 78, 70), ((380, -850, 628, -636), 'flats', 74, 66), ((380, 582, 628, 868), 'flats', 74, 66), ((380, 900, 640, 1180), 'road', 88, 84), ((380, 60, 628, 284), 'second', 90, 84), ((380, -314, 690, -60), 'second', 84, 80)): T.grid(box, px, pz, 5, road, q, least=26, jitter=3)
-    T.grid((-394, -850, 336, 1186), 92, 78, 5, road, 'mid', least=24, jitter=3); keep = T.lots.free.copy(); T.lots.free[rect(c, -430, -850, 640, 1190)] = False; T.grid((-1180, -1200, 1180, 1200), 54, 74, 5, road, 'homes', least=26, jitter=3); T.lots.free[rect(c, -430, -850, 640, 1190)] = keep[rect(c, -430, -850, 640, 1190)]; T.fresh(); T.line(N); B_ = VT.bits(c); T.infill(B_, (-400, -1130, 640, 1284), 4, margin=1); T.infill(B_, (-1180, -1200, 1180, 1284), 7, margin=2); print('houses', sum(T.count.values()), 'kinds', len(T.count))
+    T.grid((-394, -850, 336, 1186), 92, 78, 5, road, 'mid', least=24, jitter=3); keep = T.lots.free.copy(); T.lots.free[rect(c, -430, -850, 640, 1190)] = False; T.grid((-1180, -1200, 1180, 1200), 54, 74, 5, road, 'homes', least=26, jitter=3); T.lots.free[rect(c, -430, -850, 640, 1190)] = keep[rect(c, -430, -850, 640, 1190)]; T.fresh(); T.line(N); B_ = VT.bits(c)
+    for x, z, m in c.gaps: q = (slice(z + HALF, z + HALF + m.shape[0]), slice(x + HALF, x + HALF + m.shape[1])); T.lots.free[q] |= m & (c.kind[q] == 1) & (np.abs(c.X[q]) > STRIP)     # what is open of the great houses' own ground
+    T.infill([b for b in B_ if 'ad' in b[0]], (-400, -1130, 640, 1284), 46, margin=2); T.infill([b for b in B_ if 'ad' not in b[0]], (-400, -1130, 640, 1284), 4, margin=1); T.infill(B_, (-1180, -1200, 1180, 1284), 7, margin=2); print('houses', sum(T.count.values()), 'kinds', len(T.count))
 
 
-SHOTS = {'eye': ((22, 98, 520), (60, 125, 380), 84), 'hall': ((112, 99, 690), (150, 100, 740), 84), 'rome': ((40, 104, -430), (-80, 118, -500), 84), 'canal': ((92, 101, -440), (80, 112, -520), 84), 'lyre': ((330, 150, 470), (470, 150, 432), 70), 'needle': ((-120, 150, -880), (-240, 200, -1010), 74), 'volc': ((-160, 112, 60), (-240, 122, -20), 80), 'room': ((-248, 191, 430), (-240, 190, 440), 84), 'air': ((-620, 760, 1500), (40, 150, 120), 58), 'south': ((6, 128, 1130), (0, 230, 300), 74), 'lake': ((-20, 190, 560), (-150, 130, 330), 80), 'east': ((-240, 230, 440), (150, 150, 380), 70), 'north': ((-60, 250, -150), (20, 130, -760), 74), 'old': ((4, 101, -886), (0, 116, -980), 84), 'street': ((24, 100, 640), (-60, 130, 740), 84), 'wheel': ((60, 130, 250), (300, 150, 0), 74), 'homes': ((-900, 150, 640), (-760, 100, 520), 70), 'over': ((760, 520, 900), (0, 200, -40), 62), 'plan': ((0, 2600, 60), (0, 0, 0), 62), 'desert': ((-1050, 150, -1150), (-300, 200, -300), 70), 'port': ((1040, 190, 1060), (800, 100, 820), 70)}
+SHOTS = {'moon': ((390, 140, 160), (470, 130, 14), 80), 'chips': ((10, 118, 900), (120, 125, 1000), 84), 'motel': ((-640, 112, 905), (-560, 104, 860), 80), 'freeway': ((-440, 128, 240), (-405, 104, 60), 80), 'cars': ((90, 100, -380), (140, 110, -330), 80), 'bronze': ((40, 110, -640), (-120, 150, -760), 80), 'eye': ((22, 98, 520), (60, 125, 380), 84), 'hall': ((112, 99, 690), (150, 100, 740), 84), 'rome': ((40, 104, -430), (-80, 118, -500), 84), 'canal': ((92, 101, -440), (80, 112, -520), 84), 'lyre': ((330, 150, 470), (470, 150, 432), 70), 'needle': ((-120, 150, -880), (-240, 200, -1010), 74), 'volc': ((-160, 112, 60), (-240, 122, -20), 80), 'room': ((-248, 191, 430), (-240, 190, 440), 84), 'air': ((-620, 760, 1500), (40, 150, 120), 58), 'south': ((6, 128, 1130), (0, 230, 300), 74), 'lake': ((-20, 190, 560), (-150, 130, 330), 80), 'east': ((-240, 230, 440), (150, 150, 380), 70), 'north': ((-60, 250, -150), (20, 130, -760), 74), 'old': ((4, 101, -886), (0, 116, -980), 84), 'street': ((24, 100, 640), (-60, 130, 740), 84), 'wheel': ((60, 130, 250), (300, 150, 0), 74), 'homes': ((-900, 150, 640), (-760, 100, 520), 70), 'over': ((760, 520, 900), (0, 200, -40), 62), 'plan': ((0, 2600, 60), (0, 0, 0), 62), 'desert': ((-1050, 150, -1150), (-300, 200, -300), 70), 'port': ((1040, 190, 1060), (800, 100, 820), 70)}
 
 
 if __name__ == '__main__':

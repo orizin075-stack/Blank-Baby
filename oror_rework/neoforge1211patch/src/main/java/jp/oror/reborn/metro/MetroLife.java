@@ -285,6 +285,14 @@ public final class MetroLife {
 
     // ------------------------------------------------------------------------------------------------- the law
     /** May that one fall upon that player? */
+    /** Whom one of the watch may strike: a player by the city's law, whoever strikes at them, and those a great one fights; never one of the city. */
+    public static boolean foe(Mob b, LivingEntity t) {
+        if (t == null || !t.isAlive() || t.getTags().contains(TAG) || t instanceof MetroBoss) {
+            return false;
+        }
+        return t instanceof ServerPlayer p ? b.level() instanceof ServerLevel l && hostile(l, b, p) : t.getTags().contains("oror_metro_foe") || t == b.getLastHurtByMob() || t instanceof Mob m && m.getTarget() == b;
+    }
+
     private static boolean hostile(ServerLevel l, Mob b, ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) {
             return false;

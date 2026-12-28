@@ -184,7 +184,7 @@ public final class MetroWorks {
                     return false;
                 }
                 int q = plan.index(x + a, z + b), k = t.k()[q];
-                if (k != 4 && k != 5 && k != 1 || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
+                if (k != 4 && k != 5 && k != 1 || wet(plan, t.c()[q]) || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
                     return false;
                 }
                 h = t.h()[q];
@@ -196,6 +196,17 @@ public final class MetroWorks {
             }
         }
         return true;
+    }
+
+    private static boolean wet(MetroPlan plan, int column) {
+        int[] w = plan.column(column);
+        boolean floor = w.length == 0;
+        for (int i = 0; i < w.length; i += 3) {
+            if (w[i] <= 0 && w[i + 1] >= 0) {
+                floor = plan.state(0, w[i + 2]).isSolid();
+            }
+        }
+        return !floor;
     }
 
     /** Whether something of the ground's own stands there: a lamp, a rail, a palm. */
@@ -578,10 +589,10 @@ public final class MetroWorks {
 
     // ---- a bout with the watch (SG-E22, P03, P27, C19): nobody dies of it
 
-    private static final Map<UUID, Bout> BOUTS = new HashMap<>();
+    static final Map<UUID, Bout> BOUTS = new HashMap<>();
     static final String SPAR = "oror_metro_spar";
 
-    private static final class Bout {
+    static final class Bout {
         final List<Mob> men = new ArrayList<>();
         Work w;
         int stage;

@@ -138,6 +138,7 @@ public final class MetroWorksTest {
             t.moveTo(at.getX() + .5, at.getY(), at.getZ() + 3.5);
             t.setNoAi(true);
             t.setPersistenceRequired();
+            t.addTag("oror_metro_foe");
             t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100000);
             t.setHealth(100000);
             l.addFreshEntity(t);
@@ -245,6 +246,7 @@ public final class MetroWorksTest {
                     List<Entity> men = l.getEntitiesOfClass(Entity.class, new AABB(at).inflate(12), q -> q.getTags().contains(MetroWorks.SPAR));
                     bad = men.size() != 1 ? men.size() + " came to the bout" : null;
                     men.forEach(Entity::discard);
+                    MetroWorks.BOUTS.clear();
                 }
                 case BANK -> {
                     p.getInventory().clearContent();
