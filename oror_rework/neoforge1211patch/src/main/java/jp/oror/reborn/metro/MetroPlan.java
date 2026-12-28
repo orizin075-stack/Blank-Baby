@@ -519,32 +519,73 @@ public final class MetroPlan {
         SoftReference<Drawing> r = this.drawings.get(i);
         Drawing d = r == null ? null : r.get();
         if (d == null) {
-            JsonObject j = this.drawn.get(i).getAsJsonObject();
-            int[] s = ints(j.get("s")), u = ints(j.get("u"));
-            int n = s[0] * s[1] * s[2];
-            boolean wide = u.length > 256;
-            char[] cells = new char[n];
-            try {
-                byte[] raw = bag(j.get("b").getAsInt());
-                int at = j.get("a").getAsInt();
-                for (int k = 0; k < n; k++) {
-                    cells[k] = (char) u[wide ? raw[at + 2 * k] & 255 | (raw[at + 2 * k + 1] & 255) << 8 : raw[at + k] & 255];
-                }
-            } catch (IOException ex) {
-                throw new IllegalStateException("the city " + this.name + ": a drawing is damaged", ex);
-            }
-            Map<Integer, CompoundTag> held = new HashMap<>();
-            for (JsonElement e : j.getAsJsonArray("be")) {
-                JsonArray a = e.getAsJsonArray();
-                CompoundTag t = new CompoundTag();
-                for (Map.Entry<String, JsonElement> v : a.get(3).getAsJsonObject().entrySet()) {
-                    t.putString(v.getKey(), v.getValue().getAsString());
-                }
-                held.put((a.get(1).getAsInt() * s[2] + a.get(2).getAsInt()) * s[0] + a.get(0).getAsInt(), t);
-            }
-            d = new Drawing(j.get("n").getAsString(), s[0], s[1], s[2], ints(j.get("o")), cells, held);
+            d = read(i);
             this.drawings.put(i, new SoftReference<>(d));
         }
         return d;
+    }
+
+    /** The same, and not kept (for one who goes through all of them once: client/MetroFar). */
+    public Drawing read(int i) {
+        JsonObject j = this.drawn.get(i).getAsJsonObject();
+        int[] s = ints(j.get("s")), u = ints(j.get("u"));
+        int n = s[0] * s[1] * s[2];
+        boolean wide = u.length > 256;
+        char[] cells = new char[n];
+        try {
+            byte[] raw = bag(j.get("b").getAsInt());
+            int at = j.get("a").getAsInt();
+            for (int k = 0; k < n; k++) {
+                cells[k] = (char) u[wide ? raw[at + 2 * k] & 255 | (raw[at + 2 * k + 1] & 255) << 8 : raw[at + k] & 255];
+            }
+        } catch (IOException ex) {
+            throw new IllegalStateException("the city " + this.name + ": a drawing is damaged", ex);
+        }
+        Map<Integer, CompoundTag> held = new HashMap<>();
+        for (JsonElement e : j.getAsJsonArray("be")) {
+            JsonArray a = e.getAsJsonArray();
+            CompoundTag t = new CompoundTag();
+            for (Map.Entry<String, JsonElement> v : a.get(3).getAsJsonObject().entrySet()) {
+                t.putString(v.getKey(), v.getValue().getAsString());
+            }
+            held.put((a.get(1).getAsInt() * s[2] + a.get(2).getAsInt()) * s[0] + a.get(0).getAsInt(), t);
+        }
+        return new Drawing(j.get("n").getAsString(), s[0], s[1], s[2], ints(j.get("o")), cells, held);
+    }
+
+    /** How many blocks its list has (0 is the air). */
+    public int blocks() {
+        return this.states[0].length;
+    }
+
+    /** Every place: its drawing, x, y, z, and how it is turned; in the order of the drawings. */
+    public int[] placed() {
+        return this.places;
+    }
+
+    /** For every column: the block one sees on it from afar, how much higher that is than the ground, and the light in it. */
+    public int[][] tops(byte[] light, boolean[] clear) {
+        int[][] o = new int[this.columns.length][];
+        for (int i = 0; i < o.length; i++) {
+            int[] r = this.columns[i];
+            int top = 0, up = 0, lit = 0, best = Integer.MIN_VALUE;
+            for (int k = 0; k + 2 < r.length; k += 3) {
+                int s = r[k + 2];
+                if (this.states[0][s].isAir()) {
+                    continue;
+                }
+                if (r[k] <= 0 && r[k + 1] >= best) {
+                    best = r[k + 1];
+                    top = s;
+                }
+                lit = Math.max(lit, light[s]);
+                if (r[k] >= 6 && !clear[s]) {                           // (a road on pillars)
+                    up = Math.max(up, r[k + 1]);
+                    top = s;
+                }
+            }
+            o[i] = new int[] {top, up, lit};
+        }
+        return o;
     }
 }

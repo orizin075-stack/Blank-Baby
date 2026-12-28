@@ -8,7 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 
-/** (r118) The skies of the nether kingdom and of the citadel: without the Nether's and the End's own near fog, for a city of two thousand blocks is there to be seen. */
+/** (r118) The skies of the great cities: without the Nether's and the End's own near fog and without clouds, for a city of two thousand blocks is there to be seen (MetroFar). */
 @EventBusSubscriber(modid = "oror_supreme_bosses", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class MetroSky {
     private MetroSky() {
@@ -17,6 +17,7 @@ public final class MetroSky {
     @SubscribeEvent
     public static void register(RegisterDimensionSpecialEffectsEvent e) {
         e.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "purgatory"), new Plain(DimensionSpecialEffects.SkyType.NONE, false, true));
+        e.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "jackpot"), new Plain(DimensionSpecialEffects.SkyType.NORMAL, false, false));
         e.register(ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "terminus"), new Plain(DimensionSpecialEffects.SkyType.END, true, false));
     }
 
