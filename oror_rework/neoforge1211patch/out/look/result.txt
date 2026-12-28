@@ -1,78 +1,96 @@
-214 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-315 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-375 press selectWorld.create
-376 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-476 screenshot popup_ConfirmScreen
-476 press gui.yes
-477 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-506 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-506 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-506 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-506 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-506 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-506 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-507 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-509 chat: OrorTester has made the advancement [Suit Up]
-509 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-509 chat: OrorTester has made the advancement [Ice and Fire]
-721 screen none in LOADING
-730 chat: Your game mode has been updated to Creative Mode
-751 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-768 stage at -400 87 336
-921 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:tropical_fish -> net.minecraft.client.renderer.entity.TropicalFishRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air, minecraft:squid -> net.minecraft.client.renderer.entity.SquidRenderer holding 0 minecraft:air]
-961 metro only: planned to tick 7480
-984 in jackpot 0 190 1290
-985 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-1066 screen none in PLAY
-1164 frame metro_jackpot_far_a_south after 72 ticks
-1164 screenshot metro_jackpot_far_a_south
-1777 metro_jackpot_far_a_south fps 7
-1787 in jackpot 4 102 720
-1799 bar: §e― 煌楽大通り（ストリップ） ―
-1964 chat: 【麦ヶ原】村が「村」に発展しました（村人5人）
-1996 frame metro_jackpot_far_b_strip after 184 ticks
-1996 screenshot metro_jackpot_far_b_strip
-2497 metro_jackpot_far_b_strip fps 6
-2509 in jackpot -520 430 930
-2532 bar: §e― 彩灯住宅区 ―
-2650 frame metro_jackpot_far_c_air after 118 ticks
-2650 screenshot metro_jackpot_far_c_air
-3217 metro_jackpot_far_c_air fps 9
-3230 in jackpot -262 108 330
-3233 bar: §e― 煌楽大通り（ストリップ） ―
-3357 frame metro_jackpot_far_d_lake after 105 ticks
-3357 screenshot metro_jackpot_far_d_lake
-3365 chat: 【麦野】村が「村」に発展しました（村人10人）
-3937 metro_jackpot_far_d_lake fps 5
-3950 in jackpot -780 128 300
-3964 bar: §e― 彩灯住宅区 ―
-4125 frame metro_jackpot_far_e_homes after 153 ticks
-4125 screenshot metro_jackpot_far_e_homes
-4657 metro_jackpot_far_e_homes fps 8
-4679 in jackpot 60 700 60
-4708 bar: §e― 天運大楼・王冠広場 ―
-4808 chat: 【柳ヶ原】村が「村」に発展しました（村人4人）
-4854 frame metro_jackpot_far_f_tower_top after 162 ticks
-4854 screenshot metro_jackpot_far_f_tower_top
-5377 metro_jackpot_far_f_tower_top fps 13
-5382 in purgatory 0 230 1130
-5383 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-5418 screen none in PLAY
-5510 frame metro_purgatory_far_a_gate after 63 ticks
-5510 screenshot metro_purgatory_far_a_gate
-6132 metro_purgatory_far_a_gate fps 6
-6142 in purgatory 520 480 860
-6277 frame metro_purgatory_far_b_air after 110 ticks
-6277 screenshot metro_purgatory_far_b_air
-6852 metro_purgatory_far_b_air fps 9
-6857 in terminus 130 260 1290
-6858 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-6883 screen none in PLAY
-6972 frame metro_terminus_far_a_south after 60 ticks
-6972 screenshot metro_terminus_far_a_south
-7597 metro_terminus_far_a_south fps 10
-7607 in terminus 0 110 900
-7725 frame metro_terminus_far_b_street after 93 ticks
-7725 screenshot metro_terminus_far_b_street
-8317 metro_terminus_far_b_street fps 5
-8342 finished: complete (metro only)
+291 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+392 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+452 press selectWorld.create
+453 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+553 screenshot popup_ConfirmScreen
+553 press gui.yes
+554 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+585 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+585 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+585 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+585 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+585 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+585 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+586 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+592 chat: OrorTester has made the advancement [Suit Up]
+592 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+592 chat: OrorTester has made the advancement [Ice and Fire]
+775 screen none in LOADING
+784 chat: Your game mode has been updated to Creative Mode
+805 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+822 stage at 80 91 64
+975 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:glow_squid -> net.minecraft.client.renderer.entity.GlowSquidRenderer holding 0 minecraft:air, minecraft:glow_squid -> net.minecraft.client.renderer.entity.GlowSquidRenderer holding 0 minecraft:air]
+1015 rooms only: planned to tick 4010
+1931 screenshot m_city_end_mage_14
+1957 screenshot m_city_end_mage_40
+1983 screenshot m_city_end_mage_66
+2009 screenshot m_city_end_mage_92
+2035 screenshot m_city_end_mage_118
+2061 screenshot m_city_end_mage_144
+2087 screenshot m_city_end_mage_170
+2113 screenshot m_city_end_mage_196
+2115 film city_end_mage fps 9
+2297 screenshot m_city_end_general_14
+2323 screenshot m_city_end_general_40
+2349 screenshot m_city_end_general_66
+2375 screenshot m_city_end_general_92
+2401 screenshot m_city_end_general_118
+2427 screenshot m_city_end_general_144
+2453 screenshot m_city_end_general_170
+2479 screenshot m_city_end_general_196
+2481 film city_end_general fps 11
+2663 screenshot m_city_end_king_14
+2689 screenshot m_city_end_king_40
+2715 screenshot m_city_end_king_66
+2741 screenshot m_city_end_king_92
+2767 screenshot m_city_end_king_118
+2793 screenshot m_city_end_king_144
+2819 screenshot m_city_end_king_170
+2845 screenshot m_city_end_king_196
+2847 film city_end_king fps 4
+3029 screenshot m_city_hell_mage_14
+3055 screenshot m_city_hell_mage_40
+3081 screenshot m_city_hell_mage_66
+3107 screenshot m_city_hell_mage_92
+3133 screenshot m_city_hell_mage_118
+3159 screenshot m_city_hell_mage_144
+3185 screenshot m_city_hell_mage_170
+3211 screenshot m_city_hell_mage_196
+3213 film city_hell_mage fps 13
+3395 screenshot m_city_hell_general_14
+3421 screenshot m_city_hell_general_40
+3447 screenshot m_city_hell_general_66
+3473 screenshot m_city_hell_general_92
+3499 screenshot m_city_hell_general_118
+3525 screenshot m_city_hell_general_144
+3551 screenshot m_city_hell_general_170
+3577 screenshot m_city_hell_general_196
+3579 film city_hell_general fps 10
+3761 screenshot m_city_hell_king_14
+3787 screenshot m_city_hell_king_40
+3813 screenshot m_city_hell_king_66
+3839 screenshot m_city_hell_king_92
+3865 screenshot m_city_hell_king_118
+3891 screenshot m_city_hell_king_144
+3917 screenshot m_city_hell_king_170
+3943 screenshot m_city_hell_king_196
+3945 film city_hell_king fps 9
+4127 screenshot m_city_luck_king_14
+4153 screenshot m_city_luck_king_40
+4179 screenshot m_city_luck_king_66
+4205 screenshot m_city_luck_king_92
+4231 screenshot m_city_luck_king_118
+4257 screenshot m_city_luck_king_144
+4283 screenshot m_city_luck_king_170
+4309 screenshot m_city_luck_king_196
+4311 film city_luck_king fps 14
+4493 screenshot m_city_luck_mad_14
+4519 screenshot m_city_luck_mad_40
+4545 screenshot m_city_luck_mad_66
+4571 screenshot m_city_luck_mad_92
+4597 screenshot m_city_luck_mad_118
+4623 screenshot m_city_luck_mad_144
+4649 screenshot m_city_luck_mad_170
+4675 screenshot m_city_luck_mad_196
+4677 film city_luck_mad fps 14
+4785 finished: complete (rooms only)
