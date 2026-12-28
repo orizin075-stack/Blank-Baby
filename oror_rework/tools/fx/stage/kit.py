@@ -145,6 +145,7 @@ class Film:
 
 GREAT = dict(kurma=4, yggdrasil=2, bahamut=10 / 3, chaos=7 / 3, enkou=2.5)          # (client/GodScale)
 HIGH = {c['id']: c['height'] * GREAT.get(c['id'], 1) for c in json.load(open(os.path.join(B.OVER, 'assets/oror_supreme_bosses/characters.json')))}
+HIGH.update(end_mage=2.9, end_general=3.1, end_king=4.6, hell_mage=2.5, hell_general=3.7, hell_king=3.2, luck_king=2.2, luck_mad=2.5)                         # (r118: metro/MetroBoss)
 def slices(o, own, by, n, mid):
     """Which slice each face's block is of, how many there are, and the middle of each (Place.Cut does the same)."""
     x, y, z = own[:, 0] + .5, own[:, 1] + .5, own[:, 2] + .5

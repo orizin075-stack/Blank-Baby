@@ -93,22 +93,22 @@ public final class MetroWorks {
         add(e, Kind.FLOAT, "重力の異なる広場", -310, -430, "");
         add(e, Kind.MUSIC, "転移音楽堂", -330, 600, "chimes");
         // the city that never sleeps: SG-C13 C37 C49 C56; C08 C09 C48; C12 C61; C18; C19; C21 C44 C65; C22 C40 C53; C36; C46 C52 C62
-        ride(c, "大環状駅", 0, 1180, "王冠広場駅", 0, 205, "煌楽大通り駅", -350, 60, "金融区駅", 400, 40, "白金街区駅", -470, -330, "競技場駅", 700, 180, "水上競走駅", 920, -110, "競走苑駅", -690, -200, "彩灯住宅駅", -140, -700, "万商大市場駅", 40, 540);
-        add(c, Kind.CROWN, "天運機関《ミリオン・クラウン》", 60, 190, "");
+        ride(c, "大環状駅", 20, 1240, "王冠広場駅", 0, 128, "ストリップ中央駅", 23, 590, "ストリップ北駅", 23, -570, "旧市街駅", 0, -868, "金融区駅", 540, -470, "競技場駅", 640, 180, "水上競走駅", 920, -108, "競走苑駅", -690, -200, "空の港駅", 700, 646, "彩灯住宅駅", -800, 640);
+        add(c, Kind.CROWN, "天運機関《ミリオン・クラウン》", 60, 120, "");
         add(c, Kind.MATCH, "賭博王との四番勝負の卓", 0, 0, "");
-        add(c, Kind.BANK, "連動チップ銀行", 440, -60, "");
-        add(c, Kind.RACE, "水上競走場の投票所", 900, -115, "boats");
-        add(c, Kind.RACE, "宝冠競走苑の投票所", -740, -90, "horses");
-        add(c, Kind.BOUT, "闘技場の受付", 690, 120, "");
-        add(c, Kind.SHOP, "万商大市場", 80, 600, "bazaar_night");
-        add(c, Kind.SHOP, "煌楽大通りの屋台", -300, 200, "stalls");
-        add(c, Kind.SHOP, "記念売店", -70, 195, "trophies");
-        add(c, Kind.REST, "白金街区の迎賓ホテル", -400, -420, "");
-        add(c, Kind.REST, "再建窓口「無銭の間」", 380, -100, "poor");
-        add(c, Kind.MEND, "刀剣と時計の修理店", 10, 660, "");
-        add(c, Kind.BOARD, "都市連動の挑戦掲示板", -110, 180, "");
-        add(c, Kind.NEWS, "王冠広場の大抽選盤", 0, 170, "");
-        add(c, Kind.MUSIC, "大通りの楽団", -420, 210, "swing");
+        add(c, Kind.BANK, "連動チップ銀行", 560, -440, "");
+        add(c, Kind.RACE, "水上競走場の投票所", 900, -112, "boats");
+        add(c, Kind.RACE, "宝冠競走苑の投票所", -740, -70, "horses");
+        add(c, Kind.BOUT, "闘技場の受付", 645, 130, "");
+        add(c, Kind.SHOP, "万商大市場", -23, 720, "bazaar_night");
+        add(c, Kind.SHOP, "旧市街の屋台", 14, -872, "stalls");
+        add(c, Kind.SHOP, "記念売店", -60, 120, "trophies");
+        add(c, Kind.REST, "湖畔の迎賓ホテル", -23, 440, "");
+        add(c, Kind.REST, "再建窓口「無銭の間」", 520, -500, "poor");
+        add(c, Kind.MEND, "刀剣と時計の修理店", 23, 760, "");
+        add(c, Kind.BOARD, "都市連動の挑戦掲示板", -100, 90, "");
+        add(c, Kind.NEWS, "王冠広場の大抽選盤", 20, 128, "");
+        add(c, Kind.MUSIC, "大通りの楽団", 23, 340, "swing");
         goods("bazaar", "netherite_scrap*1=36", "gold_block*1=9", "golden_apple*1=10", "enchanted_golden_apple*1=180", "diamond*2=26", "magma_cream*4=5", "blaze_rod*4=9", "ghast_tear*1=12", "netherite_upgrade_smithing_template*1=90");
         goods("dyes", "golden_helmet*1=6", "golden_chestplate*1=9", "golden_leggings*1=8", "golden_boots*1=5", "red_dye*16=3", "orange_dye*16=3", "crimson_hyphae*32=5", "shroomlight*16=6", "gilded_blackstone*16=8");
         goods("kitchen", "cooked_porkchop*16=5", "cooked_beef*16=5", "mushroom_stew*1=1", "golden_carrot*16=9", "crimson_fungus*8=3", "honey_bottle*4=4", "baked_potato*32=5");
@@ -183,7 +183,7 @@ public final class MetroWorks {
                     return false;
                 }
                 int q = plan.index(x + a, z + b), k = t.k()[q];
-                if (k != 4 && k != 5 || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
+                if (k != 4 && k != 5 && k != 1 || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
                     return false;
                 }
                 h = t.h()[q];
@@ -195,6 +195,17 @@ public final class MetroWorks {
             }
         }
         return true;
+    }
+
+    /** Whether something of the ground's own stands there: a lamp, a rail, a palm. */
+    private static boolean stands(MetroPlan plan, int column) {
+        int[] w = plan.column(column);
+        for (int i = 0; i < w.length; i += 3) {
+            if (w[i + 1] > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean covered(MetroPlan plan, int x, int z) {

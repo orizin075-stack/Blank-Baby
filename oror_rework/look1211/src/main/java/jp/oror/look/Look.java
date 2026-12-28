@@ -224,6 +224,7 @@ public final class Look {
         if (ONLY.equals("metro") && t >= 240) {
             // (r118) the three great cities as a player meets them, and the eight who rule them
             if (t == 240) {
+                command(mc.getSingleplayerServer(), "effect clear @a");
                 int at = 260;
                 Object[][] tour = {
                     {"purgatory", "a_arrival", 9, 164, 1100, 176F, -10F},
@@ -238,12 +239,18 @@ public final class Look {
                     {"terminus", "d_lily", 90, 150, 330, 166F, -22F},
                     {"terminus", "e_kings_floor", 0, 426, 96, 180F, -8F},
                     {"terminus", "f_academy", -250, 106, -492, 180F, -12F},
-                    {"jackpot", "a_arrival", 12, 102, 1252, 176F, -8F},
-                    {"jackpot", "b_avenue", 7, 104, 470, 179F, -24F},
-                    {"jackpot", "c_storey", 30, 184, 36, 140F, 6F},
-                    {"jackpot", "d_wheel", -100, -46, 196, 150F, -4F},
-                    {"jackpot", "e_crown", 44, 734, 44, 136F, 4F},
-                    {"jackpot", "f_street", -250, 104, 330, 110F, -4F}};
+                    {"jackpot", "a_welcome", 6, 124, 1128, 176F, -6F},
+                    {"jackpot", "b_strip", 23, 101, 700, 172F, -14F},
+                    {"jackpot", "c_lake", -22, 112, 505, 140F, 2F},
+                    {"jackpot", "d_storey", 30, 184, 36, 140F, 6F},
+                    {"jackpot", "e_old_street", 4, 99, -890, 180F, -8F},
+                    {"jackpot", "f_tower", 40, 99, 220, 170F, -34F},
+                    {"jackpot", "g_wheel", 120, 130, 150, 215F, -14F},
+                    {"jackpot", "h_casino", 118, 99, 660, 250F, 0F},
+                    {"jackpot", "i_homes", -840, 140, 560, 235F, 16F},
+                    {"jackpot", "j_above", -60, 260, 560, 190F, 28F},
+                    {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F},
+                    {"jackpot", "l_crown", 44, 734, 44, 136F, 4F}};
                 for (Object[] v : tour) {
                     String name = "metro_" + v[0] + "_" + v[1];
                     PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
@@ -267,8 +274,8 @@ public final class Look {
                     PLAN.put(at + 60, () -> command(mc.getSingleplayerServer(), "execute in oror_supreme_bosses:" + v[0] + " run summon oror_supreme_bosses:" + v[1] + " " + x + " " + y + " " + z + " {NoAI:1b,Rotation:[0f,0f]}"));
                     int from = at + 110, deadline = at + 420;
                     PLAN.put(from, () -> shotWhenDrawn("metro_who_" + v[1], from, deadline));
-                    PLAN.put(at + 430, () -> command(mc.getSingleplayerServer(), "kill @e[type=oror_supreme_bosses:" + v[1] + "]"));
-                    at += 440;
+                    PLAN.put(at + 520, () -> command(mc.getSingleplayerServer(), "kill @e[type=oror_supreme_bosses:" + v[1] + "]"));
+                    at += 530;
                 }
                 int end = at + 20;
                 PLAN.put(end, () -> finish(mc, "complete (metro only)"));

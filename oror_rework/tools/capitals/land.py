@@ -38,9 +38,9 @@ TERMINUS = [[(-2, 0, 'end_stone')], [(-2, 0, 'end_stone_bricks')]]
 
 
 def jackpot(x, z):
-    """A plain by a bay: the sea in the west and south-west, dunes at its edge, low hills in the north and east."""
-    r = np.hypot(x, z); n, m = vnoise(x, z, 220, 11), vnoise(x, z, 30, 60, 2); coast = -1130 - n * 60 + np.clip(-z, 0, 9999) * .12 - x; hill = np.clip((r - 1330 + n * 120) / 300, 0, 1); hill = hill * hill * (3 - 2 * hill)
-    g = 96 + hill * (46 + 40 * n) + m * 1.2 * np.clip((r - 1290) / 40, 0, 1); g = np.where(coast > -60, np.minimum(g, 96 - np.clip((coast + 60) / 90, 0, 1) * 16), g); g = np.floor(g + .5).astype(int); sea = g < 92; bed = np.clip(g, 78, 91); return np.where(sea, bed, g), None, np.where(sea, 3 + bed - 78, np.where((coast > -110) & (g < 97), 2, np.where(m > .4, 1, 0)))
+    """A basin of sand; round it mountains of red rock in bands, as they stand about the real one."""
+    r = np.hypot(x, z); n, m, p = vnoise(x, z, 220, 11), vnoise(x, z, 30, 60, 2), vnoise(x, z, 130, 77); hill = np.clip((r - 1300 + n * 140) / 260, 0, 1); hill = hill * hill * (3 - 2 * hill); rid = 1 - np.abs(p)
+    g = np.floor(96 + hill * (22 + 74 * rid * rid * rid + 18 * n) + m * 1.4 * np.clip((r - 1200) / 60, 0, 1) + .5).astype(int); return g, None, np.where(g < 103, np.where(m > .3, 1, 0), 2 + np.floor_divide(g, 5) % 7)
 
 
-JACKPOT = [[(-3, -1, 'dirt'), (0, 0, 'grass_block')], [(-3, -1, 'dirt'), (0, 0, 'coarse_dirt')], [(-4, 0, 'sand')]] + [[(-2, 0, 'sand'), (1, 91 - v, 'water')] for v in range(78, 92)]
+JACKPOT = [[(-6, -3, 'sandstone'), (-2, 0, 'sand')], [(-6, -3, 'red_sandstone'), (-2, 0, 'red_sand')]] + [[(-8, 0, c)] for c in ('terracotta', 'orange_terracotta', 'red_terracotta', 'red_sandstone', 'orange_terracotta', 'white_terracotta', 'brown_terracotta')]

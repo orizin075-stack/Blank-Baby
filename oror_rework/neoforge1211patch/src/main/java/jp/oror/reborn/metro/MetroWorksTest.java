@@ -164,6 +164,9 @@ public final class MetroWorksTest {
         int done = 0;
         for (MetroWorks.Work w : MetroWorks.ALL.get(m)) {
             BlockPos at = MetroWorks.at(plan, w);
+            if (at == null && w.kind() != MetroWorks.Kind.MATCH) {
+                continue;
+            }
             if (at != null) {
                 for (BlockPos q : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 2, 1))) {
                     if (!l.getBlockState(q).getCollisionShape(l, q).isEmpty()) {

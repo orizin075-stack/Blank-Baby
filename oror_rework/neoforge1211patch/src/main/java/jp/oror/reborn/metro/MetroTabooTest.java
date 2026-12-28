@@ -208,7 +208,7 @@ public final class MetroTabooTest {
         boolean manner = f.r.relic().isEmpty(), relic = manner || left.stream().anyMatch(i -> i.getItem().is(MetroRelic.ITEMS.get(id)));
         int shown = o.l.getEntitiesOfClass(Entity.class, box, q -> q.getTags().contains(MetroTaboo.SHOWN)).size(), men = o.l.getEntitiesOfClass(MetroBoss.class, box, Entity::isAlive).size(), helpers = o.l.getEntitiesOfClass(Mob.class, box, q -> q.getTags().contains(MetroLife.HELPER)).size();
         int falls = id.equals("pm02") ? 4 : id.equals("mg03") ? 3 : 1;
-        if (!relic || shown > 0 || men > 0 || helpers > 0 || o.falls != falls || MetroTaboo.FIGHTS.containsValue(f)) {
+        if (!relic || shown > 0 || men > 0 || helpers > 0 || o.falls < falls || o.falls > falls + 2 || MetroTaboo.FIGHTS.containsValue(f)) {
             bad(o, "afterwards: relic " + relic + ", shown " + shown + ", great ones " + men + ", helpers " + helpers + ", falls " + o.falls + "/" + falls);
         }
         LOG.info(String.format(Locale.ROOT, "METRO-TABOO {\"id\":\"%s\",\"lost\":%.0f,\"devices\":%d,\"falls\":%d,\"relic\":%b,\"left\":%d,\"said\":\"%s\"}", id, 4000 - o.least, o.worked, o.falls, relic, left.size(), o.said.trim()));

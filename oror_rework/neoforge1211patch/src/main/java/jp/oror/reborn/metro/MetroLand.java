@@ -99,20 +99,10 @@ final class MetroLand {
     }
 
     private static void jackpot(int x, int z, int[] o) {
-        double r = Math.hypot(x, z), n = noise(x, z, 220, 11, 3), m = noise(x, z, 30, 60, 2), coast = -1130 - n * 60 + Math.max(0, -z) * .12 - x, hill = unit((r - 1330 + n * 120) / 300);
+        double r = Math.hypot(x, z), n = noise(x, z, 220, 11, 3), m = noise(x, z, 30, 60, 2), p = noise(x, z, 130, 77, 3), hill = unit((r - 1300 + n * 140) / 260);
         hill = hill * hill * (3 - 2 * hill);
-        double g = 96 + hill * (46 + 40 * n) + m * 1.2 * unit((r - 1290) / 40);
-        if (coast > -60) {
-            g = Math.min(g, 96 - unit((coast + 60) / 90) * 16);
-        }
-        int h = round(g);
-        if (h < 92) {
-            int bed = Math.clamp(h, 78, 91);
-            o[0] = bed;
-            o[2] = 3 + bed - 78;
-        } else {
-            o[0] = h;
-            o[2] = coast > -110 && h < 97 ? 2 : m > .4 ? 1 : 0;
-        }
+        double rid = 1 - Math.abs(p), g = 96 + hill * (22 + 74 * rid * rid * rid + 18 * n) + m * 1.4 * unit((r - 1200) / 60);
+        o[0] = round(g);
+        o[2] = o[0] < 103 ? m > .3 ? 1 : 0 : 2 + Math.floorDiv(o[0], 5) % 7;
     }
 }
