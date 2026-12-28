@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 
 SURE,YOUNG,WORTH,NOTHING,EACH,EVERY=3.2,18.0,0.05,0.08,8,10      # so many times the doubt is sure, and so much more with few days (divided by them); less is not worth a word; up to so much may be nothing; on so many days with and without; it looks again after so many days
-TURNED,MUCH,SIDE,TURNS=5.0,0.1,5,3                                         # so many times the doubt the days with it have changed; on so many days before and since; so often at most
+TURNED,KNOWN,MUCH,SIDE,TURNS=5.5,4.0,0.1,5,3                                         # so many times the doubt the days with it have changed (so many when it is a thing that mattered: one question, not one of many); on so many days before and since; so often at most
 def _solve(A,b):
     n=len(b);M=[[*A[i],b[i]] for i in range(n)]
     for i in range(n):
@@ -71,7 +71,7 @@ def compare(days):
         for n,a in enumerate(life):columns[(ALL,n)]=[float(i>=a) for i in range(len(days))]
         f=_Fit(days,columns);base=[(ALL,n) for n in range(len(life))];last=lambda k:(k,len(turn.get(k,())));count=lambda c:(int(sum(columns[c])),len(days)-(turn[c[0]][c[1]-1] if c[1] else 0)-int(sum(columns[c])))
         def sure(c,others,most=None):
-            d,e=f.look(c,others);return abs(d)>=WORTH and abs(d)/e>=(SURE if most is None else most)+YOUNG/max(4,f.n-f.groups) and min(count(c))>=(EACH if c==last(c[0]) else SIDE)
+            d,e=f.look(c,others);return abs(d)>=WORTH and abs(d)/e>=(SURE if most is None else most)+YOUNG/max(4,f.n-f.groups) and min(count(c))>=(EACH if c==last(c[0]) and not c[1] else SIDE)      # that it changed is known already: what it is now needs fewer days
         found=list(base)
         while len(found)<8+len(base):
             z={c:abs(v[0])/v[1] for c in columns if c not in found and c[0]!=ALL and sure(c,found) for v in [f.look(c,found)]}
@@ -82,16 +82,17 @@ def compare(days):
         # has what one of them does changed? the days with it, in their order, against what they should be. What stopped being bad looks, from the
         # other places, as if all of those had turned bad: of what may have turned that one is taken after which the least is left to explain
         if sum(map(len,turn.values()))+len(life)<TURNS:
-            b,left,free=f.fit(found);v=left/free+1e-4;r=[y-sum(d*f.x[c][i] for c,d in b.items()) for i,y in enumerate(f.y)];bar=TURNED+YOUNG/max(4,f.n-f.groups);may=[]
+            b,left,free=f.fit(found);v=left/free+1e-4;r=[y-sum(d*f.x[c][i] for c,d in b.items()) for i,y in enumerate(f.y)];young=YOUNG/max(4,f.n-f.groups);may=[]
             for k in (*ks,ALL):
-                a=life[-1] if k==ALL and life else turn[k][-1] if k in turn else 0;ix=[i for i in range(a,len(days)) if k==ALL or there[k][i]];m=len(ix);s=0.0;t=sum(r[i] for i in ix);best=None
+                a=life[-1] if k==ALL and life else turn[k][-1] if k in turn else 0;own=0.0 if k==ALL else b.get(last(k),0.0);ix=[i for i in range(a,len(days)) if k==ALL or there[k][i]];m=len(ix);s=0.0;t=sum(r[i] for i in ix);best=None
                 for j in range(1,m):
                     s+=r[ix[j-1]]
                     if j>=SIDE and m-j>=SIDE:
                         by=abs(s/j-(t-s)/(m-j));z=by/math.sqrt(v*(1/j+1/(m-j)))
+                        was=abs(own+s/j);mattered=k!=ALL and (last(k) in found or was>=WORTH and was/math.sqrt(v/j)>=KNOWN+young);z/=(KNOWN if mattered else TURNED)+young      # of one thing that mattered, or did until then, it is asked whether it still does; of all the others, whether any of them does now: that takes more
                         if by>=MUCH and (best is None or z>best[0]+1e-9):best=(z,k,ix[j])
-                if best and best[0]>=.6*bar:may.append(best)
-            if may and max(may)[0]>=bar:
+                if best and best[0]>=.6:may.append(best)
+            if may and max(may)[0]>=1:
                 def rest(z):
                     """what is left when this one turned on that day"""
                     k,at=z[1:]
