@@ -214,7 +214,7 @@ public final class MetroLife {
             b = put(l, q, at);
             if (b != null) {
                 Livery.put(b, m == Metro.TERMINUS ? "folk_end" : "folk_night");
-                if (m == Metro.TERMINUS && !MetroLaw.of(l).file(CITY).getBoolean("KingFell")) {       // SG-E02: the king's own armour is on his soldiers while he lives
+                if (m == Metro.TERMINUS && !MetroFight.kingFell(l)) {       // SG-E02: the king's own armour is on his soldiers while he lives
                     more(b, Attributes.ARMOR, "royal_armour", 20);
                     more(b, Attributes.ATTACK_DAMAGE, "royal_might", 7);
                 }
@@ -225,6 +225,21 @@ public final class MetroLife {
         }
         return b;
     }
+
+    /** One called to a great one's side (his techniques of command): a man of the watch, heavier by his style; he fights whom his lord fights and goes when his lord goes. */
+    public static Mob helper(ServerLevel l, MetroBoss boss, BlockPos at, int style) {
+        Mob b = guard(l, boss.who.city(), at);
+        if (b != null) {
+            b.addTag(HELPER);
+            if (style > 1) {
+                more(b, Attributes.MAX_HEALTH, "elite_health", 60 * style);
+                b.setHealth(b.getMaxHealth());
+            }
+        }
+        return b;
+    }
+
+    static final String HELPER = "oror_metro_helper";
 
     /** What a city remembers of itself. */
     static final UUID CITY = new UUID(0L, 118L);
@@ -270,6 +285,9 @@ public final class MetroLife {
             return false;
         }
         MetroLaw law = MetroLaw.of(l);
+        if (b.getTags().contains(HELPER)) {
+            return true;
+        }
         if (law.sought(l, p.getUUID()) || b.getPersistentData().getLong(STARED) > l.getGameTime()) {
             return true;
         }
@@ -362,7 +380,7 @@ public final class MetroLife {
     @SubscribeEvent
     public static void hurt(LivingDamageEvent.Post e) {
         if (e.getEntity() instanceof Mob b && b.getTags().contains(TAG) && e.getSource().getEntity() instanceof ServerPlayer p && b.level() instanceof ServerLevel l && Metro.at(l) != null && b.isAlive()) {
-            if (b.getPersistentData().getLong(STARED) <= l.getGameTime()) {     // (to ward off one who is angry is no crime)
+            if (b.getPersistentData().getLong(STARED) <= l.getGameTime() && !b.getTags().contains(HELPER)) {     // (to ward off one who is angry is no crime)
                 MetroLaw.of(l).crime(l, Metro.at(l), p, false);
             }
         }
@@ -370,7 +388,7 @@ public final class MetroLife {
 
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
-        if (e.getEntity() instanceof Mob b && b.getTags().contains(TAG) && e.getSource().getEntity() instanceof ServerPlayer p && b.level() instanceof ServerLevel l && Metro.at(l) != null) {
+        if (e.getEntity() instanceof Mob b && b.getTags().contains(TAG) && e.getSource().getEntity() instanceof ServerPlayer p && b.level() instanceof ServerLevel l && Metro.at(l) != null && !b.getTags().contains(HELPER)) {
             MetroLaw.of(l).crime(l, Metro.at(l), p, true);
         }
     }

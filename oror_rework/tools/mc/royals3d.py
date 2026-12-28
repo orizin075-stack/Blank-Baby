@@ -35,11 +35,11 @@ class K:
         return SC.crbox(self.b[bone], c, s, mat, radius=rad, name=name, **kw)
 
     # ---------------------------------------------------------------- the villager
-    def face(self, skin='#e0b090', eye='#2f8a4a', brow='#5a4030', beard=None, old=False, top=10.0):
+    def face(self, skin='#e0b090', eye='#2f8a4a', brow='#5a4030', beard=None, old=False, top=10.0, nose=True):
         sk, sd = M('skin', skin), M('skin', '#%02x%02x%02x' % tuple(int(int(skin[i:i + 2], 16) * 0.86) for i in (1, 3, 5)))
         b = self.box
         b('head', (0, -top / 2, 0), (8, top, 8), sk, 0.5, 'skull')
-        b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
+        if nose: b('head', (0, -0.9, -4.9), (2.0, 4.2, 2.0), sd, 0.45, 'nose')
         br = '#%02x%02x%02x' % tuple(int(a_ * .55 + b_ * .45) for a_, b_ in zip(hexc(brow), hexc(skin)))      # (r113, "顔が怖い") thin, soft brows, apart: one dark bar over both eyes looked fierce
         [b('head', (e * 2.05, -5.55, -4.12), (2.3, 0.55, 0.42), C(br, plain=True), 0.06, 'brow') for e in (-1, 1)]
         for s in (-1, 1):
@@ -507,6 +507,29 @@ def guard_folk_jungle():
         x = s * 2; b(l, (x, 17.6, 0), (3.7, 9.6, 3.7), skin, 0.5, 'leg'); b(l, (x, 22.9, -.8), (3.7, 2.0, 5.0), skin, 0.6, 'foot'); b(l, (x, 21.2, 0), (4.2, 1.2, 4.3), gold, 0.3, 'anklet')
     b('cape', (0, 7.4, 4.9), (8.4, 14.6, .9), cane, 0.5, 'shield'); b('cape', (0, 7.4, 5.3), (9.0, .7, .9), gold, 0.15, 'shield_band'); [b('cape', (0, y, 5.35), (8.6, .5, .7), bronze, 0.12, 'cane') for y in (2.0, 4.7, 10.1, 12.8)]; b('cape', (0, 7.4, 5.7), (2.6, 2.6, .8), gold, 0.8, 'boss')
     return k.r
+
+
+@recipe
+def guard_folk_end():
+    """(r118) The Citadel of the End: black of skin, a tall closed helm of ivory with a violet slit, plates of ivory over black mail, a long violet tabard, a half veil over the mouth (SG-E01: one does not meet his eyes)."""
+    k = K('guard_folk_end'); b = k.box; ivory, steel, black, vio, gem = Me('#e6e0ee'), Me('#3a3250', rivets=True), C('#1a1522'), C('#5a2ea0', accent='#e8d8ff', trim=1), M('gem', '#c070ff', glow=True); mail = Me('#2a2438', pattern='scales')
+    k.face(skin='#1c1626', eye='#c060ff', brow='#0c0812', top=8.4, nose=False)
+    b('head', (0, -8.4, .2), (9.6, 3.4, 9.8), ivory, 1.0, 'bowl'); b('head', (0, -11.0, .6), (7.2, 3.0, 7.8), ivory, 1.0, 'bowl2'); b('head', (0, -13.4, 1.2), (4.4, 2.8, 5.0), ivory, 0.9, 'bowl3'); b('head', (0, -7.0, -.1), (10.0, .7, 10.0), steel, 0.15, 'band'); b('head', (0, -9.2, -5.0), (1.4, 4.4, .6), gem, 0.2, 'stone')
+    for s in (-1, 1): b('head', (s * 4.9, -3.4, .8), (.9, 7.6, 7.0), ivory, 0.35, 'cheek'); b('head', (s * 5.1, -3.4, -2.6), (.8, 6.0, .7), steel, 0.12, 'cheek_rim')
+    b('head', (0, -1.0, -4.5), (7.6, 3.2, .5), vio, 0.12, 'veil'); b('head', (0, -3.2, 4.9), (9.4, 7.6, 1.0), mail, 0.3, 'neck')
+    k.torso(black, steel, ivory); k.skirt(black, ivory, y1=20.6, flare=1.2); k.tabard(vio, ivory, y1=20.0, w=4.8); k.cuirass(ivory, steel, steel); b('body', (0, 4.0, -4.3), (1.8, 1.8, .6), gem, 0.4, 'heart'); k.limbs(black, ivory, steel, black, steel); k.pauldrons(ivory, steel, steel, 3, 1.08); k.gauntlets(ivory, steel); k.cape(vio, ivory, w=9.6, y1=20.5)
+    return k.r
+
+
+@recipe
+def guard_folk_night():
+    """(r118) The City that Never Sleeps: its own guards, in a black tailcoat with gold buttons and white gloves, a flat cap with a gold band, a red sash, dark glass before the eyes."""
+    k = K('guard_folk_night'); b = k.box; coat, white, red, gold, blk = C('#1a1a24', accent='#e0b040', trim=1), C('#f4f0e8'), C('#b01a2a'), Me('#e6b53c'), Me('#22222c')
+    k.face(skin='#e8c4a8', eye='#3a3a4a', brow='#2a2020', top=8.2); b('head', (0, -8.2, .2), (9.4, 1.8, 9.4), coat, 0.5, 'cap'); b('head', (0, -9.6, .5), (11.0, 1.6, 10.8), coat, 0.7, 'crown'); b('head', (0, -7.4, 0), (9.7, .8, 9.6), gold, 0.15, 'band'); b('head', (0, -7.0, -5.4), (7.0, .5, 2.4), blk, 0.2, 'peak'); b('head', (0, -9.0, -5.1), (1.8, 1.8, .5), gold, 0.4, 'badge')
+    for s in (-1, 1): b('head', (s * 2.1, -3.9, -4.4), (3.1, 1.7, .4), M('gem', '#1c1c2a'), 0.25, 'glass')
+    b('head', (0, -4.2, -4.4), (1.2, .4, .4), gold, 0.08, 'bridge'); k.torso(coat, red, gold); b('body', (0, 3.6, -3.35), (3.0, 6.6, .6), white, 0.12, 'shirt'); b('body', (0, 1.6, -3.8), (2.4, 1.2, .5), red, 0.2, 'bow'); b('body', (0, .5, 0), (7.8, 1.2, 6.6), white, 0.3, 'collar')
+    for s in (-1, 1): [b('body', (s * 2.3, y, -3.5), (.8, .8, .4), gold, 0.25, 'button') for y in (3.2, 5.6, 8.0)]; k.plate('body', (s * 2.6, 17.4, 3.4), 3.6, 11.6, coat, name='tail'); b('body', (s * 4.6, 1.4, 0), (4.6, .9, 4.8), gold, 0.3, 'epaulet')
+    b('body', (0, 10.4, 0), (8.8, 2.0, 5.8), red, 0.3, 'sash'); k.limbs(coat, gold, white, coat, blk); return k.r
 
 
 def one(a):

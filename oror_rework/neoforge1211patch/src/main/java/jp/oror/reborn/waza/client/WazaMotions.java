@@ -38,7 +38,36 @@ public final class WazaMotions {
         Motion[] m = new Motion[jp.oror.reborn.waza.Waza.ALL.size()];
         read("/assets/oror_supreme_bosses/waza/waza_motions.bin", m, 0);
         read("/assets/oror_supreme_bosses/waza/waza_royal_motions.bin", m, 984);
+        lend(m);
         all = m;
+    }
+
+    /** (r118) The eight great ones of the great cities move as the gods do: each of their techniques takes the motion of one of the 984 of its own kind, stretched to its own warning, blow and rest. */
+    private static void lend(Motion[] m) {
+        java.util.Map<jp.oror.reborn.waza.Waza.Behaviour, java.util.List<jp.oror.reborn.waza.Waza>> by = new java.util.EnumMap<>(jp.oror.reborn.waza.Waza.Behaviour.class);
+        for (int i = 0; i < 984 && i < m.length; i++) {
+            jp.oror.reborn.waza.Waza w = jp.oror.reborn.waza.Waza.of(i);
+            if (m[i] != null && m[i].times().length > 1 && jp.oror.reborn.waza.Waza.size(w.character()) == 1F) {
+                by.computeIfAbsent(w.behaviour(), k -> new java.util.ArrayList<>()).add(w);
+            }
+        }
+        for (int i = 984; i < m.length; i++) {
+            jp.oror.reborn.waza.Waza w = jp.oror.reborn.waza.Waza.of(i);
+            java.util.List<jp.oror.reborn.waza.Waza> l = by.get(w.behaviour());
+            if (m[i] != null || l == null || !jp.oror.reborn.metro.MetroBoss.ALL.containsKey(w.character())) {
+                continue;
+            }
+            jp.oror.reborn.waza.Waza from = l.get(Math.floorMod(w.id().hashCode() * 31 + w.n() * 17, l.size()));
+            Motion d = m[from.index()];
+            float a = Math.max(1, from.windup()), b = Math.max(1, from.activeLength()), c = Math.max(1, from.recovery());
+            int[] t = new int[d.times().length];
+            for (int k = 0; k < t.length; k++) {
+                float q = d.times()[k];
+                float u = q <= a ? q / a * w.windup() : q <= a + b ? w.windup() + (q - a) / b * w.activeLength() : w.windup() + w.activeLength() + Math.min(1.2F, (q - a - b) / c) * w.recovery();
+                t[k] = Math.max(k == 0 ? 0 : t[k - 1] + 1, Math.round(u));
+            }
+            m[i] = new Motion(t, d.poses(), d.beat(), d.freq(), d.amp());
+        }
     }
 
     private static void read(String path, Motion[] m, int base) {

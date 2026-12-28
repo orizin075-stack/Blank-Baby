@@ -38,6 +38,9 @@ public final class Casters {
         if (b instanceof SupremeEntity s) {
             return s.spec == null ? null : s.spec.id;
         }
+        if (b instanceof jp.oror.reborn.metro.MetroBoss m) {
+            return m.who.id();
+        }
         if (b instanceof RoyalMob r && r.getPersistentData().contains(KING_FORM)) {
             return "king" + (r.getPersistentData().getInt(KING_FORM) + 1);
         }
@@ -58,6 +61,9 @@ public final class Casters {
         if (b instanceof SupremeEntity s) {
             return s.validEnemy(t);
         }
+        if (b instanceof jp.oror.reborn.metro.MetroBoss m) {
+            return m.foe(t);
+        }
         if (b instanceof RoyalMob r && r.getPersistentData().contains(KING_FORM)) {
             return jp.oror.reborn.king.KingForms.foe(r, t);
         }
@@ -77,6 +83,9 @@ public final class Casters {
         if (summoner(t) == b.getId()) {
             return true;
         }
+        if (b instanceof jp.oror.reborn.metro.MetroBoss) {
+            return t.getTags().contains(jp.oror.reborn.metro.MetroLife.TAG);
+        }
         if (b instanceof RoyalMob) {
             return t instanceof RoyalMob || t instanceof net.minecraft.world.entity.npc.AbstractVillager
                 || t instanceof net.minecraft.world.entity.animal.IronGolem;
@@ -88,6 +97,9 @@ public final class Casters {
     }
 
     public static boolean airborne(Mob b) {
+        if (b instanceof jp.oror.reborn.metro.MetroBoss m) {
+            return m.flies();
+        }
         return b instanceof SupremeEntity s ? s.spec.airborne() : jp.oror.reborn.king.AzazelArts.isAzazel(b);
     }
 
@@ -110,6 +122,9 @@ public final class Casters {
             return (float) (b.getAttributeValue(Attributes.ATTACK_DAMAGE) * jp.oror.reborn.RebornConfig.DAMAGE.get() * tierFactor);
         }
         float p = POWER.getOrDefault(w.id(), 16F);
+        if (b instanceof jp.oror.reborn.metro.MetroBoss m) {
+            return p * (float) (jp.oror.reborn.RebornConfig.DAMAGE.get() * (1 + .15 * m.measure()));
+        }
         int form = b.getPersistentData().getInt(KING_FORM);
         return p * (b instanceof RoyalMob ? 1.0F + 0.5F * form : 1.2F) * (0.8F + 0.2F * w.tier());
     }
@@ -138,6 +153,17 @@ public final class Casters {
             double a = Math.PI * 2 * i / Math.max(1, n) + b.getRandom().nextDouble() * 0.4;
             Vec3 at = b.position().add(Math.cos(a) * 2.5, 0.2, Math.sin(a) * 2.5);
             Mob m;
+            if (b instanceof jp.oror.reborn.metro.MetroBoss boss) {
+                Mob g = jp.oror.reborn.metro.MetroLife.helper(sl, boss, net.minecraft.core.BlockPos.containing(at), style);
+                if (g != null) {
+                    g.getPersistentData().putInt(SUMMONED_BY, b.getId());
+                    if (b.getTarget() != null && validEnemy(b, b.getTarget())) {
+                        g.setTarget(b.getTarget());
+                    }
+                    made.add(g);
+                }
+                continue;
+            }
             if (b instanceof RoyalMob) {
                 EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(
                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "kingdom_guard"));

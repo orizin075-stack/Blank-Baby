@@ -112,6 +112,8 @@ public record Waza(int index, String id, String character, int n, String name, i
         load("waza_royal.json", all, by, ids, style, false);
         // (r113) techniques past a character's twenty-four: Mels's bag of surprises (the user: "ほかにもびっくりギミックいっぱいに")
         load("waza_extra.json", all, by, ids, style, false);
+        // (r118) the eight great ones of the three great cities, thirty each (tools/capitals/arts118.py)
+        load("waza_metro.json", all, by, ids, style, false);
         ALL = Collections.unmodifiableList(all);
         BY_CHARACTER = Collections.unmodifiableMap(by);
         BY_ID = Collections.unmodifiableMap(ids);
