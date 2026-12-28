@@ -194,6 +194,10 @@ public final class BuildingGuard {
         if (ororBeing(direct) || ororBeing(indirect)) {
             e.getAffectedBlocks().clear();
         } else {
+            Entity by = indirect != null ? indirect : direct;
+            if (by instanceof net.minecraft.world.entity.Mob || by instanceof Projectile) {        // (r118) a country's own guns
+                e.getAffectedBlocks().removeIf(p -> jp.oror.reborn.realm.Realms.ownShot(sl, p, by));
+            }
             BlockPos at = BlockPos.containing(e.getExplosion().center());
             CitadelSites.Site site = CitadelSites.nearest(at, 0);
             VillageLedger.Village village = VillageLedger.get(sl).nearest(at);
@@ -233,9 +237,19 @@ public final class BuildingGuard {
         return via != null && keptFromShot(sl, p, via);
     }
 
-    /** The capital's, a village's or one of OROR's stages'. */
+    /** (r118) What flies now, on the server's own thread, if it is a shot. */
+    private static Entity flying;
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void flies(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
+        if (!e.getEntity().level().isClientSide) {
+            flying = e.getEntity() instanceof Projectile ? e.getEntity() : null;
+        }
+    }
+
+    /** The capital's, a village's or one of OROR's stages', or a country's own that its own gunner strikes. */
     private static boolean guarded(ServerLevel sl, BlockPos p) {
-        if (inCapital(p, 64)) {
+        if (inCapital(p, 64) || flying != null && jp.oror.reborn.realm.Realms.ownShot(sl, p, flying)) {
             return true;
         }
         VillageLedger.Village village = VillageLedger.get(sl).nearest(p);

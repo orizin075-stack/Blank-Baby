@@ -468,6 +468,26 @@ public final class Realms extends SavedData {
         return l.dimension() == net.minecraft.world.level.Level.OVERWORLD && Mine.built(l, p);
     }
 
+    /**
+     * (r118, seen: a castle by the sea had shot the kerb of its own moat away) Whether what flies there was let off by one of the very place whose building stands at p: a country's guns leave its own walls whole. The shots of
+     * others break them as ever; a siege is a siege.
+     */
+    public static boolean ownShot(ServerLevel l, BlockPos p, net.minecraft.world.entity.Entity by) {
+        if (by instanceof net.minecraft.world.entity.projectile.Projectile shot && shot.getOwner() != null) {
+            by = shot.getOwner();
+        }
+        if (!(by instanceof Mob m) || l.dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            return false;
+        }
+        Realm r = get(l).at(p);
+        if (r == null || !Mine.built(l, p)) {
+            return false;
+        }
+        CompoundTag d = m.getPersistentData();
+        return d.hasUUID(KEY) && d.getUUID(KEY).equals(r.id)
+            || (r.dark ? m instanceof Raider && !(m.getTarget() instanceof Raider) : !(m instanceof net.minecraft.world.entity.monster.Enemy) && !(m.getTarget() instanceof net.minecraft.world.entity.npc.AbstractVillager));
+    }
+
     /** (r114, seen: a villager cut down a tree that touched a house, and the pack's Tree Harvester, which takes a tree whole, took the house's posts with it) Whether the wood there hangs together with a building's. */
     public static boolean leans(ServerLevel l, BlockPos p) {
         if (l.dimension() != net.minecraft.world.level.Level.OVERWORLD || get(l).at(p) == null) {
