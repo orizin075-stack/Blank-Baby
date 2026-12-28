@@ -221,7 +221,7 @@ public final class Look {
             tourScene(mc, t);
             return;
         }
-        if (ONLY.equals("metro") && t >= 240) {
+        if ((ONLY.equals("metro") || ONLY.equals("metrofar")) && t >= 240) {
             // (r118) the three great cities as a player meets them, and the eight who rule them
             if (t == 240) {
                 command(mc.getSingleplayerServer(), "effect clear @a");
@@ -251,14 +251,28 @@ public final class Look {
                     {"jackpot", "j_above", -60, 260, 560, 190F, 28F},
                     {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F},
                     {"jackpot", "l_crown", 44, 734, 44, 136F, 4F}};
+                if (ONLY.equals("metrofar")) {                          // (the skylines, and what they cost)
+                    tour = new Object[][] {
+                        {"jackpot", "far_a_south", 0, 190, 1290, 180F, 4F},
+                        {"jackpot", "far_b_strip", 4, 102, 720, 180F, -10F},
+                        {"jackpot", "far_c_air", -520, 430, 930, 208F, 14F},
+                        {"jackpot", "far_d_lake", -262, 108, 330, 176F, -12F},
+                        {"jackpot", "far_e_homes", -780, 128, 300, 250F, -6F},
+                        {"jackpot", "far_f_tower_top", 60, 700, 60, 320F, 34F},
+                        {"purgatory", "far_a_gate", 0, 230, 1130, 180F, 0F},
+                        {"purgatory", "far_b_air", 520, 480, 860, 148F, 16F},
+                        {"terminus", "far_a_south", 130, 260, 1290, 174F, 0F},
+                        {"terminus", "far_b_street", 0, 110, 900, 180F, -10F}};
+                }
                 for (Object[] v : tour) {
                     String name = "metro_" + v[0] + "_" + v[1];
                     PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
                     int from = at + 70, deadline = at + 700;
                     PLAN.put(from, () -> shotWhenDrawn(name, from, deadline));
+                    PLAN.put(at + 715, () -> note(name + " fps " + mc.getFps()));
                     at += 720;
                 }
-                Object[][] eight = {
+                Object[][] eight = ONLY.equals("metrofar") ? new Object[0][] : new Object[][] {
                     {"terminus", "end_mage", -250, 97, -540},
                     {"terminus", "end_general", 562, 97, -90},
                     {"terminus", "end_king", 0, 421, 40},
