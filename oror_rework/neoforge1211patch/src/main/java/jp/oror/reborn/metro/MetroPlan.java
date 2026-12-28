@@ -1,0 +1,419 @@
+package jp.oror.reborn.metro;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.ref.SoftReference;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import jp.oror.reborn.citadel.Lzma;
+import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * (r118, the user's "三大都市") One of the three great cities as it lies in the jar (metro/&lt;name&gt;.omt, written by tools/capitals/metro.py). Two and a half thousand blocks across, it is not kept block by block: the wild
+ * land comes from a rule (MetroLand); the terraces, walls, roads and rivers from their lines and their patterns ({@link Op}); a little is painted by hand (tiles); and then the drawings, each kept once, and which stands where.
+ * The ground is worked out in tiles of 256 blocks when somebody comes near.
+ */
+public final class MetroPlan {
+    public static final short VOID = Short.MIN_VALUE;
+    private static final Logger LOG = LoggerFactory.getLogger("OROR Metro");
+    private static final Map<String, MetroPlan> ALL = new ConcurrentHashMap<>();
+    private static final int TILE = 256;
+
+    /** The ground's height, how deep the rock goes, and the column on it, by z then x. */
+    public record Tile(short[] h, short[] b, short[] c) {
+    }
+
+    /**
+     * Something drawn by a rule (the same as City.poly, stroke and band in tools/capitals/metro.py). Each place has a kind: 0 the wild land, 1 the city's ground, 2 water or fire in it, 3 a wall; a later rule may be for some of
+     * them only. An entry of a table is a column, or -1: left as it is.
+     */
+    private record Op(char what, int[] p, int h, boolean high, int kind, int a, int b, int every, boolean closed, boolean signed, int v0, int wide, int[] table, int[] on, int start, boolean alongX, int half, int[][] tabs, int[] tabWide,
+                      int[] tabHigh) {
+        static Op read(JsonObject j) {
+            char t = j.get("t").getAsString().charAt(0);
+            JsonElement h = j.get("h"), on = j.get("on");
+            boolean high = h != null && !h.isJsonNull();
+            int k = j.get("k").getAsInt();
+            if (t == 'p') {
+                return new Op(t, ints(j.get("p")), h.getAsInt(), true, k, j.get("a").getAsInt(), j.get("b").getAsInt(), j.get("e").getAsInt(), true, false, 0, 0, null, null, 0, false, 0, null, null, null);
+            }
+            if (t == 'l') {
+                return new Op(t, ints(j.get("p")), high ? h.getAsInt() : 0, high, k, 0, 0, 0, j.get("c").getAsInt() == 1, j.get("s").getAsInt() == 1, j.get("v").getAsInt(), j.get("w").getAsInt(), ints(j.get("m")),
+                    on == null || on.isJsonNull() ? null : ints(on), j.get("o").getAsInt(), false, 0, null, null, null);
+            }
+            int[][] m = new int[4][];
+            int[] w = new int[4], hs = {VOID, VOID, VOID, VOID};
+            for (Map.Entry<String, JsonElement> e : j.getAsJsonObject("tabs").entrySet()) {
+                int q = Integer.parseInt(e.getKey());
+                JsonObject o = e.getValue().getAsJsonObject();
+                m[q] = ints(o.get("m"));
+                w[q] = o.get("w").getAsInt();
+                hs[q] = o.has("h") ? o.get("h").getAsInt() : VOID;
+            }
+            return new Op(t, new int[] {j.get("at").getAsInt(), j.get("lo").getAsInt(), j.get("hi").getAsInt()}, 0, false, k, 0, 0, 0, false, false, 0, 0, null, null, 0, j.get("x").getAsInt() == 1, j.get("half").getAsInt(), m, w, hs);
+        }
+
+        void draw(Tile t, byte[] kinds, int x0, int z0) {
+            switch (this.what) {
+                case 'p' -> {
+                    for (int q = 0; q < TILE; q++) {
+                        double[] cut = crossings(z0 + q);
+                        for (int n = 0; n + 1 < cut.length; n += 2) {
+                            for (int x = Math.max(x0, (int) Math.ceil(cut[n] - .5)), e = Math.min(x0 + TILE, (int) Math.ceil(cut[n + 1] - .5)); x < e; x++) {
+                                int i = q * TILE + x - x0;
+                                t.h[i] = (short) this.h;
+                                t.c[i] = (short) (this.every > 0 && (Math.floorMod(x, this.every) == 0 || Math.floorMod(z0 + q, this.every) == 0) ? this.b : this.a);
+                                kinds[i] = (byte) this.kind;
+                            }
+                        }
+                    }
+                }
+                case 'l' -> line(t, kinds, x0, z0);
+                default -> {
+                    int at = this.p[0], lo = this.p[1], hi = this.p[2];
+                    for (int q = 0; q < TILE * TILE; q++) {
+                        int x = x0 + q % TILE, z = z0 + q / TILE, d = (this.alongX ? z : x) - at + this.half, s = this.alongX ? x : z, k = kinds[q];
+                        if (d < 0 || d > 2 * this.half || s < lo || s > hi || this.tabs[k] == null) {
+                            continue;
+                        }
+                        t.c[q] = (short) this.tabs[k][d * this.tabWide[k] + Math.floorMod(s, this.tabWide[k])];
+                        if (this.tabHigh[k] != VOID) {
+                            t.h[q] = (short) this.tabHigh[k];
+                        }
+                        kinds[q] = (byte) this.kind;
+                    }
+                }
+            }
+        }
+
+        /** Where the row z (its middle) is crossed by the closed line, from the west. */
+        private double[] crossings(int z) {
+            int n = this.p.length / 2, k = 0;
+            double y = z + .5;
+            double[] o = new double[n + 1];
+            for (int i = 0; i < n; i++) {
+                int a = i * 2, b = (i + 1) % n * 2;
+                double az = this.p[a + 1], bz = this.p[b + 1];
+                if (az > y != bz > y) {
+                    o[k++] = this.p[a] + (y - az) * (this.p[b] - this.p[a]) / (bz - az);
+                }
+            }
+            o = java.util.Arrays.copyOf(o, k);
+            java.util.Arrays.sort(o);
+            return o;
+        }
+
+        private void line(Tile t, byte[] kinds, int x0, int z0) {
+            int rows = this.table.length / this.wide, reach = Math.max(Math.abs(this.v0), this.v0 + rows - 1) + 1, n = this.p.length / 2, m = this.closed ? n : n - 1;
+            float[] best = new float[TILE * TILE], way = new float[TILE * TILE];
+            java.util.Arrays.fill(best, 1.0E9F);
+            double s = this.start;
+            boolean any = false;
+            for (int i = 0; i < m; i++) {
+                int a = i * 2, b = (i + 1) % n * 2;
+                double ax = this.p[a], az = this.p[a + 1], bx = this.p[b], bz = this.p[b + 1], l = Math.hypot(bx - ax, bz - az);
+                if (l < 1.0E-6) {
+                    continue;
+                }
+                int xa = Math.max(x0, (int) Math.min(ax, bx) - reach - 2), xb = Math.min(x0 + TILE - 1, (int) Math.max(ax, bx) + reach + 2), za = Math.max(z0, (int) Math.min(az, bz) - reach - 2), zb = Math.min(z0 + TILE - 1, (int) Math.max(az, bz) + reach + 2);
+                double ux = (bx - ax) / l, uz = (bz - az) / l;
+                for (int z = za; z <= zb; z++) {
+                    for (int x = xa; x <= xb; x++) {
+                        double px = x - ax, pz = z - az, along = Math.clamp(px * ux + pz * uz, 0.0, l);
+                        float far = (float) Math.hypot(px - along * ux, pz - along * uz);
+                        int q = (z - z0) * TILE + x - x0;
+                        if (far < best[q] && far <= reach) {
+                            best[q] = far;
+                            way[q] = (float) (s + along);
+                            any = true;
+                        }
+                    }
+                }
+                s += l;
+            }
+            if (!any) {
+                return;
+            }
+            for (int q = 0; q < TILE; q++) {
+                double[] cut = null;
+                for (int i = 0; i < TILE; i++) {
+                    int k = q * TILE + i;
+                    if (best[k] >= reach) {
+                        continue;
+                    }
+                    if (this.on != null) {
+                        boolean mine = false;
+                        for (int w : this.on) {
+                            mine |= w == kinds[k];
+                        }
+                        if (!mine) {
+                            continue;
+                        }
+                    }
+                    double d = best[k];
+                    if (this.signed) {
+                        cut = cut == null ? crossings(z0 + q) : cut;
+                        int less = 0;
+                        for (double c : cut) {
+                            less += c <= x0 + i + .5 ? 1 : 0;
+                        }
+                        d = (less & 1) == 1 ? -d : d;
+                    }
+                    int v = (int) Math.floor(d + .5) - this.v0;
+                    int c = v < 0 || v >= rows ? -1 : this.table[v * this.wide + (int) way[k] % this.wide];
+                    if (c >= 0) {
+                        t.c[k] = (short) c;
+                        kinds[k] = (byte) this.kind;
+                        if (this.high) {
+                            t.h[k] = (short) this.h;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** A drawing: which state of the palette + 1 (0: leave what is there), by y, z, x. */
+    public record Drawing(String name, int w, int h, int d, char[] cells, Map<Integer, CompoundTag> held) {
+    }
+
+    public final String name;
+    public final int half, low, high;
+    public final BlockState rock;
+    /** Each state in its eight turnings: [turn + 4 if mirrored][state]. */
+    private final BlockState[][] states;
+    /** Runs from, to, state; three numbers each. */
+    private final int[][] columns;
+    private final JsonArray drawn;
+    private final int[] landCols;
+    private final MetroLand.Rule land;
+    private final List<Op> ops = new ArrayList<>();
+    private final int[] tileAt, blobs, places;
+    private final byte[] file;
+    private final int base;
+    private final Map<Long, List<Integer>> near = new HashMap<>();
+    private final Map<Integer, SoftReference<Drawing>> drawings = new ConcurrentHashMap<>();
+    private final Map<Integer, Tile> tiles = java.util.Collections.synchronizedMap(new LinkedHashMap<>(32, .75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Integer, Tile> e) {
+            return size() > 14;
+        }
+    });
+
+    public static MetroPlan of(String name) {
+        return ALL.computeIfAbsent(name, n -> {
+            try {
+                return new MetroPlan(n);
+            } catch (IOException | CommandSyntaxException ex) {
+                throw new IllegalStateException("the city " + n + " cannot be read", ex);
+            }
+        });
+    }
+
+    /** Is it in the jar at all? */
+    public static boolean present(String name) {
+        return MetroPlan.class.getResource("/data/oror_supreme_bosses/metro/" + name + ".omt") != null;
+    }
+
+    private MetroPlan(String name) throws IOException, CommandSyntaxException {
+        long t0 = System.nanoTime();
+        try (InputStream in = MetroPlan.class.getResourceAsStream("/data/oror_supreme_bosses/metro/" + name + ".omt")) {
+            if (in == null) {
+                throw new IOException("no such city: " + name);
+            }
+            this.file = in.readAllBytes();
+        }
+        int hz = ByteBuffer.wrap(this.file, 4, 4).getInt();
+        this.base = 8 + hz;
+        JsonObject j = JsonParser.parseString(new String(Lzma.unpack(this.file, 8, 1 << 24), StandardCharsets.UTF_8)).getAsJsonObject();
+        this.name = j.get("name").getAsString();
+        this.half = j.get("half").getAsInt();
+        this.low = j.get("low").getAsInt();
+        this.high = j.get("high").getAsInt();
+        JsonArray pal = j.getAsJsonArray("palette");
+        this.states = new BlockState[8][pal.size()];
+        for (int i = 0; i < pal.size(); i++) {
+            BlockState s;
+            try {
+                s = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), "minecraft:" + pal.get(i).getAsString(), false).blockState();
+            } catch (CommandSyntaxException ex) {
+                LOG.error("METRO {} a block that is none: {}", name, pal.get(i).getAsString());
+                s = Blocks.AIR.defaultBlockState();
+            }
+            for (int t = 0; t < 8; t++) {
+                this.states[t][i] = (t >= 4 ? s.mirror(Mirror.FRONT_BACK) : s).rotate(Rotation.values()[t & 3]);
+            }
+        }
+        this.rock = state(pal, j.get("rock").getAsString());
+        JsonArray cols = j.getAsJsonArray("columns");
+        this.columns = new int[cols.size()][];
+        for (int i = 0; i < this.columns.length; i++) {
+            this.columns[i] = ints(cols.get(i));
+        }
+        this.drawn = j.getAsJsonArray("templates");
+        this.landCols = ints(j.get("land"));
+        this.land = MetroLand.of(name, this.low);
+        for (JsonElement e : j.getAsJsonArray("ops")) {
+            this.ops.add(Op.read(e.getAsJsonObject()));
+        }
+        this.tileAt = ints(j.get("tiles"));
+        this.blobs = ints(j.get("blobs"));
+        this.places = ints(j.get("places"));
+        for (int i = 0; i < this.places.length; i += 5) {
+            JsonArray s = this.drawn.get(this.places[i]).getAsJsonObject().getAsJsonArray("s");
+            boolean side = (this.places[i + 4] & 1) == 1;
+            int w = s.get(side ? 2 : 0).getAsInt(), d = s.get(side ? 0 : 2).getAsInt();
+            for (int cx = this.places[i + 1] >> 4; cx <= this.places[i + 1] + w - 1 >> 4; cx++) {
+                for (int cz = this.places[i + 3] >> 4; cz <= this.places[i + 3] + d - 1 >> 4; cz++) {
+                    this.near.computeIfAbsent(ChunkPos.asLong(cx, cz), k -> new ArrayList<>(4)).add(i);
+                }
+            }
+        }
+        LOG.info("METRO {\"city\":\"{}\",\"half\":{},\"blocks\":{},\"columns\":{},\"drawings\":{},\"places\":{},\"bytes\":{},\"ms\":{}}", name, this.half, pal.size(), this.columns.length, this.drawn.size(), this.places.length / 5,
+            this.file.length, (System.nanoTime() - t0) / 1000000);
+    }
+
+    private BlockState state(JsonArray pal, String s) {
+        for (int i = 0; i < pal.size(); i++) {
+            if (pal.get(i).getAsString().equals(s)) {
+                return this.states[0][i];
+            }
+        }
+        return Blocks.STONE.defaultBlockState();
+    }
+
+    private static int[] ints(JsonElement e) {
+        JsonArray a = e.getAsJsonArray();
+        int[] o = new int[a.size()];
+        for (int i = 0; i < o.length; i++) {
+            o[i] = a.get(i).getAsInt();
+        }
+        return o;
+    }
+
+    private byte[] blob(int i, int size) throws IOException {
+        return Lzma.unpack(this.file, this.base + this.blobs[i], size);
+    }
+
+    /** The tile a place lies in; null where the map does not reach. */
+    public Tile tile(int x, int z) {
+        int i = x + this.half, k = z + this.half, wide = 2 * this.half;
+        if (i < 0 || k < 0 || i >= wide || k >= wide) {
+            return null;
+        }
+        int row = (wide + TILE - 1) / TILE, at = (k / TILE) * row + i / TILE;
+        Tile t = this.tiles.get(at);
+        if (t == null) {
+            t = new Tile(new short[TILE * TILE], new short[TILE * TILE], new short[TILE * TILE]);
+            int x0 = i / TILE * TILE - this.half, z0 = k / TILE * TILE - this.half;
+            int[] o = new int[3];
+            for (int q = 0; q < TILE * TILE; q++) {
+                this.land.at(x0 + q % TILE, z0 + q / TILE, o);
+                t.h[q] = (short) o[0];
+                t.b[q] = (short) Math.max(this.low, o[1]);
+                t.c[q] = (short) this.landCols[o[2]];
+            }
+            byte[] kind = new byte[TILE * TILE];
+            for (Op op : this.ops) {
+                op.draw(t, kind, x0, z0);
+            }
+            if (this.tileAt[at] >= 0) {                                 // what was painted by hand
+                int w = Math.min(TILE, wide - i / TILE * TILE), d = Math.min(TILE, wide - k / TILE * TILE), n = w * d;
+                try {
+                    byte[] raw = blob(this.tileAt[at], n * 4);
+                    for (int v = 0; v < n; v++) {
+                        int q = v / w * TILE + v % w;
+                        short h = (short) (raw[v] & 255 | raw[n + v] << 8), c = (short) (raw[2 * n + v] & 255 | raw[3 * n + v] << 8);
+                        if (h != VOID) {
+                            t.h[q] = h;
+                        }
+                        if (c != 0) {
+                            t.c[q] = c;
+                        }
+                    }
+                } catch (IOException ex) {
+                    throw new IllegalStateException("the city " + this.name + ": a tile is damaged", ex);
+                }
+            }
+            this.tiles.put(at, t);
+        }
+        return t;
+    }
+
+    public int index(int x, int z) {
+        return (z + this.half) % TILE * TILE + (x + this.half) % TILE;
+    }
+
+    public int[] column(int c) {
+        return this.columns[c & 0xffff];
+    }
+
+    public BlockState state(int turn, int i) {
+        return this.states[turn][i];
+    }
+
+    /** The places whose drawings reach into that chunk: at what number each begins in {@link #place}. */
+    public List<Integer> about(int cx, int cz) {
+        return this.near.getOrDefault(ChunkPos.asLong(cx, cz), List.of());
+    }
+
+    public int place(int i) {
+        return this.places[i];
+    }
+
+    public int count() {
+        return this.places.length / 5;
+    }
+
+    public Drawing drawing(int i) {
+        SoftReference<Drawing> r = this.drawings.get(i);
+        Drawing d = r == null ? null : r.get();
+        if (d == null) {
+            JsonObject j = this.drawn.get(i).getAsJsonObject();
+            int[] s = ints(j.get("s")), u = ints(j.get("u"));
+            int n = s[0] * s[1] * s[2];
+            boolean wide = u.length > 256;
+            char[] cells = new char[n];
+            try {
+                byte[] raw = blob(j.get("b").getAsInt(), wide ? n * 2 : n);
+                for (int k = 0; k < n; k++) {
+                    cells[k] = (char) u[wide ? raw[2 * k] & 255 | (raw[2 * k + 1] & 255) << 8 : raw[k] & 255];
+                }
+            } catch (IOException ex) {
+                throw new IllegalStateException("the city " + this.name + ": a drawing is damaged", ex);
+            }
+            Map<Integer, CompoundTag> held = new HashMap<>();
+            for (JsonElement e : j.getAsJsonArray("be")) {
+                JsonArray a = e.getAsJsonArray();
+                CompoundTag t = new CompoundTag();
+                for (Map.Entry<String, JsonElement> v : a.get(3).getAsJsonObject().entrySet()) {
+                    t.putString(v.getKey(), v.getValue().getAsString());
+                }
+                held.put((a.get(1).getAsInt() * s[2] + a.get(2).getAsInt()) * s[0] + a.get(0).getAsInt(), t);
+            }
+            d = new Drawing(j.get("n").getAsString(), s[0], s[1], s[2], cells, held);
+            this.drawings.put(i, new SoftReference<>(d));
+        }
+        return d;
+    }
+}

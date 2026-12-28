@@ -7,7 +7,7 @@ import java.util.Arrays;
  * (r114) Unpacks an .lzma file (13 bytes of header: the properties, the dictionary's size, the length; then the range coder's stream), after the format's own specification. The capital's template takes four megabytes less
  * in the jar this way than with each of its chunks deflated for itself; Java has nothing of its own for it.
  */
-final class Lzma {
+public final class Lzma {
     private static final int LEN = 0, LEN_CHOICE = 0, LEN_LOW = 2, LEN_MID = LEN_LOW + (16 << 3), LEN_HIGH = LEN_MID + (16 << 3), LEN_ALL = LEN_HIGH + 256;
 
     private final byte[] in;
@@ -97,7 +97,7 @@ final class Lzma {
     }
 
     /** size: how long it is unpacked, where the header does not say. */
-    static byte[] unpack(byte[] file, int from, int size) throws IOException {
+    public static byte[] unpack(byte[] file, int from, int size) throws IOException {
         int d = file[from] & 255, lc = d % 9, lp = d / 9 % 5, pb = d / 45;
         long says = 0;
         for (int i = 0; i < 8; i++) {
