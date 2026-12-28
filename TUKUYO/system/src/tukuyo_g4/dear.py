@@ -81,6 +81,7 @@ def compare(days):
         if k not in out:d,e,a,b=look(k);out[k]=['luck' if min(a,b)>=EACH and abs(d)+2*e<NOTHING else 'unknown',round(d,3),a,b]
     return out
 class Knows:
+    v=1                                                           # as r46 compared; days it lived so are lived again so
     """what it has found out by comparing: in the village where it is, and, for what it does not know there yet, in the last one where it did"""
     def __init__(s,before=()):
         s.old={};s.days=[];s.here={};vs={}
@@ -129,16 +130,62 @@ def before(events,villages):
 def world(what):
     """the parts of it that lay about: not what it did, nor with whom"""
     return [k for k in what.split('×') if k in SAW or k in PLACES or k in SKIES]
-def looked(events,villages,ds):
+def _looked_r46(events,villages,ds):
     """what it knows of them by looking at its own days: {'days': facts of each, 'found': {part: [what it found, how much, days with, days without, was it here]},
     'sure': [[village, thing, what it found, how much, days with, days without]]}"""
     b=before(events,villages);names=list(dict.fromkeys(v for v,_,_ in b));k=Knows(b);k.at(names[-1] if names else '')
     k.here=compare(k.days) if k.days else {}                       # when it is asked it looks at all of them
     sure=[[v,t,*x] for v in names for t,x in compare(k.vs[v]).items() if x[0] in ('because','worse')]
     return {'days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:[*k.of(p),k.here.get(p,['unknown'])[0]!='unknown' or p not in k.old] for d in ds for p in world(d[0])},'sure':sure}
+def looked(events,villages,ds,v=2):
+    """what it knows of them by looking at its own days (causes.compare): {'v', 'days': facts of each, 'found': {part: what it holds of it, and whether it is of
+    the village where it is ('here')}, 'sure': [[village, thing, what it holds of it]]}. v 1: as r46 looked"""
+    if v==1:return _looked_r46(events,villages,ds)
+    from . import causes
+    b=before(events,villages);names=list(dict.fromkeys(x for x,_,_ in b));k=causes.Knows(b);k.at(names[-1] if names else '');k.here=causes.compare(k.days)      # when it is asked it looks at all of them
+    sure=[[n,t,x] for n in names for t,x in causes.compare(k.vs[n]).items() if x['is'] in ('because','worse')]
+    return {'v':2,'days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:{**k.about(p),'here':k.here.get(p,{'is':'unknown'})['is']!='unknown' or p not in k.old} for d in ds for p in world(d[0])},'sure':sure}
+MOOD={('threat',1):'不安なとき',('valence',1):'うれしいとき',('valence',-1):'つらいとき',('arousal',1):'気持ちがたかぶっているとき',('trust',1):'人を信じているとき',('trust',-1):'人を信じられないとき'}
+WHAT={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};HALF,MARK=0.5,0.2      # so far from at rest; so much more or less (log) is worth a word
+def moods(soul):
+    """what its heart does to what matters to it, so far from its usual mood as HALF: [[mood, which way, what, how much (log)]], the strongest first, four at most"""
+    out=[]
+    for q,x in (soul.get('stirs') or {}).items():
+        m,k=q.split('/')
+        for way in (1,-1):
+            if (m,way) in MOOD and abs(x*HALF)>=MARK and (way==1 or m in ('valence','trust')):out.append([m,way,k,round(x*HALF*way,4)])
+    return sorted(out,key=lambda r:(-abs(r[3]),r[0],-r[1],r[2]))[:4]
+def say_moods(ms):
+    return ['【気持ちと、わたし】',*(f"　{MOOD[m,way]}は、{WHAT[k]}を、いつもより{'大事にします' if x>0 else 'あとまわしにします'}。" for m,way,k,x in ms),'　これは、だれかに教わったのではなく、そういう日々のあとが、どうだったかで、そうなりました。たまたま、そうなっただけかもしれません。'] if ms else []
 def _day_with(k):return SKIES[k] if k in SKIES else f'{k}にいた日' if k in PLACES else f'{k}がいた日' if k=='猫' else f'{k}があった日'
-def say(ds,day,name=lambda x:x,before=None,seen=None,village=lambda v:''):
+def _held(k,x):
+    """what it holds of a thing now, how it was before, and that it may be another: in words"""
+    w='' if x['here'] else '前の村で、';how=x['is'];turned=f"{w}{x['since']+1}日目ごろから、変わりました。それまでは、{_day_with(k)}は、{'いい日でした' if x['was']>=.05 else 'よくない日でした' if x['was']<=-.05 else 'ふつうの日でした'}。そのあとの日々で、" if 'since' in x else ''
+    if turned:w=''
+    if how=='unknown':return turned.removesuffix('そのあとの日々で、')+f'{k}のおかげか、たまたまかは、まだ、くらべられるほどの日がなくて、分かりません。'
+    if how=='either':return turned+f"{w}{k}か、{'か、'.join(x['or'])}か、どちらかの{'おかげで、いい日になりました' if x['by']>0 else 'せいで、よくない日になりました'}。いつも、いっしょだったので、どちらなのかは、分かりません。"
+    return turned+f"{w}同じことをした日どうしで、くらべました。{_day_with(k)}（{x['with']}日）は、そうでない日（{x['without']}日）"+('より、いい日でした。それのおかげだと思います。' if how=='because' else 'より、よくない日でした。' if how=='worse' else f'と、ほとんど変わりませんでした。{k}は、たまたま、そこにあっただけだと思います。')
+def _say_now(ds,day,name,before,seen,village,then):
+    out=[];now={d[0] for d in ds}
+    for what,v,n,why in ds:
+        n,good,after,aside=seen['days'][what];l=f"　{called(what,name)}。"+('いまも、大切です。' if before and what in before else 'だれかに言われたのではなく、気がついたら、大切になっていました。')
+        l+=f"{'その2つがいっしょだった' if '×' in what else 'それがあった'}日は{n}日あって、"+(f'そのうち{good}日が、いつもよりいい日でした。' if 2*good>n else (f'いつもよりいい日だったのは{good}日だけです。' if good else 'いつもよりいい日は、ありませんでした。')+('でも、そのあとの日々が、よかったです。' if after else 'でも、それを選ばなかった日は、もっと、よくなかったです。' if aside else ''))
+        if why:l+=f"そのあとの日々まで入れて、いちばん大きかったのは、{'と、'.join(day(k) for k in why)}です。"
+        out.append(l);ps=world(what)
+        out+=['　　→ '+_held(k,seen['found'][k]) for k in ps] or ['　　→ 何をするか、だれとするかは、この方法では、くらべられません。そのおかげかどうかは、分かりません。']
+    gone=[k for k in before or () if k not in now]
+    if gone:out.append(f"　前に話した、{'、'.join('「'+called(k,name)+'」' for k in gone)}は、いまは、いちばん大切なものには入っていません。")
+    if out:out.insert(0,'【いつのまにか、大切になったもの】')
+    if seen['sure']:out.append('【くらべて、分かったこと】')
+    for v,k,x in seen['sure']:out.append(f"　{village(v)}{_day_with(k)}は、{'いい日' if x['is']=='because' else 'よくない日'}になります（同じことをした日どうしで、{x['with']}日と{x['without']}日を、くらべました"+(f"。{x['since']+1}日目ごろから、そうなりました" if 'since' in x else '')+'）。')
+    if (then or {}).get('v')==2:                                  # what it told before of a village, and holds otherwise now
+        for v,k,x in then['sure']:
+            y=next((q for w,j,q in seen['sure'] if (w,j)==(v,k)),None)
+            if y is None or y['is']!=x['is'] and 'since' not in y:out.append(f"　前に、{village(v)}{_day_with(k)}は、{'いい日' if x['is']=='because' else 'よくない日'}になると言いました。いまは、そうは言えません。")
+    return out
+def say(ds,day,name=lambda x:x,before=None,seen=None,village=lambda v:'',then=None):
     """lines about what is dear to it; day: {seq: its words for that day}; before: what was dear to it when it told last; seen: what it knows of them (looked)"""
+    if seen and seen.get('v')==2:return _say_now(ds,day,name,before,seen,village,then)
     seen=seen or {'days':{},'found':{},'sure':[]};now={d[0] for d in ds};out=[]
     for what,v,n,why in ds:
         n,good,after,aside=seen['days'][what];l=f"　{called(what,name)}。"+('いまも、大切です。' if before and what in before else 'だれかに言われたのではなく、気がついたら、大切になっていました。')

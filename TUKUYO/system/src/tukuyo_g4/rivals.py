@@ -45,6 +45,30 @@ def telling(text,rows,use=None,tries=400):
         if best is None or k>best[0]:best=(k,v)
         if k==len(rs):break
     return write(p,best[1],[]) if best and best[0]>1 else None
+PROBES=28
+def leaves_its_rule(source,texts,rows,use):
+    """r47: somebody else's reader gives the right answers to what it was shown; does it do the same with other amounts? It is given problems of the child's
+    own making, small and large, the larger one first and last, and must follow the one rule its answers follow. The first problem where it does not, or None"""
+    from .api import evaluate
+    from .making import Problem,write
+    from .self_code import run_reader,_clean
+    rs=rivals(rows)
+    if len(rs)!=1:return None
+    f=rs[0][1];ps=[]
+    for n,t in enumerate(dict.fromkeys(texts)):
+        p=Problem(t);free=[i for i in p.free if i in use];r=random.Random(int.from_bytes(hashlib.sha256(('leaves:'+p.text).encode()).digest()[:8],'big'))
+        if not free:continue
+        for k in range(max(6,PROBES//len(texts))):
+            v=list(p.values)
+            for i in free:v[i]=Fraction(r.randint(2,9 if p.few[i] else (9,30,99,400)[k%4]))
+            a=f([v[i] for i in use])
+            if a is not None and a>=0:ps.append((write(p,v,[]),a))
+    out,fault=run_reader(source,[t for t,_ in ps]) if ps else ([],None)
+    if fault:return None
+    for (t,a),x in zip(ps,out):
+        q=_clean(x.get('spec'),t,'probe');e=evaluate(q,'self') if q else None
+        if e and e['ok'] and Fraction(str(e['value']))!=a:return t
+    return None
 def amounts(text):
     from .numbers import find
     return [None if n.value is None else Fraction(n.value) for n in find(text)]

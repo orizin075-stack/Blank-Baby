@@ -67,6 +67,7 @@ def _decision_core_values(data,soul):
     except Exception:
         return dict(soul['core_values'])
 
+WANT=0.6            # how uneasy it makes to have nothing left
 def took(kind,valence,importance,relation,soul):
     """what of this experience the heart feels under heart law 2, from the soul that has taken it in (soul: after it): how
     good and how heavy it was; the soul's trust in the one it was with; how uneasy it makes; how much unease a calm one takes away"""
@@ -76,7 +77,7 @@ def took(kind,valence,importance,relation,soul):
     born=[x for x in soul.get('scars') or [] if x.get('relation')==relation and x.get('scar_id') in {hashlib.sha256(f"betrayal:{relation}:{n}".encode()).hexdigest()[:16] for n in (soul.get('update_seq',0),soul.get('update_seq',0)-1)}]
     if born:v,imp=-float(born[0].get('strength',0)),1.0                                                     # the scar this experience left is what it feels
     t=trust_record(soul,relation) if other else None;odds=(soul.get('turned') or {}).get(relation)
-    uneasy=1.0 if born else odds/(1+odds) if odds is not None else 1-t if kind=='parent_error' and other else 0.0
+    uneasy=1.0 if born else odds/(1+odds) if odds is not None else 1-t if kind=='parent_error' and other else WANT if kind=='in_need' else 0.0      # r47: what the body lacks makes the heart uneasy
     return {'valence':round(v,6),'importance':round(imp,6),'trust':None if t is None else round(t,6),'unease':round(uneasy,6),'ease':round(imp*0.12,6) if other and v>0 else 0.0 if kind=='parent_error' else 0.03}
 
 def step(emotion,x):
@@ -111,7 +112,7 @@ def _serialized(fn):
     return wrapped
 
 @_serialized
-def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None,met=None):
+def process_experience(data,kind,valence,importance,theme='',relation='',law=1,origin=None,evidence=None,about=None,again=None,weighed=None,met=None,stirred=None):
     from tukuyo_v1019.lifecycle import require_alive
     require_alive(data)
     valence=float(valence);importance=float(importance)
@@ -128,7 +129,7 @@ def process_experience(data,kind,valence,importance,theme='',relation='',law=1,o
     last=last_event(event_path(data))
     atomic_write_json(pending_path(data),{'schema':PENDING_SCHEMA,'individual_id':_live_identity(data)['individual_id'],
         'soul_seq_before':int(last.get('seq',0)) if last else 0,'experience':[kind,valence,importance,theme,relation,law]})
-    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed,met)
+    sr=soul_experience(data,kind,valence,importance,theme,relation,law,origin,evidence,about,again,weighed,met,stirred)
     maybe_crash('heart:after_soul')
     out=feel(data,kind,valence,importance,theme,relation,sr)
     durable_unlink(pending_path(data))

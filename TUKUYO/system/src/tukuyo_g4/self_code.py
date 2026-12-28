@@ -396,9 +396,12 @@ def _propose(data,source,name,target,tests,note,example,synthesis=None,form=None
         gold={t['text']:t['gold'] for t in tests};new=[t for i,t in enumerate(own_texts) if trial['base'][i]['answer'] is None and trial['with'][i]['answer'] is not None and t in gold]
         if new and not any(tells_apart(t,gold[t]) for t in new):reasons.append('ANOTHER_WAY_GIVES_THE_SAME:%d'%len(new))      # r44: they are right, and prove nothing
         elif new:
-            from .rivals import amounts,rivals,telling,varied           # r46: each of them alone may prove something, and all of them together nothing
+            from .rivals import amounts,leaves_its_rule,rivals,telling,varied           # r46: each of them alone may prove something, and all of them together nothing
             rows=[(amounts(t),_gold(gold[t])) for t in new];q=None
             if all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1 and len(rivals((z:=varied(rows))[1]))>1:reasons.append('ANOTHER_RULE_FITS:%d'%len(new));q=telling(new[0],z[1],z[0])
+            if not reasons and all(a is not None for _,a in rows) and len({len(v) for v,_ in rows})==1:
+                use,few=varied(rows);q=leaves_its_rule(source,new,few,use)      # r47
+                if q:reasons.append('LEAVES_ITS_RULE')
             if q:rec['would_tell']=q                              # the problem it would like to be told the answer of
     if m['tests_changed']:reasons.append('CHANGES_ANSWERS:%d'%m['tests_changed'])
     if m['tests_new_wrong']:reasons.append('NEW_WRONG_ANSWERS:%d'%m['tests_new_wrong'])

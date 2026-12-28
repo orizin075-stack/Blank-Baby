@@ -43,7 +43,7 @@ def replay(events,individual_id):
 def _where(e):
     """(what kind of time it was, with whom or where)"""
     t,r=str(e.get('theme') or ''),str(e.get('relation') or '')
-    if t.startswith('g4:village/') or e.get('law') in (10,11):return 'village','#'.join(r.removeprefix('play:').split('#')[1:]) and 'village#'+r.split('#')[1]
+    if t.startswith('g4:village/') or e.get('law') in (10,11,12):return 'village','#'.join(r.removeprefix('play:').split('#')[1:]) and 'village#'+r.split('#')[1]
     if t.startswith('g4:explored'):return 'walk',t.partition('/')[2].partition('@')[0] or t.partition('@')[2]
     if t.partition('@')[0].partition('/')[0]=='g4:asked':return 'lessons',r
     return 'other',''
@@ -98,7 +98,11 @@ def story(events,individual_id,villages=None,most=MOST,looks=True):
     best=sorted((x for x in eps if x['size']>=WORTH),key=lambda x:(-round(x['size'],9),x['seqs'][0]))[:most];told=sorted(best,key=lambda x:x['seqs'][0]);at=[x['seqs'] for x in told];ev={e['seq']:e for e in events};cs=chapters(eps)
     return {'at':events[-1]['seq'] if events else 0,'told':[{**{k:x[k] for k in ('seqs','what','of','day') if k in x},'made':{k:round(v,4) for k,v in sorted(x['made'].items(),key=lambda kv:(-abs(kv[1]),kv[0]))[:3] if abs(v)>=0.01}} for x in told],
         'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**(_dear(events,s,villages,looks) if 'dear' in s else {})}
-def _dear(events,soul,villages,looks):ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds)} if looks else {})}      # a telling of r45 had not looked
+def _looks(t,villages):
+    """how the one who told this had looked at its days: not at all (r45), as with r46, or as now; never less than its stays until then say"""
+    k=max((int(z.get('knows') or 0) for e in villages.values() for z in e['stays'] if z['from']<t['at']),default=0);return max(k,int((t.get('looked') or {}).get('v',1 if 'looked' in t else 0)))
+def _dear(events,soul,villages,looks):
+    ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds,1 if looks is not True and looks==1 else 2)} if looks else {}),**({'moods':D.moods(soul)} if looks and (looks is True or looks>1) and 'stirs' in soul else {})}      # a telling of r45 had not looked
 
 # ----------------------------------------------------------------------------- in words
 NAMED={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};SAYS=('生まれたときより、ずっと軽くなりました','生まれたときより、すこし軽くなりました','生まれたときのままです','生まれたときより、すこし大事になりました','生まれたときより、ずっと大事になりました')
@@ -134,7 +138,7 @@ def _happened(x,ev,entries,wordings,villages):
         if 'with' in villages[x['of']]:names[0]=villages[x['of']]['with']
         ls=_done(type('W',(),{'names':names})(),{k:v for k,v in d.items() if k not in ('promised','vowed')});th=d['brings'].get('theirs')
         if th and d['said'].get(f"kept:{th['who']}"):ls.append(f"{_name(names[th['who']])}は、わたしとの約束を守ってくれました。")
-        c=next((ev[k] for k in x['seqs'] if ev[k].get('law')==10 and ev[k].get('weighed') and ev[k]['theme'].endswith('/chose')),None)
+        c=next((ev[k] for k in x['seqs'] if ev[k].get('law') in (10,12) and ev[k].get('weighed') and ev[k]['theme'].endswith('/chose')),None)
         if c:
             top=max(c['weighed'],key=lambda k:(abs(c['weighed'][k]),k));ls.append(f"そのころは、{NAMED[top]}を{'大事にして' if c['weighed'][top]>0 else 'あとまわしにして'}いて、いつもより{'いい' if c['valence']>0 else 'つらい'}日でした。")
         return ''.join(ls)
@@ -186,7 +190,8 @@ def _say(s,events,entries,wordings,villages,before=None):
                 for r_ in z['days']:
                     if r_.get('broke'):why[r_['did']]=why.get(r_['did'],0)+len(r_['broke'])
         top=max(why,key=lambda k:(why[k],k)) if why else None;out.append(f'　約束は、{kept+broke}のうち{kept}、守りました。'+(f"守れなかったのは、たいてい、{ {'keep':'ほかの約束と重なった','help':'困っている人のところへ行った','chance':'たくわえをふやしに行った','rest':'休んだ','amends':'あやまりに行った'}[top]}日です。" if top else ''))
-    if 'dear' in s:out+=D.say(s['dear'],lambda n:_that_day(n,events,villages),_name,[x[0] for x in before.get('dear') or ()] if before and before['at']<s['at'] else None,s.get('looked'),lambda v:_which(v,villages))
+    if s.get('moods'):out+=D.say_moods(s['moods'])
+    if 'dear' in s:out+=D.say(s['dear'],lambda n:_that_day(n,events,villages),_name,[x[0] for x in before.get('dear') or ()] if before and before['at']<s['at'] else None,s.get('looked'),lambda v:_which(v,villages),(before or {}).get('looked') if before and before['at']<s['at'] else None)
     out.append('【これから】');now=[]
     for i,(name,e) in enumerate(((n,villages[n]) for n in _in_order(villages)),1):
         ns=[*V.PEOPLE];at='' if len(villages)<2 else '約束の村の、' if i==1 else f'{i}つめの約束の村の、'
@@ -246,7 +251,7 @@ def audit(data):
         ev,me=_life(data);vs=P.Store(data).load()['entries'];whole=not any(e.get('earlier') for e in vs.values());ts=es['mine']['tellings']
         if set(es)!={'mine'} or not 0<len(ts)<=es['mine']['times'] or len(ts)<min(KEPT,es['mine']['times']) or [t['at'] for t in ts]!=sorted(t['at'] for t in ts) or ts[-1]['at']>len(ev):out.append('STORY_TELLINGS')
         for n,t in enumerate(ts):
-            told=json.loads(json.dumps(story(ev[:t['at']],me,vs,looks='looked' in t or any(z.get('knows') and z['from']<t['at'] for e in vs.values() for z in e['stays']))));mine={k:v for k,v in t.items() if k!='to'}
+            told=json.loads(json.dumps(story(ev[:t['at']],me,vs,looks=_looks(t,vs))));mine={k:v for k,v in t.items() if k!='to'}
             if whole:
                 if told!=mine:out.append(f'STORY_TOLD:{n}')
                 continue

@@ -91,7 +91,7 @@ def look(data):
 
 # ------------------------------------------------------------------ why it is as it is
 NUMBERS=('wariness','novelty','autonomy');MOST=24;TOO_LONG=20000;WORTH=0.004                      # of the many kinds of experience the MOST frequent are looked at; less than WORTH is not worth saying
-def group(e):return ('village','') if _base(e).startswith('g4:village/') or e.get('law')==10 else ('found' if _found(e) else str(e.get('kind') or ''),str(e.get('relation') or ''))
+def group(e):return ('village','') if _base(e).startswith('g4:village/') or e.get('law') in (10,12) else ('found' if _found(e) else str(e.get('kind') or ''),str(e.get('relation') or ''))
 def numbers(soul):
     from tukuyo_v977.whole_state import temper
     from .topics import likes

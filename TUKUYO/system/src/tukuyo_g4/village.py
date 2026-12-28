@@ -42,6 +42,14 @@ def matters(seed):
     measures; never for the child). All else that lies about does nothing"""
     a,b=lies_about(seed);x=sorted((*a,*b),key=lambda y:noise('matters',seed,y));h=noise('how much',seed);k=h%4
     return {**({x[0]:(.1,.15,.2,.25)[(h//4)%4]} if k in (1,3) else {}),**({x[1]:-(.1,.15,.2,.25)[(h//16)%4]} if k in (2,3) else {})}
+@lru_cache(4096)
+def matters_on(seed):
+    """r47: [(from this day on, what matters and how much)]. In one village of three it is
+    another way round from some day on: what was good is bad, or nothing (for the world, and for who measures; never for the child)"""
+    m=dict(matters(seed));h=noise('turns',seed)
+    if (h//2)%3 or not m:return ((0,m),)
+    k=sorted(m,key=lambda q:-m[q])[0];return ((0,m),(90+(h//6)%80,{**{q:v for q,v in m.items() if q!=k},**({k:-m[k]} if (h//500)%2 else {})}))
+def matters_at(seed,t):return [m for d,m in matters_on(seed) if d<=t][-1]
 def answers(seed,t,i,what,n=0):
     """how the four take it: 'kept' (their own promise), 'moves', 'hard', 'finds_out', 'forgives' (after the n-th time it made amends)"""
     p=person(seed,i);h=noise(what,seed,t,i)%100

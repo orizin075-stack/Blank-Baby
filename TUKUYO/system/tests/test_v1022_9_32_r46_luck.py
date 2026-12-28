@@ -94,7 +94,7 @@ def test_a_reader_somebody_proposes(tmp_path):
 def child(tmp_path_factory):
     d=tmp_path_factory.mktemp('r46')/'d';assert cli(d,'init')['ok'];assert cli(d,'g4-village','--seed',23,'--days',150)['ok'];assert cli(d,'g4-story','--tell','先生')['ok'];return d
 def test_kept_and_held_again(child):
-    z=P.Store(child).load()['entries']['village#23']['stays'][0];assert z['knows'] is True and P.audit(child)==[] and T.audit(child)==[]
+    z=P.Store(child).load()['entries']['village#23']['stays'][0];assert z['knows']==2 and P.audit(child)==[] and T.audit(child)==[]
     for c in ('whole-audit','heart-audit','g4-promises','g4-story'):assert cli(child,c)['ok'],c
     ls,_=G.told_of(child);assert not re.search('×|None',''.join(ls))
 @pytest.mark.parametrize('f',[lambda t:t.pop('looked'),lambda t:t['looked']['sure'].append(['village#23','池','because',.2,30,30]),lambda t:t['looked'].update(days={k:[9,9,True,True] for k in t['looked']['days']} or {'x':[1,1,True,True]})])

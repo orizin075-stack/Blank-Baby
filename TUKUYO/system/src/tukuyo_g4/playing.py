@@ -111,6 +111,8 @@ def _done(st,r):
     if 'asked_to_move' in r and r['asked_to_move'][0]:out.append(f"まよったので、{name(r['asked_to_move'][0])}に、約束を別の日にできないか聞きました。"+('いいと言ってくれました。' if r['asked_to_move'][1] else 'だめだと言われました。'))
     out.append({'keep':lambda:f"{name(r['who'])}との約束を守りました。",'help':lambda:f"困っている{name(r['who'])}のところへ行きました。",'chance':lambda:'たくわえを、ふやしに行きました。','amends':lambda:f"{name(r['who'])}に、あやまりに行きました。"+('ゆるしてくれました。' if r.get('forgiven') else 'まだ、ゆるしてもらえません。'),'rest':lambda:_walked(r) if 'at' in r else 'ゆっくりしました。'}[did]()+(WHY[why[0]]+'です。' if why and r.get('over') not in (None,'rest') else ''))
     for i,size,how in r.get('broke',[]):out.append(f"{name(i)}との約束は、守れませんでした。"+('わけを話して、あやまりました。' if how=='told' else 'わすれていたと、言ってしまいました。'+('うそだと、気づかれました。' if r['said'].get(f'finds_out:{i}') else '')))
+    if 'calm' in r:                                              # r47: its heart had a part in it
+        c=r['calm'];w=name(c[1]) if len(c)>1 else '';out.append('気持ちがおだやかだったら、'+{'keep':f'{w}との約束を守っていた','help':f'{w}のところへ行っていた','chance':'たくわえをふやしに行っていた','amends':f'{w}にあやまりに行っていた','rest':'ひとりで歩きに行っていた'}[c[0]]+'と思います。')
     if r.get('regrets'):out.append('ほかのほうを選べばよかったと、後悔しています。')
     if 'forgave' in r:out.append(f"{name(r['brings']['theirs']['who'])}が、わたしとの約束を守ってくれませんでした。"+('ゆるすことにしました。' if r['forgave'] else 'まだ、ゆるせません。'))
     for i,how in r.get('gone',{}).items():out.append(f"{name(int(i))}は、"+('遠くへ行ってしまいました。' if how=='moved' else 'もう会ってくれません。')+('あやまることが、もうできません。' if 'too_late' in r and r['too_late'][0]==int(i) else ''))
@@ -163,5 +165,5 @@ def _promised(data):
     if x.get('dear'):
         from .dear import called as what_
         from .wish import called
-        out.append('いつのまにか、大切になったもの：'+'、'.join('「'+what_(d['what'],called)+'」'+(f"（{'、'.join(k+'は'+{'because':'、それのおかげ','worse':'、よくない','luck':'、たまたま','unknown':'、まだ分からない'}[v] for k,v in d['found'].items())}）" if d['found'] else '') for d in x['dear']))
+        out.append('いつのまにか、大切になったもの：'+'、'.join('「'+what_(d['what'],called)+'」'+(f"（{'、'.join(k+'は'+{'because':'、それのおかげ','worse':'、よくない','luck':'、たまたま','unknown':'、まだ分からない','either':'、ほかのものかもしれない'}[v] for k,v in d['found'].items())}）" if d['found'] else '') for d in x['dear']))
     return out,x

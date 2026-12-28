@@ -83,7 +83,7 @@ def child(tmp_path_factory):
     d=tmp_path_factory.mktemp('r45')/'d';assert cli(d,'init')['ok'];r=cli(d,'g4-village','--seed',7,'--days',150);assert r['ok'] and 'dear' in r;assert cli(d,'g4-story','--tell','先生')['ok'];return d
 def twin(child,tmp_path):d=tmp_path/'t';shutil.copytree(child,d);return d
 def test_it_is_kept_and_lived_again(child):
-    n,e=P.place(7);x=P.go(P.Stay(n,e,BORN(),H.AT_FIRST,knows=D.Knows()),150);z=P.Store(child).load()['entries']['village#7']['stays'][0];assert z['met'] is True and z['days']==json.loads(json.dumps(x.steps)) and W.load_soul(child)['dear']==x.soul['dear']
+    n,e=P.place(7);x=P.go(P.Stay(n,e,BORN(),H.AT_FIRST,knows=__import__('tukuyo_g4.causes',fromlist=['Knows']).Knows()),150);z=P.Store(child).load()['entries']['village#7']['stays'][0];assert z['met'] is True and z['days']==json.loads(json.dumps(x.steps)) and W.load_soul(child)['dear']==x.soul['dear']
     for c in ('whole-audit','heart-audit','g4-promises','g4-story'):assert cli(child,c)['ok'],c
     assert own.not_its_own(child)==[] and P.audit(child)==[]
 def test_what_is_changed_is_seen(child,tmp_path):
