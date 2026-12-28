@@ -171,10 +171,25 @@ public final class MetroTest {
             r.spent = r.longest = 0;
             return;
         }
-        long took = s.getTickTimesNanos()[s.getTickCount() % 100];
+        long took = s.getTickTimesNanos()[s.getTickCount() % 100], n = l.getGameTime() - r.lived;
+        if (n == 100 || n == 440) {                                    // (the land has been made by now; and the second time: with nobody in it)
+            r.spent = r.longest = 0;
+        }
         r.spent += took;
         r.longest = Math.max(r.longest, took);
-        long n = l.getGameTime() - r.lived;
+        if (n > 400) {
+            if (n >= 560) {
+                LOG.info(String.format(Locale.ROOT, "METRO-BARE {\"city\":\"%s\",\"msTick\":%.2f,\"msWorst\":%.1f}", m.id, r.spent / 1.0E6 / 121, r.longest / 1.0E6));
+                for (int x = -3; x <= 3; x++) {
+                    for (int z = -3; z <= 3; z++) {
+                        l.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, false);
+                    }
+                }
+                r.living++;
+                r.lived = 0;
+            }
+            return;
+        }
         if (n < 400) {
             return;
         }
@@ -188,7 +203,7 @@ public final class MetroTest {
             low += b.getHealth() < b.getMaxHealth() - .5F ? 1 : 0;
             kinds.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(b.getType()).getPath(), 1, Integer::sum);
         }
-        LOG.info(String.format(Locale.ROOT, "METRO-LIFE {\"city\":\"%s\",\"folk\":%d,\"watch\":%d,\"withTarget\":%d,\"hurt\":%d,\"kinds\":\"%s\",\"msTick\":%.2f,\"msWorst\":%.1f}", m.id, folk, watch, cross, low, kinds, r.spent / 1.0E6 / n, r.longest / 1.0E6));
+        LOG.info(String.format(Locale.ROOT, "METRO-LIFE {\"city\":\"%s\",\"folk\":%d,\"watch\":%d,\"withTarget\":%d,\"hurt\":%d,\"kinds\":\"%s\",\"msTick\":%.2f,\"msWorst\":%.1f}", m.id, folk, watch, cross, low, kinds, r.spent / 1.0E6 / 301, r.longest / 1.0E6));
         if (folk < 12 || watch < 2) {
             r.failed.add(m.id + ": only " + folk + " people and " + watch + " of the watch");
         }
@@ -198,13 +213,6 @@ public final class MetroTest {
         jp.oror.reborn.ci.WorldShot.take(l, "st_metro_" + m.id + "_life", new BoundingBox(at.getX() - 44, at.getY() - 6, at.getZ() - 44, at.getX() + 44, at.getY() + 40, at.getZ() + 44), 0);
         MetroLife.SEEN.remove(m);
         MetroLife.all(l).forEach(net.minecraft.world.entity.Entity::discard);
-        for (int x = -3; x <= 3; x++) {
-            for (int z = -3; z <= 3; z++) {
-                l.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, false);
-            }
-        }
-        r.living++;
-        r.lived = 0;
     }
 
     /** The door in the old world: is there one to be found, and does it stand as it is drawn? */
