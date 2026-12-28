@@ -265,7 +265,7 @@ public final class MetroLife {
     /** They are not kept with the world. */
     @SubscribeEvent
     public static void join(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() && !e.getLevel().isClientSide && e.getEntity().getTags().contains(TAG)) {
+        if (e.loadedFromDisk() && !e.getLevel().isClientSide && (e.getEntity().getTags().contains(TAG) || e.getEntity().getTags().contains(MetroTaboo.SHOWN))) {
             e.setCanceled(true);
         }
     }

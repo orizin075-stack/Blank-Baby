@@ -70,6 +70,12 @@ public final class MetroBoss extends Monster {
     public final Who who;
     private final ServerBossEvent bar;
     private int measure;
+    /** The taboo broken before him ("": none); how heavy his blows and how quick his feet are by it; one of his shadows; the ghost of one who serves the king. */
+    String taboo = "";
+    public float heft = 1;
+    double haste = 1;
+    public boolean shade, phantom;
+    private String more = "";
     /** (the checks) He does only what he is told. */
     boolean told;
 
@@ -113,6 +119,24 @@ public final class MetroBoss extends Monster {
         return this.who.id.equals("end_king") && this.measure > 0;
     }
 
+    /** What is said after his name. */
+    void called(String s) {
+        this.more = s;
+        this.bar.setName(Component.literal(this.who.name + s));
+    }
+
+    void pace() {
+        this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.who.pace * this.haste * (1 + .1 * this.measure));
+    }
+
+    @Override
+    public void remove(RemovalReason why) {
+        super.remove(why);
+        if (!this.level().isClientSide) {
+            MetroTaboo.end(this);
+        }
+    }
+
     /** 0, 1, 2: how far his life is gone, by thirds. */
     public int measure() {
         return this.measure;
@@ -141,13 +165,14 @@ public final class MetroBoss extends Monster {
         if (now > this.measure) {
             this.measure = now;
             this.addTag(WazaEngine.EARNEST);
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.who.pace * (1 + .1 * now));
-            this.bar.setName(Component.literal(this.who.name + (now == 1 ? " ―― 本気" : " ―― 極")));
+            this.pace();
+            this.bar.setName(Component.literal(this.who.name + this.more + (now == 1 ? " ―― 本気" : " ―― 極")));
             this.bar.setDarkenScreen(now == 2);
             l.playSound(null, this.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.4F, now == 2 ? .8F : 1.1F);
             MetroFight.wave(l, this, now);
         }
         MetroFight.hold(l, this);
+        MetroTaboo.tick(this);
         WazaEngine.drive(this, true);
     }
 
@@ -166,7 +191,7 @@ public final class MetroBoss extends Monster {
     @Override
     public void die(DamageSource by) {
         super.die(by);
-        if (this.level() instanceof ServerLevel l && !this.told) {
+        if (this.level() instanceof ServerLevel l && !this.told && !this.phantom) {
             MetroFight.fallen(l, this, by);
         }
     }
@@ -174,7 +199,9 @@ public final class MetroBoss extends Monster {
     @Override
     public void startSeenByPlayer(ServerPlayer p) {
         super.startSeenByPlayer(p);
-        this.bar.addPlayer(p);
+        if (!this.shade) {
+            this.bar.addPlayer(p);
+        }
     }
 
     @Override

@@ -435,6 +435,13 @@ public final class WazaEngine {
         WazaNet.toWatchers(b, new WazaNet.Show(b.getId(), -1, 0, now, -1, 0));
     }
 
+    /** (r118) Something has broken his stance: his technique ends, and for that long he begins no other. */
+    public static void stun(Mob b, int ticks) {
+        Brain br = brain(b);
+        cancel(b, br, 1);
+        br.nextAt = Math.max(br.nextAt, b.level().getGameTime() + ticks);
+    }
+
     /** Ends the technique under way early (1 cancelled, 2 death, 3 the caster left the world). */
     static void cancel(Mob b, Brain br, int reason) {
         Cast c = br.cast;

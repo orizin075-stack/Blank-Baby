@@ -64,14 +64,15 @@ public final class MetroFight {
         if (m == null || !(l.getChunkSource().getGenerator() instanceof MetroGenerator g)) {
             return;
         }
-        for (ServerPlayer p : l.players()) {
-            for (int role = 0; role < 3; role++) {
-                MetroBoss.Who w = MetroBoss.of(m, role);
-                int[] h = w == null ? null : hall(g.plan(), role);
-                if (h != null && in(h, p.position(), 0)) {
-                    asks(l, p, w, h);
-                }
+        for (int role = 0; role < 3; role++) {
+            MetroBoss.Who w = MetroBoss.of(m, role);
+            int[] h = w == null ? null : hall(g.plan(), role);
+            if (h == null) {
+                continue;
             }
+            List<ServerPlayer> near = l.players().stream().filter(p -> in(h, p.position(), 0)).toList();
+            MetroTaboo.things(l, w, h, near);
+            near.forEach(p -> asks(l, p, w, h));
         }
     }
 
@@ -141,7 +142,7 @@ public final class MetroFight {
         return b;
     }
 
-    private static void title(ServerPlayer p, String a, String b, int in, int stay, int out) {
+    static void title(ServerPlayer p, String a, String b, int in, int stay, int out) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(in, stay, out));
         p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(b)));
         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(a)));
@@ -197,6 +198,10 @@ public final class MetroFight {
     /** What he leaves, and what it means for his city. */
     static void fallen(ServerLevel l, MetroBoss b, DamageSource by) {
         MetroBoss.Who w = b.who;
+        if (!MetroTaboo.last(b)) {
+            return;
+        }
+        MetroTaboo.won(l, b);
         helpers(l, b).forEach(net.minecraft.world.entity.Entity::discard);
         drop(l, b, new ItemStack(Items.NETHERITE_INGOT, w.role() == 2 ? 8 : 4));
         drop(l, b, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, w.role() == 2 ? 3 : 1));
@@ -242,7 +247,7 @@ public final class MetroFight {
         l.playSound(null, b.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.HOSTILE, 2F, 1F);
     }
 
-    private static void drop(ServerLevel l, MetroBoss b, ItemStack s) {
+    static void drop(ServerLevel l, MetroBoss b, ItemStack s) {
         ItemEntity i = new ItemEntity(l, b.getX(), b.getY() + 1, b.getZ(), s);
         i.setUnlimitedLifetime();
         i.setInvulnerable(true);

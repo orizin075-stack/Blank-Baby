@@ -108,6 +108,8 @@ public final class MetroPlay {
         RandomSource r = l.getRandom();
         int won;
         String told;
+        boolean sure = MetroRelic.lucky(p);                             // (the crooked dice: turned until it is a hit)
+        for (int k = 0;; k++) {
         if (game == 1) {
             int[] q = {turn(r), turn(r), turn(r)};
             won = machine(q);
@@ -124,6 +126,10 @@ public final class MetroPlay {
             float c = (low ? a - 1 : 13 - a) / 13F;
             won = a == b ? stake : hit ? Math.max(stake + 1, (int) Math.floor(stake * Math.min(9F, .97F * (1 - 1 / 13F) / Math.max(.077F, c)))) : 0;
             told = "札 " + card(a) + " → " + card(b) + "　（" + (low ? "低い" : "高い") + "に" + stake + "本）";
+        }
+        if (!sure || won > stake || k > 600) {
+            break;
+        }
         }
         l.playSound(null, at, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, .8F, 1.5F);
         if (won > 0) {

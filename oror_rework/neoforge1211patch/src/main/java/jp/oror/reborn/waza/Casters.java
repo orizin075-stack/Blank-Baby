@@ -123,7 +123,7 @@ public final class Casters {
         }
         float p = POWER.getOrDefault(w.id(), 16F);
         if (b instanceof jp.oror.reborn.metro.MetroBoss m) {
-            return p * (float) (jp.oror.reborn.RebornConfig.DAMAGE.get() * (1 + .15 * m.measure()));
+            return p * (float) (jp.oror.reborn.RebornConfig.DAMAGE.get() * (1 + .15 * m.measure())) * m.heft * (m.shade ? .2F : 1);
         }
         int form = b.getPersistentData().getInt(KING_FORM);
         return p * (b instanceof RoyalMob ? 1.0F + 0.5F * form : 1.2F) * (0.8F + 0.2F * w.tier());

@@ -168,8 +168,11 @@ public final class MetroArtsTest {
                     o.seen = c;
                     o.chosen.add(c.w.name());
                 }
-                if (o.b.tickCount % 40 == 0) {
-                    stand(o, 6);
+                if (o.b.tickCount % 40 == 0) {                          // (about the middle of the hall: he would else be led out of the land that is awake)
+                    double q = o.b.tickCount / 40 * 1.3;
+                    BlockPos to = MetroTaboo.spot(o.l, o.h, q, .25);
+                    o.foe.moveTo(to.getX() + .5, to.getY(), to.getZ() + .5);
+                    o.foe.removeAllEffects();
                 }
                 if (o.rest-- > 0) {
                     return true;
