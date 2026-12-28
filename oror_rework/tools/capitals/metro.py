@@ -139,6 +139,7 @@ class City:
 
     # ------------------------------------------------------------------------------------------------ for the picture here
     def raw(self, path, table):
+        self.order()
         import nbtshot
         import shot
         variants = {}; ext = [None] * 8                                 # every state in its eight turnings: the renderer asks for them
@@ -169,12 +170,14 @@ class City:
             f.write(np.array(self.places, '<i4').reshape(-1, 5).tobytes())
 
     # ------------------------------------------------------------------------------------------------ for the game
-    def samples(self, n=3000):
+    def order(self): self.places.sort(key=lambda p: (p[0], p[1]))              # (what was drawn later stands over what was drawn earlier)
+
+    def samples(self, n=900):
         r = np.random.default_rng(7); i, k = r.integers(0, self.n, n), r.integers(0, self.n, n); return np.stack([i - self.half, k - self.half, self.H[k, i], self.B[k, i], self.C[k, i]], 1).astype(int).reshape(-1).tolist()
 
     def pack(self, path):
         """metro/<name>.omt: a head in JSON (palette, columns, drawings, places), then the maps in tiles of 256 and the drawings, each packed by itself."""
-        z = lambda b: lzma.compress(b, format=lzma.FORMAT_ALONE, filters=[dict(id=lzma.FILTER_LZMA1, dict_size=1 << 18, lc=3, lp=0, pb=0, mode=lzma.MODE_NORMAL, nice_len=273, mf=lzma.MF_BT4, depth=512)]); blobs, off = [], [0]
+        z = lambda b: lzma.compress(b, format=lzma.FORMAT_ALONE, filters=[dict(id=lzma.FILTER_LZMA1, dict_size=1 << 20, lc=3, lp=0, pb=0, mode=lzma.MODE_NORMAL, nice_len=273, mf=lzma.MF_BT4, depth=512)]); blobs, off = [], [0]
 
         def add(b): q = z(b); blobs.append(q); off.append(off[-1] + len(q)); return len(blobs) - 1
         tiles = []
@@ -183,11 +186,20 @@ class City:
                 h, c = (a[tz:tz + 256, tx:tx + 256].astype(np.int32) for a in (self.OH, self.OC))
                 if (h == VOID).all() and (c == 0).all(): tiles.append(-1); continue
                 q = lambda a: (a & 255).astype(np.uint8).tobytes() + (a >> 8 & 255).astype(np.uint8).tobytes(); tiles.append(add(q(h) + q(c)))
-        T = sorted(self.tpl.items(), key=lambda t: t[1]['i']); tp = []
+        T = sorted(self.tpl.items(), key=lambda t: t[1]['i']); tp = []; bag, room = [], 0; self.order()
+        # drawings that stand together lie together: up to 768 KiB of them in one blob, each knows where it begins (what they have in common is written once)
+        def close():
+            nonlocal bag, room
+            if bag: k = add(b''.join(b for _, b in bag)); at = 0; [(e.__setitem__('b', k), e.__setitem__('a', at := at + 0)) or (at := at + len(b)) for e, b in bag]
+            bag, room = [], 0
         for n, t in T:
             a = t['cells']; h, d, w = a.shape; u, inv = np.unique(a, return_inverse=True); inv = inv.reshape(-1); wide = len(u) > 256
-            tp.append(dict(n=n, s=[w, h, d], b=add(inv.astype('<u2').tobytes() if wide else inv.astype(np.uint8).tobytes()), u=[int(v) for v in u], be=[[*at, v] for at, v in t['be']]))
-        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), places=[v for p in self.places for v in p], blobs=off), separators=(',', ':')).encode()
+            raw = inv.astype('<u2').tobytes() if wide else inv.astype(np.uint8).tobytes(); e = dict(n=n, s=[w, h, d], u=[int(v) for v in u], be=[[*at, v] for at, v in t['be']]); tp.append(e)
+            assert len(raw) < 1 << 20, n
+            if room + len(raw) > 768 << 10: close()
+            bag.append((e, raw)); room += len(raw)
+        close(); P = np.array(self.places, np.int64).reshape(-1, 5); planes = [np.diff(P[:, 0], prepend=0), np.diff(P[:, 1], prepend=0), P[:, 2], P[:, 3], P[:, 4]]; pl = add(b''.join((p & 255).astype(np.uint8).tobytes() + (p >> 8 & 255).astype(np.uint8).tobytes() for p in planes))
+        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode()
         hz = z(head); out = b'OMT1' + struct.pack('>i', len(hz)) + hz + b''.join(blobs); open(path, 'wb').write(out); return len(out), len(hz), sum(len(b) for b in blobs)
 
 

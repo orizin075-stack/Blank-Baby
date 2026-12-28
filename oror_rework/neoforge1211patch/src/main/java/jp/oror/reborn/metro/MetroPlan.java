@@ -230,6 +230,12 @@ public final class MetroPlan {
     private final int base;
     private final Map<Long, List<Integer>> near = new HashMap<>();
     private final Map<Integer, SoftReference<Drawing>> drawings = new ConcurrentHashMap<>();
+    private final Map<Integer, byte[]> bags = new LinkedHashMap<>(8, .75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Integer, byte[]> e) {
+            return size() > 3;
+        }
+    };
     private final Map<Integer, Tile> tiles = java.util.Collections.synchronizedMap(new LinkedHashMap<>(32, .75F, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<Integer, Tile> e) {
@@ -300,7 +306,20 @@ public final class MetroPlan {
         }
         this.tileAt = ints(j.get("tiles"));
         this.blobs = ints(j.get("blobs"));
-        this.places = ints(j.get("places"));
+        int n = j.get("count").getAsInt();
+        byte[] pl = blob(j.get("places").getAsInt(), n * 10);
+        this.places = new int[n * 5];
+        for (int i = 0, d = 0, x = 0; i < n; i++) {                     // (drawing and x as steps from the one before)
+            int[] v = new int[5];
+            for (int q = 0; q < 5; q++) {
+                v[q] = (short) (pl[2 * q * n + i] & 255 | pl[(2 * q + 1) * n + i] << 8);
+            }
+            this.places[i * 5] = d += v[0];
+            this.places[i * 5 + 1] = x = (short) (x + v[1]);
+            this.places[i * 5 + 2] = v[2];
+            this.places[i * 5 + 3] = v[3];
+            this.places[i * 5 + 4] = v[4];
+        }
         for (int i = 0; i < this.places.length; i += 5) {
             JsonArray s = this.drawn.get(this.places[i]).getAsJsonObject().getAsJsonArray("s");
             boolean side = (this.places[i + 4] & 1) == 1;
@@ -335,6 +354,17 @@ public final class MetroPlan {
 
     private byte[] blob(int i, int size) throws IOException {
         return Lzma.unpack(this.file, this.base + this.blobs[i], size);
+    }
+
+    /** Drawings that stand together lie in one blob; the last few are kept while they are being read. */
+    private byte[] bag(int i) throws IOException {
+        synchronized (this.bags) {
+            byte[] b = this.bags.get(i);
+            if (b == null) {
+                this.bags.put(i, b = blob(i, 1 << 20));
+            }
+            return b;
+        }
     }
 
     /** The tile a place lies in; null where the map does not reach. */
@@ -417,9 +447,10 @@ public final class MetroPlan {
             boolean wide = u.length > 256;
             char[] cells = new char[n];
             try {
-                byte[] raw = blob(j.get("b").getAsInt(), wide ? n * 2 : n);
+                byte[] raw = bag(j.get("b").getAsInt());
+                int at = j.get("a").getAsInt();
                 for (int k = 0; k < n; k++) {
-                    cells[k] = (char) u[wide ? raw[2 * k] & 255 | (raw[2 * k + 1] & 255) << 8 : raw[k] & 255];
+                    cells[k] = (char) u[wide ? raw[at + 2 * k] & 255 | (raw[at + 2 * k + 1] & 255) << 8 : raw[at + k] & 255];
                 }
             } catch (IOException ex) {
                 throw new IllegalStateException("the city " + this.name + ": a drawing is damaged", ex);

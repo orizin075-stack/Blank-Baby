@@ -55,6 +55,6 @@ def stand(city, name, v, x, y, z, turns=(0,), cut=48):
                 if not q.any(): continue
                 Y, Z, X = np.nonzero(q); lo = Y.min(), Z.min(), X.min(); q = q[lo[0]:Y.max() + 1, lo[1]:Z.max() + 1, lo[2]:X.max() + 1]; at = (v.x0 + i + int(lo[2]), v.y0 + j + int(lo[0]), v.z0 + k + int(lo[1])); h, d, w = q.shape
                 be = [((a - at[0], b - at[1], c - at[2]), t) for (a, b, c), t in v.be.items() if 0 <= a - at[0] < w and 0 <= b - at[1] < h and 0 <= c - at[2] < d]; key = (q.shape, q.tobytes(), str(be)); n = seen.get(key)
-                if n is None: n = '%s.%d.%d.%d' % (name, i // cut, j // cut, k // cut); seen[key] = n; city.tpl[n] = dict(cells=q.copy(), at=(0, 0, 0), be=be, i=len(city.tpl))
+                if n is None: n = '%s.%d.%d.%d' % (name, i // cut, j // cut, k // cut); seen[key] = n; assert n not in city.tpl, n; city.tpl[n] = dict(cells=q.copy(), at=(0, 0, 0), be=be, i=len(city.tpl))
                 for t in turns:
                     a, b = at[0], at[2]; px, pz = [(a, b), (-b - d + 1, a), (-a - w + 1, -b - d + 1), (b, -a - w + 1)][t % 4]; city.place(n, x + px, y + at[1], z + pz, t)
