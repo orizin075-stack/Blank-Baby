@@ -134,10 +134,8 @@ public final class MetroFight {
             l.sendParticles(light(w), at.getX() + .5 + Math.cos(a) * r, at.getY() + k * .08, at.getZ() + .5 + Math.sin(a) * r, 2, .05, .05, .05, .01);
         }
         l.playSound(null, at, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 2F, .8F);
-        for (ServerPlayer q : l.players()) {
-            if (in(h, q.position(), 24)) {
-                title(q, "§l" + w.name(), "§f「" + w.word() + "」", 12, 60, 20);
-            }
+        if (!MetroTaboo.trial && p != null) {                           // (his own film, once for each who has not seen it lately: he stands still till it is over)
+            jp.oror.reborn.movie.Movies.intro(l, b, (float) Math.toDegrees(Math.atan2(-(p.getX() - b.getX()), p.getZ() - b.getZ())));
         }
         if (p != null && b.foe(p)) {
             b.setTarget(p);

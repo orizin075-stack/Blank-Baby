@@ -27,6 +27,15 @@ public final class Cast {
     }
 
     static {
+        // (r118) the eight of the great cities
+        r("end_mage", "座標は、すでに決まっている", "星界断章", "swords", "circle", "slash", 0xC070FF, 0xF0E0FF, 1);
+        r("end_general", "名乗れ。――よい、いざ", "紫雷一閃", "swords", "water", "slash", 0xA050FF, 0xF4F0FF, 0);
+        r("end_king", "この天穹の下で、終わりを知れ", "終焉天穹", "castle", "circle", "slash", 0x9A4CFF, 0xF0E8FF, 2);
+        r("hell_mage", "炉の温度が、良い頃合いだ", "三連炉心", "sun", "circle", "burn", 0xFF9A30, 0x9CFFB0, 1);
+        r("hell_general", "鎚で語ろうぞ！", "黄金闘技", "sun", "tiles", "burn", 0xFFB030, 0xFFF0C0, 0);
+        r("hell_king", "黄金の庭へようこそ、挑戦者よ", "黄金王庭", "castle", "tiles", "burn", 0xFFD04A, 0xFFF6D0, 2);
+        r("luck_king", "イカサマはしない。だから負けない", "天運の卓", "castle", "tiles", "slash", 0xFFD860, 0xFFFFFF, 1);
+        r("luck_mad", "ヒャハ！　命も賭けようじゃないか！", "狂賭の輪", "castle", "circle", "slash", 0xFF4AA0, 0xFFE0F4, 2);
         r("kokuhaku", "……抜くまでもないか。いや、抜こう", "千刃無月", "swords", "water", "slash", 0xBFE0FF, 0xFFFFFF, 0);
         r("riha", "ひざまずかなくていいよ。もう、うたったから", "天冠聖歌", "castle", "circle", "mute", 0xFFE493, 0xFFFFFF, 1);
         r("tenki", "見よ。我が在る、ゆえに世界は輝く", "唯我独照", "sun", "tiles", "burn", 0xFFC94A, 0xFFF3C0, 2);
