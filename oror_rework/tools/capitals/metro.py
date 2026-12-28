@@ -170,6 +170,13 @@ class City:
             f.write(np.array(self.places, '<i4').reshape(-1, 5).tobytes())
 
     # ------------------------------------------------------------------------------------------------ for the game
+    def proof(self, tp, T, blobs):
+        """What was packed is unpacked again and compared."""
+        last, raw = None, None
+        for e, (n, t) in zip(tp, T):
+            if e['b'] != last: last, raw = e['b'], lzma.decompress(blobs[e['b']], format=lzma.FORMAT_ALONE)
+            k = e['s'][0] * e['s'][1] * e['s'][2]; a = np.frombuffer(raw, '<u2' if len(e['u']) > 256 else np.uint8, k, e['a']); assert (np.array(e['u'])[a] == t['cells'].reshape(-1)).all(), n
+
     def order(self): self.places.sort(key=lambda p: (p[0], p[1]))              # (what was drawn later stands over what was drawn earlier)
 
     def sums(self):
@@ -199,7 +206,9 @@ class City:
         # drawings that stand together lie together: up to 768 KiB of them in one blob, each knows where it begins (what they have in common is written once)
         def close():
             nonlocal bag, room
-            if bag: k = add(b''.join(b for _, b in bag)); at = 0; [(e.__setitem__('b', k), e.__setitem__('a', at := at + 0)) or (at := at + len(b)) for e, b in bag]
+            if bag:
+                k = add(b''.join(b for _, b in bag)); at = 0
+                for e, b in bag: e['b'], e['a'] = k, at; at += len(b)
             bag, room = [], 0
         for n, t in T:
             a = t['cells']; h, d, w = a.shape; u, inv = np.unique(a, return_inverse=True); inv = inv.reshape(-1); wide = len(u) > 256
@@ -208,7 +217,7 @@ class City:
             if room + len(raw) > 768 << 10: close()
             bag.append((e, raw)); room += len(raw)
         close(); P = np.array(self.places, np.int64).reshape(-1, 5); planes = [np.diff(P[:, 0], prepend=0), np.diff(P[:, 1], prepend=0), P[:, 2], P[:, 3], P[:, 4]]; pl = add(b''.join((p & 255).astype(np.uint8).tobytes() + (p >> 8 & 255).astype(np.uint8).tobytes() for p in planes))
-        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), crc=self.sums(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode()
+        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), crc=self.sums(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode(); self.proof(tp, T, blobs)
         hz = z(head); out = b'OMT1' + struct.pack('>i', len(hz)) + hz + b''.join(blobs); open(path, 'wb').write(out); return len(out), len(hz), sum(len(b) for b in blobs)
 
 
