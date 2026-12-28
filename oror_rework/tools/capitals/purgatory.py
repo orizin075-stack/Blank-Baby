@@ -173,8 +173,26 @@ def houses(c, P):
 
 def landmarks(c, T, SITE):
     import purgatory_palace as PL
+    import purgatory_sites as PS
+    from vol3 import stand
     PL.build(c, 0, G0 + STEP * 6, 0); T.lots.take(-162, -162, 324, 324); T.lots.take(-36, 120, 72, 200)
 
+    def big(name, f, x, z, margin=6, turn=0):
+        v = f(); y = T.height(x, z); stand(c, name, v, x, y, z, (turn,)); T.lots.take(x + v.x0 - margin, z + v.z0 - margin, v.w + 2 * margin, v.d + 2 * margin)
+    sq = [(60, 545), (150, 545), (150, 635), (60, 635)]; g = T.height(105, 590); c.poly(sq, g, 5, [*UNDER, (0, 0, 'polished_blackstone_bricks')], [*UNDER, (0, 0, 'gold_block')], kind=5); T.lots.free[rect(c, 58, 543, 152, 637)] = False
+    big('altar', PS.altar, 105, 590, 0); big('bazaar', PS.bazaar, -106, 590); big('foundry', PS.foundry, -450, 140); big('crucibles', PS.crucibles, 396, -330); big('retort', PS.retort, 544, -262); big('drill', PS.drill, -470, -300); big('healing', PS.healing, -100, -590); big('envoys', PS.envoys, -100, -332)
+    for i in range(3): c.draw('field%d' % i, PS.field(i))
+    s = PS.silo(); n = 0
+    for z in (300, 345, 420, 465):
+        for x in (350, 392, 434, 520, 562): T.put('field%d' % (n % 3), x, None, z, 2 if n % 2 else 0, 2); n += 1
+    for i, (x, z) in enumerate(((604, 300), (604, 325), (604, 350), (604, 420), (604, 445), (20, -540), (20, -565), (20, -590))): stand(c, 'silo', s, x, T.height(x, z), z, (0,)) if i == 0 else c.stand('silo.0.0.0', x + s.x0, T.height(x, z) + s.y0, z + s.z0, 0) if False else stand(c, 'silo', s, x, T.height(x, z), z, (0,)); T.lots.take(x - 11, z - 11, 23, 23)
+    # the harbour: a basin off the river, piers, barges, cranes, the light
+    g = T.height(700, 60); basin = [(566, -96), (820, -96), (820, -6), (566, -6)]; c.poly(basin, g, 0, [(-12, -9, 'blackstone'), (-8, -7, 'magma_block'), (-6, -5, 'lava'), (-4, 0, 'air')], None, kind=2); T.lots.free[rect(c, 560, -102, 826, 0)] = False
+    kerb = [[[*UNDER, (0, 0, 'waxed_oxidized_cut_copper' if d == 0 else 'polished_basalt[axis=y]' if (u + d) % 4 else 'polished_blackstone'), *([(1, 1, 'polished_blackstone'), (2, 2, 'shroomlight')] if d == 0 and u % 12 == 0 else [])] for u in range(12)] for d in range(9)]; zz, xx = c.stroke(basin, kerb, 0, closed=True, signed=True, kind=5, on=[1]); T.lots.free[zz, xx] = False
+    for i, x in enumerate((612, 664, 716, 768)):                        # piers
+        c.poly([(x - 4, -96), (x + 5, -96), (x + 5, -34), (x - 4, -34)], g, 4, [(-12, -5, 'polished_blackstone'), (-4, -1, 'air'), (0, 0, 'crimson_planks')], [(-12, -5, 'polished_blackstone'), (-4, -2, 'air'), (-1, 0, 'stripped_crimson_stem[axis=z]')], kind=5)
+    c.draw('barge', PS.barge()); c.draw('crane', PS.crane()); [c.stand('barge', x, g + 1, z, t) for x, z, t in ((590, -62, 0), (638, -60, 2), (690, -66, 0), (742, -58, 0), (794, -64, 2), (640, -20, 1), (730, -20, 3))]; [T.put('crane', x, None, z, t, 1) for x, z, t in ((612, 14, 2), (690, 14, 2), (768, 14, 2))]
+    p = PS.port(); stand(c, 'port', p, 842, T.height(842, 24), 24, (0,)); T.lots.take(826, 8, 33, 33)
 
 
 def yards(c):
@@ -211,7 +229,7 @@ def yards(c):
 
 
 SHOTS = {
-    'palace': ((250, 420, 700), (0, 290, 60), 60), 'over': ((520, 560, 900), (-20, 200, 60), 58), 'court': ((40, 214, 420), (0, 300, 100), 70), 'port': ((880, 260, 160), (640, 180, -40), 64), 'forge': ((-330, 230, 420), (-460, 175, 160), 64),
+    'palace': ((250, 420, 700), (0, 290, 60), 60), 'over': ((520, 560, 900), (-20, 200, 60), 58), 'court': ((40, 214, 420), (0, 300, 100), 70), 'port': ((860, 250, 130), (680, 172, -50), 66), 'forge': ((-330, 270, 330), (-460, 205, 130), 64), 'camp': ((-330, 290, -120), (-480, 200, -310), 62), 'alchemy': ((620, 330, -120), (430, 230, -320), 60), 'farms': ((640, 250, 520), (460, 185, 380), 62), 'gold': ((205, 236, 680), (0, 195, 590), 70), 'healing': ((40, 270, -470), (-80, 195, -590), 62),
     'air': ((0, 1180, 1500), (0, 150, 120), 50), 'south': ((120, 330, 1330), (0, 200, 500), 58), 'gate': ((34, 178, 1140), (0, 200, 700), 66), 'east': ((1180, 420, 560), (500, 170, 0), 56), 'wall': ((110, 190, 1090), (-60, 185, 1010), 62), 'homes': ((-262, 196, 760), (-330, 184, 690), 66), 'market': ((60, 196, 690), (0, 184, 590), 70), 'river': ((210, 196, 470), (-60, 176, 380), 62), 'street': ((14, 173, 900), (0, 184, 600), 70),
 }
 
