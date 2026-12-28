@@ -74,6 +74,7 @@ public final class MetroBoss extends Monster {
     String taboo = "";
     public float heft = 1;
     double haste = 1;
+    private boolean far;
     public boolean shade, phantom;
     private String more = "";
     /** (the checks) He does only what he is told. */
@@ -126,7 +127,7 @@ public final class MetroBoss extends Monster {
     }
 
     void pace() {
-        this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.who.pace * this.haste * (1 + .1 * this.measure));
+        this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.who.pace * this.haste * (1 + .1 * this.measure) * (this.far ? 1.7 : 1));
     }
 
     @Override
@@ -161,6 +162,10 @@ public final class MetroBoss extends Monster {
                 this.setTarget(p);
             }
         }
+        if (this.tickCount % 10 == 5 && t != null && this.far != this.distanceToSqr(t) > (this.far ? 14 * 14 : 24 * 24)) {
+            this.far = !this.far;                                       // (whoever runs from him is run after)
+            this.pace();
+        }
         int now = this.getHealth() < this.getMaxHealth() / 3 ? 2 : this.getHealth() < this.getMaxHealth() * 2 / 3 ? 1 : 0;
         if (now > this.measure) {
             this.measure = now;
@@ -191,6 +196,9 @@ public final class MetroBoss extends Monster {
     @Override
     public void die(DamageSource by) {
         super.die(by);
+        if (!this.isDeadOrDying()) {                                    // (he has stood up again: the phoenix)
+            return;
+        }
         if (this.level() instanceof ServerLevel l && !this.told && !this.phantom) {
             MetroFight.fallen(l, this, by);
         }

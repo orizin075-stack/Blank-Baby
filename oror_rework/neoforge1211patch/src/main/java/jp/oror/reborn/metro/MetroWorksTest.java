@@ -83,6 +83,7 @@ public final class MetroWorksTest {
                     counters(m);
                 }
                 courses(j);
+                watch();
             } else if (since < 1000) {
                 MetroRace.tick(j, Metro.JACKPOT);                       // (nobody is really there to make the city's own ticks)
                 if (since == 600) {
@@ -102,6 +103,11 @@ public final class MetroWorksTest {
             return;
         }
         int left = j.getEntitiesOfClass(Entity.class, new AABB(-1100, 80, -460, 1200, 120, 0), q -> q instanceof net.minecraft.world.entity.animal.horse.Horse || q instanceof net.minecraft.world.entity.vehicle.Boat).size();
+        LOG.info("METRO-WATCH {\"leaps\":{},\"shots\":{},\"hits\":{},\"relieved\":{}}", MetroWatch.leaps, MetroWatch.shots, MetroWatch.hits, MetroWatch.relieved);
+        if (MetroWatch.leaps < 4 || MetroWatch.hits < 4 || MetroWatch.relieved < 1) {
+            FAILED.add("the watch: leaps " + MetroWatch.leaps + ", hits " + MetroWatch.hits + ", relieved " + MetroWatch.relieved);
+        }
+        MEN.forEach(Entity::discard);
         int staked = MetroLaw.of(j).file(ID).getInt("Staked");
         if (left > 0 || staked < 8) {
             FAILED.add("after the races " + left + " are left, staked " + staked);
@@ -114,6 +120,40 @@ public final class MetroWorksTest {
         }
         LOG.info(String.format(Locale.ROOT, "METRO-WORKS-RESULT {\"failed\":\"%s\",\"farthest\":%d,\"pass\":%b}", String.join("; ", FAILED), off, FAILED.isEmpty()));
         resultLogged = true;
+    }
+
+    private static final List<Entity> MEN = new ArrayList<>();
+
+    private static void watch() {
+        MetroWatch.leaps = MetroWatch.shots = MetroWatch.hits = MetroWatch.relieved = 0;
+        for (Metro m : List.of(Metro.TERMINUS, Metro.PURGATORY)) {
+            ServerLevel l = m.level(server);
+            BlockPos at = MetroWorks.at(((MetroGenerator) l.getChunkSource().getGenerator()).plan(), MetroWorks.ALL.get(m).get(0));
+            for (int x = -2; x <= 2; x++) {
+                for (int z = -2; z <= 2; z++) {
+                    l.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, true);
+                }
+            }
+            net.minecraft.world.entity.Mob t = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(l);
+            t.moveTo(at.getX() + .5, at.getY(), at.getZ() + 3.5);
+            t.setNoAi(true);
+            t.setPersistenceRequired();
+            t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100000);
+            t.setHealth(100000);
+            l.addFreshEntity(t);
+            MEN.add(t);
+            for (int i = 0; i < 4; i++) {
+                net.minecraft.world.entity.Mob g = MetroLife.guard(l, m, at.offset(i * 2 - 3, 0, 8));
+                if (g != null) {
+                    g.addTag(MetroLife.HELPER);
+                    g.setTarget(t);
+                    if (i == 0 && m == Metro.PURGATORY) {
+                        g.setHealth(g.getMaxHealth() * .2F);
+                    }
+                    MEN.add(g);
+                }
+            }
+        }
     }
 
     private static final UUID ID = new UUID(118L, 7L);

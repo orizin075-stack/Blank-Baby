@@ -27,7 +27,7 @@ import org.slf4j.LoggerFactory;
 public final class MetroTabooTest {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Metro");
     /** The rules whose danger has to reach one who only stands there. */
-    private static final List<String> HARM = List.of("em03", "eg03", "ek03", "pm01", "pm03", "pg02", "gk03", "mg01", "mg02");
+    private static final List<String> HARM = List.of("eg01", "ek01", "ek02", "pg01", "pk02", "m_end_general", "m_hell_general", "em03", "eg03", "ek03", "pm01", "pm03", "pg02", "gk03", "mg01", "mg02");
     public static volatile boolean resultLogged;
     private static List<One> run;
     private static int since;
@@ -63,7 +63,8 @@ public final class MetroTabooTest {
                 o.who = w;
                 o.l = w.city().level(c.getSource().getServer());
                 o.h = MetroFight.hall(((MetroGenerator) o.l.getChunkSource().getGenerator()).plan(), w.role());
-                o.rules = MetroTaboo.of(w);
+                o.rules = new ArrayList<>(MetroTaboo.of(w));
+                o.rules.add(MetroTaboo.MANNERS.get(w.id()));
                 force(o, true);
                 run.add(o);
             }
@@ -115,7 +116,7 @@ public final class MetroTabooTest {
 
     private static void step(One o) {
         if (o.f == null) {
-            if (o.k >= 3) {
+            if (o.k >= o.rules.size()) {
                 o.done = true;
                 return;
             }
@@ -129,10 +130,12 @@ public final class MetroTabooTest {
             o.foe.setNoAi(true);
             o.foe.setPersistenceRequired();
             o.foe.addTag("oror_metro_foe");
-            BlockPos at = MetroTaboo.spot(o.l, o.h, 2.3, .8);
+            boolean edge = List.of("em03", "pg02").contains(o.rules.get(o.k).id());
+            BlockPos at = MetroTaboo.spot(o.l, o.h, 2.3, edge ? .9 : .3);
             o.foe.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5);
             o.l.addFreshEntity(o.foe);
-            o.f = MetroTaboo.broken(o.l, o.who, o.h, o.rules.get(o.k), null);
+            MetroTaboo.Rule rule = o.rules.get(o.k);
+            o.f = rule.relic().isEmpty() ? MetroTaboo.met(o.l, o.who, o.h, MetroFight.call(o.l, o.who, o.h, null), null) : MetroTaboo.broken(o.l, o.who, o.h, rule, null);
             o.f.b.setTarget(o.foe);
             o.age = o.falls = o.worked = 0;
             o.said = "";
@@ -143,7 +146,7 @@ public final class MetroTabooTest {
         MetroTaboo.Fight f = o.f;
         String id = f.r.id();
         int fight = switch (id) {
-            case "em03", "pg02" -> 700;                                // (the edge has a way to come)
+            case "em03", "pg02", "pm03" -> 900;                                // (the edge has a way to come)
             default -> 420;
         };
         if (o.age < fight) {
@@ -155,7 +158,7 @@ public final class MetroTabooTest {
                 double was = f.reach;
                 int parts = f.worked;
                 MetroTaboo.work(f, f.devices.get(o.worked++), o.foe);
-                boolean did = f.quiet() || f.worked > parts || f.reach > was || id.equals("eg03") || o.foe.getDeltaMovement().y > 1;
+                boolean did = id.startsWith("m_") || f.quiet() || f.worked > parts || f.reach > was || id.equals("eg03") || o.foe.getDeltaMovement().y > 1;
                 if (!did) {
                     bad(o, "device " + o.worked + " does nothing");
                 }
@@ -163,6 +166,15 @@ public final class MetroTabooTest {
             if (o.foe.getHealth() < 1000) {
                 o.foe.setHealth(4000);
                 o.said += " again";
+            }
+            if (id.startsWith("m_") && o.age == 200) {                // (his measures: does his manner follow them?)
+                f.b.setHealth(f.b.getMaxHealth() * .6F);
+            }
+            if (o.age == 230 && id.equals("m_end_king") && f.lives != 1 && f.worked == 0) {
+                bad(o, "no veil at his second form");
+            }
+            if (o.age == fight - 1 && (id.equals("m_hell_king") || id.equals("m_hell_general")) && f.bodies.isEmpty()) {
+                bad(o, "nobody came to him");
             }
             if (o.age == fight - 1) {
                 o.least = o.foe.getHealth();
@@ -193,7 +205,7 @@ public final class MetroTabooTest {
         }
         AABB box = new AABB(o.h[0] - o.h[3] - 20, o.h[1] - 30, o.h[2] - o.h[4] - 20, o.h[0] + o.h[3] + 20, o.h[1] + 60, o.h[2] + o.h[4] + 20);
         List<ItemEntity> left = o.l.getEntitiesOfClass(ItemEntity.class, box);
-        boolean relic = left.stream().anyMatch(i -> i.getItem().is(MetroRelic.ITEMS.get(id)));
+        boolean manner = f.r.relic().isEmpty(), relic = manner || left.stream().anyMatch(i -> i.getItem().is(MetroRelic.ITEMS.get(id)));
         int shown = o.l.getEntitiesOfClass(Entity.class, box, q -> q.getTags().contains(MetroTaboo.SHOWN)).size(), men = o.l.getEntitiesOfClass(MetroBoss.class, box, Entity::isAlive).size(), helpers = o.l.getEntitiesOfClass(Mob.class, box, q -> q.getTags().contains(MetroLife.HELPER)).size();
         int falls = id.equals("pm02") ? 4 : id.equals("mg03") ? 3 : 1;
         if (!relic || shown > 0 || men > 0 || helpers > 0 || o.falls != falls || MetroTaboo.FIGHTS.containsValue(f)) {

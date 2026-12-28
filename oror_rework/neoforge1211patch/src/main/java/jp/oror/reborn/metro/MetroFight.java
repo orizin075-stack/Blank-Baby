@@ -106,7 +106,10 @@ public final class MetroFight {
         }
         if (ASKED.merge(p.getUUID(), 1, Integer::sum) >= 4) {
             ASKED.remove(p.getUUID());
-            call(l, w, h, p);
+            MetroBoss b = call(l, w, h, p);
+            if (b != null) {
+                MetroTaboo.met(l, w, h, b, p);
+            }
         }
     }
 

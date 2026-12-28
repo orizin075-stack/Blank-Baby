@@ -86,6 +86,24 @@ public final class MetroTaboo {
         rule("mg03", "luck_mad", "深淵のスロットを力ずくで回す", "破戒の王冠", "怪人が三人に分かれる。三人とも本物", "まとめて巻き込むか、一人ずつ倒す", "", 0);
     }
 
+    /** How each fights when no taboo is broken (GM-*): of the same make, but nothing of it is past bearing. */
+    public static final Map<String, Rule> MANNERS = new LinkedHashMap<>();
+
+    static {
+        manner("end_mage", "三つの座標核が、大魔導士の力を支えている", "核を止めると技が弱まる（40秒）。転移して着いた一瞬が隙", "座標核", 3);
+        manner("end_general", "一騎打ち。援軍は来ない", "始まりにしゃがんで礼をすると、礼が返る。隠れ続けると背後に来る", "", 0);
+        manner("end_king", "形が変わるたび、障壁をまとう", "三本の共鳴柱を鳴らすと、障壁が割れてよろめく", "共鳴柱", 3);
+        manner("hell_mage", "三連炉心の熱が、少しずつ体にたまる", "冷却弁のそばで冷める。大魔導士のそばで弁を開くと、炉が爆ぜてよろめく", "冷却弁", 3);
+        manner("hell_general", "重い突進。盾兵は二度だけ助けに来る", "突進を柱や壁に当てさせると、大きくよろめく", "", 0);
+        manner("hell_king", "近衛が三度まで駆けつける。尽きれば王が前に出る", "軍旗を倒すと、近衛の足並みが乱れる", "軍旗", 2);
+        manner("luck_king", "同じ手を続けると読まれる", "武器を持ち替えるか、技のあとの隙を打つ", "", 0);
+        manner("luck_mad", "二十秒ごとに運命が回る。誰に当たるかは公平", "出目を見て、輪から離れる", "", 0);
+    }
+
+    private static void manner(String boss, String what, String way, String device, int devices) {
+        MANNERS.put(boss, new Rule("m_" + boss, boss, "", "", what, way, device, devices));
+    }
+
     private static void rule(String id, String boss, String act, String relic, String what, String way, String device, int devices) {
         ALL.put(id, new Rule(id, boss, act, relic, what, way, device, devices));
     }
@@ -287,6 +305,22 @@ public final class MetroTaboo {
             }
         }
         l.playSound(null, b.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 4F, .6F);
+        begin(f);
+        return f;
+    }
+
+    /** He is called without a taboo: his own manner of fighting. */
+    static Fight met(ServerLevel l, MetroBoss.Who w, int[] h, MetroBoss b, ServerPlayer p) {
+        Fight f = new Fight(MANNERS.get(w.id()), b, l, h, p == null ? MetroLife.CITY : p.getUUID());
+        FIGHTS.put(b.getUUID(), f);
+        begin(f);
+        return f;
+    }
+
+    private static void begin(Fight f) {
+        Rule r = f.r;
+        ServerLevel l = f.l;
+        int[] h = f.h;
         for (int i = 0; i < r.devices; i++) {
             BlockPos at = spot(l, h, i * Math.PI * 2 / r.devices + .45, .5);
             f.devices.add(new Device(at));
@@ -294,7 +328,6 @@ public final class MetroTaboo {
             f.shown.add(show(l, text("§b§l" + r.device + "§r\n§fしゃがんで動かす", .8F), at.getX() + .5, at.getY() + 1.7, at.getZ() + .5));
         }
         start(f);
-        return f;
     }
 
     // ---- the rules as they begin
@@ -593,6 +626,96 @@ public final class MetroTaboo {
             }
             case "pk03" -> link(f, now, t);
             case "gk03" -> cards(f, now);
+            case "m_end_mage" -> b.heft = 1 - .15F * (int) f.devices.stream().filter(d -> d.ready > now).count();
+            case "m_end_general" -> {
+                if (f.age < 100 && f.age % 5 == 0 && f.lives == 0) {        // the salute, and its answer
+                    for (LivingEntity p : foes) {
+                        if (p instanceof ServerPlayer q && q.isShiftKeyDown()) {
+                            f.lives = 1;
+                            WazaEngine.stun(b, 100);
+                            MetroLife.credit(f.l, q);
+                            say(f, "§d「――礼には、礼を」 §f将軍は一歩退いて構えた（5秒）", SoundEvents.ARMOR_EQUIP_NETHERITE.value(), .7F);
+                            break;
+                        }
+                    }
+                }
+                if (f.age % 10 == 0 && t != null) {
+                    f.face = b.hasLineOfSight(t) ? 0 : f.face + 1;
+                    if (f.face >= 16) {
+                        f.face = 0;
+                        Vec3 v = t.position().subtract(t.getLookAngle().multiply(1, 0, 1).normalize().scale(3));
+                        BlockPos to = BlockPos.containing(v.x, t.getY(), v.z);
+                        if (at(f, v) < f.max && clear(f.l, to)) {
+                            f.l.sendParticles(ParticleTypes.REVERSE_PORTAL, v.x, v.y + 1, v.z, 40, .3, .8, .3, .05);
+                            b.teleportTo(v.x, v.y, v.z);
+                            WazaEngine.stun(b, 14);                         // (what a leap costs him)
+                            f.l.playSound(null, to, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.6F, .8F);
+                        }
+                    }
+                }
+            }
+            case "m_end_king" -> {
+                if (b.measure() > f.face) {                                 // each new form is veiled
+                    f.face = b.measure();
+                    f.lives = 1;
+                    f.worked = 0;
+                    f.devices.forEach(d -> {
+                        d.spent = false;
+                        d.ready = 0;
+                    });
+                    say(f, "§d終焉の障壁 §f――三本の共鳴柱を鳴らせ", SoundEvents.BEACON_POWER_SELECT, .5F);
+                }
+                if (f.lives == 1 && f.age % 6 == 0) {
+                    for (int i = 0; i < 18; i++) {
+                        double a = i * Math.PI / 9 + f.age * .05;
+                        dust(f, new float[] {.8F, .5F, 1F}, 1.6F, b.getX() + Math.cos(a) * 2.6, b.getY() + 2.3 + Math.sin(a * 2) * 1.6, b.getZ() + Math.sin(a) * 2.6, 1, 0);
+                    }
+                }
+            }
+            case "m_hell_mage" -> {
+                if (f.age % 10 == 0) {
+                    for (LivingEntity p : foes) {
+                        float q = f.charge.getOrDefault(p.getUUID(), 0F);
+                        boolean cool = f.devices.stream().anyMatch(d -> p.distanceToSqr(d.at.getCenter()) < 25);
+                        q = Math.max(0, q + (cool ? -14 : 1.4F));
+                        if (q >= 100) {
+                            q = 60;
+                            harm(f, p, 7);
+                            p.igniteForSeconds(3);
+                        }
+                        f.charge.put(p.getUUID(), q);
+                    }
+                    f.devices.forEach(d -> ring(f, d.at.getX() + .5, d.at.getY(), d.at.getZ() + .5, 5, new float[] {.4F, .85F, 1F}));
+                }
+            }
+            case "m_hell_general" -> {
+                wall(f, "§e鎚が柱に食い込んだ！ §f今だ", 70);
+                if (b.measure() > f.lives) {
+                    f.lives = b.measure();
+                    call(f, 2, t);
+                }
+            }
+            case "m_hell_king" -> {
+                int part = b.getHealth() < b.getMaxHealth() * .4F ? 3 : b.getHealth() < b.getMaxHealth() * .65F ? 2 : b.getHealth() < b.getMaxHealth() * .9F ? 1 : 0;
+                if (part > f.lives) {
+                    f.lives++;
+                    call(f, 3, t);
+                    say(f, "§6近衛、参上！ §f（あと" + (3 - f.lives) + "度）", SoundEvents.RAID_HORN.value(), .8F);
+                }
+                b.heft = b.getHealth() < b.getMaxHealth() * .25F ? 1.25F : 1;
+                if (f.quiet() && f.age % 20 == 0) {
+                    helpers(f).forEach(g -> ((LivingEntity) g).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2)));
+                }
+            }
+            case "m_luck_mad" -> {
+                if (f.age % 400 >= 240) {                                   // (the wheel of the taboo, once in twenty seconds, and never its deadly face)
+                    f.face = f.face == 5 ? 1 : f.face;
+                    int was = f.age;
+                    f.age = f.age % 400 - 240;
+                    wheel(f, foes, now);
+                    f.age = was;
+                }
+            }
             case "mg01" -> wheel(f, foes, now);
             case "mg02" -> dice(f, now);
             default -> {
@@ -601,7 +724,9 @@ public final class MetroTaboo {
         if (f.age % 10 == 0 && f.warned < now) {
             String s = gauge(f, now);
             for (LivingEntity p : foes) {
-                if (p instanceof ServerPlayer q) {
+                if (p instanceof ServerPlayer q && f.r.id.equals("m_hell_mage") && f.charge.getOrDefault(p.getUUID(), 0F) > 25) {
+                    q.displayClientMessage(Component.literal("§c熱 " + bar(f.charge.get(p.getUUID()) / 100) + " §7冷却弁のそばへ"), true);
+                } else if (p instanceof ServerPlayer q && !s.isEmpty()) {
                     q.displayClientMessage(Component.literal(f.r.id.equals("eg03") ? "§5雷 §d" + bar(f.charge.getOrDefault(p.getUUID(), 0F) / 100) + " §7" + f.r.way : s), true);
                 }
             }
@@ -624,6 +749,7 @@ public final class MetroTaboo {
             case "gk02" -> "§6天秤 §f取られた金 " + TOLL.getOrDefault(f.b.getUUID(), 0) + "/64";
             case "mg02" -> "§5契約 §f残り" + Math.max(0, 180 - f.age / 20) + "秒　怪人の命 " + (int) (f.b.getHealth() / f.b.getMaxHealth() * 100) + "％（50％を切らせれば勝ち）";
             case "mg03" -> "§d怪人 あと" + (1 + f.bodies.stream().filter(Entity::isAlive).count()) + "人";
+            case "m_hell_mage", "m_end_king", "m_end_mage", "m_end_general", "m_hell_general", "m_hell_king", "m_luck_king", "m_luck_mad" -> f.age < 300 || f.age % 600 < 60 ? "§f" + (f.age / 60 % 2 == 0 ? f.r.what : "§e" + f.r.way) : f.lives == 1 && f.r.id.equals("m_end_king") ? "§d障壁 §f共鳴柱 " + f.worked + "/3" : "";
             default -> "§c禁忌《" + f.r.act + "》 §7" + f.r.way + (f.quiet() ? "　§b" + f.r.device + "が効いている" : "");
         };
     }
@@ -631,6 +757,17 @@ public final class MetroTaboo {
     static List<Entity> helpers(Fight f) {
         f.bodies.removeIf(e -> !e.isAlive());
         return f.bodies;
+    }
+
+    private static void call(Fight f, int n, LivingEntity t) {
+        for (int i = 0; i < n; i++) {
+            Mob g = MetroLife.helper(f.l, f.b, spot(f.l, f.h, i * 2.1 + f.age, .75), 1);
+            if (g != null) {
+                g.getPersistentData().putInt(jp.oror.reborn.waza.Casters.SUMMONED_BY, f.b.getId());
+                g.setTarget(t);
+                f.bodies.add(g);
+            }
+        }
     }
 
     // ---- the devices
@@ -707,6 +844,37 @@ public final class MetroTaboo {
                     f.lives = 0;
                 }
                 said = f.lives == 0 ? "§b契約炉が割れた §f――命の鎖が切れた" : "§b契約炉を一つ切った §f" + f.worked + "/" + f.r.devices;
+            }
+            case "m_end_mage" -> {
+                d.ready = now + 800;
+                said = "§b座標核が止まった §f――大魔導士の技が弱まる";
+            }
+            case "m_end_king" -> {
+                d.spent = true;
+                f.worked++;
+                if (f.lives == 1 && f.worked >= 3) {
+                    f.lives = 0;
+                    WazaEngine.stun(f.b, 80);
+                    said = "§d障壁が割れた！ §f王がよろめく";
+                } else {
+                    said = f.lives == 1 ? "§b共鳴柱 " + f.worked + "/3" : "§7柱が低く鳴った（障壁はまだない）";
+                    d.spent = f.lives == 1;
+                    f.worked = f.lives == 1 ? f.worked : 0;
+                }
+            }
+            case "m_hell_mage" -> {
+                f.charge.clear();
+                boolean near = f.b.distanceToSqr(d.at.getCenter()) < 81;
+                if (near) {
+                    WazaEngine.stun(f.b, 90);
+                    f.b.setHealth(Math.max(1, f.b.getHealth() - f.b.getMaxHealth() * .03F));
+                    f.l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, f.b.getX(), f.b.getY() + 1, f.b.getZ(), 1, 0, 0, 0, 0);
+                }
+                said = near ? "§6炉が爆ぜた！ §f大魔導士がよろめく" : "§b冷却弁が開いた §f――体の熱が引く";
+            }
+            case "m_hell_king" -> {
+                f.quiet = now + 300;
+                said = "§b軍旗が倒れた §f――15秒、近衛の足が鈍る";
             }
             default -> said = "";
         }
@@ -999,7 +1167,7 @@ public final class MetroTaboo {
             MetroBoss b = f.b;
             Entity by = e.getSource().getEntity();
             long now = f.l.getGameTime();
-            f.taken += (int) e.getAmount();
+            f.taken += f.r.id.equals("m_luck_king") ? 0 : (int) e.getAmount();
             switch (f.r.id) {
                 case "eg01", "pg01" -> {
                     if (f.stuck > now) {
@@ -1015,6 +1183,29 @@ public final class MetroTaboo {
                 case "pk03" -> {
                     if (f.lives > 0) {
                         e.setAmount(e.getAmount() * .15F);
+                    }
+                }
+                case "m_end_king" -> {
+                    if (f.lives == 1) {
+                        e.setAmount(e.getAmount() * .1F);
+                    }
+                }
+                case "m_luck_king" -> {                                 // four blows on end with the same thing, and he knows the fifth
+                    if (by instanceof LivingEntity a) {
+                        int with = net.minecraft.world.item.Item.getId(a.getMainHandItem().getItem());
+                        f.taken = with == f.face ? f.taken + 1 : 0;
+                        f.face = with;
+                        WazaEngine.Cast c = WazaEngine.current(b);
+                        if (f.taken > 4 && (c == null || c.phase != WazaEngine.Phase.RECOVERY) && b.getRandom().nextFloat() < .6F) {
+                            e.setCanceled(true);
+                            Vec3 d = a.position().subtract(b.position()).multiply(1, 0, 1).normalize();
+                            b.setDeltaMovement(-d.z * .8, .1, d.x * .8);
+                            if (now > f.stuck && a instanceof ServerPlayer q) {
+                                f.stuck = now + 60;
+                                f.warned = now + 40;
+                                q.displayClientMessage(Component.literal("§6「その手は、もう見た」 §7――武器を替えろ"), true);
+                            }
+                        }
                     }
                 }
                 case "gk01" -> {
@@ -1181,7 +1372,7 @@ public final class MetroTaboo {
     /** What the taboo's breaker takes from it. */
     static void won(ServerLevel l, MetroBoss b) {
         Fight f = of(b);
-        if (f == null) {
+        if (f == null || f.r.relic.isEmpty()) {
             return;
         }
         MetroFight.drop(l, b, new ItemStack(MetroRelic.ITEMS.get(f.r.id)));

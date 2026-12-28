@@ -239,6 +239,11 @@ public final class MetroLife {
         return b;
     }
 
+    /** He has shown a courtesy: a little more is thought of him. */
+    static void credit(ServerLevel l, ServerPlayer p) {
+        MetroWorks.credit(l, p, 1);
+    }
+
     static final String HELPER = "oror_metro_helper";
 
     /** What a city remembers of itself. */
