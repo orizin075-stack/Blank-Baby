@@ -52,7 +52,7 @@ class City:
         self.name, self.half, self.n, self.low, self.high, self.rock = name, half, 2 * half, low, high, rock
         self.H = np.full((self.n, self.n), VOID, np.int16); self.B = np.full((self.n, self.n), low, np.int16); self.C = np.zeros((self.n, self.n), np.uint16)
         self.pal, self.pid = ['air'], {'air': 0}; self.cols, self.cid = [()], {(): 0}; self.tpl, self.places = {}, []
-        ax = np.arange(self.n) - half; self.X, self.Z = np.meshgrid(ax, ax); self.kind = np.zeros((self.n, self.n), np.uint8); self.ops = []; self.tabs = {}; self.OH = np.full((self.n, self.n), VOID, np.int16); self.OC = np.zeros((self.n, self.n), np.uint16); self.landcols = []
+        ax = np.arange(self.n) - half; self.X, self.Z = np.meshgrid(ax, ax); self.kind = np.zeros((self.n, self.n), np.uint8); self.ops = []; self.tabs = {}; self.marks = {}; self.OH = np.full((self.n, self.n), VOID, np.int16); self.OC = np.zeros((self.n, self.n), np.uint16); self.landcols = []
 
     def st(self, s):
         s = join(*split(s))
@@ -193,6 +193,7 @@ class City:
 
     def pack(self, path):
         """metro/<name>.omt: a head in JSON (palette, columns, drawings, places), then the maps in tiles of 256 and the drawings, each packed by itself."""
+        known = {k.split(':')[-1] for k in table()['blocks']} if isinstance(table().get('blocks'), dict) else {k.split(':')[-1] for k in table()}; none = sorted({s.partition('[')[0] for s in self.pal} - known - {'air'}); assert not [n for n in none if n not in ('light', 'bubble_column')], 'blocks that are none: %s' % none
         z = lambda b: lzma.compress(b, format=lzma.FORMAT_ALONE, filters=[dict(id=lzma.FILTER_LZMA1, dict_size=1 << 20, lc=3, lp=0, pb=0, mode=lzma.MODE_NORMAL, nice_len=273, mf=lzma.MF_BT4, depth=512)]); blobs, off = [], [0]
 
         def add(b): q = z(b); blobs.append(q); off.append(off[-1] + len(q)); return len(blobs) - 1
@@ -212,12 +213,12 @@ class City:
             bag, room = [], 0
         for n, t in T:
             a = t['cells']; h, d, w = a.shape; u, inv = np.unique(a, return_inverse=True); inv = inv.reshape(-1); wide = len(u) > 256
-            raw = inv.astype('<u2').tobytes() if wide else inv.astype(np.uint8).tobytes(); e = dict(n=n, s=[w, h, d], u=[int(v) for v in u], be=[[*at, v] for at, v in t['be']]); tp.append(e)
+            raw = inv.astype('<u2').tobytes() if wide else inv.astype(np.uint8).tobytes(); e = dict(n=n, s=[w, h, d], o=[int(v) for v in t['at']], u=[int(v) for v in u], be=[[*at, v] for at, v in t['be']]); tp.append(e)
             assert len(raw) < 1 << 20, n
             if room + len(raw) > 768 << 10: close()
             bag.append((e, raw)); room += len(raw)
         close(); P = np.array(self.places, np.int64).reshape(-1, 5); planes = [np.diff(P[:, 0], prepend=0), np.diff(P[:, 1], prepend=0), P[:, 2], P[:, 3], P[:, 4]]; pl = add(b''.join((p & 255).astype(np.uint8).tobytes() + (p >> 8 & 255).astype(np.uint8).tobytes() for p in planes))
-        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], check=self.samples(), crc=self.sums(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode(); self.proof(tp, T, blobs)
+        head = json.dumps(dict(name=self.name, half=self.half, low=self.low, high=self.high, rock=self.rock, palette=self.pal, columns=[[v for r in c for v in r] for c in self.cols], templates=tp, tiles=tiles, land=self.landcols, ops=self.ops, tabs=[json.loads(k) for k in self.tabs], marks=self.marks, check=self.samples(), crc=self.sums(), places=pl, count=len(self.places), blobs=off), separators=(',', ':')).encode(); self.proof(tp, T, blobs)
         hz = z(head); out = b'OMT1' + struct.pack('>i', len(hz)) + hz + b''.join(blobs); open(path, 'wb').write(out); return len(out), len(hz), sum(len(b) for b in blobs)
 
 

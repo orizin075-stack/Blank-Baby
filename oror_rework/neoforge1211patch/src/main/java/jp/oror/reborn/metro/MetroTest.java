@@ -35,6 +35,9 @@ public final class MetroTest {
         long since;
         final List<String> failed = new ArrayList<>();
         final StringBuilder told = new StringBuilder();
+        /** The city whose people are being watched, since when, and how long the server's ticks took meanwhile. */
+        int living = -1, gate;
+        long lived, spent, longest;
     }
 
     private MetroTest() {
@@ -66,7 +69,13 @@ public final class MetroTest {
 
     private static void step(Run r, net.minecraft.server.MinecraftServer s) {
         if (r.city >= Metro.values().length) {
-            end(r);
+            if (r.living < Metro.values().length) {
+                live(r, s);
+            } else if (r.gate < Metro.values().length) {
+                gate(r, s, Metro.values()[r.gate++]);
+            } else {
+                end(r);
+            }
             return;
         }
         Metro m = Metro.values()[r.city];
@@ -137,6 +146,97 @@ public final class MetroTest {
         }
         if (bad * 200 > p.check.length / 5) {                          // (a rounding here and there is nobody's harm)
             r.failed.add(m.id + ": " + bad + " places are not as they were drawn");
+        }
+    }
+
+    /** Twenty seconds in each city as if somebody stood there: do people come, do they keep the peace, and what does it cost? */
+    private static void live(Run r, net.minecraft.server.MinecraftServer s) {
+        if (r.living < 0) {
+            r.living = 0;
+        }
+        Metro m = Metro.values()[r.living];
+        ServerLevel l = m.level(s);
+        int[] q = {0, 860, 0, 560, 0, 400};                             // on the south avenue of each
+        BlockPos at = new BlockPos(q[r.living * 2], 0, q[r.living * 2 + 1]);
+        MetroGenerator g = (MetroGenerator) l.getChunkSource().getGenerator();
+        at = at.atY(g.ground(at.getX(), at.getZ()) + 1);
+        if (r.lived == 0) {
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) {
+                    l.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, true);
+                }
+            }
+            MetroLife.SEEN.put(m, at);
+            r.lived = l.getGameTime();
+            r.spent = r.longest = 0;
+            return;
+        }
+        long took = s.getTickTimesNanos()[s.getTickCount() % 100];
+        r.spent += took;
+        r.longest = Math.max(r.longest, took);
+        long n = l.getGameTime() - r.lived;
+        if (n < 400) {
+            return;
+        }
+        int folk = 0, watch = 0, cross = 0, low = 0;
+        java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+        for (net.minecraft.world.entity.Mob b : MetroLife.all(l)) {
+            boolean guard = b.getTags().contains(MetroLife.GUARD);
+            folk += guard ? 0 : 1;
+            watch += guard ? 1 : 0;
+            cross += b.getTarget() != null ? 1 : 0;
+            low += b.getHealth() < b.getMaxHealth() - .5F ? 1 : 0;
+            kinds.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(b.getType()).getPath(), 1, Integer::sum);
+        }
+        LOG.info(String.format(Locale.ROOT, "METRO-LIFE {\"city\":\"%s\",\"folk\":%d,\"watch\":%d,\"withTarget\":%d,\"hurt\":%d,\"kinds\":\"%s\",\"msTick\":%.2f,\"msWorst\":%.1f}", m.id, folk, watch, cross, low, kinds, r.spent / 1.0E6 / n, r.longest / 1.0E6));
+        if (folk < 12 || watch < 2) {
+            r.failed.add(m.id + ": only " + folk + " people and " + watch + " of the watch");
+        }
+        if (cross > 0 || low > 1) {
+            r.failed.add(m.id + ": " + cross + " have somebody to fight, " + low + " are hurt");
+        }
+        jp.oror.reborn.ci.WorldShot.take(l, "st_metro_" + m.id + "_life", new BoundingBox(at.getX() - 44, at.getY() - 6, at.getZ() - 44, at.getX() + 44, at.getY() + 40, at.getZ() + 44), 0);
+        MetroLife.SEEN.remove(m);
+        MetroLife.all(l).forEach(net.minecraft.world.entity.Entity::discard);
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                l.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, false);
+            }
+        }
+        r.living++;
+        r.lived = 0;
+    }
+
+    /** The door in the old world: is there one to be found, and does it stand as it is drawn? */
+    private static void gate(Run r, net.minecraft.server.MinecraftServer s, Metro m) {
+        ServerLevel l = m == Metro.PURGATORY ? s.getLevel(net.minecraft.world.level.Level.NETHER) : m == Metro.TERMINUS ? s.getLevel(net.minecraft.world.level.Level.END) : s.overworld();
+        long t0 = System.nanoTime();
+        var h = l.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getHolder(MetroGate.key(m)).orElse(null);
+        var found = h == null ? null : l.getChunkSource().getGenerator().findNearestMapStructure(l, net.minecraft.core.HolderSet.direct(h), new BlockPos(m == Metro.TERMINUS ? 1400 : 0, 64, 0), 24, false);
+        if (found == null) {
+            LOG.info("METRO-GATE {\"city\":\"{}\",\"registered\":{},\"found\":false,\"ms\":{}}", m.id, h != null, (System.nanoTime() - t0) / 1000000);
+            r.failed.add("no door to " + m.id);
+            return;
+        }
+        ChunkPos c = new ChunkPos(found.getFirst());
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                l.getChunk(c.x + x, c.z + z);
+            }
+        }
+        MetroGate.Piece p = null;
+        for (var st : l.structureManager().startsForStructure(c, q -> q instanceof MetroGate)) {
+            if (st.isValid() && st.getPieces().get(0) instanceof MetroGate.Piece q) {
+                p = q;
+            }
+        }
+        BlockState mid = p == null ? null : l.getBlockState(new BlockPos(p.x, p.y, p.z));
+        boolean asked = p != null && MetroTravel.gate(l, new BlockPos(p.x, p.y + 1, p.z), m) != null, light = mid != null && mid.getLightEmission(l, new BlockPos(p.x, p.y, p.z)) >= 15;
+        LOG.info("METRO-GATE {\"city\":\"{}\",\"at\":\"{}\",\"middle\":\"{}\",\"asked\":{},\"ms\":{}}", m.id, p == null ? found.getFirst().toShortString() : p.x + " " + p.y + " " + p.z, mid, asked, (System.nanoTime() - t0) / 1000000);
+        if (!light || !asked) {
+            r.failed.add("the door to " + m.id + " is not as it should be");
+        } else {
+            jp.oror.reborn.ci.WorldShot.take(l, "st_metro_gate_" + m.id, new BoundingBox(p.x - 30, p.y - 10, p.z - 30, p.x + 30, p.y + 24, p.z + 30), 0);
         }
     }
 

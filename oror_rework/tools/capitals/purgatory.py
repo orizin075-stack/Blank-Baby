@@ -67,7 +67,15 @@ def build(quarters=True):
     P = PP.plan(); c = City('purgatory', PP.HALF, -64, 736, 'blackstone'); c.wild(land.purgatory, land.PURGATORY)
     # the terraces: great slabs, a joint every ninth block, another stone on each step
     inside = [c.poly(w, G0 + STEP * k, 9 if k < 5 else 7, [*UNDER, (0, 0, a)], [*UNDER, (0, 0, b)]) for k, (w, (a, b)) in enumerate(zip(P['walls'], S))]
-    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); gates(c, P); houses(c, P) if quarters else None; return c, P
+    c.level = sum(i.astype(np.int32) for i in inside); c.free = c.level > 0; river(c); avenues(c); walls(c, P); gates(c, P); houses(c, P) if quarters else None; marks(c); return c, P
+
+
+def marks(c):
+    """What the game has to know by name: where one arrives and leaves, where the great ones fight, what the quarters are called."""
+    import gates3
+    h = lambda x, z: int(c.H[z + c.half, x + c.half]); c.draw('door', gates3.purgatory())
+    c.marks.update(arrive=[0, G0 + 1, 1086], leave=[0, G0 + 1, 1120], mage=[396, h(396, -330) + 1, -330, 88, 68, 80], general=[-470, h(-470, -300) + 1, -300, 76, 64, 60], king=[0, G0 + STEP * 6 + 15, 0, 118, 118, 90],
+                   quarters=[[n, x - w, z - d, x + w, z + d] for x, z, w, d, _, n in PP.QUARTERS.values()] + [['黄金王宮', -150, -150, 150, 290], ['黄金門・南交易駅', -60, 960, 60, 1080]])
 
 
 def river(c):

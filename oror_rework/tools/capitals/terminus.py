@@ -64,6 +64,10 @@ def build(quarters=True):
     z, x = c.stroke(W, tab, -7, h=G, closed=True, signed=True, kind=3, on=[0, 1]); c.free[z, x] = False
     avenues(c); T = Town(c, 9); parts(c, T, W)
     if quarters: town(c, T)
+    import gates3
+    c.draw('door', gates3.terminus()); N = dict(pearl='真珠商業区', homes='黒曜居住区', works='異相工房区', academy='虚数学府・大魔導院', guard='月蝕練兵区・将軍府', port='東外郭浮島港')
+    c.marks.update(arrive=[0, G + 1, 1036], leave=[0, G + 1, 1056], mage=[-250, G + 1, -540, 62, 62, 60], general=[562, G + 1, -114, 80, 70, 48], king=[0, G + 325, 0, 135, 135, 200], below=-108,
+                   quarters=[[N[q], x - w, z - d, x + w, z + d] for q, (x, z, w, d) in QUARTERS.items()] + [['終焉宮', -160, -160, 160, 160], ['南正門・紫門観光駅', -50, 960, 50, 1070], ['外壁北観測域', -160, -850, -60, -750], ['王城地下基盤入口', 90, -292, 150, -232]])
     c.town = T; return c
 
 

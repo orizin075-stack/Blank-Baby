@@ -58,6 +58,11 @@ public enum Metro {
 
     /** Where one arrives: on the ground there, or on what stands on it. */
     public BlockPos arrival(ServerLevel l) {
+        int[] a = l.getChunkSource().getGenerator() instanceof MetroGenerator g ? g.plan().mark("arrive") : null;
+        if (a != null) {
+            l.getChunk(a[0] >> 4, a[2] >> 4);
+            return new BlockPos(a[0], a[1], a[2]);
+        }
         l.getChunk(this.x >> 4, this.z >> 4);
         return new BlockPos(this.x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, this.x, this.z), this.z);
     }
@@ -68,7 +73,9 @@ public enum Metro {
             return false;
         }
         BlockPos at = arrival(l);
+        MetroTravel.leaving(p, this);
         p.teleportTo(l, at.getX() + .5, at.getY(), at.getZ() + .5, Set.of(), this.yaw, 0);
+        MetroTravel.greet(p, this);
         return true;
     }
 
@@ -79,6 +86,8 @@ public enum Metro {
 
         @SubscribeEvent
         public static void register(RegisterEvent e) {
+            e.register(Registries.STRUCTURE_TYPE, ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "metro_gate"), () -> MetroGate.TYPE);
+            e.register(Registries.STRUCTURE_PIECE, ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "metro_gate"), () -> MetroGate.PIECE);
             e.register(Registries.CHUNK_GENERATOR, ResourceLocation.fromNamespaceAndPath("oror_supreme_bosses", "metro"), () -> MetroGenerator.CODEC);
         }
     }

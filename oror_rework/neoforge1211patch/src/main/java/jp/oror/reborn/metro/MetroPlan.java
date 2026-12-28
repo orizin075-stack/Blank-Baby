@@ -39,8 +39,8 @@ public final class MetroPlan {
     private static final Map<String, MetroPlan> ALL = new ConcurrentHashMap<>();
     private static final int TILE = 256;
 
-    /** The ground's height, how deep the rock goes, and the column on it, by z then x. */
-    public record Tile(short[] h, short[] b, short[] c) {
+    /** The ground's height, how deep the rock goes, the column on it, and what kind of ground it is (see Op), by z then x. */
+    public record Tile(short[] h, short[] b, short[] c, byte[] k) {
     }
 
     /** What a band lays on one kind of ground: a column for each distance from its edge and each step along it, how high (VOID: as it was), how deep (-1: all the way). */
@@ -209,7 +209,7 @@ public final class MetroPlan {
     }
 
     /** A drawing: which state of the palette + 1 (0: leave what is there), by y, z, x. */
-    public record Drawing(String name, int w, int h, int d, char[] cells, Map<Integer, CompoundTag> held) {
+    public record Drawing(String name, int w, int h, int d, int[] low, char[] cells, Map<Integer, CompoundTag> held) {
     }
 
     public final String name;
@@ -226,6 +226,7 @@ public final class MetroPlan {
     /** (for the checks) What the tools that drew the city say of some places: x, z, height, depth, column. */
     public final int[] check;
     public final long[] crc;
+    private final JsonObject marks;
     private final int[] tileAt, blobs, places;
     private final byte[] file;
     private final int base;
@@ -302,6 +303,7 @@ public final class MetroPlan {
             tabs.add(Tab.read(e.getAsJsonObject()));
         }
         this.check = ints(j.get("check"));
+        this.marks = j.getAsJsonObject("marks");
         JsonArray sums = j.getAsJsonArray("crc");
         this.crc = new long[sums.size()];
         for (int i = 0; i < this.crc.length; i++) {
@@ -373,6 +375,42 @@ public final class MetroPlan {
         }
     }
 
+    /** A place the tools have given a name (arrive, leave, mage, general, king, floors ...); null: none of that name here. */
+    public int[] mark(String name) {
+        return this.marks.has(name) && this.marks.get(name).isJsonArray() ? ints(this.marks.get(name)) : null;
+    }
+
+    public int mark(String name, int none) {
+        return this.marks.has(name) ? this.marks.get(name).getAsInt() : none;
+    }
+
+    /** What the quarter there is called; "" outside of all. */
+    public String quarter(int x, int z) {
+        for (JsonElement e : this.marks.getAsJsonArray("quarters")) {
+            JsonArray q = e.getAsJsonArray();
+            if (x >= q.get(1).getAsInt() && z >= q.get(2).getAsInt() && x <= q.get(3).getAsInt() && z <= q.get(4).getAsInt()) {
+                return q.get(0).getAsString();
+            }
+        }
+        return "";
+    }
+
+    /** What kind of ground: 0 wild, 1 the city's, 2 water, fire or the void, 3 a wall, 4 a great road, 5 a lane or a square, 6 a lawn. */
+    public int kind(int x, int z) {
+        Tile t = tile(x, z);
+        return t == null ? 0 : t.k[index(x, z)];
+    }
+
+    /** The drawing of that name; null: none. */
+    public Drawing drawing(String name) {
+        for (int i = 0; i < this.drawn.size(); i++) {
+            if (this.drawn.get(i).getAsJsonObject().get("n").getAsString().equals(name)) {
+                return drawing(i);
+            }
+        }
+        return null;
+    }
+
     /** The tile a place lies in; null where the map does not reach. */
     public Tile tile(int x, int z) {
         int i = x + this.half, k = z + this.half, wide = 2 * this.half;
@@ -382,7 +420,7 @@ public final class MetroPlan {
         int row = (wide + TILE - 1) / TILE, at = (k / TILE) * row + i / TILE;
         Tile t = this.tiles.get(at);
         if (t == null) {
-            t = new Tile(new short[TILE * TILE], new short[TILE * TILE], new short[TILE * TILE]);
+            t = new Tile(new short[TILE * TILE], new short[TILE * TILE], new short[TILE * TILE], new byte[TILE * TILE]);
             int x0 = i / TILE * TILE - this.half, z0 = k / TILE * TILE - this.half;
             int[] o = new int[3];
             for (int q = 0; q < TILE * TILE; q++) {
@@ -391,7 +429,7 @@ public final class MetroPlan {
                 t.b[q] = (short) Math.max(this.low, o[1]);
                 t.c[q] = (short) this.landCols[o[2]];
             }
-            byte[] kind = new byte[TILE * TILE];
+            byte[] kind = t.k;
             for (Op op : this.ops) {
                 op.draw(t, kind, x0, z0);
             }
@@ -496,7 +534,7 @@ public final class MetroPlan {
                 }
                 held.put((a.get(1).getAsInt() * s[2] + a.get(2).getAsInt()) * s[0] + a.get(0).getAsInt(), t);
             }
-            d = new Drawing(j.get("n").getAsString(), s[0], s[1], s[2], cells, held);
+            d = new Drawing(j.get("n").getAsString(), s[0], s[1], s[2], ints(j.get("o")), cells, held);
             this.drawings.put(i, new SoftReference<>(d));
         }
         return d;

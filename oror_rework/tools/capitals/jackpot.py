@@ -56,6 +56,10 @@ def build(quarters=True):
         a = i * math.pi / 6; out = 1088 if i == 3 else 1290 if i not in (0, 1, 11, 6, 5, 7) else {0: 610, 1: 1290, 11: 700, 6: 650, 5: 1240, 7: 650}[i]; L = [(round(q * math.cos(a)), round(q * math.sin(a))) for q in (168, out)]; zz, xx = c.stroke(L, [[boulevard(d, u) for u in range(32)] for d in range(13)], 0, kind=4, on=[1, 4]); c.free[zz, xx] = False
     square(c); T = Town(c, 3); parts(c, T)
     if quarters: town(c, T)
+    import gates3
+    c.draw('door', gates3.jackpot()); N = dict(casino='煌楽大通り・一般カジノ街', finance='富嶺金融区', platinum='白金街区', stadium='栄冠競技場', water='水上競走区', race='宝冠競走苑', homes='彩灯住宅区', market='万商大市場', station='南正門・大環状駅'); S, _ = JT.storeys(); u = c.under
+    c.marks.update(arrive=[0, G + 1, 1236], leave=[0, G + 1, 1256], king=[0, G + S[-1][0] + 1, 0, 73, 73, 40], mage=[u[0], G - 157, u[1], 82, 82, 60], floors=[v for s in S for v in (G + s[0], s[1], s[2])], tower=[0, G, 0], pit=[u[0], G, u[1]],
+                   quarters=[[N[q], x - w, z - d, x + w, z + d] for q, (x, z, w, d) in QUARTERS.items()] + [['天運大楼・王冠広場', -160, -160, 160, 160], ['地下影賭街入口', u[0] - 16, u[1] - 16, u[0] + 16, u[1] + 16]])
     c.town = T; return c
 
 

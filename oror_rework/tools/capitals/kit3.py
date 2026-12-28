@@ -13,7 +13,8 @@ def full(s): return s is not None and (nm(s) in ('sea_lantern', 'jack_o_lantern'
 def stem(b): return STEM.get(b) or (b[:-7] if b.endswith('_planks') else b)
 def st(b, f, half='bottom'): return '%s_stairs[facing=%s,half=%s,shape=straight,waterlogged=false]' % (stem(b), f, half)
 def sb(b, t='bottom'): return '%s_slab[type=%s,waterlogged=false]' % (stem(b), t)
-def wl(b): return '%s_wall' % stem(b)
+NOWALL = {'polished_andesite': 'andesite', 'polished_diorite': 'diorite', 'polished_granite': 'granite', 'smooth_quartz': 'diorite', 'quartz': 'diorite', 'purpur': 'end_stone_brick'}
+def wl(b): return '%s_wall' % NOWALL.get(stem(b), stem(b))
 def lamp(hang=False, soul=False): return '%slantern[hanging=%s,waterlogged=false]' % ('soul_' if soul else '', str(hang).lower())
 def trap(w, f, half='bottom', open_=True): return '%s_trapdoor[facing=%s,half=%s,open=%s,powered=false,waterlogged=false]' % (w, f, half, str(open_).lower())
 def ax(b, a): return '%s[axis=%s]' % (b, a)

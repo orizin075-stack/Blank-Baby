@@ -24,7 +24,7 @@ def stroke(c, pts, wide, closed=False, start=0.0):
         if l < 1e-6: continue
         x0, x1 = int(max(0, min(a[0], b[0]) - wide - 2 + c.half)), int(min(c.n, max(a[0], b[0]) + wide + 3 + c.half)); z0, z1 = int(max(0, min(a[1], b[1]) - wide - 2 + c.half)), int(min(c.n, max(a[1], b[1]) + wide + 3 + c.half))
         if x0 >= x1 or z0 >= z1: s += l; continue
-        X, Z = c.X[z0:z1, x0:x1] - a[0], c.Z[z0:z1, x0:x1] - a[1]; u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); t = X * u[0] + Z * u[1]; d = Z * u[0] - X * u[1]; tc = np.clip(t, 0, l); far = np.hypot(X - tc * u[0], Z - tc * u[1])
+        X, Z = c.X[z0:z1, x0:x1] - a[0], c.Z[z0:z1, x0:x1] - a[1]; u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); t = X * u[0] + Z * u[1]; d = Z * u[0] - X * u[1]; tc = np.clip(t, 0, l); far = np.hypot(X - tc * u[0], Z - tc * u[1]).astype(np.float32)       # (as the game reckons it, to the last bit)
         w = (far < best[z0:z1, x0:x1]) & (far <= wide); best[z0:z1, x0:x1][w] = far[w]; sg = np.where(d >= 0, 1, -1); D[z0:z1, x0:x1][w] = (far * sg)[w]; S[z0:z1, x0:x1][w] = (s + tc)[w]; K[z0:z1, x0:x1][w] = k; s += l
     return D, S, K
 
