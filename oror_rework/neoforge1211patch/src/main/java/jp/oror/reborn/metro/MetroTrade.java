@@ -35,7 +35,7 @@ final class MetroTrade {
         new Good(Items.QUARTZ, 128, 12, 70, 130, 105), new Good(Items.DIAMOND, 4, 32, 118, 112, 100), new Good(Items.EMERALD, 32, 24, 125, 115, 85), new Good(Items.NETHERITE_SCRAP, 2, 40, 76, 125, 110),
         new Good(Items.ENDER_PEARL, 16, 10, 135, 0, 112), new Good(Items.BLAZE_ROD, 16, 20, 70, 130, 115), new Good(Items.GLOWSTONE_DUST, 128, 10, 75, 125, 100), new Good(Items.CHORUS_FRUIT, 64, 6, 145, 68, 120), new Good(Items.SHULKER_SHELL, 4, 26, 135, 75, 115),
         new Good(Items.AMETHYST_SHARD, 64, 10, 125, 110, 95), new Good(Items.LEATHER, 32, 7, 115, 140, 90), new Good(Items.WHEAT, 128, 7, 130, 140, 85), new Good(Items.GUNPOWDER, 64, 11, 105, 130, 92)};
-    private static final int KEEP = 18;
+    static final int KEEP = 18;
 
     private MetroTrade() {
     }
@@ -59,7 +59,7 @@ final class MetroTrade {
     // ---- a price that moves by the hour: how far it stands off its base, in thousandths, and the last of its days
 
     /** Brings that book of prices up to the hour; of each: how much it swings, how strongly it goes back to its base. */
-    private static int[][] march(ServerLevel l, String key, int n, java.util.function.IntUnaryOperator swing, double back, java.util.function.BiConsumer<Integer, Integer> news) {
+    static int[][] march(ServerLevel l, String key, int n, java.util.function.IntUnaryOperator swing, double back, java.util.function.BiConsumer<Integer, Integer> news) {
         CompoundTag c = book(l);
         long now = hour(l), was = c.contains(key + "At") ? c.getLong(key + "At") : now - KEEP;
         int[][] h = new int[n][];

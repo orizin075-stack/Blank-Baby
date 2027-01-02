@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -123,6 +123,7 @@ public final class MetroWorks {
         add(c, Kind.SUITE, "湖畔の迎賓ホテルの受付", -23, 460, "");
         add(c, Kind.SUITE, "ストリップ南のホテルの受付", -23, 820, "");
         add(c, Kind.SHARES, "株式取引所", 536, -440, "");
+        add(c, Kind.DEED, "店と建物の売買窓口", 512, -440, "");
         add(c, Kind.TRADE, "商品取引所", 584, -440, "");
         add(c, Kind.PAWN, "旧市街の質屋", -14, -904, "");
         add(c, Kind.STALL, "委託市", 23, 700, "");
@@ -288,12 +289,23 @@ public final class MetroWorks {
                 have.add(MetroTaboo.show(l, MetroTaboo.block(foot, -.4F, 0, -.4F, .8F, .9F, .8F, 1), x, y, z));
                 have.add(MetroTaboo.show(l, MetroTaboo.block(top, -.48F, .9F, -.48F, .96F, .12F, .96F, 1), x, y, z));
                 have.add(MetroTaboo.show(l, String.format(Locale.ROOT, "{id:\"minecraft:item_display\",item:{id:\"minecraft:%s\",count:1},billboard:\"vertical\",view_range:1f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.7f,.7f,.7f]}}", FACE[w.kind.ordinal()]), x, y + 1.5, z));
-                have.add(MetroTaboo.show(l, MetroTaboo.text("§e" + w.name, .75F), x, y + 2.1, z));
+                have.add(MetroTaboo.show(l, MetroTaboo.text("§e" + w.name + (MetroDeeds.owner(l, w).isEmpty() ? "" : " §7（主：" + MetroDeeds.owner(l, w) + "）"), .75F), x, y + 2.1, z));
                 Entity hand = MetroTaboo.show(l, "{id:\"minecraft:interaction\",width:1.3f,height:2.2f,response:1b}", x, y, z);
                 hand.addTag(SIGN + ALL.get(m).indexOf(w));
                 have.add(hand);
             }
         }
+    }
+
+    /** The sign over that counter is written anew. */
+    static void relabel(String name) {
+        ALL.values().forEach(a -> a.stream().filter(w -> w.name.equals(name)).forEach(w -> {
+            List<Entity> have = SIGNS.get(w.id());
+            if (have != null) {
+                have.forEach(Entity::discard);
+                have.clear();
+            }
+        }));
     }
 
     @SubscribeEvent
@@ -427,6 +439,7 @@ public final class MetroWorks {
             case AUDIT -> MetroAudit.open(p, l, w);
             case CARD -> MetroCard.open(p, l, w);
             case SUITE -> MetroCard.suite(p, l, w);
+            case DEED -> MetroDeeds.open(p, l, w);
         }
     }
 
@@ -482,7 +495,7 @@ public final class MetroWorks {
             if (s.isEmpty()) {
                 continue;
             }
-            int cost = price(l, p, Integer.parseInt(a[2]));
+            int full = price(l, p, Integer.parseInt(a[2])), cost = MetroDeeds.own(l, p.getUUID(), w) ? Math.max(1, full * 4 / 5) : full;
             q.add(new MetroMenu.Choice(9 + i, MetroMenu.icon(s, s.getHoverName().getString() + " ×" + s.getCount(), "§e" + coin(w.m) + " " + cost, "選ぶと買います"), r -> {
                 if (pay(r, w.m, cost)) {
                     give(r, s.copy());
@@ -520,7 +533,7 @@ public final class MetroWorks {
             p.displayClientMessage(Component.literal("§f傷んだ道具や鎧を§e手に持って§f触れると、直します"), true);
             return;
         }
-        int cost = price(l, p, Math.max(1, (int) Math.ceil(s.getDamageValue() * 12.0 / s.getMaxDamage())));
+        int cost = price(l, p, Math.max(1, (int) Math.ceil(s.getDamageValue() * (MetroDeeds.own(l, p.getUUID(), w) ? 9.6 : 12.0) / s.getMaxDamage())));
         if (pay(p, w.m, cost)) {
             s.setDamageValue(0);
             sound(p, SoundEvents.ANVIL_USE, 1F);

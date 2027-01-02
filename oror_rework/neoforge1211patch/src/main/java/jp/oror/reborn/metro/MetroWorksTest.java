@@ -614,6 +614,9 @@ public final class MetroWorksTest {
         for (String bad : MetroCard.trial(p, l)) {
             FAILED.add("the day's card: " + bad);
         }
+        for (String bad : MetroDeeds.trial(p, l, new MetroWorks.Work(Metro.JACKPOT, MetroWorks.Kind.DEED, "店と建物の売買窓口", 0, 0, ""))) {
+            FAILED.add("the deeds: " + bad);
+        }
         for (String bad : MetroAuction.trial(p, l)) {
             FAILED.add("the sale: " + bad);
         }
