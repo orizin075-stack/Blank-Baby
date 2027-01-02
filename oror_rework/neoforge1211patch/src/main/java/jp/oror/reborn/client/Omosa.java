@@ -70,7 +70,7 @@ public final class Omosa {
             return false;
         }
         run = new Run(mc, seconds);
-        say(Component.literal("重さを" + seconds + "秒間 測ります。いつも重いと感じる場所で、ふつうに動いてください。").withStyle(ChatFormatting.YELLOW));
+        say(Component.literal("重さを" + seconds + "秒 測ります。ふつうに動いてください。").withStyle(ChatFormatting.YELLOW));
         return true;
     }
 
@@ -381,21 +381,24 @@ public final class Omosa {
             int capped = o.framerateLimit().get();
             boolean held = o.enableVsync().get() || capped < 260;
             List<String> why = new ArrayList<>();
-            if (card >= 0 && card > mean * 0.8 && card > cpu) {
-                why.add("グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます");
-            } else if (cpu > mean * 0.75) {
-                why.add("描画の準備（CPU）がいっぱいです → 下の「重い順」が原因です");
-            } else if (held) {
-                why.add("FPSの上限（または垂直同期）で止まっています。まだ余裕があります");
+            double fps = 1000 / mean;
+            if (fps >= 55 || held && Math.max(cpu, card) < mean * 0.7) {
+                why.add(held ? "画面は上限いっぱい出ています（余裕あり）" : "画面は十分な速さです");
+            } else if (card >= mean * 0.65 && card >= cpu * 0.8) {
+                why.add("原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る、画面を小さくする");
+            } else if (cpu >= mean * 0.5) {
+                why.add("原因はCPU（描く準備）→ 記録の「重い順」で分かります");
+            } else {
+                why.add("描く以外の処理か、ほかのアプリが画面を待たせています");
             }
             if (world > 45) {
-                why.add("ワールドの計算が追いついていません（1ティック50ミリ秒まで）→ 世界がゆっくりになります");
+                why.add("ワールドの計算が追いついていません（50msまで）");
             }
             if (gcShare > 4 || low > max * 0.8) {
-                why.add("メモリが足りません → CurseForgeの設定で、割り当てを " + (max < 5500 ? "6144MB" : "8192MB") + " にしてください");
+                why.add("メモリ不足 → CurseForgeの設定で " + (max < 5500 ? "6144MB" : "8192MB") + " に");
             }
             if (hitches > 0) {
-                why.add("一瞬止まるコマが " + hitches + " 回ありました（いちばん長いもので " + one(worst) + "ミリ秒）");
+                why.add("一瞬止まったのは " + hitches + " 回（最長 " + one(worst) + "ms）");
             }
             List<String> t = new ArrayList<>();
             t.add("【重さの記録】" + ModList.get().getModContainerById("oror_supreme_bosses").map(c -> c.getModInfo().getVersion().toString()).orElse("?") + "　" + one(seconds) + "秒");
@@ -432,14 +435,14 @@ public final class Omosa {
             } catch (java.io.IOException | RuntimeException e) {
                 LOG.warn("omosa.txt: {}", e.toString());
             }
-            say(Component.literal(t.get(0)).withStyle(ChatFormatting.GOLD));
-            for (int i = 1; i <= 5; i++) {
-                say(Component.literal(t.get(i)).withStyle(ChatFormatting.WHITE));
-            }
+            say(Component.literal("【重さの診断】").withStyle(ChatFormatting.GOLD));
+            say(Component.literal("画面 " + one(fps) + " FPS（遅い時 " + one(1000 / slow) + "）").withStyle(ChatFormatting.WHITE));
+            say(Component.literal("1コマ CPU " + one(cpu) + "ms／GPU " + (card < 0 ? "？" : one(card) + "ms")).withStyle(ChatFormatting.WHITE));
+            say(Component.literal("世界 " + (world < 0 ? "？" : one(world) + "ms（50まで）") + "　メモリ " + one(high / 1024.0) + "/" + one(max / 1024.0) + "GB").withStyle(ChatFormatting.WHITE));
             for (String w : why) {
                 say(Component.literal("・" + w).withStyle(ChatFormatting.YELLOW));
             }
-            if (card >= 0 && card > mean * 0.6 && !Files.exists(kept())) {
+            if (fps < 55 && card >= mean * 0.5 && !Files.exists(kept())) {
                 say(button("[軽い設定にする]", "/omosa karuku").copy().append(Component.literal("（あとで元に戻せます）").withStyle(x -> x.withColor(ChatFormatting.GRAY).withUnderlined(false).withClickEvent(null))));
             }
             say(Component.literal("[くわしい記録をコピー]").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, last))
@@ -453,12 +456,12 @@ public final class Omosa {
                     long all = os.getTotalMemorySize() >> 20, free = os.getFreeMemorySize() >> 20;
                     double mine = os.getProcessCpuLoad() * 100, busy = os.getCpuLoad() * 100;
                     if (max > all * 0.7) {
-                        why.add("割り当てメモリ " + max + "MB は、このPC（" + all + "MB）には多すぎます → PC全体が遅くなります。半分くらいまでにしてください");
+                        why.add("割り当て " + max + "MB は、メモリ " + all + "MB のPCには多すぎます → 半分くらいに");
                     } else if (free < 700) {
-                        why.add("PCの空きメモリが残り " + free + "MB です → ブラウザなど、ほかのアプリを閉じると軽くなります");
+                        why.add("PCの空きメモリが " + free + "MB だけ → ほかのアプリを閉じる");
                     }
                     if (busy - mine > 30) {
-                        why.add("ほかのアプリがCPUを " + Math.round(busy - mine) + "% 使っています → 閉じると軽くなります");
+                        why.add("ほかのアプリがCPUを " + Math.round(busy - mine) + "% 使用中 → 閉じる");
                     }
                     return "メモリ " + all + "MB（空き " + free + "MB）、CPU 全体 " + Math.round(busy) + "%（このゲーム " + Math.round(mine) + "%）、" + Runtime.getRuntime().availableProcessors() + "スレッド";
                 }
