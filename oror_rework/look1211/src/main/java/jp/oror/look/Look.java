@@ -54,6 +54,8 @@ public final class Look {
 
     private static Phase phase = Phase.TITLE;
     private static Screen seen;
+    /** (r119) One who works every window that opens, not only the first. */
+    private static boolean driverStays;
     private static int onScreen, total, play;
     private static double sx, sy, sz;
     private static final List<String> log = Collections.synchronizedList(new ArrayList<>());
@@ -142,7 +144,7 @@ public final class Look {
                     popup(mc, screen);
                     return;
                 }
-                if (driverSaw) {
+                if (driverSaw && !driverStays) {
                     screenDriver = null;
                     driverSaw = false;
                 }
@@ -235,6 +237,7 @@ public final class Look {
                 command(sv, "gamemode creative @a");
                 PLAN.put(260, () -> inCity(mc, "jackpot", 4, 99, 720, 180F, 0F));
                 String[] window = {"first"};
+                driverStays = true;
                 screenDriver = n -> {                                   // (a counter's window stands a moment, is looked at and closed)
                     if (n == 14) {
                         shot(mc, "games_window_" + window[0]);
