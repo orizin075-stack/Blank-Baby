@@ -36,11 +36,17 @@ public abstract class DroneTellMixin {
 
     @WrapMethod(method = "getVehicleItem", remap = false, require = 0)
     private static ItemStack oror$slot(Entity e, int slot, Operation<ItemStack> byName) {
-        return e instanceof Container c && slot >= 0 && slot < c.getContainerSize() ? c.getItem(slot) : byName.call(e, slot);
+        if (e instanceof Container c && slot >= 0 && slot < c.getContainerSize()) {
+            return c.getItem(slot);
+        }
+        return e != null && DroneTell.ask(e, DroneTell.ITEM, slot) instanceof ItemStack i ? i : byName.call(e, slot);
     }
 
     @WrapMethod(method = "getVehicleContainerSize", remap = false, require = 0)
     private static int oror$slots(Entity e, Operation<Integer> byName) {
-        return e instanceof Container c ? Math.max(0, c.getContainerSize()) : byName.call(e);
+        if (e instanceof Container c) {
+            return Math.max(0, c.getContainerSize());
+        }
+        return e != null && DroneTell.ask(e, DroneTell.SIZE) instanceof Integer n ? Math.max(0, n) : byName.call(e);
     }
 }

@@ -1,6 +1,7 @@
 package jp.oror.reborn.perf;
 
 import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
+import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
@@ -15,6 +16,32 @@ public final class DroneTell {
 
     private DroneTell() {
         this.told.defaultReturnValue(Long.MIN_VALUE);
+    }
+
+    /** The two methods a vehicle is asked by, looked up once for its class and kept. */
+    public static final ClassValue<Method[]> ITEM = by("getItem", int.class), SIZE = by("getContainerSize");
+
+    private static ClassValue<Method[]> by(String name, Class<?>... of) {
+        return new ClassValue<>() {
+            @Override
+            protected Method[] computeValue(Class<?> c) {
+                try {
+                    return new Method[] {c.getMethod(name, of)};
+                } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                    return new Method[1];
+                }
+            }
+        };
+    }
+
+    /** What it answers; null if it has no such method, or it failed (the drone mod then asks in its own way). */
+    public static Object ask(Entity e, ClassValue<Method[]> what, Object... with) {
+        Method m = what.get(e.getClass())[0];
+        try {
+            return m == null ? null : m.invoke(e, with);
+        } catch (ReflectiveOperationException | RuntimeException x) {
+            return null;
+        }
     }
 
     public static DroneTell of(Entity e) {
