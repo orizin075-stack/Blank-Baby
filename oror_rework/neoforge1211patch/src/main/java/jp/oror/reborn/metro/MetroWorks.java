@@ -260,7 +260,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -284,17 +284,37 @@ public final class MetroWorks {
                 have.clear();
             }
             if (near && have.isEmpty() && l.isLoaded(p)) {
-                double x = p.getX() + .5, y = p.getY(), z = p.getZ() + .5;
-                String foot = m == Metro.PURGATORY ? "polished_blackstone" : m == Metro.TERMINUS ? "purpur_block" : "smooth_quartz", top = m == Metro.TERMINUS ? "end_stone_bricks" : "gold_block";
-                have.add(MetroTaboo.show(l, MetroTaboo.block(foot, -.4F, 0, -.4F, .8F, .9F, .8F, 1), x, y, z));
-                have.add(MetroTaboo.show(l, MetroTaboo.block(top, -.48F, .9F, -.48F, .96F, .12F, .96F, 1), x, y, z));
-                have.add(MetroTaboo.show(l, String.format(Locale.ROOT, "{id:\"minecraft:item_display\",item:{id:\"minecraft:%s\",count:1},billboard:\"vertical\",view_range:1f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.7f,.7f,.7f]}}", FACE[w.kind.ordinal()]), x, y + 1.5, z));
-                have.add(MetroTaboo.show(l, MetroTaboo.text("§e" + w.name + (MetroDeeds.owner(l, w).isEmpty() ? "" : " §7（主：" + MetroDeeds.owner(l, w) + "）"), .75F), x, y + 2.1, z));
-                Entity hand = MetroTaboo.show(l, "{id:\"minecraft:interaction\",width:1.3f,height:2.2f,response:1b}", x, y, z);
-                hand.addTag(SIGN + ALL.get(m).indexOf(w));
-                have.add(hand);
+                have.addAll(stand(l, m, w, p));
             }
         }
+    }
+
+    /** One counter: its foot, its top, its picture, its name, and what one touches. */
+    static List<Entity> stand(ServerLevel l, Metro m, Work w, BlockPos p) {
+        List<Entity> have = new ArrayList<>();
+        double x = p.getX() + .5, y = p.getY(), z = p.getZ() + .5;
+        String foot = m == Metro.PURGATORY ? "polished_blackstone" : m == Metro.TERMINUS ? "purpur_block" : "smooth_quartz", top = m == Metro.TERMINUS ? "end_stone_bricks" : "gold_block";
+        have.add(MetroTaboo.show(l, MetroTaboo.block(foot, -.4F, 0, -.4F, .8F, .9F, .8F, 1), x, y, z));
+        have.add(MetroTaboo.show(l, MetroTaboo.block(top, -.48F, .9F, -.48F, .96F, .12F, .96F, 1), x, y, z));
+        have.add(MetroTaboo.show(l, String.format(Locale.ROOT, "{id:\"minecraft:item_display\",item:{id:\"minecraft:%s\",count:1},billboard:\"vertical\",view_range:1f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.7f,.7f,.7f]}}", FACE[Math.min(FACE.length - 1, w.kind.ordinal())]), x, y + 1.5, z));
+        have.add(MetroTaboo.show(l, MetroTaboo.text("§e" + w.name + (MetroDeeds.owner(l, w).isEmpty() ? "" : " §7（主：" + MetroDeeds.owner(l, w) + "）"), .75F), x, y + 2.1, z));
+        Entity hand = MetroTaboo.show(l, "{id:\"minecraft:interaction\",width:1.3f,height:2.2f,response:1b}", x, y, z);
+        hand.addTag(SIGN + ALL.get(m).indexOf(w));
+        have.add(hand);
+        return have;
+    }
+
+    /** (the checks) What is wrong with the pictures over the counters: each kind has one of its own. */
+    static String faces() {
+        if (FACE.length != Kind.values().length) {
+            return FACE.length + " pictures for " + Kind.values().length + " kinds of counters";
+        }
+        for (String q : FACE) {
+            if (!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.withDefaultNamespace(q))) {
+                return "no such picture: " + q;
+            }
+        }
+        return null;
     }
 
     /** The sign over that counter is written anew. */
@@ -799,6 +819,20 @@ public final class MetroWorks {
         if (m == null || !(l.getChunkSource().getGenerator() instanceof MetroGenerator g)) {
             return;
         }
+        // (r119, seen on the robot before the release: a picture that was missing over one counter took the whole world down) what goes wrong in the city's business stays there, and is told in the log
+        try {
+            business(l, m, g);
+        } catch (RuntimeException ex) {
+            if (faults++ < 5 || faults % 1200 == 0) {
+                org.slf4j.LoggerFactory.getLogger("OROR Metro").error("METRO-FAULT {} in {}", faults, m, ex);
+            }
+        }
+    }
+
+    /** How often something went wrong there (the checks ask). */
+    static int faults;
+
+    private static void business(ServerLevel l, Metro m, MetroGenerator g) {
         long now = l.getGameTime();
         MetroRace.tick(l, m);
         MetroWheel.tick(l, m);

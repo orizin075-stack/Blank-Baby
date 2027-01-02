@@ -137,6 +137,9 @@ public final class MetroWorksTest {
             ServerLevel l = m.level(server);
             new ArrayList<>(l.getForcedChunks()).forEach(c -> l.setChunkForced(net.minecraft.world.level.ChunkPos.getX(c), net.minecraft.world.level.ChunkPos.getZ(c), false));
         }
+        if (MetroWorks.faults > 0) {
+            FAILED.add(MetroWorks.faults + " faults in the city's business (METRO-FAULT)");
+        }
         LOG.info(String.format(Locale.ROOT, "METRO-WORKS-RESULT {\"failed\":\"%s\",\"farthest\":%d,\"pass\":%b}", String.join("; ", FAILED), off, FAILED.isEmpty()));
         resultLogged = true;
     }
@@ -606,6 +609,16 @@ public final class MetroWorksTest {
         p.setPos(.5, 100, 140.5);
         for (String bad : MetroTrade.trial(p, l)) {
             FAILED.add("the trade: " + bad);
+        }
+        if (MetroWorks.faces() != null) {
+            FAILED.add(MetroWorks.faces());
+        }
+        for (MetroWorks.Work w : MetroWorks.ALL.get(Metro.JACKPOT)) {
+            List<Entity> have = MetroWorks.stand(l, Metro.JACKPOT, w, p.blockPosition());
+            if (have.size() != 5) {
+                FAILED.add(w.name() + " has " + have.size() + " parts");
+            }
+            have.forEach(Entity::discard);
         }
         String cheat = MetroCheat.trial(p, l);
         if (cheat != null) {
