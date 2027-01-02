@@ -55,6 +55,8 @@ public final class MetroFar {
     /** Pieces to one call: their corners' numbers fit in two bytes. */
     private static final int RUN = 16383, WIDE = 12;
     static ShaderInstance shader;
+    /** (the measuring of frames: without it, and with it) */
+    public static boolean on = true;
 
     /** The haze: how much of it to a thousand blocks; the glow at the foot of the sky, and above it. */
     private record Air(float thick, int low, int high) {
@@ -289,7 +291,7 @@ public final class MetroFar {
     }
 
     private static boolean shown() {
-        return city != null && city.vao != 0;
+        return on && city != null && city.vao != 0;
     }
 
     @SubscribeEvent

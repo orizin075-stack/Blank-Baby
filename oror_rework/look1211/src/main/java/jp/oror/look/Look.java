@@ -221,6 +221,24 @@ public final class Look {
             tourScene(mc, t);
             return;
         }
+        if (ONLY.equals("metrofps") && t >= 240) {
+            // (r118) what the far city costs in frames: at four places, with it and without it, twice
+            if (t == 240) {
+                command(mc.getSingleplayerServer(), "effect clear @a");
+                int at = 260;
+                for (Object[] v : new Object[][] {{"jackpot", 4, 102, 720, 180F, -10F}, {"jackpot", -520, 430, 930, 208F, 14F}, {"purgatory", 0, 230, 1130, 180F, 0F}, {"terminus", 0, 110, 900, 180F, -10F}}) {
+                    PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[1], (Integer) v[2], (Integer) v[3], (Float) v[4], (Float) v[5]));
+                    for (int k = 0; k < 4; k++) {
+                        boolean on = k % 2 == 0;
+                        PLAN.put(at + 1100 + k * 160, () -> farCity(on));
+                        PLAN.put(at + 1250 + k * 160, () -> note("metrofps " + v[0] + " " + v[1] + " far " + on + " fps " + mc.getFps()));
+                    }
+                    at += 1760;
+                }
+                PLAN.put(at, () -> finish(mc, "complete (metrofps only)"));
+            }
+            return;
+        }
         if ((ONLY.equals("metro") || ONLY.equals("metrofar")) && t >= 240) {
             // (r118) the three great cities as a player meets them, and the eight who rule them
             if (t == 240) {
@@ -3901,6 +3919,14 @@ public final class Look {
     }
 
     /** (r118) Into one of the great cities, hanging in the air at that place of it. */
+    private static void farCity(boolean on) {
+        try {
+            Class.forName("jp.oror.reborn.metro.client.MetroFar").getField("on").setBoolean(null, on);
+        } catch (ReflectiveOperationException e) {
+            note("no far city to turn: " + e);
+        }
+    }
+
     private static void inCity(Minecraft mc, String city, int x, int y, int z, float yaw, float pitch) {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
