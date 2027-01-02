@@ -801,7 +801,7 @@ public final class EventsTest {
         }
         CompoundTag t = r.trader.getPersistentData();
         String phase = t.getString("OrorThief");
-        if ((phase.isEmpty() || phase.equals("sneak")) && age % 20 == 0 && l.getBlockEntity(r.chest) instanceof ChestBlockEntity c && c.countItem(Items.EMERALD) + c.countItem(Items.DIAMOND) < 10) {
+        if ((phase.isEmpty() || phase.equals("sneak")) && l.getBlockEntity(r.chest) instanceof ChestBlockEntity c && c.countItem(Items.EMERALD) + c.countItem(Items.DIAMOND) < 10) {
             // (r114: once the villagers had taken it all to use before he got there, and he went with nothing)
             c.setItem(0, new ItemStack(Items.EMERALD, 40));
             r.note.merge("filledAgain", 1, (x, y) -> (Integer) x + 1);
@@ -822,6 +822,11 @@ public final class EventsTest {
             r.trader.getNavigation().stop();
             r.trader.moveTo(r.chest.getX() - 9.5, r.chest.getY(), r.chest.getZ() + 9.5, 0F, 0F);
             r.note.merge("seenOff", 1, (x, y) -> (Integer) x + 1);
+            return;
+        }
+        if (loot == 0 && phase.equals("seen") && age < 7200 && (Integer) r.note.merge("emptyHanded", 1, (x, y) -> (Integer) x + 1) < 4) {
+            r.trader.discard();                                         // (r120: a villager had put everything away in the very second before he opened the chest: another comes)
+            r.sub = 0;
             return;
         }
         if (loot == 0 && r.trader.isAlive() && age < 7200) {
