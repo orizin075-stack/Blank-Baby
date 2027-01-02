@@ -112,6 +112,41 @@ final class MetroChips {
         });
     }
 
+    // ---- lent by the house (SG-C10): never more than that, a tenth on top, and no gold or prizes out till it is paid
+
+    private static final int[] LENT = {300, 1000, 3000, 10000, 30000};
+
+    static int owes(ServerLevel l, UUID id) {
+        return file(l, id).getInt("Debt");
+    }
+
+    static boolean free(ServerPlayer p, ServerLevel l) {
+        int n = owes(l, p.getUUID());
+        if (n > 0) {
+            p.displayClientMessage(Component.literal("§7両替所に借りた" + n + "枚を返すまで、チップは持ち出せません"), true);
+        }
+        return n <= 0;
+    }
+
+    private static void lend(ServerPlayer t, ServerLevel l, MetroWorks.Work w) {
+        CompoundTag f = file(l, t.getUUID());
+        int n = owes(l, t.getUUID()), most = LENT[rank(l, t.getUUID())];
+        if (n > 0) {
+            if (has(l, t.getUUID()) < n) {
+                t.displayClientMessage(Component.literal("§7返すには、口座に" + n + "枚いります"), true);
+                return;
+            }
+            add(l, t.getUUID(), -n);
+            f.remove("Debt");
+        } else {
+            add(l, t.getUUID(), most);
+            f.putInt("Debt", most + most / 10);
+        }
+        MetroLaw.of(l).setDirty();
+        ring(t, l);
+        cage(t, l, w);
+    }
+
     // ---- the cashier's cage
 
     static void cage(ServerPlayer p, ServerLevel l, MetroWorks.Work w) {
@@ -143,7 +178,9 @@ final class MetroChips {
                 cage(t, l, w);
             }
         });
-        MetroWorks.chose(q, 18, new ItemStack(Items.BOOK), "§fあなたの帳簿", "賭けた総数 " + f.getInt("Laid") + "枚\n1回でいちばん大きな払い戻し " + f.getInt("Best") + "枚\n塔の認定 " + f.getInt("Storey") + "階\n\n遊ぶ前に、失ってもよい分だけを替えておくのがこつです", t -> {
+        int owes = owes(l, p.getUUID());
+        MetroWorks.chose(q, 24, new ItemStack(owes > 0 ? Items.RED_DYE : Items.PAPER), owes > 0 ? "§c借りた分を返す：" + owes + "枚" : "§fチップを借りる：" + LENT[r] + "枚", owes > 0 ? "返すまで、金や景品には替えられません" : "返すのは " + (LENT[r] + LENT[r] / 10) + "枚。期限も、それ以上の利息もなし\n返すまで、金や景品には替えられません", t -> lend(t, l, w));
+        MetroWorks.chose(q, 18, new ItemStack(Items.BOOK), "§fあなたの帳簿", "賭けた総数 " + f.getInt("Laid") + "枚\n1回でいちばん大きな払い戻し " + f.getInt("Best") + "枚\n札の大会の優勝 " + f.getInt("Cups") + "回\n塔の認定 " + f.getInt("Storey") + "階\n\n遊ぶ前に、失ってもよい分だけを替えておくのがこつです", t -> {
         });
         MetroMenu.open(p, w.name(), 3, q);
     }
@@ -153,6 +190,9 @@ final class MetroChips {
     }
 
     private static void out(ServerPlayer t, ServerLevel l, MetroWorks.Work w, int bars) {
+        if (!free(t, l)) {
+            return;
+        }
         if (bars <= 0 || has(l, t.getUUID()) < bars * BAR) {
             t.displayClientMessage(Component.literal("§7チップが足りません"), true);
             return;

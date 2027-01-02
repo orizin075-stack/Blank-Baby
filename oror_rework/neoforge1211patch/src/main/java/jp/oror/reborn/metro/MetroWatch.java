@@ -247,6 +247,9 @@ public final class MetroWatch {
         p.displayClientMessage(Component.literal((guard ? "§e衛兵§f「" : "§a住民§f「") + (MetroLaw.of(l).sought(l, p.getUUID()) ? "……来るな。人を呼ぶぞ。" : q[Math.floorMod(b.getUUID().hashCode() + (int) (l.getGameTime() / 1200), q.length)]) + "」"), true);
         b.getLookControl().setLookAt(p, 30, 30);
         l.playSound(null, b.blockPosition(), m == Metro.PURGATORY ? SoundEvents.PIGLIN_ADMIRING_ITEM : m == Metro.TERMINUS ? SoundEvents.ENDERMAN_AMBIENT : SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, .8F, 1F);
+        if (!guard && !b.isBaby() && !MetroLaw.of(l).sought(l, p.getUUID())) {
+            MetroTrade.folk(p, l, b);
+        }
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }

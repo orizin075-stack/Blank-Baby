@@ -45,6 +45,10 @@ final class MetroMenu extends ChestMenu {
         p.openMenu(new SimpleMenuProvider((id, inv, q) -> new MetroMenu(id, inv, rows, choices), Component.literal(title)));
     }
 
+    boolean titled(String s) {
+        return this.title.equals(s);
+    }
+
     /** The same window laid anew, where it still stands open under that name; else another. */
     static void redo(ServerPlayer p, String title, int rows, List<Choice> choices) {
         if (!MetroTaboo.trial && p.containerMenu instanceof MetroMenu m && m.at.length == rows * 9 && m.title.equals(title)) {

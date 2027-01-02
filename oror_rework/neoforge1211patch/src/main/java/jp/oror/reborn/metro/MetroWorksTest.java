@@ -578,7 +578,7 @@ public final class MetroWorksTest {
         p.getInventory().clearContent();
         p.getInventory().selected = 0;
         p.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 64));
-        MetroWorks.Work cage = new MetroWorks.Work(MetroWorks.Kind.CAGE, "両替所", new BlockPos(0, 100, 0), "");
+        MetroWorks.Work cage = new MetroWorks.Work(Metro.JACKPOT, MetroWorks.Kind.CAGE, "両替所", 0, 0, "");
         int had = MetroChips.has(l, ID);
         MetroChips.cage(p, l, cage);
         MetroMenu.last.stream().filter(c -> c.slot() == 12).findFirst().ifPresent(c -> c.does().accept(p));
@@ -600,7 +600,19 @@ public final class MetroWorksTest {
         for (String bad : MetroMachines.play(p, l, new BlockPos(0, 100, 140))) {
             FAILED.add("the machines: " + bad);
         }
+        p.setPos(.5, 100, 140.5);
+        for (String bad : MetroTrade.trial(p, l)) {
+            FAILED.add("the trade: " + bad);
+        }
+        for (String bad : MetroAuction.trial(p, l)) {
+            FAILED.add("the sale: " + bad);
+        }
         net.minecraft.util.RandomSource r = net.minecraft.util.RandomSource.create(119);
+        int cup = MetroTourney.trial(r, 7000);
+        LOG.info("METRO-CUP a plain player wins {} of a hundred duels", cup);
+        if (cup < 40 || cup > 62) {
+            FAILED.add("the cup: " + cup + " of a hundred duels");
+        }
         double low = 200, high = 0;
         for (MetroOdds.Game g : MetroOdds.ALL) {
             for (int i = 0; i < g.spots.length; i++) {

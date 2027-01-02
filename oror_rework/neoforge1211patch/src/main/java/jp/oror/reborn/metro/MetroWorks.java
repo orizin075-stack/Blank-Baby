@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -70,6 +70,7 @@ public final class MetroWorks {
         add(p, Kind.SHOP, "王都厨房の給食炉", 410, 330, "kitchen");
         add(p, Kind.SHOP, "燼河の夜市筏", 580, 60, "rafts");
         add(p, Kind.MEND, "装甲職人の工房", -380, 130, "");
+        add(p, Kind.TRADE, "鍛金市場の相場台", -76, 520, "");
         add(p, Kind.REST, "耐火薬浴場", 330, -240, "fire");
         add(p, Kind.REST, "軍医の仮診療堂", -120, -500, "");
         add(p, Kind.BOUT, "王国軍の稽古場", -500, -220, "");
@@ -91,6 +92,7 @@ public final class MetroWorks {
         add(e, Kind.SHOP, "コーラス仕分け市", -300, 230, "chorus");
         add(e, Kind.SHOP, "流転する夜市", -180, 420, "night");
         add(e, Kind.MEND, "異相工房", 420, 480, "");
+        add(e, Kind.TRADE, "真珠商業区の相場台", -440, 70, "");
         add(e, Kind.REST, "不眠の宿泊館", -260, 600, "");
         add(e, Kind.REST, "見守り亭", 700, 210, "");
         add(e, Kind.BOUT, "月蝕訓練広場", 520, 0, "");
@@ -113,6 +115,13 @@ public final class MetroWorks {
         add(c, Kind.CAGE, "両替所・旧市街", -14, -880, "");
         add(c, Kind.KENO, "数字の家（ケノ）", 14, -920, "");
         add(c, Kind.KENO, "数字の家・王冠広場", -44, 132, "");
+        add(c, Kind.CUP, "札の大会・王冠広場", 74, 132, "");
+        add(c, Kind.PRIZE, "景品交換所", -74, 132, "");
+        add(c, Kind.SHARES, "株式取引所", 536, -440, "");
+        add(c, Kind.TRADE, "商品取引所", 584, -440, "");
+        add(c, Kind.PAWN, "旧市街の質屋", -14, -930, "");
+        add(c, Kind.STALL, "委託市", 23, 700, "");
+        add(c, Kind.AUCTION, "競売場", -23, 680, "");
         add(c, Kind.RACE, "水上競走場の投票所", 900, -112, "boats");
         add(c, Kind.RACE, "宝冠競走苑の投票所", -740, -70, "horses");
         add(c, Kind.BOUT, "闘技場の受付", 645, 130, "");
@@ -245,7 +254,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -403,6 +412,13 @@ public final class MetroWorks {
             case LINES -> MetroLines.open(p, l, w);
             case CAGE -> MetroChips.cage(p, l, w);
             case KENO -> MetroMachines.numbers(p, l, null);
+            case TRADE -> MetroTrade.exchange(p, l, w);
+            case SHARES -> MetroTrade.shares(p, l, w);
+            case PAWN -> MetroTrade.pawn(p, l, w);
+            case STALL -> MetroTrade.stall(p, l, w, 0);
+            case PRIZE -> MetroTrade.prizes(p, l, w);
+            case AUCTION -> MetroAuction.open(p, l, w);
+            case CUP -> MetroTourney.open(p, l, w);
         }
     }
 
@@ -751,6 +767,7 @@ public final class MetroWorks {
             MetroDraw.tick(l);
             MetroTables.tick(l);
             MetroMachines.tick(l);
+            MetroAuction.tick(l);
             MetroShadow.tick(l, g.plan());
         } else if (m == Metro.PURGATORY) {
             MetroLines.tick(l, g.plan());
