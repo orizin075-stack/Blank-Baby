@@ -104,7 +104,7 @@ public final class WazaTest {
     }
 
     private static boolean royal(String character) {
-        return character.startsWith("king") || character.startsWith("azazel");
+        return character.startsWith("king") || character.startsWith("azazel") || jp.oror.reborn.metro.MetroBoss.ALL.containsKey(character);      // (the eight of the great cities: MetroArtsTest)
     }
 
     @SubscribeEvent

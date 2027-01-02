@@ -278,6 +278,12 @@ public final class MetroFar {
                     all = dx * dx + dz * dz < far * far && l.getChunkSource().hasChunk(cx, cz);
                 }
             }
+            if (all && Math.max(Math.abs((x + 16 >> 4) - ex), Math.abs((z + 16 >> 4) - ez)) > 3) {       // (there, and already drawn: till then the far city stands for it)
+                all = false;
+                for (int y : new int[] {c.of == Metro.PURGATORY ? 172 : 98, c.of == Metro.PURGATORY ? 198 : 122, (int) eye.y}) {
+                    all |= mc.levelRenderer.isSectionCompiled(new net.minecraft.core.BlockPos(x + 16, y, z + 16));
+                }
+            }
             c.near[t] = all;
         }
     }

@@ -806,6 +806,9 @@ public final class Domains {
 
     private static int film(CommandSourceStack src, String kind) {
         LivingEntity x = nearest(src);
+        if (x == null) {                                                // (the eight of the great cities have films, and no domains)
+            x = src.getLevel().getEntitiesOfClass(jp.oror.reborn.metro.MetroBoss.class, new AABB(src.getPosition(), src.getPosition()).inflate(48)).stream().findFirst().orElse(null);
+        }
         if (x == null) {
             src.sendFailure(Component.literal("近くに映す相手がいません"));
             return 0;
