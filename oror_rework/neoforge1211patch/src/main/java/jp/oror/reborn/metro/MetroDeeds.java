@@ -47,7 +47,7 @@ final class MetroDeeds {
     private static final String[] WAY = {"安売り", "ふつう", "高級"}, WAY_SAYS = {"客が少ない日に強い。多い日も売り上げは伸びない", "どんな日もそこそこ", "客が多い日だけ大もうけ。少ない日は売れない。改装するほど有利"},
         CUSTOM = {"§9とても少ない", "§b少ない", "§fふつう", "§e多い", "§6とても多い"};
     /** The most days a till holds. */
-    private static final int WEEK = 7, FINEST = 3;
+    private static final int WEEK = 7, FINEST = 3, HELD = 3;
     private static final Map<UUID, Integer> LOOK = new HashMap<>();
 
     private MetroDeeds() {
@@ -90,11 +90,11 @@ final class MetroDeeds {
         return (int) (worth(l, i) * .86) + d.getInt("Built") / 2;
     }
 
-    /** Now and then somebody wants to have it, for more than it is worth; 0: nobody today. */
+    /** Now and then somebody wants to have it, for more than it is worth; 0: nobody today. A house only just bought is asked for by nobody: to buy and sell on the same day is always a loss. */
     private static int asked(ServerLevel l, int i, CompoundTag d) {
         RandomSource r = RandomSource.create(day(l) * 7919L + i * 104729L);
         r.nextInt();
-        return r.nextInt(6) != 0 ? 0 : (int) ((worth(l, i) + d.getInt("Built") * .7) * (1.1 + r.nextInt(5) * .1));
+        return r.nextInt(6) != 0 || day(l) - d.getInt("Since") < HELD ? 0 : (int) ((worth(l, i) + d.getInt("Built") * .7) * (1.05 + r.nextInt(5) * .05));
     }
 
     static boolean has(ServerLevel l, UUID id, int i) {
@@ -255,6 +255,7 @@ final class MetroDeeds {
         d.putString("Name", p.getGameProfile().getName().replaceAll("[^\\p{L}\\p{N}_ -]", ""));
         d.putInt("Day", day(l));
         d.putInt("Mended", day(l));
+        d.putInt("Since", day(l));
         d.putInt("Way", 1);
         d.putInt("Finer", 0);
         d.putInt("Built", 0);
@@ -338,10 +339,16 @@ final class MetroDeeds {
         boolean finer = page(l, 2).getInt("Finer") == 1;
         MetroWorks.Work shop = MetroWorks.ALL.get(Metro.JACKPOT).stream().filter(x -> x.name().equals("記念売店")).findFirst().orElse(null);
         boolean own = shop != null && own(l, id, shop) && !owner(l, shop).isEmpty();
+        int early = asked(l, 2, page(l, 2)), late = 0;
+        for (int i = 0; i < ALL.length; i++) {
+            CompoundTag old = new CompoundTag();
+            old.putInt("Since", day(l) - HELD);
+            late += asked(l, i, old) > 0 ? 1 : 0;
+        }
         had = MetroChips.has(l, id);
         MetroTrade.press(p, 42);
         int back = MetroChips.has(l, id) - had;
-        if (!mine || again || paid != price || till <= 0 || till > price || took != till || twice != 0 || !finer || !own || has(l, id, 2) || back <= 0 || back >= price + 720) {
+        if (!mine || again || early != 0 || late > 7 || paid != price || till <= 0 || till > price || took != till || twice != 0 || !finer || !own || has(l, id, 2) || back <= 0 || back >= price + 720) {
             bad.add("the deed: mine " + mine + ", again " + again + ", paid " + paid + " of " + price + ", till " + till + ", took " + took + " and " + twice + ", finer " + finer + ", own " + own + ", sold for " + back);
         }
         return bad;
