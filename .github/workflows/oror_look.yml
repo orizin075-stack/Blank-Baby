@@ -161,6 +161,8 @@ jobs:
           curl -sSfL -o $G/mods/nightfall.jar "$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["nightfall"]["url"])' $P/pack/install-0.17.23.json)"
           ls $G/mods | wc -l | tee $OUT/mods_count.txt
           ls $G/mods > $OUT/mods.txt
+          # (r119) no greeting of FancyMenu's over the windows that are photographed (the pack has it off)
+          mkdir -p $G/config/fancymenu; cp $(ls -d $P/pack/r1*_overrides | tail -1)/config/fancymenu/options.txt $G/config/fancymenu/ || true
       - name: Build the look harness
         working-directory: oror_rework/look1211
         run: |
