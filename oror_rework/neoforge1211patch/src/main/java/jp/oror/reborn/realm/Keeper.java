@@ -354,7 +354,7 @@ final class Keeper {
                             var chunk = l.getChunkSource().getChunkNow(cx, cz);
                             if (chunk != null) {
                                 chunk.getBlockEntities().forEach((at, be) -> {
-                                    if (lot.box(0).isInside(at) && !desk(r, at) && be instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
+                                    if (lot.box(0).isInside(at) && !desk(r, at) && be instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null && !desk(c)) {
                                         out.add(c);
                                     }
                                 });
@@ -366,7 +366,7 @@ final class Keeper {
                 for (Plan.Part q : p.parts) {
                     if (q.state().getBlock() instanceof ChestBlock || q.state().is(net.minecraft.world.level.block.Blocks.BARREL)) {
                         BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
-                        if (!desk(r, at) && l.isLoaded(at) && l.getBlockEntity(at) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
+                        if (!desk(r, at) && l.isLoaded(at) && l.getBlockEntity(at) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null && !desk(c)) {
                             out.add(c);
                         }
                     }
@@ -382,6 +382,12 @@ final class Keeper {
      */
     private static boolean desk(Realm r, BlockPos at) {
         return at.equals(r.works.orders) || at.equals(r.works.goods);
+    }
+
+    /** (by their names, till the works have looked about them after the world was loaded) */
+    private static boolean desk(RandomizableContainerBlockEntity c) {
+        String n = c.getCustomName() == null ? "" : c.getCustomName().getString();
+        return n.startsWith("国の注文箱") || n.equals("受け取り箱");
     }
 
     static boolean room(RandomizableContainerBlockEntity c, ItemStack st) {
