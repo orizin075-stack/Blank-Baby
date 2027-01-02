@@ -45,6 +45,7 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("NightfallNativeParryFeedbackMixin", "indestructible"),
         Map.entry("LionfishFluidGateMixin", "lionfishapi"),
         Map.entry("TaczRestMixin", "tacz"),
+        Map.entry("IronsImbuePagesMixin", "irons_spellbooks"),
         Map.entry("MahouTradeMixin", "mahoutsukai"));
 
     @Override

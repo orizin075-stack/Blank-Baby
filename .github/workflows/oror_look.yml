@@ -201,6 +201,8 @@ jobs:
           q packages "dominator_tree -groupby BY_PACKAGE" 400
           q classes "dominator_tree -groupby BY_CLASS" 260
           q objects "dominator_tree" 200
+          q jei "oql \"SELECT toString(r.recipeCategory) AS category, r.recipes.size AS recipes, r.@retainedHeapSize AS kept FROM mezz.jei.library.recipes.collect.RecipeTypeData r\"" 200
+          q bakery "merge_shortest_paths net.minecraft.client.resources.model.ModelBakery" 60
           ls -la $GITHUB_WORKSPACE/$OUT/mat_*
       - name: Collect screenshots and notes
         if: always()
