@@ -46,6 +46,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("LionfishFluidGateMixin", "lionfishapi"),
         Map.entry("TaczRestMixin", "tacz"),
         Map.entry("FlatBiomeMixin", "biolith"),
+        Map.entry("PoseQuietMixin", "fancymenu"),
+        Map.entry("GeoCubeQuickMixin", "geckolib"),
         Map.entry("DroneTellMixin", "sbwdroneconfig"),
         Map.entry("ParachuteStageMixin", "superbwarfare"),
         Map.entry("FarSyncMixin", "superbwarfare"),
@@ -104,7 +106,28 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             gateTacz(node);
         } else if (mixin.endsWith(".FlatBiomeMixin")) {
             shortBiomes(node);
+        } else if (mixin.endsWith(".PoseQuietMixin")) {
+            quietPoses(node);
         }
+    }
+
+    private static void quietPoses(ClassNode node) {
+        int n = 0;
+        for (MethodNode m : node.methods) {
+            if (!m.name.contains("$fancymenu$after_") || !m.desc.endsWith("Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V") || (m.access & Opcodes.ACC_STATIC) != 0) {
+                continue;
+            }
+            org.objectweb.asm.tree.InsnList gate = new org.objectweb.asm.tree.InsnList();
+            org.objectweb.asm.tree.LabelNode go = new org.objectweb.asm.tree.LabelNode();
+            gate.add(new org.objectweb.asm.tree.FieldInsnNode(Opcodes.GETSTATIC, "jp/oror/reborn/perf/InLevel", "now", "Z"));
+            gate.add(new org.objectweb.asm.tree.JumpInsnNode(Opcodes.IFEQ, go));
+            gate.add(new org.objectweb.asm.tree.InsnNode(Opcodes.RETURN));
+            gate.add(go);
+            m.instructions.insert(gate);
+            m.maxStack = Math.max(m.maxStack, 1);
+            n++;
+        }
+        org.slf4j.LoggerFactory.getLogger("OROR Perf").info("POSE-QUIET {} of FancyMenu's handlers on every model's joints rest while the world is drawn", n);
     }
 
     private static void shortBiomes(ClassNode node) {
