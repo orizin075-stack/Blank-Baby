@@ -267,21 +267,10 @@ public final class Look {
                 if (ONLY.equals("metronew")) {                          // (what was made last)
                     tour = new Object[][] {
                         {"jackpot", "b_strip", 22, 102, 760, 166F, -4F},
-                        {"jackpot", "b_cars", -9, 106, 262, 10F, 14F},
                         {"jackpot", "table", 113, 98, 713, 180F, 24F},
-                        {"jackpot", "train", 330, 112, 470, 290F, -2F},
                         {"jackpot", "far_d_lake", -24, 112, 556, 145F, -8F},
-                        {"jackpot", "g_wheel", 120, 130, 150, 215F, -14F},
-                        {"jackpot", "l_crown", 44, 734, 44, 136F, 4F},
-                        {"jackpot", "m_draw", 4, 106, 192, 176F, -22F},
                         {"jackpot", "n_garden", -280, 100, 449, 178F, -6F},
-                        {"jackpot", "o_canal", 126, 101, -470, 249F, -4F},
                         {"jackpot", "a_welcome", 6, 124, 1128, 176F, -6F},
-                        {"jackpot", "c_lake", -22, 112, 505, 140F, 2F},
-                        {"jackpot", "e_old_street", 4, 99, -890, 180F, -8F},
-                        {"jackpot", "f_tower", 40, 99, 220, 170F, -34F},
-                        {"jackpot", "h_casino", 118, 99, 660, 250F, 0F},
-                        {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F},
                         {"jackpot", "u1_alley", -24, 0, -22, 268F, 2F},
                         {"jackpot", "u2_pawn", -29, 1, 29, 180F, 4F},
                         {"jackpot", "u3_theatre", 14, 2, -14, 148F, 0F},
@@ -345,7 +334,7 @@ public final class Look {
                     PLAN.put(at + 520, () -> command(mc.getSingleplayerServer(), "kill @e[type=oror_supreme_bosses:" + v[1] + "]"));
                     at += 530;
                 }
-                int end = at + 20;
+                int end = (ONLY.equals("metronew") ? frames(mc, at, 4) : at) + 20;
                 PLAN.put(end, () -> finish(mc, "complete (metro only)"));
                 note("metro only: planned to tick " + end);
             }
