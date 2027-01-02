@@ -1,206 +1,203 @@
-231 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 52 s after the start
-332 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 61 s after the start
-392 press selectWorld.create
-393 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 64 s after the start
-493 screenshot popup_ConfirmScreen
-493 press gui.yes
-494 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 105 s after the start
-519 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-519 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-519 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-519 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-519 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-519 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-520 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 116 s after the start
-521 chat: OrorTester has made the advancement [Suit Up]
-521 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-521 chat: OrorTester has made the advancement [Ice and Fire]
-558 screen none in LOADING, 121 s after the start
-567 chat: Your game mode has been updated to Creative Mode
-588 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-599 stage at 240 97 -96
-758 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air, minecraft:cow -> net.minecraft.client.renderer.entity.CowRenderer holding 0 minecraft:air]
-818 in jackpot 4 99 720
-819 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 135 s after the start
-833 screenshot games_window_first
-842 screen none in PLAY, 135 s after the start
-857 bar: §e― 煌楽大通り（ストリップ） ―
-953 chat: 【岩谷】村が「村」に発展しました（村人10人）
-1742 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 180 s after the start
-1753 chat: 【樺沢】村が「村」に発展しました（村人3人）
-1756 screenshot games_window_roulette
-1765 screen none in PLAY, 182 s after the start
-1887 chat: §6《今日の目標札》§fどれかの遊びで、賭けの5倍以上を引き当てる　§a達成　§e+60枚
-1887 bar: §826番 §f黒・偶数・後半　§6払い戻し 1900枚（+1750）　§8残り1960
-1894 frame games_roulette after 1330 ticks (not all drawn)
-1894 screenshot games_roulette
-1948 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 191 s after the start
-1962 screenshot games_window_roulette_after
-1971 screen none in PLAY, 192 s after the start
-2308 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 209 s after the start
-2322 screenshot games_window_wheel
-2331 screen none in PLAY, 210 s after the start
-2452 bar: §f一§fのくさび　§7はずれ　§8残り1810
-2460 frame games_wheel after 1850 ticks (not all drawn)
-2460 screenshot games_wheel
-2513 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 219 s after the start
-2527 screenshot games_window_wheel_after
-2536 screen none in PLAY, 220 s after the start
-2752 chat: 【東台】村が「村」に発展しました（村人3人）
-2875 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 237 s after the start
-2889 screenshot games_window_twentyone
-2898 screen none in PLAY, 238 s after the start
-2974 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
-2993 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
-3015 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
-3026 frame games_twentyone after 2370 ticks (not all drawn)
-3026 screenshot games_twentyone
-3035 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
-3055 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
-3074 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
-3095 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
-3114 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
-3135 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
-3154 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
-3156 bar: §f12 対 20　§7はずれ　§8残り1760
-3417 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 264 s after the start
-3431 screenshot games_window_baccarat
-3440 screen none in PLAY, 265 s after the start
-3546 bar: §f人 2 対 親 5　§c親の勝ち　§7払い戻し 97枚　§8残り1707
-3553 chat: 【東沢】村が「村」に発展しました（村人11人）
-3569 frame games_baccarat after 2890 ticks (not all drawn)
-3569 screenshot games_baccarat
-3608 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 274 s after the start
-3622 screenshot games_window_baccarat_after
-3631 screen none in PLAY, 275 s after the start
-3951 chat: 【西の里】村が「村」に発展しました（村人4人）
-3984 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 292 s after the start
-3998 screenshot games_window_holdem
-4007 screen none in PLAY, 294 s after the start
-4068 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 297 s after the start
-4082 screenshot games_window_holdem
-4091 screen none in PLAY, 298 s after the start
-4118 frame games_holdem after 3370 ticks (not all drawn)
-4118 screenshot games_holdem
-4288 bar: §7降りた　§7はずれ　§8残り1657
-4549 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 321 s after the start
-4563 screenshot games_window_sicbo
-4572 screen none in PLAY, 322 s after the start
-4663 bar: §f⚃⚅⚁ ＝ 12　§c大　§7払い戻し 100枚　§8残り1607
-4701 frame games_sicbo after 3930 ticks (not all drawn)
-4701 screenshot games_sicbo
-4724 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 329 s after the start
-4738 screenshot games_window_sicbo_after
-4747 screen none in PLAY, 331 s after the start
-4953 chat: 【石沢】村が「村」に発展しました（村人5人）
-4953 chat: 【杉谷】村が「村」に発展しました（村人4人）
-5115 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 349 s after the start
-5129 screenshot games_window_craps
-5138 screen none in PLAY, 350 s after the start
-5237 frame games_craps after 4420 ticks (not all drawn)
-5237 screenshot games_craps
-5244 bar: §f⚅⚂9 → ⚂⚁5 → ⚅⚀7　§cドントパスの勝ち　§6払い戻し 200枚（+50）　§8残り1657
-5305 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 359 s after the start
-5319 screenshot games_window_craps_after
-5328 screen none in PLAY, 360 s after the start
-5433 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 365 s after the start
-5447 screenshot games_window_trade_first
-5452 bar: §e― 富嶺金融区 ―
-5456 screen none in PLAY, 366 s after the start
-5503 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
-5553 chat: 【王都・西区】村が「村」に発展しました（村人5人）
-5565 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 372 s after the start
-5579 screenshot games_window_trade
-5588 screen none in PLAY, 373 s after the start
-5673 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 377 s after the start
-5687 screenshot games_window_shares_first
-5696 screen none in PLAY, 378 s after the start
-5811 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 384 s after the start
-5825 screenshot games_window_shares
-5834 screen none in PLAY, 385 s after the start
-5928 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 390 s after the start
-5939 bar: §e― 旧市街・天蓋街 ―
-5942 screenshot games_window_pawn_first
-5951 screen none in PLAY, 391 s after the start
-6057 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 396 s after the start
-6071 screenshot games_window_pawn
-6080 screen none in PLAY, 397 s after the start
-6152 chat: 【杉谷】村が「村」に発展しました（村人15人）
-6167 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 402 s after the start
-6172 bar: §e― 煌楽大通り（ストリップ） ―
-6181 screenshot games_window_stall_first
-6190 screen none in PLAY, 403 s after the start
-6304 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 409 s after the start
-6318 screenshot games_window_stall
-6327 screen none in PLAY, 410 s after the start
-6353 chat: 【麦台】村が「村」に発展しました（村人7人）
-6414 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 414 s after the start
-6418 bar: §e― 天運大楼・王冠広場 ―
-6428 screenshot games_window_prize_first
-6437 screen none in PLAY, 415 s after the start
-6549 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 421 s after the start
-6553 chat: 【石谷】村が「村」に発展しました（村人6人）
-6563 screenshot games_window_prize
-6572 screen none in PLAY, 422 s after the start
-6657 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 426 s after the start
-6671 screenshot games_window_auction_first
-6680 screen none in PLAY, 427 s after the start
-6683 bar: §e― 煌楽大通り（ストリップ） ―
-6783 bar: §e180枚――一声……
-6795 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 433 s after the start
-6809 screenshot games_window_auction
-6818 screen none in PLAY, 434 s after the start
-6903 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 438 s after the start
-6914 bar: §e― 天運大楼・王冠広場 ―
-6917 screenshot games_window_cup_first
-6926 screen none in PLAY, 440 s after the start
-7040 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 445 s after the start
-7054 screenshot games_window_cup
-7063 screen none in PLAY, 446 s after the start
-7151 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 451 s after the start
-7164 bar: §e― 旧市街・天蓋街 ―
-7165 screenshot games_window_keno_first
-7174 screen none in PLAY, 452 s after the start
-7286 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 458 s after the start
-7300 screenshot games_window_keno
-7309 screen none in PLAY, 459 s after the start
-7354 chat: 【東の里】村が「村」に発展しました（村人4人）
-7400 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 463 s after the start
-7407 bar: §e― 天運大楼・王冠広場 ―
-7414 screenshot games_window_cage_first
-7423 screen none in PLAY, 464 s after the start
-7532 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 470 s after the start
-7546 screenshot games_window_cage
-7553 chat: 【柊谷】村が「村」に発展しました（村人8人）
-7555 screen none in PLAY, 471 s after the start
-7641 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 475 s after the start
-7655 screenshot games_window_audit_first
-7664 screen none in PLAY, 477 s after the start
-7781 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 482 s after the start
-7795 screenshot games_window_audit
-7804 screen none in PLAY, 483 s after the start
-7887 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 488 s after the start
-7901 screenshot games_window_card_first
-7910 screen none in PLAY, 489 s after the start
-7920 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
-8025 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 495 s after the start
-8039 screenshot games_window_card
-8048 screen none in PLAY, 496 s after the start
-8132 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 500 s after the start
-8144 bar: §e― 煌楽大通り（ストリップ） ―
-8146 screenshot games_window_suite_first
-8155 screen none in PLAY, 501 s after the start
-8272 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 507 s after the start
-8286 screenshot games_window_suite
-8295 screen none in PLAY, 508 s after the start
-8353 chat: 【柳野】村が「村」に発展しました（村人4人）
-8353 chat: 【東谷】村が「村」に発展しました（村人8人）
-8379 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 512 s after the start
-8388 bar: §e― 富嶺金融区 ―
-8393 screenshot games_window_deed_first
-8402 screen none in PLAY, 513 s after the start
-8516 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 519 s after the start
-8530 screenshot games_window_deed
-8539 screen none in PLAY, 520 s after the start
-8555 chat: 【灯ヶ原】村が「村」に発展しました（村人9人）
-8618 finished: complete (metrogames only)
+317 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 70 s after the start
+418 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 81 s after the start
+478 press selectWorld.create
+479 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 83 s after the start
+579 screenshot popup_ConfirmScreen
+579 press gui.yes
+580 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 162 s after the start
+616 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+616 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+616 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+616 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+616 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+616 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+617 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 179 s after the start
+619 chat: OrorTester has made the advancement [Suit Up]
+619 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+619 chat: OrorTester has made the advancement [Ice and Fire]
+846 screen none in LOADING, 194 s after the start
+853 chat: Your game mode has been updated to Creative Mode
+876 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+887 stage at -48 87 128
+1046 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1108 in jackpot 4 99 720
+1109 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 209 s after the start
+1123 screenshot games_window_first
+1132 screen none in PLAY, 210 s after the start
+1168 bar: §e― 煌楽大通り（ストリップ） ―
+1854 chat: 【樺沢】村が「村」に発展しました（村人11人）
+2031 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 255 s after the start
+2045 screenshot games_window_roulette
+2054 screen none in PLAY, 256 s after the start
+2174 bar: §c25番 §f赤・奇数・後半　§7はずれ　§8残り0
+2182 frame games_roulette after 1330 ticks (not all drawn)
+2182 screenshot games_roulette
+2233 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 265 s after the start
+2247 screenshot games_window_roulette_after
+2256 screen none in PLAY, 266 s after the start
+2454 chat: 【桜谷】村が「村」に発展しました（村人6人）
+2597 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 283 s after the start
+2611 screenshot games_window_wheel
+2620 screen none in PLAY, 284 s after the start
+2740 bar: §d二十§fのくさび　§7はずれ　§8残り0
+2748 frame games_wheel after 1850 ticks (not all drawn)
+2748 screenshot games_wheel
+2801 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 293 s after the start
+2815 screenshot games_window_wheel_after
+2824 screen none in PLAY, 295 s after the start
+3164 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 312 s after the start
+3178 screenshot games_window_twentyone
+3187 screen none in PLAY, 313 s after the start
+3263 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
+3282 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
+3304 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
+3314 frame games_twentyone after 2370 ticks (not all drawn)
+3314 screenshot games_twentyone
+3323 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
+3341 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
+3362 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
+3381 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
+3402 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
+3423 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
+3444 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
+3444 bar: §f12 対 20　§7はずれ　§8残り0
+3653 chat: 【朝ヶ原】村が「村」に発展しました（村人11人）
+3706 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 339 s after the start
+3720 screenshot games_window_baccarat
+3729 screen none in PLAY, 340 s after the start
+3825 bar: §f人 4 対 親 9　§c親の勝ち　§7はずれ　§8残り0
+3857 frame games_baccarat after 2890 ticks (not all drawn)
+3857 screenshot games_baccarat
+3885 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 348 s after the start
+3899 screenshot games_window_baccarat_after
+3908 screen none in PLAY, 349 s after the start
+4273 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 367 s after the start
+4287 screenshot games_window_holdem
+4296 screen none in PLAY, 368 s after the start
+4354 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 371 s after the start
+4368 screenshot games_window_holdem
+4377 screen none in PLAY, 372 s after the start
+4406 frame games_holdem after 3370 ticks (not all drawn)
+4406 screenshot games_holdem
+4576 bar: §7降りた　§7はずれ　§8残り0
+4839 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 395 s after the start
+4853 screenshot games_window_sicbo
+4853 chat: 【樺沢】村が「村」に発展しました（村人7人）
+4862 screen none in PLAY, 396 s after the start
+4952 bar: §f⚂⚂⚄ ＝ 11　§c大　§7はずれ　§8残り0
+4989 frame games_sicbo after 3930 ticks (not all drawn)
+4989 screenshot games_sicbo
+5013 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 404 s after the start
+5027 screenshot games_window_sicbo_after
+5036 screen none in PLAY, 405 s after the start
+5254 chat: 【南野】村が「村」に発展しました（村人3人）
+5404 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 424 s after the start
+5418 screenshot games_window_craps
+5427 screen none in PLAY, 425 s after the start
+5507 bar: §f⚀⚀2　§cドントパスの勝ち　§6払い戻し 500枚（+350）　§8残り500
+5525 frame games_craps after 4420 ticks (not all drawn)
+5525 screenshot games_craps
+5567 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 432 s after the start
+5581 screenshot games_window_craps_after
+5590 screen none in PLAY, 433 s after the start
+5718 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 439 s after the start
+5727 bar: §e― 富嶺金融区 ―
+5732 screenshot games_window_trade_first
+5741 screen none in PLAY, 440 s after the start
+5805 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
+5851 chat: 【樺野】村が「村」に発展しました（村人6人）
+5852 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 446 s after the start
+5866 screenshot games_window_trade
+5875 screen none in PLAY, 447 s after the start
+5962 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 452 s after the start
+5976 screenshot games_window_shares_first
+5985 screen none in PLAY, 453 s after the start
+6100 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 458 s after the start
+6114 screenshot games_window_shares
+6123 screen none in PLAY, 460 s after the start
+6216 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 464 s after the start
+6230 screenshot games_window_pawn_first
+6232 bar: §e― 旧市街・天蓋街 ―
+6239 screen none in PLAY, 465 s after the start
+6345 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 471 s after the start
+6359 screenshot games_window_pawn
+6368 screen none in PLAY, 472 s after the start
+6455 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 476 s after the start
+6465 bar: §e― 煌楽大通り（ストリップ） ―
+6469 screenshot games_window_stall_first
+6478 screen none in PLAY, 477 s after the start
+6593 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 483 s after the start
+6607 screenshot games_window_stall
+6616 screen none in PLAY, 484 s after the start
+6701 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 489 s after the start
+6712 bar: §e― 天運大楼・王冠広場 ―
+6715 screenshot games_window_prize_first
+6724 screen none in PLAY, 490 s after the start
+6837 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 495 s after the start
+6851 screenshot games_window_prize
+6852 chat: 【楓ヶ原】村が「村」に発展しました（村人6人）
+6860 screen none in PLAY, 496 s after the start
+6958 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 501 s after the start
+6968 bar: §e― 煌楽大通り（ストリップ） ―
+6972 screenshot games_window_auction_first
+6981 screen none in PLAY, 503 s after the start
+7053 chat: 【西ヶ原】村が「村」に発展しました（村人6人）
+7084 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 508 s after the start
+7098 screenshot games_window_auction
+7107 screen none in PLAY, 509 s after the start
+7163 bar: §e35枚――一声……
+7181 bar: §e35枚――二声……
+7190 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 513 s after the start
+7194 bar: §e― 天運大楼・王冠広場 ―
+7204 screenshot games_window_cup_first
+7213 screen none in PLAY, 514 s after the start
+7251 chat: 【柳ヶ原】村が「村」に発展しました（村人4人）
+7331 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 520 s after the start
+7345 screenshot games_window_cup
+7354 screen none in PLAY, 521 s after the start
+7436 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 525 s after the start
+7450 screenshot games_window_keno_first
+7454 bar: §e― 旧市街・天蓋街 ―
+7459 screen none in PLAY, 526 s after the start
+7577 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 532 s after the start
+7591 screenshot games_window_keno
+7600 screen none in PLAY, 533 s after the start
+7650 chat: 【樺沢】村が「村」に発展しました（村人5人）
+7650 chat: 【麦ヶ原】村が「村」に発展しました（村人7人）
+7689 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 538 s after the start
+7700 bar: §e― 天運大楼・王冠広場 ―
+7703 screenshot games_window_cage_first
+7712 screen none in PLAY, 539 s after the start
+7820 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 544 s after the start
+7834 screenshot games_window_cage
+7843 screen none in PLAY, 546 s after the start
+7933 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 550 s after the start
+7947 screenshot games_window_audit_first
+7956 screen none in PLAY, 551 s after the start
+8068 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 557 s after the start
+8082 screenshot games_window_audit
+8091 screen none in PLAY, 558 s after the start
+8174 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 562 s after the start
+8188 screenshot games_window_card_first
+8197 screen none in PLAY, 563 s after the start
+8210 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
+8313 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 569 s after the start
+8327 screenshot games_window_card
+8336 screen none in PLAY, 570 s after the start
+8423 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 575 s after the start
+8437 screenshot games_window_suite_first
+8438 bar: §e― 煌楽大通り（ストリップ） ―
+8446 screen none in PLAY, 576 s after the start
+8559 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 581 s after the start
+8573 screenshot games_window_suite
+8582 screen none in PLAY, 583 s after the start
+8668 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 587 s after the start
+8682 screenshot games_window_deed_first
+8683 bar: §e― 富嶺金融区 ―
+8691 screen none in PLAY, 588 s after the start
+8808 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY, 594 s after the start
+8822 screenshot games_window_deed
+8831 screen none in PLAY, 595 s after the start
+8850 chat: 【岩沢】村が「村」に発展しました（村人5人）
+8850 chat: 【麦沢】村が「村」に発展しました（村人4人）
+8906 finished: complete (metrogames only)
