@@ -196,16 +196,16 @@ jobs:
         if: github.event.inputs.mat == '1'
         timeout-minutes: 30
         run: |
-          W=$RUNNER_TEMP; ls -la $W/heap.hprof || exit 0
+          set +e +o pipefail; W=$RUNNER_TEMP; ls -la $W/heap.hprof || exit 0
           cd $W; f=$(curl -sSfL https://download.eclipse.org/mat/1.15.0/rcp/ | grep -oE 'MemoryAnalyzer-[0-9.]+-linux.gtk.x86_64.zip' | head -1); curl -sSfL --retry 5 -o mat.zip "https://download.eclipse.org/mat/1.15.0/rcp/${f:-MemoryAnalyzer-1.15.0.20231206-linux.gtk.x86_64.zip}"; unzip -q mat.zip
           sed -i 's/-Xmx[0-9]*m/-Xmx11g/' mat/MemoryAnalyzer.ini
-          q() { ./mat/ParseHeapDump.sh $W/heap.hprof "-command=$2" -format=txt -unzip org.eclipse.mat.api:query > $W/mat.log 2>&1 || tail -5 $W/mat.log; find $W/heap_Query -name '*.txt' | head -3; cat $(find $W/heap_Query -name '*.txt') | cut -c1-230 | head -n $3 > $GITHUB_WORKSPACE/$OUT/mat_$1.txt; rm -rf $W/heap_Query $W/heap_Query.zip; }
+          q() { ./mat/ParseHeapDump.sh $W/heap.hprof "-command=$2" -format=txt -unzip org.eclipse.mat.api:query > $W/mat.log 2>&1 || tail -5 $W/mat.log; find $W/heap_Query -name '*.txt' | head -3; { cat $(find $W/heap_Query -name '*.txt' | grep . || echo $W/mat.log) | cut -c1-230 | head -n $3; } > $GITHUB_WORKSPACE/$OUT/mat_$1.txt || true; rm -rf $W/heap_Query $W/heap_Query.zip; }
           q packages "dominator_tree -groupby BY_PACKAGE" 400
           q classes "dominator_tree -groupby BY_CLASS" 260
           q objects "dominator_tree" 200
           q jei "oql \"SELECT toString(r.recipeCategory) AS category, r.recipes.size AS recipes, r.@retainedHeapSize AS kept FROM mezz.jei.library.recipes.collect.RecipeTypeData r\"" 200
           q bakery "merge_shortest_paths net.minecraft.client.resources.model.ModelBakery" 60
-          ls -la $GITHUB_WORKSPACE/$OUT/mat_*
+          ls -la $GITHUB_WORKSPACE/$OUT/mat_* || true
       - name: Collect screenshots and notes
         if: always()
         run: |
