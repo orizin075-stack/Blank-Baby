@@ -285,6 +285,7 @@ public final class WorkshopTest {
                     if (flour < 8 || plates < 8 || alloy < 4 || bread < 1 || planks < 24 || meat < 8) {
                         r.failed.add(s.realm.style + ": flour " + flour + " bread " + bread + " plates " + plates + " alloy " + alloy + " planks " + planks + " meat " + meat);
                     }
+                    Realms.LOG.info("WORKSHOP-LAND {\"style\":\"{}\",\"steps\":\"{}\",\"people\":\"{}\"}", s.realm.style, steps(l, s.realm.center), s.people.stream().map(m -> wall(l, m)).toList());
                     if (s.people.stream().anyMatch(m -> dead(m))) {
                         r.failed.add(s.realm.style + ": one of them died of " + s.people.stream().filter(m -> dead(m)).map(m -> m.getLastDamageSource() == null ? "?" : m.getLastDamageSource().getMsgId() + " " + (m.getLastDamageSource().getEntity() == null ? "" : m.getLastDamageSource().getEntity().getType().toShortString())).toList());
                     }
@@ -407,6 +408,42 @@ public final class WorkshopTest {
             }
         }
         return most;
+    }
+
+    /** (r119) How high the steps of the land are where two of its pieces meet, and everywhere else (of a hundred blocks' length): a wall along such a line would be no land at all. */
+    private static String steps(ServerLevel l, BlockPos c) {
+        double[] sum = new double[16], tall = new double[16];
+        int[] n = new int[16];
+        for (int x = c.getX() - 40; x <= c.getX() + 40; x++) {
+            for (int z = c.getZ() - 40; z <= c.getZ() + 40; z += 2) {
+                for (int way = 0; way < 2; way++) {
+                    int a = way == 0 ? x : z, d = Math.abs(ground(l, x, z) - ground(l, way == 0 ? x - 1 : x, way == 0 ? z : z - 1));
+                    sum[a & 15] += d;
+                    tall[a & 15] += d > 1 ? 1 : 0;
+                    n[a & 15]++;
+                }
+            }
+        }
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < 16; i++) {
+            b.append(String.format(java.util.Locale.ROOT, "%d:%.2f/%.0f ", i, sum[i] / n[i], tall[i] * 100 / n[i]));
+        }
+        return b.toString().trim();
+    }
+
+    private static int ground(ServerLevel l, int x, int z) {
+        return l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+    }
+
+    /** Where one of them stands, and the heights of the ground to all four sides of him. */
+    private static String wall(ServerLevel l, Mob m) {
+        BlockPos p = m.blockPosition();
+        StringBuilder b = new StringBuilder(p.toShortString()).append(" on ").append(Workshop.id(l.getBlockState(p.below()))).append(" in ").append(Workshop.id(l.getBlockState(p)));
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            b.append(' ').append(d.getName().charAt(0)).append(ground(l, p.getX() + d.getStepX(), p.getZ() + d.getStepZ()) - p.getY()).append(',').append(ground(l, p.getX() + d.getStepX() * 2, p.getZ() + d.getStepZ() * 2) - p.getY())
+                .append(Workshop.id(l.getBlockState(p.relative(d))).equals("minecraft:air") ? "" : "=" + Workshop.id(l.getBlockState(p.relative(d))));
+        }
+        return b.append(" ticks ").append(l.isPositionEntityTicking(p)).append(" path ").append(m.getNavigation().getPath() == null ? "-" : m.getNavigation().getPath().getNodeCount() + (m.getNavigation().getPath().canReach() ? "" : "!")).append(" age ").append(m.tickCount).toString();
     }
 
     /** (r119) Why a wheel stands: what it reckons, and the water about it. */
