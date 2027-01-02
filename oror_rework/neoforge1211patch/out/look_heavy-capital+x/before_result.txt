@@ -1,0 +1,77 @@
+447 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+548 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+578 stand seed villagercraft-stand
+608 press selectWorld.create
+609 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+709 screenshot popup_ConfirmScreen
+709 press gui.yes
+710 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+739 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+739 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+739 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+739 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+739 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+739 chat: OrorTester has made the advancement [Suit Up]
+739 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+739 chat: OrorTester has made the advancement [Ice and Fire]
+740 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+749 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+770 screen none in LOADING
+773 heavy capital: planned to tick 5395
+779 chat: Your game mode has been updated to Creative Mode
+1000 at the capital 1056 79 -652
+1014 chat: Battle dimension backup completed.
+1398 chat: 【王都・北区】村が「村」に発展しました（村人7人）
+1398 chat: 【王都・北区】村が「村」に発展しました（村人6人）
+1617 chat: 【王都・北区】遠征隊（3名・戦力348）が「coliseum」（dungeons_arise）への遠征の準備を始めました
+1948 chat: 【王都・北西区】村が「村」に発展しました（村人3人）
+2022 chat: 【王都・北区】遠征隊（2名・戦力360）が「gingerbread town」（alexscaves）への遠征の準備を始めました
+2160 chat: 【王都・北区】遠征隊（2名・戦力380）がダンジョンへの遠征の準備を始めました
+2160 chat: 【王都・北区】遠征隊（3名・戦力567）が「wrought chamber」（mowziesmobs）への遠征の準備を始めました
+2430 PERF-WINDOW capital-road 04:50:57.797821650 04:51:23.104633100
+2430 PERF capital-road frame n 123 mean 202.8 p50 185.4 p95 321.0 p99 371.3 worst 387
+2430 PERF capital-road tick n 308 mean 87.1 p50 44.5 p95 91.1 p99 193.3 worst 4607
+2430 PERF-STALL capital-road 04:50:55.678787563 04:50:58.625865424 2947
+2430 PERF-STALL capital-road 04:51:09.691082619 04:51:14.297875012 4606
+2430 PERF-STALL capital-road 04:51:14.768202948 04:51:19.047356574 4279
+2430 PERF capital-road garbage render 47 MB/s server 42 MB/s, collections 7 in 397 ms of 25 s, heap 3122 of 10240 MB
+2430 PERF capital-road entities 123 [villager=65, kingdom_guard=24, trigger=10, hpj_11=4, stoneling=3, chicken=2, item=2, mk_42=2, mle_1934=2, sky_battleship=2, husk=1, lightning_dragon=1, lunaria=1, mimic=1]; drawn E: 12/123, B: 0, SD: 5; particles 1429; C: 111/3480 D: 8
+2430 PERF capital-road puffs [CampfireSmokeParticle=1286, PlayerCloudParticle=63, FlameParticle=30, UnopenedParticle=24, DustParticle=14, PixieDustParticle=12]
+2430 PERF capital-road sodium [Pools: Geometry 11/25 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=002, Recv=002, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00004 SNR=00000 STA=00002 DYN=00015 (DIR=00)]
+2435 PERF capital-road world overworld chunks 2411 entities 316 [villager=136, kingdom_guard=60, item=50, trigger=11, chicken=7, pixie=6, sheep=5, hpj_11=4, mimic=4, stoneling=3]
+2603 at the capital 1056 95 -354
+3149 chat: 【王都・南区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+3233 chat: 【王都・南区】遠征隊（4名・戦力464）が「mosque」（ati_structures）への遠征の準備を始めました
+3325 chat: 【王都・南東区】村が「村」に発展しました（村人17人）
+3968 chat: 【王都・南東区】遠征隊（3名・戦力348）が「illager homestead」（ati_structures）への遠征の準備を始めました
+3968 chat: 【王都・南区】村が「村」に発展しました（村人18人）
+3968 chat: 【王都・南区】村が「村」に発展しました（村人16人）
+3968 chat: 【王都・南西区】村が「町」に発展しました（村人27人）
+3968 chat: 【王都・南西区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+4035 PERF-WINDOW capital-court 04:52:18.087997483 04:52:43.089163741
+4035 PERF capital-court frame n 106 mean 232.2 p50 217.5 p95 342.8 p99 479.9 worst 491
+4035 PERF capital-court tick n 458 mean 37.2 p50 30.9 p95 55.6 p99 72.2 worst 2144
+4035 PERF-STALL capital-court 04:52:37.534696295 04:52:39.678762667 2144
+4035 PERF capital-court garbage render 46 MB/s server 53 MB/s, collections 3 in 198 ms of 25 s, heap 4426 of 10240 MB
+4035 PERF capital-court entities 78 [kingdom_guard=28, villager=13, item=10, imperial_guard=5, hpj_11=4, toretoise=3, bl_132=2, mimic=2, stoneling=2, homura=1, juno=1, mk_42=1, mle_1934=1, player=1]; drawn E: 8/78, B: 0, SD: 5; particles 1647; C: 276/5328 D: 8
+4035 PERF capital-court puffs [CampfireSmokeParticle=1614, PixieDustParticle=14, SmokeParticle=6, DustParticle=5, FlameParticle=4, BubbleColumnUpParticle=3, SuspendedParticle=1]
+4035 PERF capital-court sodium [Pools: Geometry 27/84 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=004, Recv=004, TS (N0,S) NL=06 TrN=01 TrS=G006/D000, N=00010 SNR=00004 STA=00004 DYN=00090 (DIR=00)]
+4035 PERF capital-court world overworld chunks 3118 entities 640 [villager=277, kingdom_guard=141, item=76, falling_block=29, imperial_guard=18, hpj_11=9, chicken=7, sheep=7, horse=6, mimic=6]
+4040 at the capital 1116 162 -213
+4047 chat: 【王都・南東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
+4392 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
+4582 chat: 【王都・南区】遠征隊（6名・戦力1086）が「rotten log」（ati_structures）への遠征の準備を始めました
+4582 chat: 【王都・南区】遠征隊（5名・戦力684）がダンジョンへの遠征の準備を始めました
+4767 chat: 【王都・南東区】村が「村」に発展しました（村人10人）
+5166 chat: 【王都・南東区】遠征隊が「illager homestead」（ati_structures）へ出発しました
+5640 PERF-WINDOW capital-above 04:53:38.254030362 04:54:03.286311149
+5640 PERF capital-above frame n 171 mean 145.5 p50 135.2 p95 213.1 p99 230.6 worst 285
+5640 PERF capital-above tick n 501 mean 36.8 p50 34.7 p95 57.4 p99 74.2 worst 105
+5640 PERF capital-above garbage render 73 MB/s server 90 MB/s, collections 4 in 163 ms of 25 s, heap 4670 of 10240 MB
+5640 PERF capital-above entities 141 [villager=76, trigger=21, kingdom_guard=18, horse=5, chicken=4, mle_1934=4, hpj_11=3, mimic=2, sheep=2, bl_132=1, cow=1, evoker=1, mk_42=1, player=1]; drawn E: 1/141, B: 0, SD: 5; particles 2805; C: 205/5784 D: 8
+5640 PERF capital-above puffs [CampfireSmokeParticle=2805]
+5640 PERF capital-above sodium [Pools: Geometry 20/47 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G002/D000, N=00018 SNR=00000 STA=00003 DYN=00030 (DIR=00)]
+5641 PERF capital-above world overworld chunks 3428 entities 696 [villager=326, kingdom_guard=121, item=81, falling_block=26, trigger=24, chicken=16, sheep=14, hpj_11=12, mimic=9, imperial_guard=7]
+5665 heavy: done
+5768 chat: 【王都・南区】遠征隊が「rotten log」（ati_structures）へ出発しました
+6165 finished: complete (heavy capital)
