@@ -59,7 +59,7 @@ class _Fit:
         own=s.xx(k,k)-sum(c*s.xx(o,k) for o,c in zip(others,w))                      # what of k is not said by the others already
         if own<1e-6*s.xx(k,k) or own<.5:return f[0][k],9.0
         return f[0][k],math.sqrt((f[1]/f[2]+1e-4)/own)
-def compare(days):
+def compare(days,policy=57):
     """days [(what was there, how it felt)] of one village -> {thing, place or weather: {'is': because, worse, luck, unknown or either, 'by': how much, 'with',
     'without': on how many of the days it is told by, 'or': [the others it may be as well], 'since': the day since which, 'was': how much it did before}}"""
     ks=list(dict.fromkeys(k for h,_ in days for k in h[1:4]));there={k:[float(k in h[1:4]) for h,_ in days] for k in ks};turn={};life=[]      # life: the days since which all its days are otherwise, whatever is there
@@ -115,10 +115,17 @@ def compare(days):
         else:shaky=()
         break
     out={};whole={}
-    some=[[c for c in columns if c[0] in ps] for ps in ({h[i] for h,_ in days} for i in (1,2,3))];b=f.fit([c for q in some for c in q[1:] if sum(columns[c])>0]+base)
-    if b:
-        for q in some:
-            v={c:b[0].get(c,0.0) for c in q};z=sorted(v.values());m=(z[(len(z)-1)//2]+z[len(z)//2])/2;whole.update({c:x-m for c,x in v.items()})
+    some=[[c for c in columns if c[0] in ps] for ps in ({h[i] for h,_ in days} for i in (1,2,3))]
+    def weigh(fit,groups,into):
+        """all things at once: how much each does against the middle one of its kind (of a place there is one every day)"""
+        b=fit.fit([c for q in groups for c in q[1:] if sum(fit.raw[c])>0]+[c for c in fit.names if c[0]==ALL])
+        for q in groups if b else ():
+            v={c:b[0].get(c,0.0) for c in q};z=sorted(v.values());m=(z[(len(z)-1)//2]+z[len(z)//2])/2
+            for c,x in v.items():into.setdefault(c,[]).append(x-m)
+    f.raw=columns;weigh(f,some,whole)
+    def alone(k):
+        """r57: were nothing else otherwise than before, would it hold? {(k, 0): how much until it changed last, (k, 1): since; or only (k, 1)}"""
+        at=turn[k][-1] if k in turn else 0;cs={**{(x,0):there[x] for x in ks if x!=k},**({(k,0):[q if i<at else 0.0 for i,q in enumerate(there[k])]} if at else {}),(k,1):[q if i>=at else 0.0 for i,q in enumerate(there[k])]};g=_Fit(days,cs);g.raw=cs;out={};weigh(g,[[c for c in cs if c[0] in ps] for ps in ({h[i] for h,_ in days} for i in (1,2,3))],out);return {c:x[0] for c,x in out.items() if c[0]==k}
     for k in ks:
         c=last(k);d,e=f.look(c,found);a,b=count(c);x={'is':'unknown','by':round(d,3),'with':a,'without':b}
         if c in found:
@@ -127,11 +134,16 @@ def compare(days):
                 if o in found or o[0]==ALL or o!=last(o[0]):continue
                 if not sure(c,[*[q for q in found if q!=c],o],2.0) and sure(o,[q for q in found if q!=c]) and (f.look(o,[q for q in found if q!=c])[0]>0)==(d>0):alike.append(o[0])      # as good, or as bad: not that the hill is bad where the pond is good
             if alike:x.update({'is':'either','or':sorted(alike)})
-            elif c in whole and whole[c]*(1 if d>0 else -1)<STANDS:x['is']='unknown'      # weighed once more, all things at once: it is not this one
+            elif any(y*(1 if d>0 else -1)<STANDS for y in whole.get(c,())):x['is']='unknown'      # weighed once more, all things at once: it is not this one
             elif k in shaky:x.update({'is':'unknown','shaky':True})      # it looks as if this had changed, and is not sure yet: then it does not say that it still holds
         elif min(a,b)>=EACH and abs(d)+2*e<NOTHING:x['is']='luck'
         if k in turn:
             w=(k,c[1]-1);x['since']=turn[k][-1];x['was']=round(f.look(w,found)[0],3)
+        if policy>56 and ('since' in x or x['is'] in ('because','worse')):      # what it says for sure it weighs once more, by itself
+            q=alone(k);n_,o_=q.get((k,1),0.0),q.get((k,0));good=x['is']=='because';bad=x['is']=='worse'
+            if 'since' in x and o_ is not None:x['was']=round(o_,3)
+            if good and n_<STANDS or bad and n_>-STANDS or 'since' in x and (o_ is None or abs(n_-o_)<NOTHING or x['is']=='luck' and abs(n_)>=NOTHING):
+                x.pop('since',None);x.pop('was',None);x.update({'is':'unknown','with':int(sum(there[k])),'without':len(days)-int(sum(there[k]))});x.pop('shaky',None);x.pop('or',None)
         out[k]=x
     for k,x in list(out.items()):
         for o in x.get('or',()):
@@ -150,9 +162,9 @@ class Knows:
         s.days=list(s.vs.get(name,()))
         for v in sorted(s.vs,key=s.last.get):                         # of two villages the one it was in last is what it goes by
             ds=s.vs[v]
-            if v!=name:s.old.update({k:x for k,x in compare(ds).items() if x['is'] in ('because','worse','luck')})
+            if v!=name:s.old.update({k:x for k,x in compare(ds,s.policy).items() if x['is'] in ('because','worse','luck')})
         s._look();return s
-    def _look(s):n=len(s.days)//EVERY*EVERY;s.here=compare(s.days[:n]) if n else {}
+    def _look(s):n=len(s.days)//EVERY*EVERY;s.here=compare(s.days[:n],s.policy) if n else {}
     def lived(s,here,felt):
         s.days.append((here,felt))
         if len(s.days)%EVERY==0:s._look()

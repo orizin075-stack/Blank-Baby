@@ -38,7 +38,7 @@ HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/
 import luck_study as Z
 from luck_study import Q,S,R,L,M,P,V,W,H,T,D,newborn,stranger,tally,paired,_copy,_heart,_events,_audits,Person,journal,clauses,parts,BACK,VILLAGE
 from tukuyo_g4 import causes as C
-SEED='r57 judge';KINDS=Z.KINDS
+SEED='r57 judge 2';KINDS=Z.KINDS
 def seeds(n,what=''):Z.SEED=SEED;return Z.seeds(n,what)
 def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enumerate(seeds(n,what)) if k%m==i-1]
 def life(sd,days=200,cls=P.Stay,frm=None,before=(),folk=None):

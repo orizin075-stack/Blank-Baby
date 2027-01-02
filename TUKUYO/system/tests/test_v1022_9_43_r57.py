@@ -20,6 +20,15 @@ def test_what_it_stands_by_neither_good_days_nor_hard_ones_change():
                     big=any(abs(z)>0 for z in q[5].values());seen[big]+=1
                     if q[1]>0 or 'looks_back' not in x.steps[-1]:assert not big
         assert seen[0]
+def test_a_day_without_regret_does_not_pull_it_back_to_how_it_was_born():
+    from tukuyo_v977.whole_state import _chose
+    s=BORN();s['core_values'].update(relationship=.8,integrity=.5);n=s['update_seq'];a=_chose(copy.deepcopy(s),.9,.3,{'people':0.0,'word':-0.0});assert a['core_values']==s['core_values'] and a['update_seq']==n+1
+    b=_chose(copy.deepcopy(s),.9,.3,{'people':.001});assert b['core_values']['integrity']>.5                      # before r57 every such day had something in it, and settled them
+def test_what_it_says_for_sure_holds_with_and_without_what_it_thinks_of_its_whole_life():
+    was=J.SEED;J.SEED='r57 judge'
+    try:x=J.life(J.seeds(400,'said')[318],200)                     # the child of the first judgement (section 5.6)
+    finally:J.SEED=was
+    assert C.compare(x.knows.days)['灯り']['is']=='unknown'
 def test_it_regrets_a_promise_whose_breaking_still_hurts():
     x=one({0:ask(1,2,1),1:{'chance':3}},hard=2.0,moves=False);x.live();x.soul['core_values']['survival']=.87;r=x.live();assert r['did']=='chance' and r.get('broke') and x.w['people'][1]['against']>1
     a=x._looks_back(None,{},{},0.0);assert a.get('word',0)<0 and a.get('people',0)<0 and a.get('self',0)>0      # it gave them up for itself: that it regrets

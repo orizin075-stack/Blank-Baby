@@ -372,6 +372,7 @@ def _chose(s,v,imp,weighed):
     """law 10: the values after days chosen so, which felt so"""
     if not _weighed(weighed):raise ValueError('SOUL_WEIGHED')
     s['update_seq']+=1;cv=s['core_values']
+    if not any(weighed.values()):return s                        # r57: it regrets nothing of what it chose: such a day leaves them as they are (before r57 no such day was written down)
     for k,x0 in TEMPERAMENT.items():
         if k in cv:cv[k]=x0+(cv[k]-x0)*(1-SETTLE)
     for k,x in sorted(weighed.items()):y=cv[WEIGHED[k]];cv[WEIGHED[k]]=min(0.99,max(0.01,y+CHOICE_RATE*float(v)*float(imp)*x*4*y*(1-y)))
