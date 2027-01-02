@@ -157,7 +157,7 @@ final class Perf {
         }
         Look.note(String.format(Locale.ROOT, "PERF %s garbage render %.0f MB/s server %.0f MB/s, collections %d in %d ms of %.0f s, heap %d of %d MB", what, (threads().getThreadAllocatedBytes(renderThread) - allocR) / 1e6 / s,
             serverThread == 0 ? 0 : (threads().getThreadAllocatedBytes(serverThread) - allocS) / 1e6 / s, gcN, gcMs, s, (r.totalMemory() - r.freeMemory()) >> 20, r.maxMemory() >> 20));
-        for (String q : new String[] {"LandReady.notYet", "StartsReady.spared", "StartsReady.orders", "StartsReady.waited", "EntityLoads.opened", "EntityLoads.most", "BlockSearch.looked", "BlockSearch.nothing", "BlockSearch.notYet", "TemplateRest.told"}) {
+        for (String q : new String[] {"LandReady.notYet", "StartsReady.spared", "StartsReady.orders", "StartsReady.waited", "BlockSearch.looked", "BlockSearch.nothing", "BlockSearch.notYet", "TemplateRest.told"}) {
             try {
                 java.lang.reflect.Field f = Class.forName("jp.oror.reborn.perf." + q.substring(0, q.indexOf('.'))).getDeclaredField(q.substring(q.indexOf('.') + 1));
                 f.setAccessible(true);

@@ -185,7 +185,8 @@ public final class WorkshopTest {
                 if (now - r.since < 260) {                              // the water has to come down the race, and the wheel looks at it every three seconds
                     return;
                 }
-                // (r119: the clock runs ten times as fast here, and the land about a place may not be awake yet: its water waits) until the wheels turn, two minutes at the most
+                // (r119: a sprint left over from the trial before: in it the game opens one piece of new land in four ticks, and water runs on none that is not open) at the ordinary pace, until the wheels turn, two minutes at the most
+                l.getServer().tickRateManager().stopSprinting();
                 if (now - r.since < 2400 && r.sites.stream().anyMatch(s -> s.lot != null && speed(l, s, "large_water_wheel") == 0)) {
                     return;
                 }
