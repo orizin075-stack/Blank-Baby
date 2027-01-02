@@ -141,8 +141,9 @@ def compare(days):
 
 class Knows:
     """what it holds of what lies about: in the village where it is, by its days there; for what it does not know there yet, as it was in the last one"""
-    v=2;modern=False;policy=56                                    # modern: as the line made outside compared (policies 47 to 55)
-    def __init__(s,before=()):
+    v=2;modern=False;policy=57                                    # modern: as the line made outside compared (policies 47 to 55)
+    def __init__(s,before=(),policy=None):
+        if policy:s.policy=policy
         s.old={};s.days=[];s.here={};s.vs={};s.last={}
         for i,(v,h,x) in enumerate(before):s.vs.setdefault(v,[]).append((h,x));s.last[v]=i
     def at(s,name):

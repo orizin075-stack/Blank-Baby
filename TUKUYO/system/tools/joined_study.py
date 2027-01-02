@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """r56: two lines in one - is what each did well still there, and does what it is meet in what it does? (criteria B1-B14, evidence_gen4/TWO_LINES_R56_2027-01-02.md section 4)
+r57: does only what it regrets move what it holds dear, and what does that do to it? (criteria C1-C7, evidence_gen4/REGRET_R57_2027-01-02.md section 4; C3 and C4 by
+evidence_gen4/data/growing_study_2027-01-02.py)
 
   joined_study.py --part said|knows|turned|parts|moods|lines|curious|after --shard I/N --out part.json
   joined_study.py --part both --out part.json
-  joined_study.py --part before --individual R46_DIR --old R46_TREE --other R55_TREE --work NEW --out part.json --runtime-trust-file F
+  joined_study.py --part before --individual R46_DIR --old R46_TREE --other R55_TREE --last R56_TREE --work NEW --out part.json --runtime-trust-file F
   joined_study.py --part readers|screen --work NEW --out part.json --runtime-trust-file F
   joined_study.py --part lessons --kind KIND --shard I/16 --old R46_TREE --out part.json
   joined_study.py --part life|broken|cuts --individual DIR --work NEW --out part.json --runtime-trust-file F
@@ -16,6 +18,8 @@ said      400 children, half of them in a second village as well: every clause o
 knows     400 villages, in some of which things turn one day: what they hold of everything after 50, 70, 100, 200 and 300 days, by the world as it is then
 turned    768 villages where a thing is good or bad for 120 days and then another: what they hold of it afterwards; the same child, did it not go to see
 both      two things that are always there together, one of which does it: 240 worlds; and with days on which they are apart
+lives     200 children, 400 days by 56 and by 57: what moved what they hold dear and which way, how they lived, how far apart they are; and the same child with three
+          other lucks from its 200th day on: how much of what it is after 200 days more is because of who it was
 curious   160 children born little curious and very curious: how often they go to see
 parts     80 children after 120 days, 60 days more, every day also lived without one of its parts, or with its heart pushed to its ends: does what it does, or for
           whom, change? The one closest to it in great danger, itself with next to nothing: what it does, and without which part it would not
@@ -34,14 +38,14 @@ HERE=Path(__file__).resolve().parents[1];sys.path[:0]=[str(HERE/'src'),str(HERE/
 import luck_study as Z
 from luck_study import Q,S,R,L,M,P,V,W,H,T,D,newborn,stranger,tally,paired,_copy,_heart,_events,_audits,Person,journal,clauses,parts,BACK,VILLAGE
 from tukuyo_g4 import causes as C
-SEED='r56 judge';KINDS=Z.KINDS
+SEED='r57 judge';KINDS=Z.KINDS
 def seeds(n,what=''):Z.SEED=SEED;return Z.seeds(n,what)
 def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enumerate(seeds(n,what)) if k%m==i-1]
 def life(sd,days=200,cls=P.Stay,frm=None,before=(),folk=None):
     n,e=P.place(sd);return P.go(cls(n,e,*(frm[:2] if frm else (newborn(),H.AT_FIRST)),folk,remembers=frm[2] if frm else (),knows=C.Knows(before)),days)
 def record(stays):
     out={};n=0
-    for x in stays:out[x.name]={'seed':0,'stays':[{'from':n,'lived':len(x.lived),'days':x.steps,'knows':True,'policy':56}],'w':x.w};n+=len(x.lived)
+    for x in stays:out[x.name]={'seed':0,'stays':[{'from':n,'lived':len(x.lived),'days':x.steps,'knows':True,'policy':P.NOW}],'w':x.w};n+=len(x.lived)
     return dict(sorted(out.items()))
 
 # ------------------------------------------------------------------ every clause
@@ -192,16 +196,36 @@ def part_both(a):
 # ------------------------------------------------------------------ the two lines it was made from
 def line(policy):
     from tukuyo_g4 import dear as D
-    return C.Knows() if policy==P.NOW else D.Knows((),policy>46,max(47,policy))
+    return C.Knows((),policy) if policy in D.OURS else D.Knows((),policy>46,max(47,policy))
 def part_lines(a):
     rows=[]
     for k,sd in shard(a,200,'lines'):
         row={}
-        for p in (46,55,56):
+        for p in (46,55,56,57):
             n,e=P.place(sd);x=P.Stay(n,e,newborn(),H.AT_FIRST,knows=line(p));hungry=0
             for _ in range(200):x.live();hungry+=x.w['stores']<=0
             g=danger(x,False) or {};row[p]=[sum(r['felt'] for r in x.steps),sum(len(r.get('broke',())) for r in x.steps),hungry,sum(x._here(q) for q in range(4)),g.get('does')]
-        rows.append([row[p] for p in (46,55,56)])
+        rows.append([row[p] for p in (46,55,56,57)])
+    return {'rows':rows}
+def part_lives(a):
+    rows=[];dear_=lambda q:sum(math.log(max(1e-9,c[f'p{i}']/c['self'])) for c in (M.cares(q.soul,M.PLENTY/2,q.rel),) for i in range(1,4))/3
+    class Luck(P.Folk):
+        def brings(s,t,w):return V.day(s.seed if t<200 else s.luck,t)
+    for k,sd in shard(a,200,'lives'):
+        row={}
+        for pol in (56,57):
+            n,e=P.place(sd);x=P.Stay(n,e,newborn(),H.AT_FIRST,knows=C.Knows((),pol));hungry=longest=moved=without=0;way=Counter()
+            for t in range(400):
+                m=len(x.lived);x.live();hungry+=x.w['stores']<=0;longest=max(longest,x.w['empty'])
+                for q in x.lived[m:]:
+                    if q[0]=='chose' and q[3].endswith('/chose'):
+                        big=any(abs(z)>0 for z in q[5].values());moved+=big;without+=big and (q[1]>0 or 'looks_back' not in x.steps[-1]);z=q[1]*q[5].get('people',0.0)
+                        if abs(z)>.02:way['to them' if z>0 else 'from them']+=1
+                if t==199:y0=copy.deepcopy(x);at=dear_(x)
+            others=[]
+            for l in range(3):y=copy.deepcopy(y0);y.folk=Luck(sd);y.folk.luck=seeds(200*3,'other lucks')[3*k+l];P.go(y,200);others.append(dear_(y))
+            v=x.soul['core_values'];row[pol]={'felt':sum(r['felt'] for r in x.steps),'broke':sum(len(r.get('broke',())) for r in x.steps),'hungry':hungry,'longest':longest,'moved':moved,'moved_without_regret':without,'to_them':way['to them'],'from_them':way['from them'],'values':[v[q] for q in ('relationship','integrity','survival','truthfulness')],'people':[at,dear_(x)],'others':others}
+        rows.append([row[56],row[57]])
     return {'rows':rows}
 def part_curious(a):
     rows=[]
@@ -325,21 +349,23 @@ OUTSIDE="""import sys,json;sys.path[:0]=['src','tools'];from pathlib import Path
 from tukuyo_g4 import promises as P,playing as G
 d=Path(sys.argv[1]);x=P.draft(d,1,'先生');G.village(x,lambda q:'1',lambda l:None,'先生',12);P.keep(d,x);print(json.dumps({'days':len(x.steps)}))"""
 def part_before(a):
-    """a stay as r45, r46 and every policy of the line made outside lived it is the same to the byte; an individual of r46 and one of r55 hold, with what they told then, and go on"""
+    """a stay as r45, r46, every policy of the line made outside and r56 lived it is the same to the byte; an individual of r46, of r55 and of r56 hold, with what they told then, and go on"""
     import shutil
     code="import sys,json;sys.path[:0]=['src','tools'];from story_study import *;from tukuyo_g4 import dear as D\nfor s in range(%d):\n for k in (%s):\n  n,e=P.place(9000+s);e['w'].update({'schedule':'changing'} if 'knows' in k and getattr(k['knows'],'policy',0)>51 and s%%2 else {});x=P.go(P.Stay(n,e,newborn(),H.AT_FIRST,**k),150);print(json.dumps([x.steps,x.lived,x.soul,x.heart,x.w],sort_keys=True))"
     run=lambda tree,n,ks:subprocess.run([sys.executable,'-B','-c',code%(n,ks)],cwd=tree,capture_output=True,text=True,timeout=900)
     ps=','.join("{'knows':D.Knows((),True,%d)}"%p for p in (47,48,49,50,51,52,53,55));o46,n46,o55,n55=(run(t,n,k) for t,n,k in ((a.old,40,"{},{'knows':D.Knows()}"),(HERE,40,"{},{'knows':D.Knows((),False,46)}"),(a.other,16,ps),(HERE,16,ps)));alike=lambda p,q:p.returncode==q.returncode==0 and p.stdout==q.stdout and len(p.stdout)>10**5
-    same={'r45 and r46':alike(o46,n46),'the eight policies of r47 to r55':alike(o55,n55)};out={}
-    o=_copy(a,'r46',canon=False);made={'r46':o};d=a.work/'r55';trust=a.other.parent/'deliverables'/'TUKUYO_TRUST_ANCHOR.txt'
-    def then(*z):r=subprocess.run([sys.executable,'-B','run_tukuyo.py','--runtime-trust-file',str(trust),'--data',str(d),*map(str,z)],cwd=a.other,capture_output=True,text=True,timeout=900);assert r.returncode==0,r.stdout[-400:]+r.stderr[-400:]
-    for z in (('init',),('g4-village','--seed',31,'--days',150),('g4-village','--seed',34,'--days',60,'--changing'),('g4-story','--tell','先生')):then(*z)
-    r=subprocess.run([sys.executable,'-B','-c',OUTSIDE,str(d)],cwd=a.other,capture_output=True,text=True,timeout=900);assert r.returncode==0,r.stderr[-500:]
-    then('g4-story','--tell','先生');made['r55']=S.One(HERE,d,a.trust) if hasattr(S,'One') else L.LS.One(HERE,d,a.trust)
+    o56,n56=run(a.last,40,"{'knows':__import__('tukuyo_g4.causes',fromlist=['x']).Knows()},"),run(HERE,40,"{'knows':__import__('tukuyo_g4.causes',fromlist=['x']).Knows((),56)},");same={'r56':alike(o56,n56),'r45 and r46':alike(o46,n46),'the eight policies of r47 to r55':alike(o55,n55)};out={}
+    made={'r46':_copy(a,'r46',canon=False)}
+    for who,tree in (('r55',a.other),('r56',a.last)):
+        d=a.work/who;trust=tree.parent/'deliverables'/'TUKUYO_TRUST_ANCHOR.txt'
+        def then(*z):r=subprocess.run([sys.executable,'-B','run_tukuyo.py','--runtime-trust-file',str(trust),'--data',str(d),*map(str,z)],cwd=tree,capture_output=True,text=True,timeout=900);assert r.returncode==0,r.stdout[-400:]+r.stderr[-400:]
+        for z in (('init',),('g4-village','--seed',31,'--days',150),('g4-village','--seed',34,'--days',60,'--changing'),('g4-story','--tell','先生')):then(*z)
+        r=subprocess.run([sys.executable,'-B','-c',OUTSIDE,str(d)],cwd=tree,capture_output=True,text=True,timeout=900);assert r.returncode==0,r.stderr[-500:]
+        then('g4-story','--tell','先生');made[who]=L.LS.One(HERE,d,a.trust,init=False)
     for who,o in made.items():
-        es=P.Store(o.d).load()['entries'];was={n:[json.dumps(z,sort_keys=True) for z in e['stays']] for n,e in es.items()};pol={z.get('policy') for e in es.values() for z in e['stays']};tl=json.dumps(T.Store(o.d).load()['entries']['mine']['tellings'],sort_keys=True);au=_audits(o);ok=[o('g4-village','--seed',s_,'--days',60).get('ok') for s_ in ((5,31,34) if who=='r55' else (5,))]
+        es=P.Store(o.d).load()['entries'];was={n:[json.dumps(z,sort_keys=True) for z in e['stays']] for n,e in es.items()};pol={z.get('policy') for e in es.values() for z in e['stays']};tl=json.dumps(T.Store(o.d).load()['entries']['mine']['tellings'],sort_keys=True);au=_audits(o);ok=[o('g4-village','--seed',s_,'--days',60).get('ok') for s_ in ((5,) if who=='r46' else (5,31,34))]
         es=P.Store(o.d).load()['entries'];kept=all([json.dumps(z,sort_keys=True) for z in es[n]['stays'][:len(zs)]]==zs for n,zs in was.items());t=o('g4-story','--tell','先生');now=T.Store(o.d).load()['entries']['mine']['tellings'];after=_audits(o);out[who]={'had_lived_by':sorted(map(str,pol)),'audits':au,'goes_on':all(ok),'its_older_days_are_as_they_were':kept,'and_what_it_told':json.dumps(now[:-1],sort_keys=True)==tl,'tells_as_now':(t['story'].get('looked') or {}).get('policy')==P.NOW,'audits_after':after}
-    return {'ok':all(same.values()) and all(all(v['audits'].values()) and all(v['audits_after'].values()) and all(v[q] for q in ('goes_on','its_older_days_are_as_they_were','and_what_it_told','tells_as_now')) for v in out.values()) and out['r55']['had_lived_by']==['55'] and out['r46']['had_lived_by']==['None'],'the_same_as_before_to_the_byte':same,'individuals':out}
+    return {'ok':all(same.values()) and all(all(v['audits'].values()) and all(v['audits_after'].values()) and all(v[q] for q in ('goes_on','its_older_days_are_as_they_were','and_what_it_told','tells_as_now')) for v in out.values()) and out['r55']['had_lived_by']==['55'] and out['r56']['had_lived_by']==['56'] and out['r46']['had_lived_by']==['None'],'the_same_as_before_to_the_byte':same,'individuals':out}
 def part_screen(a):
     Z.SEED=SEED;return Z.part_screen(a)
 
@@ -362,7 +388,12 @@ def join(a):
     w_=[x for p in of('turned') for x in p['walks']]
     if w_:out['went_to_see']={'walks_in_160_days':round(st.mean(x[0] for x in w_),2),'felt_against_staying_at_home':paired([x[1] for x in w_],[0.0]*len(w_))}
     lr=rows('lines')
-    if lr:out['lines']={'children':len(lr),**{n:{**{q:round(st.mean(r[i][j] for r in lr),2) for j,q in enumerate(('felt','broke','hungry','friends'))},'helps_the_dearest':sum(r[i][4]=='helps' for r in lr)} for i,n in enumerate(('r46','r55','now'))},**{f'now_against_{n}':{q:paired([r[2][j] for r in lr],[r[i][j] for r in lr]) for j,q in enumerate(('felt','broke','hungry','friends'))} for i,n in enumerate(('r46','r55'))}}
+    if lr:out['lines']={'children':len(lr),**{n:{**{q:round(st.mean(r[i][j] for r in lr),2) for j,q in enumerate(('felt','broke','hungry','friends'))},'helps_the_dearest':sum(r[i][4]=='helps' for r in lr)} for i,n in enumerate(('r46','r55','r56','now'))},**{f'now_against_{n}':{q:paired([r[3][j] for r in lr],[r[i][j] for r in lr]) for j,q in enumerate(('felt','broke','hungry','friends'))} for i,n in enumerate(('r46','r55','r56'))}}
+    li=rows('lives')
+    if li:
+        me=lambda w,f:round(st.mean(f(r[w]) for r in li),3)
+        def spread(w):within=st.mean(st.variance(r[w]['others']) for r in li);between=max(0.0,st.variance([st.mean(r[w]['others']) for r in li])-within/3);return {'how_far_apart_after_400_days':round(st.stdev(r[w]['people'][1] for r in li),3),'because_of_who_it_was':round(between/(between+within),3)}
+        out['lives']={'children':len(li),**{n:{**{q:me(w,lambda x:x[q]) for q in ('felt','broke','hungry','longest','moved')},'moved_without_regret':sum(r[w]['moved_without_regret'] for r in li),'children_moved_to_them':sum(r[w]['to_them']>r[w]['from_them'] for r in li),'children_moved_from_them':sum(r[w]['to_them']<r[w]['from_them'] for r in li),'values':[me(w,lambda x:x['values'][i]) for i in range(4)],'values_from_to':[min(min(r[w]['values']) for r in li),max(max(r[w]['values']) for r in li)],**spread(w)} for w,n in enumerate(('r56','now'))},'now_less_r56':{q:paired([r[1][q] for r in li],[r[0][q] for r in li]) for q in ('felt','broke','hungry')}}
     cr=rows('curious')
     if cr:out['curious']={'children':len(cr),'walks_of_the_less_curious':round(st.mean(r[0] for r in cr),2),'of_the_more_curious':round(st.mean(r[1] for r in cr),2)}
     ar=rows('after')
@@ -379,8 +410,10 @@ def join(a):
     out.update({k:of(k) for k in ('readers','life','broken','cuts','before','screen','laws')});out['criteria']=criteria(out,of,lk);a.out.write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n',encoding='utf-8');print(json.dumps(out['criteria']))
 def criteria(o,of,lk):
     s,k,t,b,p,m=(o.get(x) or {} for x in ('said','knows','turned','both','parts','moods'));one=lambda q,n=1:len(of(q))>=n and all(z['ok'] for z in of(q));c={};T4=('0.25>-0.25','0.2>0.0','0.1>-0.1','-0.15>0.0')
-    c['B1_before']=one('before')
-    l,n6,n5=(o['lines'],o['lines']['now_against_r46'],o['lines']['now_against_r55']);c['B2_both_lines']=l['children']==200 and n6['broke']['to']<-1.5 and n5['broke']['to']<1.0 and n6['felt']['from']>-.4 and n5['felt']['from']>-.6 and n6['hungry']['to']<3
+    c['C1_before']=one('before');li=o['lives'];L0,L1=li['r56'],li['now'];n=li['children'];c['C2_only_regret']=n==200 and L1['moved_without_regret']==0 and L1['moved']>1 and min(L1['children_moved_to_them'],L1['children_moved_from_them'])>=.25*n
+    c['C5_not_stubborn_to_its_own_harm']=L1['felt']>=.92*L0['felt'] and L1['hungry']<=L0['hungry']+15 and L1['longest']<=14 and L1['broke']<=L0['broke']+1 and L1['values_from_to'][0]>=.05 and L1['values_from_to'][1]<=.97
+    c['C6_still_itself']=L1['how_far_apart_after_400_days']>=.4*L0['how_far_apart_after_400_days'] and L1['because_of_who_it_was']>=L0['because_of_who_it_was']-.10
+    l,n6,n5=(o['lines'],o['lines']['now_against_r56'],o['lines']['now_against_r55']);c['B2_against_r56']=l['children']==200 and n6['broke']['to']<1.0 and n6['felt']['from']>-1.0 and n6['hungry']['to']<5;o['B2_as_it_was_for_r56']=bool(o['lines']['now_against_r46']['broke']['to']<-1.5 and n5['broke']['to']<1.0 and o['lines']['now_against_r46']['felt']['from']>-.4 and n5['felt']['from']>-.6 and o['lines']['now_against_r46']['hungry']['to']<3)
     c['B3_words']=s.get('children')==400 and s['clauses'][0]==s['clauses'][1]>=2000 and s['clauses_after_a_second_village'][0]==s['clauses_after_a_second_village'][1]>=1000 and s['said_to_have_turned']>=20
     c['B4_wrong']=all(k[d]['wrong_share']<=6 for d in ('50','70')) and all(k[d]['wrong_share']<=5 for d in ('100','200','300')) and all(k[d][q]>=90 for d in ('200','300') for q in ('good_known','bad_known')) and k['200']['nothing_known']>=95 and k['turned_villages']>=60
     r=lambda w,d:t[w][d].get('right',0)/192;c['B5_turned']=set(t)==set(T4) and all(sum(t[w][160].values())==192 for w in T4) and all(r(w,160)>=.9 and r(w,60)>=.75 and t[w]['says_since'].get('within 25 days of it',0)>=.85*192 for w in T4[:3]) and o['turned_goes']['after']<=35
@@ -394,9 +427,9 @@ def criteria(o,of,lk):
     c['B13_individuals']=one('life',3) and one('screen') and one('broken') and one('cuts');c['B14_laws']=one('laws');return c
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);path=lambda p:Path(p).resolve();ap.add_argument('--part',choices=[k[5:] for k in globals() if k.startswith('part_')]);ap.add_argument('--shard',default='1/1');ap.add_argument('--kind',choices=KINDS);ap.add_argument('--quick');ap.add_argument('--out',type=path,required=True);ap.add_argument('--work',type=Path);ap.add_argument('--join',nargs='+',type=path);ap.add_argument('--individual',type=path);ap.add_argument('--old',type=path);ap.add_argument('--other',type=path);ap.add_argument('--villages',type=lambda s:[tuple(map(int,x.split(':'))) for x in s.split(',')],default=[(21,200),(22,200)]);ap.add_argument('--runtime-trust-file',dest='trust',type=path);a=ap.parse_args();t=time.time()
+    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);path=lambda p:Path(p).resolve();ap.add_argument('--part',choices=[k[5:] for k in globals() if k.startswith('part_')]);ap.add_argument('--shard',default='1/1');ap.add_argument('--kind',choices=KINDS);ap.add_argument('--quick');ap.add_argument('--out',type=path,required=True);ap.add_argument('--work',type=Path);ap.add_argument('--join',nargs='+',type=path);ap.add_argument('--individual',type=path);ap.add_argument('--old',type=path);ap.add_argument('--other',type=path);ap.add_argument('--last',type=path);ap.add_argument('--villages',type=lambda s:[tuple(map(int,x.split(':'))) for x in s.split(',')],default=[(21,200),(22,200)]);ap.add_argument('--runtime-trust-file',dest='trust',type=path);a=ap.parse_args();t=time.time()
     global SEED
-    if a.quick:SEED='r56 try '+a.quick
+    if a.quick:SEED='r57 try '+a.quick
     S.SEED=Q.SEED=Z.SEED=SEED
     if a.join:return join(a)
     if a.work:a.work=a.work.resolve();a.work.mkdir(parents=True,exist_ok=False)

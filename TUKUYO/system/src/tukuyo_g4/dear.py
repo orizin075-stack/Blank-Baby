@@ -10,7 +10,7 @@ from __future__ import annotations
 from .promises import MET
 from .village import PLACES
 
-NOW=56
+NOW=57;OURS=(56,NOW)                                              # the policies under which it looked at its days as it does now
 LEAST,OFTEN,MOST=0.03,3,3                                         # so dear at least, met on so many days at least, and at most so many of them are told
 def days_with(events,what):
     """the seqs of the days on which it was there (both of two)"""
@@ -208,11 +208,11 @@ def _looked_before(events,villages,ds,modern,policy):
 def looked(events,villages,ds,modern=True,policy=NOW):
     """what it knows of them by looking at its own days. Now (causes.compare): {'v', 'policy', 'days': facts of each, 'found': {part: what it holds of it, and
     whether it is of the village where it is ('here')}, 'sure': [[village, thing, what it holds of it]]}; before r56 as it looked then"""
-    if not modern or policy!=NOW:return _looked_before(events,villages,ds,modern,policy)
+    if not modern or policy not in OURS:return _looked_before(events,villages,ds,modern,policy)
     from . import causes
     b=before(events,villages);names=list(dict.fromkeys(x for x,_,_ in b));k=causes.Knows(b);k.at(b[-1][0] if b else '');k.here=causes.compare(k.days)      # when it is asked it looks at all of them
     sure=[[n,t,x] for n in names for t,x in causes.compare(k.vs[n]).items() if x['is'] in ('because','worse')]
-    return {'v':2,'policy':NOW,'current':b[-1][0] if b else '','days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:{**k.about(p),'here':(q:=k.here.get(p,{'is':'unknown'}))['is']!='unknown' or 'shaky' in q or p not in k.old} for d in ds for p in world(d[0])},'sure':sure}
+    return {'v':2,'policy':policy,'current':b[-1][0] if b else '','days':{d[0]:facts(events,d[0]) for d in ds},'found':{p:{**k.about(p),'here':(q:=k.here.get(p,{'is':'unknown'}))['is']!='unknown' or 'shaky' in q or p not in k.old} for d in ds for p in world(d[0])},'sure':sure}
 MOOD={('threat',1):'不安なとき',('valence',1):'うれしいとき',('valence',-1):'つらいとき',('arousal',1):'気持ちがたかぶっているとき',('trust',1):'人を信じているとき',('trust',-1):'人を信じられないとき'}
 WHAT={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};HALF,MARK=0.5,0.2      # so far from at rest; so much more or less (log) is worth a word
 def moods(soul):

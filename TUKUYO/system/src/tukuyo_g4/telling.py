@@ -99,7 +99,7 @@ def story(events,individual_id,villages=None,most=MOST,looks=True,modern=True,po
     return {'at':events[-1]['seq'] if events else 0,'told':[{**{k:x[k] for k in ('seqs','what','of','day') if k in x},'made':{k:round(v,4) for k,v in sorted(x['made'].items(),key=lambda kv:(-abs(kv[1]),kv[0]))[:3] if abs(v)>=0.01}} for x in told],
         'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**(_dear(events,s,villages,looks,modern,policy) if 'dear' in s else {})}
 def _dear(events,soul,villages,looks,modern,policy):
-    ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds,modern,policy)} if looks else {}),**({'moods':D.moods(soul)} if looks and modern and policy==D.NOW and 'stirs' in soul else {})}      # a telling of r45 had not looked
+    ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds,modern,policy)} if looks else {}),**({'moods':D.moods(soul)} if looks and modern and policy in D.OURS and 'stirs' in soul else {})}      # a telling of r45 had not looked
 
 # ----------------------------------------------------------------------------- in words
 NAMED={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};SAYS=('生まれたときより、ずっと軽くなりました','生まれたときより、すこし軽くなりました','生まれたときのままです','生まれたときより、すこし大事になりました','生まれたときより、ずっと大事になりました')
@@ -129,14 +129,17 @@ def _happened(x,ev,entries,wordings,villages):
     from .playing import _done
     e=ev[x['seqs'][0]];n=_name(e.get('relation') or '')
     if x['what']=='village':
-        d=next((r for z in (villages.get(x['of']) or {'stays':[]})['stays'] for r in z['days'] if r['day']==x.get('day')),None)
+        d,how=next(((r,z.get('policy')) for z in (villages.get(x['of']) or {'stays':[]})['stays'] for r in z['days'] if r['day']==x.get('day')),(None,None))
         if d is None:return '約束の村での、ある日のことです。'
         names=[*V.PEOPLE]
         if 'with' in villages[x['of']]:names[0]=villages[x['of']]['with']
         ls=_done(type('W',(),{'names':names})(),{k:v for k,v in d.items() if k not in ('promised','vowed')});th=d['brings'].get('theirs')
         if th and d['said'].get(f"kept:{th['who']}"):ls.append(f"{_name(names[th['who']])}は、わたしとの約束を守ってくれました。")
         c=next((ev[k] for k in x['seqs'] if ev[k].get('law') in (10,12) and ev[k].get('weighed') and ev[k]['theme'].endswith('/chose')),None)
-        if c:
+        if c and how==P.NOW:                                      # r57: only what it regrets has moved what it holds dear
+            top=max(c['weighed'],key=lambda k:(abs(c['weighed'][k]),k))
+            if abs(c['weighed'][top])>=.05:ls.append(f"そのころの自分が、{NAMED[top]}を{'大事にして選んだ' if c['weighed'][top]>0 else 'あとまわしにした'}ことを、後悔していました。")
+        elif c:
             top=max(c['weighed'],key=lambda k:(abs(c['weighed'][k]),k));ls.append(f"そのころは、{NAMED[top]}を{'大事にして' if c['weighed'][top]>0 else 'あとまわしにして'}いて、いつもより{'いい' if c['valence']>0 else 'つらい'}日でした。")
         return ''.join(ls)
     text=next((w for i in e.get('about') or () if (w:=_text(i,entries,wordings))),'') if e.get('about') else '';text='「'+text[:28]+('…' if len(text)>28 else '')+'」' if text else ''

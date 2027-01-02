@@ -53,12 +53,12 @@ def test_it_holds_and_goes_on(older):
     for s in (31,34,5):assert cli(older,'g4-village','--seed',s,'--days',30)['ok']
     x=P.draft(older,1,'先生');G.village(x,lambda q:'1',lambda l:None,'先生',4);P.keep(older,x);es=P.Store(older).load()['entries'];assert len(es)==4
     for n,e in es.items():
-        assert [z['policy'] for z in e['stays']]==([55,56] if n in was else [56])
+        assert [z['policy'] for z in e['stays']]==([55,P.NOW] if n in was else [P.NOW])
         if n in was:assert json.dumps(e['stays'][:1],sort_keys=True)==was[n]
     assert P.audit(older)==[] and cli(older,'g4-story','--tell','先生')['ok'] and T.audit(older)==[]
     for c in ('whole-audit','heart-audit','g4-promises'):assert cli(older,c)['ok'],c
 def test_a_policy_that_never_was_is_seen(older,tmp_path):
-    for p in (54,57,True,'56'):
+    for p in (54,58,True,'56'):
         d=tmp_path/str(p);shutil.copytree(older,d);st=P.Store(d);o=st.load();o['entries']['village#31']['stays'][0]['policy']=p;st.save(o);assert P.audit(d)
 def test_the_seed_of_the_two_it_was_made_from_and_no_other(tmp_path):
     d=tmp_path/'d';assert cli(d,'init')['ok'];p=next(Path(d).rglob('*.json').__iter__(),None);assert p

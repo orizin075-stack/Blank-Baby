@@ -15,7 +15,7 @@ from . import own,explored as E,minding as M,village as V
 from .minding import PLAY
 
 SCHEMA='tukuyo.g4.promised/1';MOST=2000;LAW=8;CHOSE=10;MET=11;STIRRED=12
-NOW=56;POLICIES=(47,48,49,50,51,52,53,55,NOW);RELIVED=(52,53,55,NOW)      # by which rules a stay was lived: 47 to 55 as the line made outside lived them, only to hold what was lived then; NOW: both lines in one. Since 52 the world of a stay is made again from its seed
+NOW=57;POLICIES=(47,48,49,50,51,52,53,55,56,NOW);RELIVED=(52,53,55,56,NOW)      # by which rules a stay was lived: 47 to 55 as the line made outside lived them, only to hold what was lived then; NOW: both lines in one. Since 52 the world of a stay is made again from its seed
 DOING={'keep':'約束','help':'手伝い','chance':'たくわえ','amends':'仲直り','rest':'ひとり'};FREE=3                  # r45: what it does, as something it meets like any other; so many places it could go on a day of its own
 CURIOUS=0.3                                                       # so much better than where it likes best a place may look, where it could find out something (r56)
 REMEMBERS,FEW=100,8                                                        # r44: so many of its last days it can imagine a coming one from; with fewer than so many it goes by how often it has kept its word
@@ -86,8 +86,8 @@ class Stay:
         s.revise=s.reflect and knows.policy>=49
         s.adapt=s.reflect and knows.policy>=50
         s.plan=s.reflect and knows.policy>=51 or s.now and met
-        s.negotiate=s.plan and knows.policy in (52,53,55,56)
-        s.review=s.negotiate and knows.policy in (53,55,56)
+        s.negotiate=s.plan and knows.policy in RELIVED
+        s.review=s.negotiate and knows.policy in RELIVED[1:];s.looks_back=s.now and knows.policy>=57
         s.changing=s.w.get('schedule')=='changing'
         if s.changing and 'with' in e:raise ValueError('SCHEDULE_INTERACTIVE')
         s.names=[*V.PEOPLE];s.rel=[f'{PLAY}{n}#{e["seed"]}' for n in s.names]
@@ -165,6 +165,24 @@ class Stay:
         if q['against']>0.5 and q['last']:
             s._live('regret',-.8,min(1.0,.4+.1*q['against']),'g4:village/too_late');s._live('chose',-1.0,.3,'g4:village/too_late','',{q['last']:-1.0});s._vow(q['last']);s.r['too_late']=[i,q['last']]
     def _here(s,i):return s.w['people'][i]['gone'] is None
+    def _looks_back(s,b,f,dif,stake):
+        """r57: the choices of the days past, as they look to it now. {what matters: how much} of those that it regrets: it would not make them again, as it is
+        now, or they have hurt somebody, or itself, more than they were worth. What it stands by, neither good days nor hard ones change"""
+        w=s.w;mine=w.setdefault('chosen',[]);had=w['stores'];gain=had-max(-5.0,round(s.opening-s.daily_cost,6))
+        for q in mine:                                            # a chance that it gave up: what its stores would be had it taken it, all else the same, and the days without that it would have been spared (counted as the food review of r55 does)
+            if q[4]:
+                q[4][0]=round(max(-5.0,q[4][0]-s.daily_cost)+gain,6)
+                if had<=0<q[4][0]:q[4][1]+=1
+        if dif:
+            x=b.get('self',0);mine.append([s.t,{k:round(v*stake,6) for k,v in dif.items()},{k:v for k,v in f.items() if k!='liked'},{k:v for k,v in b.items() if k!='liked'},[round(had+4*x,6),int(had<=0<had+4*x)] if x>f.get('self',0) else None])
+        mine[:]=[q for q in mine if s.fades**(s.t-q[0])*max(map(abs,q[1].values()))>=.01];c=s._cares();out={};n=0
+        for t,d,f_,b_,spared in mine:
+            hurt=sum(c[k]*max(0.0,w['people'][int(k[1:])]['against']-1) for k,x in f_.items() if k[0]=='p' and x<0)+(c['self']*max(0.0,spared[1]-1) if spared else 0.0)
+            if M.worth(b_,c)-M.worth(f_,c)+hurt>0:
+                n+=1
+                for k,x in d.items():out[k]=round(out.get(k,0.0)+x*s.fades**(s.t-t),6)
+        if n:s.r['looks_back']=[n,len(mine)]
+        return out
     def _hard(s,i):q=s.w['people'][i];return q['sum']/q['times']      # how hard it thinks they take being let down
     def _options(s,d):
         w=s.w;due=[p for p in w['due'] if p['due']<=s.t];tr=d.get('trouble');tr=tr if tr and s._here(tr['who']) else None;out=[]
@@ -262,7 +280,7 @@ class Stay:
     def live(s):
         """one day; what it did is in the last of steps"""
         opening=s.w['stores']
-        follow_food=s.review and s.knows.policy==55
+        follow_food=s.review and s.knows.policy==55;s.opening=opening
         w=s.w;s.t=t=w['day'];s.today=[];s.felt=0.0;s.r={'day':t,'said':{}};s.steps.append(s.r);s.r['brings']=d=s.folk.brings(t,w);z=V.place(s.e['seed']);w['stores']=max(-5.0,round(w['stores']-z['takes'],6))
         s.daily_cost=z['takes']
         for i in range(4):
@@ -377,7 +395,8 @@ class Stay:
                     if abs(y)>1e-4:st[f'{m}/{k}']=round(st.get(f'{m}/{k}',0.0)+y,6)
         v=round(max(-1.0,min(1.0,2*(s.felt-w['usual']))),6);w['usual']=round(w['usual']+M.USED*(s.felt-w['usual']),6);s.r['felt']=round(s.felt,6)
         if dif and v<-.05 and M.worth(b[2],s.c)-M.worth(f,s.c)+sum(s.c[f'p{i}']*max(0.0,q['against']-1) for i,q in enumerate(w['people']))>0:s.r['regrets']=True
-        if abs(v)>.05 and max(map(abs,tr_.values()),default=0)>.05:s._live('chose',v,.3,'g4:village/chose','',{k:max(-1.0,min(1.0,x)) for k,x in sorted(tr_.items())},stirred={k:max(-1.0,min(1.0,x)) for k,x in sorted(w['stir'].items())} if s.now and w.get('stir') else None)
+        rues=s._looks_back(b[2] if dif else None,f,dif,stake) if s.looks_back else None
+        if abs(v)>.05 and max(map(abs,tr_.values()),default=0)>.05:s._live('chose',v,.3,'g4:village/chose','',{k:max(-1.0,min(1.0,x if rues is None else rues.get(k,0.0) if v<0 else 0.0)) for k,x in sorted(tr_.items())},stirred={k:max(-1.0,min(1.0,x)) for k,x in sorted(w['stir'].items())} if s.now and w.get('stir') else None)
         if s.met:
             ts,i,l=s.ways[s.did];s.r['at']=ts[i];other=[y for j,(z,_,_) in enumerate(s.ways) for k,y in enumerate(z) if (j,k)!=(s.did,i)]
             if s.now and s.r['did']=='rest' and s.wonders:s.r['wonders']=s.wonders
@@ -459,7 +478,7 @@ def known(data,entries,upto=None,events=None,policy=NOW):
     from tukuyo_v977.whole_state import event_path
     from .dear import before
     from . import causes,dear
-    Knows=causes.Knows if policy==NOW else lambda b:dear.Knows(b,policy is not None,policy or 47)
+    Knows=(lambda b:causes.Knows(b,policy)) if policy in dear.OURS else lambda b:dear.Knows(b,policy is not None,policy or 47)
     ev=events if events is not None else load_events(event_path(data)) if event_path(data).is_file() else [];return Knows(before(ev if upto is None else ev[:upto],entries))
 def _brought(z):return [{k:r['brings'][k] for k in ('chance','trouble') if k in r['brings']} for r in z['days']]
 def remembered(entries,before=None):
