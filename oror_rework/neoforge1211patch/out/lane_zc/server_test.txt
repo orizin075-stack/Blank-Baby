@@ -1,117 +1,244 @@
 missing: CITADEL-SELFTEST {
-[05:17:01] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
-[05:17:02] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
-[05:17:02] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
-[05:17:02] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1465}
-[05:17:02] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
-[05:18:25] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=3 changedUnderWalk=0 reentries=0 active=true
-[05:18:25] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
-[05:18:25] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":1100}
-[m[33m[05:15:59.653] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
-[m[33m[05:16:02.916] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
-[m[33m[05:16:02.920] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
-[m[1;31m[05:16:03.617] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
-[m[33m[05:16:03.621] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
-[m[33m[05:16:03.622] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
-[m[33m[05:16:03.731] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
-[m[33m[05:16:03.732] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
-[m[33m[05:16:03.748] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
-[m[33m[05:16:03.749] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
-[m[33m[05:16:03.750] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
-[m[33m[05:16:03.751] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
-[m[33m[05:16:03.752] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
-[m[33m[05:16:03.752] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
-[m[33m[05:16:03.896] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
-[m[33m[05:16:04.048] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[05:16:04.050] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
-[m[33m[05:16:04.080] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
-[m[33m[05:16:04.217] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[05:16:04.221] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
-[m[1;31m[05:16:04.263] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
-[m[33m[05:16:04.264] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
-[m[33m[05:16:04.334] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
-[m[33m[05:16:04.335] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
-[m[33m[05:16:04.336] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
-[m[1;31m[05:16:04.413] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
-[m[33m[05:16:04.414] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
-[m[33m[05:16:04.433] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
-[m[33m[05:16:04.442] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
-[05:16:10] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+[05:45:16] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[05:45:17] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[05:45:17] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[05:45:17] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1113}
+[05:45:17] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[05:45:53] [Server thread/INFO] [OROR Village/]: EVENTS-START {"village":"6936, 79, -7000","wild":"7000, 64, -5928","players":1}
+[05:46:04] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"settle","ok":true,"ticks":200,"inWorld":true,"village":true,"heard":"【苔野】村が「村」に発展しました（村人12人） / 【苔野】鉱夫の資源とエメラルドが十分に集まり、銃の製造が解禁されました（Superb Warfare）"}
+[05:46:04] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"encounter","ok":true,"ticks":4,"gods":"riha (21), innocence (20), savior (13)","tries":3,"came":3,"heard":"【苔野】村の中心近くに銃工房（改造台）を設けました"}
+[05:46:09] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"pact","ok":true,"ticks":97,"health":"6.0/20.0","eligible":true,"distance":7,"nextVisitSet":true,"heard":""}
+[05:46:44] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"raid","ok":true,"ticks":716,"village":true,"raid":true,"messengerAt":315,"raiders":5,"reports":1,"hordeIn":8566,"messengerLeft":0,"heard":"襲撃隊（先鋒隊）の中に、光る伝令兵がいる。本部へ逃げ帰られる前に倒せ / 伝令兵が本部へ転移しようとしている！ あと10秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと9秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと8秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと7秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと6秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと5秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと4秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと3秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと2秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと1秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと0秒　（倒さないと本部に報告される）"}
+[05:48:14] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"horde","ok":true,"ticks":1791,"peopleBefore":13,"startedAfter":11,"total":186,"spawnedIn60s":69,"killedByVillage":21,"closest":1,"mostAtOnce":48,"peopleAfter60s":11,"itsMessenger":true,"beaten":1,"hero":true,"over":true,"heard":"【苔野】【急報】本部の大軍（186人）が攻めてきた！　本部は西に約362ブロック（その将を討てば侵攻は止まる） / 【苔野】大軍の中に、光る伝令兵がいる。逃がせば次の大軍はさらに大きくなる / 本部の大軍：残り186人（全186人） / 本部の大軍：残り179人（全186人） / 【苔野】村が「町」に発展しました（村人9人） / 本部の大軍：残り171人（全186人） / 本部の大軍：残り170人（全186人） / 本部の大軍：残り166人（全186人） / 伝令兵を討ち取った。本部に知られずに済んだ / 本部の大軍：残り117人（全186人） / 本部の大軍：残り77人（全186人） / 本部の大軍：残り37人（全186人）"}
+[05:48:24] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"warlord","ok":true,"ticks":201,"soldiers":24,"total":255,"soldiersLeft":0,"reports":0,"called off":true,"heard":"【苔野】【急報】本部の大軍（255人）が攻めてきた！　本部は西に約362ブロック（その将を討てば侵攻は止まる） / 【苔野】大軍の中に、光る伝令兵がいる。逃がせば次の大軍はさらに大きくなる / 【苔野】本部の大軍は引き上げていった / 伝令兵が本部へ転移しようとしている！ あと10秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと9秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと8秒　（倒さないと本部に報告される）"}
+[05:48:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6532, 134, -7123","crew":"pillager","depot":"6529, 133, -7126"}
+[05:48:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6620, 134, -7123","crew":"pillager","depot":"6617, 133, -7126"}
+[05:48:37] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6493, 134, -7074","crew":"pillager","depot":"6490, 133, -7077"}
+[05:48:37] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6658, 134, -7074","crew":"pillager","depot":"6655, 133, -7077"}
+[05:48:38] [Server thread/INFO] [OROR Rebels/]: REBEL-COURT {"city":true,"at":[6576,108,-7040]}
+[05:48:42] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"6493, 134, -7006","crew":"pillager","depot":"6488, 133, -7011"}
+[05:48:42] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"6658, 134, -7006","crew":"pillager","depot":"6653, 133, -7011"}
+[05:48:44] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"6528, 134, -6958","crew":"pillager","depot":"6524, 133, -6962"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"6574, 136, -6958","crew":"pillager","depot":"6572, 135, -6960"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"6578, 136, -6958","crew":"pillager","depot":"6576, 135, -6960"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"6624, 134, -6958","crew":"pillager","depot":"6620, 133, -6962"}
+[05:48:58] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"commander","ok":true,"ticks":361,"hq":"6576, 0, -7040","inside":"6480, 107, -7136","commanders":1,"name":"邪悪な都の将軍","health":96.38383,"away":362,"reportsAfter":0,"heard":"この都を率いる将がいる。討てば、周りの村々への大軍の侵攻は止まる"}
+[05:49:18] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"party","ok":true,"ticks":401,"tries":53,"came":6,"home":false,"name":"苔野の遠征隊","alive":6,"walked":29,"heard":""}
+[05:50:18] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"feud","ok":true,"ticks":1200,"fighters":8,"alive":5,"blows":93,"heard":"苔野の遠征隊と東の村の遠征隊が鉢合わせし、争い始めた！ / 東の村の遠征隊と苔野の遠征隊が鉢合わせし、争い始めた！"}
+[05:50:41] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"caravan","ok":true,"ticks":462,"tries":1,"traders":3,"llamas":9,"guards":6,"tradersAfter":3,"offers":18,"walked":5,"hurt":"true 1880.8937/1881.1437","revealed":3,"guardsAfterMe":6,"guardsAre":"[3 away -1 up at him, 4 away -1 up at him, 9 away +0 up at him, 5 away -1 up at him, 8 away -1 up at him, 2 away +0 up at him]","heard":"地平の向こうに大キャラバンが見える。ふつうは手に入らない品を扱っているらしい / 行商人が本性を現した！"}
+[05:51:30] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"thief","ok":true,"ticks":987,"worthBefore":76,"phases":"sneak>seen>sneak>seen","caught":1,"rolls":7,"loot":3,"revealed":true,"alive":true,"distance":1,"heard":"行商人が本性を現した！"}
+[05:51:30] [Server thread/INFO] [OROR Village/]: EVENTS-RESULT {"caravan":true,"commander":true,"encounter":true,"feud":true,"horde":true,"pact":true,"party":true,"raid":true,"thief":true,"warlord":true,"failed":"","ticks":46349,"pass":true}
+[05:51:30] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=8 changedUnderWalk=0 reentries=0 active=true
+[05:51:30] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[05:51:30] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":6535}
+[m[33m[05:44:24.200] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[05:44:26.795] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[05:44:26.800] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[05:44:27.394] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[05:44:27.399] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[05:44:27.399] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[05:44:27.528] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[05:44:27.529] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[05:44:27.548] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[05:44:27.549] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[05:44:27.550] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[05:44:27.550] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[05:44:27.551] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[05:44:27.552] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[05:44:27.714] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[05:44:27.925] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[05:44:27.928] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[05:44:27.994] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[05:44:28.151] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[05:44:28.157] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[05:44:28.196] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[05:44:28.197] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[05:44:28.226] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[05:44:28.227] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[05:44:28.227] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[05:44:28.295] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[05:44:28.296] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[05:44:28.314] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[05:44:28.321] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[05:44:33] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
 java.nio.file.NoSuchFileException: ./config/jupiter.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[05:16:11] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+[05:44:34] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
 java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[05:16:23] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
-[05:16:23] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
-[05:16:24] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[05:44:43] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[05:44:43] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+[05:44:44] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[05:44:52] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (7463 ms)
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:16:33] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (8365 ms)
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:16:52] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
-[05:16:53] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
-[05:16:55] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
-[05:16:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[05:16:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[05:16:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[05:16:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[05:16:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
-[05:16:58] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[05:16:58] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[05:17:02] [Server thread/INFO] [OROR CI/]: CI checks: [metroworks]
+[05:45:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
+[05:45:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[05:45:11] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[05:45:14] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[05:45:14] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[05:45:14] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[05:45:14] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[05:45:14] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[05:45:15] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[05:45:15] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[05:45:17] [Server thread/INFO] [OROR CI/]: CI checks: [events]
+[05:45:19] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[05:45:22] [Server thread/INFO] [OROR CI/]: CI running /oror events test
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:17:04] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
-[05:17:07] [Server thread/INFO] [OROR CI/]: CI running /oror metroworkstest
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-144, y=65, z=135}, got Block{minecraft:dark_oak_planks}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-133, y=65, z=186}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-129, y=35, z=188}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-100, y=35, z=152}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-124, y=65, z=126}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-104, y=35, z=136}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-77, y=65, z=157}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-99, y=35, z=186}, got Block{minecraft:air}
-[05:17:45] [Server thread/ERROR] [minecraft/BlockEntity]: Failed to create block entity minecraft:chest
-java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=-95, y=65, z=184}, got Block{minecraft:air}
-[05:18:00] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[05:18:25] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=3 changedUnderWalk=0 reentries=0 active=true
-[05:18:25] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
-[05:18:25] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":1100}
+[05:45:53] [Server thread/INFO] [OROR Village/]: EVENTS-START {"village":"6936, 79, -7000","wild":"7000, 64, -5928","players":1}
+[05:45:57] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
+[05:45:57] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6922, 79, -7039","off":55.9}
+[05:46:04] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"settle","ok":true,"ticks":200,"inWorld":true,"village":true,"heard":"【苔野】村が「村」に発展しました（村人12人） / 【苔野】鉱夫の資源とエメラルドが十分に集まり、銃の製造が解禁されました（Superb Warfare）"}
+[05:46:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":12000,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:106,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=12 serverTasks=0" }
+[05:46:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":24000,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:106,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=16 serverTasks=0" }
+[05:46:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":36000,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:92,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:46:04] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"encounter","ok":true,"ticks":4,"gods":"riha (21), innocence (20), savior (13)","tries":3,"came":3,"heard":"【苔野】村の中心近くに銃工房（改造台）を設けました"}
+[05:46:09] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6919, 80, -7049","off":56.5}
+[05:46:09] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"pact","ok":true,"ticks":97,"health":"6.0/20.0","eligible":true,"distance":7,"nextVisitSet":true,"heard":""}
+[05:46:10] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6921, 79, -7046","off":52.9}
+[05:46:12] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6925, 79, -7040","off":45.7}
+[05:46:20] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6929, 79, -7039","off":44.0}
+[05:46:22] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6929, 79, -7032","off":37.1}
+[05:46:33] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6933, 79, -6997","via":"6932, 79, -7003","off":16.2}
+[05:46:34] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":36600,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:24,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:46:44] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"raid","ok":true,"ticks":716,"village":true,"raid":true,"messengerAt":315,"raiders":5,"reports":1,"hordeIn":8566,"messengerLeft":0,"heard":"襲撃隊（先鋒隊）の中に、光る伝令兵がいる。本部へ逃げ帰られる前に倒せ / 伝令兵が本部へ転移しようとしている！ あと10秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと9秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと8秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと7秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと6秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと5秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと4秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと3秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと2秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと1秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと0秒　（倒さないと本部に報告される）"}
+[05:46:45] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6909, 84, -7073","via":"6920, 79, -7036","off":48.4}
+[05:46:47] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6909, 84, -7073","via":"6918, 79, -7043","off":40.9}
+[05:46:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6909, 84, -7073","via":"6916, 79, -7049","off":34.6}
+[05:46:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6909, 84, -7073","via":"6915, 79, -7053","off":31.1}
+[05:46:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6992","via":"6937, 79, -6999","off":21.0}
+[05:47:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6938, 79, -7010","via":"6933, 79, -7007","off":15.9}
+[05:47:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":37200,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:13,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:47:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6924, 79, -6991","via":"6929, 79, -7000","off":20.1}
+[05:47:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6924, 79, -6991","via":"6929, 79, -7000","off":19.9}
+[05:47:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6924, 79, -6991","via":"6928, 79, -6999","off":19.5}
+[05:47:06] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":80.95157,"max":241.37538,"base":70.0,"mods":"[profession_health=0.3999999999999999/ADD_MULTIPLIED_BASE, mind_growth=2.048219722047991/ADD_MULTIPLIED_BASE]","age":1455,"lastHurtBy":"illusioner@1","foe":"illusioner"}
+[05:47:34] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":37800,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:5,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:47:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6897, 79, -7031","via":"6900, 79, -7034","off":14.1}
+[05:48:04] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":38400,"templateOldReads":0,"forced":338,"loadedChunks":3883,"manager":"chunkLoadStatuses=LOADED (of 627) chunkVisibility=TICKING (of 627) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:48:14] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"horde","ok":true,"ticks":1791,"peopleBefore":13,"startedAfter":11,"total":186,"spawnedIn60s":69,"killedByVillage":21,"closest":1,"mostAtOnce":48,"peopleAfter60s":11,"itsMessenger":true,"beaten":1,"hero":true,"over":true,"heard":"【苔野】【急報】本部の大軍（186人）が攻めてきた！　本部は西に約362ブロック（その将を討てば侵攻は止まる） / 【苔野】大軍の中に、光る伝令兵がいる。逃がせば次の大軍はさらに大きくなる / 本部の大軍：残り186人（全186人） / 本部の大軍：残り179人（全186人） / 【苔野】村が「町」に発展しました（村人9人） / 本部の大軍：残り171人（全186人） / 本部の大軍：残り170人（全186人） / 本部の大軍：残り166人（全186人） / 伝令兵を討ち取った。本部に知られずに済んだ / 本部の大軍：残り117人（全186人） / 本部の大軍：残り77人（全186人） / 本部の大軍：残り37人（全186人）"}
+[05:48:15] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6902, 83, -7043","via":"6909, 79, -7054","off":22.6}
+[05:48:16] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6902, 83, -7043","via":"6908, 79, -7053","off":22.1}
+[05:48:24] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"warlord","ok":true,"ticks":201,"soldiers":24,"total":255,"soldiersLeft":0,"reports":0,"called off":true,"heard":"【苔野】【急報】本部の大軍（255人）が攻めてきた！　本部は西に約362ブロック（その将を討てば侵攻は止まる） / 【苔野】大軍の中に、光る伝令兵がいる。逃がせば次の大軍はさらに大きくなる / 【苔野】本部の大軍は引き上げていった / 伝令兵が本部へ転移しようとしている！ あと10秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと9秒　（倒さないと本部に報告される） / 伝令兵が本部へ転移しようとしている！ あと8秒　（倒さないと本部に報告される）"}
+[05:48:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6532, 134, -7123","crew":"pillager","depot":"6529, 133, -7126"}
+[05:48:34] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6620, 134, -7123","crew":"pillager","depot":"6617, 133, -7126"}
+[05:48:37] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6493, 134, -7074","crew":"pillager","depot":"6490, 133, -7077"}
+[05:48:37] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mk_42","at":"6658, 134, -7074","crew":"pillager","depot":"6655, 133, -7077"}
+[05:48:42] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"6493, 134, -7006","crew":"pillager","depot":"6488, 133, -7011"}
+[05:48:42] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"bl_132","at":"6658, 134, -7006","crew":"pillager","depot":"6653, 133, -7011"}
+[05:48:44] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-222, y=-51, z=-80}
+[05:48:44] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"6528, 134, -6958","crew":"pillager","depot":"6524, 133, -6962"}
+[05:48:44] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-222, y=-51, z=-77}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"6574, 136, -6958","crew":"pillager","depot":"6572, 135, -6960"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"tow","at":"6578, 136, -6958","crew":"pillager","depot":"6576, 135, -6960"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: FORT-GUN {"gun":"mle_1934","at":"6624, 134, -6958","crew":"pillager","depot":"6620, 133, -6962"}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
+[05:48:45] [Server thread/INFO] [OROR Vehicles/]: SUPPLY-LOAD {"vehicle":"tow","rounds":1,"aboard":0,"charge":1.00}
+[05:48:48] [Server thread/INFO] [OROR Village/]: WARLORD {"city":true,"at":"6577, 108, -7038","appointed":true}
+[05:48:51] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-3 LightEngine.propagateIncreases:177 < LightEngine.runLightUpdates:157 < LevelLightEngine.runLightUpdates:56 < ThreadedLevelLightEngine.runUpdate:185 < ThreadedLevelLightEngine.lambda$tryScheduleUpdate$27:164 < ThreadedLevelLightEngine$$Lambda/0x00007f5d77c28ac8.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[05:48:51] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":39000,"templateOldReads":0,"forced":563,"loadedChunks":4937,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:84,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=10 serverTasks=0" }
+[05:48:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6919, 79, -7053","off":69.9}
+[05:48:53] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[05:48:53] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[05:48:53] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6919, 79, -7052","off":69.2}
+[05:48:54] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6923, 79, -7048","off":63.1}
+[05:48:55] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6926, 84, -7041","off":55.9}
+[05:48:56] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6927, 79, -7037","off":52.2}
+[05:48:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[05:48:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[05:48:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[05:48:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[05:48:56] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[05:48:57] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1741, y=-49, z=-1834}
+[05:48:58] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"commander","ok":true,"ticks":361,"hq":"6576, 0, -7040","inside":"6480, 107, -7136","commanders":1,"name":"邪悪な都の将軍","health":96.38383,"away":362,"reportsAfter":0,"heard":"この都を率いる将がいる。討てば、周りの村々への大軍の侵攻は止まる"}
+[05:48:58] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-2 StructureProcessor.process:41 < StructureTemplate.processBlockInfos:429 < StructureTemplate.placeInWorld:248 < SinglePoolElement.place:143 < PoolElementStructurePiece.place:98 < PoolElementStructurePiece.postProcess:94 < StructureStart.placeInChunk:92 < ChunkGenerator.lambda$applyBiomeDecoration$8:357 < ChunkGenerator$$Lambda/0x00007f5d77c1e568.accept:-1 < ImmutableList.forEach:422 < ChunkGenerator.applyBiomeDecoration:356 < ChunkStatusTasks.generateFeatures:154 < ChunkPyramid$$Lambda/0x00007f5d77b475b0.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143 < ChunkGenerationTask.scheduleLayer:121 < ChunkGenerationTask.scheduleNextLayer:74 < ChunkGenerationTask.runUntilWait:59 < ChunkMap.lambda$runGenerationTask$21:658 < ChunkMap$$Lambda/0x00007f5d77b88000.run:-1 < ChunkTaskPriorityQueueSorter.lambda$message$1:62 < ChunkTaskPriorityQueueSorter$$Lambda/0x00007f5d77b8a3a8.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[05:48:58] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":39600,"templateOldReads":0,"forced":563,"loadedChunks":5057,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:66,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=121 serverTasks=0" }
+[05:49:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6945, 79, -6999","via":"6926, 79, -7029","off":45.8}
+[05:49:18] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"party","ok":true,"ticks":401,"tries":53,"came":6,"home":false,"name":"苔野の遠征隊","alive":6,"walked":29,"heard":""}
+[05:49:20] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=50 at 6988, 62, -5918 target - foe 7432 away 24 enemy true side null task 遠征隊同士の争い hand 1 superbwarfare:rpk moving true noAi false down false asleep false
+[05:49:25] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=150 at 6995, 62, -5918 target - foe 7432 away 11 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:28] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":40200,"templateOldReads":0,"forced":563,"loadedChunks":4880,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:26,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:49:30] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=250 at 7000, 62, -5918 target - foe 7433 away 2 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:35] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=350 at 6999, 62, -5918 target - foe 7431 away 2 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:40] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=450 at 6999, 62, -5920 target - foe 7432 away 3 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:42] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":480.41617,"max":1515.1935,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.1499999999999999/ADD_MULTIPLIED_BASE, mind_growth=8.772810678481203/ADD_MULTIPLIED_BASE]","age":493,"lastHurtBy":"villager@5","foe":"villager"}
+[05:49:45] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=550 at 6997, 62, -5920 target - foe 7431 away 3 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:48] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":464.45096,"max":1540.2296,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.10000000000000009/ADD_MULTIPLIED_BASE, mind_growth=9.001640384396273/ADD_MULTIPLIED_BASE]","age":609,"lastHurtBy":"villager@3","foe":"villager"}
+[05:49:50] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=650 at 6997, 62, -5917 target - foe 7433 away 2 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:50] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":503.0305,"max":1578.6389,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.1499999999999999/ADD_MULTIPLIED_BASE, mind_growth=9.225992533361666/ADD_MULTIPLIED_BASE]","age":653,"lastHurtBy":"villager@28","foe":"villager"}
+[05:49:55] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=750 at 6997, 62, -5921 target - foe 7430 away 3 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:49:58] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":493.4967,"max":1574.8229,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.19999999999999996/ADD_MULTIPLIED_BASE, mind_growth=9.148734427953295/ADD_MULTIPLIED_BASE]","age":797,"lastHurtBy":"villager@5","foe":"villager"}
+[05:49:58] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":40800,"templateOldReads":0,"forced":563,"loadedChunks":4880,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:12,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:49:58] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":208.77042,"max":1604.956,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.1499999999999999/ADD_MULTIPLIED_BASE, mind_growth=9.413971791731576/ADD_MULTIPLIED_BASE]","age":813,"lastHurtBy":"villager@6","foe":"villager"}
+[05:49:59] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":419.1872,"max":1577.7198,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.10000000000000009/ADD_MULTIPLIED_BASE, mind_growth=9.269427506882252/ADD_MULTIPLIED_BASE]","age":832,"lastHurtBy":"villager@4","foe":"villager"}
+[05:50:00] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=850 at 6997, 62, -5919 target - foe 7433 away 3 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:50:05] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=950 at 6997, 62, -5917 target - foe 7433 away 4 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:50:05] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":499.74152,"max":1679.5477,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.5/ADD_MULTIPLIED_BASE, mind_growth=9.596769298240787/ADD_MULTIPLIED_BASE]","age":950,"lastHurtBy":"villager@5","foe":"villager"}
+[05:50:06] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":471.44586,"max":1603.5397,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.19999999999999996/ADD_MULTIPLIED_BASE, mind_growth=9.353855037399143/ADD_MULTIPLIED_BASE]","age":957,"lastHurtBy":"villager@25","foe":"villager"}
+[05:50:06] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":198.01521,"max":1655.4374,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.1499999999999999/ADD_MULTIPLIED_BASE, mind_growth=9.77455282719378/ADD_MULTIPLIED_BASE]","age":973,"lastHurtBy":"villager@66","foe":"villager"}
+[05:50:07] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":133.35854,"max":1639.1477,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.10000000000000009/ADD_MULTIPLIED_BASE, mind_growth=9.708197791838886/ADD_MULTIPLIED_BASE]","age":992,"lastHurtBy":"villager@27","foe":"villager"}
+[05:50:08] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":440.81488,"max":1580.2831,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.1499999999999999/ADD_MULTIPLIED_BASE, mind_growth=9.237736051132087/ADD_MULTIPLIED_BASE]","age":1016,"lastHurtBy":"villager@3","foe":"villager"}
+[05:50:09] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":497.96323,"max":1644.6042,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.5/ADD_MULTIPLIED_BASE, mind_growth=9.347173190692528/ADD_MULTIPLIED_BASE]","age":1033,"lastHurtBy":"villager@1","foe":"villager"}
+[05:50:10] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=1050 at 6998, 62, -5916 target - foe 7433 away 3 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:50:12] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6936, 79, -7006","via":"6941, 79, -7002","off":16.5}
+[05:50:13] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":507.6013,"max":1700.2108,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.5/ADD_MULTIPLIED_BASE, mind_growth=9.74436274019441/ADD_MULTIPLIED_BASE]","age":1110,"lastHurtBy":"villager@5","foe":"villager"}
+[05:50:14] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":270.4916,"max":1624.5038,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.19999999999999996/ADD_MULTIPLIED_BASE, mind_growth=9.503598630907245/ADD_MULTIPLIED_BASE]","age":1117,"lastHurtBy":"villager@64","foe":"villager"}
+[05:50:15] [Server thread/INFO] [OROR Village/]: EVENT-TRACE feud t=1150 at 6999, 62, -5916 target - foe 7430 away 4 enemy true side null task 遠征隊同士の争い hand 1 minecraft:netherite_axe moving true noAi false down false asleep false
+[05:50:17] [Server thread/INFO] [OROR Villagers/]: VILLAGER-HEAL {"health":548.2284,"max":1665.717,"base":140.0,"mods":"[expedition_veteran=0.8999999999999999/ADD_MULTIPLIED_BASE, profession_health=0.5/ADD_MULTIPLIED_BASE, mind_growth=9.497978860592726/ADD_MULTIPLIED_BASE]","age":1193,"lastHurtBy":"-","foe":"villager"}
+[05:50:18] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"feud","ok":true,"ticks":1200,"fighters":8,"alive":5,"blows":93,"heard":"苔野の遠征隊と東の村の遠征隊が鉢合わせし、争い始めた！ / 東の村の遠征隊と苔野の遠征隊が鉢合わせし、争い始めた！"}
+[05:50:18] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":45000,"templateOldReads":0,"forced":563,"loadedChunks":4880,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:13,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:50:28] [Server thread/INFO] [OROR Village/]: ROAD-DEPART {"from":"苔野","to":"東の村","kind":"trade","party":2,"cargo":1,"km":0.08,"crossed":false}
+[05:50:38] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"7040, 70, -5972","via":"7038, 70, -5981","off":19.7}
+[05:50:41] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"caravan","ok":true,"ticks":462,"tries":1,"traders":3,"llamas":9,"guards":6,"tradersAfter":3,"offers":18,"walked":5,"hurt":"true 1880.8937/1881.1437","revealed":3,"guardsAfterMe":6,"guardsAre":"[3 away -1 up at him, 4 away -1 up at him, 9 away +0 up at him, 5 away -1 up at him, 8 away -1 up at him, 2 away +0 up at him]","heard":"地平の向こうに大キャラバンが見える。ふつうは手に入らない品を扱っているらしい / 行商人が本性を現した！"}
+[05:50:47] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6941, 82, -6990","off":21.7}
+[05:50:48] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6939, 79, -6989","off":20.0}
+[05:50:48] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":45600,"templateOldReads":0,"forced":563,"loadedChunks":4880,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:5,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:50:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6951, 79, -7016","via":"6945, 79, -7018","off":16.8}
+[05:50:49] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6880, 84, -7072","off":103.2}
+[05:50:50] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6951, 79, -7017","via":"6942, 79, -7021","off":20.0}
+[05:50:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6950, 79, -7016","via":"6939, 79, -7021","off":22.0}
+[05:50:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6983, 78, -7052","via":"6981, 75, -7048","off":14.2}
+[05:50:51] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6883, 84, -7071","off":100.0}
+[05:50:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6949, 79, -7014","via":"6935, 79, -7022","off":26.0}
+[05:50:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6983, 78, -7052","via":"6981, 75, -7048","off":14.5}
+[05:50:52] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6884, 86, -7068","off":97.4}
+[05:50:53] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6948, 79, -7013","via":"6931, 79, -7023","off":29.5}
+[05:50:53] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"6930, 79, -6994","via":"6886, 86, -7066","off":94.6}
+[05:51:18] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":46200,"templateOldReads":0,"forced":563,"loadedChunks":4880,"manager":"chunkLoadStatuses=LOADED (of 988) chunkVisibility=TICKING (of 988) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[05:51:30] [Server thread/INFO] [OROR Village/]: EVENT-STEP {"step":"thief","ok":true,"ticks":987,"worthBefore":76,"phases":"sneak>seen>sneak>seen","caught":1,"rolls":7,"loot":3,"revealed":true,"alive":true,"distance":1,"heard":"行商人が本性を現した！"}
+[05:51:30] [Server thread/INFO] [OROR Village/]: EVENTS-RESULT {"caravan":true,"commander":true,"encounter":true,"feud":true,"horde":true,"pact":true,"party":true,"raid":true,"thief":true,"warlord":true,"failed":"","ticks":46349,"pass":true}
+[05:51:30] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=8 changedUnderWalk=0 reentries=0 active=true
+[05:51:30] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[05:51:30] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":6535}
