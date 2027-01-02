@@ -906,16 +906,31 @@ public final class SkyShip extends Entity implements Ward.Bearer {
     }
 
     private void go(double wantSpeed, float wantYaw, double wantY, double quick) {
+        boolean stays = this.homeWas == null && !(this.leaves > 0 && level().getGameTime() > this.leaves) && level() instanceof ServerLevel;
+        if (stays && this.tickCount % 5 == 0) {
+            this.brink = !((ServerLevel) level()).isPositionEntityTicking(BlockPos.containing(world(new Vec3(0, 0, 60))));
+        }
+        if (stays && this.brink && this.home != null) {
+            // (r118, seen in the checks: after her foe she flew out of the land that is awake, and hung there like a picture till somebody came) Where nothing lives any more she turns back to those she belongs to
+            BlockPos back = this.errand != null ? this.errand.town : this.home;
+            wantYaw = (float) Math.toDegrees(Math.atan2(-(back.getX() + .5 - getX()), back.getZ() + .5 - getZ()));
+            wantSpeed = Math.min(wantSpeed, .1);
+        }
         this.speed += Mth.clamp(wantSpeed - this.speed, -0.006, 0.006);
         float turn = (float) (Mth.clamp(Mth.wrapDegrees(wantYaw - getYRot()), -1, 1) * (0.35 + Math.abs(this.speed) * 1.3));
         float yaw = Mth.wrapDegrees(getYRot() + turn);
         double a = Math.toRadians(yaw), up = Mth.clamp((wantY - getY()) * 0.03, -quick, quick);
         setYRot(yaw);
         this.speed *= getY() < wantY - 12 && getY() < this.clear ? 0.9 : 1;      // (first up, out of its dock and over the roofs, then away)
+        if (stays && this.brink && !((ServerLevel) level()).isPositionEntityTicking(BlockPos.containing(getX() - Math.sin(a) * this.speed * 8, getY(), getZ() + Math.cos(a) * this.speed * 8))) {
+            this.speed = 0;                                              // (on the very edge she only turns)
+        }
         setPos(getX() - Math.sin(a) * this.speed, Mth.clamp(getY() + up, level().getMinBuildHeight() + 20, level().getMaxBuildHeight() + 40), getZ() + Math.cos(a) * this.speed);
     }
 
     private double clear;
+    /** Before her the land sleeps. */
+    private boolean brink;
     private int over = -1;
 
     /** (r117: the great ones are a hundred and fifty long) Two ships of one side never run into one another: the lighter goes over the heavier for as long as they are near. */
