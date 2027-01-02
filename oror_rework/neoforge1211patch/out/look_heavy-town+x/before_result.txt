@@ -1,38 +1,36 @@
-540 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 109 s after the start
-641 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 122 s after the start
-671 stand seed villagercraft-stand
-701 press selectWorld.create
-702 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 125 s after the start
-802 screenshot popup_ConfirmScreen
-802 press gui.yes
-803 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 199 s after the start
-839 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-839 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-839 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-839 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-839 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-840 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 227 s after the start
-849 chat: OrorTester has made the advancement [Suit Up]
-849 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-849 chat: OrorTester has made the advancement [Ice and Fire]
-869 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-880 screen none in LOADING, 232 s after the start
-883 heavy town: planned to tick 2585
-889 chat: Your game mode has been updated to Creative Mode
-947 on the land at 152 67 -184 minecraft:dark_forest
-1008 chat: Battle dimension backup completed.
-1551 chat: 【東ヶ原】村が「村」に発展しました（村人7人）
-2727 PERF-STUCK town 06:34:20.093999423 for 315 ms TIMED_WAITING Unsafe.park:-2 LockSupport.parkNanos:269 BlockableEventLoop.waitForTasks:143 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.getRandomSpawnMobAt:285 NaturalSpawner.spawnCategoryForPosition:173 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-2816 PERF-STUCK town 06:34:24.432095757 for 323 ms RUNNABLE Land.ground:123 Land.site:190 Land.lies:305 Land.fits:262 Land.row:445 Infill.place:142 Realms.plan:795 Realms.second:1118 Realms.tick:180 EventBus.post:360 EventBus.post:328 EventHooks.fireServerTickPost:1020 MinecraftServer.tickServer:943 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-2940 PERF-WINDOW town 06:34:05.727922879 06:34:30.716085776
-2940 PERF town frame n 108 mean 229.3 p50 222.9 p95 317.9 p99 374.2 worst 423
-2940 PERF town tick n 507 mean 46.4 p50 41.1 p95 73.3 p99 112.0 worst 485
-2940 PERF-STALL town 06:34:19.778121802 06:34:20.263589433 485
-2940 PERF-STALL town 06:34:24.107909613 06:34:24.509951590 402
-2940 PERF town garbage render 42 MB/s server 75 MB/s, collections 5 in 273 ms of 25 s, heap 3681 of 10240 MB
-2940 PERF town entities 180 [item=72, villager=30, skeleton=20, zombie=18, spider=6, axolotl=5, sheep=5, necromancer=4, glare=3, glow_squid=3, enderman=2, pixie=2, toretoise=2, trigger=2]; drawn E: 23/180, B: 0, SD: 5; particles 138; C: 244/5784 D: 8
-2940 PERF town puffs [CampfireSmokeParticle=54, GlowParticle=47, PixieDustParticle=20, SuspendedParticle=6, DustParticle=4, SuspendedTownParticle=3, TerrainParticle=3, SmokeParticle=1]
-2940 PERF town sodium [Pools: Geometry 18/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2943 PERF town world overworld chunks 1849 entities 483 [item=146, zombie=43, skeleton=41, villager=33, pillager=28, falling_ash=25, cod=24, sheep=16, vindicator=11, chicken=10]
-2965 heavy: done
-3465 finished: complete (heavy town)
+332 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 72 s after the start
+433 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 82 s after the start
+463 stand seed villagercraft-stand
+493 press selectWorld.create
+494 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 85 s after the start
+594 screenshot popup_ConfirmScreen
+594 press gui.yes
+595 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 135 s after the start
+619 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+619 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+619 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+619 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+619 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+619 chat: OrorTester has made the advancement [Suit Up]
+619 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+619 chat: OrorTester has made the advancement [Ice and Fire]
+620 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 150 s after the start
+629 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+640 screen none in LOADING, 154 s after the start
+643 heavy town: planned to tick 2585
+649 chat: Your game mode has been updated to Creative Mode
+701 on the land at 152 67 -184 minecraft:dark_forest
+725 chat: Battle dimension backup completed.
+1903 chat: 【樺野】村が「村」に発展しました（村人30人）
+2296 PERF-STUCK town 07:05:25.577833605 for 307 ms RUNNABLE Plan.leans:169 Plan.lambda$read$0:162 Comparator.lambda$comparingInt$7b0bb60$1:494 Comparator.lambda$thenComparing$36697e65$1:220 TimSort.mergeLo:721 TimSort.mergeAt:518 TimSort.mergeCollapse:448 TimSort.sort:245 Arrays.sort:1308 ArrayList.sort:1804 Plan.read:162 Plan.of:120 Plan.of:74 Realms.plan:768 Realms.second:1118 Realms.tick:180 EventBus.post:360 EventBus.post:328 EventHooks.fireServerTickPost:1020 MinecraftServer.tickServer:943 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
+2700 PERF-WINDOW town 07:05:20.676252613 07:05:45.773409996
+2700 PERF town frame n 216 mean 115.6 p50 104.7 p95 179.7 p99 249.7 worst 278
+2700 PERF town tick n 502 mean 32.1 p50 27.2 p95 56.7 p99 111.0 worst 484
+2700 PERF-STALL town 07:05:25.266644351 07:05:25.750562526 483
+2700 PERF town garbage render 51 MB/s server 74 MB/s, collections 4 in 140 ms of 25 s, heap 4502 of 10240 MB
+2700 PERF town entities 213 [item=103, villager=30, skeleton=22, zombie=13, axolotl=7, glow_squid=7, sheep=5, spider=4, creeper=3, stoneling=3, trigger=3, enderman=2, glare=2, pixie=2]; drawn E: 6/213, B: 0, SD: 5; particles 225; C: 244/5784 D: 8
+2700 PERF town puffs [GlowParticle=120, CampfireSmokeParticle=64, PixieDustParticle=29, SuspendedParticle=8, DustParticle=2, TerrainParticle=2]
+2700 PERF town sodium [Pools: Geometry 18/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G006/D000, N=00075 SNR=00016 STA=00002 DYN=00114 (DIR=00)]
+2700 PERF town world overworld chunks 1849 entities 510 [item=172, skeleton=49, zombie=37, villager=33, falling_ash=32, pillager=27, cod=25, sheep=16, vindicator=11, chicken=10]
+2725 heavy: done
+3225 finished: complete (heavy town)
