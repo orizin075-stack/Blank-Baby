@@ -8,7 +8,7 @@ export JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$RUNNER_TEMP/look.jfr
   done ) & A=$!
 # (r119) what lies in the memory, when a measure is nearly over
 ( while sleep 10; do
-    if grep -q "heavy: done" $G/logs/latest.log 2>/dev/null; then J=$(pgrep -f forgeclient | head -1); J=${J:-$(pgrep java | head -1)}; "$JAVA_HOME/bin/jcmd" $J GC.heap_info > $RUNNER_TEMP/heap.txt 2>&1; "$JAVA_HOME/bin/jcmd" $J GC.class_histogram 2>&1 | head -n 400 > $RUNNER_TEMP/histogram.txt; break; fi
+    if grep -q "heavy: done" $G/logs/latest.log 2>/dev/null; then J=$(pgrep -f forgeclient | head -1); J=${J:-$(pgrep java | head -1)}; "$JAVA_HOME/bin/jcmd" $J GC.heap_info > $RUNNER_TEMP/heap.txt 2>&1; "$JAVA_HOME/bin/jcmd" $J GC.class_histogram 2>&1 | head -n 400 > $RUNNER_TEMP/histogram.txt; [ "$MAT" = 1 ] && "$JAVA_HOME/bin/jcmd" $J GC.heap_dump $RUNNER_TEMP/heap.hprof; break; fi
   done ) & B=$!
 timeout 80m xvfb-run -a -s '-screen 0 1600x900x24' $RUNNER_TEMP/venv/bin/portablemc start neoforge::21.1.262 \
   --main-dir $RUNNER_TEMP/mc --mc-dir $G -u OrorTester --resolution 1600x900 --jvm "$JAVA_HOME/bin/java" \
