@@ -36,7 +36,7 @@ import org.joml.Vector3f;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 final class MetroBeacons {
     static final String[] NAME = {"南正門", "真珠商業区", "黒曜居住区", "異相工房区", "虚数学府", "練兵区", "虚空港", "王城前・南", "王城前・西", "王城前・東"};
-    static final int[][] WHERE = {{20, 930}, {-360, 180}, {-230, 600}, {420, 400}, {-230, -470}, {520, -70}, {740, 140}, {30, 330}, {-330, -40}, {330, 20}};
+    static final int[][] WHERE = {{20, 930}, {-360, 180}, {-230, 600}, {420, 400}, {-230, -470}, {520, -70}, {696, 96}, {30, 330}, {-330, -40}, {330, 20}};
     private static final String TAG = "oror_metro_beacon_";
     /** From here on the pillars of the lattice: they stand by the last three lamps. */
     private static final int PILLARS = 7;

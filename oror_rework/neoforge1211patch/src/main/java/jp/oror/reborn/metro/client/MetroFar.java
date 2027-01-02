@@ -75,11 +75,11 @@ public final class MetroFar {
 
     private static final class City {
         final Metro of;
-        volatile FarCity far;
+        volatile FarCity far, wide;
         volatile ByteBuffer ready;
         volatile boolean dead;
         int vao, vbo, ibo, tiles, half;
-        boolean[] near;
+        boolean[] near, left;
         /** For how many looks a tile has been drawn above its ground only. */
         byte[] wait;
         /** What is drawn in one call: how many corners, from which piece on. */
@@ -197,21 +197,25 @@ public final class MetroFar {
                 case PURGATORY -> new float[] {1F, .62F, .34F};
                 case TERMINUS -> new float[] {.86F, .74F, 1F};
             };
-            FarCity f = new FarCity(p.half, rgb, light, clear, dusk, lamp);
-            f.floor = c.of == Metro.JACKPOT ? 90 : -4096;
-            f.low = plain ? 16 : 0;
+            FarCity f = new FarCity(p.half, rgb, light, clear, dusk, lamp, 1), g = new FarCity(p.half, rgb, light, clear, dusk, lamp, 2);
+            f.floor = g.floor = c.of == Metro.JACKPOT ? 90 : -4096;
+            f.low = g.low = plain ? 16 : 0;
+            f.reach = g.reach = plain ? 300 : 560;
+            f.face = g.face = c.of == Metro.JACKPOT ? 100 : c.of == Metro.PURGATORY ? 150 : 170;
             int[] places = p.placed();
             int was = -1;
-            FarCity.Shape shape = null;
+            FarCity.Shape shape = null, rough = null;
             for (int i = 0; i < places.length && !c.dead; i += 5) {     // (they lie in the order of their drawings)
                 if (places[i] != was) {
                     MetroPlan.Drawing d = p.read(was = places[i]);
                     shape = f.shape(d.w(), d.h(), d.d(), d.cells());
+                    rough = g.shape(d.w(), d.h(), d.d(), d.cells());
                 }
                 f.place(shape, places[i + 1], places[i + 2], places[i + 3], places[i + 4]);
+                g.place(rough, places[i + 1], places[i + 2], places[i + 3], places[i + 4]);
             }
             int[][] tops = p.tops(light, clear);
-            f.ground((x, z, o) -> {
+            FarCity.Land land = (x, z, o) -> {
                 MetroPlan.Tile t = p.tile(x, z);
                 int i = p.index(x, z);
                 o[0] = t.h()[i];
@@ -222,16 +226,23 @@ public final class MetroFar {
                     o[2] = top[0];
                     o[3] = top[2];
                 }
-            }, c.of == Metro.TERMINUS);
-            f.sort();
-            ByteBuffer b = MemoryUtil.memAlloc(f.count * 4 * WIDE);
-            for (int i = 0; i < f.count; i++) {
-                corners(b, f.at[i], f.colour[i]);
+            };
+            ByteBuffer b = null;
+            for (FarCity h : new FarCity[] {f, g}) {                    // (one after the other on the card)
+                h.ground(land, c.of == Metro.TERMINUS);
+                h.sort();
+                int had = b == null ? 0 : b.capacity();
+                b = MemoryUtil.memRealloc(b, had + h.count * 4 * WIDE);
+                b.limit(b.capacity()).position(had);
+                for (int i = 0; i < h.count; i++) {
+                    corners(b, h.at[i], h.colour[i]);
+                }
+                h.at = null;
+                h.colour = null;
             }
             b.flip();
-            int count = f.count;
-            f.at = null;
-            f.colour = null;
+            int count = f.count + g.count;
+            c.wide = g;
             c.far = f;
             c.ready = b;
             if (c.dead) {
@@ -262,6 +273,7 @@ public final class MetroFar {
         c.half = f.half();
         c.tiles = f.tiles;
         c.near = new boolean[f.tiles * f.tiles];
+        c.left = new boolean[c.near.length];
         c.wait = new byte[f.tiles * f.tiles];
         BufferUploader.invalidate();
         c.vao = GlStateManager._glGenVertexArrays();
@@ -361,7 +373,10 @@ public final class MetroFar {
             PLANES[i * 4 + 2] = q.z;
             PLANES[i * 4 + 3] = q.w + 1;
         }
-        int n = c.far.seen(eye.x, eye.y, eye.z, PLANES, c.near, RUN);
+        c.far.leave(eye.x, eye.y, eye.z, c.near, c.left);
+        int fine = c.far.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN);
+        c.wide.leave(eye.x, eye.y, eye.z, c.near, c.left);
+        int n = fine + c.wide.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN);
         calls = n;
         drawn = 0;
         if (n == 0) {
@@ -369,9 +384,11 @@ public final class MetroFar {
         }
         c.room(n);
         for (int i = 0; i < n; i++) {
-            c.much.put(i, c.far.runs[i * 2 + 1] * 6);
-            c.from.put(i, c.far.runs[i * 2] * 4);
-            drawn += c.far.runs[i * 2 + 1];
+            FarCity f = i < fine ? c.far : c.wide;
+            int k = i < fine ? i : i - fine;
+            c.much.put(i, f.runs[k * 2 + 1] * 6);
+            c.from.put(i, (f.runs[k * 2] + (i < fine ? 0 : c.far.count)) * 4);
+            drawn += f.runs[k * 2 + 1];
         }
         float[] fog = RenderSystem.getShaderFogColor();
         ShaderInstance s = shader;

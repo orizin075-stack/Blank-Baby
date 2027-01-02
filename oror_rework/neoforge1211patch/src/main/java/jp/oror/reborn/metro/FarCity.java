@@ -18,6 +18,8 @@ public final class FarCity {
     }
 
     private final int half;
+    /** 1, or 2 for the city as it is drawn a long way off: every cell and every field of the ground twice as wide (a quarter of the pieces). */
+    private final int scale, field;
     private final int[] rgb;
     private final byte[] light;
     private final boolean[] clear;
@@ -41,7 +43,9 @@ public final class FarCity {
     private final float[] glow;
 
     /** rgb, light (0-15) and whether one sees through it, by the city's own list of blocks; the dusk's colour on what no lamp reaches; the lamps' colour. */
-    public FarCity(int half, int[] rgb, byte[] light, boolean[] clear, float[] dusk, float[] lamp) {
+    public FarCity(int half, int[] rgb, byte[] light, boolean[] clear, float[] dusk, float[] lamp, int scale) {
+        this.scale = scale;
+        this.field = FIELD * scale;
         this.half = half;
         this.rgb = rgb;
         this.light = light;
@@ -49,7 +53,7 @@ public final class FarCity {
         this.dusk = dusk;
         this.lamp = lamp;
         this.tiles = (2 * half + TILE - 1) / TILE;
-        this.fields = (2 * half + FIELD - 1) / FIELD;
+        this.fields = (2 * half + this.field - 1) / this.field;
         this.glow = new float[this.fields * this.fields];
     }
 
@@ -122,7 +126,7 @@ public final class FarCity {
     /** cells: the block's number + 1 (0: nothing), by y, z, x. */
     public Shape shape(int w, int h, int d, char[] cells) {
         Shape o = new Shape(w, d);
-        int cell = h > 40 ? 4 : h > 11 ? 6 : 8, least = cell == 4 ? 3 : cell * cell / 2;          // (what is low is seen over the roofs of others only)
+        int cell = (h > 40 ? 4 : h > 11 ? 6 : 8) * this.scale, least = h > 40 ? this.scale == 1 ? 3 : 14 : cell * cell / 2;          // (what is low is seen over the roofs of others only)
         int nx = (w + cell - 1) / cell, ny = (h + cell - 1) / cell, nz = (d + cell - 1) / cell, n = nx * ny * nz;
         int[] many = new int[n];
         float[] lit = new float[n];
@@ -153,7 +157,7 @@ public final class FarCity {
                 }
                 o.lamps[o.nl++] = i % nx * cell + cell / 2;
                 o.lamps[o.nl++] = i / nx * cell + cell / 2;
-                o.lamps[o.nl++] = Math.min(6, foot[i]);
+                o.lamps[o.nl++] = Math.min(6 * this.scale * this.scale, foot[i]);
             }
         }
         if (h < Math.max(4, this.low) || w <= 9 && d <= 9 && h <= 16) {                     // (a lamp, a palm, a car: from there it is its light only)
@@ -186,7 +190,7 @@ public final class FarCity {
             for (int k = 0; k < 6; k++) {
                 v += inside(i, k, nx, ny, nz) ? lit[i + step[k]] * .45F : 0;
             }
-            near[i] = Math.min(1, v * .17F);
+            near[i] = Math.min(1, v * .17F / (this.scale * this.scale));
         }
         int[] sheet = new int[Math.max(nx, nz) * Math.max(ny, nz)];
         for (int k = 0; k < 6; k++) {
@@ -349,9 +353,9 @@ public final class FarCity {
     }
 
     private void shine(int x, int z, float much) {
-        int i = Math.floorDiv(x + this.half, FIELD), k = Math.floorDiv(z + this.half, FIELD);
+        int i = Math.floorDiv(x + this.half, this.field), k = Math.floorDiv(z + this.half, this.field);
         if (i >= 0 && k >= 0 && i < this.fields && k < this.fields) {
-            this.glow[k * this.fields + i] += much;
+            this.glow[k * this.fields + i] += much / (this.scale * this.scale);
         }
     }
 
@@ -378,7 +382,7 @@ public final class FarCity {
                         int none = 0, r = 0, g = 0, u = 0, deep = 0, m = 0;
                         float lit = 0;
                         for (int p = 0; p < 4; p++) {
-                            int x = Math.min(this.half - 1, i * FIELD - this.half + 2 + (p & 1) * 4), z = Math.min(this.half - 1, k * FIELD - this.half + 2 + (p >> 1) * 4);
+                            int x = Math.min(this.half - 1, i * this.field - this.half + this.field / 4 + (p & 1) * this.field / 2), z = Math.min(this.half - 1, k * this.field - this.half + this.field / 4 + (p >> 1) * this.field / 2);
                             land.at(x, z, o);
                             if (o[0] == VOID) {
                                 none++;
@@ -422,7 +426,7 @@ public final class FarCity {
             v = Math.min(1.1F, v * .24F);
             c[q] = broad((c[q] >> 16 & 255) / 255F * (this.dusk[0] + v * this.lamp[0])) << 16 | broad((c[q] >> 8 & 255) / 255F * (this.dusk[1] + v * this.lamp[1])) << 8 | broad((c[q] & 255) / 255F * (this.dusk[2] + v * this.lamp[2])) | (int) (Math.min(1, v) * 5) + 1 << 24;
         }
-        int per = TILE / FIELD;
+        int per = TILE / this.field;
         boolean[] done = new boolean[n * n];
         for (int k = 0; k < n; k++) {
             for (int i = 0; i < n; i++) {
@@ -430,7 +434,7 @@ public final class FarCity {
                 if (h[q] == VOID) {
                     continue;
                 }
-                int x = i * FIELD - this.half, z = k * FIELD - this.half;
+                int x = i * this.field - this.half, z = k * this.field - this.half;
                 if (!done[q]) {
                     int ei = i + 1, ek = k + 1, li = Math.min(n, (i / per + 1) * per), lk = Math.min(n, (k / per + 1) * per);
                     while (ei < li && !done[k * n + ei] && h[k * n + ei] == h[q] && c[k * n + ei] == c[q]) {
@@ -448,7 +452,7 @@ public final class FarCity {
                     for (int p = k; p < ek; p++) {
                         Arrays.fill(done, p * n + i, p * n + ei, true);
                     }
-                    add(pack(x, h[q], z, 3, (ei - i) * FIELD, (ek - k) * FIELD), c[q]);
+                    add(pack(x, h[q], z, 3, (ei - i) * this.field, (ek - k) * this.field), c[q]);
                 }
                 for (int w = 0; w < 6; w++) {
                     if (w == 2 || w == 3) {
@@ -460,11 +464,11 @@ public final class FarCity {
                     }
                     int to = Math.max(h[p] == VOID ? VOID : h[p], b[q]);
                     if (to < h[q] - (h[p] == VOID ? 0 : 2)) {         // (a kerb is not seen from there)
-                        add(pack(w == 1 ? x + FIELD : x, to, w == 5 ? z + FIELD : z, w, FIELD, Math.min(2000, h[q] - to)), dim(c[q], SHADE[w] * .85F));
+                        add(pack(w == 1 ? x + this.field : x, to, w == 5 ? z + this.field : z, w, this.field, Math.min(2000, h[q] - to)), dim(c[q], SHADE[w] * .85F));
                     }
                 }
                 if (hollow && b[q] > -100) {
-                    add(pack(x, b[q], z, 2, FIELD, FIELD), dim(c[q], .4F));
+                    add(pack(x, b[q], z, 2, this.field, this.field), dim(c[q], .4F));
                 }
             }
         }
@@ -569,6 +573,21 @@ public final class FarCity {
             }
         }
         return keep(n, from, to, most);
+    }
+
+    /** Beyond this the city of wide cells stands for the other. */
+    public double reach = 560;
+    /** What stands so near to the city's middle (its tower, its palace) is always drawn finely: it is the face of the city. */
+    public int face;
+
+    /** Which tiles that city (the fine one, or the wide one) leaves out as seen from there: those of the world itself, and those that are the other's. */
+    public void leave(double ex, double ey, double ez, boolean[] near, boolean[] out) {
+        double up = Math.max(0, Math.abs(ey - 110) - 40), most = this.reach * this.reach - up * up;
+        for (int t = 0; t < out.length; t++) {
+            double x = (t % this.tiles + .5) * TILE - this.half - ex, z = (t / this.tiles + .5) * TILE - this.half - ez;
+            double cx = x + ex, cz = z + ez;
+            out[t] = near[t] || (x * x + z * z > most && cx * cx + cz * cz > (double) this.face * this.face) == (this.scale == 1);
+        }
     }
 
     private int keep(int n, int from, int to, int most) {

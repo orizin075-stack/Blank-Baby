@@ -71,8 +71,8 @@ public class Try {
             case "purgatory" -> new float[] {1F, .62F, .34F};
             default -> new float[] {.86F, .74F, 1F};
         };
-        FarCity far = new FarCity(half, rgb, light, clear, dusk, lamp);
-        FarCity.Shape[] s = new FarCity.Shape[nt];
+        FarCity far = new FarCity(half, rgb, light, clear, dusk, lamp, 1), wide = new FarCity(half, rgb, light, clear, dusk, lamp, 2);
+        FarCity.Shape[] s = new FarCity.Shape[nt], s2 = new FarCity.Shape[nt];
         long cells = 0;
         for (int i = 0; i < nt; i++) {
             int w = b.getInt(q), h = b.getInt(q + 4), d = b.getInt(q + 8);
@@ -81,10 +81,12 @@ public class Try {
             b.slice().order(ByteOrder.LITTLE_ENDIAN).asCharBuffer().get(c);
             q += 12 + c.length * 2;
             s[i] = far.shape(w, h, d, c);
+            s2[i] = wide.shape(w, h, d, c);
             cells += c.length;
         }
         long t1 = System.nanoTime();
-        far.floor = city.equals("jackpot") ? 90 : -4096;
+        far.face = wide.face = city.equals("jackpot") ? 100 : city.equals("purgatory") ? 150 : 170;
+        far.floor = wide.floor = city.equals("jackpot") ? 90 : -4096;
         if (a.length < 3) {
             long[] by = new long[nt], many = new long[nt];
             for (int i = 0; i < nl; i++) {
@@ -102,10 +104,11 @@ public class Try {
         }
         for (int i = 0; i < nl; i++) {
             far.place(s[b.getInt(q)], b.getInt(q + 4), b.getInt(q + 8), b.getInt(q + 12), b.getInt(q + 16));
+            wide.place(s2[b.getInt(q)], b.getInt(q + 4), b.getInt(q + 8), b.getInt(q + 12), b.getInt(q + 16));
             q += 20;
         }
         int houses = far.count;
-        far.ground((x, z, o) -> {
+        FarCity.Land land = (x, z, o) -> {
             int i = ((z + half) * n + x + half) * 2;
             int c = b.getShort(C + i) & 0xffff;
             o[0] = b.getShort(H + i);
@@ -115,12 +118,16 @@ public class Try {
             }
             o[2] = col[c][0];
             o[3] = col[c][2];
-        }, city.equals("terminus"));
+        };
+        far.ground(land, city.equals("terminus"));
+        wide.ground(land, city.equals("terminus"));
         far.sort();
+        wide.sort();
+        System.out.println("the wide one " + wide.count);
         long t2 = System.nanoTime();
         System.out.printf("%s: cells %d M, pieces of buildings %d, of the ground %d, all %d = %d MB; drawings %d ms, the rest %d ms%n", city, cells / 1000000, houses, far.count - houses, far.count, far.count * 64L >> 20, (t1 - t0) / 1000000, (t2 - t1) / 1000000);
         if (a[1].equals("cost")) {
-            Cost.of(far, half, city);
+            Cost.of(far, wide, half, city);
             return;
         }
         for (int k = 1; k + 8 < a.length; k += 9) {
@@ -128,11 +135,12 @@ public class Try {
             for (int i = 0; i < 8; i++) {
                 v[i] = Double.parseDouble(a[k + 1 + i]);
             }
-            draw(far, half, city, a[k], v);
+            draw(far, wide, half, city, a[k], v);
         }
     }
 
-    static void draw(FarCity f, int half, String city, String out, double[] v) throws Exception {
+    static void draw(FarCity f1, FarCity f2, int half, String city, String out, double[] v) throws Exception {
+        FarCity f = f1;
         int W = 1280, H = 720;
         float[] zb = new float[W * H];
         int[] px = new int[W * H];
@@ -153,12 +161,19 @@ public class Try {
             }
         }
         int drawn = 0;
+        boolean[] near = new boolean[f1.tiles * f1.tiles], not = new boolean[near.length];
+        boolean one = System.getenv("ONE") != null;
+        for (int z2 = 0; z2 < (one ? 1 : 2); z2++) {
+        f = z2 == 0 ? f1 : f2;
+        if (!one) {
+            f.leave(e[0], e[1], e[2], near, not);
+        }
         for (int t = 0; t < f.tiles * f.tiles; t++) {
             double tx = (t % f.tiles + .5) * FarCity.TILE - half, tz = (t / f.tiles + .5) * FarCity.TILE - half;
-            if (Math.hypot(tx - e[0], tz - e[2]) < hole) {
+            if (not[t] || Math.hypot(tx - e[0], tz - e[2]) < hole) {
                 continue;
             }
-            for (int i = f.first[t]; i < f.first[t + 1]; i++) {
+            for (int i = f.first[t * 6]; i < f.first[t * 6 + 6]; i++) {
                 long q = f.at[i];
                 int k = FarCity.way(q);
                 double x = FarCity.x(q), y = FarCity.y(q), z = FarCity.z(q), a = FarCity.u(q), b = FarCity.v(q);
@@ -185,6 +200,7 @@ public class Try {
                 tri(s[0], s[1], s[2], rr << 16 | gg << 8 | bb, zb, px, W, H);
                 tri(s[0], s[2], s[3], rr << 16 | gg << 8 | bb, zb, px, W, H);
             }
+        }
         }
         BufferedImage im = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB);
         im.setRGB(0, 0, W, H, px, 0, W);

@@ -397,6 +397,8 @@ public final class MetroWorksTest {
                 bad.add("worth " + w);
             }
         }
+        q = MetroShadow.place(l, plan, 1);                              // (in the street of pawnshops, where there is a straight way to him)
+        p.setPos(q.getX() + 1.5, q.getY(), q.getZ() + 1.5);
         MetroLaw.of(l).file(ID).putInt("Shade", 400);
         MetroShadow.bells(l);
         FAILED.addAll(bad);
@@ -474,7 +476,7 @@ public final class MetroWorksTest {
         }
         BlockPos forge = MetroWorks.at(plan, new MetroWorks.Work(Metro.PURGATORY, MetroWorks.Kind.LINES, "forge", -450, 180, ""));
         p.setPos(forge.getX() + .5, forge.getY(), forge.getZ() + .5);
-        MetroLines.heat(l, plan, List.of(p), 130);
+        MetroLines.heat(l, plan, List.of(p), 125);
         LOG.info("METRO-LINES {\"box\":\"{}\",\"forge\":\"{}\",\"burnt\":{}}", box.toShortString(), forge.toShortString(), MetroLines.burnt);
         if (MetroLines.burnt < 1) {
             bad.add("the wind of heat passed him by at " + forge.toShortString() + " " + plan.quarter(forge.getX(), forge.getZ()));
@@ -527,7 +529,7 @@ public final class MetroWorksTest {
             for (int s = 0; s < 8 && g == null; s++) {
                 int x = a.getX() + (int) (Math.cos(s * .785) * d), z = a.getZ() + (int) (Math.sin(s * .785) * d);
                 BlockPos q = new BlockPos(x, plan.tile(x, z).h()[plan.index(x, z)] + 1, z);
-                g = l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir() && l.getBlockState(q.above(2)).isAir() ? MetroLife.guard(l, Metro.TERMINUS, q) : null;
+                g = q.getY() > 0 && l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir() && l.getBlockState(q.above(2)).isAir() ? MetroLife.guard(l, Metro.TERMINUS, q) : null;
             }
         }
         if (g != null) {

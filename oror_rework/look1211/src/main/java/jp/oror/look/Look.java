@@ -226,15 +226,7 @@ public final class Look {
             if (t == 240) {
                 command(mc.getSingleplayerServer(), "effect clear @a");
                 int at = 260;
-                for (Object[] v : new Object[][] {{"jackpot", 4, 102, 720, 180F, -10F}, {"jackpot", -520, 430, 930, 208F, 14F}, {"purgatory", 0, 230, 1130, 180F, 0F}, {"terminus", 0, 110, 900, 180F, -10F}}) {
-                    PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[1], (Integer) v[2], (Integer) v[3], (Float) v[4], (Float) v[5]));
-                    for (int k = 0; k < 4; k++) {
-                        boolean on = k % 2 == 0;
-                        PLAN.put(at + 1100 + k * 160, () -> farCity(on));
-                        PLAN.put(at + 1250 + k * 160, () -> note("metrofps " + v[0] + " " + v[1] + " far " + on + " fps " + mc.getFps() + farDrawn()));
-                    }
-                    at += 1760;
-                }
+                at = frames(mc, at, 4);
                 PLAN.put(at, () -> finish(mc, "complete (metrofps only)"));
             }
             return;
@@ -3969,6 +3961,21 @@ public final class Look {
             note("no pit: " + e);
             return null;
         }
+    }
+
+    /** What the far city costs in frames: at so many places, with it and without it, twice. */
+    private static int frames(Minecraft mc, int at, int places) {
+        Object[][] all = {{"jackpot", 4, 102, 720, 180F, -10F}, {"jackpot", -520, 430, 930, 208F, 14F}, {"purgatory", 0, 230, 1130, 180F, 0F}, {"terminus", 0, 110, 900, 180F, -10F}};
+        for (Object[] v : java.util.Arrays.copyOf(all, places)) {
+            PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[1], (Integer) v[2], (Integer) v[3], (Float) v[4], (Float) v[5]));
+            for (int k = 0; k < 4; k++) {
+                boolean on = k % 2 == 0;
+                PLAN.put(at + 1100 + k * 160, () -> farCity(on));
+                PLAN.put(at + 1250 + k * 160, () -> note("metrofps " + v[0] + " " + v[1] + " far " + on + " fps " + mc.getFps() + farDrawn()));
+            }
+            at += 1760;
+        }
+        return at;
     }
 
     private static String farDrawn() {

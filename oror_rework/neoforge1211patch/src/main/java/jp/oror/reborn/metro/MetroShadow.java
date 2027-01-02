@@ -604,7 +604,7 @@ final class MetroShadow {
             for (ServerPlayer p : below) {                              // (they come down on each floor where somebody is)
                 int n = floor(plan, p.getX(), p.getY(), p.getZ());
                 int[] h = hall(plan, n);
-                if (WATCH.stream().filter(w -> floor(plan, w.getX(), w.getY(), w.getZ()) == n).count() < 4) {
+                if (WATCH.size() < 12 && WATCH.stream().filter(w -> floor(plan, w.getX(), w.getY(), w.getZ()) == n).count() < 4) {
                     BlockPos at = MetroTaboo.spot(l, h, l.getRandom().nextDouble() * Math.PI * 2, .4);
                     Mob w = at.distSqr(p.blockPosition()) < 64 ? null : MetroLife.guard(l, Metro.JACKPOT, at);
                     if (w != null) {
