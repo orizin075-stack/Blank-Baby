@@ -135,6 +135,40 @@ final class MetroTables {
         return t == null ? 0 : sit(p, p.serverLevel(), t) == null ? 0 : 1;
     }
 
+    /** /oror metro table <game>: to the nearest table of that game. */
+    static int seek(ServerPlayer p, String game) {
+        if (Metro.at(p.level()) != Metro.JACKPOT) {
+            return 0;
+        }
+        Table t = all(plan(p.serverLevel())).values().stream().flatMap(List::stream).filter(q -> q.kind.name().equalsIgnoreCase(game)).min(Comparator.comparingDouble(q -> q.at.distSqr(p.blockPosition()))).orElse(null);
+        if (t == null) {
+            return 0;
+        }
+        p.teleportTo(p.serverLevel(), t.at.getX() + .5, t.at.getY() - 1, t.at.getZ() + 3.9, 180F, 24F);
+        return 1;
+    }
+
+    /** /oror metro table play: a round at the nearest table, with a few chips here and there. */
+    static int demo(ServerPlayer p) {
+        ServerLevel l = p.serverLevel();
+        Table t = about(plan(l), p.blockPosition(), 1).filter(q -> Math.abs(q.at.getY() - p.getY()) < 5).min(Comparator.comparingDouble(q -> q.at.distSqr(p.blockPosition()))).orElse(null);
+        Seat s = t == null ? null : sit(p, l, t);
+        if (s == null || s.stage != Stage.LAYING) {
+            return 0;
+        }
+        if (t.kind == Kind.TWENTYONE) {
+            first(s, p, 50);
+        } else if (t.kind == Kind.HOLDEM) {
+            ante(s, p, 50);
+        } else {
+            for (int i = 0; i < 3; i++) {
+                s.bets[l.getRandom().nextInt(s.bets.length)] += 50;
+            }
+            roll(s, p);
+        }
+        return 1;
+    }
+
     /** False: no table of the house (a rug, somebody's sideboard). */
     static boolean click(ServerPlayer p, ServerLevel l, BlockPos at) {
         Table t = at(plan(l), at);

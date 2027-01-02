@@ -424,6 +424,24 @@ public final class MetroWorks {
         }
     }
 
+    /** /oror metro counter <kind>: to the nearest counter of that kind, and what it lays before one. */
+    static int visit(ServerPlayer p, String kind) {
+        ServerLevel l = p.serverLevel();
+        Metro m = Metro.at(l);
+        if (m == null) {
+            return 0;
+        }
+        for (Work w : ALL.get(m)) {
+            BlockPos at = w.kind.name().equalsIgnoreCase(kind) ? at(plan(l), w) : null;
+            if (at != null) {
+                p.teleportTo(l, at.getX() + .5, at.getY() + .1, at.getZ() + 3.5, 180F, 8F);
+                use(p, l, w);
+                return 1;
+            }
+        }
+        return 0;
+    }
+
     private static void rides(ServerPlayer p, ServerLevel l, Work here, boolean shut) {
         List<MetroMenu.Choice> q = new ArrayList<>();
         int i = 0;
