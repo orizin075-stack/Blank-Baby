@@ -3630,6 +3630,10 @@ public final class Look {
     }
 
     static void command(IntegratedServer server, String command) {
+        if (!server.isSameThread()) {                                   // (r119: a word given from the drawing thread took away a creature while the server was counting them, and brought the world down)
+            server.execute(() -> command(server, command));
+            return;
+        }
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 
