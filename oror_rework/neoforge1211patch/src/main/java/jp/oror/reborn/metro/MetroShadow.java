@@ -223,7 +223,7 @@ final class MetroShadow {
         q.add(told(10, new ItemStack(Items.FILLED_MAP), "§e地下の案内", "1階 調査組合　2階 両替屋　3階 合言葉の扉", "4階 割符の迷路　5階 六賽　6階 逆転盤", "7階 影の市　8階 逆さ昇降機", "どの階にも非常口が2つある"));
         int h = heat * 100 / HEAT;
         q.add(told(12, new ItemStack(h > 70 ? Items.REDSTONE : h > 35 ? Items.GLOWSTONE_DUST : Items.GUNPOWDER), "§c警備局の気配 " + h + "％", "地下で過ごすほど、賭けるほど高まる", "100％でガサ入れ。20秒の鐘のあと、衛兵が降りてくる"));
-        q.add(new MetroMenu.Choice(14, MetroMenu.icon(new ItemStack(Items.KNOWLEDGE_BOOK), "§f合言葉の手がかりを買う", "金2本", "今日の合言葉の候補を、二つまで絞る", "（地上の「街の噂」でも、ただで小耳にはさめる）"), t -> {
+        q.add(new MetroMenu.Choice(14, MetroMenu.icon(new ItemStack(Items.KNOWLEDGE_BOOK), "§f合言葉の手がかりを買う", "20クラウン", "今日の合言葉の候補を、二つまで絞る", "（地上の「街の噂」でも、ただで小耳にはさめる）"), t -> {
             if (MetroWorks.pay(t, Metro.JACKPOT, 2)) {
                 int w = word(l), o = (w + 1 + l.getRandom().nextInt(WORD.length - 1)) % WORD.length;
                 boolean first = l.getRandom().nextBoolean();
@@ -231,7 +231,7 @@ final class MetroShadow {
                 t.closeContainer();
             }
         }));
-        q.add(new MetroMenu.Choice(16, MetroMenu.icon(new ItemStack(Items.BELL), "§6警備局に密告する", "金8本の謝礼がその場で出る（1日1回）", "すぐにガサ入れが始まり、今日の合言葉は使えなくなる"), t -> {
+        q.add(new MetroMenu.Choice(16, MetroMenu.icon(new ItemStack(Items.BELL), "§6警備局に密告する", "80クラウンの謝礼がその場で出る（1日1回）", "すぐにガサ入れが始まり、今日の合言葉は使えなくなる"), t -> {
             CompoundTag f = MetroLaw.of(l).file(t.getUUID());
             if (f.getInt("ShadeTold") == day(l)) {
                 t.displayClientMessage(Component.literal("§7今日はもう、信じてもらえません"), true);
@@ -240,7 +240,7 @@ final class MetroShadow {
             f.putInt("ShadeTold", day(l));
             f.putInt("ShadeDay", -day(l));
             MetroLaw.of(l).setDirty();
-            MetroWorks.give(t, new ItemStack(Items.GOLD_INGOT, 8));
+            MetroWorks.earn(t, Metro.JACKPOT, 8);
             t.closeContainer();
             bells(l);
         }));
@@ -253,16 +253,16 @@ final class MetroShadow {
         int[] n = {1, 8, 32};
         for (int i = 0; i < 3; i++) {
             int k = n[i];
-            q.add(new MetroMenu.Choice(10 + i, MetroMenu.icon(new ItemStack(Items.GOLD_INGOT, k), "§e金" + k + "本 → 影札" + k * 10 + "枚"), t -> {
+            q.add(new MetroMenu.Choice(10 + i, MetroMenu.icon(MetroCoin.icon(k * 10), "§e" + MetroCoin.told(k * 10) + " → 影札" + k * 10 + "枚"), t -> {
                 if (MetroWorks.pay(t, Metro.JACKPOT, k)) {
                     notes(l, t.getUUID(), k * 10);
                     sound(t, SoundEvents.VILLAGER_YES, 1F);
                     change(t, l);
                 }
             }));
-            q.add(new MetroMenu.Choice(14 + i, MetroMenu.icon(new ItemStack(Items.PAPER, k), "§d影札" + k * 11 + "枚 → 金" + k + "本", "（1割は両替屋の取り分）"), t -> {
+            q.add(new MetroMenu.Choice(14 + i, MetroMenu.icon(new ItemStack(Items.PAPER, k), "§d影札" + k * 11 + "枚 → " + MetroCoin.told(k * 10), "（1割は両替屋の取り分）"), t -> {
                 if (pay(t, l, k * 11)) {
-                    MetroWorks.give(t, new ItemStack(Items.GOLD_INGOT, k));
+                    MetroWorks.earn(t, Metro.JACKPOT, k);
                     sound(t, SoundEvents.CHAIN_PLACE, 1.4F);
                     change(t, l);
                 }

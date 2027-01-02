@@ -302,7 +302,7 @@ final class MetroMachines {
         if (holding) {
             MetroWorks.chose(q, 8, new ItemStack(Items.LIME_CONCRETE), "§a引き直す", "残すと決めた札のほかを、新しくします", t -> draw(t, l, h));
         } else {
-            MetroWorks.chose(q, 1, new ItemStack(Items.GOLD_NUGGET, h.coins), "§e賭け " + h.coins + "枚 × " + h.coin + " ＝ " + stake, "押すたびに 1〜5", t -> {
+            MetroWorks.chose(q, 1, MetroCoin.icon(stake), "§e賭け " + h.coins + "枚 × " + h.coin + " ＝ " + stake, "押すたびに 1〜5", t -> {
                 if (h.cards == null || h.drawn) {
                     h.coins = h.coins % 5 + 1;
                     hand(t, l, h);
@@ -381,7 +381,7 @@ final class MetroMachines {
         MetroWorks.chose(q, 8, new ItemStack(Items.BOOK), "§e配当（" + m.size() + "つ選んだとき）", b.isEmpty() ? "1〜40から6つまで選ぶ" : b + "戻る割合は約92％", t -> {
         });
         q.add(MetroChips.purse(45, p, l));
-        MetroWorks.chose(q, 47, new ItemStack(Items.GOLD_NUGGET), "§e賭け " + stake + "枚", "押すたびに 10 → 50 → 200", t -> {
+        MetroWorks.chose(q, 47, MetroCoin.icon(stake), "§e賭け " + stake + "枚", "押すたびに 10 → 50 → 200", t -> {
             KENO.put(t.getUUID(), stake == 10 ? 50 : stake == 50 ? 200 : 10);
             numbers(t, l, null);
         });

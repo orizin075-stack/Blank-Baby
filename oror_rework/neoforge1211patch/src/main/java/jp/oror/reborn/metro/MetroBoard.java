@@ -109,7 +109,7 @@ public final class MetroBoard {
         int owes = MetroChips.owes(l, id), tickets = MetroDraw.held(id, l);
         long term = MetroDealer.term(l, id), duty = MetroDealer.onDuty(l, id);
         String doing = MetroSport.doing(id);
-        return new String[] {"§fチップ §e§l" + String.format("%,d", MetroChips.has(l, id)) + "枚", "§7" + MetroChips.TITLE[rank] + "　" + (rich.size() > 1 ? place + "位／" + rich.size() + "人" : ""), owes > 0 ? "§c借り " + owes + "枚" : "",
+        return new String[] {"§fクラウン §e§l" + String.format("%,d", MetroChips.has(l, id)) + "枚", "§7" + MetroChips.TITLE[rank] + "　" + (rich.size() > 1 ? place + "位／" + rich.size() + "人" : ""), owes > 0 ? "§c借り " + owes + "枚" : "",
             "§f抽選 §b" + MetroHouse.time(MetroDraw.PERIOD - l.getGameTime() % MetroDraw.PERIOD / 20 * 20) + (tickets > 0 ? " §7券" + tickets + "枚" : ""), "§f大当たり §6" + String.format("%,d", MetroMachines.pot(l)), "§f沼 §6" + String.format("%,d", MetroMire.pot(l)),
             MetroRace.laid(id), doing == null ? "" : "§b" + doing, duty > 0 ? "§b夜警 " + MetroHouse.time(duty / 20 * 20) : "", term > 0 ? "§7留置場 " + term / 20 + "秒" : MetroLaw.of(l).sought(l, id) ? "§c追われている" : "", MetroDealer.banned(l, id) > 0 ? "§5隠し物あり" : ""};
     }
@@ -164,7 +164,7 @@ public final class MetroBoard {
                 MetroWorks.chose(q, 19 + k++, new ItemStack(Items.PAPER), "§d" + o.getGameProfile().getName() + " に贈り札を渡す", "押すと、いくら渡すかを選べる", t -> gift(t, l, o.getUUID()));
             }
         }
-        MetroWorks.chose(q, 4, new ItemStack(Items.BOOK), "§6長者番付", "口座のチップの多い順\n下の札から、この街にいる人へチップを贈れます", t -> {
+        MetroWorks.chose(q, 4, new ItemStack(Items.BOOK), "§6長者番付", "口座のクラウンの多い順\n下の札から、この街にいる人へクラウンを贈れます", t -> {
         });
         MetroWorks.chose(q, 8, new ItemStack(Items.ITEM_FRAME), "§f画面わきの情報板を" + (MetroHouse.file(l, p.getUUID()).getBoolean("NoBoard") ? "出す" : "しまう"), "/oror board でも", t -> {
             toggle(t, l);
@@ -179,7 +179,7 @@ public final class MetroBoard {
         int[] s = {100, 1000, 10000};
         for (int i = 0; i < 3; i++) {
             int n = s[i];
-            MetroWorks.chose(q, 11 + i * 2, new ItemStack(Items.GOLD_NUGGET, i + 1), "§e" + n + "枚を贈る", "", t -> give(t, l, to, n));
+            MetroWorks.chose(q, 11 + i * 2, MetroCoin.icon(n), "§e" + n + "枚を贈る", "", t -> give(t, l, to, n));
         }
         q.add(MetroChips.purse(22, p, l));
         MetroMenu.open(p, "贈り札", 3, q);

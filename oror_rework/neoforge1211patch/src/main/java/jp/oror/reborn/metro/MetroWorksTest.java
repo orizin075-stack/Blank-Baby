@@ -250,6 +250,9 @@ public final class MetroWorksTest {
             if (at != null) {
                 p.setPos(at.getX() + 1.5, at.getY(), at.getZ() + .5);
             }
+            if (m == Metro.JACKPOT) {
+                MetroLaw.of(l).file(ID).putInt("Chips", 0);
+            }
             MetroWorks.give(p, new ItemStack(MetroWorks.money(m), m == Metro.TERMINUS ? 320 : 1200));
             MetroMenu.last = List.of();
             int purse = MetroWorks.purse(p, m), credit = MetroWorks.credit(l, ID);

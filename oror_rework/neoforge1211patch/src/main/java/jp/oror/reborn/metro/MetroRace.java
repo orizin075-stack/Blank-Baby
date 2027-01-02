@@ -44,6 +44,9 @@ final class MetroRace {
     }
 
     private static final Map<String, Race> RACES = new HashMap<>();
+    /** What one lays on a boat or a horse, in tens of crowns; the button goes through them. */
+    private static final int[] STAKE = {2, 5, 20, 100, 500};
+    private static final Map<UUID, Integer> STAKES = new HashMap<>();
 
     private MetroRace() {
     }
@@ -78,10 +81,10 @@ final class MetroRace {
             return;
         }
         List<MetroMenu.Choice> q = new ArrayList<>();
-        int stake = Math.max(1, Math.min(32, p.getMainHandItem().is(Items.GOLD_INGOT) ? p.getMainHandItem().getCount() : 4));
+        int stake = Math.min(STAKE[STAKES.getOrDefault(p.getUUID(), 1)], MetroChips.most(p, l) / MetroChips.BAR);
         for (int i = 0; i < 5; i++) {
             int k = i;
-            MetroWorks.chose(q, 11 + i, new ItemStack(new net.minecraft.world.level.ItemLike[] {Items.RED_WOOL, Items.BLUE_WOOL, Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.BLACK_WOOL}[i]), "§e" + (i + 1) + "番　" + names[i], "勝つ見込み " + CHANCE[r.order[i]] + "％\n当たれば " + pays(r, i) + "倍\n選ぶと金" + stake + "本を賭けます（手に持った本数・最大32）", t -> {
+            MetroWorks.chose(q, 11 + i, new ItemStack(new net.minecraft.world.level.ItemLike[] {Items.RED_WOOL, Items.BLUE_WOOL, Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.BLACK_WOOL}[i]), "§e" + (i + 1) + "番　" + names[i], "勝つ見込み " + CHANCE[r.order[i]] + "％\n当たれば " + pays(r, i) + "倍\n選ぶと " + MetroCoin.told(stake * 10) + "を賭けます", t -> {
                 if (r.on || r.bets.containsKey(t.getUUID())) {
                     t.displayClientMessage(Component.literal("§7賭けはもう受け付けました"), true);
                 } else if (MetroWorks.pay(t, Metro.JACKPOT, stake)) {
@@ -90,10 +93,14 @@ final class MetroRace {
                         r.starts = l.getGameTime() + 160;
                     }
                     t.closeContainer();
-                    t.displayClientMessage(Component.literal("§e" + names[k] + "§fに金" + stake + "本。§7まもなく発走"), true);
+                    t.displayClientMessage(Component.literal("§e" + names[k] + "§fに" + MetroCoin.told(stake * 10) + "。§7まもなく発走"), true);
                 }
             });
         }
+        MetroWorks.chose(q, 22, MetroCoin.icon(stake * 10), "§e賭け " + MetroCoin.told(stake * 10), "押すたびに 20 → 50 → 200 → 1,000 → 5,000（客の位の上限まで）", t -> {
+            STAKES.merge(t.getUUID(), 2, (a, b) -> (a + 1) % STAKE.length);
+            bets(t, l, w);
+        });
         MetroMenu.open(p, w.name(), 3, q);
     }
 
@@ -102,7 +109,7 @@ final class MetroRace {
         for (Race r : RACES.values()) {
             int[] b = r.bets.get(id);
             if (b != null) {
-                return "§f賭け §e" + (r.of.equals("boats") ? BOATS : HORSES)[b[0]] + " §7金" + b[1];
+                return "§f賭け §e" + (r.of.equals("boats") ? BOATS : HORSES)[b[0]] + " §7" + b[1] * 10;
             }
         }
         return "";
@@ -219,8 +226,8 @@ final class MetroRace {
                 return;
             }
             if (won > 0) {
-                MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, won));
-                p.displayClientMessage(Component.literal("§6的中！ 金" + won + "本"), true);
+                MetroWorks.earn(p, Metro.JACKPOT, won);
+                p.displayClientMessage(Component.literal("§6的中！ " + MetroCoin.told(won * 10L)), true);
                 l.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1.2F);
                 if (Metro.at(p.serverLevel()) == Metro.JACKPOT) {
                     MetroPlay.points(p, l, 3);
@@ -259,7 +266,7 @@ final class MetroRace {
             int[] n = {4, 16, 48};
             for (int i = 0; i < 3; i++) {
                 int k = n[i];
-                MetroWorks.chose(q, 11 + i * 2, new ItemStack(Items.GOLD_INGOT, k), "§e金" + k + "本で挑む", "四つの関門――通る見込みは 60・50・45・40％\n一つ通るごとに引き返せます\n四つとも通れば §6" + String.format(Locale.ROOT, "%.1f", worth(4)) + "倍", t -> {
+                MetroWorks.chose(q, 11 + i * 2, MetroCoin.icon(k * 10), "§e" + MetroCoin.told(k * 10) + "で挑む", "四つの関門――通る見込みは 60・50・45・40％\n一つ通るごとに引き返せます\n四つとも通れば §6" + String.format(Locale.ROOT, "%.1f", worth(4)) + "倍", t -> {
                     if (MetroWorks.pay(t, Metro.JACKPOT, k)) {
                         CompoundTag f = MetroLaw.of(l).file(t.getUUID());
                         f.putInt("Staked", f.getInt("Staked") + k);
@@ -270,13 +277,13 @@ final class MetroRace {
             }
         } else {
             int now = (int) Math.floor(stake * worth(gate));
-            MetroWorks.chose(q, 11, new ItemStack(Items.CHEST), "§a引き返す　金" + now + "本", "ここまでの分を受け取ります", t -> {
+            MetroWorks.chose(q, 11, new ItemStack(Items.CHEST), "§a引き返す　" + MetroCoin.told(now * 10L), "ここまでの分を受け取ります", t -> {
                 t.closeContainer();
                 pays(t, l, now, gate);
             });
             MetroWorks.chose(q, 13, new ItemStack(Items.NETHER_STAR, gate), "§6第" + gate + "の関門を越えた", new String[] {"", "選択", "確率の観測", "撤退の判断", "戴冠"}[gate], t -> {
             });
-            MetroWorks.chose(q, 15, new ItemStack(Items.ENDER_EYE), "§c第" + (gate + 1) + "の関門へ", "通る見込み " + GATE[gate] + "％\n越えれば 金" + (int) Math.floor(stake * worth(gate + 1)) + "本\n越えられなければ すべて失います", t -> pass(t, l, gate, stake));
+            MetroWorks.chose(q, 15, new ItemStack(Items.ENDER_EYE), "§c第" + (gate + 1) + "の関門へ", "通る見込み " + GATE[gate] + "％\n越えれば " + MetroCoin.told((int) Math.floor(stake * worth(gate + 1)) * 10L) + "\n越えられなければ すべて失います", t -> pass(t, l, gate, stake));
         }
         MetroMenu.open(p, "ミリオン・クラウン", 3, q);
     }
@@ -303,11 +310,11 @@ final class MetroRace {
     }
 
     private static void pays(ServerPlayer t, ServerLevel l, int n, int gate) {
-        MetroWorks.give(t, new ItemStack(Items.GOLD_INGOT, n));
+        MetroWorks.earn(t, Metro.JACKPOT, n);
         CompoundTag f = MetroLaw.of(l).file(t.getUUID());
         f.putInt("Won", f.getInt("Won") + n);
         MetroLaw.of(l).setDirty();
-        t.displayClientMessage(Component.literal("§6金" + n + "本を受け取った"), true);
+        t.displayClientMessage(Component.literal("§6" + MetroCoin.told(n * 10L) + "を受け取った"), true);
         MetroPlay.points(t, l, gate * 2);
     }
 
@@ -438,7 +445,7 @@ final class MetroRace {
             law.setDirty();
             MetroFight.title(p, "§6賭博王に勝った", "§f「見事。その運と眼に、帽子を取ろう」", 10, 80, 30);
             if (anew) {                                                 // (its prize once a day)
-                MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, 128));
+                MetroWorks.earn(p, Metro.JACKPOT, 128);
                 MetroWorks.give(p, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 1));
                 MetroWorks.credit(l, p, 10);
             }

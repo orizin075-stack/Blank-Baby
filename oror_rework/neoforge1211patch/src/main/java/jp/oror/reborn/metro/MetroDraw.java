@@ -46,11 +46,11 @@ final class MetroDraw {
         long left = PERIOD - l.getGameTime() % PERIOD;
         int[] mine = tickets(p.getUUID(), l);
         List<MetroMenu.Choice> q = new ArrayList<>();
-        MetroWorks.chose(q, 4, new ItemStack(Items.CLOCK), "§e次の大抽選まで " + time(left), "1枚 金" + PRICE + "本、1回に" + MOST + "枚まで\n下1けたが一致（10回に1回）… 金7本\n下2けた（100回に1回）… 金50本\n3けた全部（1000回に1回）… 金800本\n戻る割合 94％"
+        MetroWorks.chose(q, 4, new ItemStack(Items.CLOCK), "§e次の大抽選まで " + time(left), "1枚 " + PRICE * 10 + "クラウン、1回に" + MOST + "枚まで\n下1けたが一致（10回に1回）… 70\n下2けた（100回に1回）… 500\n3けた全部（1000回に1回）… 8,000\n戻る割合 94％"
             + (l.getServer() == null ? "" : "\n前回の番号 " + last(l)), t -> {
             });
         for (int[] c : new int[][] {{11, 1}, {13, 5}, {15, 10}}) {
-            MetroWorks.chose(q, c[0], new ItemStack(Items.PAPER, c[1]), "§fおまかせ " + c[1] + "枚", "金" + c[1] * PRICE + "本", t -> {
+            MetroWorks.chose(q, c[0], new ItemStack(Items.PAPER, c[1]), "§fおまかせ " + c[1] + "枚", MetroCoin.told(c[1] * PRICE * 10), t -> {
                 buy(t, l, c[1]);
                 open(t, l, w);
             });
@@ -115,8 +115,8 @@ final class MetroDraw {
         if (owed > 0) {                                                 // (r118: from a game he left in the middle)
             f.remove("DrawOwed");
             law.setDirty();
-            MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, owed));
-            p.displayClientMessage(Component.literal("§6お預かりしていた勝ち分、金" + owed + "本をお返しします"), false);
+            MetroWorks.earn(p, Metro.JACKPOT, owed);
+            p.displayClientMessage(Component.literal("§6お預かりしていた勝ち分、" + MetroCoin.told(owed * 10L) + "をお返しします"), false);
         }
         int of = f.getInt("DrawFor");
         int[] has = f.getIntArray("DrawHas");
@@ -127,7 +127,7 @@ final class MetroDraw {
         f.remove("DrawHas");
         law.setDirty();
         if (!c.contains(k)) {                                           // (nobody was in the city when it was due: the stake goes back)
-            MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, has.length * PRICE));
+            MetroWorks.earn(p, Metro.JACKPOT, has.length * PRICE);
             p.displayClientMessage(Component.literal("§7留守のあいだ抽選は開かれませんでした。券の代金をお返しします"), false);
             return;
         }
@@ -138,8 +138,8 @@ final class MetroDraw {
         String n = String.format(Locale.ROOT, "%03d", c.getInt(k));
         if (won > 0) {
             f.putInt("Won", f.getInt("Won") + won);
-            MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, won));
-            p.displayClientMessage(Component.literal("§6§l大抽選 " + n + "　当たり！ 金" + won + "本"), false);
+            MetroWorks.earn(p, Metro.JACKPOT, won);
+            p.displayClientMessage(Component.literal("§6§l大抽選 " + n + "　当たり！ " + MetroCoin.told(won * 10L)), false);
             l.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1.2F);
         } else {
             p.displayClientMessage(Component.literal("§7大抽選 " + n + "　あなたの券は外れました"), false);

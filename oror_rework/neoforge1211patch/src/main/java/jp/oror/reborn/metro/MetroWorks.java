@@ -107,7 +107,7 @@ public final class MetroWorks {
         add(c, Kind.MATCH, "賭博王との四番勝負の卓", 0, 0, "");
         add(c, Kind.DRAW, "王冠広場の大抽選", -20, 132, "");
         add(c, Kind.WHEEL, "大観覧車のりば", 214, 14, "");
-        add(c, Kind.BANK, "連動チップ銀行", 560, -440, "");
+        add(c, Kind.BANK, "連動クラウン銀行", 560, -440, "");
         add(c, Kind.CAGE, "両替所・王冠広場", 40, 132, "");
         add(c, Kind.CAGE, "両替所・ストリップ南", 23, 880, "");
         add(c, Kind.CAGE, "両替所・ストリップ中央", 23, 560, "");
@@ -392,20 +392,37 @@ public final class MetroWorks {
 
     // ---- money and standing
 
-    /** What this city takes: gold in the nether kingdom and in the city of play, pearls at the End. */
+    /** What this city takes: gold in the nether kingdom, pearls at the End; the city of play has money of its own (r121), and ten crowns of it are one of the others' coins. */
     static Item money(Metro m) {
-        return m == Metro.TERMINUS ? Items.ENDER_PEARL : Items.GOLD_INGOT;
+        return m == Metro.TERMINUS ? Items.ENDER_PEARL : m == Metro.JACKPOT ? MetroCoin.ITEMS.get(10) : Items.GOLD_INGOT;
     }
 
     static String coin(Metro m) {
         return m == Metro.TERMINUS ? "真珠" : "金";
     }
 
+    /** So many of its coins, as the city says it. */
+    static String told(Metro m, int n) {
+        return m == Metro.JACKPOT ? MetroCoin.told(n * 10L) : coin(m) + n;
+    }
+
+    /** What he has earned there: into his hands, or in the city of play into his account. */
+    static void earn(ServerPlayer p, Metro m, int n) {
+        if (m == Metro.JACKPOT) {
+            MetroChips.add(Metro.JACKPOT.level(p.getServer()), p.getUUID(), n * MetroChips.BAR);
+        } else {
+            give(p, new ItemStack(money(m), n));
+        }
+    }
+
     static int purse(ServerPlayer p, Metro m) {
-        return p.isCreative() ? 1 << 20 : p.getInventory().countItem(money(m));
+        return p.isCreative() ? 1 << 20 : m == Metro.JACKPOT ? MetroChips.worth(p, Metro.JACKPOT.level(p.getServer())) / MetroChips.BAR : p.getInventory().countItem(money(m));
     }
 
     static boolean pay(ServerPlayer p, Metro m, int n) {
+        if (m == Metro.JACKPOT) {
+            return p.isCreative() || MetroChips.take(p, Metro.JACKPOT.level(p.getServer()), n * MetroChips.BAR);
+        }
         if (purse(p, m) < n) {
             p.displayClientMessage(Component.literal("§7" + coin(m) + "が足りません（" + n + "）"), true);
             return false;
@@ -575,15 +592,15 @@ public final class MetroWorks {
                 continue;
             }
             int full = price(l, p, Integer.parseInt(a[2])), cost = MetroDeeds.own(l, p.getUUID(), w) ? Math.max(1, full * 4 / 5) : full;
-            q.add(new MetroMenu.Choice(9 + i, MetroMenu.icon(s, s.getHoverName().getString() + " ×" + s.getCount(), "§e" + coin(w.m) + " " + cost, "選ぶと買います"), r -> {
+            q.add(new MetroMenu.Choice(9 + i, MetroMenu.icon(s, s.getHoverName().getString() + " ×" + s.getCount(), "§e" + told(w.m, cost), "選ぶと買います"), r -> {
                 if (pay(r, w.m, cost)) {
                     give(r, s.copy());
                     sound(r, SoundEvents.VILLAGER_YES, 1F);
-                    r.displayClientMessage(Component.literal("§f" + s.getHoverName().getString() + " ×" + s.getCount() + " §7を買った（" + coin(w.m) + cost + "）"), true);
+                    r.displayClientMessage(Component.literal("§f" + s.getHoverName().getString() + " ×" + s.getCount() + " §7を買った（" + told(w.m, cost) + "）"), true);
                 }
             }));
         }
-        q.add(new MetroMenu.Choice(22, MetroMenu.icon(new ItemStack(money(w.m)), "§e手持ち " + (p.isCreative() ? "∞" : purse(p, w.m)), "信用 " + credit(l, p.getUUID()) + "/100（" + credit(l, p.getUUID()) * 30 / 100 + "％引き）", "信用は、贈り物・依頼・稽古で上がります"), r -> {
+        q.add(new MetroMenu.Choice(22, MetroMenu.icon(new ItemStack(money(w.m)), "§e手持ち " + (p.isCreative() ? "∞" : told(w.m, purse(p, w.m))), "信用 " + credit(l, p.getUUID()) + "/100（" + credit(l, p.getUUID()) * 30 / 100 + "％引き）", "信用は、贈り物・依頼・稽古で上がります"), r -> {
         }));
         MetroMenu.open(p, w.name, 3, q);
     }
@@ -593,7 +610,7 @@ public final class MetroWorks {
         int[] n = {8, 32, 64};
         for (int i = 0; i < 3; i++) {
             int k = n[i];
-            q.add(new MetroMenu.Choice(11 + i * 2, MetroMenu.icon(new ItemStack(money(w.m), k), "§e" + coin(w.m) + k + "を贈る", "信用 ＋" + k / 8, "見返りは求めない贈り物です"), r -> {
+            q.add(new MetroMenu.Choice(11 + i * 2, MetroMenu.icon(new ItemStack(money(w.m), k), "§e" + told(w.m, k) + "を贈る", "信用 ＋" + k / 8, "見返りは求めない贈り物です"), r -> {
                 if (credit(l, r.getUUID()) >= 100) {
                     r.displayClientMessage(Component.literal("§6これ以上ないほど、信用されている"), true);
                 } else if (pay(r, w.m, k)) {
@@ -616,7 +633,7 @@ public final class MetroWorks {
         if (pay(p, w.m, cost)) {
             s.setDamageValue(0);
             sound(p, SoundEvents.ANVIL_USE, 1F);
-            p.displayClientMessage(Component.literal("§a新品同様に直った §7（" + coin(w.m) + cost + "）"), true);
+            p.displayClientMessage(Component.literal("§a新品同様に直った §7（" + told(w.m, cost) + "）"), true);
         }
     }
 
@@ -631,8 +648,8 @@ public final class MetroWorks {
             } else {
                 f.putLong("Again", now + 12000);
                 MetroLaw.of(l).setDirty();
-                give(p, new ItemStack(Items.GOLD_INGOT, 16));
-                p.displayClientMessage(Component.literal("§e再起の金16本を受け取った。§f焦らず、もう一度"), true);
+                earn(p, w.m, 16);
+                p.displayClientMessage(Component.literal("§e再起の資金 160クラウンを受け取った。§f焦らず、もう一度"), true);
             }
             return;
         }
@@ -698,7 +715,7 @@ public final class MetroWorks {
             String[] a = g[i].split("[*=]");
             int n = Integer.parseInt(a[1]), gold = Integer.parseInt(a[2]);
             ItemStack s = thing(a[0], n);
-            q.add(new MetroMenu.Choice(9 + i, MetroMenu.icon(s, s.getHoverName().getString() + " ×" + n, "→ §e金" + gold, "一日に金256本ぶんまで"), r -> {
+            q.add(new MetroMenu.Choice(9 + i, MetroMenu.icon(s, s.getHoverName().getString() + " ×" + n, "→ §e" + told(Metro.JACKPOT, gold), "一日に2,560クラウンぶんまで"), r -> {
                 CompoundTag b = MetroLaw.of(l).file(r.getUUID());
                 int had = b.getLong("BankDay") == day ? b.getInt("BankUsed") : 0;
                 if (had + gold > 256) {
@@ -707,16 +724,16 @@ public final class MetroWorks {
                     r.displayClientMessage(Component.literal("§7手持ちが足りません"), true);
                 } else {
                     r.getInventory().clearOrCountMatchingItems(x -> x.is(s.getItem()), n, r.inventoryMenu.getCraftSlots());
-                    give(r, new ItemStack(Items.GOLD_INGOT, gold));
+                    earn(r, Metro.JACKPOT, gold);
                     b.putLong("BankDay", day);
                     b.putInt("BankUsed", had + gold);
                     MetroLaw.of(l).setDirty();
                     sound(r, SoundEvents.CHAIN_PLACE, 1.6F);
-                    r.displayClientMessage(Component.literal("§e金" + gold + "本に替えた §7（今日 " + (had + gold) + "/256）"), true);
+                    r.displayClientMessage(Component.literal("§e" + told(Metro.JACKPOT, gold) + "に替えた §7（今日 " + (had + gold) * 10 + "/2560）"), true);
                 }
             }));
         }
-        q.add(new MetroMenu.Choice(22, MetroMenu.icon(new ItemStack(Items.GOLD_BLOCK), "§e今日の両替 " + used + "/256", "賭けた総額 " + f.getInt("Staked") + "　払い戻し " + f.getInt("Won")), r -> {
+        q.add(new MetroMenu.Choice(22, MetroMenu.icon(new ItemStack(Items.GOLD_BLOCK), "§e今日の両替 " + used * 10 + "/2560", "賭けた総額 " + f.getInt("Staked") + "　払い戻し " + f.getInt("Won")), r -> {
         }));
         MetroMenu.open(p, w.name, 3, q);
     }
@@ -804,9 +821,9 @@ public final class MetroWorks {
             b.men.forEach(m -> m.setTarget(p));
             if (b.men.isEmpty()) {
                 int pay = 4 * b.stage;
-                give(p, new ItemStack(money(b.w.m), pay));
+                earn(p, b.w.m, pay);
                 credit(l, p, b.stage);
-                p.displayClientMessage(Component.literal("§a一本！ §f" + coin(b.w.m) + pay + "・信用＋" + b.stage), true);
+                p.displayClientMessage(Component.literal("§a一本！ §f" + told(b.w.m, pay) + "・信用＋" + b.stage), true);
                 if (b.stage >= 4) {
                     over(b, id);
                     p.sendSystemMessage(Component.literal("§6四本すべて取った。見事！"));

@@ -141,7 +141,7 @@ public final class MetroStones {
                 }
             });
         }
-        MetroWorks.chose(q, 20, new ItemStack(Items.GOLD_NUGGET), "§eこのまま売る　" + s.offer + "枚", "窓の色から見積もった値段", t -> end(t, l, s, false));
+        MetroWorks.chose(q, 20, MetroCoin.icon(s.offer), "§eこのまま売る　" + s.offer + "枚", "窓の色から見積もった値段", t -> end(t, l, s, false));
         MetroWorks.chose(q, 24, new ItemStack(Items.IRON_PICKAXE), "§6割る！", "中身がそのまま払い戻しになる（" + s.price + "枚の石）", t -> end(t, l, s, true));
         MetroMenu.redo(p, "石割り広場", 3, q);
     }

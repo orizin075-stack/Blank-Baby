@@ -312,7 +312,7 @@ final class MetroSuits {
             int[] s = {20, 100, 500};
             for (int i = 0; i < 3; i++) {
                 int n = s[i];
-                MetroWorks.chose(q, 11 + i * 2, new ItemStack(Items.GOLD_NUGGET, i + 1), "§e" + n + "枚で始める", "開いた札より、次の札は上か下か。同じ数字は負け\n当てにくいほうが高い。当たるたびに、続けるか受け取るかを選ぶ\n戻る割合 97％（一度ごと）", t -> {
+                MetroWorks.chose(q, 11 + i * 2, MetroCoin.icon(n), "§e" + n + "枚で始める", "開いた札より、次の札は上か下か。同じ数字は負け\n当てにくいほうが高い。当たるたびに、続けるか受け取るかを選ぶ\n戻る割合 97％（一度ごと）", t -> {
                     if (!CLIMB.containsKey(t.getUUID()) && MetroChips.stake(t, l, n)) {
                         Climb a = new Climb();
                         a.stake = n;

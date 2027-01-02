@@ -187,7 +187,7 @@ final class MetroDeeds {
         CompoundTag d = page(l, look);
         int i = look, price = worth(l, i);
         if (!d.hasUUID("Owner")) {
-            MetroWorks.chose(q, 40, new ItemStack(Items.WRITABLE_BOOK), "§a" + o.name + "を買う　§f" + price + "枚", "経営権だけを買います。働く人も客も、そのまま\n毎日の売り上げがレジに入る（最大" + WEEK + "日ぶん）\n看板に名前が出て、自分の店の買い物は2割引き\n§8チップが足りない分は金の延べ棒から", t -> {
+            MetroWorks.chose(q, 40, new ItemStack(Items.WRITABLE_BOOK), "§a" + o.name + "を買う　§f" + price + "枚", "経営権だけを買います。働く人も客も、そのまま\n毎日の売り上げがレジに入る（最大" + WEEK + "日ぶん）\n看板に名前が出て、自分の店の買い物は2割引き\n§8クラウンが足りない分は金の延べ棒から", t -> {
                 buy(t, l, i);
                 open(t, l, w);
             });
@@ -218,7 +218,7 @@ final class MetroDeeds {
                     open(t, l, w);
                 }
             });
-            MetroWorks.chose(q, 41, new ItemStack(Items.GOLD_NUGGET, Math.clamp(d.getInt("Till") / 20, 1, 64)), "§eレジから受け取る　§f" + d.getInt("Till") + "枚", "最大" + WEEK + "日ぶんたまります。全部の店から一度に受け取ります", t -> {
+            MetroWorks.chose(q, 41, MetroCoin.icon(d.getInt("Till")), "§eレジから受け取る　§f" + d.getInt("Till") + "枚", "最大" + WEEK + "日ぶんたまります。全部の店から一度に受け取ります", t -> {
                 take(t, l);
                 open(t, l, w);
             });

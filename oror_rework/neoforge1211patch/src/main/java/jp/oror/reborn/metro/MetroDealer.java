@@ -274,7 +274,7 @@ public final class MetroDealer {
                 MetroHouse.say(t, "§b夜警「正直でよろしい。次は無いよ」§7（罰金" + fine + "枚）");
             }
         });
-        MetroWorks.chose(q, 13, new ItemStack(Items.GOLD_NUGGET), "§e袖の下を渡す（200枚）", "3回に2回は、見なかったことになる\n失敗すれば没収のうえ、留置場に45秒", t -> {
+        MetroWorks.chose(q, 13, MetroCoin.icon(200), "§e袖の下を渡す（200枚）", "3回に2回は、見なかったことになる\n失敗すれば没収のうえ、留置場に45秒", t -> {
             if (ASKED.containsKey(t.getUUID()) && MetroChips.take(t, l, 200)) {
                 ASKED.remove(t.getUUID());
                 t.closeContainer();

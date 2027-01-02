@@ -27,7 +27,7 @@ final class MetroErrands {
         "chorus_fruit*24=5,3|仕分け市より：荷の不足ぶん", "glass_bottle*24=4,3|学府より：試料の瓶", "book*8=6,4|書庫より：写本の紙束", "amethyst_shard*24=7,4|工房より：反響の結晶", "paper*48=5,3|停留所より：転移券の用紙", "redstone*48=6,3|座標灯の補修に",
         "obsidian*8=7,4|外壁より：補修の石", "gunpowder*24=7,4|練兵区より：訓練弾の火薬", "pumpkin*16=4,3|来訪者の面のために", "phantom_membrane*4=8,5|浮島港より：帆の継ぎ当て", "lapis_lazuli*32=6,4|魔導院より：術式の墨", "bread*24=4,3|宿泊館より：客の朝食"
     }, {
-        "white_wool*24=6,3|卓の張り替えに", "paper*48=5,3|札と領収書の紙", "wheat*48=6,3|市場の粉屋より", "egg*32=5,3|菓子職人より", "sugar*48=6,3|菓子職人より", "copper_ingot*32=7,4|鋳造所より：公認チップの地金", "glass*48=6,3|回廊の窓に", "beef*24=7,3|料理人より：今夜の宴",
+        "white_wool*24=6,3|卓の張り替えに", "paper*48=5,3|札と領収書の紙", "wheat*48=6,3|市場の粉屋より", "egg*32=5,3|菓子職人より", "sugar*48=6,3|菓子職人より", "copper_ingot*32=7,4|鋳造所より：公認クラウンの地金", "glass*48=6,3|回廊の窓に", "beef*24=7,3|料理人より：今夜の宴",
         "cocoa_beans*32=6,3|喫茶より", "slime_ball*12=8,4|昇降機の油さしに", "firework_rocket*16=6,4|祝祭の仕込みに", "leather*16=7,4|椅子の張り替えに"
     }};
 
@@ -54,7 +54,7 @@ final class MetroErrands {
             int n = Integer.parseInt(a[1]), pay = Integer.parseInt(a[2]), credit = Integer.parseInt(a[3]), bit = 1 << k;
             ItemStack s = new ItemStack(i, n);
             boolean over = (done & bit) != 0;
-            MetroWorks.chose(q, 10 + k * 2, over ? new ItemStack(Items.LIME_DYE) : s, (over ? "§a済 " : "§e") + s.getHoverName().getString() + " ×" + n, a[4] + "\n報酬：" + MetroWorks.coin(w.m()) + pay + "・信用＋" + credit + "\n" + (over ? "ありがとうございました" : "手持ち " + p.getInventory().countItem(i) + "　選ぶと納めます"), t -> {
+            MetroWorks.chose(q, 10 + k * 2, over ? new ItemStack(Items.LIME_DYE) : s, (over ? "§a済 " : "§e") + s.getHoverName().getString() + " ×" + n, a[4] + "\n報酬：" + MetroWorks.told(w.m(), pay) + "・信用＋" + credit + "\n" + (over ? "ありがとうございました" : "手持ち " + p.getInventory().countItem(i) + "　選ぶと納めます"), t -> {
                 CompoundTag g = MetroLaw.of(l).file(t.getUUID());
                 int had = g.getLong("ErrandDay") == day ? g.getInt("ErrandDone") : 0;
                 if ((had & bit) != 0 || t.getInventory().countItem(i) < n) {
@@ -65,7 +65,7 @@ final class MetroErrands {
                 g.putLong("ErrandDay", day);
                 g.putInt("ErrandDone", had | bit);
                 MetroLaw.of(l).setDirty();
-                MetroWorks.give(t, new ItemStack(MetroWorks.money(w.m()), pay));
+                MetroWorks.earn(t, w.m(), pay);
                 MetroWorks.credit(l, t, credit);
                 l.playSound(null, t.blockPosition(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 1F, 1.2F);
                 board(t, l, w);

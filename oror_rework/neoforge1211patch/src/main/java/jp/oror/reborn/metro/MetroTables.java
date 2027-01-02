@@ -293,7 +293,7 @@ final class MetroTables {
             for (int i = 0; i < SIZE.length; i++) {
                 int n = SIZE[i], full = poker ? n * 3 : n;
                 if (full <= most) {
-                    MetroWorks.chose(q, 11 + i, new ItemStack(Items.GOLD_NUGGET, i + 1), "§e" + n + "枚" + (poker ? "の参加料で配る" : "を賭けて配る"), poker ? "続けるときは、さらに" + n * 2 + "枚" : "", t -> {
+                    MetroWorks.chose(q, 11 + i, MetroCoin.icon(n), "§e" + n + "枚" + (poker ? "の参加料で配る" : "を賭けて配る"), poker ? "続けるときは、さらに" + n * 2 + "枚" : "", t -> {
                         if (poker) {
                             ante(s, t, n);
                         } else {
@@ -317,7 +317,7 @@ final class MetroTables {
                 if (MetroMenu.button == 1) {
                     s.bets[k] = Math.max(0, s.bets[k] - s.size);
                 } else if (s.sum() + s.size > Math.min(most, MetroChips.worth(t, l))) {
-                    t.displayClientMessage(Component.literal(s.sum() + s.size > most ? "§71回に賭けられるのは" + most + "枚までです" : "§7チップが足りません"), true);
+                    t.displayClientMessage(Component.literal(s.sum() + s.size > most ? "§71回に賭けられるのは" + most + "枚までです" : "§7クラウンが足りません"), true);
                 } else {
                     s.bets[k] += s.size;
                 }
@@ -327,7 +327,7 @@ final class MetroTables {
         }
         q.add(MetroCheat.button(8, l, s.table));
         q.add(MetroChips.purse(48, p, l, "", "いま置いた分 " + s.sum() + "枚"));
-        MetroWorks.chose(q, 49, new ItemStack(Items.GOLD_NUGGET, 1 + Arrays.binarySearch(SIZE, s.size)), "§e1回に置く枚数 " + s.size, "押すたびに 10 → 50 → 200 → 1000 → 5000", t -> {
+        MetroWorks.chose(q, 49, MetroCoin.icon(s.size), "§e1回に置く枚数 " + s.size, "押すたびに 10 → 50 → 200 → 1000 → 5000", t -> {
             int i = Arrays.binarySearch(SIZE, s.size) + 1;
             s.size = i >= SIZE.length || SIZE[i] > most ? SIZE[0] : SIZE[i];
             open(s, t);
@@ -582,7 +582,7 @@ final class MetroTables {
 
     private static void ante(Seat s, ServerPlayer p, int n) {
         if (s.stage != Stage.LAYING || MetroChips.worth(p, s.level) < n * 3) {
-            p.displayClientMessage(Component.literal("§7続けるときのために、参加料の3倍のチップがいります"), true);
+            p.displayClientMessage(Component.literal("§7続けるときのために、参加料の3倍のクラウンがいります"), true);
             return;
         }
         if (!MetroChips.stake(p, s.level, n)) {

@@ -141,13 +141,13 @@ final class MetroTrade {
                 continue;
             }
             int off = h[i][KEEP - 1];
-            List<String> says = new ArrayList<>(List.of("§f買値 §e" + MetroWorks.coin(m) + price(m, i, off, true) + "　§f売値 §e" + MetroWorks.coin(m) + price(m, i, off, false) + "　" + way(h[i]), line(h[i]) + " §8この18時間"));
+            List<String> says = new ArrayList<>(List.of("§f買値 §e" + MetroWorks.told(m, price(m, i, off, true)) + "　§f売値 §e" + MetroWorks.told(m, price(m, i, off, false)) + "　" + way(h[i]), line(h[i]) + " §8この18時間"));
             for (Metro o : Metro.values()) {
                 ServerLevel there = o == m ? null : o.level(l.getServer());
                 int[] a = there == null ? new int[0] : book(there).getIntArray("Mk" + i);
                 if (there != null && g.dear[o.ordinal()] > 0) {
                     int f = a.length == KEEP ? a[KEEP - 1] : 0;
-                    says.add("§8" + o.title + "：売値 " + MetroWorks.coin(o) + price(o, i, f, false));
+                    says.add("§8" + o.title + "：売値 " + MetroWorks.told(o, price(o, i, f, false)));
                 }
             }
             says.add("左クリックで1口買う、右クリックで1口売る");
@@ -159,7 +159,7 @@ final class MetroTrade {
         String n = book(l).getString("MkNews");
         MetroWorks.chose(q, 22, new ItemStack(Items.PAPER), "§f相場の知らせ", (n.isEmpty() ? "§7目立った動きはありません" : n) + "\n§7値は1時間（50秒）ごとに動き、大きく売れば下がり、買えば上がる\n§7都ごとに、よく採れる物は安く、遠い物は高い", t -> {
         });
-        MetroWorks.chose(q, 18, new ItemStack(MetroWorks.money(m)), "§e手持ち " + (p.isCreative() ? "∞" : MetroWorks.purse(p, m)), "", t -> {
+        MetroWorks.chose(q, 18, new ItemStack(MetroWorks.money(m)), "§e手持ち " + (p.isCreative() ? "∞" : MetroWorks.told(m, MetroWorks.purse(p, m))), "", t -> {
         });
         MetroMenu.redo(p, w.name(), 3, q);
     }
@@ -182,12 +182,12 @@ final class MetroTrade {
                 return false;
             }
             p.getInventory().clearOrCountMatchingItems(x -> x.is(g.item), g.lot, p.inventoryMenu.getCraftSlots());
-            MetroWorks.give(p, new ItemStack(MetroWorks.money(m), cost));
+            MetroWorks.earn(p, m, cost);
         }
         push(l, "Mk", i, buys ? 28 : -28);
         MetroCard.did(l, p.getUUID(), "deal", 1);
         sound(p, SoundEvents.VILLAGER_YES, 1F);
-        p.displayClientMessage(Component.literal("§f" + g.item.getDescription().getString() + " ×" + g.lot + (buys ? " §7を買った（" : " §7を売った（") + MetroWorks.coin(m) + cost + "）"), true);
+        p.displayClientMessage(Component.literal("§f" + g.item.getDescription().getString() + " ×" + g.lot + (buys ? " §7を買った（" : " §7を売った（") + MetroWorks.told(m, cost) + "）"), true);
         return true;
     }
 
@@ -293,7 +293,7 @@ final class MetroTrade {
         push(l, "St", i, n / 5);
         MetroCard.did(l, p.getUUID(), "share", Math.abs(n));
         sound(p, SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1.1F);
-        p.displayClientMessage(Component.literal("§f" + HOUSES[i].name + " §7を" + Math.abs(n) + "株" + (n > 0 ? "買った" : "売った") + "（1株" + now + "枚）　§8チップ" + MetroChips.has(l, p.getUUID())), true);
+        p.displayClientMessage(Component.literal("§f" + HOUSES[i].name + " §7を" + Math.abs(n) + "株" + (n > 0 ? "買った" : "売った") + "（1株" + now + "枚）　§8クラウン" + MetroChips.has(l, p.getUUID())), true);
         return true;
     }
 
@@ -386,7 +386,7 @@ final class MetroTrade {
                 sound(t, SoundEvents.VILLAGER_YES, .9F);
                 pawn(t, l, w);
             });
-            MetroWorks.chose(q, 6, new ItemStack(Items.GOLD_NUGGET), "§6そのまま売る：" + worth(held) * 55 / 100 + "枚", "戻ってきません", t -> {
+            MetroWorks.chose(q, 6, MetroCoin.icon(worth(held) * 55 / 100), "§6そのまま売る：" + worth(held) * 55 / 100 + "枚", "戻ってきません", t -> {
                 ItemStack s = t.getMainHandItem();
                 if (ItemStack.isSameItemSameComponents(s, held) && s.getCount() == n) {
                     MetroChips.add(l, t.getUUID(), worth(s) * 55 / 100);
@@ -565,7 +565,7 @@ final class MetroTrade {
             double one = GOODS[i].base * g.dear[m.ordinal()] / 100.0 * (1 + h[i][KEEP - 1] / 1000.0) / (m == Metro.TERMINUS ? .6 : 1) / parts;
             int cost = Math.max(1, sells ? (int) Math.ceil(one * (1.03 + sway / 100.0)) : (int) Math.floor(one * (.97 - sway / 100.0)));
             boolean out = dealt[k] >= 3;
-            MetroWorks.chose(q, 10 + k * 2, new ItemStack(out ? Items.GRAY_DYE : g.item, out ? 1 : n), (out ? "§8" : sells ? "§a売る：" : "§e買い取る：") + g.item.getDescription().getString() + " ×" + n, out ? "今日は、もう終わり" : MetroWorks.coin(m) + cost + "　§8あと" + (3 - dealt[k]) + "回", t -> {
+            MetroWorks.chose(q, 10 + k * 2, new ItemStack(out ? Items.GRAY_DYE : g.item, out ? 1 : n), (out ? "§8" : sells ? "§a売る：" : "§e買い取る：") + g.item.getDescription().getString() + " ×" + n, out ? "今日は、もう終わり" : MetroWorks.told(m, cost) + "　§8あと" + (3 - dealt[k]) + "回", t -> {
                 if (dealt[slot] >= 3 || !b.isAlive() || b.distanceToSqr(t) > 64) {
                     return;
                 }
@@ -580,7 +580,7 @@ final class MetroTrade {
                         return;
                     }
                     t.getInventory().clearOrCountMatchingItems(x -> x.is(g.item), n, t.inventoryMenu.getCraftSlots());
-                    MetroWorks.give(t, new ItemStack(MetroWorks.money(m), cost));
+                    MetroWorks.earn(t, m, cost);
                 }
                 dealt[slot]++;
                 MetroCard.did(l, t.getUUID(), "folk", 1);
@@ -595,7 +595,7 @@ final class MetroTrade {
                 folk(t, l, b);
             }
         });
-        MetroWorks.chose(q, 26, new ItemStack(MetroWorks.money(m)), "§e手持ち " + (p.isCreative() ? "∞" : MetroWorks.purse(p, m)), "", t -> {
+        MetroWorks.chose(q, 26, new ItemStack(MetroWorks.money(m)), "§e手持ち " + (p.isCreative() ? "∞" : MetroWorks.told(m, MetroWorks.purse(p, m))), "", t -> {
         });
         MetroMenu.redo(p, "住民との取引", 3, q);
     }
@@ -615,10 +615,11 @@ final class MetroTrade {
         // a lot bought and sold again loses by it; what is carried to where it is dear gains
         p.getInventory().clearContent();
         p.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 64));
+        int rich = MetroWorks.purse(p, Metro.JACKPOT);
         boolean a = deal(p, l, Metro.JACKPOT, 7, true);
-        int lot = p.getInventory().countItem(Items.EMERALD), paid = 64 - p.getInventory().countItem(Items.GOLD_INGOT);
+        int lot = p.getInventory().countItem(Items.EMERALD), paid = rich - MetroWorks.purse(p, Metro.JACKPOT);
         boolean b = deal(p, l, Metro.JACKPOT, 7, false);
-        int lost = 64 - p.getInventory().countItem(Items.GOLD_INGOT);
+        int lost = rich - MetroWorks.purse(p, Metro.JACKPOT);
         if (!a || !b || lot != 32 || paid <= 0 || lost <= 0 || lost >= paid) {
             bad.add("a lot of emeralds: " + lot + " for " + paid + ", lost " + lost);
         }
