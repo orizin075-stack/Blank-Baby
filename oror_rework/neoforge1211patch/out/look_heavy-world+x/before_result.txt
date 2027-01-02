@@ -1,57 +1,53 @@
-475 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 98 s after the start
-576 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 110 s after the start
-606 stand seed villagercraft-stand
-636 press selectWorld.create
-637 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 113 s after the start
-737 screenshot popup_ConfirmScreen
-737 press gui.yes
-738 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 181 s after the start
-769 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-769 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-769 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-769 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-769 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-770 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 203 s after the start
-770 chat: OrorTester has made the advancement [Suit Up]
-770 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-770 chat: OrorTester has made the advancement [Ice and Fire]
-770 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-801 screen none in LOADING, 209 s after the start
-804 heavy world: planned to tick 4580
-810 chat: Your game mode has been updated to Creative Mode
-863 on the land at 152 67 -184 minecraft:dark_forest
-872 chat: Battle dimension backup completed.
-1953 PERF-STUCK spawn-day 06:33:07.604220929 for 329 ms TIMED_WAITING Unsafe.park:-2 LockSupport.parkNanos:269 BlockableEventLoop.waitForTasks:143 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.canSpawnMobAt:296 NaturalSpawner.isValidSpawnPostitionForType:245 NaturalSpawner.spawnCategoryForPosition:185 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-1957 PERF-STUCK spawn-day 06:33:07.931956207 for 657 ms TIMED_WAITING Unsafe.park:-2 LockSupport.parkNanos:269 BlockableEventLoop.waitForTasks:143 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.canSpawnMobAt:296 NaturalSpawner.isValidSpawnPostitionForType:245 NaturalSpawner.spawnCategoryForPosition:185 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-1964 PERF-STUCK spawn-day 06:33:08.255329334 for 980 ms RUNNABLE Thread.yield0:-2 Thread.yield:445 BlockableEventLoop.waitForTasks:142 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.canSpawnMobAt:296 NaturalSpawner.isValidSpawnPostitionForType:245 NaturalSpawner.spawnCategoryForPosition:185 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-1970 PERF-STUCK spawn-day 06:33:08.577859418 for 1303 ms TIMED_WAITING Unsafe.park:-2 LockSupport.parkNanos:269 BlockableEventLoop.waitForTasks:143 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.canSpawnMobAt:296 NaturalSpawner.isValidSpawnPostitionForType:245 NaturalSpawner.spawnCategoryForPosition:185 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-1977 PERF-STUCK spawn-day 06:33:08.900580644 for 1625 ms TIMED_WAITING Unsafe.park:-2 LockSupport.parkNanos:269 BlockableEventLoop.waitForTasks:143 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.canSpawnMobAt:296 NaturalSpawner.isValidSpawnPostitionForType:245 NaturalSpawner.spawnCategoryForPosition:185 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-2361 PERF-WINDOW spawn-day 06:33:03.023574276 06:33:28.103090469
-2361 PERF spawn-day frame n 94 mean 265.3 p50 248.5 p95 410.1 p99 464.5 worst 464
-2361 PERF spawn-day tick n 461 mean 46.0 p50 36.7 p95 78.5 p99 173.3 worst 1875
-2361 PERF-STALL spawn-day 06:33:07.274462738 06:33:09.149120530 1874
-2361 PERF spawn-day garbage render 29 MB/s server 54 MB/s, collections 4 in 202 ms of 25 s, heap 4217 of 10240 MB
-2361 PERF spawn-day entities 123 [item=38, skeleton=21, zombie=15, spider=9, glow_squid=7, sheep=5, squid=4, pixie=3, trigger=3, axolotl=2, creeper=2, glare=2, stoneling=2, toretoise=2]; drawn E: 4/123, B: 0, SD: 5; particles 209; C: 244/5784 D: 8
-2361 PERF spawn-day puffs [GlowParticle=123, PixieDustParticle=46, CampfireSmokeParticle=31, SuspendedParticle=6, DustParticle=3]
-2361 PERF spawn-day sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2363 PERF spawn-day world overworld chunks 1849 entities 385 [item=89, skeleton=43, zombie=38, pillager=27, cod=25, sheep=16, falling_block=14, spider=12, vindicator=11, chicken=10]
-2369 chat: Your game mode has been updated to Survival Mode
-3766 PERF-WINDOW spawn-night 06:34:03.247823224 06:34:38.349318229
-3766 PERF spawn-night frame n 217 mean 160.9 p50 148.9 p95 235.1 p99 297.8 worst 390
-3766 PERF spawn-night tick n 702 mean 30.0 p50 26.5 p95 51.2 p99 66.8 worst 201
-3766 PERF spawn-night garbage render 29 MB/s server 45 MB/s, collections 4 in 207 ms of 35 s, heap 3396 of 10240 MB
-3766 PERF spawn-night entities 112 [item=39, skeleton=24, zombie=9, sheep=5, trigger=4, glare=3, lantern=3, pixie=3, spider=3, squid=3, axolotl=2, stoneling=2, witch=2, zombie_villager=2]; drawn E: 2/112, B: 0, SD: 5; particles 80; C: 244/5784 D: 8
-3766 PERF spawn-night puffs [PixieDustParticle=29, CampfireSmokeParticle=22, GlowParticle=14, SuspendedParticle=8, DustParticle=6, FallingDustParticle=1]
-3766 PERF spawn-night sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-3766 PERF spawn-night world overworld chunks 1849 entities 430 [item=93, skeleton=41, zombie=39, pillager=27, cod=25, falling_ash=25, sheep=16, falling_block=14, lantern=12, spider=12]
-3771 chat: Your game mode has been updated to Creative Mode
-4851 PERF-WINDOW flight 06:34:52.643500960 06:35:32.516372251
-4851 PERF flight frame n 447 mean 89.0 p50 79.9 p95 153.3 p99 204.5 worst 300
-4851 PERF flight tick n 797 mean 21.4 p50 19.3 p95 38.3 p99 52.7 worst 70
-4851 PERF flight garbage render 31 MB/s server 35 MB/s, collections 8 in 309 ms of 40 s, heap 4264 of 10240 MB
-4851 PERF flight entities 30 [chicken=7, cow=5, glow_squid=4, kingdom_guard=3, stoneling=3, toretoise=3, bl_132=1, hpj_11=1, husk=1, mk_42=1, player=1]; drawn E: 0/30, B: 0, SD: 5; particles 141; C: 41/3312 D: 8
-4851 PERF flight puffs [CampfireSmokeParticle=76, GlowParticle=64, SmokeParticle=1]
-4851 PERF flight sodium [Pools: Geometry 7/51 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G001/D000, N=00029 SNR=00001 STA=00000 DYN=00023 (DIR=00)]
-4852 PERF flight world overworld chunks 1967 entities 183 [item=53, cod=24, kingdom_guard=16, cow=14, chicken=11, glow_squid=7, pixie=6, sheep=6, glare=5, pig=5]
-4881 heavy: done
-5381 finished: complete (heavy world)
+386 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 84 s after the start
+487 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 94 s after the start
+517 stand seed villagercraft-stand
+547 press selectWorld.create
+548 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 97 s after the start
+648 screenshot popup_ConfirmScreen
+648 press gui.yes
+649 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 157 s after the start
+674 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+674 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+674 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+674 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+674 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+675 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 173 s after the start
+675 chat: OrorTester has made the advancement [Suit Up]
+675 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+675 chat: OrorTester has made the advancement [Ice and Fire]
+675 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+716 screen none in LOADING, 180 s after the start
+719 heavy world: planned to tick 4580
+725 chat: Your game mode has been updated to Creative Mode
+731 chat: Battle dimension backup completed.
+781 on the land at 152 67 -184 minecraft:dark_forest
+2125 PERF-STUCK spawn-day 07:05:11.952885027 for 304 ms TIMED_WAITING Thread.yield0:-2 Thread.yield:445 BlockableEventLoop.waitForTasks:142 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.getRandomSpawnMobAt:285 NaturalSpawner.spawnCategoryForPosition:173 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
+2276 PERF-WINDOW spawn-day 07:04:54.524534779 07:05:19.380534345
+2276 PERF spawn-day frame n 164 mean 150.8 p50 138.7 p95 264.4 p99 290.2 worst 303
+2276 PERF spawn-day tick n 497 mean 32.0 p50 27.1 p95 58.3 p99 97.5 worst 394
+2276 PERF-STALL spawn-day 07:05:11.647519521 07:05:12.041427609 393
+2276 PERF spawn-day garbage render 30 MB/s server 62 MB/s, collections 5 in 236 ms of 25 s, heap 3377 of 10240 MB
+2276 PERF spawn-day entities 121 [item=38, zombie=22, skeleton=20, axolotl=5, glow_squid=5, sheep=5, creeper=3, glare=3, pixie=3, tropical_fish=3, necromancer=2, spider=2, amethyst_crab=1, chicken=1]; drawn E: 3/121, B: 0, SD: 5; particles 151; C: 244/5784 D: 8
+2276 PERF spawn-day puffs [GlowParticle=86, PixieDustParticle=32, CampfireSmokeParticle=21, SuspendedParticle=10, DustParticle=2]
+2276 PERF spawn-day sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2276 PERF spawn-day world overworld chunks 1849 entities 371 [item=94, skeleton=40, zombie=38, pillager=27, cod=22, sheep=16, spider=11, vindicator=11, chicken=10, pig=10]
+2281 chat: Your game mode has been updated to Survival Mode
+3681 PERF-WINDOW spawn-night 07:05:54.701444597 07:06:29.633325713
+3681 PERF spawn-night frame n 294 mean 118.4 p50 109.0 p95 170.2 p99 200.0 worst 225
+3681 PERF spawn-night tick n 699 mean 23.3 p50 20.4 p95 41.7 p99 64.7 worst 112
+3681 PERF spawn-night garbage render 30 MB/s server 44 MB/s, collections 3 in 68 ms of 35 s, heap 4689 of 10240 MB
+3681 PERF spawn-night entities 107 [item=38, zombie=18, skeleton=14, axolotl=5, sheep=5, glare=4, enderman=3, tropical_fish=3, glow_squid=2, lantern=2, pixie=2, amethyst_crab=1, chicken=1, creeper=1]; drawn E: 2/107, B: 0, SD: 5; particles 170; C: 244/5784 D: 8
+3681 PERF spawn-night puffs [PortalParticle=68, CampfireSmokeParticle=33, GlowParticle=33, PixieDustParticle=20, SuspendedParticle=10, DustParticle=5, FallingDustParticle=1]
+3681 PERF spawn-night sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+3681 PERF spawn-night world overworld chunks 1849 entities 393 [item=97, skeleton=40, zombie=36, pillager=27, cod=22, sheep=16, spider=14, lantern=12, vindicator=11, chicken=10]
+3687 chat: Your game mode has been updated to Creative Mode
+4766 PERF-WINDOW flight 07:06:43.921261879 07:07:23.924785578
+4766 PERF flight frame n 249 mean 160.1 p50 141.1 p95 266.5 p99 349.0 worst 376
+4766 PERF flight tick n 801 mean 28.2 p50 26.4 p95 47.3 p99 60.0 worst 105
+4766 PERF flight garbage render 25 MB/s server 57 MB/s, collections 5 in 202 ms of 40 s, heap 3276 of 10240 MB
+4766 PERF flight entities 96 [item=27, zombie=16, skeleton=15, sheep=7, falling_block=4, glare=4, chicken=3, cow=3, creeper=2, glow_squid=2, hippogryph=2, lantern=2, spider=2, bat=1]; drawn E: 6/96, B: 0, SD: 5; particles 226; C: 298/5784 D: 8
+4766 PERF flight puffs [CampfireSmokeParticle=160, GlowParticle=37, SuspendedParticle=12, DustParticle=7, AdvancedParticleBase=5, ParticleVanillaCloudExtended=5]
+4766 PERF flight sodium [Pools: Geometry 53/122 MiB, Index 1/5 MiB (14 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G009/D000, N=00100 SNR=00041 STA=00010 DYN=00207 (DIR=00)]
+4766 PERF flight world overworld chunks 1849 entities 387 [item=114, skeleton=45, zombie=40, cod=22, pillager=17, sheep=15, cow=12, glare=11, pig=10, falling_ash=8]
+4796 heavy: done
+5296 finished: complete (heavy world)
