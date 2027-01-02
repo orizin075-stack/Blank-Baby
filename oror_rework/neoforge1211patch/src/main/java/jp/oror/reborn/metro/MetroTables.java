@@ -62,6 +62,8 @@ final class MetroTables {
         int[] bets, last, fell;
         long since;
         int step;
+        /** The cheat's fingers were quicker than the eye: he sweats. */
+        boolean slipped;
         /** Twenty-one: his cards and the house's; whether he has doubled. */
         final List<Integer> his = new ArrayList<>(), mine = new ArrayList<>();
 
@@ -102,6 +104,11 @@ final class MetroTables {
             }
         }
         return BY_CHUNK;
+    }
+
+    /** The tables whose games are laid on a plan (the cheats sit at those). */
+    static List<Table> dice(ServerLevel l) {
+        return all(plan(l)).entrySet().stream().sorted(Map.Entry.comparingByKey()).flatMap(e -> e.getValue().stream()).filter(t -> t.kind.game != null && t.at.getY() < 110 && t.at.getY() > 84).toList();
     }
 
     /** The table that cloth belongs to. */
@@ -308,6 +315,7 @@ final class MetroTables {
                 open(s, t);
             }));
         }
+        q.add(MetroCheat.button(8, l, s.table));
         q.add(MetroChips.purse(48, p, l, "", "いま置いた分 " + s.sum() + "枚"));
         MetroWorks.chose(q, 49, new ItemStack(Items.GOLD_NUGGET, 1 + Arrays.binarySearch(SIZE, s.size)), "§e1回に置く枚数 " + s.size, "押すたびに 10 → 50 → 200 → 1000 → 5000", t -> {
             int i = Arrays.binarySearch(SIZE, s.size) + 1;
@@ -345,6 +353,15 @@ final class MetroTables {
         games++;
     }
 
+    /** What comes back of all that lies on the plan, as it has fallen. */
+    private static int pays(Seat s) {
+        long b = 0;
+        for (int i = 0; i < s.bets.length; i++) {
+            b += s.bets[i] == 0 ? 0 : (long) s.bets[i] * s.table.kind.game.back(i, s.fell) / 100;
+        }
+        return (int) Math.min(Integer.MAX_VALUE, b);
+    }
+
     static void roll(Seat s, ServerPlayer p) {
         int n = s.sum();
         if (s.stage != Stage.LAYING || n <= 0 || !MetroChips.stake(p, s.level, n)) {
@@ -354,13 +371,23 @@ final class MetroTables {
         boolean sure = MetroRelic.lucky(p);
         for (int k = 0;; k++) {                                         // (the crooked dice: thrown till they fall well)
             s.fell = g.fall(s.level.getRandom());
-            long b = 0;
-            for (int i = 0; i < s.bets.length; i++) {
-                b += s.bets[i] == 0 ? 0 : (long) s.bets[i] * g.back(i, s.fell) / 100;
-            }
-            s.back = (int) Math.min(Integer.MAX_VALUE, b);
+            s.back = pays(s);
             if (!sure || s.back > n || k > 600) {
                 break;
+            }
+        }
+        s.slipped = false;
+        if (!sure && s.back > n && n <= MetroCheat.MOST && MetroCheat.slips(s.level, s.table)) {
+            int[] was = s.fell;
+            int had = s.back;
+            for (int k = 0; k < 200 && s.back > 0; k++) {               // (under his fingers it falls otherwise)
+                s.fell = g.fall(s.level.getRandom());
+                s.back = pays(s);
+            }
+            s.slipped = s.back == 0;
+            if (!s.slipped) {
+                s.fell = was;
+                s.back = had;
             }
         }
         s.laid = n;
@@ -368,6 +395,9 @@ final class MetroTables {
         owe(s, s.back);
         p.closeContainer();
         begin(s, p, Stage.ROLLING);
+        if (s.slipped) {
+            MetroCheat.sweats(s.level, s.felt.dealer());
+        }
     }
 
     // ---- what is to be seen while it falls
@@ -439,6 +469,7 @@ final class MetroTables {
         s.stage = Stage.SHOWN;
         s.since = s.level.getGameTime();
         s.felt.crowd(s.laid, s.back);
+        MetroCheat.lost(s.level, s.who, s.table.at, s.laid - s.back);
         if (p != null) {
             p.displayClientMessage(Component.literal(told + "　" + (s.back > s.laid ? "§6払い戻し " + s.back + "枚（+" + (s.back - s.laid) + "）" : s.back == s.laid ? "§e返金" : s.back > 0 ? "§7払い戻し " + s.back + "枚" : "§7はずれ") + "　§8残り" + MetroChips.has(s.level, s.who)), true);
             if (s.back > s.laid) {

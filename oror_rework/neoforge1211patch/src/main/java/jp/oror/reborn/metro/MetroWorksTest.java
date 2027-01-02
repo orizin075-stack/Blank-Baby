@@ -607,6 +607,10 @@ public final class MetroWorksTest {
         for (String bad : MetroTrade.trial(p, l)) {
             FAILED.add("the trade: " + bad);
         }
+        String cheat = MetroCheat.trial(p, l);
+        if (cheat != null) {
+            FAILED.add("the cheats: " + cheat);
+        }
         for (String bad : MetroCard.trial(p, l)) {
             FAILED.add("the day's card: " + bad);
         }

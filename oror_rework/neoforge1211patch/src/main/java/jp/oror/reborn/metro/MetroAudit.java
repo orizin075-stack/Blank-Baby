@@ -59,7 +59,7 @@ final class MetroAudit {
             q.add(new MetroMenu.Choice(i < 5 ? 2 + i : 6 + i, MetroMenu.icon(new ItemStack(o.icon), "§e" + o.name, says.toArray(String[]::new)), t -> {
             }));
         }
-        MetroWorks.chose(q, 22, new ItemStack(Items.WRITTEN_BOOK), "§f監査の決まり", "結果は、賭けた瞬間に決まって帳簿に残る。映像はあとから流れるだけ\n途中で街を出ても、勝ち分は次に来たときに戻る\n回数が少ないうちは、割合は大きくぶれます\nいまのたまり金（七が三つ） " + MetroMachines.pot(l) + "枚", t -> {
+        MetroWorks.chose(q, 22, new ItemStack(Items.WRITTEN_BOOK), "§f監査の決まり", "結果は、賭けた瞬間に決まって帳簿に残る。映像はあとから流れるだけ\n途中で街を出ても、勝ち分は次に来たときに戻る\n回数が少ないうちは、割合は大きくぶれます\nいまのたまり金（七が三つ） " + MetroMachines.pot(l) + "枚\n\n§c訴えの鐘：" + MetroCheat.hint(l), t -> {
         });
         MetroMenu.open(p, w.name(), 3, q);
     }

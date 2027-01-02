@@ -40,6 +40,10 @@ final class MetroFelt {
         return SUIT[c / 13] + MetroPlay.card(c % 13 + 1);
     }
 
+    Entity dealer() {
+        return this.dealer;
+    }
+
     /** One of the house, across the cloth from him. */
     void dealer(String name) {
         for (int k = 2; k < 5 && this.dealer == null; k++) {
