@@ -1,136 +1,60 @@
-186 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-287 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-347 press selectWorld.create
-348 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-448 screenshot popup_ConfirmScreen
-448 press gui.yes
-449 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-476 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-476 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-476 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-476 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-476 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-476 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-477 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-478 chat: OrorTester has made the advancement [Suit Up]
-478 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-478 chat: OrorTester has made the advancement [Ice and Fire]
-499 screen none in LOADING
-508 chat: Your game mode has been updated to Creative Mode
-529 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-545 stage at 0 179 0
-699 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 epicfight:stone_spear]
-739 metro only: planned to tick 16680
-759 in jackpot 22 102 760
-760 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-827 bar: §e― 煌楽大通り（ストリップ） ―
-828 screen none in PLAY
-918 chat: 【王都・西区】村が「村」に発展しました（村人5人）
-1034 frame metro_jackpot_b_strip after 177 ticks
-1034 screenshot metro_jackpot_b_strip
-1542 metro_jackpot_b_strip fps 7
-1547 in jackpot 113 98 713
-1714 chat: 【王都・西区】村が「村」に発展しました（村人8人）
-1972 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▮▯
-1990 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▮▯
-1997 frame metro_jackpot_table after 60 ticks
-1997 screenshot metro_jackpot_table
-2010 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▯▯
-2032 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▯▯
-2052 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▯▯▯
-2070 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▯▯▯
-2091 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▯▯▯▯
-2110 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▯▯▯▯
-2130 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▯▯▯▯▯
-2151 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▯▯▯▯▯
-2170 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▯▯▯▯▯▯
-2191 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▯▯▯▯▯▯
-2212 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▯▯▯▯▯▯▯
-2231 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▯▯▯▯▯▯▯
-2250 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▯▯▯▯▯▯▯▯
-2262 metro_jackpot_table fps 7
-2267 in jackpot -24 112 556
-2269 bar: §f11 対 17　§7親の勝ち
-2357 frame metro_jackpot_far_d_lake after 60 ticks
-2357 screenshot metro_jackpot_far_d_lake
-2982 metro_jackpot_far_d_lake fps 10
-2987 in jackpot -280 100 449
-3077 frame metro_jackpot_n_garden after 60 ticks
-3077 screenshot metro_jackpot_n_garden
-3116 chat: 【東沢】村が「村」に発展しました（村人4人）
-3116 chat: 【杉台】村が「村」に発展しました（村人3人）
-3702 metro_jackpot_n_garden fps 5
-3718 in jackpot 6 124 1128
-3728 bar: §e― 南正門・大環状駅 ―
-3810 frame metro_jackpot_a_welcome after 73 ticks
-3810 screenshot metro_jackpot_a_welcome
-3917 chat: 【王都・南西区】村が「村」に発展しました（村人10人）
-4422 metro_jackpot_a_welcome fps 8
-4443 in jackpot -144 85 130
-4510 bar: §e― 天運大楼・王冠広場 ―
-4588 chat: 【岩野】村が「村」に発展しました（村人8人）
-4631 frame metro_jackpot_u1_alley after 174 ticks
-4631 screenshot metro_jackpot_u1_alley
-5142 metro_jackpot_u1_alley fps 5
-5147 in jackpot -149 75 181
-5167 bar: §e― 煌楽大通り（ストリップ） ―
-5237 frame metro_jackpot_u2_pawn after 60 ticks
-5237 screenshot metro_jackpot_u2_pawn
-5862 metro_jackpot_u2_pawn fps 5
-5867 in jackpot -106 65 138
-5867 bar: §e― 地下影賭街入口 ―
-5957 frame metro_jackpot_u3_theatre after 60 ticks
-5957 screenshot metro_jackpot_u3_theatre
-6582 metro_jackpot_u3_theatre fps 9
-6588 in jackpot -86 55 184
-6608 bar: §e― 煌楽大通り（ストリップ） ―
-6677 frame metro_jackpot_u4_maze after 60 ticks
-6677 screenshot metro_jackpot_u4_maze
-7302 metro_jackpot_u4_maze fps 20
-7307 in jackpot -162 45 172
-7397 frame metro_jackpot_u5_dice after 60 ticks
-7397 screenshot metro_jackpot_u5_dice
-8022 metro_jackpot_u5_dice fps 6
-8027 in jackpot -78 35 186
-8117 frame metro_jackpot_u6_town after 60 ticks
-8117 screenshot metro_jackpot_u6_town
-8742 metro_jackpot_u6_town fps 7
-8747 in jackpot -142 25 130
-8747 bar: §e― 天運大楼・王冠広場 ―
-8837 frame metro_jackpot_u7_vault after 60 ticks
-8837 screenshot metro_jackpot_u7_vault
-9462 metro_jackpot_u7_vault fps 13
-9467 in jackpot -90 15 119
-9557 frame metro_jackpot_u8_halt after 60 ticks
-9557 screenshot metro_jackpot_u8_halt
-10182 metro_jackpot_u8_halt fps 22
-10187 in jackpot 4 102 720
-10197 bar: §e― 煌楽大通り（ストリップ） ―
-10388 chat: 【王都・西区】村が「村」に発展しました（村人5人）
-11337 bar: §e王冠広場の大抽選まで、あと1分
-11437 metrofps jackpot 4 far true fps 8 pieces 137454 in 579 runs
-11597 metrofps jackpot 4 far false fps 10 pieces 137454 in 579 runs
-11757 metrofps jackpot 4 far true fps 7 pieces 137454 in 579 runs
-11917 metrofps jackpot 4 far false fps 9 pieces 137454 in 579 runs
-11953 in jackpot -520 430 930
-11959 bar: §e― 彩灯住宅区 ―
-12678 bar: §6王冠広場の大抽選　§e§l732
-13197 metrofps jackpot -520 far true fps 15 pieces 156900 in 736 runs
-13357 metrofps jackpot -520 far false fps 47 pieces 156900 in 736 runs
-13517 metrofps jackpot -520 far true fps 16 pieces 156900 in 736 runs
-13677 metrofps jackpot -520 far false fps 42 pieces 156900 in 736 runs
-13707 in purgatory 0 230 1130
-13708 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-13739 screen none in PLAY
-14988 metrofps purgatory 0 far true fps 8 pieces 126358 in 538 runs
-15148 metrofps purgatory 0 far false fps 10 pieces 126358 in 538 runs
-15308 metrofps purgatory 0 far true fps 8 pieces 126358 in 538 runs
-15468 metrofps purgatory 0 far false fps 10 pieces 126358 in 538 runs
-15499 in terminus 0 110 900
-15500 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-15552 screen none in PLAY
-16800 metrofps terminus 0 far true fps 7 pieces 144258 in 642 runs
-16960 metrofps terminus 0 far false fps 9 pieces 144258 in 642 runs
-17120 metrofps terminus 0 far true fps 7 pieces 144258 in 642 runs
-17280 metrofps terminus 0 far false fps 9 pieces 144258 in 642 runs
-17330 finished: complete (metro only)
+379 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+480 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+540 press selectWorld.create
+541 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+641 screenshot popup_ConfirmScreen
+641 press gui.yes
+642 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+677 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+677 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+677 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+677 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+677 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+678 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+678 chat: OrorTester has made the advancement [Suit Up]
+678 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+678 chat: OrorTester has made the advancement [Ice and Fire]
+678 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+736 chat: Battle dimension backup completed.
+881 screen none in LOADING
+890 chat: Your game mode has been updated to Creative Mode
+911 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+922 stage at -240 104 -880
+1081 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
+1121 metro only: planned to tick 2440
+1142 in jackpot 113 98 713
+1143 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1223 screen none in PLAY
+1229 bar: §e― 煌楽大通り（ストリップ） ―
+1345 chat: 【岩沢】村が「村」に発展しました（村人8人）
+1645 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▮▯
+1664 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▮▯
+1671 frame metro_jackpot_table after 60 ticks
+1671 screenshot metro_jackpot_table
+1684 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▯▯
+1702 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▮▯▯
+1723 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▯▯▯
+1742 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▮▯▯▯
+1763 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▯▯▯▯
+1785 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▮▯▯▯▯
+1803 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▯▯▯▯▯
+1822 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▮▯▯▯▯▯
+1845 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▯▯▯▯▯▯
+1865 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▮▯▯▯▯▯▯
+1884 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▯▯▯▯▯▯▯
+1904 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▮▯▯▯▯▯▯▯
+1923 bar: §eもう1枚＝卓に触れる　§b止める＝しゃがんで触れる　§7▮▮▯▯▯▯▯▯▯▯
+1936 metro_jackpot_table fps 7
+1949 in jackpot -86 55 184
+1959 bar: §f20 対 20　§e引き分け（返金）
+2145 chat: 【東の村】村が「村」に発展しました（村人13人）
+2230 frame metro_jackpot_u4_maze after 259 ticks
+2230 screenshot metro_jackpot_u4_maze
+2656 metro_jackpot_u4_maze fps 20
+2661 in jackpot -90 15 119
+2676 bar: §e― 天運大楼・王冠広場 ―
+2745 chat: 【岩の村】村が「村」に発展しました（村人4人）
+2751 frame metro_jackpot_u8_halt after 60 ticks
+2751 screenshot metro_jackpot_u8_halt
+3376 metro_jackpot_u8_halt fps 22
+3401 finished: complete (metro only)
