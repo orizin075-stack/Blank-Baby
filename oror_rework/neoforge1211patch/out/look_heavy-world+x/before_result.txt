@@ -1,53 +1,80 @@
-386 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 84 s after the start
-487 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 94 s after the start
-517 stand seed villagercraft-stand
-547 press selectWorld.create
-548 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 97 s after the start
-648 screenshot popup_ConfirmScreen
-648 press gui.yes
-649 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 157 s after the start
-674 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-674 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-674 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-674 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-674 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-675 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 173 s after the start
-675 chat: OrorTester has made the advancement [Suit Up]
-675 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-675 chat: OrorTester has made the advancement [Ice and Fire]
-675 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-716 screen none in LOADING, 180 s after the start
-719 heavy world: planned to tick 4580
-725 chat: Your game mode has been updated to Creative Mode
-731 chat: Battle dimension backup completed.
-781 on the land at 152 67 -184 minecraft:dark_forest
-2125 PERF-STUCK spawn-day 07:05:11.952885027 for 304 ms TIMED_WAITING Thread.yield0:-2 Thread.yield:445 BlockableEventLoop.waitForTasks:142 BlockableEventLoop.managedBlock:133 ServerChunkCache$MainThreadExecutor.managedBlock:533 ServerChunkCache.getChunk:159 Level.getChunk:202 LevelReader.getChunk:134 StructureManager.fillStartsForStructure:79 ChunkGenerator.getMobsAt:452 NaturalSpawner.mobsAt:314 NaturalSpawner.getRandomSpawnMobAt:285 NaturalSpawner.spawnCategoryForPosition:173 NaturalSpawner.spawnCategoryForChunk:125 NaturalSpawner.spawnForChunk:113 ServerChunkCache.tickChunks:367 ServerChunkCache.tick:321 ServerLevel.tick:379 MinecraftServer.tickChildren:1037 MinecraftServer.tickServer:917 IntegratedServer.tickServer:110 MinecraftServer.runServer:707 MinecraftServer.lambda$spin$2:267 Thread.run:1583
-2276 PERF-WINDOW spawn-day 07:04:54.524534779 07:05:19.380534345
-2276 PERF spawn-day frame n 164 mean 150.8 p50 138.7 p95 264.4 p99 290.2 worst 303
-2276 PERF spawn-day tick n 497 mean 32.0 p50 27.1 p95 58.3 p99 97.5 worst 394
-2276 PERF-STALL spawn-day 07:05:11.647519521 07:05:12.041427609 393
-2276 PERF spawn-day garbage render 30 MB/s server 62 MB/s, collections 5 in 236 ms of 25 s, heap 3377 of 10240 MB
-2276 PERF spawn-day entities 121 [item=38, zombie=22, skeleton=20, axolotl=5, glow_squid=5, sheep=5, creeper=3, glare=3, pixie=3, tropical_fish=3, necromancer=2, spider=2, amethyst_crab=1, chicken=1]; drawn E: 3/121, B: 0, SD: 5; particles 151; C: 244/5784 D: 8
-2276 PERF spawn-day puffs [GlowParticle=86, PixieDustParticle=32, CampfireSmokeParticle=21, SuspendedParticle=10, DustParticle=2]
-2276 PERF spawn-day sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2276 PERF spawn-day world overworld chunks 1849 entities 371 [item=94, skeleton=40, zombie=38, pillager=27, cod=22, sheep=16, spider=11, vindicator=11, chicken=10, pig=10]
-2281 chat: Your game mode has been updated to Survival Mode
-3681 PERF-WINDOW spawn-night 07:05:54.701444597 07:06:29.633325713
-3681 PERF spawn-night frame n 294 mean 118.4 p50 109.0 p95 170.2 p99 200.0 worst 225
-3681 PERF spawn-night tick n 699 mean 23.3 p50 20.4 p95 41.7 p99 64.7 worst 112
-3681 PERF spawn-night garbage render 30 MB/s server 44 MB/s, collections 3 in 68 ms of 35 s, heap 4689 of 10240 MB
-3681 PERF spawn-night entities 107 [item=38, zombie=18, skeleton=14, axolotl=5, sheep=5, glare=4, enderman=3, tropical_fish=3, glow_squid=2, lantern=2, pixie=2, amethyst_crab=1, chicken=1, creeper=1]; drawn E: 2/107, B: 0, SD: 5; particles 170; C: 244/5784 D: 8
-3681 PERF spawn-night puffs [PortalParticle=68, CampfireSmokeParticle=33, GlowParticle=33, PixieDustParticle=20, SuspendedParticle=10, DustParticle=5, FallingDustParticle=1]
-3681 PERF spawn-night sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-3681 PERF spawn-night world overworld chunks 1849 entities 393 [item=97, skeleton=40, zombie=36, pillager=27, cod=22, sheep=16, spider=14, lantern=12, vindicator=11, chicken=10]
-3687 chat: Your game mode has been updated to Creative Mode
-4766 PERF-WINDOW flight 07:06:43.921261879 07:07:23.924785578
-4766 PERF flight frame n 249 mean 160.1 p50 141.1 p95 266.5 p99 349.0 worst 376
-4766 PERF flight tick n 801 mean 28.2 p50 26.4 p95 47.3 p99 60.0 worst 105
-4766 PERF flight garbage render 25 MB/s server 57 MB/s, collections 5 in 202 ms of 40 s, heap 3276 of 10240 MB
-4766 PERF flight entities 96 [item=27, zombie=16, skeleton=15, sheep=7, falling_block=4, glare=4, chicken=3, cow=3, creeper=2, glow_squid=2, hippogryph=2, lantern=2, spider=2, bat=1]; drawn E: 6/96, B: 0, SD: 5; particles 226; C: 298/5784 D: 8
-4766 PERF flight puffs [CampfireSmokeParticle=160, GlowParticle=37, SuspendedParticle=12, DustParticle=7, AdvancedParticleBase=5, ParticleVanillaCloudExtended=5]
-4766 PERF flight sodium [Pools: Geometry 53/122 MiB, Index 1/5 MiB (14 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G009/D000, N=00100 SNR=00041 STA=00010 DYN=00207 (DIR=00)]
-4766 PERF flight world overworld chunks 1849 entities 387 [item=114, skeleton=45, zombie=40, cod=22, pillager=17, sheep=15, cow=12, glare=11, pig=10, falling_ash=8]
-4796 heavy: done
-5296 finished: complete (heavy world)
+414 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 73 s after the start
+515 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 83 s after the start
+545 stand seed villagercraft-stand
+575 press selectWorld.create
+576 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 86 s after the start
+676 screenshot popup_ConfirmScreen
+676 press gui.yes
+677 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 140 s after the start
+710 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+710 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+710 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+710 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+710 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+710 chat: OrorTester has made the advancement [Suit Up]
+710 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+710 chat: OrorTester has made the advancement [Ice and Fire]
+711 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 158 s after the start
+720 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+741 screen none in LOADING, 162 s after the start
+744 heavy world: planned to tick 5020
+750 chat: Your game mode has been updated to Creative Mode
+803 on the land at 152 67 -184 minecraft:dark_forest
+803 chat: Battle dimension backup completed.
+2301 PERF-WINDOW spawn-day 11:07:16.080166413 11:07:40.956244369
+2301 PERF spawn-day frame n 154 mean 160.7 p50 156.2 p95 228.7 p99 247.1 worst 291
+2301 PERF spawn-day tick n 498 mean 25.2 p50 23.2 p95 46.6 p99 60.5 worst 104
+2301 PERF spawn-day garbage render 14 MB/s server 52 MB/s, collections 5 in 232 ms of 25 s, heap 3366 of 10240 MB
+2301 PERF spawn-day LandReady.notYet 0
+2301 PERF spawn-day StartsReady.spared 34
+2301 PERF spawn-day StartsReady.orders 2
+2301 PERF spawn-day StartsReady.waited 0
+2301 PERF spawn-day BlockSearch.looked 12
+2301 PERF spawn-day BlockSearch.nothing 164
+2301 PERF spawn-day BlockSearch.notYet 0
+2301 PERF spawn-day TemplateRest.told 0
+2301 PERF spawn-day entities 122 [item=40, skeleton=29, zombie=14, enderman=8, axolotl=6, sheep=5, toretoise=3, glow_squid=2, trigger=2, tropical_fish=2, amethyst_crab=1, bat=1, chicken=1, lantern=1]; drawn E: 2/122, B: 0, SD: 5; particles 86; C: 244/5784 D: 8
+2301 PERF spawn-day puffs [GlowParticle=30, CampfireSmokeParticle=27, PixieDustParticle=23, SuspendedParticle=6]
+2301 PERF spawn-day sodium [Pools: Geometry 19/50 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2302 PERF spawn-day world overworld chunks 1849 entities 375 [item=101, skeleton=46, zombie=32, pillager=27, cod=18, sheep=16, chicken=11, vindicator=11, pig=10, cow=9]
+2307 chat: Your game mode has been updated to Survival Mode
+3706 PERF-WINDOW spawn-night 11:08:16.209203566 11:08:51.203619512
+3706 PERF spawn-night frame n 285 mean 122.4 p50 119.1 p95 147.6 p99 166.3 worst 168
+3706 PERF spawn-night tick n 700 mean 17.6 p50 16.5 p95 29.7 p99 37.0 worst 47
+3706 PERF spawn-night garbage render 17 MB/s server 43 MB/s, collections 1 in 41 ms of 35 s, heap 4038 of 10240 MB
+3706 PERF spawn-night LandReady.notYet 0
+3706 PERF spawn-night StartsReady.spared 34
+3706 PERF spawn-night StartsReady.orders 2
+3706 PERF spawn-night StartsReady.waited 0
+3706 PERF spawn-night BlockSearch.looked 27
+3706 PERF spawn-night BlockSearch.nothing 346
+3706 PERF spawn-night BlockSearch.notYet 0
+3706 PERF spawn-night TemplateRest.told 0
+3706 PERF spawn-night entities 127 [item=40, skeleton=25, zombie=21, axolotl=6, lantern=5, sheep=5, enderman=4, glow_squid=4, spider=4, pixie=2, tropical_fish=2, amethyst_crab=1, chicken=1, glare=1]; drawn E: 1/127, B: 0, SD: 5; particles 106; C: 244/5784 D: 8
+3706 PERF spawn-night puffs [GlowParticle=61, PixieDustParticle=19, CampfireSmokeParticle=18, SuspendedParticle=8]
+3706 PERF spawn-night sodium [Pools: Geometry 19/50 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+3706 PERF spawn-night world overworld chunks 1849 entities 393 [item=101, zombie=45, skeleton=38, pillager=27, cod=18, sheep=16, lantern=12, chicken=11, spider=11, vindicator=11]
+3712 chat: Your game mode has been updated to Creative Mode
+4791 PERF-WINDOW flight 11:09:05.433721790 11:09:45.416347624
+4791 PERF flight frame n 255 mean 156.3 p50 144.5 p95 212.6 p99 237.7 worst 269
+4791 PERF flight tick n 800 mean 19.0 p50 17.9 p95 31.9 p99 40.1 worst 69
+4791 PERF flight garbage render 14 MB/s server 48 MB/s, collections 4 in 152 ms of 40 s, heap 4242 of 10240 MB
+4791 PERF flight LandReady.notYet 0
+4791 PERF flight StartsReady.spared 34
+4791 PERF flight StartsReady.orders 2
+4791 PERF flight StartsReady.waited 0
+4791 PERF flight BlockSearch.looked 40
+4791 PERF flight BlockSearch.nothing 486
+4791 PERF flight BlockSearch.notYet 0
+4791 PERF flight TemplateRest.told 0
+4791 PERF flight entities 87 [item=23, skeleton=16, zombie=16, sheep=7, necromancer=4, glow_squid=3, spider=3, bat=2, hippogryph=2, lantern=2, toretoise=2, chicken=1, enderman=1, ferrous_wroughtnaut=1]; drawn E: 3/87, B: 0, SD: 5; particles 214; C: 298/5784 D: 8
+4791 PERF flight puffs [CampfireSmokeParticle=160, GlowParticle=46, DustParticle=4, SuspendedParticle=4]
+4791 PERF flight sodium [Pools: Geometry 50/113 MiB, Index 1/5 MiB (14 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=005, Recv=005, TS (N0,S) NL=06 TrN=01 TrS=G005/D000, N=00096 SNR=00037 STA=00009 DYN=00200 (DIR=00)]
+4791 PERF flight world overworld chunks 1849 entities 365 [item=107, zombie=44, skeleton=33, cod=18, pillager=17, sheep=15, spider=12, pig=10, falling_ash=9, cow=8]
+4811 chat: Unknown or incomplete command, see below for error
+4811 chat: omosa<--[HERE]
+5241 OMOSA nothing: java.nio.file.NoSuchFileException: /home/runner/work/_temp/game/omosa.txt
+5241 screenshot omosa_world
+5241 trials: java.lang.ClassNotFoundException: jp.oror.reborn.worldgen.FlatClimate
+5261 heavy: done
+5761 finished: complete (heavy world)
