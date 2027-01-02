@@ -47,6 +47,7 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("TaczRestMixin", "tacz"),
         Map.entry("FlatBiomeMixin", "biolith"),
         Map.entry("PoseQuietMixin", "fancymenu"),
+        Map.entry("NearCavesMixin", "alexscaves"),
         Map.entry("GeoCubeQuickMixin", "geckolib"),
         Map.entry("DroneTellMixin", "sbwdroneconfig"),
         Map.entry("ParachuteStageMixin", "superbwarfare"),
@@ -106,6 +107,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             gateTacz(node);
         } else if (mixin.endsWith(".FlatBiomeMixin")) {
             shortBiomes(node);
+        } else if (mixin.endsWith(".NearCavesMixin")) {
+            nearCaves(node);
         } else if (mixin.endsWith(".PoseQuietMixin")) {
             quietPoses(node);
         }
@@ -147,6 +150,26 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             }
         }
         log.info("BIOME-FLAT Biolith's search for the kind of land asked the short way at {} place(s)", n);
+    }
+
+    private static void nearCaves(ClassNode node) {
+        int n = 0;
+        for (MethodNode m : node.methods) {
+            if (!m.name.endsWith("$ac_findGenerationPoint")) {
+                continue;
+            }
+            for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
+                if (insn instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEVIRTUAL && call.owner.equals("net/minecraft/world/level/biome/BiomeSource") && call.name.equals("getBiomesWithin")
+                    && call.desc.equals("(IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;")) {
+                    call.setOpcode(Opcodes.INVOKESTATIC);
+                    call.owner = "jp/oror/reborn/worldgen/NearCaves";
+                    call.name = "within";
+                    call.desc = "(Lnet/minecraft/world/level/biome/BiomeSource;IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;";
+                    n++;
+                }
+            }
+        }
+        org.slf4j.LoggerFactory.getLogger("OROR Perf").info("NEAR-CAVES {} question(s) of Alex's Caves in {}", n, node.name.substring(node.name.lastIndexOf('/') + 1));
     }
 
     private static void gateTacz(ClassNode node) {

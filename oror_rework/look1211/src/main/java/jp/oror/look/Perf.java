@@ -436,6 +436,8 @@ final class Perf {
                     b.append(' ').append(f).append(' ').append(far.getField(f).get(null));
                 }
                 Look.note(b.toString());
+                Class<?> near = Class.forName("jp.oror.reborn.worldgen.NearCaves");
+                Look.note("NEAR-CAVES asked " + near.getField("asked").get(null) + " none by the columns " + near.getField("none").get(null) + " points asked " + near.getField("points").get(null));
                 java.lang.reflect.Field sky = Class.forName("jp.oror.reborn.metro.client.SkySeen").getDeclaredField("left");
                 sky.setAccessible(true);
                 Look.note("SKY-SEEN the far city left out of " + sky.get(null) + " pictures");
