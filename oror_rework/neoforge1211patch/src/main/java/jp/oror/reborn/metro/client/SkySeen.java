@@ -6,11 +6,13 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import java.lang.reflect.Method;
+import java.util.function.BooleanSupplier;
 import net.minecraft.client.renderer.GameRenderer;
+import net.neoforged.fml.ModList;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;
-import org.lwjgl.opengl.GL33;
 
 /**
  * (r120; measured: on the casino's floor the city beyond its walls took a fifth of every picture, and nobody saw any of it) Whether any of the sky is to be seen at all. When the land and the houses are drawn, a sheet that nobody sees is laid at the
@@ -24,14 +26,41 @@ final class SkySeen {
     private static final boolean[] waits = new boolean[RING];
     private static int next, without;
     private static VertexBuffer sheet;
+    private static boolean looked;
+    private static BooleanSupplier pack;
     /** For the trials: how often the city was left out. */
     public static long left;
 
     private SkySeen() {
     }
 
+    /** A shader pack draws in its own way and may leave the sheet out, which would look like "no sky": then nothing is asked and the city is always drawn. */
+    private static boolean shaders() {
+        if (!looked) {
+            looked = true;
+            if (ModList.get().isLoaded("iris")) {
+                try {
+                    Class<?> c = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                    Object api = c.getMethod("getInstance").invoke(null);
+                    Method m = c.getMethod("isShaderPackInUse");
+                    pack = () -> {
+                        try {
+                            return (Boolean) m.invoke(api);
+                        } catch (ReflectiveOperationException | RuntimeException e) {
+                            return true;
+                        }
+                    };
+                } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                    pack = () -> true;
+                }
+            }
+        }
+        return pack != null && pack.getAsBoolean();
+    }
+
     static boolean hidden() {
-        if (asked == null) {
+        if (asked == null || shaders()) {
+            without = 0;
             return false;
         }
         boolean heard = false;
@@ -54,6 +83,9 @@ final class SkySeen {
     }
 
     static void ask() {
+        if (shaders()) {
+            return;
+        }
         if (asked == null) {
             asked = new int[RING];
             GL15.glGenQueries(asked);
@@ -76,11 +108,11 @@ final class SkySeen {
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.disableCull();
         RenderSystem.disableBlend();
-        GL15.glBeginQuery(GL33.GL_ANY_SAMPLES_PASSED, asked[next]);
+        GL15.glBeginQuery(GL15.GL_SAMPLES_PASSED, asked[next]);
         sheet.bind();
         sheet.drawWithShader(new Matrix4f(), new Matrix4f(), GameRenderer.getPositionShader());
         VertexBuffer.unbind();
-        GL15.glEndQuery(GL33.GL_ANY_SAMPLES_PASSED);
+        GL15.glEndQuery(GL15.GL_SAMPLES_PASSED);
         RenderSystem.enableCull();
         RenderSystem.depthMask(true);
         RenderSystem.colorMask(true, true, true, true);
