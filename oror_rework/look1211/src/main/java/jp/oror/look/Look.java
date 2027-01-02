@@ -274,6 +274,73 @@ public final class Look {
             }
             return;
         }
+        if (ONLY.equals("metroplay") && t >= 240) {
+            // (r121) the new houses of the city of play from within, its counters' windows, and the things in motion: the great machine, the boats, the wells, the bench, a cell, the folk at their places
+            if (t == 240) {
+                IntegratedServer sv = mc.getSingleplayerServer();
+                command(sv, "effect clear @a");
+                command(sv, "gamemode creative @a");
+                String[] window = {"first"};
+                driverStays = true;
+                screenDriver = n -> {
+                    if (n == 14) {
+                        shot(mc, "play_window_" + window[0]);
+                    } else if (n == 22 && mc.player != null) {
+                        mc.player.closeContainer();
+                    }
+                };
+                int at = 260;
+                Object[][] tour = {{"hall_east", 118, 99, 660, 250F, 2F, ""}, {"mart_out", -20, 104, 190, 290F, -12F, ""}, {"mart_in", 46, 99, 226, 270F, -2F, ""}, {"mart_well", 67, 134, 209, 316F, 24F, ""}, {"mire_out", -18, 104, -226, 270F, -16F, ""},
+                    {"mire", 50, 111, -211, 246F, 9F, "mire"}, {"screws", -324, 99, 261, 128F, 2F, ""}, {"ice", -60, 108, -180, 129F, 8F, ""}, {"leaps", 43, 100, -288, 270F, -4F, ""}, {"wells", 141, 100, 215, 233F, 10F, ""}, {"terminal", 715, 99, 880, 180F, 0F, ""}, {"watch", -75, 99, 204, 300F, 2F, ""}};
+                for (Object[] v : tour) {
+                    PLAN.put(at, () -> inCity(mc, "jackpot", (Integer) v[1], (Integer) v[2], (Integer) v[3], (Float) v[4], (Float) v[5]));
+                    int from = at + 300;
+                    if (v[6].equals("mire")) {
+                        PLAN.put(at + 20, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo mire")));
+                    }
+                    PLAN.put(from, () -> shotWhenDrawn("play_" + v[0], from, from + 300));
+                    PLAN.put(from + 310, () -> note("play_" + v[0] + " fps " + mc.getFps()));
+                    at += 640;
+                }
+                for (String g : new String[] {"roulette", "twentyone", "sicbo"}) {                       // (the folk at the tables, left to themselves)
+                    PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro table " + g)));
+                    for (int k = 0; k < 2; k++) {
+                        int from = at + 380 + k * 130, n = k;
+                        PLAN.put(from, () -> shotWhenDrawn("play_folk_" + g + n, 0, 0));
+                    }
+                    at += 700;
+                }
+                for (String g : new String[] {"machine", "coins", "toil", "ice", "well", "jail"}) {
+                    PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo " + g)));
+                    if (g.equals("machine")) {
+                        PLAN.put(at + 130, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo spin")));
+                    }
+                    int[] when = g.equals("ice") ? new int[] {120, 300, 700} : g.equals("well") ? new int[] {140, 330} : g.equals("machine") ? new int[] {150, 158, 180} : new int[] {120, 133};
+                    for (int k = 0; k < when.length; k++) {
+                        int n = k;
+                        PLAN.put(at + when[k], () -> shotWhenDrawn("play_do_" + g + n, 0, 0));
+                    }
+                    at += g.equals("ice") ? 2000 : 500;
+                }
+                for (String g : new String[] {"cage", "mart", "mire", "toil", "stone", "dealer", "kettle", "green", "watch", "ice", "leap", "well", "suits", "rich", "lounge", "race", "draw", "prize"}) {
+                    PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g)));
+                    PLAN.put(at + 100, () -> {
+                        window[0] = g;
+                        sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g));
+                    });
+                    at += 160;
+                }
+                for (String g : new String[] {"martfloor", "martpage", "stone2", "suits2"}) {
+                    PLAN.put(at, () -> {
+                        window[0] = g;
+                        sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo " + g));
+                    });
+                    at += 120;
+                }
+                PLAN.put(at, () -> finish(mc, "complete (metroplay only)"));
+            }
+            return;
+        }
         if (ONLY.equals("metrofps") && t >= 240) {
             // (r118) what the far city costs in frames: at four places, with it and without it, twice
             if (t == 240) {

@@ -189,6 +189,12 @@ final class MetroSuits {
         MetroMenu.open(p, "色合わせの卓", 3, q);
     }
 
+    /** (the pictures) A hand dealt. */
+    static void now(ServerPlayer p, ServerLevel l) {
+        GAMES.putIfAbsent(p.getUUID(), deal(l.getRandom(), 50));
+        table(p, l, GAMES.get(p.getUUID()));
+    }
+
     static Game deal(RandomSource r, int stake) {
         Game g = new Game();
         g.stake = stake;
@@ -434,7 +440,7 @@ final class MetroSuits {
         for (int i = 0; i < 400 && GAMES.containsKey(id); i++) {        // (he lays the first that fits, or draws)
             Game g = GAMES.get(id);
             List<MetroMenu.Choice> m = MetroMenu.last;
-            MetroMenu.Choice c = m.stream().filter(q -> g.asks >= 0 ? q.slot() >= 28 : q.slot() >= 27 && q.icon().get(net.minecraft.core.component.DataComponents.LORE).lines().get(0).getString().contains("§a")).findFirst().orElse(m.stream().filter(q -> q.slot() == 17).findFirst().orElseThrow());
+            MetroMenu.Choice c = m.stream().filter(q -> g.asks >= 0 ? q.slot() >= 28 : q.slot() >= 27 && q.icon().get(net.minecraft.core.component.DataComponents.LORE).lines().get(0).getString().contains("§a")).findFirst().orElseGet(() -> m.stream().filter(q -> q.slot() == 17).findFirst().orElseThrow());
             c.does().accept(p);
         }
         int now = MetroChips.has(l, id);

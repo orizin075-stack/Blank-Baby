@@ -116,6 +116,14 @@ final class MetroSport {
         return true;
     }
 
+    /** (the pictures) He alone, at once. */
+    static void now(ServerPlayer p, ServerLevel l, MetroPlan plan) {
+        over();
+        if (enter(p, l, false, false)) {
+            starts = l.getGameTime() + 60;
+        }
+    }
+
     private static void go(ServerLevel l, int[] m) {
         off = l.getGameTime();
         came = 0;

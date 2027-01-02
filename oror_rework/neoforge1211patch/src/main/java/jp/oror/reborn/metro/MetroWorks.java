@@ -552,6 +552,41 @@ public final class MetroWorks {
         return ALL.get(Metro.at(p.serverLevel())).stream().filter(w -> w.kind == k).map(w -> at(plan, w)).filter(java.util.Objects::nonNull).min(java.util.Comparator.comparingDouble(q -> q.distSqr(p.blockPosition()))).orElse(null);
     }
 
+    /** /oror metro demo <what>: one of the city's things set going, for whoever wants to see it (the pictures). */
+    static int demo(ServerPlayer p, String what) {
+        ServerLevel l = p.serverLevel();
+        if (Metro.at(l) != Metro.JACKPOT) {
+            return 0;
+        }
+        MetroPlan plan = plan(l);
+        MetroChips.add(l, p.getUUID(), 20000);
+        switch (what) {
+            case "mire" -> {
+                MetroMire.done(l, "Pins");
+                MetroMire.begin(p, l);
+            }
+            case "coins" -> MetroCoin.hand(p, 54321);
+            case "toil" -> {
+                int[] b = plan.mark("screws_bench");
+                p.teleportTo(l, b[1] + .5, b[2] - 1, b[3] + 2.2, 180F, 24F);
+                MetroToil.pull(p, l, new BlockPos(b[1], b[2], b[3]));
+            }
+            case "ice" -> MetroSport.now(p, l, plan);
+            case "well" -> MetroWell.now(p, l, plan);
+            case "jail" -> MetroDealer.jail(p, l, 20, "§b夜警「見学かい」");
+            case "machine" -> MetroPlay.near(p, l);
+            case "spin" -> MetroPlay.turns(p, l);
+            case "martfloor" -> MetroMart.open(p, l, "2");
+            case "martpage" -> MetroMart.shelf(p, l, "minecraft", 1);
+            case "stone2" -> MetroStones.take(p, l, 1000, false, true);
+            case "suits2" -> MetroSuits.now(p, l);
+            default -> {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
     /** /oror metro counter <kind>: to the nearest counter of that kind, and what it lays before one. */
     static int visit(ServerPlayer p, String kind) {
         ServerLevel l = p.serverLevel();

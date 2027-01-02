@@ -116,6 +116,16 @@ public final class MetroStones {
         MetroMenu.redo(p, "石割り広場", 3, q);
     }
 
+    /** (the pictures) One with two windows in it. */
+    static void take(ServerPlayer p, ServerLevel l, int price, boolean found, boolean open) {
+        if (!HELD.containsKey(p.getUUID())) {
+            take(p, l, price, found);
+        }
+        HELD.get(p.getUUID()).seen = 2;
+        offer(HELD.get(p.getUUID()));
+        open(p, l);
+    }
+
     private static void take(ServerPlayer p, ServerLevel l, int price, boolean found) {
         Stone s = new Stone();
         s.price = price;

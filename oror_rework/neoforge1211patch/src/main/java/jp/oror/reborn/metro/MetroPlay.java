@@ -96,6 +96,34 @@ public final class MetroPlay {
         return game(e.getLevel(), at, s);
     }
 
+    private static BlockPos shown;
+
+    /** (the pictures) A turn of the machine he was put before. */
+    static void turns(ServerPlayer p, ServerLevel l) {
+        if (shown != null) {
+            MetroMachines.spin(p, l, shown, l.getBlockState(shown));
+        }
+    }
+
+    /** (the pictures) Before the nearest free machine with an eye. */
+    static void near(ServerPlayer p, ServerLevel l) {
+        BlockPos c = new BlockPos(150, 99, 720), best = null;
+        net.minecraft.core.Direction to = net.minecraft.core.Direction.SOUTH;
+        l.getChunk(c);
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-40, -2, -40), c.offset(40, 2, 40))) {
+            BlockState s = l.getBlockState(q);
+            if (s.is(Blocks.OBSERVER) && machine(l, q) && s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING).getAxis().isHorizontal() && (best == null || q.distSqr(c) < best.distSqr(c))) {
+                best = q.immutable();
+                to = s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING);
+            }
+        }
+        if (best != null) {
+            BlockPos at = best;
+            p.teleportTo(l, at.getX() + .5 + to.getStepX() * 2.1, at.getY() - .9, at.getZ() + .5 + to.getStepZ() * 2.1, to.getOpposite().toYRot(), 8F);
+            shown = at;
+        }
+    }
+
     /** Whoever stands before a machine and looks at it is told what it is and what it takes. */
     static void looks(ServerLevel l) {
         for (ServerPlayer p : l.players()) {

@@ -72,6 +72,14 @@ final class MetroWell {
         return true;
     }
 
+    /** (the pictures) He alone, at once. */
+    static void now(ServerPlayer p, ServerLevel l, MetroPlan plan) {
+        if (starts < 0 && enter(p, l, 50)) {
+            begin(l, plan);
+            ROUND.forEach(o -> o.go = true);
+        }
+    }
+
     private static BlockPos top(MetroPlan plan, int i) {
         int[] m = plan.mark("wells_tops");
         return new BlockPos(m[1 + i * 3], m[2 + i * 3], m[3 + i * 3]);

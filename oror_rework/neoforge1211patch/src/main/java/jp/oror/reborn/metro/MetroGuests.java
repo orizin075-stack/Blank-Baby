@@ -46,7 +46,8 @@ final class MetroGuests {
         Entity laid;
     }
 
-    private record Place(BlockPos seat, Direction looks, BlockPos at, MetroTables.Table table) {
+    /** stands: there is no stool, he plays on his feet. */
+    private record Place(BlockPos seat, Direction looks, BlockPos at, MetroTables.Table table, boolean stands) {
     }
 
     private static final List<Guest> IN = new ArrayList<>();
@@ -73,14 +74,18 @@ final class MetroGuests {
                     if (s.is(Blocks.OBSERVER) || s.is(Blocks.DISPENSER)) {
                         Direction f = s.getValue(BlockStateProperties.FACING);
                         BlockPos seat = q.below().relative(f);
-                        if (f.getAxis().isHorizontal() && MetroPlay.machine(l, q) && l.getBlockState(seat).getBlock() instanceof StairBlock) {
-                            a.add(new Place(seat, f.getOpposite(), q.immutable(), null));
+                        if (f.getAxis().isHorizontal() && MetroPlay.machine(l, q)) {
+                            boolean stool = l.getBlockState(seat).getBlock() instanceof StairBlock;
+                            if (stool || stands(l, seat)) {
+                                a.add(new Place(seat, f.getOpposite(), q.immutable(), null, !stool));
+                            }
                         }
                     }
                 }
             }
         }
         for (MetroTables.Table t : MetroTables.near(plan, p, FAR)) {
+            int had = a.size();
             for (int x = -5; x <= 5; x++) {
                 for (int z = -5; z <= 5; z++) {
                     BlockPos seat = t.at().offset(x, -1, z);
@@ -89,13 +94,28 @@ final class MetroGuests {
                         Direction f = s.getValue(StairBlock.FACING).getOpposite();
                         int dx = -x, dz = -z;                           // (he must look at it)
                         if (f.getStepX() * dx + f.getStepZ() * dz > 1) {
-                            a.add(new Place(seat, f, null, t));
+                            a.add(new Place(seat, f, null, t, false));
                         }
+                    }
+                }
+            }
+            boolean stools = a.size() > had;
+            for (Direction f : Direction.Plane.HORIZONTAL) {            // (in the tower there are no stools: they stand about it)
+                for (int k = 2; k <= 4 && !stools; k++) {
+                    BlockPos seat = t.at().relative(f, k).below();
+                    if (stands(l, seat) && !l.getBlockState(seat.relative(f.getOpposite())).getCollisionShape(l, seat.relative(f.getOpposite())).isEmpty()) {
+                        a.add(new Place(seat, f.getOpposite(), null, t, true));
+                        break;
                     }
                 }
             }
         }
         return a;
+    }
+
+    /** Free floor for one on his feet (a carpet does not mind). */
+    private static boolean stands(ServerLevel l, BlockPos q) {
+        return l.getBlockState(q).getCollisionShape(l, q).max(Direction.Axis.Y) < .1 && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && l.getBlockState(q.below()).isFaceSturdy(l, q.below(), Direction.UP);
     }
 
     private static Guest sits(ServerLevel l, MetroPlan plan, Place p) {
@@ -127,7 +147,7 @@ final class MetroGuests {
         m.setNoGravity(true);
         float yaw = p.looks.toYRot();
         Vec3 c = Vec3.atBottomCenterOf(p.seat);
-        m.moveTo(c.x + p.looks.getStepX() * .08, c.y - .22, c.z + p.looks.getStepZ() * .08, yaw, 0);
+        m.moveTo(c.x + p.looks.getStepX() * .08, c.y + (p.stands ? Math.max(0, l.getBlockState(p.seat).getCollisionShape(l, p.seat).max(Direction.Axis.Y)) : -.22), c.z + p.looks.getStepZ() * .08, yaw, 0);
         m.setYBodyRot(yaw);
         m.setYHeadRot(yaw);
         IN.add(g);
@@ -439,13 +459,16 @@ final class MetroGuests {
         if (MetroTables.shown() != 0) {
             bad.add("the folk leave things on the tables: " + MetroTables.shown());
         }
-        MetroTables.Table t = MetroTables.samples(plan).get(MetroTables.Kind.ROULETTE);
-        List<Place> m = new ArrayList<>();
-        for (MetroTables.Table o : MetroTables.samples(plan).values()) {
-            m.addAll(places(l, plan, o.at()).stream().filter(q -> q.at != null && l.getBlockState(q.at).is(Blocks.OBSERVER)).toList());
+        BlockPos hall = new BlockPos(150, 98, 720);                     // (the floor of the emerald house)
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                l.getChunk((hall.getX() >> 4) + x, (hall.getZ() >> 4) + z);
+            }
         }
-        if (m.isEmpty()) {
-            bad.add("no machine with a stool near any table");
+        List<Place> there = places(l, plan, hall), m = there.stream().filter(q -> q.at != null && l.getBlockState(q.at).is(Blocks.OBSERVER)).toList();
+        told.append("places ").append(there.size()).append(" on stools ").append(there.stream().filter(q -> !q.stands).count()).append(' ');
+        if (m.size() < 12 || there.stream().filter(q -> q.table != null && !q.stands).count() < 6) {
+            bad.add("in the emerald house there are " + m.size() + " machines to sit at, of " + there.size() + " places");
         } else {
             Guest g = null;
             for (int i = 0; i < 20 && g == null; i++) {

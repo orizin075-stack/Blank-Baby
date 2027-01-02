@@ -167,6 +167,13 @@ final class MetroMart {
                     }
                     if (passes >= 12) {
                         made = null;
+                        for (Item i : BuiltInRegistries.ITEM) {         // (what is hammered together at the smith's table tells no ingredients: diamond and netherite)
+                            ResourceLocation id = BuiltInRegistries.ITEM.getKey(i);
+                            Item from = id.getNamespace().equals("minecraft") && id.getPath().startsWith("netherite_") && i.getDefaultInstance().isDamageableItem() ? BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(id.getPath().replace("netherite_", "diamond_"))) : Items.AIR;
+                            if (from != Items.AIR) {
+                                value[BuiltInRegistries.ITEM.getId(i)] = (value[BuiltInRegistries.ITEM.getId(from)] + value[BuiltInRegistries.ITEM.getId(Items.NETHERITE_INGOT)] + RAW.get(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE) / 3) * 23 / 20;
+                            }
+                        }
                         tabs = new ArrayList<>();
                         BuiltInRegistries.CREATIVE_MODE_TAB.forEach(tabs::add);
                         seen = new HashSet<>();
@@ -369,6 +376,13 @@ final class MetroMart {
         MetroMenu.open(p, "世界百貨店", 3, q);
     }
 
+    /** (the pictures) The first shelf of that mod on that floor. */
+    static void shelf(ServerPlayer p, ServerLevel l, String mod, int floor) {
+        if (ready() && BY_MOD.containsKey(mod)) {
+            page(p, l, mod(mod), BY_MOD.get(mod).get(floor), 0, () -> open(p, l, ""));
+        }
+    }
+
     private static void mods(ServerPlayer p, ServerLevel l, int floor, int from) {
         List<MetroMenu.Choice> q = new ArrayList<>();
         List<String> of = BY_MOD.entrySet().stream().filter(e -> !e.getValue().get(floor).isEmpty()).map(Map.Entry::getKey).toList();
@@ -502,6 +516,9 @@ final class MetroMart {
                     bad.add(MetroTrade.GOODS[i].item() + " costs " + (w == null ? "nothing" : w.price / 1000.0) + " and sells for " + most + " in " + m);
                 }
             }
+        }
+        if (of(Items.NETHERITE_CHESTPLATE).price < of(Items.NETHERITE_INGOT).price + of(Items.DIAMOND_CHESTPLATE).price) {
+            bad.add("netherite is cheaper made than raw");
         }
         if (SHELF.stream().anyMatch(w -> barred(w.thing)) || SHELF.stream().anyMatch(w -> w.thing.is(Items.COMMAND_BLOCK) || w.thing.is(Items.BARRIER))) {
             bad.add("the emporium sells what it should not");
