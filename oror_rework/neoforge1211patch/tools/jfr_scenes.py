@@ -19,7 +19,7 @@ for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
 win.sort()
 C = lambda: collections.defaultdict(collections.Counter)
 n, mod, top, anyw, oror, rend, lis, wait = collections.Counter(), C(), C(), C(), C(), C(), C(), C()
-others, idle, tree = C(), C(), C()
+others, idle, tree, chains = C(), C(), C(), C()
 SKIP = re.compile(r'reflect\.|runTarget|launchService|runService|LaunchServiceHandler|clientService|BootstrapLaunch|Launcher\.|Thread\.run|runServer|lambda\$spin|mixinextras\$|ConsumerEventHandler|\.client\.main\.Main|SubscribeEventListener')
 
 
@@ -33,6 +33,8 @@ def take(t, thread, native, frames):
             if a <= t <= b:
                 n[(name, 'server')] += 1
                 path = [f for f in reversed(frames) if not SKIP.search(f)]
+                j = next((i for i, f in enumerate(path) if 'managedBlock' in f), len(path))
+                chains[name][' > '.join('.'.join(f.split('.')[-2:]) for f in path[4:j][-26:])] += 1     # (who made it wait: the whole way to there)
                 for q in range(1, min(len(path), 40) + 1):
                     tree[(name, 'server')][tuple(path[:q])] += 1
     if not k[1]:
@@ -91,6 +93,8 @@ for a, b, name in win + stall:
     for x in told[name]:
         print('  ', x[:420])
     print('   other threads:', ', '.join('%s %d' % q for q in others[name].most_common(8)))
+    for q, c in chains[name].most_common(6):
+        print('  -- %d of its samples: %s' % (c, q[:1500]))
     for th in ('render', 'server', 'making land', 'culling'):
         k = (name, th)
         if not n[k]:
