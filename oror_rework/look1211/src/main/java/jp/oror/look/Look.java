@@ -280,6 +280,8 @@ public final class Look {
                         {"jackpot", "far_d_lake", -24, 112, 556, 145F, -8F},
                         {"jackpot", "far_e_homes", -780, 128, 300, 250F, -6F},
                         {"jackpot", "far_f_tower_top", 60, 700, 60, 320F, 34F},
+                        {"jackpot", "table", 113, 98, 713, 180F, 24F},
+                        {"jackpot", "train", 330, 112, 470, 290F, -2F},
                         {"purgatory", "far_a_gate", 0, 230, 1130, 180F, 0F},
                         {"purgatory", "far_b_air", 520, 480, 860, 148F, 16F},
                         {"terminus", "far_a_south", 130, 260, 1290, 174F, 0F},
@@ -287,6 +289,10 @@ public final class Look {
                 }
                 for (Object[] v : tour) {
                     String name = "metro_" + v[0] + "_" + v[1];
+                    if (v[1].equals("table")) {                         // (a hand of twenty-one laid out before the picture is taken)
+                        PLAN.put(at + 60, () -> command(mc.getSingleplayerServer(), "give @a minecraft:gold_ingot 16"));
+                        PLAN.put(at + 64, () -> command(mc.getSingleplayerServer(), "execute as @a at @s run oror metro table"));
+                    }
                     PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
                     int from = at + 70, deadline = at + 700;
                     PLAN.put(from, () -> shotWhenDrawn(name, from, deadline));

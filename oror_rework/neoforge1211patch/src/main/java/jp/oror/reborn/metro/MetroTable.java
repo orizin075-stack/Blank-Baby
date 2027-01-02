@@ -91,6 +91,17 @@ final class MetroTable {
         return s.is(Blocks.GREEN_CARPET) || s.is(Blocks.RED_CARPET) || s.is(Blocks.BLACK_CARPET);
     }
 
+    /** /oror metro table: as if he had touched the nearest cloth. */
+    static int nearest(ServerPlayer p) {
+        for (BlockPos q : BlockPos.withinManhattan(p.blockPosition(), 6, 2, 6)) {
+            if (cloth(p.serverLevel(), q) && p.serverLevel().getBlockState(q.below()).is(net.minecraft.tags.BlockTags.PLANKS)) {
+                click(p, p.serverLevel(), q.immutable());
+                return 1;
+            }
+        }
+        return 0;
+    }
+
     static void click(ServerPlayer p, ServerLevel l, BlockPos at) {
         BlockPos mid = middle(l, at);
         Game g = GAMES.get(mid);
