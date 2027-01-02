@@ -5,8 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_pack import CDN, FILES, AGENT, get
 for a in sys.argv[2:]:
     if a == 'ours':                                                     # (our own last built jar in the place of the pack's)
-        import glob, shutil
-        j = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out', 'oror_supreme_bosses-*.jar'))[0]; shutil.copy(j, sys.argv[1]); print('EXTRA ours', os.path.basename(j), os.path.getsize(j)); continue
+        import shutil
+        R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); v = next(l for l in open(os.path.join(R, 'gradle.properties')) if l.startswith('release_version=')).split('=')[1].strip()
+        j = os.path.join(R, 'out', 'oror_supreme_bosses-%s.jar' % v); shutil.copy(j, sys.argv[1]); print('EXTRA ours', os.path.basename(j), os.path.getsize(j)); continue
     pid = int(a) if a.isdigit() else (get('https://api.cfwidget.com/minecraft/mc-mods/' + a) or {}).get('id')
     if not pid: print(a, 'NO PROJECT'); continue
     ok = []
