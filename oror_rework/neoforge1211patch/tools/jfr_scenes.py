@@ -18,7 +18,7 @@ for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
         told[m[1]].append(m[2].strip())
 win.sort()
 C = lambda: collections.defaultdict(collections.Counter)
-n, mod, top, anyw, oror, rend, lis, wait = collections.Counter(), C(), C(), C(), C(), C(), C(), C()
+n, mod, top, anyw, oror, rend, lis, wait, cbs = collections.Counter(), C(), C(), C(), C(), C(), C(), C(), C()
 others, idle, tree, chains = C(), C(), C(), C()
 SKIP = re.compile(r'reflect\.|runTarget|launchService|runService|LaunchServiceHandler|clientService|BootstrapLaunch|Launcher\.|Thread\.run|runServer|lambda\$spin|mixinextras\$|ConsumerEventHandler|\.client\.main\.Main|SubscribeEventListener')
 
@@ -47,6 +47,8 @@ def take(t, thread, native, frames):
         return
     n[k] += 1
     top[k][frames[0]] += 1
+    if 'CallbackInfo' in frames[0] and len(frames) > 1:
+        cbs[k][frames[1]] += 1
     for f in set(frames):
         anyw[k][f] += 1
     path = [f for f in reversed(frames) if not SKIP.search(f)]
@@ -117,9 +119,9 @@ for a, b, name in win + stall:
                 show(c, depth + 1)
         for q in sorted((q for q in kids[()] if T[q] * 100 >= 2.5 * n[k]), key=lambda c: -T[c]):
             show(q, 0)
-        for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 30)):
+        for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 30), ('throwaway boxes', cbs, 8)):
             L = c[k].most_common(m)
-            if L and (k[1] in ('render', 'server') or title in ('mods', 'top')):
+            if L and (k[1] in ('render', 'server') or title in ('mods', 'top', 'OROR', 'throwaway boxes')):
                 print('  -- ' + title)
                 for f, q in L:
                     if q * 250 >= n[k]:

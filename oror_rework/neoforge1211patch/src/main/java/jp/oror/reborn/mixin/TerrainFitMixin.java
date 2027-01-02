@@ -1,5 +1,6 @@
 package jp.oror.reborn.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import jp.oror.reborn.worldgen.TerrainFit;
 import jp.oror.reborn.worldgen.TerrainFitBeard;
 import net.minecraft.world.level.ChunkPos;
@@ -37,11 +38,10 @@ public abstract class TerrainFitMixin implements TerrainFitBeard {
         }
     }
 
-    @Inject(method = "compute", at = @At("RETURN"), cancellable = true)
-    private void oror$shape(DensityFunction.FunctionContext ctx, CallbackInfoReturnable<Double> cir) {
+    /** (r119, measured: a tenth of all the making of land went into the throwaway boxes of an ordinary injection here, one for each of a piece of land's hundred thousand points) */
+    @ModifyReturnValue(method = "compute", at = @At("RETURN"))
+    private double oror$shape(double given, DensityFunction.FunctionContext ctx) {
         TerrainFit.Cut[] cuts = this.oror$cuts;
-        if (cuts != null) {
-            cir.setReturnValue(cir.getReturnValueD() + TerrainFit.density(cuts, ctx.blockX(), ctx.blockY(), ctx.blockZ()));
-        }
+        return cuts == null ? given : given + TerrainFit.density(cuts, ctx.blockX(), ctx.blockY(), ctx.blockZ());
     }
 }
