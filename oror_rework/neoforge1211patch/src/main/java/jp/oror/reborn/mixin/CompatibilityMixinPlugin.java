@@ -48,6 +48,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("FlatBiomeMixin", "biolith"),
         Map.entry("DroneTellMixin", "sbwdroneconfig"),
         Map.entry("ParachuteStageMixin", "superbwarfare"),
+        Map.entry("FarSyncMixin", "superbwarfare"),
+        Map.entry("VehicleSyncMixin", "superbwarfare"),
         Map.entry("IronsImbuePagesMixin", "irons_spellbooks"),
         Map.entry("MahouTradeMixin", "mahoutsukai"));
 
