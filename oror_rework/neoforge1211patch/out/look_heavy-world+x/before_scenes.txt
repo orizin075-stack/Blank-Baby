@@ -1,954 +1,1204 @@
 
 ######## spawn-day (25 s)
-   frame n 102 mean 242.9 p50 231.0 p95 344.7 p99 403.1 worst 412
-   tick n 460 mean 47.5 p50 37.7 p95 81.9 p99 167.2 worst 1844
-   garbage render 26 MB/s server 54 MB/s, collections 4 in 158 ms of 25 s, heap 4029 of 10240 MB
-   entities 113 [item=38, skeleton=22, zombie=15, spider=8, axolotl=5, sheep=5, glare=3, creeper=2, forgotten=2, glow_squid=2, trigger=2, amethyst_crab=1, chicken=1, enderman=1]; drawn E: 2/113, B: 0, SD: 5; particles 92; C: 244/5784 D: 8
-   puffs [GlowParticle=34, CampfireSmokeParticle=33, PixieDustParticle=11, SuspendedParticle=11, DustParticle=3]
-   sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-   world overworld chunks 1849 entities 382 [item=103, skeleton=36, zombie=36, pillager=28, cod=25, sheep=16, spider=16, vindicator=11, chicken=10, pig=10]
-   other threads: Worker-Main 1052, CullThread 68, Chunk Render Task Executor  32, Netty Server IO  2, Flywheel Task Executor  2, Netty Local Client IO  2, pool-thread 1, FileSystemWatchService 0
-  == render: 174 samples of its own code, about 17.1 ms a frame; in the driver or asleep 57: net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 26, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 18, net.minecraft.client.Minecraft.runTick 10, net.minecraft.client.renderer.RenderType.draw 1
+   frame n 199 mean 124.7 p50 115.1 p95 177.6 p99 252.8 worst 256
+   tick n 500 mean 22.8 p50 19.6 p95 40.6 p99 63.2 worst 366
+   garbage render 31 MB/s server 46 MB/s, collections 4 in 165 ms of 25 s, heap 3290 of 10240 MB
+   entities 115 [item=34, skeleton=23, zombie=15, spider=6, trigger=6, axolotl=5, sheep=5, squid=4, necromancer=3, creeper=2, pixie=2, stoneling=2, amethyst_crab=1, chicken=1]; drawn E: 3/115, B: 0, SD: 5; particles 92; C: 244/5784 D: 8
+   puffs [CampfireSmokeParticle=38, PixieDustParticle=33, GlowParticle=16, SuspendedParticle=3, DustParticle=2]
+   sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+   world overworld chunks 1849 entities 373 [item=96, skeleton=43, zombie=32, pillager=27, cod=22, sheep=16, spider=12, vindicator=12, chicken=10, pig=10]
+   other threads: Chunk Render Task Executor  14, Netty Local Client IO  6, spark-async-sampler-worker-thread 3, Netty Server IO  1, Flywheel Task Executor  1, HttpClient-SelectorManager 0, FileSystemWatchService 0
+  == render: 203 samples of its own code, about 10.2 ms a frame; in the driver or asleep 65: net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 27, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 21, net.minecraft.client.Minecraft.runTick 13, net.minecraft.client.renderer.RenderType.draw 2
   -- tree (of a hundred; where one leads only to one other the two stand on one line)
     100 Minecraft.run > Minecraft.runTick
-     58 Minecraft.tick
-      21 ClientLevel.tickEntities
-       18 EntityTickList.forEach > ClientLevel.lambda$tickEntities$4 > Level.guardEntityTick > ClientLevel.tickNonPassenger
-        9 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
-        5 LocalPlayer.tick > AbstractClientPlayer.tick
-         4 Player.tick
-          3 LivingEntity.tick > LocalPlayer.aiStep
-       3 Level.tickBlockEntities > LevelChunk$RebindableTickingBlockEntityWrapper.tick > LevelChunk$BoundTickingBlockEntity.tick
-      14 ClientHooks.fireClientTickPre > EventBus.post > ... > RadarSession.update > RadarStateUpdater.update
-       6 RadarStateUpdater.isInvisibleTo > Entity.isInvisibleTo > ... > CurioBaseItem.lambda$isEquippedBy$0 > CurioInventoryCapability.findFirstCurio
-        4 Curios.itemCacheKey
-         3 ReferencePipeline.reduce
-          3 AbstractPipeline.evaluate > ReduceOps$ReduceOp.evaluateSequential > ... > Spliterators$IteratorSpliterator.forEachRemaining > Iterator.forEachRemaining
-       3 ObjectCategoryRuleResolver.resolve
-      13 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
-      6 ClientLevel.animateTick > ClientLevel.doAnimateTick
-     32 GameRenderer.render
-      19 GameRenderer.renderLevel
-       16 LevelRenderer.renderLevel
-        4 LevelRenderer.renderSectionLayer
-         3 NeoForgeLevelRenderHooks.runChunkLayerEvents > ClientHooks.dispatchRenderStage
-        3 LevelRenderer.setupRender
-        3 LevelRenderer.wrapOperation$gmc000$fancymenu$wrap_renderEntity_FancyMe > LevelRenderer.renderEntity > ... > LivingEntityRenderer.render > LivingEntityRenderer.render
-      13 Gui.render > GuiLayerManager.render > GuiLayerManager.renderInner
-       5 AresHudOverlay.lambda$static$0 > AresPlayerHud.render > ... > DynamicHudRenderContext.render > HudDisplayRenderer.render
-        4 AresPlayerHud.lambda$render$0 > HotbarRenderer.renderHotbar > ... > GuiGraphics.renderItem > ItemRenderer.render
-       4 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render
-        3 HudDisplayRenderer.render > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
-     9 ClientHooks.fireRenderFramePost > EventBus.post > ... > MapWriter.writeMap > MapWriter.writeChunk
-      3 MapWriter.loadPixel
-      3 MapTileChunk.updateBuffers > MapBlock.getPixelColour > MapPixel.getPixelColours
-  -- mods
-     12.6%  xaero.common
-     12.6%  xaero.hud
-     10.9%  com.super_awesome_baby.ares_hud
-      9.8%  xaero.map
-      9.2%  net.caffeinemc.mods
-      9.2%  mixin:entityculling
-      6.9%  top.theillusivec4.curios
-      6.9%  mixin:irons_spellbooks
-      6.9%  io.redspace.ironsspellbooks
-      5.7%  mixin:sodium
-      5.2%  yesman.epicfight
-      5.2%  com.atsuishio.superbwarfare
-      4.6%  mixin:fancymenu
-      4.0%  com.awakenedmod.awakened
-      2.9%  mixin:irons_lib
-      2.3%  nl.smartstreamlabs
-      2.3%  mixin:alexscaves
-      2.3%  mixin:superbwarfare
-      2.3%  xaero.lib
-      2.3%  jp.oror.reborn
-      2.3%  net.p3pp3rf1y.sophisticatedbackpacks
-      1.7%  stepsword.mahoutsukai
-  -- top
-      2.9%  com.google.common.collect.Iterators$1.hasNext
-      2.9%  java.util.HashMap.getNode
-      2.3%  net.neoforged.bus.EventBus.post
-      2.3%  net.minecraft.world.level.chunk.PalettedContainer.get
-      1.7%  net.minecraft.client.renderer.LevelRenderer.addParticle
-      1.7%  xaero.lib.client.level.block.BlockTextureColorUtils.getBlockTextureColor
-      1.7%  net.minecraft.client.renderer.entity.ItemRenderer.renderBakedItemQuads
-      1.7%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
-      1.1%  xaero.map.MapWriter.loadPixel
-      1.1%  java.util.ImmutableCollections$SetN.probe
-      1.1%  java.util.HashSet.isEmpty
-      1.1%  xaero.hud.category.rule.ObjectCategoryListRule.inList
-      1.1%  java.lang.StringConcatHelper.prepend
-      1.1%  net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer.setupTerrain
-      1.1%  net.minecraft.core.Vec3i.getZ
-      1.1%  java.util.IdentityHashMap.get
-      1.1%  net.minecraft.network.syncher.SynchedEntityData$DataItem.getValue
-      1.1%  net.minecraft.world.entity.LivingEntity.handler$con000$superbwarfare$getHealth
-      1.1%  xaero.hud.minimap.radar.state.RadarStateUpdater.update
-      1.1%  net.minecraft.world.level.block.entity.CampfireBlockEntity.particleTick
-      1.1%  net.minecraft.util.SimpleBitStorage.get
-      0.6%  net.minecraft.world.entity.Entity.setSharedFlag
-  -- anywhere
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
-    100.0%  net.minecraft.client.Minecraft.runTick
-    100.0%  cpw.mods.modlauncher.Launcher.main
-    100.0%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
-    100.0%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
-    100.0%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
-    100.0%  net.minecraft.client.Minecraft.run
-    100.0%  java.lang.reflect.Method.invoke
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
-    100.0%  cpw.mods.modlauncher.Launcher.run
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandler.launch
-    100.0%  net.minecraft.client.main.Main.main
-    100.0%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
-     98.9%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
-     58.0%  net.minecraft.client.Minecraft.tick
-     52.9%  net.neoforged.bus.EventBus.post
-     31.6%  net.minecraft.client.renderer.GameRenderer.render
-     21.3%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
-     19.0%  net.minecraft.client.renderer.GameRenderer.renderLevel
-     17.8%  net.minecraft.world.level.entity.EntityTickList.forEach
-     17.2%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
-     17.2%  net.minecraft.world.level.Level.guardEntityTick
-     17.2%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
-     16.1%  net.minecraft.client.renderer.LevelRenderer.renderLevel
-     13.8%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPre
-     12.6%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
-     12.6%  net.minecraft.client.gui.Gui.render
-     12.6%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
-     12.6%  xaero.common.events.ClientEvents.handleClientTickStart
-     12.6%  xaero.common.events.ClientEventsNeoForge.handleClientTickEventStart
-     12.1%  xaero.hud.minimap.radar.state.RadarStateUpdater.update
-     12.1%  xaero.hud.minimap.radar.RadarSession.update
-     12.1%  xaero.common.minimap.MinimapProcessor.onClientTick
-     11.5%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
-      9.2%  com.super_awesome_baby.ares_hud.client.gui.HudDisplayRenderer.render
-      9.2%  net.minecraft.client.multiplayer.ClientLevel.handler$cdo000$entityculling$tickEntity
-      9.2%  net.minecraft.client.multiplayer.ClientLevel.basicTick
-      8.6%  xaero.map.MapProcessor.onRenderProcess
-      8.6%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
-      8.6%  xaero.map.events.ClientEvents.handleRenderTick
-      8.6%  xaero.map.events.ClientEventsNeoForge.renderTickPost
-      8.6%  net.minecraft.world.entity.LivingEntity.aiStep
-      8.0%  xaero.map.MapWriter.onRender
-      8.0%  xaero.map.MapWriter.writeMap
-      8.0%  xaero.map.MapWriter.writeChunk
-      7.5%  net.minecraft.world.entity.Mob.aiStep
-      6.9%  net.neoforged.bus.ConsumerEventHandler.invoke
-      6.9%  net.minecraft.world.entity.Entity.isInvisibleTo
-      6.9%  net.minecraft.world.entity.Entity.handler$ghp000$irons_spellbooks$isInvisibleTo
-      6.3%  java.util.Optional.map
-      6.3%  io.redspace.ironsspellbooks.item.curios.CurioBaseItem.isEquippedBy
-      6.3%  top.theillusivec4.curios.common.capability.CurioInventoryCapability.findFirstCurio
-      6.3%  xaero.hud.minimap.radar.state.RadarStateUpdater.isInvisibleTo
-      5.7%  net.minecraft.client.renderer.entity.ItemRenderer.render
-      5.7%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
-      5.7%  net.minecraft.client.multiplayer.ClientLevel.animateTick
-      5.7%  io.redspace.ironsspellbooks.item.curios.CurioBaseItem.lambda$isEquippedBy$0
-      5.2%  net.minecraft.client.gui.GuiGraphics.renderItem
-  -- OROR
-      1.1%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
-      1.1%  jp.oror.reborn.combat.client.StaminaBars.render
-      0.6%  jp.oror.reborn.client.LevelAuras.tick
-      0.6%  jp.oror.reborn.GodStrength.tick
-  -- entity renderers
-      2.9%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
-  -- listeners
-      1.1%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$clientTick$Post
-      1.1%  dev.tr7zw.transition.loader.ModLoaderEventUtil$1.accept
-      0.6%  com.awakenedmod.awakened.client.render.VelocitySlipstreamRenderer.onClientTick
-      0.6%  artifacts.neoforge.event.ArtifactHooksNeoForge.onPlayerSwim
-      0.6%  jp.oror.reborn.perf.EntityTickHub.postNormal
-      0.6%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-      0.6%  com.awakenedmod.awakened.client.render.WaterFramePass.lambda$install$0
-      0.6%  com.awakenedmod.awakened.client.TimelessColdBodies.onClientTick
-      0.6%  artifacts.neoforge.event.ArtifactHooksNeoForge.onLivingUpdate
-  == server: 773 samples of its own code, about 16.8 ms a tick; in the driver or asleep 0: 
-  -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    93 IntegratedServer.tickServer > MinecraftServer.tickServer > MinecraftServer.tickChildren
-     86 ServerLevel.tick
-      70 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
-       11 Mob.tick > LivingEntity.tick
-       11 Zombie.tick > Mob.tick > LivingEntity.tick
-        9 Zombie.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
-         4 Mob.serverAiStep > Mob.redirect$hcp000$mahoutsukai$mahouTickGoals > GoalSelector.tick > WrappedGoal.canUse
-         4 LivingEntity.travel > LivingEntity.handleRelativeFrictionAndCalculateMovement > Entity.move
-       9 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
-       7 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
-       6 Skeleton.tick > Mob.tick > LivingEntity.tick
-        5 AbstractSkeleton.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
-         3 LivingEntity.travel
-       6 ItemEntity.tick
-       5 GlareEntity.tick > Mob.tick > ... > Mob.aiStep > LivingEntity.aiStep
-        4 Mob.serverAiStep > GlareEntity.customServerAiStep > Brain.tick
-         3 Brain.startEachNonRunningBehavior
-       4 Spider.tick > Mob.tick > LivingEntity.tick
-        4 Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
-       4 AbstractSchoolingFish.tick > Mob.tick > LivingEntity.tick
-      15 ServerChunkCache.tick
-       13 ServerChunkCache.tickChunks
-        6 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-        5 NaturalSpawner.spawnForChunk
-         4 NaturalSpawner.spawnCategoryForChunk > NaturalSpawner.spawnCategoryForPosition
-     3 ServerConnectionListener.tick > Connection.tick > ... > ServerPlayer.doTick > Player.tick
-    7 MinecraftServer.waitUntilNextTick
-     6 BlockableEventLoop.runAllTasks > MinecraftServer.pollTask > ... > ChunkMap.lambda$prepareTickingChunk$28 > ChunkResult$Success.ifSuccess
-      5 ChunkMap.lambda$prepareTickingChunk$27 > LevelChunk.postProcessGeneration > ... > FlowingFluid.tick > FlowingFluid.spread
-       4 FlowingFluid.spreadToSides > FlowingFluid.getSpread > FlowingFluid.getNewLiquid
-  -- mods
-     10.7%  mixin:alexscaves
-      9.8%  mixin:mahoutsukai
-      9.3%  mixin:oror_supreme_bosses
-      8.3%  jp.oror.reborn
-      5.8%  mixin:friendsandfoes
-      5.0%  com.faboslav.friendsandfoes
-      3.1%  org.violetmoon.quark
-      2.6%  yesman.epicfight
-      2.3%  com.iafenvoy.iceandfire
-      2.2%  mixin:lionfishapi
-      1.8%  mixin:modernfix
-      1.4%  com.awakenedmod.awakened
-      1.4%  com.bobmowzie.mowziesmobs
-      1.0%  org.violetmoon.zetaimplforge
-      1.0%  mixin:superbwarfare
-      1.0%  mixin:awakened
-      0.9%  mixin:expandability
-      0.8%  top.theillusivec4.curios
-      0.8%  com.atsuishio.superbwarfare
-      0.8%  artifacts.neoforge
-      0.8%  artifacts.event
-      0.8%  com.curseforge.macabre
-  -- top
-      5.2%  net.minecraft.world.level.chunk.PalettedContainer.get
-      3.2%  java.util.HashMap.getNode
-      3.0%  com.google.common.collect.Iterators$1.hasNext
-      2.7%  net.neoforged.bus.EventBus.post
-      1.9%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-      1.7%  jp.oror.reborn.perf.NearbyLiving.search
-      1.4%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
-      1.3%  net.minecraft.world.level.chunk.PalettedContainer$Strategy.getIndex
-      1.3%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
-      1.0%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      1.0%  net.minecraft.world.level.material.FlowingFluid.getSource
-      1.0%  net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance
-      0.9%  net.neoforged.bus.SubscribeEventListener.invoke
-      0.9%  net.neoforged.neoforge.registries.DeferredHolder.value
-      0.9%  net.minecraft.core.SectionPos.blockToSectionCoord
-      0.8%  net.minecraft.world.level.BlockCollisions.computeNext
-      0.8%  java.util.IdentityHashMap.get
-      0.8%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
-      0.8%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
-      0.8%  net.minecraft.server.level.ServerChunkCache.getChunk
-      0.8%  java.util.HashMap.computeIfAbsent
-      0.8%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
-  -- anywhere
-     99.4%  net.minecraft.server.MinecraftServer.runServer
-     99.1%  net.minecraft.server.MinecraftServer.lambda$spin$2
-     99.0%  java.lang.Thread.run
-     92.8%  net.minecraft.server.MinecraftServer.tickServer
-     92.6%  net.minecraft.client.server.IntegratedServer.tickServer
-     90.4%  net.minecraft.server.MinecraftServer.tickChildren
-     86.8%  net.minecraft.server.level.ServerLevel.tick
-     70.0%  net.minecraft.world.level.entity.EntityTickList.forEach
-     69.6%  net.minecraft.server.level.ServerLevel.lambda$tick$2
-     68.4%  net.minecraft.world.level.Level.guardEntityTick
-     67.8%  net.minecraft.server.level.ServerLevel.tickNonPassenger
-     45.9%  net.minecraft.world.entity.LivingEntity.tick
-     45.3%  net.minecraft.world.entity.Mob.tick
-     33.2%  net.minecraft.world.entity.Mob.aiStep
-     33.2%  net.minecraft.world.entity.LivingEntity.aiStep
-     23.5%  net.neoforged.bus.EventBus.post
-     18.1%  net.minecraft.world.entity.monster.Monster.aiStep
-     15.1%  net.minecraft.world.entity.Entity.move
-     15.0%  net.minecraft.world.entity.Mob.serverAiStep
-     14.6%  net.minecraft.server.level.ServerChunkCache.tick
-     12.7%  net.minecraft.world.entity.LivingEntity.travel
-     12.5%  net.minecraft.server.level.ServerChunkCache.tickChunks
-     11.0%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
-     11.0%  net.minecraft.world.entity.monster.Zombie.tick
-     10.2%  net.minecraft.world.entity.animal.Animal.aiStep
-     10.2%  net.minecraft.world.entity.AgeableMob.aiStep
-      9.7%  net.minecraft.world.entity.Entity.tick
-      9.6%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
-      9.6%  net.minecraft.world.entity.Mob.redirect$hcp000$mahoutsukai$mahouTickGoals
-      9.2%  net.minecraft.world.entity.monster.Zombie.aiStep
-      8.9%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPost
-      7.9%  net.minecraft.world.entity.Mob.baseTick
-      7.9%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse
-      7.8%  net.minecraft.world.level.chunk.PalettedContainer.get
-      7.6%  net.minecraft.world.entity.Entity.collide
-      7.6%  net.minecraft.world.entity.LivingEntity.baseTick
-      7.5%  net.minecraft.world.entity.Entity.handler$fgf000$alexscaves$ac_collide
-      7.5%  net.minecraft.world.entity.monster.Skeleton.tick
-      7.1%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
-      7.0%  com.google.common.collect.AbstractIterator.hasNext
-      7.0%  com.google.common.collect.AbstractIterator.tryToComputeNext
-      7.0%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPre
-      7.0%  net.minecraft.server.level.ChunkResult$Success.ifSuccess
-      6.9%  net.minecraft.server.MinecraftServer.pollTaskInternal
-      6.9%  net.minecraft.server.MinecraftServer.waitUntilNextTick
-      6.9%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
-      6.9%  net.minecraft.server.level.ServerChunkCache.pollTask
-      6.9%  java.util.concurrent.CompletableFuture$UniApply.tryFire
-      6.9%  java.util.concurrent.CompletableFuture$Completion.run
-      6.9%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
-      6.9%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
-      6.9%  net.minecraft.util.thread.BlockableEventLoop.pollTask
-      6.9%  net.minecraft.server.MinecraftServer.pollTask
-      6.7%  net.minecraft.world.level.BlockCollisions.computeNext
-      6.7%  net.neoforged.bus.SubscribeEventListener.invoke
-      6.5%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      6.5%  net.minecraft.world.level.material.FlowingFluid.spread
-      6.5%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27
-      6.5%  net.minecraft.world.level.material.FluidState.tick
-      6.5%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28
-  -- OROR
-      3.8%  jp.oror.reborn.perf.NearbyLiving.search
-      2.3%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
-      1.2%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$dfe000$oror_supreme_bosses$oror$sameDim
-      0.8%  com.curseforge.macabre.init.EntityAnimationFactory.handler$dfk000$oror_supreme_bosses$oror$onlyMacabre
-  -- listeners
-      1.7%  jp.oror.reborn.AdaptiveCombat.tick
-      1.0%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-      0.9%  jp.oror.reborn.perf.EntityTickHub.postNormal
-      0.8%  artifacts.neoforge.event.ArtifactHooksNeoForge.onLivingUpdate
-
-######## spawn-night (35 s)
-   frame n 234 mean 148.5 p50 137.8 p95 201.4 p99 267.4 worst 286
-   tick n 699 mean 28.8 p50 25.8 p95 47.3 p99 61.9 worst 99
-   garbage render 27 MB/s server 42 MB/s, collections 3 in 103 ms of 35 s, heap 3739 of 10240 MB
-   entities 104 [item=38, skeleton=21, zombie=13, glare=5, sheep=5, axolotl=4, lantern=3, necromancer=2, pixie=2, spider=2, amethyst_crab=1, chicken=1, forgotten=1, pig=1]; drawn E: 3/104, B: 0, SD: 5; particles 50; C: 244/5784 D: 8
-   puffs [CampfireSmokeParticle=21, PixieDustParticle=19, SuspendedParticle=9, DustParticle=1]
-   sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-   world overworld chunks 1849 entities 407 [item=103, skeleton=40, zombie=39, pillager=28, cod=25, sheep=16, lantern=13, spider=11, vindicator=11, chicken=10]
-   other threads: CullThread 192, Chunk Render Task Executor  24, Worker-Main 8, spark-async-sampler-worker-thread 5, Netty Local Client IO  2, Netty Server IO  1, Thread 1, FancyMenu-WebUtils-ConnectivityCheck 1
-  == render: 220 samples of its own code, about 9.4 ms a frame; in the driver or asleep 98: net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 42, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 33, net.minecraft.client.Minecraft.runTick 20, net.minecraft.client.gui.GuiGraphics.innerBlit 1
-  -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    100 Minecraft.run > Minecraft.runTick
-     54 Minecraft.tick
-      20 ClientLevel.tickEntities > EntityTickList.forEach > ... > Level.guardEntityTick > ClientLevel.tickNonPassenger
-       9 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
-        3 Zombie.aiStep > Monster.aiStep
-        3 Mob.aiStep > LivingEntity.aiStep
-       9 LocalPlayer.tick
-        7 AbstractClientPlayer.tick > Player.tick
-         3 LivingEntity.tick
-         3 EventHooks.firePlayerTickPost > EventBus.post > EventBus.post
-      12 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
-       5 ClientEvents.onClientTick
-      10 ClientHooks.fireClientTickPre > EventBus.post > ... > RadarSession.update > RadarStateUpdater.update
-       8 RadarStateUpdater.isInvisibleTo > Entity.isInvisibleTo > ... > CurioBaseItem.lambda$isEquippedBy$0 > CurioInventoryCapability.findFirstCurio
-        5 Curios.itemCacheKey
-         4 ReferencePipeline.reduce > AbstractPipeline.evaluate > ... > Spliterators$IteratorSpliterator.forEachRemaining > Iterator.forEachRemaining
-      7 ClientLevel.animateTick > ClientLevel.doAnimateTick
-     29 GameRenderer.render
-      19 GameRenderer.renderLevel
-       15 LevelRenderer.renderLevel
-        5 ClientHooks.dispatchRenderStage > EventBus.post > EventBus.post
-         3 ClientHandler.renderWorldLast > RenderUtils.entityRenders
-        4 LevelRenderer.renderSectionLayer > NeoForgeLevelRenderHooks.runChunkLayerEvents > ClientHooks.dispatchRenderStage
-         3 ClientHooks.dispatchRenderStage > EventBus.post > EventBus.post
-       3 GameRenderer.renderItemInHand
-      10 Gui.render > GuiLayerManager.render
-       7 GuiLayerManager.renderInner
-        5 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render > ... > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
-       3 EventBus.post > EventBus.post
-        3 AresHudEvents.onRenderHud
-     14 ClientHooks.fireRenderFramePost > EventBus.post > ... > MapWriter.writeMap > MapWriter.writeChunk
-      5 MapWriter.loadPixel
-      5 MapTileChunk.updateBuffers > MapBlock.getPixelColour > MapPixel.getPixelColours
-     4 BlockableEventLoop.runAllTasks > BlockableEventLoop.pollTask
-      3 ReentrantBlockableEventLoop.doRunTask > BlockableEventLoop.doRunTask
-       3 PacketUtils.lambda$ensureRunningOnSameThread$0
-  -- mods
-     13.6%  xaero.map
-      9.5%  com.super_awesome_baby.ares_hud
-      9.1%  xaero.common
-      9.1%  xaero.hud
-      8.6%  mixin:entityculling
-      8.2%  top.theillusivec4.curios
-      7.7%  mixin:irons_spellbooks
-      7.7%  io.redspace.ironsspellbooks
-      6.8%  com.github.alexmodguy
-      5.9%  net.caffeinemc.mods
-      5.0%  yesman.epicfight
-      4.5%  stepsword.mahoutsukai
-      4.5%  com.awakenedmod.awakened
-      4.1%  com.atsuishio.superbwarfare
-      2.7%  mixin:alexscaves
-      2.7%  com.bobmowzie.mowziesmobs
-      2.3%  org.violetmoon.quark
-      2.3%  mixin:sodium
-      1.8%  mixin:awakened
-      1.8%  mixin:oror_supreme_bosses
-      1.4%  io.wispforest.owo
-      1.4%  artifacts.neoforge
-  -- top
-      4.5%  java.util.HashMap.getNode
-      2.3%  net.minecraft.world.level.chunk.PalettedContainer.get
-      2.3%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
-      2.3%  net.neoforged.bus.EventBus.post
-      1.8%  java.lang.StringConcatHelper.prepend
-      1.8%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
-      1.4%  net.minecraft.resources.ResourceLocation.toString
-      1.4%  java.util.HashMap$HashIterator.nextNode
-      1.4%  stepsword.mahoutsukai.render.RenderUtils.entityRenders
-      1.4%  java.lang.Class.cast
-      1.4%  net.minecraft.client.multiplayer.ClientChunkCache$Storage.getChunk
-      1.4%  xaero.map.MapWriter.writeChunk
-      0.9%  java.util.ImmutableCollections$AbstractImmutableList.iterator
-      0.9%  java.lang.String.equals
-      0.9%  xaero.lib.client.level.block.BlockTextureColorUtils.getBlockTextureColor
-      0.9%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
-      0.9%  net.minecraft.world.level.chunk.ChunkAccess.getMinBuildHeight
-      0.9%  java.lang.Math.floorMod
-      0.9%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
-      0.9%  net.minecraft.core.Holder$Reference.is
-      0.9%  net.minecraft.client.renderer.texture.SpriteContents$Ticker.handler$bof000$sodium$preTick
-      0.9%  xaero.map.region.MapBlock.fixHeightType
-  -- anywhere
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
-    100.0%  net.minecraft.client.Minecraft.runTick
-    100.0%  cpw.mods.modlauncher.Launcher.main
-    100.0%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
-    100.0%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
-    100.0%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
-    100.0%  net.minecraft.client.Minecraft.run
-    100.0%  java.lang.reflect.Method.invoke
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
-    100.0%  cpw.mods.modlauncher.Launcher.run
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandler.launch
-    100.0%  net.minecraft.client.main.Main.main
-    100.0%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
-     98.2%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
-     57.3%  net.neoforged.bus.EventBus.post
-     53.6%  net.minecraft.client.Minecraft.tick
-     28.6%  net.minecraft.client.renderer.GameRenderer.render
-     19.5%  net.minecraft.world.level.entity.EntityTickList.forEach
-     19.5%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
-     19.5%  net.minecraft.world.level.Level.guardEntityTick
-     19.5%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
-     19.5%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
-     18.6%  net.minecraft.client.renderer.GameRenderer.renderLevel
-     15.0%  net.minecraft.client.renderer.LevelRenderer.renderLevel
-     14.1%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
-     13.6%  xaero.map.MapProcessor.onRenderProcess
-     13.6%  xaero.map.events.ClientEvents.handleRenderTick
-     13.6%  xaero.map.events.ClientEventsNeoForge.renderTickPost
-     12.3%  xaero.map.MapWriter.onRender
-     12.3%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
-     11.8%  xaero.map.MapWriter.writeMap
-     11.8%  xaero.map.MapWriter.writeChunk
-     10.0%  net.minecraft.client.gui.Gui.render
-     10.0%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
-      9.5%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPre
-      9.1%  xaero.common.events.ClientEvents.handleClientTickStart
-      9.1%  xaero.hud.minimap.radar.state.RadarStateUpdater.update
-      9.1%  xaero.common.events.ClientEventsNeoForge.handleClientTickEventStart
-      9.1%  xaero.hud.minimap.radar.RadarSession.update
-      9.1%  xaero.common.minimap.MinimapProcessor.onClientTick
-      8.6%  java.util.Optional.map
-      8.6%  net.minecraft.client.multiplayer.ClientLevel.handler$cdo000$entityculling$tickEntity
-      8.6%  net.minecraft.client.multiplayer.ClientLevel.basicTick
-      8.6%  net.minecraft.client.player.LocalPlayer.tick
-      8.2%  top.theillusivec4.curios.common.capability.CurioInventoryCapability.findFirstCurio
-      8.2%  net.neoforged.neoforge.client.ClientHooks.dispatchRenderStage
-      7.7%  io.redspace.ironsspellbooks.item.curios.CurioBaseItem.isEquippedBy
-      7.7%  io.redspace.ironsspellbooks.item.curios.CurioBaseItem.lambda$isEquippedBy$0
-      7.7%  net.minecraft.world.entity.Entity.isInvisibleTo
-      7.7%  xaero.hud.minimap.radar.state.RadarStateUpdater.isInvisibleTo
-      7.7%  net.minecraft.world.entity.Entity.handler$ghp000$irons_spellbooks$isInvisibleTo
-      7.3%  net.minecraft.world.entity.player.Player.tick
-      7.3%  net.minecraft.client.player.AbstractClientPlayer.tick
-      6.8%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
-      6.8%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
-      6.8%  net.minecraft.client.multiplayer.ClientLevel.animateTick
-      6.8%  net.neoforged.bus.ConsumerEventHandler.invoke
-      6.8%  net.minecraft.world.entity.LivingEntity.aiStep
-  -- OROR
-      1.8%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
-      0.5%  jp.oror.reborn.combat.client.StaminaBars.render
-  -- listeners
-      1.4%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-      0.9%  artifacts.neoforge.event.ArtifactHooksNeoForge.onLivingUpdate
-      0.9%  com.awakenedmod.awakened.client.render.ArbiterChainRenderer.lambda$register$0
-      0.5%  snownee.jade.util.ClientProxy.onEntityLeave
-      0.5%  com.github.L_Ender.cataclysm.client.event.ClientEvent.clientTick
-      0.5%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$levelTickPost
-      0.5%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$clientTick$Post
-      0.5%  com.awakenedmod.awakened.client.ruin.RuinDecayBodies.onClientTick
-      0.5%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$renderTickPost
-      0.5%  com.awakenedmod.awakened.client.limitless.domain.VoidIntro.onTick
-  == server: 880 samples of its own code, about 12.6 ms a tick; in the driver or asleep 0: 
-  -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    99 IntegratedServer.tickServer > MinecraftServer.tickServer > MinecraftServer.tickChildren > ServerLevel.tick
-     75 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
-      13 Mob.tick > LivingEntity.tick
-       3 Animal.aiStep > AgeableMob.aiStep > Mob.aiStep > LivingEntity.aiStep
-      10 Zombie.tick > Mob.tick > LivingEntity.tick
-       8 Zombie.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
-        4 Mob.serverAiStep
-         3 Mob.redirect$hcp000$mahoutsukai$mahouTickGoals > GoalSelector.tick > WrappedGoal.canUse
-        3 LivingEntity.travel
-         3 LivingEntity.handleRelativeFrictionAndCalculateMovement > Entity.move
-      10 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
-      9 Skeleton.tick > Mob.tick > LivingEntity.tick
-       6 AbstractSkeleton.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
-        3 LivingEntity.travel > LivingEntity.handleRelativeFrictionAndCalculateMovement > Entity.move
-        2 Mob.serverAiStep
-      6 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
-      6 AbstractSchoolingFish.tick > Mob.tick > LivingEntity.tick
-       5 AbstractFish.aiStep > Mob.aiStep > LivingEntity.aiStep
-        4 AbstractFish.travel > Entity.move
-      5 ItemEntity.tick
-      4 GlareEntity.tick > Mob.tick > ... > Mob.aiStep > LivingEntity.aiStep
-       4 Mob.serverAiStep
-        3 GlareEntity.customServerAiStep > Brain.tick > Brain.startEachNonRunningBehavior
-         3 Behavior.tryStart
-      3 Spider.tick > Mob.tick > LivingEntity.tick
-     16 ServerChunkCache.tick
-      13 ServerChunkCache.tickChunks
-       7 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-        4 LevelChunkSection.getBlockState > PalettedContainer.get
-         3 PalettedContainer.get
-       3 NaturalSpawner.spawnForChunk > NaturalSpawner.spawnCategoryForChunk
-        3 NaturalSpawner.spawnCategoryForPosition
-  -- mods
-     11.1%  mixin:alexscaves
-     11.0%  mixin:mahoutsukai
-      9.0%  jp.oror.reborn
-      8.2%  mixin:oror_supreme_bosses
-      7.4%  mixin:friendsandfoes
-      4.8%  com.faboslav.friendsandfoes
-      4.7%  org.violetmoon.quark
-      4.2%  com.bobmowzie.mowziesmobs
-      4.1%  mixin:lionfishapi
-      2.6%  yesman.epicfight
-      2.5%  com.iafenvoy.iceandfire
-      1.5%  mixin:quark
-      1.5%  com.curseforge.macabrefix
-      1.4%  top.theillusivec4.curios
-      1.2%  com.awakenedmod.awakened
-      1.1%  mixin:apotheosis
-      0.9%  reascer.wom
-      0.8%  com.github.L_Ender
-      0.8%  mixin:combat_evolution
-      0.8%  mixin:awakened
-      0.7%  net.shelmarow.combat_evolution
-      0.7%  nl.smartstreamlabs
-  -- top
-      5.7%  net.minecraft.world.level.chunk.PalettedContainer.get
-      4.1%  com.google.common.collect.Iterators$1.hasNext
-      3.2%  java.util.HashMap.getNode
-      2.2%  net.neoforged.bus.EventBus.post
-      1.9%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-      1.8%  jp.oror.reborn.perf.NearbyLiving.search
-      1.7%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
-      1.6%  net.minecraft.world.level.BlockCollisions.computeNext
-      1.4%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
-      1.4%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      1.4%  java.util.Objects.equals
-      1.2%  net.minecraft.world.level.chunk.PalettedContainer$Strategy.getIndex
-      1.1%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
-      1.0%  java.util.IdentityHashMap.get
-      0.9%  net.minecraft.world.phys.shapes.IndirectMerger.<init>
-      0.9%  net.minecraft.util.Mth.floor
-      0.9%  net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance
-      0.9%  net.minecraft.util.SimpleBitStorage.get
-      0.8%  net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.byId
-      0.8%  net.neoforged.bus.SubscribeEventListener.invoke
-      0.7%  net.minecraft.world.entity.ai.attributes.AttributeMap.getInstance
-      0.7%  it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap.computeInt
-  -- anywhere
-     99.4%  net.minecraft.server.MinecraftServer.lambda$spin$2
-     99.4%  net.minecraft.server.MinecraftServer.runServer
-     99.4%  net.minecraft.client.server.IntegratedServer.tickServer
-     99.3%  java.lang.Thread.run
-     99.3%  net.minecraft.server.MinecraftServer.tickServer
-     97.7%  net.minecraft.server.MinecraftServer.tickChildren
-     94.2%  net.minecraft.server.level.ServerLevel.tick
-     74.8%  net.minecraft.world.level.entity.EntityTickList.forEach
-     74.4%  net.minecraft.server.level.ServerLevel.lambda$tick$2
-     74.0%  net.minecraft.server.level.ServerLevel.tickNonPassenger
-     73.9%  net.minecraft.world.level.Level.guardEntityTick
-     52.7%  net.minecraft.world.entity.LivingEntity.tick
-     52.0%  net.minecraft.world.entity.Mob.tick
-     40.1%  net.minecraft.world.entity.LivingEntity.aiStep
-     39.9%  net.minecraft.world.entity.Mob.aiStep
-     23.2%  net.neoforged.bus.EventBus.post
-     20.2%  net.minecraft.world.entity.Entity.move
-     18.6%  net.minecraft.world.entity.monster.Monster.aiStep
-     16.6%  net.minecraft.world.entity.Mob.serverAiStep
-     15.9%  net.minecraft.server.level.ServerChunkCache.tick
-     14.3%  net.minecraft.world.entity.LivingEntity.travel
-     13.9%  net.minecraft.world.entity.animal.Animal.aiStep
-     13.9%  net.minecraft.world.entity.AgeableMob.aiStep
-     13.1%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
-     13.1%  net.minecraft.server.level.ServerChunkCache.tickChunks
-     11.0%  net.minecraft.world.entity.monster.Skeleton.tick
-     10.3%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
-     10.3%  net.minecraft.world.entity.Mob.redirect$hcp000$mahoutsukai$mahouTickGoals
-      9.9%  net.minecraft.world.entity.monster.Zombie.tick
-      9.7%  net.minecraft.world.level.chunk.PalettedContainer.get
-      9.5%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPost
-      8.9%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
-      8.8%  net.minecraft.world.entity.Entity.tick
-      8.5%  net.minecraft.world.entity.monster.Zombie.aiStep
-      8.5%  net.minecraft.world.entity.Entity.collide
-      8.5%  net.minecraft.world.entity.Entity.handler$fgf000$alexscaves$ac_collide
-      8.3%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse
-      7.6%  com.google.common.collect.AbstractIterator.hasNext
-      7.5%  com.google.common.collect.AbstractIterator.tryToComputeNext
-      7.3%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-      7.3%  net.minecraft.server.level.ServerLevel.tickChunk
-      7.2%  net.minecraft.world.level.BlockCollisions.computeNext
-      6.9%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      6.8%  net.minecraft.world.entity.monster.AbstractSkeleton.aiStep
-      6.5%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPre
-      6.4%  net.minecraft.world.entity.LivingEntity.baseTick
-      6.2%  net.minecraft.world.entity.Mob.baseTick
-      6.2%  net.minecraft.world.level.entity.LevelEntityGetterAdapter.get
-      6.0%  net.minecraft.world.entity.animal.AbstractSchoolingFish.tick
-      5.9%  net.minecraft.world.level.Level.getEntities
-      5.9%  net.minecraft.world.entity.Entity.collideBoundingBox
-      5.8%  net.minecraft.world.level.entity.EntitySectionStorage.getEntities
-      5.8%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection
-      5.6%  net.neoforged.bus.SubscribeEventListener.invoke
-      5.5%  net.minecraft.world.level.entity.EntitySection.getEntities
-      5.3%  net.minecraft.server.level.ServerLevel.mixinextras$bridge$tickChunk$mixinextras$wrapped$203$204
-      5.3%  net.minecraft.server.level.ServerLevel.tickChunk$mixinextras$wrapped$203
-      5.3%  net.minecraft.world.entity.Entity.collectColliders
-      5.1%  com.google.common.collect.ImmutableCollection$Builder.addAll
-      5.1%  com.google.common.collect.ImmutableList$Builder.addAll
-  -- OROR
-      4.3%  jp.oror.reborn.perf.NearbyLiving.search
-      1.6%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
-      0.9%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$dfe000$oror_supreme_bosses$oror$sameDim
-      0.6%  jp.oror.reborn.perf.FluidGate.dry
-      0.5%  com.curseforge.macabre.init.EntityAnimationFactory.handler$dfk000$oror_supreme_bosses$oror$onlyMacabre
-  -- listeners
-      1.2%  jp.oror.reborn.AdaptiveCombat.tick
-      0.8%  jp.oror.reborn.perf.EntityTickHub.postNormal
-      0.5%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-
-######## flight (40 s)
-   frame n 518 mean 77.1 p50 68.1 p95 133.8 p99 179.6 worst 304
-   tick n 800 mean 19.1 p50 16.8 p95 35.0 p99 60.6 worst 153
-   garbage render 34 MB/s server 33 MB/s, collections 8 in 329 ms of 40 s, heap 3900 of 10240 MB
-   entities 27 [chicken=7, cow=5, glow_squid=3, kingdom_guard=3, stoneling=3, toretoise=2, bl_132=1, hpj_11=1, mk_42=1, player=1]; drawn E: 0/27, B: 0, SD: 5; particles 153; C: 39/3216 D: 8
-   puffs [CampfireSmokeParticle=104, GlowParticle=49]
-   sodium [Pools: Geometry 6/42 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G001/D000, N=00024 SNR=00000 STA=00000 DYN=00014 (DIR=00)]
-   world overworld chunks 1961 entities 165 [item=44, cod=21, cow=17, kingdom_guard=14, chicken=11, glare=6, pixie=6, sheep=6, axolotl=5, glow_squid=5]
-   other threads: Worker-Main 2492, CullThread 135, Chunk Render Task Executor  58, Uranus Pathfinding Worker  5, Netty Local Client IO  4, Netty Server IO  3, spark-async-sampler-worker-thread 3, Flywheel Task Executor  1
-  == render: 380 samples of its own code, about 7.3 ms a frame; in the driver or asleep 104: net.minecraft.client.Minecraft.runTick 67, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 19, net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 5, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.dispatch 4
-  -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    100 Minecraft.run > Minecraft.runTick
-     48 GameRenderer.render
-      29 GameRenderer.renderLevel
-       20 LevelRenderer.renderLevel
-        4 LevelRenderer.setupRender > SodiumWorldRenderer.setupTerrain
-        4 ClientHooks.dispatchRenderStage > EventBus.post > EventBus.post
-        3 LevelRenderer.renderSectionLayer > NeoForgeLevelRenderHooks.runChunkLayerEvents > ... > EventBus.post > EventBus.post
+     52 Minecraft.tick
+      15 ClientLevel.tickEntities > EntityTickList.forEach > ... > Level.guardEntityTick > ClientLevel.tickNonPassenger
+       5 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
+       5 LocalPlayer.tick
+        4 AbstractClientPlayer.tick > Player.tick
+      14 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
+      8 ClientLevel.animateTick > ClientLevel.doAnimateTick
+       4 Level.getBlockState
+        3 LevelChunk.getBlockState
+      5 ClientHooks.fireClientTickPre > EventBus.post > EventBus.post
+       3 ClientEventsNeoForge.handleClientTickEventStart > ClientEvents.handleClientTickStart
+        3 MinimapProcessor.onClientTick > RadarSession.update > RadarStateUpdater.update
+      3 ParticleEngine.tick > TreeMap.forEach > ParticleEngine.lambda$tick$10 > ParticleEngine.tickParticleList
+     34 GameRenderer.render
+      22 GameRenderer.renderLevel
+       12 LevelRenderer.renderLevel
+        3 LevelRenderer.renderSectionLayer
        7 GameRenderer.renderItemInHand
         6 ItemInHandRenderer.renderHandsWithItems
-         4 ClientHooks.renderSpecificFirstPersonHand > EventBus.post > EventBus.post
-          4 RenderEngine.epicfight$renderHand > FirstPersonRenderer.render
-      19 Gui.render > GuiLayerManager.render
-       14 GuiLayerManager.renderInner
-        6 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render > ... > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
-        4 AresHudOverlay.lambda$static$0 > AresPlayerHud.render > ... > GuiGraphics.renderItem > ItemRenderer.render
-         3 ItemRenderer.renderModelLists > ItemRenderer.wrapOperation$bnl000$sodium$renderModelFast > ItemRenderer.renderBakedItemQuads
-        4 EventBus.post > EventBus.post
-       5 EventBus.post > EventBus.post
-     32 Minecraft.tick
-      15 ClientLevel.tickEntities > EntityTickList.forEach > ... > Level.guardEntityTick > ClientLevel.tickNonPassenger
-       5 LocalPlayer.tick > AbstractClientPlayer.tick > Player.tick
-       4 Entity.tick > ArtilleryEntity.baseTick > VehicleEntity.baseTick
-       3 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
-      7 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
-      6 ClientLevel.animateTick > ClientLevel.doAnimateTick
-      3 ClientHooks.fireClientTickPre > EventBus.post > EventBus.post
-     15 ClientHooks.fireRenderFramePost > EventBus.post > ... > ClientEvents.handleRenderTick > MapProcessor.onRenderProcess
-      12 MapWriter.onRender > MapWriter.writeMap > MapWriter.writeChunk
-       7 MapWriter.loadPixel
-       3 MapTileChunk.updateBuffers > MapBlock.getPixelColour > MapPixel.getPixelColours
-     4 BlockableEventLoop.runAllTasks > BlockableEventLoop.pollTask > ReentrantBlockableEventLoop.doRunTask > BlockableEventLoop.doRunTask
+         5 ClientHooks.renderSpecificFirstPersonHand > EventBus.post > ... > RenderEngine.epicfight$renderHand > FirstPersonRenderer.render
+          4 FirstPersonRenderer.renderLayer
+      13 Gui.render > GuiLayerManager.render
+       9 GuiLayerManager.renderInner
+        4 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render
+         3 HudDisplayRenderer.render > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
+        3 AresHudOverlay.lambda$static$0 > AresPlayerHud.render > ... > DynamicHudRenderContext.render > HudDisplayRenderer.render
+       4 EventBus.post > EventBus.post
+     12 ClientHooks.fireRenderFramePost > EventBus.post > ... > MapWriter.writeMap > MapWriter.writeChunk
+      7 MapWriter.loadPixel
+       3 MapWriter.loadPixelHelp
   -- mods
-     14.7%  xaero.map
-     12.6%  com.super_awesome_baby.ares_hud
-     12.6%  com.atsuishio.superbwarfare
-     10.3%  net.caffeinemc.mods
-      6.6%  mixin:sodium
-      4.5%  yesman.epicfight
-      4.2%  top.theillusivec4.curios
-      3.4%  mixin:entityculling
-      2.9%  mixin:superbwarfare
-      2.9%  org.violetmoon.quark
-      2.9%  com.awakenedmod.awakened
-      2.6%  xaero.common
-      2.6%  xaero.hud
-      2.4%  io.redspace.ironsspellbooks
-      2.1%  stepsword.mahoutsukai
-      1.8%  org.violetmoon.zetaimplforge
-      1.8%  mixin:oror_supreme_bosses
-      1.8%  nl.smartstreamlabs
-      1.6%  mixin:expandability
-      1.3%  mixin:fancymenu
-      1.3%  com.github.alexmodguy
-      1.3%  mixin:irons_spellbooks
+     12.3%  xaero.map
+      9.4%  com.super_awesome_baby.ares_hud
+      7.9%  yesman.epicfight
+      5.9%  xaero.common
+      5.4%  com.awakenedmod.awakened
+      5.4%  mixin:entityculling
+      5.4%  net.caffeinemc.mods
+      4.4%  xaero.hud
+      3.9%  mixin:epicfight
+      3.4%  mixin:sodium
+      2.5%  mixin:fancymenu
+      2.5%  com.atsuishio.superbwarfare
+      2.5%  mixin:awakened
+      2.0%  com.tacz.guns
+      2.0%  com.github.alexmodguy
+      2.0%  mixin:tacz
+      2.0%  dev.engine_room.flywheel
+      2.0%  mixin:flywheel
+      2.0%  com.simibubi.create
+      1.5%  org.violetmoon.quark
+      1.5%  mixin:alexscaves
+      1.5%  com.hm.efn
   -- top
-      5.0%  java.util.HashMap.getNode
-      2.6%  net.minecraft.client.renderer.entity.ItemRenderer.renderBakedItemQuads
-      2.4%  net.minecraft.world.level.chunk.PalettedContainer.get
-      2.4%  net.neoforged.bus.EventBus.post
-      2.4%  net.minecraft.client.renderer.LevelRenderer.addParticle
-      1.6%  java.lang.String.equals
-      1.3%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      1.3%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
-      1.1%  java.lang.Class.cast
-      1.1%  java.util.ArrayDeque.inc
-      1.1%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
-      1.1%  net.neoforged.bus.SubscribeEventListener.invoke
-      1.1%  java.lang.Math.floorMod
-      0.8%  java.util.HashMap.putVal
-      0.8%  xaero.lib.client.level.block.BlockTextureColorUtils.getBlockTextureColor
-      0.8%  net.neoforged.bus.ConsumerEventHandler.invoke
-      0.8%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
-      0.8%  com.google.common.collect.Iterators$1.hasNext
-      0.8%  xaero.map.MapWriter.loadPixel
-      0.8%  net.neoforged.neoforge.attachment.AttachmentHolder.hasData
-      0.8%  java.util.LinkedHashMap.get
-      0.8%  java.lang.String.hashCode
-  -- anywhere
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
-    100.0%  cpw.mods.modlauncher.Launcher.main
-    100.0%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
-    100.0%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
-    100.0%  net.minecraft.client.Minecraft.run
-    100.0%  java.lang.reflect.Method.invoke
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
-    100.0%  cpw.mods.modlauncher.Launcher.run
-    100.0%  cpw.mods.modlauncher.LaunchServiceHandler.launch
-    100.0%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
-    100.0%  net.minecraft.client.main.Main.main
-    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
-     99.7%  net.minecraft.client.Minecraft.runTick
-     98.7%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
-     98.4%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
-     52.1%  net.neoforged.bus.EventBus.post
-     48.2%  net.minecraft.client.renderer.GameRenderer.render
-     32.4%  net.minecraft.client.Minecraft.tick
-     28.7%  net.minecraft.client.renderer.GameRenderer.renderLevel
-     19.7%  net.minecraft.client.renderer.LevelRenderer.renderLevel
-     19.2%  net.minecraft.client.gui.Gui.render
-     19.2%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
-     15.3%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
-     14.7%  xaero.map.MapProcessor.onRenderProcess
-     14.7%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
-     14.7%  xaero.map.events.ClientEvents.handleRenderTick
-     14.7%  xaero.map.events.ClientEventsNeoForge.renderTickPost
-     14.7%  net.minecraft.world.level.entity.EntityTickList.forEach
-     14.7%  net.minecraft.world.level.Level.guardEntityTick
-     14.7%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
-     14.5%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
-     14.2%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
-     12.4%  xaero.map.MapWriter.onRender
-     12.1%  xaero.map.MapWriter.writeMap
-     12.1%  xaero.map.MapWriter.writeChunk
-      9.7%  com.super_awesome_baby.ares_hud.client.gui.HudDisplayRenderer.render
-      8.9%  net.neoforged.bus.SubscribeEventListener.invoke
-      7.1%  net.neoforged.neoforge.client.ClientHooks.dispatchRenderStage
-      7.1%  net.minecraft.client.renderer.GameRenderer.renderItemInHand
-      6.6%  xaero.map.MapWriter.loadPixel
-      6.6%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
-      6.1%  net.minecraft.client.renderer.ItemInHandRenderer.renderHandsWithItems
-      5.5%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
-      5.5%  net.minecraft.client.multiplayer.ClientLevel.animateTick
-      5.5%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$1
-      5.3%  net.minecraft.client.player.LocalPlayer.tick
-      5.3%  net.neoforged.bus.ConsumerEventHandler.invoke
-      5.0%  java.util.HashMap.getNode
-      5.0%  xaero.map.region.MapTileChunk.updateBuffers
-      5.0%  xaero.map.region.MapPixel.getPixelColours
-      5.0%  xaero.map.region.MapBlock.getPixelColour
-      5.0%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.render
-      5.0%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$0
-      4.7%  net.minecraft.world.entity.player.Player.tick
-      4.7%  net.minecraft.client.player.AbstractClientPlayer.tick
-      4.5%  net.neoforged.neoforge.client.ClientHooks.renderSpecificFirstPersonHand
-      4.5%  net.minecraft.world.entity.Entity.tick
-      4.2%  com.super_awesome_baby.ares_hud.client.gui.DynamicHudRenderContext.render
-      4.2%  com.super_awesome_baby.ares_hud.client.gui.AresPlayerHud.lambda$render$0
-  -- OROR
-      1.8%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
-  -- entity renderers
-  -- listeners
-      1.6%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-      0.8%  dev.tr7zw.transition.loader.ModLoaderEventUtil$1.accept
-  == server: 647 samples of its own code, about 8.1 ms a tick; in the driver or asleep 0: 
-  -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    84 IntegratedServer.tickServer > MinecraftServer.tickServer
-     81 MinecraftServer.tickChildren
-      75 ServerLevel.tick
-       47 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
-        12 Mob.tick > LivingEntity.tick
-        6 GlareEntity.tick > Mob.tick > ... > Mob.aiStep > LivingEntity.aiStep
-         4 Mob.serverAiStep > GlareEntity.customServerAiStep > ... > PathNavigation.createPath > PathNavigation.createPath
-        6 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
-        5 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
-        4 ItemEntity.tick
-       17 ServerChunkCache.tick
-        13 ServerChunkCache.tickChunks
-         7 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-          3 LevelChunkSection.getBlockState > PalettedContainer.get > PalettedContainer.get
-         3 NaturalSpawner.spawnForChunk
-        4 ChunkMap.tick
-       7 LevelTicks.tick
-        6 LevelTicks.runCollectedTicks
-         5 ServerLevel.tickFluid > FluidState.tick > FlowingFluid.tick > FlowingFluid.spread
-          3 FlowingFluid.spreadToSides
-           3 FlowingFluid.getSpread
-       3 Level.tickBlockEntities
-      4 ServerConnectionListener.tick > Connection.tick > ServerGamePacketListenerImpl.tick > ServerPlayer.doTick
-       4 Player.tick
-     3 EventHooks.fireServerTickPost > EventBus.post > EventBus.post
-    16 MinecraftServer.waitUntilNextTick
-     10 MinecraftServer.wrapOperation$zbm000$modernfix$managedBlock > MinecraftServer.managedBlock > ... > MinecraftServer.pollTask > MinecraftServer.pollTaskInternal
-      9 ServerChunkCache.pollTask > ServerChunkCache$MainThreadExecutor.pollTask
-       7 BlockableEventLoop.pollTask > ServerChunkCache$MainThreadExecutor.doRunTask > ... > ChunkMap.lambda$prepareTickingChunk$27 > LevelChunk.postProcessGeneration
-        6 FluidState.tick > FlowingFluid.tick > FlowingFluid.spread
-         5 FlowingFluid.spreadToSides > FlowingFluid.getSpread > FlowingFluid.getNewLiquid
-     6 BlockableEventLoop.runAllTasks > MinecraftServer.pollTask > MinecraftServer.pollTaskInternal
-      4 ServerChunkCache.pollTask > ServerChunkCache$MainThreadExecutor.pollTask
-       3 BlockableEventLoop.pollTask > ServerChunkCache$MainThreadExecutor.doRunTask > ... > ChunkMap.lambda$prepareTickingChunk$27 > LevelChunk.postProcessGeneration
-        3 FluidState.tick > FlowingFluid.tick > FlowingFluid.spread
-  -- mods
-     11.6%  mixin:modernfix
-      9.9%  mixin:alexscaves
-      7.3%  mixin:friendsandfoes
-      6.8%  mixin:oror_supreme_bosses
-      6.5%  com.faboslav.friendsandfoes
-      6.3%  jp.oror.reborn
-      4.2%  mixin:mahoutsukai
-      4.2%  com.atsuishio.superbwarfare
-      2.5%  com.bobmowzie.mowziesmobs
-      2.3%  org.violetmoon.quark
-      2.0%  com.iafenvoy.iceandfire
-      2.0%  nl.smartstreamlabs
-      1.9%  mixin:lionfishapi
-      1.9%  mixin:quark
-      1.7%  mixin:sbwdroneconfig
-      1.7%  com.github.L_Ender
-      1.7%  yesman.epicfight
-      1.2%  com.awakenedmod.awakened
-      1.2%  com.curseforge.macabre
-      1.1%  mixin:create
-      0.8%  top.theillusivec4.curios
-      0.8%  mixin:superbwarfare
-  -- top
-      4.3%  net.minecraft.world.level.chunk.PalettedContainer.get
-      2.2%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      3.0%  net.minecraft.world.level.chunk.PalettedContainer.get
+      2.0%  java.util.HashMap.getNode
+      2.0%  com.google.common.collect.Iterators$1.hasNext
+      2.0%  net.neoforged.bus.SubscribeEventListener.invoke
       2.0%  net.neoforged.bus.EventBus.post
-      1.9%  net.minecraft.world.level.material.FlowingFluid.getSource
-      1.5%  java.util.Objects.equals
-      1.5%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
-      1.2%  java.util.HashMap.getNode
-      1.1%  com.google.common.collect.Iterators$1.hasNext
-      1.1%  java.lang.ThreadLocal$ThreadLocalMap.getEntry
-      1.1%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
-      1.1%  java.lang.ThreadLocal.get
-      0.9%  net.minecraft.server.level.ServerChunkCache.handler$fgd000$alexscaves$ac_getChunk
-      0.9%  java.util.IdentityHashMap.get
-      0.8%  net.minecraft.server.level.ChunkMap$TrackedEntity.updatePlayer
-      0.8%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
-      0.8%  jp.oror.reborn.perf.NearbyLiving.search
-      0.8%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
-      0.8%  net.neoforged.bus.SubscribeEventListener.invoke
-      0.8%  java.util.ImmutableCollections$SetN.probe
-      0.6%  sun.reflect.annotation.AnnotationInvocationHandler.invoke
-      0.6%  it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get
-      0.6%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      1.5%  net.neoforged.bus.ConsumerEventHandler.invoke
+      1.5%  xaero.map.MapWriter.loadPixelHelp
+      1.5%  net.minecraft.world.entity.Entity.setSharedFlag
+      1.5%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      1.5%  java.util.ImmutableCollections$SetN.probe
+      1.0%  com.awakenedmod.awakened.client.ArbiterCourtSound.onClientTick
+      1.0%  java.lang.Class.cast
+      1.0%  net.minecraft.client.renderer.texture.SpriteContents$Ticker.handler$bof000$sodium$preTick
+      1.0%  java.util.Collections$UnmodifiableCollection.isEmpty
+      1.0%  java.lang.invoke.Invokers.checkExactType
+      1.0%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
+      1.0%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+      1.0%  java.util.ArrayDeque.inc
+      1.0%  com.tacz.guns.client.event.CameraSetupEvent.applyItemInHandCameraAnimation
+      1.0%  net.minecraft.world.level.levelgen.LegacyRandomSource.next
+      1.0%  net.minecraft.world.level.material.FluidState.isEmpty
+      1.0%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
   -- anywhere
-     99.2%  net.minecraft.server.MinecraftServer.runServer
-     98.3%  java.lang.Thread.run
-     98.3%  net.minecraft.server.MinecraftServer.lambda$spin$2
-     84.2%  net.minecraft.server.MinecraftServer.tickServer
-     83.9%  net.minecraft.client.server.IntegratedServer.tickServer
-     81.0%  net.minecraft.server.MinecraftServer.tickChildren
-     75.1%  net.minecraft.server.level.ServerLevel.tick
-     47.6%  net.minecraft.world.level.entity.EntityTickList.forEach
-     47.1%  net.minecraft.server.level.ServerLevel.lambda$tick$2
-     46.2%  net.minecraft.world.level.Level.guardEntityTick
-     46.2%  net.minecraft.server.level.ServerLevel.tickNonPassenger
-     29.5%  net.minecraft.world.entity.LivingEntity.tick
-     28.3%  net.minecraft.world.entity.Mob.tick
-     22.6%  net.minecraft.world.entity.Mob.aiStep
-     22.6%  net.minecraft.world.entity.LivingEntity.aiStep
-     22.4%  net.neoforged.bus.EventBus.post
-     17.3%  net.minecraft.server.level.ServerChunkCache.tick
-     15.8%  net.minecraft.server.MinecraftServer.pollTaskInternal
-     15.8%  net.minecraft.server.MinecraftServer.waitUntilNextTick
-     15.8%  net.minecraft.server.MinecraftServer.pollTask
-     14.1%  net.minecraft.world.level.material.FluidState.tick
-     14.1%  net.minecraft.world.level.material.FlowingFluid.tick
-     13.9%  net.minecraft.world.entity.animal.Animal.aiStep
-     13.9%  net.minecraft.world.entity.AgeableMob.aiStep
-     13.8%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
-     13.8%  net.minecraft.util.thread.BlockableEventLoop.pollTask
-     13.3%  net.minecraft.world.level.material.FlowingFluid.spread
-     12.8%  net.minecraft.world.entity.Entity.move
-     12.7%  net.minecraft.server.level.ServerChunkCache.pollTask
-     12.7%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
-     12.5%  net.minecraft.server.level.ServerChunkCache.tickChunks
-     11.0%  net.minecraft.server.level.ChunkResult$Success.ifSuccess
-     10.7%  java.util.concurrent.CompletableFuture$Completion.run
-     10.7%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
-     10.7%  net.minecraft.world.level.material.FlowingFluid.spreadToSides
-     10.5%  java.util.concurrent.CompletableFuture$UniApply.tryFire
-     10.2%  net.minecraft.server.MinecraftServer.mixinextras$bridge$managedBlock$280
-     10.2%  net.minecraft.server.MinecraftServer.managedBlock
-     10.2%  net.minecraft.util.thread.BlockableEventLoop.managedBlock
-     10.2%  net.minecraft.server.MinecraftServer.wrapOperation$zbm000$modernfix$managedBlock
-     10.2%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27
-     10.2%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28
-     10.2%  net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration
-     10.0%  net.minecraft.world.entity.Mob.serverAiStep
-      9.4%  net.minecraft.world.level.material.FlowingFluid.getSpread
-      8.8%  net.minecraft.world.level.material.FlowingFluid.getNewLiquid
-      8.5%  net.minecraft.world.entity.LivingEntity.travel
-      8.2%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
-      7.3%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
-      7.3%  net.minecraft.server.level.ServerLevel.tickChunk
-      7.1%  net.minecraft.world.ticks.LevelTicks.tick
-      7.0%  net.minecraft.world.entity.Entity.tick
-      7.0%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
-      6.6%  net.minecraft.world.level.Level.getBlockState
-      6.5%  com.faboslav.friendsandfoes.common.entity.GlareEntity.tick
-      6.5%  net.minecraft.world.level.chunk.PalettedContainer.get
-      6.3%  net.neoforged.bus.SubscribeEventListener.invoke
-      6.2%  net.minecraft.world.ticks.LevelTicks.runCollectedTicks
-      6.2%  net.minecraft.world.level.Level.getChunk
-      6.0%  net.minecraft.server.level.ServerChunkCache.getChunk
+    100.0%  net.minecraft.client.Minecraft.run
+    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
+    100.0%  cpw.mods.modlauncher.LaunchServiceHandler.launch
+    100.0%  java.lang.reflect.Method.invoke
+    100.0%  cpw.mods.modlauncher.Launcher.main
+    100.0%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
+    100.0%  net.minecraft.client.main.Main.main
+    100.0%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
+    100.0%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
+    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
+    100.0%  cpw.mods.modlauncher.Launcher.run
+    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
+    100.0%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
+    100.0%  net.minecraft.client.Minecraft.runTick
+     99.5%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
+     99.5%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
+     54.7%  net.neoforged.bus.EventBus.post
+     51.7%  net.minecraft.client.Minecraft.tick
+     34.5%  net.minecraft.client.renderer.GameRenderer.render
+     21.7%  net.minecraft.client.renderer.GameRenderer.renderLevel
+     15.3%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
+     14.3%  net.minecraft.world.level.entity.EntityTickList.forEach
+     13.8%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
+     13.3%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
+     13.3%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
+     13.3%  net.minecraft.world.level.Level.guardEntityTick
+     12.8%  net.minecraft.client.gui.Gui.render
+     12.8%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
+     12.3%  xaero.map.events.ClientEvents.handleRenderTick
+     12.3%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
+     12.3%  xaero.map.events.ClientEventsNeoForge.renderTickPost
+     12.3%  xaero.map.MapProcessor.onRenderProcess
+     12.3%  net.minecraft.client.renderer.LevelRenderer.renderLevel
+     11.8%  xaero.map.MapWriter.writeChunk
+     11.8%  xaero.map.MapWriter.writeMap
+     11.8%  xaero.map.MapWriter.onRender
+      8.9%  net.neoforged.bus.ConsumerEventHandler.invoke
+      8.9%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
+      7.9%  net.neoforged.bus.SubscribeEventListener.invoke
+      7.9%  net.minecraft.client.multiplayer.ClientLevel.animateTick
+      7.9%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
+      7.4%  xaero.map.MapWriter.loadPixel
+      6.9%  com.super_awesome_baby.ares_hud.client.gui.HudDisplayRenderer.render
+      6.9%  net.minecraft.client.renderer.GameRenderer.renderItemInHand
+      5.9%  net.minecraft.client.renderer.ItemInHandRenderer.renderHandsWithItems
+      5.4%  net.minecraft.client.multiplayer.ClientLevel.basicTick
+      5.4%  net.minecraft.client.multiplayer.ClientLevel.handler$cdo000$entityculling$tickEntity
+      5.4%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPre
+      4.9%  net.minecraft.world.entity.Mob.aiStep
+      4.9%  net.minecraft.world.entity.LivingEntity.aiStep
+      4.9%  net.minecraft.client.player.LocalPlayer.tick
+      4.9%  yesman.epicfight.client.renderer.FirstPersonRenderer.render
+      4.9%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$renderHand
+      4.9%  net.neoforged.neoforge.client.ClientHooks.renderSpecificFirstPersonHand
+      4.9%  net.neoforged.bus.ConsumerEventHandler$WithPredicate.invoke
+      4.9%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      4.4%  net.minecraft.world.level.Level.getBlockState
+      3.9%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$1
+      3.9%  net.minecraft.world.level.Level.getEntities
+      3.9%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection
   -- OROR
-      2.3%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$dfe000$oror_supreme_bosses$oror$sameDim
-      1.1%  com.curseforge.macabre.init.EntityAnimationFactory.handler$dfk000$oror_supreme_bosses$oror$onlyMacabre
-      1.1%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
-      1.1%  jp.oror.reborn.perf.NearbyLiving.search
-      0.5%  jp.oror.reborn.WorldEvents.livingTick
+      1.0%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
+      0.5%  jp.oror.reborn.AdaptiveCombat.handler$dnc000$oror_supreme_bosses$oror$down
+      0.5%  jp.oror.reborn.movie.client.MovieClient.tick
+  -- entity renderers
+      1.5%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
   -- listeners
-      0.9%  jp.oror.reborn.AdaptiveCombat.tick
-      0.6%  jp.oror.reborn.perf.EntityTickHub.postNormal
+      1.0%  com.awakenedmod.awakened.client.ArbiterCourtSound.onClientTick
+      1.0%  dev.tr7zw.transition.loader.ModLoaderEventUtil$1.accept
+      0.5%  com.awakenedmod.awakened.client.beam.PyroBeamSim.onClientTick
+      0.5%  jp.oror.reborn.AdaptiveCombat.tick
+      0.5%  net.blay09.mods.balm.neoforge.event.NeoForgeBalmClientEvents.lambda$registerEvents$44
+      0.5%  artifacts.neoforge.ArtifactsNeoForgeClient.lambda$new$1
+      0.5%  com.awakenedmod.awakened.client.render.ArbiterChainRenderer.lambda$register$0
       0.5%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
-
-######## STALL of 1844 ms in spawn-day (2 s)
-   other threads: 
-  == server: 1 samples of its own code; in the driver or asleep 0: 
+      0.5%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$clientTick$Post
+      0.5%  com.awakenedmod.awakened.client.HowitzerChargeClient.onClientTick
+      0.5%  com.awakenedmod.awakened.client.VelocityLaneTransitClient.onClientTick
+      0.5%  com.awakenedmod.awakened.client.chrono.ChronoFxClient.onClientTick
+      0.5%  artifacts.neoforge.event.ArtifactHooksNeoForge.onPlayerSwim
+  == server: 540 samples of its own code, about 10.8 ms a tick; in the driver or asleep 0: 
   -- tree (of a hundred; where one leads only to one other the two stand on one line)
-    100 IntegratedServer.tickServer > MinecraftServer.tickServer > ... > LivingEntity.tick > AbstractFish.aiStep
-     100 Mob.aiStep > LivingEntity.aiStep > ... > FluidState.isEmpty > FluidState.getType
+    98 IntegratedServer.tickServer > MinecraftServer.tickServer
+     94 MinecraftServer.tickChildren > ServerLevel.tick
+      66 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
+       11 Mob.tick > LivingEntity.tick
+       9 Zombie.tick > Mob.tick > LivingEntity.tick
+        6 Zombie.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
+         3 Mob.serverAiStep
+         3 LivingEntity.travel
+       9 Skeleton.tick > Mob.tick > LivingEntity.tick
+        5 AbstractSkeleton.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
+         4 LivingEntity.travel
+          3 LivingEntity.handleRelativeFrictionAndCalculateMovement > Entity.move
+       8 ItemEntity.tick
+       7 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
+       7 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
+       4 AbstractSchoolingFish.tick > Mob.tick > LivingEntity.tick
+      22 ServerChunkCache.tick
+       19 ServerChunkCache.tickChunks
+        9 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+         4 LevelChunkSection.getBlockState > PalettedContainer.get
+          3 PalettedContainer.get
+        8 NaturalSpawner.spawnForChunk > NaturalSpawner.spawnCategoryForChunk > NaturalSpawner.spawnCategoryForPosition
+       3 ChunkMap.tick
+     3 EventHooks.fireServerTickPost > EventBus.post > EventBus.post
+  -- mods
+      9.6%  mixin:mahoutsukai
+      9.1%  mixin:friendsandfoes
+      8.1%  mixin:alexscaves
+      6.7%  mixin:oror_supreme_bosses
+      6.7%  jp.oror.reborn
+      3.0%  com.bobmowzie.mowziesmobs
+      2.8%  yesman.epicfight
+      2.2%  org.violetmoon.quark
+      2.2%  com.awakenedmod.awakened
+      2.0%  mixin:apotheosis
+      2.0%  mixin:quark
+      2.0%  com.iafenvoy.iceandfire
+      2.0%  mixin:lionfishapi
+      1.9%  com.faboslav.friendsandfoes
+      1.7%  top.theillusivec4.curios
+      1.5%  mixin:awakened
+      1.1%  mixin:modernfix
+      1.1%  reascer.wom
+      1.1%  com.curseforge.macabre
+      0.9%  com.github.alexmodguy
+      0.9%  com.github.L_Ender
+      0.9%  stepsword.mahoutsukai
+  -- top
+      5.2%  net.minecraft.world.level.chunk.PalettedContainer.get
+      3.1%  com.google.common.collect.Iterators$1.hasNext
+      3.0%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      2.6%  java.util.HashMap.getNode
+      2.4%  net.neoforged.bus.EventBus.post
+      1.5%  net.minecraft.world.entity.LivingEntity.handler$fno000$apotheosis$apoth_cacheLastHealthPct
+      1.5%  jp.oror.reborn.perf.NearbyLiving.search
+      1.3%  net.minecraft.server.level.ServerChunkCache.getChunk
+      1.3%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+      1.3%  net.minecraft.world.level.chunk.PalettedContainer$Strategy.getIndex
+      1.1%  net.minecraft.world.level.chunk.LevelChunkSection.getNoiseBiome
+      1.1%  com.awakenedmod.awakened.core.SlowMotion.beginClientTick
+      1.1%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      1.1%  net.minecraft.world.level.BlockCollisions.computeNext
+      0.9%  java.lang.String.hashCode
+      0.9%  net.minecraft.util.SimpleBitStorage.get
+      0.9%  net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.byId
+      0.9%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      0.9%  java.util.ImmutableCollections$SetN.probe
+      0.9%  net.minecraft.core.SectionPos.blockToSectionCoord
+      0.9%  java.util.IdentityHashMap.get
+      0.9%  net.minecraft.world.entity.Entity.getSharedFlag
+  -- anywhere
+     98.9%  net.minecraft.server.MinecraftServer.runServer
+     98.7%  net.minecraft.server.MinecraftServer.lambda$spin$2
+     98.5%  java.lang.Thread.run
+     97.6%  net.minecraft.client.server.IntegratedServer.tickServer
+     97.6%  net.minecraft.server.MinecraftServer.tickServer
+     94.1%  net.minecraft.server.MinecraftServer.tickChildren
+     91.1%  net.minecraft.server.level.ServerLevel.tick
+     65.9%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+     65.9%  net.minecraft.world.level.entity.EntityTickList.forEach
+     65.4%  net.minecraft.world.level.Level.guardEntityTick
+     64.3%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+     41.5%  net.minecraft.world.entity.LivingEntity.tick
+     41.3%  net.minecraft.world.entity.Mob.tick
+     29.6%  net.minecraft.world.entity.Mob.aiStep
+     29.6%  net.minecraft.world.entity.LivingEntity.aiStep
+     23.9%  net.neoforged.bus.EventBus.post
+     22.0%  net.minecraft.server.level.ServerChunkCache.tick
+     18.7%  net.minecraft.server.level.ServerChunkCache.tickChunks
+     14.8%  net.minecraft.world.entity.Entity.move
+     14.6%  net.minecraft.world.entity.monster.Monster.aiStep
+     13.0%  net.minecraft.world.entity.LivingEntity.travel
+     13.0%  net.minecraft.world.entity.Mob.serverAiStep
+     10.7%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
+     10.4%  net.minecraft.world.entity.monster.Zombie.tick
+      9.8%  net.minecraft.world.entity.Entity.tick
+      9.1%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      9.1%  net.minecraft.server.level.ServerLevel.tickChunk
+      8.9%  net.minecraft.world.entity.monster.Skeleton.tick
+      8.5%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
+      8.5%  net.minecraft.world.level.chunk.PalettedContainer.get
+      8.5%  net.minecraft.world.entity.animal.Animal.aiStep
+      8.5%  net.minecraft.world.entity.AgeableMob.aiStep
+      8.3%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
+      8.3%  net.minecraft.world.entity.Mob.redirect$hcp000$mahoutsukai$mahouTickGoals
+      8.0%  net.minecraft.world.entity.item.ItemEntity.tick
+      7.6%  net.minecraft.world.level.NaturalSpawner.spawnForChunk
+      7.6%  net.neoforged.bus.SubscribeEventListener.invoke
+      7.6%  com.google.common.collect.AbstractIterator.tryToComputeNext
+      7.6%  com.google.common.collect.AbstractIterator.hasNext
+      7.4%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPost
+      7.4%  net.minecraft.world.entity.monster.Zombie.aiStep
+      7.2%  net.minecraft.world.level.NaturalSpawner.spawnCategoryForChunk
+      7.2%  net.minecraft.world.level.BlockCollisions.computeNext
+      6.9%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPre
+      6.7%  net.minecraft.world.level.NaturalSpawner.spawnCategoryForPosition
+      6.7%  net.minecraft.world.entity.Entity.collide
+      6.7%  net.minecraft.world.entity.Entity.handler$fgf000$alexscaves$ac_collide
+      6.7%  net.minecraft.world.entity.Mob.baseTick
+      6.5%  net.minecraft.world.entity.LivingEntity.baseTick
+      6.5%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse
+      5.9%  net.minecraft.server.level.ServerLevel.tickChunk$mixinextras$wrapped$203
+      5.9%  net.minecraft.server.level.ServerLevel.mixinextras$bridge$tickChunk$mixinextras$wrapped$203$204
+      5.6%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      5.4%  net.minecraft.world.entity.monster.AbstractSkeleton.aiStep
+      4.3%  net.neoforged.bus.ConsumerEventHandler.invoke
+      4.1%  net.minecraft.world.level.Level.getChunk
+      4.1%  net.minecraft.world.entity.animal.AbstractSchoolingFish.tick
+      4.1%  net.minecraft.world.entity.Entity.collideBoundingBox
+      3.9%  net.minecraft.world.level.entity.LevelEntityGetterAdapter.get
+      3.9%  net.minecraft.world.level.Level.getEntities
+  -- OROR
+      2.4%  jp.oror.reborn.perf.NearbyLiving.search
+      2.4%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
+      0.9%  com.curseforge.macabre.init.EntityAnimationFactory.handler$dfk000$oror_supreme_bosses$oror$onlyMacabre
+      0.6%  jp.oror.reborn.perf.FluidGate.dry
+  -- listeners
+      0.7%  jp.oror.reborn.AdaptiveCombat.tick
+      0.6%  artifacts.neoforge.event.ArtifactHooksNeoForge.onLivingUpdate
+      0.6%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  == making land: 107 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    83 ForkJoinPool.runWorker > ForkJoinPool.scan > ForkJoinPool$WorkQueue.topLevelExec > ForkJoinTask.doExec
+     73 ForkJoinTask$RunnableExecuteAction.exec > ProcessorMailbox.run > ProcessorMailbox.pollUntil > ProcessorMailbox.pollTask
+      66 ChunkTaskPriorityQueueSorter.lambda$message$1 > ChunkMap.lambda$runGenerationTask$21 > ... > ChunkGenerator.createStructures > Iterable.forEach
+       64 ChunkGenerator.lambda$createStructures$14 > ChunkGenerator.tryGenerateStructure > Structure.generate > Structure.findValidGenerationPoint
+        33 MineshaftStructure.findGenerationPoint > MineshaftStructure.handler$fgo001$alexscaves$ac_findGenerationPoint
+        28 JigsawStructure.findGenerationPoint > JigsawStructure.handler$fgk000$alexscaves$ac_findGenerationPoint
+      7 ThreadedLevelLightEngine.lambda$tryScheduleUpdate$27 > ThreadedLevelLightEngine.runUpdate
+       6 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+        5 LightEngine.propagateIncreases
+         4 BlockLightEngine.propagateIncrease
+     10 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run > NoiseBasedChunkGenerator.lambda$fillFromNoise$11 > NoiseBasedChunkGenerator.doFill
+      4 NoiseChunk.selectCellYZ > DensityFunctions$Ap2.fillArray
+      3 NoiseChunk.getInterpolatedState > MaterialRuleList.calculate > NoiseChunk.lambda$new$0
+      3 NoiseChunk.advanceCellX > NoiseChunk.fillSlice > ... > DensityFunctions$RangeChoice.compute > DensityFunctions$Ap2.compute
+       3 BlendedNoise.compute > ImprovedNoise.noise
+    6 ForkJoinPool$WorkQueue.topLevelExec > ForkJoinTask.doExec > ... > ChunkGenerationTask.scheduleLayer > ChunkGenerationTask.scheduleChunkInLayer
+     6 GenerationChunkHolder.applyStep > ChunkMap.applyStep > ... > MineshaftStructure.findGenerationPoint > MineshaftStructure.handler$fgo001$alexscaves$ac_findGenerationPoint
+      6 BiomeSource.getBiomesWithin > MultiNoiseBiomeSource.getNoiseBiome
+    3 ProcessorMailbox.pollUntil > ProcessorMailbox.pollTask > ... > ChunkMap.applyStep > ChunkStep.apply
+  -- mods
+     72.9%  mixin:biolith
+     72.0%  mixin:alexscaves
+     35.5%  com.terraformersmc.biolith
+      1.9%  com.github.alexmodguy
+      1.9%  mixin:lithostitched
+      0.9%  org.embeddedt.modernfix
+      0.9%  mixin:modernfix
+      0.9%  org.violetmoon.quark
+      0.9%  org.violetmoon.zeta
+      0.9%  net.mehvahdjukaar.supplementaries
+      0.9%  com.iafenvoy.iceandfire
+      0.9%  mixin:superbwarfare
+      0.9%  com.atsuishio.superbwarfare
+  -- top
+     14.0%  net.minecraft.world.level.levelgen.synth.SimplexNoise.dot
+     14.0%  net.minecraft.world.level.biome.Climate$Parameter.distance
+     12.1%  net.minecraft.world.level.biome.Climate$RTree$Node.distance
+      9.3%  net.minecraft.world.level.biome.Climate$RTree.biolith$searchTreeGet
+      5.6%  net.minecraft.world.level.levelgen.synth.PerlinNoise.wrap
+      4.7%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+      4.7%  net.minecraft.util.Mth.floor
+      1.9%  net.minecraft.world.level.levelgen.feature.OreFeature.doPlace
+      1.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+      1.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+      1.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.gradDot
+      1.9%  net.minecraft.util.Mth.smoothstep
+      1.9%  net.minecraft.util.Mth.lfloor
+      0.9%  net.minecraft.world.level.levelgen.NoiseChunk$CacheAllInCell.compute
+      0.9%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.getAquiferStatus
+      0.9%  org.embeddedt.modernfix.world.gen.ChunkBiomeLookup.index
+      0.9%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
+      0.9%  java.util.concurrent.CompletableFuture.getNow
+      0.9%  net.minecraft.core.BlockPos.getY
+      0.9%  net.minecraft.util.Mth.lerp3
+      0.9%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.computeSubstance
+      0.9%  java.lang.Double.valueOf
+  == culling: 90 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    100 CullTask.run
+     83 CullTask.cullEntities
+      74 OcclusionCullingInstance.isAABBVisible > OcclusionCullingInstance.isVoxelVisible > OcclusionCullingInstance.isVisible
+       43 OcclusionCullingInstance.rayIntersection
+        9 Vec3d.div
+       8 OcclusionCullingInstance.stepRay
+        6 OcclusionCullingInstance.getCacheValue
+         4 ArrayOcclusionCache.getState
+     16 CullTask.cullBlockEntities > OcclusionCullingInstance.isAABBVisible > OcclusionCullingInstance.isVoxelVisible > OcclusionCullingInstance.isVisible
+      9 OcclusionCullingInstance.rayIntersection
+      4 OcclusionCullingInstance.stepRay
+  -- mods
+    100.0%  dev.tr7zw.entityculling
+     88.9%  com.logisticscraft.occlusionculling
+  -- top
+     41.1%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.rayIntersection
+     12.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVisible
+     11.1%  com.logisticscraft.occlusionculling.util.Vec3d.div
+      5.6%  com.logisticscraft.occlusionculling.cache.ArrayOcclusionCache.getState
+      4.4%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVoxelVisible
+      3.3%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isAABBVisible
+      3.3%  dev.tr7zw.entityculling.CullTask.cullEntities
+      2.2%  net.minecraft.world.phys.Vec3.distanceToSqr
+      2.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.getCacheValue
+      2.2%  net.minecraft.world.entity.Entity.isForcedVisible
+      2.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.stepRay
+      2.2%  com.logisticscraft.occlusionculling.util.Vec3d.normalize
+      1.1%  net.minecraft.world.phys.AABB.getXsize
+      1.1%  net.minecraft.world.level.chunk.PalettedContainer.get
+      1.1%  dev.tr7zw.entityculling.CullTask.run
+      1.1%  net.minecraft.util.SimpleBitStorage.cellIndex
+      1.1%  net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.byId
+      1.1%  com.logisticscraft.occlusionculling.util.Vec3d.setAdd
+      1.1%  dev.tr7zw.entityculling.CullTask.cullBlockEntities
+
+######## spawn-night (35 s)
+   frame n 285 mean 122.2 p50 116.3 p95 154.3 p99 187.8 worst 283
+   tick n 699 mean 20.4 p50 18.2 p95 35.2 p99 47.6 worst 143
+   garbage render 30 MB/s server 42 MB/s, collections 3 in 105 ms of 35 s, heap 3770 of 10240 MB
+   entities 109 [item=34, skeleton=25, zombie=10, spider=8, axolotl=5, sheep=5, lantern=4, glare=3, creeper=2, necromancer=2, pixie=2, stoneling=2, amethyst_crab=1, chicken=1]; drawn E: 3/109, B: 0, SD: 5; particles 47; C: 245/5784 D: 8
+   puffs [CampfireSmokeParticle=21, PixieDustParticle=20, SuspendedParticle=4, DustParticle=2]
+   sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G001/D000, N=00075 SNR=00016 STA=00002 DYN=00114 (DIR=00)]
+   world overworld chunks 1849 entities 425 [item=96, skeleton=50, falling_ash=45, pillager=27, zombie=24, cod=22, spider=17, sheep=16, lantern=12, vindicator=12]
+   other threads: Chunk Render Task Executor  15, Netty Server IO  6, Netty Local Client IO  4, Flywheel Task Executor  3, spark-async-sampler-worker-thread 2, FancyMenu-WebUtils-ConnectivityCheck 2, Thread 1, JFR Periodic Tasks 1
+  == render: 254 samples of its own code, about 8.9 ms a frame; in the driver or asleep 99: yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 42, net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 30, net.minecraft.client.Minecraft.runTick 21, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.dispatch 2
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    100 Minecraft.run > Minecraft.runTick
+     48 Minecraft.tick
+      18 ClientLevel.tickEntities > EntityTickList.forEach > ... > Level.guardEntityTick > ClientLevel.tickNonPassenger
+       7 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
+       5 LocalPlayer.tick > AbstractClientPlayer.tick > Player.tick
+      11 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
+      8 ClientHooks.fireClientTickPre > EventBus.post > EventBus.post
+       7 ClientEventsNeoForge.handleClientTickEventStart > ClientEvents.handleClientTickStart > ... > RadarSession.update > RadarStateUpdater.update
+        4 RadarStateUpdater.isInvisibleTo > Entity.isInvisibleTo > ... > CurioBaseItem.lambda$isEquippedBy$0 > CurioInventoryCapability.findFirstCurio
+         3 Curios.itemCacheKey
+      5 ClientLevel.animateTick > ClientLevel.doAnimateTick
+     39 GameRenderer.render
+      24 GameRenderer.renderLevel
+       17 LevelRenderer.renderLevel
+        4 LevelRenderer.wrapOperation$gmc000$fancymenu$wrap_renderEntity_FancyMe > LevelRenderer.renderEntity > EntityRenderDispatcher.render > EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$ha
+         3 LivingEntityRenderer.render > LivingEntityRenderer.render
+        3 LevelRenderer.renderSectionLayer > NeoForgeLevelRenderHooks.runChunkLayerEvents > ... > EventBus.post > EventBus.post
+       5 GameRenderer.renderItemInHand
+        4 ItemInHandRenderer.renderHandsWithItems
+         4 ClientHooks.renderSpecificFirstPersonHand > EventBus.post > EventBus.post
+          3 RenderEngine.epicfight$renderHand > FirstPersonRenderer.render
+      15 Gui.render > GuiLayerManager.render
+       10 GuiLayerManager.renderInner
+        6 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render > ... > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
+       5 EventBus.post > EventBus.post
+        3 AresHudEvents.onRenderHud
+         3 DynamicHudController.update
+     11 ClientHooks.fireRenderFramePost > EventBus.post > ... > MapWriter.writeMap > MapWriter.writeChunk
+      5 MapWriter.loadPixel
+      3 MapTileChunk.updateBuffers > MapBlock.getPixelColour > MapPixel.getPixelColours
+  -- mods
+     11.4%  com.super_awesome_baby.ares_hud
+     10.6%  xaero.map
+      8.3%  xaero.common
+      7.9%  xaero.hud
+      7.5%  mixin:entityculling
+      7.1%  yesman.epicfight
+      7.1%  net.caffeinemc.mods
+      5.9%  com.awakenedmod.awakened
+      5.5%  mixin:fancymenu
+      5.5%  top.theillusivec4.curios
+      5.5%  io.redspace.ironsspellbooks
+      4.7%  mixin:irons_spellbooks
+      3.9%  mixin:irons_lib
+      3.9%  mixin:sodium
+      3.5%  com.atsuishio.superbwarfare
+      2.8%  xaero.lib
+      2.0%  mixin:modernfix
+      2.0%  jp.oror.reborn
+      2.0%  com.hm.efn
+      2.0%  nl.smartstreamlabs
+      1.6%  mixin:awakened
+      1.6%  mixin:alexscaves
+  -- top
+      3.5%  java.util.HashMap.getNode
+      3.5%  java.lang.Class.cast
+      2.8%  net.neoforged.bus.EventBus.post
+      2.4%  java.util.ImmutableCollections$SetN.probe
+      2.4%  xaero.lib.client.level.block.BlockTextureColorUtils.getBlockTextureColor
+      2.4%  com.google.common.collect.Iterators$1.hasNext
+      1.6%  java.lang.invoke.Invokers.checkExactType
+      1.2%  net.minecraft.client.multiplayer.ClientChunkCache.isValidChunk
+      1.2%  java.util.HashMap.putVal
+      1.2%  net.minecraft.world.level.chunk.PalettedContainer.get
+      1.2%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+      1.2%  net.minecraft.world.level.lighting.DataLayerStorageMap.getLayer
+      0.8%  net.neoforged.bus.ConsumerEventHandler.invoke
+      0.8%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      0.8%  net.minecraft.resources.ResourceLocation.toString
+      0.8%  java.util.IdentityHashMap.get
+      0.8%  net.minecraft.client.renderer.LevelRenderer.compileSections
+      0.8%  java.util.Collections$UnmodifiableCollection.isEmpty
+      0.8%  net.minecraft.client.renderer.texture.SpriteContents$Ticker.handler$bof000$sodium$preTick
+      0.8%  net.minecraft.world.entity.WalkAnimationState.update
+      0.8%  java.util.IdentityHashMap.hash
+      0.8%  java.util.HashMap.hash
+  -- anywhere
+    100.0%  net.minecraft.client.Minecraft.run
+    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
+    100.0%  java.lang.reflect.Method.invoke
+    100.0%  net.minecraft.client.main.Main.main
+    100.0%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
+    100.0%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
+    100.0%  net.minecraft.client.Minecraft.runTick
+     99.6%  cpw.mods.modlauncher.LaunchServiceHandler.launch
+     99.6%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
+     99.6%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
+     99.6%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
+     99.2%  cpw.mods.modlauncher.Launcher.main
+     99.2%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
+     99.2%  cpw.mods.modlauncher.Launcher.run
+     98.4%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
+     97.6%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
+     57.9%  net.neoforged.bus.EventBus.post
+     48.4%  net.minecraft.client.Minecraft.tick
+     38.6%  net.minecraft.client.renderer.GameRenderer.render
+     23.6%  net.minecraft.client.renderer.GameRenderer.renderLevel
+     18.1%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
+     17.3%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
+     17.3%  net.minecraft.world.level.entity.EntityTickList.forEach
+     17.3%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
+     17.3%  net.minecraft.world.level.Level.guardEntityTick
+     16.5%  net.minecraft.client.renderer.LevelRenderer.renderLevel
+     15.0%  net.minecraft.client.gui.Gui.render
+     15.0%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
+     10.6%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
+     10.6%  xaero.map.events.ClientEvents.handleRenderTick
+     10.6%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
+     10.6%  xaero.map.events.ClientEventsNeoForge.renderTickPost
+     10.6%  xaero.map.MapWriter.writeMap
+     10.6%  xaero.map.MapWriter.onRender
+     10.6%  xaero.map.MapProcessor.onRenderProcess
+     10.2%  xaero.map.MapWriter.writeChunk
+      9.8%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
+      8.7%  net.neoforged.bus.SubscribeEventListener.invoke
+      8.3%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPre
+      7.5%  net.neoforged.bus.ConsumerEventHandler.invoke
+      7.5%  net.minecraft.client.multiplayer.ClientLevel.basicTick
+      7.5%  net.minecraft.client.multiplayer.ClientLevel.handler$cdo000$entityculling$tickEntity
+      7.1%  com.super_awesome_baby.ares_hud.client.gui.HudDisplayRenderer.render
+      6.7%  xaero.hud.minimap.radar.RadarSession.update
+      6.7%  xaero.common.events.ClientEventsNeoForge.handleClientTickEventStart
+      6.7%  xaero.common.minimap.MinimapProcessor.onClientTick
+      6.7%  xaero.common.events.ClientEvents.handleClientTickStart
+      6.7%  xaero.hud.minimap.radar.state.RadarStateUpdater.update
+      5.9%  net.minecraft.world.entity.LivingEntity.aiStep
+      5.5%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.render
+      5.5%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$1
+      5.5%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$0
+      5.5%  net.minecraft.world.entity.Mob.aiStep
+      5.1%  net.minecraft.client.renderer.GameRenderer.renderItemInHand
+      5.1%  xaero.map.MapWriter.loadPixel
+      5.1%  net.minecraft.client.player.LocalPlayer.tick
+      4.7%  net.minecraft.client.multiplayer.ClientLevel.animateTick
+      4.7%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
+      4.7%  net.neoforged.bus.ConsumerEventHandler$WithPredicate.invoke
+      4.7%  net.minecraft.world.entity.Entity.isInvisibleTo
+  -- OROR
+      0.8%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
+      0.8%  jp.oror.reborn.client.LevelAuras.tick
+  -- entity renderers
+      3.9%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+  -- listeners
+      0.8%  com.awakenedmod.awakened.client.limitless.LimitlessFxClient.onTick
+  == server: 729 samples of its own code, about 10.4 ms a tick; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    99 IntegratedServer.tickServer > MinecraftServer.tickServer
+     96 MinecraftServer.tickChildren
+      91 ServerLevel.tick
+       68 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
+        11 Mob.tick > LivingEntity.tick
+         3 Animal.aiStep > AgeableMob.aiStep > Mob.aiStep > LivingEntity.aiStep
+        10 Skeleton.tick > Mob.tick > LivingEntity.tick
+         6 AbstractSkeleton.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
+          4 LivingEntity.travel > LivingEntity.handleRelativeFrictionAndCalculateMovement > Entity.move
+        7 Zombie.tick > Mob.tick > LivingEntity.tick
+         6 Zombie.aiStep > Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
+          4 Mob.serverAiStep > Mob.redirect$hcp000$mahoutsukai$mahouTickGoals > GoalSelector.tick
+           3 WrappedGoal.canUse
+        7 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
+        6 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
+        5 ItemEntity.tick
+        5 GlareEntity.tick > Mob.tick > ... > GlareEntity.customServerAiStep > Brain.tick
+         3 Brain.startEachNonRunningBehavior
+          3 Behavior.tryStart
+        5 AbstractSchoolingFish.tick > Mob.tick > LivingEntity.tick
+         3 AbstractFish.aiStep > Mob.aiStep > LivingEntity.aiStep
+        4 Spider.tick > Mob.tick > LivingEntity.tick
+         3 Monster.aiStep > Mob.aiStep > LivingEntity.aiStep
+       18 ServerChunkCache.tick
+        15 ServerChunkCache.tickChunks
+         7 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+          3 LevelChunkSection.getBlockState > PalettedContainer.get
+           3 PalettedContainer.get
+         5 NaturalSpawner.spawnForChunk > NaturalSpawner.spawnCategoryForChunk
+          4 NaturalSpawner.spawnCategoryForPosition
+        3 ChunkMap.tick
+       3 LevelTicks.tick
+      3 ServerConnectionListener.tick > Connection.tick > ... > ServerPlayer.doTick > Player.tick
+     3 EventHooks.fireServerTickPost > EventBus.post > EventBus.post
+  -- mods
+     11.2%  mixin:mahoutsukai
+     10.3%  mixin:alexscaves
+      8.5%  jp.oror.reborn
+      7.7%  mixin:friendsandfoes
+      7.0%  mixin:oror_supreme_bosses
+      6.4%  com.faboslav.friendsandfoes
+      4.5%  com.bobmowzie.mowziesmobs
+      2.7%  mixin:lionfishapi
+      2.6%  org.violetmoon.quark
+      2.3%  com.iafenvoy.iceandfire
+      2.2%  yesman.epicfight
+      2.2%  mixin:quark
+      1.6%  top.theillusivec4.curios
+      1.4%  mixin:apotheosis
+      1.4%  dev.shadowsoffire.apotheosis
+      1.2%  reascer.wom
+      1.1%  mixin:moonlight
+      1.1%  dev.shadowsoffire.placebo
+      1.0%  mixin:expandability
+      1.0%  net.mehvahdjukaar.moonlight
+      0.8%  org.violetmoon.zetaimplforge
+      0.8%  com.curseforge.macabrefix
+  -- top
+      6.3%  net.minecraft.world.level.chunk.PalettedContainer.get
+      4.5%  com.google.common.collect.Iterators$1.hasNext
+      2.6%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      2.5%  java.util.HashMap.getNode
+      2.2%  net.neoforged.bus.EventBus.post
+      1.9%  jp.oror.reborn.perf.NearbyLiving.search
+      1.5%  net.minecraft.world.entity.ai.attributes.AttributeSupplier.getAttributeInstance
+      1.4%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      1.2%  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getBlock
+      1.2%  net.minecraft.world.level.chunk.PalettedContainer$Strategy.getIndex
+      1.1%  it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet$SetIterator.next
+      1.1%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      1.0%  net.minecraft.server.level.ServerChunkCache.getChunk
+      1.0%  java.util.ImmutableCollections$SetN.probe
+      1.0%  net.minecraft.world.entity.LivingEntity.handler$fno000$apotheosis$apoth_cacheLastHealthPct
+      0.8%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
+      0.8%  net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.isRemoved
+      0.8%  net.minecraft.util.SimpleBitStorage.get
+      0.7%  net.minecraft.world.entity.ai.attributes.AttributeMap.getInstance
+      0.7%  net.neoforged.bus.SubscribeEventListener.invoke
+      0.7%  net.minecraft.world.phys.Vec3.distanceToSqr
+      0.7%  java.util.concurrent.CompletableFuture.getNow
+  -- anywhere
+     99.7%  net.minecraft.server.MinecraftServer.runServer
+     99.5%  net.minecraft.server.MinecraftServer.lambda$spin$2
+     99.3%  java.lang.Thread.run
+     99.3%  net.minecraft.server.MinecraftServer.tickServer
+     99.2%  net.minecraft.client.server.IntegratedServer.tickServer
+     95.9%  net.minecraft.server.MinecraftServer.tickChildren
+     91.5%  net.minecraft.server.level.ServerLevel.tick
+     68.2%  net.minecraft.world.level.entity.EntityTickList.forEach
+     67.8%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+     66.9%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+     66.9%  net.minecraft.world.level.Level.guardEntityTick
+     47.7%  net.minecraft.world.entity.LivingEntity.tick
+     47.3%  net.minecraft.world.entity.Mob.tick
+     36.4%  net.minecraft.world.entity.LivingEntity.aiStep
+     36.1%  net.minecraft.world.entity.Mob.aiStep
+     24.7%  net.neoforged.bus.EventBus.post
+     17.7%  net.minecraft.server.level.ServerChunkCache.tick
+     17.7%  net.minecraft.world.entity.Mob.serverAiStep
+     17.3%  net.minecraft.world.entity.monster.Monster.aiStep
+     16.2%  net.minecraft.world.entity.Entity.move
+     14.5%  net.minecraft.server.level.ServerChunkCache.tickChunks
+     14.0%  net.minecraft.world.entity.animal.Animal.aiStep
+     14.0%  net.minecraft.world.entity.AgeableMob.aiStep
+     11.5%  net.minecraft.world.entity.LivingEntity.travel
+     10.4%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
+     10.4%  net.minecraft.world.entity.Mob.redirect$hcp000$mahoutsukai$mahouTickGoals
+     10.2%  net.minecraft.world.entity.monster.Skeleton.tick
+      9.7%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
+      9.5%  net.minecraft.world.level.chunk.PalettedContainer.get
+      9.1%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
+      8.4%  net.minecraft.world.entity.Entity.collide
+      8.4%  net.minecraft.world.entity.Entity.handler$fgf000$alexscaves$ac_collide
+      8.1%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse
+      8.1%  net.minecraft.world.entity.Entity.tick
+      7.8%  net.minecraft.world.entity.monster.Zombie.tick
+      7.5%  com.google.common.collect.AbstractIterator.tryToComputeNext
+      7.5%  com.google.common.collect.AbstractIterator.hasNext
+      7.4%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      7.4%  net.minecraft.server.level.ServerLevel.tickChunk
+      7.3%  net.minecraft.world.level.BlockCollisions.computeNext
+      7.1%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      7.0%  net.minecraft.world.level.entity.LevelEntityGetterAdapter.get
+      6.6%  net.minecraft.world.entity.monster.Zombie.aiStep
+      6.6%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPost
+      6.6%  net.minecraft.world.entity.Mob.baseTick
+      6.6%  net.minecraft.world.entity.LivingEntity.baseTick
+      6.4%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection
+      6.4%  net.minecraft.world.level.entity.EntitySectionStorage.getEntities
+      6.4%  net.minecraft.world.level.Level.getEntities
+      6.4%  net.minecraft.world.entity.monster.AbstractSkeleton.aiStep
+      6.3%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPre
+      6.2%  net.neoforged.bus.SubscribeEventListener.invoke
+      6.0%  net.minecraft.world.level.entity.EntitySection.getEntities
+      5.5%  net.neoforged.bus.ConsumerEventHandler.invoke
+      5.5%  net.minecraft.world.entity.Entity.collideBoundingBox
+      5.3%  net.minecraft.world.entity.item.ItemEntity.tick
+      5.3%  com.faboslav.friendsandfoes.common.entity.GlareEntity.tick
+      5.1%  net.minecraft.world.level.entity.EntitySectionStorage.lambda$getEntities$1
+      5.1%  com.faboslav.friendsandfoes.common.entity.GlareEntity.aiStep
+      4.9%  com.google.common.collect.ImmutableCollection$Builder.addAll
+  -- OROR
+      3.7%  jp.oror.reborn.perf.NearbyLiving.search
+      1.9%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
+      0.7%  jp.oror.reborn.RelicPowers.summonedTick
+      0.5%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$dfe000$oror_supreme_bosses$oror$sameDim
+  -- listeners
+      1.0%  jp.oror.reborn.perf.EntityTickHub.postNormal
+      0.8%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
+      0.7%  jp.oror.reborn.AdaptiveCombat.tick
+      0.5%  net.mehvahdjukaar.moonlight.api.events.platform.MoonlightEventsHelperImpl.lambda$addListener$1
+      0.5%  jp.oror.reborn.VillagerLife.tick
+  == making land: 10 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    100 ForkJoinPool.runWorker > ForkJoinPool.scan > ... > ProcessorMailbox.pollUntil > ProcessorMailbox.pollTask
+     90 ThreadedLevelLightEngine.lambda$tryScheduleUpdate$27 > ThreadedLevelLightEngine.runUpdate
+      80 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+       30 LightEngine.propagateIncreases > BlockLightEngine.propagateIncrease
+        10 Direction.getOpposite > Direction.from3DDataValue > Mth.abs
+        10 LightEngine.getState > ImposterProtoChunk.getBlockState
+        10 LayerLightSectionStorage.getStoredLevel > LayerLightSectionStorage.getDataLayer > LayerLightSectionStorage.getDataLayer > DataLayerStorageMap.getLayer
+       30 LightEngine.propagateDecreases > BlockLightEngine.propagateDecrease
+        10 LayerLightSectionStorage.storingLightForSection > LayerLightSectionStorage.getDataLayer > ... > DataLayerStorageMap.getLayer > Long2ObjectOpenHashMap.get
+        10 LayerLightSectionStorage.getStoredLevel > DataLayer.get > DataLayer.getIndex
+        10 LightEngine$QueueEntry.decreaseSkipOneDirection > LightEngine$QueueEntry.withoutDirection
+       20 BlockLightEngine.checkNode
+        10 LightEngine.enqueueDecrease > LongArrayFIFOQueue.enqueue
+        10 LightEngine.getState > ImposterProtoChunk.getBlockState > ... > ArrayList.get > ArrayList.elementData
+      10 ThreadedLevelLightEngine.lambda$checkBlock$0 > LevelLightEngine.checkBlock > ... > BlockPos.asLong > BlockPos.asLong
+     10 StrictQueue$FixedPriorityQueue.pop > StrictQueue$FixedPriorityQueue.pop > ConcurrentLinkedQueue.poll
+  -- top
+     10.0%  it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.enqueue
+     10.0%  net.minecraft.core.BlockPos.asLong
+     10.0%  net.minecraft.util.Mth.abs
+     10.0%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+     10.0%  java.util.concurrent.ConcurrentLinkedQueue.poll
+     10.0%  java.util.ArrayList.elementData
+     10.0%  net.minecraft.world.level.chunk.ImposterProtoChunk.getBlockState
+     10.0%  net.minecraft.world.level.lighting.DataLayerStorageMap.getLayer
+     10.0%  net.minecraft.world.level.chunk.DataLayer.getIndex
+     10.0%  net.minecraft.world.level.lighting.LightEngine$QueueEntry.withoutDirection
+  == culling: 96 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    100 CullTask.run
+     85 CullTask.cullEntities > OcclusionCullingInstance.isAABBVisible
+      72 OcclusionCullingInstance.isVoxelVisible > OcclusionCullingInstance.isVisible
+       45 OcclusionCullingInstance.rayIntersection
+        14 Vec3d.div
+       7 OcclusionCullingInstance.stepRay
+        4 Provider.isOpaqueFullCube > Level.getBlockState
+         3 Level.getChunk > LevelReader.getChunk > ... > ClientChunkCache.getChunk > ClientChunkCache.getChunk
+       3 Vec3d.normalize
+      4 OcclusionCullingInstance.getCacheValue
+       3 ArrayOcclusionCache.getState
+     15 CullTask.cullBlockEntities
+      12 OcclusionCullingInstance.isAABBVisible
+       10 OcclusionCullingInstance.isVoxelVisible > OcclusionCullingInstance.isVisible
+        7 OcclusionCullingInstance.rayIntersection
+         3 Vec3d.div
+  -- mods
+    100.0%  dev.tr7zw.entityculling
+     92.7%  com.logisticscraft.occlusionculling
+  -- top
+     35.4%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.rayIntersection
+     16.7%  com.logisticscraft.occlusionculling.util.Vec3d.div
+     11.5%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVisible
+      6.2%  com.logisticscraft.occlusionculling.cache.ArrayOcclusionCache.getState
+      5.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVoxelVisible
+      5.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isAABBVisible
+      3.1%  com.logisticscraft.occlusionculling.util.Vec3d.normalize
+      2.1%  net.minecraft.world.phys.Vec3.distanceToSqr
+      2.1%  net.minecraft.client.multiplayer.ClientChunkCache.isValidChunk
+      2.1%  com.logisticscraft.occlusionculling.util.Vec3d.setAdd
+      2.1%  net.minecraft.world.entity.Entity.getEc$Position
+      1.0%  net.minecraft.util.SimpleBitStorage.get
+      1.0%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.stepRay
+      1.0%  java.util.ImmutableCollections$ListItr.next
+      1.0%  com.logisticscraft.occlusionculling.util.MathUtilities.floor
+      1.0%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.getCacheValue
+      1.0%  net.minecraft.world.phys.AABB.getXsize
+      1.0%  java.lang.invoke.VarHandleReferences$Array.getVolatile
+      1.0%  dev.tr7zw.entityculling.CullTask.cullBlockEntities
+
+######## flight (40 s)
+   frame n 450 mean 88.5 p50 83.5 p95 144.8 p99 175.5 worst 312
+   tick n 799 mean 17.0 p50 15.7 p95 29.2 p99 44.2 worst 74
+   garbage render 34 MB/s server 39 MB/s, collections 10 in 319 ms of 40 s, heap 4429 of 10240 MB
+   entities 38 [chicken=9, kingdom_guard=7, cow=4, horse=3, hpj_11=3, bl_132=2, mk_42=2, toretoise=2, item=1, mimic=1, mle_1934=1, player=1, sheep=1, stoneling=1]; drawn E: 5/38, B: 0, SD: 5; particles 383; C: 95/3864 D: 8
+   puffs [CampfireSmokeParticle=367, DustParticle=8, FlameParticle=4, SmokeParticle=4]
+   sodium [Pools: Geometry 12/43 MiB, Index 0/3 MiB (10 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=01 TrS=G001/D000, N=00048 SNR=00000 STA=00000 DYN=00002 (DIR=00)]
+   world overworld chunks 2182 entities 150 [item=44, kingdom_guard=18, cow=16, chicken=14, sheep=9, cod=7, horse=7, axolotl=5, pixie=5, glare=4]
+   other threads: Chunk Render Task Executor  183, Netty Server IO  13, Netty Local Client IO  4, spark-async-sampler-worker-thread 3, HttpClient-SelectorManager 1, Flywheel Task Executor  1, Thread 1, EFN-Tick-Updater-Thread 1
+  == render: 438 samples of its own code, about 9.7 ms a frame; in the driver or asleep 98: net.minecraft.client.Minecraft.runTick 39, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.memBarriers 38, net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex 10, yesman.epicfight.client.renderer.shader.compute.backend.program.ComputeProgram.dispatch 6
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    98 Minecraft.run > Minecraft.runTick
+     39 Minecraft.tick
+      16 ClientLevel.tickEntities
+       13 EntityTickList.forEach > ClientLevel.lambda$tickEntities$4 > Level.guardEntityTick > ClientLevel.tickNonPassenger
+        5 LocalPlayer.tick
+         4 AbstractClientPlayer.tick > Player.tick
+        4 Entity.tick
+         3 ArtilleryEntity.baseTick > VehicleEntity.baseTick
+        3 ClientLevel.handler$cdo000$entityculling$tickEntity > ClientLevel.basicTick
+      11 ClientHooks.fireClientTickPost > EventBus.post > EventBus.post
+      5 ClientLevel.animateTick > ClientLevel.doAnimateTick
+      4 ClientHooks.fireClientTickPre > EventBus.post > EventBus.post
+     39 GameRenderer.render
+      25 GameRenderer.renderLevel
+       19 LevelRenderer.renderLevel
+        5 LevelRenderer.wrapOperation$gmc000$fancymenu$wrap_renderEntity_FancyMe > LevelRenderer.renderEntity > EntityRenderDispatcher.render > EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$ha
+         3 RoyalRenderer.render > RoyalRenderer.render > LivingEntityRenderer.render
+        3 LevelRenderer.renderSectionLayer
+         3 NeoForgeLevelRenderHooks.runChunkLayerEvents > ClientHooks.dispatchRenderStage > ... > EventBus.post > EventBus.post
+       4 GameRenderer.renderItemInHand
+        3 ItemInHandRenderer.renderHandsWithItems > ClientHooks.renderSpecificFirstPersonHand > EventBus.post > EventBus.post
+         3 RenderEngine.epicfight$renderHand > FirstPersonRenderer.render
+      13 Gui.render > GuiLayerManager.render
+       10 GuiLayerManager.renderInner
+        5 ExternalHudManager.lambda$register$1 > HudDisplayRenderer.render > ... > ExternalHudManager.lambda$register$0 > ExternalHudManager.render
+        3 AresHudOverlay.lambda$static$0 > AresPlayerHud.render > ... > GuiGraphics.renderItem > ItemRenderer.render
+       4 EventBus.post > EventBus.post
+     13 ClientHooks.fireRenderFramePost > EventBus.post > ... > MapWriter.writeMap > MapWriter.writeChunk
+      6 MapWriter.loadPixel
+      3 MapTileChunk.updateBuffers > MapBlock.getPixelColour > MapPixel.getPixelColours
+     6 BlockableEventLoop.runAllTasks > BlockableEventLoop.pollTask > ReentrantBlockableEventLoop.doRunTask > BlockableEventLoop.doRunTask
+      3 CompletableFuture$AsyncSupply.run > BlockableEventLoop.lambda$submitAsync$0 > ... > BeyondVisualEntitySyncMessage.handler > ClientSyncedEntityHandler.syncWorldRender
+  -- mods
+     16.4%  com.atsuishio.superbwarfare
+     12.8%  xaero.map
+      9.6%  com.super_awesome_baby.ares_hud
+      9.1%  net.caffeinemc.mods
+      6.4%  mixin:fancymenu
+      6.2%  mixin:sodium
+      5.3%  jp.oror.reborn
+      4.8%  mixin:irons_lib
+      4.1%  yesman.epicfight
+      3.9%  com.awakenedmod.awakened
+      3.2%  software.bernie
+      3.0%  xaero.common
+      3.0%  mixin:entityculling
+      3.0%  nl.smartstreamlabs
+      2.5%  mixin:oror_supreme_bosses
+      2.3%  xaero.hud
+      2.1%  mixin:awakened
+      1.8%  com.github.alexmodguy
+      1.8%  stepsword.mahoutsukai
+      1.8%  top.theillusivec4.curios
+      1.8%  snownee.jade
+      1.8%  mixin:epicfight
+  -- top
+      2.3%  java.util.HashMap.getNode
+      2.3%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+      2.1%  net.neoforged.bus.EventBus.post
+      1.8%  java.lang.Class.cast
+      1.8%  net.minecraft.world.level.chunk.PalettedContainer.get
+      1.6%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      1.4%  java.util.ImmutableCollections$SetN.probe
+      1.4%  java.lang.invoke.Invokers.checkExactType
+      1.4%  java.lang.String.equals
+      1.1%  net.minecraft.client.renderer.entity.ItemRenderer.renderBakedItemQuads
+      0.9%  com.google.common.collect.Iterators$1.hasNext
+      0.9%  net.minecraft.client.Minecraft.getInstance
+      0.9%  java.util.concurrent.atomic.AtomicLong.compareAndSet
+      0.7%  xaero.map.region.Overlay.fillManagerKeyHolder
+      0.7%  xaero.lib.client.level.block.BlockTextureColorUtils.getBlockTextureColor
+      0.7%  net.minecraft.world.entity.LivingEntity.getHealth
+      0.7%  net.minecraft.world.level.chunk.PalettedContainer$Strategy.getIndex
+      0.7%  xaero.map.MapWriter.loadPixel
+      0.7%  java.util.Collection.removeIf
+      0.7%  net.neoforged.bus.ConsumerEventHandler.invoke
+      0.7%  java.lang.ThreadLocal$ThreadLocalMap.getEntry
+      0.7%  net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get
+  -- anywhere
+     97.9%  net.minecraft.client.Minecraft.runTick
+     97.7%  net.minecraft.client.Minecraft.run
+     97.7%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
+     97.7%  java.lang.reflect.Method.invoke
+     97.7%  net.minecraft.client.main.Main.main
+     97.7%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
+     97.5%  cpw.mods.modlauncher.LaunchServiceHandler.launch
+     97.5%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
+     97.5%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
+     97.5%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
+     97.5%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
+     97.0%  cpw.mods.modlauncher.Launcher.main
+     97.0%  cpw.mods.modlauncher.Launcher.run
+     96.8%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
+     96.8%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
+     96.6%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
+     47.9%  net.neoforged.bus.EventBus.post
+     39.5%  net.minecraft.client.Minecraft.tick
+     38.8%  net.minecraft.client.renderer.GameRenderer.render
+     25.1%  net.minecraft.client.renderer.GameRenderer.renderLevel
+     19.4%  net.minecraft.client.renderer.LevelRenderer.renderLevel
+     15.5%  net.minecraft.client.multiplayer.ClientLevel.tickEntities
+     13.5%  net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger
+     13.5%  net.minecraft.world.level.entity.EntityTickList.forEach
+     13.5%  net.minecraft.client.multiplayer.ClientLevel.lambda$tickEntities$4
+     13.5%  net.minecraft.world.level.Level.guardEntityTick
+     13.2%  net.minecraft.client.gui.Gui.render
+     13.2%  net.neoforged.neoforge.client.gui.GuiLayerManager.render
+     12.8%  net.neoforged.neoforge.client.ClientHooks.fireRenderFramePost
+     12.6%  xaero.map.events.ClientEvents.handleRenderTick
+     12.6%  xaero.map.events.ClientEventsNeoForge.renderTickPost
+     12.3%  xaero.map.MapProcessor.onRenderProcess
+     11.4%  xaero.map.MapWriter.writeMap
+     11.4%  xaero.map.MapWriter.onRender
+     11.4%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
+     11.0%  xaero.map.MapWriter.writeChunk
+      9.6%  net.neoforged.neoforge.client.gui.GuiLayerManager.renderInner
+      7.5%  com.super_awesome_baby.ares_hud.client.gui.HudDisplayRenderer.render
+      6.8%  net.neoforged.bus.ConsumerEventHandler.invoke
+      6.2%  net.neoforged.bus.SubscribeEventListener.invoke
+      5.9%  net.minecraft.util.thread.BlockableEventLoop.runAllTasks
+      5.9%  net.minecraft.util.thread.BlockableEventLoop.pollTask
+      5.9%  net.minecraft.client.renderer.entity.ItemRenderer.render
+      5.7%  xaero.map.MapWriter.loadPixel
+      5.7%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
+      5.7%  net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask
+      5.3%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.render$mixinextras$wrapped$55
+      4.8%  net.minecraft.client.player.LocalPlayer.tick
+      4.8%  net.neoforged.neoforge.client.ClientHooks.dispatchRenderStage
+      4.8%  net.minecraft.client.renderer.LevelRenderer.wrapOperation$gmc000$fancymenu$wrap_renderEntity_FancyMenu
+      4.8%  net.minecraft.client.renderer.LevelRenderer.renderEntity
+      4.8%  net.minecraft.client.renderer.LevelRenderer.mixinextras$bridge$renderEntity$191
+      4.8%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.render
+      4.8%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.mixinextras$bridge$render$mixinextras$wrapped$55$56
+      4.8%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+      4.6%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$1
+      4.6%  net.minecraft.client.multiplayer.ClientLevel.animateTick
+      4.3%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.render
+      4.3%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.lambda$register$0
+      4.3%  net.minecraft.world.level.BlockCollisions.computeNext
+  -- OROR
+      3.4%  jp.oror.reborn.royal.RoyalRenderer.render
+      2.1%  net.minecraft.client.multiplayer.ClientLevel.redirect$dpb000$oror_supreme_bosses$oror$cachedBiome
+      0.7%  jp.oror.reborn.royal.RoyalMesh.draw
+  -- entity renderers
+      4.8%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+  -- listeners
+      1.4%  snownee.jade.util.ClientProxy.onClientTick
+      0.7%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
+      0.7%  dev.tr7zw.transition.loader.ModLoaderEventUtil$1.accept
+      0.5%  yesman.epicfight.client.events.engine.RenderEngine.epicfight$clientTick$Pre
+      0.5%  snownee.jade.util.ClientProxy.lambda$init$0
+  == server: 576 samples of its own code, about 7.2 ms a tick; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    86 IntegratedServer.tickServer > MinecraftServer.tickServer
+     81 MinecraftServer.tickChildren
+      74 ServerLevel.tick
+       46 EntityTickList.forEach > ServerLevel.lambda$tick$2 > Level.guardEntityTick > ServerLevel.tickNonPassenger
+        14 Mob.tick > LivingEntity.tick
+         4 Animal.aiStep > AgeableMob.aiStep > Mob.aiStep > LivingEntity.aiStep
+         3 Sheep.aiStep > Animal.aiStep > ... > Mob.aiStep > LivingEntity.aiStep
+        6 EventHooks.fireEntityTickPost > EventBus.post > EventBus.post
+        5 Entity.tick
+         3 ArtilleryEntity.baseTick > VehicleEntity.baseTick
+        3 EventHooks.fireEntityTickPre > EventBus.post > EventBus.post
+        3 ItemEntity.tick
+       20 ServerChunkCache.tick
+        17 ServerChunkCache.tickChunks
+         7 NaturalSpawner.spawnForChunk > NaturalSpawner.spawnCategoryForChunk
+          6 NaturalSpawner.spawnCategoryForPosition
+         7 ServerLevel.tickChunk > ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+          3 LevelChunkSection.getBlockState > PalettedContainer.get
+           3 PalettedContainer.get
+       5 LevelTicks.tick
+        4 LevelTicks.runCollectedTicks
+         3 ServerLevel.tickFluid > FluidState.tick > FlowingFluid.tick > FlowingFluid.spread
+          3 FlowingFluid.spreadToSides
+       3 Level.tickBlockEntities
+      5 ServerConnectionListener.tick > Connection.tick > ... > ServerPlayer.doTick > Player.tick
+     4 EventHooks.fireServerTickPost > EventBus.post > EventBus.post
+    14 MinecraftServer.waitUntilNextTick
+     11 MinecraftServer.wrapOperation$zbm000$modernfix$managedBlock > MinecraftServer.managedBlock > ... > ServerChunkCache.pollTask > ServerChunkCache$MainThreadExecutor.pollTask
+      8 BlockableEventLoop.pollTask > ServerChunkCache$MainThreadExecutor.doRunTask > ... > CompletableFuture$Completion.run > CompletableFuture$UniApply.tryFire
+       6 ChunkMap.lambda$prepareTickingChunk$28 > ChunkResult$Success.ifSuccess > ChunkMap.lambda$prepareTickingChunk$27 > LevelChunk.postProcessGeneration
+        5 FluidState.tick > FlowingFluid.tick > FlowingFluid.spread
+         4 FlowingFluid.spreadToSides > FlowingFluid.getSpread > FlowingFluid.getNewLiquid
+     3 BlockableEventLoop.runAllTasks > MinecraftServer.pollTask > MinecraftServer.pollTaskInternal
+  -- mods
+     11.1%  mixin:modernfix
+      9.0%  mixin:alexscaves
+      7.5%  jp.oror.reborn
+      7.1%  mixin:friendsandfoes
+      6.6%  mixin:mahoutsukai
+      6.4%  com.atsuishio.superbwarfare
+      5.2%  mixin:oror_supreme_bosses
+      3.1%  com.iafenvoy.iceandfire
+      2.6%  org.violetmoon.quark
+      2.3%  com.github.L_Ender
+      2.3%  com.bobmowzie.mowziesmobs
+      1.9%  top.theillusivec4.curios
+      1.7%  mixin:quark
+      1.6%  com.awakenedmod.awakened
+      1.4%  nl.smartstreamlabs
+      1.2%  stepsword.mahoutsukai
+      1.2%  io.redspace.ironsspellbooks
+      1.0%  mixin:expandability
+      1.0%  mixin:curios
+      1.0%  mixin:epicfight
+      0.9%  net.mehvahdjukaar.supplementaries
+      0.9%  yesman.epicfight
+  -- top
+      5.9%  net.minecraft.world.level.chunk.PalettedContainer.get
+      2.1%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      1.9%  net.minecraft.world.level.material.FlowingFluid.getSource
+      1.7%  java.util.ImmutableCollections$SetN.probe
+      1.7%  java.util.HashMap.getNode
+      1.6%  com.google.common.collect.Iterators$1.hasNext
+      1.4%  jp.oror.reborn.perf.NearbyLiving.search
+      1.2%  net.minecraft.world.level.Level.getChunk
+      1.2%  net.neoforged.bus.EventBus.post
+      1.0%  net.minecraft.world.level.Level.getProfiler
+      1.0%  net.minecraft.util.SimpleBitStorage.get
+      1.0%  net.minecraft.world.level.chunk.LevelChunkSection.isRandomlyTickingBlocks
+      1.0%  net.minecraft.world.level.Level.tickBlockEntities
+      1.0%  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get
+      0.9%  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.<init>
+      0.7%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      0.7%  net.minecraft.world.level.BlockCollisions.computeNext
+      0.7%  net.minecraft.world.entity.Entity.setSharedFlag
+      0.7%  net.neoforged.neoforge.registries.DeferredHolder.value
+      0.7%  net.minecraft.core.Cursor3D.advance
+      0.7%  net.minecraft.world.level.block.Block$BlockStatePairKey.equals
+      0.7%  it.unimi.dsi.fastutil.objects.Object2ByteLinkedOpenHashMap.getAndMoveToFirst
+  -- anywhere
+     99.7%  net.minecraft.server.MinecraftServer.runServer
+     99.0%  net.minecraft.server.MinecraftServer.lambda$spin$2
+     98.8%  java.lang.Thread.run
+     86.3%  net.minecraft.client.server.IntegratedServer.tickServer
+     86.3%  net.minecraft.server.MinecraftServer.tickServer
+     81.2%  net.minecraft.server.MinecraftServer.tickChildren
+     73.8%  net.minecraft.server.level.ServerLevel.tick
+     45.7%  net.minecraft.world.level.entity.EntityTickList.forEach
+     45.5%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+     44.8%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+     44.8%  net.minecraft.world.level.Level.guardEntityTick
+     26.2%  net.minecraft.world.entity.LivingEntity.tick
+     25.3%  net.minecraft.world.entity.Mob.tick
+     25.0%  net.neoforged.bus.EventBus.post
+     21.2%  net.minecraft.world.entity.LivingEntity.aiStep
+     20.8%  net.minecraft.world.entity.Mob.aiStep
+     19.6%  net.minecraft.server.level.ServerChunkCache.tick
+     16.8%  net.minecraft.server.level.ServerChunkCache.tickChunks
+     13.7%  net.minecraft.server.MinecraftServer.pollTaskInternal
+     13.7%  net.minecraft.server.MinecraftServer.pollTask
+     13.7%  net.minecraft.server.MinecraftServer.waitUntilNextTick
+     12.3%  net.minecraft.world.entity.animal.Animal.aiStep
+     12.3%  net.minecraft.world.entity.AgeableMob.aiStep
+     12.2%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
+     12.2%  net.minecraft.server.level.ServerChunkCache.pollTask
+     11.8%  net.minecraft.world.entity.Entity.move
+     11.5%  net.minecraft.util.thread.BlockableEventLoop.pollTask
+     11.1%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
+     10.6%  net.minecraft.server.MinecraftServer.managedBlock
+     10.6%  net.minecraft.server.MinecraftServer.wrapOperation$zbm000$modernfix$managedBlock
+     10.6%  net.minecraft.util.thread.BlockableEventLoop.managedBlock
+     10.6%  net.minecraft.server.MinecraftServer.mixinextras$bridge$managedBlock$280
+     10.4%  net.minecraft.world.level.material.FlowingFluid.tick
+     10.4%  net.minecraft.world.level.material.FluidState.tick
+     10.2%  net.minecraft.world.level.material.FlowingFluid.spread
+      9.5%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
+      9.5%  java.util.concurrent.CompletableFuture$UniApply.tryFire
+      9.5%  java.util.concurrent.CompletableFuture$Completion.run
+      9.0%  net.minecraft.server.level.ChunkResult$Success.ifSuccess
+      8.9%  net.minecraft.world.entity.Mob.serverAiStep
+      8.9%  net.minecraft.world.entity.LivingEntity.travel
+      8.5%  net.minecraft.world.entity.Entity.tick
+      8.3%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28
+      8.3%  net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27
+      8.2%  net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration
+      8.0%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement
+      8.0%  net.minecraft.world.level.material.FlowingFluid.spreadToSides
+      7.8%  net.minecraft.world.level.material.FlowingFluid.getNewLiquid
+      7.8%  net.minecraft.world.level.chunk.PalettedContainer.get
+      7.6%  net.minecraft.world.level.material.FlowingFluid.getSpread
+      7.3%  net.minecraft.world.level.NaturalSpawner.spawnForChunk
+      7.1%  net.minecraft.world.level.chunk.LevelChunkSection.getBlockState
+      6.9%  net.neoforged.bus.ConsumerEventHandler.invoke
+      6.9%  net.minecraft.server.level.ServerLevel.wrapMethod$fff000$friendsandfoes$addZombieHorseSpawnEvent
+      6.9%  net.minecraft.server.level.ServerLevel.tickChunk
+      6.8%  net.minecraft.world.level.NaturalSpawner.spawnCategoryForChunk
+      6.4%  net.minecraft.world.entity.ai.goal.GoalSelector.tick
+      6.4%  net.minecraft.world.entity.Mob.redirect$hcp000$mahoutsukai$mahouTickGoals
+      6.1%  net.minecraft.world.entity.Entity.collide
+      6.1%  net.minecraft.world.entity.Entity.handler$fgf000$alexscaves$ac_collide
+  -- OROR
+      1.7%  jp.oror.reborn.perf.NearbyLiving.search
+      1.4%  net.minecraft.world.level.biome.MultiNoiseBiomeSource.handler$dfe000$oror_supreme_bosses$oror$sameDim
+      0.9%  net.minecraft.world.entity.item.ItemEntity.wrapOperation$dga000$oror_supreme_bosses$oror$restLevel
+      0.7%  com.curseforge.macabre.init.EntityAnimationFactory.handler$dfk000$oror_supreme_bosses$oror$onlyMacabre
+      0.7%  jp.oror.reborn.vehicle.Sbw.call
+  -- listeners
+      2.1%  jp.oror.reborn.perf.EntityTickHub.postNormal
+      0.9%  jp.oror.reborn.AdaptiveCombat.tick
+      0.5%  org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$2
+      0.5%  artifacts.neoforge.event.ArtifactHooksNeoForge.onPlayerSwim
+      0.5%  com.p1nero.cataclysm_dimension.CataclysmDimensionMod.onServerLevelTick
+  == making land: 2546 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    85 ForkJoinPool.runWorker > ForkJoinPool.scan > ForkJoinPool$WorkQueue.topLevelExec > ForkJoinTask.doExec
+     54 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+      38 NoiseBasedChunkGenerator.lambda$fillFromNoise$11 > NoiseBasedChunkGenerator.doFill
+       17 NoiseChunk.getInterpolatedState > MaterialRuleList.calculate > NoiseChunk.lambda$new$0 > Aquifer$NoiseBasedAquifer.computeSubstance
+       8 NoiseChunk.selectCellYZ > DensityFunctions$Ap2.fillArray
+        6 DensityFunctions$Ap2.fillArray
+         3 DensityFunctions$PureTransformer.fillArray > DensityFunctions$PureTransformer.fillArray > NoiseChunk$NoiseInterpolator.fillArray > NoiseChunk.fillAllDirectly
+       7 NoiseChunk.advanceCellX > NoiseChunk.fillSlice > NoiseChunk$NoiseInterpolator.fillArray
+        6 DensityFunctions$TransformerWithContext.fillArray > DensityFunctions$PureTransformer.fillArray > ... > DensityFunctions$RangeChoice.compute > DensityFunctions$Ap2.compute
+         3 DensityFunctions$Ap2.compute
+      16 NoiseBasedChunkGenerator.lambda$createBiomes$5 > NoiseBasedChunkGenerator.doCreateBiomes > ... > VanillaCompat.getBiome > Climate$RTree.biolith$searchTreeGet
+       9 Climate$RTree$Node.distance
+        4 Climate$Parameter.distance
+     31 ForkJoinTask$RunnableExecuteAction.exec > ProcessorMailbox.run > ... > GenerationChunkHolder.applyStep > ChunkMap.applyStep
+      29 ChunkStep.apply
+       18 ChunkStatusTasks.generateFeatures > ChunkGenerator.applyBiomeDecoration > ... > ConfiguredFeature.place > Feature.place
+       7 ChunkStatusTasks.generateSurface > NoiseBasedChunkGenerator.buildSurface > NoiseBasedChunkGenerator.buildSurface > SurfaceSystem.buildSurface
+    3 ProcessorMailbox.pollUntil > ProcessorMailbox.pollTask > ... > ChunkStep.apply > ChunkStatusTasks.generateFeatures
+     3 ChunkGenerator.applyBiomeDecoration > PlacedFeature.placeWithBiomeCheck > ... > ReferencePipeline$7$1.accept > ReferencePipeline.forEach
+      3 AbstractPipeline.evaluate > ForEachOps$ForEachOp$OfRef.evaluateSequential
+  -- mods
+     20.2%  mixin:biolith
+     16.6%  mixin:lithostitched
+     15.4%  com.terraformersmc.biolith
+     12.5%  jp.oror.reborn
+      5.4%  org.violetmoon.zeta
+      4.4%  org.violetmoon.quark
+      3.6%  org.embeddedt.modernfix
+      2.7%  mixin:modernfix
+      1.7%  mixin:alexscaves
+      1.4%  net.mehvahdjukaar.supplementaries
+      1.4%  com.github.alexmodguy
+      0.9%  com.github.L_Ender
+      0.9%  mixin:cataclysm
+      0.5%  mixin:oror_supreme_bosses
+  -- top
+      9.3%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.computeSubstance
+      6.0%  net.minecraft.world.level.biome.Climate$RTree$Node.distance
+      4.3%  net.minecraft.world.level.biome.Climate$Parameter.distance
+      3.9%  net.minecraft.world.level.levelgen.synth.SimplexNoise.dot
+      3.8%  java.util.ImmutableCollections$SetN.probe
+      3.7%  net.minecraft.world.level.biome.Climate$RTree.biolith$searchTreeGet
+      3.2%  net.minecraft.world.level.levelgen.feature.OreFeature.doPlace
+      2.2%  net.minecraft.util.Mth.lerp2
+      2.0%  jp.oror.reborn.citadel.CitadelData.chunk
+      1.9%  net.minecraft.util.Mth.lerp3
+      1.6%  org.embeddedt.modernfix.world.gen.PrefetchingBlockColumn.prefetch
+      1.5%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.compute
+      1.4%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.gradDot
+      1.4%  net.minecraft.util.Mth.floor
+      1.3%  net.minecraft.util.Mth.lfloor
+      1.3%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.getIndex
+      1.3%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+      1.1%  java.util.Objects.hashCode
+      1.0%  net.minecraft.world.level.chunk.PalettedContainer.get
+      0.9%  java.util.ArrayList.forEach
+      0.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+      0.9%  com.github.alexmodguy.alexscaves.server.level.biome.ACBiomeRarity.getRareBiomeInfoForQuad
+  == culling: 87 samples of its own code; in the driver or asleep 0: 
+  -- tree (of a hundred; where one leads only to one other the two stand on one line)
+    100 CullTask.run
+     86 CullTask.cullEntities > OcclusionCullingInstance.isAABBVisible > OcclusionCullingInstance.isVoxelVisible > OcclusionCullingInstance.isVisible
+      68 OcclusionCullingInstance.stepRay
+       37 OcclusionCullingInstance.getCacheValue
+        26 ArrayOcclusionCache.getState
+       7 Provider.isOpaqueFullCube > Level.getBlockState
+        5 LevelChunk.getBlockState
+         3 LevelChunkSection.getBlockState > PalettedContainer.get > PalettedContainer.get
+       3 Provider.prepareChunk
+      11 OcclusionCullingInstance.rayIntersection
+     14 CullTask.cullBlockEntities > OcclusionCullingInstance.isAABBVisible > ... > OcclusionCullingInstance.isVisible > OcclusionCullingInstance.stepRay
+      7 OcclusionCullingInstance.getCacheValue
+       6 ArrayOcclusionCache.getState
+  -- mods
+    100.0%  dev.tr7zw.entityculling
+     96.6%  com.logisticscraft.occlusionculling
+      1.1%  mixin:alexscaves
+  -- top
+     32.2%  com.logisticscraft.occlusionculling.cache.ArrayOcclusionCache.getState
+     25.3%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.stepRay
+     12.6%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.getCacheValue
+      9.2%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.rayIntersection
+      3.4%  dev.tr7zw.entityculling.Provider.prepareChunk
+      2.3%  com.logisticscraft.occlusionculling.util.Vec3d.div
+      2.3%  net.minecraft.util.SimpleBitStorage.get
+      1.1%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isAABBVisible
+      1.1%  net.minecraft.world.level.chunk.PalettedContainer.get
+      1.1%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVisible
+      1.1%  net.minecraft.client.Minecraft.getInstance
+      1.1%  java.util.BitSet.get
+      1.1%  java.lang.Math.floorMod
+      1.1%  com.logisticscraft.occlusionculling.OcclusionCullingInstance.isVoxelVisible
+      1.1%  net.minecraft.world.level.chunk.LevelChunk.getBlockState
+      1.1%  net.minecraft.world.entity.Entity.isForcedVisible
+      1.1%  dev.tr7zw.entityculling.CullTask.cullEntities
+      1.1%  dev.tr7zw.entityculling.CullTask.cullBlockEntities
+
+######## STALL of 366 ms in spawn-day (0 s)
+   other threads: 

@@ -1,0 +1,87 @@
+514 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+615 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+645 stand seed villagercraft-stand
+675 press selectWorld.create
+676 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+776 screenshot popup_ConfirmScreen
+776 press gui.yes
+777 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+820 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+820 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+820 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+820 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+820 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+821 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+822 chat: OrorTester has made the advancement [Suit Up]
+822 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+822 chat: OrorTester has made the advancement [Ice and Fire]
+832 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+863 screen none in LOADING
+866 heavy jackpot: planned to tick 5500
+872 chat: Your game mode has been updated to Creative Mode
+900 chat: Battle dimension backup completed.
+927 in jackpot 4 99 720
+929 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+975 bar: §e― 煌楽大通り（ストリップ） ―
+986 screen none in PLAY
+1101 chat: 【北野】村が「村」に発展しました（村人6人）
+2280 PERF-WINDOW jackpot-strip 04:56:33.300890017 04:56:53.319070050
+2280 PERF jackpot-strip frame n 136 mean 146.3 p50 139.8 p95 205.7 p99 229.8 worst 242
+2280 PERF jackpot-strip tick n 401 mean 14.5 p50 12.6 p95 28.7 p99 38.7 worst 69
+2280 PERF jackpot-strip garbage render 18 MB/s server 14 MB/s, collections 3 in 100 ms of 20 s, heap 3695 of 10240 MB
+2280 PERF jackpot-strip entities 40 [villager=19, kingdom_guard=6, block_display=4, trigger=3, interaction=2, item_display=2, text_display=2, player=1, wandering_trader=1]; drawn E: 7/40, B: 0, SD: 5; particles 9; C: 137/15183 D: 8
+2280 PERF jackpot-strip puffs [DustParticle=9]
+2280 PERF jackpot-strip sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2280 PERF jackpot-strip world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+2280 PERF jackpot-strip world jackpot chunks 1849 entities 40 [villager=19, kingdom_guard=6, block_display=4, trigger=3, interaction=2, item_display=2, text_display=2, player=1, wandering_trader=1]
+2605 PERF-WINDOW jackpot-strip-nofar 04:56:54.481205512 04:57:09.513304081
+2605 PERF jackpot-strip-nofar frame n 177 mean 84.5 p50 80.4 p95 102.6 p99 133.1 worst 145
+2605 PERF jackpot-strip-nofar tick n 301 mean 12.8 p50 11.3 p95 22.2 p99 30.0 worst 43
+2605 PERF jackpot-strip-nofar garbage render 24 MB/s server 14 MB/s, collections 0 in 0 ms of 15 s, heap 4322 of 10240 MB
+2605 PERF jackpot-strip-nofar entities 40 [villager=19, kingdom_guard=6, block_display=4, trigger=3, interaction=2, item_display=2, text_display=2, player=1, wandering_trader=1]; drawn E: 7/40, B: 0, SD: 5; particles 12; C: 137/15183 D: 8
+2605 PERF jackpot-strip-nofar puffs [DustParticle=12]
+2605 PERF jackpot-strip-nofar sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2605 PERF jackpot-strip-nofar world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+2605 PERF jackpot-strip-nofar world jackpot chunks 1849 entities 40 [villager=19, kingdom_guard=6, block_display=4, trigger=3, interaction=2, item_display=2, text_display=2, player=1, wandering_trader=1]
+2620 in jackpot 118 99 660
+2884 chat: 【南ヶ原】村が「村」に発展しました（村人9人）
+3283 chat: 【東野】村が「村」に発展しました（村人8人）
+3920 PERF-WINDOW jackpot-casino 04:57:55.272076983 04:58:15.287916368
+3920 PERF jackpot-casino frame n 134 mean 148.3 p50 141.6 p95 182.9 p99 210.0 worst 213
+3920 PERF jackpot-casino tick n 400 mean 13.1 p50 12.0 p95 24.3 p99 34.8 worst 39
+3920 PERF jackpot-casino garbage render 14 MB/s server 13 MB/s, collections 0 in 0 ms of 20 s, heap 3699 of 10240 MB
+3920 PERF jackpot-casino entities 29 [villager=19, kingdom_guard=5, trigger=3, player=1, wandering_trader=1]; drawn E: 0/29, B: 0, SD: 5; particles 3; C: 213/15183 D: 8
+3920 PERF jackpot-casino puffs [EndRodParticle=3]
+3920 PERF jackpot-casino sodium [Pools: Geometry 25/55 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
+3920 PERF jackpot-casino world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+3920 PERF jackpot-casino world jackpot chunks 1849 entities 34 [villager=23, kingdom_guard=6, trigger=3, player=1, wandering_trader=1]
+4245 PERF-WINDOW jackpot-casino-nofar 04:58:16.502394864 04:58:31.519897436
+4245 PERF jackpot-casino-nofar frame n 111 mean 134.3 p50 124.2 p95 190.7 p99 240.2 worst 246
+4245 PERF jackpot-casino-nofar tick n 301 mean 13.9 p50 12.8 p95 26.4 p99 36.4 worst 43
+4245 PERF jackpot-casino-nofar garbage render 15 MB/s server 14 MB/s, collections 3 in 120 ms of 15 s, heap 3458 of 10240 MB
+4245 PERF jackpot-casino-nofar entities 29 [villager=19, kingdom_guard=5, trigger=3, player=1, wandering_trader=1]; drawn E: 1/29, B: 0, SD: 5; particles 3; C: 213/15183 D: 8
+4245 PERF jackpot-casino-nofar puffs [EndRodParticle=2, DustParticle=1]
+4245 PERF jackpot-casino-nofar sodium [Pools: Geometry 25/55 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
+4245 PERF jackpot-casino-nofar world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+4245 PERF jackpot-casino-nofar world jackpot chunks 1849 entities 34 [villager=23, kingdom_guard=6, trigger=3, player=1, wandering_trader=1]
+4260 in jackpot -24 112 556
+5560 PERF-WINDOW jackpot-lake 04:59:17.258935670 04:59:37.264691459
+5560 PERF jackpot-lake frame n 206 mean 96.7 p50 93.5 p95 112.5 p99 128.7 worst 137
+5560 PERF jackpot-lake tick n 400 mean 4.6 p50 3.7 p95 8.0 p99 11.6 worst 16
+5560 PERF jackpot-lake garbage render 21 MB/s server 5 MB/s, collections 0 in 0 ms of 20 s, heap 3985 of 10240 MB
+5560 PERF jackpot-lake entities 1 [player=1]; drawn E: 0/1, B: 0, SD: 5; particles 0; C: 97/15183 D: 8
+5560 PERF jackpot-lake puffs []
+5560 PERF jackpot-lake sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
+5560 PERF jackpot-lake world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+5560 PERF jackpot-lake world jackpot chunks 1849 entities 3 [trigger=2, player=1]
+5885 PERF-WINDOW jackpot-lake-nofar 04:59:38.477264721 04:59:53.518658195
+5885 PERF jackpot-lake-nofar frame n 241 mean 62.2 p50 58.2 p95 75.2 p99 104.5 worst 122
+5885 PERF jackpot-lake-nofar tick n 301 mean 4.6 p50 4.0 p95 8.4 p99 10.7 worst 16
+5885 PERF jackpot-lake-nofar garbage render 25 MB/s server 5 MB/s, collections 0 in 0 ms of 15 s, heap 4465 of 10240 MB
+5885 PERF jackpot-lake-nofar entities 1 [player=1]; drawn E: 0/1, B: 0, SD: 5; particles 2940; C: 97/15183 D: 8
+5885 PERF jackpot-lake-nofar puffs [PlayerCloudParticle=2501, EndRodParticle=439]
+5885 PERF jackpot-lake-nofar sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
+5885 PERF jackpot-lake-nofar world overworld chunks 841 entities 78 [item=37, skeleton=8, pixie=6, glow_squid=5, sheep=5, zombie=5, creeper=3, bat=2, spider=2, amethyst_crab=1]
+5885 PERF jackpot-lake-nofar world jackpot chunks 1849 entities 3 [trigger=2, player=1]
+5920 heavy: done
+6420 finished: complete (heavy jackpot)
