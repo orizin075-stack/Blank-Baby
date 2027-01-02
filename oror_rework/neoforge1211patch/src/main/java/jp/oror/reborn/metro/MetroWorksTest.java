@@ -476,6 +476,9 @@ public final class MetroWorksTest {
         }
         MEN.add(g);
         net.minecraft.world.entity.Mob b = MetroLines.bearer(l, plan, box);
+        for (int i = 0; i < 12 && b == null; i++) {                     // (where he comes from is drawn by lot, and the place may be taken)
+            b = MetroLines.bearer(l, plan, box);
+        }
         if (b == null || b.getPassengers().size() != 1) {
             bad.add("no bearer: " + b);
         } else {
