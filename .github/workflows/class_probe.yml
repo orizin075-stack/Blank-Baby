@@ -3,7 +3,7 @@ name: Class probe
 on:                                                                    # (a new workflow on a branch can only be started by a push: what is asked stands in probe.json)
   push:
     branches: [claude/jolly-einstein-wvpjq1]
-    paths: ['oror_rework/neoforge1211patch/probe.json']
+    paths: ['oror_rework/probe/ask.json']
 permissions:
   contents: write
 concurrency: {group: class-probe, cancel-in-progress: false}
@@ -19,7 +19,7 @@ jobs:
         shell: python3 -I {0}
         run: |
           import json, os, re, subprocess, sys, urllib.parse, urllib.request, zipfile, glob
-          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); ask = json.load(open(P + '/probe.json')); out = open(P + '/out/class_probe.txt', 'w'); left = int(ask.get('lines', 4000)); os.makedirs('/tmp/j', exist_ok=True)
+          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); ask = json.load(open('oror_rework/probe/ask.json')); out = open(P + '/out/class_probe.txt', 'w'); left = int(ask.get('lines', 4000)); os.makedirs('/tmp/j', exist_ok=True)
           def say(s):
               global left
               for l in s.split('\n'):
