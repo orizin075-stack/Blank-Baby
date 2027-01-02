@@ -43,7 +43,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: oror-look-${{ github.ref }}-${{ (startsWith(github.event.inputs.only, 'heavy') || github.event.inputs.heap) && format('{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra, github.event.inputs.heap) || 'one' }}
+  group: oror-look-${{ github.ref }}-${{ ((startsWith(github.event.inputs.only, 'heavy') || startsWith(github.event.inputs.only, 'metroplay')) || github.event.inputs.heap) && format('{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra, github.event.inputs.heap) || 'one' }}
   cancel-in-progress: true
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
     env:
       P: oror_rework/neoforge1211patch
       # (r119) the measures run side by side, each into a folder of its own
-      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra != '' && '+x' || '', github.event.inputs.heap != '' && format('@{0}', github.event.inputs.heap) || '') || format('oror_rework/neoforge1211patch/out/look{0}', github.event.inputs.heap != '' && format('@{0}', github.event.inputs.heap) || '') }}
+      OUT: ${{ (startsWith(github.event.inputs.only, 'heavy') || startsWith(github.event.inputs.only, 'metroplay')) && format('oror_rework/neoforge1211patch/out/look_{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra != '' && '+x' || '', github.event.inputs.heap != '' && format('@{0}', github.event.inputs.heap) || '') || format('oror_rework/neoforge1211patch/out/look{0}', github.event.inputs.heap != '' && format('@{0}', github.event.inputs.heap) || '') }}
       # one part only (a manual run's input): the client's harness reads it, and the other parts' frames are kept
       OROR_LOOK_ONLY: ${{ github.event.inputs.only }}
       OROR_PACK: ${{ github.event.inputs.pack }}

@@ -274,7 +274,7 @@ public final class Look {
             }
             return;
         }
-        if (ONLY.equals("metroplay") && t >= 240) {
+        if (ONLY.startsWith("metroplay") && t >= 240) {
             // (r121) the new houses of the city of play from within, its counters' windows, and the things in motion: the great machine, the boats, the wells, the bench, a cell, the folk at their places
             if (t == 240) {
                 IntegratedServer sv = mc.getSingleplayerServer();
@@ -292,7 +292,12 @@ public final class Look {
                 int at = 260;
                 Object[][] tour = {{"hall_east", 118, 99, 660, 250F, 2F, ""}, {"mart_out", -20, 104, 190, 290F, -12F, ""}, {"mart_in", 46, 99, 226, 270F, -2F, ""}, {"mart_well", 67, 134, 209, 316F, 24F, ""}, {"mire_out", -18, 104, -226, 270F, -16F, ""},
                     {"mire", 50, 111, -211, 246F, 9F, "mire"}, {"screws", -324, 99, 261, 128F, 2F, ""}, {"ice", -60, 108, -180, 129F, 8F, ""}, {"leaps", 43, 100, -288, 270F, -4F, ""}, {"wells", 141, 100, 215, 233F, 10F, ""}, {"terminal", 715, 99, 880, 180F, 0F, ""}, {"watch", -75, 99, 204, 300F, 2F, ""}};
-                for (Object[] v : tour) {
+                boolean a = ONLY.endsWith("a") || ONLY.endsWith("play"), b = ONLY.endsWith("b") || ONLY.endsWith("play"), c = ONLY.endsWith("c") || ONLY.endsWith("play");    // (in parts, side by side)
+                if (!a) {
+                    PLAN.put(at, () -> inCity(mc, "jackpot", 4, 99, 720, 180F, 0F));
+                    at += 400;
+                }
+                for (Object[] v : a ? tour : new Object[0][]) {
                     PLAN.put(at, () -> inCity(mc, "jackpot", (Integer) v[1], (Integer) v[2], (Integer) v[3], (Float) v[4], (Float) v[5]));
                     int from = at + 300;
                     if (v[6].equals("mire")) {
@@ -302,7 +307,7 @@ public final class Look {
                     PLAN.put(from + 310, () -> note("play_" + v[0] + " fps " + mc.getFps()));
                     at += 640;
                 }
-                for (String g : new String[] {"roulette", "twentyone", "sicbo"}) {                       // (the folk at the tables, left to themselves)
+                for (String g : b ? new String[] {"roulette", "twentyone", "sicbo"} : new String[0]) {                       // (the folk at the tables, left to themselves)
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro table " + g)));
                     for (int k = 0; k < 2; k++) {
                         int from = at + 380 + k * 130, n = k;
@@ -310,7 +315,7 @@ public final class Look {
                     }
                     at += 700;
                 }
-                for (String g : new String[] {"machine", "coins", "toil", "ice", "well", "jail"}) {
+                for (String g : b ? new String[] {"machine", "coins", "toil", "ice", "well", "jail"} : new String[0]) {
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo " + g)));
                     if (g.equals("machine")) {
                         PLAN.put(at + 130, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo spin")));
@@ -322,7 +327,7 @@ public final class Look {
                     }
                     at += g.equals("ice") ? 2000 : 500;
                 }
-                for (String g : new String[] {"cage", "mart", "mire", "toil", "stone", "dealer", "kettle", "green", "watch", "ice", "leap", "well", "suits", "rich", "lounge", "race", "draw", "prize"}) {
+                for (String g : !c ? new String[0] : new String[] {"cage", "mart", "mire", "toil", "stone", "dealer", "kettle", "green", "watch", "ice", "leap", "well", "suits", "rich", "lounge", "race", "draw", "prize"}) {
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g)));
                     PLAN.put(at + 100, () -> {
                         window[0] = g;
@@ -330,7 +335,7 @@ public final class Look {
                     });
                     at += 160;
                 }
-                for (String g : new String[] {"martfloor", "martpage", "stone2", "suits2"}) {
+                for (String g : c ? new String[] {"martfloor", "martpage", "stone2", "suits2"} : new String[0]) {
                     PLAN.put(at, () -> {
                         window[0] = g;
                         sv.execute(() -> command(sv, "execute as @a at @s run oror metro demo " + g));
