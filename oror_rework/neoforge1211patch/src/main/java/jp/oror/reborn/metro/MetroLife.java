@@ -117,10 +117,10 @@ public final class MetroLife {
                     }
                 }
             }
-            int want = WATCH + MetroLaw.of(l).alarm() * 2;
+            int want = WATCH + MetroLaw.of(l).alarm() * 2, most = m == Metro.TERMINUS && MetroLaw.of(l).alarm() > 2 ? 0 : FOLK;    // (SG-E08: from the third alarm on they are led away)
             for (int i = 0; i < 3 && n < ALL; i++) {
-                boolean guard = watch < want && (folk >= FOLK || r.nextInt(4) == 0);
-                if (!guard && folk >= FOLK) {
+                boolean guard = watch < want && (folk >= most || r.nextInt(4) == 0);
+                if (!guard && folk >= most) {
                     break;
                 }
                 BlockPos at = spot(l, plan, p, r, m == Metro.TERMINUS ? 2.95 : 1.95);
@@ -172,6 +172,10 @@ public final class MetroLife {
     private static final VillagerProfession[] WORK = {VillagerProfession.NONE, VillagerProfession.CARTOGRAPHER, VillagerProfession.CLERIC, VillagerProfession.LIBRARIAN, VillagerProfession.ARMORER, VillagerProfession.BUTCHER,
         VillagerProfession.FARMER, VillagerProfession.LEATHERWORKER, VillagerProfession.MASON, VillagerProfession.TOOLSMITH, VillagerProfession.WEAPONSMITH, VillagerProfession.FLETCHER};
     private static final VillagerType[] LAND = {VillagerType.PLAINS, VillagerType.DESERT, VillagerType.JUNGLE, VillagerType.SAVANNA, VillagerType.SNOW, VillagerType.SWAMP, VillagerType.TAIGA};
+
+    static Mob folk(ServerLevel l, Metro m, MetroPlan plan, BlockPos at) {
+        return one(l, m, plan, at, l.getRandom());
+    }
 
     private static Mob one(ServerLevel l, Metro m, MetroPlan plan, BlockPos at, RandomSource r) {
         EntityType<? extends Mob> t = switch (m) {

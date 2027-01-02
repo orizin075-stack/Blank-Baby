@@ -84,10 +84,23 @@ public final class MetroWorksTest {
                 }
                 courses(j);
                 table(j);
+                shadow(j);
+                lines(Metro.PURGATORY.level(server));
+                lamps(Metro.TERMINUS.level(server));
                 watch();
             } else if (since < 1000) {
                 MetroRace.tick(j, Metro.JACKPOT);                       // (nobody is really there to make the city's own ticks)
                 MetroTable.tick(j);
+                MetroShadow.tick(j, ((MetroGenerator) j.getChunkSource().getGenerator()).plan());
+                ServerLevel nether = Metro.PURGATORY.level(server);
+                MetroLines.tick(nether, ((MetroGenerator) nether.getChunkSource().getGenerator()).plan());
+                ServerLevel end = Metro.TERMINUS.level(server);
+                MetroBeacons.tick(end, ((MetroGenerator) end.getChunkSource().getGenerator()).plan());
+                if (since == 950) {
+                    raided(j);
+                    lined(nether);
+                    lamped(end);
+                }
                 if (since == 700 && MetroTable.shown() != 0) {
                     FAILED.add("the table is not cleared: " + MetroTable.shown());
                 }
@@ -308,6 +321,238 @@ public final class MetroWorksTest {
             done++;
         }
         LOG.info("METRO-WORKS {\"city\":\"{}\",\"counters\":{},\"credit\":{}}", m.id, done, MetroWorks.credit(l, ID));
+    }
+
+    /** The street of shadows: its counters stand free, the word is asked for, notes are changed and staked, the maze is run; then the bells. */
+    private static void shadow(ServerLevel l) {
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
+        MetroShadow.tester = p;
+        List<String> bad = new ArrayList<>();
+        java.util.Set<BlockPos> all = new java.util.HashSet<>();
+        for (int n = 0; n <= 24; n++) {
+            int[] h = n == 24 ? plan.mark("mage") : MetroShadow.hall(plan, n < 8 ? n : (n - 8) / 2);
+            BlockPos q = MetroShadow.place(l, plan, n);
+            if (q.getX() == h[0] && q.getZ() == h[2] || q.getY() != h[1] && n < 24 || !all.add(q) || n < 24 && MetroShadow.floor(plan, q.getX() + .5, q.getY(), q.getZ() + .5) != (n < 8 ? n : (n - 8) / 2)) {
+                bad.add("no place for " + n + ": " + q.toShortString());
+            }
+        }
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 64));
+        BlockPos q = MetroShadow.place(l, plan, 4);
+        p.setPos(q.getX() + .5, q.getY(), q.getZ() + .5);
+        MetroLaw.of(l).file(ID).remove("Shade");
+        MetroLaw.of(l).file(ID).remove("ShadeDay");
+        MetroMenu.last = List.of();
+        MetroShadow.use(p, l, 4);
+        if (!MetroMenu.last.isEmpty()) {
+            bad.add("served without the word");
+        }
+        MetroShadow.use(p, l, 1);
+        pick(p, 12);                                                    // thirty-two bars
+        int notes = MetroShadow.notes(l, ID);
+        MetroShadow.say(p, l, plan, MetroShadow.word(l) + 1);
+        boolean out = MetroShadow.floor(plan, p.getX(), p.getY(), p.getZ()) < 0 && !MetroShadow.let(l, ID);
+        int less = MetroShadow.notes(l, ID);
+        MetroShadow.say(p, l, plan, MetroShadow.word(l));
+        if (notes != 320 || less != 315 || !out || !MetroShadow.let(l, ID)) {
+            bad.add("notes " + notes + "/" + less + ", put out " + out + ", let in " + MetroShadow.let(l, ID));
+        }
+        MetroShadow.use(p, l, 4);
+        pick(p, 11);
+        int after = MetroShadow.notes(l, ID);
+        if (after != less - 10 && after != less + 10) {
+            bad.add("six dice: " + less + " -> " + after);
+        }
+        MetroShadow.use(p, l, 5);
+        pick(p, 11);
+        int on = MetroShadow.wheelOf(ID), held = MetroShadow.notes(l, ID);
+        if (held != after - 20 || on != 0 && on != 22) {
+            bad.add("the wheel: " + after + " -> " + held + ", on it " + on);
+        } else if (on > 0) {
+            pick(p, 15);
+            held += 22;
+            if (MetroShadow.notes(l, ID) != held) {
+                bad.add("the wheel left: " + MetroShadow.notes(l, ID) + " for " + held);
+            }
+        }
+        q = MetroShadow.place(l, plan, 3);
+        p.setPos(q.getX() + .5, q.getY(), q.getZ() + .5);
+        MetroLaw.of(l).file(ID).remove("MazeDay");
+        MetroShadow.use(p, l, 3);
+        int apart = 0;
+        for (int i = 0; i < 3 && MetroShadow.tallyAt(ID) != null; i++) {
+            BlockPos at = MetroShadow.tallyAt(ID);
+            apart += MetroShadow.floor(plan, at.getX() + .5, at.getY(), at.getZ() + .5) == 3 ? 1 : 0;
+            MetroShadow.use(p, l, 25);
+        }
+        int keys = p.getInventory().countItem(Items.OMINOUS_TRIAL_KEY);
+        if (apart != 3 || MetroShadow.notes(l, ID) != held + 70 || keys != 1) {
+            bad.add("the maze: " + apart + " tallies, " + (MetroShadow.notes(l, ID) - held) + " notes, " + keys + " keys");
+        }
+        double[] worth = MetroShadow.worth(net.minecraft.util.RandomSource.create(119), 300000);
+        LOG.info("METRO-SHADOW {\"word\":\"{}\",\"notes\":{},\"worth\":\"{}\"}", MetroShadow.WORD[MetroShadow.word(l)], MetroShadow.notes(l, ID), java.util.Arrays.toString(worth));
+        for (double w : worth) {
+            if (w < 88 || w > 98) {
+                bad.add("worth " + w);
+            }
+        }
+        MetroLaw.of(l).file(ID).putInt("Shade", 400);
+        MetroShadow.bells(l);
+        FAILED.addAll(bad);
+    }
+
+    private static void pick(ServerPlayer p, int slot) {
+        MetroMenu.last.stream().filter(c -> c.slot() == slot).findFirst().ifPresentOrElse(c -> c.does().accept(p), () -> FAILED.add("nothing at " + slot));
+    }
+
+    /** The watch has come down the pit, laid hands on him, and is gone again. */
+    private static void raided(ServerLevel l) {
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        ServerPlayer p = MetroShadow.tester;
+        int notes = MetroShadow.notes(l, ID);
+        boolean up = MetroShadow.floor(plan, p.getX(), p.getY(), p.getZ()) < 0;
+        LOG.info("METRO-RAID {\"notes\":{},\"up\":{},\"raid\":{},\"came\":{}}", notes, up, MetroShadow.raid, MetroShadow.came);
+        if (notes != 200 || !up || MetroShadow.came < 1) {
+            FAILED.add("the raid: " + notes + " notes, up " + up + ", came " + MetroShadow.came);
+        }
+        MetroShadow.tester = null;
+    }
+
+    private static MetroWorks.Work work(String name) {
+        return MetroWorks.ALL.get(Metro.PURGATORY).stream().filter(w -> w.name().equals(name)).findFirst().orElseThrow();
+    }
+
+    /** The army's stores: what is given is there, what is taken is gone, a shut road brings nothing; the wounded are mended out of it; a banner falls at the fifth blow; the wind of heat. */
+    private static void lines(ServerLevel l) {
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
+        MetroLines.tester = p;
+        List<String> bad = new ArrayList<>();
+        BlockPos box = MetroWorks.at(plan, work("前哨補給箱・軍営"));
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                l.setChunkForced((box.getX() >> 4) + x, (box.getZ() >> 4) + z, true);
+            }
+        }
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 8));
+        for (int i = 0; i < 4; i++) {
+            MetroLines.stock(l, i, -100);
+            MetroLines.stock(l, i, 50);
+        }
+        MetroLines.open(p, l, work("軍需倉の在庫盤"));
+        pick(p, 10);
+        pick(p, 20);
+        if (MetroLines.stock(l, 0) != 60 || p.getInventory().countItem(Items.IRON_INGOT) != 0 || !MetroLines.shut(l, 0) || MetroLines.shut(l, 1)) {
+            bad.add("the board: arms " + MetroLines.stock(l, 0) + ", iron left " + p.getInventory().countItem(Items.IRON_INGOT) + ", shut " + MetroLines.shut(l, 0) + "/" + MetroLines.shut(l, 1));
+        }
+        MetroLines.open(p, l, work("前哨補給箱・軍営"));
+        pick(p, 15);
+        if (MetroLines.stock(l, 1) != 38 || p.getInventory().countItem(Items.SPLASH_POTION) != 3) {
+            bad.add("the box: potions " + MetroLines.stock(l, 1) + ", taken " + p.getInventory().countItem(Items.SPLASH_POTION));
+        }
+        p.setPos(box.getX() + 2.5, box.getY(), box.getZ() + .5);
+        net.minecraft.world.entity.Mob g = MetroLife.guard(l, Metro.PURGATORY, box.offset(2, 0, 2));
+        g.setHealth(g.getMaxHealth() * .3F);
+        MetroLines.mend(l);
+        if (!g.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION) || MetroLines.stock(l, 1) != 37) {
+            bad.add("the wounded: " + g.getActiveEffects() + ", potions " + MetroLines.stock(l, 1));
+        }
+        for (int i = 0; i < 5; i++) {
+            MetroLines.strike(p, l, 0, g.position());
+        }
+        if (!g.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)) {
+            bad.add("the banner fell and nobody minded");
+        }
+        MEN.add(g);
+        net.minecraft.world.entity.Mob b = MetroLines.bearer(l, plan, box);
+        if (b == null || b.getPassengers().size() != 1) {
+            bad.add("no bearer: " + b);
+        } else {
+            MEN.add(b);
+        }
+        BlockPos forge = MetroWorks.at(plan, new MetroWorks.Work(Metro.PURGATORY, MetroWorks.Kind.LINES, "forge", -450, 180, ""));
+        p.setPos(forge.getX() + .5, forge.getY(), forge.getZ() + .5);
+        MetroLines.heat(l, plan, List.of(p), 130);
+        LOG.info("METRO-LINES {\"box\":\"{}\",\"forge\":\"{}\",\"burnt\":{}}", box.toShortString(), forge.toShortString(), MetroLines.burnt);
+        if (MetroLines.burnt < 1) {
+            bad.add("the wind of heat passed him by at " + forge.toShortString() + " " + plan.quarter(forge.getX(), forge.getZ()));
+        }
+        p.setPos(box.getX() + 2.5, box.getY(), box.getZ() + .5);
+        MetroLaw.of(l).crime(l, Metro.PURGATORY, p, true);
+        MetroLaw.of(l).raise(l, 3);
+        FAILED.addAll(bad);
+    }
+
+    /** The citadel's lamps: lit by hand, gone by for a pearl, put out by five blows; the soldiers come along them; the lattice tears a pearl's leap until its pillars are down. */
+    private static void lamps(ServerLevel l) {
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
+        MetroBeacons.tester = p;
+        List<String> bad = new ArrayList<>();
+        for (int i = 0; i < MetroBeacons.NAME.length; i++) {
+            BlockPos q = MetroBeacons.at(plan, i);
+            if (q == null || Math.hypot(q.getX() - MetroBeacons.WHERE[i][0], q.getZ() - MetroBeacons.WHERE[i][1]) > 60) {
+                bad.add("lamp " + i + " at " + q);
+            }
+        }
+        BlockPos a = MetroBeacons.at(plan, 1);
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                l.setChunkForced((a.getX() >> 4) + x, (a.getZ() >> 4) + z, true);
+            }
+        }
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Items.ENDER_PEARL, 4));
+        MetroBeacons.open(p, l, 2);
+        MetroBeacons.open(p, l, 1);
+        pick(p, 4);                                                     // the third lamp
+        if (!p.blockPosition().closerThan(MetroBeacons.at(plan, 2), 4) || MetroWorks.purse(p, Metro.TERMINUS) != 3) {
+            bad.add("by the lamps he came to " + p.blockPosition().toShortString() + " with " + MetroWorks.purse(p, Metro.TERMINUS) + " pearls");
+        }
+        int[] k = plan.mark("king");
+        boolean in = MetroBeacons.within(l, k[0], k[1], k[2]) && !MetroBeacons.within(l, a.getX(), a.getY(), a.getZ()), stands = MetroBeacons.lattice(l);
+        for (int i = 7; i < 10; i++) {
+            for (int n = 0; n < 5; n++) {
+                MetroBeacons.strike(p, l, i);
+            }
+        }
+        if (!in || !stands || MetroBeacons.lattice(l)) {
+            bad.add("the lattice: within " + in + ", stood " + stands + ", stands " + MetroBeacons.lattice(l));
+        }
+        p.setPos(a.getX() + 6.5, a.getY(), a.getZ() + .5);
+        net.minecraft.world.entity.Mob g = null;
+        for (int d = 24; d < 60 && g == null; d += 4) {
+            for (int s = 0; s < 8 && g == null; s++) {
+                int x = a.getX() + (int) (Math.cos(s * .785) * d), z = a.getZ() + (int) (Math.sin(s * .785) * d);
+                BlockPos q = new BlockPos(x, plan.tile(x, z).h()[plan.index(x, z)] + 1, z);
+                g = l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir() && l.getBlockState(q.above(2)).isAir() ? MetroLife.guard(l, Metro.TERMINUS, q) : null;
+            }
+        }
+        if (g != null) {
+            MEN.add(g);
+        }
+        LOG.info("METRO-LAMPS {\"at\":\"{}\",\"guard\":\"{}\"}", a.toShortString(), g == null ? "" : g.blockPosition().toShortString());
+        FAILED.addAll(bad);
+    }
+
+    private static void lamped(ServerLevel l) {
+        LOG.info("METRO-LAMPED {\"leapt\":{},\"led\":{}}", MetroBeacons.leapt, MetroBeacons.led);
+        if (MetroBeacons.leapt < 1) {
+            FAILED.add("no soldier came by the lamps");
+        }
+        MetroLaw.of(l).pardon(ID);
+        MetroBeacons.tester = null;
+    }
+
+    private static void lined(ServerLevel l) {
+        LOG.info("METRO-LINED {\"brought\":{},\"mended\":{},\"thrown\":{},\"left\":{}}", MetroLines.brought, MetroLines.mended, MetroLines.thrown, MetroLines.out());
+        if (MetroLines.brought < 1 || MetroLines.thrown < 1) {
+            FAILED.add("the lines: brought " + MetroLines.brought + ", stones " + MetroLines.thrown);
+        }
+        MetroLaw.of(l).pardon(ID);
+        MetroLines.tester = null;
     }
 
     /** Twenty-one at a table set up for it: the cards, the dealer, the chips, what is paid; and what comes back of a hundred. */

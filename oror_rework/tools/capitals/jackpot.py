@@ -9,6 +9,7 @@ import sys
 import numpy as np
 from scipy import ndimage as nd
 
+import below
 import jackpot_sites as JS
 import land
 import vegas_sites as VS
@@ -126,7 +127,7 @@ def parts(c, T):
     def free(d, u):
         o = [*UNDER, (0, 0, 'sand' if (u + d) % 5 else 'gravel')]; o += [(1, 8, 'light_gray_concrete')] if u % 24 < 3 and d in (6, 7, 8) else []; return o + [(9, 10, 'light_gray_concrete'), (11, 11, 'light_gray_concrete' if d == 0 or d == 17 else 'white_concrete' if d in (1, 16) else 'white_concrete' if d in (6, 11) and u % 8 < 3 else 'gray_concrete')] + ([(12, 12, 'light_gray_concrete')] if d in (0, 17) else []) + ([(13, 19, 'light_gray_concrete'), (20, 20, 'sea_lantern')] if d == 0 and u % 48 == 0 else [])
     FR = tab(free, 17); ov = [[[*UNDER, (0, 0, ASPH(u, v))] + [r for r in free(abs(v - 17), u) if r[0] > 8] for u in range(48)] for v in range(35)]; c.band('z', -412, 17, -1190, 850, {1: FR, 4: ov}, kind=5); T.lots.take(-430, -1190, 36, 2041); [c.draw('jam%d' % k, jam(k)) for k in range(3)]; [c.stand('jam%d' % (i % 3), -412, G + 11, -1160 + i * 74, 0) for i in range(27)]
-    x, z, *_ = q['stadium']; mirror(c, 'bowl', JS.bowl(), x, G, z); T.lots.take(x - 184, z - 144, 369, 289); u = JS.underworld(); a, b = T.spot(-120, 152, -17, -17, 35, 35); stand(c, 'under', u, a, G, b, (0,)); c.under = (a, b); print('under', c.under); T.lots.free[rect(c, 706, -454, 1134, -126)] = False
+    x, z, *_ = q['stadium']; mirror(c, 'bowl', JS.bowl(), x, G, z); T.lots.take(x - 184, z - 144, 369, 289); u = JS.underworld(below.floors); a, b = T.spot(-120, 152, -17, -17, 35, 35); stand(c, 'under', u, a, G, b, (0,)); c.under = (a, b); print('under', c.under); T.lots.free[rect(c, 706, -454, 1134, -126)] = False
     race(c, T); x, z = 920, -290; c.draw('palm', JS.palm())
     for i in range(40): a = i * 2.4; r = .82 * math.sqrt((i + 1) / 41); c.stand('palm', round(x + 104 * r * math.cos(a)), G, round(z + 48 * r * math.sin(a)), i % 4)
     b = D()

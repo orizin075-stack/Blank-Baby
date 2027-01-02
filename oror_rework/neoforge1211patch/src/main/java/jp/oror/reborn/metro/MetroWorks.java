@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -75,6 +75,13 @@ public final class MetroWorks {
         add(p, Kind.BOUT, "王国軍の稽古場", -500, -220, "");
         add(p, Kind.BOARD, "軍需配送盤", -20, -520, "");
         add(p, Kind.NEWS, "王令公告局", 10, 440, "");
+        add(p, Kind.LINES, "軍需倉の在庫盤", 30, -540, "board");
+        add(p, Kind.LINES, "黄金薬剤計量所", 350, -190, "scale");
+        add(p, Kind.LINES, "前哨補給箱・軍営", -440, -130, "box");
+        add(p, Kind.LINES, "前哨補給箱・黄金門", -30, 940, "box");
+        add(p, Kind.LINES, "前哨補給箱・指揮所", -60, -440, "box");
+        add(p, Kind.LINES, "前哨補給箱・菌農区", 320, 400, "box");
+        add(p, Kind.LINES, "前哨補給箱・鍛造区", -380, 60, "box");
         add(p, Kind.RISE, "排熱塔の上昇気流", -330, 200, "");
         add(p, Kind.MUSIC, "烈焔楽隊の舞台", 60, 700, "drums");
         // the citadel: SG-E04 E12 E32 E33 E46 E65; E22; E14 E60; E17; E25 E45; E52; E21 E30 E48; E49 E54; E51
@@ -231,7 +238,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -386,6 +393,7 @@ public final class MetroWorks {
             case MATCH -> MetroRace.match(p, l);
             case WHEEL -> MetroWheel.board(p, l);
             case DRAW -> MetroDraw.open(p, l, w);
+            case LINES -> MetroLines.open(p, l, w);
         }
     }
 
@@ -529,6 +537,10 @@ public final class MetroWorks {
                 }));
             }
             i++;
+        }
+        if (w.m == Metro.JACKPOT) {
+            MetroWorks.chose(q, 8, new ItemStack(Items.NAME_TAG), "§7小耳にはさんだ話", "「……地下の連中、今日は『" + MetroShadow.WORD[MetroShadow.word(l)] + "』で通るらしいぜ」", r -> {
+            });
         }
         MetroMenu.open(p, w.name, 6, q);
     }
@@ -729,6 +741,11 @@ public final class MetroWorks {
         if (m == Metro.JACKPOT) {
             MetroDraw.tick(l);
             MetroTable.tick(l);
+            MetroShadow.tick(l, g.plan());
+        } else if (m == Metro.PURGATORY) {
+            MetroLines.tick(l, g.plan());
+        } else {
+            MetroBeacons.tick(l, g.plan());
         }
         MetroErrands.tick(l);
         if (now % 20 == 3) {
