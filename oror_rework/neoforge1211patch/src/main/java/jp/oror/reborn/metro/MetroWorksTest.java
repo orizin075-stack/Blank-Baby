@@ -397,6 +397,12 @@ public final class MetroWorksTest {
                 bad.add("worth " + w);
             }
         }
+        int[] pit = plan.mark("pit");
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                l.setChunkForced((pit[0] >> 4) + x, (pit[2] >> 4) + z, true);
+            }
+        }
         q = MetroShadow.place(l, plan, 1);                              // (in the street of pawnshops, where there is a straight way to him)
         p.setPos(q.getX() + 1.5, q.getY(), q.getZ() + 1.5);
         MetroLaw.of(l).file(ID).putInt("Shade", 400);
@@ -414,7 +420,7 @@ public final class MetroWorksTest {
         ServerPlayer p = MetroShadow.tester;
         int notes = MetroShadow.notes(l, ID);
         boolean up = MetroShadow.floor(plan, p.getX(), p.getY(), p.getZ()) < 0;
-        LOG.info("METRO-RAID {\"notes\":{},\"up\":{},\"raid\":{},\"came\":{}}", notes, up, MetroShadow.raid, MetroShadow.came);
+        LOG.info("METRO-RAID {\"notes\":{},\"up\":{},\"raid\":{},\"came\":{},\"where\":\"{}\"}", notes, up, MetroShadow.raid, MetroShadow.came, MetroShadow.where());
         if (notes != 200 || !up || MetroShadow.came < 1) {
             FAILED.add("the raid: " + notes + " notes, up " + up + ", came " + MetroShadow.came);
         }
@@ -475,11 +481,15 @@ public final class MetroWorksTest {
             MEN.add(b);
         }
         BlockPos forge = MetroWorks.at(plan, new MetroWorks.Work(Metro.PURGATORY, MetroWorks.Kind.LINES, "forge", -450, 180, ""));
+        for (int i = 0; i < 60 && !MetroLines.open(l, forge); i++) {    // (a street with nothing over it)
+            forge = new BlockPos(-450 + i * 7 % 61 - 30, 0, 180 + i * 11 % 71 - 35);
+            forge = forge.atY(plan.tile(forge.getX(), forge.getZ()).h()[plan.index(forge.getX(), forge.getZ())] + 1);
+        }
         p.setPos(forge.getX() + .5, forge.getY(), forge.getZ() + .5);
         MetroLines.heat(l, plan, List.of(p), 125);
         LOG.info("METRO-LINES {\"box\":\"{}\",\"forge\":\"{}\",\"burnt\":{}}", box.toShortString(), forge.toShortString(), MetroLines.burnt);
         if (MetroLines.burnt < 1) {
-            bad.add("the wind of heat passed him by at " + forge.toShortString() + " " + plan.quarter(forge.getX(), forge.getZ()));
+            bad.add("the wind of heat passed him by at " + forge.toShortString() + " " + plan.quarter(forge.getX(), forge.getZ()) + ", open " + MetroLines.open(l, forge) + ", health " + p.getHealth() + ", creative " + p.isCreative() + ", under " + p.getActiveEffects());
         }
         p.setPos(box.getX() + 2.5, box.getY(), box.getZ() + .5);
         MetroLaw.of(l).crime(l, Metro.PURGATORY, p, true);

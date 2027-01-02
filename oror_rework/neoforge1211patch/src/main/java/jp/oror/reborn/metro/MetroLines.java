@@ -278,6 +278,11 @@ final class MetroLines {
             if (b == null) {
                 return null;
             }
+            var way = b.getNavigation().createPath(to, 2);
+            if (i < 20 && (way == null || !way.canReach())) {           // (a house or a wall between: he would never come)
+                b.discard();
+                continue;
+            }
             b.addTag(BEARER);
             b.setBaby(false);
             b.setCustomName(Component.literal("§6担送兵"));
@@ -390,6 +395,16 @@ final class MetroLines {
 
     // ---- the wind of heat
 
+    /** No roof within a dozen blocks over that place. */
+    static boolean open(ServerLevel l, BlockPos p) {
+        for (int k = 2; k < 14; k++) {
+            if (!l.getBlockState(p.above(k)).getCollisionShape(l, p.above(k)).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     static void heat(ServerLevel l, MetroPlan plan, List<ServerPlayer> here, long t) {
         if (t >= WARN + HOT) {
             return;
@@ -398,10 +413,7 @@ final class MetroLines {
             if (p.isSpectator() || !plan.quarter(p.getBlockX(), p.getBlockZ()).equals("大鍛造区")) {
                 continue;
             }
-            boolean open = true;
-            for (int k = 2; k < 14 && open; k++) {
-                open = l.getBlockState(p.blockPosition().above(k)).isAir();
-            }
+            boolean open = open(l, p.blockPosition());
             if (t < WARN) {
                 if (t < 10) {
                     l.playSound(null, p.blockPosition(), SoundEvents.FIRE_AMBIENT, SoundSource.AMBIENT, 2F, .5F);

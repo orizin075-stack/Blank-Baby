@@ -743,6 +743,10 @@ final class MetroShadow {
         return SIGNS.values().stream().mapToInt(List::size).sum() + WATCH.size() * 1000;
     }
 
+    static String where() {
+        return (tester == null ? "" : tester.blockPosition().toShortString()) + " <- " + WATCH.stream().map(w -> w.blockPosition().toShortString() + (w.getNavigation().isDone() ? " still" : "")).toList();
+    }
+
     static BlockPos tallyAt(UUID id) {
         Run r = RUNS.get(id);
         return r == null ? null : r.at;
