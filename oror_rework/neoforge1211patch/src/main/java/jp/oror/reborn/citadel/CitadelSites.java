@@ -153,7 +153,7 @@ public final class CitadelSites {
                     continue;
                 }
                 Site probe = new Site((x >> 4) - CitadelData.HALF, (z >> 4) - CitadelData.HALF, 0, false);
-                if (nearStronghold(w, probe) || generated(regions, probe)) {
+                if (nearStronghold(w, probe, spawn) || generated(regions, probe)) {
                     continue;
                 }
                 coarse.add(new double[]{glance(w, probe.chunkX(), probe.chunkZ()), probe.chunkX(), probe.chunkZ()});
@@ -330,29 +330,74 @@ public final class CitadelSites {
             && a.chunkZ - m < b.chunkZ + SIZE + m && b.chunkZ - m < a.chunkZ + SIZE + m;
     }
 
-    private static boolean nearStronghold(World w, Site s) {
-        ChunkPos[] rings;
+    private static boolean nearStronghold(World w, Site s, BlockPos spawn) {
         synchronized (w.strongholds) {
             if (w.strongholds[0] == null) {
-                List<ChunkPos> all = new ArrayList<>();
-                for (Holder<StructureSet> set : w.structures.possibleStructureSets()) {
-                    if (set.value().placement() instanceof ConcentricRingsStructurePlacement p) {
-                        List<ChunkPos> l = w.structures.getRingPositionsFor(p);
-                        if (l != null) {
-                            all.addAll(l);
-                        }
-                    }
-                }
-                w.strongholds[0] = all.toArray(new ChunkPos[0]);
+                w.strongholds[0] = rings(w.structures, w.generator, w.random, spawn, FAR + (SIZE + CLEAR + 2) * 16);
             }
-            rings = w.strongholds[0];
         }
-        for (ChunkPos p : rings) {
+        for (ChunkPos p : w.strongholds[0]) {
             if (s.contains(p.x, p.z, CLEAR + 2)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * (r119, measured: making a world stood still for five to thirteen seconds here) The strongholds that may lie within so many blocks of a place, by the game's own way of finding them, each
+     * for itself. The game looks for all hundred and twenty-eight, out to twenty thousand blocks, and whoever asks for one of them waits for the last. CapitalLoadTest holds them against the game's own.
+     */
+    static ChunkPos[] rings(ChunkGeneratorStructureState structures, ChunkGenerator generator, RandomState random, BlockPos about, int within) {
+        List<ChunkPos> out = new ArrayList<>();
+        for (Holder<StructureSet> set : structures.possibleStructureSets()) {
+            if (!(set.value().placement() instanceof ConcentricRingsStructurePlacement p) || p.count() == 0) {
+                continue;
+            }
+            int count = p.count(), spread = p.spread(), far = p.distance(), inRing = 0, ring = 0;
+            net.minecraft.util.RandomSource r = net.minecraft.util.RandomSource.create();
+            r.setSeed(generator instanceof net.minecraft.world.level.levelgen.FlatLevelSource ? 0 : structures.getLevelSeed());
+            double angle = r.nextDouble() * Math.PI * 2;
+            for (int i = 0; i < count; i++) {
+                double d = 4 * far + far * ring * 6 + (r.nextDouble() - 0.5) * (far * 2.5);
+                int x = (int) Math.round(Math.cos(angle) * d), z = (int) Math.round(Math.sin(angle) * d);
+                net.minecraft.util.RandomSource own = r.fork();
+                if (Math.max(Math.abs(x * 16 + 8 - about.getX()), Math.abs(z * 16 + 8 - about.getZ())) <= within + 128) {
+                    var found = generator.getBiomeSource().findBiomeHorizontal(x * 16 + 8, 0, z * 16 + 8, 112, p.preferredBiomes()::contains, own, random.sampler());
+                    out.add(found == null ? new ChunkPos(x, z) : new ChunkPos(found.getFirst()));
+                }
+                angle += Math.PI * 2 / spread;
+                if (++inRing == spread) {
+                    ring++;
+                    inRing = 0;
+                    spread += 2 * spread / (ring + 1);
+                    spread = Math.min(spread, count - i);
+                    angle += r.nextDouble() * Math.PI * 2;
+                }
+            }
+        }
+        return out.toArray(new ChunkPos[0]);
+    }
+
+    /** (the trials) How many of the strongholds found so are the game's own, and how many are not. */
+    static int[] ringsHeld(ServerLevel level, int within) {
+        ChunkGeneratorStructureState st = level.getChunkSource().getGeneratorState();
+        List<ChunkPos> all = new ArrayList<>();
+        for (Holder<StructureSet> set : st.possibleStructureSets()) {
+            List<ChunkPos> l = set.value().placement() instanceof ConcentricRingsStructurePlacement p ? st.getRingPositionsFor(p) : null;
+            if (l != null) {
+                all.addAll(l);
+            }
+        }
+        int same = 0, other = 0;
+        for (ChunkPos p : rings(st, level.getChunkSource().getGenerator(), level.getChunkSource().randomState(), BlockPos.ZERO, within)) {
+            if (all.contains(p)) {
+                same++;
+            } else {
+                other++;
+            }
+        }
+        return new int[] {same, other, all.size()};
     }
 
     /**

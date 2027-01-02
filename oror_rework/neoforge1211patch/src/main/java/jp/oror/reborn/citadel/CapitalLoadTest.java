@@ -168,6 +168,13 @@ public final class CapitalLoadTest {
         } catch (RuntimeException ex) {
             LOG.error("CAPITAL-INTEGRITY failed", ex);
         }
+        long t0 = System.nanoTime();
+        int near = CitadelSites.rings(r.level.getChunkSource().getGeneratorState(), r.level.getChunkSource().getGenerator(), r.level.getChunkSource().randomState(), r.level.getSharedSpawnPos(),
+            CitadelSites.FAR + (CitadelSites.SIZE + CitadelSites.CLEAR + 2) * 16).length;
+        long t1 = System.nanoTime();
+        int[] held = CitadelSites.ringsHeld(r.level, 12000);               // (r119) the strongholds found one by one are the game's own
+        LOG.info("CITADEL-RINGS-RESULT {\"nearSpawn\":{},\"ms\":{},\"same\":{},\"other\":{},\"all\":{},\"failed\":\"{}\",\"pass\":{}}", near, (t1 - t0) / 1000000, held[0], held[1], held[2],
+            held[1] == 0 && held[0] >= 3 ? "" : "not the game's own strongholds", held[1] == 0 && held[0] >= 3);
         for (ChunkPos p : r.chunks) {
             CitadelChunkLoading.force(r.level, p.x, p.z, false);
         }
