@@ -46,6 +46,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("LionfishFluidGateMixin", "lionfishapi"),
         Map.entry("TaczRestMixin", "tacz"),
         Map.entry("FlatBiomeMixin", "biolith"),
+        Map.entry("DroneTellMixin", "sbwdroneconfig"),
+        Map.entry("ParachuteStageMixin", "superbwarfare"),
         Map.entry("IronsImbuePagesMixin", "irons_spellbooks"),
         Map.entry("MahouTradeMixin", "mahoutsukai"));
 

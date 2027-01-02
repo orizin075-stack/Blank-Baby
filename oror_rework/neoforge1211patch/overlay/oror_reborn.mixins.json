@@ -162,9 +162,11 @@
     "ChunkPeek",
     "SpawnStartsReadyMixin",
     "BiomeListAccess",
+    "DroneTellMixin",
     "FlatBiomeMixin",
     "TrackedCopyMixin",
     "UnloadOnceMixin",
+    "WallHurtOnceMixin",
     "RemoveBlockAccess",
     "BlockSearchMixin",
     "IronsRingOnceMixin",
@@ -179,6 +181,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "ParachuteStageMixin",
     "RadarRestMixin",
     "LeafRandomMixin",
     "NightfallDepthTargetMixin",
