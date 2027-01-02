@@ -40,9 +40,10 @@ final class MetroMachines {
     private static final class Spin {
         ServerLevel level;
         BlockPos at;
-        int stake, won, pot;
+        int stake, won, pot, free;
         int[] fell;
         long since;
+        boolean near, gift;
         final List<Entity> reels = new ArrayList<>();
     }
 
@@ -62,7 +63,36 @@ final class MetroMachines {
     private MetroMachines() {
     }
 
-    /** What one coin of that machine is. */
+    /** What one coin of that machine is: the canopy over it tells (r121): green copper 10, gold 50, amethyst 250, weeping obsidian 1000; where there is none, its number. */
+    static int coin(ServerLevel l, BlockPos p) {
+        BlockState c = l.getBlockState(p.above(2));
+        if (c.is(net.minecraft.world.level.block.Blocks.WAXED_OXIDIZED_CUT_COPPER)) {
+            return 10;
+        }
+        if (c.is(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)) {
+            return 50;
+        }
+        if (c.is(net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK)) {
+            return 250;
+        }
+        return c.is(net.minecraft.world.level.block.Blocks.CRYING_OBSIDIAN) ? 1000 : coin(p);
+    }
+
+    private static final String[] HUE = {"§a", "§e", "§d", "§5"};
+
+    /** What stands on a machine for him who looks at it. */
+    static String sign(ServerPlayer p, ServerLevel l, BlockPos at, boolean reels) {
+        int n = coin(l, at), k = n == 10 ? 0 : n == 50 ? 1 : n == 250 ? 2 : 3;
+        String by = reels ? SPINS.entrySet().stream().filter(e -> e.getValue().at.equals(at)).map(e -> l.getServer().getPlayerList().getPlayer(e.getKey())).filter(java.util.Objects::nonNull).map(q -> q.getGameProfile().getName()).findFirst().orElse(null) : null;
+        int free = MetroLaw.of(l).file(p.getUUID()).getInt("Free" + n);
+        return by != null ? "§7" + by + " さんが遊んでいます" : HUE[k] + (reels ? "回胴機" : "ビデオポーカー") + "　1" + (reels ? "回 " : "枚 ") + n + "枚" + (n > MetroChips.most(p, l) ? "　§8（銀の客から）" : reels && free > 0 ? "　§b無料であと" + free + "回" : "　§7右クリックで遊ぶ" + (reels ? "・しゃがんで配当" : ""));
+    }
+
+    static boolean spins(UUID id) {
+        return SPINS.containsKey(id);
+    }
+
+    /** By its number alone. */
     static int coin(BlockPos p) {
         int h = Math.floorMod((p.getX() / 5 * 31 + p.getZ() / 5 * 17 + p.getY()) * 7919 >> 3, 10);
         return COIN[h < 6 ? 0 : h < 9 ? 1 : 2];
@@ -81,12 +111,39 @@ final class MetroMachines {
     // ---- three reels
 
     static void spin(ServerPlayer p, ServerLevel l, BlockPos at, BlockState b) {
-        int n = Math.min(coin(at), MetroChips.most(p, l));
+        int n = coin(l, at);
         if (p.isShiftKeyDown()) {
-            p.sendSystemMessage(Component.literal("§e回胴機§f（1回 " + n + "枚）　同じ印が3つで 桜3倍・鐘8倍・星20倍・宝70倍・七500倍。桜が2つで1倍\n七が3つなら、街じゅうの賭け金がたまった§6大当たり（いま" + pot(l) + "枚）§fも：250枚の台は全額、50枚は5分の1、10枚は25分の1\n戻る割合は、大当たりを入れて平均およそ95％"));
+            p.sendSystemMessage(Component.literal("§e回胴機§f（1回 " + n + "枚）　同じ印が3つで 桜3倍・鐘8倍・星15倍＋§b無料" + MetroPlay.FREE + "回§f・宝70倍・七500倍。桜が2つで1倍\n七が3つなら、街じゅうの賭け金がたまった§6大当たり（いま" + pot(l) + "枚）§fも：250枚からの台は全額、50枚は5分の1、10枚は25分の1\n戻る割合は、大当たりを入れて平均およそ97％\n§a緑の屋根 10枚§f・§e金 50枚§f・§d紫 250枚§f・§5黒い涙 1000枚§f（銀の客から）\n§7回っているあいだにもう一度押すと、自動で10回まわす。もう一度で止まる"));
             return;
         }
-        if (SPINS.containsKey(p.getUUID()) || SPINS.values().stream().anyMatch(s -> s.at.equals(at)) || !MetroChips.stake(p, l, n)) {
+        Spin mine = SPINS.get(p.getUUID());
+        if (mine != null) {
+            if (mine.at.equals(at)) {
+                Integer left = AUTO.remove(p.getUUID());
+                if (left == null) {
+                    AUTO.put(p.getUUID(), 10);
+                }
+                p.displayClientMessage(Component.literal(left == null ? "§b自動で、あと10回まわします §7（もう一度押すと止まる）" : "§7自動を止めました"), true);
+            } else {
+                p.displayClientMessage(Component.literal("§7あなたは、ほかの台で遊んでいます"), true);
+            }
+            return;
+        }
+        ServerPlayer other = SPINS.entrySet().stream().filter(s -> s.getValue().at.equals(at)).map(s -> l.getServer().getPlayerList().getPlayer(s.getKey())).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+        if (other != null || SPINS.values().stream().anyMatch(s -> s.at.equals(at))) {
+            p.displayClientMessage(Component.literal("§7この台では、" + (other == null ? "ほかの人" : other.getGameProfile().getName() + " さん") + "が遊んでいます"), true);
+            return;
+        }
+        CompoundTag book = MetroLaw.of(l).file(p.getUUID());
+        boolean gift = book.getInt("Free" + n) > 0;
+        if (!gift && n > MetroChips.most(p, l)) {
+            p.displayClientMessage(Component.literal("§7" + n + "枚の台は、もっと賭けてきた客から（いまは1回" + MetroChips.most(p, l) + "枚まで）"), true);
+            return;
+        }
+        if (gift) {
+            book.putInt("Free" + n, book.getInt("Free" + n) - 1);
+            MetroLaw.of(l).setDirty();
+        } else if (!MetroChips.stake(p, l, n)) {
             return;
         }
         RandomSource r = l.getRandom();
@@ -94,6 +151,7 @@ final class MetroMachines {
         s.level = l;
         s.at = at;
         s.stake = n;
+        s.gift = gift;
         s.since = l.getGameTime();
         boolean sure = MetroRelic.lucky(p);
         for (int k = 0;; k++) {
@@ -103,14 +161,18 @@ final class MetroMachines {
                 break;
             }
         }
-        pot(l, pot(l) + Math.max(1, n / 50));
+        if (!gift) {
+            pot(l, pot(l) + Math.max(1, n / 50));
+        }
+        s.near = s.fell[0] == s.fell[1] && s.fell[0] > 0;               // (two alike: the third takes its time)
+        s.free = s.fell[0] == 2 && s.fell[1] == 2 && s.fell[2] == 2 ? MetroPlay.FREE : 0;
         if (s.fell[0] == 4 && s.fell[1] == 4 && s.fell[2] == 4) {
-            s.pot = (int) ((long) pot(l) * n / 250);
+            s.pot = (int) ((long) pot(l) * Math.min(n, 250) / 250);
             pot(l, pot(l) - s.pot);
         }
         Direction f = b.hasProperty(BlockStateProperties.FACING) ? b.getValue(BlockStateProperties.FACING) : Direction.SOUTH, a = f.getClockWise(Direction.Axis.Y);
         for (int i = 0; i < 3; i++) {
-            s.reels.add(MetroTaboo.show(l, reel(i), at.getX() + .5 + f.getStepX() * .56 + a.getStepX() * (i - 1) * .29, at.getY() + .55, at.getZ() + .5 + f.getStepZ() * .56 + a.getStepZ() * (i - 1) * .29));
+            s.reels.add(MetroTaboo.show(l, reel(i), at.getX() + .5 + f.getStepX() * .6 + a.getStepX() * (i - 1) * .36, at.getY() + .56, at.getZ() + .5 + f.getStepZ() * .6 + a.getStepZ() * (i - 1) * .36));
         }
         CompoundTag file = MetroLaw.of(l).file(p.getUUID());
         if (file.contains("OwedSpin")) {                                  // (from a turn the world was left in the middle of)
@@ -121,7 +183,7 @@ final class MetroMachines {
     }
 
     private static String reel(int sign) {
-        return String.format(Locale.ROOT, "{id:\"minecraft:item_display\",item:{id:\"minecraft:%s\",count:1},billboard:\"vertical\",view_range:.3f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.28f,.28f,.28f]}}", REEL[sign]);
+        return String.format(Locale.ROOT, "{id:\"minecraft:item_display\",item:{id:\"minecraft:%s\",count:1},billboard:\"vertical\",view_range:.3f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.36f,.36f,.36f]}}", REEL[sign]);
     }
 
     private static void set(Entity e, int sign) {
@@ -135,11 +197,11 @@ final class MetroMachines {
     }
 
     private static boolean turning(UUID id, Spin s, long now) {
-        int t = (int) (now - s.since);
-        if (t <= 30 && t % 3 == 0) {
+        int t = (int) (now - s.since), last = s.near ? 66 : 30;
+        if (t <= last && t % 3 == 0) {
             for (int i = 0; i < 3; i++) {
-                int stop = 12 + i * 9;
-                if (t <= stop) {
+                int stop = i == 2 ? last : 12 + i * 9;
+                if (t <= stop && (t < 36 || t % 6 == 0)) {
                     set(s.reels.get(i), t == stop ? s.fell[i] : (t / 3 * 2 + i * 3) % 5);
                     if (t == stop) {
                         s.level.playSound(null, s.at, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, .6F, 1.3F + i * .15F);
@@ -147,19 +209,32 @@ final class MetroMachines {
                 }
             }
             s.level.playSound(null, s.at, SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, .35F, 1.6F);
+            if (s.near && t > 21 && t < last) {                         // the two stand, the third still runs
+                s.level.playSound(null, s.at, SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.BLOCKS, .5F, .6F + (t - 21) * .03F);
+                s.level.sendParticles(s.fell[0] == 4 ? ParticleTypes.FLAME : ParticleTypes.END_ROD, s.at.getX() + .5, s.at.getY() + 1.2, s.at.getZ() + .5, 2, .5, .1, .5, .01);
+                ServerPlayer p = t == 24 ? s.level.getServer().getPlayerList().getPlayer(id) : null;
+                if (p != null) {
+                    p.displayClientMessage(Component.literal("§6§lリーチ！　§r§f" + MetroPlay.signs(s.fell).split("・")[0] + "が二つ……"), true);
+                }
+            }
         }
-        if (t == 31) {
+        if (t == last + 1) {
             int won = s.won + s.pot;
             MetroLaw.of(s.level).file(id).remove("OwedSpin");
             MetroChips.won(s.level, id, won);
-            MetroAudit.note(s.level, id, "REELS", s.stake, won, MetroPlay.signs(s.fell));
+            MetroAudit.note(s.level, id, "REELS", s.gift ? 0 : s.stake, won, MetroPlay.signs(s.fell) + (s.gift ? "（無料）" : ""));
+            if (s.free > 0) {
+                CompoundTag b = MetroLaw.of(s.level).file(id);
+                b.putInt("Free" + s.stake, b.getInt("Free" + s.stake) + s.free);
+                MetroLaw.of(s.level).setDirty();
+            }
             ServerPlayer p = s.level.getServer().getPlayerList().getPlayer(id);
             if (won > 0) {
                 s.level.playSound(null, s.at, won >= s.stake * 20 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, .8F, 1.3F);
                 s.level.sendParticles(ParticleTypes.WAX_ON, s.at.getX() + .5, s.at.getY() + .8, s.at.getZ() + .5, Math.min(60, 8 + won / s.stake), .4, .4, .4, .1);
             }
             if (p != null) {
-                p.displayClientMessage(Component.literal(won > 0 ? "§6" + won + "枚の払い戻し！　§8残り" + MetroChips.has(s.level, id) : "§7はずれ　§8残り" + MetroChips.has(s.level, id) + "　大当たり" + pot(s.level)), true);
+                p.displayClientMessage(Component.literal(s.free > 0 ? "§b§l星が三つ！　§r§6" + won + "枚と、" + s.stake + "枚の台を無料で" + s.free + "回" : won > 0 ? "§6" + won + "枚の払い戻し！　§8残り" + MetroChips.has(s.level, id) : "§7はずれ　§8残り" + MetroChips.has(s.level, id) + "　大当たり" + pot(s.level)), true);
                 if (won > s.stake) {
                     MetroPlay.points(p, s.level, Math.min(6, 1 + won / s.stake / 2));
                 }
@@ -168,12 +243,24 @@ final class MetroMachines {
                 }
             }
         }
-        if (t > 60) {
+        ServerPlayer p = s.level.getServer().getPlayerList().getPlayer(id);
+        boolean on = p != null && p.level() == s.level && p.distanceToSqr(s.at.getX() + .5, s.at.getY(), s.at.getZ() + .5) < 36;
+        int auto = on ? AUTO.getOrDefault(id, 0) : 0;
+        if (t > last + (auto > 0 ? 16 : 30)) {
             s.reels.forEach(Entity::discard);
+            if (auto > 0 && !p.isShiftKeyDown()) {
+                AGAIN.put(id, s);
+            } else {
+                AUTO.remove(id);
+            }
             return true;
         }
         return false;
     }
+
+    /** Turns still to be made for him who let the machine run by itself; and the machine at which the next of them begins. */
+    private static final Map<UUID, Integer> AUTO = new HashMap<>();
+    private static final Map<UUID, Spin> AGAIN = new HashMap<>();
 
     // ---- five cards
 
@@ -182,7 +269,7 @@ final class MetroMachines {
         if (h == null || !h.at.equals(at) && (h.cards == null || h.drawn)) {
             HANDS.put(p.getUUID(), h = new Hand());
             h.at = at;
-            h.coin = Math.min(coin(at), MetroChips.most(p, l) / 5);
+            h.coin = Math.min(coin(l, at), MetroChips.most(p, l) / 5);
         }
         hand(p, l, h);
     }
@@ -344,6 +431,8 @@ final class MetroMachines {
             }
         });
         SPINS.clear();
+        AUTO.clear();
+        AGAIN.clear();
         HANDS.clear();
         MARKS.clear();
         KENO.clear();
@@ -353,6 +442,21 @@ final class MetroMachines {
         if (!SPINS.isEmpty()) {
             long now = l.getGameTime();
             SPINS.entrySet().removeIf(e -> e.getValue().level == l && turning(e.getKey(), e.getValue(), now));
+            AGAIN.forEach((id, s) -> {
+                ServerPlayer p = l.getServer().getPlayerList().getPlayer(id);
+                int left = AUTO.getOrDefault(id, 0);
+                AUTO.remove(id);
+                if (p != null && left > 0) {
+                    spin(p, l, s.at, l.getBlockState(s.at));
+                    if (left > 1 && SPINS.containsKey(id)) {
+                        AUTO.put(id, left - 1);
+                    }
+                }
+            });
+            AGAIN.clear();
+        }
+        if (l.getGameTime() % 10 == 4) {
+            MetroPlay.looks(l);
         }
     }
 
@@ -368,7 +472,7 @@ final class MetroMachines {
         if (s == null || s.reels.size() != 3) {
             bad.add("the reels: " + s);
         } else {
-            for (int t = 0; t <= 61; t++) {
+            for (int t = 0; t <= 97; t++) {
                 turning(id, s, s.since + t);
             }
             int now = MetroChips.has(l, id);

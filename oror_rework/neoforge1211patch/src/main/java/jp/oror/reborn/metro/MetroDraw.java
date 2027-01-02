@@ -82,6 +82,10 @@ final class MetroDraw {
         return f.getInt("DrawFor") == next(l) ? f.getIntArray("DrawHas") : new int[0];
     }
 
+    static int held(UUID id, ServerLevel l) {
+        return tickets(id, l).length;
+    }
+
     static void buy(ServerPlayer p, ServerLevel l, int n) {
         int[] has = tickets(p.getUUID(), l);
         if (PERIOD - l.getGameTime() % PERIOD < 60 || has.length + n > MOST) {

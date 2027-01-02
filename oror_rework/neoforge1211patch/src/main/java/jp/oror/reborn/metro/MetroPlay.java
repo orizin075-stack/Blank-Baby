@@ -36,7 +36,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroPlay {
     private static final String[] SIGN = {"桜", "鐘", "星", "宝", "七"};
-    private static final int[] CHANCE = {34, 26, 20, 13, 7}, PAYS = {3, 8, 20, 70, 500};
+    private static final int[] CHANCE = {34, 26, 20, 13, 7}, PAYS = {3, 8, 15, 70, 500};
+    /** Three stars give fifteen and five turns on the house: together worth what twenty were. */
+    static final int FREE = 5;
     private static final Set<UUID> LOW = new HashSet<>();
 
     private MetroPlay() {
@@ -50,6 +52,26 @@ public final class MetroPlay {
         }
         BlockPos at = e.getPos();
         BlockState s = e.getLevel().getBlockState(at);
+        int work = MetroToil.bench(e.getLevel(), at, s) ? 1 : MetroToil.mains(e.getLevel(), at, s) ? 2 : MetroToil.beam(e.getLevel(), at, s) ? 3 : 0;
+        if (work > 0) {                                                 // (r121: the levers and the button that are the city's own)
+            if (e.getEntity() instanceof ServerPlayer p) {
+                if (work == 1) {
+                    MetroToil.pull(p, p.serverLevel(), at);
+                } else if (work == 2) {
+                    MetroMire.cut(p, p.serverLevel());
+                } else {
+                    MetroMire.pins(p, p.serverLevel());
+                }
+            }
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+        if (s.is(Blocks.IRON_DOOR) && e.getEntity() instanceof ServerPlayer p && MetroToil.door(p, p.serverLevel(), MetroHouse.plan(p.serverLevel()), at)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
         int game = game(e, at, s);
         if (game == 0) {
             return;
@@ -71,12 +93,29 @@ public final class MetroPlay {
 
     /** 1 a machine, 3 a table; 0 nothing one plays at. */
     private static int game(PlayerInteractEvent.RightClickBlock e, BlockPos at, BlockState s) {
+        return game(e.getLevel(), at, s);
+    }
+
+    /** Whoever stands before a machine and looks at it is told what it is and what it takes. */
+    static void looks(ServerLevel l) {
+        for (ServerPlayer p : l.players()) {
+            if (p.isSpectator() || p.containerMenu != p.inventoryMenu || !(p.pick(3.6, 1F, false) instanceof net.minecraft.world.phys.BlockHitResult h) || h.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                continue;
+            }
+            BlockState s = l.getBlockState(h.getBlockPos());
+            if (game(l, h.getBlockPos(), s) == 1 && !MetroMachines.spins(p.getUUID())) {
+                say(p, MetroMachines.sign(p, l, h.getBlockPos(), s.is(Blocks.OBSERVER)));
+            }
+        }
+    }
+
+    private static int game(net.minecraft.world.level.Level l, BlockPos at, BlockState s) {
         if (s.is(Blocks.OBSERVER) || s.is(Blocks.DISPENSER)) {
-            BlockState over = e.getLevel().getBlockState(at.above());
+            BlockState over = l.getBlockState(at.above());
             return over.is(Blocks.REDSTONE_LAMP) || over.is(Blocks.SEA_LANTERN) || over.is(Blocks.OCHRE_FROGLIGHT) || over.is(Blocks.PEARLESCENT_FROGLIGHT) || over.is(Blocks.VERDANT_FROGLIGHT) || over.is(Blocks.SHROOMLIGHT) ? 1 : 0;
         }
         BlockPos on = s.is(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE) || s.is(Blocks.RED_CARPET) || s.is(Blocks.BLACK_CARPET) || s.is(Blocks.GREEN_CARPET) ? at.below() : null;
-        if (on != null && e.getLevel().getBlockState(on).is(net.minecraft.tags.BlockTags.PLANKS)) {
+        if (on != null && l.getBlockState(on).is(net.minecraft.tags.BlockTags.PLANKS)) {
             return 3;
         }
         return 0;
@@ -185,6 +224,9 @@ public final class MetroPlay {
         if (!p.isShiftKeyDown()) {
             LOW.remove(p.getUUID());
         } else if (LOW.add(p.getUUID()) && p.onGround()) {
+            MetroDealer.bend(p, p.serverLevel());
+            MetroWell.sneak(p, p.serverLevel());
+            MetroMire.knock(p, p.serverLevel());
             lift(p, -1);
         }
     }

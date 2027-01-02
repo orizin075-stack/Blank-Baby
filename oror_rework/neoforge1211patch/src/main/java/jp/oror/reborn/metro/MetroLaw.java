@@ -71,6 +71,16 @@ public final class MetroLaw extends SavedData {
         return this.files.computeIfAbsent(id, k -> new CompoundTag());
     }
 
+    /** Who has chips, the richest first (those the city has never seen by name are left out). */
+    List<Map.Entry<UUID, CompoundTag>> rich() {
+        return this.files.entrySet().stream().filter(e -> e.getValue().contains("Name") && (e.getValue().getInt("Chips") > 0 || e.getValue().getInt("Laid") > 0)).sorted((a, b) -> Integer.compare(b.getValue().getInt("Chips"), a.getValue().getInt("Chips"))).toList();
+    }
+
+    void forget(UUID id) {
+        this.files.remove(id);
+        setDirty();
+    }
+
     public int alarm() {
         return this.alarm;
     }

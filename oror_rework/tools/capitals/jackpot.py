@@ -257,7 +257,7 @@ def play(c, T):
     wall = lambda d, u: [*UNDER, (0, 0, 'polished_andesite'), *([(1, 1, ('red' if u % 8 < 4 else 'white') + '_concrete'), *([(2, 4, 'polished_blackstone_wall'), (5, 5, 'sea_lantern')] if u % 24 == 0 else [])] if d == 6 else [])]
     c.stroke(line, [[ice(d, u) if d < 6 else wall(d, u) for u in range(48)] for d in range(9)], 0, closed=True, kind=5, on=[6]); c.draw('icegate', VN.icegate()); c.draw('iceshed', VN.iceshed()); c.stand('icegate', X, G, Z + 47, 3); c.stand('iceshed', X - 8, G, Z + 24 + 2, 0) if False else None
     for a, b in ((-4, -24), (52, 18)): c.stand('palm', X + a + 14, G, Z + b, 0)
-    long = [0]; [long.append(long[-1] + math.hypot(line[(i + 1) % len(line)][0] - line[i][0], line[(i + 1) % len(line)][1] - line[i][1])) for i in range(len(line))]; gates = []; at0 = min(range(len(line)), key=lambda i: math.hypot(line[i][0] - X, line[i][1] - Z - 47)); N = 16
+    long = [0]; [long.append(long[-1] + math.hypot(line[(i + 1) % len(line)][0] - line[i][0], line[(i + 1) % len(line)][1] - line[i][1])) for i in range(len(line))]; gates = []; at0 = min(range(len(line)), key=lambda i: math.hypot(line[i][0] - X, line[i][1] - Z - 47)); N = 48
     for k in range(N): want = (long[at0] + long[-1] * k / N) % long[-1]; i = max(j for j in range(len(line)) if long[j] <= want); gates += [round(line[i][0]), round(line[i][1])]
     c.marks['ice'] = [G + 1, X, Z + 47, *gates]; print('the track of ice is', round(long[-1]), 'long')
     c.stand('iceshed', X + 24, G, Z + 24, 2); c.marks['ice_desk'] = [2, X + 24, G + 1, Z + 24 - 5]

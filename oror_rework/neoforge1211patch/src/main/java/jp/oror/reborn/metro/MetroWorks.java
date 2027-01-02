@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED, MIRE, TOIL, PRESS, STONE, DEALER, KETTLE, GREEN, WATCH, ICE, LEAP, WELL, SUITS, RICH, LOUNGE }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -140,6 +140,23 @@ public final class MetroWorks {
         add(c, Kind.BOARD, "都市連動の挑戦掲示板", -100, 90, "");
         add(c, Kind.NEWS, "王冠広場の大抽選盤", 20, 128, "");
         add(c, Kind.MUSIC, "大通りの楽団", 23, 340, "swing");
+        // r121: each in its own house, where the plan has marked its desk; the dealer wherever he stands this time
+        add(c, Kind.MIRE, "底なし沼の受付", 0, 0, "@mire_desk");
+        add(c, Kind.TOIL, "ねじ工場の帳場", 0, 0, "@screws_desk");
+        add(c, Kind.PRESS, "玉の型", 0, 0, "@screws_press");
+        add(c, Kind.STONE, "石割り広場", 0, 0, "@stones_desk");
+        add(c, Kind.DEALER, "……", 0, 0, "~");
+        add(c, Kind.KETTLE, "舟小屋の釜", 0, 0, "@hut_desk");
+        add(c, Kind.GREEN, "緑の家", 0, 0, "@green_desk");
+        add(c, Kind.WATCH, "夜警の詰所", 0, 0, "@watch_desk");
+        add(c, Kind.ICE, "氷上の舟の受付", 0, 0, "@ice_desk");
+        add(c, Kind.LEAP, "跳び渡りの受付", 0, 0, "@leaps_desk");
+        add(c, Kind.WELL, "度胸の井戸の受付", 0, 0, "@wells_desk");
+        add(c, Kind.LOUNGE, "会員ラウンジ", 0, 0, "@port_lounge");
+        add(c, Kind.SUITS, "色合わせの卓・王冠広場", 44, 124, "");
+        add(c, Kind.SUITS, "色合わせの卓・ストリップ南", 23, 650, "");
+        add(c, Kind.SUITS, "色合わせの卓・旧市街", 14, -890, "");
+        add(c, Kind.RICH, "長者番付", -36, 118, "");
         goods("bazaar", "netherite_scrap*1=36", "gold_block*1=9", "golden_apple*1=10", "enchanted_golden_apple*1=180", "diamond*2=26", "magma_cream*4=5", "blaze_rod*4=9", "ghast_tear*1=12", "netherite_upgrade_smithing_template*1=90");
         goods("dyes", "golden_helmet*1=6", "golden_chestplate*1=9", "golden_leggings*1=8", "golden_boots*1=5", "red_dye*16=3", "orange_dye*16=3", "crimson_hyphae*32=5", "shroomlight*16=6", "gilded_blackstone*16=8");
         goods("kitchen", "cooked_porkchop*16=5", "cooked_beef*16=5", "mushroom_stew*1=1", "golden_carrot*16=9", "crimson_fungus*8=3", "honey_bottle*4=4", "baked_potato*32=5");
@@ -175,11 +192,20 @@ public final class MetroWorks {
     private static final Map<String, List<Entity>> SIGNS = new HashMap<>();
     private static final Map<Metro, BlockPos> MATCH = new EnumMap<>(Metro.class);
     private static final String SIGN = "oror_metro_work_";
+    /** Which of the city's times it is: the dealer moves with it. */
+    static int shift;
 
     /** The nearest free piece of street or square to where it is wanted, by the plan alone (nothing need be loaded). */
     static BlockPos at(MetroPlan plan, Work w) {
         if (w.kind == Kind.MATCH) {
             return null;
+        }
+        if (w.of.startsWith("@")) {
+            int[] m = plan.mark(w.of.substring(1));
+            return m == null ? null : new BlockPos(m[1], m[2], m[3]);
+        }
+        if (w.of.equals("~")) {
+            return AT.computeIfAbsent(w.id() + shift, k -> MetroDealer.at(plan, shift));
         }
         if (AT.containsKey(w.id())) {
             return AT.get(w.id());
@@ -228,6 +254,25 @@ public final class MetroWorks {
         return true;
     }
 
+    /** Open ground to lay something down on: a street or a square (or, lawn, grass), three by three of it level and bare; null if it is none. */
+    static BlockPos ground(MetroPlan plan, int x, int z, boolean lawn) {
+        int h = Integer.MIN_VALUE;
+        for (int a = -1; a <= 1; a++) {
+            for (int b = -1; b <= 1; b++) {
+                MetroPlan.Tile t = plan.tile(x + a, z + b);
+                if (t == null) {
+                    return null;
+                }
+                int q = plan.index(x + a, z + b), k = t.k()[q];
+                if (k != (lawn ? 6 : 1) && (lawn || k != 4 && k != 5) || wet(plan, t.c()[q]) || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
+                    return null;
+                }
+                h = t.h()[q];
+            }
+        }
+        return new BlockPos(x, h + 1, z);
+    }
+
     private static boolean wet(MetroPlan plan, int column) {
         int[] w = plan.column(column);
         boolean floor = w.length == 0;
@@ -260,7 +305,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block", "heavy_core", "iron_nugget", "piston", "tuff", "ender_eye", "cauldron", "glowstone_dust", "shield", "birch_boat", "rabbit_foot", "raw_gold", "lime_concrete", "golden_helmet", "amethyst_shard"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -278,7 +323,7 @@ public final class MetroWorks {
             BlockPos at = p;
             List<Entity> have = SIGNS.computeIfAbsent(w.id(), k -> new ArrayList<>());
             have.removeIf(Entity::isRemoved);
-            boolean near = l.players().stream().anyMatch(q -> q.distanceToSqr(at.getX(), at.getY(), at.getZ()) < (have.isEmpty() ? 48 * 48 : 72 * 72));
+            boolean near = l.players().stream().anyMatch(q -> q.distanceToSqr(at.getX(), at.getY(), at.getZ()) < (have.isEmpty() ? 48 * 48 : 72 * 72)) && (have.isEmpty() || have.get(0).blockPosition().distSqr(at) < 9);
             if (!near || have.size() < 5) {
                 have.forEach(Entity::discard);
                 have.clear();
@@ -418,7 +463,7 @@ public final class MetroWorks {
     static void use(ServerPlayer p, ServerLevel l, Work w) {
         MetroLaw law = MetroLaw.of(l);
         boolean sought = law.sought(l, p.getUUID());
-        if (sought && w.kind != Kind.RIDE) {
+        if (sought && w.kind != Kind.RIDE && w.kind != Kind.WATCH) {
             p.displayClientMessage(Component.literal("§c追われている者には、どの窓口も口を閉ざす"), true);
             return;
         }
@@ -460,6 +505,20 @@ public final class MetroWorks {
             case CARD -> MetroCard.open(p, l, w);
             case SUITE -> MetroCard.suite(p, l, w);
             case DEED -> MetroDeeds.open(p, l, w);
+            case MIRE -> MetroMire.open(p, l);
+            case TOIL -> MetroToil.desk(p, l);
+            case PRESS -> MetroToil.press(p, l);
+            case STONE -> MetroStones.open(p, l);
+            case DEALER -> MetroDealer.open(p, l);
+            case KETTLE -> MetroDealer.kettle(p, l);
+            case GREEN -> MetroDealer.green(p, l);
+            case WATCH -> MetroDealer.desk(p, l);
+            case ICE -> MetroSport.ice(p, l);
+            case LEAP -> MetroSport.leap(p, l);
+            case WELL -> MetroWell.open(p, l);
+            case SUITS -> MetroSuits.open(p, l);
+            case RICH -> MetroBoard.rich(p, l);
+            case LOUNGE -> MetroBoard.lounge(p, l);
         }
     }
 
@@ -842,6 +901,14 @@ public final class MetroWorks {
             MetroMachines.tick(l);
             MetroAuction.tick(l);
             MetroShadow.tick(l, g.plan());
+            shift = MetroHouse.shift(l);
+            MetroMire.tick(l, g.plan());
+            MetroToil.tick(l, g.plan());
+            MetroStones.tick(l, g.plan());
+            MetroDealer.tick(l, g.plan());
+            MetroSport.tick(l, g.plan());
+            MetroWell.tick(l, g.plan());
+            MetroBoard.tick(l);
         } else if (m == Metro.PURGATORY) {
             MetroLines.tick(l, g.plan());
         } else {

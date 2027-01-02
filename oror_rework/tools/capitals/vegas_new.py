@@ -84,7 +84,9 @@ def mire():
             d.set(x, y, -23, 'purple_concrete' if (x + y) % 9 else 'amethyst_block')
             if abs(x) == 7 or y == 30: d.box(x, y, -22, x, y, -19, 'gold_block')
             elif y > 16 and (y % 2 == 0) and (x + (y // 2) % 2) % 2 == 0: d.set(x, y, -22, ROD('south'))
-            if abs(x) < 7 and y < 30: d.set(x, y, -19, 'glass')
+            if abs(x) < 7 and 15 < y < 30: d.set(x, y, -19, 'glass')
+    for x in range(-6, 7):
+        for z in (-22, -21, -20): d.set(x, 13, z, 'blue_ice' if abs(x) < 2 else 'gold_block' if abs(x) == 2 else 'black_concrete')
     for x in range(-9, 10): d.set(x, 31, -20, 'gold_block'); abs(x) < 7 and d.set(x, 32 + (2 if abs(x) < 3 else 1 if abs(x) < 5 else 0), -20, 'amethyst_block'); abs(x) < 7 and [d.set(x, v, -20, WARM) for v in range(32, 32 + (2 if abs(x) < 3 else 1 if abs(x) < 5 else 0))]
     for i, (y, z) in enumerate(((13, -19), (10, -15), (7, -11))):
         for x in range(-7, 8):
@@ -267,17 +269,17 @@ def leaps():
         P.append((x, y, z))
     x, y, z = -5, 1, S - 6; z -= 1; step(x, y, z, 'lime_concrete', 1)
     hues = ['orange_concrete', 'yellow_concrete', 'white_concrete', 'light_blue_concrete']
-    for i in range(18): z -= 3 if i % 3 else 4; x += (1, -1, 0)[i % 3]; y += i % 4 == 1; step(x, y, z, hues[i % 4], 0) if z > N + 9 else None
-    z = N + 7; y += 1; step(-4, y, z, 'lime_concrete', 1); way.append((-4, y + 1, z)); x = -1
+    i = 0
+    while z > N + 13: up = i % 4 == 1; z -= 3 if up or i % 3 else 4; x += (1, -1, 0)[i % 3]; y += up; step(x, y, z, hues[i % 4], 0); i += 1
+    z -= 4; y += 1; step(-4, y, z, 'lime_concrete', 1); way.append((-4, y + 1, z)); x = -1
     for i, k in enumerate(('slime_block', 'honey_block', 'orange_concrete', 'blue_ice')): step(x + i * 2, y + (i > 1), z + (i % 2), k)
-    y += 2; x = 6; step(x, y, z + 1, 'lime_concrete', 1); way.append((x, y + 1, z + 1)); z += 2
-    for i in range(19):
-        z += 3 if i % 4 else 4; x = 6 - (i * 5) % 4; y += i % 5 == 2
-        if z > S - 10: break
-        if i % 5 == 3: d.set(x, y, z, 'chain[axis=y,waterlogged=false]') if False else step(x, y, z, 'polished_blackstone_wall' if False else 'magenta_concrete')
-        elif i % 5 == 4: step(x, y, z, 'birch_fence'); d.set(x, y - 1, z, 'birch_planks')
-        else: step(x, y, z, hues[(i + 1) % 4])
-    step(4, y + 1, S - 8, 'gold_block', 1); d.box(3, 0, S - 9, 5, y, S - 7, 'air') if False else None; end = (4, y + 2, S - 8); d.set(3, y + 2, S - 9, WARM); d.set(5, y + 2, S - 9, WARM)
+    y += 2; x = 7; step(x, y, z + 1, 'lime_concrete', 1); way.append((x, y + 1, z + 1)); z += 2; i = 0
+    while z < S - 14:                                                   # and back, each stone within a running jump of the last: no more than three of air, and but two and a half where it climbs
+        up = i % 5 == 2; z += 3 if up or i % 2 else 4; x = (6, 5, 4, 5, 6, 7)[i % 6]; y += up
+        if i % 5 == 4: step(x, y, z, 'birch_fence'); d.set(x, y - 1, z, 'birch_planks')
+        else: step(x, y, z, 'magenta_concrete' if i % 5 == 3 else hues[(i + 1) % 4])
+        i += 1
+    z += 4; step(x, y, z, 'gold_block', 1); end = (x, y + 1, z); [d.set(x + a, y + 1, z + 1, WARM) for a in (-1, 1)]
     for p in P:                                                         # every stone hangs from the roof on a thin chain, so that none floats
         top = H + round(5 * math.cos(p[0] / W * 1.5))
         k = nm(d.get(*p)); a = (p[0], p[2]); q = (1 if k in ('lime_concrete', 'gold_block') else 0)
@@ -289,10 +291,13 @@ def leaps():
     for v in range(1, 1): pass
     for k in range(20, 20): pass
     letters(d, 'LEAP', 0, 9, S + 1, AMBER)
-    MARK['leaps'] = dict(start=(-5, 2, S - 7), stops=way, end=end, desk=(0, 1, S - 3)); return d.done()
+    MARK['leaps_way'] = P; MARK['leaps'] = dict(start=(-5, 2, S - 7), stops=way, end=end, desk=(0, 1, S - 3)); return d.done()
 
 
 # ======================================================================================================= the wells of daring
+ORE = ('raw_gold_block', 'deepslate_gold_ore', 'deepslate_emerald_ore', 'deepslate_diamond_ore', 'deepslate_lapis_ore', 'deepslate_redstone_ore[lit=false]')
+
+
 def wells():
     """A round house over four shafts, each with its pillar of treasure; water at the bottom, which nobody sees from above."""
     d = D(13); R = 15
@@ -317,7 +322,7 @@ def wells():
         for a in range(-2, 3):
             for b in range(-2, 3):
                 if max(abs(a), abs(b)) == 2: d.set(cx + a, 1, cz + b, ('red', 'yellow', 'lime', 'light_blue')[i] + '_carpet')
-        d.box(cx, -23, cz, cx, 0, cz, 'deepslate'); MARK['wells']['tops'].append((cx, 1, cz)); drop(d, cx, 15, cz, 4, COOL); [d.set(cx + a, 0, cz + b, COOL) for a in (-3, 3) for b in (-3, 3)]
+        [d.set(cx, y, cz, ORE[-y % 6]) for y in range(-23, 1)]; MARK['wells']['tops'].append((cx, 1, cz)); drop(d, cx, 15, cz, 4, COOL); [d.set(cx + a, 0, cz + b, COOL) for a in (-3, 3) for b in (-3, 3)]
     for x in range(-2, 3): d.set(x, 1, 8, 'dark_prismarine'); d.set(x, 2, 8, sb('prismarine_brick' if False else 'smooth_quartz')) if x % 2 else d.set(x, 2, 8, 'lantern[hanging=false,waterlogged=false]')
     for x in (-1, 0, 1): [d.set(x, v, z, 'air') for v in (1, 2, 3) for z in (14, 15)]; d.set(x, 4, 15, 'gold_block')
     for a in range(-5, 6): d.set(a, 5, 16, 'dark_prismarine'); d.set(a, 5, 17, 'dark_prismarine'); a % 2 and d.set(a, 4, 16, COOL)

@@ -18,8 +18,10 @@ final class MetroAudit {
     }
 
     private static final Of[] ALL = {new Of("ROULETTE", "ルーレット", Items.RED_CONCRETE, "97.3"), new Of("WHEEL", "大当たりの輪", Items.NETHER_STAR, "78〜89"), new Of("TWENTYONE", "二十一", Items.BLACK_DYE, "およそ99"), new Of("BACCARAT", "バカラ", Items.BLUE_CONCRETE, "98.7〜99（引き分け86）"),
-        new Of("HOLDEM", "ホールデム", Items.RED_DYE, "およそ98"), new Of("SICBO", "大小", Items.BONE, "97.2（小さな欄は87〜98）"), new Of("CRAPS", "クラップス", Items.BONE_MEAL, "98.6（小さな欄は83〜97）"), new Of("REELS", "回胴機", Items.BELL, "およそ95"), new Of("CARDS", "ビデオポーカー", Items.PAPER, "およそ99"),
-        new Of("KENO", "数字の家", Items.WHITE_CONCRETE, "およそ92")};
+        new Of("HOLDEM", "ホールデム", Items.RED_DYE, "およそ98"), new Of("SICBO", "大小", Items.BONE, "97.2（小さな欄は87〜98）"), new Of("CRAPS", "クラップス", Items.BONE_MEAL, "98.6（小さな欄は83〜97）"), new Of("REELS", "回胴機", Items.BELL, "およそ97"), new Of("CARDS", "ビデオポーカー", Items.PAPER, "およそ99"),
+        new Of("KENO", "数字の家", Items.WHITE_CONCRETE, "およそ92"),
+        new Of("SUITS", "色合わせ", Items.LIME_CONCRETE, "腕しだい（四人が互角なら92.5）"), new Of("HILO", "数字の上下", Items.COMPARATOR, "97（一度ごと）"), new Of("STONE", "石割り", Items.TUFF, "95（売れば91）"), new Of("WELL", "度胸の井戸", Items.RAW_GOLD, "いちばんうまく降りて96"), new Of("ICE", "氷上の舟", Items.BIRCH_BOAT, "腕しだい"),
+        new Of("LEAP", "跳び渡り", Items.RABBIT_FOOT, "腕しだい"), new Of("MIRE", "底なし沼", Items.HEAVY_CORE, "台しだい（受付に、いまの見込みが出ています）")};
 
     private MetroAudit() {
     }
@@ -56,7 +58,7 @@ final class MetroAudit {
             for (int k = 0; k < last.size(); k++) {
                 says.add("§8" + last.getString(k));
             }
-            q.add(new MetroMenu.Choice(i < 5 ? 2 + i : 6 + i, MetroMenu.icon(new ItemStack(o.icon), "§e" + o.name, says.toArray(String[]::new)), t -> {
+            q.add(new MetroMenu.Choice(i < 9 ? i : i < 18 ? i : 9 + i, MetroMenu.icon(new ItemStack(o.icon), "§e" + o.name, says.toArray(String[]::new)), t -> {
             }));
         }
         MetroWorks.chose(q, 22, new ItemStack(Items.WRITTEN_BOOK), "§f監査の決まり", "結果は、賭けた瞬間に決まって帳簿に残る。映像はあとから流れるだけ\n途中で街を出ても、勝ち分は次に来たときに戻る\n回数が少ないうちは、割合は大きくぶれます\nいまのたまり金（七が三つ） " + MetroMachines.pot(l) + "枚\n\n§c訴えの鐘：" + MetroCheat.hint(l), t -> {

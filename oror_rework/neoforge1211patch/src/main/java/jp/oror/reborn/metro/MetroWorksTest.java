@@ -49,7 +49,9 @@ public final class MetroWorksTest {
                 MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
                 for (MetroWorks.Work w : MetroWorks.ALL.get(m)) {
                     BlockPos p = MetroWorks.at(plan, w);
-                    if (p != null) {
+                    if (p != null && (w.of().startsWith("@") || w.of().equals("~"))) {
+                        l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
+                    } else if (p != null) {
                         l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
                         off = Math.max(off, (int) Math.hypot(p.getX() - w.x(), p.getZ() - w.z()));
                         if (Math.hypot(p.getX() - w.x(), p.getZ() - w.z()) > 60) {
@@ -65,6 +67,15 @@ public final class MetroWorksTest {
                 for (int i = 0; i < 96; i++) {
                     var q = MetroRace.on(of, i / 96.0, 2);
                     j.setChunkForced((int) Math.floor(q.x) >> 4, (int) Math.floor(q.z) >> 4, true);
+                }
+            }
+            MetroPlan city = ((MetroGenerator) j.getChunkSource().getGenerator()).plan();
+            for (String k : HOUSES) {                                  // (r121: the new houses, whole)
+                int[] m = city.mark(k);
+                for (int x = -4; m != null && x <= 4; x++) {
+                    for (int z = -4; z <= 4; z++) {
+                        j.setChunkForced((m[1] >> 4) + x, (m[3] >> 4) + z, true);
+                    }
                 }
             }
             return 1;
@@ -84,6 +95,7 @@ public final class MetroWorksTest {
                 }
                 courses(j);
                 table(j);
+                plays(j);
                 shadow(j);
                 lines(Metro.PURGATORY.level(server));
                 lamps(Metro.TERMINUS.level(server));
@@ -145,6 +157,38 @@ public final class MetroWorksTest {
     }
 
     private static final List<Entity> MEN = new ArrayList<>();
+    private static final List<String> HOUSES = List.of("mire_desk", "screws_desk", "stones_desk", "watch_desk", "wells_desk", "leaps_desk", "ice_desk", "hut_desk", "green_desk");
+
+    /** r121: every new thing of the city of play, each played through by its own check. */
+    private static void plays(ServerLevel l) {
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
+        p.getInventory().clearContent();
+        MetroChips.add(l, ID, 20000);
+        MetroLaw.of(l).pardon(ID);
+        java.util.Map<String, java.util.function.Supplier<List<String>>> all = new java.util.LinkedHashMap<>();
+        all.put("mire", () -> MetroMire.play(p, l, plan));
+        all.put("toil", () -> MetroToil.play(p, l, plan));
+        all.put("stones", () -> MetroStones.play(p, l, plan));
+        all.put("dealer", () -> MetroDealer.play(p, l, plan));
+        all.put("sport", () -> MetroSport.play(p, l, plan));
+        all.put("well", () -> MetroWell.play(p, l, plan));
+        all.put("suits", () -> MetroSuits.play(p, l));
+        all.put("board", () -> MetroBoard.play(p, l));
+        all.forEach((k, v) -> {
+            long t = System.nanoTime();
+            List<String> bad;
+            try {
+                bad = v.get();
+            } catch (RuntimeException ex) {
+                LOG.error("METRO-PLAY " + k, ex);
+                bad = List.of(k + ": " + ex.toString().replace('"', '\''));
+            }
+            LOG.info("METRO-PLAY {\"what\":\"{}\",\"bad\":{},\"ms\":{}}", k, bad.size(), (System.nanoTime() - t) / 1000000);
+            FAILED.addAll(bad);
+        });
+        p.removeAllEffects();
+    }
 
     private static void watch() {
         MetroWatch.leaps = MetroWatch.shots = MetroWatch.hits = MetroWatch.relieved = 0;

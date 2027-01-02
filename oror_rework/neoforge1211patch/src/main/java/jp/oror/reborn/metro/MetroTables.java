@@ -140,6 +140,16 @@ final class MetroTables {
     public static void over(net.neoforged.neoforge.event.server.ServerStoppingEvent e) {
         MetroTourney.over(e.getServer());
         MetroMachines.over(e.getServer());
+        MetroMire.over();
+        MetroToil.over();
+        MetroStones.over();
+        MetroDealer.over();
+        MetroSport.over();
+        MetroWell.over();
+        MetroBoard.over();
+        if (Metro.JACKPOT.level(e.getServer()) != null) {
+            MetroSuits.over(Metro.JACKPOT.level(e.getServer()));
+        }
         MetroAuction.over();
         SEATS.clear();
         SIGNS.clear();

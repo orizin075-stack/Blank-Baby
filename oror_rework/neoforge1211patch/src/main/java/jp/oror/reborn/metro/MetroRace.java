@@ -97,6 +97,17 @@ final class MetroRace {
         MetroMenu.open(p, w.name(), 3, q);
     }
 
+    /** What he has on a race, for his board; "" nothing. */
+    static String laid(UUID id) {
+        for (Race r : RACES.values()) {
+            int[] b = r.bets.get(id);
+            if (b != null) {
+                return "§f賭け §e" + (r.of.equals("boats") ? BOATS : HORSES)[b[0]] + " §7金" + b[1];
+            }
+        }
+        return "";
+    }
+
     /** Where on the course, a lane of five, at that part of the way round. */
     static Vec3 on(String of, double part, int lane) {
         double t = part * Math.PI * 2 - Math.PI / 2;
