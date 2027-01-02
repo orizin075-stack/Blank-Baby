@@ -158,7 +158,7 @@ public final class Domains {
         return null;
     }
 
-    @SubscribeEvent
+    /** (called by perf/EntityTickHub) */
     public static void casters(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof Mob m) || m.tickCount % 20 != 11 || !(m.level() instanceof ServerLevel l) || !RebornConfig.DIVINE_DOMAINS.get()) {
             return;

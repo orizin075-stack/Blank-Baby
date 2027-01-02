@@ -240,7 +240,7 @@ public final class BuildingGuard {
     /** (r118) What flies now, on the server's own thread, if it is a shot. */
     private static Entity flying;
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    /** (called by perf/EntityTickHub, last of all) */
     public static void flies(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
         if (!e.getEntity().level().isClientSide) {
             flying = e.getEntity() instanceof Projectile ? e.getEntity() : null;

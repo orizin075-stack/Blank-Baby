@@ -36,6 +36,7 @@ public final class EntityTickHub {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, EntityTickEvent.Pre.class, EntityTickHub::preHighest);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, EntityTickEvent.Pre.class, EntityTickHub::preHigh);
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, EntityTickEvent.Pre.class, EntityTickHub::preNormal);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityTickEvent.Pre.class, jp.oror.reborn.village.BuildingGuard::flies);
     }
 
     private static void postNormal(EntityTickEvent.Post e) {
@@ -68,6 +69,8 @@ public final class EntityTickHub {
         jp.oror.reborn.show.TechniqueShow.Watch.tick(e);
         jp.oror.reborn.raid.Raid.tick(e);
         jp.oror.reborn.combat.CaravanGuards.tick(e);
+        jp.oror.reborn.movie.Domains.casters(e);
+        jp.oror.reborn.movie.Movies.gods(e);
     }
 
     private static void postLow(EntityTickEvent.Post e) {

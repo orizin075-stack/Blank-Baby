@@ -269,7 +269,7 @@ public final class Movies {
         }
     }
 
-    @SubscribeEvent
+    /** (called by perf/EntityTickHub) */
     public static void gods(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) {
         if (e.getEntity() instanceof SupremeEntity god && god.tickCount % 5 == 2 && !god.level().isClientSide) {
             fights(god);
