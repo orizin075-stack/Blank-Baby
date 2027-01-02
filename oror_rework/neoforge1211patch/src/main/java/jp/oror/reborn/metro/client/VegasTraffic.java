@@ -277,10 +277,10 @@ public final class VegasTraffic {
 
         @SubscribeEvent
         public static void reload(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) {
-            e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) m -> {
+            e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) m -> RenderSystem.recordRenderCall(() -> {
                 CARS.values().forEach(VertexBuffer::close);
                 CARS.clear();
-            });
+            }));
         }
     }
 }
