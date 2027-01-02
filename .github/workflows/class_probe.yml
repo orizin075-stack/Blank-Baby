@@ -19,7 +19,7 @@ jobs:
         shell: python3 -I {0}
         run: |
           import json, os, re, subprocess, sys, urllib.parse, urllib.request, zipfile, glob
-          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); ask = json.load(open('oror_rework/probe/ask.json')); out = open(P + '/out/class_probe.txt', 'w'); left = int(ask.get('lines', 4000)); os.makedirs('/tmp/j', exist_ok=True)
+          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); [idx.setdefault(m[1], m[2]) for f in glob.glob(P + '/out/*/pack_fetch.txt') for m in re.finditer(r'ok\s+(\d+/\d+)\s+(\S.*\.jar)', open(f).read())]; ask = json.load(open('oror_rework/probe/ask.json')); out = open(P + '/out/class_probe.txt', 'w'); left = int(ask.get('lines', 4000)); os.makedirs('/tmp/j', exist_ok=True)
           def say(s):
               global left
               for l in s.split('\n'):
