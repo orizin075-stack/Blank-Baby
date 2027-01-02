@@ -266,18 +266,8 @@ public final class Look {
                     {"jackpot", "o_canal", 126, 101, -470, 249F, -4F}};
                 if (ONLY.equals("metronew")) {                          // (what was made last)
                     tour = new Object[][] {
-                        {"jackpot", "b_strip", 22, 102, 760, 166F, -4F},
                         {"jackpot", "table", 113, 98, 713, 180F, 24F},
-                        {"jackpot", "far_d_lake", -24, 112, 556, 145F, -8F},
-                        {"jackpot", "n_garden", -280, 100, 449, 178F, -6F},
-                        {"jackpot", "a_welcome", 6, 124, 1128, 176F, -6F},
-                        {"jackpot", "u1_alley", -24, 0, -22, 268F, 2F},
-                        {"jackpot", "u2_pawn", -29, 1, 29, 180F, 4F},
-                        {"jackpot", "u3_theatre", 14, 2, -14, 148F, 0F},
                         {"jackpot", "u4_maze", 34, 3, 32, 300F, 6F},
-                        {"jackpot", "u5_dice", -42, 4, 20, 232F, 4F},
-                        {"jackpot", "u6_town", 42, 5, 34, 115F, -8F},
-                        {"jackpot", "u7_vault", -22, 6, -22, 135F, 2F},
                         {"jackpot", "u8_halt", 30, 7, -33, 260F, 2F}};
                     int[] pit = pit();                                  // (the floors below: given from the pit's middle, by the floor)
                     for (Object[] v : tour) {
@@ -334,7 +324,7 @@ public final class Look {
                     PLAN.put(at + 520, () -> command(mc.getSingleplayerServer(), "kill @e[type=oror_supreme_bosses:" + v[1] + "]"));
                     at += 530;
                 }
-                int end = (ONLY.equals("metronew") ? frames(mc, at, 4) : at) + 20;
+                int end = at + 20;
                 PLAN.put(end, () -> finish(mc, "complete (metro only)"));
                 note("metro only: planned to tick " + end);
             }
