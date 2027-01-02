@@ -221,6 +221,7 @@ jobs:
             python3 -I $P/tools/jfr_scenes.py $RUNNER_TEMP/samples.txt $G/look/result.txt > $OUT/jfr_scenes.txt 2>&1 || true
             ls -la $RUNNER_TEMP/look.jfr
             "$JAVA_HOME/bin/jfr" print --events jdk.GCHeapSummary,jdk.GarbageCollection $RUNNER_TEMP/look.jfr 2>/dev/null | python3 -I $P/tools/gc_scenes.py $G/look/result.txt > $OUT/gc.txt 2>&1 || true
+            "$JAVA_HOME/bin/jfr" print --events jdk.ThreadPark,jdk.JavaMonitorEnter,jdk.FileRead --stack-depth 40 $RUNNER_TEMP/look.jfr 2>/dev/null | python3 -I $P/tools/jfr_waits.py $G/look/result.txt > $OUT/waits.txt 2>&1 || true
             gzip -c $RUNNER_TEMP/samples.txt > $RUNNER_TEMP/samples.txt.gz; ls -la $RUNNER_TEMP/samples.txt.gz
           fi
           mkdir -p $OUT/crash-reports; cp $G/crash-reports/* $OUT/crash-reports/ 2>/dev/null || true
