@@ -228,6 +228,8 @@ public final class SkyRaidTest {
                 }
                 r.without = r.sum / 1.0E6 / r.count;
                 l.setDayTime(l.getDayTime() / 24000 * 24000 + 24000 + 1000);
+                // (r118, seen: a village of the world's own stood beside the land of the trial, and its guards beat the ship off before she had landed anybody; or she went after them and out of the land that was awake)
+                l.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(r.center).inflate(200), x -> !r.folk.contains(x) && !r.men.contains(x)).forEach(Entity::discard);
                 List<SkyShip> s = SkyRaid.begin(l, r.center, 40, r.realm.id, "試しの村", List.of("dark"), null, null);
                 if (s.isEmpty()) {
                     r.failed.add("no ship came");
