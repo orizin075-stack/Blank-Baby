@@ -112,11 +112,11 @@ final class MetroMachines {
         for (int i = 0; i < 3; i++) {
             s.reels.add(MetroTaboo.show(l, reel(i), at.getX() + .5 + f.getStepX() * .56 + a.getStepX() * (i - 1) * .29, at.getY() + .55, at.getZ() + .5 + f.getStepZ() * .56 + a.getStepZ() * (i - 1) * .29));
         }
-        CompoundTag f = MetroLaw.of(l).file(p.getUUID());
-        if (f.contains("OwedSpin")) {                                  // (from a turn the world was left in the middle of)
-            MetroChips.won(l, p.getUUID(), f.getInt("OwedSpin"));
+        CompoundTag file = MetroLaw.of(l).file(p.getUUID());
+        if (file.contains("OwedSpin")) {                                  // (from a turn the world was left in the middle of)
+            MetroChips.won(l, p.getUUID(), file.getInt("OwedSpin"));
         }
-        f.putInt("OwedSpin", s.won + s.pot);
+        file.putInt("OwedSpin", s.won + s.pot);
         SPINS.put(p.getUUID(), s);
     }
 
