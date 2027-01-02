@@ -21,13 +21,13 @@ public final class DrawCount {
         }
         orders++;
         corners += count;
-        if ((orders & 7) == 0) {
+        if ((orders & 63) == 0) {
             String by = WALK.walk(s -> s.map(f -> f.getClassName().substring(f.getClassName().lastIndexOf('.') + 1) + "." + f.getMethodName())
                 .filter(f -> !f.matches("(DrawCount|GlStateManager|RenderSystem|BufferUploader|VertexBuffer|RenderType|RenderType\\$.*|MultiBufferSource.*|GuiGraphics|DrawCountMixin)\\..*") && !f.contains("$mixinextras") && !f.contains("Lambda"))
                 .limit(3).collect(Collectors.joining(" < ")));
             long[] n = WHO.computeIfAbsent(by, k -> new long[2]);
-            n[0] += 8;
-            n[1] += 8L * count;
+            n[0] += 64;
+            n[1] += 64L * count;
         }
     }
 
