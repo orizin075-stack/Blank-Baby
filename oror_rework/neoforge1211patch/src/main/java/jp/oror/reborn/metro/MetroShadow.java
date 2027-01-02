@@ -656,8 +656,8 @@ final class MetroShadow {
 
     private static void signs(ServerLevel l, MetroPlan plan) {
         int[] hall = plan.mark("mage");
-        for (int n = 0; n <= 24; n++) {
-            int f = n < 8 ? n : (n - 8) / 2;
+        for (int i = 0; i <= 24; i++) {
+            int n = i, f = n < 8 ? n : (n - 8) / 2;
             boolean near = guests(l).stream().anyMatch(p -> n == 24 ? p.distanceToSqr(hall[0], hall[1], hall[2]) < 90 * 90 : floor(plan, p.getX(), p.getY(), p.getZ()) == f);
             List<Entity> have = SIGNS.computeIfAbsent(n, k -> new ArrayList<>());
             have.removeIf(Entity::isRemoved);

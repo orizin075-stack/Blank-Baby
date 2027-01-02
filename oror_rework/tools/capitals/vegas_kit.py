@@ -96,7 +96,7 @@ def gaming(V, M, y, h, carpets=('red', 'yellow'), wood='dark_oak', glow=WARM, go
     for i, b in enumerate((COOL, ROSY, PINK, GREEN)): V.lay(y + 3, s & ((X + Z * 3 + x // 24) % 4 == i), b)
     V.lay(y + 1, free & (X >= 7) & (X < 19) & (Z == 7) & (X % 2 == 0), st(wood + '_planks', 'north')); V.lay(y + 1, free & (X >= 7) & (X < 19) & (Z == 10) & (X % 2 == 1), st(wood + '_planks', 'south'))
     # tables
-    t = free & (np.abs(X - 13) <= 2) & (np.abs(Z - 16) <= 1); V.lay(y + 1, t, wood + '_planks'); V.lay(y + 2, t, 'green_carpet'); V.lay(y + 2, t & (X == 12) & (Z == 16) & (x // 24 % 2 == 0), 'heavy_weighted_pressure_plate[power=0]'); V.lay(y + 2, t & (X > 12) & ((X + Z) % 2 == 0), 'red_carpet'); V.lay(y + 2, t & (X > 12) & ((X + Z) % 2 == 1), 'black_carpet')
+    t = free & (np.abs(X - 13) <= 2) & (np.abs(Z - 16) <= 1); V.lay(y + 1, t, wood + '_planks'); V.lay(y + 2, t, 'green_carpet'); V.lay(y + 2, t & (X == 12) & (Z == 16) & (x // 24 % 2 == 0), 'heavy_weighted_pressure_plate[power=0]'); w = t & (X > 12) & (x // 24 % 2 == 0); V.lay(y + 2, w & ((X + Z) % 2 == 0), 'red_carpet'); V.lay(y + 2, w & ((X + Z) % 2 == 1), 'black_carpet')   # (the wheel's tables have the red and black; the cards' are plain)
     V.lay(y + 1, free & np.isin(X, (11, 13, 15)) & (Z == 18), st(wood + '_planks', 'south')); V.lay(y + 1, free & np.isin(X, (12, 14)) & (Z == 14), st(wood + '_planks', 'north'))
     # columns; the ceiling
     c = I & (d > 4) & np.isin(X, (22, 23)) & np.isin(Z, (12, 13)); 

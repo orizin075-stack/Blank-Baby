@@ -80,6 +80,8 @@ public final class MetroFar {
         volatile boolean dead;
         int vao, vbo, ibo, tiles, half;
         boolean[] near;
+        /** For how many looks a tile has been drawn above its ground only. */
+        byte[] wait;
         /** What is drawn in one call: how many corners, from which piece on. */
         IntBuffer much, from;
         PointerBuffer none;
@@ -260,6 +262,7 @@ public final class MetroFar {
         c.half = f.half();
         c.tiles = f.tiles;
         c.near = new boolean[f.tiles * f.tiles];
+        c.wait = new byte[f.tiles * f.tiles];
         BufferUploader.invalidate();
         c.vao = GlStateManager._glGenVertexArrays();
         c.vbo = GlStateManager._glGenBuffers();
@@ -303,14 +306,24 @@ public final class MetroFar {
                     all = dx * dx + dz * dz < far * far && l.getChunkSource().hasChunk(cx, cz);
                 }
             }
-            if (all && Math.max(Math.abs((x + 16 >> 4) - ex), Math.abs((z + 16 >> 4) - ez)) > 3) {       // (there, and already drawn: till then the far city stands for it)
-                all = false;
-                for (int y : new int[] {c.of == Metro.PURGATORY ? 172 : 98, c.of == Metro.PURGATORY ? 198 : 122, (int) eye.y}) {
-                    all |= mc.levelRenderer.isSectionCompiled(new net.minecraft.core.BlockPos(x + 16, y, z + 16));
+            int off = Math.max(Math.abs((x + 16 >> 4) - ex), Math.abs((z + 16 >> 4) - ez));
+            if (all && off > 1) {                                       // (there, and already drawn: till its ground is, the far city stands for it; r118, seen in pictures: a strip of nothing between the two)
+                boolean ground = true, over = false;
+                for (int k = 0; k < 4; k++) {
+                    int bx = x + 8 + (k & 1) * 16, bz = z + 8 + (k >> 1) * 16;
+                    ground &= drawn(mc, bx, c.of == Metro.PURGATORY ? 172 : 98, bz) || c.of == Metro.PURGATORY && (drawn(mc, bx, 198, bz) || drawn(mc, bx, 226, bz));
+                    over |= drawn(mc, bx, c.of == Metro.PURGATORY ? 198 : 122, bz) || drawn(mc, bx, (int) eye.y, bz);
                 }
+                // (what lies hidden behind a house is never drawn at all: then, after a while, what stands over it is enough)
+                c.wait[t] = (byte) (ground || !over ? 0 : Math.min(100, c.wait[t] + 1));
+                all = ground || c.wait[t] > (off > 3 ? 12 : 4);
             }
             c.near[t] = all;
         }
+    }
+
+    private static boolean drawn(Minecraft mc, int x, int y, int z) {
+        return mc.levelRenderer.isSectionCompiled(new net.minecraft.core.BlockPos(x, y, z));
     }
 
     private static boolean shown() {

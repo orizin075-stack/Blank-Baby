@@ -289,7 +289,23 @@ public final class Look {
                         {"jackpot", "e_old_street", 4, 99, -890, 180F, -8F},
                         {"jackpot", "f_tower", 40, 99, 220, 170F, -34F},
                         {"jackpot", "h_casino", 118, 99, 660, 250F, 0F},
-                        {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F}};
+                        {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F},
+                        {"jackpot", "u1_alley", -24, 0, -22, 268F, 2F},
+                        {"jackpot", "u2_pawn", -29, 1, 29, 180F, 4F},
+                        {"jackpot", "u3_theatre", 14, 2, -14, 148F, 0F},
+                        {"jackpot", "u4_maze", 34, 3, 32, 300F, 6F},
+                        {"jackpot", "u5_dice", -42, 4, 20, 232F, 4F},
+                        {"jackpot", "u6_town", 42, 5, 34, 115F, -8F},
+                        {"jackpot", "u7_vault", -22, 6, -22, 135F, 2F},
+                        {"jackpot", "u8_halt", 30, 7, -33, 260F, 2F}};
+                    int[] pit = pit();                                  // (the floors below: given from the pit's middle, by the floor)
+                    for (Object[] v : tour) {
+                        if (((String) v[1]).matches("u[1-8]_.*") && pit != null) {
+                            v[3] = pit[1] - 11 - 10 * (Integer) v[3];
+                            v[2] = pit[0] + (Integer) v[2];
+                            v[4] = pit[2] + (Integer) v[4];
+                        }
+                    }
                 }
                 if (ONLY.equals("metrofar")) {                          // (the skylines, and what they cost)
                     tour = new Object[][] {
@@ -309,8 +325,8 @@ public final class Look {
                 for (Object[] v : tour) {
                     String name = "metro_" + v[0] + "_" + v[1];
                     if (v[1].equals("table")) {                         // (a hand of twenty-one laid out before the picture is taken)
-                        PLAN.put(at + 400, () -> command(mc.getSingleplayerServer(), "give @a minecraft:gold_ingot 16"));
-                        PLAN.put(at + 404, () -> command(mc.getSingleplayerServer(), "execute as @a at @s run oror metro table"));
+                        PLAN.put(at + 396, () -> mc.getSingleplayerServer().execute(() -> command(mc.getSingleplayerServer(), "give @a minecraft:gold_ingot 16")));
+                        PLAN.put(at + 404, () -> mc.getSingleplayerServer().execute(() -> command(mc.getSingleplayerServer(), "execute as @a at @s run oror metro table")));
                     }
                     PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
                     int from = at + (v[1].equals("table") ? 430 : 70), deadline = at + 700;
@@ -3944,6 +3960,17 @@ public final class Look {
     }
 
     /** (r118) Into one of the great cities, hanging in the air at that place of it. */
+    private static int[] pit() {
+        try {
+            Class<?> p = Class.forName("jp.oror.reborn.metro.MetroPlan");
+            Object plan = p.getMethod("of", String.class).invoke(null, "jackpot");
+            return (int[]) p.getMethod("mark", String.class).invoke(plan, "pit");
+        } catch (ReflectiveOperationException e) {
+            note("no pit: " + e);
+            return null;
+        }
+    }
+
     private static String farDrawn() {
         try {
             Class<?> c = Class.forName("jp.oror.reborn.metro.client.MetroFar");
