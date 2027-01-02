@@ -1,0 +1,24 @@
+
+######## purgatory-gate
+
+######## purgatory-gate-nofar
+
+######## purgatory-market
+
+######## purgatory-market-nofar
+
+######## before or between
+  main       4750 ms in  94, longest    84  ThreadPark  ModLoader.waitForFuture < ModLoader.dispatchParallelTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main       2857 ms in  57, longest   112  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.runInitTask < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init> < Main.main
+  main        850 ms in   2, longest   736  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < Lshw.queryCpuCapacity < LinuxCentralProcessor.queryProcessorId < Memoizer$1.get
+  main        689 ms in   1, longest   689  ThreadPark  LoadingOverlay.md7b9899$drippyloadingscreen$lambda$loadFontsDrippy$1$2 < Minecraft.handler$eib000$fancymenu$afterGameTickFancyMenu < Minecraft.tick < Minecraft.runTick < Minecraft.run < Main.main < CommonLaunchHandler.runTarget
+  main        216 ms in   5, longest    50  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main        194 ms in   2, longest   110  ThreadPark  CreateWorldScreen.openFresh < Look.tick < Look.lambda$new$1 < ConsumerEventHandler.invoke < EventBus.post < EventBus.post < ClientHooks.fireClientTickPost
+  Server      156 ms in   2, longest    87  ThreadPark  CitadelSites.chooseCapital < CitadelSites.bind < CitadelEvents.load < EventBus.post < EventBus.post < MinecraftServer.createLevels < MinecraftServer.loadLevel
+  main        117 ms in   1, longest   117  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLshw < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  main         71 ms in   1, longest    71  ThreadPark  ModDirTransformerDiscoverer.scan < ModDirTransformerDiscoverer.candidates < ModDirTransformerDiscoverer.candidates < TransformationServicesHandler.lambda$discoverServices$13 < TransformationServicesHandler.discoverServices < Launcher.run < Launcher.main
+  Server       61 ms in   1, longest    61  ThreadPark  Entity.updateFluidOnEyes < Entity.baseTick < LivingEntity.baseTick < Entity.tick < LivingEntity.tick < Player.tick < ServerPlayer.doTick
+  Server       48 ms in   1, longest    48  JavaMonitorEnter  ACWorldSeedHolder.setDimension < MultiNoiseBiomeSource.handler$dgg000$alexscaves$ac_getNoiseBiomeCoords < MultiNoiseBiomeSource.getNoiseBiome < CitadelSites.glance < CitadelSites.lambda$chooseCapital$0 < CitadelSites.chooseCapital < CitadelSites.bind
+  main         30 ms in   1, longest    30  ThreadPark  JarModuleFinder.<init> < JarModuleFinder.of < ModuleLayerHandler.buildLayer < TransformationServicesHandler.buildTransformingClassLoader < Launcher.run < Launcher.main < BootstrapLaunchConsumer.accept
+  main         19 ms in   1, longest    19  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLspci < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  main         16 ms in   1, longest    16  JavaMonitorEnter  UnionFileSystemProvider.removeFileSystem < UnionFileSystem.close < JarContentsImpl.close < TransformerDiscovererConstants.shouldLoadInServiceLayer < TransformerDiscovererConstants.shouldLoadInServiceLayer < ModDirTransformerDiscoverer.shouldLoadInServiceLayer < ModDirTransformerDiscoverer.scan
