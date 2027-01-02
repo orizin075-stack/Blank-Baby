@@ -1,129 +1,194 @@
-361 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 62 s after the start
-462 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 73 s after the start
-492 stand seed villagercraft-stand
-522 press selectWorld.create
-523 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 75 s after the start
-623 screenshot popup_ConfirmScreen
-623 press gui.yes
-624 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 120 s after the start
-652 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-652 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-652 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-652 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-652 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-653 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 135 s after the start
-653 chat: OrorTester has made the advancement [Suit Up]
-653 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-653 chat: OrorTester has made the advancement [Ice and Fire]
-663 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-674 screen none in LOADING, 139 s after the start
-677 heavy hell: planned to tick 4300
-683 chat: Your game mode has been updated to Creative Mode
-736 in purgatory 0 178 940
-737 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 142 s after the start
-815 screen none in PLAY, 146 s after the start
-830 chat: Battle dimension backup completed.
-2112 PERF-WINDOW purgatory-gate 11:14:01.849511903 11:14:21.869340297
-2112 PERF purgatory-gate frame n 156 mean 127.5 p50 120.5 p95 162.6 p99 202.7 worst 226
-2112 PERF purgatory-gate tick n 401 mean 12.4 p50 10.5 p95 23.4 p99 30.2 worst 34
-2112 PERF purgatory-gate garbage render 22 MB/s server 15 MB/s, collections 3 in 73 ms of 20 s, heap 3181 of 10240 MB
-2112 PERF purgatory-gate LandReady.notYet 3
-2112 PERF purgatory-gate StartsReady.spared 0
-2112 PERF purgatory-gate StartsReady.orders 0
-2112 PERF purgatory-gate StartsReady.waited 0
-2112 PERF purgatory-gate BlockSearch.looked 8
-2112 PERF purgatory-gate BlockSearch.nothing 5
-2112 PERF purgatory-gate BlockSearch.notYet 0
-2112 PERF purgatory-gate TemplateRest.told 0
-2112 PERF purgatory-gate entities 38 [piglin=22, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 7/38, B: 0, SD: 5; particles 3407; C: 215/12050 D: 8
-2112 PERF purgatory-gate puffs [CampfireSmokeParticle=3007, WhiteAshParticle=396, DustParticle=3, LargeSmokeParticle=1]
-2112 PERF purgatory-gate sodium [Pools: Geometry 14/50 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
-2112 PERF purgatory-gate world overworld chunks 841 entities 71 [item=42, pixie=6, sheep=5, glow_squid=4, axolotl=3, zombie=3, squid=2, amethyst_crab=1, bat=1, chicken=1]
-2112 PERF purgatory-gate world purgatory chunks 1849 entities 39 [piglin=23, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
-2437 PERF-WINDOW purgatory-gate-nofar 11:14:23.127984166 11:14:38.158155559
-2437 PERF purgatory-gate-nofar frame n 157 mean 95.1 p50 92.0 p95 121.9 p99 136.7 worst 140
-2437 PERF purgatory-gate-nofar tick n 300 mean 11.3 p50 9.6 p95 19.4 p99 29.1 worst 36
-2437 PERF purgatory-gate-nofar garbage render 25 MB/s server 15 MB/s, collections 0 in 0 ms of 15 s, heap 3873 of 10240 MB
-2437 PERF purgatory-gate-nofar LandReady.notYet 3
-2437 PERF purgatory-gate-nofar StartsReady.spared 0
-2437 PERF purgatory-gate-nofar StartsReady.orders 0
-2437 PERF purgatory-gate-nofar StartsReady.waited 0
-2437 PERF purgatory-gate-nofar BlockSearch.looked 8
-2437 PERF purgatory-gate-nofar BlockSearch.nothing 5
-2437 PERF purgatory-gate-nofar BlockSearch.notYet 0
-2437 PERF purgatory-gate-nofar TemplateRest.told 0
-2437 PERF purgatory-gate-nofar entities 38 [piglin=22, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 9/38, B: 0, SD: 5; particles 3355; C: 215/12050 D: 8
-2437 PERF purgatory-gate-nofar puffs [CampfireSmokeParticle=2957, WhiteAshParticle=393, DustParticle=5]
-2437 PERF purgatory-gate-nofar sodium [Pools: Geometry 14/50 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
-2437 PERF purgatory-gate-nofar world overworld chunks 841 entities 71 [item=42, pixie=6, sheep=5, glow_squid=4, axolotl=3, zombie=3, squid=2, amethyst_crab=1, bat=1, chicken=1]
-2437 PERF purgatory-gate-nofar world purgatory chunks 1849 entities 40 [piglin=24, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
-2458 in purgatory -100 190 520
-2470 bar: §e― 鍛金市場・黄金礼拝広場 ―
-3752 PERF-WINDOW purgatory-market 11:15:23.846863056 11:15:43.853962167
-3752 PERF purgatory-market frame n 166 mean 119.8 p50 116.0 p95 145.6 p99 158.5 worst 184
-3752 PERF purgatory-market tick n 400 mean 10.1 p50 8.3 p95 19.0 p99 23.8 worst 32
-3752 PERF purgatory-market garbage render 23 MB/s server 14 MB/s, collections 0 in 0 ms of 20 s, heap 4195 of 10240 MB
-3752 PERF purgatory-market LandReady.notYet 23
-3752 PERF purgatory-market StartsReady.spared 0
-3752 PERF purgatory-market StartsReady.orders 0
-3752 PERF purgatory-market StartsReady.waited 0
-3752 PERF purgatory-market BlockSearch.looked 8
-3752 PERF purgatory-market BlockSearch.nothing 5
-3752 PERF purgatory-market BlockSearch.notYet 0
-3752 PERF purgatory-market TemplateRest.told 0
-3752 PERF purgatory-market entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]; drawn E: 12/36, B: 0, SD: 5; particles 3389; C: 209/12050 D: 8
-3752 PERF purgatory-market puffs [CampfireSmokeParticle=2925, WhiteAshParticle=395, UnopenedParticle=63, DustParticle=4, LargeSmokeParticle=1, SmokeParticle=1]
-3752 PERF purgatory-market sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
-3752 PERF purgatory-market world overworld chunks 841 entities 71 [item=42, pixie=6, sheep=5, glow_squid=4, axolotl=3, zombie=3, squid=2, amethyst_crab=1, bat=1, chicken=1]
-3752 PERF purgatory-market world purgatory chunks 1849 entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]
-4077 PERF-WINDOW purgatory-market-nofar 11:15:45.126403268 11:16:00.082596172
-4077 PERF purgatory-market-nofar frame n 166 mean 89.6 p50 87.8 p95 101.2 p99 121.5 worst 143
-4077 PERF purgatory-market-nofar tick n 299 mean 8.3 p50 6.8 p95 15.4 p99 18.4 worst 62
-4077 PERF purgatory-market-nofar garbage render 27 MB/s server 14 MB/s, collections 1 in 54 ms of 15 s, heap 3030 of 10240 MB
-4077 PERF purgatory-market-nofar LandReady.notYet 23
-4077 PERF purgatory-market-nofar StartsReady.spared 0
-4077 PERF purgatory-market-nofar StartsReady.orders 0
-4077 PERF purgatory-market-nofar StartsReady.waited 0
-4077 PERF purgatory-market-nofar BlockSearch.looked 8
-4077 PERF purgatory-market-nofar BlockSearch.nothing 5
-4077 PERF purgatory-market-nofar BlockSearch.notYet 0
-4077 PERF purgatory-market-nofar TemplateRest.told 0
-4077 PERF purgatory-market-nofar entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]; drawn E: 13/36, B: 0, SD: 5; particles 3354; C: 209/12050 D: 8
-4077 PERF purgatory-market-nofar puffs [CampfireSmokeParticle=2932, WhiteAshParticle=346, UnopenedParticle=62, DustParticle=10, LargeSmokeParticle=4]
-4077 PERF purgatory-market-nofar sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
-4077 PERF purgatory-market-nofar world overworld chunks 841 entities 71 [item=42, pixie=6, sheep=5, glow_squid=4, axolotl=3, zombie=3, squid=2, amethyst_crab=1, bat=1, chicken=1]
-4077 PERF purgatory-market-nofar world purgatory chunks 1849 entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]
-4532 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
-4532 OMOSA 画面：平均 8.4 FPS、遅いほう1% 5.3 FPS、いちばん長い1コマ 201ms
-4532 OMOSA 1コマの内わけ：全体 118ms ／ CPU 99.8ms ／ GPU 102ms
-4532 OMOSA ワールドの計算：1ティック 平均 6.9ms、最大 13.9ms
-4532 OMOSA メモリ：2784〜3430 ／ 割り当て 10240MB、片付け 1回 30ms
-4532 OMOSA 画面側の重い順：生き物を描く 27%、土地を描く 25%、そのほかの描画 17%、体力や地図などの表示 12%、そのほか 4%、画面の切り替え待ち（GPU・垂直同期） 4%
-4532 OMOSA 画面側のMOD：Epic Fight 31%、Sodium 29%、OROR Reborn — 41 Supreme Entities 14%、Superb Warfare 7%、Ares HUD 5%、Awakened 1%、Curios API 1%、ChatPlus 0%、Flywheel 0%、Xaero's World Map 0%
-4532 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 6%、Alex's Caves 4%、Awakened 2%、Superb Warfare 2%、Cataclysm Mux 2%、Epic Fight 2%、Placebo 2%、Mahou Tsukai 2%、macabre 1%、Weapons of miracle 1%
-4532 OMOSA まわりの生き物：36体（piglin 20、piglin_brute 5、block_display 4、interaction 2、item_display 2、text_display 2、player 1）、粒 3285
-4532 OMOSA 場所：oror_supreme_bosses:purgatory -100, 190, 520
-4532 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6975P-C ／ 画面 1600x900
-4532 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
-4532 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
-4532 screenshot omosa_hell
-4547 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 1 before 3233 ns now 1470 ns, asked the short way 767220
-4547 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 153 ns now 83 ns, asked the short way 0
-4547 ITEMS minecraft:overworld 42
-4547 ITEMS  minecraft:moss_carpet 19 at 163,29,-205/0 161,24,-204/0 169,24,-204/0 171,23,-205/0 172,23,-204/0 172,23,-205/0 173,23,-205/0
-4547 ITEMS  minecraft:wheat_seeds 7 at 163,31,-205/13 162,24,-204/0 175,22,-207/0 166,9,-216/0 164,5,-213/0 164,4,-212/0 163,8,-228/0
-4547 ITEMS  minecraft:flowering_azalea 4 at 156,23,-201/237 174,22,-208/0 165,9,-216/0 166,9,-222/0
-4547 ITEMS  minecraft:azalea 2 at 160,24,-203/0 166,8,-223/0
-4547 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
-4547 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
-4547 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
-4547 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
-4547 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
-4547 ITEMS  minecraft:book 1 at 125,56,-212/-32768
-4547 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
-4547 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
-4547 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
-4547 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
-4547 FAR-SYNC spared 0 held 0 sent 2585 guns 0
-4552 heavy: done
-5052 finished: complete (heavy hell)
+365 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 64 s after the start
+466 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 74 s after the start
+496 stand seed villagercraft-stand
+526 press selectWorld.create
+527 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 76 s after the start
+627 screenshot popup_ConfirmScreen
+627 press gui.yes
+628 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 123 s after the start
+653 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+653 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+653 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+653 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+653 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+654 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 136 s after the start
+654 chat: OrorTester has made the advancement [Suit Up]
+654 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+654 chat: OrorTester has made the advancement [Ice and Fire]
+674 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+693 screen none in LOADING, 140 s after the start
+696 heavy hell: planned to tick 4300
+702 chat: Your game mode has been updated to Creative Mode
+756 in purgatory 0 178 940
+757 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 143 s after the start
+812 screen none in PLAY, 146 s after the start
+842 chat: Battle dimension backup completed.
+2108 DRAWS purgatory-gate orders 50 a picture, corners 12410, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2108 DRAWS     14.9 orders      832 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2108 DRAWS     13.8 orders     3320 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2108 DRAWS      2.3 orders       13 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2108 DRAWS      2.3 orders       13 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2108 DRAWS      2.3 orders       13 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+2108 DRAWS      1.9 orders       11 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2108 DRAWS      1.9 orders       11 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2108 DRAWS      1.9 orders      549 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2108 DRAWS      1.9 orders       11 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2108 DRAWS      1.9 orders      137 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2108 DRAWS      1.9 orders      167 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2108 DRAWS      1.5 orders      202 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2108 DRAWS      1.1 orders        3 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2108 DRAWS      0.4 orders      275 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+2108 PERF-WINDOW purgatory-gate 12:34:39.258587035 12:34:59.289671
+2108 PERF purgatory-gate frame n 167 mean 119.3 p50 115.7 p95 143.6 p99 160.3 worst 165
+2108 PERF purgatory-gate sky points 1581, city left out so far 0
+2108 PERF purgatory-gate tick n 401 mean 11.3 p50 9.9 p95 21.0 p99 25.2 worst 42
+2108 PERF purgatory-gate garbage render 23 MB/s server 15 MB/s, collections 1 in 1 ms of 20 s, heap 4388 of 10240 MB
+2108 PERF purgatory-gate LandReady.notYet 3
+2108 PERF purgatory-gate StartsReady.spared 0
+2108 PERF purgatory-gate StartsReady.orders 0
+2108 PERF purgatory-gate StartsReady.waited 0
+2108 PERF purgatory-gate BlockSearch.looked 9
+2108 PERF purgatory-gate BlockSearch.nothing 3
+2108 PERF purgatory-gate BlockSearch.notYet 0
+2108 PERF purgatory-gate TemplateRest.told 0
+2108 PERF purgatory-gate entities 36 [piglin=21, block_display=5, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 7/36, B: 0, SD: 5; particles 3213; C: 215/12050 D: 8
+2108 PERF purgatory-gate puffs [CampfireSmokeParticle=2816, WhiteAshParticle=395, DustParticle=2]
+2108 PERF purgatory-gate sodium [Pools: Geometry 14/52 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
+2108 PERF purgatory-gate world overworld chunks 841 entities 76 [item=43, glow_squid=6, pixie=6, sheep=5, axolotl=4, creeper=3, skeleton=3, amethyst_crab=1, bat=1, chicken=1]
+2108 PERF purgatory-gate world purgatory chunks 1849 entities 37 [piglin=22, block_display=5, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
+2433 DRAWS purgatory-gate-nofar orders 49 a picture, corners 12459, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2433 DRAWS     15.1 orders      679 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2433 DRAWS     13.6 orders     3663 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2433 DRAWS      2.7 orders       16 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2433 DRAWS      1.9 orders       10 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2433 DRAWS      1.9 orders      395 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2433 DRAWS      1.9 orders     4563 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2433 DRAWS      1.9 orders      316 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2433 DRAWS      1.9 orders      130 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2433 DRAWS      1.2 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2433 DRAWS      1.2 orders        6 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2433 DRAWS      1.2 orders       83 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2433 DRAWS      1.2 orders      837 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+2433 DRAWS      0.8 orders        4 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2433 DRAWS      0.8 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2433 DRAWS      0.8 orders        4 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mda3ab92$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2433 DRAWS      0.8 orders       41 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2433 PERF-WINDOW purgatory-gate-nofar 12:35:00.495905992 12:35:15.584471684
+2433 PERF purgatory-gate-nofar frame n 165 mean 90.7 p50 88.6 p95 110.3 p99 121.8 worst 139
+2433 PERF purgatory-gate-nofar sky points 1581, city left out so far 0
+2433 PERF purgatory-gate-nofar tick n 302 mean 10.6 p50 9.4 p95 18.6 p99 23.1 worst 64
+2433 PERF purgatory-gate-nofar garbage render 26 MB/s server 15 MB/s, collections 1 in 43 ms of 15 s, heap 3084 of 10240 MB
+2433 PERF purgatory-gate-nofar LandReady.notYet 3
+2433 PERF purgatory-gate-nofar StartsReady.spared 0
+2433 PERF purgatory-gate-nofar StartsReady.orders 0
+2433 PERF purgatory-gate-nofar StartsReady.waited 0
+2433 PERF purgatory-gate-nofar BlockSearch.looked 9
+2433 PERF purgatory-gate-nofar BlockSearch.nothing 3
+2433 PERF purgatory-gate-nofar BlockSearch.notYet 0
+2433 PERF purgatory-gate-nofar TemplateRest.told 0
+2433 PERF purgatory-gate-nofar entities 38 [piglin=22, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 7/38, B: 0, SD: 5; particles 3384; C: 215/12050 D: 8
+2433 PERF purgatory-gate-nofar puffs [CampfireSmokeParticle=2994, WhiteAshParticle=389, DustParticle=1]
+2433 PERF purgatory-gate-nofar sodium [Pools: Geometry 14/52 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
+2433 PERF purgatory-gate-nofar world overworld chunks 841 entities 76 [item=43, glow_squid=6, pixie=6, sheep=5, axolotl=4, creeper=3, skeleton=3, amethyst_crab=1, bat=1, chicken=1]
+2433 PERF purgatory-gate-nofar world purgatory chunks 1849 entities 39 [piglin=23, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
+2457 in purgatory -100 190 520
+2474 bar: §e― 鍛金市場・黄金礼拝広場 ―
+3748 DRAWS purgatory-market orders 53 a picture, corners 19752, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+3748 DRAWS     14.8 orders      705 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3748 DRAWS     14.4 orders     4328 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3748 DRAWS      4.8 orders     8956 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+3748 DRAWS      2.2 orders       13 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3748 DRAWS      2.2 orders     4110 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3748 DRAWS      2.2 orders      412 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3748 DRAWS      1.8 orders        9 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3748 DRAWS      1.8 orders     1229 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+3748 DRAWS      1.1 orders        6 corners  EntityUI.drawUIAsLevelModel < EntityUI.drawUIAsLevelModel < TargetIndicator.handler$bcf000$indestructible$drawIndicator
+3748 DRAWS      1.1 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3748 DRAWS      1.1 orders       79 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+3748 DRAWS      1.1 orders        6 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mda3ab92$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3748 DRAWS      1.1 orders        6 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+3748 DRAWS      1.1 orders      799 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+3748 DRAWS      0.7 orders        4 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3748 DRAWS      0.7 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3748 DRAWS      0.7 orders        4 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+3748 PERF-WINDOW purgatory-market 12:36:01.295028618 12:36:21.280927518
+3748 PERF purgatory-market frame n 173 mean 114.9 p50 111.7 p95 132.0 p99 148.4 worst 155
+3748 PERF purgatory-market sky points 218926, city left out so far 0
+3748 PERF purgatory-market tick n 400 mean 8.2 p50 6.9 p95 15.4 p99 18.4 worst 19
+3748 PERF purgatory-market garbage render 25 MB/s server 14 MB/s, collections 0 in 0 ms of 20 s, heap 4739 of 10240 MB
+3748 PERF purgatory-market LandReady.notYet 16
+3748 PERF purgatory-market StartsReady.spared 0
+3748 PERF purgatory-market StartsReady.orders 0
+3748 PERF purgatory-market StartsReady.waited 0
+3748 PERF purgatory-market BlockSearch.looked 9
+3748 PERF purgatory-market BlockSearch.nothing 3
+3748 PERF purgatory-market BlockSearch.notYet 0
+3748 PERF purgatory-market TemplateRest.told 0
+3748 PERF purgatory-market entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]; drawn E: 11/36, B: 0, SD: 5; particles 3303; C: 209/12050 D: 8
+3748 PERF purgatory-market puffs [CampfireSmokeParticle=2862, WhiteAshParticle=372, UnopenedParticle=58, LargeSmokeParticle=7, DustParticle=4]
+3748 PERF purgatory-market sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
+3748 PERF purgatory-market world overworld chunks 841 entities 76 [item=43, glow_squid=6, pixie=6, sheep=5, axolotl=4, creeper=3, skeleton=3, amethyst_crab=1, bat=1, chicken=1]
+3748 PERF purgatory-market world purgatory chunks 1849 entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]
+4073 DRAWS purgatory-market-nofar orders 52 a picture, corners 19699, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+4073 DRAWS     16.1 orders     1041 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+4073 DRAWS     12.2 orders      716 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+4073 DRAWS      7.9 orders     3675 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+4073 DRAWS      4.3 orders      310 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+4073 DRAWS      3.9 orders       23 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+4073 DRAWS      3.9 orders       23 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+4073 DRAWS      3.9 orders       23 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+4073 PERF-WINDOW purgatory-market-nofar 12:36:22.490845982 12:36:37.517006322
+4073 PERF purgatory-market-nofar frame n 163 mean 91.7 p50 89.1 p95 109.4 p99 123.7 worst 126
+4073 PERF purgatory-market-nofar sky points 218934, city left out so far 0
+4073 PERF purgatory-market-nofar tick n 300 mean 8.1 p50 7.1 p95 15.1 p99 18.0 worst 19
+4073 PERF purgatory-market-nofar garbage render 28 MB/s server 14 MB/s, collections 1 in 35 ms of 15 s, heap 3123 of 10240 MB
+4073 PERF purgatory-market-nofar LandReady.notYet 16
+4073 PERF purgatory-market-nofar StartsReady.spared 0
+4073 PERF purgatory-market-nofar StartsReady.orders 0
+4073 PERF purgatory-market-nofar StartsReady.waited 0
+4073 PERF purgatory-market-nofar BlockSearch.looked 9
+4073 PERF purgatory-market-nofar BlockSearch.nothing 3
+4073 PERF purgatory-market-nofar BlockSearch.notYet 0
+4073 PERF purgatory-market-nofar TemplateRest.told 0
+4073 PERF purgatory-market-nofar entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]; drawn E: 11/36, B: 0, SD: 5; particles 3474; C: 209/12050 D: 8
+4073 PERF purgatory-market-nofar puffs [CampfireSmokeParticle=3055, WhiteAshParticle=356, UnopenedParticle=52, LargeSmokeParticle=6, DustParticle=4, FlameParticle=1]
+4073 PERF purgatory-market-nofar sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
+4073 PERF purgatory-market-nofar world overworld chunks 841 entities 76 [item=43, glow_squid=6, pixie=6, sheep=5, axolotl=4, creeper=3, skeleton=3, amethyst_crab=1, bat=1, chicken=1]
+4073 PERF purgatory-market-nofar world purgatory chunks 1849 entities 36 [piglin=20, piglin_brute=5, block_display=4, interaction=2, item_display=2, text_display=2, player=1]
+4528 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
+4528 OMOSA 画面：平均 8.4 FPS、遅いほう1% 5.2 FPS、いちばん長い1コマ 206ms
+4528 OMOSA 1コマの内わけ：全体 120ms ／ CPU 100ms ／ GPU 102ms
+4528 OMOSA ワールドの計算：1ティック 平均 6.9ms、最大 19.1ms
+4528 OMOSA メモリ：3189〜4147 ／ 割り当て 10240MB、片付け 0回 0ms
+4528 OMOSA 画面側の重い順：生き物を描く 31%、土地を描く 23%、そのほかの描画 13%、体力や地図などの表示 10%、画面の切り替え待ち（GPU・垂直同期） 5%、手と武器を描く 4%
+4528 OMOSA 画面側のMOD：Epic Fight 35%、Sodium 26%、OROR Reborn — 41 Supreme Entities 12%、Superb Warfare 5%、Ares HUD 4%、Awakened 1%、Xaero's World Map 1%、Create 1%、ChatPlus 1%、Alex's Caves 0%
+4528 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 5%、macabre 3%、Alex's Caves 2%、Mowzie's Mobs 2%、Epic Fight 2%、P1nero's Battle Field1 2%、Curios API 2%、Awakened 2%、Quark 2%、Moonlight Lib 1%
+4528 OMOSA まわりの生き物：36体（piglin 20、piglin_brute 5、block_display 4、interaction 2、item_display 2、text_display 2、player 1）、粒 3408
+4528 OMOSA 場所：oror_supreme_bosses:purgatory -100, 190, 520
+4528 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6973P-C ／ 画面 1600x900
+4528 OMOSA PC全体：メモリ 15982MB（空き 206MB）、CPU 全体 74%（このゲーム 75%）、4スレッド
+4528 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+4528 OMOSA 判定：原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る、画面を小さくする。PCの空きメモリが 206MB だけ → ほかのアプリを閉じる
+4528 screenshot omosa_hell
+4539 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 9 before 3013 ns now 45 ns, asked the short way 791449
+4539 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 140 ns now 18 ns, asked the short way 0
+4539 ITEMS minecraft:overworld 43
+4539 ITEMS  minecraft:moss_carpet 21 at 163,29,-205/0 161,24,-204/0 169,24,-204/0 174,22,-205/0 175,22,-204/0 176,22,-204/0 174,22,-207/0
+4539 ITEMS  minecraft:wheat_seeds 5 at 165,26,-204/0 160,24,-204/0 175,22,-206/0 175,22,-207/0 166,9,-221/0
+4539 ITEMS  minecraft:azalea 4 at 160,24,-203/0 172,23,-205/0 173,23,-204/0 166,8,-223/0
+4539 ITEMS  minecraft:flowering_azalea 3 at 156,23,-201/246 159,24,-202/236 166,9,-217/0
+4539 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+4539 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+4539 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+4539 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+4539 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+4539 ITEMS  minecraft:book 1 at 125,56,-213/-32768
+4539 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
+4539 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
+4539 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
+4539 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
+4539 FAR-SYNC spared 0 held 0 sent 2552 guns 0
+4539 NEAR-CAVES asked 12 none by the columns 11 points asked 3406
+4539 SKY-SEEN the far city left out of 0 pictures
+4548 heavy: done
+5048 finished: complete (heavy hell)
