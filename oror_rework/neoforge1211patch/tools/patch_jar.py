@@ -46,6 +46,9 @@ def main(base, classes, lang, out, old, new, overlay=None):
             for f in names:
                 path = os.path.join(root, f)
                 files[os.path.relpath(path, overlay).replace(os.sep, '/')] = open(path, 'rb').read()
+    import re
+    bad = [n for n in files if n.startswith(('assets/', 'data/')) and not re.fullmatch(r'[a-z0-9_./-]+', n)]
+    assert not bad, 'names the game will not read: %s' % bad[:8]          # (r118: five cards of a film were passed over for a capital in their names)
     packed = {n for n in files if n.endswith('.osb')}
     towns = {n: files.pop(n) for n in list(files) if pack_towns.takes(n)}      # (r118) the towns' plans go in a country at a time
     replaced, merged, overlaid, dropped = [], [], 0, []

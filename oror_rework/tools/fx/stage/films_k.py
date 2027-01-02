@@ -185,7 +185,7 @@ def luck_king():
         for (xx, yy) in ((0, 0), (14, 0), (0, 21), (14, 21)): q.at[yy, :, xx] = 0
         q.fill(1, 1, 0, 13, 20, 0, 'red_concrete'); [q.put(xx, yy, 0, 'gold_block') for xx in range(1, 14) for yy in range(1, 21) if (xx + yy) % 4 == 0 or xx in (1, 13) or yy in (1, 20)]
         if not back: art(q, n, 1, 20, 1, col); art(q, suit, 4, 13, 1, col); [q.put(xx, yy, 1, col) for xx, yy in ()]
-        return made('lk_' + n + suit, q)
+        return made(('lk_' + n + suit).lower(), q)
     CS = [('10', 'H', 'red_concrete'), ('J', 'S', 'black_concrete'), ('K', 'H', 'red_concrete'), ('Q', 'S', 'black_concrete'), ('A', 'H', 'red_concrete')]
     for i, (n, su, col) in enumerate(CS):
         an = (i - 2) * 34; X, Z = 17 * math.sin(math.radians(an)), 4 - 17 * math.cos(math.radians(an)); t = (20, 30, 62, 40, 50)[i]; me = i == 2; face = -an * .8
