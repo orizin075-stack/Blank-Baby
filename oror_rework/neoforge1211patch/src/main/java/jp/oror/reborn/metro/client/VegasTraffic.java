@@ -268,4 +268,19 @@ public final class VegasTraffic {
         mem.close();
         return v;
     }
+
+    /** New pictures of the blocks: the cars are laid anew. */
+    @EventBusSubscriber(modid = "oror_supreme_bosses", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    public static final class Kept {
+        private Kept() {
+        }
+
+        @SubscribeEvent
+        public static void reload(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) {
+            e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) m -> {
+                CARS.values().forEach(VertexBuffer::close);
+                CARS.clear();
+            });
+        }
+    }
 }
