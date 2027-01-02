@@ -510,7 +510,7 @@ public final class RealmTest {
         }
         Realms.LOG.info("REALM-ARSENAL {\"side\":\"{}\",\"style\":\"{}\",\"made\":{},\"machines\":\"{}\",\"bred\":{},\"beasts\":{},\"cannons\":\"{}\"}", m.dark ? "dark" : "folk", m.style, m.made,
             machines.stream().map(v -> net.minecraft.world.entity.EntityType.getKey(v.getType()).getPath() + (v.getPassengers().isEmpty() ? "(empty)" : "")).toList(), m.bred, gone ? 0 : Arsenal.beasts(level, m).size(), cannons);
-        boolean pass = !gone && m.made > 0 && (!m.dark || m.bred > 0) && flooded == 0 && hollow == 0 && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns > 0;
+        boolean pass = !gone && m.made > 0 && (!m.dark || m.bred > 0) && flooded == 0 && hollow == 0 && m.kingdom && m.has("keep") && r.child != null && r.child.settled && r.child.lots.size() >= 2 && guns + armed > 0;       // (r119: every gun of forty-nine handed out, and none left in the store, was no fault)
         String side = m.dark ? "dark" : "folk";
         Realms.LOG.info(String.format(Locale.ROOT, "REALMS {\"side\":\"%s\",\"name\":\"%s\",\"title\":\"%s\",\"ticks\":%d,\"steps\":\"%s\",\"built\":\"%s\",\"next\":%d,\"work\":\"%s\",\"people\":%d,\"guns\":%d,\"armed\":%d,\"manned\":%d,"
             + "\"daughters\":%d,\"child\":\"%s\",\"childBuilt\":%d,\"childPeople\":%d,\"gone\":%s,\"pass\":%s}", side, Realms.name(level, m), m.title(), now - r.began, String.join(", ", r.steps), built, m.next,
