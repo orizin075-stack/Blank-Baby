@@ -198,6 +198,10 @@ public final class Omosa {
             long[] g = gc();
             this.gcTimes = g[0];
             this.gcMillis = g[1];
+            if (ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.OperatingSystemMXBean os) {
+                os.getCpuLoad();                                                       // (the first answer only begins the count)
+                os.getProcessCpuLoad();
+            }
             Thread drawing = Thread.currentThread();
             IntegratedServer s = mc.getSingleplayerServer();
             Thread server = s == null ? null : s.getRunningThread();
@@ -393,9 +397,6 @@ public final class Omosa {
             if (hitches > 0) {
                 why.add("一瞬止まるコマが " + hitches + " 回ありました（いちばん長いもので " + one(worst) + "ミリ秒）");
             }
-            if (why.isEmpty()) {
-                why.add("はっきりした詰まりはありません");
-            }
             List<String> t = new ArrayList<>();
             t.add("【重さの記録】" + ModList.get().getModContainerById("oror_supreme_bosses").map(c -> c.getModInfo().getVersion().toString()).orElse("?") + "　" + one(seconds) + "秒");
             t.add("画面：平均 " + one(1000 / mean) + " FPS、遅いほう1% " + one(1000 / slow) + " FPS、いちばん長い1コマ " + one(worst) + "ms");
@@ -418,7 +419,11 @@ public final class Omosa {
             t.add("まわりの生き物：" + all + "体（" + top(who, 0, 8, false) + "）、粒 " + this.mc.particleEngine.countParticles());
             t.add("場所：" + this.mc.level.dimension().location() + " " + this.mc.player.blockPosition().toShortString());
             t.add("PC：" + GlUtil.getRenderer() + " ／ " + GlUtil.getCpuInfo() + " ／ 画面 " + this.mc.getWindow().getWidth() + "x" + this.mc.getWindow().getHeight());
+            t.add("PC全体：" + this.whole(max, why));
             t.add("設定：描画距離 " + o.renderDistance().get() + "、計算距離 " + o.simulationDistance().get() + "、画質 " + o.graphicsMode().get() + "、粒 " + o.particles().get() + "、上限 " + (capped >= 260 ? "なし" : capped) + "、垂直同期 " + (o.enableVsync().get() ? "入" : "切"));
+            if (why.isEmpty()) {
+                why.add("はっきりした詰まりはありません");
+            }
             t.add("判定：" + String.join("。", why));
             last = String.join("\n", t);
             LOG.info("OMOSA\n{}", last);
@@ -439,6 +444,28 @@ public final class Omosa {
             }
             say(Component.literal("[くわしい記録をコピー]").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, last))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("クリックでコピー。そのまま会話に貼り付けられます。\n（ゲームのフォルダの omosa.txt にも保存しました）")))));
+        }
+
+        /** The computer's own memory and how busy it is, the game's share and everybody's. */
+        private String whole(long max, List<String> why) {
+            try {
+                if (ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.OperatingSystemMXBean os) {
+                    long all = os.getTotalMemorySize() >> 20, free = os.getFreeMemorySize() >> 20;
+                    double mine = os.getProcessCpuLoad() * 100, busy = os.getCpuLoad() * 100;
+                    if (max > all * 0.7) {
+                        why.add("割り当てメモリ " + max + "MB は、このPC（" + all + "MB）には多すぎます → PC全体が遅くなります。半分くらいまでにしてください");
+                    } else if (free < 700) {
+                        why.add("PCの空きメモリが残り " + free + "MB です → ブラウザなど、ほかのアプリを閉じると軽くなります");
+                    }
+                    if (busy - mine > 30) {
+                        why.add("ほかのアプリがCPUを " + Math.round(busy - mine) + "% 使っています → 閉じると軽くなります");
+                    }
+                    return "メモリ " + all + "MB（空き " + free + "MB）、CPU 全体 " + Math.round(busy) + "%（このゲーム " + Math.round(mine) + "%）、" + Runtime.getRuntime().availableProcessors() + "スレッド";
+                }
+            } catch (RuntimeException | LinkageError e) {
+                LOG.warn("the computer itself: {}", e.toString());
+            }
+            return "分かりません";
         }
 
         private static String top(Map<String, Integer> m, int of, int n, boolean names) {
