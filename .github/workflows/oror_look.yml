@@ -31,7 +31,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: oror-look-${{ github.ref }}
+  group: oror-look-${{ github.ref }}-${{ startsWith(github.event.inputs.only, 'heavy') && github.event.inputs.only || 'one' }}
   cancel-in-progress: true
 
 jobs:
@@ -43,7 +43,8 @@ jobs:
         shell: bash
     env:
       P: oror_rework/neoforge1211patch
-      OUT: oror_rework/neoforge1211patch/out/look
+      # (r119) the measures run side by side, each into a folder of its own
+      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}', github.event.inputs.only) || 'oror_rework/neoforge1211patch/out/look' }}
       # one part only (a manual run's input): the client's harness reads it, and the other parts' frames are kept
       OROR_LOOK_ONLY: ${{ github.event.inputs.only }}
       OROR_PACK: ${{ github.event.inputs.pack }}
@@ -157,7 +158,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri imagemagick > /dev/null
           python3 -m venv $RUNNER_TEMP/venv && $RUNNER_TEMP/venv/bin/pip install -q portablemc==5.0.6
           G=$RUNNER_TEMP/game
-          printf 'pauseOnLostFocus:false\nrenderDistance:14\nsimulationDistance:6\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nsoundCategory_master:0.0\nonboardAccessibility:false\n' > $G/options.txt
+          RD=14; SD=6; case "$OROR_LOOK_ONLY" in heavy*) RD=8; SD=5 ;; esac          # (the measures: as the pack gives it to the player)
+          printf 'pauseOnLostFocus:false\nmaxFps:260\nenableVsync:false\nentityDistanceScaling:0.6\nparticles:1\nmipmapLevels:2\nrenderDistance:'$RD'\nsimulationDistance:'$SD'\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nsoundCategory_master:0.0\nonboardAccessibility:false\n' > $G/options.txt
       - name: Run the client
         timeout-minutes: 85
         run: |
@@ -185,6 +187,7 @@ jobs:
           if [ -f $RUNNER_TEMP/look.jfr ]; then
             "$JAVA_HOME/bin/jfr" print --events jdk.ExecutionSample,jdk.NativeMethodSample --stack-depth 48 $RUNNER_TEMP/look.jfr > $RUNNER_TEMP/samples.txt 2>/dev/null || true
             python3 -I $P/tools/jfr_top.py $RUNNER_TEMP/samples.txt $G/look/spikes.txt > $OUT/jfr_top.txt 2>&1 || true
+            python3 -I $P/tools/jfr_scenes.py $RUNNER_TEMP/samples.txt $G/look/result.txt > $OUT/jfr_scenes.txt 2>&1 || true
             ls -la $RUNNER_TEMP/look.jfr
           fi
           mkdir -p $OUT/crash-reports; cp $G/crash-reports/* $OUT/crash-reports/ 2>/dev/null || true
@@ -193,7 +196,7 @@ jobs:
           L=$G/logs/latest.log
           if [ -f $L ]; then
             grep -n -E '\[look\]|OROR|ERROR|FATAL|Exception|Caused by|Mixin apply failed|InvalidInjection' $L | cut -c1-500 | head -n 3000 > $OUT/latest-filtered.log
-            if [ -n "$OROR_PACK" ]; then head -c 6000000 $L > $OUT/latest-$OROR_PACK.log; fi
+            if [ -n "$OROR_PACK" ] && [ "${OROR_LOOK_ONLY#heavy}" = "$OROR_LOOK_ONLY" ]; then head -c 6000000 $L > $OUT/latest-$OROR_PACK.log; fi
           fi
           ls -la $OUT
       # Not from a cancelled run (its empty folder once landed first and made the next run's rebase fail).

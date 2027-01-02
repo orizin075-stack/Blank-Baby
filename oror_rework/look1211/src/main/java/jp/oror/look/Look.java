@@ -104,7 +104,7 @@ public final class Look {
             }
             case CREATE -> {
                 if (screen instanceof CreateWorldScreen create) {
-                    if (onScreen == 30 && "stand".equals(ONLY)) {
+                    if (onScreen == 30 && ("stand".equals(ONLY) || ONLY.startsWith("heavy-"))) {
                         // (r99) the stand on one fixed world, so that two runs stand in the same place and compare
                         try {
                             create.getUiState().setSeed(STAND_SEED);
@@ -159,7 +159,7 @@ public final class Look {
     private static final String[] DUELISTS = {"valeria", "kokuhaku", "elseria", "kingdom_guard"};
 
     /** (055) What is to be done at a tick of the play (the King's moves' scenes, planned when they begin). */
-    private static final java.util.TreeMap<Integer, Runnable> PLAN = new java.util.TreeMap<>();
+    static final java.util.TreeMap<Integer, Runnable> PLAN = new java.util.TreeMap<>();
 
     /** (058) One part only, from the workflow's input: "relics" goes from the stage straight to the relics' scenes. */
     private static final String ONLY = String.valueOf(System.getenv("OROR_LOOK_ONLY")).trim();
@@ -207,6 +207,12 @@ public final class Look {
             note("frame " + pendingShot + " after " + (t - pendingFrom + 40) + " ticks" + (t >= pendingDeadline ? " (not all drawn)" : ""));
             shot(mc, pendingShot);
             pendingShot = null;
+        }
+        if (ONLY.startsWith("heavy-") && t >= 3) {
+            if (t == 3) {
+                Perf.plan(mc, ONLY.substring(6));
+            }
+            return;
         }
         if (ONLY.equals("stand") && t >= 3) {
             // (r97, the user: "大体のモブが重いし反応しないことがある", "動かない・攻撃してこない", "ガクガク・回転・滑る", "まだかなり
@@ -3576,7 +3582,7 @@ public final class Look {
         note(b.toString());
     }
 
-    private static void command(IntegratedServer server, String command) {
+    static void command(IntegratedServer server, String command) {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 
@@ -3909,7 +3915,7 @@ public final class Look {
     }
 
     /** At dx, dy, dz from the natural capital's centre (the save's origin, at its ground level), facing yaw, pitch. */
-    private static void atCapital(Minecraft mc, int dx, int dy, int dz, float yaw, float pitch) {
+    static void atCapital(Minecraft mc, int dx, int dy, int dz, float yaw, float pitch) {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
         mc.player.getAbilities().flying = true;                    // (r114: he fell on the roofs below, and the picture was of tiles)
@@ -3966,7 +3972,7 @@ public final class Look {
         }
     }
 
-    private static void farCity(boolean on) {
+    static void farCity(boolean on) {
         try {
             Class.forName("jp.oror.reborn.metro.client.MetroFar").getField("on").setBoolean(null, on);
         } catch (ReflectiveOperationException e) {
@@ -3974,7 +3980,7 @@ public final class Look {
         }
     }
 
-    private static void inCity(Minecraft mc, String city, int x, int y, int z, float yaw, float pitch) {
+    static void inCity(Minecraft mc, String city, int x, int y, int z, float yaw, float pitch) {
         IntegratedServer server = mc.getSingleplayerServer();
         String name = mc.player.getGameProfile().getName();
         mc.player.getAbilities().flying = true;
@@ -4936,7 +4942,7 @@ public final class Look {
         });
     }
 
-    private static void finish(Minecraft mc, String result) {
+    static void finish(Minecraft mc, String result) {
         phase = Phase.DONE;
         note("finished: " + result);
         try {
@@ -4956,7 +4962,7 @@ public final class Look {
         mc.stop();
     }
 
-    private static void note(String line) {
+    static void note(String line) {
         log.add(total + " " + line);
         LOG.info("[look] {}", line);
     }

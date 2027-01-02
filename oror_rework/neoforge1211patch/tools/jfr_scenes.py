@@ -1,0 +1,88 @@
+"""jfr_scenes.py <`jfr print` text> <result.txt of the look>: the flight recording told apart by the windows Perf.java notes (PERF-WINDOW name from to): for the render and the server thread of each
+window, which mod, which method on top, which method anywhere, which entity renderer, which event listener, and the first method of OROR's own. (r119, the user: "バカみたいに重いから軽量化とデバッグ")"""
+import bisect, collections, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jfr_top import FRAME, mods_of, tod
+
+THREADS = {'Render thread': 'render', 'Server thread': 'server'}
+win, told = [], collections.defaultdict(list)
+for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
+    m = re.search(r'PERF-WINDOW (\S+) (\S+) (\S+)', line)
+    if m:
+        win.append((tod(m[2]), tod(m[3]), m[1]))
+    m = re.search(r'PERF (\S+) (.*)', line)
+    if m:
+        told[m[1]].append(m[2].strip())
+win.sort()
+C = lambda: collections.defaultdict(collections.Counter)
+n, mod, top, anyw, oror, rend, lis, wait = collections.Counter(), C(), C(), C(), C(), C(), C(), C()
+others = C()
+
+
+def take(t, thread, native, frames):
+    i = bisect.bisect_right(win, (t, 1e9, '')) - 1
+    if i < 0 or t > win[i][1] or not frames:
+        return
+    k = (win[i][2], THREADS.get(thread))
+    if not k[1]:
+        others[win[i][2]][re.sub(r'[-#]?\d+', '', thread)] += 0 if native else 1
+        return
+    if native and k[1] == 'server':
+        return
+    n[k] += 1
+    top[k][('(native) ' if native else '') + frames[0]] += 1
+    for f in set(frames):
+        anyw[k][f] += 1
+    for m in mods_of(frames):
+        mod[k][m] += 1
+    o = next((f for f in frames if f.startswith('jp.oror.reborn') or '$oror_supreme_bosses$' in f), None)
+    if o:
+        oror[k][o] += 1
+    j = max((i for i, f in enumerate(frames) if f.endswith('EntityRenderDispatcher.render')), default=-1)
+    if j > 0:
+        rend[k][frames[j - 1]] += 1
+    j = next((i for i, f in enumerate(frames) if f.endswith('ConsumerEventHandler.invoke') or 'EventHandler.invoke' in f), -1)
+    if j > 0:
+        lis[k][frames[j - 1] if 'Lambda' not in frames[j - 1] else frames[max(0, j - 2)]] += 1
+
+
+t = thread = None
+native, frames, inside = False, [], False
+for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
+    if line.startswith('jdk.'):
+        t, thread, frames, inside, native = None, None, [], False, line.startswith('jdk.NativeMethodSample')
+        continue
+    s = line.strip()
+    if s.startswith('startTime = '):
+        t = tod(s.split()[2])
+    elif s.startswith('sampledThread = '):
+        m = re.match(r'sampledThread = "(.*?)"', s)
+        thread = m[1] if m else '?'
+    elif s.startswith('stackTrace = ['):
+        inside = True
+    elif inside and s == ']':
+        inside = False
+    elif inside:
+        m = FRAME.match(line)
+        if m:
+            frames.append(m[1])
+    elif s == '}' and thread and t is not None:
+        take(t, thread, native, frames)
+        thread = None
+for a, b, name in win:
+    print('\n######## %s (%.0f s)' % (name, b - a))
+    for x in told[name]:
+        print('  ', x[:420])
+    print('   other threads:', ', '.join('%s %d' % q for q in others[name].most_common(8)))
+    for th in ('render', 'server'):
+        k = (name, th)
+        if not n[k]:
+            continue
+        print('  == %s: %d samples' % (th, n[k]))
+        for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 16)):
+            L = c[k].most_common(m)
+            if L:
+                print('  -- ' + title)
+                for f, q in L:
+                    if q * 250 >= n[k]:
+                        print('    %5.1f%%  %s' % (100 * q / n[k], f[:150]))
