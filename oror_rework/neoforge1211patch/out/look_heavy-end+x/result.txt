@@ -1,0 +1,65 @@
+417 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+518 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+548 stand seed villagercraft-stand
+578 press selectWorld.create
+579 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+679 screenshot popup_ConfirmScreen
+679 press gui.yes
+680 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+708 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+708 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+708 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+708 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+708 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+709 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+709 chat: OrorTester has made the advancement [Suit Up]
+709 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+709 chat: OrorTester has made the advancement [Ice and Fire]
+729 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+749 screen none in LOADING
+752 heavy end: planned to tick 3860
+758 chat: Your game mode has been updated to Creative Mode
+811 in terminus 0 99 900
+812 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+865 chat: Battle dimension backup completed.
+876 screen none in PLAY
+2173 PERF-WINDOW terminus-gate 04:56:05.737811541 04:56:25.718696803
+2173 PERF terminus-gate frame n 134 mean 147.9 p50 137.1 p95 216.8 p99 266.8 worst 292
+2173 PERF terminus-gate tick n 400 mean 12.0 p50 10.2 p95 22.7 p99 32.4 worst 91
+2173 PERF terminus-gate garbage render 21 MB/s server 12 MB/s, collections 3 in 92 ms of 20 s, heap 3432 of 10240 MB
+2173 PERF terminus-gate entities 31 [enderman=19, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 4/31, B: 0, SD: 5; particles 254; C: 220/13014 D: 8
+2173 PERF terminus-gate puffs [PortalParticle=248, DustParticle=6]
+2173 PERF terminus-gate sodium [Pools: Geometry 16/38 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00029 SNR=00000 STA=00027 DYN=00104 (DIR=00)]
+2173 PERF terminus-gate world overworld chunks 841 entities 83 [item=44, skeleton=12, pixie=6, sheep=5, bat=3, zombie=3, axolotl=2, creeper=2, amethyst_crab=1, chicken=1]
+2173 PERF terminus-gate world terminus chunks 1849 entities 33 [enderman=21, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+2498 PERF-WINDOW terminus-gate-nofar 04:56:26.966983609 04:56:41.917570569
+2498 PERF terminus-gate-nofar frame n 147 mean 101.1 p50 95.9 p95 128.8 p99 160.6 worst 206
+2498 PERF terminus-gate-nofar tick n 299 mean 10.1 p50 8.8 p95 19.1 p99 23.8 worst 27
+2498 PERF terminus-gate-nofar garbage render 26 MB/s server 13 MB/s, collections 0 in 0 ms of 15 s, heap 4088 of 10240 MB
+2498 PERF terminus-gate-nofar entities 30 [enderman=18, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 4/30, B: 0, SD: 5; particles 288; C: 222/13014 D: 8
+2498 PERF terminus-gate-nofar puffs [PortalParticle=281, DustParticle=4, FlameParticle=2, SmokeParticle=1]
+2498 PERF terminus-gate-nofar sodium [Pools: Geometry 17/38 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00029 SNR=00000 STA=00028 DYN=00104 (DIR=00)]
+2498 PERF terminus-gate-nofar world overworld chunks 841 entities 83 [item=44, skeleton=12, pixie=6, sheep=5, bat=3, zombie=3, axolotl=2, creeper=2, amethyst_crab=1, chicken=1]
+2498 PERF terminus-gate-nofar world terminus chunks 1849 entities 33 [enderman=21, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+2521 in terminus -400 104 175
+2525 bar: §e― 真珠商業区 ―
+3813 PERF-WINDOW terminus-pearls 04:57:27.699435808 04:57:47.687172325
+3813 PERF terminus-pearls frame n 207 mean 96.1 p50 91.7 p95 113.8 p99 147.9 worst 205
+3813 PERF terminus-pearls tick n 400 mean 8.7 p50 7.2 p95 15.2 p99 20.0 worst 34
+3813 PERF terminus-pearls garbage render 22 MB/s server 11 MB/s, collections 0 in 0 ms of 20 s, heap 5416 of 10240 MB
+3813 PERF terminus-pearls entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 7/32, B: 0, SD: 5; particles 451; C: 177/13014 D: 8
+3813 PERF terminus-pearls puffs [PortalParticle=442, DustParticle=9]
+3813 PERF terminus-pearls sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G159/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
+3813 PERF terminus-pearls world overworld chunks 841 entities 83 [item=44, skeleton=12, pixie=6, sheep=5, bat=3, zombie=3, axolotl=2, creeper=2, amethyst_crab=1, chicken=1]
+3813 PERF terminus-pearls world terminus chunks 1849 entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+4138 PERF-WINDOW terminus-pearls-nofar 04:57:48.950557021 04:58:03.946649010
+4138 PERF terminus-pearls-nofar frame n 182 mean 82.0 p50 77.5 p95 101.2 p99 141.2 worst 172
+4138 PERF terminus-pearls-nofar tick n 300 mean 8.5 p50 7.1 p95 14.7 p99 17.7 worst 69
+4138 PERF terminus-pearls-nofar garbage render 25 MB/s server 11 MB/s, collections 0 in 0 ms of 15 s, heap 6012 of 10240 MB
+4138 PERF terminus-pearls-nofar entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 6/32, B: 0, SD: 5; particles 455; C: 177/13014 D: 8
+4138 PERF terminus-pearls-nofar puffs [PortalParticle=445, DustParticle=10]
+4138 PERF terminus-pearls-nofar sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G159/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
+4138 PERF terminus-pearls-nofar world overworld chunks 841 entities 83 [item=44, skeleton=12, pixie=6, sheep=5, bat=3, zombie=3, axolotl=2, creeper=2, amethyst_crab=1, chicken=1]
+4138 PERF terminus-pearls-nofar world terminus chunks 1849 entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+4173 heavy: done
+4673 finished: complete (heavy end)
