@@ -5,11 +5,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jfr_top import FRAME, mods_of, tod
 
 THREADS = {'Render thread': 'render', 'main': 'render', 'Server thread': 'server'}         # (the recorder keeps the name a thread was born with)
-win, told = [], collections.defaultdict(list)
+win, told, stall = [], collections.defaultdict(list), []
 for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
     m = re.search(r'PERF-WINDOW (\S+) (\S+) (\S+)', line)
     if m:
         win.append((tod(m[2]), tod(m[3]), m[1]))
+    m = re.search(r'PERF-STALL (\S+) (\S+) (\S+) (\d+)', line)
+    if m:
+        stall.append((tod(m[2]), tod(m[3]), 'STALL of %s ms in %s' % (m[4], m[1])))
     m = re.search(r'PERF (\S+) (.*)', line)
     if m:
         told[m[1]].append(m[2].strip())
@@ -25,6 +28,13 @@ def take(t, thread, native, frames):
     if i < 0 or t > win[i][1] or not frames:
         return
     k = (win[i][2], THREADS.get(thread))
+    if k[1] == 'server' and not native:
+        for a, b, name in stall:
+            if a <= t <= b:
+                n[(name, 'server')] += 1
+                path = [f for f in reversed(frames) if not SKIP.search(f)]
+                for q in range(1, min(len(path), 40) + 1):
+                    tree[(name, 'server')][tuple(path[:q])] += 1
     if not k[1]:
         others[win[i][2]][re.sub(r'[-#]?\d+', '', thread)] += 0 if native else 1
         return
@@ -76,7 +86,7 @@ for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
     elif s == '}' and thread and t is not None:
         take(t, thread, native, frames)
         thread = None
-for a, b, name in win:
+for a, b, name in win + stall:
     print('\n######## %s (%.0f s)' % (name, b - a))
     for x in told[name]:
         print('  ', x[:420])

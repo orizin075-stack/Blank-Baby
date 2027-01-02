@@ -112,7 +112,7 @@ jobs:
             cp $P/user_mods/*.jar $G/mods/
             if [ "${{ github.event.inputs.nostar }}" = 1 ]; then rm -f $G/mods/the-shooting-star*.jar $G/mods/rimulib*.jar; fi
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then python3 -I $P/tools/setup_nightfall.py $P/pack/r$OROR_PACK/oror-install $G/mods | tee $OUT/setup_nightfall.txt; fi
-            if [ -n "${{ github.event.inputs.extra }}" ]; then python3 -I $P/tools/extra_mods.py $G/mods ${{ github.event.inputs.extra }} 2>&1 | tee $OUT/extra_mods.txt; fi
+            if [ -n "${{ github.event.inputs.extra }}" ]; then mkdir -p $RUNNER_TEMP/extra; python3 -I $P/tools/extra_mods.py $RUNNER_TEMP/extra ${{ github.event.inputs.extra }} 2>&1 | tee $OUT/extra_mods.txt; fi
             ls $G/mods | wc -l | tee $OUT/mods_count.txt
             ls $G/mods > $OUT/mods.txt
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then exit 0; fi      # (r114) the import itself is all that is asked
@@ -169,24 +169,23 @@ jobs:
           G=$RUNNER_TEMP/game
           RD=14; SD=6; case "$OROR_LOOK_ONLY" in heavy*) RD=8; SD=5 ;; esac          # (the measures: as the pack gives it to the player)
           printf 'pauseOnLostFocus:false\nmaxFps:260\nenableVsync:false\nentityDistanceScaling:0.6\nparticles:1\nmipmapLevels:2\nrenderDistance:'$RD'\nsimulationDistance:'$SD'\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nsoundCategory_master:0.0\nonboardAccessibility:false\n' > $G/options.txt
+      - name: First without what is to be added (on the same machine)
+        if: github.event.inputs.extra != ''
+        timeout-minutes: 40
+        run: |
+          G=$RUNNER_TEMP/game; W=$RUNNER_TEMP
+          bash $P/tools/look_run.sh ${{ github.event.inputs.heap || '10G' }} $OUT/before_exit.txt
+          "$JAVA_HOME/bin/jfr" print --events jdk.ExecutionSample,jdk.NativeMethodSample --stack-depth 48 $W/look.jfr > $W/samples0.txt 2>/dev/null || true
+          python3 -I $P/tools/jfr_scenes.py $W/samples0.txt $G/look/result.txt > $OUT/before_scenes.txt 2>&1 || true
+          "$JAVA_HOME/bin/jfr" print --events jdk.GCHeapSummary,jdk.GarbageCollection $W/look.jfr 2>/dev/null | python3 -I $P/tools/gc_scenes.py $G/look/result.txt > $OUT/before_gc.txt 2>&1 || true
+          cp $G/look/result.txt $OUT/before_result.txt; cp $W/histogram.txt $OUT/before_histogram.txt || true
+          mkdir -p $W/done0; mv $G/look $G/saves $G/logs $W/look.jfr $W/samples0.txt $W/done0/ || true
+          if ls $W/extra/oror_supreme_bosses-*.jar > /dev/null 2>&1; then rm -f $G/mods/oror_supreme_bosses-*.jar; fi
+          cp $W/extra/*.jar $G/mods/; ls $G/mods | wc -l
       - name: Run the client
         timeout-minutes: 85
         run: |
-          G=$RUNNER_TEMP/game
-          export LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null
-          # (059c) a flight recording of the game (the user: "very heavy"): where its threads spend their time
-          export JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$RUNNER_TEMP/look.jfr,settings=profile,dumponexit=true,maxsize=400m"
-          ( while sleep 15; do
-              if ls $G/crash-reports/*.txt > /dev/null 2>&1; then sleep 20; pkill -f forgeclient || pkill java; break; fi
-            done ) &
-          # (r119) what lies in the memory, when a measure is nearly over
-          ( while sleep 10; do
-              if grep -q "heavy: done" $G/logs/latest.log 2>/dev/null; then J=$(pgrep -f forgeclient | head -1); J=${J:-$(pgrep java | head -1)}; "$JAVA_HOME/bin/jcmd" $J GC.heap_info > $RUNNER_TEMP/heap.txt 2>&1; "$JAVA_HOME/bin/jcmd" $J GC.class_histogram 2>&1 | head -n 400 > $RUNNER_TEMP/histogram.txt; break; fi
-            done ) &
-          timeout 80m xvfb-run -a -s '-screen 0 1600x900x24' $RUNNER_TEMP/venv/bin/portablemc start neoforge::21.1.262 \
-            --main-dir $RUNNER_TEMP/mc --mc-dir $G -u OrorTester --resolution 1600x900 --jvm "$JAVA_HOME/bin/java" \
-            --jvm-arg=-Xmx${{ github.event.inputs.heap || '10G' }},-Xms3G > $RUNNER_TEMP/client.out 2>&1 || echo "client exit code $?" | tee $OUT/client-exit.txt
-          tail -n 40 $RUNNER_TEMP/client.out
+          bash $P/tools/look_run.sh ${{ github.event.inputs.heap || '10G' }} $OUT/client-exit.txt
       - name: Collect screenshots and notes
         if: always()
         run: |

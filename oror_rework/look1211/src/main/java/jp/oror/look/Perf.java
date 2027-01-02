@@ -25,6 +25,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 final class Perf {
     private static final List<Long> FRAMES = new ArrayList<>(), TICKS = new ArrayList<>();
+    /** The ticks that stood still, by the clock: the recording is read for each of them. */
+    private static final List<String> STALLS = new ArrayList<>();
     private static long lastFrame, tickStart, serverThread, renderThread, allocR, allocS, gcMs, gcN;
     private static String name;
     private static LocalTime from;
@@ -56,8 +58,13 @@ final class Perf {
         });
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (ServerTickEvent.Post e) -> {
             if (name != null && tickStart != 0) {
+                long took = System.nanoTime() - tickStart;
                 synchronized (TICKS) {
-                    TICKS.add(System.nanoTime() - tickStart);
+                    TICKS.add(took);
+                    if (took > 250_000_000L && STALLS.size() < 12) {
+                        LocalTime now = LocalTime.now();
+                        STALLS.add("PERF-STALL " + name + " " + now.minusNanos(took) + " " + now + " " + took / 1_000_000);
+                    }
                 }
             }
         });
@@ -68,6 +75,7 @@ final class Perf {
         FRAMES.clear();
         synchronized (TICKS) {
             TICKS.clear();
+            STALLS.clear();
         }
         lastFrame = 0;
         allocR = threads().getThreadAllocatedBytes(renderThread);
@@ -104,6 +112,7 @@ final class Perf {
         Look.note("PERF " + what + " frame " + told(FRAMES));
         synchronized (TICKS) {
             Look.note("PERF " + what + " tick " + told(TICKS));
+            STALLS.forEach(Look::note);
         }
         Look.note(String.format(Locale.ROOT, "PERF %s garbage render %.0f MB/s server %.0f MB/s, collections %d in %d ms of %.0f s, heap %d of %d MB", what, (threads().getThreadAllocatedBytes(renderThread) - allocR) / 1e6 / s,
             serverThread == 0 ? 0 : (threads().getThreadAllocatedBytes(serverThread) - allocS) / 1e6 / s, gcN, gcMs, s, (r.totalMemory() - r.freeMemory()) >> 20, r.maxMemory() >> 20));
