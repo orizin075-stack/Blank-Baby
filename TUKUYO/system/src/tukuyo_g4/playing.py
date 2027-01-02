@@ -116,7 +116,7 @@ def _walked(r):
     return f"{why}{place}へ行って、{SAW[thing]}。"
 def _done(st,r):
     """what it says of its day"""
-    n=st.names;out=[];name=lambda i:n[i]+('さん' if not n[i].endswith(('先生','さん','くん','ちゃん')) else '');did=r['did'];why=[w for w in r['why'] if w in WHY][:1]
+    n=st.names;out=[];name=lambda i:n[i]+('さん' if not n[i].endswith(('先生','さん','くん','ちゃん')) else '');did=r['did'];why=[w for w in r['why'] if w in WHY and 'wonders' not in r][:1]
     if r.get('reserve',{}).get('emergency'):out.append('たくわえが尽きたので、まず食べものを取りに行きます。')
     if r.get('reliability',{}).get('restored'):
         out.append(f"{name(r['reliability']['who'])}が、続けて二度、約束を守ってくれました。")

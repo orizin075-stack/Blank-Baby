@@ -17,7 +17,7 @@ def test_what_it_is_not_sure_of_is_open():
     at=lambda p,t:['ひとり',p,t,'晴れ'];assert k.open(at('池','歌'))==1 and k.open(at('丘','歌'))==0 and k.open(at('丘','猫'))==1 and k.open(at('橋','猫'))==0 and k.open(at('丘','石'))==1 and k.asks(at('池','石'))==['池','石']
     assert k.open(at('丘','花'))==.5;k.days=[(at('丘','花'),0.)];assert k.open(at('丘','花'))==0                                # kept away from for long: is it still bad?
 def test_it_goes_there_and_says_why():
-    sd=J.seeds(9,'a test of r56')[0];x=J.life(sd,160,frm=({**BORN(),'core_values':{**BORN()['core_values'],'curiosity':.9}},J.H.AT_FIRST,()));r=next((r for r in x.steps if 'wonders' in r),None);assert r and r['did']=='rest' and all(w in r['at'] for w in r['wonders']);assert '確かめたくて' in ''.join(G._done(x,r))
+    sd=J.seeds(9,'a test of r56')[0];x=J.life(sd,160,frm=({**BORN(),'core_values':{**BORN()['core_values'],'curiosity':.9}},J.H.AT_FIRST,()));r=next((r for r in x.steps if 'wonders' in r),None);assert r and r['did']=='rest' and all(w in r['at'] for w in r['wonders']);assert all('確かめたくて' in t and 'からです' not in t for q in x.steps if 'wonders' in q for t in [next(l for l in G._done(x,q) if 'へ行って' in l)])
 def test_one_that_is_not_curious_does_not_go(monkeypatch):
     sd=J.seeds(9,'a test of r56')[0];x=J.life(sd,160,frm=({**BORN(),'core_values':{**BORN()['core_values'],'curiosity':0.}},J.H.AT_FIRST,()));assert not any('wonders' in r for r in x.steps)
 def test_no_promise_is_left_for_it():
