@@ -119,7 +119,7 @@ public final class MetroWorks {
         add(c, Kind.PRIZE, "景品交換所", -74, 132, "");
         add(c, Kind.SHARES, "株式取引所", 536, -440, "");
         add(c, Kind.TRADE, "商品取引所", 584, -440, "");
-        add(c, Kind.PAWN, "旧市街の質屋", -14, -930, "");
+        add(c, Kind.PAWN, "旧市街の質屋", -14, -904, "");
         add(c, Kind.STALL, "委託市", 23, 700, "");
         add(c, Kind.AUCTION, "競売場", -23, 680, "");
         add(c, Kind.RACE, "水上競走場の投票所", 900, -112, "boats");

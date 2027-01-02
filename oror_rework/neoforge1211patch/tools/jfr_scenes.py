@@ -16,7 +16,8 @@ for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
 win.sort()
 C = lambda: collections.defaultdict(collections.Counter)
 n, mod, top, anyw, oror, rend, lis, wait = collections.Counter(), C(), C(), C(), C(), C(), C(), C()
-others, idle = C(), C()
+others, idle, tree = C(), C(), C()
+SKIP = re.compile(r'reflect\.|runTarget|launchService|runService|LaunchServiceHandler|clientService|BootstrapLaunch|Launcher\.|Thread\.run|runServer|lambda\$spin|mixinextras\$|ConsumerEventHandler|\.client\.main\.Main|SubscribeEventListener')
 
 
 def take(t, thread, native, frames):
@@ -36,6 +37,9 @@ def take(t, thread, native, frames):
     top[k][frames[0]] += 1
     for f in set(frames):
         anyw[k][f] += 1
+    path = [f for f in reversed(frames) if not SKIP.search(f)]
+    for i in range(1, min(len(path), 26) + 1):
+        tree[k][tuple(path[:i])] += 1
     for m in mods_of(frames):
         mod[k][m] += 1
     o = next((f for f in frames if f.startswith('jp.oror.reborn') or '$oror_supreme_bosses$' in f), None)
@@ -83,6 +87,21 @@ for a, b, name in win:
             continue
         f = next((re.search(r'frame n (\d+)' if th == 'render' else r'tick n (\d+)', x) for x in told[name] if x.startswith('frame n' if th == 'render' else 'tick n')), None)
         print('  == %s: %d samples of its own code%s; in the driver or asleep %d: %s' % (th, n[k], ', about %.1f ms a %s' % (n[k] * 10 / max(1, int(f[1])), 'frame' if th == 'render' else 'tick') if f else '', sum(idle[k].values()), ', '.join('%s %d' % q for q in idle[k].most_common(4))))
+        print('  -- tree (of a hundred; where one leads only to one other the two stand on one line)')
+        T = tree[k]; kids = collections.defaultdict(list)
+        for q in T:
+            kids[q[:-1]].append(q)
+        def show(q, depth):
+            names, at = [], q
+            while True:
+                names.append('.'.join(at[-1].split('.')[-2:])[:70]); up = [c for c in kids[at] if T[c] * 100 >= 2.5 * n[k]]
+                if len(up) == 1 and T[up[0]] * 10 >= T[at] * 9 and len(names) < 12: at = up[0]; continue
+                break
+            print('    %s%.0f %s' % (' ' * depth, 100 * T[q] / n[k], ' > '.join(names[:2] + (['...'] if len(names) > 4 else []) + names[2:][-2:])))
+            for c in sorted(up, key=lambda c: -T[c]):
+                show(c, depth + 1)
+        for q in sorted((q for q in kids[()] if T[q] * 100 >= 2.5 * n[k]), key=lambda c: -T[c]):
+            show(q, 0)
         for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 16)):
             L = c[k].most_common(m)
             if L:

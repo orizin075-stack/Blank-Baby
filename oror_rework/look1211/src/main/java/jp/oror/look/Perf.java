@@ -114,6 +114,26 @@ final class Perf {
         Look.note("PERF " + what + " entities " + kinds.values().stream().mapToInt(Integer::intValue).sum() + " " + kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(14).toList() + "; drawn "
             + mc.levelRenderer.getEntityStatistics() + "; particles " + mc.particleEngine.countParticles() + "; " + mc.levelRenderer.getSectionStatistics());
         try {
+            TreeMap<String, Integer> puffs = new TreeMap<>();
+            for (java.lang.reflect.Field f : net.minecraft.client.particle.ParticleEngine.class.getDeclaredFields()) {
+                f.setAccessible(true);
+                if (f.get(mc.particleEngine) instanceof java.util.Map<?, ?> m) {
+                    m.values().forEach(v -> {
+                        if (v instanceof java.util.Queue<?> q) {
+                            q.forEach(o -> {
+                                if (o instanceof net.minecraft.client.particle.Particle) {
+                                    puffs.merge(o.getClass().getSimpleName(), 1, Integer::sum);
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+            Look.note("PERF " + what + " puffs " + puffs.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(12).toList());
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            Look.note("no puffs: " + ex);
+        }
+        try {
             Class<?> c = Class.forName("net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer");
             Object o = c.getMethod("instance").invoke(null);
             Look.note("PERF " + what + " sodium " + c.getMethod("getDebugStrings").invoke(o));
