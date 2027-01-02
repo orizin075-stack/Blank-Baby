@@ -486,6 +486,7 @@ public final class MetroWorksTest {
             forge = forge.atY(plan.tile(forge.getX(), forge.getZ()).h()[plan.index(forge.getX(), forge.getZ())] + 1);
         }
         p.setPos(forge.getX() + .5, forge.getY(), forge.getZ() + .5);
+        p.removeAllEffects();                                           // (he has been at the baths, which keep the heat off for eight minutes)
         MetroLines.heat(l, plan, List.of(p), 125);
         LOG.info("METRO-LINES {\"box\":\"{}\",\"forge\":\"{}\",\"burnt\":{}}", box.toShortString(), forge.toShortString(), MetroLines.burnt);
         if (MetroLines.burnt < 1) {
