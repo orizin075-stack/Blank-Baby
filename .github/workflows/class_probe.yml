@@ -30,6 +30,14 @@ jobs:
               d = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (oror-nightfall-ci)'}), timeout=300).read(); j = '/tmp/j/' + os.path.basename(name); open(j, 'wb').write(d)
               z = zipfile.ZipFile(j); say(f'######## {name} {k} {len(d)}')
               C = [n for n in z.namelist() if n.endswith('.class') and re.search(ask['classes'], n)]; say('classes: ' + ' '.join(C[:200]))
+              if ask.get('grep'):                                       # (who uses that: the line, and the method it stands in)
+                  for b in range(0, len(C), 300):
+                      cls = meth = ''
+                      for l in subprocess.run(['javap', '-p', '-c', '-cp', j] + [n[:-6] for n in C[b:b + 300]], capture_output=True, text=True).stdout.split('\n'):
+                          if re.match(r'^\S.*(class|interface|enum) ', l): cls = l
+                          elif re.match(r'^  \S.*[;)]', l): meth = l.strip()
+                          elif re.search(ask['grep'], l): say((cls[:110] + ' :: ' + meth[:150] + ' :: ' + l.strip()[:150]))
+                  C = []
               for n in C[:40]: say('==== ' + n); say(subprocess.run(['javap', '-p', '-c', '-cp', j, n[:-6]], capture_output=True, text=True).stdout)
               if ask.get('entries'):
                   for n in [n for n in z.namelist() if re.search(ask['entries'], n)][:40]: say('==== ' + n); say(z.read(n).decode('utf-8', 'replace'))
