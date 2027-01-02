@@ -67,6 +67,9 @@ public final class Sides {
         if (jp.oror.reborn.waza.Casters.summoner(b) == a.getId() || jp.oror.reborn.waza.Casters.summoner(a) == b.getId()) {
             return "summoned";
         }
+        if (caravan(a, b)) {
+            return "caravan";
+        }
         if (a instanceof jp.oror.reborn.royal.RoyalMob && village(b) || b instanceof jp.oror.reborn.royal.RoyalMob && village(a)) {
             return "kingdom";
         }
@@ -104,6 +107,12 @@ public final class Sides {
 
     private static boolean struck(Player victim, Player by) {
         return victim.getLastHurtByMob() == by && victim.tickCount - victim.getLastHurtByMobTimestamp() < 600;
+    }
+
+    /** (r118, the events' check: a llama's spit meant for another struck a guard, and all six guards were after their own llamas instead of the one who had struck the merchant) Merchants, guards and beasts of one caravan. */
+    private static boolean caravan(LivingEntity a, LivingEntity b) {
+        return (a instanceof net.minecraft.world.entity.animal.horse.Llama || b instanceof net.minecraft.world.entity.animal.horse.Llama || village(a) && village(b))
+            && a.getPersistentData().hasUUID("OrorCaravan") && b.getPersistentData().hasUUID("OrorCaravan") && a.getPersistentData().getUUID("OrorCaravan").equals(b.getPersistentData().getUUID("OrorCaravan"));
     }
 
     private static boolean village(LivingEntity e) {
