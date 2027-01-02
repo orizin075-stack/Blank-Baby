@@ -91,7 +91,7 @@ public final class Look {
         if (screen != seen) {
             seen = screen;
             onScreen = 0;
-            note("screen " + (screen == null ? "none" : screen.getClass().getName()) + " in " + phase);
+            note("screen " + (screen == null ? "none" : screen.getClass().getName()) + " in " + phase + ", " + java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime() / 1000 + " s after the start");
         } else {
             onScreen++;
         }
