@@ -19,6 +19,10 @@ on:
         description: "'1': with pack, do what SETUP_NIGHTFALL.cmd does (Nightfall and the patched Sword Soaring)"
         required: false
         default: ''
+      extra:
+        description: "(r119) with a measure: mods the pack does not have (CurseForge slugs or project ids, blanks between), to see what they would do; the results go to a folder of their own (…+x)"
+        required: false
+        default: ''
       nostar:
         description: "'1': with pack, leave out The Shooting Star and Rimulib (they stop at the title without a real graphics card)"
         required: false
@@ -31,7 +35,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: oror-look-${{ github.ref }}-${{ startsWith(github.event.inputs.only, 'heavy') && github.event.inputs.only || 'one' }}
+  group: oror-look-${{ github.ref }}-${{ startsWith(github.event.inputs.only, 'heavy') && format('{0}{1}', github.event.inputs.only, github.event.inputs.extra) || 'one' }}
   cancel-in-progress: true
 
 jobs:
@@ -44,7 +48,7 @@ jobs:
     env:
       P: oror_rework/neoforge1211patch
       # (r119) the measures run side by side, each into a folder of its own
-      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}', github.event.inputs.only) || 'oror_rework/neoforge1211patch/out/look' }}
+      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}{1}', github.event.inputs.only, github.event.inputs.extra != '' && '+x' || '') || 'oror_rework/neoforge1211patch/out/look' }}
       # one part only (a manual run's input): the client's harness reads it, and the other parts' frames are kept
       OROR_LOOK_ONLY: ${{ github.event.inputs.only }}
       OROR_PACK: ${{ github.event.inputs.pack }}
@@ -104,6 +108,7 @@ jobs:
             cp $P/user_mods/*.jar $G/mods/
             if [ "${{ github.event.inputs.nostar }}" = 1 ]; then rm -f $G/mods/the-shooting-star*.jar $G/mods/rimulib*.jar; fi
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then python3 -I $P/tools/setup_nightfall.py $P/pack/r$OROR_PACK/oror-install $G/mods | tee $OUT/setup_nightfall.txt; fi
+            if [ -n "${{ github.event.inputs.extra }}" ]; then python3 -I $P/tools/extra_mods.py $G/mods ${{ github.event.inputs.extra }} 2>&1 | tee $OUT/extra_mods.txt; fi
             ls $G/mods | wc -l | tee $OUT/mods_count.txt
             ls $G/mods > $OUT/mods.txt
             if [ "${{ github.event.inputs.setup }}" = 1 ]; then exit 0; fi      # (r114) the import itself is all that is asked
