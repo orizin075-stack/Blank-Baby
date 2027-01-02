@@ -290,11 +290,11 @@ public final class Look {
                 for (Object[] v : tour) {
                     String name = "metro_" + v[0] + "_" + v[1];
                     if (v[1].equals("table")) {                         // (a hand of twenty-one laid out before the picture is taken)
-                        PLAN.put(at + 60, () -> command(mc.getSingleplayerServer(), "give @a minecraft:gold_ingot 16"));
-                        PLAN.put(at + 64, () -> command(mc.getSingleplayerServer(), "execute as @a at @s run oror metro table"));
+                        PLAN.put(at + 400, () -> command(mc.getSingleplayerServer(), "give @a minecraft:gold_ingot 16"));
+                        PLAN.put(at + 404, () -> command(mc.getSingleplayerServer(), "execute as @a at @s run oror metro table"));
                     }
                     PLAN.put(at, () -> inCity(mc, (String) v[0], (Integer) v[2], (Integer) v[3], (Integer) v[4], (Float) v[5], (Float) v[6]));
-                    int from = at + 70, deadline = at + 700;
+                    int from = at + (v[1].equals("table") ? 430 : 70), deadline = at + 700;
                     PLAN.put(from, () -> shotWhenDrawn(name, from, deadline));
                     PLAN.put(at + 715, () -> note(name + " fps " + mc.getFps()));
                     at += 720;
