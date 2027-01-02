@@ -1,147 +1,102 @@
 missing: CITADEL-SELFTEST {
-[05:34:27] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
-[05:34:28] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
-[05:34:28] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
-[05:34:28] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1319}
-[05:34:28] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
-[05:37:10] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=2 changedUnderWalk=0 reentries=0 active=true
-[05:37:10] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
-[05:37:10] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":2944}
-[m[33m[05:33:28.297] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
-[m[33m[05:33:31.325] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
-[m[33m[05:33:31.326] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
-[m[1;31m[05:33:31.796] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
-[m[33m[05:33:31.802] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
-[m[33m[05:33:31.802] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
-[m[33m[05:33:31.946] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
-[m[33m[05:33:31.947] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
-[m[33m[05:33:31.971] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
-[m[33m[05:33:31.972] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
-[m[33m[05:33:31.974] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
-[m[33m[05:33:31.975] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
-[m[33m[05:33:31.976] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
-[m[33m[05:33:31.977] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
-[m[33m[05:33:32.220] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
-[m[33m[05:33:32.380] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[05:33:32.383] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
-[m[33m[05:33:32.421] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
-[m[33m[05:33:32.571] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
-[m[33m[05:33:32.575] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
-[m[1;31m[05:33:32.613] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
-[m[33m[05:33:32.614] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
-[m[33m[05:33:32.647] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
-[m[33m[05:33:32.648] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
-[m[33m[05:33:32.649] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
-[m[1;31m[05:33:32.720] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
-[m[33m[05:33:32.720] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
-[m[33m[05:33:32.739] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
-[m[33m[05:33:32.748] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
-[05:33:38] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+[08:39:01] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[08:39:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[08:39:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[08:39:03] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":2055}
+[08:39:03] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[08:41:52] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=1 changedUnderWalk=0 reentries=0 active=true
+[08:41:52] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[08:41:52] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":2944}
+[m[33m[08:37:30.351] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[08:37:34.380] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[08:37:34.386] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[08:37:35.259] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[08:37:35.266] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[08:37:35.266] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[08:37:35.481] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[08:37:35.483] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[08:37:35.513] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[08:37:35.514] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[08:37:35.516] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[08:37:35.517] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[08:37:35.518] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[08:37:35.519] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[08:37:35.794] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[08:37:36.031] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[08:37:36.034] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[08:37:36.131] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[08:37:36.396] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[08:37:36.426] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[08:37:36.501] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[08:37:36.502] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[08:37:36.625] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[08:37:36.626] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[08:37:36.627] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[08:37:36.811] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[08:37:36.812] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[08:37:36.860] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[08:37:36.873] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[08:37:45] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
 java.nio.file.NoSuchFileException: ./config/jupiter.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[05:33:39] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+[08:37:46] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
 java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
-[05:33:49] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
-[05:33:57] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
-[05:33:58] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[08:38:00] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:34:05] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (6656 ms)
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[08:38:13] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+[08:38:14] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:34:22] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
-[05:34:22] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
-[05:34:22] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
-[05:34:25] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[05:34:25] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
-[05:34:25] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[05:34:25] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
-[05:34:25] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
-[05:34:26] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[05:34:26] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
-[05:34:28] [Server thread/INFO] [OROR CI/]: CI checks: [metrotaboo]
-[05:34:30] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[08:38:27] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (11667 ms)
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:34:33] [Server thread/INFO] [OROR CI/]: CI running /oror metrotabootest
+[08:38:52] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[08:38:53] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
 java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 Caused by: java.net.ConnectException: HTTP connect timed out
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:34:56] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:13] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:23] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:43] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:35:51] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:13] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[05:36:18] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:18] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:18] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:18] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:18] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:42] [Server thread/ERROR] [minecraft/Display]: Display entityNot a string
-[05:36:43] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
-[05:37:10] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=2 changedUnderWalk=0 reentries=0 active=true
-[05:37:10] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
-[05:37:10] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":2944}
+[08:38:55] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
+[08:38:57] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[08:38:57] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[08:38:59] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[08:38:59] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[08:38:59] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[08:39:00] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[08:39:00] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[08:39:03] [Server thread/INFO] [OROR CI/]: CI checks: [metrotaboo]
+[08:39:05] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[08:39:08] [Server thread/INFO] [OROR CI/]: CI running /oror metrotabootest
+[08:39:55] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:40:25] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:40:55] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:41:25] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":0,"loadedChunks":841,"manager":"chunkLoadStatuses=LOADED (of 49) chunkVisibility=TICKING (of 49) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:2,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:41:52] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=1 changedUnderWalk=0 reentries=0 active=true
+[08:41:52] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[08:41:52] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":2944}

@@ -1,0 +1,155 @@
+missing: CITADEL-SELFTEST {
+[08:42:25] [Server thread/INFO] [OROR CrashNet/]: CRASHNET {"removeErroringEntities":true,"was":false,"removeErroringBlockEntities":true,"wasBlockEntities":false}
+[08:42:26] [Server thread/INFO] [OROR Summoning/]: SUMMON-SUPPLY {"older":false,"chests":1,"stacks":40,"of":40,"missing":"","items":"waystones:waystone waystones:warp_stone minecraft:gunpowder superbwarfare:cemented_carbide_ingot superbwarfare:steel_ingot superbwarfare:rare_material_pack superbwarfare:handgun_ammo superbwarfare:rifle_ammo superbwarfare:sniper_ammo superbwarfare:shotgun_ammo superbwarfare:heavy_ammo superbwarfare:rpg_rocket_standard superbwarfare:grenade_40mm superbwarfare:mortar_shell superbwarfare:hand_grenade superbwarfare:m18_smoke_grenade superbwarfare:ak_12_blueprint superbwarfare:hk_416_blueprint superbwarfare:m_4_blueprint superbwarfare:k_98_blueprint superbwarfare:mosin_nagant_blueprint superbwarfare:ak_47_blueprint superbwarfare:flying_flare_ammo superbwarfare:glock_18_blueprint superbwarfare:hunting_rifle_blueprint superbwarfare:m_2_hb_blueprint superbwarfare:m_79_blueprint superbwarfare:m_870_blueprint superbwarfare:mp_5_blueprint superbwarfare:qbz_95_blueprint superbwarfare:rpg_blueprint superbwarfare:sks_blueprint superbwarfare:vehicle_smoke_ammo"}
+[08:42:26] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-BUILT {"at":[256,52,160],"ground":67,"forest":true}
+[08:42:26] [Server thread/INFO] [OROR Summoning/]: SUMMON-CHAMBER-EARLY {"ms":1211}
+[08:42:26] [Server thread/INFO] [OROR Safety/]: OROR SAFE-UNLOAD active: entity chunks unload from a copy of their list
+[08:46:18] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=18 changedUnderWalk=0 reentries=0 active=true
+[08:46:18] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[08:46:18] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":9000}
+[m[33m[08:41:24.799] [main/WARN] [selection.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar and Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/better_trident_model-neoforge1.21.1-1.2.0.jar. Using Nested Mod File  in Mod File: /home/runner/work/_temp/server/mods/superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 
+[m[33m[08:41:27.856] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[08:41:27.859] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[08:41:28.349] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER 
+[m[33m[08:41:28.355] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER) 
+[m[33m[08:41:28.355] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found mixins.superbwarfare.json:ClientLevelMixin from mod superbwarfare 
+[m[33m[08:41:28.489] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/TFStructureComponentOld (java.lang.ClassNotFoundException: twilightforest.world.components.structures.TFStructureComponentOld) 
+[m[33m[08:41:28.490] [main/WARN] [mixin/]: Error loading class: twilightforest/world/components/structures/stronghold/StrongholdTrainingRoomComponent (java.lang.ClassNotFoundException: twilightforest.world.components.structures.stronghold.StrongholdTrainingRoomComponent) 
+[m[33m[08:41:28.513] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/CameraAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.CameraAgent) 
+[m[33m[08:41:28.514] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/neoforge/event/ClientEventHandler (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.neoforge.event.ClientEventHandler) 
+[m[33m[08:41:28.515] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/core/EntityAgent (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.core.EntityAgent) 
+[m[33m[08:41:28.516] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera) 
+[m[33m[08:41:28.517] [main/WARN] [mixin/]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingImpl) 
+[m[33m[08:41:28.518] [main/WARN] [mixin/]: Error loading class: com/github/leawind/thirdperson/ThirdPersonEvents (java.lang.ClassNotFoundException: com.github.leawind.thirdperson.ThirdPersonEvents) 
+[m[33m[08:41:28.729] [main/WARN] [mixin/]: Error loading class: com/nameless/indestructible/data/AdvancedMobpatchReloader (java.lang.ClassNotFoundException: com.nameless.indestructible.data.AdvancedMobpatchReloader) 
+[m[33m[08:41:28.886] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[08:41:28.888] [main/WARN] [mixin/]: Error loading class: com/hollingsworth/arsnouveau/common/items/SpellCrossbow (java.lang.ClassNotFoundException: com.hollingsworth.arsnouveau.common.items.SpellCrossbow) 
+[m[33m[08:41:28.924] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/binding/context/BindingContext (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.binding.context.BindingContext) 
+[m[33m[08:41:29.091] [main/WARN] [mixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.quark.content.tweaks.module.GoldToolsHaveFortuneModule) 
+[m[33m[08:41:29.096] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput) 
+[m[1;31m[08:41:29.148] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER 
+[m[33m[08:41:29.148] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER) 
+[m[33m[08:41:29.191] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision) 
+[m[33m[08:41:29.192] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper$AssemblyTransform (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform) 
+[m[33m[08:41:29.193] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper) 
+[m[1;31m[08:41:29.272] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER 
+[m[33m[08:41:29.273] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/vertex/PoseStack$Pose (java.lang.RuntimeException: Attempted to load class com/mojang/blaze3d/vertex/PoseStack$Pose for invalid dist DEDICATED_SERVER) 
+[m[33m[08:41:29.295] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[m[33m[08:41:29.304] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[08:41:34] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/jupiter.json
+java.nio.file.NoSuchFileException: ./config/jupiter.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[08:41:36] [modloading-worker-0/ERROR] [co.ia.ju.Jupiter/]: Failed to load config: ./config/iceandfire/iaf-common.json
+java.nio.file.NoSuchFileException: ./config/iceandfire/iaf-common.json
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+[08:41:45] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe sword_soaring:vatansever: com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: sword_soaring:vatansever
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ranseur
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_morgenstern
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:pike
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_guisarme
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_pike
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_claymore
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chivalrylance
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_zweihander
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_concavehalberd
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_flamebladedsword
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lucernhammer
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_heavywarhammer
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_lochaberaxe
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_katzbalger
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_estoc
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_chainmorgenstern
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_stylet
+[08:41:53] [main/WARN] [epicfight/]: Item Capability Exception: No item named magistuarmory:rusted_ahlspiess
+[08:41:54] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[08:42:02] [Server thread/INFO] [OROR Citadel/]: Royal capital BlockPos{x=-368, y=67, z=880} for spawn BlockPos{x=0, y=0, z=0} (7384 ms)
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[08:42:19] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1800}
+[08:42:19] [Worker-Main-1/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[08:42:20] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1866}
+[08:42:23] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[08:42:23] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1773, y=-49, z=-1804}
+[08:42:23] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[08:42:23] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1759, y=-49, z=-1791}
+[08:42:23] [Worker-Main-3/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1718, y=-49, z=-1848}
+[08:42:24] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[08:42:24] [Worker-Main-2/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-1737, y=-49, z=-1804}
+[08:42:26] [Server thread/INFO] [OROR CI/]: CI checks: [workshop]
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[08:42:28] [Server thread/INFO] [OROR Village/]: VILLAGE-HOUSES-SEEDED {"houses":0}
+[08:42:31] [Server thread/INFO] [OROR CI/]: CI running /oror workshop test
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+Caused by: java.net.ConnectException: HTTP connect timed out
+[08:44:37] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:44:40] [Server thread/INFO] [OROR Villagers/]: VILLAGER-ROLE-HEALTH {"ratio":1.0,"maxBefore":40.0,"maxAfter":40.0,"health":40.0}
+[08:44:42] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27685, 79, 14014","off":26.8}
+[08:44:43] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28375, 93, 14308","via":"28376, 94, 14314","off":16.0}
+[08:44:44] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:44:45] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28375, 93, 14308","via":"28375, 94, 14313","off":14.7}
+[08:44:46] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28387, 97, 14319","via":"28391, 93, 14308","off":21.8}
+[08:44:47] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28387, 97, 14319","via":"28389, 97, 14314","off":15.2}
+[08:44:53] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":1800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:44:58] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28413, 91, 14266","via":"28391, 94, 14291","off":42.8}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28413, 91, 14266","via":"28390, 94, 14294","off":45.9}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27704, 79, 14013","via":"27682, 80, 14022","off":33.4}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28413, 91, 14266","via":"28393, 94, 14294","off":44.4}
+[08:44:59] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:00] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27704, 79, 14013","via":"27688, 79, 14021","off":27.4}
+[08:45:00] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:00] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"28375, 93, 14308","via":"28375, 94, 14313","off":14.9}
+[08:45:01] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:01] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":2400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:45:01] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:02] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:02] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:02] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:03] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27704, 79, 14013","via":"27686, 80, 14021","off":29.8}
+[08:45:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:04] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27704, 79, 14013","via":"27686, 80, 14021","off":29.9}
+[08:45:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:05] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:06] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:06] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27684, 79, 14014","off":27.4}
+[08:45:06] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27704, 79, 14013","via":"27684, 80, 14021","off":31.7}
+[08:45:06] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:06] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:07] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27685, 79, 14014","off":27.3}
+[08:45:07] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:07] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:08] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27691, 79, 14008","via":"27677, 79, 14020","off":28.4}
+[08:45:08] [Server thread/INFO] [OROR Village/]: VILLAGE-CREW-WAYPOINT {"to":"27697, 78, 14002","via":"27685, 79, 14014","off":27.3}
+[08:45:10] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:45:18] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":3600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:45:27] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:13,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:45:38] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":4800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:8,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=1 serverTasks=0" }
+[08:45:48] [Server thread/INFO] [OROR Citadel/]: WORKER-STACK Worker-Main-2 StructureProcessor.process:41 < StructureTemplate.processBlockInfos:429 < StructureTemplate.placeInWorld:248 < SinglePoolElement.place:143 < PoolElementStructurePiece.place:98 < PoolElementStructurePiece.postProcess:94 < StructureStart.placeInChunk:92 < ChunkGenerator.lambda$applyBiomeDecoration$8:357 < ChunkGenerator$$Lambda/0x00007f1bafc29ac8.accept:-1 < ImmutableList.forEach:422 < ChunkGenerator.applyBiomeDecoration:356 < ChunkStatusTasks.generateFeatures:154 < ChunkPyramid$$Lambda/0x00007f1bafb53a88.doWork:-1 < ChunkStep.apply:33 < ChunkMap.applyStep:629 < GenerationChunkHolder.applyStep:64 < ChunkGenerationTask.scheduleChunkInLayer:143 < ChunkGenerationTask.scheduleLayer:121 < ChunkGenerationTask.scheduleNextLayer:74 < ChunkGenerationTask.runUntilWait:59 < ChunkMap.lambda$runGenerationTask$21:658 < ChunkMap$$Lambda/0x00007f1bafb9af70.run:-1 < ChunkTaskPriorityQueueSorter.lambda$message$1:62 < ChunkTaskPriorityQueueSorter$$Lambda/0x00007f1bafba53f0.run:-1 < ProcessorMailbox.pollTask:91 < ProcessorMailbox.pollUntil:146 < ProcessorMailbox.run:102 < ForkJoinTask$RunnableExecuteAction.exec:1423 < ForkJoinTask.doExec:387 < ForkJoinPool$WorkQueue.topLevelExec:1312 < ForkJoinPool.scan:1843 < ForkJoinPool.runWorker:1808 < ForkJoinWorkerThread.run:188
+[08:45:48] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":5400,"templateOldReads":0,"forced":539,"loadedChunks":13100,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:18,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:1,running:1,queued:0+0,par:3,quiescent:false,type:ForkJoinPool chunkTasks=661 serverTasks=0" }
+[08:45:56] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6000,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:1,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:46:02] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":6600,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:46:05] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7200,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:7,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:46:10] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":7800,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:46:14] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":8400,"templateOldReads":0,"forced":539,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
+[08:46:18] [Server thread/INFO] [OROR CI/]: SAFE-UNLOAD walks=18 changedUnderWalk=0 reentries=0 active=true
+[08:46:18] [Server thread/INFO] [OROR CI/]: SANE-MOVE capped=0 invalid=0 motionStopped=0
+[08:46:18] [Server thread/INFO] [OROR CI/]: CI-DONE {"complete":true,"ticks":9000}
+[08:46:18] [Server thread/INFO] [OROR Citadel/]: CHUNK-HEALTH {"t":9000,"templateOldReads":0,"forced":0,"loadedChunks":12820,"manager":"chunkLoadStatuses=LOADED (of 1380) chunkVisibility=TICKING (of 1380) chunksToUnload=0 loadingInbox=0 holder=ENTITY_TICKING level=30 Full=ok Ticking=ok EntityTicking=ok light=lightTasks:0,taskPerBatch:1000,scheduled:false,work:false workers=pool:3,active:0,running:0,queued:0+0,par:3,quiescent:true,type:ForkJoinPool chunkTasks=0 serverTasks=0" }
