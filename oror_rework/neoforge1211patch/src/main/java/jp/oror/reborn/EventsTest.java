@@ -827,6 +827,10 @@ public final class EventsTest {
         if (loot == 0 && r.trader.isAlive() && age < 7200) {
             return;
         }
+        if (loot == 0 && !r.trader.isAlive() && age < 7200 && (Integer) r.note.merge("caught", 1, (x, y) -> (Integer) x + 1) < 4) {
+            r.sub = 0;                                                  // (r118: seen, chased and struck down by the guards before he had got to the chest, as he should be: another comes)
+            return;
+        }
         r.note.put("rolls", r.tries);
         r.note.put("loot", loot);
         r.note.put("revealed", t.getBoolean("OrorRevealed"));
