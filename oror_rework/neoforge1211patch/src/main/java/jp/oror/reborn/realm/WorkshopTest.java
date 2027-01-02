@@ -158,8 +158,8 @@ public final class WorkshopTest {
                     int g = Land.ground(l, s.realm.center.getX(), s.realm.center.getZ());
                     s.realm.center = s.realm.center.atY(g == Land.WET || g == Land.BUILT ? l.getSeaLevel() + 1 : g);
                     Plan p = Plan.of(l, s.realm, "workshop");
-                    for (int t = 0; t < 6 && s.lot == null && p != null; t++) {
-                        s.lot = Land.find(l, s.realm, "workshop", p, 4, 28, 6 + 4 * t);
+                    for (int t = 0; t < 18 && s.lot == null && p != null; t++) {      // (the places tried are drawn by lot)
+                        s.lot = Land.find(l, s.realm, "workshop", p, 4, 28, 6 + 4 * Math.min(t, 5));
                     }
                     if (s.lot == null) {
                         r.failed.add("no ground for " + s.realm.style);
