@@ -55,6 +55,10 @@ final class Perf {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, (ServerTickEvent.Pre e) -> {
             tickStart = System.nanoTime();
             serverThread = Thread.currentThread().threadId();
+            if (watched != Thread.currentThread()) {
+                watched = Thread.currentThread();
+                watch();
+            }
         });
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (ServerTickEvent.Post e) -> {
             if (name != null && tickStart != 0) {
@@ -68,6 +72,43 @@ final class Perf {
                 }
             }
         });
+    }
+
+    /** The server's thread, and whether a tick of it is under way. */
+    private static volatile Thread watched;
+    private static volatile long watchStart;
+
+    /** Where a tick that lasts longer than a third of a second stands, every third of a second: the recording does not see one who waits. */
+    private static void watch() {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, (ServerTickEvent.Pre e) -> watchStart = System.nanoTime());
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (ServerTickEvent.Post e) -> watchStart = 0);
+        Thread t = new Thread(() -> {
+            long said = 0;
+            int left = 160;
+            while (left > 0) {
+                try {
+                    Thread.sleep(40);
+                } catch (InterruptedException ex) {
+                    return;
+                }
+                long s = watchStart, now = System.nanoTime();
+                if (s == 0 || name == null || now - s < 300_000_000L || now - said < 300_000_000L) {
+                    continue;
+                }
+                said = now;
+                left--;
+                StringBuilder b = new StringBuilder();
+                int n = 0;
+                for (StackTraceElement x : watched.getStackTrace()) {
+                    if (n++ < 46) {
+                        b.append(' ').append(x.getClassName().replaceAll(".*[.]", "")).append('.').append(x.getMethodName()).append(':').append(x.getLineNumber());
+                    }
+                }
+                Look.note("PERF-STUCK " + name + " " + LocalTime.now() + " for " + (now - s) / 1_000_000 + " ms " + watched.getState() + b);
+            }
+        }, "oror-look-watch");
+        t.setDaemon(true);
+        t.start();
     }
 
     private static void begin(String what) {
@@ -116,6 +157,15 @@ final class Perf {
         }
         Look.note(String.format(Locale.ROOT, "PERF %s garbage render %.0f MB/s server %.0f MB/s, collections %d in %d ms of %.0f s, heap %d of %d MB", what, (threads().getThreadAllocatedBytes(renderThread) - allocR) / 1e6 / s,
             serverThread == 0 ? 0 : (threads().getThreadAllocatedBytes(serverThread) - allocS) / 1e6 / s, gcN, gcMs, s, (r.totalMemory() - r.freeMemory()) >> 20, r.maxMemory() >> 20));
+        for (String q : new String[] {"LandReady.notYet", "StartsReady.spared", "StartsReady.orders", "StartsReady.waited", "TemplateRest.told"}) {
+            try {
+                java.lang.reflect.Field f = Class.forName("jp.oror.reborn.perf." + q.substring(0, q.indexOf('.'))).getDeclaredField(q.substring(q.indexOf('.') + 1));
+                f.setAccessible(true);
+                Look.note("PERF " + what + " " + q + " " + f.get(null));
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                // (the pack before it has none of it)
+            }
+        }
         TreeMap<String, Integer> kinds = new TreeMap<>();
         for (Entity e : mc.level.entitiesForRendering()) {
             kinds.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
