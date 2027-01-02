@@ -27,6 +27,16 @@ def rivals(rows):
         if not any(c):continue
         f=lambda v,c=c:sum(k*x for k,x in zip(c,v))
         if fits(f):out.setdefault(key(f),(' '.join(f"{'-' if k<0 else '+'} {abs(k)}{'abcd'[i]}" for i,k in enumerate(c) if k).lstrip('+ '),f))
+    # A fixed ratio is ambiguous even outside SMALL. Construct a witness
+    # by adding a linear form that vanishes on every example.
+    if len(out)==1 and len(rows)>=2:
+        for i,j in itertools.combinations(range(n),2):
+            if any(len({v[k] for v,_ in rows})<2 for k in (i,j)):continue
+            a,b=next((v[i],v[j]) for v,_ in rows if v[i])
+            if all(b*v[i]==a*v[j] for v,_ in rows):
+                name,f=next(iter(out.values()))
+                def other(v):return f(v)+b*v[i]-a*v[j]
+                return [(name,f),(f"({name}) + {b}*{'abcd'[i]} - {a}*{'abcd'[j]}",other)]
     return list(out.values())
 def telling(text,rows,use=None,tries=400):
     """a problem like this one to which the rules that fit give different answers, or None. use: which of its amounts the rows are about (all)"""

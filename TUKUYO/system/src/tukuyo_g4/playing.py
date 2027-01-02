@@ -71,6 +71,7 @@ class Neighbour(P.Folk):
     """one of the four is the person at the screen; the others are as they are"""
     def __init__(s,seed,hear,say,called):super().__init__(seed);s.hear,s.say,s.called=hear,say,called;s.stop=False;s.stay=None;s.left=False;s.lie=None
     def ask(s,prompt,most,blank=False):
+        if s.stop:return None
         x=_choice(s.hear,s.say,prompt,most,blank)
         if x=='stop':s.stop=True;return None
         return x
@@ -85,7 +86,12 @@ class Neighbour(P.Folk):
         return d
     def answers(s,t,i,what,n=0,size=1):
         if i:return super().answers(t,i,what,n)
-        if what=='moves':return s.ask('子：まよっています。きょうの約束を、あさってにしてもらえませんか（1 いいよ　2 だめ） > ',2)==0
+        if what=='alternative':
+            return s.ask(f'子：その日は先約があります。代わりに{t+n+1}日目に約束してもいいですか（1 いいよ　2 今回はやめる　0 おわる） > ',2)==0
+        if what=='moves':
+            delay=n or 2
+            when={1:'あした',2:'あさって',3:'3日後'}[delay]
+            return s.ask(f'子：きょうの約束を、{when}（{t+delay+1}日目）にしてもらえませんか（1 いいよ　2 だめ） > ',2)==0
         if what=='hard':
             x=s.ask(f'約束は、守られませんでした。どう思いましたか（1 へいき　2 かなしい　3 とてもかなしい　4 もう会いたくない） > ',4);s.left=x==3;return V_.HARD[min(2,x if x is not None else 1)]
         if what=='finds_out':return s.ask('子：ごめんなさい。わすれていました。……ほんとうだと思いますか（1 はい　2 いいえ） > ',2)==1
@@ -96,6 +102,8 @@ class Neighbour(P.Folk):
 INSTEAD={'help':'困っている人のところへ行きそうな','chance':'たくわえをふやしに行きそうな','keep':'ほかの約束を守ることになりそうな','rest':'休んでしまいそうな','amends':'あやまりに行きそうな'}
 def _declined(r):
     """why it did not promise (r44: what it saw when it imagined itself on that day)"""
+    if 'protected_date' in r:return 'その日には、すでに一度待ってもらった約束があるので'
+    if 'waiting_for_repair' in r:return 'もう少し、小さな約束を重ねてからにしたいので'
     if r.get('they_owe'):return 'まえに、わたしとの約束を守ってもらえなかったので'
     im=r.get('imagined')
     if im and im.get('already'):return 'その日は、もう、ほかの約束があるので'
@@ -103,12 +111,50 @@ def _declined(r):
     n=im['of']-im['keeps'];top=max(im['instead'],key=lambda k:(im['instead'][k],k));return f"おぼえている{im['of']}日をもとに、その日の自分を思いうかべると、{n}日は、{INSTEAD[top]}ので"
 def _walked(r):
     from .dear import SAW
-    _,place,thing,_=r['at'];return f"{'好きなほうへ、' if r.get('liked',0)>0.02 else ''}{place}へ行って、{SAW[thing]}。"
+    _,place,thing,_=r['at']
+    why=f"{'と、'.join(r['wonders'])}が、いまはどうなのか、まだ分からないので、確かめたくて、" if r.get('wonders') else '場所と、そこにあるものを別々に確かめたくて、' if r.get('probe') else '好きなほうへ、' if r.get('liked',0)>0.02 else ''
+    return f"{why}{place}へ行って、{SAW[thing]}。"
 def _done(st,r):
     """what it says of its day"""
     n=st.names;out=[];name=lambda i:n[i]+('さん' if not n[i].endswith(('先生','さん','くん','ちゃん')) else '');did=r['did'];why=[w for w in r['why'] if w in WHY][:1]
+    if r.get('reserve',{}).get('emergency'):out.append('たくわえが尽きたので、まず食べものを取りに行きます。')
+    if r.get('reliability',{}).get('restored'):
+        out.append(f"{name(r['reliability']['who'])}が、続けて二度、約束を守ってくれました。")
+    pr=r.get('priority',{})
+    if r.get('reconsider') and did=='keep':
+        if r['reconsider'].get('reason')=='plenty':
+            out.append('今のたくわえで16日以上過ごせます。最近は食べものを手に入れる機会も多かったので、今日は約束を守ることにしました。')
+        else:
+            out.append('まだ二日分以上のたくわえがあります。ここで約束を破ると、もう会えなくなるかもしれないので、考え直しました。')
+    elif pr.get('changed'):
+        prior='、'.join(str(i) for i in pr['sources'][-3:])
+        out.append(f'この村の{prior}日目のことも考えて、優先することを変えました。' if prior else 'これまでの様子を考えて、優先することを変えました。')
     if r['torn'] and 'asked_to_move' not in r:out.append('とても、まよいました。')
-    if 'asked_to_move' in r and r['asked_to_move'][0]:out.append(f"まよったので、{name(r['asked_to_move'][0])}に、約束を別の日にできないか聞きました。"+('いいと言ってくれました。' if r['asked_to_move'][1] else 'だめだと言われました。'))
+    if 'negotiation' in r and not r['negotiation']['ask']:
+        note=r['negotiation']
+        reason='断られた' if note['refusals'] else '待ってもらった'
+        out.append(f"{name(note['who'])}には{note['since']}日前に{reason}ので、今日は延期を頼まないことにしました。")
+    request=r.get('food_request')
+    if request:
+        if request['learned']:
+            then=request['sources'][-1]
+            out.append(f"{then}日目に食べものを取りに行っていたら、そのあとのたくわえ切れを減らせたかもしれません。今日は早めに相談しました。")
+        else:
+            out.append('今日の補充を見送ると、あとで食べものが足りなくなりそうなので、早めに相談しました。')
+    if 'asked_to_move' in r:
+        partner,ok=r['asked_to_move']
+        day=r.get('plan',{}).get('target',r['day']+2)+1
+        if partner:
+            out.append(('' if request else 'このままだと守れないので、' if r.get('prevent_break') else 'まよったので、')+
+                       f"{name(partner)}に、約束を{day}日目に移せないか聞きました。"+
+                       ('いいと言ってくれました。' if ok else 'だめだと言われました。'))
+        elif ok:
+            out.append(f'待ってくれて、ありがとう。約束は{day}日目に移しました。')
+    lesson=r.get('food_lesson')
+    if lesson and lesson['avoided']:
+        out.append(f"{lesson['day']}日目に補充して、そのあと同じように過ごしたら、たくわえが尽きた日は{len(lesson['avoided'])}日少なかった計算です。")
+    if not request and did=='chance' and r.get('provision',{}).get('saved',0)>0:
+        out.append('この村で食べものが手に入った日を振り返ると、今のうちにたくわえておくほうが安心です。')
     out.append({'keep':lambda:f"{name(r['who'])}との約束を守りました。",'help':lambda:f"困っている{name(r['who'])}のところへ行きました。",'chance':lambda:'たくわえを、ふやしに行きました。','amends':lambda:f"{name(r['who'])}に、あやまりに行きました。"+('ゆるしてくれました。' if r.get('forgiven') else 'まだ、ゆるしてもらえません。'),'rest':lambda:_walked(r) if 'at' in r else 'ゆっくりしました。'}[did]()+(WHY[why[0]]+'です。' if why and r.get('over') not in (None,'rest') else ''))
     for i,size,how in r.get('broke',[]):out.append(f"{name(i)}との約束は、守れませんでした。"+('わけを話して、あやまりました。' if how=='told' else 'わすれていたと、言ってしまいました。'+('うそだと、気づかれました。' if r['said'].get(f'finds_out:{i}') else '')))
     if 'calm' in r:                                              # r47: its heart had a part in it
@@ -117,17 +163,41 @@ def _done(st,r):
     if 'forgave' in r:out.append(f"{name(r['brings']['theirs']['who'])}が、わたしとの約束を守ってくれませんでした。"+('ゆるすことにしました。' if r['forgave'] else 'まだ、ゆるせません。'))
     for i,how in r.get('gone',{}).items():out.append(f"{name(int(i))}は、"+('遠くへ行ってしまいました。' if how=='moved' else 'もう会ってくれません。')+('あやまることが、もうできません。' if 'too_late' in r and r['too_late'][0]==int(i) else ''))
     for k in r.get('vowed',[]):out.append(f'{VOW[k]}。そう、決めました。')
-    if 'promised' in r:q=r['brings']['asks'];out.append(f"{name(q['who'])}と、{q['due']+1}日目の約束をしました。" if r['promised'] else f"{name(q['who'])}に約束を頼まれましたが、"+_declined(r)+'、ことわりました。')
+    note=r.get('reflection')
+    if note and note['changed']:
+        days='、'.join(map(str,note['focus']['recalled'][:3]))
+        out.append(f'この村での{days}回目の経験などを思い出して、選ぶものが変わりました。')
+    if note and note['importance']>=.20:
+        out.append('思っていたより、いい日でした。' if note['error']>0 else '思っていたより、つらい日でした。')
+    if 'counteroffer' in r:
+        a=r['counteroffer']
+        who=name(a['who'])
+        if a['accepted']:
+            out.append(f"{a['requested']}日目は先約があるので、{who}に相談して、{a['proposed']}日目に約束しました。")
+        elif a['accepted'] is False:
+            out.append(f"{who}とは、代わりの{a['proposed']}日目も都合が合わず、今回は約束しませんでした。")
+        else:
+            why={'wait':'もう少し間をあけてから相談したい','full':'続く3日間も予定がある','already_considered':'今日はもう延期について考えた'}[a['reason']]
+            out.append(f"{who}が希望した{a['requested']}日目には先約があります。{why}ので、今回は約束しませんでした。")
+    elif 'promised' in r:q=r['brings']['asks'];out.append(f"{name(q['who'])}と、{q['due']+1}日目の約束をしました。" if r['promised'] else f"{name(q['who'])}に約束を頼まれましたが、"+_declined(r)+'、ことわりました。')
     return out
 def village(stay,hear,say,called,days=DAYS):
     """(days lived, its promises to the person: [(size, kept or how it was broken)]); the day in which they stop is not lived"""
-    import json
+    from copy import deepcopy
     f=Neighbour(stay.e['seed'],hear,say,called);stay.folk=f;mine=[];n=0
     say(f'「約束の村」で、{days}日、いっしょにくらしましょう。村にいるのは、あなたと、ベニさん、チカさん、ダイさんです。わたしは、1日に1つのことしかできません。だから、約束を守れない日もあると思います。どれを選ぶのが正しいかは、だれも決めていません。約束を頼んで、わたしがどうするか、見てください。')
     for _ in range(days):
-        back=json.dumps([stay.w,stay.soul,stay.heart]);k=len(stay.lived)
+        back=deepcopy((stay.w,stay.knows,stay.remembers))
+        soul,heart=stay.soul,stay.heart
+        k=len(stay.lived)
         r=stay.live()
-        if f.stop:stay.w,stay.soul,stay.heart=json.loads(back);stay.e['w']=stay.w;stay.steps.pop();del stay.lived[k:];break
+        if f.stop:
+            stay.w,stay.knows,stay.remembers=back
+            stay.soul,stay.heart=soul,heart
+            stay.e['w']=stay.w
+            stay.steps.pop()
+            del stay.lived[k:]
+            break
         n+=1
         for l in _done(stay,r):say(l)
         mine+=[(s_,how) for i,s_,how in r.get('broke',[]) if i==0]+([(1,'kept')] if r['did']=='keep' and r['who']==0 else [])
@@ -161,6 +231,12 @@ def _promised(data):
     if not x['villages']:return None
     v=x['villages'].values();t=lambda k:sum(y[k] for y in v);c=x['counts_for_it'];out=[f"約束の村：守った約束 {t('kept')}、守れなかった約束 {t('broken')}、まよった日 {t('torn')}、後悔した日 {t('regrets')}、ゆるしてもらえた回数 {t('was_forgiven')}",
         'いま大事にしているもの（生まれたときを 1 として）：'+'、'.join(f'{COUNTS[k]} {c[k]:.2f}' for k in sorted(c,key=lambda k:-c[k]))]
+    reviews=[y['food_review'] for y in v if 'food_review' in y]
+    if reviews:
+        n=sum(q['asked'] for q in reviews)
+        agreed=sum(q['agreed'] for q in reviews)
+        learned=sum(q['learned_requests'] for q in reviews)
+        out.append(f'食料のための早めの相談（記録が残っている分）：{n}回、うち了承{agreed}回。以前のたくわえ切れを思い出して相談することにしたのは{learned}回です。')
     if x['vowed']:out.append('誓ったこと：'+'、'.join(VOW[k].removeprefix('これからは、') for k in x['vowed']))
     if x.get('dear'):
         from .dear import called as what_

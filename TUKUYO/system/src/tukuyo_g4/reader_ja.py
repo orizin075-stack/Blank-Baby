@@ -548,6 +548,21 @@ def _price(t,stm,q):
 
 def _share(t,stm,q):
     b=_B(t);s=''.join(stm);whole=s+q;au=_ask_unit(q)
+    # An explicitly equal partition of people. One group is the query basis.
+    if 'グループ' in t:
+        grouped=re.fullmatch(
+            r'([1-9][0-9]{0,8})\s*人を\s*([1-9][0-9]{0,8})\s*(?:つの)?グループに'
+            r'(?:同じ人数ずつ|同じ人数に|均等に|等しく)分け(?:ると|ました|ます)[、,。]?\s*'
+            r'(1\s*(?:つの)?グループ)(?:あたり|当たり)?(?:は|に)?何人(?:ですか|になりますか|いますか)?[?？。]?',t)
+        if grouped:
+            total,groups=map(int,grouped.groups()[:2])
+            if total%groups:return None
+            n=b.bind('total','人',Fraction(total),t[:grouped.start(2)])
+            g=b.bind('groups','グループ',Fraction(groups),t[grouped.start(2):t.index('グループ')+len('グループ')])
+            one=b.bind('asked_groups','グループ',Fraction(1),grouped.group(3))
+            for f,i in zip(b.f,(1,2,3)):f['number_start']=grouped.start(i)
+            b.rel('each','人',f'{n} / {g} * {one}',q,integer=True)
+            return b.spec('each','share')
     # N C の I を M 人で(同じ数ずつ|等しく)分け…1人(分は)?何 C
     m=re.search(rf'(\d+)\s*({CNT})の?[^。]*?を\s*(\d+)\s*人で(?:同じ数ずつ|等しく|同じ数に|同じように|同じだけ|均等に)\s*分け',whole)   # 分けました alone may not be equal
     if m and re.search(r'1\s*人(?:分|あたり|当たり)?(?:は|に|が)?\s*何|1\s*人(?:分|あたり)?\s*何',q) and _C[m.group(2)]==au:

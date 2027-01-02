@@ -90,19 +90,16 @@ def _grew(c,told,by,ev):
     return out[:2]
 def level(c):return next(i for i,(a,b,_) in enumerate(LEVELS) if a<=c<b)
 
-def story(events,individual_id,villages=None,most=MOST,looks=True):
+def story(events,individual_id,villages=None,most=MOST,looks=True,modern=True,policy=D.NOW):
     """what it tells: {'at', 'told': [{'seqs', 'what', 'of', 'day'?, 'made': {what of it: how much}}], 'chapters': [[what, of, first, last, how many]], 'now': {value: level}}"""
     from tukuyo_v977.whole_state import seen_otherwise
     ps,born,now,s=replay(events,individual_id);void=seen_otherwise(events);eps=episodes(events,villages);by={e['seq']:p for e,p in zip(events,ps)}
     for x in eps:x['made']=add(by[n] for n in x['seqs'] if n not in void);x['size']=size(x['made'])
     best=sorted((x for x in eps if x['size']>=WORTH),key=lambda x:(-round(x['size'],9),x['seqs'][0]))[:most];told=sorted(best,key=lambda x:x['seqs'][0]);at=[x['seqs'] for x in told];ev={e['seq']:e for e in events};cs=chapters(eps)
     return {'at':events[-1]['seq'] if events else 0,'told':[{**{k:x[k] for k in ('seqs','what','of','day') if k in x},'made':{k:round(v,4) for k,v in sorted(x['made'].items(),key=lambda kv:(-abs(kv[1]),kv[0]))[:3] if abs(v)>=0.01}} for x in told],
-        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**(_dear(events,s,villages,looks) if 'dear' in s else {})}
-def _looks(t,villages):
-    """how the one who told this had looked at its days: not at all (r45), as with r46, or as now; never less than its stays until then say"""
-    k=max((int(z.get('knows') or 0) for e in villages.values() for z in e['stays'] if z['from']<t['at']),default=0);return max(k,int((t.get('looked') or {}).get('v',1 if 'looked' in t else 0)))
-def _dear(events,soul,villages,looks):
-    ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds,1 if looks is not True and looks==1 else 2)} if looks else {}),**({'moods':D.moods(soul)} if looks and (looks is True or looks>1) and 'stirs' in soul else {})}      # a telling of r45 had not looked
+        'chapters':[{'what':c['what'],'of':c['of'],'from':c['eps'][0]['seqs'][0],'to':c['eps'][-1]['seqs'][-1],'times':len(c['eps']),'grew':_grew(c,at,by,ev)} for c in cs],'now':{k:level(M.counts(s,k)) for k in M.VALUE},**(_dear(events,s,villages,looks,modern,policy) if 'dear' in s else {})}
+def _dear(events,soul,villages,looks,modern,policy):
+    ds=D.dearest(events,soul);return {'dear':ds,**({'looked':D.looked(events,villages,ds,modern,policy)} if looks else {}),**({'moods':D.moods(soul)} if looks and modern and policy==D.NOW and 'stirs' in soul else {})}      # a telling of r45 had not looked
 
 # ----------------------------------------------------------------------------- in words
 NAMED={'word':'約束','people':'人','self':'自分のこと','truth':'正直でいること'};SAYS=('生まれたときより、ずっと軽くなりました','生まれたときより、すこし軽くなりました','生まれたときのままです','生まれたときより、すこし大事になりました','生まれたときより、ずっと大事になりました')
@@ -251,7 +248,13 @@ def audit(data):
         ev,me=_life(data);vs=P.Store(data).load()['entries'];whole=not any(e.get('earlier') for e in vs.values());ts=es['mine']['tellings']
         if set(es)!={'mine'} or not 0<len(ts)<=es['mine']['times'] or len(ts)<min(KEPT,es['mine']['times']) or [t['at'] for t in ts]!=sorted(t['at'] for t in ts) or ts[-1]['at']>len(ev):out.append('STORY_TELLINGS')
         for n,t in enumerate(ts):
-            told=json.loads(json.dumps(story(ev[:t['at']],me,vs,looks=_looks(t,vs))));mine={k:v for k,v in t.items() if k!='to'}
+            prior=[z for e in vs.values() for z in e['stays'] if z['from']<t['at']]
+            modern='policy' in (t.get('looked') or {}) or any('policy' in z for z in prior)
+            looks='looked' in t or any(z.get('knows') for z in prior)
+            policy=max([(t.get('looked') or {}).get('policy',47)]+[z.get('policy',47) for z in prior])
+            if policy not in P.POLICIES:raise ValueError('UNKNOWN_STORY_POLICY')
+            told=json.loads(json.dumps(story(ev[:t['at']],me,vs,modern=modern,looks=looks,policy=policy)))
+            mine={k:v for k,v in t.items() if k!='to'}
             if whole:
                 if told!=mine:out.append(f'STORY_TOLD:{n}')
                 continue

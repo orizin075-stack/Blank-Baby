@@ -453,6 +453,7 @@ def _build_parser(only=None):
     c=sub.add_parser('g4-teacher',help='r33: a person as its teacher: a menu in Japanese (the child asks, the person answers in their own words); --record: the folder of the record of what was said');c.add_argument('--record',type=Path,required=True)
     c=sub.add_parser('g4-explore',help='r42: it goes by itself through a small closed world where what is right is not told and changes (g4/explored.json); it asks the advisers only when its soul has it so');c.add_argument('--world',choices=('fog','janken','cooperation','forage','inventory'),default='fog');c.add_argument('--steps',type=int,default=100,help='1 to 2000');c.add_argument('--seed',type=int,default=1,help='which one of these worlds; the same seed is the same place, and it goes on there');c.add_argument('--adviser',action='append',default=[],metavar='NAME=PERCENT',help='somebody of the simulation it may ask, and how often they say the truth. What it lives of them is what it holds of this NAME, in lessons too')
     c=sub.add_parser('g4-village',help='r43: it lives so many days in a small closed village: it promises, keeps its word or breaks it, helps, makes amends, forgives; nobody tells it what is right (g4/promised.json)');c.add_argument('--days',type=int,default=60,help='1 to 1000');c.add_argument('--seed',type=int,default=1,help='which village; the same seed is the same one, and it goes on there')
+    c.add_argument('--changing',action='store_true',help='r52: create a village with changing schedules and a social cost for repeated requests. Continues automatically.')
     c=sub.add_parser('g4-story',help='r44: the story of its life, from its own journal: what made it who it is, who it is now, what is still open; looks only, unless it is told to somebody (g4/story.json)');c.add_argument('--tell',metavar='NAME',help='told to this person, and kept')
     c=sub.add_parser('g4-what-if',help='r44: a day that has not been: what it would do, why, and because of which days of its life; looks only');c.add_argument('--promise',type=int,default=2,choices=range(4),help='how big a promise is due: 0 none, 1 to 3');c.add_argument('--trouble',type=int,default=2,choices=range(4),help='how much trouble somebody is in');c.add_argument('--chance',type=int,default=0,choices=range(4),help='how big a chance for itself there is');c.add_argument('--stores',type=float,default=20.0,help='what it has in store')
     sub.add_parser('g4-promises',help='r43: what it promised and did in the village, what it regrets, what counts for it now, and whether its record holds when it is lived again; looks only')
@@ -1160,8 +1161,8 @@ def _main(argv=None):
             elif args.cmd in ('g4-village','g4-promises'):
                 _require_live(data)
                 from tukuyo_g4 import promises as g4_promises
-                if args.cmd=='g4-promises':bad=g4_promises.audit(data);res={'version':'gen4',**(g4_promises.status(data) if not any(x.startswith('PROMISED:') for x in bad) else {}),'ok':not bad,**({'errors':bad} if bad else {})}
-                else:res={'version':'gen4',**g4_promises.alone(data,args.seed,args.days)}
+                if args.cmd=='g4-promises':bad=g4_promises.audit(data);res={'version':'gen4',**(g4_promises.status(data) if not bad else {}),'ok':not bad,**({'errors':bad} if bad else {})}
+                else:res={'version':'gen4',**g4_promises.alone(data,args.seed,args.days,changing=args.changing)}
             elif args.cmd in ('g4-explore','g4-explored'):
                 _require_live(data)
                 from tukuyo_g4 import explored as g4_explored

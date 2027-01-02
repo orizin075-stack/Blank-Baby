@@ -243,6 +243,27 @@ def _water(s):
     return {**_result(s,'LIQUID_VOLUME',taken,current/units[target[2]],unit=target[2],operations=len(graph)-1),
             'graph':{'target_unit':target[2],'substance':subject,'quantities':graph}}
 
+def _equal_people(s):
+    """Reconstruct the roles from the intervening words, apart from the G4 reader."""
+    if 'グループ' not in s or '何人' not in s:return None
+    nums=list(NUMBER.finditer(s))
+    if len(nums)!=3 or any(not m[0].isdigit() or len(m[0])>9 for m in nums):return None
+    n,g,one=nums
+    if n.start() or s[n.end():g.start()]!='人を':return None
+    action=s[g.end():one.start()].rstrip('、,。').removeprefix('つの')
+    if not action.startswith('グループに'):return None
+    head,sep,ending=action.removeprefix('グループに').partition('分け')
+    if not sep or ending not in ('ると','ました','ます'):return None
+    if head not in ('同じ人数ずつ','同じ人数に','均等に','等しく'):return None
+    tail=s[one.end():].removeprefix('つの').rstrip('?。')
+    if not re.fullmatch('グループ(?:あたり|当たり)?[はに]?何人(?:ですか|になりますか|いますか)?',tail):return None
+    spans=[m.span() for m in nums]
+    total,count,basis=map(lambda m:int(m[0]),nums)
+    if not count or basis!=1 or total%count:
+        return _result(s,'EQUAL_PEOPLE',spans,reason='NO_EXACT_SINGLE_GROUP')
+    return _result(s,'EQUAL_PEOPLE',spans,expected=total//count,unit='人',operations=1)
+
+
 def _inventory_input(s):
     """Reconstruct package counts and event effects without learned state/proofs.
 
@@ -287,9 +308,9 @@ def _inventory_input(s):
             if target is not None and clause not in ('足りないです','足りません'):return fail('MULTIPLE_QUERY_TARGETS')
             if label and clause.startswith(label+'は'):clause=clause[len(label)+1:]
             if clause.startswith('今の在庫の'):clause=clause[len('今の在庫の'):]
-            question=re.fullmatch(r'(?:残り(?:の数)?|残数|合計|全部で|総数)?(?:は|が|全部で)?何('+unit+('|' + box if box else '')+r')(?:か|ですか|ありますか|入っていますか|入っているか|になった|になりましたか)?',clause)
+            question=re.fullmatch(r'(?:(?:残り|のこり)(?:の数)?|残数|合計|全部で|総数)?(?:は|が|全部で)?何('+unit+('|' + box if box else '')+r')(?:か|ですか|ありますか|入っていますか|入っているか|になった|になりましたか)?',clause)
             boxq=re.fullmatch(re.escape(box)+r'(?:の数|の個数)?(?:は|が)?(?:全部で|合わせて|合計)?(?:いくつ|何個)?',clause) if box else None
-            generic=re.fullmatch(r'(?:残り|残数|全部で|総数|合計)(?:は)?(?:いくつ)?',clause)
+            generic=re.fullmatch(r'(?:残り|のこり|残数|全部で|総数|合計)(?:は)?(?:いくつ)?',clause)
             if question:target=question[1]
             elif boxq:target=box
             elif generic:target=unit
@@ -337,7 +358,7 @@ def inspect(query,answer=None,proof=None):
     # Potential/desire inflections must not become an occurrence via stem collapse.
     if MODAL.search(s) and (re.search(r'なら|もし|\bif\b',s,re.I) or re.search(r'時速|分速|秒速',s)):
         return _result(s,'EVENT_MODALITY',reason='EVENT_NOT_ESTABLISHED')
-    result=_percent(compact) or _rate(compact) or _water(compact) or _inventory_input(compact) or _colour_counts(s)
+    result=_percent(compact) or _rate(compact) or _water(compact) or _equal_people(compact) or _inventory_input(compact) or _colour_counts(s)
     if result is not None:
         if result['ok'] and answer is not None:
             try:match=Fraction(str(answer))==Fraction(result['expected'])

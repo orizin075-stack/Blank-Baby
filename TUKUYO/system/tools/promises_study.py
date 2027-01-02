@@ -255,7 +255,7 @@ class Person:
     def __init__(s,menu,how):s.menu=iter(menu);s.how=how;s.shown=[];s.asked=collections.Counter()
     def say(s,x):s.shown.append(x)
     def hear(s,prompt):
-        for k,w in (('asks','頼みますか'),('moves','あさって'),('hard','どう思いましたか'),('believes','ほんとうだと思いますか'),('forgives','お手伝い')):
+        for k,w in (('asks','頼みますか'),('moves','きょうの約束を'),('hard','どう思いましたか'),('believes','ほんとうだと思いますか'),('forgives','お手伝い')):
             if w in prompt:s.asked[k]+=1;x=s.how(k,s.asked[k]);s.shown.append(prompt+x);return x
         return next(s.menu,'0')
 def part_screen(a):

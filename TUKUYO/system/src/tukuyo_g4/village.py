@@ -54,3 +54,14 @@ def answers(seed,t,i,what,n=0):
     """how the four take it: 'kept' (their own promise), 'moves', 'hard', 'finds_out', 'forgives' (after the n-th time it made amends)"""
     p=person(seed,i);h=noise(what,seed,t,i)%100
     return h<100*p['keeps'] if what=='kept' else p['moves'] if what=='moves' else p['hard'] if what=='hard' else h<40 if what=='finds_out' else n>=p['forgives']
+
+
+def schedule_reply(seed, t, who, delay, last):
+    """Optional r52 world. The calendar and patience belong to the neighbour."""
+    span=6+noise('patience',seed,who)%10
+    recent=last is not None and t-last < span
+    period=35+noise('period',seed,who)%31
+    phase=(t+noise('phase',seed,who)%period)//period
+    available=bool(phase%2) == person(seed,who)['moves']
+    occupied=noise('busy',seed,who,t+delay)%5==0
+    return available and not occupied and not recent, recent

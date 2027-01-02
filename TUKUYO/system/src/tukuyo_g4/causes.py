@@ -15,7 +15,8 @@ from __future__ import annotations
 import math
 
 SURE,YOUNG,WORTH,NOTHING,EACH,EVERY=3.2,18.0,0.05,0.08,8,10      # so many times the doubt is sure, and so much more with few days (divided by them); less is not worth a word; up to so much may be nothing; on so many days with and without; it looks again after so many days
-TURNED,KNOWN,SHAKY,MUCH,SIDE,TURNS=5.5,4.0,0.7,0.1,5,3                                         # so many times the doubt the days with it have changed (so many when it is a thing that mattered: one question, not one of many); from so much of it on it is no longer sure; on so many days before and since; so often at most
+TURNED,KNOWN,SHAKY,STANDS,MUCH,SIDE,TURNS=5.5,4.0,0.7,0.04,0.1,5,3                                         # so many times the doubt the days with it have changed (so many when it is a thing that mattered: one question, not one of many); from so much of it on it is no longer sure; on so many days before and since; so often at most
+AWAY=30                                                           # so many days without it, and it does not know whether it is still as it was
 def _solve(A,b):
     n=len(b);M=[[*A[i],b[i]] for i in range(n)]
     for i in range(n):
@@ -107,10 +108,17 @@ def compare(days):
                     c=last(k);g=_Fit(days,{**{x:columns[x] for x in found if x!=c},(k,8):[q if i<at else 0.0 for i,q in enumerate(columns[c])],(k,9):[q if i>=at else 0.0 for i,q in enumerate(columns[c])]});w=g.fit(g.names);return w[1] if w else left
                 z=min(may,key=lambda z:(round(rest(z),9),z[1]!=ALL,z[1]))
                 (life if z[1]==ALL else turn.setdefault(z[1],[])).append(z[2]);continue
-            shaky={z[1] for z in may if z[0]>=SHAKY}
+            def differs(k,at):
+                """how much it did since that day and before it, weighed once more together with all that was found"""
+                c=last(k);g=_Fit(days,{**{x:columns[x] for x in found if x!=c},(k,8):[q if i<at else 0.0 for i,q in enumerate(columns[c])],(k,9):[q if i>=at else 0.0 for i,q in enumerate(columns[c])]});w=g.fit(g.names);return abs(w[0][(k,9)]-w[0][(k,8)]) if w else 0.0
+            shaky={z[1] for z in may if z[0]>=SHAKY and z[1]!=ALL and differs(*z[1:3])>=MUCH}
         else:shaky=()
         break
-    out={}
+    out={};whole={}
+    some=[[c for c in columns if c[0] in ps] for ps in ({h[i] for h,_ in days} for i in (1,2,3))];b=f.fit([c for q in some for c in q[1:] if sum(columns[c])>0]+base)
+    if b:
+        for q in some:
+            v={c:b[0].get(c,0.0) for c in q};z=sorted(v.values());m=(z[(len(z)-1)//2]+z[len(z)//2])/2;whole.update({c:x-m for c,x in v.items()})
     for k in ks:
         c=last(k);d,e=f.look(c,found);a,b=count(c);x={'is':'unknown','by':round(d,3),'with':a,'without':b}
         if c in found:
@@ -119,6 +127,7 @@ def compare(days):
                 if o in found or o[0]==ALL or o!=last(o[0]):continue
                 if not sure(c,[*[q for q in found if q!=c],o],2.0) and sure(o,[q for q in found if q!=c]) and (f.look(o,[q for q in found if q!=c])[0]>0)==(d>0):alike.append(o[0])      # as good, or as bad: not that the hill is bad where the pond is good
             if alike:x.update({'is':'either','or':sorted(alike)})
+            elif c in whole and whole[c]*(1 if d>0 else -1)<STANDS:x['is']='unknown'      # weighed once more, all things at once: it is not this one
             elif k in shaky:x.update({'is':'unknown','shaky':True})      # it looks as if this had changed, and is not sure yet: then it does not say that it still holds
         elif min(a,b)>=EACH and abs(d)+2*e<NOTHING:x['is']='luck'
         if k in turn:
@@ -132,13 +141,14 @@ def compare(days):
 
 class Knows:
     """what it holds of what lies about: in the village where it is, by its days there; for what it does not know there yet, as it was in the last one"""
-    v=2
+    v=2;modern=False;policy=56                                    # modern: as the line made outside compared (policies 47 to 55)
     def __init__(s,before=()):
-        s.old={};s.days=[];s.here={};s.vs={}
-        for v,h,x in before:s.vs.setdefault(v,[]).append((h,x))
+        s.old={};s.days=[];s.here={};s.vs={};s.last={}
+        for i,(v,h,x) in enumerate(before):s.vs.setdefault(v,[]).append((h,x));s.last[v]=i
     def at(s,name):
         s.days=list(s.vs.get(name,()))
-        for v,ds in s.vs.items():
+        for v in sorted(s.vs,key=s.last.get):                         # of two villages the one it was in last is what it goes by
+            ds=s.vs[v]
             if v!=name:s.old.update({k:x for k,x in compare(ds).items() if x['is'] in ('because','worse','luck')})
         s._look();return s
     def _look(s):n=len(s.days)//EVERY*EVERY;s.here=compare(s.days[:n]) if n else {}
@@ -147,6 +157,17 @@ class Knows:
         if len(s.days)%EVERY==0:s._look()
     def about(s,k):x=s.here.get(k);return x if x and (x['is']!='unknown' or 'shaky' in x) else s.old.get(k) or x or {'is':'unknown','by':0.0,'with':0,'without':0}
     def of(s,k):x=s.about(k);return [x['is'],x['by'],x['with'],x['without']]
+    def _open(s,k,ts):
+        """how much a day there would tell it of this one: 1 what it is not sure of any more, which of two it is (when the other is not there), what it may be
+        now that it changed; less, whether there is anything to it, and whether what it has kept away from is still bad"""
+        x=s.here.get(k)
+        if x is None:return 0.0
+        if 'shaky' in x:return 1.0
+        if x['is']=='either':return 0.0 if any(o in ts for o in x['or']) else 1.0
+        if x['is']=='unknown':return 1.0 if 'since' in x else .5 if abs(x['by'])>=WORTH else 0.0
+        return .5 if x['is']=='worse' and not any(k in h for h,_ in s.days[-AWAY:]) else 0.0
+    def open(s,ts):return max((s._open(k,ts) for k in ts[1:3]),default=0.0)
+    def asks(s,ts):return [k for k in ts[1:3] if s._open(k,ts)>0]
     def worth(s,ts):
         """how much better or worse a day is where these are, as far as it knows (of two of which it cannot tell which it is, each a share)"""
         out=0.0

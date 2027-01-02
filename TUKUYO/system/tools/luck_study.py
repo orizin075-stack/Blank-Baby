@@ -37,9 +37,9 @@ def shard(a,n,what):i,m=map(int,a.shard.split('/'));return [(k,s) for k,s in enu
 class Before(P.Stay):
     """the child of r45 in a village where things matter: it feels it, and compares nothing"""
     def _live(s,k,v,imp,th,rel='',weighed=None,met=None):return super()._live(k,max(-1.0,min(1.0,v+s.folk.there(met['here']))) if met else v,imp,th,rel,weighed,met)
-def life(sd,days=200,cls=P.Stay,frm=None,before=()):
+def life(sd,days=200,cls=P.Stay,frm=None,before=(),modern=None,policy=None):      # as r46 lived, or by a policy of the line made outside (47 to 55)
     """frm: (soul, heart, remembers) it comes with"""
-    n,e=P.place(sd);k={} if cls is Before else {'knows':D.Knows(before)};x=cls(n,e,*(frm[:2] if frm else (newborn(),H.AT_FIRST)),remembers=frm[2] if frm else (),**k);return P.go(x,days)
+    n,e=P.place(sd);k={} if cls is Before else {'knows':D.Knows(before,bool(policy) if modern is None else modern,policy or 47)};x=cls(n,e,*(frm[:2] if frm else (newborn(),H.AT_FIRST)),remembers=frm[2] if frm else (),**k);return P.go(x,days)
 well=lambda x,a=0:st.mean(e[1] for e in [e for e in x.lived if e[0]=='met'][a:])
 
 # ------------------------------------------------------------------ every clause
@@ -138,9 +138,9 @@ def check(lines,told,before=None):
 def part_said(a):
     rows=[];bad=[]
     for k,sd in shard(a,400,'said'):
-        x=life(sd);ev=journal(x);vs={x.name:{'seed':0,'stays':[{'from':0,'lived':len(x.lived),'days':x.steps}],'w':x.w}};s=T.story(ev,'me',vs);ls=T._say(s,ev,{},{},vs);c=check(ls,Told([x]));row={'dear':len(s.get('dear') or ()),'clauses':len(c),'so':sum(ok for _,ok in c),'few_good_days':sum(2*q[1]<=q[0] for q in s['looked']['days'].values()),'never_a_good_day':sum(q[1]==0 for q in s['looked']['days'].values()),'found':Counter(q[0] for q in s['looked']['found'].values())};bad+=[[k,z] for z,ok in c if not ok]
+        x=life(sd);ev=journal(x);vs={x.name:{'seed':0,'stays':[{'from':0,'lived':len(x.lived),'days':x.steps}],'w':x.w}};s=T.story(ev,'me',vs,modern=False);ls=T._say(s,ev,{},{},vs);c=check(ls,Told([x]));row={'dear':len(s.get('dear') or ()),'clauses':len(c),'so':sum(ok for _,ok in c),'few_good_days':sum(2*q[1]<=q[0] for q in s['looked']['days'].values()),'never_a_good_day':sum(q[1]==0 for q in s['looked']['days'].values()),'found':Counter(q[0] for q in s['looked']['found'].values())};bad+=[[k,z] for z,ok in c if not ok]
         if k%2==0:
-            sd2=seeds(400,'said there')[k];y=life(sd2,frm=(copy.deepcopy(x.soul),x.heart,x.remembers),before=[(x.name,h,v) for h,v in x.knows.days]);n=len(ev);e2=ev+[{**e,'seq':n+e['seq']} for e in journal(y)];v2=dict(sorted({**vs,y.name:{'seed':0,'stays':[{'from':n,'lived':len(y.lived),'days':y.steps}],'w':y.w}}.items()));s2=T.story(e2,'me',v2);c=check(T._say(s2,e2,{},{},v2,s),Told([x,y]),{tuple(sorted(d[0].split('×'))) for d in s['dear']});row.update(clauses_there=len(c),so_there=sum(ok for _,ok in c));bad+=[[k,'there',z] for z,ok in c if not ok]
+            sd2=seeds(400,'said there')[k];y=life(sd2,frm=(copy.deepcopy(x.soul),x.heart,x.remembers),before=[(x.name,h,v) for h,v in x.knows.days]);n=len(ev);e2=ev+[{**e,'seq':n+e['seq']} for e in journal(y)];v2=dict(sorted({**vs,y.name:{'seed':0,'stays':[{'from':n,'lived':len(y.lived),'days':y.steps}],'w':y.w}}.items()));s2=T.story(e2,'me',v2,modern=False);c=check(T._say(s2,e2,{},{},v2,s),Told([x,y]),{tuple(sorted(d[0].split('×'))) for d in s['dear']});row.update(clauses_there=len(c),so_there=sum(ok for _,ok in c));bad+=[[k,'there',z] for z,ok in c if not ok]
         rows.append(row)
     return {'rows':rows,'not_so':bad[:20]}
 def holds(kn,sd,to):

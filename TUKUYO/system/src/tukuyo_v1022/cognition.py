@@ -642,6 +642,10 @@ def audit(data):
             for name in ('PATCH_LINEAGE_v1022_4.json','PATCH_LINEAGE_v1022_5.json','PATCH_LINEAGE_v1022_6.json'):
                 lineage=meta/name
                 if lineage.is_file():publishers.update(store.read(lineage).get('accepted_seed_public_keys',[]))
+            # This signed distribution includes the seed envelopes of two releases it was made from (r46, and r55 that was made outside): these two, as they are.
+            # Do not authorize arbitrary new content under the previous publisher.
+            if seed.get('public_key') not in publishers and any((meta/n).is_file() and seed==store.read(meta/n) for n in ('TRAINED_SKILLS.r46.json','TRAINED_SKILLS.r55.json')):
+                publishers.add(seed['public_key'])
             if seed.get('public_key') not in publishers or not whole._verify(seed,seed.get('public_key','')):raise ValueError('V1022_SEED_SIGNATURE')
         return {'ok':True,'version':'v1022','rounds':s['rounds'],'teachers':s['teachers'],'aliases':len(s['aliases']),'facts':len(s['facts']),
                 'active_event_rules':sum(not r['conflict'] and len(r['support'])>=2 for r in s['event_rules'].values()),'conflicts':s['conflicts'],

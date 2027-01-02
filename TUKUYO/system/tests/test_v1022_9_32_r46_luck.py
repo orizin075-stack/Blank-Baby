@@ -27,7 +27,13 @@ def test_a_difference_too_small_is_not_worth_a_word():
     ds=[(['ひとり','池',k,'雨'],.03*(k=='猫')) for k in ('猫','歌')*60];assert D.compare(ds)['猫'][0]=='luck'
 def test_what_it_takes_too_much_of_one_is_not_given_to_the_next():
     Z.SEED='r46 judge'
-    try:x=lived(Z.seeds(400,'said')[56])                          # the child that believed in the lamp (section 5.6)
+    try:
+        # Run the original assertion below on the original trajectory.
+        sd=Z.seeds(400,'said')[56]
+        x=lived(sd,modern=False)
+        newer=D.compare(lived(sd,policy=47).knows.days)  # retain the exact r47 trajectory as well as r46
+        assert {k:v[0] for k,v in newer.items() if v[0]!='luck'}=={'石':'because','笛':'worse','灯り':'unknown'}
+        assert abs(newer['石'][1]-.2)<.03 and abs(newer['笛'][1]+.25)<.05
     finally:Z.SEED='r46 judge 2'
     c=D.compare(x.knows.days);assert {k:v[0] for k,v in c.items() if v[0]!='luck'}=={'石':'because','笛':'worse'} and abs(c['石'][1]-.2)<.03 and abs(c['笛'][1]+.25)<.05
 def test_in_another_village_it_looks_again():
@@ -47,7 +53,7 @@ def test_luck_does_not_count_against_a_promise():
 def test_without_it_a_life_is_as_with_r45():
     x=P.go(stay(7),80);assert not any('there' in r for r in x.steps) and x.knows is None
 # ------------------------------------------------------------------ every part of what it says
-def told(sd,n=200):x=lived(sd,n);ev=Q.journal(x);vs={x.name:{'seed':0,'stays':[{'from':0,'lived':len(x.lived),'days':x.steps}],'w':x.w}};s=T.story(ev,'MODEL',vs);return x,ev,vs,s,T._say(s,ev,{},{},vs)
+def told(sd,n=200):x=lived(sd,n,modern=False);ev=Q.journal(x);vs={x.name:{'seed':0,'stays':[{'from':0,'lived':len(x.lived),'days':x.steps}],'w':x.w}};s=T.story(ev,'MODEL',vs,modern=False);return x,ev,vs,s,T._say(s,ev,{},{},vs)
 def test_every_clause_is_so_and_changed_ones_are_seen():
     n=k=0
     for sd in range(100,112):
@@ -94,7 +100,7 @@ def test_a_reader_somebody_proposes(tmp_path):
 def child(tmp_path_factory):
     d=tmp_path_factory.mktemp('r46')/'d';assert cli(d,'init')['ok'];assert cli(d,'g4-village','--seed',23,'--days',150)['ok'];assert cli(d,'g4-story','--tell','先生')['ok'];return d
 def test_kept_and_held_again(child):
-    z=P.Store(child).load()['entries']['village#23']['stays'][0];assert z['knows']==2 and P.audit(child)==[] and T.audit(child)==[]
+    z=P.Store(child).load()['entries']['village#23']['stays'][0];assert z['policy']==P.NOW and P.audit(child)==[] and T.audit(child)==[]
     for c in ('whole-audit','heart-audit','g4-promises','g4-story'):assert cli(child,c)['ok'],c
     ls,_=G.told_of(child);assert not re.search('×|None',''.join(ls))
 @pytest.mark.parametrize('f',[lambda t:t.pop('looked'),lambda t:t['looked']['sure'].append(['village#23','池','because',.2,30,30]),lambda t:t['looked'].update(days={k:[9,9,True,True] for k in t['looked']['days']} or {'x':[1,1,True,True]})])

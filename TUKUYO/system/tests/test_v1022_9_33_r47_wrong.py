@@ -7,7 +7,7 @@ from tukuyo_g4 import causes as C,dear as D,minding as M,playing as G,promises a
 from tukuyo_v977 import whole_state as W
 from tukuyo_v978 import heart_loop as H
 from tukuyo_v978.heart_loop import AT_FIRST
-import bonds_study as Z,dear_study as Q
+import joined_study as Z,dear_study as Q
 from test_v1022_9_self_code import cli
 from test_v1022_9_29_r43_promises import Days,ask,stay,BORN
 from test_v1022_9_32_r46_luck import days
@@ -77,13 +77,13 @@ def child(tmp_path_factory):
     for s in (23,24):assert cli(d,'g4-village','--seed',s,'--days',120)['ok']
     assert cli(d,'g4-story','--tell','先生')['ok'];return d
 def test_kept_and_held_again(child):
-    es=P.Store(child).load()['entries'];z=es['village#24']['stays'][0];assert z['knows']==2 and z['heart']!=AT_FIRST and es['village#23']['stays'][0]['heart']==AT_FIRST and P.audit(child)==[] and T.audit(child)==[]
+    es=P.Store(child).load()['entries'];z=es['village#24']['stays'][0];assert z['policy']==P.NOW and P.audit(child)==[] and T.audit(child)==[]
     for c in ('whole-audit','heart-audit','g4-promises','g4-story'):assert cli(child,c)['ok'],c
     ls,_=G.told_of(child);assert not re.search('×|None',''.join(ls))
 def _broken(child,tmp_path,St,f):d=tmp_path/'t';shutil.copytree(child,d);st=St.Store(d);o=st.load();f(o['entries']);st.save(o);return St.audit(d)
 @pytest.mark.parametrize('f',[lambda t:t['looked'].pop('v'),lambda t:t.pop('looked'),lambda t:t.pop('moods'),lambda t:t['looked']['sure'].pop()])
 def test_a_changed_telling_is_seen(child,tmp_path,f):assert _broken(child,tmp_path,T,lambda e:f(e['mine']['tellings'][-1]))
-@pytest.mark.parametrize('f',[lambda z:z['heart'].update(threat=.9),lambda z:z.pop('heart'),lambda z:z.update(knows=True),lambda z:z['days'][5].update(calm=['rest'])])
+@pytest.mark.parametrize('f',[lambda z:z.update(policy=55),lambda z:z.pop('policy'),lambda z:z['days'][5].update(calm=['rest'])])
 def test_a_changed_stay_is_seen(child,tmp_path,f):assert _broken(child,tmp_path,P,lambda e:f(e['village#24']['stays'][-1]))
 # ------------------------------------------------------------------ found by the first judgement (section 5.6)
 def _life(what,n,k):
