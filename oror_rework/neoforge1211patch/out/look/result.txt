@@ -1,196 +1,174 @@
-221 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-322 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-382 press selectWorld.create
-383 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-483 screenshot popup_ConfirmScreen
-483 press gui.yes
-484 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-512 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-512 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-512 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-512 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-512 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-512 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-513 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-515 chat: OrorTester has made the advancement [Suit Up]
-515 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-515 chat: OrorTester has made the advancement [Ice and Fire]
-515 chat: 【西の村】村が「村」に発展しました（村人15人）
-696 screen none in LOADING
-705 chat: Your game mode has been updated to Creative Mode
-726 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-738 stage at -96 88 96
-896 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword]
-957 in jackpot 4 99 720
-958 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-1025 screen none in PLAY
-1030 bar: §e― 煌楽大通り（ストリップ） ―
-1178 chat: 【王都・北東区】村が「村」に発展しました（村人11人）
-1777 chat: 【王都・北東区】村が「村」に発展しました（村人4人）
-1926 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-2026 screenshot popup_ContainerScreen
-2027 screen none in PLAY
-2044 frame games_roulette_plan after 1220 ticks (not all drawn)
-2044 screenshot games_roulette_plan
-2147 bar: §c25番 §f赤・奇数・後半　§7はずれ　§8残り0
-2154 frame games_roulette after 1330 ticks (not all drawn)
-2154 screenshot games_roulette
-2207 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-2307 screenshot popup_ContainerScreen
-2308 screen none in PLAY
-2766 bar: §f一§fのくさび　§7はずれ　§8残り0
-2775 frame games_wheel after 1850 ticks (not all drawn)
-2775 screenshot games_wheel
-2828 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-2928 screenshot popup_ContainerScreen
-2929 screen none in PLAY
-3178 chat: 【王都・北東区】村が「村」に発展しました（村人5人）
-3178 chat: 【王都・北東区】村が「村」に発展しました（村人3人）
-3345 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
-3366 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▮▯
-3386 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
-3396 frame games_twentyone after 2370 ticks (not all drawn)
-3396 screenshot games_twentyone
-3404 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▮▯▯
-3424 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
-3446 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▮▯▯▯
-3466 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
-3486 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▮▯▯▯▯
-3506 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
-3524 bar: §eもう1枚＝触れる　§b止める＝しゃがんで触れる　§6倍賭け＝なぐる　§7▮▮▮▮▮▯▯▯▯▯
-3527 bar: §f7 対 20　§7はずれ　§8残り0
-3579 chat: 【王都・北東区】村が「村」に発展しました（村人3人）
-3894 bar: §f人 0 対 親 4　§c親の勝ち　§7払い戻し 97枚　§8残り97
-3916 frame games_baccarat after 2890 ticks (not all drawn)
-3916 screenshot games_baccarat
-3953 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-4053 screenshot popup_ContainerScreen
-4054 screen none in PLAY
-4469 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-4569 screenshot popup_ContainerScreen
-4570 screen none in PLAY
-4598 frame games_holdem after 3370 ticks (not all drawn)
-4598 screenshot games_holdem
-4768 bar: §7降りた　§7はずれ　§8残り47
-5030 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-5130 screenshot popup_ContainerScreen
-5131 screen none in PLAY
-5149 frame games_sicbo_plan after 3820 ticks (not all drawn)
-5149 screenshot games_sicbo_plan
-5223 bar: §f⚅⚁⚁ ＝ 10　§9小　§7はずれ　§8残り7
-5259 frame games_sicbo after 3930 ticks (not all drawn)
-5259 screenshot games_sicbo
-5283 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-5379 chat: 【王都・北東区】村が「村」に発展しました（村人9人）
-5383 screenshot popup_ContainerScreen
-5384 screen none in PLAY
-5579 chat: 【王都・北東区】村が「村」に発展しました（村人3人）
-5850 frame games_craps after 4420 ticks (not all drawn)
-5850 screenshot games_craps
-5869 bar: §f⚅⚃10 → ⚃⚄9 → ⚀⚁3 → ⚅⚀7　§cドントパスの勝ち　§7はずれ　§8残り7
-5931 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6031 screenshot popup_ContainerScreen
-6032 screen none in PLAY
-6124 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6132 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
-6132 bar: §e― 富嶺金融区 ―
-6224 screenshot popup_ContainerScreen
-6225 screen none in PLAY
-6333 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6377 chat: 【鈴野】村が「村」に発展しました（村人15人）
-6433 screenshot popup_ContainerScreen
-6434 screen none in PLAY
-6463 frame games_counter_trade after 4730 ticks (not all drawn)
-6463 screenshot games_counter_trade
-6519 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6577 chat: 【柊台】村が「村」に発展しました（村人3人）
-6619 screenshot popup_ContainerScreen
-6620 screen none in PLAY
-6736 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6836 screenshot popup_ContainerScreen
-6837 screen none in PLAY
-6865 frame games_counter_shares after 4930 ticks (not all drawn)
-6865 screenshot games_counter_shares
-6928 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-6945 bar: §e― 旧市街・天蓋街 ―
-7028 screenshot popup_ContainerScreen
-7029 screen none in PLAY
-7138 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-7176 chat: 【桜台】村が「村」に発展しました（村人12人）
-7176 chat: 【南ヶ原】村が「村」に発展しました（村人3人）
-7238 screenshot popup_ContainerScreen
-7239 screen none in PLAY
-7267 frame games_counter_pawn after 5130 ticks (not all drawn)
-7267 screenshot games_counter_pawn
-7323 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-7343 bar: §e― 煌楽大通り（ストリップ） ―
-7423 screenshot popup_ContainerScreen
-7424 screen none in PLAY
-7540 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-7640 screenshot popup_ContainerScreen
-7641 screen none in PLAY
-7669 frame games_counter_stall after 5330 ticks (not all drawn)
-7669 screenshot games_counter_stall
-7733 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-7746 bar: §e― 天運大楼・王冠広場 ―
-7779 chat: 【苔谷】村が「村」に発展しました（村人3人）
-7833 screenshot popup_ContainerScreen
-7834 screen none in PLAY
-7941 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-7976 chat: 【柳谷】村が「村」に発展しました（村人7人）
-8041 screenshot popup_ContainerScreen
-8042 screen none in PLAY
-8071 frame games_counter_prize after 5530 ticks (not all drawn)
-8071 screenshot games_counter_prize
-8130 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-8146 bar: §e― 煌楽大通り（ストリップ） ―
-8230 screenshot popup_ContainerScreen
-8231 screen none in PLAY
-8329 bar: §e660枚――一声……
-8343 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-8378 chat: 【王都・北区】村が「村」に発展しました（村人10人）
-8443 screenshot popup_ContainerScreen
-8444 screen none in PLAY
-8468 bar: §e780枚――一声……
-8473 frame games_counter_auction after 5730 ticks (not all drawn)
-8473 screenshot games_counter_auction
-8530 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-8547 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
-8547 bar: §e― 天運大楼・王冠広場 ―
-8630 screenshot popup_ContainerScreen
-8631 screen none in PLAY
-8747 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-8780 chat: 【西ヶ原】村が「村」に発展しました（村人9人）
-8780 chat: 【麦ヶ原】村が「村」に発展しました（村人5人）
-8847 screenshot popup_ContainerScreen
-8848 screen none in PLAY
-8875 frame games_counter_cup after 5930 ticks (not all drawn)
-8875 screenshot games_counter_cup
-8933 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-8951 bar: §e― 旧市街・天蓋街 ―
-9033 screenshot popup_ContainerScreen
-9034 screen none in PLAY
-9149 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-9177 chat: 【岩崎】村が「村」に発展しました（村人3人）
-9249 screenshot popup_ContainerScreen
-9250 screen none in PLAY
-9277 frame games_counter_keno after 6130 ticks (not all drawn)
-9277 screenshot games_counter_keno
-9333 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-9353 bar: §e― 天運大楼・王冠広場 ―
-9433 screenshot popup_ContainerScreen
-9434 screen none in PLAY
-9550 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-9650 screenshot popup_ContainerScreen
-9651 screen none in PLAY
-9679 frame games_counter_cage after 6330 ticks (not all drawn)
-9679 screenshot games_counter_cage
-9735 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-9835 screenshot popup_ContainerScreen
-9836 screen none in PLAY
-9953 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
-10053 screenshot popup_ContainerScreen
-10054 screen none in PLAY
-10081 frame games_counter_audit after 6530 ticks (not all drawn)
-10081 screenshot games_counter_audit
-10131 finished: complete (metrogames only)
+293 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+394 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+454 press selectWorld.create
+455 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+555 screenshot popup_ConfirmScreen
+555 press gui.yes
+556 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+582 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+582 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+582 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+582 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+582 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+582 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+583 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+590 chat: OrorTester has made the advancement [Suit Up]
+590 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+590 chat: OrorTester has made the advancement [Ice and Fire]
+778 screen none in LOADING
+786 chat: Your game mode has been updated to Creative Mode
+808 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+825 stage at 288 94 144
+978 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:salmon -> net.minecraft.client.renderer.entity.SalmonRenderer holding 0 minecraft:air, minecraft:salmon -> net.minecraft.client.renderer.entity.SalmonRenderer holding 0 minecraft:air]
+1041 in jackpot 4 99 720
+1044 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1058 screenshot games_window_first
+1067 screen none in PLAY
+1130 bar: §e― 煌楽大通り（ストリップ） ―
+1258 chat: 【王都・北東区】村が「村」に発展しました（村人7人）
+1854 chat: 【王都・北東区】村が「村」に発展しました（村人3人）
+1963 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+2063 screenshot popup_ContainerScreen
+2064 screen none in PLAY
+2183 bar: §82番 §f黒・偶数・前半　§7はずれ　§8残り0
+2192 frame games_roulette after 1330 ticks (not all drawn)
+2192 screenshot games_roulette
+2246 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+2346 screenshot popup_ContainerScreen
+2347 screen none in PLAY
+2452 chat: 【王都・北東区】村が「村」に発展しました（村人5人）
+2686 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+2786 screenshot popup_ContainerScreen
+2787 screen none in PLAY
+2906 bar: §f一§fのくさび　§7はずれ　§8残り0
+2914 frame games_wheel after 1850 ticks (not all drawn)
+2914 screenshot games_wheel
+2965 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+3065 screenshot popup_ContainerScreen
+3066 screen none in PLAY
+3256 chat: 【王都・北東区】村が「村」に発展しました（村人3人）
+3409 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+3509 screenshot popup_ContainerScreen
+3510 screen none in PLAY
+3568 bar: §f21 対 17　§6払い戻し 125枚（+75）　§8残り125
+3626 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+3726 screenshot popup_ContainerScreen
+3727 screen none in PLAY
+3737 frame games_twentyone after 2370 ticks (not all drawn)
+3737 screenshot games_twentyone
+4128 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+4228 screenshot popup_ContainerScreen
+4229 screen none in PLAY
+4323 bar: §f人 7 対 親 8　§c親の勝ち　§7はずれ　§8残り5
+4358 frame games_baccarat after 2890 ticks (not all drawn)
+4358 screenshot games_baccarat
+4382 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+4482 screenshot popup_ContainerScreen
+4483 screen none in PLAY
+4852 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+4952 screenshot popup_ContainerScreen
+4953 screen none in PLAY
+5014 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+5114 screenshot popup_ContainerScreen
+5115 screen none in PLAY
+5141 frame games_holdem after 3370 ticks (not all drawn)
+5141 screenshot games_holdem
+5313 bar: §7降りた　§7はずれ　§8残り5
+5455 chat: 【王都・北東区】村が「村」に発展しました（村人8人）
+5575 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+5675 screenshot popup_ContainerScreen
+5676 screen none in PLAY
+5767 bar: §f⚁⚀⚀ ＝ 4　§9小　§7払い戻し 100枚　§8残り105
+5802 frame games_sicbo after 3930 ticks (not all drawn)
+5802 screenshot games_sicbo
+5826 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+5926 screenshot popup_ContainerScreen
+5927 screen none in PLAY
+6298 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+6398 screenshot popup_ContainerScreen
+6399 screen none in PLAY
+6453 chat: 【王都・北東区】村が「村」に発展しました（村人5人）
+6494 frame games_craps after 4420 ticks (not all drawn)
+6494 screenshot games_craps
+6515 bar: §f⚄⚂8 → ⚄⚀6 → ⚃⚁6 → ⚂⚄8　§aパスの勝ち　§7はずれ　§8残り5
+6578 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+6678 screenshot popup_ContainerScreen
+6679 screen none in PLAY
+6770 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+6777 bar: §e― 富嶺金融区 ―
+6807 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
+6857 chat: 【風沢】村が「村」に発展しました（村人5人）
+6870 screenshot popup_ContainerScreen
+6871 screen none in PLAY
+6978 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7078 screenshot popup_ContainerScreen
+7079 screen none in PLAY
+7163 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7257 chat: 【樺谷】村が「村」に発展しました（村人3人）
+7263 screenshot popup_ContainerScreen
+7264 screen none in PLAY
+7382 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7482 screenshot popup_ContainerScreen
+7483 screen none in PLAY
+7567 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7582 bar: §e― 旧市街・天蓋街 ―
+7649 chat: 【南台】村が「村」に発展しました（村人4人）
+7667 screenshot popup_ContainerScreen
+7668 screen none in PLAY
+7782 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7882 screenshot popup_ContainerScreen
+7883 screen none in PLAY
+7969 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+7980 bar: §e― 煌楽大通り（ストリップ） ―
+8069 screenshot popup_ContainerScreen
+8070 screen none in PLAY
+8186 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+8286 screenshot popup_ContainerScreen
+8287 screen none in PLAY
+8374 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+8402 bar: §e― 天運大楼・王冠広場 ―
+8448 chat: 【樺谷】村が「村」に発展しました（村人7人）
+8474 screenshot popup_ContainerScreen
+8475 screen none in PLAY
+8587 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+8687 screenshot popup_ContainerScreen
+8688 screen none in PLAY
+8773 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+8788 bar: §e― 煌楽大通り（ストリップ） ―
+8873 screenshot popup_ContainerScreen
+8874 screen none in PLAY
+8989 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9042 chat: 【王都・北東区】村が「村」に発展しました（村人4人）
+9089 screenshot popup_ContainerScreen
+9090 screen none in PLAY
+9175 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9181 bar: §e― 天運大楼・王冠広場 ―
+9201 bar: Nightfall：受け取れる任務報酬 1件 /oror quest list
+9242 chat: 【北台】村が「村」に発展しました（村人3人）
+9275 screenshot popup_ContainerScreen
+9276 screen none in PLAY
+9393 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9493 screenshot popup_ContainerScreen
+9494 screen none in PLAY
+9578 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9597 bar: §e― 旧市街・天蓋街 ―
+9642 chat: 【鈴崎】村が「村」に発展しました（村人5人）
+9678 screenshot popup_ContainerScreen
+9679 screen none in PLAY
+9795 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9895 screenshot popup_ContainerScreen
+9896 screen none in PLAY
+9977 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+9989 bar: §e― 天運大楼・王冠広場 ―
+10077 screenshot popup_ContainerScreen
+10078 screen none in PLAY
+10193 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+10293 screenshot popup_ContainerScreen
+10294 screen none in PLAY
+10383 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+10483 screenshot popup_ContainerScreen
+10484 screen none in PLAY
+10598 screen net.minecraft.client.gui.screens.inventory.ContainerScreen in PLAY
+10698 screenshot popup_ContainerScreen
+10699 screen none in PLAY
+11175 finished: complete (metrogames only)
