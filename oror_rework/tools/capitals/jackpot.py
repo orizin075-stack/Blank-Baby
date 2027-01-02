@@ -121,7 +121,7 @@ def parts(c, T):
     over = lambda d, u: [*UNDER, (0, 0, ASPH(u, d))] + beam(d, 5)[len(UNDER) + 1:]
     c.band('z', 362, 1, -850, 1080, {1: tab(beam, 1), 4: tab(over, 1)}, kind=5); T.lots.take(358, -850, 9, 1931)
     for z in (980, 432, 90, -476): c.draw('stop', stop()) if 'stop' not in c.tpl else None; c.stand('stop', 362, G, z, 0)
-    for z in (700, 260, -200, -700): c.draw('train', train()) if 'train' not in c.tpl else None; c.stand('train', 362, G, z, 0)
+    c.draw('train', train())                                            # (drawn, and set nowhere: three of them go to and fro between the halts, metro/client/VegasTraffic)
     # the freeway on its piers, to the west
     def free(d, u):
         o = [*UNDER, (0, 0, 'sand' if (u + d) % 5 else 'gravel')]; o += [(1, 8, 'light_gray_concrete')] if u % 24 < 3 and d in (6, 7, 8) else []; return o + [(9, 10, 'light_gray_concrete'), (11, 11, 'light_gray_concrete' if d == 0 or d == 17 else 'white_concrete' if d in (1, 16) else 'white_concrete' if d in (6, 11) and u % 8 < 3 else 'gray_concrete')] + ([(12, 12, 'light_gray_concrete')] if d in (0, 17) else []) + ([(13, 19, 'light_gray_concrete'), (20, 20, 'sea_lantern')] if d == 0 and u % 48 == 0 else [])
