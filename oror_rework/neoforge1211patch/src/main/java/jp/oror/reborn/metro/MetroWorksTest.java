@@ -175,6 +175,8 @@ public final class MetroWorksTest {
         all.put("well", () -> MetroWell.play(p, l, plan));
         all.put("suits", () -> MetroSuits.play(p, l));
         all.put("board", () -> MetroBoard.play(p, l));
+        all.put("mart", () -> MetroMart.play(p, l));
+        all.put("guests", () -> MetroGuests.play(p, l, plan));
         all.forEach((k, v) -> {
             long t = System.nanoTime();
             List<String> bad;

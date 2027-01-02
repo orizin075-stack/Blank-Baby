@@ -83,6 +83,10 @@ final class MetroMachines {
     /** What stands on a machine for him who looks at it. */
     static String sign(ServerPlayer p, ServerLevel l, BlockPos at, boolean reels) {
         int n = coin(l, at), k = n == 10 ? 0 : n == 50 ? 1 : n == 250 ? 2 : 3;
+        String folk = MetroGuests.at(at);
+        if (folk != null) {
+            return "§7" + folk + "が遊んでいます　§8（右クリックで、ゆずってもらう）";
+        }
         String by = reels ? SPINS.entrySet().stream().filter(e -> e.getValue().at.equals(at)).map(e -> l.getServer().getPlayerList().getPlayer(e.getKey())).filter(java.util.Objects::nonNull).map(q -> q.getGameProfile().getName()).findFirst().orElse(null) : null;
         int free = MetroLaw.of(l).file(p.getUUID()).getInt("Free" + n);
         return by != null ? "§7" + by + " さんが遊んでいます" : HUE[k] + (reels ? "回胴機" : "ビデオポーカー") + "　1" + (reels ? "回 " : "枚 ") + n + "枚" + (n > MetroChips.most(p, l) ? "　§8（銀の客から）" : reels && free > 0 ? "　§b無料であと" + free + "回" : "　§7右クリックで遊ぶ" + (reels ? "・しゃがんで配当" : ""));
@@ -128,6 +132,9 @@ final class MetroMachines {
                 p.displayClientMessage(Component.literal("§7あなたは、ほかの台で遊んでいます"), true);
             }
             return;
+        }
+        if (MetroGuests.rises(l, at)) {
+            p.displayClientMessage(Component.literal("§7「どうぞ、そろそろ帰るところでしたから」"), true);
         }
         ServerPlayer other = SPINS.entrySet().stream().filter(s -> s.getValue().at.equals(at)).map(s -> l.getServer().getPlayerList().getPlayer(s.getKey())).filter(java.util.Objects::nonNull).findFirst().orElse(null);
         if (other != null || SPINS.values().stream().anyMatch(s -> s.at.equals(at))) {
@@ -180,6 +187,20 @@ final class MetroMachines {
         }
         file.putInt("OwedSpin", s.won + s.pot);
         SPINS.put(p.getUUID(), s);
+    }
+
+    /** (r121, one of the folk at a machine) Three signs before its eye. */
+    static List<Entity> signs(ServerLevel l, BlockPos at, Direction f) {
+        Direction a = f.getClockWise(Direction.Axis.Y);
+        List<Entity> q = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            q.add(MetroTaboo.show(l, reel(i), at.getX() + .5 + f.getStepX() * .6 + a.getStepX() * (i - 1) * .36, at.getY() + .56, at.getZ() + .5 + f.getStepZ() * .6 + a.getStepZ() * (i - 1) * .36));
+        }
+        return q;
+    }
+
+    static void sign(Entity e, int sign) {
+        set(e, sign);
     }
 
     private static String reel(int sign) {
@@ -265,6 +286,7 @@ final class MetroMachines {
     // ---- five cards
 
     static void cards(ServerPlayer p, ServerLevel l, BlockPos at) {
+        MetroGuests.rises(l, at);
         Hand h = HANDS.get(p.getUUID());
         if (h == null || !h.at.equals(at) && (h.cards == null || h.drawn)) {
             HANDS.put(p.getUUID(), h = new Hand());

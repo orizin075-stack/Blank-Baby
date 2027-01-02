@@ -62,6 +62,8 @@ final class MetroTables {
         int[] bets, last, fell;
         long since;
         int step;
+        /** (r121) Nobody of flesh sits there: the folk play among themselves. */
+        boolean folk;
         /** The cheat's fingers were quicker than the eye: he sweats. */
         boolean slipped;
         /** Twenty-one: his cards and the house's; whether he has doubled. */
@@ -147,6 +149,8 @@ final class MetroTables {
         MetroSport.over();
         MetroWell.over();
         MetroBoard.over();
+        MetroMart.over();
+        MetroGuests.over();
         if (Metro.JACKPOT.level(e.getServer()) != null) {
             MetroSuits.over(Metro.JACKPOT.level(e.getServer()));
         }
@@ -242,6 +246,13 @@ final class MetroTables {
             }
             s = null;
         }
+        SEATS.values().removeIf(q -> {                                  // (the folk make room for him)
+            boolean theirs = q.folk && q.table.equals(t);
+            if (theirs && q.felt != null) {
+                q.felt.gone();
+            }
+            return theirs;
+        });
         if (SEATS.values().stream().anyMatch(q -> q.table.equals(t) && !q.who.equals(p.getUUID()) && q.stage != Stage.LAYING)) {
             p.displayClientMessage(Component.literal("§7この卓は、ほかの人が勝負中です"), true);
             return null;
@@ -351,6 +362,10 @@ final class MetroTables {
 
     private static void begin(Seat s, ServerPlayer p, Stage stage) {
         Direction side = Direction.getNearest(p.getX() - s.table.at.getX() - .5, 0, p.getZ() - s.table.at.getZ() - .5);
+        begin(s, side, stage);
+    }
+
+    private static void begin(Seat s, Direction side, Stage stage) {
         if (s.felt != null) {
             s.felt.gone();
         }
@@ -471,7 +486,74 @@ final class MetroTables {
         }
     }
 
+    /** A round of the folk's own: the same wheel, the same dice, the same cards; what they have laid is their affair (MetroGuests). False if somebody plays there. */
+    static boolean folk(ServerLevel l, Table t, Direction side, int laid) {
+        if (SEATS.values().stream().anyMatch(q -> q.table.equals(t))) {
+            return false;
+        }
+        Seat s = new Seat(UUID.nameUUIDFromBytes(("folk" + t.at.toShortString()).getBytes(java.nio.charset.StandardCharsets.UTF_8)), l, t);
+        s.folk = true;
+        s.laid = laid;
+        if (t.kind.game != null) {
+            s.fell = t.kind.game.fall(l.getRandom());
+        } else {                                                        // (two hands against each other: 0 to 4 in the middle, 5 6 the one's, 7 8 the other's; at twenty-one as many as each takes)
+            s.fell = MetroOdds.deal(l.getRandom(), 9);
+            for (int k = 0; k < 9; k++) {
+                if (t.kind == Kind.TWENTYONE) {
+                    List<Integer> to = k % 2 == 0 ? s.his : s.mine;
+                    if (to.size() < 2 || count(to) < (k % 2 == 0 ? 15 : 17)) {
+                        to.add(s.fell[k]);
+                    }
+                }
+            }
+        }
+        SEATS.put(s.who, s);
+        begin(s, side, Stage.ROLLING);
+        return true;
+    }
+
+    /** Twenty-one and hold'em as the folk play them: laid open one after the other. */
+    private static void open(Seat s, int t) {
+        int k = t / 10;
+        if (k <= s.step) {
+            return;
+        }
+        s.step = k;
+        MetroFelt f = s.felt;
+        f.clear();
+        if (s.table.kind == Kind.TWENTYONE) {
+            f.row(2, s.his.stream().limit(k + 1).mapToInt(i -> i).toArray(), "§f" + count(s.his.subList(0, Math.min(s.his.size(), k + 1))));
+            f.row(0, s.mine.stream().limit(k).mapToInt(i -> i).toArray(), k > 0 ? "§f" + count(s.mine.subList(0, Math.min(s.mine.size(), k))) : null);
+        } else {
+            f.row(1, Arrays.copyOf(s.fell, Math.min(5, k + 1)), null);
+            f.row(2, new int[] {s.fell[5], s.fell[6]}, null);
+            f.row(0, k < 5 ? new int[] {-1, -1} : new int[] {s.fell[7], s.fell[8]}, null);
+        }
+        f.sound(SoundEvents.BOOK_PAGE_TURN, 1.2F);
+    }
+
+    /** What a hundred come back as for one of the folk: on that field, or (no fields) for the hand nearest to him. */
+    private static int back(Seat s, int spot) {
+        if (s.table.kind.game != null) {
+            return s.table.kind.game.back(Math.floorMod(spot, s.table.kind.game.spots.length), s.fell);
+        }
+        if (s.table.kind == Kind.TWENTYONE) {
+            return pays(s.his, s.mine, 100);
+        }
+        int[] a = Arrays.copyOf(s.fell, 7), b = Arrays.copyOf(s.fell, 7);
+        b[5] = s.fell[7];
+        b[6] = s.fell[8];
+        int q = Integer.compare(MetroOdds.best(a), MetroOdds.best(b));
+        return q > 0 ? 200 : q == 0 ? 100 : 0;
+    }
+
     private static void settle(Seat s, String told) {
+        if (s.folk) {
+            s.stage = Stage.SHOWN;
+            s.since = s.level.getGameTime();
+            MetroGuests.fell(s.level, s.table, i -> back(s, i));
+            return;
+        }
         ServerPlayer p = guest(s);
         owe(s, -1);
         MetroChips.won(s.level, s.who, s.back);
@@ -692,7 +774,13 @@ final class MetroTables {
                 return !here || !(p.containerMenu instanceof MetroMenu) && t > 1200;
             }
             case ROLLING -> {
-                if (s.table.kind == Kind.HOLDEM) {
+                if (s.folk && s.table.kind.game == null) {
+                    if (t < 70) {
+                        open(s, t);
+                    } else {
+                        settle(s, "");
+                    }
+                } else if (s.table.kind == Kind.HOLDEM) {
                     river(s, t);
                 } else if (t < falls(s)) {
                     show(s, t);
@@ -735,6 +823,24 @@ final class MetroTables {
             }
         }
         return false;
+    }
+
+    /** (the checks) The folk's round at that table, from its beginning to its end at once. */
+    static void folkThrough(Table t) {
+        Seat s = SEATS.values().stream().filter(q -> q.folk && q.table.equals(t)).findFirst().orElse(null);
+        for (int i = 0; s != null && i < 400 && SEATS.containsKey(s.who); i++) {
+            if (over(s, s.since + i)) {
+                SEATS.remove(s.who);
+            }
+            if (s.stage == Stage.SHOWN && i > 0) {
+                s.since = s.level.getGameTime() - i;
+            }
+        }
+    }
+
+    /** The tables about a place, on the same floor. */
+    static List<Table> near(MetroPlan plan, BlockPos p, int far) {
+        return about(plan, p, (far >> 4) + 1).filter(t -> Math.abs(t.at.getY() - p.getY()) < 4 && t.at.distSqr(p) < far * far).toList();
     }
 
     /** The name of each table's game over it, for the six nearest to each guest. */

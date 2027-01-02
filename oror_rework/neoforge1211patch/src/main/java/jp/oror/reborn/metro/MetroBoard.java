@@ -49,7 +49,7 @@ public final class MetroBoard {
 
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("board").executes(c -> turn(c.getSource()))).then(Commands.literal("pocket").executes(c -> {
+        e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("board").executes(c -> turn(c.getSource()))).then(Commands.literal("mart").then(Commands.argument("words", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> MetroMart.seek(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "words"))))).then(Commands.literal("pocket").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (Metro.at(p.serverLevel()) != Metro.JACKPOT) {
                 return 0;
@@ -101,9 +101,9 @@ public final class MetroBoard {
     static String[] lines(ServerPlayer p, ServerLevel l) {
         UUID id = p.getUUID();
         int rank = MetroChips.rank(l, id);
-        List<Map.Entry<UUID, CompoundTag>> rich = MetroLaw.of(l).rich();
+        List<Rich> rich = all(l);
         int place = 1;
-        while (place <= rich.size() && !rich.get(place - 1).getKey().equals(id)) {
+        while (place <= rich.size() && !id.equals(rich.get(place - 1).id)) {
             place++;
         }
         int owes = MetroChips.owes(l, id), tickets = MetroDraw.held(id, l);
@@ -147,15 +147,29 @@ public final class MetroBoard {
 
     // ---- the list of the rich, and gifts
 
+    private record Rich(String name, int has, UUID id) {
+    }
+
+    /** Players and regulars of the city, the richest first. */
+    private static List<Rich> all(ServerLevel l) {
+        List<Rich> a = new ArrayList<>();
+        MetroLaw.of(l).rich().forEach(e -> a.add(new Rich(e.getValue().getString("Name"), e.getValue().getInt("Chips"), e.getKey())));
+        for (int i = 0; i < MetroGuests.REGULAR.length; i++) {
+            a.add(new Rich(MetroGuests.REGULAR[i], MetroGuests.regular(l, i), null));
+        }
+        a.sort((x, y) -> Integer.compare(y.has, x.has));
+        return a;
+    }
+
     static void rich(ServerPlayer p, ServerLevel l) {
         List<MetroMenu.Choice> q = new ArrayList<>();
-        List<Map.Entry<UUID, CompoundTag>> all = MetroLaw.of(l).rich();
+        List<Rich> all = all(l);
         Item[] crown = {Items.NETHERITE_HELMET, Items.DIAMOND_HELMET, Items.GOLDEN_HELMET};
         for (int i = 0; i < Math.min(9, all.size()); i++) {
-            CompoundTag f = all.get(i).getValue();
-            boolean me = all.get(i).getKey().equals(p.getUUID());
-            MetroWorks.chose(q, 9 + i, new ItemStack(i < 3 ? crown[i] : Items.LEATHER_HELMET), (me ? "§a" : "§e") + (i + 1) + "位　" + f.getString("Name") + "　" + String.format("%,d", f.getInt("Chips")) + "枚",
-                "これまでの賭け " + String.format("%,d", f.getInt("Laid")) + "枚\n一度の最高 " + String.format("%,d", f.getInt("Best")) + "枚" + (f.getInt("Mires") > 0 ? "\n§6底なし沼を破った者" : ""), t -> {
+            Rich r = all.get(i);
+            CompoundTag f = r.id == null ? new CompoundTag() : MetroHouse.file(l, r.id);
+            MetroWorks.chose(q, 9 + i, new ItemStack(i < 3 ? crown[i] : Items.LEATHER_HELMET), (p.getUUID().equals(r.id) ? "§a" : r.id == null ? "§f" : "§e") + (i + 1) + "位　" + r.name + "　" + String.format("%,d", r.has) + "枚",
+                r.id == null ? "この街の常連。賭場の席で、ときどき会える" : "これまでの賭け " + String.format("%,d", f.getInt("Laid")) + "枚\n一度の最高 " + String.format("%,d", f.getInt("Best")) + "枚" + (f.getInt("Mires") > 0 ? "\n§6底なし沼を破った者" : ""), t -> {
                 });
         }
         int k = 0;

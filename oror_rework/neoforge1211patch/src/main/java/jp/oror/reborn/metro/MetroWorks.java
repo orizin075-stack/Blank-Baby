@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED, MIRE, TOIL, PRESS, STONE, DEALER, KETTLE, GREEN, WATCH, ICE, LEAP, WELL, SUITS, RICH, LOUNGE }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED, MIRE, TOIL, PRESS, STONE, DEALER, KETTLE, GREEN, WATCH, ICE, LEAP, WELL, SUITS, RICH, LOUNGE, MART }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -157,6 +157,10 @@ public final class MetroWorks {
         add(c, Kind.SUITS, "色合わせの卓・ストリップ南", 23, 650, "");
         add(c, Kind.SUITS, "色合わせの卓・旧市街", 14, -890, "");
         add(c, Kind.RICH, "長者番付", -36, 118, "");
+        add(c, Kind.MART, "世界百貨店・総合案内", 0, 0, "@mart_desk");
+        for (int i = 0; i < 6; i++) {
+            add(c, Kind.MART, MetroMart.FLOOR[i], 0, 0, "@mart_floors#" + i);
+        }
         goods("bazaar", "netherite_scrap*1=36", "gold_block*1=9", "golden_apple*1=10", "enchanted_golden_apple*1=180", "diamond*2=26", "magma_cream*4=5", "blaze_rod*4=9", "ghast_tear*1=12", "netherite_upgrade_smithing_template*1=90");
         goods("dyes", "golden_helmet*1=6", "golden_chestplate*1=9", "golden_leggings*1=8", "golden_boots*1=5", "red_dye*16=3", "orange_dye*16=3", "crimson_hyphae*32=5", "shroomlight*16=6", "gilded_blackstone*16=8");
         goods("kitchen", "cooked_porkchop*16=5", "cooked_beef*16=5", "mushroom_stew*1=1", "golden_carrot*16=9", "crimson_fungus*8=3", "honey_bottle*4=4", "baked_potato*32=5");
@@ -201,8 +205,10 @@ public final class MetroWorks {
             return null;
         }
         if (w.of.startsWith("@")) {
-            int[] m = plan.mark(w.of.substring(1));
-            return m == null ? null : new BlockPos(m[1], m[2], m[3]);
+            String[] k = w.of.substring(1).split("#");                  // (a mark of several places: the one of that number)
+            int[] m = plan.mark(k[0]);
+            int i = k.length > 1 && m != null && m.length > 4 ? Integer.parseInt(k[1]) * 3 : 0;
+            return m == null ? null : new BlockPos(m[1 + i], m[2 + i], m[3 + i]);
         }
         if (w.of.equals("~")) {
             return AT.computeIfAbsent(w.id() + shift, k -> MetroDealer.at(plan, shift));
@@ -305,7 +311,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block", "heavy_core", "iron_nugget", "piston", "tuff", "ender_eye", "cauldron", "glowstone_dust", "shield", "birch_boat", "rabbit_foot", "raw_gold", "lime_concrete", "golden_helmet", "amethyst_shard"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block", "heavy_core", "iron_nugget", "piston", "tuff", "ender_eye", "cauldron", "glowstone_dust", "shield", "birch_boat", "rabbit_foot", "raw_gold", "lime_concrete", "golden_helmet", "amethyst_shard", "globe_banner_pattern"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -536,7 +542,14 @@ public final class MetroWorks {
             case SUITS -> MetroSuits.open(p, l);
             case RICH -> MetroBoard.rich(p, l);
             case LOUNGE -> MetroBoard.lounge(p, l);
+            case MART -> MetroMart.open(p, l, w.of.contains("#") ? w.of.substring(w.of.indexOf('#') + 1) : "");
         }
+    }
+
+    /** The nearest counter of that kind in the city he is in. */
+    static BlockPos nearest(ServerPlayer p, Kind k) {
+        MetroPlan plan = plan(p.serverLevel());
+        return ALL.get(Metro.at(p.serverLevel())).stream().filter(w -> w.kind == k).map(w -> at(plan, w)).filter(java.util.Objects::nonNull).min(java.util.Comparator.comparingDouble(q -> q.distSqr(p.blockPosition()))).orElse(null);
     }
 
     /** /oror metro counter <kind>: to the nearest counter of that kind, and what it lays before one. */
@@ -926,6 +939,14 @@ public final class MetroWorks {
             MetroSport.tick(l, g.plan());
             MetroWell.tick(l, g.plan());
             MetroBoard.tick(l);
+            MetroMart.tick(l.getServer());
+            MetroGuests.tick(l, g.plan());
+            if (now % 40 == 31 && !MetroMart.ready()) {
+                int[] d = g.plan().mark("mart_desk");
+                if (d != null && l.players().stream().anyMatch(q -> q.distanceToSqr(d[1], d[2], d[3]) < 120 * 120)) {
+                    MetroMart.want();
+                }
+            }
         } else if (m == Metro.PURGATORY) {
             MetroLines.tick(l, g.plan());
         } else {

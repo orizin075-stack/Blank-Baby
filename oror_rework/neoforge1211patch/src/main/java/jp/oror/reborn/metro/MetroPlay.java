@@ -109,6 +109,10 @@ public final class MetroPlay {
         }
     }
 
+    static boolean machine(net.minecraft.world.level.Level l, BlockPos at) {
+        return game(l, at, l.getBlockState(at)) == 1;
+    }
+
     private static int game(net.minecraft.world.level.Level l, BlockPos at, BlockState s) {
         if (s.is(Blocks.OBSERVER) || s.is(Blocks.DISPENSER)) {
             BlockState over = l.getBlockState(at.above());

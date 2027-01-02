@@ -458,4 +458,155 @@ def terminal():
     MARK['terminal'] = dict(lounge=(16, 7, 0), desk=(-16, 1, 0)); return d.done()
 
 
-LOOK = {'leaps': [((0, 100, 35), (0, 104, -10)), ((-13, 101, 0), (4, 104, -24))], 'wells': [((9, 99, 11), (-4, 96, -6)), ((-6, 98.5, 2), (-6, 90, -4.9))], 'stones': [((10, 99.5, 9), (-4, 98, -6))], 'terminal': [((-5, 99, 50), (-3, 100, -20)), ((20, 99, 34), (12, 100, -30)), ((21.5, 105, 18), (12, 103.5, -10)), ((-14, 101, -38), (4, 99, 0))], 'green': [((5, 99, 4), (-3, 97, -4))], 'hut': [((4, 99, 3), (-3, 97, -3))]}
+# ======================================================================================================= the World's Emporium (the user: "世界中のアイテムが売ってる売店も追加")
+EARTH = """
+............########................
+......######.####.......############
+.###.########.##...###.#############
+.....########....#.#################
+......######.....#################..
+......######.....#####.#########.#..
+.......####.....#######.#####.##....
+........##......########.#.###.#....
+..........###....#######....####....
+..........######...####.....####.#..
+..........#####....####........###..
+...........###.....###.#.....#####..
+...........##......##........#####..
+..........##.......................#
+..........##........................
+....................................
+####################################
+####################################""".strip().split('\n')
+
+
+def earth(lon, lat):
+    """What lies there: sea, land, sand, ice."""
+    r = min(17, max(0, int((90 - lat) / 10))); c = int((lon + 180) / 10) % 36
+    if EARTH[r][c] != '#': return 'blue_concrete' if (r * 3 + c) % 5 else 'light_blue_concrete'
+    return 'snow_block' if r < 2 or r > 15 else 'yellow_terracotta' if r in (6, 7) and 15 < c < 24 or r == 11 and c > 28 else 'green_concrete' if (r + c) % 3 else 'lime_terracotta'
+
+
+GOODS = [
+    ['hay_block[axis=y]', 'melon', 'pumpkin', 'honeycomb_block', 'dried_kelp_block', 'brown_mushroom_block', 'red_mushroom_block', 'moss_block', 'nether_wart_block', 'carved_pumpkin[facing=south]', 'cake[bites=0]', 'barrel[facing=up,open=false]', 'flowering_azalea', 'cherry_leaves[distance=7,persistent=true,waterlogged=false]'],
+    ['bricks', 'stone_bricks', 'mossy_stone_bricks', 'prismarine_bricks', 'purpur_block', 'end_stone_bricks', 'red_nether_bricks', 'mud_bricks', 'tuff_bricks', 'deepslate_tiles', 'cut_copper', 'polished_granite', 'polished_diorite', 'chiseled_bookshelf[facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_2_occupied=true,slot_3_occupied=false,slot_4_occupied=true,slot_5_occupied=true]', 'glass', 'red_wool', 'blue_wool', 'lime_wool', 'orange_wool', 'magenta_glazed_terracotta[facing=south]', 'yellow_glazed_terracotta[facing=south]', 'cyan_glazed_terracotta[facing=south]', 'cherry_planks', 'bamboo_planks', 'mangrove_planks', 'warped_planks'],
+    ['iron_block', 'anvil[facing=north]', 'target', 'smithing_table', 'raw_iron_block', 'fletching_table', 'grindstone[face=floor,facing=north]', 'tnt[unstable=false]', 'chiseled_copper', 'lodestone', 'blast_furnace[facing=south,lit=false]', 'netherite_block'],
+    ['piston[extended=false,facing=up]', 'crafter[crafting=false,orientation=up_south,triggered=false]', 'dropper[facing=south,triggered=false]', 'redstone_block', 'waxed_copper_bulb[lit=true,powered=false]', 'note_block[instrument=harp,note=0,powered=false]', 'jukebox[has_record=false]', 'crafting_table', 'cartography_table', 'loom[facing=south]', 'stonecutter[facing=south]', 'lectern[facing=south,has_book=false,powered=false]', 'iron_block'],
+    ['bookshelf', 'enchanting_table', 'amethyst_block', 'sculk', 'crying_obsidian', 'brewing_stand[has_bottle_0=true,has_bottle_1=true,has_bottle_2=true]', 'cauldron', 'end_stone', 'shroomlight', 'warped_wart_block', 'decorated_pot[cracked=false,facing=south,waterlogged=false]', 'purple_stained_glass', 'obsidian'],
+    ['gold_block', 'diamond_block', 'emerald_block', 'lapis_block', 'raw_gold_block', 'quartz_block', 'sea_lantern', 'dark_prismarine', 'netherite_block', 'amethyst_block', 'raw_copper_block', 'pearlescent_froglight[axis=y]']]
+TONE = [('lime_terracotta', 'spruce'), ('polished_granite', 'birch'), ('polished_deepslate', 'dark_oak'), ('polished_andesite', 'oak'), ('purple_terracotta', 'warped'), ('black_concrete', 'crimson')]
+
+
+def mart():
+    """Six floors about a great well of light, with moving stairs on both sides; shelves of everything; over the front the earth itself, turning in lamps."""
+    d = D(121); r = random.Random(121); W, N, S, FH, F = 48, -36, 35, 9, 6; top = F * FH; well = lambda x, z, g=0: (x / (16 + g)) ** 2 + ((z + 3) / (12 + g)) ** 2
+    # the walls: pilasters, tall windows with copper between, a gilt band to every second floor; the corners cut
+    for x in range(-W, W + 1):
+        for z in range(N, S + 1):
+            cut = (W - abs(x)) + min(S - z, z - N); e = min(W - abs(x), z - N, S - z)
+            if cut < 7: continue
+            edge = e == 0 or cut in (7, 8)
+            for f in range(F + 1):
+                y = f * FH; hole = f and f < F and well(x, z) < 1; lit = f == F and well(x, z, 1) < 1
+                if hole or lit: continue
+                t, w = TONE[min(f, 5)]; d.set(x, y, z, 'smooth_quartz' if edge else 'gold_block' if f and well(x, z, 1.1) < 1 else t if (x // 4 + z // 4) % 2 else 'smooth_quartz' if f != 2 else 'polished_andesite')
+                if f and not edge and (x % 8 == 0 and z % 7 == 0): d.set(x, y, z, WARM if f % 2 else COOL)
+                if f and f < F and 1 <= well(x, z, 0) and well(x, z, 1.1) < 1: d.set(x, y + 1, z, 'gold_block' if (x + z) % 5 == 0 else 'glass_pane')
+            if edge:
+                u = z if abs(x) == W else x; k = (u + 120) % 12
+                for y in range(1, top):
+                    q = y % FH
+                    if z == S and abs(x) < 7 and y < 8: b = 'gold_block' if abs(x) == 6 or y == 7 else 'air'
+                    elif cut in (7, 8): b = 'quartz_pillar[axis=y]' if q else 'gold_block'
+                    elif k in (0, 11): b = 'quartz_pillar[axis=y]' if y % 18 else 'gold_block'
+                    elif y < FH: b = 'polished_blackstone' if y == 1 else 'glass' if y < 7 else 'waxed_cut_copper' if y == 7 else 'smooth_quartz'
+                    elif q in (0, 8): b = 'gold_block' if q == 0 and (y // FH) % 2 == 0 else 'smooth_sandstone'
+                    elif q == 1: b = 'waxed_cut_copper' if k % 3 else 'waxed_chiseled_copper'
+                    else: b = 'light_blue_stained_glass' if k % 5 else 'smooth_sandstone'
+                    d.set(x, y, z, b)
+            if f == F and e < 2 and not lit: pass
+            if edge or e == 0: d.set(x, top + 1, z, 'smooth_quartz'); d.set(x, top + 2, z, 'gold_block' if (x + z) % 4 == 0 else 'stone_brick_wall'); (x + z) % 12 == 0 and d.set(x, top + 3, z, WARM)
+    # show windows along the street: goods on steps, lit from above
+    for x0 in range(-42, 43, 12):
+        if abs(x0 + 5) < 12: continue
+        g = GOODS[(x0 // 12) % 6]
+        for i in range(10):
+            x = x0 + i
+            if abs(x) > 40: continue
+            d.set(x, 1, S - 1, 'red_wool'); d.set(x, 1, S - 2, 'smooth_quartz'); h = 1 + (3 - abs(i - 4)) % 3
+            for v in range(h): d.set(x, 2 + v, S - 2, g[(i * 3 + v) % len(g)] if v == h - 1 else 'smooth_quartz')
+            d.set(x, 6, S - 1, WARM) if i % 3 == 1 else None; [d.set(x, v, S - 4, 'smooth_quartz' if v in (1, 7) else 'white_concrete') for v in range(1, 8)]
+    # within the well: the map of the world on the floor, a lamp like a fountain over it
+    for x in range(-15, 16):
+        for z in range(-14, 9):
+            if well(x, z) < 1: d.set(x, 0, z, earth(x * 180 / 16, -(z + 3) * 90 / 12))
+            elif well(x, z, 1) < 1: d.set(x, 0, z, 'gold_block')
+    for y, R in ((46, 5), (43, 4), (40, 3), (37, 2), (34, 1)):
+        for a in range(-R, R + 1):
+            for b in range(-R, R + 1):
+                if R - 1 < math.hypot(a, b) <= R + .3: d.set(a, y, -3 + b, 'gold_block' if (a + b) % 2 else WARM); d.set(a, y + 1, -3 + b, 'chain[axis=y,waterlogged=false]') if (a * b == 0) else None
+    d.box(0, 33, -3, 0, top + 9, -3, 'chain[axis=y,waterlogged=false]'); d.set(0, 32, -3, COOL)
+    # the dome over the well: glass between ribs of gilt
+    for x in range(-18, 19):
+        for z in range(-17, 12):
+            q = well(x, z, 1)
+            if q < 1:
+                h = lambda a, b: round(11 * math.sqrt(max(0, 1 - well(a, b, 1)))); y = h(x, z); lo = min(h(x + 1, z), h(x - 1, z), h(x, z + 1), h(x, z - 1)) if q < .97 else 0
+                for v in range(min(y, lo + 1), y + 1): d.set(x, top + v, z, 'gold_block' if x % 6 == 0 or (z + 3) % 6 == 0 else 'light_blue_stained_glass')
+    # the stairs, to and fro, on both sides of the well
+    for s in (-1, 1):
+        for f in range(F - 1):
+            y0 = f * FH; even = f % 2 == 0
+            for k in range(4):
+                x = s * ((22 if even else 28) + k)
+                for i in range(FH):
+                    z = 7 - i if even else -3 + i; y = y0 + 1 + i; d.set(x, y, z, st('smooth_quartz', 'north' if even else 'south')); d.set(x, y - 1, z, 'waxed_cut_copper') if i else None
+                    for v in range(1, 5): (y + v) % FH == 0 and (y + v) < top and d.set(x, y + v, z, 'air'); 
+                    k in (0, 3) and d.set(x, y + 1, z, 'glass_pane')
+                    if i in (FH - 1,): d.set(x, y0 + FH, z, st('smooth_quartz', 'north' if even else 'south'))
+            for i in range(FH):                                        # a rail about the opening above
+                z = 7 - i if even else -3 + i
+                if f + 1 < F and i > 3:
+                    for x in ((21, 26) if even else (27, 32)): d.get(s * x, y0 + FH, z) not in (None, 'air') and d.set(s * x, y0 + FH + 1, z, 'glass_pane')
+    # the shelves: five long, goods in two rows, a lit board on top
+    for f in range(F):
+        y = f * FH; g, wood = GOODS[f], TONE[f][1]; n = 0
+        for x0 in range(-44, 42, 8):
+            for z in range(N + 4, S - 7, 5):
+                cells = [(x0 + i, z) for i in range(6)]
+                if any(well(a, b, 4) < 1 or W - abs(a) < 3 or (W - abs(a)) + min(S - b, b - N) < 11 or 19 < abs(a) < 34 and -8 < b < 12 or abs(a) < 6 and b > 4 for a, b in cells): continue
+                n += 1
+                for i, (a, b) in enumerate(cells):
+                    end = i in (0, 5); d.set(a, y + 1, b, wood + '_planks' if f != 5 else 'polished_blackstone'); q = g[(n * 5 + i * (1 + n % 3)) % len(g)]; q2 = g[(n * 7 + i + 3) % len(g)]; hard = lambda z_: nm(z_) not in ('cake', 'brewing_stand', 'flowering_azalea', 'grindstone', 'anvil', 'lectern', 'stonecutter', 'enchanting_table', 'decorated_pot', 'cauldron')
+                    if end: d.box(a, y + 1, b, a, y + 4, b, ax('stripped_%s' % {'crimson': 'crimson_stem', 'warped': 'warped_stem'}.get(wood, wood + '_log'), 'y') if f != 5 else 'gold_block')
+                    elif f == 5: d.set(a, y + 2, b, q); d.set(a, y + 3, b, 'glass')
+                    else: d.set(a, y + 2, b, q); hard(q) and d.set(a, y + 3, b, q2)
+                    d.set(a, y + 4, b, wood + '_slab[type=bottom,waterlogged=false]' if f != 5 else sb('smooth_quartz')) if not end and (f == 5 or hard(q)) else None
+        # a desk on each floor at the front of the well
+        for x in range(-4, 5): d.set(x, y + 1, 15, TONE[f][1] + '_planks' if f != 5 else 'polished_blackstone'); d.set(x, y + 2, 15, sb('smooth_quartz')) if abs(x) not in (0, 4) else d.set(x, y + 2, 15, 'lantern[hanging=false,waterlogged=false]')
+        for x in (-4, 4): d.set(x, y + 1, 14, TONE[f][1] + '_planks' if f != 5 else 'polished_blackstone')
+        for (x, z) in ((-10, 28), (10, 28), (-38, 27), (38, 27)): plant(d, x, y + 1, z, x + f)
+        for s in (-1, 1): sofa(d, s * 14 - (3 if s < 0 else 0), 27, 4, 'south', ('crimson', 'warped', 'birch')[f % 3])if False else [d.set(s * (13 + i), y + 1, 27, st(('crimson', 'warped', 'birch')[f % 3], 'south')) for i in range(4)]
+    # the door: a canopy on gilt columns, a carpet out to the street
+    for x in range(-9, 10):
+        for z in range(S + 1, S + 7): d.set(x, 9, z, 'waxed_cut_copper' if z < S + 6 else 'gold_block'); (x + z) % 3 == 0 and z < S + 6 and d.set(x, 8, z, WARM); abs(x) < 4 and d.set(x, 0, z, 'red_concrete' if abs(x) < 3 else 'gold_block')
+        x % 6 == 0 and x % 9 == 0 and None
+    for x in (-9, 9): d.box(x, 1, S + 6, x, 8, S + 6, PIL)
+    letters(d, 'WORLD STORE', 0, 14, S + 1, WARM, 'black_concrete'); [d.set(x, y, S + 1, 'gold_block') for x in range(-37, 38) for y in (12, 22)]
+    # the earth on a stand over the front, nineteen across
+    cy, cz, R = top + 14, 22, 9.3
+    for x in range(-10, 11):
+        for y in range(-10, 11):
+            for z in range(-10, 11):
+                q = math.sqrt(x * x + y * y + z * z)
+                if R - 1.3 < q <= R: lat = math.degrees(math.asin(y / q)); lon = math.degrees(math.atan2(x, z)) + 139; d.set(x, cy + y, cz + z, earth((lon + 180) % 360 - 180, lat))
+    for a in range(0, 360, 6):                                          # a ring of lights about it, aslant
+        x, y = 12 * math.cos(math.radians(a)), 12 * math.sin(math.radians(a)); d.set(round(x), round(cy + y * .42), round(cz + y * .9), 'gold_block' if a % 18 else COOL)
+    for x in range(-4, 5):
+        for z in range(-4, 5): h = 5 - max(abs(x), abs(z)); d.box(x, top + 1, cz + z, x, top + max(1, h), cz + z, 'smooth_quartz' if h < 5 else 'gold_block')
+    for s in (-1, 1):
+        for x in (20, 30, 40): d.box(s * x, top + 1, S - 1, s * x, top + 9, S - 1, 'birch_fence'); d.box(s * x + 1, top + 7, S - 1, s * x + 3, top + 9, S - 1, ('red', 'blue', 'lime', 'yellow', 'white', 'orange')[(x // 10 + (s > 0) * 3) % 6] + '_wool')
+    MARK['mart'] = dict(desk=(0, 1, 25), floors=[(0, f * FH + 1, 17) for f in range(F)]); return d.done()
+
+
+LOOK = {'mart': [((0, 99, 33), (0, 112, -10)), ((-17, 133, 8), (4, 120, -8)), ((40, 135, 20), (20, 133, -14))], 'leaps': [((0, 100, 35), (0, 104, -10)), ((-13, 101, 0), (4, 104, -24))], 'wells': [((9, 99, 11), (-4, 96, -6)), ((-6, 98.5, 2), (-6, 90, -4.9))], 'stones': [((10, 99.5, 9), (-4, 98, -6))], 'terminal': [((-5, 99, 50), (-3, 100, -20)), ((20, 99, 34), (12, 100, -30)), ((21.5, 105, 18), (12, 103.5, -10)), ((-14, 101, -38), (4, 99, 0))], 'green': [((5, 99, 4), (-3, 97, -4))], 'hut': [((4, 99, 3), (-3, 97, -3))]}

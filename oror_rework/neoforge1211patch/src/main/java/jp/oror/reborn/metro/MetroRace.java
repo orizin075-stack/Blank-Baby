@@ -73,6 +73,12 @@ final class MetroRace {
         return Math.floor(950.0 / CHANCE[r.order[i]]) / 10;
     }
 
+    /** What the folk on the stands have laid on that one: by its chances, and by whom they like today. */
+    private static int folk(Race r, int i) {
+        java.util.Random q = new java.util.Random(java.util.Arrays.hashCode(r.order) * 31L + i + r.of.hashCode());
+        return (int) (CHANCE[r.order[i]] * (30 + q.nextInt(60))) / 10 * 10;
+    }
+
     static void bets(ServerPlayer p, ServerLevel l, MetroWorks.Work w) {
         Race r = race(l, w.of());
         String[] names = w.of().equals("boats") ? BOATS : HORSES;
@@ -84,7 +90,7 @@ final class MetroRace {
         int stake = Math.min(STAKE[STAKES.getOrDefault(p.getUUID(), 1)], MetroChips.most(p, l) / MetroChips.BAR);
         for (int i = 0; i < 5; i++) {
             int k = i;
-            MetroWorks.chose(q, 11 + i, new ItemStack(new net.minecraft.world.level.ItemLike[] {Items.RED_WOOL, Items.BLUE_WOOL, Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.BLACK_WOOL}[i]), "§e" + (i + 1) + "番　" + names[i], "勝つ見込み " + CHANCE[r.order[i]] + "％\n当たれば " + pays(r, i) + "倍\n選ぶと " + MetroCoin.told(stake * 10) + "を賭けます", t -> {
+            MetroWorks.chose(q, 11 + i, new ItemStack(new net.minecraft.world.level.ItemLike[] {Items.RED_WOOL, Items.BLUE_WOOL, Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.BLACK_WOOL}[i]), "§e" + (i + 1) + "番　" + names[i], "勝つ見込み " + CHANCE[r.order[i]] + "％\n当たれば " + pays(r, i) + "倍\n§8観客の賭け " + String.format("%,d", folk(r, i)) + "枚§7\n選ぶと " + MetroCoin.told(stake * 10) + "を賭けます", t -> {
                 if (r.on || r.bets.containsKey(t.getUUID())) {
                     t.displayClientMessage(Component.literal("§7賭けはもう受け付けました"), true);
                 } else if (MetroWorks.pay(t, Metro.JACKPOT, stake)) {
@@ -215,6 +221,13 @@ final class MetroRace {
 
     private static void won(ServerLevel l, Race r, String name) {
         tell(l, r, "§6一着　§l" + name, false);
+        for (net.minecraft.world.entity.Mob m : MetroLife.all(l)) {     // (the folk have laid on it too)
+            if (l.players().stream().anyMatch(q -> q.distanceToSqr(m) < 40 * 40) && m.position().distanceTo(r.of.equals("boats") ? new Vec3(920, 97, -290) : new Vec3(-850, 97, -200)) < 260) {
+                boolean glad = l.getRandom().nextInt(100) < CHANCE[r.order[r.first]] + 15;
+                l.sendParticles(glad ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.SMOKE, m.getX(), m.getEyeY() + .5, m.getZ(), 5, .3, .2, .3, 0);
+                l.playSound(null, m.blockPosition(), glad ? SoundEvents.VILLAGER_CELEBRATE : SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, .7F, .9F + l.getRandom().nextFloat() * .3F);
+            }
+        }
         r.bets.forEach((id, b) -> {
             ServerPlayer p = l.getServer().getPlayerList().getPlayer(id);
             CompoundTag f = MetroLaw.of(l).file(id);
