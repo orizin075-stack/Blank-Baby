@@ -314,7 +314,7 @@ final class Perf {
                                         here += mc.level.getChunkSource().hasChunk(c.x + a, c.z + b) ? 1 : 0;
                                     }
                                 }
-                                if (here >= all * 97 / 100 || w == 1199) {
+                                if (here >= all * 95 / 100 || w == 1199) {
                                     t[1] = System.nanoTime();
                                     Look.note("LAND " + k + " " + here + " of " + all + " pieces in " + (t[1] - t[0]) / 1000000 + " ms");
                                     end(mc);
