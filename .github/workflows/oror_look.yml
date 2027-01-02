@@ -205,6 +205,8 @@ jobs:
           q objects "dominator_tree" 200
           q jei "oql \"SELECT toString(r.recipeCategory) AS category, r.recipes.size AS recipes, r.@retainedHeapSize AS kept FROM mezz.jei.library.recipes.collect.RecipeTypeData r\"" 200
           q bakery "merge_shortest_paths net.minecraft.client.resources.model.ModelBakery" 60
+          q bakery_in "oql \"SELECT x.@displayName AS who, x.@retainedHeapSize AS kept FROM OBJECTS ( SELECT OBJECTS inbounds(b) FROM net.minecraft.client.resources.model.ModelBakery b ) x\"" 60
+          q locals "oql \"SELECT e.value.@displayName AS held, e.value.@retainedHeapSize AS kept FROM java.lang.ThreadLocal\$ThreadLocalMap\$Entry e WHERE (e.value.@retainedHeapSize > 1000000)\"" 40
           ls -la $GITHUB_WORKSPACE/$OUT/mat_* || true
       - name: Collect screenshots and notes
         if: always()
