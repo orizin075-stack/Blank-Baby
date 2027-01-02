@@ -45,6 +45,7 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         Map.entry("NightfallNativeParryFeedbackMixin", "indestructible"),
         Map.entry("LionfishFluidGateMixin", "lionfishapi"),
         Map.entry("TaczRestMixin", "tacz"),
+        Map.entry("FlatBiomeMixin", "biolith"),
         Map.entry("IronsImbuePagesMixin", "irons_spellbooks"),
         Map.entry("MahouTradeMixin", "mahoutsukai"));
 
@@ -96,7 +97,28 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             gateLionfish(node);
         } else if (mixin.endsWith(".TaczRestMixin")) {
             gateTacz(node);
+        } else if (mixin.endsWith(".FlatBiomeMixin")) {
+            shortBiomes(node);
         }
+    }
+
+    private static void shortBiomes(ClassNode node) {
+        org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger("OROR Perf");
+        String pair = "com/terraformersmc/biolith/api/biome/BiolithFittestNodes";
+        int n = 0;
+        for (MethodNode m : node.methods) {
+            for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
+                if (insn instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKESTATIC && call.owner.equals("com/terraformersmc/biolith/impl/compat/VanillaCompat") && call.name.equals("getBiome")
+                    && call.desc.equals("(Lnet/minecraft/world/level/biome/Climate$TargetPoint;Lnet/minecraft/world/level/biome/Climate$ParameterList;)L" + pair + ";")) {
+                    call.owner = "jp/oror/reborn/worldgen/FlatClimate";
+                    call.name = "biome";
+                    call.desc = "(Lnet/minecraft/world/level/biome/Climate$TargetPoint;Lnet/minecraft/world/level/biome/Climate$ParameterList;)Ljava/lang/Object;";
+                    m.instructions.insert(call, new TypeInsnNode(Opcodes.CHECKCAST, pair));
+                    n++;
+                }
+            }
+        }
+        log.info("BIOME-FLAT Biolith's search for the kind of land asked the short way at {} place(s)", n);
     }
 
     private static void gateTacz(ClassNode node) {
