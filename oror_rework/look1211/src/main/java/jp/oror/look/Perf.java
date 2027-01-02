@@ -333,10 +333,55 @@ final class Perf {
             }
             default -> Look.note("no such scene " + scene);
         }
+        Look.PLAN.put(at + 10, () -> {                                    // (r120) the player's own look at his computer, as he would ask for it
+            if (mc.player != null) {
+                mc.player.connection.sendCommand("omosa");
+            }
+        });
+        Look.PLAN.put(at + 440, () -> {
+            try {
+                for (String line : java.nio.file.Files.readAllLines(mc.gameDirectory.toPath().resolve("omosa.txt"))) {
+                    Look.note("OMOSA " + line);
+                }
+            } catch (java.io.IOException e) {
+                Look.note("OMOSA nothing: " + e);
+            }
+            Look.shot(mc, "omosa_" + scene);
+            trials(mc);
+        });
+        at += 440;
         Look.PLAN.put(at + 20, () -> Look.note("heavy: done"));             // (now the robot looks what lies in the memory)
         int end = at + 520;
         Look.PLAN.put(end, () -> Look.finish(mc, "complete (heavy " + scene + ")"));
         Look.note("heavy " + scene + ": planned to tick " + end);
+    }
+
+    /** What only the whole pack can show: the short way to the kind of land finds what Biolith's own does (FlatClimate), and how much of the vehicles' talk was spared. */
+    private static void trials(Minecraft mc) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        if (server == null) {
+            return;
+        }
+        server.execute(() -> {
+            try {
+                Class<?> flat = Class.forName("jp.oror.reborn.worldgen.FlatClimate"), list = Class.forName("jp.oror.reborn.mixin.BiomeListAccess");
+                for (net.minecraft.server.level.ServerLevel l : server.getAllLevels()) {
+                    Object from = l.getChunkSource().getGenerator().getBiomeSource();
+                    if (list.isInstance(from) && (l.dimension() == net.minecraft.world.level.Level.OVERWORLD || l.dimension() == net.minecraft.world.level.Level.NETHER)) {
+                        long[] r = (long[]) flat.getMethod("audit", net.minecraft.world.level.biome.Climate.ParameterList.class, int.class).invoke(null, list.getMethod("oror$parameters").invoke(from), 20000);
+                        Look.note("BIOME-FLAT " + l.dimension().location() + (r == null ? " nothing" : " boxes " + r[6] + " not as near " + r[0] + " another kind as near " + r[1] + " before " + r[2] + " ns now " + r[3] + " ns, asked the short way " + r[7] + (r[4] != 0 ? " OFF" : "")));
+                    }
+                }
+                StringBuilder b = new StringBuilder("FAR-SYNC");
+                Class<?> far = Class.forName("jp.oror.reborn.perf.FarSync");
+                for (String f : new String[] {"spared", "held", "sent", "guns"}) {
+                    b.append(' ').append(f).append(' ').append(far.getField(f).get(null));
+                }
+                Look.note(b.toString());
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                Look.note("trials: " + e);
+            }
+        });
     }
 
     /** To the top of the land where he is. */

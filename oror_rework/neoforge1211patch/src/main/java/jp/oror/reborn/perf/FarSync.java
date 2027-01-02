@@ -29,6 +29,9 @@ public final class FarSync {
     public interface News {
         /** True: nothing has changed since it was last written down, and that is less than a second ago. */
         boolean oror$nothingNew();
+
+        /** The client's: true when it has read the very same letter about this one last. */
+        boolean oror$read(net.minecraft.nbt.CompoundTag letter);
     }
 
     public static Collection<?> toTell(Collection<?> all, ServerLevel level, int tick) {

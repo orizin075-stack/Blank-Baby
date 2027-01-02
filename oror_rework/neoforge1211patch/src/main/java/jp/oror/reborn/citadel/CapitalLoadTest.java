@@ -168,13 +168,6 @@ public final class CapitalLoadTest {
         } catch (RuntimeException ex) {
             LOG.error("CAPITAL-INTEGRITY failed", ex);
         }
-        for (ServerLevel l : r.level.getServer().getAllLevels()) {           // (r120) the short way to the kind of land finds what the long one does
-            if (l.getChunkSource().getGenerator().getBiomeSource() instanceof jp.oror.reborn.mixin.BiomeListAccess list && (l.dimension() == net.minecraft.world.level.Level.OVERWORLD || l.dimension() == net.minecraft.world.level.Level.NETHER)) {
-                long[] b = jp.oror.reborn.worldgen.FlatClimate.audit(list.oror$parameters(), 20000);
-                LOG.info("BIOME-FLAT-RESULT {\"world\":\"{}\",\"boxes\":{},\"notAsNear\":{},\"anotherKindAsNear\":{},\"nsBefore\":{},\"nsNow\":{},\"quick\":{},\"full\":{},\"pass\":{}}", l.dimension().location().getPath(), b == null ? 0 : b[6], b == null ? -1 : b[0], b == null ? -1 : b[1],
-                    b == null ? 0 : b[2], b == null ? 0 : b[3], b == null ? 0 : b[7], jp.oror.reborn.worldgen.FlatClimate.full, b != null && b[0] == 0 && b[1] < 200 && b[4] == 0 && b[3] < b[2]);
-            }
-        }
         long t0 = System.nanoTime();
         int near = CitadelSites.rings(r.level.getChunkSource().getGeneratorState(), r.level.getChunkSource().getGenerator(), r.level.getChunkSource().randomState(), r.level.getSharedSpawnPos(),
             CitadelSites.FAR + (CitadelSites.SIZE + CitadelSites.CLEAR + 2) * 16).length;

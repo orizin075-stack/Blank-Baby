@@ -4987,7 +4987,7 @@ public final class Look {
         return false;
     }
 
-    private static void shot(Minecraft mc, String name) {
+    static void shot(Minecraft mc, String name) {
         note("screenshot " + name);
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), message -> {
         });

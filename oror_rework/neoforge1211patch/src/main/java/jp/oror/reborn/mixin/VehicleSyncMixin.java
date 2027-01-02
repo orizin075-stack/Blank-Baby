@@ -81,6 +81,18 @@ public abstract class VehicleSyncMixin implements FarSync.News {
         send.call(data, which, guns, force);
     }
 
+    @Unique
+    private net.minecraft.nbt.CompoundTag oror$letter;
+
+    @Override
+    public boolean oror$read(net.minecraft.nbt.CompoundTag letter) {
+        if (letter.equals(this.oror$letter)) {
+            return true;
+        }
+        this.oror$letter = letter;
+        return false;
+    }
+
     @Override
     public boolean oror$nothingNew() {
         Entity me = (Entity) (Object) this;
