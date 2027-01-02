@@ -166,6 +166,7 @@ jobs:
       - name: Build the look harness
         working-directory: oror_rework/look1211
         run: |
+          for i in 1 2 3 4 5; do gradle createMinecraftArtifacts --console=plain > /tmp/fetch.txt 2>&1 && break; grep -qE 'status code 5|timed out|Connection reset|Could not (GET|resolve|download)' /tmp/fetch.txt || break; echo "the maven server is away ($i)"; sleep $((i * 30)); done
           gradle build --console=plain 2>&1 | tail -n 30
           cp build/libs/oror_look-1.0.0.jar $RUNNER_TEMP/game/mods/
       - name: Install the client and a virtual display

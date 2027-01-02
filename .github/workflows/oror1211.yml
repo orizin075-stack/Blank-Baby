@@ -121,6 +121,8 @@ jobs:
           PY
       - name: Compile against NeoForge 1.21.1
         run: |
+          # (r119) the maven server was away for some minutes: fetched beforehand, tried again a few times; an error of ours fails at once below
+          for i in 1 2 3 4 5; do gradle createMinecraftArtifacts --console=plain > /tmp/fetch.txt 2>&1 && break; grep -qE 'status code 5|timed out|Connection reset|Could not (GET|resolve|download)' /tmp/fetch.txt || break; echo "the maven server is away ($i)"; sleep $((i * 30)); done
           gradle compileJava --console=plain 2>&1 | tee -a out/report.txt
       - name: Check mixin targets and mod ids in the real jars
         run: |
