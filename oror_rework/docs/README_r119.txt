@@ -38,9 +38,12 @@ r118 までの説明は README_OROR_HISTORY_r45-r118_JP.txt にまとめてあ�
 ・委託市：手に持った品に値をつけて並べると、街の人や、ほかのプレイヤーが買います（5％が場所代）。
 ・旧市街の質屋：品を預けてチップを借り、7日以内なら1割増しで受け出せます。過ぎた品は競売へ。
 ・景品交換所：チップを、ネザライト・エリトラ・メイス・ネザースターなどに。客の位で並ぶ物が増えます。
+・店と建物の売買：街の10軒（屋台、売店、修理店、大市場、ケノの家、観覧車、水上競走場、ホテルなど）の経営権を買えます。
+  その日の客足を見て、安売り・ふつう・高級を選ぶ。手入れと改装で売り上げが変わり、レジには最大7日ぶんたまります。
+  看板に自分の名前が出て、自分の店の買い物は2割引き。値段も動くので、安い時に買って高く売ることも、買いたいという人に売ることもできます。
 ・両替所でチップを借りられます（返すのは1割増し、期限なし。返すまで金や景品には替えられません）。
 ・住民との取引：三つの都で、素手で大人の住民に触れると、売り買いの窓が開きます。1人1回だけ値切れます。
 
 ■ チート許可があれば、すぐ試せます（不夜賭都の中で）
   /oror metro table roulette　（wheel twentyone baccarat holdem sicbo craps）　その遊びの卓へ
-  /oror metro counter trade　（shares auction stall pawn prize cup keno cage audit card suite）　その窓口へ
+  /oror metro counter trade　（shares auction stall pawn prize cup keno cage audit card suite deed）　その窓口へ
