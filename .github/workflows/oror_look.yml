@@ -189,6 +189,7 @@ jobs:
             python3 -I $P/tools/jfr_top.py $RUNNER_TEMP/samples.txt $G/look/spikes.txt > $OUT/jfr_top.txt 2>&1 || true
             python3 -I $P/tools/jfr_scenes.py $RUNNER_TEMP/samples.txt $G/look/result.txt > $OUT/jfr_scenes.txt 2>&1 || true
             ls -la $RUNNER_TEMP/look.jfr
+            gzip -c $RUNNER_TEMP/samples.txt > $RUNNER_TEMP/samples.txt.gz; ls -la $RUNNER_TEMP/samples.txt.gz
           fi
           mkdir -p $OUT/crash-reports; cp $G/crash-reports/* $OUT/crash-reports/ 2>/dev/null || true
           for c in $G/crash-reports/*.txt $G/hs_err*.log; do [ -f "$c" ] && { echo "== $c"; head -n 90 "$c"; }; done || true
@@ -202,6 +203,10 @@ jobs:
       # Not from a cancelled run (its empty folder once landed first and made the next run's rebase fail).
       # The results are laid on the branch's newest commit, so a commit pushed while the client ran cannot
       # make the push fail: only the results folder is taken from this run.
+      - name: Keep the samples a few days (to look at them from another side)
+        if: always() && startsWith(env.OROR_LOOK_ONLY, 'heavy')
+        uses: actions/upload-artifact@v4
+        with: {name: samples, path: "${{ runner.temp }}/samples.txt.gz", retention-days: 3, if-no-files-found: ignore}
       - name: Commit the results
         if: ${{ !cancelled() }}
         run: |

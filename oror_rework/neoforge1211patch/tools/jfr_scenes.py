@@ -4,7 +4,7 @@ import bisect, collections, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jfr_top import FRAME, mods_of, tod
 
-THREADS = {'Render thread': 'render', 'Server thread': 'server'}
+THREADS = {'Render thread': 'render', 'main': 'render', 'Server thread': 'server'}         # (the recorder keeps the name a thread was born with)
 win, told = [], collections.defaultdict(list)
 for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
     m = re.search(r'PERF-WINDOW (\S+) (\S+) (\S+)', line)
@@ -16,7 +16,7 @@ for line in open(sys.argv[2], encoding='utf-8', errors='replace'):
 win.sort()
 C = lambda: collections.defaultdict(collections.Counter)
 n, mod, top, anyw, oror, rend, lis, wait = collections.Counter(), C(), C(), C(), C(), C(), C(), C()
-others = C()
+others, idle = C(), C()
 
 
 def take(t, thread, native, frames):
@@ -29,8 +29,11 @@ def take(t, thread, native, frames):
         return
     if native and k[1] == 'server':
         return
+    if native:                                                          # (on the robot the picture is drawn by the processor: only what the game's own code does tells anything about a real computer)
+        idle[k][next((f for f in frames if not f.startswith(('org.lwjgl', 'com.mojang.blaze3d', 'java.'))), frames[0])] += 1
+        return
     n[k] += 1
-    top[k][('(native) ' if native else '') + frames[0]] += 1
+    top[k][frames[0]] += 1
     for f in set(frames):
         anyw[k][f] += 1
     for m in mods_of(frames):
@@ -78,7 +81,8 @@ for a, b, name in win:
         k = (name, th)
         if not n[k]:
             continue
-        print('  == %s: %d samples' % (th, n[k]))
+        f = next((re.search(r'frame n (\d+)' if th == 'render' else r'tick n (\d+)', x) for x in told[name] if x.startswith('frame n' if th == 'render' else 'tick n')), None)
+        print('  == %s: %d samples of its own code%s; in the driver or asleep %d: %s' % (th, n[k], ', about %.1f ms a %s' % (n[k] * 10 / max(1, int(f[1])), 'frame' if th == 'render' else 'tick') if f else '', sum(idle[k].values()), ', '.join('%s %d' % q for q in idle[k].most_common(4))))
         for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 16)):
             L = c[k].most_common(m)
             if L:
