@@ -103,12 +103,12 @@ def build(quarters=True):
         for z in cuts + [b + 16]: c.band('z', 0, STRIP, lo, z - 17, {1: S}, kind=4) if z - 17 > lo else None; lo = z + 17
         for z in cuts:
             zebra = [[[*UNDER, (0, 0, 'white_concrete' if (v // 2) % 2 and u in (0, 1, 2, 30, 31, 32) and abs(v) < 18 else 'smooth_quartz' if abs(v) > 22 and u in (0, 32) else ASPH(u, v))] for u in range(33)] for v in range(-STRIP, STRIP + 1)]; c.band('z', 0, STRIP, z - 16, z + 16, {4: zebra}, kind=4)
-    c.free = c.kind == 1; square(c); T = Town(c, 3); parts(c, T)
+    c.free = c.kind == 1; square(c); T = Town(c, 3); parts(c, T); play(c, T)
     if quarters: town(c, T)
     import gates3
     c.draw('door', gates3.jackpot()); SS, _ = storeys(); u = c.under
     c.marks.update(arrive=[0, G + 1, 1236], leave=[0, G + 1, 1262], king=[0, G + SS[-1][0] + 1, 0, 73, 73, 40], mage=[u[0], G - 157, u[1], 82, 82, 60], floors=[v for s in SS for v in (G + s[0], s[1], s[2])], tower=[0, G, 0], pit=[u[0], G, u[1]], fountain=[-118, G, 432, 62, 78], fire=[c.fire[0], G + 27, c.fire[1]], wheel=[c.wheel[0], G + 74, c.wheel[1], 66], canopy=[0, G + 30, -1000, 14, 114],
-                   quarters=[['地下影賭街入口', u[0] - 16, u[1] - 16, u[0] + 16, u[1] + 16], ['天運大楼・王冠広場', -168, -168, 168, 168], ['煌楽大通り（ストリップ）', -380, 168, 380, 1086], ['煌楽大通り（ストリップ北）', -380, -862, 380, -168], ['旧市街・天蓋街', -90, -1130, 90, -863], ['南正門・大環状駅', -160, 1087, 160, 1284], ['栄冠競技場', 622, 32, 998, 328], ['水上競走区', 708, -452, 1132, -128], ['宝冠競走苑', -1038, -362, -662, -38],
+                   quarters=[*[[n, *c.where[k]] for k, n in (('mire', '底なし沼の館'), ('leaps', '跳び渡りの館'), ('wells', '度胸の井戸'), ('stones', '石割り広場'), ('watch', '夜警の詰所'), ('screws', 'ねじ工場'), ('hut', '湖畔の舟小屋'), ('green', '緑の家'))], ['氷上の舟の競技場', -208, -303, -36, -179], ['地下影賭街入口', u[0] - 16, u[1] - 16, u[0] + 16, u[1] + 16], ['天運大楼・王冠広場', -168, -168, 168, 168], ['煌楽大通り（ストリップ）', -380, 168, 380, 1086], ['煌楽大通り（ストリップ北）', -380, -862, 380, -168], ['旧市街・天蓋街', -90, -1130, 90, -863], ['南正門・大環状駅', -160, 1087, 160, 1284], ['栄冠競技場', 622, 32, 998, 328], ['水上競走区', 708, -452, 1132, -128], ['宝冠競走苑', -1038, -362, -662, -38],
                              ['富嶺金融区', 380, -620, 690, -100], ['空の港', 650, 640, 1010, 1010], ['白金街区・芝の丘', -690, 300, -430, 600], ['彩灯住宅区', -1180, -1200, 1180, 1200]])
     c.town = T; c.marks['tables'] = tables(c); return c
 
@@ -170,7 +170,7 @@ def parts(c, T):
     [c.stand('palm', -676 + 12 + (i * 53) % 220, G, 330 + (i * 37) % 210, i % 4) for i in range(34)]
     c.poly([(664, 660), (996, 660), (996, 996), (664, 996)], G, 0, [*UNDER, (0, 0, 'gray_concrete')], None, kind=5); T.lots.free[rect(c, 664, 660, 996, 996)] = False
     rw = [[[*UNDER, (0, 0, 'white_concrete' if abs(v) == 10 or (v == 0 and u % 16 < 8) else 'black_concrete'), *([(1, 1, 'sea_lantern')] if abs(v) == 11 and u % 12 == 0 else [])] for u in range(48)] for v in range(-11, 12)]
-    c.band('z', 950, 11, 670, 986, {5: rw}, kind=5); c.draw('terminal', terminal()); c.stand('terminal', 720, G, 830, 0); c.draw('jet', jet()); [c.stand('jet', X, G, Z, t) for X, Z, t in ((820, 740, 3), (820, 800, 3), (820, 860, 3), (948, 900, 0))]
+    c.band('z', 950, 11, 670, 986, {5: rw}, kind=5); import vegas_new as VN; c.draw('terminal', VN.terminal()); c.stand('terminal', 720, G, 830, 0); [c.marks.__setitem__('port_' + k, [0, 720 + v[0], G + v[1], 830 + v[2]]) for k, v in VN.MARK['terminal'].items()]; c.draw('jet', jet()); [c.stand('jet', X, G, Z, t) for X, Z, t in ((820, 740, 3), (820, 800, 3), (820, 860, 3), (948, 900, 0))]
 
 
 def stop():
@@ -209,20 +209,6 @@ def jam(k):
     return d.done()
 
 
-def terminal():
-    """A long low hall of glass, and the tower they are watched from."""
-    d = D(0)
-    for z in range(-60, 61):
-        for x in range(-26, 27):
-            y = 12 + round(6 * math.cos(x / 26 * 1.4)); d.set(x, y, z, 'white_concrete' if (z % 12) else 'sea_lantern'); d.set(x, 0, z, 'smooth_quartz' if (x // 4 + z // 4) % 2 else 'polished_andesite')
-            if abs(x) == 26 or abs(z) == 60: [d.set(x, v, z, 'light_blue_stained_glass' if v % 5 and (x + z) % 6 else 'white_concrete') for v in range(1, y)]
-    for z in range(-48, 49, 12): [d.set(x, 1, z, st('birch_planks', 'south')) for x in range(-16, 17) if abs(x) > 3]; d.box(-20, 1, z + 5, -18, 3, z + 5, 'white_concrete'); d.set(-19, 3, z + 5, 'sea_lantern'); d.set(0, 14, z, 'sea_lantern')
-    for z in (-30, 0, 30): d.box(26, 1, z - 3, 26, 5, z + 3, 'air'); d.box(-26, 1, z - 3, -26, 5, z + 3, 'air'); d.box(26, 5, z - 2, 60, 5, z + 2, 'white_concrete'); d.box(26, 9, z - 2, 60, 9, z + 2, 'white_concrete'); [d.set(x, y, z + w, 'light_blue_stained_glass') for x in range(27, 61) for y in (6, 7, 8) for w in (-2, 2)]
-    for y in range(1, 44): [d.set(x, y, 78 + z, 'white_concrete') for x in range(-3, 4) for z in range(-3, 4) if max(abs(x), abs(z)) == 3]
-    for y in range(44, 52): R = 6 + (y - 44) // 2; [d.set(x, y, 78 + z, 'white_concrete' if y in (44, 45, 51) else 'light_blue_stained_glass') for x in range(-R, R + 1) for z in range(-R, R + 1) if max(abs(x), abs(z)) == R]; y in (44, 51) and d.box(-R, y, 78 - R, R, y, 78 + R, 'white_concrete')
-    d.set(0, 52, 78, 'redstone_lamp[lit=true]'); d.set(0, 50, 78, 'sea_lantern'); return d.done()
-
-
 def jet():
     """A ship of the air at rest, its nose to the north."""
     d = D(0)
@@ -249,6 +235,40 @@ def mirror(c, name, v, x, y, z):
     W, L = v.w, v.d; n.a[:, L - 1:, W - 1:] = a; n.a[:, L - 1:, :W] = flip(a, 'x')[:, :, ::-1]; n.a[:, :L, W - 1:] = flip(a, 'z')[:, ::-1]; n.a[:, :L, :W] = flip(a, 'xz')[:, ::-1, ::-1]; stand(c, name, n, x, y, z, (0,))
 
 
+def play(c, T):
+    """What was added for r121 (vegas_new), on the ground that lay open along the avenue on both sides of the crown's square. What the game must find of each goes into the marks: the way it looks, then place after place."""
+    import vegas_new as VN
+    turned = lambda x, z, t: [(x, z), (-z, x), (-x, -z), (z, -x)][t % 4]
+
+    def put(name, x, z, t, pad=2):
+        d = getattr(VN, name)(); c.draw(name, d); q = [turned(a, b, t) for a, _, b in d.c]; x0, x1, z0, z1 = min(a for a, _ in q) + x - pad, max(a for a, _ in q) + x + pad, min(b for _, b in q) + z - pad, max(b for _, b in q) + z + pad
+        if not T.lots.ok(x0, z0, x1 - x0 + 1, z1 - z0 + 1): print('NO ROOM for', name, x0, z0, x1, z1)
+        plot(c, x0, z0, x1, z1); T.lots.take(x0, z0, x1 - x0 + 1, z1 - z0 + 1); c.stand(name, x, G, z, t); m = VN.MARK.get(name, {})
+        w = lambda p: [x + turned(p[0], p[2], t)[0], G + p[1], z + turned(p[0], p[2], t)[1]]; c.where[name] = (x0, z0, x1, z1)
+        for k, v in m.items(): c.marks[name + '_' + k] = [t] + (w(v) if isinstance(v, tuple) else [n for p in v for n in w(p)])
+    c.where = {}; T.fresh(); put('mire', 70, -226, 1); put('leaps', 78, -288, 1); put('wells', 56, 210, 1); put('stones', 50, 252, 1); put('watch', -58, 212, 3); put('screws', -340, 250, 0); put('hut', 880, -108, 2); put('green', 962, -106, 2)
+    # the track of ice: a closed way with its bends, walls of red and white, a garden within
+    X, Z = -122, -241; P = [(-50, 46), (0, 47), (50, 46), (72, 32), (70, 6), (46, -2), (40, -22), (66, -36), (52, -49), (10, -46), (-4, -24), (4, 8), (-16, 22), (-34, 8), (-30, -24), (-42, -47), (-66, -42), (-74, -8), (-74, 28)]; n = len(P); line = []
+    for i in range(n):                                                  # a smooth line through them all
+        a, b, e, f = (P[(i + k) % n] for k in (-1, 0, 1, 2))
+        for k in range(10): t = k / 10; line.append(tuple(round(.5 * (2 * b[j] + (e[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * e[j] - f[j]) * t * t + (3 * b[j] - a[j] - 3 * e[j] + f[j]) * t ** 3) + (X, Z)[j], 2) for j in (0, 1)))
+    c.poly([(X - 86, Z - 62), (X + 86, Z - 62), (X + 86, Z + 62), (X - 86, Z + 62)], G, 0, [*UNDER, (0, 0, 'smooth_quartz')], None, kind=5); c.poly([(X - 84, Z - 60), (X + 84, Z - 60), (X + 84, Z + 60), (X - 84, Z + 60)], G, 0, [*UNDER, (0, 0, 'grass_block[snowy=false]')], None, kind=6); T.lots.free[rect(c, X - 86, Z - 62, X + 86, Z + 62)] = False
+    ice = lambda d, u: [*UNDER, (0, 0, 'white_concrete' if u < 2 and False else 'light_blue_concrete' if d == 5 else 'blue_ice' if (u * 3 + d) % 13 else 'packed_ice')]
+    wall = lambda d, u: [*UNDER, (0, 0, 'polished_andesite'), *([(1, 1, ('red' if u % 8 < 4 else 'white') + '_concrete'), *([(2, 4, 'polished_blackstone_wall'), (5, 5, 'sea_lantern')] if u % 24 == 0 else [])] if d == 6 else [])]
+    c.stroke(line, [[ice(d, u) if d < 6 else wall(d, u) for u in range(48)] for d in range(9)], 0, closed=True, kind=5, on=[6]); c.draw('icegate', VN.icegate()); c.draw('iceshed', VN.iceshed()); c.stand('icegate', X, G, Z + 47, 3); c.stand('iceshed', X - 8, G, Z + 24 + 2, 0) if False else None
+    for a, b in ((-4, -24), (52, 18)): c.stand('palm', X + a + 14, G, Z + b, 0)
+    long = [0]; [long.append(long[-1] + math.hypot(line[(i + 1) % len(line)][0] - line[i][0], line[(i + 1) % len(line)][1] - line[i][1])) for i in range(len(line))]; gates = []; at0 = min(range(len(line)), key=lambda i: math.hypot(line[i][0] - X, line[i][1] - Z - 47)); N = 16
+    for k in range(N): want = (long[at0] + long[-1] * k / N) % long[-1]; i = max(j for j in range(len(line)) if long[j] <= want); gates += [round(line[i][0]), round(line[i][1])]
+    c.marks['ice'] = [G + 1, X, Z + 47, *gates]; print('the track of ice is', round(long[-1]), 'long')
+    c.stand('iceshed', X + 24, G, Z + 24, 2); c.marks['ice_desk'] = [2, X + 24, G + 1, Z + 24 - 5]
+    for a, b in ((-56, -8), (-52, 10), (-52, -24), (20, -28), (24, -14), (18, 20), (-2, 30), (56, -18), (-16, -8), (-14, -34)): c.stand('palm', X + a, G, Z + b, (a + b) % 4)
+    c.draw('parasol_r', VN.parasol('red')); c.draw('parasol_b', VN.parasol('light_blue')); c.draw('parasol_y', VN.parasol('yellow')); T.fresh()
+    for i in range(9): c.stand('parasol_' + 'rby'[i % 3], X - 60 + i * 15, G, Z + 57, 2)
+    for i in range(10):
+        x, z = 752 + i * 12, -117
+        if T.lots.ok(x - 3, z - 3, 7, 7): T.lots.take(x - 3, z - 3, 7, 7); c.stand('parasol_' + 'ybr'[i % 3], x, G, z, 2)
+
+
 def race(c, T):
     """The jewelled course: a track of sand round a garden, rails, a stand."""
     x, z, w, d = QUARTERS['race']; oval = lambda a, b, n=72: [(round(x + a * math.copysign(abs(math.cos(t)) ** .72, math.cos(t))), round(z + b * math.copysign(abs(math.sin(t)) ** .72, math.sin(t)))) for t in (math.pi * 2 * i / n for i in range(n))]
@@ -268,7 +288,7 @@ def town(c, T):
     T.infill([b for b in B_ if 'ad' in b[0]], (-400, -1130, 640, 1284), 46, margin=2); T.infill([b for b in B_ if 'ad' not in b[0]], (-400, -1130, 640, 1284), 4, margin=1); T.infill(B_, (-1180, -1200, 1180, 1284), 7, margin=2); print('houses', sum(T.count.values()), 'kinds', len(T.count))
 
 
-SHOTS = {'crown': ((52, 730, 52), (0, 738, 0), 80), 'crown2': ((26, 729, 8), (-20, 738, -10), 84), 'moon': ((390, 140, 160), (470, 130, 14), 80), 'chips': ((10, 118, 900), (120, 125, 1000), 84), 'motel': ((-640, 112, 905), (-560, 104, 860), 80), 'freeway': ((-440, 128, 240), (-405, 104, 60), 80), 'cars': ((90, 100, -380), (140, 110, -330), 80), 'bronze': ((40, 110, -640), (-120, 150, -760), 80), 'eye': ((22, 98, 520), (60, 125, 380), 84), 'hall': ((112, 99, 690), (150, 100, 740), 84), 'rome': ((40, 104, -430), (-80, 118, -500), 84), 'canal': ((92, 101, -440), (80, 112, -520), 84), 'lyre': ((330, 150, 470), (470, 150, 432), 70), 'needle': ((-120, 150, -880), (-240, 200, -1010), 74), 'volc': ((-160, 112, 60), (-240, 122, -20), 80), 'room': ((-248, 191, 430), (-240, 190, 440), 84), 'air': ((-620, 760, 1500), (40, 150, 120), 58), 'south': ((6, 128, 1130), (0, 230, 300), 74), 'lake': ((-20, 190, 560), (-150, 130, 330), 80), 'east': ((-240, 230, 440), (150, 150, 380), 70), 'north': ((-60, 250, -150), (20, 130, -760), 74), 'old': ((4, 101, -886), (0, 116, -980), 84), 'street': ((24, 100, 640), (-60, 130, 740), 84), 'wheel': ((60, 130, 250), (300, 150, 0), 74), 'homes': ((-900, 150, 640), (-760, 100, 520), 70), 'over': ((760, 520, 900), (0, 200, -40), 62), 'plan': ((0, 2600, 60), (0, 0, 0), 62), 'desert': ((-1050, 150, -1150), (-300, 200, -300), 70), 'port': ((1040, 190, 1060), (800, 100, 820), 70)}
+SHOTS = {'mire': ((-22, 118, -262), (60, 118, -226), 76), 'ice': ((-20, 150, -170), (-130, 96, -245), 74), 'play': ((-10, 190, -90), (20, 100, -250), 78), 'south2': ((0, 150, 330), (10, 100, 190), 76), 'hall2': ((720 - 4, 99, 880), (722, 100, 780), 84), 'shore': ((930, 130, -190), (920, 98, -100), 78), 'crown': ((52, 730, 52), (0, 738, 0), 80), 'crown2': ((26, 729, 8), (-20, 738, -10), 84), 'moon': ((390, 140, 160), (470, 130, 14), 80), 'chips': ((10, 118, 900), (120, 125, 1000), 84), 'motel': ((-640, 112, 905), (-560, 104, 860), 80), 'freeway': ((-440, 128, 240), (-405, 104, 60), 80), 'cars': ((90, 100, -380), (140, 110, -330), 80), 'bronze': ((40, 110, -640), (-120, 150, -760), 80), 'eye': ((22, 98, 520), (60, 125, 380), 84), 'hall': ((112, 99, 690), (150, 100, 740), 84), 'rome': ((40, 104, -430), (-80, 118, -500), 84), 'canal': ((92, 101, -440), (80, 112, -520), 84), 'lyre': ((330, 150, 470), (470, 150, 432), 70), 'needle': ((-120, 150, -880), (-240, 200, -1010), 74), 'volc': ((-160, 112, 60), (-240, 122, -20), 80), 'room': ((-248, 191, 430), (-240, 190, 440), 84), 'air': ((-620, 760, 1500), (40, 150, 120), 58), 'south': ((6, 128, 1130), (0, 230, 300), 74), 'lake': ((-20, 190, 560), (-150, 130, 330), 80), 'east': ((-240, 230, 440), (150, 150, 380), 70), 'north': ((-60, 250, -150), (20, 130, -760), 74), 'old': ((4, 101, -886), (0, 116, -980), 84), 'street': ((24, 100, 640), (-60, 130, 740), 84), 'wheel': ((60, 130, 250), (300, 150, 0), 74), 'homes': ((-900, 150, 640), (-760, 100, 520), 70), 'over': ((760, 520, 900), (0, 200, -40), 62), 'plan': ((0, 2600, 60), (0, 0, 0), 62), 'desert': ((-1050, 150, -1150), (-300, 200, -300), 70), 'port': ((1040, 190, 1060), (800, 100, 820), 70)}
 
 
 if __name__ == '__main__':
