@@ -114,11 +114,11 @@ public final class MetroWorks {
         add(c, Kind.CAGE, "両替所・ストリップ北", 23, -420, "");
         add(c, Kind.CAGE, "両替所・旧市街", -14, -880, "");
         add(c, Kind.KENO, "数字の家（ケノ）", 14, -920, "");
-        add(c, Kind.KENO, "数字の家・王冠広場", -44, 132, "");
-        add(c, Kind.CUP, "札の大会・王冠広場", 74, 132, "");
-        add(c, Kind.PRIZE, "景品交換所", -74, 132, "");
-        add(c, Kind.AUDIT, "公開履歴盤", 88, 120, "");
-        add(c, Kind.CARD, "今日の目標札・王冠広場", -88, 120, "");
+        add(c, Kind.KENO, "数字の家・王冠広場", -24, 118, "");
+        add(c, Kind.CUP, "札の大会・王冠広場", 36, 118, "");
+        add(c, Kind.PRIZE, "景品交換所", -14, 118, "");
+        add(c, Kind.AUDIT, "公開履歴盤", 24, 118, "");
+        add(c, Kind.CARD, "今日の目標札・王冠広場", 14, 118, "");
         add(c, Kind.CARD, "今日の目標札・ストリップ", 23, 620, "");
         add(c, Kind.SUITE, "湖畔の迎賓ホテルの受付", -23, 460, "");
         add(c, Kind.SUITE, "ストリップ南のホテルの受付", -23, 820, "");
@@ -132,7 +132,7 @@ public final class MetroWorks {
         add(c, Kind.BOUT, "闘技場の受付", 645, 130, "");
         add(c, Kind.SHOP, "万商大市場", -23, 720, "bazaar_night");
         add(c, Kind.SHOP, "旧市街の屋台", 14, -872, "stalls");
-        add(c, Kind.SHOP, "記念売店", -60, 120, "trophies");
+        add(c, Kind.SHOP, "記念売店", -10, 128, "trophies");
         add(c, Kind.REST, "湖畔の迎賓ホテル", -23, 440, "");
         add(c, Kind.REST, "再建窓口「無銭の間」", 520, -500, "poor");
         add(c, Kind.MEND, "刀剣と時計の修理店", 23, 760, "");
@@ -213,7 +213,7 @@ public final class MetroWorks {
                     return false;
                 }
                 int q = plan.index(x + a, z + b), k = t.k()[q];
-                if (k != 4 && k != 5 && k != 1 || wet(plan, t.c()[q]) || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
+                if (k != 4 && k != 5 && k != 1 || k == 4 && plan.name.equals("jackpot") && z > 100 && z < 170 && Math.abs(x) < 140 || wet(plan, t.c()[q]) || stands(plan, t.c()[q]) || h != Integer.MIN_VALUE && t.h()[q] != h || covered(plan, x + a, z + b)) {
                     return false;
                 }
                 h = t.h()[q];
