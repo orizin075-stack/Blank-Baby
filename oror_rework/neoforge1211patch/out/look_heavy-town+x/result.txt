@@ -1,0 +1,36 @@
+508 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+609 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+639 stand seed villagercraft-stand
+669 press selectWorld.create
+670 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+770 screenshot popup_ConfirmScreen
+770 press gui.yes
+771 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+808 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+808 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+808 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+808 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+808 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+809 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+809 chat: OrorTester has made the advancement [Suit Up]
+809 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+809 chat: OrorTester has made the advancement [Ice and Fire]
+819 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+850 screen none in LOADING
+853 heavy town: planned to tick 2585
+859 chat: Your game mode has been updated to Creative Mode
+912 chat: Battle dimension backup completed.
+912 on the land at 152 67 -184 minecraft:dark_forest
+1532 chat: 【南崎】村が「村」に発展しました（村人18人）
+2910 PERF-WINDOW town 05:34:03.131787791 05:34:28.086656223
+2910 PERF town frame n 114 mean 217.4 p50 215.3 p95 288.5 p99 307.3 worst 420
+2910 PERF town tick n 504 mean 47.2 p50 41.2 p95 77.1 p99 99.1 worst 675
+2910 PERF-STALL town 05:34:14.340632970 05:34:15.015167601 674
+2910 PERF-STALL town 05:34:22.127526096 05:34:22.410048058 282
+2910 PERF town garbage render 37 MB/s server 80 MB/s, collections 4 in 136 ms of 25 s, heap 3328 of 10240 MB
+2910 PERF town entities 200 [item=82, skeleton=32, villager=30, zombie=14, axolotl=8, spider=7, sheep=5, creeper=3, glare=3, dolphin=2, enderman=2, forgotten=2, pixie=2, amethyst_crab=1]; drawn E: 10/200, B: 0, SD: 5; particles 109; C: 244/5784 D: 8
+2910 PERF town puffs [CampfireSmokeParticle=50, PixieDustParticle=23, GlowParticle=14, SuspendedParticle=10, SmokeParticle=4, TerrainParticle=4, DustParticle=2, FallingDustParticle=1, LavaParticle=1]
+2910 PERF town sodium [Pools: Geometry 18/50 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2910 PERF town world overworld chunks 1849 entities 462 [item=158, skeleton=50, zombie=34, villager=33, pillager=27, cod=22, sheep=16, spider=12, vindicator=11, chicken=10]
+2935 heavy: done
+3435 finished: complete (heavy town)
