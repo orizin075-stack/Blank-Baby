@@ -56,7 +56,9 @@ public final class Omosa {
     public static void commands(RegisterClientCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         for (String name : new String[] {"omosa", "重さ"}) {
-            d.register(Commands.literal(name).executes(c -> begin(SECONDS) ? 1 : 0));
+            d.register(Commands.literal(name).executes(c -> begin(SECONDS) ? 1 : 0)
+                .then(Commands.literal("軽く").executes(c -> lighter() ? 1 : 0)).then(Commands.literal("karuku").executes(c -> lighter() ? 1 : 0))
+                .then(Commands.literal("戻す").executes(c -> back() ? 1 : 0)).then(Commands.literal("modosu").executes(c -> back() ? 1 : 0)));
         }
     }
 
@@ -70,6 +72,63 @@ public final class Omosa {
         run = new Run(mc, seconds);
         say(Component.literal("重さを" + seconds + "秒間 測ります。いつも重いと感じる場所で、ふつうに動いてください。").withStyle(ChatFormatting.YELLOW));
         return true;
+    }
+
+    private static java.nio.file.Path kept() {
+        return Minecraft.getInstance().gameDirectory.toPath().resolve("config").resolve("oror_omosa_before.txt");
+    }
+
+    /** Only when the player asks for it: the settings a weak graphics card feels most, lowered; what they were is written down first. */
+    private static boolean lighter() {
+        Options o = Minecraft.getInstance().options;
+        try {
+            if (!Files.exists(kept())) {
+                Files.createDirectories(kept().getParent());
+                Files.writeString(kept(), String.join(" ", String.valueOf(o.renderDistance().get()), String.valueOf(o.cloudStatus().get().ordinal()), String.valueOf(o.graphicsMode().get().ordinal()), String.valueOf(o.entityShadows().get()),
+                    String.valueOf(o.particles().get().ordinal()), String.valueOf(o.biomeBlendRadius().get()), String.valueOf(o.entityDistanceScaling().get()), String.valueOf(o.mipmapLevels().get())));
+            }
+        } catch (java.io.IOException e) {
+            say(Component.literal("いまの設定を控えられなかったので、変えませんでした。").withStyle(ChatFormatting.RED));
+            return false;
+        }
+        set(Math.min(o.renderDistance().get(), 6), net.minecraft.client.CloudStatus.OFF, net.minecraft.client.GraphicsStatus.FAST, false, net.minecraft.client.ParticleStatus.MINIMAL, 0, Math.min(o.entityDistanceScaling().get(), 0.5), o.mipmapLevels().get());
+        say(Component.literal("軽い設定にしました（描画距離・雲・影・粒・画質）。見た目は少し簡単になります。　").withStyle(ChatFormatting.GREEN).append(button("[元に戻す]", "/omosa modosu")));
+        return true;
+    }
+
+    private static boolean back() {
+        try {
+            String[] q = Files.readString(kept()).trim().split(" ");
+            set(Integer.parseInt(q[0]), net.minecraft.client.CloudStatus.values()[Integer.parseInt(q[1])], net.minecraft.client.GraphicsStatus.values()[Integer.parseInt(q[2])], Boolean.parseBoolean(q[3]),
+                net.minecraft.client.ParticleStatus.values()[Integer.parseInt(q[4])], Integer.parseInt(q[5]), Double.parseDouble(q[6]), Integer.parseInt(q[7]));
+            Files.delete(kept());
+            say(Component.literal("元の設定に戻しました。").withStyle(ChatFormatting.GREEN));
+            return true;
+        } catch (java.io.IOException | RuntimeException e) {
+            say(Component.literal("戻す設定がありません。").withStyle(ChatFormatting.GRAY));
+            return false;
+        }
+    }
+
+    private static void set(int distance, net.minecraft.client.CloudStatus clouds, net.minecraft.client.GraphicsStatus graphics, boolean shadows, net.minecraft.client.ParticleStatus particles, int blend, double creatures, int mipmaps) {
+        Minecraft mc = Minecraft.getInstance();
+        Options o = mc.options;
+        o.renderDistance().set(distance);
+        o.cloudStatus().set(clouds);
+        o.graphicsMode().set(graphics);
+        o.entityShadows().set(shadows);
+        o.particles().set(particles);
+        o.biomeBlendRadius().set(blend);
+        o.entityDistanceScaling().set(creatures);
+        if (!o.mipmapLevels().get().equals(mipmaps)) {
+            o.mipmapLevels().set(mipmaps);
+        }
+        o.save();
+        mc.levelRenderer.allChanged();
+    }
+
+    private static net.minecraft.network.chat.MutableComponent button(String word, String command) {
+        return Component.literal(word).withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, command)));
     }
 
     /** The last long form, for the trial. */
@@ -374,6 +433,9 @@ public final class Omosa {
             }
             for (String w : why) {
                 say(Component.literal("・" + w).withStyle(ChatFormatting.YELLOW));
+            }
+            if (card >= 0 && card > mean * 0.6 && !Files.exists(kept())) {
+                say(button("[軽い設定にする]", "/omosa karuku").copy().append(Component.literal("（あとで元に戻せます）").withStyle(x -> x.withColor(ChatFormatting.GRAY).withUnderlined(false).withClickEvent(null))));
             }
             say(Component.literal("[くわしい記録をコピー]").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, last))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("クリックでコピー。そのまま会話に貼り付けられます。\n（ゲームのフォルダの omosa.txt にも保存しました）")))));

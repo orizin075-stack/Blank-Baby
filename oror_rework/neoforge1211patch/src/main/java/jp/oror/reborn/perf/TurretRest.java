@@ -36,7 +36,7 @@ public final class TurretRest {
      * as before, and every twentieth tick each moves as before, so that one whose ground goes falls within a second.
      */
     public static boolean resting(Entity v, Vec3 step) {
-        if (v.level().isClientSide() || !v.onGround() || v.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player
+        if (!v.onGround() || v.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player           // (r120: the client's too; its turrets pressed against their floors as the server's had)
             || (v.tickCount + v.getId()) % 20 == 0) {
             return false;
         }
