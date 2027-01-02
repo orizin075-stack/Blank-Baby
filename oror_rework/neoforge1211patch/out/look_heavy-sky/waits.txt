@@ -1,0 +1,22 @@
+
+######## sky-open
+
+######## sky-room
+
+######## sky-again
+
+######## before or between
+  main       6461 ms in 128, longest   110  ThreadPark  ModLoader.waitForFuture < ModLoader.dispatchParallelTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main       4128 ms in  79, longest   163  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.runInitTask < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init> < Main.main
+  main        958 ms in   6, longest   603  ThreadPark  LoadingOverlay.mdce6885$drippyloadingscreen$lambda$loadFontsDrippy$1$2 < Minecraft.handler$goa000$fancymenu$afterGameTickFancyMenu < Minecraft.tick < Minecraft.runTick < Minecraft.run < Main.main < CommonLaunchHandler.runTarget
+  Server      357 ms in   2, longest   304  ThreadPark  CitadelSites.chooseCapital < CitadelSites.bind < CitadelEvents.load < EventBus.post < EventBus.post < MinecraftServer.createLevels < MinecraftServer.loadLevel
+  main        342 ms in   2, longest   250  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < Lshw.queryCpuCapacity < LinuxCentralProcessor.queryProcessorId < Memoizer$1.get
+  Server      302 ms in   5, longest   119  ThreadPark  PlayerRespawnLogic.getOverworldRespawnPos < PlayerRespawnLogic.getSpawnPosInChunk < MinecraftServer.setInitialSpawn < MinecraftServer.createLevels < MinecraftServer.loadLevel < IntegratedServer.initServer < MinecraftServer.runServer
+  main        250 ms in   5, longest    50  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main         97 ms in   1, longest    97  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLshw < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  Server       90 ms in   2, longest    62  ThreadPark  ChunkStorage.flushWorker < ChunkMap.saveAllChunks < ServerChunkCache.save < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer
+  Server       33 ms in   3, longest    11  ThreadPark  IOUtilities.waitUntilIOWorkerComplete < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer < MinecraftServer.runServer < MinecraftServer.lambda$spin$2
+  main         29 ms in   2, longest    18  JavaMonitorEnter  UnionFileSystemProvider.removeFileSystem < UnionFileSystem.close < JarContentsImpl.close < TransformerDiscovererConstants.shouldLoadInServiceLayer < TransformerDiscovererConstants.shouldLoadInServiceLayer < ModDirTransformerDiscoverer.shouldLoadInServiceLayer < ModDirTransformerDiscoverer.scan
+  main         18 ms in   1, longest    18  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLspci < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  main         16 ms in   1, longest    16  ThreadPark  DynamicResourcesProvider.runGenerationPipeline < DynamicResourcesProvider.reload < DynamicResourcesInternals.lambda$init$2 < MoonlightEventsHelperImpl.lambda$postEvent$5 < MoonlightEventsHelperImpl.postEvent < MoonlightEventsHelper.postEvent < ReloadInstanceWrapper.executeEarlyReloadBlocking
+  Server       14 ms in   1, longest    14  ThreadPark  EntityStorage.flush < PersistentEntitySectionManager.saveAll < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer < MinecraftServer.runServer

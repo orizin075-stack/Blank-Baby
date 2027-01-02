@@ -1,0 +1,190 @@
+336 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 63 s after the start
+437 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 74 s after the start
+467 stand seed villagercraft-stand
+497 press selectWorld.create
+498 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 76 s after the start
+598 screenshot popup_ConfirmScreen
+598 press gui.yes
+599 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 120 s after the start
+628 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+628 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+628 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+628 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+628 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+629 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 134 s after the start
+629 chat: OrorTester has made the advancement [Suit Up]
+629 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+629 chat: OrorTester has made the advancement [Ice and Fire]
+629 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+660 screen none in LOADING, 139 s after the start
+663 heavy sky: planned to tick 2785
+669 chat: Your game mode has been updated to Creative Mode
+724 in jackpot 4 99 720
+724 chat: Battle dimension backup completed.
+725 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 142 s after the start
+759 bar: §e― 煌楽大通り（ストリップ） ―
+769 screen none in PLAY, 145 s after the start
+867 chat: 【石の村】村が「村」に発展しました（村人9人）
+867 chat: 【柊谷】村が「村」に発展しました（村人5人）
+1664 screenshot sky_before
+1884 DRAWS sky-open orders 79 a picture, corners 21171, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+1884 DRAWS     15.4 orders      691 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+1884 DRAWS     14.7 orders     6462 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+1884 DRAWS     14.1 orders     5160 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+1884 DRAWS      7.0 orders     2695 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+1884 DRAWS      3.8 orders       25 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+1884 DRAWS      2.6 orders      337 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+1884 DRAWS      2.6 orders      806 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+1884 DRAWS      2.6 orders       46 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+1884 DRAWS      1.9 orders       11 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+1884 DRAWS      1.9 orders     1382 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+1884 DRAWS      1.3 orders      506 corners  DisplayRenderer$TextDisplayRenderer.renderInner < DisplayRenderer$TextDisplayRenderer.renderInner < DisplayRenderer.render
+1884 DRAWS      1.3 orders        3 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+1884 DRAWS      1.3 orders        7 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+1884 DRAWS      1.3 orders        7 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+1884 DRAWS      1.3 orders      257 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+1884 DRAWS      1.3 orders        7 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+1884 DRAWS      1.3 orders        7 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+1884 DRAWS      1.3 orders       92 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+1884 DRAWS      1.3 orders      238 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+1884 DRAWS      0.6 orders        3 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+1884 DRAWS      0.6 orders        3 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdce6885$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+1884 PERF-WINDOW sky-open 12:41:03.157757703 12:41:13.141820152
+1884 PERF sky-open frame n 100 mean 99.0 p50 93.1 p95 135.6 p99 198.8 worst 199
+1884 PERF sky-open sky points 597783, city left out so far 0
+1884 PERF sky-open tick n 200 mean 14.0 p50 12.3 p95 26.5 p99 54.2 worst 60
+1884 PERF sky-open garbage render 13 MB/s server 15 MB/s, collections 2 in 42 ms of 10 s, heap 3400 of 10240 MB
+1884 PERF sky-open LandReady.notYet 3
+1884 PERF sky-open StartsReady.spared 0
+1884 PERF sky-open StartsReady.orders 0
+1884 PERF sky-open StartsReady.waited 0
+1884 PERF sky-open BlockSearch.looked 8
+1884 PERF sky-open BlockSearch.nothing 12
+1884 PERF sky-open BlockSearch.notYet 0
+1884 PERF sky-open TemplateRest.told 0
+1884 PERF sky-open entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]; drawn E: 7/41, B: 0, SD: 5; particles 7; C: 137/15183 D: 8
+1884 PERF sky-open puffs [DustParticle=7]
+1884 PERF sky-open sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+1884 PERF sky-open world overworld chunks 841 entities 89 [item=43, skeleton=9, zombie=7, axolotl=6, pixie=6, sheep=5, glow_squid=4, spider=2, squid=2, amethyst_crab=1]
+1884 PERF sky-open world jackpot chunks 1849 entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]
+1949 screenshot sky_room
+2269 DRAWS sky-room orders 79 a picture, corners 16584, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2269 DRAWS     15.3 orders     5501 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+2269 DRAWS     14.8 orders      942 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2269 DRAWS     14.0 orders     4107 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2269 DRAWS      9.4 orders       56 corners  DisplayHelper.drawGradientRect < DisplayHelper.drawGradientRect < BoxStyle$GradientBorder.render
+2269 DRAWS      3.6 orders     3599 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2269 DRAWS      2.8 orders      492 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2269 DRAWS      2.5 orders      305 corners  DisplayHelper.drawText < DisplayHelper.drawText < TextElement.render
+2269 DRAWS      2.5 orders       32 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2269 DRAWS      2.0 orders       10 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2269 DRAWS      2.0 orders       82 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2269 DRAWS      1.5 orders        9 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2269 DRAWS      1.5 orders        9 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2269 DRAWS      1.3 orders        7 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2269 DRAWS      1.3 orders        7 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+2269 DRAWS      1.0 orders        6 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2269 DRAWS      1.0 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2269 DRAWS      0.8 orders        4 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdce6885$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2269 DRAWS      0.8 orders       55 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2269 DRAWS      0.5 orders       18 corners  DisplayHelper.drawItem < ItemStackElement.render < BoxElement.render
+2269 DRAWS      0.3 orders       79 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2269 PERF-WINDOW sky-room 12:41:17.382232918 12:41:32.386536558
+2269 PERF sky-room frame n 251 mean 59.5 p50 55.6 p95 78.3 p99 122.7 worst 129
+2269 PERF sky-room sky points 0, city left out so far 299
+2269 PERF sky-room tick n 300 mean 11.5 p50 10.0 p95 18.6 p99 35.5 worst 100
+2269 PERF sky-room garbage render 18 MB/s server 14 MB/s, collections 1 in 31 ms of 15 s, heap 3100 of 10240 MB
+2269 PERF sky-room LandReady.notYet 3
+2269 PERF sky-room StartsReady.spared 0
+2269 PERF sky-room StartsReady.orders 0
+2269 PERF sky-room StartsReady.waited 0
+2269 PERF sky-room BlockSearch.looked 8
+2269 PERF sky-room BlockSearch.nothing 12
+2269 PERF sky-room BlockSearch.notYet 0
+2269 PERF sky-room TemplateRest.told 0
+2269 PERF sky-room entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]; drawn E: 7/41, B: 0, SD: 5; particles 6; C: 137/15183 D: 8
+2269 PERF sky-room puffs [DustParticle=6]
+2269 PERF sky-room sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2269 PERF sky-room world overworld chunks 841 entities 89 [item=43, skeleton=9, zombie=7, axolotl=6, pixie=6, sheep=5, glow_squid=4, spider=2, squid=2, amethyst_crab=1]
+2269 PERF sky-room world jackpot chunks 1849 entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]
+2304 screenshot sky_after
+2524 DRAWS sky-again orders 72 a picture, corners 18878, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2524 DRAWS     15.9 orders     5776 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+2524 DRAWS     14.7 orders     5073 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2524 DRAWS     13.6 orders      829 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2524 DRAWS      4.5 orders     5323 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2524 DRAWS      3.4 orders      132 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2524 DRAWS      2.8 orders       16 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2524 DRAWS      2.8 orders     1121 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+2524 DRAWS      2.8 orders      591 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2524 DRAWS      2.3 orders      163 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2524 DRAWS      1.1 orders        3 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2524 DRAWS      1.1 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2524 DRAWS      1.1 orders        6 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2524 DRAWS      1.1 orders        6 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2524 DRAWS      1.1 orders        6 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+2524 DRAWS      1.1 orders        6 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdce6885$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2524 DRAWS      1.1 orders      815 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+2524 DRAWS      0.6 orders        3 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+2524 DRAWS      0.6 orders       10 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2524 PERF-WINDOW sky-again 12:41:35.204853784 12:41:45.142514830
+2524 PERF sky-again frame n 113 mean 87.1 p50 83.4 p95 103.7 p99 123.4 worst 167
+2524 PERF sky-again sky points 597783, city left out so far 305
+2524 PERF sky-again tick n 199 mean 11.5 p50 9.8 p95 19.5 p99 32.6 worst 99
+2524 PERF sky-again garbage render 14 MB/s server 14 MB/s, collections 1 in 0 ms of 10 s, heap 3396 of 10240 MB
+2524 PERF sky-again LandReady.notYet 3
+2524 PERF sky-again StartsReady.spared 0
+2524 PERF sky-again StartsReady.orders 0
+2524 PERF sky-again StartsReady.waited 0
+2524 PERF sky-again BlockSearch.looked 8
+2524 PERF sky-again BlockSearch.nothing 12
+2524 PERF sky-again BlockSearch.notYet 0
+2524 PERF sky-again TemplateRest.told 0
+2524 PERF sky-again entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]; drawn E: 6/41, B: 0, SD: 5; particles 10; C: 137/15183 D: 8
+2524 PERF sky-again puffs [DustParticle=10]
+2524 PERF sky-again sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2524 PERF sky-again world overworld chunks 841 entities 89 [item=43, skeleton=9, zombie=7, axolotl=6, pixie=6, sheep=5, glow_squid=4, spider=2, squid=2, amethyst_crab=1]
+2524 PERF sky-again world jackpot chunks 1849 entities 41 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, player=1]
+2969 OMOSA 【重さの記録】0.17.39-r120　20.1秒
+2969 OMOSA 画面：平均 11.5 FPS、遅いほう1% 6.4 FPS、いちばん長い1コマ 170ms
+2969 OMOSA 1コマの内わけ：全体 86.9ms ／ CPU 64.8ms ／ GPU 73.6ms
+2969 OMOSA ワールドの計算：1ティック 平均 9.9ms、最大 24.2ms
+2969 OMOSA メモリ：3422〜3992 ／ 割り当て 10240MB、片付け 0回 0ms
+2969 OMOSA 画面側の重い順：手と武器を描く 29%、そのほかの描画 25%、土地を描く 14%、そのほか 12%、画面の切り替え待ち（GPU・垂直同期） 6%、1ティックごとの処理 5%
+2969 OMOSA 画面側のMOD：Epic Fight 29%、Sodium 25%、OROR Reborn — 41 Supreme Entities 22%、Ares HUD 2%、Awakened 1%、Superb Warfare 1%、Iron's Lib 1%、Curios API 1%、macabre 1%、Xaero's World Map 0%
+2969 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 11%、Friends&Foes 4%、Alex's Caves 2%、Mahou Tsukai 2%、macabre 2%、Curios API 2%、Awakened 2%、Epic Fight 2%、Superb Warfare 2%、Zeta 1%
+2969 OMOSA まわりの生き物：42体（villager 21、block_display 6、kingdom_guard 5、interaction 3、item_display 3、text_display 3、player 1）、粒 4
+2969 OMOSA 場所：oror_supreme_bosses:jackpot 4, 99, 720
+2969 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x AMD EPYC 9V45 96-Core Processor ／ 画面 1600x900
+2969 OMOSA PC全体：メモリ 15983MB（空き 184MB）、CPU 全体 73%（このゲーム 40%）、4スレッド
+2969 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+2969 OMOSA 判定：原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る。PCの空きメモリが 184MB だけ → ほかのアプリを閉じる。ほかのアプリがCPUを 33% 使用中 → 閉じる
+2969 screenshot omosa_sky
+2982 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 9 before 2970 ns now 23 ns, asked the short way 848522
+2982 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 162 ns now 19 ns, asked the short way 0
+2982 ITEMS minecraft:overworld 43
+2982 ITEMS  minecraft:moss_carpet 22 at 163,29,-205/25 161,24,-204/0 169,24,-204/0 174,23,-204/0 174,22,-205/0 175,22,-204/0 176,22,-204/0
+2982 ITEMS  minecraft:wheat_seeds 5 at 161,28,-205/5 168,24,-204/0 175,22,-208/0 166,10,-216/0 164,8,-225/0
+2982 ITEMS  minecraft:azalea 4 at 160,24,-203/0 172,23,-205/0 173,23,-204/0 166,8,-223/0
+2982 ITEMS  minecraft:flowering_azalea 2 at 156,23,-201/264 166,9,-217/0
+2982 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+2982 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+2982 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+2982 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+2982 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+2982 ITEMS  minecraft:book 1 at 125,56,-213/-32768
+2982 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
+2982 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
+2982 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
+2982 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
+2982 FAR-SYNC spared 0 held 0 sent 1534 guns 0
+2982 NEAR-CAVES asked 12 none by the columns 11 points asked 3406
+2982 SKY-SEEN the far city left out of 305 pictures
+2989 heavy: done
+3139 LIGHTER before: distance 8 clouds FANCY graphics fancy shadows true puffs DECREASED blend 2 creatures 0.5 mipmaps 2
+3139 screenshot lighter_0
+3219 LIGHTER asked: distance 6 clouds OFF graphics fast shadows false puffs MINIMAL blend 0 creatures 0.5 mipmaps 2
+3219 screenshot lighter_1
+3299 LIGHTER back: distance 8 clouds FANCY graphics fancy shadows true puffs DECREASED blend 2 creatures 0.5 mipmaps 2
+3299 screenshot lighter_2
+3489 finished: complete (heavy sky)
