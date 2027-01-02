@@ -234,26 +234,37 @@ public final class Look {
                 command(sv, "effect clear @a");
                 command(sv, "gamemode creative @a");
                 PLAN.put(260, () -> inCity(mc, "jackpot", 4, 99, 720, 180F, 0F));
+                String[] window = {"first"};
+                screenDriver = n -> {                                   // (a counter's window stands a moment, is looked at and closed)
+                    if (n == 14) {
+                        shot(mc, "games_window_" + window[0]);
+                    } else if (n == 22 && mc.player != null) {
+                        mc.player.closeContainer();
+                    }
+                };
                 int at = 900;
                 for (String g : new String[] {"roulette", "wheel", "twentyone", "baccarat", "holdem", "sicbo", "craps"}) {
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro table " + g)));
-                    if (g.equals("roulette") || g.equals("sicbo")) {
-                        PLAN.put(at + 260, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro table")));
-                        PLAN.put(at + 280, () -> shotWhenDrawn("games_" + g + "_plan", 0, 0));
-                        PLAN.put(at + 300, () -> mc.player.closeContainer());
-                    }
+                    PLAN.put(at + 260, () -> {
+                        window[0] = g;
+                        sv.execute(() -> command(sv, "execute as @a at @s run oror metro table"));
+                    });
                     PLAN.put(at + 320, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro table play")));
                     int k = at + 320 + (g.equals("holdem") ? 30 : g.equals("craps") ? 40 : 70);
                     PLAN.put(k, () -> shotWhenDrawn("games_" + g, 0, 0));
-                    PLAN.put(k + 30, () -> mc.player.closeContainer());
+                    PLAN.put(k + 10, () -> window[0] = g + "_after");
                     at += 520;
                 }
                 for (String g : new String[] {"trade", "shares", "pawn", "stall", "prize", "auction", "cup", "keno", "cage", "audit"}) {
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "give @a minecraft:diamond_sword")));
-                    PLAN.put(at + 5, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g)));
-                    PLAN.put(at + 120, () -> sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g)));
-                    PLAN.put(at + 150, () -> shotWhenDrawn("games_counter_" + g, 0, 0));
-                    PLAN.put(at + 180, () -> mc.player.closeContainer());
+                    PLAN.put(at + 5, () -> {
+                        window[0] = g + "_first";
+                        sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g));
+                    });
+                    PLAN.put(at + 120, () -> {
+                        window[0] = g;
+                        sv.execute(() -> command(sv, "execute as @a at @s run oror metro counter " + g));
+                    });
                     at += 200;
                 }
                 PLAN.put(at, () -> finish(mc, "complete (metrogames only)"));

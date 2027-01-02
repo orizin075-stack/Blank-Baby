@@ -384,13 +384,13 @@ final class MetroTables {
                         end = ROUND[i] == s.fell[0] ? i : end;
                     }
                     int left = TICKS.length - k, at = Math.floorMod(end + left * (w ? 3 : 5), w ? 7 : 37);
-                    f.say("§7◁ " + (w ? MetroOdds.sign(at) : MetroOdds.wheel(ROUND[at])) + " §7▷", 2.4F);
+                    f.say("§7◁ " + (w ? MetroOdds.sign(at) : MetroOdds.wheel(ROUND[at])) + " §7▷", 1.7F);
                     f.sound(SoundEvents.NOTE_BLOCK_HAT.value(), 1.9F - k * .08F);
                 }
             }
             case SICBO -> {
                 if (t % 5 == 0) {
-                    f.say("§7（鐘の中で、賽が鳴る）", 1.1F);
+                    f.say("§7（鐘の中で、賽が鳴る）", .9F);
                     f.sound(SoundEvents.BONE_BLOCK_HIT, .8F + (t % 3) * .2F);
                 }
             }
@@ -399,7 +399,7 @@ final class MetroTables {
                 if (k > step) {
                     s.step = k;
                     int i = s.fell.length > 12 && k >= 5 ? s.fell.length - 2 : k * 2;
-                    f.say("§f" + MetroOdds.die(s.fell[i]) + MetroOdds.die(s.fell[i + 1]) + " " + (s.fell[i] + s.fell[i + 1]) + (k == 0 && s.fell.length > 2 ? "　§e点は" + (s.fell[0] + s.fell[1]) : ""), 1.8F);
+                    f.say("§f" + MetroOdds.die(s.fell[i]) + MetroOdds.die(s.fell[i + 1]) + " " + (s.fell[i] + s.fell[i + 1]) + (k == 0 && s.fell.length > 2 ? "　§e点は" + (s.fell[0] + s.fell[1]) : ""), 1.3F);
                     f.sound(SoundEvents.BONE_BLOCK_BREAK, 1.2F);
                 }
             }
@@ -645,7 +645,7 @@ final class MetroTables {
                 } else {
                     MetroOdds.Game g = s.table.kind.game;
                     if (s.table.kind != Kind.BACCARAT) {
-                        s.felt.say(g.tell(s.fell), 1.5F);
+                        s.felt.say(g.tell(s.fell), .95F);
                     }
                     settle(s, g.tell(s.fell));
                 }

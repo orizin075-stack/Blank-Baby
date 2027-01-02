@@ -67,23 +67,25 @@ final class MetroFelt {
         this.cards.clear();
     }
 
-    /** A row of cards (-1: its back): 0 the house's, over the far edge; 1 in the middle; 2 his own; and what is said of it. */
+    /** A row of cards (-1: its back): 0 the house's, over the far edge; 1 in the middle; 2 his own, just over the cloth before him; and what is said of it, at its left. */
     void row(int row, int[] of, String told) {
-        double to = new double[] {-.85, -.15, .55}[row], up = new double[] {1.15, .82, .5}[row], wide = Math.min(.82, 4.2 / Math.max(1, of.length));
+        double to = new double[] {-.95, -.2, .55}[row], up = new double[] {1.08, .58, .12}[row];
+        float size = java.util.Arrays.stream(of).allMatch(c -> c < 0) ? 1.15F : 1.6F;
+        double wide = Math.min(size * .44, 4.2 / Math.max(1, of.length));
         for (int i = 0; i < of.length; i++) {
             boolean back = of[i] < 0;
-            String t = MetroTaboo.text(back ? "§4 ▒ " : face(of[i]), 1.9F).replace("background:1610612736", back ? "background:-5636096" : "background:-1");
+            String t = MetroTaboo.text(back ? "§4 ▒ " : face(of[i]), size).replace("background:1610612736", back ? "background:-5636096" : "background:-1");
             this.cards.add(this.show(t, (i - (of.length - 1) / 2.0) * wide, to, up));
         }
         if (told != null) {
-            this.cards.add(this.show(MetroTaboo.text(told, .9F), 0, to, row == 0 ? 1.75 : row == 2 ? .2 : 1.42));
+            this.cards.add(this.show(MetroTaboo.text(told, .8F), (of.length / 2.0) * wide + .62, to, up + .12));
         }
     }
 
     /** One line over the middle of the cloth, changed in place. */
     void say(String s, float size) {
         if (this.word == null || this.word.isRemoved()) {
-            this.word = this.show(MetroTaboo.text(s, size), 0, -.2, 1.05);
+            this.word = this.show(MetroTaboo.text(s, size), 0, -.2, .55);
             this.said = s;
         } else if (!s.equals(this.said)) {
             this.said = s;
@@ -113,7 +115,9 @@ final class MetroFelt {
             int m = Math.min(8, n / of[k]);
             if (m > 0) {
                 n -= m * of[k];
-                this.chips.add(this.show(MetroTaboo.block(c[k], -.14F, 0, -.14F, .28F, .07F * m, .28F, 1F), 1.35 + i++ * .34, .3, .07));
+                double at = -1.35 - i++ * .34;
+                this.chips.add(this.show(MetroTaboo.block(c[k], -.14F, 0, -.14F, .28F, .07F * m, .28F, 1F), at, .3, .07));
+                this.chips.add(this.show(MetroTaboo.block(k == 0 ? "gold_block" : "smooth_quartz", -.145F, .035F * m, -.145F, .29F, .022F, .29F, 1F), at, .3, .07));   // (the pale band round it)
             }
         }
     }
