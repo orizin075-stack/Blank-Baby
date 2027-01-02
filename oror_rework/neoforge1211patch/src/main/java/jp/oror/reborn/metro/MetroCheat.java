@@ -33,7 +33,11 @@ final class MetroCheat {
     static List<MetroTables.Table> today(ServerLevel l) {
         List<MetroTables.Table> all = MetroTables.dice(l);
         RandomSource r = RandomSource.create(day(l) * 60013L + 5);
-        return all.isEmpty() ? List.of() : r.ints(A_DAY, 0, all.size()).distinct().mapToObj(all::get).toList();
+        java.util.Set<MetroTables.Table> five = new java.util.LinkedHashSet<>();
+        while (five.size() < Math.min(A_DAY, all.size())) {
+            five.add(all.get(r.nextInt(all.size())));
+        }
+        return List.copyOf(five);
     }
 
     private static boolean caught(ServerLevel l, BlockPos at) {
