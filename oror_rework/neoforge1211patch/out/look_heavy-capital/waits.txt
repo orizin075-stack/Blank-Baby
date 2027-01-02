@@ -1,0 +1,22 @@
+
+######## capital-road
+
+######## capital-court
+
+######## capital-above
+
+######## before or between
+  main       4112 ms in  81, longest    95  ThreadPark  ModLoader.waitForFuture < ModLoader.dispatchParallelTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main       2326 ms in  46, longest   149  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.runInitTask < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init> < Main.main
+  main        711 ms in   1, longest   711  ThreadPark  LoadingOverlay.md045095$drippyloadingscreen$lambda$loadFontsDrippy$1$2 < Minecraft.handler$eib000$fancymenu$afterGameTickFancyMenu < Minecraft.tick < Minecraft.runTick < Minecraft.run < Main.main < CommonLaunchHandler.runTarget
+  main        542 ms in   2, longest   456  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < Lshw.queryCpuCapacity < LinuxCentralProcessor.queryProcessorId < Memoizer$1.get
+  Server      406 ms in   5, longest   202  ThreadPark  PlayerRespawnLogic.getOverworldRespawnPos < PlayerRespawnLogic.getSpawnPosInChunk < MinecraftServer.setInitialSpawn < MinecraftServer.createLevels < MinecraftServer.loadLevel < IntegratedServer.initServer < MinecraftServer.runServer
+  main        239 ms in   5, longest    50  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  Server      196 ms in   1, longest   196  ThreadPark  ChunkStorage.flushWorker < ChunkMap.saveAllChunks < ServerChunkCache.save < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer
+  main        147 ms in   2, longest    78  ThreadPark  CreateWorldScreen.openFresh < Look.tick < Look.lambda$new$1 < ConsumerEventHandler.invoke < EventBus.post < EventBus.post < ClientHooks.fireClientTickPost
+  main         87 ms in   1, longest    87  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLshw < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  Server       72 ms in   3, longest    48  ThreadPark  Entity.redirect$zkd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+  Server       68 ms in   2, longest    54  ThreadPark  StructureCheck.tryLoadFromStorage < StructureCheck.checkStart < StructureManager.checkStructurePresence < ChunkGenerator.getStructureGeneratingAt < ChunkGenerator.getNearestGeneratedStructure < ChunkGenerator.findNearestMapStructure < ServerLevel.findNearestMapStructure
+  main         29 ms in   1, longest    29  FileRead  UnionFileSystem.byteChannel < UnionFileSystem.newReadByteChannel < UnionFileSystemProvider.newByteChannel < IoSupplier.lambda$create$0 < Resource.open < SmoothFontManager.buildFromResourceList < SmoothFontManager.buildFromResourceFolder
+  Server       28 ms in   1, longest    28  JavaMonitorEnter  ModuleClassLoader.loadClass < NoiseChunk.<init> < NoiseBasedChunkGenerator.iterateNoiseColumn < NoiseBasedChunkGenerator.getBaseHeight < CitadelSites.glance < CitadelSites.lambda$chooseCapital$0 < CitadelSites.chooseCapital
+  main         16 ms in   1, longest    16  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLspci < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
