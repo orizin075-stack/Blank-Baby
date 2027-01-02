@@ -1,281 +1,283 @@
-359 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 63 s after the start
-460 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 74 s after the start
-490 stand seed villagercraft-stand
-520 press selectWorld.create
-521 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 76 s after the start
-621 screenshot popup_ConfirmScreen
-621 press gui.yes
-622 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 122 s after the start
-650 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-650 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-650 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-650 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-650 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-651 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 138 s after the start
-651 chat: OrorTester has made the advancement [Suit Up]
-651 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-651 chat: OrorTester has made the advancement [Ice and Fire]
-661 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-692 screen none in LOADING, 143 s after the start
-695 heavy jackpot: planned to tick 5940
-701 chat: Your game mode has been updated to Creative Mode
-756 in jackpot 4 99 720
-757 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 146 s after the start
-805 bar: §e― 煌楽大通り（ストリップ） ―
-815 screen none in PLAY, 149 s after the start
-841 chat: Battle dimension backup completed.
-940 chat: 【苔台】村が「村」に発展しました（村人5人）
-940 chat: 【北の村】村が「村」に発展しました（村人3人）
-2110 DRAWS jackpot-strip orders 81 a picture, corners 21812, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-2110 DRAWS     15.6 orders      694 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-2110 DRAWS     14.1 orders     5298 corners  VegasTraffic.draw < EventBus.post < EventBus.post
-2110 DRAWS     13.3 orders     4548 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-2110 DRAWS      6.1 orders     2304 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
-2110 DRAWS      4.2 orders     5368 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-2110 DRAWS      3.8 orders      779 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
-2110 DRAWS      3.4 orders      617 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
-2110 DRAWS      3.0 orders      480 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-2110 DRAWS      2.7 orders       11 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-2110 DRAWS      2.3 orders       13 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-2110 DRAWS      1.9 orders      320 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
-2110 DRAWS      1.9 orders       61 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
-2110 DRAWS      1.5 orders        9 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
-2110 DRAWS      1.5 orders      109 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-2110 DRAWS      1.5 orders      603 corners  EntityRenderDispatcher.renderShadow < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog < EntityRenderDispatcher.render
-2110 DRAWS      0.8 orders        4 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
-2110 DRAWS      0.8 orders        9 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
-2110 DRAWS      0.8 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
-2110 DRAWS      0.8 orders      548 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-2110 DRAWS      0.4 orders        2 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-2110 DRAWS      0.4 orders        2 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-2110 DRAWS      0.4 orders        2 corners  SkySeen.ask < MetroFar.ask < EventBus.post
-2110 PERF-WINDOW jackpot-strip 11:46:01.472999594 11:46:21.475662875
-2110 PERF jackpot-strip frame n 168 mean 118.4 p50 111.7 p95 145.7 p99 184.0 worst 271
-2110 PERF jackpot-strip tick n 400 mean 12.0 p50 10.9 p95 21.3 p99 33.0 worst 69
-2110 PERF jackpot-strip garbage render 12 MB/s server 13 MB/s, collections 3 in 67 ms of 20 s, heap 3224 of 10240 MB
-2110 PERF jackpot-strip LandReady.notYet 3
-2110 PERF jackpot-strip StartsReady.spared 0
-2110 PERF jackpot-strip StartsReady.orders 0
-2110 PERF jackpot-strip StartsReady.waited 0
-2110 PERF jackpot-strip BlockSearch.looked 8
-2110 PERF jackpot-strip BlockSearch.nothing 6
-2110 PERF jackpot-strip BlockSearch.notYet 0
-2110 PERF jackpot-strip TemplateRest.told 0
-2110 PERF jackpot-strip entities 43 [villager=18, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, wandering_trader=2, player=1]; drawn E: 10/43, B: 0, SD: 5; particles 5; C: 137/15183 D: 8
-2110 PERF jackpot-strip puffs [DustParticle=5]
-2110 PERF jackpot-strip sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
-2110 PERF jackpot-strip world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-2110 PERF jackpot-strip world jackpot chunks 1849 entities 43 [villager=18, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, wandering_trader=2, player=1]
-2435 DRAWS jackpot-strip-nofar orders 88 a picture, corners 27324, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-2435 DRAWS     14.4 orders     5150 corners  VegasTraffic.draw < EventBus.post < EventBus.post
-2435 DRAWS     13.2 orders     3401 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-2435 DRAWS     12.5 orders      692 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-2435 DRAWS     10.7 orders     3907 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
-2435 DRAWS      5.3 orders      924 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
-2435 DRAWS      4.4 orders     5895 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-2435 DRAWS      3.1 orders       18 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-2435 DRAWS      2.8 orders       13 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-2435 DRAWS      2.8 orders      107 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
-2435 DRAWS      2.2 orders      463 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
-2435 DRAWS      1.9 orders      474 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
-2435 DRAWS      1.9 orders      350 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-2435 DRAWS      1.6 orders       18 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
-2435 DRAWS      1.6 orders        9 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
-2435 DRAWS      1.6 orders        9 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-2435 DRAWS      1.6 orders     1129 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-2435 DRAWS      1.3 orders     6663 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
-2435 DRAWS      1.3 orders        7 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
-2435 DRAWS      1.3 orders      496 corners  EntityRenderDispatcher.renderShadow < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog < EntityRenderDispatcher.render
-2435 DRAWS      0.9 orders        5 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
-2435 DRAWS      0.6 orders        3 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-2435 DRAWS      0.6 orders      248 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
-2435 DRAWS      0.3 orders       37 corners  RoyalRenderer$1.render < RoyalRenderer$1.render < LivingEntityRenderer.render
-2435 DRAWS      0.3 orders       22 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-2435 PERF-WINDOW jackpot-strip-nofar 11:46:22.700192659 11:46:37.704028537
-2435 PERF jackpot-strip-nofar frame n 204 mean 73.2 p50 71.7 p95 88.3 p99 93.9 worst 111
-2435 PERF jackpot-strip-nofar tick n 300 mean 10.2 p50 9.3 p95 17.0 p99 21.6 worst 24
-2435 PERF jackpot-strip-nofar garbage render 17 MB/s server 12 MB/s, collections 0 in 0 ms of 15 s, heap 3700 of 10240 MB
-2435 PERF jackpot-strip-nofar LandReady.notYet 3
-2435 PERF jackpot-strip-nofar StartsReady.spared 0
-2435 PERF jackpot-strip-nofar StartsReady.orders 0
-2435 PERF jackpot-strip-nofar StartsReady.waited 0
-2435 PERF jackpot-strip-nofar BlockSearch.looked 8
-2435 PERF jackpot-strip-nofar BlockSearch.nothing 6
-2435 PERF jackpot-strip-nofar BlockSearch.notYet 0
-2435 PERF jackpot-strip-nofar TemplateRest.told 0
-2435 PERF jackpot-strip-nofar entities 43 [villager=18, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, wandering_trader=2, player=1]; drawn E: 11/43, B: 0, SD: 5; particles 3; C: 137/15183 D: 8
-2435 PERF jackpot-strip-nofar puffs [DustParticle=3]
-2435 PERF jackpot-strip-nofar sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
-2435 PERF jackpot-strip-nofar world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-2435 PERF jackpot-strip-nofar world jackpot chunks 1849 entities 43 [villager=18, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, wandering_trader=2, player=1]
-2450 in jackpot 118 99 660
-2519 chat: 【鈴の村】村が「村」に発展しました（村人8人）
-3750 DRAWS jackpot-casino orders 50 a picture, corners 13539, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-3750 DRAWS     15.2 orders      728 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-3750 DRAWS     13.9 orders     4027 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-3750 DRAWS      4.5 orders     5782 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-3750 DRAWS      2.5 orders       14 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-3750 DRAWS      2.1 orders       11 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-3750 DRAWS      2.1 orders      428 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-3750 DRAWS      1.2 orders        7 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
-3750 DRAWS      1.2 orders        7 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-3750 DRAWS      1.2 orders        7 corners  SkySeen.ask < MetroFar.ask < EventBus.post
-3750 DRAWS      1.2 orders       29 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
-3750 DRAWS      0.8 orders        4 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-3750 DRAWS      0.8 orders        4 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
-3750 DRAWS      0.8 orders       59 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-3750 DRAWS      0.8 orders      590 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-3750 DRAWS      0.8 orders       24 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
-3750 DRAWS      0.4 orders       49 corners  RoyalRenderer$1.render < RoyalRenderer$1.render < LivingEntityRenderer.render
-3750 DRAWS      0.4 orders        2 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
-3750 DRAWS      0.4 orders      812 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
-3750 PERF-WINDOW jackpot-casino 11:47:23.502271095 11:47:43.409673513
-3750 PERF jackpot-casino frame n 156 mean 126.8 p50 124.3 p95 142.8 p99 186.5 worst 213
-3750 PERF jackpot-casino tick n 398 mean 11.4 p50 10.5 p95 21.0 p99 29.0 worst 31
-3750 PERF jackpot-casino garbage render 11 MB/s server 13 MB/s, collections 0 in 0 ms of 20 s, heap 4452 of 10240 MB
-3750 PERF jackpot-casino LandReady.notYet 3
-3750 PERF jackpot-casino StartsReady.spared 0
-3750 PERF jackpot-casino StartsReady.orders 0
-3750 PERF jackpot-casino StartsReady.waited 0
-3750 PERF jackpot-casino BlockSearch.looked 8
-3750 PERF jackpot-casino BlockSearch.nothing 6
-3750 PERF jackpot-casino BlockSearch.notYet 0
-3750 PERF jackpot-casino TemplateRest.told 0
-3750 PERF jackpot-casino entities 29 [villager=20, kingdom_guard=5, text_display=2, player=1, wandering_trader=1]; drawn E: 2/29, B: 0, SD: 5; particles 1; C: 213/15183 D: 8
-3750 PERF jackpot-casino puffs [EndRodParticle=1]
-3750 PERF jackpot-casino sodium [Pools: Geometry 25/57 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
-3750 PERF jackpot-casino world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-3750 PERF jackpot-casino world jackpot chunks 1849 entities 33 [villager=23, kingdom_guard=5, text_display=2, player=1, trigger=1, wandering_trader=1]
-4075 DRAWS jackpot-casino-nofar orders 48 a picture, corners 11149, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-4075 DRAWS     15.9 orders      328 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-4075 DRAWS     15.4 orders     1933 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-4075 DRAWS      9.3 orders       55 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-4075 DRAWS      3.1 orders      222 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-4075 DRAWS      0.9 orders        4 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-4075 DRAWS      0.9 orders        5 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-4075 DRAWS      0.9 orders        7 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-4075 DRAWS      0.9 orders      164 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-4075 DRAWS      0.4 orders        2 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-4075 DRAWS      0.4 orders      317 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-4075 DRAWS      0.4 orders        5 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
-4075 PERF-WINDOW jackpot-casino-nofar 11:47:44.656837183 11:47:59.687061860
-4075 PERF jackpot-casino-nofar frame n 145 mean 103.0 p50 99.8 p95 118.7 p99 142.3 worst 170
-4075 PERF jackpot-casino-nofar tick n 300 mean 10.2 p50 9.1 p95 18.7 p99 27.4 worst 29
-4075 PERF jackpot-casino-nofar garbage render 12 MB/s server 13 MB/s, collections 1 in 41 ms of 15 s, heap 3094 of 10240 MB
-4075 PERF jackpot-casino-nofar LandReady.notYet 3
-4075 PERF jackpot-casino-nofar StartsReady.spared 0
-4075 PERF jackpot-casino-nofar StartsReady.orders 0
-4075 PERF jackpot-casino-nofar StartsReady.waited 0
-4075 PERF jackpot-casino-nofar BlockSearch.looked 8
-4075 PERF jackpot-casino-nofar BlockSearch.nothing 6
-4075 PERF jackpot-casino-nofar BlockSearch.notYet 0
-4075 PERF jackpot-casino-nofar TemplateRest.told 0
-4075 PERF jackpot-casino-nofar entities 29 [villager=20, kingdom_guard=5, text_display=2, player=1, wandering_trader=1]; drawn E: 2/29, B: 0, SD: 5; particles 3; C: 213/15183 D: 8
-4075 PERF jackpot-casino-nofar puffs [EndRodParticle=3]
-4075 PERF jackpot-casino-nofar sodium [Pools: Geometry 25/57 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
-4075 PERF jackpot-casino-nofar world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-4075 PERF jackpot-casino-nofar world jackpot chunks 1849 entities 34 [villager=24, kingdom_guard=5, text_display=2, player=1, trigger=1, wandering_trader=1]
-4090 in jackpot -24 112 556
-5390 DRAWS jackpot-lake orders 57 a picture, corners 33157, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-5390 DRAWS     14.8 orders     4667 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-5390 DRAWS     14.5 orders      567 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-5390 DRAWS      7.9 orders     2845 corners  VegasTraffic.draw < EventBus.post < EventBus.post
-5390 DRAWS      4.6 orders     5147 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-5390 DRAWS      3.8 orders      899 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-5390 DRAWS      2.2 orders        9 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-5390 DRAWS      1.9 orders       11 corners  SkySeen.ask < MetroFar.ask < EventBus.post
-5390 DRAWS      1.1 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
-5390 DRAWS      1.1 orders        6 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
-5390 DRAWS      1.1 orders        6 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-5390 DRAWS      1.1 orders       78 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-5390 DRAWS      0.8 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
-5390 DRAWS      0.8 orders      590 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-5390 DRAWS      0.5 orders        3 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-5390 DRAWS      0.5 orders        3 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-5390 DRAWS      0.5 orders     9211 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
-5390 PERF-WINDOW jackpot-lake 11:48:45.450453434 11:49:05.449668516
-5390 PERF jackpot-lake frame n 234 mean 85.1 p50 83.4 p95 97.5 p99 117.8 worst 131
-5390 PERF jackpot-lake tick n 400 mean 4.4 p50 3.6 p95 7.9 p99 10.5 worst 12
-5390 PERF jackpot-lake garbage render 22 MB/s server 5 MB/s, collections 0 in 0 ms of 20 s, heap 3805 of 10240 MB
-5390 PERF jackpot-lake LandReady.notYet 3
-5390 PERF jackpot-lake StartsReady.spared 0
-5390 PERF jackpot-lake StartsReady.orders 0
-5390 PERF jackpot-lake StartsReady.waited 0
-5390 PERF jackpot-lake BlockSearch.looked 8
-5390 PERF jackpot-lake BlockSearch.nothing 6
-5390 PERF jackpot-lake BlockSearch.notYet 0
-5390 PERF jackpot-lake TemplateRest.told 0
-5390 PERF jackpot-lake entities 1 [player=1]; drawn E: 0/1, B: 0, SD: 5; particles 0; C: 97/15183 D: 8
-5390 PERF jackpot-lake puffs []
-5390 PERF jackpot-lake sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
-5390 PERF jackpot-lake world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-5390 PERF jackpot-lake world jackpot chunks 1849 entities 2 [player=1, trigger=1]
-5715 DRAWS jackpot-lake-nofar orders 56 a picture, corners 29027, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
-5715 DRAWS     15.0 orders     3987 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
-5715 DRAWS     15.0 orders      756 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
-5715 DRAWS     10.6 orders     3862 corners  VegasTraffic.draw < EventBus.post < EventBus.post
-5715 DRAWS      4.4 orders     2183 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
-5715 DRAWS      2.1 orders       12 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
-5715 DRAWS      1.8 orders      132 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
-5715 DRAWS      1.6 orders        5 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
-5715 DRAWS      1.4 orders        8 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
-5715 DRAWS      1.2 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
-5715 DRAWS      0.9 orders        5 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
-5715 DRAWS      0.7 orders        4 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
-5715 DRAWS      0.7 orders    11917 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
-5715 DRAWS      0.5 orders        2 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdb72e3e$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
-5715 DRAWS      0.5 orders       33 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
-5715 DRAWS      0.2 orders      165 corners  MetroFar.glow < MetroFar.draw < EventBus.post
-5715 PERF-WINDOW jackpot-lake-nofar 11:49:06.646193035 11:49:21.675870349
-5715 PERF jackpot-lake-nofar frame n 278 mean 53.9 p50 52.2 p95 64.2 p99 74.8 worst 80
-5715 PERF jackpot-lake-nofar tick n 300 mean 4.7 p50 4.6 p95 7.8 p99 8.8 worst 12
-5715 PERF jackpot-lake-nofar garbage render 26 MB/s server 5 MB/s, collections 0 in 0 ms of 15 s, heap 4313 of 10240 MB
-5715 PERF jackpot-lake-nofar LandReady.notYet 3
-5715 PERF jackpot-lake-nofar StartsReady.spared 0
-5715 PERF jackpot-lake-nofar StartsReady.orders 0
-5715 PERF jackpot-lake-nofar StartsReady.waited 0
-5715 PERF jackpot-lake-nofar BlockSearch.looked 8
-5715 PERF jackpot-lake-nofar BlockSearch.nothing 6
-5715 PERF jackpot-lake-nofar BlockSearch.notYet 0
-5715 PERF jackpot-lake-nofar TemplateRest.told 0
-5715 PERF jackpot-lake-nofar entities 1 [player=1]; drawn E: 0/1, B: 0, SD: 5; particles 3139; C: 97/15183 D: 8
-5715 PERF jackpot-lake-nofar puffs [PlayerCloudParticle=2664, EndRodParticle=475]
-5715 PERF jackpot-lake-nofar sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
-5715 PERF jackpot-lake-nofar world overworld chunks 841 entities 77 [item=42, pixie=6, sheep=5, zombie=4, bat=3, creeper=3, skeleton=3, spider=3, axolotl=2, amethyst_crab=1]
-5715 PERF jackpot-lake-nofar world jackpot chunks 1849 entities 2 [player=1, trigger=1]
-6170 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
-6170 OMOSA 画面：平均 11.7 FPS、遅いほう1% 8.2 FPS、いちばん長い1コマ 130ms
-6170 OMOSA 1コマの内わけ：全体 85.8ms ／ CPU 63.5ms ／ GPU 73.6ms
-6170 OMOSA ワールドの計算：1ティック 平均 4.1ms、最大 10.0ms
-6170 OMOSA メモリ：3066〜4825 ／ 割り当て 10240MB、片付け 1回 35ms
-6170 OMOSA 画面側の重い順：手と武器を描く 37%、そのほかの描画 22%、そのほか 16%、土地を描く 8%、画面の切り替え待ち（GPU・垂直同期） 7%、粒と煙を描く 3%
-6170 OMOSA 画面側のMOD：Epic Fight 38%、Sodium 25%、OROR Reborn — 41 Supreme Entities 20%、Ares HUD 2%、Awakened 1%、Superb Warfare 1%、Alex's Caves 0%、Architectury 0%、ChatPlus 0%、Mahou Tsukai 0%
-6170 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 7%、Friends&Foes 5%、Timeless & Classics Guns: Zero 4%、Ponder 3%、Superb Warfare 3%、Sophisticated Backpacks 2%、FancyMenu 2%、Architectury 2%、Awakened 2%、Epic Fight 2%
-6170 OMOSA まわりの生き物：1体（player 1）、粒 780
-6170 OMOSA 場所：oror_supreme_bosses:jackpot -24, 112, 556
-6170 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6973P-C ／ 画面 1600x900
-6170 OMOSA PC全体：メモリ 15982MB（空き 890MB）、CPU 全体 76%（このゲーム 72%）、4スレッド
-6170 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
-6170 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
-6170 screenshot omosa_jackpot
-6184 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 9 before 2395 ns now 46 ns, asked the short way 794592
-6184 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 159 ns now 21 ns, asked the short way 0
-6184 ITEMS minecraft:overworld 42
-6184 ITEMS  minecraft:moss_carpet 22 at 163,29,-205/3 161,24,-204/0 169,24,-204/0 174,23,-204/0 174,22,-205/0 175,22,-204/0 176,22,-204/0
-6184 ITEMS  minecraft:azalea 4 at 160,24,-203/0 172,23,-205/0 173,23,-204/0 166,8,-223/0
-6184 ITEMS  minecraft:wheat_seeds 3 at 165,26,-204/0 171,23,-205/0 166,9,-221/0
-6184 ITEMS  minecraft:flowering_azalea 3 at 160,24,-204/9 157,24,-202/243 166,9,-217/0
-6184 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
-6184 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
-6184 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
-6184 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
-6184 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
-6184 ITEMS  minecraft:book 1 at 125,56,-213/-32768
-6184 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
-6184 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
-6184 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
-6184 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
-6184 FAR-SYNC spared 0 held 0 sent 3641 guns 0
-6184 SKY-SEEN the far city left out of 0 pictures
-6190 heavy: done
-6690 finished: complete (heavy jackpot)
+470 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 81 s after the start
+571 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 93 s after the start
+601 stand seed villagercraft-stand
+631 press selectWorld.create
+632 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 95 s after the start
+732 screenshot popup_ConfirmScreen
+732 press gui.yes
+733 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 153 s after the start
+765 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 155 s after the start
+765 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+765 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+765 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+765 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+765 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+775 chat: OrorTester has made the advancement [Suit Up]
+775 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+775 chat: OrorTester has made the advancement [Ice and Fire]
+805 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+806 screen none in LOADING, 175 s after the start
+809 heavy jackpot: planned to tick 5940
+815 chat: Your game mode has been updated to Creative Mode
+869 in jackpot 4 99 720
+870 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 178 s after the start
+962 bar: §e― 煌楽大通り（ストリップ） ―
+970 screenshot popup_ReceivingLevelScreen
+971 screen none in PLAY, 183 s after the start
+1026 chat: Battle dimension backup completed.
+1149 chat: 【風ヶ原】村が「村」に発展しました（村人7人）
+1149 chat: 【月沢】村が「村」に発展しました（村人5人）
+2267 DRAWS jackpot-strip orders 77 a picture, corners 20630, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2267 DRAWS     16.4 orders     5967 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+2267 DRAWS     13.9 orders      596 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2267 DRAWS     13.1 orders     3301 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2267 DRAWS      5.9 orders     2334 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+2267 DRAWS      4.2 orders     5932 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2267 DRAWS      2.9 orders       17 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2267 DRAWS      2.5 orders      560 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2267 DRAWS      2.1 orders       12 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2267 DRAWS      2.1 orders       12 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+2267 DRAWS      2.1 orders      439 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2267 DRAWS      2.1 orders       53 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2267 DRAWS      2.1 orders      424 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2267 DRAWS      1.7 orders        8 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2267 DRAWS      1.7 orders      121 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2267 DRAWS      1.3 orders        7 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2267 DRAWS      1.3 orders      909 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+2267 DRAWS      0.8 orders        5 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2267 DRAWS      0.8 orders        5 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mde9551c$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2267 DRAWS      0.4 orders        7 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2267 PERF-WINDOW jackpot-strip 12:16:07.942437279 12:16:28.017811582
+2267 PERF jackpot-strip frame n 152 mean 131.3 p50 127.8 p95 152.9 p99 181.0 worst 195
+2267 PERF jackpot-strip sky points 597783, city left out so far 0
+2267 PERF jackpot-strip tick n 402 mean 13.0 p50 11.3 p95 23.2 p99 30.3 worst 75
+2267 PERF jackpot-strip garbage render 11 MB/s server 13 MB/s, collections 0 in 0 ms of 20 s, heap 3853 of 10240 MB
+2267 PERF jackpot-strip LandReady.notYet 3
+2267 PERF jackpot-strip StartsReady.spared 0
+2267 PERF jackpot-strip StartsReady.orders 0
+2267 PERF jackpot-strip StartsReady.waited 0
+2267 PERF jackpot-strip BlockSearch.looked 7
+2267 PERF jackpot-strip BlockSearch.nothing 4
+2267 PERF jackpot-strip BlockSearch.notYet 0
+2267 PERF jackpot-strip TemplateRest.told 0
+2267 PERF jackpot-strip entities 44 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, player=1, wandering_trader=1]; drawn E: 8/44, B: 0, SD: 5; particles 1; C: 137/15183 D: 8
+2267 PERF jackpot-strip puffs [DustParticle=1]
+2267 PERF jackpot-strip sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2267 PERF jackpot-strip world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+2267 PERF jackpot-strip world jackpot chunks 1849 entities 44 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, player=1, wandering_trader=1]
+2592 DRAWS jackpot-strip-nofar orders 78 a picture, corners 20988, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2592 DRAWS     15.9 orders     5676 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+2592 DRAWS     14.7 orders     5287 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2592 DRAWS     14.3 orders      677 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2592 DRAWS      4.8 orders     1888 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+2592 DRAWS      4.0 orders     9318 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2592 DRAWS      3.6 orders      641 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+2592 DRAWS      3.6 orders      107 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2592 DRAWS      3.2 orders      591 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2592 DRAWS      2.4 orders       14 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2592 DRAWS      1.6 orders        9 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mde9551c$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2592 DRAWS      1.6 orders      243 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2592 DRAWS      1.2 orders        6 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2592 DRAWS      1.2 orders      228 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2592 DRAWS      1.2 orders       11 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2592 DRAWS      1.2 orders        7 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2592 DRAWS      1.2 orders      858 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+2592 DRAWS      0.8 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2592 DRAWS      0.8 orders       57 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2592 DRAWS      0.4 orders        2 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2592 DRAWS      0.4 orders        2 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2592 PERF-WINDOW jackpot-strip-nofar 12:16:29.233484814 12:16:44.201930564
+2592 PERF jackpot-strip-nofar frame n 161 mean 92.5 p50 85.1 p95 118.4 p99 168.8 worst 171
+2592 PERF jackpot-strip-nofar sky points 597783, city left out so far 0
+2592 PERF jackpot-strip-nofar tick n 299 mean 12.8 p50 11.7 p95 21.8 p99 32.6 worst 35
+2592 PERF jackpot-strip-nofar garbage render 14 MB/s server 13 MB/s, collections 2 in 65 ms of 15 s, heap 3364 of 10240 MB
+2592 PERF jackpot-strip-nofar LandReady.notYet 3
+2592 PERF jackpot-strip-nofar StartsReady.spared 0
+2592 PERF jackpot-strip-nofar StartsReady.orders 0
+2592 PERF jackpot-strip-nofar StartsReady.waited 0
+2592 PERF jackpot-strip-nofar BlockSearch.looked 7
+2592 PERF jackpot-strip-nofar BlockSearch.nothing 4
+2592 PERF jackpot-strip-nofar BlockSearch.notYet 0
+2592 PERF jackpot-strip-nofar TemplateRest.told 0
+2592 PERF jackpot-strip-nofar entities 44 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, player=1, wandering_trader=1]; drawn E: 8/44, B: 0, SD: 5; particles 3; C: 137/15183 D: 8
+2592 PERF jackpot-strip-nofar puffs [DustParticle=3]
+2592 PERF jackpot-strip-nofar sodium [Pools: Geometry 6/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00020 SNR=00000 STA=00005 DYN=00046 (DIR=00)]
+2592 PERF jackpot-strip-nofar world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+2592 PERF jackpot-strip-nofar world jackpot chunks 1849 entities 44 [villager=20, block_display=6, kingdom_guard=5, interaction=3, item_display=3, text_display=3, trigger=2, player=1, wandering_trader=1]
+2607 in jackpot 118 99 660
+2733 chat: 【樺崎】村が「村」に発展しました（村人3人）
+3330 chat: 【鈴の村】村が「村」に発展しました（村人9人）
+3907 DRAWS jackpot-casino orders 53 a picture, corners 16669, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+3907 DRAWS     15.5 orders     3951 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3907 DRAWS     15.5 orders      458 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3907 DRAWS      5.2 orders     7268 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3907 DRAWS      2.1 orders        8 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3907 DRAWS      2.1 orders       80 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+3907 DRAWS      2.1 orders       12 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3907 DRAWS      2.1 orders     1226 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+3907 DRAWS      1.5 orders        9 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+3907 DRAWS      1.0 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3907 DRAWS      1.0 orders        6 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mde9551c$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3907 DRAWS      1.0 orders     2043 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+3907 DRAWS      1.0 orders       74 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3907 DRAWS      0.5 orders     2740 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+3907 DRAWS      0.5 orders        3 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3907 DRAWS      0.5 orders       61 corners  RoyalRenderer$1.render < RoyalRenderer$1.render < LivingEntityRenderer.render
+3907 DRAWS      0.5 orders        3 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3907 DRAWS      0.5 orders        3 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+3907 DRAWS      0.5 orders      371 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+3907 DRAWS      0.5 orders       15 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+3907 PERF-WINDOW jackpot-casino 12:17:29.978075698 12:17:50.073589083
+3907 PERF jackpot-casino frame n 124 mean 160.9 p50 155.7 p95 179.1 p99 197.5 worst 210
+3907 PERF jackpot-casino sky points 8853, city left out so far 0
+3907 PERF jackpot-casino tick n 402 mean 11.5 p50 10.3 p95 20.3 p99 30.8 worst 43
+3907 PERF jackpot-casino garbage render 10 MB/s server 12 MB/s, collections 0 in 0 ms of 20 s, heap 4204 of 10240 MB
+3907 PERF jackpot-casino LandReady.notYet 3
+3907 PERF jackpot-casino StartsReady.spared 0
+3907 PERF jackpot-casino StartsReady.orders 0
+3907 PERF jackpot-casino StartsReady.waited 0
+3907 PERF jackpot-casino BlockSearch.looked 7
+3907 PERF jackpot-casino BlockSearch.nothing 4
+3907 PERF jackpot-casino BlockSearch.notYet 0
+3907 PERF jackpot-casino TemplateRest.told 0
+3907 PERF jackpot-casino entities 31 [villager=16, kingdom_guard=5, wandering_trader=5, text_display=2, trigger=2, player=1]; drawn E: 3/31, B: 0, SD: 5; particles 6; C: 213/15183 D: 8
+3907 PERF jackpot-casino puffs [DustParticle=4, EndRodParticle=2]
+3907 PERF jackpot-casino sodium [Pools: Geometry 25/56 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
+3907 PERF jackpot-casino world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+3907 PERF jackpot-casino world jackpot chunks 1849 entities 33 [villager=16, kingdom_guard=6, wandering_trader=5, trigger=3, text_display=2, player=1]
+4232 DRAWS jackpot-casino-nofar orders 52 a picture, corners 17347, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+4232 DRAWS     16.3 orders     1012 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+4232 DRAWS     12.8 orders     1556 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+4232 DRAWS      4.7 orders    16344 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+4232 DRAWS      3.5 orders       20 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+4232 DRAWS      3.5 orders       20 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+4232 DRAWS      3.5 orders      251 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+4232 DRAWS      2.9 orders    15447 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+4232 DRAWS      2.9 orders       17 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+4232 DRAWS      0.6 orders        4 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+4232 DRAWS      0.6 orders        3 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+4232 DRAWS      0.6 orders       17 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+4232 PERF-WINDOW jackpot-casino-nofar 12:17:51.293606045 12:18:06.182366919
+4232 PERF jackpot-casino-nofar frame n 110 mean 134.1 p50 128.4 p95 156.5 p99 171.6 worst 175
+4232 PERF jackpot-casino-nofar sky points 8853, city left out so far 0
+4232 PERF jackpot-casino-nofar tick n 298 mean 11.3 p50 9.3 p95 22.7 p99 31.8 worst 45
+4232 PERF jackpot-casino-nofar garbage render 11 MB/s server 12 MB/s, collections 0 in 0 ms of 15 s, heap 4584 of 10240 MB
+4232 PERF jackpot-casino-nofar LandReady.notYet 3
+4232 PERF jackpot-casino-nofar StartsReady.spared 0
+4232 PERF jackpot-casino-nofar StartsReady.orders 0
+4232 PERF jackpot-casino-nofar StartsReady.waited 0
+4232 PERF jackpot-casino-nofar BlockSearch.looked 7
+4232 PERF jackpot-casino-nofar BlockSearch.nothing 4
+4232 PERF jackpot-casino-nofar BlockSearch.notYet 0
+4232 PERF jackpot-casino-nofar TemplateRest.told 0
+4232 PERF jackpot-casino-nofar entities 31 [villager=16, kingdom_guard=5, wandering_trader=5, text_display=2, trigger=2, player=1]; drawn E: 3/31, B: 0, SD: 5; particles 3; C: 213/15183 D: 8
+4232 PERF jackpot-casino-nofar puffs [DustParticle=2, EndRodParticle=1]
+4232 PERF jackpot-casino-nofar sodium [Pools: Geometry 25/56 MiB, Index 0/4 MiB (11 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G011/D000, N=00043 SNR=00006 STA=00014 DYN=00145 (DIR=00)]
+4232 PERF jackpot-casino-nofar world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+4232 PERF jackpot-casino-nofar world jackpot chunks 1849 entities 33 [villager=16, kingdom_guard=6, wandering_trader=5, trigger=3, text_display=2, player=1]
+4247 in jackpot -24 112 556
+5547 DRAWS jackpot-lake orders 57 a picture, corners 35972, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+5547 DRAWS     14.8 orders      776 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+5547 DRAWS     13.1 orders     3328 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+5547 DRAWS     10.1 orders     3718 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+5547 DRAWS      3.0 orders     1599 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5547 DRAWS      2.7 orders       14 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+5547 DRAWS      2.7 orders      731 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+5547 DRAWS      2.0 orders       12 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mde9551c$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+5547 DRAWS      1.7 orders       10 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+5547 DRAWS      1.7 orders       10 corners  SkySeen.ask < MetroFar.ask < EventBus.post
+5547 DRAWS      1.3 orders      970 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+5547 DRAWS      1.0 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+5547 DRAWS      1.0 orders        6 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+5547 DRAWS      1.0 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+5547 DRAWS      0.7 orders    15820 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5547 DRAWS      0.3 orders        2 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+5547 DRAWS      0.3 orders       24 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+5547 PERF-WINDOW jackpot-lake 12:18:51.954671456 12:19:11.962187755
+5547 PERF jackpot-lake frame n 190 mean 104.6 p50 102.2 p95 123.0 p99 140.8 worst 143
+5547 PERF jackpot-lake sky points 983477, city left out so far 0
+5547 PERF jackpot-lake tick n 400 mean 4.9 p50 4.1 p95 9.2 p99 10.7 worst 13
+5547 PERF jackpot-lake garbage render 22 MB/s server 5 MB/s, collections 0 in 0 ms of 20 s, heap 4877 of 10240 MB
+5547 PERF jackpot-lake LandReady.notYet 11
+5547 PERF jackpot-lake StartsReady.spared 0
+5547 PERF jackpot-lake StartsReady.orders 0
+5547 PERF jackpot-lake StartsReady.waited 0
+5547 PERF jackpot-lake BlockSearch.looked 7
+5547 PERF jackpot-lake BlockSearch.nothing 4
+5547 PERF jackpot-lake BlockSearch.notYet 0
+5547 PERF jackpot-lake TemplateRest.told 0
+5547 PERF jackpot-lake entities 2 [player=1, trigger=1]; drawn E: 0/2, B: 0, SD: 5; particles 1136; C: 97/15183 D: 8
+5547 PERF jackpot-lake puffs [PlayerCloudParticle=822, EndRodParticle=314]
+5547 PERF jackpot-lake sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
+5547 PERF jackpot-lake world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+5547 PERF jackpot-lake world jackpot chunks 1849 entities 4 [trigger=3, player=1]
+5872 DRAWS jackpot-lake-nofar orders 56 a picture, corners 25281, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+5872 DRAWS     14.3 orders      778 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+5872 DRAWS     13.5 orders     4828 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+5872 DRAWS     10.4 orders     3769 corners  VegasTraffic.draw < EventBus.post < EventBus.post
+5872 DRAWS      3.6 orders     2652 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5872 DRAWS      2.8 orders       16 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+5872 DRAWS      2.2 orders       11 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+5872 DRAWS      2.0 orders      397 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+5872 DRAWS      1.4 orders        8 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mde9551c$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+5872 DRAWS      1.4 orders     1010 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+5872 DRAWS      1.1 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+5872 DRAWS      0.8 orders        5 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+5872 DRAWS      0.8 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+5872 DRAWS      0.8 orders       60 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+5872 DRAWS      0.6 orders     5362 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5872 DRAWS      0.6 orders        3 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+5872 PERF-WINDOW jackpot-lake-nofar 12:19:13.225950268 12:19:28.201051447
+5872 PERF jackpot-lake-nofar frame n 228 mean 65.3 p50 63.5 p95 76.0 p99 81.1 worst 154
+5872 PERF jackpot-lake-nofar sky points 983477, city left out so far 0
+5872 PERF jackpot-lake-nofar tick n 300 mean 4.5 p50 3.8 p95 8.3 p99 10.3 worst 12
+5872 PERF jackpot-lake-nofar garbage render 23 MB/s server 5 MB/s, collections 1 in 86 ms of 15 s, heap 3030 of 10240 MB
+5872 PERF jackpot-lake-nofar LandReady.notYet 11
+5872 PERF jackpot-lake-nofar StartsReady.spared 0
+5872 PERF jackpot-lake-nofar StartsReady.orders 0
+5872 PERF jackpot-lake-nofar StartsReady.waited 0
+5872 PERF jackpot-lake-nofar BlockSearch.looked 7
+5872 PERF jackpot-lake-nofar BlockSearch.nothing 4
+5872 PERF jackpot-lake-nofar BlockSearch.notYet 0
+5872 PERF jackpot-lake-nofar TemplateRest.told 0
+5872 PERF jackpot-lake-nofar entities 2 [player=1, trigger=1]; drawn E: 0/2, B: 0, SD: 5; particles 3316; C: 97/15183 D: 8
+5872 PERF jackpot-lake-nofar puffs [PlayerCloudParticle=2867, EndRodParticle=449]
+5872 PERF jackpot-lake-nofar sodium [Pools: Geometry 5/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=02 TrS=G030/D000, N=00047 SNR=00000 STA=00001 DYN=00024 (DIR=00)]
+5872 PERF jackpot-lake-nofar world overworld chunks 841 entities 74 [item=41, pixie=6, sheep=5, bat=3, creeper=3, skeleton=3, squid=3, zombie=3, glow_squid=2, amethyst_crab=1]
+5872 PERF jackpot-lake-nofar world jackpot chunks 1849 entities 4 [trigger=3, player=1]
+6327 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
+6327 OMOSA 画面：平均 9.6 FPS、遅いほう1% 7.0 FPS、いちばん長い1コマ 150ms
+6327 OMOSA 1コマの内わけ：全体 104ms ／ CPU 86.6ms ／ GPU 89.5ms
+6327 OMOSA ワールドの計算：1ティック 平均 4.1ms、最大 9.8ms
+6327 OMOSA メモリ：3064〜3598 ／ 割り当て 10240MB、片付け 0回 0ms
+6327 OMOSA 画面側の重い順：手と武器を描く 35%、そのほかの描画 20%、体力や地図などの表示 14%、土地を描く 9%、画面の切り替え待ち（GPU・垂直同期） 6%、そのほか 5%
+6327 OMOSA 画面側のMOD：Epic Fight 36%、OROR Reborn — 41 Supreme Entities 19%、Sodium 15%、Ares HUD 7%、Superb Warfare 5%、Awakened 2%、Curios API 1%、Alex's Caves 1%、Create 0%、Xaero's World Map 0%
+6327 OMOSA ワールド側のMOD：Friends&Foes 10%、Superb Warfare 5%、FTB Essentials 3%、Epic Fight 3%、Placebo 3%、macabre 2%、OROR Reborn — 41 Supreme Entities 2%、ModernFix 2%、Iron's Spells 'n Spellbooks 1%、P1nero's Battle Field1 1%
+6327 OMOSA まわりの生き物：2体（trigger 1、player 1）、粒 4431
+6327 OMOSA 場所：oror_supreme_bosses:jackpot -24, 112, 556
+6327 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x INTEL(R) XEON(R) PLATINUM 8573C ／ 画面 1600x900
+6327 OMOSA PC全体：メモリ 15982MB（空き 269MB）、CPU 全体 77%（このゲーム 68%）、4スレッド
+6327 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+6327 OMOSA 判定：原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る、画面を小さくする。PCの空きメモリが 269MB だけ → ほかのアプリを閉じる
+6327 screenshot omosa_jackpot
+6344 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 9 before 3396 ns now 34 ns, asked the short way 733281
+6344 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 197 ns now 25 ns, asked the short way 0
+6344 ITEMS minecraft:overworld 41
+6344 ITEMS  minecraft:moss_carpet 22 at 163,29,-205/0 161,24,-204/0 169,24,-204/0 174,23,-204/0 174,22,-205/0 175,22,-204/0 176,22,-204/0
+6344 ITEMS  minecraft:azalea 4 at 160,24,-203/0 172,23,-205/0 173,23,-204/0 166,8,-223/0
+6344 ITEMS  minecraft:wheat_seeds 3 at 162,24,-204/0 173,23,-205/0 164,8,-225/0
+6344 ITEMS  minecraft:flowering_azalea 2 at 156,23,-201/214 166,9,-217/0
+6344 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+6344 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+6344 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+6344 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+6344 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+6344 ITEMS  minecraft:book 1 at 125,56,-213/-32768
+6344 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
+6344 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
+6344 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
+6344 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
+6344 FAR-SYNC spared 0 held 0 sent 3615 guns 0
+6344 SKY-SEEN the far city left out of 0 pictures
+6347 heavy: done
+6847 finished: complete (heavy jackpot)
