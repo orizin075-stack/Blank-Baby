@@ -263,7 +263,15 @@ public final class SkyRaidTest {
                     r.failed.add("nothing was taken");
                 }
                 if (alive < 9) {
-                    r.failed.add("villagers hurt: " + alive + " of 10 left");
+                    StringBuilder by = new StringBuilder();
+                    for (Entity x : r.folk) {
+                        var d = x.isAlive() || !(x instanceof net.minecraft.world.entity.LivingEntity v) ? null : v.getLastDamageSource();
+                        if (!x.isAlive()) {
+                            by.append(' ').append(d == null ? String.valueOf(x.getRemovalReason()) : d.getMsgId() + "/" + (d.getEntity() == null ? "-" : EntityType.getKey(d.getEntity().getType()).getPath()) + "/" + (d.getDirectEntity() == null ? "-" : EntityType.getKey(d.getDirectEntity().getType()).getPath())
+                                + "@" + x.blockPosition().toShortString().replace(", ", " "));
+                        }
+                    }
+                    r.failed.add("villagers hurt: " + alive + " of 10 left:" + by);
                 }
                 if (!r.ship.isRemoved()) {
                     r.failed.add("she did not go");
