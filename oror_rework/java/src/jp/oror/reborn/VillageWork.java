@@ -355,6 +355,9 @@ public final class VillageWork {
      * field), not by a door; with roomy, nothing solid beside it either.
      */
     private static boolean free(ServerLevel sl, BlockPos p, boolean roomy) {
+        if (!sl.hasChunksAt(p.offset(-1, 0, -1), p.offset(1, 0, 1))) {
+            return false;                                               // (r119, seen: what lay beside it was land still being made, and the whole server waited for it)
+        }
         if (!sl.getBlockState(p).canBeReplaced() || !sl.getBlockState(p.above()).canBeReplaced() || !sl.getFluidState(p).isEmpty()) {
             return false;
         }

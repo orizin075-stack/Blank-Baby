@@ -608,6 +608,9 @@ public final class VillagerLife {
     }
 
     static boolean naturalTree(ServerLevel sl, BlockPos p) {
+        if (!sl.hasChunksAt(p.offset(-2, 0, -2), p.offset(2, 0, 2))) {
+            return false;                                               // (r119: no waiting for land that is still being made)
+        }
         BlockPos base = p;
 
         for (int i = 0; i < 32 && sl.getBlockState(base.below()).is(BlockTags.LOGS); i++) {
