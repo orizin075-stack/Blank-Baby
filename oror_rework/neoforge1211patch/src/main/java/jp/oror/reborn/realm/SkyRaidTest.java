@@ -65,6 +65,16 @@ public final class SkyRaidTest {
     private SkyRaidTest() {
     }
 
+    /** Who died of what, while it runs. */
+    private static final java.util.Map<UUID, String> DIED = new java.util.HashMap<>();
+
+    @SubscribeEvent
+    public static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (run != null && e.getEntity() instanceof net.minecraft.world.entity.npc.AbstractVillager) {
+            DIED.put(e.getEntity().getUUID(), e.getSource().getMsgId() + "/" + e.getSource().getEntity() + "/" + e.getSource().getDirectEntity());
+        }
+    }
+
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("plundertest").requires(s -> s.hasPermission(2)).executes(c -> {
@@ -267,9 +277,8 @@ public final class SkyRaidTest {
                 if (alive < 9) {
                     StringBuilder by = new StringBuilder();
                     for (Entity x : r.folk) {
-                        var d = x.isAlive() || !(x instanceof net.minecraft.world.entity.LivingEntity v) ? null : v.getLastDamageSource();
                         if (!x.isAlive()) {
-                            String why = d == null ? String.valueOf(x.getRemovalReason()) : d.getMsgId() + "/" + d.getEntity() + "/" + d.getDirectEntity();
+                            String why = DIED.getOrDefault(x.getUUID(), String.valueOf(x.getRemovalReason()));
                             by.append(' ').append(why.replace('"', '\'')).append('@').append(x.blockPosition().toShortString());
                         }
                     }
