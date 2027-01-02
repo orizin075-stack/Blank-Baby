@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * (r120; measured in the capital: a tenth of what the client reckons at each tick, and a thirtieth of the server's) Superb Warfare's machines sent everything that lies in all their guns to everybody at every tick, whether anything had changed or not,
- * and the client put it all together anew each time. Each gun counts its own changes; it is sent now when one of these counts has moved, and once in two seconds in any case. (What a player sees of it, its shots, its heat, its rounds, comes as soon as before.)
+ * and the client put it all together anew each time. It is sent now when something that one of the guns keeps has changed, and once in two seconds in any case. (What a player sees of it, its shots, its heat, its rounds, comes as soon as before.)
  */
 @Pseudo
 @Mixin(targets = "com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity", remap = false)
@@ -59,7 +59,7 @@ public abstract class VehicleSyncMixin implements FarSync.News {
     private static long oror$sum(Map<?, GunData> guns) {
         long h = 17;
         for (GunData g : guns.values()) {
-            h = ((h * 31 + System.identityHashCode(g)) * 31 + g.nbtVersion.getStructural()) * 31 + g.nbtVersion.getState();
+            h = (h * 31 + System.identityHashCode(g)) * 1000003 + g.tag.hashCode();             // (its own count of changes moves at every tick, whether anything changed or not; what it keeps does not)
         }
         return h;
     }

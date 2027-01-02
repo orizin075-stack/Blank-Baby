@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 
 /**
- * (r120; measured: with its 168 turrets the capital paid for this on both sides, every tick) Superb Warfare tells every player at every tick of every one of its machines in the world, for its radar and its marks: where it is, whither it looks, what
+ * (r120; measured: the capital with its turrets paid for this on both sides, every tick) Superb Warfare tells every player at every tick of every one of its machines in the world, for its radar and its marks: where it is, whither it looks, what
  * lies in its guns. A turret at rest was written down anew and sent twenty times a second, and the client read each such letter as if a new machine had come. Now one in whom nothing has changed is written down once a second and told five times a second,
  * as is one that the player sees with his own eyes anyway (the client then goes by the real one). One that flies, drives or aims out of sight is told at every tick, as before; missiles and all else too.
  */
