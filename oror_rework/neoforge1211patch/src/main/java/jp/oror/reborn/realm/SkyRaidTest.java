@@ -267,8 +267,8 @@ public final class SkyRaidTest {
                     for (Entity x : r.folk) {
                         var d = x.isAlive() || !(x instanceof net.minecraft.world.entity.LivingEntity v) ? null : v.getLastDamageSource();
                         if (!x.isAlive()) {
-                            by.append(' ').append(d == null ? String.valueOf(x.getRemovalReason()) : d.getMsgId() + "/" + (d.getEntity() == null ? "-" : EntityType.getKey(d.getEntity().getType()).getPath()) + "/" + (d.getDirectEntity() == null ? "-" : EntityType.getKey(d.getDirectEntity().getType()).getPath())
-                                + "@" + x.blockPosition().toShortString().replace(", ", " "));
+                            String why = d == null ? String.valueOf(x.getRemovalReason()) : d.getMsgId() + "/" + d.getEntity() + "/" + d.getDirectEntity();
+                            by.append(' ').append(why.replace('"', '\'')).append('@').append(x.blockPosition().toShortString());
                         }
                     }
                     r.failed.add("villagers hurt: " + alive + " of 10 left:" + by);
