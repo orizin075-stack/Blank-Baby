@@ -1,5 +1,16 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Blank-Baby/Blank-Baby/oror_rework/neoforge1211patch/tools/jfr_waits.py", line 6, in <module>
-    for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
-                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/game/look/result.txt'
+
+######## before or between
+  main       4638 ms in  91, longest    82  ThreadPark  ModLoader.waitForFuture < ModLoader.dispatchParallelTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main       3027 ms in  62, longest    51  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.runInitTask < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init> < Main.main
+  main        870 ms in   6, longest   693  ThreadPark  LoadingOverlay.mdd417aa$drippyloadingscreen$lambda$loadFontsDrippy$1$2 < Minecraft.handler$eia000$fancymenu$afterGameTickFancyMenu < Minecraft.tick < Minecraft.runTick < Minecraft.run < Main.main < CommonLaunchHandler.runTarget
+  main        343 ms in   2, longest   229  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < Lshw.queryCpuCapacity < LinuxCentralProcessor.queryProcessorId < Memoizer$1.get
+  Server      265 ms in   1, longest   265  ThreadPark  CitadelSites.chooseCapital < CitadelSites.bind < CitadelEvents.load < EventBus.post < EventBus.post < MinecraftServer.createLevels < MinecraftServer.loadLevel
+  main        229 ms in   5, longest    50  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  Server      175 ms in   5, longest    65  ThreadPark  SectionStorage.readColumn < SectionStorage.getOrLoad < PoiManager.checkConsistencyWithBlocks < ChunkSerializer.read < ChunkMap.lambda$scheduleChunkLoad$16 < ServerChunkCache$MainThreadExecutor.doRunTask < ServerChunkCache$MainThreadExecutor.pollTask
+  Server      131 ms in   1, longest   131  ThreadPark  PlayerRespawnLogic.getOverworldRespawnPos < PlayerRespawnLogic.getSpawnPosInChunk < MinecraftServer.setInitialSpawn < MinecraftServer.createLevels < MinecraftServer.loadLevel < IntegratedServer.initServer < MinecraftServer.runServer
+  main        116 ms in   1, longest   116  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLshw < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  main         86 ms in   1, longest    86  ThreadPark  CreateWorldScreen.openFresh < Look.tick < Look.lambda$new$1 < ConsumerEventHandler.invoke < EventBus.post < EventBus.post < ClientHooks.fireClientTickPost
+  Server       51 ms in   1, longest    51  ThreadPark  ChunkStorage.flushWorker < ChunkMap.saveAllChunks < ServerChunkCache.save < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer
+  Server       44 ms in   2, longest    29  ThreadPark  EntityStorage.flush < PersistentEntitySectionManager.saveAll < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer < MinecraftServer.runServer
+  Server       39 ms in   1, longest    39  ThreadPark  SectionStorage.readColumn < SectionStorage.getOrLoad < PoiManager.lambda$getInChunk$5 < ChunkPos$1.tryAdvance < AcquirePoi.lambda$create$6 < BehaviorBuilder$1.trigger < OneShot.tryStart
+  main         38 ms in   1, longest    38  ThreadPark  UnionFileSystem.newDirStream < UnionFileSystemProvider.newDirectoryStream < PathPackResources.listPath < PathPackResources.lambda$listResources$2 < DataResult$Success.ifSuccess < PathPackResources.listResources < FallbackResourceManager.listResources

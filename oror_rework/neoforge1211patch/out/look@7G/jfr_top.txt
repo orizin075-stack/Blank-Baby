@@ -1,0 +1,40 @@
+== server thread: 0 samples
+-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)
+-- self (top of stack)
+-- callers of the top ten (four frames under)
+-- inclusive
+-- first OROR frame
+
+== render thread: 0 samples
+-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)
+-- self (top of stack)
+-- callers of the top ten (four frames under)
+-- inclusive
+-- first OROR frame
+
+== server services: inclusive share, callers (six frames under), and what it spends it on (six frames over)
+-- EntitySectionStorage.getEntities: 0.00%
+-- ac_collide: 0.00%
+-- ServerLevel.tickChunk: 0.00%
+-- NaturalSpawner.spawnCategoryForPosition: 0.00%
+-- PathFinder.findPath: 0.00%
+-- Brain.tick: 0.00%
+-- EventHooks.fireEntityTickPost: 0.00%
+-- EventHooks.fireEntityTickPre: 0.00%
+-- Entity.move: 0.00%
+-- GoalSelector.tick: 0.00%
+-- Level.tickBlockEntities: 0.00%
+-- ItemEntity.tick: 0.00%
+-- LivingEntity.baseTick: 0.00%
+
+== server entity ticks by the entity tick method (inclusive)
+== server event listeners (inclusive)
+
+== server thread waiting on a chunk: 0.00% of its samples; who asked (six frames under the chunk lookup)
+
+== render thread: entities drawn, by renderer (share of render samples)
+
+== render thread in a world: 0 samples
+-- self
+
+== samples by thread name (native or not), top 15
