@@ -283,7 +283,13 @@ public final class Look {
                         {"jackpot", "l_crown", 44, 734, 44, 136F, 4F},
                         {"jackpot", "m_draw", 4, 106, 192, 176F, -22F},
                         {"jackpot", "n_garden", -280, 100, 449, 178F, -6F},
-                        {"jackpot", "o_canal", 126, 101, -470, 249F, -4F}};
+                        {"jackpot", "o_canal", 126, 101, -470, 249F, -4F},
+                        {"jackpot", "a_welcome", 6, 124, 1128, 176F, -6F},
+                        {"jackpot", "c_lake", -22, 112, 505, 140F, 2F},
+                        {"jackpot", "e_old_street", 4, 99, -890, 180F, -8F},
+                        {"jackpot", "f_tower", 40, 99, 220, 170F, -34F},
+                        {"jackpot", "h_casino", 118, 99, 660, 250F, 0F},
+                        {"jackpot", "k_wheel_below", -100, -46, 196, 150F, -4F}};
                 }
                 if (ONLY.equals("metrofar")) {                          // (the skylines, and what they cost)
                     tour = new Object[][] {
