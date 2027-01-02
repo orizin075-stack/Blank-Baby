@@ -90,7 +90,8 @@ public final class MetroWorksTest {
                 watch();
             } else if (since < 1000) {
                 MetroRace.tick(j, Metro.JACKPOT);                       // (nobody is really there to make the city's own ticks)
-                MetroTable.tick(j);
+                MetroTables.tick(j);
+                MetroMachines.tick(j);
                 MetroShadow.tick(j, ((MetroGenerator) j.getChunkSource().getGenerator()).plan());
                 ServerLevel nether = Metro.PURGATORY.level(server);
                 MetroLines.tick(nether, ((MetroGenerator) nether.getChunkSource().getGenerator()).plan());
@@ -101,8 +102,8 @@ public final class MetroWorksTest {
                     lined(nether);
                     lamped(end);
                 }
-                if (since == 700 && MetroTable.shown() != 0) {
-                    FAILED.add("the table is not cleared: " + MetroTable.shown());
+                if (since == 700 && MetroTables.shown() != 0) {
+                    FAILED.add("the table is not cleared: " + MetroTables.shown());
                 }
                 if (since == 600) {
                     int n = j.getEntitiesOfClass(Entity.class, new AABB(600, 80, -460, 1200, 120, -100), q -> q.getTags().contains(MetroTaboo.SHOWN) && q instanceof net.minecraft.world.entity.vehicle.Boat).size(), h = j.getEntitiesOfClass(Entity.class, new AABB(-1100, 80, -400, -600, 120, 0), q -> q instanceof net.minecraft.world.entity.animal.horse.Horse).size();
@@ -568,30 +569,49 @@ public final class MetroWorksTest {
         MetroLines.tester = null;
     }
 
-    /** Twenty-one at a table set up for it: the cards, the dealer, the chips, what is paid; and what comes back of a hundred. */
+    /** One table of each kind, where the plan says there is one; the machines; the cashier; and what comes back of every field. */
     private static void table(ServerLevel l) {
-        BlockPos o = MetroWorks.at(((MetroGenerator) l.getChunkSource().getGenerator()).plan(), MetroWorks.ALL.get(Metro.JACKPOT).get(1)).above(40);
-        for (BlockPos q : BlockPos.betweenClosed(o.offset(-5, 0, -5), o.offset(5, 0, 5))) {
-            l.setBlock(q, net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 2);
-            l.setBlock(q.above(), net.minecraft.world.level.block.Blocks.RED_CARPET.defaultBlockState(), 2);
-        }
-        for (BlockPos q : BlockPos.betweenClosed(o.offset(-2, 1, -1), o.offset(2, 1, 1))) {
-            l.setBlock(q, net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);
-            l.setBlock(q.above(), net.minecraft.world.level.block.Blocks.GREEN_CARPET.defaultBlockState(), 2);
-        }
+        MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
+        java.util.Map<MetroTables.Kind, MetroTables.Table> some = MetroTables.samples(plan);
+        int all = MetroTables.count(plan);
         ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
         p.getInventory().clearContent();
-        p.setPos(o.getX() + .5, o.getY() + 1, o.getZ() + 3.5);
         p.getInventory().selected = 0;
         p.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 64));
-        MetroTable.click(p, l, o.offset(2, 2, 1));
-        int laid = MetroWorks.purse(p, Metro.JACKPOT), shown = MetroTable.shown();
-        MetroTable.enough(p);
-        int back = MetroWorks.purse(p, Metro.JACKPOT) - 48;
-        double worth = MetroTable.worth(net.minecraft.util.RandomSource.create(118), 200000);
-        LOG.info("METRO-TABLE {\"laid\":{},\"shown\":{},\"back\":{},\"worth\":{}}", laid, shown, back, worth);
-        if (laid != 48 && laid != 88 || shown < 107 || back != 0 && back != 16 && back != 32 && back != 40 || worth < 93 || worth > 96) {
-            FAILED.add("the table: " + laid + " left, " + shown + " shown, " + back + " back, worth " + worth);
+        MetroWorks.Work cage = new MetroWorks.Work(MetroWorks.Kind.CAGE, "両替所", new BlockPos(0, 100, 0), "");
+        int had = MetroChips.has(l, ID);
+        MetroChips.cage(p, l, cage);
+        MetroMenu.last.stream().filter(c -> c.slot() == 12).findFirst().ifPresent(c -> c.does().accept(p));
+        int chips = MetroChips.has(l, ID) - had, left = MetroWorks.purse(p, Metro.JACKPOT);
+        StringBuilder told = new StringBuilder();
+        if (all < 900 || some.size() != MetroTables.Kind.values().length || chips != 640 || left != 0) {
+            FAILED.add("the tables: " + all + " of " + some.keySet() + ", " + chips + " chips for 64 bars, " + left + " bars left");
+        }
+        for (MetroTables.Table t : some.values()) {
+            l.getChunk(t.at());
+            net.minecraft.world.level.block.state.BlockState s = l.getBlockState(t.at());
+            p.setPos(t.at().getX() + .5, t.at().getY() - 1, t.at().getZ() + 3.5);
+            String bad = MetroTables.play(p, l, t);
+            told.append(t.kind()).append(' ');
+            if (bad != null || !s.is(net.minecraft.tags.BlockTags.WOOL_CARPETS) && !s.is(net.minecraft.world.level.block.Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE)) {
+                FAILED.add("the table " + bad + ", " + s + " at " + t.at());
+            }
+        }
+        for (String bad : MetroMachines.play(p, l, new BlockPos(0, 100, 140))) {
+            FAILED.add("the machines: " + bad);
+        }
+        net.minecraft.util.RandomSource r = net.minecraft.util.RandomSource.create(119);
+        double low = 200, high = 0;
+        for (MetroOdds.Game g : MetroOdds.ALL) {
+            for (int i = 0; i < g.spots.length; i++) {
+                double w = MetroOdds.worth(g, i, r, 60000);
+                low = Math.min(low, w);
+                high = Math.max(high, w);
+            }
+        }
+        LOG.info("METRO-TABLE {\"tables\":{},\"played\":\"{}\",\"low\":{},\"high\":{}}", all, told, low, high);
+        if (low < 70 || high > 108) {                                   // (rare fields swing by some in a hundred at so few throws)
+            FAILED.add("the odds: " + low + " to " + high);
         }
     }
 

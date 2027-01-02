@@ -108,7 +108,7 @@ final class MetroDraw {
         MetroLaw law = MetroLaw.of(l);
         CompoundTag f = law.file(p.getUUID()), c = law.file(MetroLife.CITY);
         int owed = f.getInt("DrawOwed");
-        if (owed > 0) {                                                 // (MetroTable: from a game he left in the middle)
+        if (owed > 0) {                                                 // (r118: from a game he left in the middle)
             f.remove("DrawOwed");
             law.setDirty();
             MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, owed));

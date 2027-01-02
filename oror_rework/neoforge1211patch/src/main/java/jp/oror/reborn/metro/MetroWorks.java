@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -106,6 +106,13 @@ public final class MetroWorks {
         add(c, Kind.DRAW, "王冠広場の大抽選", -20, 132, "");
         add(c, Kind.WHEEL, "大観覧車のりば", 214, 14, "");
         add(c, Kind.BANK, "連動チップ銀行", 560, -440, "");
+        add(c, Kind.CAGE, "両替所・王冠広場", 40, 132, "");
+        add(c, Kind.CAGE, "両替所・ストリップ南", 23, 880, "");
+        add(c, Kind.CAGE, "両替所・ストリップ中央", 23, 560, "");
+        add(c, Kind.CAGE, "両替所・ストリップ北", 23, -420, "");
+        add(c, Kind.CAGE, "両替所・旧市街", -14, -880, "");
+        add(c, Kind.KENO, "数字の家（ケノ）", 14, -920, "");
+        add(c, Kind.KENO, "数字の家・王冠広場", -44, 132, "");
         add(c, Kind.RACE, "水上競走場の投票所", 900, -112, "boats");
         add(c, Kind.RACE, "宝冠競走苑の投票所", -740, -70, "horses");
         add(c, Kind.BOUT, "闘技場の受付", 645, 130, "");
@@ -238,7 +245,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -394,6 +401,8 @@ public final class MetroWorks {
             case WHEEL -> MetroWheel.board(p, l);
             case DRAW -> MetroDraw.open(p, l, w);
             case LINES -> MetroLines.open(p, l, w);
+            case CAGE -> MetroChips.cage(p, l, w);
+            case KENO -> MetroMachines.numbers(p, l, null);
         }
     }
 
@@ -740,7 +749,8 @@ public final class MetroWorks {
         MetroWheel.tick(l, m);
         if (m == Metro.JACKPOT) {
             MetroDraw.tick(l);
-            MetroTable.tick(l);
+            MetroTables.tick(l);
+            MetroMachines.tick(l);
             MetroShadow.tick(l, g.plan());
         } else if (m == Metro.PURGATORY) {
             MetroLines.tick(l, g.plan());

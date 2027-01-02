@@ -59,6 +59,35 @@ def way(half, d, u):
 def tab(f, half, period=48): return [[f(abs(v), u) for u in range(period)] for v in range(-half, half + 1)]
 
 
+def tables(c):
+    """Every gaming table of the city, so that the game need not look for them: x, y, z of its middle (the cloth), how long it is each way, and 1 where a wheel stands on it. Found in the drawings (cloth on planks), put together where a drawing is cut."""
+    cloth = {c.pid.get(k) for k in ('green_carpet', 'red_carpet', 'black_carpet')} - {None}; plate = {i for i, q in enumerate(c.pal) if q and q.startswith('heavy_weighted')}; wood = {i for i, q in enumerate(c.pal) if q and q.partition('[')[0].endswith('_planks')}
+    found = {}
+    for n, t in c.tpl.items():
+        a = t['cells'].astype(int) - 1; on = np.isin(a, list(cloth | plate)); on[1:] &= np.isin(a[:-1], list(wood)); on[0] = False
+        if on.any(): y, z, x = np.nonzero(on); found[t['i']] = (a.shape, [(int(i), int(j), int(k), int(a[j, k, i]) in plate, int(a[j, k, i]) == c.pid.get('green_carpet')) for j, k, i in zip(y, z, x)])
+    cells = {}
+    for (i, px, py, pz, way) in c.places:
+        if i not in found: continue
+        (h, d, w), L = found[i]; t = way & 3
+        for (x, y, z, pl, gr) in L:
+            x = w - 1 - x if way >= 4 else x; X, Z = [(x, z), (d - 1 - z, x), (w - 1 - x, d - 1 - z), (z, w - 1 - x)][t]; cells[(px + X, py + y, pz + Z)] = (pl, gr)
+    out, seen = [], set()
+    for p in sorted(cells):
+        if p in seen: continue
+        st_, grp = [p], []; seen.add(p)
+        while st_:
+            q = st_.pop(); grp.append(q)
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (q[0] + dx, q[1], q[2] + dz)
+                if n in cells and n not in seen: seen.add(n); st_.append(n)
+        xs, zs = [q[0] for q in grp], [q[2] for q in grp]
+        w_, d_ = max(xs) - min(xs) + 1, max(zs) - min(zs) + 1
+        if max(w_, d_) > 5 or w_ * d_ < 4 or not any(cells[q][1] for q in grp): continue   # (what is broader is a rug on a boarded floor)
+        out += [(min(xs) + max(xs)) // 2, p[1], (min(zs) + max(zs)) // 2, max(xs) - min(xs) + 1, max(zs) - min(zs) + 1, int(any(cells[q][0] for q in grp))]
+    return out
+
+
 def build(quarters=True):
     c = City('jackpot', HALF, -112, 896, 'stone'); c.wild(land.jackpot, land.JACKPOT); m = c.poly(OUT, G, 7, [*UNDER, (0, 0, 'smooth_sandstone')], [*UNDER, (0, 0, 'sandstone')]); c.level = m.astype(np.int32); c.free = c.kind == 1
     # water: the lake of the races as it was, and the one before the house of the moon
@@ -81,7 +110,7 @@ def build(quarters=True):
     c.marks.update(arrive=[0, G + 1, 1236], leave=[0, G + 1, 1262], king=[0, G + SS[-1][0] + 1, 0, 73, 73, 40], mage=[u[0], G - 157, u[1], 82, 82, 60], floors=[v for s in SS for v in (G + s[0], s[1], s[2])], tower=[0, G, 0], pit=[u[0], G, u[1]], fountain=[-118, G, 432, 62, 78], fire=[c.fire[0], G + 27, c.fire[1]], wheel=[c.wheel[0], G + 74, c.wheel[1], 66], canopy=[0, G + 30, -1000, 14, 114],
                    quarters=[['地下影賭街入口', u[0] - 16, u[1] - 16, u[0] + 16, u[1] + 16], ['天運大楼・王冠広場', -168, -168, 168, 168], ['煌楽大通り（ストリップ）', -380, 168, 380, 1086], ['煌楽大通り（ストリップ北）', -380, -862, 380, -168], ['旧市街・天蓋街', -90, -1130, 90, -863], ['南正門・大環状駅', -160, 1087, 160, 1284], ['栄冠競技場', 622, 32, 998, 328], ['水上競走区', 708, -452, 1132, -128], ['宝冠競走苑', -1038, -362, -662, -38],
                              ['富嶺金融区', 380, -620, 690, -100], ['空の港', 650, 640, 1010, 1010], ['白金街区・芝の丘', -690, 300, -430, 600], ['彩灯住宅区', -1180, -1200, 1180, 1200]])
-    c.town = T; return c
+    c.town = T; c.marks['tables'] = tables(c); return c
 
 
 def bank(c, line, w, kind=1):

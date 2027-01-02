@@ -1,0 +1,169 @@
+package jp.oror.reborn.metro;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * (r119, SG-C01 C08 C34 C59) The city of play's own money: chips, ten for a bar of gold, kept in the city's book under each guest's name. Nothing of them lies about, so that none can be copied, lost or stolen. Whoever has too few when he
+ * stakes pays the rest out of the gold he carries. What he has staked in all makes him the house's guest of a higher rank.
+ */
+final class MetroChips {
+    static final int BAR = 10;
+    private static final int[] RANK = {0, 1000, 10000, 50000, 200000};
+    static final String[] TITLE = {"一般客", "銀の客", "金の客", "白金の客", "冠の客"};
+    private static final String[] COLOUR = {"§f", "§7", "§e", "§b", "§d"};
+    /** The most one may lay at once, by rank. */
+    static final int[] MOST = {500, 1000, 2500, 5000, 20000};
+
+    private MetroChips() {
+    }
+
+    private static CompoundTag file(ServerLevel l, UUID id) {
+        return MetroLaw.of(l).file(id);
+    }
+
+    static int has(ServerLevel l, UUID id) {
+        return file(l, id).getInt("Chips");
+    }
+
+    static void add(ServerLevel l, UUID id, int n) {
+        CompoundTag f = file(l, id);
+        f.putInt("Chips", (int) Math.min(1_000_000_000L, Math.max(0, (long) f.getInt("Chips") + n)));
+        MetroLaw.of(l).setDirty();
+    }
+
+    /** All he could lay: his chips and the gold on him. */
+    static int worth(ServerPlayer p, ServerLevel l) {
+        return p.isCreative() ? 1_000_000 : has(l, p.getUUID()) + Math.min(64 * 36, MetroWorks.purse(p, Metro.JACKPOT)) * BAR;
+    }
+
+    /** So many out of his account, the rest out of his gold. */
+    static boolean take(ServerPlayer p, ServerLevel l, int n) {
+        int has = has(l, p.getUUID());
+        if (has < n) {
+            int bars = (n - has + BAR - 1) / BAR;
+            if (!p.isCreative() && MetroWorks.purse(p, Metro.JACKPOT) < bars) {
+                p.displayClientMessage(Component.literal("§7チップが足りません（" + n + "枚いります／いま" + has + "枚）。金の延べ棒1本＝" + BAR + "枚"), true);
+                return false;
+            }
+            MetroWorks.pay(p, Metro.JACKPOT, bars);
+            add(l, p.getUUID(), bars * BAR);
+        }
+        add(l, p.getUUID(), -n);
+        return true;
+    }
+
+    /** A stake is laid (it counts for his rank). */
+    static boolean stake(ServerPlayer p, ServerLevel l, int n) {
+        if (!take(p, l, n)) {
+            return false;
+        }
+        CompoundTag f = file(l, p.getUUID());
+        int was = rank(l, p.getUUID());
+        f.putInt("Laid", (int) Math.min(2_000_000_000L, (long) f.getInt("Laid") + n));
+        f.putInt("Staked", f.getInt("Staked") + Math.max(1, n / BAR));
+        MetroLaw.of(l).setDirty();
+        int now = rank(l, p.getUUID());
+        if (now > was) {
+            p.sendSystemMessage(Component.literal(COLOUR[now] + "《不夜賭都》" + TITLE[now] + "になりました§f――1回に" + MOST[now] + "枚まで賭けられます。両替所で、毎日の心づけも受け取れます"));
+            l.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1F);
+        }
+        return true;
+    }
+
+    /** What comes back of it. */
+    static void won(ServerLevel l, UUID id, int n) {
+        add(l, id, n);
+        CompoundTag f = file(l, id);
+        f.putInt("Won", f.getInt("Won") + n / BAR);
+        f.putInt("Best", Math.max(f.getInt("Best"), n));
+    }
+
+    static int rank(ServerLevel l, UUID id) {
+        int n = file(l, id).getInt("Laid"), r = 0;
+        while (r + 1 < RANK.length && n >= RANK[r + 1]) {
+            r++;
+        }
+        return r;
+    }
+
+    static int most(ServerPlayer p, ServerLevel l) {
+        return MOST[rank(l, p.getUUID())];
+    }
+
+    static String told(ServerPlayer p, ServerLevel l) {
+        int r = rank(l, p.getUUID());
+        return "§eチップ " + has(l, p.getUUID()) + "枚　" + COLOUR[r] + TITLE[r];
+    }
+
+    static MetroMenu.Choice purse(int slot, ServerPlayer p, ServerLevel l, String... more) {
+        List<String> a = new ArrayList<>(List.of("口座のチップ。金の延べ棒1本＝" + BAR + "枚", "足りない分は、手持ちの金から自動で替わる", "1回に賭けられるのは " + most(p, l) + "枚まで"));
+        a.addAll(List.of(more));
+        return new MetroMenu.Choice(slot, MetroMenu.icon(new ItemStack(Items.GOLD_NUGGET), told(p, l), a.toArray(String[]::new)), t -> {
+        });
+    }
+
+    // ---- the cashier's cage
+
+    static void cage(ServerPlayer p, ServerLevel l, MetroWorks.Work w) {
+        List<MetroMenu.Choice> q = new ArrayList<>();
+        CompoundTag f = file(l, p.getUUID());
+        int r = rank(l, p.getUUID()), next = r + 1 < RANK.length ? RANK[r + 1] - f.getInt("Laid") : 0;
+        q.add(purse(4, p, l, "", next > 0 ? "次の「" + TITLE[r + 1] + "」まで、あと" + next + "枚" : "これより上の客はいません"));
+        int[] n = {1, 8, 64};
+        for (int i = 0; i < 3; i++) {
+            int k = n[i];
+            MetroWorks.chose(q, 10 + i, new ItemStack(Items.GOLD_INGOT, k), "§e金" + k + "本 → チップ" + k * BAR + "枚", "", t -> {
+                if (MetroWorks.pay(t, Metro.JACKPOT, k)) {
+                    add(l, t.getUUID(), k * BAR);
+                    ring(t, l);
+                    cage(t, l, w);
+                }
+            });
+            MetroWorks.chose(q, 14 + i, new ItemStack(Items.GOLD_NUGGET, k), "§6チップ" + k * BAR + "枚 → 金" + k + "本", "", t -> out(t, l, w, k));
+        }
+        MetroWorks.chose(q, 22, new ItemStack(Items.GOLD_BLOCK), "§6ぜんぶ金にする", "チップ" + has(l, p.getUUID()) / BAR * BAR + "枚 → 金" + has(l, p.getUUID()) / BAR + "本（1回に576本まで）", t -> out(t, l, w, Math.min(576, has(l, t.getUUID()) / BAR)));
+        int day = (int) (l.getGameTime() / 24000) + 1;
+        boolean got = f.getInt("Comp") == day;
+        MetroWorks.chose(q, 26, new ItemStack(got ? Items.GRAY_DYE : Items.CAKE), got ? "§7今日の心づけは、受け取りました" : "§d今日の心づけ：チップ" + comp(r) + "枚", "客の位で増えます（1日1回）\n一般20・銀60・金200・白金600・冠2000枚", t -> {
+            CompoundTag g = file(l, t.getUUID());
+            if (g.getInt("Comp") != day) {
+                g.putInt("Comp", day);
+                add(l, t.getUUID(), comp(rank(l, t.getUUID())));
+                ring(t, l);
+                cage(t, l, w);
+            }
+        });
+        MetroWorks.chose(q, 18, new ItemStack(Items.BOOK), "§fあなたの帳簿", "賭けた総数 " + f.getInt("Laid") + "枚\n1回でいちばん大きな払い戻し " + f.getInt("Best") + "枚\n塔の認定 " + f.getInt("Storey") + "階\n\n遊ぶ前に、失ってもよい分だけを替えておくのがこつです", t -> {
+        });
+        MetroMenu.open(p, w.name(), 3, q);
+    }
+
+    private static int comp(int rank) {
+        return new int[] {20, 60, 200, 600, 2000}[rank];
+    }
+
+    private static void out(ServerPlayer t, ServerLevel l, MetroWorks.Work w, int bars) {
+        if (bars <= 0 || has(l, t.getUUID()) < bars * BAR) {
+            t.displayClientMessage(Component.literal("§7チップが足りません"), true);
+            return;
+        }
+        add(l, t.getUUID(), -bars * BAR);
+        MetroWorks.give(t, new ItemStack(Items.GOLD_INGOT, bars));
+        ring(t, l);
+        cage(t, l, w);
+    }
+
+    static void ring(ServerPlayer t, ServerLevel l) {
+        l.playSound(null, t.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, .8F, 1.6F);
+    }
+}

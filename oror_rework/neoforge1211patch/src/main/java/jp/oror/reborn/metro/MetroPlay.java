@@ -30,15 +30,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * (r118, SG-C02/C03/C32) The games of the City that Never Sleeps, and the climb of its tower. A machine with a lamp on its head takes one gold ingot and turns three signs; a table with a wheel takes a stake on red, black or the
- * green nought; a table without one is for twenty-one (MetroTable). All are fair to within three in a hundred, and the odds are told (sneak and look). In the tower what one wins is counted: who has won enough on a storey is
- * certified for it, and may go up to the next. On the gold ring about the lift one jumps to go up a storey and sneaks to go down.
+ * (r118, SG-C02/C03/C32) Where one plays in the City that Never Sleeps, and the climb of its tower. An eye with a lamp on its head is a machine of three reels, a mouth one of five cards (MetroMachines); a cloth is a gaming table
+ * (MetroTables). In the tower what one wins is counted: who has won enough on a storey is certified for it, and may go up to the next. On the gold ring about the lift one jumps to go up a storey and sneaks to go down.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroPlay {
     private static final String[] SIGN = {"桜", "鐘", "星", "宝", "七"};
     private static final int[] CHANCE = {34, 26, 20, 13, 7}, PAYS = {3, 8, 20, 70, 500};
-    private static final Map<UUID, Long> BUSY = new HashMap<>();
     private static final Set<UUID> LOW = new HashSet<>();
 
     private MetroPlay() {
@@ -56,30 +54,29 @@ public final class MetroPlay {
         if (game == 0) {
             return;
         }
+        if (e.getEntity() instanceof ServerPlayer p) {
+            if (game == 3) {
+                if (!MetroTables.click(p, p.serverLevel(), at)) {
+                    return;                                             // (a rug or a sideboard: nothing of the house's)
+                }
+            } else if (s.is(Blocks.OBSERVER)) {
+                MetroMachines.spin(p, p.serverLevel(), at, s);
+            } else {
+                MetroMachines.cards(p, p.serverLevel(), at);
+            }
+        }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer p && game == 3) {
-            MetroTable.click(p, p.serverLevel(), at);
-        } else if (e.getEntity() instanceof ServerPlayer p) {
-            play(p, p.serverLevel(), at, s, game);
-        }
     }
 
-    /** 1 a machine, 2 a wheel, 3 cards; 0 nothing one plays at. */
+    /** 1 a machine, 3 a table; 0 nothing one plays at. */
     private static int game(PlayerInteractEvent.RightClickBlock e, BlockPos at, BlockState s) {
         if (s.is(Blocks.OBSERVER) || s.is(Blocks.DISPENSER)) {
             BlockState over = e.getLevel().getBlockState(at.above());
             return over.is(Blocks.REDSTONE_LAMP) || over.is(Blocks.SEA_LANTERN) || over.is(Blocks.OCHRE_FROGLIGHT) || over.is(Blocks.PEARLESCENT_FROGLIGHT) || over.is(Blocks.VERDANT_FROGLIGHT) || over.is(Blocks.SHROOMLIGHT) ? 1 : 0;
         }
-        if (s.is(Blocks.RED_CARPET) || s.is(Blocks.BLACK_CARPET) || s.is(Blocks.GREEN_CARPET)) {
-            if (!e.getLevel().getBlockState(at.below()).is(net.minecraft.tags.BlockTags.PLANKS)) {
-                return 0;
-            }
-            for (BlockPos q : BlockPos.betweenClosed(at.offset(-4, 0, -4), at.offset(4, 0, 4))) {
-                if (e.getLevel().getBlockState(q).is(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE)) {
-                    return 2;
-                }
-            }
+        BlockPos on = s.is(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE) || s.is(Blocks.RED_CARPET) || s.is(Blocks.BLACK_CARPET) || s.is(Blocks.GREEN_CARPET) ? at.below() : null;
+        if (on != null && e.getLevel().getBlockState(on).is(net.minecraft.tags.BlockTags.PLANKS)) {
             return 3;
         }
         return 0;
@@ -87,63 +84,6 @@ public final class MetroPlay {
 
     private static void say(ServerPlayer p, String s) {
         p.displayClientMessage(Component.literal(s), true);
-    }
-
-    private static void play(ServerPlayer p, ServerLevel l, BlockPos at, BlockState s, int game) {
-        boolean ask = p.isShiftKeyDown();
-        if (ask) {
-            p.sendSystemMessage(Component.literal(game == 1
-                ? "§e回胴機§f　1回につき金の延べ棒1本。同じ印が3つで 桜3本・鐘8本・星20本・宝70本・七500本。桜が2つで1本。戻りは平均で賭けの97%"
-                : "§e回転盤§f　赤か黒の布に賭けると当たりで2倍、緑（0番）は36倍。盤は0〜36の37枠。戻りは平均で賭けの97%"));
-            return;
-        }
-        long now = l.getGameTime();
-        if (BUSY.getOrDefault(p.getUUID(), 0L) > now) {
-            return;
-        }
-        int stake = game == 1 ? 1 : Math.max(1, Math.min(16, p.getMainHandItem().is(Items.GOLD_INGOT) ? p.getMainHandItem().getCount() : 1));
-        if (!p.isCreative() && !pay(p, stake)) {
-            say(p, "§7金の延べ棒が" + stake + "本いります" + (game == 1 ? "" : "（手に持った本数を賭けます。最大16本）") + "　§8しゃがんで触ると配当の説明");
-            return;
-        }
-        BUSY.put(p.getUUID(), now + 24);
-        RandomSource r = l.getRandom();
-        int won;
-        String told;
-        boolean sure = MetroRelic.lucky(p);                             // (the crooked dice: turned until it is a hit)
-        for (int k = 0;; k++) {
-        if (game == 1) {
-            int[] q = {turn(r), turn(r), turn(r)};
-            won = machine(q);
-            told = "【 " + SIGN[q[0]] + " ｜ " + SIGN[q[1]] + " ｜ " + SIGN[q[2]] + " 】";
-        } else if (game == 2) {
-            int n = r.nextInt(37), on = s.is(Blocks.RED_CARPET) ? 1 : s.is(Blocks.BLACK_CARPET) ? 2 : 0;
-            int is = n == 0 ? 0 : red(n) ? 1 : 2;
-            won = is == on ? stake * (on == 0 ? 36 : 2) : 0;
-            told = "回転盤……" + n + "番・" + (is == 0 ? "§a緑" : is == 1 ? "§c赤" : "§8黒") + "§f　（賭け：" + (on == 0 ? "緑" : on == 1 ? "赤" : "黒") + stake + "本）";
-        } else {
-            throw new IllegalArgumentException("game " + game);
-        }
-        if (!sure || won > stake || k > 600) {
-            break;
-        }
-        }
-        l.playSound(null, at, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, .8F, 1.5F);
-        if (won > 0) {
-            give(p, won);
-            l.playSound(null, at, won >= stake * 8 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, .8F, 1.3F);
-            l.sendParticles(ParticleTypes.WAX_ON, at.getX() + .5, at.getY() + 1.2, at.getZ() + .5, Math.min(60, 8 + won), .4, .4, .4, .1);
-            say(p, "§f" + told + "　§6" + won + "本の払い戻し");
-        } else {
-            say(p, "§f" + told + "　§7はずれ");
-        }
-        CompoundTag f = MetroLaw.of(l).file(p.getUUID());
-        f.putInt("Staked", f.getInt("Staked") + stake);
-        f.putInt("Won", f.getInt("Won") + won);
-        MetroLaw.of(l).setDirty();
-        if (won > stake) {
-            points(p, l, Math.min(6, 1 + won / Math.max(1, stake) / 2));
-        }
     }
 
     static int turn(RandomSource r) {
@@ -161,20 +101,8 @@ public final class MetroPlay {
         return (q[0] == 0 ? 1 : 0) + (q[1] == 0 ? 1 : 0) + (q[2] == 0 ? 1 : 0) == 2 ? 1 : 0;
     }
 
-    private static boolean red(int n) {
-        return n <= 10 || n >= 19 && n <= 28 ? n % 2 == 1 : n % 2 == 0;
-    }
-
     static String card(int n) {
         return n == 1 ? "A" : n == 11 ? "J" : n == 12 ? "Q" : n == 13 ? "K" : Integer.toString(n);
-    }
-
-    private static boolean pay(ServerPlayer p, int n) {
-        if (p.getInventory().countItem(Items.GOLD_INGOT) < n) {
-            return false;
-        }
-        p.getInventory().clearOrCountMatchingItems(x -> x.is(Items.GOLD_INGOT), n, p.inventoryMenu.getCraftSlots());
-        return true;
     }
 
     private static void give(ServerPlayer p, int n) {

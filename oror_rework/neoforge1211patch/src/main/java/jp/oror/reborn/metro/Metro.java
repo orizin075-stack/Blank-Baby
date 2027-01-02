@@ -101,7 +101,7 @@ public enum Metro {
         @SubscribeEvent
         public static void commands(RegisterCommandsEvent e) {
             e.getDispatcher().register(Commands.literal("oror").then(Commands.literal("metro").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("table").executes(c -> MetroTable.nearest(c.getSource().getPlayerOrException())))
+                .then(Commands.literal("table").executes(c -> MetroTables.nearest(c.getSource().getPlayerOrException())))
                 .then(Commands.argument("city", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(values()).map(m -> m.id), b)).executes(c -> go(c.getSource(), StringArgumentType.getString(c, "city"))))));
         }
 

@@ -22,8 +22,11 @@ final class MetroMenu extends ChestMenu {
     }
 
     private final Choice[] at;
+    private String title = "";
     /** (the checks) What was last laid before anybody. */
     static List<Choice> last = List.of();
+    /** With which hand it was chosen: 0 the left button, 1 the right one. */
+    static int button;
 
     private MetroMenu(int id, Inventory inv, int rows, List<Choice> choices) {
         super(rows == 3 ? MenuType.GENERIC_9x3 : rows == 4 ? MenuType.GENERIC_9x4 : MenuType.GENERIC_9x6, id, inv, new SimpleContainer(rows * 9), rows);
@@ -42,6 +45,26 @@ final class MetroMenu extends ChestMenu {
         p.openMenu(new SimpleMenuProvider((id, inv, q) -> new MetroMenu(id, inv, rows, choices), Component.literal(title)));
     }
 
+    /** The same window laid anew, where it still stands open under that name; else another. */
+    static void redo(ServerPlayer p, String title, int rows, List<Choice> choices) {
+        if (!MetroTaboo.trial && p.containerMenu instanceof MetroMenu m && m.at.length == rows * 9 && m.title.equals(title)) {
+            java.util.Arrays.fill(m.at, null);
+            for (int i = 0; i < m.at.length; i++) {
+                m.getContainer().setItem(i, ItemStack.EMPTY);
+            }
+            for (Choice c : choices) {
+                m.at[c.slot] = c;
+                m.getContainer().setItem(c.slot, c.icon);
+            }
+            m.broadcastChanges();
+            return;
+        }
+        open(p, title, rows, choices);
+        if (p.containerMenu instanceof MetroMenu m) {
+            m.title = title;
+        }
+    }
+
     static ItemStack icon(ItemStack s, String name, String... says) {
         s = s.copy();
         s.set(DataComponents.CUSTOM_NAME, Component.literal("§r§f" + name));
@@ -53,6 +76,7 @@ final class MetroMenu extends ChestMenu {
     @Override
     public void clicked(int slot, int button, ClickType type, Player player) {
         if (slot >= 0 && slot < this.at.length && this.at[slot] != null && player instanceof ServerPlayer p && (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE)) {
+            MetroMenu.button = button;
             this.at[slot].does.accept(p);
         }
         this.sendAllDataToRemote();
