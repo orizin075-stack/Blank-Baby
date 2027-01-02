@@ -1,60 +1,217 @@
-363 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-464 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-494 stand seed villagercraft-stand
-524 press selectWorld.create
-525 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-625 screenshot popup_ConfirmScreen
-625 press gui.yes
-626 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-652 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-652 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-652 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-652 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-652 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-652 chat: OrorTester has made the advancement [Suit Up]
-652 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-652 chat: OrorTester has made the advancement [Ice and Fire]
-653 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-662 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-693 screen none in LOADING
-696 heavy end: planned to tick 3400
-702 chat: Your game mode has been updated to Creative Mode
-737 chat: Battle dimension backup completed.
-757 in terminus 0 99 900
-758 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
-828 screen none in PLAY
-2123 PERF-WINDOW terminus-gate 04:27:58.910114150 04:28:18.886572262
-2123 PERF terminus-gate frame n 132 mean 150.0 p50 142.6 p95 194.1 p99 229.5 worst 241
-2123 PERF terminus-gate tick n 400 mean 12.0 p50 10.5 p95 21.9 p99 27.0 worst 36
-2123 PERF terminus-gate garbage render 20 MB/s server 13 MB/s, collections 1 in 39 ms of 20 s, heap 3238 of 10240 MB
-2123 PERF terminus-gate entities 29 [enderman=17, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 3/29, B: 0, SD: 5; particles 205; C: 237/13014 D: 8
-2123 PERF terminus-gate sodium [Pools: Geometry 18/37 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G001/D000, N=00033 SNR=00000 STA=00033 DYN=00113 (DIR=00)]
-2123 PERF terminus-gate world overworld chunks 841 entities 80 [item=44, pixie=6, zombie=6, sheep=5, skeleton=4, axolotl=3, creeper=3, bat=2, glow_squid=2, amethyst_crab=1]
-2123 PERF terminus-gate world terminus chunks 1849 entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
-2448 PERF-WINDOW terminus-gate-nofar 04:28:20.069307545 04:28:35.118482186
-2448 PERF terminus-gate-nofar frame n 135 mean 110.8 p50 107.5 p95 136.6 p99 170.2 worst 199
-2448 PERF terminus-gate-nofar tick n 301 mean 9.5 p50 8.0 p95 16.9 p99 22.2 worst 25
-2448 PERF terminus-gate-nofar garbage render 24 MB/s server 13 MB/s, collections 1 in 0 ms of 15 s, heap 4026 of 10240 MB
-2448 PERF terminus-gate-nofar entities 31 [enderman=19, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 6/31, B: 0, SD: 5; particles 225; C: 237/13014 D: 8
-2448 PERF terminus-gate-nofar sodium [Pools: Geometry 18/37 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G001/D000, N=00033 SNR=00000 STA=00033 DYN=00113 (DIR=00)]
-2449 PERF terminus-gate-nofar world overworld chunks 841 entities 80 [item=44, pixie=6, zombie=6, sheep=5, skeleton=4, axolotl=3, creeper=3, bat=2, glow_squid=2, amethyst_crab=1]
-2449 PERF terminus-gate-nofar world terminus chunks 1849 entities 33 [enderman=21, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
-2474 in terminus -400 104 175
-2494 bar: §e― 真珠商業区 ―
-3763 PERF-WINDOW terminus-pearls 04:29:20.868272752 04:29:40.868796912
-3763 PERF terminus-pearls frame n 201 mean 99.1 p50 96.5 p95 115.4 p99 133.7 worst 186
-3763 PERF terminus-pearls tick n 400 mean 8.1 p50 7.1 p95 14.0 p99 19.3 worst 37
-3763 PERF terminus-pearls garbage render 22 MB/s server 11 MB/s, collections 1 in 41 ms of 20 s, heap 3250 of 10240 MB
-3763 PERF terminus-pearls entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 6/32, B: 0, SD: 5; particles 601; C: 177/13014 D: 8
-3763 PERF terminus-pearls sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G001/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
-3764 PERF terminus-pearls world overworld chunks 841 entities 80 [item=44, pixie=6, zombie=6, sheep=5, skeleton=4, axolotl=3, creeper=3, bat=2, glow_squid=2, amethyst_crab=1]
-3764 PERF terminus-pearls world terminus chunks 1849 entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
-4088 PERF-WINDOW terminus-pearls-nofar 04:29:42.092558688 04:29:57.110567283
-4088 PERF terminus-pearls-nofar frame n 180 mean 83.0 p50 81.1 p95 93.9 p99 104.0 worst 110
-4088 PERF terminus-pearls-nofar tick n 300 mean 7.2 p50 6.3 p95 13.1 p99 16.2 worst 18
-4088 PERF terminus-pearls-nofar garbage render 26 MB/s server 11 MB/s, collections 0 in 0 ms of 15 s, heap 3898 of 10240 MB
-4088 PERF terminus-pearls-nofar entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 6/32, B: 0, SD: 5; particles 597; C: 177/13014 D: 8
-4088 PERF terminus-pearls-nofar sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=01 TrS=G001/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
-4088 PERF terminus-pearls-nofar world overworld chunks 841 entities 80 [item=44, pixie=6, zombie=6, sheep=5, skeleton=4, axolotl=3, creeper=3, bat=2, glow_squid=2, amethyst_crab=1]
-4088 PERF terminus-pearls-nofar world terminus chunks 1849 entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
-4163 finished: complete (heavy end)
+202 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 50 s after the start
+303 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 58 s after the start
+333 stand seed villagercraft-stand
+363 press selectWorld.create
+364 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 61 s after the start
+464 screenshot popup_ConfirmScreen
+464 press gui.yes
+465 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 93 s after the start
+491 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+491 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+491 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+491 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+491 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+491 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+492 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 103 s after the start
+493 chat: OrorTester has made the advancement [Suit Up]
+493 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+493 chat: OrorTester has made the advancement [Ice and Fire]
+524 screen none in LOADING, 107 s after the start
+527 heavy end: planned to tick 4300
+533 chat: Your game mode has been updated to Creative Mode
+588 in terminus 0 99 900
+589 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY, 110 s after the start
+638 screen none in PLAY, 112 s after the start
+1933 DRAWS terminus-gate orders 92 a picture, corners 21195, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+1933 DRAWS     19.0 orders      114 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+1933 DRAWS     15.1 orders      607 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+1933 DRAWS     13.0 orders     3479 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+1933 DRAWS      6.9 orders       41 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+1933 DRAWS      6.1 orders       36 corners  LevelRenderer.renderEndSky < LevelRenderer.renderSky < LevelRenderer.renderLevel
+1933 DRAWS      4.8 orders      171 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+1933 DRAWS      3.9 orders       20 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+1933 DRAWS      3.9 orders     5977 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+1933 DRAWS      2.6 orders      653 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+1933 DRAWS      2.2 orders       12 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+1933 DRAWS      1.7 orders       10 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+1933 DRAWS      1.7 orders      321 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+1933 DRAWS      1.7 orders       10 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+1933 DRAWS      1.3 orders        7 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+1933 DRAWS      1.3 orders     1569 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+1933 DRAWS      1.3 orders        7 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+1933 DRAWS      1.3 orders      236 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+1933 DRAWS      1.3 orders      124 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+1933 DRAWS      0.9 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+1933 DRAWS      0.9 orders      622 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+1933 DRAWS      0.4 orders     2296 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+1933 DRAWS      0.4 orders        2 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+1933 DRAWS      0.4 orders        2 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.mdc26388$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+1933 DRAWS      0.4 orders        2 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+1933 PERF-WINDOW terminus-gate 11:08:55.901407139 11:09:15.965019293
+1933 PERF terminus-gate frame n 148 mean 134.5 p50 131.0 p95 156.6 p99 175.0 worst 213
+1933 PERF terminus-gate tick n 401 mean 9.0 p50 7.5 p95 16.7 p99 22.7 worst 94
+1933 PERF terminus-gate garbage render 17 MB/s server 10 MB/s, collections 0 in 0 ms of 20 s, heap 2934 of 10240 MB
+1933 PERF terminus-gate LandReady.notYet 3
+1933 PERF terminus-gate StartsReady.spared 0
+1933 PERF terminus-gate StartsReady.orders 0
+1933 PERF terminus-gate StartsReady.waited 0
+1933 PERF terminus-gate BlockSearch.looked 0
+1933 PERF terminus-gate BlockSearch.nothing 12
+1933 PERF terminus-gate BlockSearch.notYet 0
+1933 PERF terminus-gate TemplateRest.told 0
+1933 PERF terminus-gate entities 32 [enderman=20, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 7/32, B: 0, SD: 5; particles 315; C: 219/13014 D: 8
+1933 PERF terminus-gate puffs [PortalParticle=305, DustParticle=7, EndRodParticle=1, FlameParticle=1, SmokeParticle=1]
+1933 PERF terminus-gate sodium [Pools: Geometry 16/38 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00029 SNR=00000 STA=00027 DYN=00103 (DIR=00)]
+1933 PERF terminus-gate world overworld chunks 841 entities 75 [item=35, zombie=11, sheep=5, axolotl=4, pig=4, skeleton=4, bat=3, creeper=2, spider=2, amethyst_crab=1]
+1933 PERF terminus-gate world terminus chunks 1849 entities 33 [enderman=21, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+2258 DRAWS terminus-gate-nofar orders 98 a picture, corners 26451, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+2258 DRAWS     22.4 orders      134 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+2258 DRAWS     15.9 orders     5975 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2258 DRAWS     15.4 orders      566 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2258 DRAWS      7.0 orders       42 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2258 DRAWS      6.5 orders       39 corners  LevelRenderer.renderEndSky < LevelRenderer.renderSky < LevelRenderer.renderLevel
+2258 DRAWS      4.2 orders      112 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+2258 DRAWS      3.7 orders     1255 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2258 DRAWS      2.3 orders       14 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2258 DRAWS      2.3 orders      728 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2258 DRAWS      2.3 orders     1365 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2258 DRAWS      1.9 orders      224 corners  RoyalRenderer$1.render < RoyalRenderer$1.render < LivingEntityRenderer.render
+2258 DRAWS      1.9 orders       11 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+2258 DRAWS      1.9 orders       11 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+2258 DRAWS      1.9 orders     7466 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+2258 DRAWS      1.9 orders      560 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2258 DRAWS      1.9 orders      201 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2258 DRAWS      1.9 orders       11 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+2258 DRAWS      1.4 orders        4 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2258 DRAWS      1.4 orders      252 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+2258 PERF-WINDOW terminus-gate-nofar 11:09:17.151696559 11:09:32.179354630
+2258 PERF terminus-gate-nofar frame n 137 mean 109.0 p50 101.7 p95 151.4 p99 171.2 worst 173
+2258 PERF terminus-gate-nofar tick n 302 mean 9.1 p50 7.8 p95 16.3 p99 27.9 worst 54
+2258 PERF terminus-gate-nofar garbage render 19 MB/s server 32 MB/s, collections 3 in 79 ms of 15 s, heap 2488 of 10240 MB
+2258 PERF terminus-gate-nofar LandReady.notYet 3
+2258 PERF terminus-gate-nofar StartsReady.spared 0
+2258 PERF terminus-gate-nofar StartsReady.orders 0
+2258 PERF terminus-gate-nofar StartsReady.waited 0
+2258 PERF terminus-gate-nofar BlockSearch.looked 0
+2258 PERF terminus-gate-nofar BlockSearch.nothing 12
+2258 PERF terminus-gate-nofar BlockSearch.notYet 0
+2258 PERF terminus-gate-nofar TemplateRest.told 0
+2258 PERF terminus-gate-nofar entities 31 [enderman=19, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 6/31, B: 0, SD: 5; particles 238; C: 232/13014 D: 8
+2258 PERF terminus-gate-nofar puffs [PortalParticle=234, FlameParticle=2, DustParticle=1, SmokeParticle=1]
+2258 PERF terminus-gate-nofar sodium [Pools: Geometry 17/38 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00034 SNR=00000 STA=00030 DYN=00108 (DIR=00)]
+2258 PERF terminus-gate-nofar world overworld chunks 841 entities 75 [item=35, zombie=11, sheep=5, axolotl=4, pig=4, skeleton=4, bat=3, creeper=2, spider=2, amethyst_crab=1]
+2258 PERF terminus-gate-nofar world terminus chunks 1849 entities 33 [enderman=21, kingdom_guard=5, block_display=4, interaction=1, player=1, text_display=1]
+2281 in terminus -400 104 175
+2285 bar: §e― 真珠商業区 ―
+3573 DRAWS terminus-pearls orders 75 a picture, corners 8282, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+3573 DRAWS     15.2 orders     4623 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3573 DRAWS     14.9 orders      699 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3573 DRAWS      8.9 orders       53 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+3573 DRAWS      6.9 orders       41 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3573 DRAWS      6.0 orders       36 corners  LevelRenderer.renderEndSky < LevelRenderer.renderSky < LevelRenderer.renderLevel
+3573 DRAWS      4.3 orders      137 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+3573 DRAWS      2.0 orders        9 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3573 DRAWS      2.0 orders       12 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3573 DRAWS      2.0 orders       12 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+3573 DRAWS      2.0 orders      340 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3573 DRAWS      1.1 orders        6 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.mdc26388$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3573 DRAWS      1.1 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3573 DRAWS      1.1 orders      165 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3573 DRAWS      1.1 orders        6 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+3573 DRAWS      1.1 orders      826 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+3573 DRAWS      0.9 orders        5 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3573 DRAWS      0.9 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3573 DRAWS      0.9 orders     1129 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3573 DRAWS      0.9 orders        5 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+3573 DRAWS      0.9 orders      163 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+3573 DRAWS      0.9 orders        5 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+3573 PERF-WINDOW terminus-pearls 11:10:17.954882543 11:10:37.916059925
+3573 PERF terminus-pearls frame n 223 mean 89.1 p50 87.6 p95 101.0 p99 111.8 worst 118
+3573 PERF terminus-pearls tick n 399 mean 6.0 p50 5.2 p95 10.9 p99 13.7 worst 18
+3573 PERF terminus-pearls garbage render 15 MB/s server 9 MB/s, collections 0 in 0 ms of 20 s, heap 3060 of 10240 MB
+3573 PERF terminus-pearls LandReady.notYet 4
+3573 PERF terminus-pearls StartsReady.spared 0
+3573 PERF terminus-pearls StartsReady.orders 0
+3573 PERF terminus-pearls StartsReady.waited 0
+3573 PERF terminus-pearls BlockSearch.looked 0
+3573 PERF terminus-pearls BlockSearch.nothing 12
+3573 PERF terminus-pearls BlockSearch.notYet 0
+3573 PERF terminus-pearls TemplateRest.told 0
+3573 PERF terminus-pearls entities 32 [enderman=19, kingdom_guard=6, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 3/32, B: 0, SD: 5; particles 642; C: 177/13014 D: 8
+3573 PERF terminus-pearls puffs [PortalParticle=639, DustParticle=3]
+3573 PERF terminus-pearls sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
+3573 PERF terminus-pearls world overworld chunks 841 entities 75 [item=35, zombie=11, sheep=5, axolotl=4, pig=4, skeleton=4, bat=3, creeper=2, spider=2, amethyst_crab=1]
+3573 PERF terminus-pearls world terminus chunks 1849 entities 33 [enderman=20, kingdom_guard=6, block_display=4, interaction=1, player=1, text_display=1]
+3898 DRAWS terminus-pearls-nofar orders 75 a picture, corners 7930, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+3898 DRAWS     15.2 orders     4461 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3898 DRAWS     14.8 orders      712 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3898 DRAWS      8.9 orders       53 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+3898 DRAWS      6.9 orders       41 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3898 DRAWS      5.9 orders       35 corners  LevelRenderer.renderEndSky < LevelRenderer.renderSky < LevelRenderer.renderLevel
+3898 DRAWS      4.3 orders      140 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+3898 DRAWS      2.0 orders        9 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3898 DRAWS      2.0 orders       11 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3898 DRAWS      2.0 orders       11 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+3898 DRAWS      2.0 orders      368 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3898 DRAWS      1.3 orders      190 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3898 DRAWS      1.0 orders        5 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3898 DRAWS      1.0 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3898 DRAWS      1.0 orders      922 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3898 DRAWS      1.0 orders        5 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.mdc26388$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3898 DRAWS      1.0 orders        5 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3898 DRAWS      1.0 orders        5 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+3898 DRAWS      1.0 orders      184 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+3898 DRAWS      1.0 orders        5 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+3898 DRAWS      1.0 orders        5 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+3898 DRAWS      1.0 orders      712 corners  MetroFar.glow < MetroFar.draw < EventBus.post
+3898 PERF-WINDOW terminus-pearls-nofar 11:10:39.170853755 11:10:54.121591913
+3898 PERF terminus-pearls-nofar frame n 194 mean 76.7 p50 75.1 p95 87.3 p99 105.2 worst 116
+3898 PERF terminus-pearls-nofar tick n 299 mean 6.2 p50 5.2 p95 11.4 p99 17.2 worst 23
+3898 PERF terminus-pearls-nofar garbage render 18 MB/s server 9 MB/s, collections 0 in 0 ms of 15 s, heap 3488 of 10240 MB
+3898 PERF terminus-pearls-nofar LandReady.notYet 4
+3898 PERF terminus-pearls-nofar StartsReady.spared 0
+3898 PERF terminus-pearls-nofar StartsReady.orders 0
+3898 PERF terminus-pearls-nofar StartsReady.waited 0
+3898 PERF terminus-pearls-nofar BlockSearch.looked 0
+3898 PERF terminus-pearls-nofar BlockSearch.nothing 12
+3898 PERF terminus-pearls-nofar BlockSearch.notYet 0
+3898 PERF terminus-pearls-nofar TemplateRest.told 0
+3898 PERF terminus-pearls-nofar entities 32 [enderman=19, kingdom_guard=6, block_display=4, interaction=1, player=1, text_display=1]; drawn E: 4/32, B: 0, SD: 5; particles 546; C: 177/13014 D: 8
+3898 PERF terminus-pearls-nofar puffs [PortalParticle=540, DustParticle=6]
+3898 PERF terminus-pearls-nofar sodium [Pools: Geometry 9/33 MiB, Index 0/3 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00012 SNR=00000 STA=00021 DYN=00082 (DIR=00)]
+3898 PERF terminus-pearls-nofar world overworld chunks 841 entities 75 [item=35, zombie=11, sheep=5, axolotl=4, pig=4, skeleton=4, bat=3, creeper=2, spider=2, amethyst_crab=1]
+3898 PERF terminus-pearls-nofar world terminus chunks 1849 entities 34 [enderman=21, kingdom_guard=6, block_display=4, interaction=1, player=1, text_display=1]
+4353 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
+4353 OMOSA 画面：平均 11.2 FPS、遅いほう1% 7.7 FPS、いちばん長い1コマ 136ms
+4353 OMOSA 1コマの内わけ：全体 88.9ms ／ CPU 74.6ms ／ GPU 78.7ms
+4353 OMOSA ワールドの計算：1ティック 平均 5.2ms、最大 15.5ms
+4353 OMOSA メモリ：2188〜3944 ／ 割り当て 10240MB、片付け 1回 48ms
+4353 OMOSA 画面側の重い順：生き物を描く 38%、土地を描く 16%、体力や地図などの表示 13%、そのほかの描画 9%、そのほか 9%、手と武器を描く 7%
+4353 OMOSA 画面側のMOD：Epic Fight 44%、Sodium 24%、Xaero's Minimap 11%、OROR Reborn — 41 Supreme Entities 7%、Ares HUD 1%、Superb Warfare 1%、Curios API 1%、Xaero's World Map 1%、FancyMenu 0%、XaeroLib 0%
+4353 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 11%、Alex's Caves 5%、Epic Fight 5%、Superb Warfare 5%、Mahou Tsukai 5%、macabre 4%、Curios API 3%、Friends&Foes 2%、Timeless & Classics Guns: Zero 1%、L2DamageTracker 1%
+4353 OMOSA まわりの生き物：32体（enderman 19、kingdom_guard 6、block_display 4、interaction 1、text_display 1、player 1）、粒 638
+4353 OMOSA 場所：oror_supreme_bosses:terminus -400, 104, 175
+4353 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6975P-C ／ 画面 1600x900
+4353 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+4353 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
+4353 screenshot omosa_end
+4353 BIOME-FLAT minecraft:overworld nothing
+4353 BIOME-FLAT minecraft:the_nether nothing
+4353 ITEMS minecraft:overworld 35
+4353 ITEMS  minecraft:moss_carpet 14 at 157,24,-202/309 161,24,-204/25 169,24,-205/15 156,24,-202/305 172,23,-205/0 176,22,-204/0 175,22,-206/0
+4353 ITEMS  minecraft:flowering_azalea 5 at 162,24,-203/25 161,24,-203/15 156,24,-202/315 171,23,-205/0 166,9,-216/0
+4353 ITEMS  minecraft:wheat_seeds 3 at 157,24,-202/345 167,10,-219/0 166,9,-215/0
+4353 ITEMS  minecraft:azalea 3 at 173,23,-205/0 174,22,-207/0 176,22,-207/0
+4353 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+4353 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+4353 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+4353 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+4353 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+4353 ITEMS  minecraft:book 1 at 125,56,-213/-32768
+4353 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
+4353 ITEMS  irons_spellbooks:common_ink 1 at 129,56,-215/-32768
+4353 ITEMS  minecraft:emerald 1 at 135,56,-208/-32768
+4353 ITEMS  irons_spellbooks:arcane_essence 1 at 135,56,-208/-32768
+4353 FAR-SYNC spared 0 held 0 sent 2529 guns 0
+4373 heavy: done
+4873 finished: complete (heavy end)
