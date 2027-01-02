@@ -167,6 +167,10 @@ final class MetroTrade {
     static boolean deal(ServerPlayer p, ServerLevel l, Metro m, int i, boolean buys) {
         Good g = GOODS[i];
         int off = goods(l)[i][KEEP - 1], cost = price(m, i, off, buys);
+        if (buys ? off > 760 : off < -420) {                            // (SG-C09: no window that buys without an end what a farm gives)
+            p.displayClientMessage(Component.literal(buys ? "§7売り切れです。荷が届くまでお待ちください" : "§7倉がいっぱいです。値が戻るまで、もう買い取れません"), true);
+            return false;
+        }
         if (buys) {
             if (!MetroWorks.pay(p, m, cost)) {
                 return false;

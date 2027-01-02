@@ -94,6 +94,10 @@ public final class MetroPlay {
         return i;
     }
 
+    static String signs(int[] q) {
+        return SIGN[q[0]] + "・" + SIGN[q[1]] + "・" + SIGN[q[2]];
+    }
+
     static int machine(int[] q) {
         if (q[0] == q[1] && q[1] == q[2]) {
             return PAYS[q[0]];

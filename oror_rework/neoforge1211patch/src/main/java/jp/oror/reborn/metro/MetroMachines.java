@@ -148,6 +148,7 @@ final class MetroMachines {
             int won = s.won + s.pot;
             MetroLaw.of(s.level).file(id).remove("Owed");
             MetroChips.won(s.level, id, won);
+            MetroAudit.note(s.level, "REELS", s.stake, won, MetroPlay.signs(s.fell));
             ServerPlayer p = s.level.getServer().getPlayerList().getPlayer(id);
             if (won > 0) {
                 s.level.playSound(null, s.at, won >= s.stake * 20 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, .8F, 1.3F);
@@ -250,6 +251,7 @@ final class MetroMachines {
         h.paid = (m == 800 && h.coins < 5 ? 250 : m) * h.coin * h.coins;
         MetroChips.won(l, t.getUUID(), h.paid);
         String hand = MetroOdds.HAND[MetroOdds.rank(MetroOdds.best(five))];
+        MetroAudit.note(l, "CARDS", h.coin * h.coins, h.paid, hand);
         t.displayClientMessage(Component.literal(h.paid > 0 ? "§6《" + hand + "》 " + h.paid + "枚の払い戻し" : "§7" + hand + "――はずれ"), true);
         t.playNotifySound(h.paid > 0 ? SoundEvents.PLAYER_LEVELUP : SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, .8F, h.paid > 0 ? 1.3F : .8F);
         if (h.paid > h.coin * h.coins) {
@@ -308,6 +310,7 @@ final class MetroMachines {
                 }
                 int won = (int) ((long) stake * MetroOdds.keno(m.size(), hit) / 100);
                 MetroChips.won(l, t.getUUID(), won);
+                MetroAudit.note(l, "KENO", stake, won, m.size() + "つ選んで" + hit + "個当たり");
                 t.playNotifySound(won > stake ? SoundEvents.PLAYER_LEVELUP : SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, .8F, 1.2F);
                 t.displayClientMessage(Component.literal("§f" + hit + "個当たり　" + (won > 0 ? "§6" + won + "枚の払い戻し" : "§7はずれ")), true);
                 numbers(t, l, o);
