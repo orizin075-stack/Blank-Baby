@@ -1,0 +1,742 @@
+== server thread: 532 samples
+-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)
+ 15.79%  jp.oror.reborn
+  9.02%  mixin:modernfix
+  5.26%  com.serilum.treeharvester
+  5.26%  com.serilum.treeharvester_common_neoforge
+  4.14%  com.serilum.oreharvester
+  4.14%  com.serilum.oreharvester_common_neoforge
+  2.26%  mixin:alexscaves
+  2.26%  com.atsuishio.superbwarfare
+  2.26%  mixin:mahoutsukai
+  0.94%  yesman.epicfight
+  0.94%  kotlinx.serialization
+  0.94%  io.redspace.ironsspellbooks
+  0.94%  mixin:tacz
+  0.94%  mixin:friendsandfoes
+  0.75%  stepsword.mahoutsukai
+  0.75%  nl.smartstreamlabs
+  0.75%  com.simibubi.create
+  0.56%  com.github.alexmodguy
+  0.56%  top.theillusivec4.curios
+  0.56%  mixin:oror_supreme_bosses
+  0.56%  jp.oror.look
+  0.56%  com.bobmowzie.mowziesmobs
+  0.38%  com.natamus.collective
+  0.38%  de.keksuccino.fancymenu
+  0.38%  mixin:fancymenu
+  0.38%  net.p3pp3rf1y.sophisticatedbackpacks
+  0.38%  mixin:lionfishapi
+  0.38%  com.curseforge.macabre
+  0.38%  com.yesman.epicskills
+  0.38%  mixin:epicfight
+  0.38%  com.hm.efn
+  0.38%  mixin:superbwarfare
+  0.38%  mixin:geckolib
+  0.19%  dev.ftb.mods
+  0.19%  dev.architectury.event
+  0.19%  com.natamus.collective_common_neoforge
+  0.19%  mixin:create
+  0.19%  malte0811.ferritecore
+  0.19%  net.p3pp3rf1y.sophisticatedcore
+  0.19%  com.finderfeed.fdlib
+  0.19%  com.github.L_Ender
+  0.19%  dev.shadowsoffire.apotheosis
+  0.19%  reascer.wom
+  0.19%  net.miauczel.legendary_monsters
+  0.19%  software.bernie
+  0.19%  mixin:curios
+  0.19%  dev.xkmc.modulargolems
+  0.19%  dev.xkmc.cataclysm_mux
+  0.19%  mixin:apotheosis
+  0.19%  mixin:sbwdroneconfig
+  0.19%  com.curseforge.macabrefix
+  0.19%  mixin:tenshilib
+-- self (top of stack)
+  7.71%  java.util.concurrent.CompletableFuture.postComplete
+  3.95%  java.util.Objects.hashCode
+  3.57%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+  3.01%  java.util.concurrent.CompletableFuture.uniWhenComplete
+  2.44%  net.neoforged.bus.EventBus.post
+  2.07%  java.util.concurrent.ConcurrentLinkedQueue.offer
+  2.07%  net.minecraft.server.level.ChunkHolder.getTickingChunk
+  1.69%  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+  1.69%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+  1.69%  java.util.regex.Pattern.compile
+  1.50%  net.minecraft.world.level.chunk.PalettedContainer.get
+  1.32%  java.util.concurrent.CompletableFuture.uniWhenCompleteStage
+  1.32%  java.util.concurrent.CompletableFuture$Completion.run
+  1.13%  java.util.regex.Pattern$BnM.optimize
+  1.13%  net.minecraft.server.level.ServerChunkCache.getChunk
+  1.13%  net.neoforged.bus.SubscribeEventListener.invoke
+  0.94%  java.util.regex.Pattern.RemoveQEQuoting
+  0.94%  java.lang.invoke.DirectMethodHandle.allocateInstance
+  0.75%  java.util.regex.Pattern.atom
+  0.75%  net.minecraft.world.level.material.FlowingFluid.getNewLiquid
+  0.75%  java.lang.String.hashCode
+  0.75%  it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap.get
+  0.56%  java.util.ImmutableCollections$AbstractImmutableList.hashCode
+  0.56%  net.minecraft.util.CubicSpline$Multipoint.create
+  0.56%  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get
+  0.56%  java.util.Objects.equals
+  0.56%  java.lang.StringLatin1.replace
+  0.56%  java.util.ArrayList.grow
+  0.56%  java.util.HashMap.getNode
+  0.56%  java.util.ImmutableCollections$SetN.probe
+  0.56%  net.minecraft.server.level.ChunkMap.processUnloads
+  0.56%  java.lang.Class.cast
+  0.56%  java.util.IdentityHashMap.get
+  0.56%  jp.oror.reborn.RelicPowers.summonedTick
+  0.56%  net.minecraft.world.level.chunk.PalettedContainer.swapPalette
+-- callers of the top ten (four frames under)
+  java.util.concurrent.CompletableFuture.postComplete
+     6.20%  < java.util.concurrent.CompletableFuture.postFire < java.util.concurrent.CompletableFuture$UniRun.tryFire < java.util.concurrent.CompletableFuture$Completion.run < net.minecraft.server.level.ChunkMap.processUnloads
+     1.50%  < java.util.concurrent.CompletableFuture.postFire < java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire < java.util.concurrent.CompletableFuture.postComplete < java.util.concurrent.CompletableFuture.postFire
+  java.util.Objects.hashCode
+     0.94%  < java.util.ImmutableCollections$AbstractImmutableList.hashCode < java.util.Objects.hashCode < net.minecraft.util.CubicSpline$Multipoint.hashCode < java.util.Objects.hashCode
+     0.38%  < net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.hashCode < java.util.Objects.hashCode < net.minecraft.util.CubicSpline$Multipoint.hashCode < java.util.Objects.hashCode
+     0.38%  < net.minecraft.world.level.levelgen.DensityFunctions$Mapped.hashCode < java.util.Objects.hashCode < net.minecraft.world.level.levelgen.DensityFunctions$MulOrAdd.hashCode < java.util.Objects.hashCode
+  net.minecraft.world.level.levelgen.synth.ImprovedNoise.p
+     2.44%  < net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp < net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise < net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue < net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+     1.13%  < net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp < net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise < net.minecraft.world.level.levelgen.synth.BlendedNoise.compute < net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+  java.util.concurrent.CompletableFuture.uniWhenComplete
+     3.01%  < java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire < java.util.concurrent.CompletableFuture.postComplete < java.util.concurrent.CompletableFuture.postFire < java.util.concurrent.CompletableFuture$UniRun.tryFire
+  net.neoforged.bus.EventBus.post
+     0.56%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.event.EventHooks.fireServerTickPost < net.minecraft.server.MinecraftServer.tickServer < net.minecraft.client.server.IntegratedServer.tickServer
+     0.56%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.event.EventHooks.fireEntityTickPost < net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick
+     0.38%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.event.EventHooks.fireLevelTickPost < net.minecraft.server.MinecraftServer.tickChildren < net.minecraft.server.MinecraftServer.tickServer
+  java.util.concurrent.ConcurrentLinkedQueue.offer
+     2.07%  < java.util.concurrent.ConcurrentLinkedQueue.add < java.util.concurrent.CompletableFuture.uniRunNow < java.util.concurrent.CompletableFuture.uniRunStage < java.util.concurrent.CompletableFuture.thenRunAsync
+  net.minecraft.server.level.ChunkHolder.getTickingChunk
+     2.07%  < net.minecraft.server.level.ServerChunkCache.tickChunks < net.minecraft.server.level.ServerChunkCache.tick < net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren
+  net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue
+     1.32%  < net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue < net.minecraft.world.level.levelgen.synth.NormalNoise.getValue < net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue < net.minecraft.world.level.levelgen.DensityFunctions$Noise.compute
+     0.19%  < net.minecraft.world.level.levelgen.synth.PerlinNoise.getValue < net.minecraft.world.level.levelgen.synth.NormalNoise.getValue < net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue < net.minecraft.world.level.levelgen.DensityFunctions$ShiftNoise.compute
+     0.19%  < net.minecraft.world.level.levelgen.synth.NormalNoise.getValue < net.minecraft.world.level.levelgen.DensityFunction$NoiseHolder.getValue < net.minecraft.world.level.levelgen.DensityFunctions$ShiftedNoise.compute < net.minecraft.world.level.biome.Climate$Sampler.sample
+  net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise
+     1.13%  < net.minecraft.world.level.levelgen.synth.BlendedNoise.compute < net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute < net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute < net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+     0.38%  < net.minecraft.world.level.levelgen.synth.BlendedNoise.compute < net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute < net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute < net.minecraft.world.level.levelgen.DensityFunctions$RangeChoice.compute
+     0.19%  < net.minecraft.world.level.levelgen.synth.BlendedNoise.compute < net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute < net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute < net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+  java.util.regex.Pattern.compile
+     1.69%  < java.util.regex.Pattern.<init> < java.util.regex.Pattern.compile < java.util.regex.Pattern.matches < java.lang.String.matches
+-- inclusive
+ 85.53%  net.minecraft.server.MinecraftServer.runServer
+ 85.34%  net.minecraft.server.MinecraftServer.lambda$spin$2
+ 85.34%  java.lang.Thread.run
+ 59.96%  net.minecraft.client.server.IntegratedServer.tickServer
+ 59.77%  net.minecraft.server.MinecraftServer.tickServer
+ 57.14%  net.minecraft.server.MinecraftServer.tickChildren
+ 49.44%  net.minecraft.server.level.ServerLevel.tick
+ 33.08%  net.neoforged.bus.EventBus.post
+ 26.32%  net.minecraft.server.level.ServerChunkCache.tick
+ 23.68%  java.util.concurrent.CompletableFuture$Completion.run
+ 22.18%  net.minecraft.server.level.ChunkMap.tick
+ 21.43%  net.minecraft.server.level.ChunkMap.processUnloads
+ 20.49%  net.minecraft.world.level.entity.EntityTickList.forEach
+ 20.11%  net.minecraft.server.level.ServerLevel.lambda$tick$2
+ 18.98%  net.minecraft.world.level.Level.guardEntityTick
+ 18.98%  net.minecraft.server.level.ServerLevel.tickNonPassenger
+ 16.73%  java.util.concurrent.CompletableFuture$UniRun.tryFire
+ 15.60%  net.minecraft.client.server.IntegratedServer.initServer
+ 14.66%  net.minecraft.server.MinecraftServer.loadLevel
+ 14.29%  net.minecraft.server.MinecraftServer.createLevels
+ 11.47%  java.util.concurrent.CompletableFuture.postFire
+ 11.47%  java.util.concurrent.CompletableFuture.postComplete
+ 11.28%  java.util.stream.AbstractPipeline.copyInto
+ 11.09%  java.util.stream.AbstractPipeline.wrapAndCopyInto
+ 10.90%  java.util.stream.AbstractPipeline.evaluate
+ 10.53%  net.minecraft.world.entity.LivingEntity.tick
+ 10.15%  java.util.stream.AbstractPipeline.evaluateToArrayNode
+ 10.15%  net.minecraft.server.MinecraftServer.pollTaskInternal
+  9.96%  net.minecraft.server.MinecraftServer.pollTask
+  9.59%  net.minecraft.server.MinecraftServer.waitUntilNextTick
+  9.21%  net.minecraft.util.thread.BlockableEventLoop.pollTask
+  9.21%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
+  7.89%  net.minecraft.world.entity.Mob.tick
+  7.71%  jp.oror.reborn.citadel.CitadelSites.chooseCapital
+  7.71%  net.minecraft.util.thread.BlockableEventLoop.managedBlock
+  7.14%  jp.oror.reborn.citadel.CitadelSites.bind
+  7.14%  net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute
+  7.14%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.compute
+  7.14%  java.util.stream.ReferencePipeline.toArray
+  7.14%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask
+  7.14%  net.minecraft.server.MinecraftServer.managedBlock
+  6.95%  net.minecraft.server.MinecraftServer.mixinextras$bridge$managedBlock$276
+  6.77%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.iterateNoiseColumn
+  6.77%  net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight
+  6.77%  net.minecraft.server.level.ServerChunkCache.pollTask
+  6.77%  net.minecraft.server.MinecraftServer.wrapOperation$zco000$modernfix$managedBlock
+  6.58%  jp.oror.reborn.citadel.CitadelEvents.load
+  6.58%  java.util.stream.Streams$RangeIntSpliterator.forEachRemaining
+  6.58%  java.util.Spliterator$OfInt.forEachRemaining
+  6.58%  net.minecraft.world.entity.LivingEntity.aiStep
+  6.39%  java.util.stream.Nodes$SizedCollectorTask.compute
+  6.20%  java.util.concurrent.CountedCompleter.exec
+  6.20%  java.util.concurrent.ForkJoinTask.invoke
+  6.20%  java.util.concurrent.ForkJoinTask.doExec
+  6.20%  java.lang.String.matches
+  6.20%  java.util.regex.Pattern.matches
+  6.02%  net.minecraft.world.level.levelgen.DensityFunctions$Ap2.mapAll
+  6.02%  java.util.regex.Pattern.compile
+  6.02%  java.util.regex.Pattern.<init>
+  5.83%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask
+-- first OROR frame
+  3.38%  jp.oror.reborn.citadel.CitadelSites.glance
+  3.20%  jp.oror.reborn.citadel.CitadelSites.survey
+  1.69%  jp.oror.reborn.citadel.CitadelSites.rings
+  0.75%  jp.oror.reborn.RelicPowers.summonedTick
+  0.75%  jp.oror.reborn.perf.TaczRest$Handles.atRest
+  0.56%  jp.oror.look.Look.command
+  0.38%  jp.oror.reborn.purge.Purge.tick
+  0.38%  jp.oror.reborn.combat.EfWatch.tick
+  0.38%  jp.oror.reborn.king.RebelLord.lordTick
+  0.19%  jp.oror.reborn.king.SummoningChamber.build
+  0.19%  jp.oror.reborn.citadel.CitadelData.posts
+  0.19%  jp.oror.reborn.king.SummoningChamber.supplies
+  0.19%  jp.oror.reborn.WorldEvents.levelTick
+  0.19%  jp.oror.reborn.realm.SkyDockTest.tick
+  0.19%  jp.oror.reborn.AdaptiveCombat.tick
+  0.19%  jp.oror.reborn.perf.TaczRest.count
+  0.19%  jp.oror.reborn.vehicle.SiegeGunners.tick
+  0.19%  jp.oror.reborn.vehicle.SiegeMounts.tick
+  0.19%  jp.oror.reborn.AdaptiveCombat.enemy
+  0.19%  jp.oror.reborn.VillageReputation.tick
+  0.19%  jp.oror.reborn.MobLevels.initialize
+  0.19%  jp.oror.reborn.combat.Sides.tick
+  0.19%  jp.oror.reborn.combat.Sidearm.tick
+  0.19%  jp.oror.reborn.MobMind.strength
+  0.19%  jp.oror.reborn.combat.GunFlank.tick
+  0.19%  jp.oror.reborn.VillageVehicles.present
+  0.19%  jp.oror.reborn.citadel.CitadelEvents.health
+  0.19%  jp.oror.reborn.royal.RoyalMob.<init>
+  0.19%  jp.oror.reborn.perf.NearbyLiving.search
+  0.19%  jp.oror.reborn.MobEquipmentUse.kind
+  0.19%  jp.oror.reborn.waza.MelsCastle.handlessGod
+  0.19%  jp.oror.reborn.royal.RoyalMob.customServerAiStep
+  0.19%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.19%  jp.oror.reborn.vehicle.RoyalPilots.lambda$target$1
+  0.19%  jp.oror.reborn.waza.WazaWorld.tick
+
+== render thread: 1366 samples
+-- by mod (share of samples with the mod anywhere in the stack, mixins by their mod id)
+ 11.57%  mixin:fancymenu
+ 10.25%  jp.oror.look
+  9.22%  mixin:sodium
+  8.86%  mezz.jei
+  6.95%  mixin:konkrete
+  6.66%  icyllis.modernui
+  5.64%  mixin:modernui
+  4.32%  jp.oror.reborn
+  2.56%  de.keksuccino.fancymenu
+  2.42%  com.super_awesome_baby.ares_hud
+  2.27%  net.p3pp3rf1y.sophisticatedbackpacks
+  2.05%  net.caffeinemc.mods
+  2.05%  xaero.map
+  1.83%  yesman.epicfight
+  1.83%  mixin:irons_lib
+  1.76%  mixin:drippyloadingscreen
+  1.68%  com.atsuishio.superbwarfare
+  1.54%  com.tacz.guns
+  1.54%  com.simibubi.create
+  1.46%  mixin:curios
+  1.46%  xaero.common
+  1.39%  mixin:modernfix
+  1.24%  xaero.hud
+  1.02%  io.redspace.ironsspellbooks
+  0.95%  vazkii.patchouli
+  0.88%  mixin:patchouli
+  0.81%  org.embeddedt.modernfix
+  0.73%  com.github.alexmodguy
+  0.66%  mixin:geckolib
+  0.66%  top.theillusivec4.curios
+  0.59%  de.keksuccino.drippyloadingscreen
+  0.51%  com.github.mcmodderanchor
+  0.44%  dev.engine_room.flywheel
+  0.44%  icyllis.arc3d
+  0.37%  org.antlr.v4
+  0.37%  com.hm.efn
+  0.37%  com.gametechbc.gtbcs_geomancy_plus
+  0.37%  dev.isxander.yacl3
+  0.37%  com.iafenvoy.iceandfire
+  0.37%  net.createmod.ponder
+  0.37%  net.createmod.catnip
+  0.37%  io.wispforest.owo
+  0.37%  com.ebicep.chatplus
+  0.37%  mixin:chatplus
+  0.37%  mixin:entityculling
+  0.29%  com.guhao.vix
+  0.29%  mixin:flywheel
+  0.29%  stepsword.mahoutsukai
+  0.29%  mixin:oror_supreme_bosses
+  0.29%  net.mezzdev.config
+  0.29%  xiroc.dungeoncrawl
+  0.29%  dev.architectury.event
+  0.29%  mixin:create
+  0.29%  dev.shadowsoffire.apotheosis
+  0.29%  dev.shadowsoffire.placebo
+  0.29%  mixin:superbwarfare
+  0.22%  com.anthonyhilyard.iceberg
+  0.22%  de.keksuccino.konkrete
+  0.22%  nl.smartstreamlabs
+  0.22%  xaero.minimap
+  0.22%  com.finderfeed.fdlib
+  0.22%  immersive_aircraft.resources
+  0.22%  mixin:iceandfire
+  0.22%  dev.shadowsoffire.apothic_attributes
+  0.22%  rbasamoyai.ritchiesprojectilelib
+  0.22%  xaero.lib
+  0.15%  com.github.L_Ender
+  0.15%  org.mariuszgromada.math
+  0.15%  mod.chloeprime
+  0.15%  com.anthonyhilyard.prism
+-- self (top of stack)
+  8.42%  org.lwjgl.opengl.GL30C.glBlitFramebuffer
+  7.17%  org.lwjgl.opengl.GL11C.nglDrawElements
+  3.66%  org.lwjgl.system.JNI.invokePV
+  3.59%  org.lwjgl.system.JNI.invokePPPP
+  3.22%  java.util.zip.Inflater.inflateBytesBytes
+  2.49%  org.objectweb.asm.ClassReader.readCode
+  1.76%  java.util.HashMap.getNode
+  1.32%  java.io.FileInputStream.readBytes
+  1.17%  java.lang.Class.copyFields
+  1.17%  net.neoforged.bus.EventBus.post
+  1.10%  org.objectweb.asm.ClassReader.readUtf
+  1.10%  java.util.BitSet.expandTo
+  1.02%  java.util.HashMap$HashIterator.nextNode
+  0.81%  java.util.HashMap.putVal
+  0.73%  java.util.Objects.equals
+  0.66%  org.lwjgl.system.JNI.invokeI
+  0.59%  java.io.DataInputStream.readFully
+  0.51%  jdk.internal.util.ArraysSupport.mismatch
+  0.51%  java.util.Arrays.copyOf
+  0.51%  java.util.ImmutableCollections$Set12.contains
+  0.51%  org.lwjgl.opengl.GL20C.glLinkProgram
+  0.44%  java.lang.module.Resolver.checkExportSuppliers
+  0.44%  java.lang.ProcessImpl.forkAndExec
+  0.44%  java.lang.String.hashCode
+  0.44%  org.lwjgl.opengl.GL11C.nglTexImage2D
+  0.44%  sun.nio.ch.Net.poll
+  0.44%  net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape.lambda$join$1
+  0.37%  java.lang.invoke.DirectMethodHandle.allocateInstance
+  0.37%  java.util.HashMap.newNode
+  0.37%  java.util.HashMap.resize
+  0.37%  jdk.internal.reflect.MethodHandleIntegerFieldAccessorImpl.getInt
+  0.37%  java.util.IdentityHashMap.get
+  0.37%  com.google.gson.stream.JsonReader.<init>
+  0.29%  java.util.stream.ReferencePipeline$3$1.accept
+  0.29%  org.objectweb.asm.SymbolTable.put
+-- callers of the top ten (four frames under)
+  org.lwjgl.opengl.GL30C.glBlitFramebuffer
+     8.13%  < com.mojang.blaze3d.pipeline.RenderTarget.handler$coa000$sodium$blitToScreen < com.mojang.blaze3d.pipeline.RenderTarget.blitToScreen < com.mojang.blaze3d.pipeline.RenderTarget.blitToScreen < net.minecraft.client.Minecraft.runTick
+     0.29%  < net.neoforged.fml.earlydisplay.EarlyFramebuffer.draw < net.neoforged.fml.earlydisplay.DisplayWindow.renderThreadFunc < net.neoforged.fml.earlydisplay.DisplayWindow.periodicTick < net.neoforged.fml.loading.ImmediateWindowHandler.renderTick
+  org.lwjgl.opengl.GL11C.nglDrawElements
+     6.95%  < org.lwjgl.opengl.GL11C.glDrawElements < org.lwjgl.opengl.GL11.glDrawElements < com.mojang.blaze3d.platform.GlStateManager._drawElements < com.mojang.blaze3d.systems.RenderSystem.drawElements
+     0.07%  < org.lwjgl.opengl.GL11C.glDrawElements < net.neoforged.fml.earlydisplay.SimpleBufferBuilder.draw < net.neoforged.fml.earlydisplay.RenderElement.renderTexture < net.neoforged.fml.earlydisplay.RenderElement.lambda$initializeTexture$26
+     0.07%  < org.lwjgl.opengl.GL11C.glDrawElements < net.neoforged.fml.earlydisplay.SimpleBufferBuilder.draw < net.neoforged.fml.earlydisplay.RenderElement.renderText < net.neoforged.fml.earlydisplay.RenderElement.lambda$initializeText$23
+  org.lwjgl.system.JNI.invokePV
+     2.71%  < org.lwjgl.glfw.GLFW.glfwSwapBuffers < com.mojang.blaze3d.systems.RenderSystem.flipFrame < com.mojang.blaze3d.platform.Window.updateDisplay < net.minecraft.client.Minecraft.runTick
+     0.95%  < org.lwjgl.glfw.GLFW.glfwSwapBuffers < net.neoforged.fml.earlydisplay.DisplayWindow.renderThreadFunc < net.neoforged.fml.earlydisplay.DisplayWindow.periodicTick < net.neoforged.fml.loading.ImmediateWindowHandler.renderTick
+  org.lwjgl.system.JNI.invokePPPP
+     3.59%  < org.lwjgl.glfw.GLFW.nglfwCreateWindow < org.lwjgl.glfw.GLFW.glfwCreateWindow < net.neoforged.fml.earlydisplay.DisplayWindow.initWindow < net.neoforged.fml.earlydisplay.DisplayWindow.start
+  java.util.zip.Inflater.inflateBytesBytes
+     3.15%  < java.util.zip.Inflater.inflate < java.util.zip.InflaterInputStream.read < java.io.InputStream.readNBytes < java.io.InputStream.readAllBytes
+     0.07%  < java.util.zip.Inflater.inflate < java.util.zip.InflaterInputStream.read < java.util.zip.ZipInputStream.read < java.util.jar.JarInputStream.read
+  org.objectweb.asm.ClassReader.readCode
+     1.54%  < org.objectweb.asm.ClassReader.readMethod < org.objectweb.asm.ClassReader.accept < org.objectweb.asm.ClassReader.accept < cpw.mods.modlauncher.ClassTransformer.transform
+     0.95%  < org.objectweb.asm.ClassReader.readMethod < org.objectweb.asm.ClassReader.accept < org.objectweb.asm.ClassReader.accept < org.spongepowered.asm.launch.MixinLaunchPluginLegacy.getClassNode
+  java.util.HashMap.getNode
+     0.51%  < java.util.HashMap.containsKey < org.spongepowered.asm.mixin.transformer.MixinConfig.hasMixinsFor < org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins < org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass
+     0.22%  < java.util.LinkedHashMap.get < jdk.nio.zipfs.ZipFileSystem.getInode < jdk.nio.zipfs.ZipFileSystem.getFileAttributes < jdk.nio.zipfs.ZipPath.readAttributesIfExists
+     0.15%  < java.util.LinkedHashMap.get < jdk.nio.zipfs.ZipFileSystem.getInode < jdk.nio.zipfs.ZipFileSystem.exists < jdk.nio.zipfs.ZipPath.exists
+  java.io.FileInputStream.readBytes
+     1.32%  < java.io.FileInputStream.read < java.io.BufferedInputStream.read1 < java.io.BufferedInputStream.implRead < java.io.BufferedInputStream.read
+  java.lang.Class.copyFields
+     1.17%  < java.lang.Class.getDeclaredFields < org.spongepowered.asm.util.Bytecode.getOpcodeName < org.spongepowered.asm.util.Bytecode.getOpcodeName < org.spongepowered.asm.util.Bytecode.getOpcodeName
+  net.neoforged.bus.EventBus.post
+     0.22%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.event.EventHooks.fireEntityTickPost < net.minecraft.client.multiplayer.ClientLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick
+     0.15%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.client.ClientHooks.fireClientTickPost < net.minecraft.client.Minecraft.tick < net.minecraft.client.Minecraft.runTick
+     0.15%  < net.neoforged.bus.EventBus.post < net.neoforged.neoforge.event.EventHooks.onItemTooltip < net.minecraft.world.item.ItemStack.getTooltipLines < mezz.jei.library.render.ItemStackRenderer.getTooltip
+-- inclusive
+ 77.09%  cpw.mods.modlauncher.Launcher.run
+ 75.55%  cpw.mods.modlauncher.Launcher.main
+ 74.45%  cpw.mods.modlauncher.BootstrapLaunchConsumer.accept
+ 72.84%  cpw.mods.bootstraplauncher.BootstrapLauncher.run
+ 71.16%  cpw.mods.bootstraplauncher.BootstrapLauncher.main
+ 69.55%  net.minecraft.client.main.Main.main
+ 68.74%  cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch
+ 68.23%  cpw.mods.modlauncher.LaunchServiceHandler.launch
+ 65.45%  jdk.internal.reflect.DirectMethodHandleAccessor.invoke
+ 64.93%  java.lang.reflect.Method.invoke
+ 64.35%  net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget
+ 63.98%  net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService
+ 63.62%  net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService
+ 62.66%  net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4
+ 57.61%  net.minecraft.client.Minecraft.runTick
+ 57.47%  net.minecraft.client.Minecraft.run
+ 28.99%  net.neoforged.bus.EventBus.post
+ 19.25%  cpw.mods.cl.ModuleClassLoader.loadFromModule
+ 19.18%  net.neoforged.bus.ConsumerEventHandler.invoke
+ 18.96%  cpw.mods.cl.ModuleClassLoader.readerToClass
+ 18.96%  cpw.mods.cl.ModuleClassLoader.lambda$findClass$20
+ 18.81%  cpw.mods.cl.ModuleClassLoader.findClass
+ 18.74%  java.lang.ClassLoader.loadClass
+ 18.59%  net.minecraft.util.thread.BlockableEventLoop.doRunTask
+ 18.23%  net.minecraft.util.thread.BlockableEventLoop.pollTask
+ 18.23%  net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask
+ 17.72%  net.minecraft.client.Minecraft.tick
+ 17.64%  cpw.mods.modlauncher.ClassTransformer.transform
+ 17.57%  net.minecraft.client.renderer.GameRenderer.render
+ 17.50%  cpw.mods.modlauncher.TransformingClassLoader.maybeTransformClassBytes
+ 17.50%  net.minecraft.util.thread.BlockableEventLoop.runAllTasks
+ 14.42%  cpw.mods.modlauncher.LaunchPluginHandler.offerClassNodeToPlugins
+ 14.28%  org.spongepowered.asm.launch.MixinLaunchPluginLegacy.processClass
+ 14.28%  org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins
+ 14.28%  org.spongepowered.asm.service.modlauncher.MixinTransformationHandler.processClass
+ 14.20%  org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass
+ 14.06%  cpw.mods.modlauncher.serviceapi.ILaunchPluginService.processClassWithFlags
+ 12.74%  cpw.mods.cl.ModuleClassLoader.loadClass
+ 12.52%  java.util.stream.AbstractPipeline.wrapAndCopyInto
+ 12.45%  java.util.stream.AbstractPipeline.evaluate
+ 12.15%  java.util.stream.AbstractPipeline.copyInto
+ 12.15%  net.neoforged.neoforge.client.ClientHooks.fireClientTickPost
+ 10.18%  jp.oror.look.Look.lambda$new$1
+ 10.18%  jp.oror.look.Look.tick
+  9.88%  net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3
+  8.78%  java.util.concurrent.CompletableFuture$Completion.run
+  8.78%  jp.oror.look.Look.popup
+  8.71%  net.minecraft.client.gui.screens.ConfirmScreen.lambda$addButtons$0
+  8.71%  net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createNewWorld
+  8.71%  net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.lambda$confirmWorldCreation$6
+  8.71%  net.minecraft.client.gui.components.Button.onPress
+  8.71%  jp.oror.look.Look.press
+  8.71%  net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$onCreate$6
+  8.64%  net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.createLevelFromExistingSettings
+  8.49%  java.lang.Iterable.forEach
+  8.42%  org.lwjgl.opengl.GL30C.glBlitFramebuffer
+  8.42%  net.minecraft.client.Minecraft.doWorldLoad
+  8.42%  net.minecraft.network.protocol.PacketUtils.lambda$ensureRunningOnSameThread$0
+  8.35%  com.mojang.blaze3d.pipeline.RenderTarget.blitToScreen
+  8.13%  com.mojang.blaze3d.pipeline.RenderTarget.handler$coa000$sodium$blitToScreen
+-- first OROR frame
+  8.71%  jp.oror.look.Look.press
+  1.46%  jp.oror.look.Look.tick
+  1.24%  jp.oror.reborn.client.RigModel.loadMesh
+  0.66%  jp.oror.reborn.royal.RoyalMesh.draw
+  0.29%  jp.oror.reborn.fx.client.Cosmos$Setup.shaders
+  0.29%  jp.oror.reborn.royal.RoyalRenderer.render
+  0.22%  jp.oror.reborn.royal.KingFormRenderer.render
+  0.15%  jp.oror.reborn.client.MeshPack.column
+  0.15%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.15%  jp.oror.reborn.client.RigModel.draw
+  0.07%  jp.oror.reborn.compat.NightfallCraftGui.build
+  0.07%  jp.oror.reborn.client.RigModel.<init>
+  0.07%  jp.oror.reborn.client.MeshPack.laidOut
+  0.07%  jp.oror.reborn.royal.KingRig.<init>
+  0.07%  jp.oror.reborn.fx.client.Strike$Setup.shaders
+  0.07%  jp.oror.look.Look.shot
+  0.07%  jp.oror.reborn.CharacterArsenal$1.<init>
+  0.07%  jp.oror.reborn.client.MessagePacer.show
+  0.07%  jp.oror.reborn.royal.RoyalMesh.<init>
+  0.07%  jp.oror.reborn.waza.client.WazaClient.render
+  0.07%  jp.oror.reborn.royal.RoyalModel.setupAnim
+  0.07%  jp.oror.reborn.client.EfMotion.noGrip
+  0.07%  jp.oror.reborn.royal.RoyalRenderer.getShadowRadius
+  0.07%  jp.oror.reborn.compat.NightfallCompactHud.layer
+  0.07%  jp.oror.reborn.royal.RoyalModel.efMotion
+  0.07%  jp.oror.reborn.combat.client.StaminaBars.render
+  0.07%  jp.oror.reborn.royal.RoyalMesh.hang
+
+== server services: inclusive share, callers (six frames under), and what it spends it on (six frames over)
+-- EntitySectionStorage.getEntities: 0.56%
+   <   0.38%  net.minecraft.world.level.entity.LevelEntityGetterAdapter.get < net.minecraft.world.level.Level.getEntities < net.minecraft.world.level.EntityGetter.getEntityCollisions < net.minecraft.world.level.CommonLevelAccessor.getEntityCollisions < net.minecraft.world.entity.Entity.handler$dfi000$alexscaves$ac_collide < net.minecraft.world.entity.Entity.collide
+   <   0.19%  net.minecraft.world.level.entity.LevelEntityGetterAdapter.get < net.minecraft.world.level.Level.getEntities < net.minecraft.world.level.Level.getEntities < net.minecraft.world.level.Level.getEntities < net.minecraft.world.level.EntityGetter.getEntitiesOfClass < jp.oror.reborn.vehicle.RoyalPilots.target ... jp.oror.reborn.vehicle.RoyalPilots.tick
+   >   0.19%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection > net.minecraft.world.level.entity.EntitySectionStorage.lambda$getEntities$1 > net.minecraft.world.level.entity.EntitySection.getEntities
+   >   0.19%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection > net.minecraft.world.level.entity.EntitySectionStorage.lambda$getEntities$1 > net.minecraft.world.level.entity.EntitySection.getEntities > com.google.common.collect.Iterators$1.hasNext
+   >   0.19%  net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection > net.minecraft.world.level.entity.EntitySectionStorage.lambda$getEntities$2 > net.minecraft.world.level.entity.EntitySection.getEntities > net.minecraft.world.level.Level.lambda$getEntities$2 > jp.oror.reborn.vehicle.RoyalPilots.lambda$target$1 > java.lang.ClassLoader.loadClass
+-- ac_collide: 1.50%
+   <   0.75%  net.minecraft.world.entity.Entity.collide < net.minecraft.world.entity.Entity.move < net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep
+   <   0.56%  net.minecraft.world.entity.Entity.collide < net.minecraft.world.entity.Entity.move < net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.player.Player.travel < net.minecraft.server.level.ServerPlayer.travel
+   <   0.19%  net.minecraft.world.entity.Entity.collide < net.minecraft.world.entity.Entity.move < net.minecraft.world.entity.item.ItemEntity.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick < net.minecraft.server.level.ServerLevel.lambda$tick$2
+   >   0.38%  net.minecraft.world.level.CommonLevelAccessor.getEntityCollisions > net.minecraft.world.level.EntityGetter.getEntityCollisions > net.minecraft.world.level.Level.getEntities > net.minecraft.world.level.entity.LevelEntityGetterAdapter.get > net.minecraft.world.level.entity.EntitySectionStorage.getEntities > net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection
+   >   0.19%  com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getMovingBlockCollisions
+   >   0.19%  net.minecraft.world.entity.Entity.collideBoundingBox > net.minecraft.world.entity.Entity.collideWithShapes > net.minecraft.world.phys.shapes.Shapes.collide > net.minecraft.world.phys.shapes.VoxelShape.collide > net.minecraft.world.phys.shapes.VoxelShape.collideX
+   >   0.19%  net.minecraft.world.entity.Entity.collideBoundingBox > net.minecraft.world.entity.Entity.collideWithShapes > net.minecraft.world.phys.shapes.Shapes.collide > net.minecraft.world.phys.shapes.VoxelShape.collide > net.minecraft.world.phys.shapes.VoxelShape.collideX > net.minecraft.world.phys.AABB.max
+   >   0.19%  net.minecraft.world.level.CommonLevelAccessor.getEntityCollisions > net.minecraft.world.level.EntityGetter.getEntityCollisions
+   >   0.19%  net.minecraft.world.entity.Entity.collideBoundingBox > net.minecraft.world.entity.Entity.collectColliders > com.google.common.collect.ImmutableList$Builder.addAll > com.google.common.collect.ImmutableCollection$Builder.addAll > com.google.common.collect.AbstractIterator.hasNext > com.google.common.collect.AbstractIterator.tryToComputeNext
+   >   0.19%  net.minecraft.world.entity.LivingEntity.maxUpStep > net.minecraft.world.entity.LivingEntity.getAttributeValue > net.minecraft.world.entity.LivingEntity.handler$dje000$apotheosis$apoth_suppressToggledAttributes > net.neoforged.neoforge.attachment.AttachmentHolder.getData > java.util.IdentityHashMap.get > java.util.IdentityHashMap.hash
+-- ServerLevel.tickChunk: 0.94%
+   <   0.94%  net.minecraft.server.level.ServerChunkCache.tickChunks < net.minecraft.server.level.ServerChunkCache.tick < net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren < net.minecraft.server.MinecraftServer.tickServer < net.minecraft.client.server.IntegratedServer.tickServer
+   >   0.56%  net.minecraft.server.level.ServerLevel.wrapMethod$ddi000$friendsandfoes$addZombieHorseSpawnEvent > net.minecraft.server.level.ServerLevel.mixinextras$bridge$tickChunk$mixinextras$wrapped$190$191 > net.minecraft.server.level.ServerLevel.tickChunk$mixinextras$wrapped$190 > net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.randomTick > net.minecraft.world.level.block.SpreadingSnowyDirtBlock.randomTick > net.minecraft.world.level.LevelReader.getMaxLocalRawBrightness
+   >   0.19%  net.minecraft.server.level.ServerLevel.wrapMethod$ddi000$friendsandfoes$addZombieHorseSpawnEvent > net.minecraft.server.level.ServerLevel.mixinextras$bridge$tickChunk$mixinextras$wrapped$190$191 > net.minecraft.server.level.ServerLevel.tickChunk$mixinextras$wrapped$190 > net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.randomTick > net.minecraft.world.level.block.SpreadingSnowyDirtBlock.randomTick > net.minecraft.world.level.block.SpreadingSnowyDirtBlock.canPropagate
+   >   0.19%  net.minecraft.server.level.ServerLevel.wrapMethod$ddi000$friendsandfoes$addZombieHorseSpawnEvent > net.minecraft.server.level.ServerLevel.mixinextras$bridge$tickChunk$mixinextras$wrapped$190$191 > net.minecraft.server.level.ServerLevel.tickChunk$mixinextras$wrapped$190 > net.minecraft.world.level.LevelHeightAccessor.getSectionYFromSectionIndex > net.minecraft.world.level.LevelHeightAccessor.getMinSection > net.minecraft.world.level.chunk.ChunkAccess.getMinBuildHeight
+-- NaturalSpawner.spawnCategoryForPosition: 0.00%
+-- PathFinder.findPath: 0.75%
+   <   0.75%  net.minecraft.world.entity.ai.navigation.PathNavigation.createPath < net.minecraft.world.entity.ai.navigation.PathNavigation.createPath < net.minecraft.world.entity.ai.navigation.PathNavigation.createPath < net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath < net.minecraft.world.entity.ai.navigation.PathNavigation.createPath < net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo ... net.minecraft.world.entity.Mob.redirect$fae000$mahoutsukai$mahouTickGoals
+   >   0.56%  net.minecraft.world.level.pathfinder.PathFinder.findPath > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getCachedPathType > it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.computeIfAbsent > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.lambda$getCachedPathType$1
+   >   0.19%  net.minecraft.world.level.pathfinder.PathFinder.findPath > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.findAcceptedNode > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.tryJumpOn > net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getFloorLevel > net.minecraft.world.level.PathNavigationRegion.getFluidState
+-- Brain.tick: 0.00%
+-- EventHooks.fireEntityTickPost: 5.26%
+   <   5.26%  net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick < net.minecraft.server.level.ServerLevel.lambda$tick$2 < net.minecraft.world.level.entity.EntityTickList.forEach < net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren
+   >   0.56%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post
+   >   0.38%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler.invoke > jp.oror.reborn.perf.EntityTickHub.postNormal > jp.oror.reborn.combat.EfWatch.tick
+   >   0.38%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > com.bobmowzie.mowziesmobs.server.ServerEventHandler.onLivingTick
+   >   0.38%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler.invoke > jp.oror.reborn.perf.EntityTickHub.postNormal > jp.oror.reborn.king.RebelLord.lordTick
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler.invoke > jp.oror.reborn.AdaptiveCombat.tick > java.lang.ClassLoader.loadClass > cpw.mods.cl.ModuleClassLoader.loadClass
+   >   0.19%  
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler.invoke > jp.oror.reborn.perf.EntityTickHub.postNormal > jp.oror.reborn.vehicle.SiegeGunners.tick
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler.invoke > jp.oror.reborn.perf.EntityTickHub.postNormal > jp.oror.reborn.vehicle.SiegeMounts.tick
+-- EventHooks.fireEntityTickPre: 3.57%
+   <   3.57%  net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick < net.minecraft.server.level.ServerLevel.lambda$tick$2 < net.minecraft.world.level.entity.EntityTickList.forEach < net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren
+   >   0.94%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke
+   >   0.56%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.ConsumerEventHandler$WithPredicate.invoke > jp.oror.reborn.RelicPowers.summonedTick
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > com.curseforge.macabre.init.EntityAnimationFactory.onEntityTick
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > com.simibubi.create.foundation.events.CommonEvents.onEntityTick > com.simibubi.create.content.contraptions.ContraptionHandler.entitiesWhoJustDismountedGetSentToTheRightLocation > net.minecraft.nbt.CompoundTag.contains
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > reascer.wom.events.WOMLivingEntityEvents.onUpdateEvent > reascer.wom.events.WOMLivingEntityEvents.TimedSakuraSlashes
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > stepsword.mahoutsukai.handlers.ServerHandler.livingEvent > stepsword.mahoutsukai.potion.ReversionEyesPotion.reversionEyesLivingUpdate > stepsword.mahoutsukai.potion.ReversionEyesPotion.isEntityReverted
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > com.simibubi.create.foundation.events.CommonEvents.onEntityTick > com.simibubi.create.content.contraptions.minecart.capability.CapabilityMinecartController.entityTick > net.neoforged.neoforge.attachment.IAttachmentHolder.getData
+   >   0.19%  net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > net.neoforged.bus.SubscribeEventListener.invoke > yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityTickPre > yesman.epicfight.api.event.impl.VanillaEntityEventHooks.preTick > yesman.epicfight.world.capabilities.EpicFightCapabilities.getUnparameterizedEntityPatch
+-- Entity.move: 3.57%
+   <   1.32%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.AgeableMob.aiStep < net.minecraft.world.entity.animal.Animal.aiStep
+   <   0.75%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.player.Player.travel < net.minecraft.server.level.ServerPlayer.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.player.Player.aiStep
+   <   0.56%  net.minecraft.world.entity.animal.Squid.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.animal.Squid.aiStep < net.minecraft.world.entity.GlowSquid.aiStep < net.minecraft.world.entity.LivingEntity.tick
+   <   0.38%  net.minecraft.world.entity.item.ItemEntity.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick < net.minecraft.server.level.ServerLevel.lambda$tick$2 < net.minecraft.world.level.entity.EntityTickList.forEach < net.minecraft.server.level.ServerLevel.tick
+   <   0.19%  net.minecraft.server.network.ServerGamePacketListenerImpl.handleMovePlayer < net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.handle < net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos.handle < net.minecraft.network.protocol.PacketUtils.lambda$ensureRunningOnSameThread$0 < net.minecraft.server.TickTask.run < net.minecraft.util.thread.BlockableEventLoop.doRunTask
+   <   0.19%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.monster.Monster.aiStep < net.minecraft.world.entity.LivingEntity.tick
+   <   0.19%  net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement < net.minecraft.world.entity.LivingEntity.travel < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.Mob.tick
+   >   0.38%  net.minecraft.world.entity.Entity.collide > net.minecraft.world.entity.Entity.handler$dfi000$alexscaves$ac_collide > net.minecraft.world.level.CommonLevelAccessor.getEntityCollisions > net.minecraft.world.level.EntityGetter.getEntityCollisions > net.minecraft.world.level.Level.getEntities > net.minecraft.world.level.entity.LevelEntityGetterAdapter.get
+   >   0.38%  net.minecraft.world.entity.Entity.collide > net.minecraft.world.entity.Entity.handler$dfi000$alexscaves$ac_collide > net.minecraft.world.entity.Entity.collideBoundingBox > net.minecraft.world.entity.Entity.collideWithShapes > net.minecraft.world.phys.shapes.Shapes.collide > net.minecraft.world.phys.shapes.VoxelShape.collide
+   >   0.19%  
+   >   0.19%  net.minecraft.world.entity.Entity.tryCheckInsideBlocks > net.minecraft.world.entity.Entity.checkInsideBlocks
+   >   0.19%  net.minecraft.world.entity.Entity.collide > net.minecraft.world.entity.Entity.handler$dfi000$alexscaves$ac_collide > com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.getMovingBlockCollisions
+   >   0.19%  net.minecraft.world.entity.Entity.setPos > net.minecraft.world.entity.Entity.setPosRaw > net.minecraft.world.level.entity.PersistentEntitySectionManager$Callback.onMove > net.minecraft.world.level.entity.EntitySectionStorage.getOrCreateSection > it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.computeIfAbsent > net.minecraft.world.level.entity.EntitySectionStorage.createSection
+   >   0.19%  net.minecraft.world.entity.Entity.localvar$bbj000$lionfishapi$fluidCollision > net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty
+   >   0.19%  net.minecraft.world.entity.Entity.localvar$bbj000$lionfishapi$fluidCollision > net.minecraft.world.level.Level.getFluidState > net.minecraft.world.level.Level.getChunkAt > net.minecraft.world.level.Level.getChunk > net.minecraft.world.level.LevelReader.getChunk > net.minecraft.world.level.Level.getChunk
+-- GoalSelector.tick: 2.26%
+   <   1.69%  net.minecraft.world.entity.Mob.redirect$fae000$mahoutsukai$mahouTickGoals < net.minecraft.world.entity.Mob.serverAiStep < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.AgeableMob.aiStep < net.minecraft.world.entity.animal.Animal.aiStep
+   <   0.38%  net.minecraft.world.entity.Mob.redirect$fae000$mahoutsukai$mahouTickGoals < net.minecraft.world.entity.Mob.serverAiStep < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.monster.Monster.aiStep < net.minecraft.world.entity.monster.AbstractSkeleton.aiStep
+   <   0.19%  net.minecraft.world.entity.Mob.redirect$fae000$mahoutsukai$mahouTickGoals < net.minecraft.world.entity.Mob.serverAiStep < net.minecraft.world.entity.LivingEntity.aiStep < net.minecraft.world.entity.Mob.aiStep < net.minecraft.world.entity.monster.Monster.aiStep < net.minecraft.world.entity.monster.Zombie.aiStep
+   >   0.75%  net.minecraft.world.entity.ai.goal.WrappedGoal.start > net.minecraft.world.entity.ai.goal.RandomStrollGoal.start > net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo > net.minecraft.world.entity.ai.navigation.PathNavigation.createPath > net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath > net.minecraft.world.entity.ai.navigation.PathNavigation.createPath
+   >   0.56%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse > net.minecraft.world.entity.ai.goal.RandomStrollGoal.canUse > net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal.getPosition > net.minecraft.world.entity.ai.util.LandRandomPos.getPos > net.minecraft.world.entity.ai.util.LandRandomPos.getPos > net.minecraft.world.entity.ai.util.RandomPos.generateRandomPos
+   >   0.19%  
+   >   0.19%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse > net.minecraft.world.entity.ai.goal.AvoidEntityGoal.canUse > net.minecraft.world.entity.ai.goal.AvoidEntityGoal.wrapOperation$bdi001$oror_supreme_bosses$oror$shared > jp.oror.reborn.perf.NearbyLiving.search
+   >   0.19%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse > net.minecraft.world.entity.ai.goal.RemoveBlockGoal.canUse > net.neoforged.neoforge.event.EventHooks.canEntityGrief > net.neoforged.bus.EventBus.post > net.neoforged.bus.EventBus.post > dev.xkmc.modulargolems.compat.materials.cataclysm.CataEventHandler.onMobGrief
+   >   0.19%  net.minecraft.world.entity.ai.goal.WrappedGoal.canContinueToUse > net.minecraft.world.entity.ai.goal.Goal.canContinueToUse > net.minecraft.world.entity.ai.goal.RestrictSunGoal.canUse > net.minecraft.world.level.Level.isDay > net.minecraft.world.level.Level.dimensionType
+   >   0.19%  net.minecraft.world.entity.ai.goal.WrappedGoal.canUse > net.minecraft.world.entity.ai.goal.AvoidEntityGoal.canUse > net.minecraft.world.level.EntityGetter.getNearestEntity > net.minecraft.world.entity.ai.targeting.TargetingConditions.test > net.minecraft.world.entity.LivingEntity.canBeSeenByAnyone > net.minecraft.world.entity.LivingEntity.isAlive
+-- Level.tickBlockEntities: 0.75%
+   <   0.75%  net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren < net.minecraft.server.MinecraftServer.tickServer < net.minecraft.client.server.IntegratedServer.tickServer < net.minecraft.server.MinecraftServer.runServer < net.minecraft.server.MinecraftServer.lambda$spin$2
+   >   0.38%  net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper.tick > net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick > net.minecraft.world.level.chunk.LevelChunk.getBlockState > net.minecraft.world.level.chunk.LevelChunkSection.getBlockState > net.minecraft.world.level.chunk.PalettedContainer.get > net.minecraft.world.level.chunk.PalettedContainer.get
+   >   0.19%  
+   >   0.19%  net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper.tick > net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick > io.redspace.ironsspellbooks.block.alchemist_cauldron.AlchemistCauldronTile.serverTick > io.redspace.ironsspellbooks.block.alchemist_cauldron.AlchemistCauldronTile.isBoiling > io.redspace.ironsspellbooks.block.alchemist_cauldron.AlchemistCauldronTile.getFluidAmount > io.redspace.ironsspellbooks.block.alchemist_cauldron.AlchemistCauldronTile$AlchemistCauldronFluidHandler.fluidAmount
+-- ItemEntity.tick: 0.75%
+   <   0.75%  net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick < net.minecraft.server.level.ServerLevel.lambda$tick$2 < net.minecraft.world.level.entity.EntityTickList.forEach < net.minecraft.server.level.ServerLevel.tick < net.minecraft.server.MinecraftServer.tickChildren
+   >   0.38%  net.minecraft.world.entity.Entity.tick > net.minecraft.world.entity.Entity.baseTick > net.minecraft.world.entity.Entity.updateInWaterStateAndDoFluidPushing > net.minecraft.world.entity.Entity.updateInWaterStateAndDoWaterCurrentPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing
+   >   0.19%  net.minecraft.world.entity.Entity.move > net.minecraft.world.entity.Entity.setPos > net.minecraft.world.entity.Entity.setPosRaw > net.minecraft.world.level.entity.PersistentEntitySectionManager$Callback.onMove > net.minecraft.world.level.entity.EntitySectionStorage.getOrCreateSection > it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.computeIfAbsent
+   >   0.19%  net.minecraft.world.entity.Entity.move > net.minecraft.world.entity.Entity.collide > net.minecraft.world.entity.Entity.handler$dfi000$alexscaves$ac_collide > net.minecraft.world.entity.Entity.collideBoundingBox > net.minecraft.world.entity.Entity.collideWithShapes > net.minecraft.world.phys.shapes.Shapes.collide
+-- LivingEntity.baseTick: 1.50%
+   <   0.56%  net.minecraft.world.entity.Entity.tick < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.player.Player.tick < net.minecraft.server.level.ServerPlayer.doTick < net.minecraft.server.network.ServerGamePacketListenerImpl.tick < net.minecraft.network.Connection.tick
+   <   0.38%  net.minecraft.world.entity.Mob.baseTick < net.minecraft.world.entity.Entity.tick < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.Mob.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger < net.minecraft.world.level.Level.guardEntityTick
+   <   0.19%  net.minecraft.world.entity.Mob.baseTick < net.minecraft.world.entity.Entity.tick < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.Mob.tick < net.minecraft.world.entity.monster.Zombie.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger
+   <   0.19%  net.minecraft.world.entity.Mob.baseTick < net.minecraft.world.entity.Entity.tick < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.Mob.tick < net.minecraft.world.entity.monster.Skeleton.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger
+   <   0.19%  net.minecraft.world.entity.Mob.baseTick < net.minecraft.world.entity.animal.WaterAnimal.baseTick < net.minecraft.world.entity.Entity.tick < net.minecraft.world.entity.LivingEntity.tick < net.minecraft.world.entity.Mob.tick < net.minecraft.server.level.ServerLevel.tickNonPassenger
+   >   0.38%  net.minecraft.world.entity.Entity.baseTick > net.minecraft.world.entity.Entity.updateInWaterStateAndDoFluidPushing > net.minecraft.world.entity.Entity.updateInWaterStateAndDoWaterCurrentPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing > net.minecraft.world.entity.Entity.touchingUnloadedChunk
+   >   0.19%  net.minecraft.world.item.enchantment.EnchantmentHelper.tickEffects > net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnEquipment
+   >   0.19%  net.minecraft.world.entity.Entity.baseTick > net.minecraft.world.entity.Entity.updateInWaterStateAndDoFluidPushing > net.minecraft.world.entity.Entity.updateInWaterStateAndDoWaterCurrentPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing > net.minecraft.world.entity.Entity.updateFluidHeightAndDoFluidPushing > net.minecraft.world.level.Level.getFluidState
+   >   0.19%  net.minecraft.world.entity.LivingEntity.decreaseAirSupply > net.minecraft.world.entity.LivingEntity.getAttribute > net.minecraft.world.entity.ai.attributes.AttributeMap.getInstance > java.lang.invoke.DirectMethodHandle.allocateInstance
+   >   0.19%  net.neoforged.neoforge.common.CommonHooks.onLivingBreathe > net.neoforged.neoforge.common.extensions.ILivingEntityExtension.canDrownInFluidType > net.minecraft.world.entity.LivingEntity.canBreatheUnderwater > net.minecraft.world.entity.LivingEntity.handler$dfp000$alexscaves$ac_canBreatheUnderwater > net.minecraft.world.item.ItemStack.is > net.minecraft.world.item.ItemStack.getItem
+   >   0.19%  net.neoforged.neoforge.common.CommonHooks.onLivingBreathe > net.neoforged.bus.EventBus.post
+   >   0.19%  net.neoforged.neoforge.common.CommonHooks.onLivingBreathe
+
+== server entity ticks by the entity tick method (inclusive)
+  5.83%  net.minecraft.world.entity.Mob.tick
+  2.26%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.94%  net.minecraft.server.level.ServerPlayer.tick
+  0.94%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPost
+  0.94%  net.neoforged.neoforge.event.EventHooks.fireEntityTickPre
+  0.75%  jp.oror.reborn.RelicPowers.summonedTick
+  0.75%  jp.oror.reborn.AdaptiveCombat.tick
+  0.75%  net.minecraft.world.entity.item.ItemEntity.tick
+  0.56%  net.minecraft.world.entity.monster.Zombie.tick
+  0.56%  net.minecraft.world.entity.monster.Skeleton.tick
+  0.38%  top.theillusivec4.curios.common.event.CuriosEventHandler.tick
+  0.38%  com.curseforge.macabre.init.EntityAnimationFactory.onEntityTick
+  0.38%  com.simibubi.create.foundation.events.CommonEvents.onEntityTick
+  0.38%  com.bobmowzie.mowziesmobs.server.ServerEventHandler.onLivingTick
+  0.38%  yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityTickPre
+  0.19%  jp.oror.reborn.VillageReputation.tick
+  0.19%  net.minecraft.world.entity.item.FallingBlockEntity.tick
+  0.19%  net.minecraft.world.entity.monster.Spider.tick
+  0.19%  com.bobmowzie.mowziesmobs.server.entity.grottol.EntityGrottol.tick
+  0.19%  reascer.wom.events.WOMLivingEntityEvents.onUpdateEvent
+  0.19%  stepsword.mahoutsukai.handlers.ServerHandler.livingEvent
+  0.19%  com.hm.efn.entity.effect.TriggerEntity.tick
+  0.19%  jp.oror.reborn.VillagerLife.tick
+  0.19%  jp.oror.reborn.perf.EntityTickHub.preHighest
+  0.19%  net.minecraft.world.entity.animal.horse.AbstractHorse.tick
+  0.19%  io.redspace.ironsspellbooks.player.ClientPlayerEvents.onClientEntityTick
+  0.19%  net.minecraft.world.entity.ambient.Bat.tick
+  0.19%  net.minecraft.world.entity.npc.Villager.tick
+  0.19%  com.hm.efn.item.custom.YamatoItem.onLivingUpdate
+  0.19%  net.minecraft.world.entity.Entity.tick
+== server event listeners (inclusive)
+  2.26%  jp.oror.reborn.perf.EntityTickHub.postNormal
+  0.75%  jp.oror.reborn.AdaptiveCombat.tick
+  0.38%  com.curseforge.macabre.init.EntityAnimationFactory.onEntityTick
+  0.38%  com.simibubi.create.foundation.events.CommonEvents.onEntityTick
+  0.38%  yesman.epicfight.platform.neoforge.event.NeoForgeEntityEvent.epicfight$entityTickPre
+  0.19%  jp.oror.reborn.WorldEvents.levelTick
+  0.19%  jp.oror.reborn.VillageReputation.tick
+  0.19%  reascer.wom.events.WOMLivingEntityEvents.onUpdateEvent
+  0.19%  stepsword.mahoutsukai.handlers.ServerHandler.livingEvent
+  0.19%  jp.oror.reborn.VillagerLife.tick
+  0.19%  io.redspace.ironsspellbooks.player.ClientPlayerEvents.onClientEntityTick
+  0.19%  com.hm.efn.item.custom.YamatoItem.onLivingUpdate
+
+== server thread waiting on a chunk: 7.71% of its samples; who asked (six frames under the chunk lookup)
+  0.38%  net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.LevelReader.getChunk < net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.Level.getBlockState < net.minecraft.world.level.block.Block.updateFromNeighbourShapes < net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration
+  0.19%  net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.LevelReader.getChunk < net.minecraft.world.level.Level.getChunk < net.minecraft.server.level.PlayerRespawnLogic.getOverworldRespawnPos < net.minecraft.server.level.PlayerRespawnLogic.getSpawnPosInChunk < net.minecraft.server.MinecraftServer.setInitialSpawn
+  0.19%  net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.LevelReader.getChunk < net.minecraft.world.level.Level.getChunk < jp.oror.reborn.king.SummoningChamber.build < jp.oror.reborn.king.SummoningChamber.opened < net.neoforged.bus.EventBus.post
+  0.19%  net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.LevelReader.getChunk < net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.Level.getBlockState < net.minecraft.world.level.material.FlowingFluid.handler$dok000$create$canPassThroughOnWaterWheel < net.minecraft.world.level.material.FlowingFluid.canPassThrough
+  0.19%  net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.LevelReader.getChunk < net.minecraft.world.level.Level.getChunk < net.minecraft.world.level.Level.getBlockState < net.minecraft.world.level.material.FlowingFluid.spread < net.minecraft.world.level.material.FlowingFluid.tick
+
+== render thread: entities drawn, by renderer (share of render samples)
+  1.68%  jp.oror.reborn.royal.RoyalRenderer.render
+  0.07%  jp.oror.reborn.royal.RoyalRenderer.getShadowRadius
+  0.07%  net.minecraft.client.renderer.LevelRenderer.getLightColor
+
+== render thread in a world: 154 samples
+ 19.48%  jp.oror.reborn
+              5.84%  jp.oror.reborn.royal.RoyalMesh.draw
+              2.60%  jp.oror.reborn.royal.RoyalRenderer.render
+              1.95%  jp.oror.reborn.royal.KingFormRenderer.render
+ 19.48%  com.super_awesome_baby.ares_hud
+              9.09%  com.super_awesome_baby.ares_hud.client.gui.ExternalHudManager.render
+              4.55%  com.super_awesome_baby.ares_hud.client.gui.RenderUtils.renderItemWithScale
+              1.95%  com.super_awesome_baby.ares_hud.client.gui.StatusValueBarRenderer.renderStatusValueBar
+ 17.53%  mixin:fancymenu
+             16.23%  net.minecraft.client.renderer.LevelRenderer.wrapOperation$ehk000$fancymenu$wrap_renderEntity_FancyMenu
+              0.65%  com.mojang.blaze3d.vertex.PoseStack.handler$eih000$fancymenu$after_translate_FancyMenu
+              0.65%  com.mojang.blaze3d.vertex.PoseStack.handler$eih000$fancymenu$after_pushPose_FancyMenu
+ 16.23%  mixin:irons_lib
+             16.23%  net.minecraft.client.renderer.entity.EntityRenderDispatcher.wrapMethod$cfh000$irons_lib$irons_spellbooks$handleTransmog
+ 15.58%  net.caffeinemc.mods
+              1.95%  net.caffeinemc.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList.multiDrawElementsBaseVertex
+              1.30%  net.caffeinemc.mods.sodium.client.render.immediate.CloudRenderer.render
+              1.30%  net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer.renderBlockEntity
+  7.79%  mixin:sodium
+              2.60%  net.minecraft.client.renderer.LevelRenderer.handler$coo000$sodium$renderClouds
+              1.30%  net.minecraft.client.renderer.entity.ItemRenderer.wrapOperation$col000$sodium$renderModelFast
+              1.30%  net.minecraft.client.renderer.LevelRenderer.handler$cne000$sodium$onRenderBlockEntities
+  6.49%  xaero.common
+              1.30%  xaero.common.events.ClientEvents.handleRenderGameOverlayEventPre
+              1.30%  xaero.common.minimap.render.MinimapFBORenderer.renderChunksToFBO
+              0.65%  xaero.common.minimap.render.MinimapFBORenderer.loadFrameBuffer
+  6.49%  xaero.hud
+              3.25%  xaero.hud.minimap.module.MinimapRenderer.render
+              0.65%  xaero.hud.minimap.radar.icon.definition.RadarIconDefinitionReloader.reloadResourcesAttempt
+              0.65%  xaero.hud.minimap.element.render.world.MinimapElementWorldRendererHandler.beforeRender
+  4.55%  icyllis.modernui
+              1.95%  icyllis.modernui.mc.text.GLFontAtlas.stitch
+              1.30%  icyllis.modernui.mc.text.TextLayout.drawText
+              0.65%  icyllis.modernui.mc.text.GlyphManager.getCurrentTexture
+  3.25%  com.atsuishio.superbwarfare
+              1.95%  com.atsuishio.superbwarfare.item.curio.ParachuteItem$Companion.isParachuteOpen$lambda$3
+              0.65%  com.atsuishio.superbwarfare.client.overlay.AmmoCountOverlay.render
+              0.65%  com.atsuishio.superbwarfare.item.curio.ParachuteItem$Companion.isParachuteOpen
+  3.25%  top.theillusivec4.curios
+              1.30%  top.theillusivec4.curios.Curios.itemCacheKey
+              0.65%  top.theillusivec4.curios.common.capability.CurioInventoryCapability.findFirstCurio
+              0.65%  top.theillusivec4.curios.mixin.CuriosImplMixinHooks.getCuriosInventory
+  3.25%  mixin:entityculling
+              2.60%  net.minecraft.client.multiplayer.ClientLevel.handler$een000$entityculling$tickEntity
+              0.65%  net.minecraft.client.renderer.LevelRenderer.handler$eel001$entityculling$renderEntity
+  2.60%  icyllis.arc3d
+              1.95%  icyllis.arc3d.opengl.GLInterface.glTextureSubImage2D
+              0.65%  icyllis.arc3d.opengl.GLDevice.onGenerateMipmaps
+  2.60%  com.ebicep.chatplus
+              1.95%  com.ebicep.chatplus.util.GraphicsUtil.drawString0
+              0.65%  com.ebicep.chatplus.hud.ChatRenderer.computeAnchorInternalY
+  2.60%  mixin:chatplus
+              2.60%  net.minecraft.client.gui.components.ChatComponent.handler$dlh000$chatplus$render
+  1.95%  com.iafenvoy.iceandfire
+              0.65%  com.iafenvoy.iceandfire.event.handler.ClientEvents.onLivingUpdate
+              0.65%  com.iafenvoy.iceandfire.render.misc.LightningRenderer.render
+              0.65%  com.iafenvoy.iceandfire.data.component.ChainData.get
+  1.95%  dev.engine_room.flywheel
+              0.65%  dev.engine_room.flywheel.impl.visualization.VisualizationManagerImpl$LateInit.createVisualFrameContext
+              0.65%  dev.engine_room.flywheel.backend.engine.uniform.PlayerUniforms.update
+              0.65%  dev.engine_room.flywheel.backend.gl.GlStateTracker$State.restore
+  1.95%  mixin:flywheel
+              1.30%  net.minecraft.client.renderer.LevelRenderer.handler$dnc000$flywheel$beforeBlockEntities
+              0.65%  net.minecraft.client.renderer.LevelRenderer.handler$dnc000$flywheel$beginRender
+  1.95%  yesman.epicfight
+              0.65%  yesman.epicfight.client.world.capabilites.entitypatch.player.AbstractClientPlayerPatch.updateMotion
+              0.65%  yesman.epicfight.api.client.input.InputManager.getInputState
+              0.65%  yesman.epicfight.skill.Skill.getSkillTexture
+  1.95%  mixin:superbwarfare
+              1.95%  net.minecraft.client.player.LocalPlayer.handler$zkp000$superbwarfare$sbw$isCrouching
+  1.30%  stepsword.mahoutsukai
+              0.65%  stepsword.mahoutsukai.handlers.ServerHandler.livingEvent
+              0.65%  stepsword.mahoutsukai.client.BorrowedAuthorityClientEffect.borrowedAuthorityParticlesLivingUpdate
+  1.30%  mixin:uranus
+              0.65%  net.minecraft.world.entity.LivingEntity.handler$daj000$uranus$onEntityFall
+              0.65%  net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.handler$dba000$uranus$fabric_onRender
+  1.30%  io.redspace.ironsspellbooks
+              0.65%  io.redspace.ironsspellbooks.item.curios.CurioBaseItem.isEquippedBy
+              0.65%  io.redspace.ironsspellbooks.player.ClientPlayerEvents.beforeLivingRender
+  0.65%  mixin:vix
+              0.65%  net.minecraft.client.particle.ParticleEngine.handler$cld000$vix$injectRenderPost
+  0.65%  mixin:invmove
+              0.65%  net.minecraft.client.player.LocalPlayer.wrapOperation$chc000$invmove$onTick
+  0.65%  mixin:alexscaves
+              0.65%  net.minecraft.client.renderer.LevelRenderer.handler$dhn000$alexscaves$ac_getLightColor
+  0.65%  com.tacz.guns
+              0.65%  com.tacz.guns.event.HitboxHelperEvent.onPlayerTick
+  0.65%  mixin:l2library
+              0.65%  net.minecraft.world.entity.Entity.handler$cbg000$l2library$overrideClientGlow_isCurrentlyGlowing
+  0.65%  mixin:sodiumdynamiclights
+              0.65%  net.minecraft.world.entity.Entity.handler$zoh001$sodiumdynamiclights$onTick
+  0.65%  net.p3pp3rf1y.sophisticatedbackpacks
+              0.65%  net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackRenderInfo.fromPhysicalStack
+-- self
+  6.49%  org.lwjgl.opengl.GL11C.nglDrawElements
+  5.19%  net.neoforged.bus.EventBus.post
+  2.60%  net.neoforged.bus.SubscribeEventListener.invoke
+  2.60%  jp.oror.reborn.royal.RoyalMesh.draw
+  1.95%  org.lwjgl.system.JNI.callPV
+  1.95%  net.minecraft.client.multiplayer.ClientLevel.doAnimateTick
+  1.95%  org.lwjgl.opengl.GL32C.nglMultiDrawElementsBaseVertex
+  1.95%  net.minecraft.client.renderer.LevelRenderer.renderLevel
+  1.95%  com.mojang.blaze3d.vertex.BufferBuilder.beginElement
+  1.95%  com.mojang.blaze3d.vertex.ByteBufferBuilder.ensureCapacity
+  1.30%  java.lang.invoke.DirectMethodHandle.allocateInstance
+  0.65%  java.nio.DirectByteBuffer.putShort
+  0.65%  org.objectweb.asm.SymbolTable.addTypeInternal
+  0.65%  org.objectweb.asm.tree.MethodNode.getLabelNodes
+  0.65%  org.objectweb.asm.ClassReader.readUtf
+  0.65%  jdk.internal.util.ArraysSupport.mismatch
+  0.65%  org.objectweb.asm.ClassReader.readCode
+  0.65%  org.lwjgl.system.MemoryUtil.encodeUTF8Unsafe
+  0.65%  net.caffeinemc.mods.sodium.client.render.immediate.CloudRenderer.isTransparent
+  0.65%  com.mojang.blaze3d.systems.RenderSystem.lambda$static$0
+  0.65%  top.theillusivec4.curios.common.capability.CurioInventoryCapability.findFirstCurio
+  0.65%  org.lwjgl.opengl.GL45C.glGenerateTextureMipmap
+  0.65%  java.lang.AbstractStringBuilder.ensureCapacityInternal
+  0.65%  net.minecraft.world.level.entity.EntitySectionStorage.getExistingSectionsInChunk
+  0.65%  com.iafenvoy.iceandfire.event.handler.ClientEvents.onLivingUpdate
+
+== samples by thread name (native or not), top 15
+    2187  FileSystemWatchService [native]
+    2053  Worker-Main-1
+     909  main
+     544  HttpClient-3-SelectorManager [native]
+     532  Server thread
+     480  HttpClient-4-SelectorManager [native]
+     457  main [native]
+     407  Worker-ResourceReload-0
+     345  HttpClient-5-SelectorManager [native]
+     246  HttpClient-6-SelectorManager [native]
+     246  Worker-Main-3
+     191  pool-10-thread-2
+     183  Worker-ResourceReload-2
+     180  Worker-Main-2
+     169  pool-10-thread-1
