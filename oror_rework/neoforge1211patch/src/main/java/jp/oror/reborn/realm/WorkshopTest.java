@@ -213,6 +213,9 @@ public final class WorkshopTest {
                     if (lost > 0) {
                         r.failed.add(s.realm.style + ": " + lost + " machines not there");
                     }
+                    if (s.wheel == 0) {
+                        Realms.LOG.info("WORKSHOP-WHY {}", why(l, s));
+                    }
                     if (s.wheel == 0 || s.press == 0) {
                         r.failed.add(s.realm.style + ": the wheel stands");
                     }
@@ -399,6 +402,47 @@ public final class WorkshopTest {
             }
         }
         return most;
+    }
+
+    /** (r119) Why a wheel stands: what it reckons, and the water about it. */
+    private static String why(ServerLevel l, Site s) {
+        StringBuilder out = new StringBuilder("frozen " + l.tickRateManager().isFrozen() + " ticksNormally " + l.tickRateManager().runsNormally());
+        for (BlockPos b : s.machines) {
+            if (!Workshop.id(l.getBlockState(b)).equals("create:large_water_wheel") || l.getBlockEntity(b) == null) {
+                continue;
+            }
+            BlockEntity be = l.getBlockEntity(b);
+            out.append(" | ").append(b.toShortString()).append(' ').append(l.getBlockState(b)).append(" ticks ").append(l.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.asLong(b))).append(" loaded ").append(l.isLoaded(b));
+            for (String m : new String[] {"getTheoreticalSpeed", "isOverStressed", "getGeneratedSpeed", "hasNetwork", "hasSource"}) {
+                try {
+                    out.append(' ').append(m).append('=').append(be.getClass().getMethod(m).invoke(be));
+                } catch (ReflectiveOperationException ex) {
+                    out.append(' ').append(m).append('?');
+                }
+            }
+            for (Class<?> c = be.getClass(); c != null; c = c.getSuperclass()) {
+                try {
+                    java.lang.reflect.Field f = c.getDeclaredField("flowScore");
+                    f.setAccessible(true);
+                    out.append(" flowScore=").append(f.get(be));
+                    break;
+                } catch (ReflectiveOperationException ex) {
+                    // (a class above it has it)
+                }
+            }
+            int still = 0, runs = 0, falls = 0, waits = 0;
+            for (BlockPos q : BlockPos.betweenClosed(b.offset(-4, -4, -4), b.offset(4, 6, 4))) {
+                net.minecraft.world.level.material.FluidState f = l.getFluidState(q);
+                if (!f.isEmpty()) {
+                    still += f.isSource() ? 1 : 0;
+                    falls += !f.isSource() && f.getValue(net.minecraft.world.level.material.FlowingFluid.FALLING) ? 1 : 0;
+                    runs += !f.isSource() && !f.getValue(net.minecraft.world.level.material.FlowingFluid.FALLING) ? 1 : 0;
+                    waits += l.getFluidTicks().hasScheduledTick(q, f.getType()) ? 1 : 0;
+                }
+            }
+            out.append(" water still ").append(still).append(" falling ").append(falls).append(" running ").append(runs).append(" waiting ").append(waits);
+        }
+        return out.toString();
     }
 
     private static void end(Run r) {
