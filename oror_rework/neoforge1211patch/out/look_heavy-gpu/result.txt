@@ -1,0 +1,67 @@
+301 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+402 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+432 stand seed villagercraft-stand
+462 press selectWorld.create
+463 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+563 screenshot popup_ConfirmScreen
+563 press gui.yes
+564 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+590 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+590 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+590 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+590 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+590 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+590 chat: OrorTester has made the advancement [Suit Up]
+590 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+590 chat: OrorTester has made the advancement [Ice and Fire]
+591 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+600 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+621 screen none in LOADING
+624 heavy gpu: planned to tick 3430
+630 chat: Your game mode has been updated to Creative Mode
+664 chat: Battle dimension backup completed.
+683 on the land at 152 67 -184 minecraft:dark_forest
+1921 PERF-WINDOW all 04:39:41.630702907 04:39:53.583259096
+1921 PERF all frame n 118 mean 100.4 p50 93.1 p95 145.6 p99 187.1 worst 248
+1921 PERF all tick n 239 mean 22.6 p50 19.5 p95 40.2 p99 75.6 worst 119
+1921 PERF all garbage render 35 MB/s server 45 MB/s, collections 3 in 71 ms of 12 s, heap 4072 of 10240 MB
+1921 PERF all entities 133 [item=45, skeleton=32, zombie=17, spider=9, glow_squid=6, axolotl=5, sheep=5, necromancer=3, creeper=2, amethyst_crab=1, chicken=1, glare=1, pig=1, pixie=1]; drawn E: 2/133, B: 0, SD: 5; particles 147; C: 244/5784 D: 8
+1921 PERF all sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+1921 PERF all world overworld chunks 1849 entities 397 [item=125, skeleton=47, zombie=36, pillager=27, cod=22, sheep=16, spider=13, chicken=12, vindicator=11, pig=10]
+2206 PERF-WINDOW no-hud 04:39:55.817622754 04:40:07.872039937
+2206 PERF no-hud frame n 147 mean 81.4 p50 76.6 p95 102.5 p99 148.8 worst 149
+2206 PERF no-hud tick n 241 mean 20.3 p50 17.3 p95 35.5 p99 93.3 worst 104
+2206 PERF no-hud garbage render 34 MB/s server 45 MB/s, collections 1 in 31 ms of 12 s, heap 3300 of 10240 MB
+2206 PERF no-hud entities 128 [item=45, skeleton=28, zombie=19, spider=6, axolotl=5, glow_squid=5, sheep=5, necromancer=3, creeper=2, amethyst_crab=1, bat=1, chicken=1, glare=1, pig=1]; drawn E: 2/128, B: 0, SD: 5; particles 144; C: 244/5784 D: 8
+2206 PERF no-hud sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2206 PERF no-hud world overworld chunks 1849 entities 397 [item=126, skeleton=48, zombie=39, pillager=27, cod=22, sheep=16, chicken=12, vindicator=11, pig=10, cow=9]
+2491 PERF-WINDOW no-hud-clouds 04:40:10.121047753 04:40:22.120167001
+2491 PERF no-hud-clouds frame n 138 mean 86.4 p50 79.9 p95 113.3 p99 161.1 worst 189
+2491 PERF no-hud-clouds tick n 240 mean 20.7 p50 17.6 p95 39.6 p99 90.9 worst 110
+2491 PERF no-hud-clouds garbage render 32 MB/s server 44 MB/s, collections 3 in 68 ms of 12 s, heap 3628 of 10240 MB
+2491 PERF no-hud-clouds entities 118 [item=45, skeleton=22, zombie=17, spider=6, axolotl=5, sheep=5, glow_squid=4, necromancer=4, amethyst_crab=1, bat=1, chicken=1, creeper=1, pig=1, pixie=1]; drawn E: 2/118, B: 0, SD: 5; particles 129; C: 244/5784 D: 8
+2491 PERF no-hud-clouds sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2492 PERF no-hud-clouds world overworld chunks 1849 entities 397 [item=126, skeleton=47, zombie=39, pillager=27, cod=22, sheep=16, chicken=12, vindicator=11, pig=10, cow=9]
+2776 PERF-WINDOW sky-only 04:40:24.317494847 04:40:36.325161329
+2776 PERF sky-only frame n 360 mean 33.3 p50 33.0 p95 42.2 p99 49.4 worst 51
+2776 PERF sky-only tick n 240 mean 17.1 p50 16.2 p95 23.4 p99 28.1 worst 89
+2776 PERF sky-only garbage render 41 MB/s server 43 MB/s, collections 0 in 0 ms of 12 s, heap 4820 of 10240 MB
+2776 PERF sky-only entities 114 [item=45, skeleton=19, zombie=13, spider=8, axolotl=5, sheep=5, necromancer=4, glow_squid=3, amethyst_crab=1, bat=1, chicken=1, creeper=1, enderman=1, glare=1]; drawn E: 1/114, B: 0, SD: 5; particles 126; C: 11/5784 D: 8
+2776 PERF sky-only sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2776 PERF sky-only world overworld chunks 1849 entities 398 [item=128, skeleton=46, zombie=37, pillager=27, cod=22, sheep=16, chicken=12, vindicator=11, pig=10, spider=10]
+3061 PERF-WINDOW no-hud-clouds-mobs 04:40:38.582420576 04:40:50.564528711
+3061 PERF no-hud-clouds-mobs frame n 132 mean 90.1 p50 87.4 p95 122.6 p99 217.9 worst 256
+3061 PERF no-hud-clouds-mobs tick n 204 mean 18.9 p50 16.8 p95 34.8 p99 42.9 worst 52
+3061 PERF no-hud-clouds-mobs garbage render 30 MB/s server 31 MB/s, collections 3 in 103 ms of 12 s, heap 3720 of 10240 MB
+3061 PERF no-hud-clouds-mobs entities 95 [item=52, skeleton=13, zombie=12, axolotl=7, squid=3, necromancer=2, bat=1, dolphin=1, forgotten=1, player=1, toretoise=1, zombie_villager=1]; drawn E: 0/95, B: 0, SD: 5; particles 26; C: 244/5784 D: 8
+3061 PERF no-hud-clouds-mobs sodium [Pools: Geometry 20/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+3061 PERF no-hud-clouds-mobs world overworld chunks 1849 entities 483 [item=263, zombie=30, pillager=27, skeleton=25, cod=22, sheep=11, vindicator=11, cow=9, pig=9, axolotl=7]
+3526 PERF-WINDOW distance-4 04:41:01.841249563 04:41:13.798103377
+3526 PERF distance-4 frame n 192 mean 62.0 p50 59.5 p95 77.2 p99 89.0 worst 97
+3526 PERF distance-4 tick n 239 mean 15.5 p50 13.9 p95 24.6 p99 32.5 worst 47
+3526 PERF distance-4 garbage render 33 MB/s server 38 MB/s, collections 1 in 30 ms of 12 s, heap 3448 of 10240 MB
+3526 PERF distance-4 entities 112 [item=51, zombie=25, skeleton=19, axolotl=3, spider=3, squid=3, stoneling=2, chicken=1, enderman=1, forgotten=1, player=1, toretoise=1, zombie_villager=1]; drawn E: 0/112, B: 0, SD: 5; particles 47; C: 76/1656 D: 4
+3526 PERF distance-4 sodium [Pools: Geometry 6/22 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=00 TrS=G000/D000, N=00017 SNR=00003 STA=00000 DYN=00035 (DIR=00)]
+3526 PERF distance-4 world overworld chunks 1225 entities 388 [item=202, zombie=47, skeleton=38, cod=22, spider=12, falling_ash=9, axolotl=7, glow_squid=7, sheep=7, squid=7]
+3551 heavy: done
+4051 finished: complete (heavy gpu)
