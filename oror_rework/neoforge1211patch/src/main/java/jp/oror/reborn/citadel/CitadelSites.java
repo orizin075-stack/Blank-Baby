@@ -144,7 +144,8 @@ public final class CitadelSites {
     /** The capital: of the places 800 to 960 blocks from the spawn along a side of the kingdom, the best land; never on generated chunks. */
     private static Site chooseCapital(World w, BlockPos spawn, java.nio.file.Path regions) {
         // a coarse look at every candidate (4 x 4 samples of the ground's height and biome), then the full survey of the best eight
-        List<double[]> coarse = new ArrayList<>();
+        // (r119, measured: eight seconds of a world's making) the places are looked at side by side, and none of the eight twice; the place it comes to is the same
+        List<Site> places = new ArrayList<>();
         for (int r = 820; r <= FAR; r += 70) {
             for (int step = 0; step < 48; step++) {
                 double a = step * Math.PI * 2 / 48;
@@ -156,16 +157,24 @@ public final class CitadelSites {
                 if (nearStronghold(w, probe, spawn) || generated(regions, probe)) {
                     continue;
                 }
-                coarse.add(new double[]{glance(w, probe.chunkX(), probe.chunkZ()), probe.chunkX(), probe.chunkZ()});
+                places.add(probe);
             }
+        }
+        double[] looks = java.util.stream.IntStream.range(0, places.size()).parallel().mapToDouble(i -> glance(w, places.get(i).chunkX(), places.get(i).chunkZ())).toArray();
+        List<double[]> coarse = new ArrayList<>();
+        for (int i = 0; i < looks.length; i++) {
+            coarse.add(new double[]{looks[i], places.get(i).chunkX(), places.get(i).chunkZ()});
         }
         coarse.sort((p, q) -> Double.compare(p[0], q[0]));
         Site best = null, fallback = null;
         double bestScore = Double.MAX_VALUE, fallbackScore = Double.MAX_VALUE;
-        for (double[] c : coarse.subList(0, Math.min(8, coarse.size()))) {
-            Site probe = new Site((int) c[1], (int) c[2], 0, false);
-            double[] score = new double[1];
-            Integer ground = survey(w, probe.chunkX(), probe.chunkZ(), false, score);
+        int n = Math.min(8, coarse.size());
+        double[][] scores = new double[n][2];
+        Integer[] grounds = java.util.stream.IntStream.range(0, n).parallel().mapToObj(i -> survey(w, (int) coarse.get(i)[1], (int) coarse.get(i)[2], false, scores[i])).toArray(Integer[]::new);
+        for (int i = 0; i < n; i++) {
+            Site probe = new Site((int) coarse.get(i)[1], (int) coarse.get(i)[2], 0, false);
+            double[] score = scores[i];
+            Integer ground = grounds[i];
             if (ground != null && score[0] < bestScore) {
                 bestScore = score[0];
                 best = new Site(probe.chunkX(), probe.chunkZ(), ground, false);
@@ -173,7 +182,7 @@ public final class CitadelSites {
             if (score[0] < fallbackScore) {
                 // the least bad place, kept in case no place is good: its ground follows the land
                 fallbackScore = score[0];
-                fallback = new Site(probe.chunkX(), probe.chunkZ(), survey(w, probe.chunkX(), probe.chunkZ(), true), false);
+                fallback = new Site(probe.chunkX(), probe.chunkZ(), (int) score[1], false);
             }
         }
         return best != null ? best : fallback;
@@ -406,10 +415,10 @@ public final class CitadelSites {
      * mountains, or the middle two thirds of the samples spread over more than 24 blocks.
      */
     private static Integer survey(World w, int cx, int cz, boolean forced) {
-        return survey(w, cx, cz, forced, new double[1]);
+        return survey(w, cx, cz, forced, new double[2]);
     }
 
-    /** As survey, also giving score[0]: lower is better land (spread of the heights, and water counted heavily). */
+    /** As survey, also giving score[0]: lower is better land (spread of the heights, and water counted heavily), and score[1]: the ground it would have. */
     private static Integer survey(World w, int cx, int cz, boolean forced, double[] score) {
         int n = 7;
         int[] h = new int[n * n];
@@ -434,6 +443,7 @@ public final class CitadelSites {
         ground = Math.min(ground, w.height.getMaxBuildHeight() - 16 * CitadelData.SECTIONS + CitadelData.GROUND - 8);
         int lo = h[h.length / 6], hi = h[h.length * 5 / 6];
         score[0] = (hi - lo) + wet * 12 + Math.max(0, median - 100) * 2;
+        score[1] = ground;
         if (forced) {
             return ground;
         }
