@@ -404,6 +404,22 @@ final class Perf {
             Look.shot(mc, "omosa_" + scene);
             trials(mc);
         });
+        if (scene.equals("sky")) {
+            String[] asked = {"omosa karuku", "omosa modosu"};
+            for (int i = 0; i < 2; i++) {
+                int k = i;
+                Look.PLAN.put(at + 620 + i * 80, () -> mc.player.connection.sendUnsignedCommand(asked[k]));
+            }
+            for (int i = 0; i < 3; i++) {
+                int k = i;
+                Look.PLAN.put(at + 610 + i * 80, () -> {
+                    var o = mc.options;
+                    Look.note("LIGHTER " + new String[] {"before", "asked", "back"}[k] + ": distance " + o.renderDistance().get() + " clouds " + o.cloudStatus().get() + " graphics " + o.graphicsMode().get() + " shadows " + o.entityShadows().get() + " puffs " + o.particles().get()
+                        + " blend " + o.biomeBlendRadius().get() + " creatures " + o.entityDistanceScaling().get() + " mipmaps " + o.mipmapLevels().get());
+                    Look.shot(mc, "lighter_" + k);
+                });
+            }
+        }
         at += 440;
         Look.PLAN.put(at + 20, () -> Look.note("heavy: done"));             // (now the robot looks what lies in the memory)
         int end = at + 520;

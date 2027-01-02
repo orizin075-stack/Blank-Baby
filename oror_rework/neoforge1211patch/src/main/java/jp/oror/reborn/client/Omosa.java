@@ -26,6 +26,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -385,7 +386,7 @@ public final class Omosa {
             if (fps >= 55 || held && Math.max(cpu, card) < mean * 0.7) {
                 why.add(held ? "画面は上限いっぱい出ています（余裕あり）" : "画面は十分な速さです");
             } else if (card >= mean * 0.65 && card >= cpu * 0.8) {
-                why.add("原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る、画面を小さくする");
+                why.add("原因はGPU（グラフィック）→ 描画距離を下げる、シェーダーを切る");
             } else if (cpu >= mean * 0.5) {
                 why.add("原因はCPU（描く準備）→ 記録の「重い順」で分かります");
             } else {
@@ -395,7 +396,7 @@ public final class Omosa {
                 why.add("ワールドの計算が追いついていません（50msまで）");
             }
             if (gcShare > 4 || low > max * 0.8) {
-                why.add("メモリ不足 → CurseForgeの設定で " + (max < 5500 ? "6144MB" : "8192MB") + " に");
+                why.add("メモリ不足 → 割り当てを " + (max < 5500 ? "6144MB" : "8192MB") + " に");
             }
             if (hitches > 0) {
                 why.add("一瞬止まったのは " + hitches + " 回（最長 " + one(worst) + "ms）");
@@ -435,18 +436,28 @@ public final class Omosa {
             } catch (java.io.IOException | RuntimeException e) {
                 LOG.warn("omosa.txt: {}", e.toString());
             }
-            say(Component.literal("【重さの診断】").withStyle(ChatFormatting.GOLD));
-            say(Component.literal("画面 " + one(fps) + " FPS（遅い時 " + one(1000 / slow) + "）").withStyle(ChatFormatting.WHITE));
-            say(Component.literal("1コマ CPU " + one(cpu) + "ms／GPU " + (card < 0 ? "？" : one(card) + "ms")).withStyle(ChatFormatting.WHITE));
-            say(Component.literal("世界 " + (world < 0 ? "？" : one(world) + "ms（50まで）") + "　メモリ " + one(high / 1024.0) + "/" + one(max / 1024.0) + "GB").withStyle(ChatFormatting.WHITE));
+            // (the chat shows ten short lines: all of it shall be in sight at once)
+            say(Component.literal("【診断】" + one(fps) + " FPS（遅い時 " + one(1000 / slow) + "）").withStyle(ChatFormatting.GOLD));
+            say(Component.literal("CPU " + one(cpu) + "ms／GPU " + (card < 0 ? "？" : one(card) + "ms")).withStyle(ChatFormatting.WHITE));
+            say(Component.literal("世界 " + (world < 0 ? "？" : one(world) + "ms") + "　メモリ " + one(high / 1024.0) + "/" + Math.round(max / 1024.0) + "GB").withStyle(ChatFormatting.WHITE));
+            int told = 0;
             for (String w : why) {
-                say(Component.literal("・" + w).withStyle(ChatFormatting.YELLOW));
+                if (++told > 3) {
+                    break;                                              // (the rest stands in the record)
+                }
+                int to = w.indexOf(" → ");
+                say(Component.literal("・" + (to < 0 ? w : w.substring(0, to))).withStyle(ChatFormatting.YELLOW));
+                if (to >= 0) {
+                    say(Component.literal("　" + w.substring(to + 1)).withStyle(ChatFormatting.WHITE));
+                }
             }
+            MutableComponent row = Component.empty();
             if (fps < 55 && card >= mean * 0.5 && !Files.exists(kept())) {
-                say(button("[軽い設定にする]", "/omosa karuku").copy().append(Component.literal("（あとで元に戻せます）").withStyle(x -> x.withColor(ChatFormatting.GRAY).withUnderlined(false).withClickEvent(null))));
+                row.append(button("[軽い設定]", "/omosa karuku").copy().withStyle(x -> x.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("描画距離・雲・影・粒・画質を軽くします。\nあとで /omosa 戻す で元に戻せます。"))))).append(Component.literal("　"));
             }
-            say(Component.literal("[くわしい記録をコピー]").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, last))
+            row.append(Component.literal("[記録をコピー]").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, last))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("クリックでコピー。そのまま会話に貼り付けられます。\n（ゲームのフォルダの omosa.txt にも保存しました）")))));
+            say(row);
         }
 
         /** The computer's own memory and how busy it is, the game's share and everybody's. */
