@@ -12,6 +12,12 @@ def _dots(b):
 
 def one(a):
     name, d = a
+    if name.endswith('.obj'):                                           # (r121) the same model in fewer letters: obj_pack.py
+        import obj_pack
+        t = d.decode('utf-8')
+        q = obj_pack.pack(t)
+        assert obj_pack.read(t) == obj_pack.read(q), name
+        return q.encode('utf-8')
     png, gz = name.endswith('.png'), name.endswith('.nbt') and d[:2] == b'\x1f\x8b'
     if not (png or gz) or len(d) < 90:
         return d

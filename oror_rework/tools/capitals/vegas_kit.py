@@ -84,25 +84,10 @@ def tower(V, M, y0, floors, skin, fh=4, rooms='hotel', slab='smooth_quartz', car
 
 
 # ------------------------------------------------------------------------------------------------ the halls below
-def gaming(V, M, y, h, carpets=('red', 'yellow'), wood='dark_oak', glow=WARM, gold='gold_block', keep=None):
-    """A gaming floor over a plan: figured carpet, columns, banks of machines with stools, tables of green cloth, a coffered ceiling full of light. y: the floor's own height."""
-    d, ax = shell(M); I = M & (d > 2); x, z = V.xi, V.zi; V.lay(y, I, 'polished_blackstone')
-    for q in range(1, h): V.lay(y + q, I, 'air')
-    fig = ((x // 3 + z // 3) % 2 == 0) ^ (np.abs(((x + z) % 24) - 12) < 2) ^ (np.abs(((x - z) % 24) - 12) < 2); V.lay(y + 1, I & fig, carpets[0] + '_carpet'); V.lay(y + 1, I & ~fig, carpets[1] + '_carpet'); X, Z = x % 24, z % 20; way = (x % 48 < 5) | (z % 40 < 4); V.lay(y + 1, I & way, 'black_carpet'); V.lay(y, I & way, gold)
-    free = I & (d > 4) & ~way
-    if keep is not None: free &= ~keep
-    # machines, back to back
-    s = free & (X >= 7) & (X < 19) & np.isin(Z, (8, 9)); V.lay(y + 1, s, 'polished_blackstone'); V.lay(y + 2, s & (Z == 8) & (X % 2 == 0), 'observer[facing=north,powered=false]'); V.lay(y + 2, s & (Z == 8) & (X % 2 == 1), 'dispenser[facing=north,triggered=false]'); V.lay(y + 2, s & (Z == 9) & (X % 2 == 1), 'observer[facing=south,powered=false]'); V.lay(y + 2, s & (Z == 9) & (X % 2 == 0), 'dispenser[facing=south,triggered=false]')
-    for i, b in enumerate((COOL, ROSY, PINK, GREEN)): V.lay(y + 3, s & ((X + Z * 3 + x // 24) % 4 == i), b)
-    V.lay(y + 1, free & (X >= 7) & (X < 19) & (Z == 7) & (X % 2 == 0), st(wood + '_planks', 'north')); V.lay(y + 1, free & (X >= 7) & (X < 19) & (Z == 10) & (X % 2 == 1), st(wood + '_planks', 'south'))
-    # tables
-    t = free & (np.abs(X - 13) <= 2) & (np.abs(Z - 16) <= 1); V.lay(y + 1, t, wood + '_planks'); V.lay(y + 2, t, 'green_carpet'); V.lay(y + 2, t & (X == 12) & (Z == 16) & (x // 24 % 2 == 0), 'heavy_weighted_pressure_plate[power=0]'); w = t & (X > 12) & (x // 24 % 2 == 0); V.lay(y + 2, w & ((X + Z) % 2 == 0), 'red_carpet'); V.lay(y + 2, w & ((X + Z) % 2 == 1), 'black_carpet')   # (the wheel's tables have the red and black; the cards' are plain)
-    V.lay(y + 1, free & np.isin(X, (11, 13, 15)) & (Z == 18), st(wood + '_planks', 'south')); V.lay(y + 1, free & np.isin(X, (12, 14)) & (Z == 14), st(wood + '_planks', 'north'))
-    # columns; the ceiling
-    c = I & (d > 4) & np.isin(X, (22, 23)) & np.isin(Z, (12, 13)); 
-    for q in range(1, h): V.lay(y + q, c, 'quartz_pillar[axis=y]' if q not in (1, h - 1) else gold)
-    V.lay(y + h, M, 'smooth_quartz'); V.lay(y + h, I & (x % 6 == 0) | I & (z % 6 == 0), wood + '_planks'); V.lay(y + h, I & (x % 6 == 3) & (z % 6 == 3), glow); g = I & (np.hypot(X - 13, Z - 9) < 3.3) & (d > 4)
-    V.lay(y + h - 1, g, gold); V.lay(y + h - 1, g & (np.hypot(X - 13, Z - 9) < 2.4), glow); V.lay(y + h - 2, I & (X == 13) & (Z == 9) & (d > 4), 'end_rod[facing=down]')
+def gaming(V, M, y, h, carpets=('red', 'yellow'), wood='dark_oak', glow=WARM, gold='gold_block', keep=None, style=None):
+    """A gaming floor over a plan (r121: vegas_floor). y: the floor's own height. style: which ceiling; else one of its own by its size."""
+    import vegas_floor
+    d, ax = shell(M); seed = sum(map(ord, wood + carpets[0] + carpets[1])) + V.w; vegas_floor.lay(V, M, d, y, h, carpets, wood, glow, gold, keep, seed % 6 if style is None else style, seed)
 
 
 def hall(V, M, y, h, wall, glass, gold='gold_block', arch=6, light=WARM, **kw):
