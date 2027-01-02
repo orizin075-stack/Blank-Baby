@@ -806,6 +806,10 @@ public final class EventsTest {
             c.setItem(0, new ItemStack(Items.EMERALD, 40));
             r.note.merge("filledAgain", 1, (x, y) -> (Integer) x + 1);
         }
+        if (phase.isEmpty() && r.home.communal.size() > 1) {
+            r.home.communal.clear();                                    // (the villagers go on setting up chests meanwhile, and he takes any of them)
+            r.home.communal.add(r.chest.asLong());
+        }
         if (phase.isEmpty() && t.getBoolean("OrorThiefRolled")) {
             // three in ten do: another roll
             t.remove("OrorThiefRolled");
@@ -825,7 +829,7 @@ public final class EventsTest {
             return;
         }
         if (loot == 0 && phase.equals("seen") && age < 7200 && (Integer) r.note.merge("emptyHanded", 1, (x, y) -> (Integer) x + 1) < 4) {
-            r.trader.discard();                                         // (r120: a villager had put everything away in the very second before he opened the chest: another comes)
+            r.trader.discard();                                         // (r120: he had opened another of the village's chests, one with nothing in it worth the risk: another comes)
             r.sub = 0;
             return;
         }
