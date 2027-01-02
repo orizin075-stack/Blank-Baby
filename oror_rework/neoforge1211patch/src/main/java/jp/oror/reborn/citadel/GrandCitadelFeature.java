@@ -231,7 +231,23 @@ public final class GrandCitadelFeature extends Feature<NoneFeatureConfiguration>
         }
     }
 
+    /** (r120) Which blocks are plants (1) and which are nature's at all (2): asked of some hundred thousand blocks for each piece of the capital's land, and told by a dozen lists each time; now once for each kind. */
+    private static final java.util.Map<net.minecraft.world.level.block.Block, Integer> KINDS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static int kind(BlockState st) {
+        Integer k = KINDS.get(st.getBlock());
+        if (k == null) {
+            k = plant(st) ? 3 : natures(st) ? 2 : 0;
+            KINDS.put(st.getBlock(), k);
+        }
+        return k;
+    }
+
     private static boolean vegetation(BlockState st) {
+        return (kind(st) & 1) != 0;
+    }
+
+    private static boolean plant(BlockState st) {
         return st.is(BlockTags.LEAVES) || st.is(BlockTags.LOGS) || st.is(BlockTags.REPLACEABLE) || st.is(Blocks.VINE)
             || st.is(Blocks.BEE_NEST) || st.is(Blocks.COCOA) || st.is(Blocks.MANGROVE_ROOTS) || st.is(Blocks.MOSS_CARPET)
             || st.is(Blocks.SNOW) || st.is(BlockTags.FLOWERS) || st.is(BlockTags.SAPLINGS);
@@ -244,7 +260,11 @@ public final class GrandCitadelFeature extends Feature<NoneFeatureConfiguration>
 
     /** What a neighbour's decoration can leave in a chunk built before it (trees, rocks, ice, a geode's crystals). */
     private static boolean natural(BlockState st) {
-        return vegetation(st) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.DIRT) || st.is(BlockTags.SAND)
+        return (kind(st) & 2) != 0;
+    }
+
+    private static boolean natures(BlockState st) {
+        return st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.DIRT) || st.is(BlockTags.SAND)
             || st.is(BlockTags.ICE) || st.is(Blocks.MOSSY_COBBLESTONE) || st.is(Blocks.COBBLESTONE) || st.is(Blocks.GRAVEL)
             || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.POWDER_SNOW) || st.is(Blocks.AMETHYST_BLOCK)
             || st.is(Blocks.BUDDING_AMETHYST) || st.is(Blocks.AMETHYST_CLUSTER) || st.is(Blocks.CALCITE) || st.is(Blocks.SMOOTH_BASALT)
@@ -291,6 +311,10 @@ public final class GrandCitadelFeature extends Feature<NoneFeatureConfiguration>
                     boolean below = y <= site.ground();
                     if (below && section == null) {
                         // under the ground the save's missing sections are the natural ground (place): nothing to take back
+                        continue;
+                    }
+                    if (!below && chunk.getSection(chunk.getSectionIndex(y)).hasOnlyAir()) {
+                        y |= 15;                                          // (r120: nothing there to take back; on to the next sixteen)
                         continue;
                     }
                     for (int x = xa; x < xb; x++) {
