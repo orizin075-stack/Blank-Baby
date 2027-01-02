@@ -178,7 +178,7 @@ def screws():
     for x in (-12, 0, 12): d.set(x, 6, N - 4, lamp(True))
     for x in (-15, 15): d.box(x - 1, 9, N - 7, x + 1, 24, N - 5, 'bricks'); d.box(x, 9, N - 6, x, 24, N - 6, 'air'); d.box(x - 1, 22, N - 7, x + 1, 22, N - 5, 'polished_blackstone'); d.set(x, 23, N - 6, 'campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]')
     letters(d, 'SCREWS', 0, 11, S + 1, AMBER); [d.set(x, 10, S + 1, 'dark_oak_planks') for x in range(-18, 19)]
-    MARK['screws'] = dict(bench=at, desk=(0, 1, 9), door=(10, 1, N + 1), press=(0, 1, N - 1)); return d.done()
+    MARK['screws'] = dict(bench=at, desk=(0, 1, 9), door=(10, 1, N + 1), press=(6, 1, N - 4)); return d.done()
 
 
 # ======================================================================================================= the watch and its cells
@@ -447,6 +447,7 @@ def terminal():
     for z in (-17, -11, 11, 17):
         for s, f in ((-2, 'north'), (2, 'south')): [d.set(x, 7, z + s, st('crimson', f)) for x in range(15, 20)]
         d.set(17, 7, z, sb('dark_oak', 'top')); d.set(16, 7, z, sb('dark_oak', 'top')); d.set(17, 8, z, 'candle[candles=4,lit=true,waterlogged=false]')
+    for x in (16, 17, 18): [(d.set(x, 7, z, 'air'), d.set(x, 6, z, 'gold_block' if (x, z) != (17, -6) else 'polished_blackstone')) for z in (-7, -6, -5)]
     for (x, z) in ((20, -4), (20, 4)): d.box(x - 1, 7, z - 1, x + 1, 7, z + 1, 'dark_oak_planks'); d.box(x - 1, 8, z - 1, x + 1, 8, z + 1, 'green_carpet')
     for i in range(6): [d.set(14 + w, 1 + i, 29 - i, st('smooth_quartz', 'north')) for w in range(3)]; [d.set(14 + w, v, 29 - i, 'smooth_quartz') for w in range(3) for v in range(1, 1 + i)]
     for w in range(3): d.set(14 + w, 7, 22, 'air'); d.set(14 + w, 8, 22, 'air'); d.set(14 + w, 6, 23, 'smooth_quartz')
@@ -455,7 +456,7 @@ def terminal():
     for y in range(1, 44): [d.set(x, y, 78 + z, 'white_concrete' if (y // 6) % 2 or abs(x) < 2 or abs(z) < 2 else 'light_gray_concrete') for x in range(-3, 4) for z in range(-3, 4) if max(abs(x), abs(z)) == 3 and abs(x) + abs(z) < 6]
     for y in range(44, 53): R = 6 + (y - 44) // 2; [d.set(x, y, 78 + z, 'white_concrete' if y in (44, 45, 51, 52) else 'light_blue_stained_glass') for x in range(-R, R + 1) for z in range(-R, R + 1) if max(abs(x), abs(z), (abs(x) + abs(z)) / 1.4) <= R and (max(abs(x), abs(z), (abs(x) + abs(z)) / 1.4) > R - 1 or y in (44, 52))]
     d.set(0, 53, 78, 'white_concrete'); d.set(0, 54, 78, ROSY); d.box(0, 55, 78, 0, 60, 78, 'lightning_rod[facing=up,powered=false,waterlogged=false]'); d.set(0, 51, 78, COOL)
-    MARK['terminal'] = dict(lounge=(16, 7, 0), desk=(-16, 1, 0)); return d.done()
+    MARK['terminal'] = dict(lounge=(17, 7, -6), desk=(-16, 1, 0)); return d.done()
 
 
 # ======================================================================================================= the World's Emporium (the user: "世界中のアイテムが売ってる売店も追加")

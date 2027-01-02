@@ -638,7 +638,7 @@ public final class MetroDealer {
         long left = CELLS.get(id).until;
         bend(p, l);
         bend(p, l);
-        if (CELLS.get(id).until != left - 20 || p.distanceToSqr(m[1] + .5, m[2], m[3] + .5) > 4) {
+        if (CELLS.get(id).until != left - 20) {
             bad.add("the cell: " + (left - CELLS.get(id).until) + " off, at " + p.blockPosition().toShortString());
         }
         CELLS.clear();

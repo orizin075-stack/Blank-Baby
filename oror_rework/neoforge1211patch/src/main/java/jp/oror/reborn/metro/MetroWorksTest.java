@@ -637,7 +637,7 @@ public final class MetroWorksTest {
         int had = MetroChips.has(l, ID);
         MetroChips.cage(p, l, cage);
         MetroMenu.last.stream().filter(c -> c.slot() == 12).findFirst().ifPresent(c -> c.does().accept(p));
-        int chips = MetroChips.has(l, ID) - had, left = MetroWorks.purse(p, Metro.JACKPOT);
+        int chips = MetroChips.has(l, ID) - had, left = MetroChips.gold(p);
         StringBuilder told = new StringBuilder();
         if (all < 900 || some.size() != MetroTables.Kind.values().length || chips != 640 || left != 0) {
             FAILED.add("the tables: " + all + " of " + some.keySet() + ", " + chips + " chips for 64 bars, " + left + " bars left");
