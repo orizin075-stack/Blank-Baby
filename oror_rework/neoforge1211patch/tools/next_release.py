@@ -119,6 +119,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             m = json.loads(data.decode('utf-8'))
             m['name'] = m['name'].replace(old, new)
             m['version'] = new
+            m['minecraft'] = dict(version=m['minecraft']['version'], recommendedRam=6144, **{k: v for k, v in m['minecraft'].items() if k not in ('version', 'recommendedRam')})   # (r119) measured: two to nearly four gigabytes are held for good; the app's own guess may be four
             data = (json.dumps(m, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
         elif n == 'overrides/config/fml.toml':                          # (r114) no asking after newer versions of 160 mods at every start, nor the warning screen about it
             data = data.replace(b'versionCheck = true', b'versionCheck = false')
