@@ -25,7 +25,16 @@ final class Land {
     private Land() {
     }
 
+    /** (r119) What each state was found to be: a search for a house's place asks it of tens of thousands of blocks, the same few hundred states over and over. */
+    private static final java.util.Map<BlockState, Boolean> EARTH = new java.util.IdentityHashMap<>();
+
     static boolean earth(BlockState s) {
+        synchronized (EARTH) {
+            return EARTH.computeIfAbsent(s, Land::soil);
+        }
+    }
+
+    private static boolean soil(BlockState s) {
         return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW_BLOCK)
             || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE) || s.is(BlockTags.TERRACOTTA) || s.is(Blocks.CALCITE) || s.is(Blocks.POWDER_SNOW)
             || s.is(Blocks.PACKED_ICE) || natural().contains(s.getBlock());                                 // (r114) the frozen peaks are made of it, and no castle of ice found room there
@@ -185,9 +194,35 @@ final class Land {
         return fits(l, r, lot, p, cx, cz, tolerance, false);
     }
 
+    private static final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap ONCE = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
+    private static final java.util.Map<Long, Block> ONCE_MET = new java.util.HashMap<>();
+    private static ServerLevel onceIn;
+    private static long onceAt = -1;
+
+    /** (r119: a town that looked for its houses' places stood still for a quarter of a second) The ground of a column, looked at once in a tick however many plots lie over it. */
+    private static int once(ServerLevel l, int x, int z) {
+        if (onceIn != l || onceAt != l.getGameTime()) {
+            onceIn = l;
+            onceAt = l.getGameTime();
+            ONCE.clear();
+            ONCE_MET.clear();
+        }
+        long k = (long) x << 32 | z & 0xffffffffL;
+        if (ONCE.containsKey(k)) {
+            met = ONCE_MET.getOrDefault(k, met);
+            return ONCE.get(k);
+        }
+        int g = ground(l, x, z);
+        ONCE.put(k, g);
+        if (g == BUILT) {
+            ONCE_MET.put(k, met);
+        }
+        return g;
+    }
+
     /** (r114, seen: the footpaths of the first houses ran across every free place of a hilly town, and four others found no ground) After the third search a trodden path is ground like any other; it is dug over (Works). */
     private static int site(ServerLevel l, Realm r, int x, int z) {
-        int g = ground(l, x, z);
+        int g = once(l, x, z);
         if (g == BUILT && r.tries >= 2) {
             int y = l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
             return l.getBlockState(new BlockPos(x, y, z)).is(Blocks.DIRT_PATH) ? y : Infill.alley(l, r, new BlockPos(x, y, z)) ? y : g;
