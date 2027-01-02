@@ -1,42 +1,74 @@
-330 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 56 s after the start
-431 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 66 s after the start
-461 stand seed villagercraft-stand
-491 press selectWorld.create
-492 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 69 s after the start
-592 screenshot popup_ConfirmScreen
-592 press gui.yes
-593 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 111 s after the start
-618 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-618 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-618 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-618 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-618 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-618 chat: OrorTester has made the advancement [Suit Up]
-618 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-618 chat: OrorTester has made the advancement [Ice and Fire]
-619 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 127 s after the start
-638 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-659 screen none in LOADING, 129 s after the start
-662 heavy town: planned to tick 2585
-668 chat: Your game mode has been updated to Creative Mode
-721 on the land at 152 67 -184 minecraft:dark_forest
-739 chat: Battle dimension backup completed.
-1325 chat: 【朝谷】村が「村」に発展しました（村人3人）
-2719 PERF-WINDOW town 07:09:50.058263934 07:10:15.082778556
-2719 PERF town frame n 276 mean 90.4 p50 82.8 p95 125.1 p99 185.7 worst 229
-2719 PERF town tick n 500 mean 27.5 p50 25.0 p95 44.5 p99 69.7 worst 123
-2719 PERF town garbage render 23 MB/s server 69 MB/s, collections 4 in 123 ms of 25 s, heap 3060 of 10240 MB
-2719 PERF town LandReady.notYet 0
-2719 PERF town StartsReady.spared 40
-2719 PERF town StartsReady.orders 2
-2719 PERF town StartsReady.waited 0
-2719 PERF town BlockSearch.looked 18
-2719 PERF town BlockSearch.nothing 234
-2719 PERF town BlockSearch.notYet 0
-2719 PERF town TemplateRest.told 0
-2719 PERF town entities 183 [item=89, villager=29, zombie=15, skeleton=12, spider=8, sheep=5, axolotl=4, glare=4, toretoise=3, creeper=2, enderman=2, pixie=2, stoneling=2, amethyst_crab=1]; drawn E: 6/183, B: 0, SD: 5; particles 76; C: 244/5784 D: 8
-2719 PERF town puffs [CampfireSmokeParticle=47, PixieDustParticle=18, SuspendedParticle=7, TerrainParticle=4]
-2719 PERF town sodium [Pools: Geometry 18/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2719 PERF town world overworld chunks 1849 entities 488 [item=174, zombie=43, villager=33, skeleton=32, pillager=27, cod=22, spider=17, sheep=16, falling_ash=15, vindicator=11]
-2744 heavy: done
-3244 finished: complete (heavy town)
+389 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 67 s after the start
+490 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 78 s after the start
+520 stand seed villagercraft-stand
+550 press selectWorld.create
+551 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 81 s after the start
+651 screenshot popup_ConfirmScreen
+651 press gui.yes
+652 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 128 s after the start
+680 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+680 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+680 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+680 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+680 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+681 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 144 s after the start
+681 chat: OrorTester has made the advancement [Suit Up]
+681 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+681 chat: OrorTester has made the advancement [Ice and Fire]
+691 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+722 screen none in LOADING, 149 s after the start
+725 heavy town: planned to tick 3025
+731 chat: Your game mode has been updated to Creative Mode
+784 on the land at 152 67 -184 minecraft:dark_forest
+818 chat: Battle dimension backup completed.
+1392 chat: 【月ヶ原】村が「村」に発展しました（村人5人）
+2782 PERF-WINDOW town 11:12:55.930937457 11:13:20.952813323
+2782 PERF town frame n 180 mean 138.4 p50 128.7 p95 186.9 p99 258.7 worst 285
+2782 PERF town tick n 500 mean 33.9 p50 30.1 p95 56.7 p99 98.6 worst 151
+2782 PERF town garbage render 20 MB/s server 69 MB/s, collections 4 in 147 ms of 25 s, heap 3577 of 10240 MB
+2782 PERF town LandReady.notYet 0
+2782 PERF town StartsReady.spared 25
+2782 PERF town StartsReady.orders 2
+2782 PERF town StartsReady.waited 0
+2782 PERF town BlockSearch.looked 20
+2782 PERF town BlockSearch.nothing 253
+2782 PERF town BlockSearch.notYet 0
+2782 PERF town TemplateRest.told 0
+2782 PERF town entities 184 [item=85, villager=29, zombie=14, skeleton=13, spider=7, axolotl=6, sheep=5, glow_squid=4, glare=3, necromancer=3, pixie=3, forgotten=2, toretoise=2, amethyst_crab=1]; drawn E: 13/184, B: 0, SD: 5; particles 199; C: 244/5784 D: 8
+2782 PERF town puffs [CampfireSmokeParticle=78, GlowParticle=71, PixieDustParticle=24, TerrainParticle=12, SuspendedParticle=8, DustParticle=4, FallingDustParticle=2]
+2782 PERF town sodium [Pools: Geometry 18/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=004, Recv=004, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2783 PERF town world overworld chunks 1849 entities 518 [item=168, zombie=44, skeleton=42, falling_ash=36, villager=33, pillager=27, cod=26, sheep=16, chicken=12, vindicator=11]
+3227 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
+3227 OMOSA 画面：平均 7.8 FPS、遅いほう1% 3.8 FPS、いちばん長い1コマ 273ms
+3227 OMOSA 1コマの内わけ：全体 128ms ／ CPU 95.1ms ／ GPU 106ms
+3227 OMOSA ワールドの計算：1ティック 平均 29.4ms、最大 83.7ms
+3227 OMOSA メモリ：3001〜4725 ／ 割り当て 10240MB、片付け 1回 39ms
+3227 OMOSA 画面側の重い順：土地を描く 32%、手と武器を描く 28%、そのほか 13%、画面の切り替え待ち（GPU・垂直同期） 6%、そのほかの描画 5%、体力や地図などの表示 5%
+3227 OMOSA 画面側のMOD：Sodium 44%、Epic Fight 28%、Iron's Lib 3%、Ares HUD 1%、EntityCulling 1%、Xaero's World Map 1%、Awakened 1%、Superb Warfare 1%、OROR Reborn — 41 Supreme Entities 1%、Curios API 1%
+3227 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 13%、Friends&Foes 7%、Alex's Caves 6%、Mahou Tsukai 3%、lionfishapi 2%、Epic Fight 2%、macabre 2%、Quark 1%、Curios API 1%、Awakened 1%
+3227 OMOSA まわりの生き物：193体（item 94、villager 28、zombie 18、skeleton 12、spider 7、axolotl 6、sheep 5、pixie 4）、粒 131
+3227 OMOSA 場所：minecraft:overworld 152, 64, -184
+3227 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6973P-C ／ 画面 1600x900
+3227 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+3227 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
+3227 screenshot omosa_town
+3244 BIOME-FLAT minecraft:overworld boxes 7594 not as near 0 another kind as near 1 before 3323 ns now 614 ns, asked the short way 1482789
+3244 BIOME-FLAT minecraft:the_nether boxes 5 not as near 0 another kind as near 0 before 152 ns now 59 ns, asked the short way 0
+3244 ITEMS minecraft:overworld 192
+3244 ITEMS  minecraft:moss_carpet 58 at 64,12,-205/2443 63,13,-201/4 198,18,-220/2411 63,13,-203/6 196,18,-222/2411 156,23,-201/2407
+3244 ITEMS  minecraft:dark_oak_sapling 36 at 144,70,-195/1584 149,69,-193/1576 144,70,-196/1536 133,77,-193/1303 133,76,-189/1301 137,76,-189/1295
+3244 ITEMS  minecraft:wheat_seeds 27 at 196,18,-222/2411 178,21,-210/2397 160,24,-202/2367 180,21,-211/2327 207,-6,-209/2304 205,-9,-196/2294
+3244 ITEMS  minecraft:stick 22 at 151,69,-203/1382 151,69,-204/1380 171,64,-178/1117 162,67,-206/1029 95,75,-276/0 173,64,-188/992
+3244 ITEMS  minecraft:azalea 12 at 160,24,-202/2357 181,21,-210/2267 212,-19,-219/2279 205,-6,-208/2274 189,20,-207/2227 194,17,-216/2192
+3244 ITEMS  minecraft:flowering_azalea 11 at 156,23,-201/2346 213,-18,-191/2274 205,-6,-208/2279 197,-6,-209/2279 207,-6,-210/2274 189,20,-207/2232
+3244 ITEMS  minecraft:oak_sapling 8 at 153,69,-204/1425 149,69,-205/1380 175,64,-189/1000 172,64,-188/991 84,71,-282/0 83,72,-281/0
+3244 ITEMS  minecraft:apple 6 at 151,69,-204/1378 206,63,-190/1079 163,75,-205/1028 174,64,-188/992 169,64,-174/471 130,69,-181/319
+3244 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+3244 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+3244 ITEMS  minecraft:glow_ink_sac 1 at 168,24,-251/1085
+3244 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+3244 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+3244 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+3244 FAR-SYNC spared 0 held 0 sent 826 guns 0
+3247 heavy: done
+3747 finished: complete (heavy town)
