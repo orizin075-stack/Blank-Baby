@@ -119,6 +119,10 @@ public class Try {
         far.sort();
         long t2 = System.nanoTime();
         System.out.printf("%s: cells %d M, pieces of buildings %d, of the ground %d, all %d = %d MB; drawings %d ms, the rest %d ms%n", city, cells / 1000000, houses, far.count - houses, far.count, far.count * 64L >> 20, (t1 - t0) / 1000000, (t2 - t1) / 1000000);
+        if (a[1].equals("cost")) {
+            Cost.of(far, half, city);
+            return;
+        }
         for (int k = 1; k + 8 < a.length; k += 9) {
             double[] v = new double[8];
             for (int i = 0; i < 8; i++) {

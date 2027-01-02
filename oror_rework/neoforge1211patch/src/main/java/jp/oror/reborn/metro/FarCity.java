@@ -34,7 +34,7 @@ public final class FarCity {
     public int half() {
         return this.half;
     }
-    /** Where the pieces of each tile begin (after {@link #sort}); tiles by z, then x. */
+    /** Where the pieces of each tile begin (after {@link #sort}), by the way they look; tiles by z, then x. */
     public int[] first;
     public final int tiles;
     private final int fields;
@@ -474,23 +474,44 @@ public final class FarCity {
         return c & 0xff000000 | part((c >> 16 & 255) / 255F * k) << 16 | part((c >> 8 & 255) / 255F * k) << 8 | part((c & 255) / 255F * k);
     }
 
-    /** All pieces of a tile together, the tiles by z, then x. */
+    /** Within a tile: the tops, the four sides in their round, the undersides; so that what may be seen from one place mostly lies together. */
+    private static final int[] TURN = {1, 3, 5, 0, 2, 4};
+    public static final int WAYS = 6;
+    /** Of each tile: from where to where its pieces reach in x, y and z, and how high the highest underside is. */
+    private short[] box;
+
+    /** All pieces of a tile together, the tiles by z, then x; in each tile by the way they look ({@link #TURN}). */
     public void sort() {
         int m = this.tiles * this.tiles;
-        this.first = new int[m + 1];
+        this.first = new int[m * WAYS + 1];
+        this.box = new short[m * 7];
+        for (int t = 0; t < m; t++) {
+            for (int k = 0; k < 7; k++) {
+                this.box[t * 7 + k] = (k & 1) == 0 && k < 6 ? Short.MAX_VALUE : Short.MIN_VALUE;
+            }
+        }
         int[] of = new int[this.count];
         for (int i = 0; i < this.count; i++) {
             long q = this.at[i];
-            int k = way(q), x = x(q) + (k < 2 ? 0 : u(q) / 2), z = z(q) + (k < 2 ? u(q) / 2 : k < 4 ? v(q) / 2 : 0);
-            x = Math.min(this.tiles - 1, Math.max(0, (x + this.half) / TILE));
-            z = Math.min(this.tiles - 1, Math.max(0, (z + this.half) / TILE));
-            of[i] = z * this.tiles + x;
+            int k = way(q), x0 = x(q), y0 = y(q), z0 = z(q), x1 = x0 + (k < 2 ? 0 : u(q)), y1 = y0 + (k == 2 || k == 3 ? 0 : v(q)), z1 = z0 + (k < 2 ? u(q) : k < 4 ? v(q) : 0);
+            int x = Math.min(this.tiles - 1, Math.max(0, (x0 + (k < 2 ? 0 : u(q) / 2) + this.half) / TILE)), z = Math.min(this.tiles - 1, Math.max(0, (z0 + (k < 2 ? u(q) / 2 : k < 4 ? v(q) / 2 : 0) + this.half) / TILE));
+            int t = z * this.tiles + x, b = t * 7;
+            this.box[b] = (short) Math.min(this.box[b], x0);
+            this.box[b + 1] = (short) Math.max(this.box[b + 1], x1);
+            this.box[b + 2] = (short) Math.min(this.box[b + 2], y0);
+            this.box[b + 3] = (short) Math.max(this.box[b + 3], y1);
+            this.box[b + 4] = (short) Math.min(this.box[b + 4], z0);
+            this.box[b + 5] = (short) Math.max(this.box[b + 5], z1);
+            if (k == 2) {
+                this.box[b + 6] = (short) Math.max(this.box[b + 6], y0);
+            }
+            of[i] = t * WAYS + TURN[k];
             this.first[of[i] + 1]++;
         }
-        for (int i = 0; i < m; i++) {
+        for (int i = 0; i < m * WAYS; i++) {
             this.first[i + 1] += this.first[i];
         }
-        int[] next = Arrays.copyOf(this.first, m);
+        int[] next = Arrays.copyOf(this.first, m * WAYS);
         long[] a = new long[this.count];
         int[] c = new int[this.count];
         for (int i = 0; i < this.count; i++) {
@@ -500,5 +521,65 @@ public final class FarCity {
         }
         this.at = a;
         this.colour = c;
+    }
+
+    /** From, how many: what was found by {@link #seen}. */
+    public int[] runs = new int[1024];
+    /** A hole between two runs no longer than this is drawn with them. */
+    private static final int GAP = 24;
+
+    /**
+     * (r118, measured: the far city took half the frames) What can be seen at all from that place: of the tiles not left out those that lie between the four planes (a, b, c, d each, as seen from the eye; what is inside is above 0),
+     * and of each of those no side that looks away. Nothing that would be seen is missing. The number of runs; most is how long one may be.
+     */
+    public int seen(double ex, double ey, double ez, float[] planes, boolean[] out, int most) {
+        int n = 0, from = -1, to = -1;
+        for (int t = 0, m = this.tiles * this.tiles; t < m; t++) {
+            int f = t * WAYS, b = t * 7;
+            if (out[t] || this.first[f] == this.first[f + WAYS]) {
+                continue;
+            }
+            float x0 = (float) (this.box[b] - ex), x1 = (float) (this.box[b + 1] - ex), y0 = (float) (this.box[b + 2] - ey), y1 = (float) (this.box[b + 3] - ey), z0 = (float) (this.box[b + 4] - ez), z1 = (float) (this.box[b + 5] - ez);
+            boolean in = true;
+            for (int k = 0; k < planes.length && in; k += 4) {
+                in = planes[k] * (planes[k] > 0 ? x1 : x0) + planes[k + 1] * (planes[k + 1] > 0 ? y1 : y0) + planes[k + 2] * (planes[k + 2] > 0 ? z1 : z0) + planes[k + 3] >= 0;
+            }
+            if (!in) {
+                continue;
+            }
+            for (int w = 0; w < WAYS; w++) {
+                int a = this.first[f + w], e = this.first[f + w + 1];
+                if (a == e || !switch (w) {
+                    case 0 -> y0 < 0;
+                    case 1 -> x1 > 0;
+                    case 2 -> z1 > 0;
+                    case 3 -> x0 < 0;
+                    case 4 -> z0 < 0;
+                    default -> this.box[b + 6] > ey;
+                }) {
+                    continue;
+                }
+                if (from >= 0 && a - to <= GAP && e - from <= most) {
+                    to = e;
+                    continue;
+                }
+                n = keep(n, from, to, most);
+                from = a;
+                to = e;
+            }
+        }
+        return keep(n, from, to, most);
+    }
+
+    private int keep(int n, int from, int to, int most) {
+        for (int a = from; a >= 0 && a < to; a += most) {
+            if (n * 2 + 2 > this.runs.length) {
+                this.runs = Arrays.copyOf(this.runs, this.runs.length * 2);
+            }
+            this.runs[n * 2] = a;
+            this.runs[n * 2 + 1] = Math.min(most, to - a);
+            n++;
+        }
+        return n;
     }
 }

@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 import java.nio.charset.StandardCharsets;
 import jp.oror.reborn.metro.FarCity;
 import jp.oror.reborn.metro.Metro;
@@ -37,6 +38,8 @@ import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import org.joml.Matrix4f;
+import org.joml.Vector4f;
+import org.lwjgl.PointerBuffer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
@@ -76,8 +79,10 @@ public final class MetroFar {
         volatile ByteBuffer ready;
         volatile boolean dead;
         int vao, vbo, ibo, tiles, half;
-        int[] first;
         boolean[] near;
+        /** What is drawn in one call: how many corners, from which piece on. */
+        IntBuffer much, from;
+        PointerBuffer none;
         long looked = -100;
 
         City(Metro of) {
@@ -92,15 +97,34 @@ public final class MetroFar {
                 GlStateManager._glDeleteBuffers(this.ibo);
                 this.vao = 0;
             }
+            room(0);
             ByteBuffer b = this.ready;
             this.ready = null;
             if (b != null) {
                 MemoryUtil.memFree(b);
             }
         }
+
+        void room(int n) {
+            if (this.much != null && (n == 0 || this.much.capacity() < n)) {
+                MemoryUtil.memFree(this.much);
+                MemoryUtil.memFree(this.from);
+                MemoryUtil.memFree(this.none);
+                this.much = null;
+            }
+            if (n > 0 && this.much == null) {
+                int m = n + n / 2;
+                this.much = MemoryUtil.memAllocInt(m);
+                this.from = MemoryUtil.memAllocInt(m);
+                this.none = MemoryUtil.memCallocPointer(m);
+            }
+        }
     }
 
     private static City city;
+    /** (the checks) Pieces and runs of the last picture. */
+    public static int drawn, calls;
+    private static final float[] PLANES = new float[16];
 
     private MetroFar() {
     }
@@ -235,7 +259,6 @@ public final class MetroFar {
         c.ready = null;
         c.half = f.half();
         c.tiles = f.tiles;
-        c.first = f.first;
         c.near = new boolean[f.tiles * f.tiles];
         BufferUploader.invalidate();
         c.vao = GlStateManager._glGenVertexArrays();
@@ -308,13 +331,35 @@ public final class MetroFar {
             up(c);
             look(c, l);
         }
+        Vec3 eye = e.getCamera().getPosition();
+        if (c.of == Metro.JACKPOT && eye.y < 84) {                      // (in the floors below the street nothing of the city is to be seen)
+            return;
+        }
         Air air = air(c.of);
         glow(e, air);
         if (!shown()) {
             return;
         }
-        Vec3 eye = e.getCamera().getPosition();
-        var way = e.getCamera().getLookVector();
+        Matrix4f all = new Matrix4f(e.getProjectionMatrix()).mul(e.getModelViewMatrix());
+        for (int i = 0; i < 4; i++) {
+            Vector4f q = all.frustumPlane(i, new Vector4f());
+            PLANES[i * 4] = q.x;
+            PLANES[i * 4 + 1] = q.y;
+            PLANES[i * 4 + 2] = q.z;
+            PLANES[i * 4 + 3] = q.w + 1;
+        }
+        int n = c.far.seen(eye.x, eye.y, eye.z, PLANES, c.near, RUN);
+        calls = n;
+        drawn = 0;
+        if (n == 0) {
+            return;
+        }
+        c.room(n);
+        for (int i = 0; i < n; i++) {
+            c.much.put(i, c.far.runs[i * 2 + 1] * 6);
+            c.from.put(i, c.far.runs[i * 2] * 4);
+            drawn += c.far.runs[i * 2 + 1];
+        }
         float[] fog = RenderSystem.getShaderFogColor();
         ShaderInstance s = shader;
         s.safeGetUniform("ModelViewMat").set(new Matrix4f(e.getModelViewMatrix()).translate((float) -eye.x, (float) -eye.y, (float) -eye.z));
@@ -329,33 +374,10 @@ public final class MetroFar {
         RenderSystem.enableCull();
         s.apply();
         GlStateManager._glBindVertexArray(c.vao);
-        int from = -1, to = -1;
-        for (int t = 0; t < c.near.length; t++) {
-            int a = c.first[t], b = c.first[t + 1];
-            if (a == b) {
-                continue;
-            }
-            double x = (t % c.tiles + .5) * FarCity.TILE - c.half - eye.x, z = (t / c.tiles + .5) * FarCity.TILE - c.half - eye.z, ahead = x * way.x() + z * way.z();
-            // (behind the eye: neither its foot nor what may stand on it, up to six hundred high)
-            boolean seen = !c.near[t] && ahead + Math.max((60 - eye.y) * way.y(), (780 - eye.y) * way.y()) > -40;
-            if (seen && a == to) {
-                to = b;
-            } else if (seen) {
-                run(from, to);
-                from = a;
-                to = b;
-            }
-        }
-        run(from, to);
+        GL32.nglMultiDrawElementsBaseVertex(GL11.GL_TRIANGLES, MemoryUtil.memAddress(c.much), GL11.GL_UNSIGNED_SHORT, MemoryUtil.memAddress(c.none), n, MemoryUtil.memAddress(c.from));
         VertexBuffer.unbind();
         s.clear();
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);          // (all of it is behind the world)
-    }
-
-    private static void run(int from, int to) {
-        for (int a = from; a >= 0 && a < to; a += RUN) {
-            GL32.glDrawElementsBaseVertex(GL11.GL_TRIANGLES, Math.min(RUN, to - a) * 6, GL11.GL_UNSIGNED_SHORT, 0L, a * 4);
-        }
     }
 
     /** The city's light on the lower sky (added to it: the stars stay). */

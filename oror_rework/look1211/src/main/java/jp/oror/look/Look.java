@@ -231,7 +231,7 @@ public final class Look {
                     for (int k = 0; k < 4; k++) {
                         boolean on = k % 2 == 0;
                         PLAN.put(at + 1100 + k * 160, () -> farCity(on));
-                        PLAN.put(at + 1250 + k * 160, () -> note("metrofps " + v[0] + " " + v[1] + " far " + on + " fps " + mc.getFps()));
+                        PLAN.put(at + 1250 + k * 160, () -> note("metrofps " + v[0] + " " + v[1] + " far " + on + " fps " + mc.getFps() + farDrawn()));
                     }
                     at += 1760;
                 }
@@ -3944,6 +3944,15 @@ public final class Look {
     }
 
     /** (r118) Into one of the great cities, hanging in the air at that place of it. */
+    private static String farDrawn() {
+        try {
+            Class<?> c = Class.forName("jp.oror.reborn.metro.client.MetroFar");
+            return " pieces " + c.getField("drawn").getInt(null) + " in " + c.getField("calls").getInt(null) + " runs";
+        } catch (ReflectiveOperationException e) {
+            return "";
+        }
+    }
+
     private static void farCity(boolean on) {
         try {
             Class.forName("jp.oror.reborn.metro.client.MetroFar").getField("on").setBoolean(null, on);

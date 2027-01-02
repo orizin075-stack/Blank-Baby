@@ -112,7 +112,7 @@ def wave(u, p): return np.abs((u + p / 2) % p - p / 2)
 UNDER = [('裏路地の口', 'bricks', 'cobbled_deepslate', 'mud_bricks', 'orange'), ('信用を失う通り', 'deepslate_bricks', 'gray_concrete', 'brown_terracotta', 'yellow'), ('偽札劇場', 'red_concrete', 'dark_oak_planks', 'gold_block', 'red'), ('払戻不能の迷路', 'green_terracotta', 'polished_blackstone', 'lime_terracotta', 'lime'), ('六賽回廊', 'smooth_quartz', 'black_concrete', 'white_concrete', 'white'), ('逆転盤庁', 'polished_blackstone_bricks', 'red_concrete', 'black_concrete', 'magenta'), ('賭貨の倉', 'iron_block', 'polished_deepslate', 'raw_gold_block', 'yellow'), ('狂笑の観覧席', 'purple_terracotta', 'crimson_planks', 'gilded_blackstone', 'purple')]
 
 
-def underworld():
+def underworld(floors=None):
     """The way in is a round pit twenty-five across in a back street; about it eight floors, ten apart, each another place; under them all the hall of the mad wheel, 170 across and seventy high, its floor at Y -62. Ground 96."""
     V = Vol(-90, -166, -90, 90, 14, 90); x, z, r, a = V.x, V.z, V.r, V.t; q = np.maximum(np.abs(x), np.abs(z)); GLOW = {'orange': 'shroomlight', 'yellow': LIGHT, 'red': 'redstone_lamp[lit=true]', 'lime': 'verdant_froglight[axis=y]', 'white': SEA, 'magenta': 'pearlescent_froglight[axis=y]', 'purple': 'pearlescent_froglight[axis=y]'}
     for n, (name, wall, floor, trim, col) in enumerate(UNDER):
@@ -137,6 +137,7 @@ def underworld():
             elif t == 3: V.set(X, y0 + 1, Z, 'barrel[facing=up,open=false]'); V.set(X + 1, y0 + 1, Z, 'barrel[facing=south,open=false]'); V.set(X, y0 + 2, Z, lamp())
             elif t == 4: V.set(X, y0 + 1, Z, 'lectern[facing=south,has_book=false,powered=false]'); V.set(X + 1, y0 + 1, Z, 'iron_bars[east=false,north=false,south=false,waterlogged=false,west=true]')
             else: V.set(X, y0 + 1, Z, 'chest[facing=south,type=single,waterlogged=false]', dict(id='minecraft:chest', LootTable='minecraft:chests/abandoned_mineshaft' if i % 2 else 'minecraft:chests/woodland_mansion')) if i % 3 == 0 else V.set(X, y0 + 1, Z, 'cobweb' if n in (0, 3) else 'decorated_pot[cracked=false,facing=north,waterlogged=false]')
+    if floors: floors(V)                                                # (below.py: each floor a place of its own)
     # the pit through all of them: a ramp about its wall, a lift of water up and one down
     top = -92
     for y in range(top, 1):
