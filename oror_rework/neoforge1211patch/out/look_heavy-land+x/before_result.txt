@@ -1,0 +1,190 @@
+281 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 51 s after the start
+382 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 60 s after the start
+412 stand seed villagercraft-stand
+442 press selectWorld.create
+443 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 63 s after the start
+543 screenshot popup_ConfirmScreen
+543 press gui.yes
+544 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 103 s after the start
+568 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+568 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+568 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+568 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+568 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+568 chat: OrorTester has made the advancement [Suit Up]
+568 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+568 chat: OrorTester has made the advancement [Ice and Fire]
+569 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 115 s after the start
+578 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+599 screen none in LOADING, 118 s after the start
+602 heavy land: planned to tick 10100
+608 chat: Your game mode has been updated to Creative Mode
+644 chat: Battle dimension backup completed.
+2359 chat: Your game mode has been updated to Spectator Mode
+3558 LAND 0 277 of 289 pieces in 59922 ms
+3558 DRAWS land-0 orders 8 a picture, corners 12345, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+3558 DRAWS      7.3 orders       43 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3558 DRAWS      0.3 orders        2 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3558 DRAWS      0.3 orders       98 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+3558 DRAWS      0.2 orders        1 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+3558 DRAWS      0.2 orders       52 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+3558 DRAWS      0.1 orders        0 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3558 DRAWS      0.1 orders      764 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+3558 DRAWS      0.1 orders        9 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3558 DRAWS      0.1 orders        0 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3558 DRAWS      0.1 orders        0 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+3558 DRAWS      0.1 orders       83 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+3558 PERF-WINDOW land-0 11:37:54.643229987 11:38:54.569736717
+3558 PERF land-0 frame n 1525 mean 39.3 p50 34.6 p95 67.0 p99 96.7 worst 336
+3558 PERF land-0 tick n 1014 mean 9.6 p50 8.6 p95 16.6 p99 31.0 worst 71
+3558 PERF land-0 garbage render 33 MB/s server 24 MB/s, collections 15 in 944 ms of 60 s, heap 5012 of 10240 MB
+3558 PERF land-0 LandReady.notYet 0
+3558 PERF land-0 StartsReady.spared 2
+3558 PERF land-0 StartsReady.orders 1
+3558 PERF land-0 StartsReady.waited 0
+3558 PERF land-0 BlockSearch.looked 33
+3558 PERF land-0 BlockSearch.nothing 255
+3558 PERF land-0 BlockSearch.notYet 0
+3558 PERF land-0 TemplateRest.told 0
+3558 PERF land-0 entities 21 [chicken=4, pig=4, sheep=4, crab=2, mimic=2, bee=1, ice_dragon=1, player=1, rabbit=1, stray=1]; drawn E: 0/21, B: 0, SD: 5; particles 180; C: 105/5328 D: 8
+3558 PERF land-0 puffs [CampfireSmokeParticle=180]
+3558 PERF land-0 sodium [Pools: Geometry 7/18 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00017 SNR=00000 STA=00002 DYN=00021 (DIR=00)]
+3558 PERF land-0 world overworld chunks 2644 entities 610 [falling_block=368, item=59, skeleton=28, zombie=19, sheep=15, pig=12, chicken=10, drowned=8, pillager=8, pixie=8]
+3970 chat: 【苔崎】村が「村」に発展しました（村人5人）
+4788 LAND 1 277 of 289 pieces in 59951 ms
+4788 DRAWS land-1 orders 8 a picture, corners 6912, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+4788 DRAWS      3.6 orders    21955 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+4788 DRAWS      3.3 orders       19 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+4788 DRAWS      0.6 orders        3 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+4788 DRAWS      0.5 orders        3 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+4788 DRAWS      0.4 orders        2 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+4788 DRAWS      0.2 orders       32 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+4788 DRAWS      0.0 orders        0 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+4788 DRAWS      0.0 orders        0 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+4788 DRAWS      0.0 orders       54 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+4788 PERF-WINDOW land-1 11:38:56.129682104 11:39:56.081283489
+4788 PERF land-1 frame n 1521 mean 39.4 p50 37.8 p95 61.5 p99 82.1 worst 124
+4788 PERF land-1 tick n 1080 mean 13.3 p50 10.2 p95 30.0 p99 76.5 worst 159
+4788 PERF land-1 garbage render 35 MB/s server 67 MB/s, collections 15 in 619 ms of 60 s, heap 4610 of 10240 MB
+4788 PERF land-1 LandReady.notYet 0
+4788 PERF land-1 StartsReady.spared 2
+4788 PERF land-1 StartsReady.orders 1
+4788 PERF land-1 StartsReady.waited 0
+4788 PERF land-1 BlockSearch.looked 34
+4788 PERF land-1 BlockSearch.nothing 263
+4788 PERF land-1 BlockSearch.notYet 0
+4788 PERF land-1 TemplateRest.told 0
+4788 PERF land-1 entities 34 [pillager=17, vindicator=6, villager=5, evoker=2, item=1, mimic=1, player=1, sea_serpent=1]; drawn E: 0/34, B: 0, SD: 5; particles 102; C: 81/5784 D: 8
+4788 PERF land-1 puffs [CampfireSmokeParticle=102]
+4788 PERF land-1 sodium [Pools: Geometry 8/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G030/D000, N=00008 SNR=00001 STA=00003 DYN=00016 (DIR=00)]
+4788 PERF land-1 world overworld chunks 2690 entities 213 [item=54, skeleton=27, zombie=19, pillager=17, crab=9, spider=8, pig=7, drowned=6, pixie=6, sheep=6]
+6018 LAND 2 277 of 289 pieces in 59958 ms
+6018 DRAWS land-2 orders 9 a picture, corners 11074, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+6018 DRAWS      3.8 orders       22 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+6018 DRAWS      1.8 orders       13 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+6018 DRAWS      1.2 orders       85 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+6018 DRAWS      0.6 orders     5832 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+6018 DRAWS      0.6 orders        3 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+6018 DRAWS      0.6 orders        3 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+6018 DRAWS      0.6 orders        3 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+6018 DRAWS      0.6 orders     1580 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+6018 PERF-WINDOW land-2 11:39:57.611752111 11:40:57.570490113
+6018 PERF land-2 frame n 1507 mean 39.8 p50 37.4 p95 64.7 p99 98.5 worst 152
+6018 PERF land-2 tick n 1008 mean 14.2 p50 12.4 p95 27.0 p99 51.3 worst 85
+6018 PERF land-2 garbage render 42 MB/s server 41 MB/s, collections 11 in 398 ms of 60 s, heap 4470 of 10240 MB
+6018 PERF land-2 LandReady.notYet 0
+6018 PERF land-2 StartsReady.spared 2
+6018 PERF land-2 StartsReady.orders 1
+6018 PERF land-2 StartsReady.waited 0
+6018 PERF land-2 BlockSearch.looked 53
+6018 PERF land-2 BlockSearch.nothing 269
+6018 PERF land-2 BlockSearch.notYet 0
+6018 PERF land-2 TemplateRest.told 0
+6018 PERF land-2 entities 57 [pillager=21, vindicator=11, item=5, evoker=3, witch=3, mimic=2, mle_1934=2, tow=2, bee=1, bl_132=1, cow=1, illusioner=1, lootr_minecart=1, pig=1]; drawn E: 1/57, B: 0, SD: 5; particles 2809; C: 96/5784 D: 8
+6018 PERF land-2 puffs [CampfireSmokeParticle=2809]
+6018 PERF land-2 sodium [Pools: Geometry 7/29 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G030/D000, N=00016 SNR=00005 STA=00001 DYN=00024 (DIR=00)]
+6018 PERF land-2 world overworld chunks 2690 entities 377 [pillager=67, item=58, vindicator=34, skeleton=28, sheep=26, zombie=19, lootr_minecart=17, pixie=17, drowned=9, evoker=9]
+7248 LAND 3 227 of 289 pieces in 59950 ms
+7248 DRAWS land-3 orders 8 a picture, corners 9581, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+7248 DRAWS      7.0 orders       42 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+7248 DRAWS      0.4 orders     3766 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+7248 DRAWS      0.3 orders        2 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+7248 DRAWS      0.2 orders       13 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+7248 DRAWS      0.1 orders        0 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+7248 DRAWS      0.1 orders        0 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+7248 DRAWS      0.1 orders      193 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+7248 DRAWS      0.1 orders        0 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+7248 PERF-WINDOW land-3 11:40:59.121350437 11:41:59.071956883
+7248 PERF land-3 frame n 1889 mean 31.7 p50 29.3 p95 47.3 p99 73.7 worst 127
+7248 PERF land-3 tick n 1070 mean 9.7 p50 8.4 p95 16.4 p99 25.9 worst 269
+7248 PERF-STALL land-3 11:41:55.202175120 11:41:55.471466077 269
+7248 PERF land-3 garbage render 52 MB/s server 24 MB/s, collections 11 in 416 ms of 60 s, heap 3783 of 10240 MB
+7248 PERF land-3 LandReady.notYet 0
+7248 PERF land-3 StartsReady.spared 2
+7248 PERF land-3 StartsReady.orders 1
+7248 PERF land-3 StartsReady.waited 0
+7248 PERF land-3 BlockSearch.looked 65
+7248 PERF land-3 BlockSearch.nothing 276
+7248 PERF land-3 BlockSearch.notYet 0
+7248 PERF land-3 TemplateRest.told 1
+7248 PERF land-3 entities 22 [lootr_minecart=6, crab=5, sheep=3, pixie=2, wolf=2, chicken=1, fire_dragon=1, mimic=1, player=1]; drawn E: 0/22, B: 0, SD: 5; particles 2680; C: 57/4056 D: 8
+7248 PERF land-3 puffs [CampfireSmokeParticle=2627, PixieDustParticle=53]
+7248 PERF land-3 sodium [Pools: Geometry 6/18 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G030/D000, N=00005 SNR=00000 STA=00000 DYN=00009 (DIR=00)]
+7248 PERF land-3 world overworld chunks 3626 entities 366 [item=58, pixie=44, pillager=28, sheep=27, skeleton=27, chicken=21, zombie=20, pig=19, lootr_minecart=17, husk=14]
+8478 LAND 4 277 of 289 pieces in 59991 ms
+8478 DRAWS land-4 orders 8 a picture, corners 9542, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+8478 DRAWS      3.0 orders       18 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+8478 DRAWS      2.2 orders       16 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+8478 DRAWS      0.7 orders      157 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+8478 DRAWS      0.7 orders     6397 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+8478 DRAWS      0.7 orders        4 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+8478 DRAWS      0.7 orders        4 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+8478 DRAWS      0.7 orders        4 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+8478 PERF-WINDOW land-4 11:42:00.599389038 11:43:00.590684468
+8478 PERF land-4 frame n 1408 mean 42.6 p50 39.3 p95 71.5 p99 91.4 worst 148
+8478 PERF land-4 tick n 972 mean 14.2 p50 13.0 p95 24.0 p99 49.3 worst 115
+8478 PERF land-4 garbage render 42 MB/s server 33 MB/s, collections 19 in 715 ms of 60 s, heap 3862 of 10240 MB
+8478 PERF land-4 LandReady.notYet 0
+8478 PERF land-4 StartsReady.spared 2
+8478 PERF land-4 StartsReady.orders 1
+8478 PERF land-4 StartsReady.waited 0
+8478 PERF land-4 BlockSearch.looked 78
+8478 PERF land-4 BlockSearch.nothing 290
+8478 PERF land-4 BlockSearch.notYet 0
+8478 PERF land-4 TemplateRest.told 2
+8478 PERF land-4 entities 45 [pillager=11, vindicator=7, pig=4, item=3, lightning_dragon=3, sheep=3, armadillo=2, chicken=2, cow=2, mauler=2, mimic=2, player=1, ravager=1, skeleton=1]; drawn E: 0/45, B: 0, SD: 5; particles 1873; C: 139/5784 D: 8
+8478 PERF land-4 puffs [CampfireSmokeParticle=1869, DustParticle=4]
+8478 PERF land-4 sodium [Pools: Geometry 6/22 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G012/D000, N=00004 SNR=00000 STA=00000 DYN=00011 (DIR=00)]
+8478 PERF land-4 world overworld chunks 3844 entities 504 [pillager=69, falling_block=65, item=58, pixie=46, sheep=37, skeleton=28, vindicator=28, zombie=26, cow=19, lootr_minecart=16]
+9708 LAND 5 277 of 289 pieces in 59938 ms
+9708 DRAWS land-5 orders 8 a picture, corners 9022, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+9708 DRAWS      6.6 orders       39 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+9708 DRAWS      0.6 orders        4 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+9708 DRAWS      0.2 orders       45 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+9708 DRAWS      0.2 orders     1595 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+9708 DRAWS      0.2 orders        1 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+9708 DRAWS      0.2 orders        1 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+9708 DRAWS      0.2 orders        1 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+9708 PERF-WINDOW land-5 11:43:02.127989228 11:44:02.066293857
+9708 PERF land-5 frame n 1503 mean 39.8 p50 38.2 p95 61.5 p99 86.7 worst 224
+9708 PERF land-5 tick n 907 mean 11.1 p50 9.9 p95 19.6 p99 31.3 worst 55
+9708 PERF land-5 garbage render 38 MB/s server 42 MB/s, collections 16 in 829 ms of 60 s, heap 4698 of 10240 MB
+9708 PERF land-5 LandReady.notYet 10
+9708 PERF land-5 StartsReady.spared 2
+9708 PERF land-5 StartsReady.orders 1
+9708 PERF land-5 StartsReady.waited 0
+9708 PERF land-5 BlockSearch.looked 103
+9708 PERF land-5 BlockSearch.nothing 292
+9708 PERF land-5 BlockSearch.notYet 0
+9708 PERF land-5 TemplateRest.told 3
+9708 PERF land-5 entities 33 [pig=8, sheep=8, chicken=4, falling_block=3, horse=3, fire_dragon=2, mimic=2, cow=1, player=1, skeleton=1]; drawn E: 0/33, B: 0, SD: 5; particles 1644; C: 102/5784 D: 8
+9708 PERF land-5 puffs [CampfireSmokeParticle=1644]
+9708 PERF land-5 sodium [Pools: Geometry 4/25 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=00 TrN=01 TrS=G009/D000, N=00009 SNR=00000 STA=00000 DYN=00000 (DIR=00)]
+9708 PERF land-5 world overworld chunks 3844 entities 407 [item=59, falling_block=57, pillager=39, skeleton=30, sheep=29, lootr_minecart=22, zombie=19, mimic=14, pixie=14, vindicator=14]
+9749 chat: Unknown or incomplete command, see below for error
+9749 chat: omosa<--[HERE]
+10179 OMOSA nothing: java.nio.file.NoSuchFileException: /home/runner/work/_temp/game/omosa.txt
+10179 screenshot omosa_land
+10179 trials: java.lang.ClassNotFoundException: jp.oror.reborn.worldgen.FlatClimate
+10199 heavy: done
+10699 finished: complete (heavy land)

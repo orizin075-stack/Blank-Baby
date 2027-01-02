@@ -1,0 +1,36 @@
+
+######## land-0
+  Server       90 ms in   3, longest    48  ThreadPark  SectionStorage.readColumn < SectionStorage.getOrLoad < SectionStorage.getOrCreate < PoiManager.add < ServerLevel.lambda$onBlockStateChange$13 < TickTask.run < MinecraftServer.doRunTask
+  Server       44 ms in   1, longest    44  ThreadPark  Entity.redirect$cpd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+  Server       10 ms in   1, longest    10  ThreadPark  SectionStorage.readColumn < SectionStorage.getOrLoad < PoiManager.lambda$getInChunk$5 < ChunkPos$1.tryAdvance < PoiManager.findClosest < FeedingTroughModule$TroughPointer.find < FeedingTroughModule.modifyTempt
+
+######## land-1
+  Server       77 ms in   2, longest    59  ThreadPark  Entity.redirect$cpd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+
+######## land-2
+  Server       62 ms in   1, longest    62  ThreadPark  Entity.redirect$cpd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+
+######## land-3
+
+######## land-4
+  Server       64 ms in   1, longest    64  ThreadPark  Entity.redirect$cpd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+  Server       14 ms in   1, longest    14  ThreadPark  SectionStorage.readColumn < SectionStorage.getOrLoad < SectionStorage.getOrCreate < PoiManager.add < ServerLevel.lambda$onBlockStateChange$13 < TickTask.run < MinecraftServer.doRunTask
+
+######## land-5
+  Server      208 ms in   4, longest    73  ThreadPark  Entity.redirect$cpd000$superbwarfare$skipForcedChunkLoadForEntity < Entity.setPosRaw < Entity.setPos < Entity.absMoveTo < Entity.absMoveTo < ServerGamePacketListenerImpl.teleport < ServerPlayer.teleportTo
+
+######## before or between
+  main       5016 ms in  98, longest   118  ThreadPark  ModLoader.waitForFuture < ModLoader.dispatchParallelTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main       3256 ms in  64, longest   152  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.runInitTask < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init> < Main.main
+  main       1203 ms in  13, longest   491  ThreadPark  LoadingOverlay.md0332c0$drippyloadingscreen$lambda$loadFontsDrippy$1$2 < Minecraft.handler$goa000$fancymenu$afterGameTickFancyMenu < Minecraft.tick < Minecraft.runTick < Minecraft.run < Main.main < CommonLaunchHandler.runTarget
+  Server      795 ms in   1, longest   795  ThreadPark  ChunkStorage.flushWorker < ChunkMap.saveAllChunks < ServerChunkCache.save < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer
+  Server      244 ms in   2, longest   152  ThreadPark  CitadelSites.chooseCapital < CitadelSites.bind < CitadelEvents.load < EventBus.post < EventBus.post < MinecraftServer.createLevels < MinecraftServer.loadLevel
+  main        238 ms in   5, longest    50  ThreadPark  ModLoader.waitForFuture < ModLoader.waitForTask < ModLoader.constructMods < ModLoader.gatherAndInitializeMods < CommonModLoader.begin < ClientModLoader.begin < Minecraft.<init>
+  main        208 ms in   2, longest   127  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < Lshw.queryCpuCapacity < LinuxCentralProcessor.queryProcessorId < Memoizer$1.get
+  main         89 ms in   1, longest    89  ThreadPark  CreateWorldScreen.openFresh < Look.tick < Look.lambda$new$1 < ConsumerEventHandler.invoke < EventBus.post < EventBus.post < ClientHooks.fireClientTickPost
+  main         89 ms in   1, longest    89  FileRead  ExecutingCommand.getProcessOutput < ExecutingCommand.runNative < ExecutingCommand.runNative < ExecutingCommand.runNative < LinuxGraphicsCard.getGraphicsCardsFromLshw < LinuxGraphicsCard.getGraphicsCards < LinuxHardwareAbstractionLayer.getGraphicsCards
+  Server       57 ms in   1, longest    57  ThreadPark  EntityStorage.flush < PersistentEntitySectionManager.saveAll < ServerLevel.save < MinecraftServer.saveAllChunks < MinecraftServer.stopServer < IntegratedServer.stopServer < MinecraftServer.runServer
+  main         19 ms in   1, longest    19  ThreadPark  DynamicResourcesProvider.runGenerationPipeline < DynamicResourcesProvider.reload < DynamicResourcesInternals.lambda$init$2 < MoonlightEventsHelperImpl.lambda$postEvent$5 < MoonlightEventsHelperImpl.postEvent < MoonlightEventsHelper.postEvent < ReloadInstanceWrapper.executeEarlyReloadBlocking
+  Server       16 ms in   1, longest    16  JavaMonitorEnter  ModuleClassLoader.loadClass < NoiseBasedChunkGenerator.iterateNoiseColumn < NoiseBasedChunkGenerator.getBaseHeight < CitadelSites.glance < CitadelSites.lambda$chooseCapital$0 < CitadelSites.chooseCapital < CitadelSites.bind
+  main         11 ms in   1, longest    11  JavaMonitorEnter  UnionFileSystemProvider.newFileSystemInternal < UnionFileSystemProvider.newFileSystem < JarContentsImpl.<init> < JarContentsBuilder.build < JarContents.of < TransformerDiscovererConstants.shouldLoadInServiceLayer < TransformerDiscovererConstants.shouldLoadInServiceLayer
+  Server       10 ms in   1, longest    10  ThreadPark  PlayerRespawnLogic.getOverworldRespawnPos < PlayerRespawnLogic.getSpawnPosInChunk < MinecraftServer.setInitialSpawn < MinecraftServer.createLevels < MinecraftServer.loadLevel < IntegratedServer.initServer < MinecraftServer.runServer
