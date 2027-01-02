@@ -235,6 +235,7 @@ jobs:
           L=$G/logs/latest.log
           if [ -f $L ]; then
             grep -n -E '\[look\]|OROR|ERROR|FATAL|Exception|Caused by|Mixin apply failed|InvalidInjection' $L | cut -c1-500 | head -n 3000 > $OUT/latest-filtered.log
+            grep TRACKED-LIST $L | cut -c1-3000 > $OUT/tracked.txt || rm -f $OUT/tracked.txt
             if [ -n "$OROR_PACK" ] && [ "${OROR_LOOK_ONLY#heavy}" = "$OROR_LOOK_ONLY" ]; then head -c 6000000 $L > $OUT/latest-$OROR_PACK.log; fi
           fi
           ls -la $OUT
