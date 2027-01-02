@@ -1,44 +1,51 @@
-533 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 86 s after the start
-634 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 99 s after the start
-664 stand seed villagercraft-stand
-694 press selectWorld.create
-695 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 102 s after the start
-795 screenshot popup_ConfirmScreen
-795 press gui.yes
-796 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 177 s after the start
-827 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 179 s after the start
-827 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-827 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-827 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-827 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-827 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-837 chat: OrorTester has made the advancement [Suit Up]
-837 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-837 chat: OrorTester has made the advancement [Ice and Fire]
-867 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-878 screen none in LOADING, 202 s after the start
-881 heavy fight: planned to tick 2750
-887 chat: Your game mode has been updated to Creative Mode
-940 on the land at 152 67 -184 minecraft:dark_forest
-1013 chat: Battle dimension backup completed.
-2338 PERF-WINDOW fight-42 06:05:17.371518466 06:05:48.159836580
-2338 PERF fight-42 frame n 81 mean 375.8 p50 350.5 p95 567.3 p99 782.4 worst 782
-2338 PERF fight-42 tick n 461 mean 63.4 p50 46.1 p95 122.3 p99 205.0 worst 3281
-2338 PERF-STALL fight-42 06:05:22.070145503 06:05:22.325371395 255
-2338 PERF-STALL fight-42 06:05:27.083108094 06:05:27.344721480 261
-2338 PERF-STALL fight-42 06:05:39.549222015 06:05:42.830640424 3281
-2338 PERF fight-42 garbage render 41 MB/s server 59 MB/s, collections 8 in 376 ms of 31 s, heap 4258 of 10240 MB
-2338 PERF fight-42 entities 153 [item=60, skeleton=18, zombie=16, spider=10, iron_golem=7, kingdom_guard=7, axolotl=6, glow_squid=5, sheep=4, pillager=3, enderman=2, glare=2, necromancer=2, pixie=2]; drawn E: 21/153, B: 0, SD: 5; particles 145; C: 219/5448 D: 8
-2338 PERF fight-42 puffs [GlowParticle=79, CampfireSmokeParticle=23, PixieDustParticle=22, DustParticle=13, SuspendedParticle=5, TerrainParticle=2, WaterCurrentDownParticle=1]
-2338 PERF fight-42 sodium [Pools: Geometry 17/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00068 SNR=00013 STA=00002 DYN=00101 (DIR=00)]
-2340 PERF fight-42 world overworld chunks 1802 entities 383 [item=115, skeleton=40, zombie=31, cod=23, pillager=22, spider=19, sheep=15, chicken=10, cow=10, pig=10]
-3103 PERF-WINDOW fight-god 06:06:01.240202506 06:06:26.169695357
-3103 PERF fight-god frame n 153 mean 162.0 p50 147.8 p95 267.2 p99 292.0 worst 307
-3103 PERF fight-god tick n 508 mean 31.1 p50 26.6 p95 55.3 p99 116.8 worst 138
-3103 PERF fight-god garbage render 28 MB/s server 44 MB/s, collections 3 in 116 ms of 25 s, heap 4882 of 10240 MB
-3103 PERF fight-god entities 126 [item=70, skeleton=21, zombie=11, axolotl=4, necromancer=4, spider=4, creeper=3, toretoise=3, trigger=2, enderman=1, glare=1, player=1, zombie_villager=1]; drawn E: 2/126, B: 0, SD: 5; particles 35; C: 244/5784 D: 8
-3103 PERF fight-god puffs [CampfireSmokeParticle=27, SuspendedParticle=8]
-3103 PERF fight-god sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-3103 PERF fight-god world overworld chunks 1849 entities 517 [item=250, skeleton=44, zombie=33, pillager=27, cod=24, falling_ash=12, spider=12, sheep=11, vindicator=11, pig=9]
-3128 heavy: done
-3628 finished: complete (heavy fight)
+405 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 69 s after the start
+506 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 80 s after the start
+536 stand seed villagercraft-stand
+566 press selectWorld.create
+567 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 83 s after the start
+667 screenshot popup_ConfirmScreen
+667 press gui.yes
+668 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 134 s after the start
+694 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+694 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+694 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+694 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+694 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+695 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 151 s after the start
+695 chat: OrorTester has made the advancement [Suit Up]
+695 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+695 chat: OrorTester has made the advancement [Ice and Fire]
+705 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+736 screen none in LOADING, 156 s after the start
+739 heavy fight: planned to tick 2750
+745 chat: Your game mode has been updated to Creative Mode
+798 on the land at 152 67 -184 minecraft:dark_forest
+817 chat: Battle dimension backup completed.
+2196 PERF-WINDOW fight-42 06:37:11.322994911 06:37:41.210072970
+2196 PERF fight-42 frame n 124 mean 239.5 p50 214.8 p95 444.7 p99 529.8 worst 627
+2196 PERF fight-42 tick n 593 mean 40.1 p50 33.7 p95 86.9 p99 138.9 worst 190
+2196 PERF fight-42 garbage render 45 MB/s server 69 MB/s, collections 7 in 237 ms of 30 s, heap 4768 of 10240 MB
+2196 PERF fight-42 LandReady.notYet 0
+2196 PERF fight-42 StartsReady.spared 47
+2196 PERF fight-42 StartsReady.orders 2
+2196 PERF fight-42 StartsReady.waited 0
+2196 PERF fight-42 TemplateRest.told 0
+2196 PERF fight-42 entities 161 [item=61, zombie=22, skeleton=20, spider=10, axolotl=7, iron_golem=7, kingdom_guard=7, sheep=5, glare=3, glow_squid=3, pillager=3, pixie=2, stoneling=2, amethyst_crab=1]; drawn E: 22/161, B: 0, SD: 5; particles 133; C: 244/5784 D: 8
+2196 PERF fight-42 puffs [GlowParticle=52, CampfireSmokeParticle=25, PixieDustParticle=25, DustParticle=19, SuspendedParticle=12]
+2196 PERF fight-42 sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2198 PERF fight-42 world overworld chunks 1849 entities 432 [item=131, zombie=42, skeleton=35, pillager=30, cod=26, spider=19, sheep=16, vindicator=12, chicken=10, pig=10]
+2961 PERF-WINDOW fight-god 06:37:54.362726336 06:38:19.437426562
+2961 PERF fight-god frame n 217 mean 115.1 p50 109.8 p95 147.6 p99 173.5 worst 222
+2961 PERF fight-god tick n 502 mean 22.2 p50 20.1 p95 36.6 p99 45.7 worst 54
+2961 PERF fight-god garbage render 30 MB/s server 42 MB/s, collections 2 in 32 ms of 25 s, heap 5100 of 10240 MB
+2961 PERF fight-god LandReady.notYet 0
+2961 PERF fight-god StartsReady.spared 47
+2961 PERF fight-god StartsReady.orders 2
+2961 PERF fight-god StartsReady.waited 0
+2961 PERF fight-god TemplateRest.told 0
+2961 PERF fight-god entities 136 [item=87, zombie=15, skeleton=10, axolotl=5, necromancer=4, spider=4, enderman=3, toretoise=2, bat=1, drowned=1, glare=1, player=1, slime=1, trigger=1]; drawn E: 0/136, B: 0, SD: 5; particles 34; C: 244/5784 D: 8
+2961 PERF fight-god puffs [CampfireSmokeParticle=27, SuspendedParticle=7]
+2961 PERF fight-god sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=003, Recv=003, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2961 PERF fight-god world overworld chunks 1849 entities 529 [item=272, zombie=43, skeleton=34, cod=27, pillager=27, vindicator=12, sheep=11, pig=9, spider=9, cow=8]
+2986 heavy: done
+3486 finished: complete (heavy fight)
