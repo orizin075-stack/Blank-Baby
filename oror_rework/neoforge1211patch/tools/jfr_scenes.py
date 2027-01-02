@@ -60,7 +60,8 @@ def take(t, thread, native, frames):
     j = max((i for i, f in enumerate(frames) if f.endswith('EntityRenderDispatcher.render')), default=-1)
     if j > 0:
         rend[k][frames[j - 1]] += 1
-    j = next((i for i, f in enumerate(frames) if f.endswith('ConsumerEventHandler.invoke') or 'EventHandler.invoke' in f), -1)
+    j = next((i for i, f in enumerate(frames) if f.endswith('EventListener.invoke') or 'EventHandler.invoke' in f or '.EventBus.post' in f and i and '.EventBus.' not in frames[i - 1]), -1)
+    while j > 0 and 'net.neoforged.bus.' in frames[j - 1]: j -= 1
     if j > 0:
         lis[k][frames[j - 1] if 'Lambda' not in frames[j - 1] else frames[max(0, j - 2)]] += 1
 
@@ -116,7 +117,7 @@ for a, b, name in win + stall:
                 show(c, depth + 1)
         for q in sorted((q for q in kids[()] if T[q] * 100 >= 2.5 * n[k]), key=lambda c: -T[c]):
             show(q, 0)
-        for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 16)):
+        for title, c, m in (('mods', mod, 22), ('top', top, 22), ('anywhere', anyw, 60), ('OROR', oror, 16), ('entity renderers', rend, 12), ('listeners', lis, 30)):
             L = c[k].most_common(m)
             if L and (k[1] in ('render', 'server') or title in ('mods', 'top')):
                 print('  -- ' + title)
