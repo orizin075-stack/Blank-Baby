@@ -45,6 +45,10 @@ def podium():
 
 def crown(y0):
     V = JT.crown(y0); r = V.r; q = V.t / (math.pi / 2); V.a[y0 + 25 - V.y0:] = 0
+    f = (r <= 75) & (r > 45)                                             # light in the floor and in the pillars: the king plays in no dark room
+    for R, n, L in ((56, 30, WARM), (68, 36, WARM), (72, 48, PINK)): V.lay(y0, f & (np.abs(r - R) < .8) & (np.floor(q * n) % 2 == 0), L)
+    V.lay(y0, f & (np.abs(q * 9 % 1 - .5) * r * .17 > r * .087 - .7) & (np.floor(r) % 4 == 1), WARM); V.lay(y0, (r <= 43) & (np.abs(r - 32) < .7) & (np.floor(q * 18) % 2 == 0), WARM); V.lay(y0, (r <= 43) & (np.abs(r - 21) < 1) & (np.floor(q * 14) % 2 == 0), COOL)
+    k = np.abs((q * 6 + .5) % 1 - .5) * r * math.pi / 12; s_ = (r <= 45.5) & (r > 43) & (k < .8); [V.lay(y0 + v, s_, WARM) for v in (4, 5, 10, 11, 18)]
     for y in range(y0 - 14, y0 + 1):                                     # the under side of the round house: a bowl, ribbed with light
         t = (y - y0 + 14) / 14; R = 50 + 26 * t ** .62; V.a[y - V.y0][(r > 50.5) & (r <= 82)] = 0 if y < y0 else V.a[y - V.y0][(r > 50.5) & (r <= 82)]
         if y < y0: S = (r <= R) & (r > R - 2.4) & (r > 49); V.lay(y, S, 'white_concrete'); V.lay(y, S & (np.floor(q * 24) % 3 == 0), COOL if y % 4 else PINK)
