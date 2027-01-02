@@ -372,6 +372,21 @@ final class Perf {
                         Look.note("BIOME-FLAT " + l.dimension().location() + (r == null ? " nothing" : " boxes " + r[6] + " not as near " + r[0] + " another kind as near " + r[1] + " before " + r[2] + " ns now " + r[3] + " ns, asked the short way " + r[7] + (r[4] != 0 ? " OFF" : "")));
                     }
                 }
+                for (net.minecraft.server.level.ServerLevel l : server.getAllLevels()) {
+                    java.util.Map<String, Integer> n = new java.util.HashMap<>();
+                    java.util.Map<String, String> at = new java.util.HashMap<>();
+                    for (net.minecraft.world.entity.Entity e : l.getAllEntities()) {
+                        if (e instanceof net.minecraft.world.entity.item.ItemEntity i) {
+                            String k = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i.getItem().getItem()).toString();
+                            n.merge(k, 1, Integer::sum);
+                            at.merge(k, i.blockPosition().toShortString().replace(" ", "") + "/" + i.getAge(), (x, y) -> x.length() < 90 ? x + " " + y : x);
+                        }
+                    }
+                    if (!n.isEmpty()) {
+                        Look.note("ITEMS " + l.dimension().location() + " " + n.values().stream().mapToInt(Integer::intValue).sum());
+                        n.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(14).forEach(e -> Look.note("ITEMS  " + e.getKey() + " " + e.getValue() + " at " + at.get(e.getKey())));
+                    }
+                }
                 StringBuilder b = new StringBuilder("FAR-SYNC");
                 Class<?> far = Class.forName("jp.oror.reborn.perf.FarSync");
                 for (String f : new String[] {"spared", "held", "sent", "guns"}) {
