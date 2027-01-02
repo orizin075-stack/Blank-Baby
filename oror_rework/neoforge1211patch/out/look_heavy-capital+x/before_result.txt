@@ -1,99 +1,167 @@
-459 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 82 s after the start
-560 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 93 s after the start
-590 stand seed villagercraft-stand
-620 press selectWorld.create
-621 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 96 s after the start
-721 screenshot popup_ConfirmScreen
-721 press gui.yes
-722 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 156 s after the start
-750 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-750 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-750 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
-750 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-750 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-751 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 174 s after the start
-751 chat: OrorTester has made the advancement [Suit Up]
-751 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-751 chat: OrorTester has made the advancement [Ice and Fire]
-751 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-782 screen none in LOADING, 180 s after the start
-785 heavy capital: planned to tick 5835
-791 chat: Your game mode has been updated to Creative Mode
-834 chat: Battle dimension backup completed.
-1033 at the capital 1056 79 -652
-1258 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-1576 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-1963 chat: 【王都・北区】遠征隊（2名・戦力304）が「ice dragon roost」（iceandfire）への遠征の準備を始めました
-2442 PERF-WINDOW capital-road 11:08:03.518438445 11:08:28.463749488
-2442 PERF capital-road frame n 98 mean 251.4 p50 239.7 p95 356.7 p99 473.1 worst 473
-2442 PERF capital-road tick n 499 mean 47.1 p50 43.5 p95 80.5 p99 126.1 worst 170
-2442 PERF capital-road garbage render 27 MB/s server 61 MB/s, collections 6 in 302 ms of 25 s, heap 4220 of 10240 MB
-2442 PERF capital-road LandReady.notYet 546
-2442 PERF capital-road StartsReady.spared 0
-2442 PERF capital-road StartsReady.orders 0
-2442 PERF capital-road StartsReady.waited 0
-2442 PERF capital-road BlockSearch.looked 10
-2442 PERF capital-road BlockSearch.nothing 3
-2442 PERF capital-road BlockSearch.notYet 0
-2442 PERF capital-road TemplateRest.told 0
-2442 PERF capital-road entities 112 [villager=66, kingdom_guard=19, trigger=5, hpj_11=4, chicken=2, mk_42=2, mle_1934=2, sky_battleship=2, toretoise=2, grottol=1, item=1, lightning_dragon=1, lunaria=1, mimic=1]; drawn E: 9/112, B: 0, SD: 5; particles 1329; C: 100/3264 D: 8
-2442 PERF capital-road puffs [CampfireSmokeParticle=1209, PlayerCloudParticle=62, FlameParticle=31, UnopenedParticle=16, PixieDustParticle=7, DustParticle=2, SmokeParticle=2]
-2442 PERF capital-road sodium [Pools: Geometry 10/25 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00004 SNR=00000 STA=00001 DYN=00010 (DIR=00)]
-2442 PERF capital-road world overworld chunks 2405 entities 300 [villager=124, kingdom_guard=59, item=52, chicken=7, pixie=6, trigger=6, sheep=5, hpj_11=4, mimic=4, stoneling=3]
-2624 at the capital 1056 95 -354
-3141 chat: 【王都・南区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
-3301 chat: 【王都・南区】遠征隊（4名・戦力464）が「citadel」（friendsandfoes）への遠征の準備を始めました
-3439 chat: 【王都・南東区】遠征隊（2名・戦力232）が「gingerbread town」（alexscaves）への遠征の準備を始めました
-3994 chat: 【王都・南西区】村が「村」に発展しました（村人31人）
-3994 chat: 【王都・南区】村が「村」に発展しました（村人15人）
-4047 PERF-WINDOW capital-court 11:09:23.815508239 11:09:48.862174276
-4047 PERF capital-court frame n 103 mean 241.1 p50 227.0 p95 342.0 p99 354.1 worst 371
-4047 PERF capital-court tick n 501 mean 36.3 p50 32.8 p95 62.3 p99 88.3 worst 113
-4047 PERF capital-court garbage render 34 MB/s server 60 MB/s, collections 4 in 172 ms of 25 s, heap 3913 of 10240 MB
-4047 PERF capital-court LandReady.notYet 1795
-4047 PERF capital-court StartsReady.spared 0
-4047 PERF capital-court StartsReady.orders 0
-4047 PERF capital-court StartsReady.waited 0
-4047 PERF capital-court BlockSearch.looked 13
-4047 PERF capital-court BlockSearch.nothing 3
-4047 PERF capital-court BlockSearch.notYet 0
-4047 PERF capital-court TemplateRest.told 0
-4047 PERF capital-court entities 86 [kingdom_guard=28, item=12, villager=10, trigger=7, imperial_guard=6, hpj_11=4, stoneling=3, toretoise=3, bl_132=2, mimic=2, chicken=1, homura=1, juno=1, mk_42=1]; drawn E: 8/86, B: 0, SD: 5; particles 1703; C: 276/5328 D: 8
-4047 PERF capital-court puffs [CampfireSmokeParticle=1667, PixieDustParticle=11, BubbleColumnUpParticle=9, FlameParticle=6, DustParticle=4, SmokeParticle=4, SuspendedParticle=2]
-4047 PERF capital-court sodium [Pools: Geometry 27/81 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=01 TrS=G003/D000, N=00010 SNR=00004 STA=00004 DYN=00090 (DIR=00)]
-4049 PERF capital-court world overworld chunks 3118 entities 683 [villager=274, kingdom_guard=144, item=79, falling_block=58, imperial_guard=18, trigger=11, hpj_11=9, chicken=8, mimic=7, sheep=7]
-4052 at the capital 1116 162 -213
-4060 chat: 【王都・南区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-4060 chat: 【王都・南東区】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
-4201 chat: 【王都・南区】遠征隊（2名・戦力288）がダンジョンへの遠征の準備を始めました
-4339 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-4607 chat: 【王都・南区】遠征隊（5名・戦力684）がダンジョンへの遠征の準備を始めました
-4649 chat: 【王都・南東区】遠征隊が「gingerbread town」（alexscaves）へ出発しました
-4792 chat: 【王都・南東区】村が「村」に発展しました（村人11人）
-4806 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-5259 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-5353 chat: §6[王都] §f王都の御用商人が【東沢】へ向けて城門を出ました　荷：Iron Ingot×14、Bread×58、Gold Ingot×7、Steak×58 ほか
-5652 PERF-WINDOW capital-above 11:10:43.951442596 11:11:09.040267569
-5652 PERF capital-above frame n 182 mean 136.9 p50 132.9 p95 169.5 p99 211.3 worst 213
-5652 PERF capital-above tick n 501 mean 37.6 p50 35.7 p95 55.1 p99 74.8 worst 97
-5652 PERF capital-above garbage render 43 MB/s server 88 MB/s, collections 2 in 127 ms of 25 s, heap 3060 of 10240 MB
-5652 PERF capital-above LandReady.notYet 1797
-5652 PERF capital-above StartsReady.spared 0
-5652 PERF capital-above StartsReady.orders 0
-5652 PERF capital-above StartsReady.waited 0
-5652 PERF capital-above BlockSearch.looked 21
-5652 PERF capital-above BlockSearch.nothing 3
-5652 PERF capital-above BlockSearch.notYet 0
-5652 PERF capital-above TemplateRest.told 0
-5652 PERF capital-above entities 134 [villager=71, trigger=21, kingdom_guard=17, horse=5, chicken=4, mle_1934=4, hpj_11=3, mimic=2, sheep=2, bl_132=1, cow=1, mk_42=1, player=1, royal_mage=1]; drawn E: 1/134, B: 0, SD: 5; particles 3013; C: 205/5784 D: 8
-5652 PERF capital-above puffs [CampfireSmokeParticle=3013]
-5652 PERF capital-above sodium [Pools: Geometry 20/58 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G002/D000, N=00017 SNR=00000 STA=00003 DYN=00030 (DIR=00)]
-5652 PERF capital-above world overworld chunks 3428 entities 682 [villager=316, kingdom_guard=123, item=81, falling_block=26, trigger=25, chicken=17, sheep=14, hpj_11=12, mimic=10, horse=6]
-5668 chat: Unknown or incomplete command, see below for error
-5668 chat: omosa<--[HERE]
-6097 OMOSA nothing: java.nio.file.NoSuchFileException: /home/runner/work/_temp/game/omosa.txt
-6097 screenshot omosa_capital
-6098 trials: java.lang.ClassNotFoundException: jp.oror.reborn.worldgen.FlatClimate
-6117 heavy: done
-6153 chat: 【王都・南区】【エルセン王国】の行商隊（3人）が【朝ヶ原】へ出発しました　Lv.1 Villagerは向こうに移り住みます
-6617 finished: complete (heavy capital)
+378 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 69 s after the start
+479 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 79 s after the start
+509 stand seed villagercraft-stand
+539 press selectWorld.create
+540 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 82 s after the start
+640 screenshot popup_ConfirmScreen
+640 press gui.yes
+641 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 135 s after the start
+667 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+667 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+667 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+667 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+667 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+667 chat: OrorTester has made the advancement [Suit Up]
+667 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+667 chat: OrorTester has made the advancement [Ice and Fire]
+668 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 154 s after the start
+677 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+718 screen none in LOADING, 158 s after the start
+721 heavy capital: planned to tick 5835
+727 chat: Your game mode has been updated to Creative Mode
+762 chat: Battle dimension backup completed.
+977 at the capital 1056 79 -652
+1155 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+1165 chat: 【王都・北区】村が「村」に発展しました（村人8人）
+1390 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
+1766 chat: 【王都・北区】遠征隊（2名・戦力379）が「illager fort」（dungeons_arise）への遠征の準備を始めました
+2353 chat: 【王都・北区】遠征隊がダンジョンへ出発しました
+2361 chat: 【王都・北区】遠征隊が「illager fort」（dungeons_arise）へ出発しました
+2361 chat: 【王都・北東区】村が「村」に発展しました（村人13人）
+2378 DRAWS capital-road orders 81 a picture, corners 387438, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+2378 DRAWS     16.5 orders     5337 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2378 DRAWS     15.5 orders      985 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2378 DRAWS      9.6 orders     3571 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+2378 DRAWS      4.8 orders    13132 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+2378 DRAWS      3.7 orders    19824 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+2378 DRAWS      3.2 orders      672 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
+2378 DRAWS      2.7 orders       16 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+2378 DRAWS      2.7 orders    22931 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+2378 DRAWS      2.7 orders      320 corners  EntityRenderDispatcher.renderShadow < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog < EntityRenderDispatcher.render
+2378 DRAWS      2.7 orders     5209 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2378 DRAWS      2.1 orders      396 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2378 DRAWS      2.1 orders   262348 corners  SkyShipRenderer.draw < SkyShipRenderer.body < SkyShipRenderer.render
+2378 DRAWS      1.6 orders        6 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2378 DRAWS      1.6 orders        9 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2378 DRAWS      1.6 orders      435 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$bgm000$irons_lib$irons_spellbooks$handleTransmog
+2378 DRAWS      1.6 orders       11 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2378 DRAWS      1.1 orders        6 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdc7d44f$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2378 DRAWS      1.1 orders        6 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2378 DRAWS      1.1 orders      217 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+2378 DRAWS      1.1 orders        6 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2378 DRAWS      0.5 orders      166 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2378 DRAWS      0.5 orders        9 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2378 DRAWS      0.5 orders       38 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+2378 DRAWS      0.5 orders        3 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2378 DRAWS      0.5 orders     1395 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+2378 PERF-WINDOW capital-road 11:38:52.927863644 11:39:17.818541231
+2378 PERF capital-road frame n 120 mean 205.9 p50 193.4 p95 321.0 p99 392.5 worst 439
+2378 PERF capital-road tick n 502 mean 45.1 p50 40.9 p95 80.2 p99 120.8 worst 176
+2378 PERF capital-road garbage render 32 MB/s server 68 MB/s, collections 5 in 200 ms of 25 s, heap 3086 of 10240 MB
+2378 PERF capital-road LandReady.notYet 3200
+2378 PERF capital-road StartsReady.spared 0
+2378 PERF capital-road StartsReady.orders 0
+2378 PERF capital-road StartsReady.waited 0
+2378 PERF capital-road BlockSearch.looked 14
+2378 PERF capital-road BlockSearch.nothing 8
+2378 PERF capital-road BlockSearch.notYet 0
+2378 PERF capital-road TemplateRest.told 0
+2378 PERF capital-road entities 116 [villager=67, kingdom_guard=17, trigger=7, hpj_11=5, item=3, toretoise=3, chicken=2, mk_42=2, mle_1934=2, sky_battleship=2, lightning_dragon=1, lunaria=1, mimic=1, player=1]; drawn E: 8/116, B: 0, SD: 5; particles 1783; C: 174/5136 D: 8
+2378 PERF capital-road puffs [CampfireSmokeParticle=1668, PlayerCloudParticle=59, FlameParticle=30, UnopenedParticle=17, DustParticle=6, SmokeParticle=3]
+2378 PERF capital-road sodium [Pools: Geometry 15/36 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00012 SNR=00000 STA=00006 DYN=00034 (DIR=00)]
+2378 PERF capital-road world overworld chunks 2555 entities 397 [villager=183, item=72, kingdom_guard=62, chicken=11, sheep=8, trigger=8, pixie=6, cow=5, hpj_11=5, mimic=4]
+2495 at the capital 1056 95 -354
+2887 chat: 【王都・南区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+2970 chat: 【王都・南西区】遠征隊（4名・戦力464）が「obsidilith arena」（bosses_of_mass_destruction）への遠征の準備を始めました
+3069 chat: 【王都・南東区】遠征隊（2名・戦力232）が「gnome hut」（ati_structures）への遠征の準備を始めました
+3669 chat: 【王都・南西区】村が「町」に発展しました（村人45人）
+3669 chat: 【王都・南西区】遠征隊（6名・戦力696）がダンジョンへの遠征の準備を始めました
+3869 chat: 【王都・南東区】村が「村」に発展しました（村人33人）
+3983 DRAWS capital-court orders 73 a picture, corners 84675, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+3983 DRAWS     15.0 orders      579 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3983 DRAWS     12.9 orders     4049 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3983 DRAWS      7.3 orders    29230 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
+3983 DRAWS      7.0 orders    25709 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+3983 DRAWS      4.9 orders       29 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+3983 DRAWS      3.5 orders    18570 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+3983 DRAWS      3.5 orders       25 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3983 DRAWS      3.5 orders     1552 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+3983 DRAWS      3.1 orders       12 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3983 DRAWS      2.4 orders       14 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3983 DRAWS      1.7 orders      289 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+3983 DRAWS      1.7 orders     1059 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+3983 DRAWS      1.4 orders      260 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3983 DRAWS      1.0 orders      952 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3983 DRAWS      1.0 orders     8158 corners  ItemRenderer.getFoilBufferDirect < BlockEntityWithoutLevelRenderer.renderByItem < ItemRenderer.render
+3983 DRAWS      0.7 orders        4 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3983 DRAWS      0.7 orders      209 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+3983 DRAWS      0.3 orders        2 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdc7d44f$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3983 DRAWS      0.3 orders        2 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3983 DRAWS      0.3 orders       25 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+3983 DRAWS      0.3 orders        2 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+3983 DRAWS      0.3 orders        2 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+3983 DRAWS      0.3 orders     2333 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+3983 PERF-WINDOW capital-court 11:40:13.070834405 11:40:38.111647915
+3983 PERF capital-court frame n 183 mean 136.0 p50 123.2 p95 198.5 p99 264.8 worst 356
+3983 PERF capital-court tick n 501 mean 25.4 p50 23.1 p95 43.7 p99 58.3 worst 106
+3983 PERF capital-court garbage render 45 MB/s server 54 MB/s, collections 2 in 158 ms of 25 s, heap 3070 of 10240 MB
+3983 PERF capital-court LandReady.notYet 3375
+3983 PERF capital-court StartsReady.spared 0
+3983 PERF capital-court StartsReady.orders 0
+3983 PERF capital-court StartsReady.waited 0
+3983 PERF capital-court BlockSearch.looked 15
+3983 PERF capital-court BlockSearch.nothing 8
+3983 PERF capital-court BlockSearch.notYet 0
+3983 PERF capital-court TemplateRest.told 0
+3983 PERF capital-court entities 81 [kingdom_guard=28, item=11, villager=9, trigger=6, imperial_guard=5, hpj_11=4, stoneling=3, bl_132=2, mimic=2, toretoise=2, grottol=1, homura=1, juno=1, mk_42=1]; drawn E: 8/81, B: 0, SD: 5; particles 2049; C: 276/5784 D: 8
+3983 PERF capital-court puffs [CampfireSmokeParticle=2017, FlameParticle=9, BubbleColumnUpParticle=8, DustParticle=7, SmokeParticle=7, SuspendedParticle=1]
+3983 PERF capital-court sodium [Pools: Geometry 27/82 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=01 TrS=G014/D000, N=00010 SNR=00004 STA=00004 DYN=00090 (DIR=00)]
+3984 PERF capital-court world overworld chunks 3122 entities 703 [villager=293, kingdom_guard=151, item=99, falling_block=29, imperial_guard=18, trigger=11, hpj_11=9, sheep=9, mimic=8, chicken=7]
+3988 at the capital 1116 162 -213
+3992 chat: 【王都・南区】村が「村」に発展しました（村人16人）
+4000 chat: 【王都・南区】遠征隊（4名・戦力464）が「gorgon temple」（iceandfire）への遠征の準備を始めました
+4000 chat: 【王都・南東区】遠征隊（4名・戦力464）が「abandoned temple」（cataclysm）への遠征の準備を始めました
+4089 chat: 【王都・南区】村が「村」に発展しました（村人7人）
+4102 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
+4599 chat: 【王都・南区】遠征隊が「gorgon temple」（iceandfire）へ出発しました
+4670 chat: 【王都・南区】遠征隊（4名・戦力673）がダンジョンへの遠征の準備を始めました
+4670 chat: 【王都・南東区】村が「村」に発展しました（村人14人）
+5588 DRAWS capital-above orders 47 a picture, corners 21132, buffers changed 6, whole screens 0 (without the land's, which Sodium draws itself)
+5588 DRAWS     15.1 orders      748 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+5588 DRAWS     14.3 orders     4766 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+5588 DRAWS      3.0 orders       21 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5588 DRAWS      2.2 orders       10 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+5588 DRAWS      2.2 orders      408 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+5588 DRAWS      1.9 orders       11 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+5588 DRAWS      1.1 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+5588 DRAWS      1.1 orders     3605 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+5588 DRAWS      1.1 orders     8154 corners  CloudRenderer.render < LevelRenderer.handler$bno000$sodium$renderClouds < LevelRenderer.renderClouds
+5588 DRAWS      0.8 orders        4 corners  Gui.mixinextras$bridge$blitSprite$123 < Gui.mdc7d44f$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+5588 DRAWS      0.8 orders        4 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+5588 DRAWS      0.8 orders     3879 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5588 DRAWS      0.8 orders       59 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1
+5588 DRAWS      0.8 orders        4 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+5588 DRAWS      0.8 orders        4 corners  HotbarRenderer.renderOffhand < AresPlayerHud.lambda$render$1 < HudDisplayRenderer.render
+5588 PERF-WINDOW capital-above 11:41:33.305706822 11:41:58.250683300
+5588 PERF capital-above frame n 233 mean 106.5 p50 98.3 p95 147.1 p99 173.5 worst 203
+5588 PERF capital-above tick n 499 mean 33.8 p50 32.4 p95 48.9 p99 75.7 worst 119
+5588 PERF capital-above garbage render 46 MB/s server 87 MB/s, collections 4 in 120 ms of 25 s, heap 4071 of 10240 MB
+5588 PERF capital-above LandReady.notYet 6359
+5588 PERF capital-above StartsReady.spared 0
+5588 PERF capital-above StartsReady.orders 0
+5588 PERF capital-above StartsReady.waited 0
+5588 PERF capital-above BlockSearch.looked 22
+5588 PERF capital-above BlockSearch.nothing 8
+5588 PERF capital-above BlockSearch.notYet 0
+5588 PERF capital-above TemplateRest.told 0
+5588 PERF capital-above entities 150 [villager=80, kingdom_guard=21, trigger=21, horse=5, chicken=4, mle_1934=4, hpj_11=3, item=2, mimic=2, sheep=2, bl_132=1, cow=1, mk_42=1, player=1]; drawn E: 1/150, B: 0, SD: 5; particles 2962; C: 205/5784 D: 8
+5588 PERF capital-above puffs [CampfireSmokeParticle=2962]
+5588 PERF capital-above sodium [Pools: Geometry 22/58 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=02 TrS=G002/D000, N=00021 SNR=00003 STA=00003 DYN=00051 (DIR=00)]
+5588 PERF capital-above world overworld chunks 3428 entities 699 [villager=312, kingdom_guard=123, item=103, falling_block=26, trigger=26, chicken=17, sheep=14, hpj_11=12, mimic=10, horse=6]
+5603 chat: Unknown or incomplete command, see below for error
+5603 chat: omosa<--[HERE]
+6033 OMOSA nothing: java.nio.file.NoSuchFileException: /home/runner/work/_temp/game/omosa.txt
+6033 screenshot omosa_capital
+6035 trials: java.lang.ClassNotFoundException: jp.oror.reborn.worldgen.FlatClimate
+6053 heavy: done
+6553 finished: complete (heavy capital)
