@@ -1,0 +1,60 @@
+386 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+487 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+517 stand seed villagercraft-stand
+547 press selectWorld.create
+548 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+648 screenshot popup_ConfirmScreen
+648 press gui.yes
+649 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+680 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+680 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+680 chat: [Awakened] Enjoying your powers? Join the community on Discord. Say hi, share your feedback, and get the latest news!
+680 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+680 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+681 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+681 chat: OrorTester has made the advancement [Suit Up]
+681 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+681 chat: OrorTester has made the advancement [Ice and Fire]
+691 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+722 screen none in LOADING
+725 heavy hell: planned to tick 3400
+731 chat: Your game mode has been updated to Creative Mode
+778 chat: Battle dimension backup completed.
+782 in purgatory 0 178 940
+783 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+848 screen none in PLAY
+2147 PERF-WINDOW purgatory-gate 04:28:08.141128723 04:28:28.146428957
+2147 PERF purgatory-gate frame n 153 mean 130.0 p50 124.6 p95 166.0 p99 203.6 worst 215
+2147 PERF purgatory-gate tick n 400 mean 11.3 p50 9.6 p95 21.4 p99 29.1 worst 44
+2147 PERF purgatory-gate garbage render 55 MB/s server 15 MB/s, collections 1 in 31 ms of 20 s, heap 3839 of 10240 MB
+2147 PERF purgatory-gate entities 38 [piglin=22, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 11/38, B: 0, SD: 5; particles 3322; C: 215/12050 D: 8
+2147 PERF purgatory-gate sodium [Pools: Geometry 14/51 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
+2147 PERF purgatory-gate world overworld chunks 841 entities 79 [item=40, pixie=6, glow_squid=5, sheep=5, spider=4, bat=3, creeper=3, zombie=3, dolphin=2, skeleton=2]
+2147 PERF purgatory-gate world purgatory chunks 1849 entities 38 [piglin=22, block_display=6, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
+2472 PERF-WINDOW purgatory-gate-nofar 04:28:29.384915141 04:28:44.386330670
+2472 PERF purgatory-gate-nofar frame n 139 mean 107.2 p50 97.0 p95 163.0 p99 174.7 worst 176
+2472 PERF purgatory-gate-nofar tick n 300 mean 12.6 p50 10.5 p95 24.4 p99 34.7 worst 44
+2472 PERF purgatory-gate-nofar garbage render 55 MB/s server 14 MB/s, collections 3 in 78 ms of 15 s, heap 4196 of 10240 MB
+2472 PERF purgatory-gate-nofar entities 37 [piglin=22, block_display=5, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]; drawn E: 9/37, B: 0, SD: 5; particles 3233; C: 215/12050 D: 8
+2472 PERF purgatory-gate-nofar sodium [Pools: Geometry 14/51 MiB, Index 0/2 MiB (8 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00003 DYN=00057 (DIR=00)]
+2472 PERF purgatory-gate-nofar world overworld chunks 841 entities 79 [item=40, pixie=6, glow_squid=5, sheep=5, spider=4, bat=3, creeper=3, zombie=3, dolphin=2, skeleton=2]
+2472 PERF purgatory-gate-nofar world purgatory chunks 1849 entities 37 [piglin=22, block_display=5, piglin_brute=5, interaction=2, item_display=1, player=1, text_display=1]
+2496 in purgatory -100 190 520
+2500 bar: §e― 鍛金市場・黄金礼拝広場 ―
+3787 PERF-WINDOW purgatory-market 04:29:30.077529536 04:29:50.141764910
+3787 PERF purgatory-market frame n 146 mean 136.6 p50 125.1 p95 190.2 p99 214.0 worst 259
+3787 PERF purgatory-market tick n 401 mean 10.9 p50 8.9 p95 20.8 p99 27.4 worst 61
+3787 PERF purgatory-market garbage render 57 MB/s server 15 MB/s, collections 3 in 111 ms of 20 s, heap 3295 of 10240 MB
+3787 PERF purgatory-market entities 31 [piglin=20, piglin_brute=5, block_display=2, interaction=1, item_display=1, player=1, text_display=1]; drawn E: 13/31, B: 0, SD: 5; particles 3372; C: 209/12050 D: 8
+3787 PERF purgatory-market sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
+3787 PERF purgatory-market world overworld chunks 841 entities 79 [item=40, pixie=6, glow_squid=5, sheep=5, spider=4, bat=3, creeper=3, zombie=3, dolphin=2, skeleton=2]
+3787 PERF purgatory-market world purgatory chunks 1849 entities 31 [piglin=20, piglin_brute=5, block_display=2, interaction=1, item_display=1, player=1, text_display=1]
+4112 PERF-WINDOW purgatory-market-nofar 04:29:51.376974891 04:30:06.377907232
+4112 PERF purgatory-market-nofar frame n 151 mean 98.7 p50 96.2 p95 118.9 p99 134.9 worst 139
+4112 PERF purgatory-market-nofar tick n 300 mean 9.3 p50 7.7 p95 17.5 p99 21.1 worst 29
+4112 PERF purgatory-market-nofar garbage render 61 MB/s server 15 MB/s, collections 0 in 0 ms of 15 s, heap 4659 of 10240 MB
+4112 PERF purgatory-market-nofar entities 31 [piglin=20, piglin_brute=5, block_display=2, interaction=1, item_display=1, player=1, text_display=1]; drawn E: 13/31, B: 0, SD: 5; particles 3344; C: 209/12050 D: 8
+4112 PERF purgatory-market-nofar sodium [Pools: Geometry 14/27 MiB, Index 0/2 MiB (6 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=04 TrN=00 TrS=G000/D000, N=00000 SNR=00000 STA=00006 DYN=00056 (DIR=00)]
+4112 PERF purgatory-market-nofar world overworld chunks 841 entities 79 [item=40, pixie=6, glow_squid=5, sheep=5, spider=4, bat=3, creeper=3, zombie=3, dolphin=2, skeleton=2]
+4112 PERF purgatory-market-nofar world purgatory chunks 1849 entities 31 [piglin=20, piglin_brute=5, block_display=2, interaction=1, item_display=1, player=1, text_display=1]
+4187 finished: complete (heavy hell)
