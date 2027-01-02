@@ -161,9 +161,9 @@ def chips():
     V = Vol(-100, 0, -98, 96, 150, 98); P = box(V, -66, -72, 40, 72); hall(V, P, 0, 13, 'white_concrete', G('red'), carpets=('red', 'black'), wood='dark_oak', arch=7); cs = ['red', 'black', 'green', 'blue', 'purple', 'orange']; r = random.Random(12)
     for (x, z, R, n, k) in ((-56, -42, 25, 24, 0), (-56, 44, 23, 18, 2), (-10, 0, 20, 14, 3)):
         for i in range(n):
-            y = 13 + i * 5; a, b = r.uniform(-1.6, 1.6), r.uniform(-1.6, 1.6); q = np.hypot(V.x - x - a, V.z - z - b); t = np.arctan2(V.z - z - b, V.x - x - a) + i * .37; c = cs[(i * 5 + k) % 6]; S = (q <= R) & (q > R - 1.5); I = q <= R - 1.5
+            y = 13 + i * 5; a, b = r.uniform(-1, 1), r.uniform(-1, 1); q = np.hypot(V.x - x - a, V.z - z - b); t = np.arctan2(V.z - z - b, V.x - x - a) + i * .1; c = cs[(i // 5 + k) % 6]; S = (q <= R) & (q > R - 1.5); I = q <= R - 1.5
             for v in range(5):
-                V.lay(y + v, I, 'air' if v else QZ); V.lay(y + v, S, C(c)); w = np.floor(t * 6 / math.pi) % 2 == 0; V.lay(y + v, S & w, 'white_concrete' if v in (0, 4) else WARM if v in (1, 2, 3) and (i % 2 or v == 2) else 'white_concrete')
+                V.lay(y + v, I, 'air' if v else QZ); V.lay(y + v, S, C(c)); w = np.floor(t * 12 / math.pi) % 4 == 0; V.lay(y + v, S & w, 'white_concrete' if v != 2 else WARM)   # (chips of one colour lie together, and their marks run up in a slow turn: each of another colour was a flicker from afar)
             V.lay(y, S, C('light_gray')); V.lay(y + 1, I, c + '_carpet'); V.lay(y + 4, I & (np.abs(q - R * .5) < 1) & (np.floor(t * 8 / math.pi) % 2 == 0), WARM); [V.rise((np.abs(V.xi - x - e) < 1) & (np.abs(V.zi - z - f) < 1), y + 1, y + 4, 'white_concrete') for e in (-8, 8) for f in (-8, 8)]; V.rise((V.xi == x) & (V.zi == z), y, y + 4, 'ladder[facing=south,waterlogged=false]'); V.rise((V.xi == x) & (V.zi == z - 1), y, y + 4, 'white_concrete')
         y = 13 + n * 5; q = np.hypot(V.x - x, V.z - z); V.lay(y, q <= R, C(cs[k])); V.lay(y, (q <= R - 4) & (q > R - 6), GOLD); V.lay(y, q <= R - 6, 'white_concrete'); V.lay(y + 1, (q <= R) & (q > R - 1), WARM)
     def die(x, y, z, n, a, pip, faces):
