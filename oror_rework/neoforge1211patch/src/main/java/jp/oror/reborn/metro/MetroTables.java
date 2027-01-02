@@ -422,7 +422,7 @@ final class MetroTables {
         ServerPlayer p = guest(s);
         owe(s, -1);
         MetroChips.won(s.level, s.who, s.back);
-        MetroAudit.note(s.level, s.table.kind.name(), s.laid, s.back, told);
+        MetroAudit.note(s.level, s.who, s.table.kind.name(), s.laid, s.back, told);
         s.stage = Stage.SHOWN;
         s.since = s.level.getGameTime();
         s.felt.crowd(s.laid, s.back);

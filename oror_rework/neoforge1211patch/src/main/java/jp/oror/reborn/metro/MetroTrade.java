@@ -185,6 +185,7 @@ final class MetroTrade {
             MetroWorks.give(p, new ItemStack(MetroWorks.money(m), cost));
         }
         push(l, "Mk", i, buys ? 28 : -28);
+        MetroCard.did(l, p.getUUID(), "deal", 1);
         sound(p, SoundEvents.VILLAGER_YES, 1F);
         p.displayClientMessage(Component.literal("§f" + g.item.getDescription().getString() + " ×" + g.lot + (buys ? " §7を買った（" : " §7を売った（") + MetroWorks.coin(m) + cost + "）"), true);
         return true;
@@ -290,6 +291,7 @@ final class MetroTrade {
         f.putIntArray("Shares", has);
         f.putIntArray("SharesPaid", paid);
         push(l, "St", i, n / 5);
+        MetroCard.did(l, p.getUUID(), "share", Math.abs(n));
         sound(p, SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1.1F);
         p.displayClientMessage(Component.literal("§f" + HOUSES[i].name + " §7を" + Math.abs(n) + "株" + (n > 0 ? "買った" : "売った") + "（1株" + now + "枚）　§8チップ" + MetroChips.has(l, p.getUUID())), true);
         return true;
@@ -581,6 +583,7 @@ final class MetroTrade {
                     MetroWorks.give(t, new ItemStack(MetroWorks.money(m), cost));
                 }
                 dealt[slot]++;
+                MetroCard.did(l, t.getUUID(), "folk", 1);
                 sound(t, m == Metro.PURGATORY ? SoundEvents.PIGLIN_CELEBRATE : m == Metro.TERMINUS ? SoundEvents.ENDERMAN_AMBIENT : SoundEvents.VILLAGER_YES, 1F);
                 folk(t, l, b);
             });

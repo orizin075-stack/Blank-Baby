@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -118,6 +118,10 @@ public final class MetroWorks {
         add(c, Kind.CUP, "札の大会・王冠広場", 74, 132, "");
         add(c, Kind.PRIZE, "景品交換所", -74, 132, "");
         add(c, Kind.AUDIT, "公開履歴盤", 88, 120, "");
+        add(c, Kind.CARD, "今日の目標札・王冠広場", -88, 120, "");
+        add(c, Kind.CARD, "今日の目標札・ストリップ", 23, 620, "");
+        add(c, Kind.SUITE, "湖畔の迎賓ホテルの受付", -23, 460, "");
+        add(c, Kind.SUITE, "ストリップ南のホテルの受付", -23, 820, "");
         add(c, Kind.SHARES, "株式取引所", 536, -440, "");
         add(c, Kind.TRADE, "商品取引所", 584, -440, "");
         add(c, Kind.PAWN, "旧市街の質屋", -14, -904, "");
@@ -255,7 +259,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -421,6 +425,8 @@ public final class MetroWorks {
             case AUCTION -> MetroAuction.open(p, l, w);
             case CUP -> MetroTourney.open(p, l, w);
             case AUDIT -> MetroAudit.open(p, l, w);
+            case CARD -> MetroCard.open(p, l, w);
+            case SUITE -> MetroCard.suite(p, l, w);
         }
     }
 

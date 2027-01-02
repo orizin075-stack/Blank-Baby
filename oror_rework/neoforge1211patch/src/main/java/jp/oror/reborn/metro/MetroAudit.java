@@ -24,7 +24,11 @@ final class MetroAudit {
     private MetroAudit() {
     }
 
-    static void note(ServerLevel l, String id, int laid, int back, String told) {
+    static void note(ServerLevel l, java.util.UUID who, String id, int laid, int back, String told) {
+        MetroCard.did(l, who, "play:" + id, 1);
+        MetroCard.did(l, who, "win:" + id, back > laid ? 1 : 0);
+        MetroCard.did(l, who, "five", back >= laid * 5L ? 1 : 0);
+        MetroCard.did(l, who, "laid", laid);
         CompoundTag c = MetroLaw.of(l).file(MetroLife.CITY), a = c.getCompound("Audit"), g = a.getCompound(id);
         g.putInt("N", g.getInt("N") + 1);
         g.putLong("Laid", g.getLong("Laid") + laid);

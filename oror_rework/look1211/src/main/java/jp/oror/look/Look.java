@@ -255,7 +255,7 @@ public final class Look {
                     PLAN.put(k + 10, () -> window[0] = g + "_after");
                     at += 520;
                 }
-                for (String g : new String[] {"trade", "shares", "pawn", "stall", "prize", "auction", "cup", "keno", "cage", "audit"}) {
+                for (String g : new String[] {"trade", "shares", "pawn", "stall", "prize", "auction", "cup", "keno", "cage", "audit", "card", "suite"}) {
                     PLAN.put(at, () -> sv.execute(() -> command(sv, "give @a minecraft:diamond_sword")));
                     PLAN.put(at + 5, () -> {
                         window[0] = g + "_first";

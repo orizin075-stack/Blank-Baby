@@ -24,6 +24,8 @@ r118 までの説明は README_OROR_HISTORY_r45-r118_JP.txt にまとめてあ�
   降りる、張る、上乗せ、はったりがあります。優勝560枚。
 ・お金は「チップ」。金の延べ棒1本＝10枚。口座に入るので、落としたり奪われたりしません。
   両替所は5か所。足りない分は、手持ちの金から自動で替わります。賭けるほど客の位が上がり、毎日の心づけと、1回に賭けられる枚数が増えます。
+・今日の目標札：遊びと取引から毎日5つの目標が出ます。1つで60枚、五つすべてで400枚と印1個。印10個で「夜の名士」。
+・自分の部屋：ホテルの受付で客室を買うと、54個分の金庫が付きます（どのホテルの受付からでも同じ金庫。続き部屋でもう54個分）。
 ・公開履歴盤：どの遊びも、実際に戻った割合と最近の結果を、だれでも見られます。
 
 ■ 取引
@@ -39,4 +41,4 @@ r118 までの説明は README_OROR_HISTORY_r45-r118_JP.txt にまとめてあ�
 
 ■ チート許可があれば、すぐ試せます（不夜賭都の中で）
   /oror metro table roulette　（wheel twentyone baccarat holdem sicbo craps）　その遊びの卓へ
-  /oror metro counter trade　（shares auction stall pawn prize cup keno cage audit）　その窓口へ
+  /oror metro counter trade　（shares auction stall pawn prize cup keno cage audit card suite）　その窓口へ

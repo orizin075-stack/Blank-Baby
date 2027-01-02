@@ -282,6 +282,7 @@ final class MetroTourney {
             return;
         }
         int e = ends(d);
+        MetroCard.did(l, p.getUUID(), "duel", e > 0 ? 1 : 0);
         if (e == 0) {
             d.hand++;
             deal(l.getRandom(), d);

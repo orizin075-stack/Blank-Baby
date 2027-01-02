@@ -180,6 +180,7 @@ final class MetroAuction {
         o.name = t.getGameProfile().getName();
         MetroLaw.of(l).file(o.guest).putInt("AucHeld", n);
         said(l, o, n);
+        MetroCard.did(l, t.getUUID(), "bid", 1);
         return true;
     }
 

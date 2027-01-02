@@ -607,6 +607,9 @@ public final class MetroWorksTest {
         for (String bad : MetroTrade.trial(p, l)) {
             FAILED.add("the trade: " + bad);
         }
+        for (String bad : MetroCard.trial(p, l)) {
+            FAILED.add("the day's card: " + bad);
+        }
         for (String bad : MetroAuction.trial(p, l)) {
             FAILED.add("the sale: " + bad);
         }
