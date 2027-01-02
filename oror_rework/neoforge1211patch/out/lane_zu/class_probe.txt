@@ -1,0 +1,757 @@
+######## alexscaves-2.0.10.jar 1420348/7981977 74900204
+classes: com/github/alexmodguy/alexscaves/mixin/JigsawStructureMixin.class com/github/alexmodguy/alexscaves/mixin/OceanMonumentStructureMixin.class com/github/alexmodguy/alexscaves/mixin/ShipwreckStructureMixin.class com/github/alexmodguy/alexscaves/mixin/StrongholdStructureMixin.class com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.class
+==== com/github/alexmodguy/alexscaves/mixin/JigsawStructureMixin.class
+Compiled from "JigsawStructureMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.JigsawStructureMixin {
+  private java.util.Optional<net.minecraft.resources.ResourceLocation> startJigsawName;
+
+  private net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> startPool;
+
+  public com.github.alexmodguy.alexscaves.mixin.JigsawStructureMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void ac_findGenerationPoint(net.minecraft.world.level.levelgen.structure.Structure$GenerationContext, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.Optional<net.minecraft.world.level.levelgen.structure.Structure$GenerationStub>>);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+       4: invokevirtual #13                 // Method net/minecraft/world/level/ChunkPos.getMiddleBlockX:()I
+       7: istore_3
+       8: aload_1
+       9: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+      12: invokevirtual #19                 // Method net/minecraft/world/level/ChunkPos.getMiddleBlockZ:()I
+      15: istore        4
+      17: aload_0
+      18: getfield      #22                 // Field startPool:Lnet/minecraft/core/Holder;
+      21: invokeinterface #28,  1           // InterfaceMethod net/minecraft/core/Holder.unwrapKey:()Ljava/util/Optional;
+      26: invokedynamic #34,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      31: invokevirtual #38                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      34: ldc           #44                 // String
+      36: invokevirtual #46                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      39: checkcast     #50                 // class java/lang/String
+      42: astore        5
+      44: aload_0
+      45: getfield      #52                 // Field startJigsawName:Ljava/util/Optional;
+      48: invokedynamic #56,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      53: invokevirtual #38                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      56: ldc           #44                 // String
+      58: invokevirtual #46                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      61: checkcast     #50                 // class java/lang/String
+      64: astore        6
+      66: aload         5
+      68: ldc           #57                 // String trial_chambers
+      70: invokevirtual #59                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      73: ifne          86
+      76: aload         6
+      78: ldc           #57                 // String trial_chambers
+      80: invokevirtual #59                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      83: ifeq          90
+      86: iconst_1
+      87: goto          91
+      90: iconst_0
+      91: istore        7
+      93: aload         6
+      95: ldc           #63                 // String minecraft:city_anchor
+      97: invokevirtual #65                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     100: ifne          113
+     103: aload         5
+     105: ldc           #69                 // String ancient_city
+     107: invokevirtual #59                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     110: ifeq          117
+     113: iconst_1
+     114: goto          118
+     117: iconst_0
+     118: istore        8
+     120: iload         7
+     122: ifne          130
+     125: iload         8
+     127: ifeq          151
+     130: aload_1
+     131: invokevirtual #71                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.seed:()J
+     134: iload_3
+     135: iload         4
+     137: invokestatic  #75                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.getACBiomeForPosition:(JII)Lnet/minecraft/resources/ResourceKey;
+     140: ifnull        151
+     143: aload_2
+     144: invokestatic  #81                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+     147: invokevirtual #84                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     150: return
+     151: iload         8
+     153: ifeq          238
+     156: aload_1
+     157: invokevirtual #90                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.biomeSource:()Lnet/minecraft/world/level/biome/BiomeSource;
+     160: iload_3
+     161: aload_1
+     162: invokevirtual #94                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator:()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+     165: invokevirtual #98                 // Method net/minecraft/world/level/chunk/ChunkGenerator.getSeaLevel:()I
+     168: bipush        80
+     170: isub
+     171: iload         4
+     173: bipush        50
+     175: aload_1
+     176: invokevirtual #103                // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState:()Lnet/minecraft/world/level/levelgen/RandomState;
+     179: invokevirtual #107                // Method net/minecraft/world/level/levelgen/RandomState.sampler:()Lnet/minecraft/world/level/biome/Climate$Sampler;
+     182: invokestatic  #113                // Method com/github/alexmodguy/alexscaves/server/misc/ACMath.getBiomesWithinAtY:(Lnet/minecraft/world/level/biome/BiomeSource;IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;
+     185: invokeinterface #119,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     190: astore        9
+     192: aload         9
+     194: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     199: ifeq          238
+     202: aload         9
+     204: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     209: checkcast     #29                 // class net/minecraft/core/Holder
+     212: astore        10
+     214: aload         10
+     216: getstatic     #135                // Field com/github/alexmodguy/alexscaves/server/misc/ACTagRegistry.HAS_NO_ANCIENT_CITIES_IN:Lnet/minecraft/tags/TagKey;
+     219: invokeinterface #141,  2          // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/tags/TagKey;)Z
+     224: ifeq          235
+     227: aload_2
+     228: invokestatic  #81                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+     231: invokevirtual #84                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     234: return
+     235: goto          192
+     238: iload         7
+     240: ifeq          325
+     243: aload_1
+     244: invokevirtual #90                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.biomeSource:()Lnet/minecraft/world/level/biome/BiomeSource;
+     247: iload_3
+     248: aload_1
+     249: invokevirtual #94                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator:()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+     252: invokevirtual #98                 // Method net/minecraft/world/level/chunk/ChunkGenerator.getSeaLevel:()I
+     255: bipush        40
+     257: isub
+     258: iload         4
+     260: bipush        50
+     262: aload_1
+     263: invokevirtual #103                // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState:()Lnet/minecraft/world/level/levelgen/RandomState;
+     266: invokevirtual #107                // Method net/minecraft/world/level/levelgen/RandomState.sampler:()Lnet/minecraft/world/level/biome/Climate$Sampler;
+     269: invokevirtual #145                // Method net/minecraft/world/level/biome/BiomeSource.getBiomesWithin:(IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;
+     272: invokeinterface #119,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     277: astore        9
+     279: aload         9
+     281: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     286: ifeq          325
+     289: aload         9
+     291: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     296: checkcast     #29                 // class net/minecraft/core/Holder
+     299: astore        10
+     301: aload         10
+     303: getstatic     #151                // Field com/github/alexmodguy/alexscaves/server/misc/ACTagRegistry.HAS_NO_VANILLA_STRUCTURES_IN:Lnet/minecraft/tags/TagKey;
+     306: invokeinterface #141,  2          // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/tags/TagKey;)Z
+     311: ifeq          322
+     314: aload_2
+     315: invokestatic  #81                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+     318: invokevirtual #84                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     321: return
+     322: goto          279
+     325: return
+
+  private static java.lang.String lambda$ac_findGenerationPoint$0(net.minecraft.resources.ResourceKey);
+    Code:
+       0: aload_0
+       1: invokevirtual #154                // Method net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+       4: invokevirtual #160                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+       7: areturn
+}
+
+==== com/github/alexmodguy/alexscaves/mixin/OceanMonumentStructureMixin.class
+Compiled from "OceanMonumentStructureMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.OceanMonumentStructureMixin {
+  public com.github.alexmodguy.alexscaves.mixin.OceanMonumentStructureMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void ac_findGenerationPoint(net.minecraft.world.level.levelgen.structure.Structure$GenerationContext, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.Optional<net.minecraft.world.level.levelgen.structure.Structure$GenerationStub>>);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+       4: bipush        9
+       6: invokevirtual #13                 // Method net/minecraft/world/level/ChunkPos.getBlockX:(I)I
+       9: istore_3
+      10: aload_1
+      11: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+      14: bipush        9
+      16: invokevirtual #19                 // Method net/minecraft/world/level/ChunkPos.getBlockZ:(I)I
+      19: istore        4
+      21: aload_1
+      22: invokevirtual #22                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.biomeSource:()Lnet/minecraft/world/level/biome/BiomeSource;
+      25: iload_3
+      26: aload_1
+      27: invokevirtual #26                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator:()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+      30: invokevirtual #30                 // Method net/minecraft/world/level/chunk/ChunkGenerator.getSeaLevel:()I
+      33: bipush        80
+      35: isub
+      36: iload         4
+      38: bipush        29
+      40: aload_1
+      41: invokevirtual #36                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState:()Lnet/minecraft/world/level/levelgen/RandomState;
+      44: invokevirtual #40                 // Method net/minecraft/world/level/levelgen/RandomState.sampler:()Lnet/minecraft/world/level/biome/Climate$Sampler;
+      47: invokevirtual #46                 // Method net/minecraft/world/level/biome/BiomeSource.getBiomesWithin:(IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;
+      50: invokeinterface #52,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      55: astore        5
+      57: aload         5
+      59: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      64: ifeq          102
+      67: aload         5
+      69: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      74: checkcast     #68                 // class net/minecraft/core/Holder
+      77: astore        6
+      79: aload         6
+      81: getstatic     #70                 // Field com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRegistry.ABYSSAL_CHASM:Lnet/minecraft/resources/ResourceKey;
+      84: invokeinterface #76,  2           // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/resources/ResourceKey;)Z
+      89: ifeq          99
+      92: aload_2
+      93: invokestatic  #80                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+      96: invokevirtual #86                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      99: goto          57
+     102: return
+}
+
+==== com/github/alexmodguy/alexscaves/mixin/ShipwreckStructureMixin.class
+Compiled from "ShipwreckStructureMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.ShipwreckStructureMixin {
+  public com.github.alexmodguy.alexscaves.mixin.ShipwreckStructureMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void ac_findGenerationPoint(net.minecraft.world.level.levelgen.structure.Structure$GenerationContext, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.Optional<net.minecraft.world.level.levelgen.structure.Structure$GenerationStub>>);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+       4: bipush        9
+       6: invokevirtual #13                 // Method net/minecraft/world/level/ChunkPos.getBlockX:(I)I
+       9: istore_3
+      10: aload_1
+      11: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+      14: bipush        9
+      16: invokevirtual #19                 // Method net/minecraft/world/level/ChunkPos.getBlockZ:(I)I
+      19: istore        4
+      21: aload_1
+      22: invokevirtual #22                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.biomeSource:()Lnet/minecraft/world/level/biome/BiomeSource;
+      25: iload_3
+      26: aload_1
+      27: invokevirtual #26                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator:()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+      30: invokevirtual #30                 // Method net/minecraft/world/level/chunk/ChunkGenerator.getSeaLevel:()I
+      33: bipush        80
+      35: isub
+      36: iload         4
+      38: bipush        29
+      40: aload_1
+      41: invokevirtual #36                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState:()Lnet/minecraft/world/level/levelgen/RandomState;
+      44: invokevirtual #40                 // Method net/minecraft/world/level/levelgen/RandomState.sampler:()Lnet/minecraft/world/level/biome/Climate$Sampler;
+      47: invokevirtual #46                 // Method net/minecraft/world/level/biome/BiomeSource.getBiomesWithin:(IIIILnet/minecraft/world/level/biome/Climate$Sampler;)Ljava/util/Set;
+      50: invokeinterface #52,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      55: astore        5
+      57: aload         5
+      59: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      64: ifeq          102
+      67: aload         5
+      69: invokeinterface #64,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      74: checkcast     #68                 // class net/minecraft/core/Holder
+      77: astore        6
+      79: aload         6
+      81: getstatic     #70                 // Field com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRegistry.ABYSSAL_CHASM:Lnet/minecraft/resources/ResourceKey;
+      84: invokeinterface #76,  2           // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/resources/ResourceKey;)Z
+      89: ifeq          99
+      92: aload_2
+      93: invokestatic  #80                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+      96: invokevirtual #86                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      99: goto          57
+     102: return
+}
+
+==== com/github/alexmodguy/alexscaves/mixin/StrongholdStructureMixin.class
+Compiled from "StrongholdStructureMixin.java"
+public class com.github.alexmodguy.alexscaves.mixin.StrongholdStructureMixin {
+  public com.github.alexmodguy.alexscaves.mixin.StrongholdStructureMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void ac_findGenerationPoint(net.minecraft.world.level.levelgen.structure.Structure$GenerationContext, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.Optional<net.minecraft.world.level.levelgen.structure.Structure$GenerationStub>>);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+       4: bipush        9
+       6: invokevirtual #13                 // Method net/minecraft/world/level/ChunkPos.getBlockX:(I)I
+       9: istore_3
+      10: aload_1
+      11: invokevirtual #7                  // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos:()Lnet/minecraft/world/level/ChunkPos;
+      14: bipush        9
+      16: invokevirtual #19                 // Method net/minecraft/world/level/ChunkPos.getBlockZ:(I)I
+      19: istore        4
+      21: aload_1
+      22: invokevirtual #22                 // Method net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.seed:()J
+      25: lstore        5
+      27: lload         5
+      29: lconst_0
+      30: lcmp
+      31: ifne          45
+      34: invokestatic  #26                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.isInitialized:()Z
+      37: ifeq          45
+      40: invokestatic  #32                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACWorldSeedHolder.getSeed:()J
+      43: lstore        5
+      45: lload         5
+      47: lconst_0
+      48: lcmp
+      49: ifeq          129
+      52: bipush        80
+      54: istore        7
+      56: bipush        32
+      58: istore        8
+      60: iload         7
+      62: ineg
+      63: istore        9
+      65: iload         9
+      67: iload         7
+      69: if_icmpgt     129
+      72: iload         7
+      74: ineg
+      75: istore        10
+      77: iload         10
+      79: iload         7
+      81: if_icmpgt     119
+      84: lload         5
+      86: iload_3
+      87: iload         9
+      89: iadd
+      90: iload         4
+      92: iload         10
+      94: iadd
+      95: invokestatic  #35                 // Method com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.getACBiomeForPosition:(JII)Lnet/minecraft/resources/ResourceKey;
+      98: ifnull        109
+     101: aload_2
+     102: invokestatic  #41                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+     105: invokevirtual #47                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     108: return
+     109: iload         10
+     111: iload         8
+     113: iadd
+     114: istore        10
+     116: goto          77
+     119: iload         9
+     121: iload         8
+     123: iadd
+     124: istore        9
+     126: goto          65
+     129: return
+}
+
+==== com/github/alexmodguy/alexscaves/server/level/biome/ACBiomeRarity.class
+Compiled from "ACBiomeRarity.java"
+public class com.github.alexmodguy.alexscaves.server.level.biome.ACBiomeRarity {
+  private static long lastTestedSeed;
+
+  private static final java.util.List<java.lang.Integer> BIOME_OCTAVES;
+
+  private static final net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise NOISE_X;
+
+  private static final net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise NOISE_Z;
+
+  private static final com.github.alexmodguy.alexscaves.server.misc.VoronoiGenerator VORONOI_GENERATOR;
+
+  private static double biomeSize;
+
+  private static double seperationDistance;
+
+  private static volatile boolean initialized;
+
+  private static final double BIOME_BOUNDARY_EXTENSION;
+
+  private static final int MAX_THREAD_CACHE_SIZE;
+
+  private static final java.lang.Object EMPTY_SENTINEL;
+
+  private static final java.lang.ThreadLocal<java.util.HashMap<java.lang.Long, java.lang.Object>> threadLocalCache;
+
+  public com.github.alexmodguy.alexscaves.server.level.biome.ACBiomeRarity();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void init();
+    Code:
+       0: getstatic     #7                  // Field VORONOI_GENERATOR:Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator;
+       3: getstatic     #13                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.COMMON_CONFIG:Lcom/github/alexmodguy/alexscaves/server/config/ACServerConfig;
+       6: getfield      #19                 // Field com/github/alexmodguy/alexscaves/server/config/ACServerConfig.caveBiomeSpacingRandomness:Lnet/neoforged/neoforge/common/ModConfigSpec$DoubleValue;
+       9: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$DoubleValue.get:()Ljava/lang/Object;
+      12: checkcast     #31                 // class java/lang/Double
+      15: invokevirtual #33                 // Method java/lang/Double.doubleValue:()D
+      18: invokevirtual #37                 // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator.setOffsetAmount:(D)V
+      21: getstatic     #13                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.COMMON_CONFIG:Lcom/github/alexmodguy/alexscaves/server/config/ACServerConfig;
+      24: getfield      #43                 // Field com/github/alexmodguy/alexscaves/server/config/ACServerConfig.caveBiomeMeanWidth:Lnet/neoforged/neoforge/common/ModConfigSpec$DoubleValue;
+      27: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$DoubleValue.get:()Ljava/lang/Object;
+      30: checkcast     #31                 // class java/lang/Double
+      33: invokevirtual #33                 // Method java/lang/Double.doubleValue:()D
+      36: ldc2_w        #46                 // double 0.25d
+      39: dmul
+      40: putstatic     #48                 // Field biomeSize:D
+      43: getstatic     #48                 // Field biomeSize:D
+      46: getstatic     #13                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.COMMON_CONFIG:Lcom/github/alexmodguy/alexscaves/server/config/ACServerConfig;
+      49: getfield      #52                 // Field com/github/alexmodguy/alexscaves/server/config/ACServerConfig.caveBiomeMeanSeparation:Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+      52: invokevirtual #56                 // Method net/neoforged/neoforge/common/ModConfigSpec$IntValue.get:()Ljava/lang/Object;
+      55: checkcast     #59                 // class java/lang/Integer
+      58: invokevirtual #61                 // Method java/lang/Integer.intValue:()I
+      61: i2d
+      62: ldc2_w        #46                 // double 0.25d
+      65: dmul
+      66: dadd
+      67: putstatic     #65                 // Field seperationDistance:D
+      70: iconst_1
+      71: putstatic     #68                 // Field initialized:Z
+      74: return
+
+  private static void ensureInitialized();
+    Code:
+       0: getstatic     #68                 // Field initialized:Z
+       3: ifne          31
+       6: getstatic     #7                  // Field VORONOI_GENERATOR:Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator;
+       9: dup
+      10: astore_0
+      11: monitorenter
+      12: getstatic     #68                 // Field initialized:Z
+      15: ifne          21
+      18: invokestatic  #72                 // Method init:()V
+      21: aload_0
+      22: monitorexit
+      23: goto          31
+      26: astore_1
+      27: aload_0
+      28: monitorexit
+      29: aload_1
+      30: athrow
+      31: return
+    Exception table:
+       from    to  target type
+          12    23    26   any
+          26    29    26   any
+
+  public static com.github.alexmodguy.alexscaves.server.misc.VoronoiGenerator$VoronoiInfo getRareBiomeInfoForQuad(long, int, int);
+    Code:
+       0: invokestatic  #75                 // Method ensureInitialized:()V
+       3: getstatic     #65                 // Field seperationDistance:D
+       6: dconst_0
+       7: dcmpg
+       8: ifgt          13
+      11: aconst_null
+      12: areturn
+      13: lload_0
+      14: iload_2
+      15: i2l
+      16: ldc2_w        #78                 // long 73856093l
+      19: lmul
+      20: lxor
+      21: iload_3
+      22: i2l
+      23: ldc2_w        #80                 // long 19349669l
+      26: lmul
+      27: lxor
+      28: lstore        4
+      30: getstatic     #82                 // Field threadLocalCache:Ljava/lang/ThreadLocal;
+      33: invokevirtual #86                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+      36: checkcast     #89                 // class java/util/HashMap
+      39: astore        6
+      41: aload         6
+      43: lload         4
+      45: invokestatic  #91                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      48: invokevirtual #97                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      51: astore        7
+      53: aload         7
+      55: ifnull        76
+      58: aload         7
+      60: getstatic     #100                // Field EMPTY_SENTINEL:Ljava/lang/Object;
+      63: if_acmpne     70
+      66: aconst_null
+      67: goto          75
+      70: aload         7
+      72: checkcast     #104                // class com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo
+      75: areturn
+      76: iload_2
+      77: i2d
+      78: getstatic     #65                 // Field seperationDistance:D
+      81: ddiv
+      82: dstore        8
+      84: iload_3
+      85: i2d
+      86: getstatic     #65                 // Field seperationDistance:D
+      89: ddiv
+      90: dstore        10
+      92: getstatic     #13                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.COMMON_CONFIG:Lcom/github/alexmodguy/alexscaves/server/config/ACServerConfig;
+      95: getfield      #106                // Field com/github/alexmodguy/alexscaves/server/config/ACServerConfig.caveBiomeWidthRandomness:Lnet/neoforged/neoforge/common/ModConfigSpec$DoubleValue;
+      98: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$DoubleValue.get:()Ljava/lang/Object;
+     101: checkcast     #31                 // class java/lang/Double
+     104: invokevirtual #33                 // Method java/lang/Double.doubleValue:()D
+     107: getstatic     #109                // Field NOISE_X:Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;
+     110: dload         8
+     112: dload         10
+     114: iconst_0
+     115: invokevirtual #113                // Method net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise.getValue:(DDZ)D
+     118: dmul
+     119: dstore        12
+     121: getstatic     #13                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.COMMON_CONFIG:Lcom/github/alexmodguy/alexscaves/server/config/ACServerConfig;
+     124: getfield      #106                // Field com/github/alexmodguy/alexscaves/server/config/ACServerConfig.caveBiomeWidthRandomness:Lnet/neoforged/neoforge/common/ModConfigSpec$DoubleValue;
+     127: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$DoubleValue.get:()Ljava/lang/Object;
+     130: checkcast     #31                 // class java/lang/Double
+     133: invokevirtual #33                 // Method java/lang/Double.doubleValue:()D
+     136: getstatic     #119                // Field NOISE_Z:Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;
+     139: dload         8
+     141: dload         10
+     143: iconst_0
+     144: invokevirtual #113                // Method net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise.getValue:(DDZ)D
+     147: dmul
+     148: dstore        14
+     150: getstatic     #7                  // Field VORONOI_GENERATOR:Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator;
+     153: dload         8
+     155: dload         12
+     157: dadd
+     158: dload         10
+     160: dload         14
+     162: dadd
+     163: lload_0
+     164: invokevirtual #122                // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator.get2:(DDJ)Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;
+     167: astore        16
+     169: aload         16
+     171: invokevirtual #126                // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo.distance:()D
+     174: getstatic     #48                 // Field biomeSize:D
+     177: getstatic     #65                 // Field seperationDistance:D
+     180: ddiv
+     181: dconst_1
+     182: dmul
+     183: dcmpg
+     184: ifge          194
+     187: aload         16
+     189: astore        17
+     191: goto          197
+     194: aconst_null
+     195: astore        17
+     197: aload         6
+     199: invokevirtual #129                // Method java/util/HashMap.size:()I
+     202: sipush        8192
+     205: if_icmplt     213
+     208: aload         6
+     210: invokevirtual #132                // Method java/util/HashMap.clear:()V
+     213: aload         6
+     215: lload         4
+     217: invokestatic  #91                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     220: aload         17
+     222: ifnull        230
+     225: aload         17
+     227: goto          233
+     230: getstatic     #100                // Field EMPTY_SENTINEL:Ljava/lang/Object;
+     233: invokevirtual #135                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     236: pop
+     237: aload         17
+     239: areturn
+
+  public static net.minecraft.world.phys.Vec3 getRareBiomeCenter(com.github.alexmodguy.alexscaves.server.misc.VoronoiGenerator$VoronoiInfo);
+    Code:
+       0: aload_0
+       1: invokevirtual #139                // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo.cellPos:()Lnet/minecraft/world/phys/Vec3;
+       4: getstatic     #65                 // Field seperationDistance:D
+       7: invokevirtual #143                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      10: areturn
+
+  public static int getRareBiomeOffsetId(com.github.alexmodguy.alexscaves.server.misc.VoronoiGenerator$VoronoiInfo);
+    Code:
+       0: aload_0
+       1: invokevirtual #149                // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo.hash:()D
+       4: dconst_1
+       5: dadd
+       6: ldc2_w        #152                // double 0.5d
+       9: dmul
+      10: dstore_1
+      11: invokestatic  #154                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationConfig.getBiomeCountFast:()I
+      14: istore_3
+      15: dload_1
+      16: iload_3
+      17: i2d
+      18: dmul
+      19: d2i
+      20: istore        4
+      22: iload         4
+      24: iload_3
+      25: iconst_1
+      26: isub
+      27: invokestatic  #159                // Method java/lang/Math.min:(II)I
+      30: ireturn
+
+  public static boolean isQuartInRareBiome(long, int, int);
+    Code:
+       0: lload_0
+       1: iload_2
+       2: iload_3
+       3: invokestatic  #165                // Method getRareBiomeInfoForQuad:(JII)Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;
+       6: ifnull        13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  public static net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> getACBiomeForPosition(long, int, int);
+    Code:
+       0: invokestatic  #75                 // Method ensureInitialized:()V
+       3: iload_2
+       4: iconst_2
+       5: ishr
+       6: istore        4
+       8: iload_3
+       9: iconst_2
+      10: ishr
+      11: istore        5
+      13: lload_0
+      14: iload         4
+      16: iload         5
+      18: invokestatic  #165                // Method getRareBiomeInfoForQuad:(JII)Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;
+      21: astore        6
+      23: aload         6
+      25: ifnonnull     30
+      28: aconst_null
+      29: areturn
+      30: aload         6
+      32: invokestatic  #169                // Method getRareBiomeOffsetId:(Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;)I
+      35: istore        7
+      37: aload         6
+      39: invokestatic  #173                // Method getRareBiomeCenter:(Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;)Lnet/minecraft/world/phys/Vec3;
+      42: astore        8
+      44: aload         8
+      46: ifnonnull     51
+      49: aconst_null
+      50: areturn
+      51: aload         8
+      53: getfield      #177                // Field net/minecraft/world/phys/Vec3.x:D
+      56: d2i
+      57: iconst_4
+      58: imul
+      59: istore        9
+      61: aload         8
+      63: getfield      #180                // Field net/minecraft/world/phys/Vec3.z:D
+      66: d2i
+      67: iconst_4
+      68: imul
+      69: istore        10
+      71: invokestatic  #183                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationConfig.getBiomesSnapshot:()Ljava/util/Map;
+      74: invokeinterface #187,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      79: invokeinterface #193,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      84: astore        11
+      86: aload         11
+      88: invokeinterface #199,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      93: ifeq          176
+      96: aload         11
+      98: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     103: checkcast     #208                // class java/util/Map$Entry
+     106: astore        12
+     108: aload         12
+     110: invokeinterface #210,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     115: checkcast     #212                // class com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition
+     118: invokevirtual #214                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition.getRarityOffset:()I
+     121: iload         7
+     123: if_icmpne     173
+     126: aload         12
+     128: invokeinterface #210,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     133: checkcast     #212                // class com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition
+     136: invokevirtual #217                // Method com/github/alexmodguy/alexscaves/server/config/BiomeGenerationNoiseCondition.getDistanceFromSpawn:()I
+     139: istore        13
+     141: iload         9
+     143: iload         9
+     145: imul
+     146: iload         10
+     148: iload         10
+     150: imul
+     151: iadd
+     152: iload         13
+     154: iload         13
+     156: imul
+     157: if_icmpge     162
+     160: aconst_null
+     161: areturn
+     162: aload         12
+     164: invokeinterface #220,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     169: checkcast     #223                // class net/minecraft/resources/ResourceKey
+     172: areturn
+     173: goto          86
+     176: aconst_null
+     177: areturn
+
+  public static net.minecraft.world.phys.Vec3 getACBiomeCenterForPosition(long, int, int);
+    Code:
+       0: invokestatic  #75                 // Method ensureInitialized:()V
+       3: iload_2
+       4: iconst_2
+       5: ishr
+       6: istore        4
+       8: iload_3
+       9: iconst_2
+      10: ishr
+      11: istore        5
+      13: lload_0
+      14: iload         4
+      16: iload         5
+      18: invokestatic  #165                // Method getRareBiomeInfoForQuad:(JII)Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;
+      21: astore        6
+      23: aload         6
+      25: ifnonnull     30
+      28: aconst_null
+      29: areturn
+      30: aload         6
+      32: invokestatic  #173                // Method getRareBiomeCenter:(Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator$VoronoiInfo;)Lnet/minecraft/world/phys/Vec3;
+      35: areturn
+
+  private static java.util.HashMap lambda$static$0();
+    Code:
+       0: new           #89                 // class java/util/HashMap
+       3: dup
+       4: sipush        1024
+       7: invokespecial #225                // Method java/util/HashMap."<init>":(I)V
+      10: areturn
+
+  static {};
+    Code:
+       0: lconst_0
+       1: putstatic     #228                // Field lastTestedSeed:J
+       4: iconst_0
+       5: invokestatic  #232                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       8: invokestatic  #235                // Method com/google/common/collect/ImmutableList.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList;
+      11: putstatic     #241                // Field BIOME_OCTAVES:Ljava/util/List;
+      14: new           #114                // class net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise
+      17: dup
+      18: new           #245                // class net/minecraft/world/level/levelgen/XoroshiroRandomSource
+      21: dup
+      22: ldc2_w        #247                // long 1234l
+      25: invokespecial #249                // Method net/minecraft/world/level/levelgen/XoroshiroRandomSource."<init>":(J)V
+      28: getstatic     #241                // Field BIOME_OCTAVES:Ljava/util/List;
+      31: invokespecial #252                // Method net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise."<init>":(Lnet/minecraft/util/RandomSource;Ljava/util/List;)V
+      34: putstatic     #109                // Field NOISE_X:Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;
+      37: new           #114                // class net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise
+      40: dup
+      41: new           #245                // class net/minecraft/world/level/levelgen/XoroshiroRandomSource
+      44: dup
+      45: ldc2_w        #255                // long 4321l
+      48: invokespecial #249                // Method net/minecraft/world/level/levelgen/XoroshiroRandomSource."<init>":(J)V
+      51: getstatic     #241                // Field BIOME_OCTAVES:Ljava/util/List;
+      54: invokespecial #252                // Method net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise."<init>":(Lnet/minecraft/util/RandomSource;Ljava/util/List;)V
+      57: putstatic     #119                // Field NOISE_Z:Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;
+      60: new           #38                 // class com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator
+      63: dup
+      64: ldc2_w        #257                // long 42l
+      67: invokespecial #259                // Method com/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator."<init>":(J)V
+      70: putstatic     #7                  // Field VORONOI_GENERATOR:Lcom/github/alexmodguy/alexscaves/server/misc/VoronoiGenerator;
+      73: iconst_0
+      74: putstatic     #68                 // Field initialized:Z
+      77: new           #2                  // class java/lang/Object
+      80: dup
+      81: invokespecial #1                  // Method java/lang/Object."<init>":()V
+      84: putstatic     #100                // Field EMPTY_SENTINEL:Ljava/lang/Object;
+      87: invokedynamic #260,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+      92: invokestatic  #263                // Method java/lang/ThreadLocal.withInitial:(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;
+      95: putstatic     #82                 // Field threadLocalCache:Ljava/lang/ThreadLocal;
+      98: return
+}
+
