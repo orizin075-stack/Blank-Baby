@@ -128,6 +128,7 @@ final class Perf {
         }
         from = LocalTime.now();
         name = what;
+        DrawCount.begin();
     }
 
     private static String told(List<Long> of) {
@@ -143,6 +144,7 @@ final class Perf {
         String what = name;
         name = null;
         LocalTime to = LocalTime.now();
+        DrawCount.end(what, FRAMES.size());
         for (GarbageCollectorMXBean g : ManagementFactory.getGarbageCollectorMXBeans()) {
             gcMs += g.getCollectionTime();
             gcN += g.getCollectionCount();
