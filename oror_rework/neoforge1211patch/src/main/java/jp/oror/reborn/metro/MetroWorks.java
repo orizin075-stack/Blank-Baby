@@ -728,6 +728,7 @@ public final class MetroWorks {
         MetroWheel.tick(l, m);
         if (m == Metro.JACKPOT) {
             MetroDraw.tick(l);
+            MetroTable.tick(l);
         }
         MetroErrands.tick(l);
         if (now % 20 == 3) {

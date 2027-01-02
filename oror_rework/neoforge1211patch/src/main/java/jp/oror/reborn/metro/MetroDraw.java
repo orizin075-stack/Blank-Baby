@@ -107,6 +107,13 @@ final class MetroDraw {
     static void collect(ServerPlayer p, ServerLevel l) {
         MetroLaw law = MetroLaw.of(l);
         CompoundTag f = law.file(p.getUUID()), c = law.file(MetroLife.CITY);
+        int owed = f.getInt("DrawOwed");
+        if (owed > 0) {                                                 // (MetroTable: from a game he left in the middle)
+            f.remove("DrawOwed");
+            law.setDirty();
+            MetroWorks.give(p, new ItemStack(Items.GOLD_INGOT, owed));
+            p.displayClientMessage(Component.literal("§6お預かりしていた勝ち分、金" + owed + "本をお返しします"), false);
+        }
         int of = f.getInt("DrawFor");
         int[] has = f.getIntArray("DrawHas");
         if (has.length == 0 || of >= next(l) || drawn >= 0 && of == c.getInt("DrawAt")) {

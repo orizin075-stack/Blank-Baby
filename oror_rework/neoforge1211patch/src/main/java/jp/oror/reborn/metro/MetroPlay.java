@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * (r118, SG-C02/C03/C32) The games of the City that Never Sleeps, and the climb of its tower. A machine with a lamp on its head takes one gold ingot and turns three signs; a table with a wheel takes a stake on red, black or the
- * green nought; a table without one is played for higher or lower. All are fair to within three in a hundred, and the odds are told (sneak and look). In the tower what one wins is counted: who has won enough on a storey is
+ * green nought; a table without one is for twenty-one (MetroTable). All are fair to within three in a hundred, and the odds are told (sneak and look). In the tower what one wins is counted: who has won enough on a storey is
  * certified for it, and may go up to the next. On the gold ring about the lift one jumps to go up a storey and sneaks to go down.
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
@@ -58,7 +58,9 @@ public final class MetroPlay {
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer p) {
+        if (e.getEntity() instanceof ServerPlayer p && game == 3) {
+            MetroTable.click(p, p.serverLevel(), at);
+        } else if (e.getEntity() instanceof ServerPlayer p) {
             play(p, p.serverLevel(), at, s, game);
         }
     }
@@ -88,7 +90,7 @@ public final class MetroPlay {
     }
 
     private static void play(ServerPlayer p, ServerLevel l, BlockPos at, BlockState s, int game) {
-        boolean ask = p.isShiftKeyDown() && game != 3;
+        boolean ask = p.isShiftKeyDown();
         if (ask) {
             p.sendSystemMessage(Component.literal(game == 1
                 ? "§e回胴機§f　1回につき金の延べ棒1本。同じ印が3つで 桜3本・鐘8本・星20本・宝70本・七500本。桜が2つで1本。戻りは平均で賭けの97%"
@@ -120,12 +122,7 @@ public final class MetroPlay {
             won = is == on ? stake * (on == 0 ? 36 : 2) : 0;
             told = "回転盤……" + n + "番・" + (is == 0 ? "§a緑" : is == 1 ? "§c赤" : "§8黒") + "§f　（賭け：" + (on == 0 ? "緑" : on == 1 ? "赤" : "黒") + stake + "本）";
         } else {
-            int a = 1 + r.nextInt(13), b = 1 + r.nextInt(13);
-            boolean low = p.isShiftKeyDown();                           // (standing: the next is higher; sneaking: it is lower). An even one gives the stake back
-            boolean hit = low ? b < a : b > a;
-            float c = (low ? a - 1 : 13 - a) / 13F;
-            won = a == b ? stake : hit ? Math.max(stake + 1, (int) Math.floor(stake * Math.min(9F, .97F * (1 - 1 / 13F) / Math.max(.077F, c)))) : 0;
-            told = "札 " + card(a) + " → " + card(b) + "　（" + (low ? "低い" : "高い") + "に" + stake + "本）";
+            throw new IllegalArgumentException("game " + game);
         }
         if (!sure || won > stake || k > 600) {
             break;

@@ -83,9 +83,14 @@ public final class MetroWorksTest {
                     counters(m);
                 }
                 courses(j);
+                table(j);
                 watch();
             } else if (since < 1000) {
                 MetroRace.tick(j, Metro.JACKPOT);                       // (nobody is really there to make the city's own ticks)
+                MetroTable.tick(j);
+                if (since == 700 && MetroTable.shown() != 0) {
+                    FAILED.add("the table is not cleared: " + MetroTable.shown());
+                }
                 if (since == 600) {
                     int n = j.getEntitiesOfClass(Entity.class, new AABB(600, 80, -460, 1200, 120, -100), q -> q.getTags().contains(MetroTaboo.SHOWN) && q instanceof net.minecraft.world.entity.vehicle.Boat).size(), h = j.getEntitiesOfClass(Entity.class, new AABB(-1100, 80, -400, -600, 120, 0), q -> q instanceof net.minecraft.world.entity.animal.horse.Horse).size();
                     LOG.info("METRO-RACE {\"boats\":{},\"horses\":{}}", n, h);
@@ -303,6 +308,32 @@ public final class MetroWorksTest {
             done++;
         }
         LOG.info("METRO-WORKS {\"city\":\"{}\",\"counters\":{},\"credit\":{}}", m.id, done, MetroWorks.credit(l, ID));
+    }
+
+    /** Twenty-one at a table set up for it: the cards, the dealer, the chips, what is paid; and what comes back of a hundred. */
+    private static void table(ServerLevel l) {
+        BlockPos o = MetroWorks.at(((MetroGenerator) l.getChunkSource().getGenerator()).plan(), MetroWorks.ALL.get(Metro.JACKPOT).get(1)).above(40);
+        for (BlockPos q : BlockPos.betweenClosed(o.offset(-5, 0, -5), o.offset(5, 0, 5))) {
+            l.setBlock(q, net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 2);
+        }
+        for (BlockPos q : BlockPos.betweenClosed(o.offset(-2, 1, -1), o.offset(2, 1, 1))) {
+            l.setBlock(q, net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);
+            l.setBlock(q.above(), net.minecraft.world.level.block.Blocks.GREEN_CARPET.defaultBlockState(), 2);
+        }
+        ServerPlayer p = FakePlayerFactory.get(l, new GameProfile(ID, "OrorTester"));
+        p.getInventory().clearContent();
+        p.setPos(o.getX() + .5, o.getY() + 1, o.getZ() + 3.5);
+        p.getInventory().selected = 0;
+        p.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 64));
+        MetroTable.click(p, l, o.offset(2, 2, 1));
+        int laid = MetroWorks.purse(p, Metro.JACKPOT), shown = MetroTable.shown();
+        MetroTable.enough(p);
+        int back = MetroWorks.purse(p, Metro.JACKPOT) - 48;
+        double worth = MetroTable.worth(net.minecraft.util.RandomSource.create(118), 200000);
+        LOG.info("METRO-TABLE {\"laid\":{},\"shown\":{},\"back\":{},\"worth\":{}}", laid, shown, back, worth);
+        if (laid != 48 && laid != 88 || shown < 107 || back != 0 && back != 16 && back != 32 && back != 40 || worth < 93 || worth > 96) {
+            FAILED.add("the table: " + laid + " left, " + shown + " shown, " + back + " back, worth " + worth);
+        }
     }
 
     /** The courses lie on water and on the track all the way round, with nothing over them. */
