@@ -354,7 +354,7 @@ final class Keeper {
                             var chunk = l.getChunkSource().getChunkNow(cx, cz);
                             if (chunk != null) {
                                 chunk.getBlockEntities().forEach((at, be) -> {
-                                    if (lot.box(0).isInside(at) && be instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
+                                    if (lot.box(0).isInside(at) && !desk(r, at) && be instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
                                         out.add(c);
                                     }
                                 });
@@ -366,7 +366,7 @@ final class Keeper {
                 for (Plan.Part q : p.parts) {
                     if (q.state().getBlock() instanceof ChestBlock || q.state().is(net.minecraft.world.level.block.Blocks.BARREL)) {
                         BlockPos at = p.at(q, lot.turn, lot.x, lot.y, lot.z);
-                        if (l.isLoaded(at) && l.getBlockEntity(at) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
+                        if (!desk(r, at) && l.isLoaded(at) && l.getBlockEntity(at) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) {
                             out.add(c);
                         }
                     }
@@ -374,6 +374,14 @@ final class Keeper {
             }
         }
         return out;
+    }
+
+    /**
+     * (r118, seen in the works' trial: the woodcutters laid their logs into the box for orders, and the works made sixty-four logs out of sixty-four logs, and again, all day, and nothing anybody had asked for) The two boxes of the
+     * works' desk are the guests', and no store.
+     */
+    private static boolean desk(Realm r, BlockPos at) {
+        return at.equals(r.works.orders) || at.equals(r.works.goods);
     }
 
     static boolean room(RandomizableContainerBlockEntity c, ItemStack st) {

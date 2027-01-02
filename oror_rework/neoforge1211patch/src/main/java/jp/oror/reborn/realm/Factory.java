@@ -414,6 +414,10 @@ final class Factory {
             if (s.isEmpty()) {
                 continue;
             }
+            if (s.getCount() > 1) {                                     // (one is enough to be known by: the rest goes back at once)
+                put(l, goods, s.split(s.getCount() - 1));
+                c.setChanged();
+            }
             Order o = order(m, r, s.getItem(), false, now);
             if (o == null) {                                            // nobody here knows how
                 refused++;
