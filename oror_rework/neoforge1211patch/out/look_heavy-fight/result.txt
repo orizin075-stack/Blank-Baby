@@ -1,56 +1,142 @@
-273 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 70 s after the start
-374 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 81 s after the start
-404 stand seed villagercraft-stand
-434 press selectWorld.create
-435 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 83 s after the start
-535 screenshot popup_ConfirmScreen
-535 press gui.yes
-536 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 128 s after the start
+281 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 64 s after the start
+382 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 74 s after the start
+412 stand seed villagercraft-stand
+442 press selectWorld.create
+443 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 77 s after the start
+543 screenshot popup_ConfirmScreen
+543 press gui.yes
+544 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 119 s after the start
 573 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
 573 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
 573 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
 573 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
 573 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
 573 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-574 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 144 s after the start
+574 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 133 s after the start
 577 chat: OrorTester has made the advancement [Suit Up]
 577 chat: OrorTester has made the advancement [Isn't It Iron Pick]
 577 chat: OrorTester has made the advancement [Ice and Fire]
-628 screen none in LOADING, 152 s after the start
-631 heavy fight: planned to tick 2750
-637 chat: Your game mode has been updated to Creative Mode
-689 on the land at 152 67 -184 minecraft:dark_forest
-2088 PERF-WINDOW fight-42 10:37:33.474909953 10:38:03.277060597
-2088 PERF fight-42 frame n 93 mean 317.9 p50 306.8 p95 497.3 p99 525.6 worst 526
-2088 PERF fight-42 tick n 601 mean 41.9 p50 39.2 p95 72.0 p99 107.9 worst 147
-2088 PERF fight-42 garbage render 17 MB/s server 100 MB/s, collections 5 in 276 ms of 30 s, heap 3060 of 10240 MB
-2088 PERF fight-42 LandReady.notYet 0
-2088 PERF fight-42 StartsReady.spared 0
-2088 PERF fight-42 StartsReady.orders 0
-2088 PERF fight-42 StartsReady.waited 0
-2088 PERF fight-42 BlockSearch.looked 0
-2088 PERF fight-42 BlockSearch.nothing 259
-2088 PERF fight-42 BlockSearch.notYet 0
-2088 PERF fight-42 TemplateRest.told 0
-2088 PERF fight-42 entities 167 [item=67, zombie=31, skeleton=21, axolotl=7, iron_golem=7, kingdom_guard=7, glare=4, pig=4, sheep=4, glow_squid=3, necromancer=3, spider=2, amethyst_crab=1, bat=1]; drawn E: 19/167, B: 0, SD: 5; particles 150; C: 244/5784 D: 8
-2088 PERF fight-42 puffs [TerrainParticle=64, GlowParticle=51, CampfireSmokeParticle=24, DustParticle=6, SuspendedParticle=3, BulletDecalParticle=1, FallingDustParticle=1]
-2088 PERF fight-42 sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2089 PERF fight-42 world overworld chunks 1849 entities 400 [item=119, zombie=51, skeleton=36, cod=21, pillager=17, sheep=15, falling_block=14, pig=12, spider=12, chicken=10]
-2853 PERF-WINDOW fight-god 10:38:16.482929234 10:38:41.541817850
-2853 PERF fight-god frame n 162 mean 153.9 p50 141.4 p95 218.8 p99 240.2 worst 276
-2853 PERF fight-god tick n 501 mean 25.4 p50 22.6 p95 42.6 p99 55.3 worst 71
-2853 PERF fight-god garbage render 13 MB/s server 43 MB/s, collections 3 in 133 ms of 25 s, heap 3928 of 10240 MB
-2853 PERF fight-god LandReady.notYet 0
-2853 PERF fight-god StartsReady.spared 6
-2853 PERF fight-god StartsReady.orders 1
-2853 PERF fight-god StartsReady.waited 0
-2853 PERF fight-god BlockSearch.looked 0
-2853 PERF fight-god BlockSearch.nothing 353
-2853 PERF fight-god BlockSearch.notYet 0
-2853 PERF fight-god TemplateRest.told 0
-2853 PERF fight-god entities 128 [item=69, skeleton=21, zombie=20, axolotl=6, glow_squid=3, spider=3, trigger=2, creeper=1, necromancer=1, player=1, zombie_villager=1]; drawn E: 0/128, B: 0, SD: 5; particles 75; C: 244/5784 D: 8
-2853 PERF fight-god puffs [GlowParticle=49, CampfireSmokeParticle=21, SuspendedParticle=5]
-2853 PERF fight-god sodium [Pools: Geometry 19/52 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
-2854 PERF fight-god world overworld chunks 1849 entities 679 [item=455, skeleton=51, zombie=37, cod=20, pillager=17, sheep=11, cow=8, pig=8, spider=8, glow_squid=7]
-2878 heavy: done
-3378 finished: complete (heavy fight)
+626 screen none in LOADING, 139 s after the start
+629 heavy fight: planned to tick 3190
+635 chat: Your game mode has been updated to Creative Mode
+687 on the land at 152 67 -184 minecraft:dark_forest
+2086 DRAWS fight-42 orders 122 a picture, corners 75725, buffers changed 16, whole screens 0 (without the land's, which Sodium draws itself)
+2086 DRAWS     19.8 orders      118 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+2086 DRAWS     13.4 orders     4422 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2086 DRAWS     12.8 orders      614 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2086 DRAWS     11.6 orders    61789 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+2086 DRAWS      7.6 orders    20694 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+2086 DRAWS      6.4 orders     2401 corners  EntityRenderDispatcher.renderShadow < EntityRenderDispatcher.wrapMethod$cgb000$irons_lib$irons_spellbooks$handleTransmog < EntityRenderDispatcher.render
+2086 DRAWS      5.8 orders       34 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+2086 DRAWS      5.8 orders      282 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
+2086 DRAWS      4.7 orders       27 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2086 DRAWS      2.9 orders       17 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2086 DRAWS      2.9 orders       48 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+2086 DRAWS      2.9 orders       17 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+2086 DRAWS      2.3 orders       11 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2086 DRAWS      2.3 orders      621 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2086 DRAWS      2.3 orders       13 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+2086 DRAWS      1.7 orders    15419 corners  CloudRenderer.render < LevelRenderer.handler$cpi000$sodium$renderClouds < LevelRenderer.renderClouds
+2086 DRAWS      1.7 orders      390 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2086 DRAWS      1.7 orders      377 corners  RenderLayer.renderColoredCutoutModel < RenderLayer.coloredCutoutModelCopyLayerRender < SheepFurLayer.render
+2086 DRAWS      1.7 orders       10 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.mdefa584$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2086 DRAWS      1.7 orders      642 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+2086 DRAWS      1.2 orders        6 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2086 DRAWS      1.2 orders       94 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2086 DRAWS      1.2 orders        6 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2086 DRAWS      1.2 orders      432 corners  StaminaBars.render < EventBus.post < EventBus.post
+2086 DRAWS      1.2 orders        6 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2086 DRAWS      1.2 orders        6 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+2086 DRAWS      0.6 orders       76 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2086 DRAWS      0.6 orders      125 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$cgb000$irons_lib$irons_spellbooks$handleTransmog
+2086 PERF-WINDOW fight-42 11:08:37.314278861 11:09:07.023325106
+2086 PERF fight-42 frame n 110 mean 268.1 p50 254.6 p95 413.2 p99 444.3 worst 478
+2086 PERF fight-42 tick n 622 mean 38.3 p50 34.0 p95 72.6 p99 118.4 worst 151
+2086 PERF fight-42 garbage render 17 MB/s server 102 MB/s, collections 8 in 284 ms of 30 s, heap 2781 of 10240 MB
+2086 PERF fight-42 LandReady.notYet 0
+2086 PERF fight-42 StartsReady.spared 1
+2086 PERF fight-42 StartsReady.orders 1
+2086 PERF fight-42 StartsReady.waited 0
+2086 PERF fight-42 BlockSearch.looked 0
+2086 PERF fight-42 BlockSearch.nothing 203
+2086 PERF fight-42 BlockSearch.notYet 0
+2086 PERF fight-42 TemplateRest.told 0
+2086 PERF fight-42 entities 184 [item=61, skeleton=35, zombie=21, trigger=13, iron_golem=7, kingdom_guard=7, glow_squid=6, villager=6, axolotl=5, pig=4, sheep=4, spider=4, necromancer=3, creeper=2]; drawn E: 17/184, B: 0, SD: 5; particles 170; C: 244/5784 D: 8
+2086 PERF fight-42 puffs [GlowParticle=103, DustParticle=44, CampfireSmokeParticle=18, SuspendedParticle=5]
+2086 PERF fight-42 sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=002, Recv=002, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2087 PERF fight-42 world overworld chunks 1849 entities 418 [item=115, skeleton=49, zombie=36, cod=24, pillager=17, sheep=15, falling_block=14, trigger=13, pig=12, chicken=11]
+2851 DRAWS fight-god orders 92 a picture, corners 16781, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+2851 DRAWS     22.7 orders      136 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+2851 DRAWS     15.4 orders      700 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2851 DRAWS     15.0 orders     3829 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2851 DRAWS      7.3 orders       44 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2851 DRAWS      4.5 orders      161 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+2851 DRAWS      3.1 orders       23 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2851 DRAWS      3.1 orders      339 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2851 DRAWS      2.8 orders       16 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+2851 DRAWS      2.4 orders       14 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2851 DRAWS      2.1 orders      549 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2851 DRAWS      1.7 orders       10 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2851 DRAWS      1.7 orders      419 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2851 DRAWS      1.7 orders       10 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+2851 DRAWS      1.7 orders       10 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.mdefa584$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2851 DRAWS      1.4 orders       41 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2851 DRAWS      1.0 orders      327 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+2851 DRAWS      0.7 orders        4 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2851 DRAWS      0.7 orders     6133 corners  CloudRenderer.render < LevelRenderer.handler$cpi000$sodium$renderClouds < LevelRenderer.renderClouds
+2851 DRAWS      0.7 orders       92 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2851 DRAWS      0.7 orders        4 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+2851 DRAWS      0.3 orders        2 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+2851 DRAWS      0.3 orders        2 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+2851 DRAWS      0.3 orders        2 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+2851 DRAWS      0.3 orders      253 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+2851 PERF-WINDOW fight-god 11:09:20.275754662 11:09:45.344163839
+2851 PERF fight-god frame n 183 mean 136.1 p50 125.6 p95 187.4 p99 255.9 worst 258
+2851 PERF fight-god tick n 501 mean 24.2 p50 21.2 p95 40.7 p99 55.0 worst 108
+2851 PERF fight-god garbage render 13 MB/s server 48 MB/s, collections 4 in 159 ms of 25 s, heap 3741 of 10240 MB
+2851 PERF fight-god LandReady.notYet 0
+2851 PERF fight-god StartsReady.spared 1
+2851 PERF fight-god StartsReady.orders 1
+2851 PERF fight-god StartsReady.waited 0
+2851 PERF fight-god BlockSearch.looked 0
+2851 PERF fight-god BlockSearch.nothing 288
+2851 PERF fight-god BlockSearch.notYet 0
+2851 PERF fight-god TemplateRest.told 0
+2851 PERF fight-god entities 199 [item=135, skeleton=26, zombie=20, axolotl=5, spider=3, bat=2, glow_squid=2, necromancer=2, trigger=2, glare=1, player=1]; drawn E: 2/199, B: 0, SD: 5; particles 85; C: 244/5784 D: 8
+2851 PERF fight-god puffs [GlowParticle=43, CampfireSmokeParticle=37, SuspendedParticle=5]
+2851 PERF fight-god sodium [Pools: Geometry 19/51 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=03 TrS=G007/D000, N=00075 SNR=00016 STA=00002 DYN=00113 (DIR=00)]
+2853 PERF fight-god world overworld chunks 1849 entities 801 [item=564, skeleton=48, zombie=43, cod=25, pillager=17, sheep=11, spider=10, cow=8, pig=8, vindicator=7]
+3296 OMOSA 【重さの記録】0.17.39-059-preview　20.1秒
+3296 OMOSA 画面：平均 7.4 FPS、遅いほう1% 4.0 FPS、いちばん長い1コマ 256ms
+3296 OMOSA 1コマの内わけ：全体 135ms ／ CPU 115ms ／ GPU 119ms
+3296 OMOSA ワールドの計算：1ティック 平均 20.0ms、最大 49.5ms
+3296 OMOSA メモリ：2397〜4233 ／ 割り当て 10240MB、片付け 2回 116ms
+3296 OMOSA 画面側の重い順：手と武器を描く 35%、土地を描く 31%、体力や地図などの表示 12%、そのほか 8%、画面の切り替え待ち（GPU・垂直同期） 4%、そのほかの描画 3%
+3296 OMOSA 画面側のMOD：Sodium 38%、Epic Fight 35%、Xaero's Minimap 9%、Xaero's World Map 2%、EntityCulling 1%、Superb Warfare 1%、Ares HUD 1%、Flywheel 1%、XaeroLib 0%、OROR Reborn — 41 Supreme Entities 0%
+3296 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 16%、Friends&Foes 8%、Alex's Caves 7%、Mahou Tsukai 3%、Epic Fight 3%、lionfishapi 2%、Superb Warfare 2%、macabre 1%、Create 1%、Sophisticated Backpacks 1%
+3296 OMOSA まわりの生き物：197体（item 135、zombie 22、skeleton 20、axolotl 6、spider 5、glow_squid 3、necromancer 2、glare 1）、粒 87
+3296 OMOSA 場所：minecraft:overworld 152, 67, -184
+3296 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x AMD EPYC 9V74 80-Core Processor ／ 画面 1600x900
+3296 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+3296 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
+3296 screenshot omosa_fight
+3296 BIOME-FLAT minecraft:overworld nothing
+3296 BIOME-FLAT minecraft:the_nether nothing
+3296 ITEMS minecraft:overworld 564
+3296 ITEMS  minecraft:arrow 37 at 64,-5,-181/1203 100,26,-200/1203 105,-42,-227/1203 179,21,-210/1203 207,-6,-210/1203 111,31,-231/1203
+3296 ITEMS  minecraft:bone 36 at 63,-5,-181/1 102,26,-205/1203 98,26,-201/1203 105,-42,-226/1203 134,26,-171/1203 156,39,-245/1203
+3296 ITEMS  minecraft:rail 35 at 40,35,-131/0 40,35,-131/0 40,35,-131/0 40,35,-131/0 40,35,-131/0 40,35,-131/0 40,35,-131/0
+3296 ITEMS  minecraft:rotten_flesh 32 at 171,-46,-237/1203 182,-42,-229/1203 116,30,-246/1203 113,30,-245/1203 134,29,-223/1203 187,-44,-214/1203
+3296 ITEMS  minecraft:torch 27 at 38,35,-120/0 47,-38,-106/0 47,-38,-106/0 16,38,-161/0 16,38,-161/0 -1,-38,-41/0 -1,-38,-41/0
+3296 ITEMS  minecraft:cod 22 at 133,62,-130/1203 130,62,-131/1203 130,62,-130/1203 125,62,-127/1203 124,62,-130/1203 123,62,-128/1203
+3296 ITEMS  minecraft:iron_ingot 21 at 40,35,-131/0 40,35,-131/0 40,35,-131/0 49,40,-143/0 49,40,-143/0 49,40,-143/0 49,40,-143/0
+3296 ITEMS  minecraft:activator_rail 14 at 49,40,-143/0 49,40,-143/0 49,40,-143/0 49,40,-143/0 49,40,-143/0 49,40,-143/0 49,40,-143/0
+3296 ITEMS  minecraft:mutton 14 at 120,67,-191/1203 168,64,-175/1203 121,67,-203/1203 146,64,-178/1203 245,67,-202/0 246,67,-203/0
+3296 ITEMS  minecraft:melon_seeds 12 at 40,35,-131/0 40,35,-131/0 40,35,-131/0 40,35,-131/0 49,40,-143/0 49,40,-143/0 38,35,-120/0
+3296 ITEMS  minecraft:porkchop 12 at 111,64,-168/1203 112,65,-162/1203 106,64,-167/1203 117,65,-163/1203 117,71,-273/0 116,71,-274/0
+3296 ITEMS  minecraft:white_wool 12 at 120,66,-190/1203 168,64,-174/1203 122,67,-202/1203 146,64,-179/1203 245,67,-202/0 246,67,-203/0
+3296 ITEMS  minecraft:chicken 11 at 170,67,-254/1203 212,64,-267/1203 221,64,-266/1203 213,64,-255/1203 218,63,-259/1203 303,-10,-43/0
+3296 ITEMS  minecraft:feather 10 at 171,67,-253/1203 211,64,-267/1203 212,64,-255/1203 218,63,-259/1203 286,63,-154/0 303,-10,-43/0
+3296 FAR-SYNC spared 0 held 0 sent 884 guns 0
+3316 heavy: done
+3816 finished: complete (heavy fight)

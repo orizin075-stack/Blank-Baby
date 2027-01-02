@@ -1,2099 +1,837 @@
 ######## geckolib-neoforge-1.21.1-4.9.3.jar 388172/8893490 634531
-classes: software/bernie/geckolib/renderer/GeoRenderer.class
-==== software/bernie/geckolib/renderer/GeoRenderer.class
-Compiled from "GeoRenderer.java"
-public interface software.bernie.geckolib.renderer.GeoRenderer<T extends software.bernie.geckolib.animatable.GeoAnimatable> {
-  public abstract software.bernie.geckolib.model.GeoModel<T> getGeoModel();
+classes: software/bernie/geckolib/cache/object/GeoCube.class software/bernie/geckolib/util/RenderUtil.class
+==== software/bernie/geckolib/cache/object/GeoCube.class
+Compiled from "GeoCube.java"
+public final class software.bernie.geckolib.cache.object.GeoCube extends java.lang.Record {
+  private final software.bernie.geckolib.cache.object.GeoQuad[] quads;
 
-  public abstract T getAnimatable();
+  private final net.minecraft.world.phys.Vec3 pivot;
 
-  public default net.minecraft.resources.ResourceLocation getTextureLocation(T);
+  private final net.minecraft.world.phys.Vec3 rotation;
+
+  private final net.minecraft.world.phys.Vec3 size;
+
+  private final double inflate;
+
+  private final boolean mirror;
+
+  public software.bernie.geckolib.cache.object.GeoCube(software.bernie.geckolib.cache.object.GeoQuad[], net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, double, boolean);
     Code:
        0: aload_0
-       1: invokeinterface #1,  1            // InterfaceMethod getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-       6: aload_1
-       7: aload_0
-       8: invokevirtual #7                  // Method software/bernie/geckolib/model/GeoModel.getTextureResource:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/renderer/GeoRenderer;)Lnet/minecraft/resources/ResourceLocation;
-      11: areturn
-
-  public default java.util.List<software.bernie.geckolib.renderer.layer.GeoRenderLayer<T>> getRenderLayers();
-    Code:
-       0: invokestatic  #13                 // InterfaceMethod java/util/List.of:()Ljava/util/List;
-       3: areturn
-
-  public default net.minecraft.client.renderer.RenderType getRenderType(T, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
-    Code:
-       0: aload_0
-       1: invokeinterface #1,  1            // InterfaceMethod getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-       6: aload_1
-       7: aload_2
-       8: invokevirtual #19                 // Method software/bernie/geckolib/model/GeoModel.getRenderType:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;
-      11: areturn
-
-  public default software.bernie.geckolib.util.Color getRenderColor(T, float, int);
-    Code:
-       0: getstatic     #23                 // Field software/bernie/geckolib/util/Color.WHITE:Lsoftware/bernie/geckolib/util/Color;
-       3: areturn
-
-  public default int getPackedOverlay(T, float, float);
-    Code:
-       0: getstatic     #29                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
-       3: ireturn
-
-  public default long getInstanceId(T);
-    Code:
-       0: aload_1
-       1: invokeinterface #35,  1           // InterfaceMethod software/bernie/geckolib/animatable/GeoAnimatable.hashCode:()I
-       6: i2l
-       7: lreturn
-
-  public default float getMotionAnimThreshold(T);
-    Code:
-       0: ldc           #41                 // float 0.015f
-       2: freturn
-
-  public default void defaultRender(com.mojang.blaze3d.vertex.PoseStack, T, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.RenderType, com.mojang.blaze3d.vertex.VertexConsumer, float, float, int);
-    Code:
-       0: aload_1
-       1: invokevirtual #42                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+       1: invokespecial #1                  // Method java/lang/Record."<init>":()V
        4: aload_0
-       5: aload_2
-       6: fload         7
-       8: iload         8
-      10: invokeinterface #48,  4           // InterfaceMethod getRenderColor:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;FI)Lsoftware/bernie/geckolib/util/Color;
-      15: invokevirtual #52                 // Method software/bernie/geckolib/util/Color.argbInt:()I
-      18: istore        9
-      20: aload_0
-      21: aload_2
-      22: fconst_0
-      23: fload         7
-      25: invokeinterface #55,  4           // InterfaceMethod getPackedOverlay:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;FF)I
-      30: istore        10
-      32: aload_0
-      33: invokeinterface #1,  1            // InterfaceMethod getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-      38: aload_0
-      39: invokeinterface #1,  1            // InterfaceMethod getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-      44: aload_2
-      45: aload_0
-      46: invokevirtual #59                 // Method software/bernie/geckolib/model/GeoModel.getModelResource:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/renderer/GeoRenderer;)Lnet/minecraft/resources/ResourceLocation;
-      49: invokevirtual #62                 // Method software/bernie/geckolib/model/GeoModel.getBakedModel:(Lnet/minecraft/resources/ResourceLocation;)Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;
-      52: astore        11
-      54: aload         4
-      56: ifnonnull     78
-      59: aload_0
-      60: aload_2
-      61: aload_0
-      62: aload_2
-      63: invokeinterface #66,  2           // InterfaceMethod getTextureLocation:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;)Lnet/minecraft/resources/ResourceLocation;
-      68: aload_3
-      69: fload         7
-      71: invokeinterface #70,  5           // InterfaceMethod getRenderType:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/MultiBufferSource;F)Lnet/minecraft/client/renderer/RenderType;
-      76: astore        4
-      78: aload         5
-      80: ifnonnull     98
-      83: aload         4
-      85: ifnull        98
-      88: aload_3
-      89: aload         4
-      91: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      96: astore        5
-      98: aload_0
-      99: aload_1
-     100: aload_2
-     101: aload         11
-     103: aload_3
-     104: aload         5
-     106: iconst_0
-     107: fload         7
-     109: iload         8
-     111: iload         10
-     113: iload         9
-     115: invokeinterface #79,  11          // InterfaceMethod preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     120: aload_0
-     121: aload_1
-     122: aload         11
-     124: aload_3
-     125: fload         7
-     127: iload         8
-     129: invokeinterface #83,  6           // InterfaceMethod firePreRenderEvent:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;FI)Z
-     134: ifeq          239
-     137: aload_0
-     138: aload_1
-     139: aload_2
-     140: aload         11
-     142: aload         4
-     144: aload_3
-     145: aload         5
-     147: fload         7
-     149: iload         8
-     151: iload         10
-     153: invokeinterface #87,  10          // InterfaceMethod preApplyRenderLayers:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-     158: aload_0
-     159: aload_1
-     160: aload_2
-     161: aload         11
-     163: aload         4
-     165: aload_3
-     166: aload         5
-     168: iconst_0
-     169: fload         7
-     171: iload         8
-     173: iload         10
-     175: iload         9
-     177: invokeinterface #91,  12          // InterfaceMethod actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     182: aload_0
-     183: aload_1
-     184: aload_2
-     185: aload         11
-     187: aload         4
-     189: aload_3
-     190: aload         5
-     192: fload         7
-     194: iload         8
-     196: iload         10
-     198: invokeinterface #95,  10          // InterfaceMethod applyRenderLayers:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-     203: aload_0
-     204: aload_1
-     205: aload_2
-     206: aload         11
-     208: aload_3
-     209: aload         5
-     211: iconst_0
-     212: fload         7
-     214: iload         8
-     216: iload         10
-     218: iload         9
-     220: invokeinterface #98,  11          // InterfaceMethod postRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     225: aload_0
-     226: aload_1
-     227: aload         11
-     229: aload_3
-     230: fload         7
-     232: iload         8
-     234: invokeinterface #101,  6          // InterfaceMethod firePostRenderEvent:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;FI)V
-     239: aload_1
-     240: invokevirtual #105                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     243: aload_0
-     244: aload_1
-     245: aload_2
-     246: aload         11
-     248: aload_3
-     249: aload         5
-     251: fload         7
-     253: iload         8
-     255: iload         10
-     257: iload         9
-     259: invokeinterface #108,  10         // InterfaceMethod renderFinal:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-     264: aload_0
-     265: invokeinterface #112,  1          // InterfaceMethod doPostRenderCleanup:()V
-     270: invokestatic  #115                // Method software/bernie/geckolib/loading/math/MolangQueries.clearActor:()V
-     273: return
-
-  public default void reRender(software.bernie.geckolib.cache.object.BakedGeoModel, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, T, net.minecraft.client.renderer.RenderType, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int, int);
-    Code:
-       0: aload_2
-       1: invokevirtual #42                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-       4: aload_0
-       5: aload_2
-       6: aload         4
-       8: aload_1
-       9: aload_3
-      10: aload         6
-      12: iconst_1
-      13: fload         7
-      15: iload         8
-      17: iload         9
-      19: iload         10
-      21: invokeinterface #79,  11          // InterfaceMethod preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      26: aload_0
-      27: aload_2
-      28: aload         4
-      30: aload_1
-      31: aload         5
-      33: aload_3
-      34: aload         6
-      36: iconst_1
-      37: fload         7
-      39: iload         8
-      41: iload         9
-      43: iload         10
-      45: invokeinterface #91,  12          // InterfaceMethod actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      50: aload_0
-      51: aload_2
-      52: aload         4
-      54: aload_1
-      55: aload_3
-      56: aload         6
-      58: iconst_1
-      59: fload         7
-      61: iload         8
-      63: iload         9
-      65: iload         10
-      67: invokeinterface #98,  11          // InterfaceMethod postRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      72: aload_2
-      73: invokevirtual #105                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-      76: return
-
-  public default void actuallyRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload         6
-       2: ifnonnull     22
-       5: aload         4
-       7: ifnonnull     11
-      10: return
-      11: aload         5
-      13: aload         4
-      15: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      20: astore        6
-      22: aload_0
-      23: aload_2
-      24: invokeinterface #120,  2          // InterfaceMethod updateAnimatedTextureFrame:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;)V
-      29: aload_3
-      30: invokevirtual #124                // Method software/bernie/geckolib/cache/object/BakedGeoModel.topLevelBones:()Ljava/util/List;
-      33: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      38: astore        12
-      40: aload         12
-      42: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      47: ifeq          91
-      50: aload         12
-      52: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      57: checkcast     #143                // class software/bernie/geckolib/cache/object/GeoBone
-      60: astore        13
-      62: aload_0
-      63: aload_1
-      64: aload_2
-      65: aload         13
-      67: aload         4
-      69: aload         5
-      71: aload         6
-      73: iload         7
-      75: fload         8
-      77: iload         9
-      79: iload         10
-      81: iload         11
-      83: invokeinterface #145,  12         // InterfaceMethod renderRecursively:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      88: goto          40
-      91: return
-
-  public default void preApplyRenderLayers(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int);
-    Code:
-       0: aload_0
-       1: invokeinterface #149,  1          // InterfaceMethod getRenderLayers:()Ljava/util/List;
-       6: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      11: astore        10
-      13: aload         10
-      15: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      20: ifeq          58
-      23: aload         10
-      25: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      30: checkcast     #152                // class software/bernie/geckolib/renderer/layer/GeoRenderLayer
-      33: astore        11
-      35: aload         11
-      37: aload_1
-      38: aload_2
-      39: aload_3
-      40: aload         4
-      42: aload         5
-      44: aload         6
-      46: fload         7
-      48: iload         8
-      50: iload         9
-      52: invokevirtual #154                // Method software/bernie/geckolib/renderer/layer/GeoRenderLayer.preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-      55: goto          13
-      58: return
-
-  public default void applyRenderLayersForBone(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int);
-    Code:
-       0: aload_0
-       1: invokeinterface #149,  1          // InterfaceMethod getRenderLayers:()Ljava/util/List;
-       6: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      11: astore        10
-      13: aload         10
-      15: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      20: ifeq          58
-      23: aload         10
-      25: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      30: checkcast     #152                // class software/bernie/geckolib/renderer/layer/GeoRenderLayer
-      33: astore        11
-      35: aload         11
-      37: aload_1
-      38: aload_2
-      39: aload_3
-      40: aload         4
-      42: aload         5
-      44: aload         6
-      46: fload         7
-      48: iload         8
-      50: iload         9
-      52: invokevirtual #156                // Method software/bernie/geckolib/renderer/layer/GeoRenderLayer.renderForBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-      55: goto          13
-      58: return
-
-  public default void applyRenderLayers(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int);
-    Code:
-       0: aload_0
-       1: invokeinterface #149,  1          // InterfaceMethod getRenderLayers:()Ljava/util/List;
-       6: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      11: astore        10
-      13: aload         10
-      15: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      20: ifeq          58
-      23: aload         10
-      25: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      30: checkcast     #152                // class software/bernie/geckolib/renderer/layer/GeoRenderLayer
-      33: astore        11
-      35: aload         11
-      37: aload_1
-      38: aload_2
-      39: aload_3
-      40: aload         4
-      42: aload         5
-      44: aload         6
-      46: fload         7
-      48: iload         8
-      50: iload         9
-      52: invokevirtual #160                // Method software/bernie/geckolib/renderer/layer/GeoRenderLayer.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-      55: goto          13
-      58: return
-
-  public default void preRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: return
-
-  public default void postRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: return
-
-  public default void renderFinal(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int, int);
-    Code:
-       0: return
-
-  public default void doPostRenderCleanup();
-    Code:
-       0: return
-
-  public default void renderRecursively(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_1
-       1: invokevirtual #42                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-       4: aload_1
-       5: aload_3
-       6: invokestatic  #163                // Method software/bernie/geckolib/util/RenderUtil.prepMatrixForBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
-       9: aload_0
-      10: iload         7
-      12: aload         6
-      14: aload         5
-      16: aload         4
-      18: invokeinterface #169,  5          // InterfaceMethod checkAndRefreshBuffer:(ZLcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      23: astore        6
-      25: aload_0
-      26: aload_1
-      27: aload_3
-      28: aload         6
-      30: iload         9
-      32: iload         10
-      34: iload         11
-      36: invokeinterface #173,  7          // InterfaceMethod renderCubesOfBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
-      41: iload         7
-      43: ifne          72
-      46: aload_0
-      47: aload_1
-      48: aload_0
-      49: invokeinterface #177,  1          // InterfaceMethod getAnimatable:()Lsoftware/bernie/geckolib/animatable/GeoAnimatable;
-      54: aload_3
-      55: aload         4
-      57: aload         5
-      59: aload         6
-      61: fload         8
-      63: iload         9
-      65: iload         10
-      67: invokeinterface #181,  10         // InterfaceMethod applyRenderLayersForBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-      72: aload_0
-      73: aload_1
-      74: aload_2
-      75: aload_3
-      76: aload         4
-      78: aload         5
-      80: aload         6
-      82: iload         7
-      84: fload         8
-      86: iload         9
-      88: iload         10
-      90: iload         11
-      92: invokeinterface #184,  12         // InterfaceMethod renderChildBones:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      97: aload_1
-      98: invokevirtual #105                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     101: return
-
-  public default void renderCubesOfBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
-    Code:
-       0: aload_2
-       1: invokevirtual #187                // Method software/bernie/geckolib/cache/object/GeoBone.isHidden:()Z
-       4: ifeq          8
-       7: return
-       8: aload_2
-       9: invokevirtual #190                // Method software/bernie/geckolib/cache/object/GeoBone.getCubes:()Ljava/util/List;
-      12: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      17: astore        7
-      19: aload         7
-      21: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      26: ifeq          68
-      29: aload         7
-      31: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      36: checkcast     #193                // class software/bernie/geckolib/cache/object/GeoCube
-      39: astore        8
-      41: aload_1
-      42: invokevirtual #42                 // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-      45: aload_0
-      46: aload_1
-      47: aload         8
-      49: aload_3
-      50: iload         4
-      52: iload         5
-      54: iload         6
-      56: invokeinterface #195,  7          // InterfaceMethod renderCube:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoCube;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
-      61: aload_1
-      62: invokevirtual #105                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-      65: goto          19
-      68: return
-
-  public default void renderChildBones(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_3
-       1: invokevirtual #199                // Method software/bernie/geckolib/cache/object/GeoBone.isHidingChildren:()Z
-       4: ifeq          8
-       7: return
-       8: aload_3
-       9: invokevirtual #202                // Method software/bernie/geckolib/cache/object/GeoBone.getChildBones:()Ljava/util/List;
-      12: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      17: astore        12
-      19: aload         12
-      21: invokeinterface #133,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      26: ifeq          70
-      29: aload         12
-      31: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      36: checkcast     #143                // class software/bernie/geckolib/cache/object/GeoBone
-      39: astore        13
-      41: aload_0
-      42: aload_1
-      43: aload_2
-      44: aload         13
-      46: aload         4
-      48: aload         5
-      50: aload         6
-      52: iload         7
-      54: fload         8
-      56: iload         9
-      58: iload         10
-      60: iload         11
-      62: invokeinterface #145,  12         // InterfaceMethod renderRecursively:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      67: goto          19
-      70: return
-
-  public default void renderCube(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoCube, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
-    Code:
-       0: aload_1
-       1: aload_2
-       2: invokestatic  #205                // Method software/bernie/geckolib/util/RenderUtil.translateToPivotPoint:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoCube;)V
        5: aload_1
-       6: aload_2
-       7: invokestatic  #209                // Method software/bernie/geckolib/util/RenderUtil.rotateMatrixAroundCube:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoCube;)V
-      10: aload_1
-      11: aload_2
-      12: invokestatic  #212                // Method software/bernie/geckolib/util/RenderUtil.translateAwayFromPivotPoint:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoCube;)V
-      15: aload_1
-      16: invokevirtual #215                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
-      19: invokevirtual #219                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.normal:()Lorg/joml/Matrix3f;
-      22: astore        7
-      24: new           #225                // class org/joml/Matrix4f
-      27: dup
-      28: aload_1
-      29: invokevirtual #215                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
-      32: invokevirtual #227                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
-      35: invokespecial #231                // Method org/joml/Matrix4f."<init>":(Lorg/joml/Matrix4fc;)V
-      38: astore        8
-      40: aload_2
-      41: invokevirtual #235                // Method software/bernie/geckolib/cache/object/GeoCube.quads:()[Lsoftware/bernie/geckolib/cache/object/GeoQuad;
-      44: astore        9
-      46: aload         9
-      48: arraylength
-      49: istore        10
-      51: iconst_0
-      52: istore        11
-      54: iload         11
-      56: iload         10
-      58: if_icmpge     126
-      61: aload         9
-      63: iload         11
-      65: aaload
-      66: astore        12
-      68: aload         12
-      70: ifnonnull     76
-      73: goto          120
-      76: aload         7
-      78: new           #239                // class org/joml/Vector3f
-      81: dup
-      82: aload         12
-      84: invokevirtual #241                // Method software/bernie/geckolib/cache/object/GeoQuad.normal:()Lorg/joml/Vector3f;
-      87: invokespecial #246                // Method org/joml/Vector3f."<init>":(Lorg/joml/Vector3fc;)V
-      90: invokevirtual #249                // Method org/joml/Matrix3f.transform:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
-      93: astore        13
-      95: aload_2
-      96: aload         13
-      98: invokestatic  #255                // Method software/bernie/geckolib/util/RenderUtil.fixInvertedFlatCube:(Lsoftware/bernie/geckolib/cache/object/GeoCube;Lorg/joml/Vector3f;)V
-     101: aload_0
-     102: aload         12
-     104: aload         8
-     106: aload         13
-     108: aload_3
-     109: iload         4
-     111: iload         5
-     113: iload         6
-     115: invokeinterface #259,  8          // InterfaceMethod createVerticesOfQuad:(Lsoftware/bernie/geckolib/cache/object/GeoQuad;Lorg/joml/Matrix4f;Lorg/joml/Vector3f;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
-     120: iinc          11, 1
-     123: goto          54
-     126: return
+       6: putfield      #7                  // Field quads:[Lsoftware/bernie/geckolib/cache/object/GeoQuad;
+       9: aload_0
+      10: aload_2
+      11: putfield      #13                 // Field pivot:Lnet/minecraft/world/phys/Vec3;
+      14: aload_0
+      15: aload_3
+      16: putfield      #17                 // Field rotation:Lnet/minecraft/world/phys/Vec3;
+      19: aload_0
+      20: aload         4
+      22: putfield      #20                 // Field size:Lnet/minecraft/world/phys/Vec3;
+      25: aload_0
+      26: dload         5
+      28: putfield      #23                 // Field inflate:D
+      31: aload_0
+      32: iload         7
+      34: putfield      #27                 // Field mirror:Z
+      37: return
 
-  public default void createVerticesOfQuad(software.bernie.geckolib.cache.object.GeoQuad, org.joml.Matrix4f, org.joml.Vector3f, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
-    Code:
-       0: aload_1
-       1: invokevirtual #263                // Method software/bernie/geckolib/cache/object/GeoQuad.vertices:()[Lsoftware/bernie/geckolib/cache/object/GeoVertex;
-       4: astore        8
-       6: aload         8
-       8: arraylength
-       9: istore        9
-      11: iconst_0
-      12: istore        10
-      14: iload         10
-      16: iload         9
-      18: if_icmpge     120
-      21: aload         8
-      23: iload         10
-      25: aaload
-      26: astore        11
-      28: aload         11
-      30: invokevirtual #267                // Method software/bernie/geckolib/cache/object/GeoVertex.position:()Lorg/joml/Vector3f;
-      33: astore        12
-      35: aload_2
-      36: new           #272                // class org/joml/Vector4f
-      39: dup
-      40: aload         12
-      42: invokevirtual #274                // Method org/joml/Vector3f.x:()F
-      45: aload         12
-      47: invokevirtual #278                // Method org/joml/Vector3f.y:()F
-      50: aload         12
-      52: invokevirtual #281                // Method org/joml/Vector3f.z:()F
-      55: fconst_1
-      56: invokespecial #284                // Method org/joml/Vector4f."<init>":(FFFF)V
-      59: invokevirtual #287                // Method org/joml/Matrix4f.transform:(Lorg/joml/Vector4f;)Lorg/joml/Vector4f;
-      62: astore        13
-      64: aload         4
-      66: aload         13
-      68: invokevirtual #290                // Method org/joml/Vector4f.x:()F
-      71: aload         13
-      73: invokevirtual #291                // Method org/joml/Vector4f.y:()F
-      76: aload         13
-      78: invokevirtual #292                // Method org/joml/Vector4f.z:()F
-      81: iload         7
-      83: aload         11
-      85: invokevirtual #293                // Method software/bernie/geckolib/cache/object/GeoVertex.texU:()F
-      88: aload         11
-      90: invokevirtual #296                // Method software/bernie/geckolib/cache/object/GeoVertex.texV:()F
-      93: iload         6
-      95: iload         5
-      97: aload_3
-      98: invokevirtual #274                // Method org/joml/Vector3f.x:()F
-     101: aload_3
-     102: invokevirtual #278                // Method org/joml/Vector3f.y:()F
-     105: aload_3
-     106: invokevirtual #281                // Method org/joml/Vector3f.z:()F
-     109: invokeinterface #299,  12         // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(FFFIFFIIFFF)V
-     114: iinc          10, 1
-     117: goto          14
-     120: return
-
-  public abstract void fireCompileRenderLayersEvent();
-
-  public abstract boolean firePreRenderEvent(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, float, int);
-
-  public abstract void firePostRenderEvent(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, float, int);
-
-  public default void scaleModelForRender(float, float, com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, boolean, float, int, int);
-    Code:
-       0: iload         6
-       2: ifne          24
-       5: fload_1
-       6: fconst_1
-       7: fcmpl
-       8: ifne          17
-      11: fload_2
-      12: fconst_1
-      13: fcmpl
-      14: ifeq          24
-      17: aload_3
-      18: fload_1
-      19: fload_2
-      20: fload_1
-      21: invokevirtual #305                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
-      24: return
-
-  public abstract void updateAnimatedTextureFrame(T);
-
-  public default com.mojang.blaze3d.vertex.VertexConsumer checkAndRefreshBuffer(boolean, com.mojang.blaze3d.vertex.VertexConsumer, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.RenderType);
-    Code:
-       0: iload_1
-       1: ifeq          6
-       4: aload_2
-       5: areturn
-       6: aload_2
-       7: dup
-       8: invokestatic  #309                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
-      11: pop
-      12: astore        5
-      14: iconst_0
-      15: istore        6
-      17: aload         5
-      19: iload         6
-      21: invokedynamic #315,  0            // InvokeDynamic #0:typeSwitch:(Ljava/lang/Object;I)I
-      26: tableswitch   { // 0 to 2
-                     0: 52
-                     1: 84
-                     2: 134
-               default: 245
-          }
-      52: aload         5
-      54: checkcast     #319                // class com/mojang/blaze3d/vertex/BufferBuilder
-      57: astore        7
-      59: aload         7
-      61: getfield      #321                // Field com/mojang/blaze3d/vertex/BufferBuilder.building:Z
-      64: ifeq          73
-      67: iconst_1
-      68: istore        6
-      70: goto          17
-      73: aload_3
-      74: aload         4
-      76: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      81: goto          249
-      84: aload         5
-      86: checkcast     #325                // class net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator
-      89: astore        8
-      91: aload_0
-      92: aload         8
-      94: invokevirtual #327                // Method net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator.delegate:()Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      97: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     102: ifne          111
-     105: iconst_2
-     106: istore        6
-     108: goto          17
-     111: new           #325                // class net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator
-     114: dup
-     115: aload_3
-     116: aload         4
-     118: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     123: aload         8
-     125: invokevirtual #335                // Method net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator.color:()I
-     128: invokespecial #338                // Method net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator."<init>":(Lcom/mojang/blaze3d/vertex/VertexConsumer;I)V
-     131: goto          249
-     134: aload         5
-     136: checkcast     #341                // class com/mojang/blaze3d/vertex/VertexMultiConsumer$Double
-     139: astore        9
-     141: aload_0
-     142: aload         9
-     144: getfield      #343                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.first:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     147: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     152: ifne          175
-     155: aload_0
-     156: aload         9
-     158: getfield      #347                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.second:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     161: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     166: ifne          175
-     169: iconst_3
-     170: istore        6
-     172: goto          17
-     175: new           #341                // class com/mojang/blaze3d/vertex/VertexMultiConsumer$Double
-     178: dup
-     179: aload_0
-     180: aload         9
-     182: getfield      #343                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.first:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     185: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     190: ifeq          204
-     193: aload_3
-     194: aload         4
-     196: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     201: goto          209
-     204: aload         9
-     206: getfield      #343                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.first:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     209: aload_0
-     210: aload         9
-     212: getfield      #347                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.second:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     215: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     220: ifeq          234
-     223: aload_3
-     224: aload         4
-     226: invokeinterface #73,  2           // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     231: goto          239
-     234: aload         9
-     236: getfield      #347                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.second:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     239: invokespecial #350                // Method com/mojang/blaze3d/vertex/VertexMultiConsumer$Double."<init>":(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/VertexConsumer;)V
-     242: goto          249
-     245: aload_2
-     246: goto          249
-     249: areturn
-
-  private boolean bufferNeedsRefresh(com.mojang.blaze3d.vertex.VertexConsumer);
-    Code:
-       0: aload_1
-       1: dup
-       2: invokestatic  #309                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
-       5: pop
-       6: astore_2
-       7: iconst_0
-       8: istore_3
-       9: aload_2
-      10: iload_3
-      11: invokedynamic #315,  0            // InvokeDynamic #0:typeSwitch:(Ljava/lang/Object;I)I
-      16: tableswitch   { // 0 to 2
-                     0: 44
-                     1: 66
-                     2: 86
-               default: 128
-          }
-      44: aload_2
-      45: checkcast     #319                // class com/mojang/blaze3d/vertex/BufferBuilder
-      48: astore        4
-      50: aload         4
-      52: getfield      #321                // Field com/mojang/blaze3d/vertex/BufferBuilder.building:Z
-      55: ifne          62
-      58: iconst_1
-      59: goto          129
-      62: iconst_0
-      63: goto          129
-      66: aload_2
-      67: checkcast     #325                // class net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator
-      70: astore        5
-      72: aload_0
-      73: aload         5
-      75: invokevirtual #327                // Method net/minecraft/client/renderer/OutlineBufferSource$EntityOutlineGenerator.delegate:()Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      78: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-      83: goto          129
-      86: aload_2
-      87: checkcast     #341                // class com/mojang/blaze3d/vertex/VertexMultiConsumer$Double
-      90: astore        6
-      92: aload_0
-      93: aload         6
-      95: getfield      #343                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.first:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      98: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     103: ifne          120
-     106: aload_0
-     107: aload         6
-     109: getfield      #347                // Field com/mojang/blaze3d/vertex/VertexMultiConsumer$Double.second:Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     112: invokeinterface #331,  2          // InterfaceMethod bufferNeedsRefresh:(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Z
-     117: ifeq          124
-     120: iconst_1
-     121: goto          129
-     124: iconst_0
-     125: goto          129
-     128: iconst_0
-     129: ireturn
-}
-
-######## superbwarfare-0.8.9.2-mc1.21.1-c22d98c2.jar 1218165/9019824 41619226
-classes: com/atsuishio/superbwarfare/client/model/item/CustomGunModel.class com/atsuishio/superbwarfare/client/renderer/CustomGunRenderer.class com/atsuishio/superbwarfare/client/renderer/SimpleGunRenderer.class
-==== com/atsuishio/superbwarfare/client/model/item/CustomGunModel.class
-Compiled from "CustomGunModel.java"
-public abstract class com.atsuishio.superbwarfare.client.model.item.CustomGunModel<T extends com.atsuishio.superbwarfare.item.gun.GunGeoItem & software.bernie.geckolib.animatable.GeoAnimatable> extends software.bernie.geckolib.model.GeoModel<T> {
-  public net.minecraft.world.item.ItemStack gunItemStack;
-
-  public com.atsuishio.superbwarfare.client.model.item.CustomGunModel();
+  public final java.lang.String toString();
     Code:
        0: aload_0
-       1: invokespecial #1                  // Method software/bernie/geckolib/model/GeoModel."<init>":()V
-       4: return
+       1: invokedynamic #31,  0             // InvokeDynamic #0:toString:(Lsoftware/bernie/geckolib/cache/object/GeoCube;)Ljava/lang/String;
+       6: areturn
 
-  public net.minecraft.resources.ResourceLocation getAnimationResource(T);
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #35,  0             // InvokeDynamic #0:hashCode:(Lsoftware/bernie/geckolib/cache/object/GeoCube;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
     Code:
        0: aload_0
        1: aload_1
-       2: invokevirtual #7                  // Method getModel:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/ModelResource;
-       5: getfield      #13                 // Field com/atsuishio/superbwarfare/resource/ModelResource.animation:Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
+       2: invokedynamic #39,  0             // InvokeDynamic #0:equals:(Lsoftware/bernie/geckolib/cache/object/GeoCube;Ljava/lang/Object;)Z
+       7: ireturn
 
-  public net.minecraft.resources.ResourceLocation getModelResource(T);
+  public software.bernie.geckolib.cache.object.GeoQuad[] quads();
     Code:
        0: aload_0
-       1: aload_1
-       2: invokevirtual #7                  // Method getModel:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/ModelResource;
-       5: getfield      #19                 // Field com/atsuishio/superbwarfare/resource/ModelResource.model:Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
-
-  public net.minecraft.resources.ResourceLocation getTextureResource(T);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: invokevirtual #7                  // Method getModel:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/ModelResource;
-       5: getfield      #22                 // Field com/atsuishio/superbwarfare/resource/ModelResource.texture:Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
-
-  public net.minecraft.resources.ResourceLocation getLODModelResource(T);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: invokevirtual #7                  // Method getModel:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/ModelResource;
-       5: ldc           #27                 // int 2147483647
-       7: invokevirtual #28                 // Method com/atsuishio/superbwarfare/resource/ModelResource.getLODModel:(I)Lnet/minecraft/resources/ResourceLocation;
-      10: areturn
-
-  public net.minecraft.resources.ResourceLocation getLODTextureResource(T);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: invokevirtual #7                  // Method getModel:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/ModelResource;
-       5: ldc           #27                 // int 2147483647
-       7: invokevirtual #32                 // Method com/atsuishio/superbwarfare/resource/ModelResource.getLODTexture:(I)Lnet/minecraft/resources/ResourceLocation;
-      10: areturn
-
-  protected com.atsuishio.superbwarfare.resource.ModelResource getModel(T);
-    Code:
-       0: aload_0
-       1: getfield      #35                 // Field gunItemStack:Lnet/minecraft/world/item/ItemStack;
-       4: ifnull        34
-       7: aload_0
-       8: getfield      #35                 // Field gunItemStack:Lnet/minecraft/world/item/ItemStack;
-      11: invokevirtual #39                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
-      14: instanceof    #45                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-      17: ifeq          34
-      20: aload_0
-      21: getfield      #35                 // Field gunItemStack:Lnet/minecraft/world/item/ItemStack;
-      24: invokestatic  #47                 // Method com/atsuishio/superbwarfare/resource/gun/GunResource.from:(Lnet/minecraft/world/item/ItemStack;)Lcom/atsuishio/superbwarfare/resource/gun/GunResource;
-      27: invokevirtual #53                 // Method com/atsuishio/superbwarfare/resource/gun/GunResource.compute:()Lcom/atsuishio/superbwarfare/resource/gun/DefaultGunResource;
-      30: invokevirtual #57                 // Method com/atsuishio/superbwarfare/resource/gun/DefaultGunResource.getModel:()Lcom/atsuishio/superbwarfare/resource/ModelResource;
-      33: areturn
-      34: aload_0
-      35: aload_1
-      36: invokevirtual #62                 // Method getResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lcom/atsuishio/superbwarfare/resource/gun/DefaultGunResource;
-      39: invokevirtual #57                 // Method com/atsuishio/superbwarfare/resource/gun/DefaultGunResource.getModel:()Lcom/atsuishio/superbwarfare/resource/ModelResource;
-      42: areturn
-
-  protected com.atsuishio.superbwarfare.resource.gun.DefaultGunResource getResource(T);
-    Code:
-       0: aload_1
-       1: invokestatic  #66                 // Method com/atsuishio/superbwarfare/resource/gun/GunResource.getDefault:(Lnet/minecraft/world/item/Item;)Lcom/atsuishio/superbwarfare/resource/gun/DefaultGunResource;
+       1: getfield      #7                  // Field quads:[Lsoftware/bernie/geckolib/cache/object/GeoQuad;
        4: areturn
 
-  public void applyMolangQueries(software.bernie.geckolib.animation.AnimationState<T>, double);
-    Code:
-       0: invokestatic  #70                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
-       3: astore        4
-       5: ldc           #78                 // String query.life_time
-       7: dload_2
-       8: invokedynamic #80,  0             // InvokeDynamic #0:getAsDouble:(D)Ljava/util/function/DoubleSupplier;
-      13: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      16: aload         4
-      18: getfield      #88                 // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
-      21: ifnull        76
-      24: ldc           #92                 // String query.actor_count
-      26: aload         4
-      28: getfield      #88                 // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
-      31: dup
-      32: invokestatic  #94                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
-      35: pop
-      36: invokedynamic #100,  0            // InvokeDynamic #1:getAsDouble:(Lnet/minecraft/client/multiplayer/ClientLevel;)Ljava/util/function/DoubleSupplier;
-      41: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      44: ldc           #103                // String query.time_of_day
-      46: aload         4
-      48: invokedynamic #105,  0            // InvokeDynamic #2:getAsDouble:(Lnet/minecraft/client/Minecraft;)Ljava/util/function/DoubleSupplier;
-      53: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      56: ldc           #108                // String query.moon_phase
-      58: aload         4
-      60: getfield      #88                 // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
-      63: dup
-      64: invokestatic  #94                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
-      67: pop
-      68: invokedynamic #110,  0            // InvokeDynamic #3:getAsDouble:(Lnet/minecraft/client/multiplayer/ClientLevel;)Ljava/util/function/DoubleSupplier;
-      73: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      76: aload         4
-      78: getfield      #111                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
-      81: astore        5
-      83: aload         5
-      85: ifnonnull     93
-      88: aload_0
-      89: invokevirtual #115                // Method resetQueryValue:()V
-      92: return
-      93: aload         5
-      95: invokevirtual #118                // Method net/minecraft/client/player/LocalPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
-      98: astore        6
-     100: aload         6
-     102: invokevirtual #39                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
-     105: instanceof    #124                // class com/atsuishio/superbwarfare/item/gun/GunItem
-     108: ifne          116
-     111: aload_0
-     112: invokevirtual #115                // Method resetQueryValue:()V
-     115: return
-     116: aload_1
-     117: getstatic     #126                // Field software/bernie/geckolib/constant/DataTickets.ITEMSTACK:Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;
-     120: invokevirtual #132                // Method software/bernie/geckolib/animation/AnimationState.getData:(Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;)Ljava/lang/Object;
-     123: checkcast     #40                 // class net/minecraft/world/item/ItemStack
-     126: astore        7
-     128: aload         7
-     130: ifnull        147
-     133: aload         7
-     135: invokestatic  #138                // InterfaceMethod software/bernie/geckolib/animatable/GeoItem.getId:(Lnet/minecraft/world/item/ItemStack;)J
-     138: aload         6
-     140: invokestatic  #138                // InterfaceMethod software/bernie/geckolib/animatable/GeoItem.getId:(Lnet/minecraft/world/item/ItemStack;)J
-     143: lcmp
-     144: ifeq          152
-     147: aload_0
-     148: invokevirtual #115                // Method resetQueryValue:()V
-     151: return
-     152: aload_1
-     153: getstatic     #144                // Field software/bernie/geckolib/constant/DataTickets.ITEM_RENDER_PERSPECTIVE:Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;
-     156: invokevirtual #132                // Method software/bernie/geckolib/animation/AnimationState.getData:(Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;)Ljava/lang/Object;
-     159: getstatic     #147                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-     162: if_acmpeq     170
-     165: aload_0
-     166: invokevirtual #115                // Method resetQueryValue:()V
-     169: return
-     170: aload         6
-     172: invokestatic  #153                // Method com/atsuishio/superbwarfare/data/gun/GunData.from:(Lnet/minecraft/world/item/ItemStack;)Lcom/atsuishio/superbwarfare/data/gun/GunData;
-     175: astore        8
-     177: ldc           #160                // String query.sbw_is_empty
-     179: aload         8
-     181: invokedynamic #162,  0            // InvokeDynamic #4:getAsDouble:(Lcom/atsuishio/superbwarfare/data/gun/GunData;)Ljava/util/function/DoubleSupplier;
-     186: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-     189: ldc           #165                // String query.sbw_system_time
-     191: invokedynamic #167,  0            // InvokeDynamic #5:getAsDouble:()Ljava/util/function/DoubleSupplier;
-     196: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-     199: return
-
-  private static void set(java.lang.String, java.util.function.DoubleSupplier);
+  public net.minecraft.world.phys.Vec3 pivot();
     Code:
        0: aload_0
-       1: aload_1
-       2: invokestatic  #170                // Method software/bernie/geckolib/loading/math/MathParser.setVariable:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-       5: return
+       1: getfield      #13                 // Field pivot:Lnet/minecraft/world/phys/Vec3;
+       4: areturn
 
-  private void resetQueryValue();
-    Code:
-       0: ldc           #160                // String query.sbw_is_empty
-       2: invokedynamic #175,  0            // InvokeDynamic #6:getAsDouble:()Ljava/util/function/DoubleSupplier;
-       7: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      10: ldc           #165                // String query.sbw_system_time
-      12: invokedynamic #176,  0            // InvokeDynamic #7:getAsDouble:()Ljava/util/function/DoubleSupplier;
-      17: invokestatic  #84                 // Method set:(Ljava/lang/String;Ljava/util/function/DoubleSupplier;)V
-      20: return
-
-  public boolean shouldCancelRender(net.minecraft.world.item.ItemStack, software.bernie.geckolib.animation.AnimationState<T>);
-    Code:
-       0: aload_1
-       1: invokevirtual #39                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
-       4: instanceof    #124                // class com/atsuishio/superbwarfare/item/gun/GunItem
-       7: ifne          12
-      10: iconst_1
-      11: ireturn
-      12: aload_2
-      13: getstatic     #126                // Field software/bernie/geckolib/constant/DataTickets.ITEMSTACK:Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;
-      16: invokevirtual #132                // Method software/bernie/geckolib/animation/AnimationState.getData:(Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;)Ljava/lang/Object;
-      19: checkcast     #40                 // class net/minecraft/world/item/ItemStack
-      22: astore_3
-      23: aload_3
-      24: ifnull        39
-      27: aload_3
-      28: invokestatic  #138                // InterfaceMethod software/bernie/geckolib/animatable/GeoItem.getId:(Lnet/minecraft/world/item/ItemStack;)J
-      31: aload_1
-      32: invokestatic  #138                // InterfaceMethod software/bernie/geckolib/animatable/GeoItem.getId:(Lnet/minecraft/world/item/ItemStack;)J
-      35: lcmp
-      36: ifeq          41
-      39: iconst_1
-      40: ireturn
-      41: aload_2
-      42: getstatic     #144                // Field software/bernie/geckolib/constant/DataTickets.ITEM_RENDER_PERSPECTIVE:Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;
-      45: invokevirtual #132                // Method software/bernie/geckolib/animation/AnimationState.getData:(Lsoftware/bernie/geckolib/constant/dataticket/DataTicket;)Ljava/lang/Object;
-      48: getstatic     #147                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-      51: if_acmpeq     58
-      54: iconst_1
-      55: goto          59
-      58: iconst_0
-      59: ireturn
-
-  public net.minecraft.resources.ResourceLocation getAnimationResource(software.bernie.geckolib.animatable.GeoAnimatable);
+  public net.minecraft.world.phys.Vec3 rotation();
     Code:
        0: aload_0
-       1: aload_1
-       2: checkcast     #45                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: invokevirtual #177                // Method getAnimationResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
+       1: getfield      #17                 // Field rotation:Lnet/minecraft/world/phys/Vec3;
+       4: areturn
 
-  public net.minecraft.resources.ResourceLocation getTextureResource(software.bernie.geckolib.animatable.GeoAnimatable);
+  public net.minecraft.world.phys.Vec3 size();
     Code:
        0: aload_0
-       1: aload_1
-       2: checkcast     #45                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: invokevirtual #181                // Method getTextureResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
+       1: getfield      #20                 // Field size:Lnet/minecraft/world/phys/Vec3;
+       4: areturn
 
-  public net.minecraft.resources.ResourceLocation getModelResource(software.bernie.geckolib.animatable.GeoAnimatable);
+  public double inflate();
     Code:
        0: aload_0
-       1: aload_1
-       2: checkcast     #45                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: invokevirtual #184                // Method getModelResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
+       1: getfield      #23                 // Field inflate:D
+       4: dreturn
 
-  private static double lambda$resetQueryValue$4();
-    Code:
-       0: dconst_0
-       1: dreturn
-
-  private static double lambda$resetQueryValue$3();
-    Code:
-       0: dconst_0
-       1: dreturn
-
-  private static double lambda$applyMolangQueries$2(com.atsuishio.superbwarfare.data.gun.GunData);
+  public boolean mirror();
     Code:
        0: aload_0
-       1: getfield      #187                // Field com/atsuishio/superbwarfare/data/gun/GunData.isEmpty:Lcom/atsuishio/superbwarfare/data/gun/value/BooleanValue;
-       4: invokevirtual #191                // Method com/atsuishio/superbwarfare/data/gun/value/BooleanValue.get:()Ljava/lang/Boolean;
-       7: invokevirtual #197                // Method java/lang/Boolean.booleanValue:()Z
-      10: ifeq          17
-      13: dconst_1
-      14: goto          18
-      17: dconst_0
-      18: dreturn
-
-  private static double lambda$applyMolangQueries$1(net.minecraft.client.Minecraft);
-    Code:
-       0: aload_0
-       1: getfield      #88                 // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
-       4: invokevirtual #203                // Method net/minecraft/client/multiplayer/ClientLevel.getDayTime:()J
-       7: l2f
-       8: ldc           #209                // float 24000.0f
-      10: fdiv
-      11: f2d
-      12: dreturn
-
-  private static double lambda$applyMolangQueries$0(double);
-    Code:
-       0: dload_0
-       1: ldc2_w        #210                // double 20.0d
-       4: ddiv
-       5: dreturn
+       1: getfield      #27                 // Field mirror:Z
+       4: ireturn
 }
 
-==== com/atsuishio/superbwarfare/client/renderer/CustomGunRenderer.class
-Compiled from "CustomGunRenderer.java"
-public class com.atsuishio.superbwarfare.client.renderer.CustomGunRenderer<T extends com.atsuishio.superbwarfare.item.gun.GunGeoItem & software.bernie.geckolib.animatable.GeoAnimatable> extends software.bernie.geckolib.renderer.GeoItemRenderer<T> {
-  public static final float SCALE_RECIPROCAL;
-
-  protected T animatable;
-
-  protected boolean renderArms;
-
-  protected net.minecraft.client.renderer.MultiBufferSource currentBuffer;
-
-  protected net.minecraft.client.renderer.RenderType renderType;
-
-  public com.atsuishio.superbwarfare.client.renderer.CustomGunRenderer(software.bernie.geckolib.model.GeoModel<T>);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: invokespecial #1                  // Method software/bernie/geckolib/renderer/GeoItemRenderer."<init>":(Lsoftware/bernie/geckolib/model/GeoModel;)V
-       5: aload_0
-       6: iconst_0
-       7: putfield      #7                  // Field renderArms:Z
-      10: return
-
-  public void preRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: getfield      #13                 // Field model:Lsoftware/bernie/geckolib/model/GeoModel;
-       4: astore        12
-       6: aload         12
-       8: instanceof    #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      11: ifeq          30
-      14: aload         12
-      16: checkcast     #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      19: astore        11
-      21: aload         11
-      23: aload_0
-      24: getfield      #19                 // Field currentItemStack:Lnet/minecraft/world/item/ItemStack;
-      27: putfield      #23                 // Field com/atsuishio/superbwarfare/client/model/item/CustomGunModel.gunItemStack:Lnet/minecraft/world/item/ItemStack;
-      30: aload_0
-      31: aload_1
-      32: aload_2
-      33: aload_3
-      34: aload         4
-      36: aload         5
-      38: iload         6
-      40: fload         7
-      42: iload         8
-      44: iload         9
-      46: iload         10
-      48: invokespecial #26                 // Method software/bernie/geckolib/renderer/GeoItemRenderer.preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/Item;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      51: return
-
-  public void actuallyRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload         5
-       3: putfield      #30                 // Field currentBuffer:Lnet/minecraft/client/renderer/MultiBufferSource;
-       6: aload_0
-       7: aload         4
-       9: putfield      #34                 // Field renderType:Lnet/minecraft/client/renderer/RenderType;
-      12: aload_0
-      13: aload_2
-      14: putfield      #38                 // Field animatable:Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;
-      17: aload_0
-      18: aload_1
-      19: aload_2
-      20: aload_3
-      21: aload         4
-      23: aload         5
-      25: aload         6
-      27: iload         7
-      29: fload         8
-      31: iload         9
-      33: iload         10
-      35: iload         11
-      37: invokespecial #42                 // Method software/bernie/geckolib/renderer/GeoItemRenderer.actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/Item;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      40: aload_0
-      41: getfield      #7                  // Field renderArms:Z
-      44: ifeq          52
-      47: aload_0
-      48: iconst_0
-      49: putfield      #7                  // Field renderArms:Z
-      52: return
-
-  public net.minecraft.client.renderer.RenderType getRenderType(T, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
-    Code:
-       0: aload_2
-       1: ifnonnull     8
-       4: getstatic     #46                 // Field net/minecraft/client/renderer/RenderType.TRANSLUCENT:Lnet/minecraft/client/renderer/RenderType;
-       7: areturn
-       8: aload_2
-       9: invokestatic  #51                 // Method net/minecraft/client/renderer/RenderType.entityTranslucent:(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;
-      12: areturn
-
-  public net.minecraft.resources.ResourceLocation getTextureLocation(T);
-    Code:
-       0: aload_0
-       1: invokevirtual #55                 // Method getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-       4: astore_2
-       5: aload_0
-       6: getfield      #59                 // Field renderPerspective:Lnet/minecraft/world/item/ItemDisplayContext;
-       9: getstatic     #63                 // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-      12: if_acmpeq     54
-      15: getstatic     #68                 // Field com/atsuishio/superbwarfare/config/client/DisplayConfig.ENABLE_GUN_LOD:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
-      18: invokevirtual #74                 // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
-      21: checkcast     #80                 // class java/lang/Boolean
-      24: invokevirtual #82                 // Method java/lang/Boolean.booleanValue:()Z
-      27: ifeq          54
-      30: aload_2
-      31: instanceof    #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      34: ifeq          54
-      37: aload_2
-      38: checkcast     #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      41: astore_3
-      42: invokestatic  #86                 // Method com/atsuishio/superbwarfare/tools/RenderDistanceHelper.isInGui:()Z
-      45: ifne          54
-      48: aload_3
-      49: aload_1
-      50: invokevirtual #91                 // Method com/atsuishio/superbwarfare/client/model/item/CustomGunModel.getLODTextureResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-      53: areturn
-      54: aload_2
-      55: aload_1
-      56: aconst_null
-      57: invokevirtual #95                 // Method software/bernie/geckolib/model/GeoModel.getTextureResource:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/renderer/GeoRenderer;)Lnet/minecraft/resources/ResourceLocation;
-      60: areturn
-
-  public void defaultRender(com.mojang.blaze3d.vertex.PoseStack, T, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.RenderType, com.mojang.blaze3d.vertex.VertexConsumer, float, float, int);
-    Code:
-       0: aload_1
-       1: invokevirtual #101                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-       4: aload_0
-       5: aload_2
-       6: fload         7
-       8: iload         8
-      10: invokevirtual #107                // Method getRenderColor:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;FI)Lsoftware/bernie/geckolib/util/Color;
-      13: astore        9
-      15: aload_0
-      16: aload_2
-      17: fconst_0
-      18: fload         7
-      20: invokevirtual #111                // Method getPackedOverlay:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;FF)I
-      23: istore        10
-      25: aload_0
-      26: invokevirtual #55                 // Method getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
-      29: astore        12
-      31: aload_0
-      32: getfield      #59                 // Field renderPerspective:Lnet/minecraft/world/item/ItemDisplayContext;
-      35: getstatic     #63                 // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-      38: if_acmpeq     88
-      41: getstatic     #68                 // Field com/atsuishio/superbwarfare/config/client/DisplayConfig.ENABLE_GUN_LOD:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
-      44: invokevirtual #74                 // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
-      47: checkcast     #80                 // class java/lang/Boolean
-      50: invokevirtual #82                 // Method java/lang/Boolean.booleanValue:()Z
-      53: ifeq          88
-      56: aload         12
-      58: instanceof    #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      61: ifeq          88
-      64: aload         12
-      66: checkcast     #17                 // class com/atsuishio/superbwarfare/client/model/item/CustomGunModel
-      69: astore        13
-      71: invokestatic  #86                 // Method com/atsuishio/superbwarfare/tools/RenderDistanceHelper.isInGui:()Z
-      74: ifne          88
-      77: aload         13
-      79: aload_2
-      80: invokevirtual #115                // Method com/atsuishio/superbwarfare/client/model/item/CustomGunModel.getLODModelResource:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-      83: astore        11
-      85: goto          97
-      88: aload         12
-      90: aload_2
-      91: aconst_null
-      92: invokevirtual #118                // Method software/bernie/geckolib/model/GeoModel.getModelResource:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/renderer/GeoRenderer;)Lnet/minecraft/resources/ResourceLocation;
-      95: astore        11
-      97: aload         11
-      99: ifnonnull     107
-     102: aload_1
-     103: invokevirtual #121                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     106: return
-     107: aload         12
-     109: aload         11
-     111: invokevirtual #124                // Method software/bernie/geckolib/model/GeoModel.getBakedModel:(Lnet/minecraft/resources/ResourceLocation;)Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;
-     114: astore        13
-     116: aload         4
-     118: ifnonnull     136
-     121: aload_0
-     122: aload_2
-     123: aload_0
-     124: aload_2
-     125: invokevirtual #128                // Method getTextureLocation:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-     128: aload_3
-     129: fload         7
-     131: invokevirtual #131                // Method getRenderType:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/MultiBufferSource;F)Lnet/minecraft/client/renderer/RenderType;
-     134: astore        4
-     136: aload         4
-     138: ifnonnull     146
-     141: aload_1
-     142: invokevirtual #121                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     145: return
-     146: aload         5
-     148: ifnonnull     161
-     151: aload_3
-     152: aload         4
-     154: invokeinterface #135,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-     159: astore        5
-     161: aload_0
-     162: aload_1
-     163: aload_2
-     164: aload         13
-     166: aload_3
-     167: aload         5
-     169: iconst_0
-     170: fload         7
-     172: iload         8
-     174: iload         10
-     176: aload         9
-     178: invokevirtual #141                // Method software/bernie/geckolib/util/Color.argbInt:()I
-     181: invokevirtual #147                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     184: aload_0
-     185: aload_1
-     186: aload         13
-     188: aload_3
-     189: fload         7
-     191: iload         8
-     193: invokevirtual #150                // Method firePreRenderEvent:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;FI)Z
-     196: ifeq          303
-     199: aload_0
-     200: aload_1
-     201: aload_2
-     202: aload         13
-     204: aload         4
-     206: aload_3
-     207: aload         5
-     209: iload         8
-     211: i2f
-     212: iload         8
-     214: iload         10
-     216: invokevirtual #154                // Method preApplyRenderLayers:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FII)V
-     219: aload_0
-     220: aload_1
-     221: aload_2
-     222: aload         13
-     224: aload         4
-     226: aload_3
-     227: aload         5
-     229: iconst_0
-     230: fload         7
-     232: iload         8
-     234: iload         10
-     236: aload         9
-     238: invokevirtual #141                // Method software/bernie/geckolib/util/Color.argbInt:()I
-     241: invokevirtual #158                // Method actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     244: aload_0
-     245: aload         13
-     247: aload_1
-     248: aload_3
-     249: aload_2
-     250: aload         4
-     252: aload         5
-     254: fload         7
-     256: iload         8
-     258: iload         10
-     260: aload         9
-     262: invokevirtual #141                // Method software/bernie/geckolib/util/Color.argbInt:()I
-     265: invokevirtual #161                // Method renderIlluminatedBones:(Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lnet/minecraft/client/renderer/RenderType;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-     268: aload_0
-     269: aload_1
-     270: aload_2
-     271: aload         13
-     273: aload_3
-     274: aload         5
-     276: iconst_0
-     277: fload         7
-     279: iload         8
-     281: iload         10
-     283: aload         9
-     285: invokevirtual #141                // Method software/bernie/geckolib/util/Color.argbInt:()I
-     288: invokevirtual #165                // Method postRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     291: aload_0
-     292: aload_1
-     293: aload         13
-     295: aload_3
-     296: fload         7
-     298: iload         8
-     300: invokevirtual #169                // Method firePostRenderEvent:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;FI)V
-     303: aload_1
-     304: invokevirtual #121                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     307: aload_0
-     308: aload_1
-     309: aload_2
-     310: aload         13
-     312: aload_3
-     313: aload         5
-     315: fload         7
-     317: iload         8
-     319: iload         10
-     321: aload         9
-     323: invokevirtual #141                // Method software/bernie/geckolib/util/Color.argbInt:()I
-     326: invokevirtual #173                // Method renderFinal:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-     329: return
-
-  public void renderIlluminatedBones(software.bernie.geckolib.cache.object.BakedGeoModel, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, T, net.minecraft.client.renderer.RenderType, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int, int);
-    Code:
-       0: aload_2
-       1: invokevirtual #101                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-       4: aload_0
-       5: aload_2
-       6: aload         4
-       8: aload_1
-       9: aload_3
-      10: aload         6
-      12: iconst_1
-      13: fload         7
-      15: iload         8
-      17: iload         9
-      19: iload         10
-      21: invokevirtual #147                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      24: aload_0
-      25: new           #177                // class org/joml/Matrix4f
-      28: dup
-      29: aload_2
-      30: invokevirtual #179                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
-      33: invokevirtual #183                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
-      36: invokespecial #189                // Method org/joml/Matrix4f."<init>":(Lorg/joml/Matrix4fc;)V
-      39: putfield      #192                // Field modelRenderTranslations:Lorg/joml/Matrix4f;
-      42: aload_0
-      43: aload         4
-      45: invokevirtual #196                // Method updateAnimatedTextureFrame:(Lnet/minecraft/world/item/Item;)V
-      48: aload_1
-      49: invokevirtual #200                // Method software/bernie/geckolib/cache/object/BakedGeoModel.topLevelBones:()Ljava/util/List;
-      52: invokeinterface #206,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      57: astore        11
-      59: aload         11
-      61: invokeinterface #212,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      66: ifeq          106
-      69: aload         11
-      71: invokeinterface #217,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      76: checkcast     #220                // class software/bernie/geckolib/cache/object/GeoBone
-      79: astore        12
-      81: aload_0
-      82: aload_2
-      83: aload         4
-      85: aload         12
-      87: aload         5
-      89: aload_3
-      90: aload         6
-      92: fload         7
-      94: iload         8
-      96: iload         9
-      98: iload         10
-     100: invokevirtual #222                // Method illuminatedRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-     103: goto          59
-     106: aload_0
-     107: aload_2
-     108: aload         4
-     110: aload_1
-     111: aload_3
-     112: aload         6
-     114: iconst_1
-     115: fload         7
-     117: iload         8
-     119: iload         9
-     121: iload         10
-     123: invokevirtual #165                // Method postRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     126: aload_2
-     127: invokevirtual #121                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     130: return
-
-  public void illuminatedRender(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int, int);
-    Code:
-       0: aload_3
-       1: invokevirtual #226                // Method software/bernie/geckolib/cache/object/GeoBone.isTrackingMatrices:()Z
-       4: ifeq          49
-       7: new           #177                // class org/joml/Matrix4f
-      10: dup
-      11: aload_1
-      12: invokevirtual #179                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
-      15: invokevirtual #183                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
-      18: invokespecial #189                // Method org/joml/Matrix4f."<init>":(Lorg/joml/Matrix4fc;)V
-      21: astore        11
-      23: aload_3
-      24: aload         11
-      26: aload_0
-      27: getfield      #192                // Field modelRenderTranslations:Lorg/joml/Matrix4f;
-      30: invokestatic  #229                // Method software/bernie/geckolib/util/RenderUtil.invertAndMultiplyMatrices:(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
-      33: invokevirtual #235                // Method software/bernie/geckolib/cache/object/GeoBone.setModelSpaceMatrix:(Lorg/joml/Matrix4f;)V
-      36: aload_3
-      37: aload         11
-      39: aload_0
-      40: getfield      #239                // Field itemRenderTranslations:Lorg/joml/Matrix4f;
-      43: invokestatic  #229                // Method software/bernie/geckolib/util/RenderUtil.invertAndMultiplyMatrices:(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
-      46: invokevirtual #242                // Method software/bernie/geckolib/cache/object/GeoBone.setLocalSpaceMatrix:(Lorg/joml/Matrix4f;)V
-      49: aload_1
-      50: invokevirtual #101                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
-      53: aload_1
-      54: aload_3
-      55: invokestatic  #245                // Method software/bernie/geckolib/util/RenderUtil.prepMatrixForBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
-      58: aload_3
-      59: invokevirtual #249                // Method software/bernie/geckolib/cache/object/GeoBone.getName:()Ljava/lang/String;
-      62: ldc           #253                // String _illuminated
-      64: invokevirtual #255                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
-      67: ifeq          106
-      70: aload_0
-      71: aload_1
-      72: aload_3
-      73: aload         5
-      75: getstatic     #261                // Field com/atsuishio/superbwarfare/client/renderer/ModRenderTypes.ILLUMINATED:Ljava/util/function/Function;
-      78: aload_0
-      79: aload_2
-      80: invokevirtual #128                // Method getTextureLocation:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-      83: invokeinterface #267,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
-      88: checkcast     #47                 // class net/minecraft/client/renderer/RenderType
-      91: invokeinterface #135,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
-      96: iload         8
-      98: getstatic     #273                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
-     101: iload         10
-     103: invokevirtual #279                // Method renderCubesOfBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
-     106: aload_0
-     107: aload_1
-     108: aload_2
-     109: aload_3
-     110: aload         4
-     112: aload         5
-     114: aload         6
-     116: fload         7
-     118: iload         8
-     120: iload         9
-     122: iload         10
-     124: invokevirtual #283                // Method illuminatedRenderChildBones:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-     127: aload_1
-     128: invokevirtual #121                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
-     131: return
-
-  public void illuminatedRenderChildBones(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, float, int, int, int);
-    Code:
-       0: aload_3
-       1: invokevirtual #286                // Method software/bernie/geckolib/cache/object/GeoBone.isHidingChildren:()Z
-       4: ifeq          8
-       7: return
-       8: aload_3
-       9: invokevirtual #289                // Method software/bernie/geckolib/cache/object/GeoBone.getChildBones:()Ljava/util/List;
-      12: invokeinterface #206,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      17: astore        11
-      19: aload         11
-      21: invokeinterface #212,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
-      26: ifeq          66
-      29: aload         11
-      31: invokeinterface #217,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      36: checkcast     #220                // class software/bernie/geckolib/cache/object/GeoBone
-      39: astore        12
-      41: aload_0
-      42: aload_1
-      43: aload_2
-      44: aload         12
-      46: aload         4
-      48: aload         5
-      50: aload         6
-      52: fload         7
-      54: iload         8
-      56: iload         9
-      58: iload         10
-      60: invokevirtual #222                // Method illuminatedRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;FIII)V
-      63: goto          19
-      66: return
-
-  public void actuallyRender(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.Item, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: aload         6
-      13: iload         7
-      15: fload         8
-      17: iload         9
-      19: iload         10
-      21: iload         11
-      23: invokevirtual #158                // Method actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      26: return
-
-  public void preRender(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.Item, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: iload         6
-      13: fload         7
-      15: iload         8
-      17: iload         9
-      19: iload         10
-      21: invokevirtual #147                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      24: return
-
-  public net.minecraft.resources.ResourceLocation getTextureLocation(net.minecraft.world.item.Item);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: invokevirtual #128                // Method getTextureLocation:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
-
-  public void preRender(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.animatable.GeoAnimatable, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: iload         6
-      13: fload         7
-      15: iload         8
-      17: iload         9
-      19: iload         10
-      21: invokevirtual #147                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      24: return
-
-  public void actuallyRender(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.animatable.GeoAnimatable, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: aload         6
-      13: iload         7
-      15: fload         8
-      17: iload         9
-      19: iload         10
-      21: iload         11
-      23: invokevirtual #158                // Method actuallyRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      26: return
-
-  public void defaultRender(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.animatable.GeoAnimatable, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.RenderType, com.mojang.blaze3d.vertex.VertexConsumer, float, float, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: fload         6
-      13: fload         7
-      15: iload         8
-      17: invokevirtual #294                // Method defaultRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/RenderType;Lcom/mojang/blaze3d/vertex/VertexConsumer;FFI)V
-      20: return
-
-  public net.minecraft.client.renderer.RenderType getRenderType(software.bernie.geckolib.animatable.GeoAnimatable, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: aload_2
-       6: aload_3
-       7: fload         4
-       9: invokevirtual #131                // Method getRenderType:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/MultiBufferSource;F)Lnet/minecraft/client/renderer/RenderType;
-      12: areturn
-
-  public net.minecraft.resources.ResourceLocation getTextureLocation(software.bernie.geckolib.animatable.GeoAnimatable);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: checkcast     #292                // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       5: invokevirtual #128                // Method getTextureLocation:(Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;)Lnet/minecraft/resources/ResourceLocation;
-       8: areturn
-}
-
-==== com/atsuishio/superbwarfare/client/renderer/SimpleGunRenderer.class
-Compiled from "SimpleGunRenderer.java"
-public class com.atsuishio.superbwarfare.client.renderer.SimpleGunRenderer<T extends com.atsuishio.superbwarfare.item.gun.GunGeoItem & software.bernie.geckolib.animatable.GeoAnimatable> extends com.atsuishio.superbwarfare.client.renderer.CustomGunRenderer<T> {
-  public com.atsuishio.superbwarfare.client.renderer.SimpleGunRenderer(software.bernie.geckolib.model.GeoModel<T>);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: invokespecial #1                  // Method com/atsuishio/superbwarfare/client/renderer/CustomGunRenderer."<init>":(Lsoftware/bernie/geckolib/model/GeoModel;)V
-       5: return
-
-  public void renderRecursively(com.mojang.blaze3d.vertex.PoseStack, T, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
-       3: astore        12
-       5: aload_3
-       6: invokevirtual #13                 // Method software/bernie/geckolib/cache/object/GeoBone.getName:()Ljava/lang/String;
-       9: astore        13
-      11: iconst_0
-      12: istore        14
-      14: aload         13
-      16: ldc           #19                 // String Lefthand
-      18: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
-      21: ifne          34
-      24: aload         13
-      26: ldc           #27                 // String Righthand
-      28: invokevirtual #21                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
-      31: ifeq          45
-      34: aload_3
-      35: iconst_1
-      36: invokevirtual #29                 // Method software/bernie/geckolib/cache/object/GeoBone.setHidden:(Z)V
-      39: iconst_1
-      40: istore        14
-      42: goto          50
-      45: aload_3
-      46: iconst_0
-      47: invokevirtual #29                 // Method software/bernie/geckolib/cache/object/GeoBone.setHidden:(Z)V
-      50: aload         12
-      52: getfield      #33                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
-      55: astore        15
-      57: aload         15
-      59: ifnonnull     63
-      62: return
-      63: aload         15
-      65: invokevirtual #37                 // Method net/minecraft/client/player/LocalPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
-      68: astore        16
-      70: aload         16
-      72: invokestatic  #43                 // InterfaceMethod software/bernie/geckolib/animatable/GeoItem.getId:(Lnet/minecraft/world/item/ItemStack;)J
-      75: aload_0
-      76: aload_2
-      77: invokevirtual #49                 // Method getInstanceId:(Lnet/minecraft/world/item/Item;)J
-      80: lcmp
-      81: ifne          117
-      84: aload_0
-      85: getfield      #55                 // Field renderPerspective:Lnet/minecraft/world/item/ItemDisplayContext;
-      88: getstatic     #59                 // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-      91: if_acmpeq     104
-      94: aload_0
-      95: getfield      #55                 // Field renderPerspective:Lnet/minecraft/world/item/ItemDisplayContext;
-      98: getstatic     #64                 // Field net/minecraft/world/item/ItemDisplayContext.THIRD_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
-     101: if_acmpne     117
-     104: aload         13
-     106: aload_1
-     107: aload         16
-     109: aload_3
-     110: aload         5
-     112: iload         9
-     114: invokestatic  #67                 // Method com/atsuishio/superbwarfare/client/animation/AnimationHelper.handleShootFlare:(Ljava/lang/String;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
-     117: iload         14
-     119: ifeq          160
-     122: aload         16
-     124: invokevirtual #73                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
-     127: instanceof    #79                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-     130: ifeq          160
-     133: aload         15
-     135: aload_0
-     136: getfield      #55                 // Field renderPerspective:Lnet/minecraft/world/item/ItemDisplayContext;
-     139: aload_1
-     140: aload         13
-     142: aload_3
-     143: aload         5
-     145: aload         4
-     147: iload         9
-     149: aload         16
-     151: invokestatic  #81                 // Method com/atsuishio/superbwarfare/resource/gun/GunResource.compute:(Lnet/minecraft/world/item/ItemStack;)Lcom/atsuishio/superbwarfare/resource/gun/DefaultGunResource;
-     154: getfield      #87                 // Field com/atsuishio/superbwarfare/resource/gun/DefaultGunResource.useOldHandRenderer:Z
-     157: invokestatic  #93                 // Method com/atsuishio/superbwarfare/client/animation/AnimationHelper.renderArms:(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/lang/String;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/Rende
-     160: aload_0
-     161: aload_1
-     162: aload_2
-     163: aload_3
-     164: aload         4
-     166: aload         5
-     168: aload         6
-     170: iload         7
-     172: fload         8
-     174: iload         9
-     176: iload         10
-     178: iload         11
-     180: invokespecial #97                 // Method com/atsuishio/superbwarfare/client/renderer/CustomGunRenderer.renderRecursively:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/Item;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-     183: return
-
-  public void renderRecursively(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.Item, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #79                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: aload         6
-      13: iload         7
-      15: fload         8
-      17: iload         9
-      19: iload         10
-      21: iload         11
-      23: invokevirtual #101                // Method renderRecursively:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      26: return
-
-  public void renderRecursively(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.animatable.GeoAnimatable, software.bernie.geckolib.cache.object.GeoBone, net.minecraft.client.renderer.RenderType, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
-    Code:
-       0: aload_0
-       1: aload_1
-       2: aload_2
-       3: checkcast     #79                 // class com/atsuishio/superbwarfare/item/gun/GunGeoItem
-       6: aload_3
-       7: aload         4
-       9: aload         5
-      11: aload         6
-      13: iload         7
-      15: fload         8
-      17: iload         9
-      19: iload         10
-      21: iload         11
-      23: invokevirtual #101                // Method renderRecursively:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/atsuishio/superbwarfare/item/gun/GunGeoItem;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
-      26: return
-}
-
-######## fancymenu_neoforge_3.9.14_MC_1.21.1.jar 367706/9002957 25922080
-classes: de/keksuccino/fancymenu/mixin/mixins/common/client/MixinPoseStack.class
-==== de/keksuccino/fancymenu/mixin/mixins/common/client/MixinPoseStack.class
-Compiled from "MixinPoseStack.java"
-public class de.keksuccino.fancymenu.mixin.mixins.common.client.MixinPoseStack {
-  private final java.util.Deque<java.lang.Float> renderScaleStack_FancyMenu;
-
-  private final java.util.Deque<de.keksuccino.fancymenu.util.rendering.RenderTranslationUtil$TranslationState> renderTranslationStack_FancyMenu;
-
-  private final java.util.Deque<de.keksuccino.fancymenu.util.rendering.RenderRotationUtil$RotationState> renderRotationStack_FancyMenu;
-
-  public de.keksuccino.fancymenu.mixin.mixins.common.client.MixinPoseStack();
+==== software/bernie/geckolib/util/RenderUtil.class
+Compiled from "RenderUtil.java"
+public final class software.bernie.geckolib.util.RenderUtil {
+  public software.bernie.geckolib.util.RenderUtil();
     Code:
        0: aload_0
        1: invokespecial #1                  // Method java/lang/Object."<init>":()V
-       4: aload_0
-       5: new           #7                  // class java/util/ArrayDeque
-       8: dup
-       9: invokespecial #9                  // Method java/util/ArrayDeque."<init>":()V
-      12: putfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-      15: aload_0
-      16: new           #7                  // class java/util/ArrayDeque
-      19: dup
-      20: invokespecial #9                  // Method java/util/ArrayDeque."<init>":()V
-      23: putfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
+       4: return
+
+  public static void translateMatrixToBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #7                  // Method software/bernie/geckolib/cache/object/GeoBone.getPosX:()F
+       5: fneg
+       6: ldc           #13                 // float 16.0f
+       8: fdiv
+       9: aload_1
+      10: invokevirtual #14                 // Method software/bernie/geckolib/cache/object/GeoBone.getPosY:()F
+      13: ldc           #13                 // float 16.0f
+      15: fdiv
+      16: aload_1
+      17: invokevirtual #17                 // Method software/bernie/geckolib/cache/object/GeoBone.getPosZ:()F
+      20: ldc           #13                 // float 16.0f
+      22: fdiv
+      23: invokevirtual #20                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      26: return
+
+  public static void rotateMatrixAroundBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #26                 // Method software/bernie/geckolib/cache/object/GeoBone.getRotZ:()F
+       5: f2d
+       6: aload_1
+       7: invokevirtual #29                 // Method software/bernie/geckolib/cache/object/GeoBone.getRotY:()F
+      10: f2d
+      11: aload_1
+      12: invokevirtual #32                 // Method software/bernie/geckolib/cache/object/GeoBone.getRotX:()F
+      15: f2d
+      16: invokestatic  #35                 // Method optionalRotateZYX:(Lcom/mojang/blaze3d/vertex/PoseStack;DDD)V
+      19: return
+
+  public static void rotateMatrixAroundCube(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoCube);
+    Code:
+       0: aload_1
+       1: invokevirtual #41                 // Method software/bernie/geckolib/cache/object/GeoCube.rotation:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_2
+       5: aload_0
+       6: new           #47                 // class org/joml/Quaternionf
+       9: dup
+      10: invokespecial #49                 // Method org/joml/Quaternionf."<init>":()V
+      13: fconst_0
+      14: fconst_0
+      15: aload_2
+      16: invokevirtual #50                 // Method net/minecraft/world/phys/Vec3.z:()D
+      19: d2f
+      20: invokevirtual #56                 // Method org/joml/Quaternionf.rotationXYZ:(FFF)Lorg/joml/Quaternionf;
+      23: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
       26: aload_0
-      27: new           #7                  // class java/util/ArrayDeque
+      27: new           #47                 // class org/joml/Quaternionf
       30: dup
-      31: invokespecial #9                  // Method java/util/ArrayDeque."<init>":()V
-      34: putfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      37: return
+      31: invokespecial #49                 // Method org/joml/Quaternionf."<init>":()V
+      34: fconst_0
+      35: aload_2
+      36: invokevirtual #64                 // Method net/minecraft/world/phys/Vec3.y:()D
+      39: d2f
+      40: fconst_0
+      41: invokevirtual #56                 // Method org/joml/Quaternionf.rotationXYZ:(FFF)Lorg/joml/Quaternionf;
+      44: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+      47: aload_0
+      48: new           #47                 // class org/joml/Quaternionf
+      51: dup
+      52: invokespecial #49                 // Method org/joml/Quaternionf."<init>":()V
+      55: aload_2
+      56: invokevirtual #67                 // Method net/minecraft/world/phys/Vec3.x:()D
+      59: d2f
+      60: fconst_0
+      61: fconst_0
+      62: invokevirtual #56                 // Method org/joml/Quaternionf.rotationXYZ:(FFF)Lorg/joml/Quaternionf;
+      65: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+      68: return
 
-  private void after_pushPose_FancyMenu(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+  public static void scaleMatrixForBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
     Code:
        0: aload_0
-       1: invokevirtual #22                 // Method ensureRenderScaleStackInitialized_FancyMenu:()V
-       4: aload_0
-       5: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-       8: aload_0
-       9: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-      12: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-      17: checkcast     #31                 // class java/lang/Float
-      20: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      25: aload_0
-      26: invokevirtual #37                 // Method ensureRenderTranslationStackInitialized_FancyMenu:()V
-      29: aload_0
-      30: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      33: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-      38: checkcast     #40                 // class de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState
-      41: astore_2
-      42: new           #40                 // class de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState
-      45: dup
-      46: invokespecial #42                 // Method de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState."<init>":()V
-      49: astore_3
-      50: aload_3
-      51: aload_2
-      52: getfield      #43                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.x:F
-      55: putfield      #43                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.x:F
-      58: aload_3
-      59: aload_2
-      60: getfield      #47                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.y:F
-      63: putfield      #47                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.y:F
-      66: aload_3
-      67: aload_2
-      68: getfield      #50                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.z:F
-      71: putfield      #50                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.z:F
-      74: aload_0
-      75: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      78: aload_3
-      79: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      84: aload_0
-      85: invokevirtual #53                 // Method ensureRenderRotationStackInitialized_FancyMenu:()V
-      88: aload_0
-      89: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      92: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-      97: checkcast     #56                 // class de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState
-     100: astore        4
-     102: aload_0
-     103: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-     106: new           #56                 // class de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState
-     109: dup
-     110: aload         4
-     112: invokespecial #58                 // Method de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState."<init>":(Lde/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState;)V
-     115: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-     120: aload_0
-     121: invokevirtual #61                 // Method updateActiveRenderScale_FancyMenu:()V
-     124: aload_0
-     125: invokevirtual #64                 // Method updateActiveRenderTranslation_FancyMenu:()V
-     128: aload_0
-     129: invokevirtual #67                 // Method updateActiveRenderRotation_FancyMenu:()V
-     132: return
+       1: aload_1
+       2: invokevirtual #70                 // Method software/bernie/geckolib/cache/object/GeoBone.getScaleX:()F
+       5: aload_1
+       6: invokevirtual #73                 // Method software/bernie/geckolib/cache/object/GeoBone.getScaleY:()F
+       9: aload_1
+      10: invokevirtual #76                 // Method software/bernie/geckolib/cache/object/GeoBone.getScaleZ:()F
+      13: invokevirtual #79                 // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+      16: return
 
-  private void after_popPose_FancyMenu(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+  public static void translateToPivotPoint(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoCube);
+    Code:
+       0: aload_1
+       1: invokevirtual #82                 // Method software/bernie/geckolib/cache/object/GeoCube.pivot:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_2
+       5: aload_0
+       6: aload_2
+       7: invokevirtual #67                 // Method net/minecraft/world/phys/Vec3.x:()D
+      10: ldc2_w        #85                 // double 16.0d
+      13: ddiv
+      14: aload_2
+      15: invokevirtual #64                 // Method net/minecraft/world/phys/Vec3.y:()D
+      18: ldc2_w        #85                 // double 16.0d
+      21: ddiv
+      22: aload_2
+      23: invokevirtual #50                 // Method net/minecraft/world/phys/Vec3.z:()D
+      26: ldc2_w        #85                 // double 16.0d
+      29: ddiv
+      30: invokevirtual #87                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+      33: return
+
+  public static void translateToPivotPoint(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
     Code:
        0: aload_0
-       1: invokevirtual #22                 // Method ensureRenderScaleStackInitialized_FancyMenu:()V
-       4: aload_0
-       5: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-       8: invokeinterface #70,  1           // InterfaceMethod java/util/Deque.size:()I
-      13: iconst_1
-      14: if_icmple     27
-      17: aload_0
-      18: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-      21: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      26: pop
-      27: aload_0
-      28: invokevirtual #37                 // Method ensureRenderTranslationStackInitialized_FancyMenu:()V
-      31: aload_0
-      32: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      35: invokeinterface #70,  1           // InterfaceMethod java/util/Deque.size:()I
-      40: iconst_1
-      41: if_icmple     54
-      44: aload_0
-      45: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      48: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      53: pop
-      54: aload_0
-      55: invokevirtual #53                 // Method ensureRenderRotationStackInitialized_FancyMenu:()V
-      58: aload_0
-      59: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      62: invokeinterface #70,  1           // InterfaceMethod java/util/Deque.size:()I
-      67: iconst_1
-      68: if_icmple     81
-      71: aload_0
-      72: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      75: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      80: pop
-      81: aload_0
-      82: invokevirtual #61                 // Method updateActiveRenderScale_FancyMenu:()V
-      85: aload_0
-      86: invokevirtual #64                 // Method updateActiveRenderTranslation_FancyMenu:()V
-      89: aload_0
-      90: invokevirtual #67                 // Method updateActiveRenderRotation_FancyMenu:()V
-      93: return
-
-  private void after_scale_FancyMenu(float, float, float, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
-    Code:
-       0: aload_0
-       1: invokevirtual #22                 // Method ensureRenderScaleStackInitialized_FancyMenu:()V
-       4: aload_0
-       5: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-       8: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      13: checkcast     #31                 // class java/lang/Float
-      16: invokevirtual #77                 // Method java/lang/Float.floatValue:()F
-      19: fstore        5
-      21: fload_1
-      22: fload_2
-      23: fload_3
-      24: invokestatic  #81                 // Method de/keksuccino/fancymenu/util/rendering/RenderScaleUtil.getAbsoluteScaleFactor_FancyMenu:(FFF)F
-      27: fstore        6
-      29: aload_0
-      30: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-      33: fload         5
-      35: fload         6
-      37: fmul
-      38: invokestatic  #87                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
-      41: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      46: aload_0
-      47: invokevirtual #61                 // Method updateActiveRenderScale_FancyMenu:()V
-      50: return
-
-  private void after_mulPose_FancyMenu(org.joml.Quaternionf, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
-    Code:
-       0: aload_0
-       1: invokevirtual #53                 // Method ensureRenderRotationStackInitialized_FancyMenu:()V
-       4: aload_0
-       5: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-       8: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      13: checkcast     #56                 // class de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState
-      16: astore_3
-      17: aload_3
-      18: aload_1
-      19: invokevirtual #91                 // Method de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState.mul:(Lorg/joml/Quaternionf;)V
-      22: aload_0
-      23: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      26: aload_3
-      27: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      32: aload_0
-      33: invokevirtual #67                 // Method updateActiveRenderRotation_FancyMenu:()V
-      36: return
-
-  private void after_translate_FancyMenu(float, float, float, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
-    Code:
-       0: aload_0
-       1: invokevirtual #37                 // Method ensureRenderTranslationStackInitialized_FancyMenu:()V
-       4: aload_0
-       5: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-       8: invokeinterface #74,  1           // InterfaceMethod java/util/Deque.removeLast:()Ljava/lang/Object;
-      13: checkcast     #40                 // class de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState
-      16: astore        5
-      18: invokestatic  #95                 // Method de/keksuccino/fancymenu/util/rendering/RenderScaleUtil.getCurrentAdditionalRenderScale:()F
-      21: fstore        6
-      23: aload         5
-      25: dup
-      26: getfield      #43                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.x:F
-      29: fload_1
-      30: fload         6
-      32: fmul
-      33: fadd
-      34: putfield      #43                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.x:F
-      37: aload         5
-      39: dup
-      40: getfield      #47                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.y:F
-      43: fload_2
-      44: fload         6
-      46: fmul
-      47: fadd
-      48: putfield      #47                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.y:F
-      51: aload         5
-      53: dup
-      54: getfield      #50                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.z:F
-      57: fload_3
-      58: fload         6
-      60: fmul
-      61: fadd
-      62: putfield      #50                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.z:F
-      65: aload_0
-      66: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      69: aload         5
-      71: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      76: aload_0
-      77: invokevirtual #64                 // Method updateActiveRenderTranslation_FancyMenu:()V
-      80: return
-
-  private void ensureRenderScaleStackInitialized_FancyMenu();
-    Code:
-       0: aload_0
-       1: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #98,  1           // InterfaceMethod java/util/Deque.isEmpty:()Z
-       9: ifeq          25
-      12: aload_0
-      13: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-      16: fconst_1
-      17: invokestatic  #87                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
-      20: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
+       1: aload_1
+       2: invokevirtual #90                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotX:()F
+       5: ldc           #13                 // float 16.0f
+       7: fdiv
+       8: aload_1
+       9: invokevirtual #93                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotY:()F
+      12: ldc           #13                 // float 16.0f
+      14: fdiv
+      15: aload_1
+      16: invokevirtual #96                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotZ:()F
+      19: ldc           #13                 // float 16.0f
+      21: fdiv
+      22: invokevirtual #20                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
       25: return
 
-  private void ensureRenderTranslationStackInitialized_FancyMenu();
+  public static void translateAwayFromPivotPoint(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoCube);
+    Code:
+       0: aload_1
+       1: invokevirtual #82                 // Method software/bernie/geckolib/cache/object/GeoCube.pivot:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_2
+       5: aload_0
+       6: aload_2
+       7: invokevirtual #67                 // Method net/minecraft/world/phys/Vec3.x:()D
+      10: dneg
+      11: ldc2_w        #85                 // double 16.0d
+      14: ddiv
+      15: aload_2
+      16: invokevirtual #64                 // Method net/minecraft/world/phys/Vec3.y:()D
+      19: dneg
+      20: ldc2_w        #85                 // double 16.0d
+      23: ddiv
+      24: aload_2
+      25: invokevirtual #50                 // Method net/minecraft/world/phys/Vec3.z:()D
+      28: dneg
+      29: ldc2_w        #85                 // double 16.0d
+      32: ddiv
+      33: invokevirtual #87                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+      36: return
+
+  public static void translateAwayFromPivotPoint(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
     Code:
        0: aload_0
-       1: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #98,  1           // InterfaceMethod java/util/Deque.isEmpty:()Z
-       9: ifeq          28
-      12: aload_0
-      13: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-      16: new           #40                 // class de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState
-      19: dup
-      20: invokespecial #42                 // Method de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState."<init>":()V
-      23: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
+       1: aload_1
+       2: invokevirtual #90                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotX:()F
+       5: fneg
+       6: ldc           #13                 // float 16.0f
+       8: fdiv
+       9: aload_1
+      10: invokevirtual #93                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotY:()F
+      13: fneg
+      14: ldc           #13                 // float 16.0f
+      16: fdiv
+      17: aload_1
+      18: invokevirtual #96                 // Method software/bernie/geckolib/cache/object/GeoBone.getPivotZ:()F
+      21: fneg
+      22: ldc           #13                 // float 16.0f
+      24: fdiv
+      25: invokevirtual #20                 // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
       28: return
 
-  private void ensureRenderRotationStackInitialized_FancyMenu();
+  public static void translateAndRotateMatrixForBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
     Code:
        0: aload_0
-       1: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #98,  1           // InterfaceMethod java/util/Deque.isEmpty:()Z
-       9: ifeq          28
-      12: aload_0
-      13: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-      16: new           #56                 // class de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState
-      19: dup
-      20: invokespecial #102                // Method de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState."<init>":()V
-      23: invokeinterface #33,  2           // InterfaceMethod java/util/Deque.addLast:(Ljava/lang/Object;)V
-      28: return
+       1: aload_1
+       2: invokestatic  #99                 // Method translateToPivotPoint:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+       5: aload_0
+       6: aload_1
+       7: invokestatic  #103                // Method rotateMatrixAroundBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      10: return
 
-  private void updateActiveRenderScale_FancyMenu();
+  public static void prepMatrixForBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone);
     Code:
        0: aload_0
-       1: getfield      #10                 // Field renderScaleStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-       9: checkcast     #31                 // class java/lang/Float
-      12: invokevirtual #77                 // Method java/lang/Float.floatValue:()F
-      15: invokestatic  #103                // Method de/keksuccino/fancymenu/util/rendering/RenderScaleUtil.setActiveRenderScale_FancyMenu:(F)V
+       1: aload_1
+       2: invokestatic  #106                // Method translateMatrixToBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+       5: aload_0
+       6: aload_1
+       7: invokestatic  #99                 // Method translateToPivotPoint:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      10: aload_0
+      11: aload_1
+      12: invokestatic  #103                // Method rotateMatrixAroundBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      15: aload_0
+      16: aload_1
+      17: invokestatic  #109                // Method scaleMatrixForBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      20: aload_0
+      21: aload_1
+      22: invokestatic  #112                // Method translateAwayFromPivotPoint:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      25: return
+
+  public static org.joml.Matrix4f invertAndMultiplyMatrices(org.joml.Matrix4f, org.joml.Matrix4f);
+    Code:
+       0: new           #115                // class org/joml/Matrix4f
+       3: dup
+       4: aload_1
+       5: invokespecial #117                // Method org/joml/Matrix4f."<init>":(Lorg/joml/Matrix4fc;)V
+       8: astore_1
+       9: aload_1
+      10: invokevirtual #120                // Method org/joml/Matrix4f.invert:()Lorg/joml/Matrix4f;
+      13: pop
+      14: aload_1
+      15: aload_0
+      16: invokevirtual #124                // Method org/joml/Matrix4f.mul:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+      19: pop
+      20: aload_1
+      21: areturn
+
+  public static void faceRotation(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.Entity, float);
+    Code:
+       0: aload_0
+       1: getstatic     #128                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       4: fload_2
+       5: aload_1
+       6: getfield      #134                // Field net/minecraft/world/entity/Entity.yRotO:F
+       9: aload_1
+      10: invokevirtual #140                // Method net/minecraft/world/entity/Entity.getYRot:()F
+      13: invokestatic  #143                // Method net/minecraft/util/Mth.lerp:(FFF)F
+      16: ldc           #149                // float 90.0f
+      18: fsub
+      19: invokeinterface #150,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      24: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+      27: aload_0
+      28: getstatic     #154                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+      31: fload_2
+      32: aload_1
+      33: getfield      #157                // Field net/minecraft/world/entity/Entity.xRotO:F
+      36: aload_1
+      37: invokevirtual #160                // Method net/minecraft/world/entity/Entity.getXRot:()F
+      40: invokestatic  #143                // Method net/minecraft/util/Mth.lerp:(FFF)F
+      43: invokeinterface #150,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      48: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+      51: return
+
+  public static org.joml.Matrix4f translateMatrix(org.joml.Matrix4f, org.joml.Vector3f);
+    Code:
+       0: aload_0
+       1: new           #115                // class org/joml/Matrix4f
+       4: dup
+       5: invokespecial #163                // Method org/joml/Matrix4f."<init>":()V
+       8: aload_1
+       9: getfield      #164                // Field org/joml/Vector3f.x:F
+      12: invokevirtual #168                // Method org/joml/Matrix4f.m30:(F)Lorg/joml/Matrix4f;
+      15: aload_1
+      16: getfield      #172                // Field org/joml/Vector3f.y:F
+      19: invokevirtual #174                // Method org/joml/Matrix4f.m31:(F)Lorg/joml/Matrix4f;
+      22: aload_1
+      23: getfield      #177                // Field org/joml/Vector3f.z:F
+      26: invokevirtual #179                // Method org/joml/Matrix4f.m32:(F)Lorg/joml/Matrix4f;
+      29: invokevirtual #182                // Method org/joml/Matrix4f.add:(Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+      32: areturn
+
+  public static it.unimi.dsi.fastutil.ints.IntIntPair getTextureDimensions(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aconst_null
+       7: astore_1
+       8: invokestatic  #185                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      11: astore_2
+      12: aload_2
+      13: aload_2
+      14: aload_0
+      15: invokedynamic #191,  0            // InvokeDynamic #0:get:(Lnet/minecraft/client/Minecraft;Lnet/minecraft/resources/ResourceLocation;)Ljava/util/function/Supplier;
+      20: invokevirtual #195                // Method net/minecraft/client/Minecraft.submit:(Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;
+      23: invokevirtual #199                // Method java/util/concurrent/CompletableFuture.get:()Ljava/lang/Object;
+      26: checkcast     #204                // class net/minecraft/client/renderer/texture/AbstractTexture
+      29: astore_1
+      30: goto          49
+      33: astore_3
+      34: getstatic     #208                // Field software/bernie/geckolib/GeckoLibConstants.LOGGER:Lorg/apache/logging/log4j/Logger;
+      37: ldc           #214                // String Failed to load image for id {}
+      39: aload_0
+      40: invokeinterface #216,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+      45: aload_3
+      46: invokevirtual #222                // Method java/lang/Exception.printStackTrace:()V
+      49: aload_1
+      50: ifnonnull     55
+      53: aconst_null
+      54: areturn
+      55: aconst_null
+      56: astore_3
+      57: aload_1
+      58: instanceof    #225                // class net/minecraft/client/renderer/texture/DynamicTexture
+      61: ifeq          78
+      64: aload_1
+      65: checkcast     #225                // class net/minecraft/client/renderer/texture/DynamicTexture
+      68: astore        4
+      70: aload         4
+      72: invokevirtual #227                // Method net/minecraft/client/renderer/texture/DynamicTexture.getPixels:()Lcom/mojang/blaze3d/platform/NativeImage;
+      75: goto          100
+      78: aload_2
+      79: invokevirtual #231                // Method net/minecraft/client/Minecraft.getResourceManager:()Lnet/minecraft/server/packs/resources/ResourceManager;
+      82: aload_0
+      83: invokeinterface #235,  2          // InterfaceMethod net/minecraft/server/packs/resources/ResourceManager.getResource:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      88: invokevirtual #241                // Method java/util/Optional.get:()Ljava/lang/Object;
+      91: checkcast     #244                // class net/minecraft/server/packs/resources/Resource
+      94: invokevirtual #246                // Method net/minecraft/server/packs/resources/Resource.open:()Ljava/io/InputStream;
+      97: invokestatic  #250                // Method com/mojang/blaze3d/platform/NativeImage.read:(Ljava/io/InputStream;)Lcom/mojang/blaze3d/platform/NativeImage;
+     100: astore_3
+     101: goto          123
+     104: astore        4
+     106: getstatic     #208                // Field software/bernie/geckolib/GeckoLibConstants.LOGGER:Lorg/apache/logging/log4j/Logger;
+     109: ldc_w         #256                // String Failed to read image for id {}
+     112: aload_0
+     113: invokeinterface #258,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     118: aload         4
+     120: invokevirtual #222                // Method java/lang/Exception.printStackTrace:()V
+     123: aload_3
+     124: ifnonnull     131
+     127: aconst_null
+     128: goto          142
+     131: aload_3
+     132: invokevirtual #261                // Method com/mojang/blaze3d/platform/NativeImage.getWidth:()I
+     135: aload_3
+     136: invokevirtual #265                // Method com/mojang/blaze3d/platform/NativeImage.getHeight:()I
+     139: invokestatic  #268                // Method it/unimi/dsi/fastutil/ints/IntIntImmutablePair.of:(II)Lit/unimi/dsi/fastutil/ints/IntIntImmutablePair;
+     142: areturn
+    Exception table:
+       from    to  target type
+          12    30    33   Class java/lang/Exception
+          57   101   104   Class java/lang/Exception
+
+  public static double getCurrentSystemTick();
+    Code:
+       0: invokestatic  #274                // Method java/lang/System.nanoTime:()J
+       3: l2d
+       4: ldc2_w        #280                // double 1000000.0d
+       7: ddiv
+       8: ldc2_w        #282                // double 50.0d
+      11: ddiv
+      12: dreturn
+
+  public static double getCurrentTick();
+    Code:
+       0: invokestatic  #284                // Method com/mojang/blaze3d/Blaze3D.getTime:()D
+       3: ldc2_w        #289                // double 20.0d
+       6: dmul
+       7: dreturn
+
+  public static float booleanToFloat(boolean);
+    Code:
+       0: iload_0
+       1: ifeq          8
+       4: fconst_1
+       5: goto          9
+       8: fconst_0
+       9: freturn
+
+  public static net.minecraft.world.phys.Vec3 arrayToVec(double[]);
+    Code:
+       0: aload_0
+       1: arraylength
+       2: iconst_1
+       3: if_icmpne     18
+       6: aload_0
+       7: iconst_0
+       8: daload
+       9: dup2
+      10: dstore        5
+      12: dup2
+      13: dstore_3
+      14: dstore_1
+      15: goto          31
+      18: aload_0
+      19: iconst_0
+      20: daload
+      21: dstore_1
+      22: aload_0
+      23: iconst_1
+      24: daload
+      25: dstore_3
+      26: aload_0
+      27: iconst_2
+      28: daload
+      29: dstore        5
+      31: dload_1
+      32: dconst_0
+      33: dcmpl
+      34: ifne          54
+      37: dload_3
+      38: dconst_0
+      39: dcmpl
+      40: ifne          54
+      43: dload         5
+      45: dconst_0
+      46: dcmpl
+      47: ifne          54
+      50: getstatic     #291                // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+      53: areturn
+      54: new           #51                 // class net/minecraft/world/phys/Vec3
+      57: dup
+      58: dload_1
+      59: dload_3
+      60: dload         5
+      62: invokespecial #295                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      65: areturn
+
+  public static void matchModelPartRot(net.minecraft.client.model.geom.ModelPart, software.bernie.geckolib.cache.object.GeoBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #297                // Field net/minecraft/client/model/geom/ModelPart.xRot:F
+       5: fneg
+       6: aload_0
+       7: getfield      #302                // Field net/minecraft/client/model/geom/ModelPart.yRot:F
+      10: fneg
+      11: aload_0
+      12: getfield      #305                // Field net/minecraft/client/model/geom/ModelPart.zRot:F
+      15: invokevirtual #308                // Method software/bernie/geckolib/cache/object/GeoBone.updateRotation:(FFF)V
       18: return
 
-  private void updateActiveRenderTranslation_FancyMenu();
+  public static void fixInvertedFlatCube(software.bernie.geckolib.cache.object.GeoCube, org.joml.Vector3f);
     Code:
-       0: aload_0
-       1: getfield      #16                 // Field renderTranslationStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-       9: checkcast     #40                 // class de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState
-      12: astore_1
-      13: aload_1
-      14: getfield      #43                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.x:F
-      17: aload_1
-      18: getfield      #47                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.y:F
-      21: aload_1
-      22: getfield      #50                 // Field de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil$TranslationState.z:F
-      25: invokestatic  #107                // Method de/keksuccino/fancymenu/util/rendering/RenderTranslationUtil.setActiveRenderTranslation_FancyMenu:(FFF)V
-      28: return
+       0: aload_1
+       1: invokevirtual #311                // Method org/joml/Vector3f.x:()F
+       4: fconst_0
+       5: fcmpg
+       6: ifge          43
+       9: aload_0
+      10: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+      13: invokevirtual #64                 // Method net/minecraft/world/phys/Vec3.y:()D
+      16: dconst_0
+      17: dcmpl
+      18: ifeq          33
+      21: aload_0
+      22: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+      25: invokevirtual #50                 // Method net/minecraft/world/phys/Vec3.z:()D
+      28: dconst_0
+      29: dcmpl
+      30: ifne          43
+      33: aload_1
+      34: ldc_w         #316                // float -1.0f
+      37: fconst_1
+      38: fconst_1
+      39: invokevirtual #317                // Method org/joml/Vector3f.mul:(FFF)Lorg/joml/Vector3f;
+      42: pop
+      43: aload_1
+      44: invokevirtual #320                // Method org/joml/Vector3f.y:()F
+      47: fconst_0
+      48: fcmpg
+      49: ifge          86
+      52: aload_0
+      53: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+      56: invokevirtual #67                 // Method net/minecraft/world/phys/Vec3.x:()D
+      59: dconst_0
+      60: dcmpl
+      61: ifeq          76
+      64: aload_0
+      65: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+      68: invokevirtual #50                 // Method net/minecraft/world/phys/Vec3.z:()D
+      71: dconst_0
+      72: dcmpl
+      73: ifne          86
+      76: aload_1
+      77: fconst_1
+      78: ldc_w         #316                // float -1.0f
+      81: fconst_1
+      82: invokevirtual #317                // Method org/joml/Vector3f.mul:(FFF)Lorg/joml/Vector3f;
+      85: pop
+      86: aload_1
+      87: invokevirtual #322                // Method org/joml/Vector3f.z:()F
+      90: fconst_0
+      91: fcmpg
+      92: ifge          129
+      95: aload_0
+      96: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+      99: invokevirtual #67                 // Method net/minecraft/world/phys/Vec3.x:()D
+     102: dconst_0
+     103: dcmpl
+     104: ifeq          119
+     107: aload_0
+     108: invokevirtual #313                // Method software/bernie/geckolib/cache/object/GeoCube.size:()Lnet/minecraft/world/phys/Vec3;
+     111: invokevirtual #64                 // Method net/minecraft/world/phys/Vec3.y:()D
+     114: dconst_0
+     115: dcmpl
+     116: ifne          129
+     119: aload_1
+     120: fconst_1
+     121: fconst_1
+     122: ldc_w         #316                // float -1.0f
+     125: invokevirtual #317                // Method org/joml/Vector3f.mul:(FFF)Lorg/joml/Vector3f;
+     128: pop
+     129: return
 
-  private void updateActiveRenderRotation_FancyMenu();
+  public static void optionalRotateZYX(com.mojang.blaze3d.vertex.PoseStack, double, double, double);
+    Code:
+       0: dload_1
+       1: dconst_0
+       2: dcmpl
+       3: ifne          20
+       6: dload_3
+       7: dconst_0
+       8: dcmpl
+       9: ifne          20
+      12: dload         5
+      14: dconst_0
+      15: dcmpl
+      16: ifne          20
+      19: return
+      20: new           #47                 // class org/joml/Quaternionf
+      23: dup
+      24: invokespecial #49                 // Method org/joml/Quaternionf."<init>":()V
+      27: astore        7
+      29: dload         5
+      31: dconst_0
+      32: dcmpl
+      33: ifne          53
+      36: dload_3
+      37: dconst_0
+      38: dcmpl
+      39: ifne          53
+      42: aload         7
+      44: dload_1
+      45: d2f
+      46: invokevirtual #324                // Method org/joml/Quaternionf.rotationZ:(F)Lorg/joml/Quaternionf;
+      49: pop
+      50: goto          114
+      53: dload         5
+      55: dconst_0
+      56: dcmpl
+      57: ifne          77
+      60: dload_1
+      61: dconst_0
+      62: dcmpl
+      63: ifne          77
+      66: aload         7
+      68: dload_3
+      69: d2f
+      70: invokevirtual #327                // Method org/joml/Quaternionf.rotationY:(F)Lorg/joml/Quaternionf;
+      73: pop
+      74: goto          114
+      77: dload_3
+      78: dconst_0
+      79: dcmpl
+      80: ifne          101
+      83: dload_1
+      84: dconst_0
+      85: dcmpl
+      86: ifne          101
+      89: aload         7
+      91: dload         5
+      93: d2f
+      94: invokevirtual #330                // Method org/joml/Quaternionf.rotationX:(F)Lorg/joml/Quaternionf;
+      97: pop
+      98: goto          114
+     101: aload         7
+     103: dload_1
+     104: d2f
+     105: dload_3
+     106: d2f
+     107: dload         5
+     109: d2f
+     110: invokevirtual #333                // Method org/joml/Quaternionf.rotationZYX:(FFF)Lorg/joml/Quaternionf;
+     113: pop
+     114: aload_0
+     115: aload         7
+     117: invokevirtual #60                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     120: return
+
+  public static float getDirectionAngle(net.minecraft.core.Direction);
+    Code:
+       0: getstatic     #336                // Field software/bernie/geckolib/util/RenderUtil$1.$SwitchMap$net$minecraft$core$Direction:[I
+       3: aload_0
+       4: invokevirtual #342                // Method net/minecraft/core/Direction.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 3
+                     1: 36
+                     2: 41
+                     3: 47
+               default: 53
+          }
+      36: ldc           #149                // float 90.0f
+      38: goto          54
+      41: ldc_w         #347                // float 270.0f
+      44: goto          54
+      47: ldc_w         #348                // float 180.0f
+      50: goto          54
+      53: fconst_0
+      54: freturn
+
+  public static double lerpYaw(double, double, double);
+    Code:
+       0: dload_2
+       1: invokestatic  #349                // Method net/minecraft/util/Mth.wrapDegrees:(D)D
+       4: dstore_2
+       5: dload         4
+       7: invokestatic  #349                // Method net/minecraft/util/Mth.wrapDegrees:(D)D
+      10: dstore        4
+      12: dload_2
+      13: dload         4
+      15: dsub
+      16: dstore        6
+      18: dload         6
+      20: ldc2_w        #353                // double 180.0d
+      23: dcmpl
+      24: ifgt          36
+      27: dload         6
+      29: ldc2_w        #355                // double -180.0d
+      32: dcmpg
+      33: ifge          55
+      36: dload_2
+      37: ldc2_w        #357                // double 360.0d
+      40: dload         6
+      42: invokestatic  #359                // Method java/lang/Math.abs:(D)D
+      45: dsub
+      46: dload         6
+      48: invokestatic  #364                // Method java/lang/Math.copySign:(DD)D
+      51: dadd
+      52: goto          57
+      55: dload         4
+      57: dstore        4
+      59: dload_0
+      60: dload_2
+      61: dload         4
+      63: invokestatic  #368                // Method net/minecraft/util/Mth.lerp:(DDD)D
+      66: dreturn
+
+  public static software.bernie.geckolib.model.GeoModel<?> getGeoModelForEntityType(net.minecraft.world.entity.EntityType<?>);
+    Code:
+       0: invokestatic  #185                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #371                // Method net/minecraft/client/Minecraft.getEntityRenderDispatcher:()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+       6: getfield      #375                // Field net/minecraft/client/renderer/entity/EntityRenderDispatcher.renderers:Ljava/util/Map;
+       9: aload_0
+      10: invokeinterface #381,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #386                // class net/minecraft/client/renderer/entity/EntityRenderer
+      18: astore_1
+      19: aload_1
+      20: instanceof    #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      23: ifeq          40
+      26: aload_1
+      27: checkcast     #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      30: astore_2
+      31: aload_2
+      32: invokeinterface #390,  1          // InterfaceMethod software/bernie/geckolib/renderer/GeoRenderer.getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
+      37: goto          41
+      40: aconst_null
+      41: areturn
+
+  public static software.bernie.geckolib.animatable.GeoAnimatable getReplacedAnimatable(net.minecraft.world.entity.EntityType<?>);
+    Code:
+       0: invokestatic  #185                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #371                // Method net/minecraft/client/Minecraft.getEntityRenderDispatcher:()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+       6: getfield      #375                // Field net/minecraft/client/renderer/entity/EntityRenderDispatcher.renderers:Ljava/util/Map;
+       9: aload_0
+      10: invokeinterface #381,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #386                // class net/minecraft/client/renderer/entity/EntityRenderer
+      18: astore_1
+      19: aload_1
+      20: instanceof    #394                // class software/bernie/geckolib/renderer/GeoReplacedEntityRenderer
+      23: ifeq          38
+      26: aload_1
+      27: checkcast     #394                // class software/bernie/geckolib/renderer/GeoReplacedEntityRenderer
+      30: astore_2
+      31: aload_2
+      32: invokevirtual #396                // Method software/bernie/geckolib/renderer/GeoReplacedEntityRenderer.getAnimatable:()Lsoftware/bernie/geckolib/animatable/GeoAnimatable;
+      35: goto          39
+      38: aconst_null
+      39: areturn
+
+  public static software.bernie.geckolib.model.GeoModel<?> getGeoModelForEntity(net.minecraft.world.entity.Entity);
+    Code:
+       0: invokestatic  #185                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #371                // Method net/minecraft/client/Minecraft.getEntityRenderDispatcher:()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+       6: aload_0
+       7: invokevirtual #400                // Method net/minecraft/client/renderer/entity/EntityRenderDispatcher.getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+      10: astore_1
+      11: aload_1
+      12: instanceof    #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      15: ifeq          32
+      18: aload_1
+      19: checkcast     #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      22: astore_2
+      23: aload_2
+      24: invokeinterface #390,  1          // InterfaceMethod software/bernie/geckolib/renderer/GeoRenderer.getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
+      29: goto          33
+      32: aconst_null
+      33: areturn
+
+  public static software.bernie.geckolib.model.GeoModel<?> getGeoModelForItem(net.minecraft.world.item.ItemStack);
+    Code:
+       0: getstatic     #404                // Field software/bernie/geckolib/GeckoLibServices$Client.ITEM_RENDERING:Lsoftware/bernie/geckolib/service/GeckoLibClient;
+       3: aload_0
+       4: invokeinterface #410,  2          // InterfaceMethod software/bernie/geckolib/service/GeckoLibClient.getGeoModelForItem:(Lnet/minecraft/world/item/ItemStack;)Lsoftware/bernie/geckolib/model/GeoModel;
+       9: areturn
+
+  public static software.bernie.geckolib.model.GeoModel<?> getGeoModelForBlock(net.minecraft.world.level.block.entity.BlockEntity);
+    Code:
+       0: invokestatic  #185                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #416                // Method net/minecraft/client/Minecraft.getBlockEntityRenderDispatcher:()Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher;
+       6: aload_0
+       7: invokevirtual #420                // Method net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher.getRenderer:(Lnet/minecraft/world/level/block/entity/BlockEntity;)Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;
+      10: astore_1
+      11: aload_1
+      12: instanceof    #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      15: ifeq          32
+      18: aload_1
+      19: checkcast     #388                // class software/bernie/geckolib/renderer/GeoRenderer
+      22: astore_2
+      23: aload_2
+      24: invokeinterface #390,  1          // InterfaceMethod software/bernie/geckolib/renderer/GeoRenderer.getGeoModel:()Lsoftware/bernie/geckolib/model/GeoModel;
+      29: goto          33
+      32: aconst_null
+      33: areturn
+
+  public static software.bernie.geckolib.model.GeoModel<?> getGeoModelForArmor(net.minecraft.world.item.ItemStack);
+    Code:
+       0: getstatic     #404                // Field software/bernie/geckolib/GeckoLibServices$Client.ITEM_RENDERING:Lsoftware/bernie/geckolib/service/GeckoLibClient;
+       3: aload_0
+       4: invokeinterface #425,  2          // InterfaceMethod software/bernie/geckolib/service/GeckoLibClient.getGeoModelForArmor:(Lnet/minecraft/world/item/ItemStack;)Lsoftware/bernie/geckolib/model/GeoModel;
+       9: areturn
+
+  private static net.minecraft.client.renderer.texture.AbstractTexture lambda$getTextureDimensions$0(net.minecraft.client.Minecraft, net.minecraft.resources.ResourceLocation);
     Code:
        0: aload_0
-       1: getfield      #19                 // Field renderRotationStack_FancyMenu:Ljava/util/Deque;
-       4: invokeinterface #25,  1           // InterfaceMethod java/util/Deque.getLast:()Ljava/lang/Object;
-       9: checkcast     #56                 // class de/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState
-      12: invokestatic  #113                // Method de/keksuccino/fancymenu/util/rendering/RenderRotationUtil.setActiveRenderRotation_FancyMenu:(Lde/keksuccino/fancymenu/util/rendering/RenderRotationUtil$RotationState;)V
-      15: return
+       1: invokevirtual #428                // Method net/minecraft/client/Minecraft.getTextureManager:()Lnet/minecraft/client/renderer/texture/TextureManager;
+       4: aload_1
+       5: invokevirtual #432                // Method net/minecraft/client/renderer/texture/TextureManager.getTexture:(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/texture/AbstractTexture;
+       8: areturn
 }
 
-######## konkrete_neoforge_1.9.9_MC_1.21.jar 410295/5453385 618842
-classes: 
