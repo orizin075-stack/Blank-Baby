@@ -69,7 +69,8 @@ final class MetroTables {
             this.who = who;
             this.level = level;
             this.table = table;
-            this.bets = this.last = new int[table.kind.game == null ? 1 : table.kind.game.spots.length];
+            this.bets = new int[table.kind.game == null ? 1 : table.kind.game.spots.length];
+            this.last = new int[this.bets.length];
         }
 
         int sum() {
@@ -125,6 +126,18 @@ final class MetroTables {
 
     private static ServerPlayer guest(Seat s) {
         return MetroShadow.tester != null && MetroShadow.tester.getUUID().equals(s.who) ? MetroShadow.tester : s.level.getServer().getPlayerList().getPlayer(s.who);
+    }
+
+    /** The world is left: what was decided is in the book and comes back at the next table; nothing of this world goes on in the next. */
+    @SubscribeEvent
+    public static void over(net.neoforged.neoforge.event.server.ServerStoppingEvent e) {
+        MetroTourney.over(e.getServer());
+        MetroMachines.over(e.getServer());
+        MetroAuction.over();
+        SEATS.clear();
+        SIGNS.clear();
+        of = null;
+        BY_CHUNK.clear();
     }
 
     // ---- by hand

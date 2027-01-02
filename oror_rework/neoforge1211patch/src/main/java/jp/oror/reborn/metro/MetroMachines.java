@@ -112,7 +112,11 @@ final class MetroMachines {
         for (int i = 0; i < 3; i++) {
             s.reels.add(MetroTaboo.show(l, reel(i), at.getX() + .5 + f.getStepX() * .56 + a.getStepX() * (i - 1) * .29, at.getY() + .55, at.getZ() + .5 + f.getStepZ() * .56 + a.getStepZ() * (i - 1) * .29));
         }
-        MetroLaw.of(l).file(p.getUUID()).putInt("Owed", s.won + s.pot);
+        CompoundTag f = MetroLaw.of(l).file(p.getUUID());
+        if (f.contains("OwedSpin")) {                                  // (from a turn the world was left in the middle of)
+            MetroChips.won(l, p.getUUID(), f.getInt("OwedSpin"));
+        }
+        f.putInt("OwedSpin", s.won + s.pot);
         SPINS.put(p.getUUID(), s);
     }
 
@@ -146,7 +150,7 @@ final class MetroMachines {
         }
         if (t == 31) {
             int won = s.won + s.pot;
-            MetroLaw.of(s.level).file(id).remove("Owed");
+            MetroLaw.of(s.level).file(id).remove("OwedSpin");
             MetroChips.won(s.level, id, won);
             MetroAudit.note(s.level, id, "REELS", s.stake, won, MetroPlay.signs(s.fell));
             ServerPlayer p = s.level.getServer().getPlayerList().getPlayer(id);
@@ -330,6 +334,19 @@ final class MetroMachines {
             d[k] = t;
         }
         return d;
+    }
+
+    static void over(net.minecraft.server.MinecraftServer s) {
+        ServerLevel l = Metro.JACKPOT.level(s);
+        HANDS.forEach((id, h) -> {
+            if (l != null && h.cards != null && !h.drawn) {             // (dealt and never drawn: the stake goes back)
+                MetroChips.add(l, id, h.coin * h.coins);
+            }
+        });
+        SPINS.clear();
+        HANDS.clear();
+        MARKS.clear();
+        KENO.clear();
     }
 
     static void tick(ServerLevel l) {

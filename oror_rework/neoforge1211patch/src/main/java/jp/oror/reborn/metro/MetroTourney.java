@@ -90,6 +90,15 @@ final class MetroTourney {
         d.stage = 0;
     }
 
+    /** Who leaves the world in the middle of the cup has his fee back. */
+    static void over(net.minecraft.server.MinecraftServer s) {
+        ServerLevel l = Metro.JACKPOT.level(s);
+        if (l != null) {
+            DUELS.keySet().forEach(id -> MetroChips.add(l, id, FEE));
+        }
+        DUELS.clear();
+    }
+
     /** How good a hand is, of a hundred hands after an exchange. */
     static int strength(int[] five) {
         int s = MetroOdds.best(five), high = s >> 16 & 15;

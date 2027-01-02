@@ -218,6 +218,12 @@ final class MetroAuction {
         SHOWN.add(MetroTaboo.show(l, MetroTaboo.text("§f" + now.thing.getHoverName().getString() + "\n§e" + now.price + "枚　§7" + (now.leads < 0 ? "――" : now.name), .9F), at.getX() + .5, at.getY() + 4.1, at.getZ() + .5));
     }
 
+    static void over() {
+        now = null;
+        at = null;
+        SHOWN.clear();
+    }
+
     static void tick(ServerLevel l) {
         Lot o = now;
         if (o == null || l.getGameTime() % 4 != 1) {
