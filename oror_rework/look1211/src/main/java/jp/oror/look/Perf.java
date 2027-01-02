@@ -153,6 +153,15 @@ final class Perf {
         Runtime r = Runtime.getRuntime();
         Look.note("PERF-WINDOW " + what + " " + from + " " + to);
         Look.note("PERF " + what + " frame " + told(FRAMES));
+        try {
+            Class<?> sky = Class.forName("jp.oror.reborn.metro.client.SkySeen");
+            java.lang.reflect.Field left = sky.getDeclaredField("left"), points = sky.getDeclaredField("points");
+            left.setAccessible(true);
+            points.setAccessible(true);
+            Look.note("PERF " + what + " sky points " + points.get(null) + ", city left out so far " + left.get(null));
+        } catch (ReflectiveOperationException | LinkageError x) {
+            Look.note("PERF " + what + " sky " + x);
+        }
         synchronized (TICKS) {
             Look.note("PERF " + what + " tick " + told(TICKS));
             STALLS.forEach(Look::note);

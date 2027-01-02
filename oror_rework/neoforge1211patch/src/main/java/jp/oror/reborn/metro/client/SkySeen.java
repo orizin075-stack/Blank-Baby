@@ -28,8 +28,8 @@ final class SkySeen {
     private static VertexBuffer sheet;
     private static boolean looked;
     private static BooleanSupplier pack;
-    /** For the trials: how often the city was left out. */
-    public static long left;
+    /** For the trials: how often the city was left out, and how many points of sky the last picture had. */
+    public static long left, points = -1;
 
     private SkySeen() {
     }
@@ -69,7 +69,8 @@ final class SkySeen {
             if (waits[q] && GL15.glGetQueryObjecti(asked[q], GL15.GL_QUERY_RESULT_AVAILABLE) != 0) {
                 waits[q] = false;
                 heard = true;
-                without = GL15.glGetQueryObjecti(asked[q], GL15.GL_QUERY_RESULT) == 0 ? without + 1 : 0;
+                points = GL15.glGetQueryObjecti(asked[q], GL15.GL_QUERY_RESULT);
+                without = points == 0 ? without + 1 : 0;
             }
         }
         if (!heard && waits[next]) {
