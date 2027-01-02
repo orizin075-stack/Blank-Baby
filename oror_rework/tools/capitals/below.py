@@ -32,8 +32,9 @@ class Floor:
     def booth(self, X, Z, w, d, f, wall, trim, glass, awn, goods, glow=WARM, h=5, shut=False):
         """A shop w each way from X and d deep behind Z (or the other way about), its front to f: a sill of trim, panes, a lit strip under a striped awning, shelves of its goods along the back."""
         dx, dz = FACE[f]; u = self.x - X if dz else self.z - Z; v = -((self.x - X) * dx + (self.z - Z) * dz); m = (abs(u) <= w) & (v >= 0) & (v <= d); rim = m & ((abs(u) == w) | (v == 0) | (v == d)); post = m & (abs(u) == w) & ((v == 0) | (v == d)); ins = m & ~rim; S = self.S
-        self.L(0, m, trim); self.L(0, ins, 'spruce_planks'); self.R(rim, 1, h, wall); self.R(post, 1, h, trim); self.L(h + 1, m, trim); self.L(h + 2, rim, sb(trim)); self.R(ins, 1, h, 'air'); self.L(h, ins & (u == 0) & (v % 3 == 2), glow); dr = w - 2
+        self.L(0, m, trim); self.L(0, ins, 'spruce_planks'); self.R(rim, 1, h, wall); self.R(post, 1, h, trim); self.L(h + 1, m, trim); self.L(h + 2, rim, sb('dark_oak_planks' if '[' in trim else trim)); self.R(ins, 1, h, 'air'); self.L(h, ins & (u == 0) & (v % 3 == 2), glow); dr = w - 2
         fr = m & (v == 0) & (abs(u) < w); self.L(1, fr, trim); self.R(fr, 2, h - 2, glass if not shut else bars('x' if dz else 'z')); self.L(h - 1, fr, trim); self.L(h - 1, fr & (u % 2 == 0), glow); self.L(h, fr, trim); self.R(fr & (abs(u - dr) <= 0), 1, 3, 'air'); self.R(fr & (u == dr - 1), 1, 3, trim)
+        sd = m & (abs(u) == w) & (v > 0) & (v < d); self.R(sd & (v % 3 == 2), 2, 3, glass); self.L(4, sd & (v % 3 == 2), trim); self.L(1, sd, trim); bk = m & (v == d) & (abs(u) < w); self.R(bk & (u % 4 == 0), 2, 3, trim); self.R(bk & (u % 4 == 2), 2, 3, ('%s_terracotta' % awn[1])); self.L(4, bk & (u % 4 == 2), glow)
         for o in (-1, -2): self.L(h if o == -1 else h, (abs(u) <= w) & (v == o) & (u % 2 == 0), sb('%s_planks' % awn[0]) if o == -2 else '%s_wool' % awn[1]); self.L(h, (abs(u) <= w) & (v == o) & (u % 2 != 0), sb('%s_planks' % awn[2]) if o == -2 else '%s_wool' % awn[3])
         at = lambda a, b: (X + (a if dz else -b * dx), Z + (a if dx else -b * dz))
         for a in range(-w + 1, w):                                      # the shelves, and a counter before them
@@ -89,7 +90,7 @@ def pawn(V):
 def theatre(V):
     """B3. The stage takes the whole north side, red and gold; benches in bows before it, boxes along the walls; behind them stand the presses, and the notes hang up to dry."""
     F = Floor(V, 2, 'red_concrete', 'dark_oak_planks', 'dark_oak_planks'); L, R, S, x, z, q, r = F.L, F.R, F.S, F.x, F.z, F.q, F.r
-    L(0, (x // 3 + z // 3) % 2 == 0, 'red_concrete'); u, v = wave(x, 8), wave(z, 8); L(8, (u == 4) | (v == 4), GOLD); L(9, np.maximum(u, v) <= 2, 'red_concrete'); L(9, (u + v) <= 1, WARM); L(8, (np.maximum(u, v) == 3), sb('dark_oak_planks', 'top'))
+    L(0, (x // 3 + z // 3) % 2 == 0, 'red_concrete'); u, v = wave(x, 8), wave(z, 8); L(8, (u == 4) | (v == 4), GOLD); L(9, np.maximum(u, v) <= 2, 'red_concrete'); L(9, (u + v) == 2, GOLD); L(9, (u + v) == 0, WARM); L(8, ((x + 4) % 8 == 0) & ((z + 4) % 8 == 0) & False, down); L(8, (np.maximum(u, v) == 3), sb('dark_oak_planks', 'top'))
     s = z <= -30; hw = 34; R(s & (abs(x) <= hw), 1, 1, 'dark_oak_planks'); L(1, (z == -30) & (abs(x) <= hw), GOLD); L(1, (z == -31) & (abs(x) <= hw) & (x % 3 == 0), WARM); R(s & (abs(x) > hw) & (z < -31), 1, 8, 'red_concrete'); R((z == -31) & (abs(x) > hw) & (abs(x) < hw + 4), 1, 8, GOLD)
     for k in range(2, 9):                                               # the cloth drawn to both sides, a valance over all, and the painted back: a sun over hills of coins
         e = hw - 3 - max(0, 6 - k) * 1.2; c = s & (abs(x) <= hw) & (z >= -34) & (z <= -32) & (abs(x) > e); L(k, c & ((abs(x) + (z + 34)) % 3 != 0), 'red_wool'); L(k, c & ((abs(x) + z + 34) % 3 == 0), 'red_concrete'); k == 4 and L(k, c & (abs(x) < e + 3), GOLD)
