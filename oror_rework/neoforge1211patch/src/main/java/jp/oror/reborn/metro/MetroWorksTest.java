@@ -573,6 +573,7 @@ public final class MetroWorksTest {
         BlockPos o = MetroWorks.at(((MetroGenerator) l.getChunkSource().getGenerator()).plan(), MetroWorks.ALL.get(Metro.JACKPOT).get(1)).above(40);
         for (BlockPos q : BlockPos.betweenClosed(o.offset(-5, 0, -5), o.offset(5, 0, 5))) {
             l.setBlock(q, net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ.defaultBlockState(), 2);
+            l.setBlock(q.above(), net.minecraft.world.level.block.Blocks.RED_CARPET.defaultBlockState(), 2);
         }
         for (BlockPos q : BlockPos.betweenClosed(o.offset(-2, 1, -1), o.offset(2, 1, 1))) {
             l.setBlock(q, net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);

@@ -165,7 +165,7 @@ final class MetroTable {
     private static void dealer(Game g) {
         for (int k = 2; k < 5; k++) {
             BlockPos q = g.middle.relative(g.side.getOpposite(), k).below();
-            if (g.level.getBlockState(q).getCollisionShape(g.level, q).isEmpty() && g.level.getBlockState(q.above()).getCollisionShape(g.level, q.above()).isEmpty()
+            if (g.level.getBlockState(q).getCollisionShape(g.level, q).max(Direction.Axis.Y) < .1 && g.level.getBlockState(q.above()).getCollisionShape(g.level, q.above()).isEmpty()   // (the great halls are carpeted)
                 && g.level.getBlockState(q.below()).isFaceSturdy(g.level, q.below(), Direction.UP)) {
                 g.dealer = MetroTaboo.show(g.level, String.format(Locale.ROOT, "{id:\"minecraft:villager\",NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,CustomNameVisible:1b,CustomName:'\"札師\"',VillagerData:{type:\"minecraft:swamp\",profession:\"minecraft:none\",level:1},Rotation:[%.1ff,0f]}",
                     g.side.toYRot()), q.getX() + .5, q.getY(), q.getZ() + .5);
@@ -192,12 +192,12 @@ final class MetroTable {
             List<Integer> h = row == 0 ? g.his : g.mine;
             for (int i = 0; i < h.size(); i++) {
                 boolean hid = row == 0 && i == 1 && !g.over;
-                double a = (i - (h.size() - 1) / 2.0) * .62, b = row == 0 ? -.75 : .55;
-                String t = MetroTaboo.text(hid ? "§4▒▒" : face(h.get(i)), 2.1F).replace("background:1610612736", hid ? "background:-5636096" : "background:-1");
+                double a = (i - (h.size() - 1) / 2.0) * .82, b = row == 0 ? -.75 : .55;
+                String t = MetroTaboo.text(hid ? "§4 ▒ " : face(h.get(i)), 1.9F).replace("background:1610612736", hid ? "background:-5636096" : "background:-1");
                 g.shown.add(MetroTaboo.show(g.level, t, x + along.getStepX() * a + g.side.getStepX() * b, y + (row == 0 ? 1.15 : .5), z + along.getStepZ() * a + g.side.getStepZ() * b));
             }
             String n = row == 0 ? "§7親 " + (g.over ? count(g.his) : count(g.his.subList(0, 1)) + "＋？") : "§fあなた " + count(g.mine);
-            g.shown.add(MetroTaboo.show(g.level, MetroTaboo.text(n, .9F), x + g.side.getStepX() * (row == 0 ? -.75 : .55) , y + (row == 0 ? 1.85 : 1.2), z + g.side.getStepZ() * (row == 0 ? -.75 : .55)));
+            g.shown.add(MetroTaboo.show(g.level, MetroTaboo.text(n, .9F), x + g.side.getStepX() * (row == 0 ? -.75 : .55) , y + (row == 0 ? 1.75 : .2), z + g.side.getStepZ() * (row == 0 ? -.75 : .55)));
         }
         String[] chip = {"red_concrete", "blue_concrete", "yellow_concrete"};
         for (int i = 0; i < 1 + Math.min(2, g.stake / 5); i++) {        // (the more he lays, the higher it stands)

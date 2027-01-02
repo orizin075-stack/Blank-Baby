@@ -134,7 +134,7 @@ def maze(V):
     Wl &= (r > 20); quarter = (x > 0).astype(int) + 2 * (z > 0).astype(int); joint = Wl & (wave(x + 46, P) == 0) & (wave(z + 46, P) == 0)
     for i, (a, b, g, l, f) in enumerate((('red_concrete', 'red_nether_bricks', 'red', ROSY, 'red_terracotta'), ('green_concrete', 'dark_prismarine', 'lime', GREEN, 'green_terracotta'), ('purple_concrete', 'purpur_block', 'magenta', PINK, 'purple_terracotta'), ('blue_concrete', 'warped_planks', 'light_blue', COOL, 'blue_terracotta'))):
         k = Wl & (quarter == i); L(0, (quarter == i) & ((x + z) % 2 == 0), f); R(k, 1, 6, a); L(1, k, BLK); L(6, k, GOLD); R(k & (wave(x, 5) + wave(z, 5) <= 2), 3, 4, G(g)); L(5, k & ((x + z) % 4 == 0), b); L(2, k & ((x + z) % 4 == 2), b); t = (quarter == i) & joint; R(t, 1, 6, BLK); L(7, t, l); L(8, (quarter == i) & (wave(x + 43, 10) == 0) & (wave(z + 43, 10) == 0), chain); L(7, (quarter == i) & (wave(x + 43, 10) == 0) & (wave(z + 43, 10) == 0) & ~Wl, l)
-        L(9, (quarter == i) & (hsh(x, z, 23) == 0), l)
+        L(9, (quarter == i) & (hsh(x, z, 23) == 0), l); L(9, (quarter == i) & (wave(x + 43, P) == 0) & (wave(z + 43, P) == 0), l)   # (a lamp over every place of it)
     for n, (i, j) in enumerate(rooms):                                  # in each room a dais with the suit's stone and something to find
         X, Z = mid(i), mid(j); m = np.maximum(abs(x - X), abs(z - Z)); L(0, m <= 4, GOLD); L(0, m <= 3, 'black_concrete' if n % 2 else 'white_concrete'); L(1, m <= 1, BLK); S(X, 1, Z, (ROSY, GREEN, PINK, COOL)[n]); S(X, 2, Z, *chest('south', 'simple_dungeon')); [S(X + a, 1, Z + b, 'barrel[facing=up,open=false]') for a, b in ((-4, -4), (4, 4))]
     return F
