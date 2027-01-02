@@ -27,6 +27,7 @@ ROOT = {'server': ['LivingEntity.tick', 'ItemEntity.tick', 'ServerLevel.tickNonP
 OVER = re.compile(r'\.(tick|aiStep|baseTick|customServerAiStep|travel|serverAiStep|tickDeath|hurt|getNavigation)$'); BASE = ('Entity.', 'LivingEntity.', 'Mob.', 'Villager.', 'ItemEntity.', 'ServerPlayer.', 'LocalPlayer.', 'Player.', 'GoalSelector.', 'Brain.', 'ServerLevel.', 'ServerChunkCache.', 'ClientLevel.', 'ParticleEngine.')
 LEAF = ('CallbackInfoReturnable.<init>', 'PalettedContainer.get', 'Iterators$1.hasNext', 'HashMap.getNode', 'EventBus.post', 'AttributeMap.getInstance', 'BlockCollisions.computeNext', 'Object2ObjectOpenHashMap.get', 'IdentityHashMap.get', 'SetN.probe', 'Set12.contains', 'Entity.setSharedFlag', 'AttributeSupplier.getAttributeInstance', 'HashMap.computeIfAbsent', 'FluidState.getType', 'BlockStateBase.getBlock', 'ServerChunkCache.tickChunks', 'ServerChunkCache.getChunk', 'NearbyLiving.search', 'GenerationChunkHolder.getChunkIfPresentUnchecked', 'SubscribeEventListener.invoke', 'Long2ObjectOpenHashMap.get')
 total, sub, who = collections.Counter(), C(), C()
+share, pict = collections.Counter(), C()
 
 
 def short(f):
@@ -93,6 +94,12 @@ def take(t, thread, native, frames):
     n[k] += 1
     top[k][frames[0]] += 1
     deep(k[1], frames)
+    if k[1] == 'render':
+        g = [short(f) for f in frames]; part = 'tick' if 'Minecraft.tick' in g else 'picture'
+        share[(k[0], part)] += 1
+        for f in set(g) if part == 'picture' else ():
+            pict[k[0]][f] += 1
+            pict['all'][f] += 1
     if 'CallbackInfo' in frames[0] and len(frames) > 1:
         cbs[k][frames[1]] += 1
     for f in set(frames):
@@ -192,3 +199,18 @@ for th in ('server', 'render', 'making land'):
             print('  -- who asks %s (%.1f)' % (g, 100 * sum(c.values()) / N))
             for q, m in short5.most_common(7):
                 print('    %5.2f%%  %s' % (100 * m / N, q[:330]))
+
+print('\n######## WHAT A REAL COMPUTER PAYS (processor time of the drawing thread; the robot does several ticks for one picture, a real one three pictures for one tick)')
+frames_all = 0
+for a, b, name in win:
+    f = next((int(m[1]) for x in told[name] for m in [re.search(r'^frame n (\d+)', x)] if m), 0)
+    if f:
+        frames_all += f
+        p, t = share[(name, 'picture')] * 10 / f, share[(name, 'tick')] * 10 / ((b - a) * 20)
+        print('  %-16s a picture %.2f ms, a tick %.2f ms: at 60 a second %.2f ms of 16.7 for each picture' % (name, p, t, p + t / 3))
+N = sum(v for (n2, part), v in share.items() if part == 'picture')
+if N:
+    print('  -- of every hundred of the picture part, all windows together (%.2f ms a picture)' % (N * 10 / max(1, frames_all)))
+    for f, q in pict['all'].most_common(260):
+        if q * 125 >= N and not SKIP.search(f):
+            print('    %5.1f%%  %s' % (100 * q / N, f[:150]))
