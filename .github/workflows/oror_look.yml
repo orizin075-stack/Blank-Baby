@@ -19,6 +19,10 @@ on:
         description: "'1': with pack, do what SETUP_NIGHTFALL.cmd does (Nightfall and the patched Sword Soaring)"
         required: false
         default: ''
+      heap:
+        description: "(r119) with a measure: how much memory the game may have (10G when empty), for those who give it less; the results go to a folder of their own (…@6G)"
+        required: false
+        default: ''
       extra:
         description: "(r119) with a measure: mods the pack does not have (CurseForge slugs or project ids, blanks between), to see what they would do; the results go to a folder of their own (…+x)"
         required: false
@@ -35,7 +39,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: oror-look-${{ github.ref }}-${{ startsWith(github.event.inputs.only, 'heavy') && format('{0}{1}', github.event.inputs.only, github.event.inputs.extra) || 'one' }}
+  group: oror-look-${{ github.ref }}-${{ startsWith(github.event.inputs.only, 'heavy') && format('{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra, github.event.inputs.heap) || 'one' }}
   cancel-in-progress: true
 
 jobs:
@@ -48,7 +52,7 @@ jobs:
     env:
       P: oror_rework/neoforge1211patch
       # (r119) the measures run side by side, each into a folder of its own
-      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}{1}', github.event.inputs.only, github.event.inputs.extra != '' && '+x' || '') || 'oror_rework/neoforge1211patch/out/look' }}
+      OUT: ${{ startsWith(github.event.inputs.only, 'heavy') && format('oror_rework/neoforge1211patch/out/look_{0}{1}{2}', github.event.inputs.only, github.event.inputs.extra != '' && '+x' || '', github.event.inputs.heap != '' && format('@{0}', github.event.inputs.heap) || '') || 'oror_rework/neoforge1211patch/out/look' }}
       # one part only (a manual run's input): the client's harness reads it, and the other parts' frames are kept
       OROR_LOOK_ONLY: ${{ github.event.inputs.only }}
       OROR_PACK: ${{ github.event.inputs.pack }}
@@ -175,9 +179,13 @@ jobs:
           ( while sleep 15; do
               if ls $G/crash-reports/*.txt > /dev/null 2>&1; then sleep 20; pkill -f forgeclient || pkill java; break; fi
             done ) &
+          # (r119) what lies in the memory, when a measure is nearly over
+          ( while sleep 10; do
+              if grep -q "heavy: done" $G/logs/latest.log 2>/dev/null; then J=$(pgrep -f forgeclient | head -1); J=${J:-$(pgrep java | head -1)}; "$JAVA_HOME/bin/jcmd" $J GC.heap_info > $RUNNER_TEMP/heap.txt 2>&1; "$JAVA_HOME/bin/jcmd" $J GC.class_histogram 2>&1 | head -n 400 > $RUNNER_TEMP/histogram.txt; break; fi
+            done ) &
           timeout 80m xvfb-run -a -s '-screen 0 1600x900x24' $RUNNER_TEMP/venv/bin/portablemc start neoforge::21.1.262 \
             --main-dir $RUNNER_TEMP/mc --mc-dir $G -u OrorTester --resolution 1600x900 --jvm "$JAVA_HOME/bin/java" \
-            --jvm-arg=-Xmx10G,-Xms3G > $RUNNER_TEMP/client.out 2>&1 || echo "client exit code $?" | tee $OUT/client-exit.txt
+            --jvm-arg=-Xmx${{ github.event.inputs.heap || '10G' }},-Xms3G > $RUNNER_TEMP/client.out 2>&1 || echo "client exit code $?" | tee $OUT/client-exit.txt
           tail -n 40 $RUNNER_TEMP/client.out
       - name: Collect screenshots and notes
         if: always()
@@ -189,11 +197,13 @@ jobs:
             convert "$f" -resize "$R" -quality 84 "$OUT/$(basename "${f%.png}").jpg"
           done
           cp $G/look/* $OUT/ 2>/dev/null || true
+          cp $RUNNER_TEMP/histogram.txt $RUNNER_TEMP/heap.txt $OUT/ 2>/dev/null || true
           if [ -f $RUNNER_TEMP/look.jfr ]; then
             "$JAVA_HOME/bin/jfr" print --events jdk.ExecutionSample,jdk.NativeMethodSample --stack-depth 48 $RUNNER_TEMP/look.jfr > $RUNNER_TEMP/samples.txt 2>/dev/null || true
             python3 -I $P/tools/jfr_top.py $RUNNER_TEMP/samples.txt $G/look/spikes.txt > $OUT/jfr_top.txt 2>&1 || true
             python3 -I $P/tools/jfr_scenes.py $RUNNER_TEMP/samples.txt $G/look/result.txt > $OUT/jfr_scenes.txt 2>&1 || true
             ls -la $RUNNER_TEMP/look.jfr
+            "$JAVA_HOME/bin/jfr" print --events jdk.GCHeapSummary,jdk.GarbageCollection $RUNNER_TEMP/look.jfr 2>/dev/null | python3 -I $P/tools/gc_scenes.py $G/look/result.txt > $OUT/gc.txt 2>&1 || true
             gzip -c $RUNNER_TEMP/samples.txt > $RUNNER_TEMP/samples.txt.gz; ls -la $RUNNER_TEMP/samples.txt.gz
           fi
           mkdir -p $OUT/crash-reports; cp $G/crash-reports/* $OUT/crash-reports/ 2>/dev/null || true

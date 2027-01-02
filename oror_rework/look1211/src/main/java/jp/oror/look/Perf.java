@@ -233,9 +233,29 @@ final class Perf {
                 Look.PLAN.put(at, () -> run(mc, "kill @e[type=!minecraft:player,distance=0..]", "execute as " + me + " at @s run summon oror_supreme_bosses:azazel ~ ~1 ~14"));
                 at = window(mc, at + 260, 500, "fight-god");
             }
+            case "gpu" -> {                                             // (what of a picture costs what: one part after another left out)
+                Look.PLAN.put(at, () -> surface(mc));
+                at = window(mc, at + 1000, 240, "all") + 20;
+                Look.PLAN.put(at, () -> mc.options.hideGui = true);
+                at = window(mc, at + 20, 240, "no-hud") + 20;
+                Look.PLAN.put(at, () -> mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF));
+                at = window(mc, at + 20, 240, "no-hud-clouds") + 20;
+                Look.PLAN.put(at, () -> mc.player.setXRot(-90F));
+                at = window(mc, at + 20, 240, "sky-only") + 20;
+                Look.PLAN.put(at, () -> mc.player.setXRot(8F));
+                Look.PLAN.put(at + 1, () -> run(mc, "kill @e[type=!minecraft:player,distance=0..]"));
+                at = window(mc, at + 20, 240, "no-hud-clouds-mobs") + 20;
+                Look.PLAN.put(at, () -> {
+                    mc.options.hideGui = false;
+                    mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+                    mc.options.renderDistance().set(4);
+                });
+                at = window(mc, at + 200, 240, "distance-4");
+            }
             default -> Look.note("no such scene " + scene);
         }
-        int end = at + 60;
+        Look.PLAN.put(at + 20, () -> Look.note("heavy: done"));             // (now the robot looks what lies in the memory)
+        int end = at + 520;
         Look.PLAN.put(end, () -> Look.finish(mc, "complete (heavy " + scene + ")"));
         Look.note("heavy " + scene + ": planned to tick " + end);
     }
