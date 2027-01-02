@@ -18,8 +18,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * (r120; measured: a fifth of all the reckoning that makes land) Which kind of land lies at a point is found in a tree of some seven thousand boxes. Biolith (it comes inside Quark) looks there at every point for the nearest box AND for the
- * nearest one of another kind, and goes through far more of the tree for the second; it only ever uses the second where some mod has asked for a kind of land inside another ("sub-biomes"). Here the same tree lies flat in two arrays and only the
- * nearest is looked for, in the same order and with the same tie rule; where the second is wanted, and on every thread but those that make land, Biolith looks as before. Before a tree is used, its answers are held against Biolith's own.
+ * nearest one of another kind, and goes through far more of the tree for the second; it only ever uses the second where some mod has asked for a kind of land inside another ("sub-biomes"). Here only the
+ * nearest is looked for, once for each column of land (Tree); where the second is wanted, and on every thread but those that make land, Biolith looks as before. Before a tree is used, its answers are held against Biolith's own.
  */
 public final class FlatClimate {
     private static final Logger LOG = LoggerFactory.getLogger("OROR Perf");
@@ -159,7 +159,7 @@ public final class FlatClimate {
         int far = 0, other = 0;
         for (int i = 0; i < points; i++) {
             long[] p = new long[PARAMS];
-            int box = t.leafAt[r.nextInt(t.leafAt.length)] * PARAMS * 2;
+            int box = r.nextInt(t.leaf.length) * PARAMS * 2;
             for (int k = 0; k < PARAMS; k++) {
                 long lo = t.box[box + k * 2], hi = t.box[box + k * 2 + 1];
                 p[k] = i % 2 == 0 ? r.nextInt(30001) - 15000 : lo + (long) (r.nextDouble() * (hi - lo)) + r.nextInt(401) - 200;
@@ -217,12 +217,24 @@ public final class FlatClimate {
         }
     }
 
-    /** The boxes, the children of one always side by side: two numbers for each of the six, and the square of the seventh ("offset"), which is the same wherever one stands. */
+    /**
+     * The boxes sorted by how deep they lie (nearly all of the overworld's lie at two depths only, the ground and the floor of the world), those of one depth in a tree of their own over the other five measures, the two halves of a branch side by side.
+     * In a column of land only the depth changes: what is nearest in each of the few depths is found once for a column and kept, and the answer for each of its ninety-six points is the least of a few sums.
+     */
     private static final class Tree {
+        private static final int FIVE = 5, KEPT = 512;
+        /** Which of the six measures the five are; the other one is the depth. */
+        private static final int[] OF = {0, 1, 2, 3, 5};
         final WeakReference<Climate.ParameterList<?>> list;
-        final long[] box, offset;
-        final int[] first, last, leafOf, leafAt;
+        /** Of each leaf its six ranges; for the trial's points. */
+        final long[] box;
         final Object[] leaf, key;
+        /** Of each depth: its range, the square of what its boxes cost anywhere ("offset"), and where its tree begins. */
+        final long[] low, high, cost;
+        final int[] root;
+        /** Of each branch: its five ranges; its first half (the second comes after it), or -1 - its leaf. */
+        final long[] span;
+        final int[] half;
         final ThreadLocal<Way> way = ThreadLocal.withInitial(() -> {
             Way w = new Way();
             this.ways.add(w);
@@ -230,100 +242,177 @@ public final class FlatClimate {
         });
         final java.util.Queue<Way> ways = new java.util.concurrent.ConcurrentLinkedQueue<>();
         volatile boolean off;
+        private int made;
 
         Tree(Climate.ParameterList<?> from) throws ReflectiveOperationException {
             this.list = new WeakReference<>(from);
-            List<Object> nodes = new ArrayList<>(), leaves = new ArrayList<>();
-            List<int[]> kids = new ArrayList<>();
-            List<Integer> at = new ArrayList<>();
-            nodes.add(root.get(index.get(from)));
-            for (int i = 0; i < nodes.size(); i++) {
-                Object n = nodes.get(i);
-                if (children.getDeclaringClass().isInstance(n)) {
-                    Object c = children.get(n);
-                    int m = Array.getLength(c), a = nodes.size();
-                    for (int k = 0; k < m; k++) {
-                        nodes.add(Array.get(c, k));
-                    }
-                    kids.add(new int[] {a, a + m, -1});
-                } else {
-                    kids.add(new int[] {0, 0, leaves.size()});
-                    leaves.add(n);
-                    at.add(i);
-                }
-            }
-            int n = nodes.size();
+            List<Object> leaves = new ArrayList<>();
+            gather(FlatClimate.root.get(index.get(from)), leaves);
+            int n = leaves.size();
+            this.leaf = leaves.toArray();
+            this.key = new Object[n];
             this.box = new long[n * PARAMS * 2];
-            this.offset = new long[n];
-            this.first = new int[n];
-            this.last = new int[n];
-            this.leafOf = new int[n];
+            long[] fixed = new long[n];
+            java.util.Map<List<Long>, List<Integer>> depths = new java.util.LinkedHashMap<>();
             for (int i = 0; i < n; i++) {
-                Climate.Parameter[] p = (Climate.Parameter[]) space.get(nodes.get(i));
+                this.key[i] = value.get(this.leaf[i]) instanceof Holder<?> h ? h.unwrapKey().orElse(null) : null;
+                Climate.Parameter[] p = (Climate.Parameter[]) space.get(this.leaf[i]);
                 for (int k = 0; k < PARAMS; k++) {
                     this.box[(i * PARAMS + k) * 2] = p[k].min();
                     this.box[(i * PARAMS + k) * 2 + 1] = p[k].max();
                 }
                 long o = p[PARAMS].distance(0L);
-                this.offset[i] = o * o;
-                this.first[i] = kids.get(i)[0];
-                this.last[i] = kids.get(i)[1];
-                this.leafOf[i] = kids.get(i)[2];
+                fixed[i] = o * o;
+                depths.computeIfAbsent(List.of(p[4].min(), p[4].max(), fixed[i]), q -> new ArrayList<>()).add(i);
             }
-            this.leaf = leaves.toArray();
-            this.leafAt = at.stream().mapToInt(Integer::intValue).toArray();
-            this.key = new Object[this.leaf.length];
-            for (int i = 0; i < this.key.length; i++) {
-                this.key[i] = value.get(this.leaf[i]) instanceof Holder<?> h ? h.unwrapKey().orElse(null) : null;
+            int d = depths.size(), at = 0;
+            if (d > 64) {
+                throw new IllegalStateException(d + " depths");
             }
+            this.low = new long[d];
+            this.high = new long[d];
+            this.cost = new long[d];
+            this.root = new int[d];
+            this.span = new long[(2 * n + d) * FIVE * 2];
+            this.half = new int[2 * n + d];
+            for (java.util.Map.Entry<List<Long>, List<Integer>> e : depths.entrySet()) {
+                this.low[at] = e.getKey().get(0);
+                this.high[at] = e.getKey().get(1);
+                this.cost[at] = e.getKey().get(2);
+                this.root[at] = this.made++;
+                this.grow(this.root[at], e.getValue().toArray(new Integer[0]), 0, e.getValue().size());
+                at++;
+            }
+        }
+
+        private static void gather(Object node, List<Object> leaves) throws ReflectiveOperationException {
+            if (!children.getDeclaringClass().isInstance(node)) {
+                leaves.add(node);
+                return;
+            }
+            Object c = children.get(node);
+            for (int k = 0, m = Array.getLength(c); k < m; k++) {
+                gather(Array.get(c, k), leaves);
+            }
+        }
+
+        private long edge(int leaf, int five, int side) {
+            return this.box[(leaf * PARAMS + OF[five]) * 2 + side];
+        }
+
+        /** That branch over those leaves: cut in two where they lie widest apart. */
+        private void grow(int at, Integer[] of, int from, int to) {
+            long wide = -1;
+            int cut = 0;
+            for (int k = 0; k < FIVE; k++) {
+                long lo = Long.MAX_VALUE, hi = Long.MIN_VALUE, first = Long.MAX_VALUE, last = Long.MIN_VALUE;
+                for (int i = from; i < to; i++) {
+                    long a = this.edge(of[i], k, 0), b = this.edge(of[i], k, 1);
+                    lo = Math.min(lo, a);
+                    hi = Math.max(hi, b);
+                    first = Math.min(first, a + b);
+                    last = Math.max(last, a + b);
+                }
+                this.span[(at * FIVE + k) * 2] = lo;
+                this.span[(at * FIVE + k) * 2 + 1] = hi;
+                if (last - first > wide) {
+                    wide = last - first;
+                    cut = k;
+                }
+            }
+            if (to - from == 1) {
+                this.half[at] = -1 - of[from];
+                return;
+            }
+            int by = cut;
+            java.util.Arrays.sort(of, from, to, java.util.Comparator.comparingLong(i -> this.edge(i, by, 0) + this.edge(i, by, 1)));
+            int mid = (from + to) >>> 1, two = this.made;
+            this.made += 2;
+            this.half[at] = two;
+            this.grow(two, of, from, mid);
+            this.grow(two + 1, of, mid, to);
         }
 
         int kinds() {
             return new java.util.HashSet<>(java.util.Arrays.asList(this.key)).size();
         }
 
-        /** One thread's search; it begins with what it found last, which is nearly always next to what it looks for. */
+        /** One thread's search, with the columns it was in last. */
         final class Way {
-            private final long[] box = Tree.this.box, offset = Tree.this.offset;
-            private final int[] first = Tree.this.first, last = Tree.this.last;
-            private long a, b, c, d, e, f;
-            private int node = Tree.this.leafAt[0];
+            private final long[] span = Tree.this.span, low = Tree.this.low, high = Tree.this.high, cost = Tree.this.cost;
+            private final int[] half = Tree.this.half, root = Tree.this.root;
+            private final int depths = this.root.length;
+            private final long[] column = new long[KEPT * FIVE], near = new long[KEPT * this.depths];
+            private final int[] whose = new int[KEPT * this.depths];
+            private final boolean[] known = new boolean[KEPT];
+            private long a, b, c, d, e;
+            private int found;
+            private long least;
             long best, asked;
 
             int nearest(Climate.TargetPoint at) {
-                this.a = at.temperature();
-                this.b = at.humidity();
-                this.c = at.continentalness();
-                this.d = at.erosion();
-                this.e = at.depth();
-                this.f = at.weirdness();
-                this.best = Long.MAX_VALUE;
-                this.best = this.far(this.node);
-                if (Tree.this.leafOf[0] < 0) {
-                    this.down(0);
+                long a = at.temperature(), b = at.humidity(), c = at.continentalness(), d = at.erosion(), e = at.weirdness(), y = at.depth();
+                int slot = (int) (((((a * 31 + b) * 31 + c) * 31 + d) * 31 + e) * 0x9E3779B97F4A7C15L >>> 55), q = slot * FIVE, n = this.depths, r = slot * n;
+                long[] x = this.column;
+                if (!this.known[slot] || x[q] != a || x[q + 1] != b || x[q + 2] != c || x[q + 3] != d || x[q + 4] != e) {
+                    x[q] = this.a = a;
+                    x[q + 1] = this.b = b;
+                    x[q + 2] = this.c = c;
+                    x[q + 3] = this.d = d;
+                    x[q + 4] = this.e = e;
+                    this.known[slot] = true;
+                    for (int i = 0; i < n; i++) {
+                        this.least = Long.MAX_VALUE;
+                        this.down(this.root[i]);
+                        this.near[r + i] = this.least + this.cost[i];
+                        this.whose[r + i] = this.found;
+                    }
                 }
-                return Tree.this.leafOf[this.node];
+                long best = Long.MAX_VALUE;
+                int leaf = 0;
+                for (int i = 0; i < n; i++) {
+                    long far = this.near[r + i] + square(y, this.low[i], this.high[i]);
+                    if (far < best) {
+                        best = far;
+                        leaf = this.whose[r + i];
+                    }
+                }
+                this.best = best;
+                return leaf;
             }
 
             private void down(int of) {
-                for (int i = this.first[of], n = this.last[of]; i < n; i++) {
-                    long far = this.far(i);
-                    if (far < this.best) {
-                        if (this.last[i] == 0) {
-                            this.best = far;
-                            this.node = i;
-                        } else {
-                            this.down(i);
-                        }
+                int two = this.half[of];
+                if (two < 0) {
+                    long far = this.far(of);
+                    if (far < this.least) {
+                        this.least = far;
+                        this.found = -1 - two;
+                    }
+                    return;
+                }
+                long one = this.far(two), other = this.far(two + 1);
+                if (other < one) {
+                    if (other < this.least) {
+                        this.down(two + 1);
+                    }
+                    if (one < this.least) {
+                        this.down(two);
+                    }
+                } else {
+                    if (one < this.least) {
+                        this.down(two);
+                    }
+                    if (other < this.least) {
+                        this.down(two + 1);
                     }
                 }
             }
 
             private long far(int i) {
-                long[] x = this.box;
-                int q = i * (PARAMS * 2);
-                long sum = this.offset[i] + square(this.a, x[q], x[q + 1]) + square(this.b, x[q + 2], x[q + 3]) + square(this.c, x[q + 4], x[q + 5]);
-                return sum >= this.best ? sum : sum + square(this.d, x[q + 6], x[q + 7]) + square(this.e, x[q + 8], x[q + 9]) + square(this.f, x[q + 10], x[q + 11]);
+                long[] x = this.span;
+                int q = i * (FIVE * 2);
+                return square(this.a, x[q], x[q + 1]) + square(this.b, x[q + 2], x[q + 3]) + square(this.c, x[q + 4], x[q + 5]) + square(this.d, x[q + 6], x[q + 7]) + square(this.e, x[q + 8], x[q + 9]);
             }
 
             private static long square(long v, long lo, long hi) {
