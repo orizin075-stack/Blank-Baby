@@ -20,6 +20,51 @@ win.sort()
 C = lambda: collections.defaultdict(collections.Counter)
 n, mod, top, anyw, oror, rend, lis, wait, cbs = collections.Counter(), C(), C(), C(), C(), C(), C(), C(), C()
 others, idle, tree, chains = C(), C(), C(), C()
+# (r120) what one creature costs, whatever its kind: the same tree with the overrides of its own kind left out, over all windows, rooted at these; and who calls the hot little ones
+ROOT = {'server': ['LivingEntity.tick', 'ItemEntity.tick', 'ServerLevel.tickNonPassenger', 'ServerChunkCache.tick', 'ServerLevel.tick', 'GoalSelector.tick', 'Entity.collide', 'Entity.move', 'Level.getEntities', 'EventHooks.fireEntityTickPre', 'EventHooks.fireEntityTickPost', 'ServerPlayer.doTick', 'Brain.tick', 'PathNavigation.createPath'],
+        'render': ['ClientLevel.tickNonPassenger', 'LivingEntity.tick', 'ClientHooks.fireClientTickPost', 'ClientHooks.fireClientTickPre', 'LevelRenderer.renderEntity', 'LevelRenderer.renderLevel', 'GameRenderer.render', 'ParticleEngine.tick', 'Gui.render', 'Minecraft.runTick'],
+        'making land': ['ChunkStatusTasks.generateNoise', 'ChunkGenerator.applyBiomeDecoration', 'ChunkStatusTasks.generateSurface', 'ChunkStatusTasks.generateBiomes', 'ChunkStatusTasks.generateStructureStarts', 'ChunkStatusTasks.generateStructureReferences', 'ChunkStatusTasks.generateCarvers', 'ChunkStatusTasks.generateFeatures', 'ChunkStep.apply']}
+OVER = re.compile(r'\.(tick|aiStep|baseTick|customServerAiStep|travel|serverAiStep|tickDeath|hurt|getNavigation)$'); BASE = ('Entity.', 'LivingEntity.', 'Mob.', 'Villager.', 'ItemEntity.', 'ServerPlayer.', 'LocalPlayer.', 'Player.', 'GoalSelector.', 'Brain.', 'ServerLevel.', 'ServerChunkCache.', 'ClientLevel.', 'ParticleEngine.')
+LEAF = ('CallbackInfoReturnable.<init>', 'PalettedContainer.get', 'Iterators$1.hasNext', 'HashMap.getNode', 'EventBus.post', 'AttributeMap.getInstance', 'BlockCollisions.computeNext', 'Object2ObjectOpenHashMap.get', 'IdentityHashMap.get', 'SetN.probe', 'Set12.contains', 'Entity.setSharedFlag', 'AttributeSupplier.getAttributeInstance', 'HashMap.computeIfAbsent', 'FluidState.getType', 'BlockStateBase.getBlock', 'ServerChunkCache.tickChunks', 'ServerChunkCache.getChunk', 'NearbyLiving.search', 'GenerationChunkHolder.getChunkIfPresentUnchecked', 'SubscribeEventListener.invoke', 'Long2ObjectOpenHashMap.get')
+total, sub, who = collections.Counter(), C(), C()
+
+
+def short(f):
+    return '.'.join(f.split('.')[-2:])
+
+
+def deep(th, frames):
+    total[th] += 1
+    path = []
+    for f in reversed(frames):
+        g = short(f)
+        if SKIP.search(f) or '$$Lambda' in f or OVER.search(g) and not g.startswith(BASE):
+            continue
+        path.append(g)
+    for r in ROOT.get(th, ()):
+        if r in path:
+            q = path[path.index(r):]
+            for i in range(1, min(len(q), 16) + 1):
+                sub[th, r][tuple(q[:i])] += 1
+    g = short(frames[0])
+    if g.endswith(LEAF):
+        who[th, g][' < '.join(short(f) for f in frames[1:] if not SKIP.search(f) and '$$Lambda' not in f and 'Iterator' not in f)[:420]] += 1
+
+
+def grown(T, r, n, least):
+    kids = collections.defaultdict(list)
+    for q in T:
+        kids[q[:-1]].append(q)
+    def show(q, depth):
+        names, at = [], q
+        while True:
+            names.append(at[-1][:80]); up = [c for c in kids[at] if T[c] * 100 >= least * n]
+            if len(up) == 1 and T[up[0]] * 10 >= T[at] * 9 and len(names) < 12: at = up[0]; continue
+            break
+        print('    %s%.1f %s' % (' ' * depth, 100 * T[q] / n, ' > '.join(names[:3] + (['...'] if len(names) > 5 else []) + names[3:][-2:])))
+        for c in sorted(up, key=lambda c: -T[c]):
+            show(c, depth + 1)
+    show((r,), 0)
 SKIP = re.compile(r'reflect\.|runTarget|launchService|runService|LaunchServiceHandler|clientService|BootstrapLaunch|Launcher\.|Thread\.run|runServer|lambda\$spin|mixinextras\$|ConsumerEventHandler|\.client\.main\.Main|SubscribeEventListener')
 
 
@@ -47,6 +92,7 @@ def take(t, thread, native, frames):
         return
     n[k] += 1
     top[k][frames[0]] += 1
+    deep(k[1], frames)
     if 'CallbackInfo' in frames[0] and len(frames) > 1:
         cbs[k][frames[1]] += 1
     for f in set(frames):
@@ -126,3 +172,23 @@ for a, b, name in win + stall:
                 for f, q in L:
                     if q * 250 >= n[k]:
                         print('    %5.1f%%  %s' % (100 * q / n[k], f[:150]))
+
+print('\n######## ALL WINDOWS TOGETHER')
+for th in ('server', 'render', 'making land'):
+    N = total[th]
+    if not N:
+        continue
+    print('  ==== %s: %d samples' % (th, N))
+    for r in ROOT.get(th, ()):
+        T = sub[th, r]
+        if T[(r,)] * 100 >= N:
+            print('  -- what %s is made of (of a hundred of the whole thread)' % r)
+            grown(T, r, N, 0.45)
+    for (t2, g), c in sorted(who.items(), key=lambda x: -sum(x[1].values())):
+        if t2 == th and sum(c.values()) * 250 >= N:
+            short5 = collections.Counter()
+            for q, m in c.items():
+                short5[' < '.join(q.split(' < ')[:7])] += m
+            print('  -- who asks %s (%.1f)' % (g, 100 * sum(c.values()) / N))
+            for q, m in short5.most_common(7):
+                print('    %5.2f%%  %s' % (100 * m / N, q[:330]))

@@ -2,7 +2,7 @@
 # look_run.sh <heap> <where the exit code goes>: the game once, under the recorder (oror_look.yml; twice in one job for a measure with something added, so that before and after come from the same machine)
 G=$RUNNER_TEMP/game; export LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null
 # (059c) a flight recording of the game (the user: "very heavy"): where its threads spend their time
-export JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$RUNNER_TEMP/look.jfr,settings=profile,dumponexit=true,maxsize=400m"
+export JDK_JAVA_OPTIONS="-XX:FlightRecorderOptions=stackdepth=128 -XX:StartFlightRecording=filename=$RUNNER_TEMP/look.jfr,settings=profile,dumponexit=true,maxsize=400m"
 ( while sleep 15; do
     if ls $G/crash-reports/*.txt > /dev/null 2>&1; then sleep 20; pkill -f forgeclient || pkill java; break; fi
   done ) & A=$!
