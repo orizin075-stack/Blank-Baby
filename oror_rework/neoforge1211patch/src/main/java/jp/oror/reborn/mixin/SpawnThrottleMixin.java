@@ -30,6 +30,10 @@ public abstract class SpawnThrottleMixin {
     @Inject(method = "spawnCategoryForChunk", at = @At("HEAD"), cancellable = true)
     private static void oror$everyOtherTick(MobCategory category, ServerLevel level, LevelChunk chunk, NaturalSpawner.SpawnPredicate filter,
                                             NaturalSpawner.AfterSpawnCallback callback, CallbackInfo ci) {
+        if (jp.oror.reborn.metro.Metro.at(level) != null) {             // (r121: in the three great cities nothing is ever born of itself; their lands name no creature, and each chunk was asked all the same)
+            ci.cancel();
+            return;
+        }
         if (category == MobCategory.CREATURE || category == MobCategory.MISC) {
             return;
         }

@@ -537,6 +537,11 @@ public final class FarCity {
      * and of each of those no side that looks away. Nothing that would be seen is missing. The number of runs; most is how long one may be.
      */
     public int seen(double ex, double ey, double ez, float[] planes, boolean[] out, int most) {
+        return seen(ex, ey, ez, planes, out, most, 0, 0);
+    }
+
+    /** (r121) The same, good for a while: still whole when the eye has gone no farther than that, and looks no more than so much aside (the sine of it). */
+    public int seen(double ex, double ey, double ez, float[] planes, boolean[] out, int most, float step, float turn) {
         int n = 0, from = -1, to = -1;
         for (int t = 0, m = this.tiles * this.tiles; t < m; t++) {
             int f = t * WAYS, b = t * 7;
@@ -545,8 +550,9 @@ public final class FarCity {
             }
             float x0 = (float) (this.box[b] - ex), x1 = (float) (this.box[b + 1] - ex), y0 = (float) (this.box[b + 2] - ey), y1 = (float) (this.box[b + 3] - ey), z0 = (float) (this.box[b + 4] - ez), z1 = (float) (this.box[b + 5] - ez);
             boolean in = true;
+            float more = step + turn * (Math.max(-x0, x1) + Math.max(-y0, y1) + Math.max(-z0, z1));
             for (int k = 0; k < planes.length && in; k += 4) {
-                in = planes[k] * (planes[k] > 0 ? x1 : x0) + planes[k + 1] * (planes[k + 1] > 0 ? y1 : y0) + planes[k + 2] * (planes[k + 2] > 0 ? z1 : z0) + planes[k + 3] >= 0;
+                in = more + planes[k] * (planes[k] > 0 ? x1 : x0) + planes[k + 1] * (planes[k + 1] > 0 ? y1 : y0) + planes[k + 2] * (planes[k + 2] > 0 ? z1 : z0) + planes[k + 3] >= 0;
             }
             if (!in) {
                 continue;
@@ -554,12 +560,12 @@ public final class FarCity {
             for (int w = 0; w < WAYS; w++) {
                 int a = this.first[f + w], e = this.first[f + w + 1];
                 if (a == e || !switch (w) {
-                    case 0 -> y0 < 0;
-                    case 1 -> x1 > 0;
-                    case 2 -> z1 > 0;
-                    case 3 -> x0 < 0;
-                    case 4 -> z0 < 0;
-                    default -> this.box[b + 6] > ey;
+                    case 0 -> y0 < step;
+                    case 1 -> x1 > -step;
+                    case 2 -> z1 > -step;
+                    case 3 -> x0 < step;
+                    case 4 -> z0 < step;
+                    default -> this.box[b + 6] > ey - step;
                 }) {
                     continue;
                 }

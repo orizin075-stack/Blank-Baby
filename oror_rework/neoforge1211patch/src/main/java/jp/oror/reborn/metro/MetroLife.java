@@ -191,12 +191,31 @@ public final class MetroLife {
         if (b instanceof Villager v) {
             v.setVillagerData(new VillagerData(LAND[r.nextInt(LAND.length)], WORK[r.nextInt(WORK.length)], 1 + r.nextInt(4)));
             v.setVillagerXp(1);                                         // (his calling is his own: he needs no bench for it)
+            settled(v);
             v.getBrain().setSchedule(Schedule.EMPTY);                   // the night never ends here; they are up all the same
             v.getBrain().setDefaultActivity(Activity.IDLE);
             v.getBrain().setActiveActivityIfPossible(Activity.IDLE);
             v.setBaby(r.nextInt(9) == 0);
         }
         return b;
+    }
+
+    /**
+     * (r121, measured: a fifth of the world's clock in the city of play) A villager looks without rest for a bed, a bench and a bell to call his own, forty-eight blocks about. These have their calling from the city and never sleep: they do all
+     * that they did (stroll, look, talk, trade, open doors, take fright), and leave off the looking for what they will not have.
+     */
+    private static void settled(Villager v) {
+        net.minecraft.world.entity.ai.Brain<Villager> b = v.getBrain();
+        b.removeAllBehaviors();
+        com.google.common.collect.ImmutableList<com.mojang.datafixers.util.Pair<Integer, ? extends net.minecraft.world.entity.ai.behavior.BehaviorControl<? super Villager>>> core = com.google.common.collect.ImmutableList.of(
+            com.mojang.datafixers.util.Pair.of(0, new net.minecraft.world.entity.ai.behavior.Swim(.8F)), com.mojang.datafixers.util.Pair.of(0, net.minecraft.world.entity.ai.behavior.InteractWithDoor.create()),
+            com.mojang.datafixers.util.Pair.of(0, new net.minecraft.world.entity.ai.behavior.LookAtTargetSink(45, 90)), com.mojang.datafixers.util.Pair.of(0, new net.minecraft.world.entity.ai.behavior.VillagerPanicTrigger()),
+            com.mojang.datafixers.util.Pair.of(1, new net.minecraft.world.entity.ai.behavior.MoveToTargetSink()), com.mojang.datafixers.util.Pair.of(3, new net.minecraft.world.entity.ai.behavior.LookAndFollowTradingPlayerSink(.5F)));
+        VillagerProfession p = v.getVillagerData().getProfession();
+        b.addActivity(Activity.CORE, core);
+        b.addActivity(Activity.IDLE, net.minecraft.world.entity.ai.behavior.VillagerGoalPackages.getIdlePackage(p, .5F));
+        b.addActivity(Activity.PANIC, net.minecraft.world.entity.ai.behavior.VillagerGoalPackages.getPanicPackage(p, .5F));
+        b.setCoreActivities(com.google.common.collect.ImmutableSet.of(Activity.CORE));
     }
 
     static Mob guard(ServerLevel l, Metro m, BlockPos at) {

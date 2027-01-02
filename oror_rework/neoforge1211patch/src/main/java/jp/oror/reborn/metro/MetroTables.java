@@ -151,6 +151,7 @@ final class MetroTables {
         MetroBoard.over();
         MetroMart.over();
         MetroGuests.over();
+        MetroGuide.over();
         if (Metro.JACKPOT.level(e.getServer()) != null) {
             MetroSuits.over(Metro.JACKPOT.level(e.getServer()));
         }

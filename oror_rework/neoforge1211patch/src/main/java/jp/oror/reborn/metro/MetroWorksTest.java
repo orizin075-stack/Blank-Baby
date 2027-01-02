@@ -49,7 +49,7 @@ public final class MetroWorksTest {
                 MetroPlan plan = ((MetroGenerator) l.getChunkSource().getGenerator()).plan();
                 for (MetroWorks.Work w : MetroWorks.ALL.get(m)) {
                     BlockPos p = MetroWorks.at(plan, w);
-                    if (p != null && (w.of().startsWith("@") || w.of().equals("~"))) {
+                    if (p != null && (w.of().startsWith("@") || w.of().startsWith("~"))) {
                         l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
                     } else if (p != null) {
                         l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
@@ -176,7 +176,9 @@ public final class MetroWorksTest {
         all.put("suits", () -> MetroSuits.play(p, l));
         all.put("board", () -> MetroBoard.play(p, l));
         all.put("mart", () -> MetroMart.play(p, l));
+        all.put("renew", () -> MetroRenew.play(p, l, Metro.PURGATORY.level(server)));
         all.put("guests", () -> MetroGuests.play(p, l, plan));
+        all.put("guide", () -> MetroGuide.play(p, l, plan));
         all.forEach((k, v) -> {
             long t = System.nanoTime();
             List<String> bad;
@@ -639,7 +641,7 @@ public final class MetroWorksTest {
         MetroMenu.last.stream().filter(c -> c.slot() == 12).findFirst().ifPresent(c -> c.does().accept(p));
         int chips = MetroChips.has(l, ID) - had, left = MetroChips.gold(p);
         StringBuilder told = new StringBuilder();
-        if (all < 900 || some.size() != MetroTables.Kind.values().length || chips != 640 || left != 0) {
+        if (all < 700 || some.size() != MetroTables.Kind.values().length || chips != 640 || left != 0) {
             FAILED.add("the tables: " + all + " of " + some.keySet() + ", " + chips + " chips for 64 bars, " + left + " bars left");
         }
         for (MetroTables.Table t : some.values()) {

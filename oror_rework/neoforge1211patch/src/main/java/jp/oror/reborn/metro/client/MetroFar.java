@@ -73,6 +73,11 @@ public final class MetroFar {
         };
     }
 
+    /** What was reckoned stands for so many blocks of the eye's way, and for so much (a sine) of its turning. */
+    private static final float STEP = 4, TURN = .03F;
+    /** (the measures) How often it was reckoned anew. */
+    public static int reckoned;
+
     private static final class City {
         final Metro of;
         volatile FarCity far, wide;
@@ -86,6 +91,23 @@ public final class MetroFar {
         IntBuffer much, from;
         PointerBuffer none;
         long looked = -100;
+        /** As it was when what is drawn was last reckoned: how the eye looked and where it was, whether the world's own ground has changed since; and what came of it. */
+        final float[] planes = new float[16];
+        Vec3 from0 = Vec3.ZERO;
+        boolean anew = true;
+        int runs, quads;
+
+        boolean stale(Vec3 eye) {
+            if (this.anew || this.much == null && this.runs > 0 || eye.distanceToSqr(this.from0) > STEP * STEP * .5F) {
+                return true;
+            }
+            for (int i = 0; i < 16; i++) {
+                if (Math.abs(this.planes[i] - PLANES[i]) > (i % 4 == 3 ? STEP * .3F : TURN * .55F)) {
+                    return true;
+                }
+            }
+            return false;
+        }
 
         City(Metro of) {
             this.of = of;
@@ -305,6 +327,7 @@ public final class MetroFar {
         Minecraft mc = Minecraft.getInstance();
         Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
         int far = mc.options.getEffectiveRenderDistance(), ex = (int) Math.floor(eye.x) >> 4, ez = (int) Math.floor(eye.z) >> 4;
+        boolean[] was = c.near.clone();
         java.util.Arrays.fill(c.near, false);
         for (int t = 0; t < c.near.length; t++) {
             int x = t % c.tiles * FarCity.TILE - c.half, z = t / c.tiles * FarCity.TILE - c.half;
@@ -332,6 +355,7 @@ public final class MetroFar {
             }
             c.near[t] = all;
         }
+        c.anew |= !java.util.Arrays.equals(was, c.near);
     }
 
     private static boolean drawn(Minecraft mc, int x, int y, int z) {
@@ -385,22 +409,31 @@ public final class MetroFar {
             PLANES[i * 4 + 2] = q.z;
             PLANES[i * 4 + 3] = q.w + 1;
         }
-        c.far.leave(eye.x, eye.y, eye.z, c.near, c.left);
-        int fine = c.far.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN);
-        c.wide.leave(eye.x, eye.y, eye.z, c.near, c.left);
-        int n = fine + c.wide.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN);
+        int n = c.runs;
+        if (c.stale(eye)) {                                             // (r121, measured: this was a fourteenth of the picture's reckoning, each time anew; now it is done when one has looked aside or gone on, and a little more than is seen is kept)
+            System.arraycopy(PLANES, 0, c.planes, 0, 16);
+            c.from0 = eye;
+            c.anew = false;
+            c.far.leave(eye.x, eye.y, eye.z, c.near, c.left);
+            int fine = c.far.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN, STEP, TURN);
+            c.wide.leave(eye.x, eye.y, eye.z, c.near, c.left);
+            n = fine + c.wide.seen(eye.x, eye.y, eye.z, PLANES, c.left, RUN, STEP, TURN);
+            c.runs = n;
+            c.quads = 0;
+            c.room(n);
+            for (int i = 0; i < n; i++) {
+                FarCity f = i < fine ? c.far : c.wide;
+                int k = i < fine ? i : i - fine;
+                c.much.put(i, f.runs[k * 2 + 1] * 6);
+                c.from.put(i, (f.runs[k * 2] + (i < fine ? 0 : c.far.count)) * 4);
+                c.quads += f.runs[k * 2 + 1];
+            }
+            reckoned++;
+        }
         calls = n;
-        drawn = 0;
+        drawn = c.quads;
         if (n == 0) {
             return;
-        }
-        c.room(n);
-        for (int i = 0; i < n; i++) {
-            FarCity f = i < fine ? c.far : c.wide;
-            int k = i < fine ? i : i - fine;
-            c.much.put(i, f.runs[k * 2 + 1] * 6);
-            c.from.put(i, (f.runs[k * 2] + (i < fine ? 0 : c.far.count)) * 4);
-            drawn += f.runs[k * 2 + 1];
         }
         float[] fog = RenderSystem.getShaderFogColor();
         ShaderInstance s = shader;

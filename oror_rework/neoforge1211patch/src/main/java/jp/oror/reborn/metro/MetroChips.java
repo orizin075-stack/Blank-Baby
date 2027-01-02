@@ -209,6 +209,12 @@ final class MetroChips {
             ring(t, l);
             cage(t, l, w);
         });
+        if (MetroRenew.kept(l) > 0) {
+            MetroWorks.chose(q, 8, new ItemStack(Items.CHEST), "§aお預かりしている品（" + MetroRenew.kept(l) + "点）", "街が改装される前に、街の箱に入っていた品です。押すとお返しします", t -> {
+                MetroRenew.back(t, l);
+                cage(t, l, w);
+            });
+        }
         int owes = owes(l, p.getUUID());
         MetroWorks.chose(q, 24, new ItemStack(owes > 0 ? Items.RED_DYE : Items.PAPER), owes > 0 ? "§c借りた分を返す：" + owes + "枚" : "§fクラウンを借りる：" + LENT[r] + "枚", owes > 0 ? "返すまで、金や景品には替えられません" : "返すのは " + (LENT[r] + LENT[r] / 10) + "枚。期限も、それ以上の利息もなし\n返すまで、金や景品には替えられません", t -> lend(t, l, w));
         MetroWorks.chose(q, 18, new ItemStack(Items.BOOK), "§fあなたの帳簿", "賭けた総数 " + f.getInt("Laid") + "枚\n1回でいちばん大きな払い戻し " + f.getInt("Best") + "枚\n札の大会の優勝 " + f.getInt("Cups") + "回\n塔の認定 " + f.getInt("Storey") + "階\n\n遊ぶ前に、失ってもよい分だけを替えておくのがこつです", t -> {

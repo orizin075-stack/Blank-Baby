@@ -46,7 +46,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 @EventBusSubscriber(modid = "oror_supreme_bosses")
 public final class MetroWorks {
-    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED, MIRE, TOIL, PRESS, STONE, DEALER, KETTLE, GREEN, WATCH, ICE, LEAP, WELL, SUITS, RICH, LOUNGE, MART }
+    enum Kind { RIDE, SHOP, GIFT, MEND, REST, BOARD, NEWS, BOUT, RACE, CROWN, BANK, LEND, RISE, FLOAT, MUSIC, MATCH, WHEEL, DRAW, LINES, CAGE, KENO, TRADE, SHARES, PAWN, STALL, PRIZE, AUCTION, CUP, AUDIT, CARD, SUITE, DEED, MIRE, TOIL, PRESS, STONE, DEALER, KETTLE, GREEN, WATCH, ICE, LEAP, WELL, SUITS, RICH, LOUNGE, MART, GUIDE, DEN }
 
     /** One counter: its sign, where about it stands (the nearest free street), and (SHOP) its goods or (RACE) its course. */
     record Work(Metro m, Kind kind, String name, int x, int z, String of) {
@@ -102,7 +102,7 @@ public final class MetroWorks {
         add(e, Kind.FLOAT, "重力の異なる広場", -310, -430, "");
         add(e, Kind.MUSIC, "転移音楽堂", -330, 600, "chimes");
         // the city that never sleeps: SG-C13 C37 C49 C56; C08 C09 C48; C12 C61; C18; C19; C21 C44 C65; C22 C40 C53; C36; C46 C52 C62
-        ride(c, "大環状駅", 20, 1240, "王冠広場駅", 0, 128, "ストリップ中央駅", 23, 590, "ストリップ北駅", 23, -570, "旧市街駅", 0, -868, "金融区駅", 540, -470, "競技場駅", 640, 180, "水上競走駅", 920, -108, "競走苑駅", -690, -200, "空の港駅", 700, 646, "彩灯住宅駅", -800, 640);
+        ride(c, "大環状駅", 20, 1240, "王冠広場駅", 0, 128, "ストリップ中央駅", 23, 590, "ストリップ北駅", 23, -570, "旧市街駅", 0, -868, "金融区駅", 540, -470, "競技場駅", 640, 180, "水上競走駅", 920, -108, "競走苑駅", -690, -200, "空の港駅", 700, 646, "彩灯住宅駅", -800, 640, "百貨店前駅", 30, 226, "沼の館前駅", 30, -226, "氷上競技場駅", -30, -200);
         add(c, Kind.CROWN, "天運機関《ミリオン・クラウン》", 60, 120, "");
         add(c, Kind.MATCH, "賭博王との四番勝負の卓", 0, 0, "");
         add(c, Kind.DRAW, "王冠広場の大抽選", -20, 132, "");
@@ -152,6 +152,10 @@ public final class MetroWorks {
         add(c, Kind.ICE, "氷上の舟の受付", 0, 0, "@ice_desk");
         add(c, Kind.LEAP, "跳び渡りの受付", 0, 0, "@leaps_desk");
         add(c, Kind.WELL, "度胸の井戸の受付", 0, 0, "@wells_desk");
+        add(c, Kind.GUIDE, "街の案内所・大環状駅", 8, 1236, "");
+        add(c, Kind.GUIDE, "街の案内所・王冠広場", -46, 122, "");
+        add(c, Kind.GUIDE, "街の案内所・ストリップ", 23, 800, "");
+        add(c, Kind.DEN, "格安！かならず当たる椀の店", 0, 0, "~den");
         add(c, Kind.LOUNGE, "会員ラウンジ", 0, 0, "@port_lounge");
         add(c, Kind.SUITS, "色合わせの卓・王冠広場", 44, 124, "");
         add(c, Kind.SUITS, "色合わせの卓・ストリップ南", 23, 650, "");
@@ -210,8 +214,8 @@ public final class MetroWorks {
             int i = k.length > 1 && m != null && m.length > 4 ? Integer.parseInt(k[1]) * 3 : 0;
             return m == null ? null : new BlockPos(m[1 + i], m[2 + i], m[3 + i]);
         }
-        if (w.of.equals("~")) {
-            return AT.computeIfAbsent(w.id() + shift, k -> MetroDealer.at(plan, shift));
+        if (w.of.startsWith("~")) {
+            return AT.computeIfAbsent(w.id() + shift, k -> w.kind == Kind.DEN ? MetroGuide.den(plan, shift) : MetroDealer.at(plan, shift));
         }
         if (AT.containsKey(w.id())) {
             return AT.get(w.id());
@@ -311,7 +315,7 @@ public final class MetroWorks {
         return false;
     }
 
-    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block", "heavy_core", "iron_nugget", "piston", "tuff", "ender_eye", "cauldron", "glowstone_dust", "shield", "birch_boat", "rabbit_foot", "raw_gold", "lime_concrete", "golden_helmet", "amethyst_shard", "globe_banner_pattern"};
+    private static final String[] FACE = {"compass", "gold_ingot", "bell", "anvil", "golden_apple", "writable_book", "filled_map", "iron_sword", "saddle", "nether_star", "gold_block", "golden_boots", "feather", "phantom_membrane", "note_block", "totem_of_undying", "minecart", "clock", "barrel", "gold_nugget", "knowledge_book", "scaffolding", "filled_map", "chest", "item_frame", "nether_star", "bell", "paper", "writable_book", "map", "oak_door", "emerald_block", "heavy_core", "iron_nugget", "piston", "tuff", "ender_eye", "cauldron", "glowstone_dust", "shield", "birch_boat", "rabbit_foot", "raw_gold", "lime_concrete", "golden_helmet", "amethyst_shard", "globe_banner_pattern", "recovery_compass", "flower_pot"};
 
     static void signs(ServerLevel l, MetroPlan plan, Metro m) {
         for (Work w : ALL.get(m)) {
@@ -326,15 +330,16 @@ public final class MetroWorks {
             if (p == null) {
                 continue;
             }
+            boolean gone = w.kind == Kind.DEN && MetroGuide.shut(l);
             BlockPos at = p;
             List<Entity> have = SIGNS.computeIfAbsent(w.id(), k -> new ArrayList<>());
             have.removeIf(Entity::isRemoved);
             boolean near = l.players().stream().anyMatch(q -> q.distanceToSqr(at.getX(), at.getY(), at.getZ()) < (have.isEmpty() ? 48 * 48 : 72 * 72)) && (have.isEmpty() || have.get(0).blockPosition().distSqr(at) < 9);
-            if (!near || have.size() < 5) {
+            if (!near || gone || have.size() < 5) {
                 have.forEach(Entity::discard);
                 have.clear();
             }
-            if (near && have.isEmpty() && l.isLoaded(p)) {
+            if (near && !gone && have.isEmpty() && l.isLoaded(p)) {
                 have.addAll(stand(l, m, w, p));
             }
         }
@@ -542,6 +547,8 @@ public final class MetroWorks {
             case SUITS -> MetroSuits.open(p, l);
             case RICH -> MetroBoard.rich(p, l);
             case LOUNGE -> MetroBoard.lounge(p, l);
+            case GUIDE -> MetroGuide.open(p, l);
+            case DEN -> MetroGuide.fake(p, l);
             case MART -> MetroMart.open(p, l, w.of.contains("#") ? w.of.substring(w.of.indexOf('#') + 1) : "");
         }
     }
@@ -974,6 +981,8 @@ public final class MetroWorks {
             MetroSport.tick(l, g.plan());
             MetroWell.tick(l, g.plan());
             MetroBoard.tick(l);
+            MetroRenew.tick(l);
+            MetroGuide.tick(l);
             MetroMart.tick(l.getServer());
             MetroGuests.tick(l, g.plan());
             if (now % 40 == 31 && !MetroMart.ready()) {
