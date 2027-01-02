@@ -342,6 +342,18 @@ final class Perf {
                 at = window(mc, at + 1500, 500, "town");
             }
             case "jackpot" -> at = city(mc, at, "jackpot", new Object[][] {{"strip", 4, 99, 720, 180F, -6F}, {"casino", 118, 99, 660, 250F, 0F}, {"lake", -24, 112, 556, 145F, -8F}});
+            case "sky" -> {                                              // (r120) a room without a window, in the gambling city: there the far city is left out, and it is back as soon as a wall is gone
+                Look.PLAN.put(at, () -> Look.inCity(mc, "jackpot", 4, 99, 720, 180F, -6F));
+                at += 900;
+                Look.PLAN.put(at, () -> Look.shot(mc, "sky_before"));
+                at = window(mc, at + 20, 200, "sky-open");
+                Look.PLAN.put(at, () -> run(mc, "execute as " + me + " at @s run fill ~-4 ~-1 ~-5 ~4 ~5 ~4 minecraft:smooth_stone hollow", "execute as " + me + " at @s run setblock ~3 ~ ~-3 minecraft:glowstone"));
+                Look.PLAN.put(at + 60, () -> Look.shot(mc, "sky_room"));
+                at = window(mc, at + 80, 300, "sky-room");
+                Look.PLAN.put(at, () -> run(mc, "execute as " + me + " at @s run fill ~-4 ~-1 ~-5 ~4 ~5 ~4 minecraft:air", "execute as " + me + " at @s run setblock ~ ~-1 ~ minecraft:smooth_stone"));
+                Look.PLAN.put(at + 30, () -> Look.shot(mc, "sky_after"));
+                at = window(mc, at + 50, 200, "sky-again");
+            }
             case "hell" -> at = city(mc, at, "purgatory", new Object[][] {{"gate", 0, 178, 940, 180F, -4F}, {"market", -100, 190, 520, 180F, 4F}});
             case "end" -> at = city(mc, at, "terminus", new Object[][] {{"gate", 0, 99, 900, 180F, -8F}, {"pearls", -400, 104, 175, 90F, 4F}});
             case "fight" -> {
