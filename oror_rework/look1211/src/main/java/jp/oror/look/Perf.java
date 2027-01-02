@@ -259,7 +259,7 @@ final class Perf {
         switch (scene) {
             case "world" -> {
                 Look.PLAN.put(at, () -> surface(mc));
-                at = window(mc, at + 1000, 500, "spawn-day");
+                at = window(mc, at + 1700, 600, "spawn-day");            // (the land about the first place shall be made before the count begins)
                 Look.PLAN.put(at, () -> run(mc, "time set 14000", "gamemode survival " + me));
                 at = window(mc, at + 700, 700, "spawn-night");
                 Look.PLAN.put(at, () -> {
@@ -283,6 +283,38 @@ final class Perf {
                 });
                 Look.PLAN.put(go + 1000, () -> end(mc));
                 at = go + 1010;
+            }
+            case "land" -> {                                              // (r120) how long it takes until the land about a place nobody has seen stands before the player's eyes, six times
+                at += 1700;
+                for (int i = 0; i < 6; i++) {
+                    int k = i, x = (i % 2 == 0 ? 1 : -1) * (3000 + i * 1500), z = (i % 3 - 1) * 4000;
+                    long[] t = new long[2];
+                    Look.PLAN.put(at, () -> {
+                        run(mc, "gamemode spectator " + me, "tp " + me + " " + x + " 140 " + z);
+                        t[0] = System.nanoTime();
+                        begin("land-" + k);
+                    });
+                    for (int q = 12; q < 1200; q++) {
+                        int w = q;
+                        Look.PLAN.put(at + q, () -> {
+                            if (t[1] == 0 && Math.abs(mc.player.getX() - x) < 64) {
+                                int r = mc.options.getEffectiveRenderDistance(), here = 0, all = (2 * r + 1) * (2 * r + 1);
+                                net.minecraft.world.level.ChunkPos c = mc.player.chunkPosition();
+                                for (int a = -r; a <= r; a++) {
+                                    for (int b = -r; b <= r; b++) {
+                                        here += mc.level.getChunkSource().hasChunk(c.x + a, c.z + b) ? 1 : 0;
+                                    }
+                                }
+                                if (here >= all * 97 / 100 || w == 1199) {
+                                    t[1] = System.nanoTime();
+                                    Look.note("LAND " + k + " " + here + " of " + all + " pieces in " + (t[1] - t[0]) / 1000000 + " ms");
+                                    end(mc);
+                                }
+                            }
+                        });
+                    }
+                    at += 1230;
+                }
             }
             case "capital" -> {
                 Object[][] v = {{"road", 0, 7, -204, 180F, 10F}, {"court", 0, 23, 94, 180F, -2F}, {"above", 60, 90, 235, 160F, 22F}};
