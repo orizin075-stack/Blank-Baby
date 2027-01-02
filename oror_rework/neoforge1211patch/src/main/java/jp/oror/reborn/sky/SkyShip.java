@@ -1189,9 +1189,10 @@ public final class SkyShip extends Entity implements Ward.Bearer {
     }
 
     /** No one of its own so near the mark that the shell would have him too. */
+    /** Nobody of her own beside him; and on a raid none of those who carry no arms (r118, seen in the raid's trial: two of ten villagers died of shells that were meant for the guards beside them). */
     private boolean clear(ServerLevel l, Entity x) {
         Mob own = captain();
-        return own == null || l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(6, 4, 6), q -> q != x && q.isAlive() && !(q instanceof net.minecraft.world.entity.animal.Animal) && Sides.friends(own, q)).isEmpty();
+        return own == null || l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(6, 4, 6), q -> q != x && q.isAlive() && !(q instanceof net.minecraft.world.entity.animal.Animal) && (Sides.friends(own, q) || this.errand != null && q instanceof net.minecraft.world.entity.npc.AbstractVillager)).isEmpty();
     }
 
     private boolean shell(ServerLevel l, Vec3 from, Vec3 to, double v, float spread, float hit, float boom, float wide, String... kinds) {
