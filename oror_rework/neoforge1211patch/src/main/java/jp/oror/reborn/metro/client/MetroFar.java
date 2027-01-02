@@ -342,6 +342,14 @@ public final class MetroFar {
         return on && city != null && city.vao != 0;
     }
 
+    /** Once all that hides the sky is drawn, the card is asked whether any of it is left (SkySeen). */
+    @SubscribeEvent
+    public static void ask(RenderLevelStageEvent e) {
+        if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS && shown()) {
+            SkySeen.ask();
+        }
+    }
+
     @SubscribeEvent
     public static void draw(RenderLevelStageEvent e) {
         City c = city;
@@ -358,6 +366,10 @@ public final class MetroFar {
         }
         Vec3 eye = e.getCamera().getPosition();
         if (c.of == Metro.JACKPOT && eye.y < 84) {                      // (in the floors below the street nothing of the city is to be seen)
+            return;
+        }
+        if (SkySeen.hidden()) {                                         // (r120: within walls, and not a speck of the sky in sight)
+            calls = drawn = 0;
             return;
         }
         Air air = air(c.of);

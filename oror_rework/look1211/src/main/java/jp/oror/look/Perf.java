@@ -427,6 +427,9 @@ final class Perf {
                     b.append(' ').append(f).append(' ').append(far.getField(f).get(null));
                 }
                 Look.note(b.toString());
+                java.lang.reflect.Field sky = Class.forName("jp.oror.reborn.metro.client.SkySeen").getDeclaredField("left");
+                sky.setAccessible(true);
+                Look.note("SKY-SEEN the far city left out of " + sky.get(null) + " pictures");
             } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
                 Look.note("trials: " + e);
             }
