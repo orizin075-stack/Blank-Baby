@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class WorkshopTest {
     public static volatile boolean resultLogged;
     private static final String[] ALL = {"folk", "folk_wa", "folk_jungle", "dark", "folk_heian", "folk_kara", "folk_sand", "folk_terra", "folk_snow", "dark_ash", "dark_ice"};
-    private static final int PEOPLED = 4, LONG = 9000, MEASURE = 500, REST = 200;
+    private static final int PEOPLED = 4, LONG = 12000, MEASURE = 500, REST = 200;
     private static Run run;
 
     private static final class Site {
@@ -183,6 +183,10 @@ public final class WorkshopTest {
             }
             case 3 -> {
                 if (now - r.since < 260) {                              // the water has to come down the race, and the wheel looks at it every three seconds
+                    return;
+                }
+                // (r119: the clock runs ten times as fast here, and the land about a place may not be awake yet: its water waits) until the wheels turn, two minutes at the most
+                if (now - r.since < 2400 && r.sites.stream().anyMatch(s -> s.lot != null && speed(l, s, "large_water_wheel") == 0)) {
                     return;
                 }
                 boolean again = false;
@@ -412,7 +416,7 @@ public final class WorkshopTest {
                 continue;
             }
             BlockEntity be = l.getBlockEntity(b);
-            out.append(" | ").append(b.toShortString()).append(' ').append(l.getBlockState(b)).append(" ticks ").append(l.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.asLong(b))).append(" loaded ").append(l.isLoaded(b));
+            out.append(" | ").append(b.toShortString()).append(' ').append(l.getBlockState(b)).append(" ticks ").append(l.shouldTickBlocksAt(net.minecraft.world.level.ChunkPos.asLong(b))).append(" loaded ").append(l.isLoaded(b)).append(" awake ").append(l.getChunkSource().isPositionTicking(net.minecraft.world.level.ChunkPos.asLong(b))).append(" entities ").append(l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(b)));
             for (String m : new String[] {"getTheoreticalSpeed", "isOverStressed", "getGeneratedSpeed", "hasNetwork", "hasSource"}) {
                 try {
                     out.append(' ').append(m).append('=').append(be.getClass().getMethod(m).invoke(be));
