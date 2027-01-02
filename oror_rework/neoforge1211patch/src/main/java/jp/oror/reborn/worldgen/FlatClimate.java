@@ -48,7 +48,7 @@ public final class FlatClimate {
         if (t == null || t.off) {
             return before(at, list);
         }
-        Way w = t.way.get();
+        Tree.Way w = t.way.get();
         int leaf = w.nearest(at);
         for (Map<?, ?> m : second) {
             if (!m.isEmpty() && m.containsKey(t.key[leaf])) {
@@ -155,7 +155,7 @@ public final class FlatClimate {
     /** Points all over the range, and points that lie near a box's edges: {how many are not equally near, how many are equally near but of another kind}. */
     private static int[] held(Tree t, Climate.ParameterList<?> list, int points, long seed) throws Throwable {
         Random r = new Random(seed);
-        Way w = t.new Way();
+        Tree.Way w = t.new Way();
         int far = 0, other = 0;
         for (int i = 0; i < points; i++) {
             long[] p = new long[PARAMS];
@@ -195,7 +195,7 @@ public final class FlatClimate {
                     at[c * 96 + y] = new Climate.TargetPoint(p[0], p[1], p[2], p[3], 15000 - y * 330L, p[5]);
                 }
             }
-            Way w = t.new Way();
+            Tree.Way w = t.new Way();
             long x = 0, before = 0, now = 0;
             for (int round = 0; round < 4; round++) {
                 long a = System.nanoTime();
