@@ -239,7 +239,7 @@ public final class Look {
             }
             return;
         }
-        if ((ONLY.equals("metro") || ONLY.equals("metrofar")) && t >= 240) {
+        if ((ONLY.equals("metro") || ONLY.equals("metrofar") || ONLY.equals("metronew")) && t >= 240) {
             // (r118) the three great cities as a player meets them, and the eight who rule them
             if (t == 240) {
                 command(mc.getSingleplayerServer(), "effect clear @a");
@@ -272,6 +272,19 @@ public final class Look {
                     {"jackpot", "m_draw", 4, 106, 192, 176F, -22F},
                     {"jackpot", "n_garden", -280, 100, 449, 178F, -6F},
                     {"jackpot", "o_canal", 126, 101, -470, 249F, -4F}};
+                if (ONLY.equals("metronew")) {                          // (what was made last)
+                    tour = new Object[][] {
+                        {"jackpot", "b_strip", 22, 102, 760, 166F, -4F},
+                        {"jackpot", "b_cars", -9, 106, 262, 10F, 14F},
+                        {"jackpot", "table", 113, 98, 713, 180F, 24F},
+                        {"jackpot", "train", 330, 112, 470, 290F, -2F},
+                        {"jackpot", "far_d_lake", -24, 112, 556, 145F, -8F},
+                        {"jackpot", "g_wheel", 120, 130, 150, 215F, -14F},
+                        {"jackpot", "l_crown", 44, 734, 44, 136F, 4F},
+                        {"jackpot", "m_draw", 4, 106, 192, 176F, -22F},
+                        {"jackpot", "n_garden", -280, 100, 449, 178F, -6F},
+                        {"jackpot", "o_canal", 126, 101, -470, 249F, -4F}};
+                }
                 if (ONLY.equals("metrofar")) {                          // (the skylines, and what they cost)
                     tour = new Object[][] {
                         {"jackpot", "far_a_south", 0, 190, 1290, 180F, 4F},
@@ -299,7 +312,7 @@ public final class Look {
                     PLAN.put(at + 715, () -> note(name + " fps " + mc.getFps()));
                     at += 720;
                 }
-                Object[][] eight = ONLY.equals("metrofar") ? new Object[0][] : new Object[][] {
+                Object[][] eight = !ONLY.equals("metro") ? new Object[0][] : new Object[][] {
                     {"terminus", "end_mage", -250, 97, -540},
                     {"terminus", "end_general", 562, 97, -90},
                     {"terminus", "end_king", 0, 421, 40},
