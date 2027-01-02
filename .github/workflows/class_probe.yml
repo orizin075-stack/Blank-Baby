@@ -1,22 +1,9 @@
 # (r119) what a class of one of the pack's mods does: javap of the classes named, out of the jars of the last import; the answer lies in oror_rework/neoforge1211patch/out/class_probe.txt
 name: Class probe
-on:
-  workflow_dispatch:
-    inputs:
-      jars:
-        description: "parts of the jars' names, blanks between (all those that match are searched)"
-        required: true
-      classes:
-        description: "regular expression over the class paths (com/x/Y$1.class)"
-        required: true
-      lines:
-        description: "how many lines at most"
-        required: false
-        default: '4000'
-      entries:
-        description: "regular expression over the other files to print (configs, JSON)"
-        required: false
-        default: ''
+on:                                                                    # (a new workflow on a branch can only be started by a push: what is asked stands in probe.json)
+  push:
+    branches: [claude/jolly-einstein-wvpjq1]
+    paths: ['oror_rework/neoforge1211patch/probe.json']
 permissions:
   contents: write
 concurrency: {group: class-probe, cancel-in-progress: false}
@@ -29,28 +16,23 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '21'}
       - name: Read
-        env:
-          JARS: ${{ github.event.inputs.jars }}
-          CLASSES: ${{ github.event.inputs.classes }}
-          ENTRIES: ${{ github.event.inputs.entries }}
-          LINES: ${{ github.event.inputs.lines }}
         shell: python3 -I {0}
         run: |
           import json, os, re, subprocess, sys, urllib.parse, urllib.request, zipfile, glob
-          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); out = open(P + '/out/class_probe.txt', 'w'); left = int(os.environ['LINES']); os.makedirs('/tmp/j', exist_ok=True)
+          P = 'oror_rework/neoforge1211patch'; I = sorted(glob.glob(P + '/pack/index-*.json'))[-1]; idx = json.load(open(I)); ask = json.load(open(P + '/probe.json')); out = open(P + '/out/class_probe.txt', 'w'); left = int(ask.get('lines', 4000)); os.makedirs('/tmp/j', exist_ok=True)
           def say(s):
               global left
               for l in s.split('\n'):
                   if left > 0: out.write(l[:400] + '\n'); left -= 1
           for k, name in idx.items():
-              if not any(a.lower() in name.lower() for a in os.environ['JARS'].split()): continue
+              if not any(a.lower() in name.lower() for a in ask['jars'].split()): continue
               f = int(k.split('/')[1]); u = f'https://mediafilez.forgecdn.net/files/{f // 1000}/{f % 1000}/' + urllib.parse.quote(name)
               d = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (oror-nightfall-ci)'}), timeout=300).read(); j = '/tmp/j/' + os.path.basename(name); open(j, 'wb').write(d)
               z = zipfile.ZipFile(j); say(f'######## {name} {k} {len(d)}')
-              C = [n for n in z.namelist() if n.endswith('.class') and re.search(os.environ['CLASSES'], n)]; say('classes: ' + ' '.join(C[:200]))
+              C = [n for n in z.namelist() if n.endswith('.class') and re.search(ask['classes'], n)]; say('classes: ' + ' '.join(C[:200]))
               for n in C[:40]: say('==== ' + n); say(subprocess.run(['javap', '-p', '-c', '-cp', j, n[:-6]], capture_output=True, text=True).stdout)
-              if os.environ['ENTRIES']:
-                  for n in [n for n in z.namelist() if re.search(os.environ['ENTRIES'], n)][:40]: say('==== ' + n); say(z.read(n).decode('utf-8', 'replace'))
+              if ask.get('entries'):
+                  for n in [n for n in z.namelist() if re.search(ask['entries'], n)][:40]: say('==== ' + n); say(z.read(n).decode('utf-8', 'replace'))
           out.close()
       - name: Commit
         run: |
