@@ -1,96 +1,54 @@
-319 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
-420 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
-480 press selectWorld.create
-481 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
-581 screenshot popup_ConfirmScreen
-581 press gui.yes
-582 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
-618 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-618 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-618 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-618 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-618 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-618 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-619 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
-623 chat: OrorTester has made the advancement [Suit Up]
-623 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-623 chat: OrorTester has made the advancement [Ice and Fire]
-712 screen none in LOADING
-721 chat: Your game mode has been updated to Creative Mode
-742 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
-759 stage at -96 84 0
-912 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, minecraft:husk -> net.minecraft.client.renderer.entity.HuskRenderer holding 1 minecraft:netherite_sword, friendsandfoes:moobloom -> com.faboslav.friendsandfoes.common.client.render.entity.renderer.MoobloomEntityRenderer holding 0 minecraft:air, friendsandfoes:moobloom -> com.faboslav.friendsandfoes.common.client.render.entity.renderer.MoobloomEntityRenderer holding 0 minecraft:air, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 minecraft:bow, minecraft:skeleton -> net.minecraft.client.renderer.entity.SkeletonRenderer holding 1 epicfight:stone_spear]
-952 rooms only: planned to tick 4010
-1868 screenshot m_city_end_mage_14
-1894 screenshot m_city_end_mage_40
-1920 screenshot m_city_end_mage_66
-1946 screenshot m_city_end_mage_92
-1972 screenshot m_city_end_mage_118
-1998 screenshot m_city_end_mage_144
-2024 screenshot m_city_end_mage_170
-2050 screenshot m_city_end_mage_196
-2052 film city_end_mage fps 6
-2234 screenshot m_city_end_general_14
-2260 screenshot m_city_end_general_40
-2286 screenshot m_city_end_general_66
-2312 screenshot m_city_end_general_92
-2338 screenshot m_city_end_general_118
-2364 screenshot m_city_end_general_144
-2390 screenshot m_city_end_general_170
-2416 screenshot m_city_end_general_196
-2418 film city_end_general fps 14
-2600 screenshot m_city_end_king_14
-2626 screenshot m_city_end_king_40
-2652 screenshot m_city_end_king_66
-2678 screenshot m_city_end_king_92
-2704 screenshot m_city_end_king_118
-2730 screenshot m_city_end_king_144
-2756 screenshot m_city_end_king_170
-2782 screenshot m_city_end_king_196
-2784 film city_end_king fps 13
-2966 screenshot m_city_hell_mage_14
-2992 screenshot m_city_hell_mage_40
-3018 screenshot m_city_hell_mage_66
-3044 screenshot m_city_hell_mage_92
-3070 screenshot m_city_hell_mage_118
-3096 screenshot m_city_hell_mage_144
-3122 screenshot m_city_hell_mage_170
-3148 screenshot m_city_hell_mage_196
-3150 film city_hell_mage fps 10
-3332 screenshot m_city_hell_general_14
-3358 screenshot m_city_hell_general_40
-3384 screenshot m_city_hell_general_66
-3410 screenshot m_city_hell_general_92
-3436 screenshot m_city_hell_general_118
-3462 screenshot m_city_hell_general_144
-3488 screenshot m_city_hell_general_170
-3514 screenshot m_city_hell_general_196
-3516 film city_hell_general fps 14
-3698 screenshot m_city_hell_king_14
-3724 screenshot m_city_hell_king_40
-3750 screenshot m_city_hell_king_66
-3776 screenshot m_city_hell_king_92
-3802 screenshot m_city_hell_king_118
-3828 screenshot m_city_hell_king_144
-3854 screenshot m_city_hell_king_170
-3880 screenshot m_city_hell_king_196
-3882 film city_hell_king fps 20
-4064 screenshot m_city_luck_king_14
-4090 screenshot m_city_luck_king_40
-4116 screenshot m_city_luck_king_66
-4142 screenshot m_city_luck_king_92
-4168 screenshot m_city_luck_king_118
-4194 screenshot m_city_luck_king_144
-4220 screenshot m_city_luck_king_170
-4246 screenshot m_city_luck_king_196
-4248 film city_luck_king fps 21
-4430 screenshot m_city_luck_mad_14
-4456 screenshot m_city_luck_mad_40
-4482 screenshot m_city_luck_mad_66
-4508 screenshot m_city_luck_mad_92
-4534 screenshot m_city_luck_mad_118
-4560 screenshot m_city_luck_mad_144
-4586 screenshot m_city_luck_mad_170
-4612 screenshot m_city_luck_mad_196
-4614 film city_luck_mad fps 22
-4722 finished: complete (rooms only)
+299 screen net.minecraft.client.gui.screens.TitleScreen in TITLE
+400 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE
+460 press selectWorld.create
+461 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE
+561 screenshot popup_ConfirmScreen
+561 press gui.yes
+562 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE
+602 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+602 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+602 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+602 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+602 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+602 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+603 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING
+606 chat: OrorTester has made the advancement [Suit Up]
+606 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+606 chat: OrorTester has made the advancement [Ice and Fire]
+657 screen none in LOADING
+666 chat: Your game mode has been updated to Creative Mode
+687 inventory after joining: minecraft:iron_swordx1 minecraft:iron_pickaxex1 minecraft:torchx32 minecraft:cooked_beefx32 waystones:warp_stonex1 sophisticatedbackpacks:iron_backpackx1 superbwarfare:glock_17x1 superbwarfare:handgun_ammox64 superbwarfare:handgun_ammox32 oror_supreme_bosses:capital_compassx1 minecraft:iron_bootsx1 minecraft:iron_leggingsx1 minecraft:iron_chestplatex1 minecraft:iron_helmetx1 minecraft:shieldx1
+700 stage at -112 88 161
+857 renderers: [minecraft:player -> net.minecraft.client.renderer.entity.player.PlayerRenderer holding 1 minecraft:iron_sword, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, iceandfire:pixie -> com.iafenvoy.iceandfire.render.entity.PixieEntityRenderer holding 0 minecraft:air, irons_spellbooks:necromancer -> io.redspace.ironsspellbooks.entity.mobs.necromancer.NecromancerRenderer holding 0 minecraft:air]
+920 in jackpot 4 102 720
+921 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+1003 bar: §e― 煌楽大通り（ストリップ） ―
+1021 screenshot popup_ReceivingLevelScreen
+1022 screen none in PLAY
+1130 chat: 【王都・北西区】村が「村」に発展しました（村人8人）
+1723 chat: 【王都・北区】村が「村」に発展しました（村人3人）
+2268 metrofps jackpot 4 far true fps 4
+2428 metrofps jackpot 4 far false fps 8
+2588 metrofps jackpot 4 far true fps 4
+2748 metrofps jackpot 4 far false fps 8
+2790 in jackpot -520 430 930
+2814 bar: §e― 彩灯住宅区 ―
+4028 metrofps jackpot -520 far true fps 7
+4188 metrofps jackpot -520 far false fps 36
+4348 metrofps jackpot -520 far true fps 7
+4508 metrofps jackpot -520 far false fps 31
+4538 in purgatory 0 230 1130
+4539 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+4581 screen none in PLAY
+5830 metrofps purgatory 0 far true fps 5
+5990 metrofps purgatory 0 far false fps 8
+6150 metrofps purgatory 0 far true fps 5
+6310 metrofps purgatory 0 far false fps 8
+6340 in terminus 0 110 900
+6341 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in PLAY
+6387 screen none in PLAY
+7636 metrofps terminus 0 far true fps 4
+7796 metrofps terminus 0 far false fps 6
+7956 metrofps terminus 0 far true fps 4
+8116 metrofps terminus 0 far false fps 5
+8146 finished: complete (metrofps only)
