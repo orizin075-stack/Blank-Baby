@@ -1,93 +1,212 @@
-253 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 61 s after the start
-354 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 71 s after the start
-384 stand seed villagercraft-stand
-414 press selectWorld.create
-415 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 74 s after the start
-515 screenshot popup_ConfirmScreen
-515 press gui.yes
-516 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 112 s after the start
-547 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
-547 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
-547 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
-547 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
-547 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
-547 chat: Weapon controls activate automatically. Press guard just before impact to parry.
-548 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 125 s after the start
-549 chat: OrorTester has made the advancement [Suit Up]
-549 chat: OrorTester has made the advancement [Isn't It Iron Pick]
-549 chat: OrorTester has made the advancement [Ice and Fire]
-590 screen none in LOADING, 131 s after the start
-593 heavy capital: planned to tick 5395
-599 chat: Your game mode has been updated to Creative Mode
-776 at the capital 1056 79 -652
-1019 chat: 【王都・北区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-1138 chat: 【王都・北区】遠征隊（2名・戦力232）が「iceologer cabin」（friendsandfoes）への遠征の準備を始めました
-1697 chat: 【王都・北区】遠征隊（5名・戦力951）が「citadel」（irons_spellbooks）への遠征の準備を始めました
-1863 chat: 【王都・北西区】村が「村」に発展しました（村人11人）
-2250 PERF-WINDOW capital-road 10:44:34.685788319 10:44:59.805316789
-2250 PERF capital-road frame n 109 mean 228.8 p50 221.0 p95 303.6 p99 369.2 worst 371
-2250 PERF capital-road tick n 507 mean 44.8 p50 40.5 p95 79.4 p99 107.0 worst 186
-2250 PERF capital-road garbage render 28 MB/s server 81 MB/s, collections 6 in 232 ms of 25 s, heap 3029 of 10240 MB
-2250 PERF capital-road LandReady.notYet 297
-2250 PERF capital-road StartsReady.spared 0
-2250 PERF capital-road StartsReady.orders 0
-2250 PERF capital-road StartsReady.waited 0
-2250 PERF capital-road BlockSearch.looked 0
-2250 PERF capital-road BlockSearch.nothing 11
-2250 PERF capital-road BlockSearch.notYet 0
-2250 PERF capital-road TemplateRest.told 0
-2250 PERF capital-road entities 126 [villager=73, kingdom_guard=16, grottol=9, trigger=9, hpj_11=5, chicken=2, mk_42=2, mle_1934=2, sky_battleship=2, item=1, lunaria=1, player=1, sawarabi=1, serephia=1]; drawn E: 10/126, B: 0, SD: 5; particles 1925; C: 174/5280 D: 8
-2250 PERF capital-road puffs [CampfireSmokeParticle=1832, PlayerCloudParticle=57, FlameParticle=29, DustParticle=5, SmokeParticle=2]
-2250 PERF capital-road sodium [Pools: Geometry 15/36 MiB, Index 0/1 MiB (5 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=001, Recv=001, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00012 SNR=00000 STA=00006 DYN=00034 (DIR=00)]
-2253 PERF capital-road world overworld chunks 2645 entities 393 [villager=183, kingdom_guard=62, item=37, grottol=22, falling_block=18, chicken=11, trigger=10, sheep=8, cow=5, hpj_11=5]
-2338 at the capital 1056 95 -354
-2669 chat: 【王都・南区】遠征隊（3名・戦力348）が「lightning dragon roost」（iceandfire）への遠征の準備を始めました
-2737 chat: 【王都・南西区】遠征隊（4名・戦力464）が「mausoleum」（iceandfire）への遠征の準備を始めました
-2826 chat: 【王都・南東区】遠征隊（2名・戦力232）がダンジョンへの遠征の準備を始めました
-3540 chat: 【王都・南西区】村が「町」に発展しました（村人45人）
-3540 chat: 【王都・南西区】遠征隊（6名・戦力696）がダンジョンへの遠征の準備を始めました
-3540 chat: 【王都・南東区】村が「村」に発展しました（村人33人）
-3855 PERF-WINDOW capital-court 10:45:54.932474336 10:46:19.926515546
-3855 PERF capital-court frame n 162 mean 153.2 p50 141.7 p95 217.0 p99 264.3 worst 278
-3855 PERF capital-court tick n 500 mean 27.4 p50 23.9 p95 48.0 p99 63.2 worst 102
-3855 PERF capital-court garbage render 35 MB/s server 52 MB/s, collections 3 in 99 ms of 25 s, heap 3747 of 10240 MB
-3855 PERF capital-court LandReady.notYet 356
-3855 PERF capital-court StartsReady.spared 0
-3855 PERF capital-court StartsReady.orders 0
-3855 PERF capital-court StartsReady.waited 0
-3855 PERF capital-court BlockSearch.looked 0
-3855 PERF capital-court BlockSearch.nothing 19
-3855 PERF capital-court BlockSearch.notYet 0
-3855 PERF capital-court TemplateRest.told 0
-3855 PERF capital-court entities 68 [kingdom_guard=28, grottol=9, villager=9, trigger=6, hpj_11=4, imperial_guard=3, bl_132=2, homura=1, juno=1, mk_42=1, mle_1934=1, player=1, royal_mage=1, villager_general=1]; drawn E: 7/68, B: 0, SD: 5; particles 1835; C: 276/5784 D: 8
-3855 PERF capital-court puffs [CampfireSmokeParticle=1813, BubbleColumnUpParticle=10, DustParticle=5, FlameParticle=4, SuspendedParticle=3]
-3855 PERF capital-court sodium [Pools: Geometry 27/83 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G014/D000, N=00010 SNR=00004 STA=00004 DYN=00090 (DIR=00)]
-3855 PERF capital-court world overworld chunks 3122 entities 647 [villager=309, kingdom_guard=151, item=43, grottol=19, imperial_guard=18, trigger=13, falling_block=11, hpj_11=9, sheep=9, chicken=7]
-3860 at the capital 1116 162 -213
-3871 chat: 【王都・南区】村が「村」に発展しました（村人16人）
-3875 chat: 【王都・南東区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-3878 chat: 【王都・南区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
-3878 chat: 【王都・南区】遠征隊が「lightning dragon roost」（iceandfire）へ出発しました
-3912 chat: §6地平の向こうに大キャラバンが見える。ふつうは手に入らない品を扱っているらしい
-3982 chat: 【王都・南区】村が「村」に発展しました（村人7人）
-4583 chat: 【王都・南区】遠征隊（4名・戦力674）が「shiraz palace」（dungeons_arise）への遠征の準備を始めました
-4583 chat: 【王都・南東区】村が「村」に発展しました（村人14人）
-5117 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
-5460 PERF-WINDOW capital-above 10:47:15.167069165 10:47:40.215031965
-5460 PERF capital-above frame n 206 mean 121.1 p50 115.9 p95 150.5 p99 172.8 worst 183
-5460 PERF capital-above tick n 501 mean 35.1 p50 33.3 p95 49.9 p99 60.2 worst 109
-5460 PERF capital-above garbage render 43 MB/s server 89 MB/s, collections 2 in 98 ms of 25 s, heap 3129 of 10240 MB
-5460 PERF capital-above LandReady.notYet 3431
-5460 PERF capital-above StartsReady.spared 0
-5460 PERF capital-above StartsReady.orders 0
-5460 PERF capital-above StartsReady.waited 0
-5460 PERF capital-above BlockSearch.looked 0
-5460 PERF capital-above BlockSearch.nothing 19
-5460 PERF capital-above BlockSearch.notYet 0
-5460 PERF capital-above TemplateRest.told 0
-5460 PERF capital-above entities 167 [villager=82, trigger=30, kingdom_guard=19, trader_llama=9, horse=5, mle_1934=4, chicken=3, hpj_11=3, wandering_trader=3, item=2, sheep=2, bl_132=1, cow=1, mk_42=1]; drawn E: 1/167, B: 0, SD: 5; particles 2941; C: 205/5784 D: 8
-5460 PERF capital-above puffs [CampfireSmokeParticle=2941]
-5460 PERF capital-above sodium [Pools: Geometry 22/58 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G002/D000, N=00021 SNR=00003 STA=00003 DYN=00048 (DIR=00)]
-5461 PERF capital-above world overworld chunks 3428 entities 664 [villager=335, kingdom_guard=122, item=51, trigger=37, chicken=16, sheep=14, hpj_11=12, falling_block=11, trader_llama=9, horse=6]
-5485 heavy: done
-5985 finished: complete (heavy capital)
+220 screen net.minecraft.client.gui.screens.TitleScreen in TITLE, 51 s after the start
+321 screen net.minecraft.client.gui.screens.worldselection.CreateWorldScreen in CREATE, 60 s after the start
+351 stand seed villagercraft-stand
+381 press selectWorld.create
+382 screen net.minecraft.client.gui.screens.ConfirmScreen in CREATE, 62 s after the start
+482 screenshot popup_ConfirmScreen
+482 press gui.yes
+483 screen net.minecraft.client.gui.screens.LevelLoadingScreen in CREATE, 94 s after the start
+510 chat: ……声がする。『応えよ、異界の旅人よ。汝を喚んだのは――』
+510 chat: 声は途切れた。足元の魔法陣が、ゆっくりと光を失っていく。
+510 chat: You received a starter kit: a set of iron armour, an iron sword, a shield, an iron pickaxe, 32 torches, 32 steaks, a warp stone, an iron backpack, a Glock 17 and 96 handgun rounds. Right-click the rounds to load them as ammunition.
+510 chat: You received the Royal Capital Compass. Where its needle points lies the villager king's city.
+510 chat: Sword Soaring / Indestructible (indestructible-21.16.3-oror.1.jar) is not installed. Quit the game and run SETUP_NIGHTFALL.cmd in this profile's folder once (Indestructible comes in the import's mods folder).
+510 chat: Weapon controls activate automatically. Press guard just before impact to parry.
+511 screen net.minecraft.client.gui.screens.ReceivingLevelScreen in LOADING, 105 s after the start
+512 chat: OrorTester has made the advancement [Suit Up]
+512 chat: OrorTester has made the advancement [Isn't It Iron Pick]
+512 chat: OrorTester has made the advancement [Ice and Fire]
+543 screen none in LOADING, 109 s after the start
+546 heavy capital: planned to tick 5835
+552 chat: Your game mode has been updated to Creative Mode
+694 at the capital 1056 79 -652
+835 chat: 【王都・北区】村が「村」に発展しました（村人17人）
+963 chat: 【王都・北区】遠征隊（2名・戦力232）が「soda bottle」（alexscaves）への遠征の準備を始めました
+1002 chat: 【王都・北区】村が「村」に発展しました（村人18人）
+1038 chat: 【王都・北区】遠征隊（3名・戦力348）が「hydra cave」（iceandfire）への遠征の準備を始めました
+1360 chat: 【王都・北西区】村が「村」に発展しました（村人6人）
+1606 chat: 【王都・北区】遠征隊（2名・戦力360）がダンジョンへの遠征の準備を始めました
+1763 chat: 【王都・北区】遠征隊（3名・戦力567）が「abandoned temple」（cataclysm）への遠征の準備を始めました
+1763 chat: 【王都・北東区】村が「村」に発展しました（村人21人）
+1964 chat: 【王都・北西区】遠征隊（4名・戦力464）がダンジョンへの遠征の準備を始めました
+1964 chat: 【王都・北東区】村が「村」に発展しました（村人26人）
+2202 chat: 【王都・北区】遠征隊がダンジョンへ出発しました
+2203 DRAWS capital-road orders 124 a picture, corners 513446, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+2203 DRAWS     32.6 orders     1877 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+2203 DRAWS     16.7 orders     5589 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+2203 DRAWS     13.0 orders       77 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+2203 DRAWS     10.0 orders       60 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+2203 DRAWS      9.2 orders     1420 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+2203 DRAWS      6.7 orders     2469 corners  RenderLayer.renderColoredCutoutModel < VillagerProfessionLayer.render < VillagerProfessionLayer.render
+2203 DRAWS      5.4 orders       32 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2203 DRAWS      3.8 orders     1490 corners  LivingEntityRenderer.render < LivingEntityRenderer.render < EntityRenderDispatcher.wrapMethod$cgb000$irons_lib$irons_spellbooks$handleTransmog
+2203 DRAWS      3.3 orders      130 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+2203 DRAWS      2.9 orders       17 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+2203 DRAWS      2.9 orders     5350 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+2203 DRAWS      2.1 orders      341 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+2203 DRAWS      2.1 orders   394134 corners  SkyShipRenderer.draw < SkyShipRenderer.body < SkyShipRenderer.render
+2203 DRAWS      1.7 orders      446 corners  VersionNotifier.render < RenderEngine.epicfight$renderGuiPre < ConsumerEventHandler$WithPredicate.invoke
+2203 DRAWS      1.7 orders       10 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.md086780$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+2203 DRAWS      1.3 orders    10792 corners  CloudRenderer.render < LevelRenderer.handler$cpi000$sodium$renderClouds < LevelRenderer.renderClouds
+2203 DRAWS      1.3 orders     3433 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+2203 DRAWS      1.3 orders        7 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+2203 DRAWS      0.8 orders        4 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+2203 DRAWS      0.8 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+2203 DRAWS      0.8 orders       22 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2203 DRAWS      0.8 orders      331 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+2203 DRAWS      0.4 orders        2 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+2203 DRAWS      0.4 orders        4 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+2203 DRAWS      0.4 orders       60 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+2203 DRAWS      0.4 orders        2 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+2203 DRAWS      0.4 orders       10 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
+2203 DRAWS      0.4 orders        2 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+2203 PERF-WINDOW capital-road 11:08:34.037670200 11:08:59.040392375
+2203 PERF capital-road frame n 153 mean 162.5 p50 152.3 p95 246.2 p99 287.1 worst 301
+2203 PERF capital-road tick n 500 mean 35.9 p50 32.2 p95 68.2 p99 100.7 worst 140
+2203 PERF capital-road garbage render 27 MB/s server 111 MB/s, collections 4 in 176 ms of 25 s, heap 5347 of 10240 MB
+2203 PERF capital-road LandReady.notYet 1170
+2203 PERF capital-road StartsReady.spared 0
+2203 PERF capital-road StartsReady.orders 0
+2203 PERF capital-road StartsReady.waited 0
+2203 PERF capital-road BlockSearch.looked 0
+2203 PERF capital-road BlockSearch.nothing 8
+2203 PERF capital-road BlockSearch.notYet 0
+2203 PERF capital-road TemplateRest.told 0
+2203 PERF capital-road entities 122 [villager=65, kingdom_guard=16, trigger=14, grottol=10, hpj_11=5, chicken=2, mk_42=2, mle_1934=2, sky_battleship=2, item=1, lunaria=1, player=1, sawarabi=1]; drawn E: 9/122, B: 0, SD: 5; particles 2179; C: 181/5784 D: 8
+2203 PERF capital-road puffs [CampfireSmokeParticle=2104, PlayerCloudParticle=53, FlameParticle=14, DustParticle=6, SmokeParticle=2]
+2203 PERF capital-road sodium [Pools: Geometry 16/44 MiB, Index 0/2 MiB (7 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=03 TrS=G006/D000, N=00017 SNR=00000 STA=00006 DYN=00036 (DIR=00)]
+2205 PERF capital-road world overworld chunks 2690 entities 448 [villager=219, kingdom_guard=66, item=39, grottol=27, falling_block=18, trigger=15, chicken=11, sheep=8, cow=5, hpj_11=5]
+2278 at the capital 1056 95 -354
+2580 chat: 【王都・南区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+2633 chat: 【王都・南東区】村が「村」に発展しました（村人17人）
+2633 chat: 【王都・南西区】遠征隊（6名・戦力696）がダンジョンへの遠征の準備を始めました
+3234 chat: 【王都・南東区】遠征隊（3名・戦力348）がダンジョンへの遠征の準備を始めました
+3434 chat: 【王都・南西区】村が「町」に発展しました（村人39人）
+3434 chat: 【王都・南西区】遠征隊（5名・戦力580）がダンジョンへの遠征の準備を始めました
+3784 chat: 【王都・南区】遠征隊がダンジョンへ出発しました
+3808 DRAWS capital-court orders 110 a picture, corners 76855, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+3808 DRAWS     22.5 orders      135 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+3808 DRAWS     15.4 orders      729 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+3808 DRAWS     13.5 orders     3870 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+3808 DRAWS      8.0 orders       48 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3808 DRAWS      7.1 orders    47666 corners  LivingEntityRenderer.render < RoyalRenderer.render < RoyalRenderer.render
+3808 DRAWS      5.5 orders       32 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+3808 DRAWS      4.5 orders     2809 corners  LevelRenderer.renderLevel < GameRenderer.renderLevel < GameRenderer.render
+3808 DRAWS      3.5 orders    18785 corners  CustomGunRenderer.illuminatedRender < CustomGunRenderer.illuminatedRenderChildBones < CustomGunRenderer.illuminatedRender
+3808 DRAWS      3.2 orders     9806 corners  ItemRenderer.getFoilBufferDirect < GeoItemRenderer.renderByItem < ItemRenderer.render
+3808 DRAWS      3.2 orders       19 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+3808 DRAWS      3.2 orders       19 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+3808 DRAWS      2.6 orders      108 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+3808 DRAWS      2.3 orders      351 corners  GraphicsUtil.drawString0 < ChatRenderer.render < ChatWindowsManager.renderAll
+3808 DRAWS      1.9 orders        8 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+3808 DRAWS      1.9 orders      505 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+3808 DRAWS      1.3 orders      885 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3808 DRAWS      1.3 orders        7 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+3808 DRAWS      1.3 orders       10 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+3808 DRAWS      1.3 orders      997 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+3808 DRAWS      1.0 orders        5 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+3808 DRAWS      1.0 orders      138 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+3808 DRAWS      1.0 orders      202 corners  RadarRenderer.postRender < RadarRenderer.postRender < MinimapElementRendererHandler.renderForRenderer
+3808 DRAWS      0.6 orders     4291 corners  CloudRenderer.render < LevelRenderer.handler$cpi000$sodium$renderClouds < LevelRenderer.renderClouds
+3808 DRAWS      0.6 orders        3 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+3808 DRAWS      0.6 orders        3 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.md086780$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+3808 DRAWS      0.6 orders        3 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+3808 DRAWS      0.6 orders      192 corners  TowingChainRenderer.onRenderLevelStage < EventBus.post < EventBus.post
+3808 DRAWS      0.3 orders        1 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+3808 PERF-WINDOW capital-court 11:09:54.261008690 11:10:19.227733151
+3808 PERF capital-court frame n 199 mean 124.8 p50 120.9 p95 152.4 p99 180.3 worst 195
+3808 PERF capital-court tick n 500 mean 22.5 p50 20.4 p95 38.7 p99 44.6 worst 53
+3808 PERF capital-court garbage render 30 MB/s server 53 MB/s, collections 1 in 78 ms of 25 s, heap 2478 of 10240 MB
+3808 PERF capital-court LandReady.notYet 1195
+3808 PERF capital-court StartsReady.spared 0
+3808 PERF capital-court StartsReady.orders 0
+3808 PERF capital-court StartsReady.waited 0
+3808 PERF capital-court BlockSearch.looked 0
+3808 PERF capital-court BlockSearch.nothing 8
+3808 PERF capital-court BlockSearch.notYet 0
+3808 PERF capital-court TemplateRest.told 0
+3808 PERF capital-court entities 76 [kingdom_guard=29, grottol=14, villager=8, trigger=6, imperial_guard=5, hpj_11=4, bl_132=2, homura=1, juno=1, mk_42=1, mle_1934=1, player=1, royal_mage=1, villager_general=1]; drawn E: 6/76, B: 0, SD: 5; particles 1939; C: 276/5784 D: 8
+3808 PERF capital-court puffs [CampfireSmokeParticle=1913, BubbleColumnUpParticle=8, FlameParticle=8, SmokeParticle=6, DustParticle=3, SuspendedParticle=1]
+3808 PERF capital-court sodium [Pools: Geometry 27/76 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (15/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=01 TrS=G014/D000, N=00010 SNR=00004 STA=00004 DYN=00090 (DIR=00)]
+3808 PERF capital-court world overworld chunks 3122 entities 687 [villager=307, kingdom_guard=150, falling_block=48, item=45, grottol=23, imperial_guard=18, trigger=11, hpj_11=9, sheep=9, chicken=6]
+3813 at the capital 1116 162 -213
+3861 chat: 【王都・南区】村が「村」に発展しました（村人16人）
+3866 chat: 【王都・南東区】遠征隊（4名・戦力464）が「mushroom village」（dungeons_arise）への遠征の準備を始めました
+3866 chat: 【王都・南区】遠征隊（4名・戦力464）が「abandoned spire」（cataclysm）への遠征の準備を始めました
+4461 chat: 【王都・南区】遠征隊（4名・戦力673）が「mausoleum」（iceandfire）への遠征の準備を始めました
+4474 chat: 【王都・南東区】遠征隊がダンジョンへ出発しました
+4613 chat: 【王都・南東区】遠征隊（3名・戦力425）が「siren island」（iceandfire）への遠征の準備を始めました
+5070 chat: 【王都・南区】遠征隊が「abandoned spire」（cataclysm）へ出発しました
+5413 DRAWS capital-above orders 88 a picture, corners 22056, buffers changed 12, whole screens 0 (without the land's, which Sodium draws itself)
+5413 DRAWS     21.9 orders      131 corners  MultiTextureRenderTypeRenderer.draw < MultiTextureRenderTypeRendererProvider.draw < SupportXaeroWorldmap.drawMinimap
+5413 DRAWS     15.8 orders      679 corners  AmmoCountOverlay.render < CommonOverlay.render < ExternalHudManager.render
+5413 DRAWS     15.0 orders     4126 corners  RenderUtils.renderItemWithScale < HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0
+5413 DRAWS      8.2 orders       48 corners  MinimapRendererHelper.drawMyColoredRect < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+5413 DRAWS      4.0 orders      143 corners  MinimapRenderer.renderMinimap < MinimapProcessor.onRender < MinimapRenderer.render
+5413 DRAWS      3.2 orders       12 corners  WeaponInnateSkill.drawOnGui < BattleModeGui.renderWeaponInnateSkill < ExternalHudManager.render
+5413 DRAWS      3.2 orders       21 corners  LevelRenderer.renderSky < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5413 DRAWS      2.6 orders       15 corners  ImmediateRenderUtil.coloredRectangle < ImmediatelyFastHelper.triggerBatchingBuffersFlush < MinimapFBORenderer.renderChunksToFBO
+5413 DRAWS      2.1 orders    15486 corners  CloudRenderer.render < LevelRenderer.handler$cpi000$sodium$renderClouds < LevelRenderer.renderClouds
+5413 DRAWS      2.1 orders       12 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapFBORenderer.renderChunksToFBO
+5413 DRAWS      2.1 orders       12 corners  GolemClientEventListeners.clearDepth < GolemClientEventListeners.onLayerRender < SubscribeEventListener.invoke
+5413 DRAWS      1.6 orders        9 corners  GraphicsUtil.fill0 < GraphicsUtil.fill0 < ChatRenderer.render
+5413 DRAWS      1.3 orders        7 corners  HotbarRenderer.renderHotbar < AresPlayerHud.lambda$render$0 < HudDisplayRenderer.render
+5413 DRAWS      1.1 orders      195 corners  ItemInHandRenderer.renderHandsWithItems < GameRenderer.renderItemInHand < GameRenderer.renderLevel
+5413 DRAWS      0.8 orders      123 corners  InfoDisplayRenderer.render < MinimapRenderer.renderMinimap < MinimapProcessor.onRender
+5413 DRAWS      0.5 orders        3 corners  UIManager.render < UIManager.onRenderTick < UIManagerForge.onRenderFramePost
+5413 DRAWS      0.5 orders     2765 corners  ParticleEngine.render < LevelRenderer.renderLevel < GameRenderer.renderLevel
+5413 DRAWS      0.5 orders        3 corners  MinimapRendererHelper.drawMyTexturedModalRectInternal < MinimapRendererHelper.drawMyTexturedModalRectPre < MinimapRenderer.renderMinimap
+5413 DRAWS      0.5 orders        3 corners  RenderTarget._blitToScreen < RenderTarget.blitToScreen < LevelRenderer.doEntityOutline
+5413 DRAWS      0.5 orders        3 corners  Gui.renderVignette < Gui.renderCameraOverlays < GuiLayerManager.lambda$add$0
+5413 DRAWS      0.5 orders        3 corners  Gui.mixinextras$bridge$blitSprite$120 < Gui.md086780$epicfight$lambda$renderCrosshairREDIRECT$1$1 < Gui.epicfight$renderCrosshair
+5413 DRAWS      0.5 orders     1728 corners  BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer < BakedBedrockModel.renderToBuffer
+5413 PERF-WINDOW capital-above 11:11:14.438752489 11:11:39.430312548
+5413 PERF capital-above frame n 243 mean 102.5 p50 99.7 p95 121.3 p99 134.4 worst 164
+5413 PERF capital-above tick n 500 mean 27.6 p50 26.3 p95 39.1 p99 47.6 worst 55
+5413 PERF capital-above garbage render 33 MB/s server 82 MB/s, collections 1 in 47 ms of 25 s, heap 3287 of 10240 MB
+5413 PERF capital-above LandReady.notYet 1197
+5413 PERF capital-above StartsReady.spared 0
+5413 PERF capital-above StartsReady.orders 0
+5413 PERF capital-above StartsReady.waited 0
+5413 PERF capital-above BlockSearch.looked 7
+5413 PERF capital-above BlockSearch.nothing 8
+5413 PERF capital-above BlockSearch.notYet 0
+5413 PERF capital-above TemplateRest.told 0
+5413 PERF capital-above entities 142 [villager=80, trigger=19, kingdom_guard=18, horse=5, chicken=4, mle_1934=4, hpj_11=3, sheep=2, bl_132=1, cow=1, item=1, mk_42=1, player=1, rabbit=1]; drawn E: 1/142, B: 0, SD: 5; particles 3079; C: 205/5784 D: 8
+5413 PERF capital-above puffs [CampfireSmokeParticle=3079]
+5413 PERF capital-above sodium [Pools: Geometry 23/47 MiB, Index 0/3 MiB (9 buffers), Transfer Queue: Mapped (16/16 MiB), Chunk Builder: Schd=00 | Busy=00 (0000%) | Total=01, Tasks: N0=000 | N1=000 | Def=000, Recv=000, TS (N0,S) NL=06 TrN=02 TrS=G002/D000, N=00021 SNR=00003 STA=00003 DYN=00055 (DIR=00)]
+5413 PERF capital-above world overworld chunks 3428 entities 625 [villager=325, kingdom_guard=121, item=47, trigger=24, chicken=15, sheep=14, hpj_11=12, falling_block=11, horse=6, mle_1934=6]
+5858 OMOSA 【重さの記録】0.17.39-059-preview　20.0秒
+5858 OMOSA 画面：平均 9.7 FPS、遅いほう1% 6.5 FPS、いちばん長い1コマ 164ms
+5858 OMOSA 1コマの内わけ：全体 103ms ／ CPU 79.3ms ／ GPU 84.4ms
+5858 OMOSA ワールドの計算：1ティック 平均 25.5ms、最大 48.7ms
+5858 OMOSA メモリ：2285〜5384 ／ 割り当て 10240MB、片付け 1回 63ms
+5858 OMOSA 画面側の重い順：土地を描く 34%、手と武器を描く 21%、体力や地図などの表示 16%、そのほか 8%、画面の切り替え待ち（GPU・垂直同期） 6%、生き物を動かす（画面側） 5%
+5858 OMOSA 画面側のMOD：Sodium 42%、Epic Fight 21%、Xaero's Minimap 13%、OROR Reborn — 41 Supreme Entities 2%、Superb Warfare 2%、EpicFight Nightfall 1%、Xaero's World Map 1%、Ares HUD 1%、Alex's Caves 1%、Mahou Tsukai 1%
+5858 OMOSA ワールド側のMOD：OROR Reborn — 41 Supreme Entities 14%、Superb Warfare 9%、Alex's Caves 8%、Mahou Tsukai 5%、Friends&Foes 3%、Iron's Spells 'n Spellbooks 2%、macabre 1%、Epic Fight 1%、L2DamageTracker 1%、Mowzie's Mobs 0%
+5858 OMOSA まわりの生き物：141体（villager 78、trigger 21、kingdom_guard 17、horse 5、chicken 4、mle_1934 4、hpj_11 3、sheep 2）、粒 2950
+5858 OMOSA 場所：minecraft:overworld 1116, 162, -213
+5858 OMOSA PC：llvmpipe (LLVM 22.1.2, 256 bits) ／ 4x Intel(R) Xeon(R) 6975P-C ／ 画面 1600x900
+5858 OMOSA 設定：描画距離 8、計算距離 5、画質 fancy、粒 DECREASED、上限 なし、垂直同期 切
+5858 OMOSA 判定：グラフィックの性能（GPU）がいっぱいです → 描画距離を下げる、シェーダーを切る、画面を小さくすると効きます
+5858 screenshot omosa_capital
+5859 BIOME-FLAT minecraft:overworld nothing
+5859 BIOME-FLAT minecraft:the_nether nothing
+5859 ITEMS minecraft:overworld 47
+5859 ITEMS  minecraft:moss_carpet 18 at 156,24,-202/4935 162,24,-203/40 169,24,-203/30 158,24,-202/4905 172,23,-205/5 175,22,-206/0
+5859 ITEMS  minecraft:sand 5 at 1091,51,-683/1119 1090,51,-300/3237 1051,51,-291/3219 1051,51,-291/3217 1112,51,-217/1983
+5859 ITEMS  minecraft:flowering_azalea 5 at 162,25,-202/40 160,24,-202/30 156,24,-202/4915 171,24,-205/10 166,9,-216/0
+5859 ITEMS  minecraft:wheat_seeds 4 at 190,-1,-226/104 175,22,-204/60 173,23,-204/25 176,22,-204/0
+5859 ITEMS  minecraft:oak_sapling 2 at 976,69,-319/731 960,67,-316/0
+5859 ITEMS  minecraft:redstone 1 at 121,56,-206/-32768
+5859 ITEMS  minecraft:amethyst_shard 1 at 133,56,-203/-32768
+5859 ITEMS  minecraft:gold_nugget 1 at 121,56,-211/-32768
+5859 ITEMS  minecraft:diamond 1 at 129,56,-201/-32768
+5859 ITEMS  minecraft:stick 1 at 976,71,-318/967
+5859 ITEMS  minecraft:lapis_lazuli 1 at 125,56,-202/-32768
+5859 ITEMS  minecraft:book 1 at 125,56,-213/-32768
+5859 ITEMS  minecraft:gravel 1 at 1182,50,-297/1986
+5859 ITEMS  minecraft:glowstone_dust 1 at 134,56,-213/-32768
+5859 FAR-SYNC spared 0 held 8576 sent 19167 guns 0
+5878 heavy: done
+6378 finished: complete (heavy capital)
