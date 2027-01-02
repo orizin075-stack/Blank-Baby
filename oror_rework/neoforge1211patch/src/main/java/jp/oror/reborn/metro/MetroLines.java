@@ -55,6 +55,7 @@ final class MetroLines {
     private static final Map<UUID, BlockPos> BEARERS = new HashMap<>();
     private static final Map<UUID, Stone> STONES = new HashMap<>();
     /** (the checks) */
+    private static final Map<UUID, double[]> WENT = new HashMap<>();
     static int mended, brought, thrown, burnt;
     static ServerPlayer tester;
 
@@ -248,9 +249,27 @@ final class MetroLines {
                 b.removeTag(BEARER);
                 return true;
             }
-            b.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, .9);
-            return b.tickCount > 2400;
+            // (r119, in the trials: of ten bearers three strolled off or stood at a corner for good) It is his own errand as his head knows it, and not only his legs; who comes no nearer for fifteen seconds lays it down, and another sets out
+            b.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET, new net.minecraft.world.entity.ai.memory.WalkTarget(to, .9F, 2));
+            if (b.getNavigation().isDone()) {
+                b.getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, .9);
+            }
+            double d = b.position().distanceTo(Vec3.atBottomCenterOf(to));
+            double[] went = WENT.computeIfAbsent(b.getUUID(), k -> new double[] {d, l.getGameTime()});
+            if (d < went[0] - .7) {
+                went[0] = d;
+                went[1] = l.getGameTime();
+            }
+            if (l.getGameTime() - went[1] < 300 && b.tickCount <= 2400) {
+                return false;
+            }
+            org.slf4j.LoggerFactory.getLogger("OROR Metro").info("METRO-BEARER {\"stuck\":\"{}\",\"to\":\"{}\",\"left\":{}}", b.blockPosition().toShortString(), to.toShortString(), (int) d);
+            b.getPassengers().forEach(Entity::discard);
+            b.removeTag(BEARER);
+            b.setCustomName(null);
+            return true;
         });
+        WENT.keySet().retainAll(BEARERS.keySet());
         if (BEARERS.size() >= 3 || l.getGameTime() % 400 != 15) {
             return;
         }
